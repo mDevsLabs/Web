@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 import { listCometImageModelsFromDb } from "@/lib/ai/catalog/media-models";
 import { ModelAccessError } from "@/lib/ai/openrouter-models";
@@ -21,6 +22,7 @@ export async function GET() {
       }
     );
   } catch (error) {
+    unstable_rethrow(error);
     logError("Erreur API models/images", error);
     const status = error instanceof ModelAccessError ? error.status : 503;
     return NextResponse.json(

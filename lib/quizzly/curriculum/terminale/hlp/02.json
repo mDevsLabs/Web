@@ -1,2763 +1,2784 @@
 {
+  "flashcards": [
+    {
+      "answer": "La technique sert une visée expressive / L'invention formelle transforme le regard",
+      "hint": "Technique et sens coexistent ; la forme change notre perception.",
+      "id": "terminale-hlp-02-fc-1",
+      "question": "Quelles propositions caractérisent la création face à la technique en HLP ?"
+    },
+    {
+      "answer": "Affaiblit l'aura / Élargit les publics",
+      "hint": "Copies et diffusion transforment présence et réception.",
+      "id": "terminale-hlp-02-fc-2",
+      "question": "Benjamin sur la reproductibilité technique :"
+    },
+    {
+      "answer": "Peut intensifier le sens / Ouvre des chemins inattendus",
+      "hint": "Forme rigoureuse peut libérer l'imaginaire.",
+      "id": "terminale-hlp-02-fc-3",
+      "question": "La contrainte en poésie :"
+    },
+    {
+      "answer": "Le corps est sujet de perception / Savoir-faire est incorporé",
+      "hint": "Chair et motricité fondent l'expérience.",
+      "id": "terminale-hlp-02-fc-4",
+      "question": "Phénoménologie du corps :"
+    }
+  ],
   "id": "terminale-hlp-02",
-  "year": "terminale",
-  "subject": "hlp",
-  "title": "L'humanité en question",
   "order": 2,
+  "subject": "hlp",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Création et techniques » et « L'humain et ses limites »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Création et techniques",
+      "Unité 2 — L'humain et ses limites",
+      "Technique et sens coexistent ; la forme change notre perception.",
+      "Copies et diffusion transforment présence et réception.",
+      "Forme rigoureuse peut libérer l'imaginaire."
+    ],
+    "summary": "Synthèse de HLP (terminale) sur « L'humanité en question » : Création et techniques et L'humain et ses limites.",
+    "title": "L'humanité en question"
+  },
+  "title": "L'humanité en question",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Création et techniques",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Technique et dévoilement du réel",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Quelles propositions caractérisent la création face à la technique en HLP ?",
+              "correctAnswers": [0, 2],
+              "explanation": "Technique et sens coexistent ; la forme change notre perception.",
+              "id": "q1",
               "options": [
                 "La technique sert une visée expressive",
                 "L'œuvre se réduit au savoir-faire",
                 "L'invention formelle transforme le regard",
                 "La création exclut tout outil"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Technique et sens coexistent ; la forme change notre perception."
+              "question": "Quelles propositions caractérisent la création face à la technique en HLP ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "Heidegger : la technique moderne comme Gestell :",
+              "correctAnswers": [0],
+              "explanation": "Le Gestell cadre le monde comme stock exploitable.",
+              "id": "q2",
               "options": [
                 "Réduit le réel à ressource",
                 "Est neutre",
                 "Ignore l'industrie",
                 "Guérit homme-nature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Gestell cadre le monde comme stock exploitable."
+              "question": "Heidegger : la technique moderne comme Gestell :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "Simondon : la technique est :",
+              "correctAnswers": [0],
+              "explanation": "Co-évolution relationnelle du sujet et du milieu technique.",
+              "id": "q3",
               "options": [
                 "Individuation homme-milieu",
                 "Menace pure",
                 "Sans culture",
                 "Exactes seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Co-évolution relationnelle du sujet et du milieu technique."
+              "question": "Simondon : la technique est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "L'automatisation interroge :",
+              "correctAnswers": [0],
+              "explanation": "Qui crée et qui répond lorsque la machine produit ?",
+              "id": "q4",
               "options": [
                 "Responsabilité et création",
                 "Impossibilité de formes",
                 "Primat du hasard",
                 "Fin de l'interprétation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qui crée et qui répond lorsque la machine produit ?"
+              "question": "L'automatisation interroge :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "Versification poétique :",
+              "correctAnswers": [0],
+              "explanation": "Contraintes au service de la voix poétique.",
+              "id": "q5",
               "options": [
                 "Structure sens et musicalité",
                 "Une seule signification",
                 "Remplace l'imaginaire",
                 "Supprime l'ambiguïté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraintes au service de la voix poétique."
+              "question": "Versification poétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "Merleau-Ponty, corps technique :",
+              "correctAnswers": [0],
+              "explanation": "Habileté vécue avant toute théorie.",
+              "id": "q6",
               "options": [
                 "Savoir incorporé",
                 "Muscles sans perception",
                 "Mécanique hors monde",
                 "Sport sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Habileté vécue avant toute théorie."
+              "question": "Merleau-Ponty, corps technique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "Artefact :",
+              "correctAnswers": [0],
+              "explanation": "Intention, matière et usage s'y croisent.",
+              "id": "q7",
               "options": [
                 "Objet humain chargé de sens",
                 "Nature seule",
                 "Idée pure",
                 "Défaut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intention, matière et usage s'y croisent."
+              "question": "Artefact :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "Art numérique :",
+              "correctAnswers": [0],
+              "explanation": "Protocoles font partie de l'œuvre.",
+              "id": "q8",
               "options": [
                 "Code et interfaces",
                 "Huile sur toile seule",
                 "Sans médiation",
                 "Sans interactivité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protocoles font partie de l'œuvre."
+              "question": "Art numérique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "Art / artisanat :",
+              "correctAnswers": [0],
+              "explanation": "Design et fabrication brouillent les lignes.",
+              "id": "q9",
               "options": [
                 "Frontières poreuses",
                 "Catégories fixes",
                 "Pas de jugement",
                 "Utilité vs beauté absolues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Design et fabrication brouillent les lignes."
+              "question": "Art / artisanat :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "Techniques de soi (Foucault) :",
+              "correctAnswers": [0],
+              "explanation": "On se constitue par exercices et discours.",
+              "id": "q10",
               "options": [
                 "Pratiques qui transforment le sujet",
                 "Biologie fixe tout",
                 "Médecine sans éthique",
                 "Culture sans corps"
               ],
-              "correctAnswers": [0],
-              "explanation": "On se constitue par exercices et discours."
+              "question": "Techniques de soi (Foucault) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Technique et dévoilement du réel"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Benjamin et la reproductibilité",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Benjamin sur la reproductibilité technique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Copies et diffusion transforment présence et réception.",
+              "id": "q1",
               "options": [
                 "Affaiblit l'aura",
                 "Élargit les publics",
                 "Rend l'art impossible",
                 "Supprime le politique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Copies et diffusion transforment présence et réception."
+              "question": "Benjamin sur la reproductibilité technique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "Aura :",
+              "correctAnswers": [0],
+              "explanation": "Présence singulière hic et nunc.",
+              "id": "q2",
               "options": [
                 "Unicité de lieu et tradition",
                 "Copyright",
                 "Effet studio",
                 "Métadonnée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Présence singulière hic et nunc."
+              "question": "Aura :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "Cinéma pour Benjamin :",
+              "correctAnswers": [0],
+              "explanation": "Choc visuel et masse spectatrice.",
+              "id": "q3",
               "options": [
                 "Change la perception collective",
                 "Reproduit l'aura théâtrale",
                 "Interdit politique",
                 "Supprime montage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choc visuel et masse spectatrice."
+              "question": "Cinéma pour Benjamin :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "Politisation de l'art vs :",
+              "correctAnswers": [0],
+              "explanation": "Mise en garde contre le fascisme esthétisant.",
+              "id": "q4",
               "options": [
                 "Esthétisation de la politique",
                 "Réflexion sur le public",
                 "Noir et blanc",
                 "Critique sociale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mise en garde contre le fascisme esthétisant."
+              "question": "Politisation de l'art vs :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "Reproduction :",
+              "correctAnswers": [0],
+              "explanation": "Désacralisation par la copie.",
+              "id": "q5",
               "options": [
                 "Détache du culte",
                 "Renforce reliques",
                 "Ferme musées",
                 "Supprime original"
               ],
-              "correctAnswers": [0],
-              "explanation": "Désacralisation par la copie."
+              "question": "Reproduction :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "Acteur de cinéma :",
+              "correctAnswers": [0],
+              "explanation": "Performance reproductible.",
+              "id": "q6",
               "options": [
                 "Joue pour l'objectif",
                 "Improvise sans texte",
                 "Sans corps",
                 "Crée l'aura"
               ],
-              "correctAnswers": [0],
-              "explanation": "Performance reproductible."
+              "question": "Acteur de cinéma :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "Technique chez Benjamin :",
+              "correctAnswers": [0],
+              "explanation": "Matérialité des formes modernes.",
+              "id": "q7",
               "options": [
                 "Facteur historique esthétique",
                 "Mal absolu",
                 "Gadget",
                 "Fin en soi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Matérialité des formes modernes."
+              "question": "Technique chez Benjamin :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "Masse spectatrice :",
+              "correctAnswers": [0],
+              "explanation": "Reproduction élargit l'audience.",
+              "id": "q8",
               "options": [
                 "Née de la diffusion",
                 "Mort avec Internet",
                 "Théâtre seulement",
                 "Sans image"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reproduction élargit l'audience."
+              "question": "Masse spectatrice :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "Montage :",
+              "correctAnswers": [0],
+              "explanation": "Fragments liés pour un effet.",
+              "id": "q9",
               "options": [
                 "Création par assemblage",
                 "Tableau unique",
                 "Sans sens",
                 "Fin du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fragments liés pour un effet."
+              "question": "Montage :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "Actualité de Benjamin :",
+              "correctAnswers": [0],
+              "explanation": "Aura et copies resurgissent en ligne.",
+              "id": "q10",
               "options": [
                 "Authenticité et numérique",
                 "Ignore médias",
                 "Âge de pierre",
                 "Rejette photo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aura et copies resurgissent en ligne."
+              "question": "Actualité de Benjamin :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Benjamin et la reproductibilité"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Poésie et contraintes formelles",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "La contrainte en poésie :",
+              "correctAnswers": [0, 1],
+              "explanation": "Forme rigoureuse peut libérer l'imaginaire.",
+              "id": "q1",
               "options": [
                 "Peut intensifier le sens",
                 "Ouvre des chemins inattendus",
                 "Empêche toute liberté",
                 "Rend le texte mécanique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme rigoureuse peut libérer l'imaginaire."
+              "question": "La contrainte en poésie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "Sonnet classique :",
+              "correctAnswers": [0],
+              "explanation": "Cadre historique de la lyrique française.",
+              "id": "q2",
               "options": [
                 "Quatorze vers, structure fixe",
                 "Texte libre sans rime",
                 "Prose uniquement",
                 "Un seul vers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre historique de la lyrique française."
+              "question": "Sonnet classique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "Rimbaud et « dérèglement » :",
+              "correctAnswers": [0],
+              "explanation": "Rupture créatrice des codes.",
+              "id": "q3",
               "options": [
                 "Explorer langue et sens",
                 "Abandonner toute forme",
                 "Copier l'académisme",
                 "Refuser l'image"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rupture créatrice des codes."
+              "question": "Rimbaud et « dérèglement » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "Vers libre :",
+              "correctAnswers": [0],
+              "explanation": "Autre rapport à la mesure.",
+              "id": "q4",
               "options": [
                 "Libère rythme et coupe",
                 "Supprime toute musicalité",
                 "Interdit métaphore",
                 "Est prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autre rapport à la mesure."
+              "question": "Vers libre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "Figure de style :",
+              "correctAnswers": [0],
+              "explanation": "Métaphore, anaphore, etc. portent le sens.",
+              "id": "q5",
               "options": [
                 "Procédé qui oriente lecture",
                 "Erreur à corriger",
                 "Ornement gratuit",
                 "Règle unique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métaphore, anaphore, etc. portent le sens."
+              "question": "Figure de style :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "Oulipo :",
+              "correctAnswers": [0],
+              "explanation": "Potentialité des combinaisons limitées.",
+              "id": "q6",
               "options": [
                 "Création sous contraintes",
                 "Rejet de la règle",
                 "Manuels scolaires",
                 "Peinture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Potentialité des combinaisons limitées."
+              "question": "Oulipo :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "Lecture d'un poème :",
+              "correctAnswers": [0],
+              "explanation": "Performance et interprétation comptent.",
+              "id": "q7",
               "options": [
                 "Voix, rythme, contexte",
                 "Définition dictionnaire",
                 "Résumé plot",
                 "Paraphrase seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Performance et interprétation comptent."
+              "question": "Lecture d'un poème :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "Modernité poétique :",
+              "correctAnswers": [0],
+              "explanation": "Je poétique et monde en tension.",
+              "id": "q8",
               "options": [
                 "Questionne le lyrisme du moi",
                 "Figée au XIXe",
                 "Sans politique",
                 "Sans corps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je poétique et monde en tension."
+              "question": "Modernité poétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "Intertextualité :",
+              "correctAnswers": [0],
+              "explanation": "Héritage et réécriture.",
+              "id": "q9",
               "options": [
                 "Dialogue entre textes",
                 "Plagiat obligé",
                 "Absence de référence",
                 "Fin de la création"
               ],
-              "correctAnswers": [0],
-              "explanation": "Héritage et réécriture."
+              "question": "Intertextualité :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "Poésie et technique :",
+              "correctAnswers": [0],
+              "explanation": "Artifice au service du dire.",
+              "id": "q10",
               "options": [
                 "Art du langage travaillé",
                 "Simple émotion brute",
                 "Code informatique",
                 "Hasard pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Artifice au service du dire."
+              "question": "Poésie et technique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Poésie et contraintes formelles"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Merleau-Ponty et le corps habile",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "Phénoménologie du corps :",
+              "correctAnswers": [0, 1],
+              "explanation": "Chair et motricité fondent l'expérience.",
+              "id": "q1",
               "options": [
                 "Le corps est sujet de perception",
                 "Savoir-faire est incorporé",
                 "Corps = machine",
                 "Esprit sans monde"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Chair et motricité fondent l'expérience."
+              "question": "Phénoménologie du corps :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "Habit (Merleau-Ponty) :",
+              "correctAnswers": [0],
+              "explanation": "Piano, stylo : extension du corps.",
+              "id": "q2",
               "options": [
                 "Compétence sedimentée",
                 "Vêtement seulement",
                 "Réflexe sans apprentissage",
                 "Idée abstraite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Piano, stylo : extension du corps."
+              "question": "Habit (Merleau-Ponty) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "Perception :",
+              "correctAnswers": [0],
+              "explanation": "Nous sommes au monde par le corps.",
+              "id": "q3",
               "options": [
                 "Ouverture au monde",
                 "Copie interne parfaite",
                 "Illusion totale",
                 "Sans objet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nous sommes au monde par le corps."
+              "question": "Perception :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "Gestuelle artistique :",
+              "correctAnswers": [0],
+              "explanation": "Danse, peinture : corps en acte.",
+              "id": "q4",
               "options": [
                 "Trace motrice du corps",
                 "Sans matière",
                 "Pure idée",
                 "Hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Danse, peinture : corps en acte."
+              "question": "Gestuelle artistique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "Prothèse et corps :",
+              "correctAnswers": [0],
+              "explanation": "Question de incorporation vécue.",
+              "id": "q5",
               "options": [
                 "Peut s'intégrer à l'habileté",
                 "Reste toujours étranger",
                 "Supprime perception",
                 "Ignore technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question de incorporation vécue."
+              "question": "Prothèse et corps :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Chair (chair du monde) :",
+              "correctAnswers": [0],
+              "explanation": "Continuité ontologique sensible.",
+              "id": "q6",
               "options": [
                 "Affinité sensible corps-monde",
                 "Métaphore religieuse seule",
                 "Matériau labo",
                 "Concept vide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Continuité ontologique sensible."
+              "question": "Chair (chair du monde) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "Sport et technique :",
+              "correctAnswers": [0],
+              "explanation": "Pratique répétée structure le corps.",
+              "id": "q7",
               "options": [
                 "Entraînement transforme le vécu",
                 "Génétique seule",
                 "Sans règle",
                 "Hors culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pratique répétée structure le corps."
+              "question": "Sport et technique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "Regard du peintre :",
+              "correctAnswers": [0],
+              "explanation": "Vision est incarnée.",
+              "id": "q8",
               "options": [
                 "Corps voit autrement",
                 "Copie mécanique",
                 "Sans perspective",
                 "Sans main"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vision est incarnée."
+              "question": "Regard du peintre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "Handicap moteur :",
+              "correctAnswers": [0],
+              "explanation": "Diversité des corps habiles.",
+              "id": "q9",
               "options": [
                 "Invite à repenser normalité",
                 "Exclut toute technique",
                 "Sans vécu",
                 "Hors humanité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversité des corps habiles."
+              "question": "Handicap moteur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "Création et incarnation :",
+              "correctAnswers": [0],
+              "explanation": "Situation historique et sensible.",
+              "id": "q10",
               "options": [
                 "Œuvre naît d'un corps situé",
                 "Pur esprit",
                 "Sans matière",
                 "Sans histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Situation historique et sensible."
+              "question": "Création et incarnation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Merleau-Ponty et le corps habile"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Design et fabrique",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Design contemporain :",
+              "correctAnswers": [0, 1],
+              "explanation": "Objet pensé pour être vécu et manipulé.",
+              "id": "q1",
               "options": [
                 "Lie forme et usage",
                 "Pense expérience utilisateur",
                 "Ignore l'éthique",
                 "Rejette la technique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Objet pensé pour être vécu et manipulé."
+              "question": "Design contemporain :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "Bauhaus :",
+              "correctAnswers": [0],
+              "explanation": "Modernisme et formation des créateurs.",
+              "id": "q2",
               "options": [
                 "Art et industrie réunis",
                 "Rejet de l'atelier",
                 "Art sans public",
                 "Ornement seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modernisme et formation des créateurs."
+              "question": "Bauhaus :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Open design :",
+              "correctAnswers": [0],
+              "explanation": "Communautés de makers.",
+              "id": "q3",
               "options": [
                 "Plans partagés",
                 "Secret total",
                 "Sans fabrication",
                 "Art sans fonction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communautés de makers."
+              "question": "Open design :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "Impression 3D :",
+              "correctAnswers": [0],
+              "explanation": "Technique de fabrication additive.",
+              "id": "q4",
               "options": [
                 "Prototypage et personnalisation",
                 "Peinture rupestre",
                 "Sans matière",
                 "Interdit artistique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technique de fabrication additive."
+              "question": "Impression 3D :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "Ergonomie :",
+              "correctAnswers": [0],
+              "explanation": "Confort et accessibilité.",
+              "id": "q5",
               "options": [
                 "Adapter l'objet au corps",
                 "Beauté seule",
                 "Ignorer l'usager",
                 "Complexité maximale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Confort et accessibilité."
+              "question": "Ergonomie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "Obsolescence programmée :",
+              "correctAnswers": [0],
+              "explanation": "Durée de vie des artefacts.",
+              "id": "q6",
               "options": [
                 "Enjeu éthique et écologique",
                 "Vertu technique",
                 "Sans impact",
                 "Art pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Durée de vie des artefacts."
+              "question": "Obsolescence programmée :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "Interface numérique :",
+              "correctAnswers": [0],
+              "explanation": "UX et affordances.",
+              "id": "q7",
               "options": [
                 "Médiation entre humain et système",
                 "Décoration",
                 "Sans geste",
                 "Hors design"
               ],
-              "correctAnswers": [0],
-              "explanation": "UX et affordances."
+              "question": "Interface numérique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "Artisanat numérique :",
+              "correctAnswers": [0],
+              "explanation": "Hybridation atelier et CNC.",
+              "id": "q8",
               "options": [
                 "Savoir-faire + machines",
                 "Fin du geste",
                 "Copie sans main",
                 "Rejet outil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hybridation atelier et CNC."
+              "question": "Artisanat numérique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "Création utilitaire :",
+              "correctAnswers": [0],
+              "explanation": "Design objets du quotidien.",
+              "id": "q9",
               "options": [
                 "Peut porter esthétique et sens",
                 "Exclut beauté",
                 "Est mineure",
                 "Sans public"
               ],
-              "correctAnswers": [0],
-              "explanation": "Design objets du quotidien."
+              "question": "Création utilitaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "Projet de création :",
+              "correctAnswers": [0],
+              "explanation": "Démarche technique créative.",
+              "id": "q10",
               "options": [
                 "Itération prototype-test",
                 "Premier jet unique",
                 "Sans contrainte",
                 "Sans public"
               ],
-              "correctAnswers": [0],
-              "explanation": "Démarche technique créative."
+              "question": "Projet de création :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Design et fabrique"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "IA et création",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "IA générative en art :",
+              "correctAnswers": [0, 3],
+              "explanation": "Attribution, corpus d'entraînement et droits sont centraux.",
+              "id": "q1",
               "options": [
                 "Questionne auteur et style",
                 "Produit sans données",
                 "Remplace toute réflexion",
                 "Ignore le droit"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Attribution, corpus d'entraînement et droits sont centraux."
+              "question": "IA générative en art :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "Prompt et création :",
+              "correctAnswers": [0],
+              "explanation": "Direction et curation restent humaines.",
+              "id": "q2",
               "options": [
                 "Consigne orientant sortie",
                 "Œuvre finie seule",
                 "Sans choix humain",
                 "Signature légale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Direction et curation restent humaines."
+              "question": "Prompt et création :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "Style imité par IA :",
+              "correctAnswers": [0],
+              "explanation": "Hommage, pastiche ou contrefaçon ?",
+              "id": "q3",
               "options": [
                 "Problème d'originalité",
                 "Preuve d'âme machine",
                 "Hors droit",
                 "Sans enjeu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hommage, pastiche ou contrefaçon ?"
+              "question": "Style imité par IA :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "Deep learning :",
+              "correctAnswers": [0],
+              "explanation": "Statistique des corpus, pas intention.",
+              "id": "q4",
               "options": [
                 "Apprend à partir d'exemples",
                 "Raisonne comme un humain",
                 "Sans biais",
                 "Crée ex nihilo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statistique des corpus, pas intention."
+              "question": "Deep learning :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "Collaboration homme-machine :",
+              "correctAnswers": [0],
+              "explanation": "Outil ou partenaire selon usages.",
+              "id": "q5",
               "options": [
                 "Co-création possible",
                 "Machine seule auteur",
                 "Interdit en art",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil ou partenaire selon usages."
+              "question": "Collaboration homme-machine :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "Turing et imitation :",
+              "correctAnswers": [0],
+              "explanation": "Critère fonctionnel, non métaphysique.",
+              "id": "q6",
               "options": [
                 "Test de comportement langagier",
                 "Preuve de conscience",
                 "Fin de l'art",
                 "Mesure de beauté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critère fonctionnel, non métaphysique."
+              "question": "Turing et imitation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "Biais algorithmiques :",
+              "correctAnswers": [0],
+              "explanation": "Création technique n'est pas neutre.",
+              "id": "q7",
               "options": [
                 "Reflètent données et choix",
                 "N'existent pas",
                 "Sont purement techniques",
                 "Sans effet social"
               ],
-              "correctAnswers": [0],
-              "explanation": "Création technique n'est pas neutre."
+              "question": "Biais algorithmiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "Musique générée :",
+              "correctAnswers": [0],
+              "explanation": "Présence scénique vs fichier.",
+              "id": "q8",
               "options": [
                 "Interroge performance live",
                 "Supprime écoute",
                 "Identique au vinyl",
                 "Sans technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Présence scénique vs fichier."
+              "question": "Musique générée :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "Transparence des modèles :",
+              "correctAnswers": [0],
+              "explanation": "Comprendre ce qui produit les formes.",
+              "id": "q9",
               "options": [
                 "Enjeu démocratique",
                 "Inutile",
                 "Secret total",
                 "Art seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comprendre ce qui produit les formes."
+              "question": "Transparence des modèles :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "Humanités face à l'IA :",
+              "correctAnswers": [0],
+              "explanation": "HLP croise culture et innovation.",
+              "id": "q10",
               "options": [
                 "Analyser sens et valeurs",
                 "Coder seulement",
                 "Ignorer technique",
                 "Rejeter outil"
               ],
-              "correctAnswers": [0],
-              "explanation": "HLP croise culture et innovation."
+              "question": "Humanités face à l'IA :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "IA et création"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Foucault et les dispositifs",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "Dispositif (Foucault) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Technique s'inscrit dans rapports de pouvoir.",
+              "id": "q1",
               "options": [
                 "Réseau de forces discours-pratiques",
                 "Simple outil",
                 "Sans pouvoir",
                 "Pure théorie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Technique s'inscrit dans rapports de pouvoir."
+              "question": "Dispositif (Foucault) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "Technologies de soi :",
+              "correctAnswers": [0],
+              "explanation": "Exercices transformant le sujet.",
+              "id": "q2",
               "options": [
                 "Travail sur attitudes et corps",
                 "Médicaments seuls",
                 "Sans liberté",
                 "Fixés par nature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exercices transformant le sujet."
+              "question": "Technologies de soi :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "Biopolitique :",
+              "correctAnswers": [0],
+              "explanation": "Santé, normes, statistiques.",
+              "id": "q3",
               "options": [
                 "Gestion des populations vivantes",
                 "Art abstrait",
                 "Mythologie",
                 "Sans technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Santé, normes, statistiques."
+              "question": "Biopolitique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "Surveillance numérique :",
+              "correctAnswers": [0],
+              "explanation": "Traces et algorithmes disciplinent.",
+              "id": "q4",
               "options": [
                 "Dispositif contemporain",
                 "Sans effet",
                 "Hors création",
                 "Anonymat total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traces et algorithmes disciplinent."
+              "question": "Surveillance numérique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Savoir et pouvoir :",
+              "correctAnswers": [0],
+              "explanation": "Pas de science neutre des hommes.",
+              "id": "q5",
               "options": [
                 "S'entrelacent",
                 "Séparés totalement",
                 "Pouvoir sans discours",
                 "Savoir innocent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de science neutre des hommes."
+              "question": "Savoir et pouvoir :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "Normalisation :",
+              "correctAnswers": [0],
+              "explanation": "Standards façonnent comportements.",
+              "id": "q6",
               "options": [
                 "Produit des normes techniques",
                 "Liberté pure",
                 "Sans corps",
                 "Art seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Standards façonnent comportements."
+              "question": "Normalisation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "Résistance aux dispositifs :",
+              "correctAnswers": [0],
+              "explanation": "Autonomie relative du sujet.",
+              "id": "q7",
               "options": [
                 "Contre-conduites possibles",
                 "Impossible",
                 "Sans sens",
                 "Hors humanité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autonomie relative du sujet."
+              "question": "Résistance aux dispositifs :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "Archive :",
+              "correctAnswers": [0],
+              "explanation": "Conditions d'énonciation.",
+              "id": "q8",
               "options": [
                 "Système de traces du savoir",
                 "Musée seule",
                 "Sans histoire",
                 "Objet unique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conditions d'énonciation."
+              "question": "Archive :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "Généalogie foucaldienne :",
+              "correctAnswers": [0],
+              "explanation": "Histoire des pratiques.",
+              "id": "q9",
               "options": [
                 "Origines multiples et luttes",
                 "Progression linéaire",
                 "Vérité éternelle",
                 "Sans technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Histoire des pratiques."
+              "question": "Généalogie foucaldienne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "Création et dispositif :",
+              "correctAnswers": [0],
+              "explanation": "Art critique des cadres.",
+              "id": "q10",
               "options": [
                 "Œuvre peut déstabiliser normes",
                 "Toujours conforme",
                 "Sans public",
                 "Hors pouvoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art critique des cadres."
+              "question": "Création et dispositif :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Foucault et les dispositifs"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Musique et instruments",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Instrument musical :",
+              "correctAnswers": [0, 1],
+              "explanation": "Technique incorporée et tradition.",
+              "id": "q1",
               "options": [
                 "Prolonge le corps du musicien",
                 "Transforme geste en son",
                 "Exclut technique",
                 "Sans culture"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Technique incorporée et tradition."
+              "question": "Instrument musical :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "Synthétiseur :",
+              "correctAnswers": [0],
+              "explanation": "Palette timbrale moderne.",
+              "id": "q2",
               "options": [
                 "Son par électronique",
                 "Violon classique",
                 "Sans paramètres",
                 "Nature seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Palette timbrale moderne."
+              "question": "Synthétiseur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "Enregistrement studio :",
+              "correctAnswers": [0],
+              "explanation": "Multitrack et post-production.",
+              "id": "q3",
               "options": [
                 "Création par couches",
                 "Performance unique obligée",
                 "Sans montage",
                 "Fin live"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multitrack et post-production."
+              "question": "Enregistrement studio :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "Sample :",
+              "correctAnswers": [0],
+              "explanation": "Collage sonore hip-hop etc.",
+              "id": "q4",
               "options": [
                 "Réutilisation de fragment",
                 "Plagiat sans art",
                 "Interdit",
                 "Sans histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Collage sonore hip-hop etc."
+              "question": "Sample :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "Partition vs improvisation :",
+              "correctAnswers": [0],
+              "explanation": "Écriture et instant.",
+              "id": "q5",
               "options": [
                 "Tension créatrice",
                 "Identiques",
                 "Sans règle",
                 "Hors technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Écriture et instant."
+              "question": "Partition vs improvisation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "Auto-Tune :",
+              "correctAnswers": [0],
+              "explanation": "Esthétique et authenticité.",
+              "id": "q6",
               "options": [
                 "Technique de correction/modulation",
                 "Instrument acoustique",
                 "Sans débat",
                 "Fin de la voix"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esthétique et authenticité."
+              "question": "Auto-Tune :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "Streaming :",
+              "correctAnswers": [0],
+              "explanation": "Plateformes et recommandations.",
+              "id": "q7",
               "options": [
                 "Change économie et écoute",
                 "Identique au disque",
                 "Sans algorithme",
                 "Art pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plateformes et recommandations."
+              "question": "Streaming :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "Silence en musique :",
+              "correctAnswers": [0],
+              "explanation": "Cage et respiration rythmique.",
+              "id": "q8",
               "options": [
                 "Élément composé",
                 "Vide total",
                 "Erreur",
                 "Hors œuvre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cage et respiration rythmique."
+              "question": "Silence en musique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "Opéra et machinerie :",
+              "correctAnswers": [0],
+              "explanation": "Art total et effets.",
+              "id": "q9",
               "options": [
                 "Scène technique totale",
                 "Chant seul",
                 "Sans décor",
                 "Improvisé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art total et effets."
+              "question": "Opéra et machinerie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "Écoute active :",
+              "correctAnswers": [0],
+              "explanation": "Percevoir arrangements et mix.",
+              "id": "q10",
               "options": [
                 "Attention aux choix de production",
                 "Fond sonore",
                 "Sans analyse",
                 "Rejet technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Percevoir arrangements et mix."
+              "question": "Écoute active :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Musique et instruments"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Architecture et espace",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Architecture habitable :",
+              "correctAnswers": [0, 1],
+              "explanation": "Construire, c'est habiter (Heidegger).",
+              "id": "q1",
               "options": [
                 "Organise corps et social",
                 "Utilise matériaux et techniques",
                 "Ignore le site",
                 "Sans esthétique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Construire, c'est habiter (Heidegger)."
+              "question": "Architecture habitable :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "Gothique et technique :",
+              "correctAnswers": [0],
+              "explanation": "Structure et lumière.",
+              "id": "q2",
               "options": [
                 "Voûte et ogive libèrent murs",
                 "Sans innovation",
                 "Bois seulement",
                 "Hors art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure et lumière."
+              "question": "Gothique et technique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "Béton armé :",
+              "correctAnswers": [0],
+              "explanation": "Formes et grande échelle.",
+              "id": "q3",
               "options": [
                 "Révolution moderniste",
                 "Antiquité",
                 "Sans urbanisme",
                 "Décor seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formes et grande échelle."
+              "question": "Béton armé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "Ville intelligente :",
+              "correctAnswers": [0],
+              "explanation": "Technique au service du collectif ?",
+              "id": "q4",
               "options": [
                 "Capteurs et données",
                 "Sans habitant",
                 "Nature seule",
                 "Fin architecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Technique au service du collectif ?"
+              "question": "Ville intelligente :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "Patrimoine et restauration :",
+              "correctAnswers": [0],
+              "explanation": "Violet-le-Duc vs Ruskin.",
+              "id": "q5",
               "options": [
                 "Dialogue passé-présent",
                 "Copie sans choix",
                 "Destruction",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Violet-le-Duc vs Ruskin."
+              "question": "Patrimoine et restauration :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "Espace public :",
+              "correctAnswers": [0],
+              "explanation": "Place, forum, agora.",
+              "id": "q6",
               "options": [
                 "Lieu de rencontre politique",
                 "Privé total",
                 "Sans corps",
                 "Virtuel seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Place, forum, agora."
+              "question": "Espace public :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "Écoconstruction :",
+              "correctAnswers": [0],
+              "explanation": "Empreinte et confort.",
+              "id": "q7",
               "options": [
                 "Matériaux et performance",
                 "Rejet technique",
                 "Ornement",
                 "Sans habitant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Empreinte et confort."
+              "question": "Écoconstruction :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "Perspective Renaissance :",
+              "correctAnswers": [0],
+              "explanation": "Organisation de l'espace pictural.",
+              "id": "q8",
               "options": [
                 "Technique de représentation",
                 "Hasard",
                 "Sans science",
                 "Poésie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Organisation de l'espace pictural."
+              "question": "Perspective Renaissance :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "Ruine :",
+              "correctAnswers": [0],
+              "explanation": "Esthétique de la fragilité.",
+              "id": "q9",
               "options": [
                 "Matérialité du temps",
                 "Échec sans sens",
                 "Hors création",
                 "Sans mémoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esthétique de la fragilité."
+              "question": "Ruine :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "Maquette et BIM :",
+              "correctAnswers": [0],
+              "explanation": "Simulation avant construire.",
+              "id": "q10",
               "options": [
                 "Projet technique anticipé",
                 "Jeu enfantin",
                 "Sans ouvrier",
                 "Art fini"
               ],
-              "correctAnswers": [0],
-              "explanation": "Simulation avant construire."
+              "question": "Maquette et BIM :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Architecture et espace"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Éthique de la création technique",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "Responsabilité du créateur :",
+              "correctAnswers": [0, 1],
+              "explanation": "Créer, c'est aussi assumer conséquences.",
+              "id": "q1",
               "options": [
                 "Penser effets sur autrui",
                 "Tenir compte du vivant",
                 "Ignorer usages",
                 "Pure liberté sans limite"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Créer, c'est aussi assumer conséquences."
+              "question": "Responsabilité du créateur :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "Propriété intellectuelle :",
+              "correctAnswers": [0],
+              "explanation": "Auteur, licence, commons.",
+              "id": "q2",
               "options": [
                 "Équilibre création-diffusion",
                 "Supprime partage",
                 "Sans droit",
                 "Nature seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Auteur, licence, commons."
+              "question": "Propriété intellectuelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "Plagiat :",
+              "correctAnswers": [0],
+              "explanation": "Faute éthique et juridique.",
+              "id": "q3",
               "options": [
                 "Appropriation non reconnue",
                 "Hommage explicite",
                 "Citation",
                 "Traduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Faute éthique et juridique."
+              "question": "Plagiat :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "Art engagé :",
+              "correctAnswers": [0],
+              "explanation": "Esthétique et politique.",
+              "id": "q4",
               "options": [
                 "Prend position dans le monde",
                 "Sans message",
                 "Propagande seule",
                 "Hors public"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esthétique et politique."
+              "question": "Art engagé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "Green IT créatif :",
+              "correctAnswers": [0],
+              "explanation": "Énergie des infrastructures.",
+              "id": "q5",
               "options": [
                 "Réduire impact numérique",
                 "Plus de serveurs",
                 "Sans réflexion",
                 "Rejet art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Énergie des infrastructures."
+              "question": "Green IT créatif :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "Accessibilité :",
+              "correctAnswers": [0],
+              "explanation": "Handicap, langue, prix.",
+              "id": "q6",
               "options": [
                 "Œuvre ouverte à divers publics",
                 "Luxueux seulement",
                 "Sans norme",
                 "Optionnel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Handicap, langue, prix."
+              "question": "Accessibilité :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Censure et création :",
+              "correctAnswers": [0],
+              "explanation": "Droit, morale, violence.",
+              "id": "q7",
               "options": [
                 "Tension liberté-limites",
                 "Sans débat",
                 "Toujours illégitime",
                 "Toujours légitime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Droit, morale, violence."
+              "question": "Censure et création :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "Commons créatifs :",
+              "correctAnswers": [0],
+              "explanation": "Creative Commons etc.",
+              "id": "q8",
               "options": [
                 "Ressources partagées",
                 "Privatisation",
                 "Sans licence",
                 "Fin auteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Creative Commons etc."
+              "question": "Commons créatifs :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "Mécénat et marché :",
+              "correctAnswers": [0],
+              "explanation": "Économie de la création.",
+              "id": "q9",
               "options": [
                 "Conditionnent possibilités",
                 "Sans effet",
                 "Hors art",
                 "Identiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie de la création."
+              "question": "Mécénat et marché :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "Humanité en création :",
+              "correctAnswers": [0],
+              "explanation": "L'art touche des vies.",
+              "id": "q10",
               "options": [
                 "Reconnaître autrui dans l'œuvre",
                 "Narcissisme seul",
                 "Machine seule",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'art touche des vies."
+              "question": "Humanité en création :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Éthique de la création technique"
         }
-      ]
+      ],
+      "title": "Création et techniques"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "L'humain et ses limites",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Finitude et mortalité",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "La finitude humaine :",
+              "correctAnswers": [0, 1],
+              "explanation": "Mort et limite fondent projets et valeurs.",
+              "id": "q1",
               "options": [
                 "Structure l'existence",
                 "Invite à donner sens au temps",
                 "Est erreur à corriger",
                 "Sans effet éthique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Mort et limite fondent projets et valeurs."
+              "question": "La finitude humaine :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "Heidegger, être-pour-la-mort :",
+              "correctAnswers": [0],
+              "explanation": "Se projeter vers sa fin.",
+              "id": "q2",
               "options": [
                 "Conscience finie authentifie",
                 "Fuite obligée",
                 "Sans angoisse",
                 "Pure biologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Se projeter vers sa fin."
+              "question": "Heidegger, être-pour-la-mort :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Épicure sur la mort :",
+              "correctAnswers": [0],
+              "explanation": "Quand nous sommes, la mort n'est pas.",
+              "id": "q3",
               "options": [
                 "Absence de sensation",
                 "Tourment éternel",
                 "Réincarnation",
                 "Punition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quand nous sommes, la mort n'est pas."
+              "question": "Épicure sur la mort :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "Pascal, condition humaine :",
+              "correctAnswers": [0],
+              "explanation": "Grandeur et misère.",
+              "id": "q4",
               "options": [
                 "Roseau pensant, fragile",
                 "Dieu seul",
                 "Machine",
                 "Sans misère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grandeur et misère."
+              "question": "Pascal, condition humaine :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Soins palliatifs :",
+              "correctAnswers": [0],
+              "explanation": "Dignité et soulagement.",
+              "id": "q5",
               "options": [
                 "Accompagner fin de vie",
                 "Prolonger à tout prix",
                 "Abandonner",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dignité et soulagement."
+              "question": "Soins palliatifs :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Deuil et culture :",
+              "correctAnswers": [0],
+              "explanation": "Symboliser la perte.",
+              "id": "q6",
               "options": [
                 "Rites transmettent limite",
                 "Interdit parler",
                 "Sans sens",
                 "Identique partout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symboliser la perte."
+              "question": "Deuil et culture :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "Immortalité désirée :",
+              "correctAnswers": [0],
+              "explanation": "Promesses et critiques.",
+              "id": "q7",
               "options": [
                 "Fantasme transhumaniste",
                 "Acquis médical",
                 "Sans limite",
                 "Bible seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Promesses et critiques."
+              "question": "Immortalité désirée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Littérature du dernier instant :",
+              "correctAnswers": [0],
+              "explanation": "Récits de fin, testament.",
+              "id": "q8",
               "options": [
                 "Explore sens ultime",
                 "Évite mort",
                 "Sans art",
                 "Comique seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récits de fin, testament."
+              "question": "Littérature du dernier instant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Temporalité vécue :",
+              "correctAnswers": [0],
+              "explanation": "Husserl, Bergson, récit.",
+              "id": "q9",
               "options": [
                 "Passé-présent-futur liés",
                 "Instant seul",
                 "Sans mémoire",
                 "Éternel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Husserl, Bergson, récit."
+              "question": "Temporalité vécue :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Accepter limites :",
+              "correctAnswers": [0],
+              "explanation": "Stoïcisme, spiritualités.",
+              "id": "q10",
               "options": [
                 "Peut être sagesse",
                 "Faiblesse seule",
                 "Sans courage",
                 "Rejet vie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stoïcisme, spiritualités."
+              "question": "Accepter limites :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Finitude et mortalité"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Transhumanisme",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Transhumanisme :",
+              "correctAnswers": [0, 1],
+              "explanation": "Enhancement et post-humanité discutés.",
+              "id": "q1",
               "options": [
                 "Améliorer capacités par techno",
                 "Interroge frontière homme-machine",
                 "Rejette toute médecine",
                 "Sans débat éthique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Enhancement et post-humanité discutés."
+              "question": "Transhumanisme :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Cyborg :",
+              "correctAnswers": [0],
+              "explanation": "Haraway et prothèses.",
+              "id": "q2",
               "options": [
                 "Hybride organique-technique",
                 "Robot pur",
                 "Mythologie seule",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Haraway et prothèses."
+              "question": "Cyborg :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Uploading esprit :",
+              "correctAnswers": [0],
+              "explanation": "Copie conscience contestée.",
+              "id": "q3",
               "options": [
                 "Hypothèse spéculative",
                 "Réalité courante",
                 "Sans critique",
                 "Philosophie antique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Copie conscience contestée."
+              "question": "Uploading esprit :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Génie génétique :",
+              "correctAnswers": [0],
+              "explanation": "CRISPR et eugénisme.",
+              "id": "q4",
               "options": [
                 "Modifier génome",
                 "Hasard seul",
                 "Interdit partout",
                 "Sans limite"
               ],
-              "correctAnswers": [0],
-              "explanation": "CRISPR et eugénisme."
+              "question": "Génie génétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "Critique de Sloterdijk :",
+              "correctAnswers": [0],
+              "explanation": "Domestication et sélection.",
+              "id": "q5",
               "options": [
                 "Sélection humaine dangereuse",
                 "Promesse sans risque",
                 "Art seulement",
                 "Sans politique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Domestication et sélection."
+              "question": "Critique de Sloterdijk :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Dignité vs optimisation :",
+              "correctAnswers": [0],
+              "explanation": "Personne ou performance ?",
+              "id": "q6",
               "options": [
                 "Tension éthique centrale",
                 "Identiques",
                 "Sans droit",
                 "Hors HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Personne ou performance ?"
+              "question": "Dignité vs optimisation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Longévité extrême :",
+              "correctAnswers": [0],
+              "explanation": "Qui accède, pourquoi vivre ?",
+              "id": "q7",
               "options": [
                 "Inégalités et sens",
                 "Égalité garantie",
                 "Sans coût",
                 "Acquis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qui accède, pourquoi vivre ?"
+              "question": "Longévité extrême :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Prothèse cognitive :",
+              "correctAnswers": [0],
+              "explanation": "Puce, interface cerveau.",
+              "id": "q8",
               "options": [
                 "Étend mémoire ou calcul",
                 "Remplace âme",
                 "Sans corps",
                 "Nature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Puce, interface cerveau."
+              "question": "Prothèse cognitive :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Humanisme classique :",
+              "correctAnswers": [0],
+              "explanation": "Contre-point au transhumanisme.",
+              "id": "q9",
               "options": [
                 "Mesure et limites reconnues",
                 "Rejet science",
                 "Immortalité",
                 "Machine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contre-point au transhumanisme."
+              "question": "Humanisme classique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "SF et limites :",
+              "correctAnswers": [0],
+              "explanation": "Philip K. Dick, etc.",
+              "id": "q10",
               "options": [
                 "Laboratoire imaginaire",
                 "Sans réflexion",
                 "Manuel technique",
                 "Hors culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Philip K. Dick, etc."
+              "question": "SF et limites :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Transhumanisme"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Bioéthique",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Bioéthique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Vie médicalisée sous contrôle moral.",
+              "id": "q1",
               "options": [
                 "Principes autonomie-bienfaisance",
                 "Questionne début et fin de vie",
                 "Ignore droit",
                 "Sans débat public"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Vie médicalisée sous contrôle moral."
+              "question": "Bioéthique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Consentement éclairé :",
+              "correctAnswers": [0],
+              "explanation": "Autonomie du corps.",
+              "id": "q2",
               "options": [
                 "Patient informé choisit",
                 "Médecin décide seul",
                 "Sans information",
                 "Enfant seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autonomie du corps."
+              "question": "Consentement éclairé :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Fin de vie en France :",
+              "correctAnswers": [0],
+              "explanation": "Claeys-Leonetti, évolutions.",
+              "id": "q3",
               "options": [
                 "Débats soins, sédation, directives",
                 "Aucune loi",
                 "Euthanasie sans cadre",
                 "Sans paliatifs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Claeys-Leonetti, évolutions."
+              "question": "Fin de vie en France :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "Recherche sur embryon :",
+              "correctAnswers": [0],
+              "explanation": "Statut et utilité.",
+              "id": "q4",
               "options": [
                 "Encadrement strict",
                 "Libre total",
                 "Interdit sans exception",
                 "Sans science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statut et utilité."
+              "question": "Recherche sur embryon :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Dignité (Kant) :",
+              "correctAnswers": [0],
+              "explanation": "Personne rationnelle.",
+              "id": "q5",
               "options": [
                 "Fin en soi, jamais moyen",
                 "Prix marché",
                 "Performance",
                 "Génétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Personne rationnelle."
+              "question": "Dignité (Kant) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Allocation ressources santé :",
+              "correctAnswers": [0],
+              "explanation": "Rareté et priorités.",
+              "id": "q6",
               "options": [
                 "Justice et limites",
                 "Infini",
                 "Hasard",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rareté et priorités."
+              "question": "Allocation ressources santé :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Handicap et prénatal :",
+              "correctAnswers": [0],
+              "explanation": "Modèle médical vs social.",
+              "id": "q7",
               "options": [
                 "Débat sélection vs inclusion",
                 "Sans société",
                 "Science seule",
                 "Tabou total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle médical vs social."
+              "question": "Handicap et prénatal :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Essais cliniques :",
+              "correctAnswers": [0],
+              "explanation": "Helsinki, comités.",
+              "id": "q8",
               "options": [
                 "Protection sujets",
                 "Profit seul",
                 "Sans protocole",
                 "Volontaire forcé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Helsinki, comités."
+              "question": "Essais cliniques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Neuroéthique :",
+              "correctAnswers": [0],
+              "explanation": "Imagerie et responsabilité.",
+              "id": "q9",
               "options": [
                 "Cerveau, libre arbitre",
                 "Art seulement",
                 "Sans technique",
                 "Antique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Imagerie et responsabilité."
+              "question": "Neuroéthique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "One Health :",
+              "correctAnswers": [0],
+              "explanation": "Zoonoses et planète.",
+              "id": "q10",
               "options": [
                 "Humain-animal-environnement",
                 "Humain seul",
                 "Sans limite",
                 "Rejet médecine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Zoonoses et planète."
+              "question": "One Health :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bioéthique"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Liberté et déterminismes",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Liberté sartrienne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Existence précède essence.",
+              "id": "q1",
               "options": [
                 "Condamné à être libre",
                 "Engagement responsable",
                 "Illusion totale",
                 "Sans situation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Existence précède essence."
+              "question": "Liberté sartrienne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Spinoza :",
+              "correctAnswers": [0],
+              "explanation": "Comprendre pour être libre.",
+              "id": "q2",
               "options": [
                 "Nécessité naturelle",
                 "Liberté absolue",
                 "Dualisme",
                 "Hasard pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comprendre pour être libre."
+              "question": "Spinoza :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Libre arbitre vs déterminisme :",
+              "correctAnswers": [0],
+              "explanation": "Responsabilité pénale.",
+              "id": "q3",
               "options": [
                 "Débat philosophique majeur",
                 "Résolu par science",
                 "Sans conséquence",
                 "Hors éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Responsabilité pénale."
+              "question": "Libre arbitre vs déterminisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Contraintes sociales :",
+              "correctAnswers": [0],
+              "explanation": "Situation sartrienne.",
+              "id": "q4",
               "options": [
                 "Limitent mais n'annulent pas agir",
                 "Suppriment liberté",
                 "Sans effet",
                 "Nature seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Situation sartrienne."
+              "question": "Contraintes sociales :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Addiction :",
+              "correctAnswers": [0],
+              "explanation": "Débat responsabilité.",
+              "id": "q5",
               "options": [
                 "Limite autonomie, pas identité",
                 "Sans soin",
                 "Choix simple",
                 "Hors corps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat responsabilité."
+              "question": "Addiction :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Algorithmes et choix :",
+              "correctAnswers": [0],
+              "explanation": "Nudge, filtres.",
+              "id": "q6",
               "options": [
                 "Façonnent options",
                 "Liberté intacte",
                 "Sans influence",
                 "Art seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nudge, filtres."
+              "question": "Algorithmes et choix :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Stoïciens :",
+              "correctAnswers": [0],
+              "explanation": "Ce qui dépend de nous.",
+              "id": "q7",
               "options": [
                 "Liberté intérieure sur jugements",
                 "Résignation totale",
                 "Sans action",
                 "Rejet monde"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ce qui dépend de nous."
+              "question": "Stoïciens :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Mauvaise foi :",
+              "correctAnswers": [0],
+              "explanation": "Sartre, serveuse etc.",
+              "id": "q8",
               "options": [
                 "Se fuir comme libre",
                 "Honnêteté",
                 "Hasard",
                 "Destin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sartre, serveuse etc."
+              "question": "Mauvaise foi :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Génétique et responsabilité :",
+              "correctAnswers": [0],
+              "explanation": "Predispositions vs actes.",
+              "id": "q9",
               "options": [
                 "Interroge mérite",
                 "Prouve culpabilité",
                 "Sans éthique",
                 "Fin droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Predispositions vs actes."
+              "question": "Génétique et responsabilité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Projet existentiel :",
+              "correctAnswers": [0],
+              "explanation": "Devenir soi.",
+              "id": "q10",
               "options": [
                 "Se définir par choix",
                 "Essence fixée",
                 "Sans autrui",
                 "Machine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Devenir soi."
+              "question": "Projet existentiel :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Liberté et déterminismes"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Corps, handicap, inclusion",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Modèle social du handicap :",
+              "correctAnswers": [0, 1],
+              "explanation": "Environnement et discrimination.",
+              "id": "q1",
               "options": [
                 "Barrières sociétales",
                 "Diversité humaine",
                 "Handicap = défaut seul",
                 "Sans droit"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Environnement et discrimination."
+              "question": "Modèle social du handicap :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Accessibilité universelle :",
+              "correctAnswers": [0],
+              "explanation": "RAM, FAL, numérique.",
+              "id": "q2",
               "options": [
                 "Conçoit pour tous",
                 "Spécial seulement",
                 "Optionnel",
                 "Sans norme"
               ],
-              "correctAnswers": [0],
-              "explanation": "RAM, FAL, numérique."
+              "question": "Accessibilité universelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Langue des signes :",
+              "correctAnswers": [0],
+              "explanation": "Culture sourde.",
+              "id": "q3",
               "options": [
                 "Langue à part entière",
                 "Gestes sans grammaire",
                 "Interdit",
                 "Oral seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Culture sourde."
+              "question": "Langue des signes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Normalité :",
+              "correctAnswers": [0],
+              "explanation": "Canguilhem, Foucault.",
+              "id": "q4",
               "options": [
                 "Construction historique",
                 "Mesure naturelle unique",
                 "Sans politique",
                 "Science fixe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Canguilhem, Foucault."
+              "question": "Normalité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "Prothèse et identité :",
+              "correctAnswers": [0],
+              "explanation": "Cyborgs et fierté.",
+              "id": "q5",
               "options": [
                 "Peut être revendiquée",
                 "Toujours honte",
                 "Sans corps",
                 "Remplace personne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cyborgs et fierté."
+              "question": "Prothèse et identité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Capacitisme :",
+              "correctAnswers": [0],
+              "explanation": "Préjugés à combattre.",
+              "id": "q6",
               "options": [
                 "Discrimination par capacité",
                 "Inclusion",
                 "Sans effet",
                 "Terme positif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Préjugés à combattre."
+              "question": "Capacitisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Sport adapté :",
+              "correctAnswers": [0],
+              "explanation": "Jeux paralympiques.",
+              "id": "q7",
               "options": [
                 "Performance et visibilité",
                 "Exclusion",
                 "Sans règle",
                 "Charité seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jeux paralympiques."
+              "question": "Sport adapté :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Littérature handicap :",
+              "correctAnswers": [0],
+              "explanation": "Récit propre.",
+              "id": "q8",
               "options": [
                 "Voix des concernés",
                 "Sans auteur",
                 "Stéréotypes seuls",
                 "Hors HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récit propre."
+              "question": "Littérature handicap :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Soin et autonomie :",
+              "correctAnswers": [0],
+              "explanation": "Consentement et aide.",
+              "id": "q9",
               "options": [
                 "Accompagner sans infantiliser",
                 "Décider à sa place",
                 "Abandon",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Consentement et aide."
+              "question": "Soin et autonomie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Humanité diverse :",
+              "correctAnswers": [0],
+              "explanation": "Dignité de chaque configuration.",
+              "id": "q10",
               "options": [
                 "Limite n'est pas défaut moral",
                 "Uniformité idéal",
                 "Sans fraternité",
                 "Rejet différence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dignité de chaque configuration."
+              "question": "Humanité diverse :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Corps, handicap, inclusion"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Anthropocène et limites planétaires",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "Anthropocène :",
+              "correctAnswers": [0, 1],
+              "explanation": "Géologie et éthique du climat.",
+              "id": "q1",
               "options": [
                 "Empreinte humaine sur Terre",
                 "Questionne responsabilité collective",
                 "Sans science",
                 "Renonce à technique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Géologie et éthique du climat."
+              "question": "Anthropocène :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "Limites planétaires :",
+              "correctAnswers": [0],
+              "explanation": "Rockström et coll.",
+              "id": "q2",
               "options": [
                 "Seuils écologiques",
                 "Sans conséquence",
                 "Mythologie",
                 "Art seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rockström et coll."
+              "question": "Limites planétaires :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Justice climatique :",
+              "correctAnswers": [0],
+              "explanation": "Qui pollue, qui souffre.",
+              "id": "q3",
               "options": [
                 "Inégalités Nord-Sud",
                 "Sans pauvres",
                 "Hasard",
                 "Nature seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Qui pollue, qui souffre."
+              "question": "Justice climatique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "Décroissance ? :",
+              "correctAnswers": [0],
+              "explanation": "Sobriété et sens.",
+              "id": "q4",
               "options": [
                 "Repenser production",
                 "Stagnation sans réflexion",
                 "Sans débat",
                 "Rejet technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sobriété et sens."
+              "question": "Décroissance ? :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Biodiversité :",
+              "correctAnswers": [0],
+              "explanation": "Extinction et dépendance.",
+              "id": "q5",
               "options": [
                 "Limite de l'extractivisme",
                 "Sans lien homme",
                 "Infinie",
                 "Décoration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Extinction et dépendance."
+              "question": "Biodiversité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Humanité et nature :",
+              "correctAnswers": [0],
+              "explanation": "Hybridations, Donna Haraway.",
+              "id": "q6",
               "options": [
                 "Dualisme critiqué",
                 "Séparation absolue",
                 "Sans écologie",
                 "Machine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hybridations, Donna Haraway."
+              "question": "Humanité et nature :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Récits apocalypse :",
+              "correctAnswers": [0],
+              "explanation": "SF écologique.",
+              "id": "q7",
               "options": [
                 "Alertent ou paralysent",
                 "Sans culture",
                 "Manuels",
                 "Comiques seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "SF écologique."
+              "question": "Récits apocalypse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Transition énergétique :",
+              "correctAnswers": [0],
+              "explanation": "Débat public nécessaire.",
+              "id": "q8",
               "options": [
                 "Choix techniques et politiques",
                 "Magie",
                 "Sans citoyen",
                 "Hors HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat public nécessaire."
+              "question": "Transition énergétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Communs écologiques :",
+              "correctAnswers": [0],
+              "explanation": "Eau, air, forêts.",
+              "id": "q9",
               "options": [
                 "Partager ressources",
                 "Privatiser tout",
                 "Sans limite",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau, air, forêts."
+              "question": "Communs écologiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Responsabilité générations futures :",
+              "correctAnswers": [0],
+              "explanation": "Jonas, contrat nature.",
+              "id": "q10",
               "options": [
                 "Éthique intergénérationnelle",
                 "Present seul",
                 "Sans droit",
                 "Utopie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jonas, contrat nature."
+              "question": "Responsabilité générations futures :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Anthropocène et limites planétaires"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Psychanalyse et limites du moi",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "Inconscient freudien :",
+              "correctAnswers": [0, 1],
+              "explanation": "Autre scène psychique.",
+              "id": "q1",
               "options": [
                 "Dépasse la conscience",
                 "Structure désirs et symptômes",
                 "N'existe pas",
                 "Contrôle total"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Autre scène psychique."
+              "question": "Inconscient freudien :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Moi, surmoi, ça :",
+              "correctAnswers": [0],
+              "explanation": "Instance morale et pulsions.",
+              "id": "q2",
               "options": [
                 "Topique dynamique",
                 "Un seul principe",
                 "Sans conflit",
                 "Cartésien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instance morale et pulsions."
+              "question": "Moi, surmoi, ça :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Refoulement :",
+              "correctAnswers": [0],
+              "explanation": "Retour du refoulé.",
+              "id": "q3",
               "options": [
                 "Contenu inaccessible",
                 "Mémoire parfaite",
                 "Sans effet",
                 "Volontaire seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Retour du refoulé."
+              "question": "Refoulement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Lacan, langage :",
+              "correctAnswers": [0],
+              "explanation": "Signifiant et désir.",
+              "id": "q4",
               "options": [
                 "Structure l'inconscient",
                 "Sans parole",
                 "Transparent",
                 "Biologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signifiant et désir."
+              "question": "Lacan, langage :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Limite de la raison :",
+              "correctAnswers": [0],
+              "explanation": "Freud modernité.",
+              "id": "q5",
               "options": [
                 "Rêve, lapsus, névrose",
                 "Raison parfaite",
                 "Sans art",
                 "Stoïcisme seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Freud modernité."
+              "question": "Limite de la raison :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Trauma :",
+              "correctAnswers": [0],
+              "explanation": "Repetition, témoignage.",
+              "id": "q6",
               "options": [
                 "Excède appréhension immédiate",
                 "Sans trace",
                 "Choix libre",
                 "Sans soin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repetition, témoignage."
+              "question": "Trauma :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Sublimation :",
+              "correctAnswers": [0],
+              "explanation": "Art et civilisation.",
+              "id": "q7",
               "options": [
                 "Désir transformé en création",
                 "Refoulement seul",
                 "Sans culture",
                 "Crime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art et civilisation."
+              "question": "Sublimation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Critique cognitivisme :",
+              "correctAnswers": [0],
+              "explanation": "Débat modèles de l'esprit.",
+              "id": "q8",
               "options": [
                 "Réduit esprit à calcul",
                 "Unifie disciplines",
                 "Sans limite",
                 "Freud seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat modèles de l'esprit."
+              "question": "Critique cognitivisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Autrui et reconnaissance :",
+              "correctAnswers": [0],
+              "explanation": "Hegel, Lacan.",
+              "id": "q9",
               "options": [
                 "Constitue le sujet",
                 "Sans relation",
                 "Miroir seul",
                 "Machine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hegel, Lacan."
+              "question": "Autrui et reconnaissance :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Souffrance psychique :",
+              "correctAnswers": [0],
+              "explanation": "Santé mentale publique.",
+              "id": "q10",
               "options": [
                 "Demande écoute et limite",
                 "Honte seule",
                 "Sans humanité",
                 "Pure faiblesse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Santé mentale publique."
+              "question": "Souffrance psychique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Psychanalyse et limites du moi"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Violence et barbarie",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Violence humaine :",
+              "correctAnswers": [0, 1],
+              "explanation": "Guerre, génocide, imaginaire.",
+              "id": "q1",
               "options": [
                 "Historique et symbolique",
                 "Questionne progrès",
                 "Disparaît avec technique",
                 "Sans litérature"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Guerre, génocide, imaginaire."
+              "question": "Violence humaine :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Arendt, banalité du mal :",
+              "correctAnswers": [0],
+              "explanation": "Eichmann à Jérusalem.",
+              "id": "q2",
               "options": [
                 "Obéissance sans penser",
                 "Monstres rares",
                 "Sans responsabilité",
                 "Nature seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eichmann à Jérusalem."
+              "question": "Arendt, banalité du mal :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Hobbes :",
+              "correctAnswers": [0],
+              "explanation": "Leviathan et sécurité.",
+              "id": "q3",
               "options": [
                 "État de nature violent",
                 "Paix naturelle",
                 "Sans contrat",
                 "Anarchie idéal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Leviathan et sécurité."
+              "question": "Hobbes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Témoin et mémoire :",
+              "correctAnswers": [0],
+              "explanation": "Shoah, récits.",
+              "id": "q4",
               "options": [
                 "Limiter l'oubli",
                 "Silence obligé",
                 "Sans éthique",
                 "Fiction seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Shoah, récits."
+              "question": "Témoin et mémoire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Violence symbolique (Bourdieu) :",
+              "correctAnswers": [0],
+              "explanation": "Domination intériorisée.",
+              "id": "q5",
               "options": [
                 "Imposée par langage et institutions",
                 "Coups seulement",
                 "Sans effet",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Domination intériorisée."
+              "question": "Violence symbolique (Bourdieu) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Guerre moderne :",
+              "correctAnswers": [0],
+              "explanation": "Drones, armes, civils.",
+              "id": "q6",
               "options": [
                 "Technique amplifie destruction",
                 "Sans limite éthique",
                 "Finie",
                 "Sans civil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Drones, armes, civils."
+              "question": "Guerre moderne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Non-violence :",
+              "correctAnswers": [0],
+              "explanation": "Gandhi, King.",
+              "id": "q7",
               "options": [
                 "Stratégie politique",
                 "Passivité",
                 "Sans effet",
                 "Utopie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gandhi, King."
+              "question": "Non-violence :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Haine en ligne :",
+              "correctAnswers": [0],
+              "explanation": "Harcelement, modération.",
+              "id": "q8",
               "options": [
                 "Violence discursive",
                 "Sans victime",
                 "Liberté pure",
                 "Hors humanité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harcelement, modération."
+              "question": "Haine en ligne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "Limite du pardon :",
+              "correctAnswers": [0],
+              "explanation": "Crimes imprescriptibles ?",
+              "id": "q9",
               "options": [
                 "Débat éthique ouvert",
                 "Obligatoire toujours",
                 "Impossible toujours",
                 "Sans droit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Crimes imprescriptibles ?"
+              "question": "Limite du pardon :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Humanité après Auschwitz :",
+              "correctAnswers": [0],
+              "explanation": "Poésie après barbarie.",
+              "id": "q10",
               "options": [
                 "Adorno, penser autrement",
                 "Continuer comme avant",
                 "Sans art",
                 "Rejet philosophie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poésie après barbarie."
+              "question": "Humanité après Auschwitz :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Violence et barbarie"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Savoir et ignorance",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "Limites du savoir :",
+              "correctAnswers": [0, 1],
+              "explanation": "Socrate, Popper, épistémologie.",
+              "id": "q1",
               "options": [
                 "Ignorance structurée",
                 "Fausses certitudes",
                 "Omniscience humaine",
                 "Sans science"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Socrate, Popper, épistémologie."
+              "question": "Limites du savoir :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Socrate :",
+              "correctAnswers": [0],
+              "explanation": "Maïeutique.",
+              "id": "q2",
               "options": [
                 "Je sais que je ne sais pas",
                 "Sage absolu",
                 "Sans question",
                 "Dogme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maïeutique."
+              "question": "Socrate :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Kant, chose en soi :",
+              "correctAnswers": [0],
+              "explanation": "Critique de la raison.",
+              "id": "q3",
               "options": [
                 "Inaccessible au savoir",
                 "Objet direct",
                 "Sans limite",
                 "Illusion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critique de la raison."
+              "question": "Kant, chose en soi :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "Post-vérité :",
+              "correctAnswers": [0],
+              "explanation": "Rumeurs, réseaux.",
+              "id": "q4",
               "options": [
                 "Affaiblissement faits publics",
                 "Progrès",
                 "Sans média",
                 "Antiquité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rumeurs, réseaux."
+              "question": "Post-vérité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Obscurantisme :",
+              "correctAnswers": [0],
+              "explanation": "Opposé aux Lumières.",
+              "id": "q5",
               "options": [
                 "Rejet critique éclairée",
                 "Humilité savante",
                 "Doute méthodique",
                 "Science"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposé aux Lumières."
+              "question": "Obscurantisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Expertise et démocratie :",
+              "correctAnswers": [0],
+              "explanation": "Covid, climat.",
+              "id": "q6",
               "options": [
                 "Tension confiance-débat",
                 "Experts seuls",
                 "Sans science",
                 "Populisme seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Covid, climat."
+              "question": "Expertise et démocratie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Mystère et poésie :",
+              "correctAnswers": [0],
+              "explanation": "Au-delà du literal.",
+              "id": "q7",
               "options": [
                 "Réserve de sens",
                 "Erreur",
                 "Sans langage",
                 "Calcul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Au-delà du literal."
+              "question": "Mystère et poésie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Biais cognitifs :",
+              "correctAnswers": [0],
+              "explanation": "Heuristiques.",
+              "id": "q8",
               "options": [
                 "Limitent jugement",
                 "N'existent pas",
                 "Sans psychologie",
                 "Pure rationalité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Heuristiques."
+              "question": "Biais cognitifs :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Secret d'État :",
+              "correctAnswers": [0],
+              "explanation": "Sécurité vs contrôle.",
+              "id": "q9",
               "options": [
                 "Limite transparence",
                 "Sans démocratie",
                 "Tout publier",
                 "Art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécurité vs contrôle."
+              "question": "Secret d'État :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Humilité intellectuelle :",
+              "correctAnswers": [0],
+              "explanation": "Apprendre de l'erreur.",
+              "id": "q10",
               "options": [
                 "Vertu en HLP",
                 "Faiblesse",
                 "Sans recherche",
                 "Dogme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprendre de l'erreur."
+              "question": "Humilité intellectuelle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Savoir et ignorance"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Sagesse et acceptation des limites",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Sagesse antique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Stoïciens, épicuriens, socratiques.",
+              "id": "q1",
               "options": [
                 "Connaître ses limites",
                 "Vivre selon nature ou raison",
                 "Dominer monde sans frein",
                 "Ignorer autrui"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Stoïciens, épicuriens, socratiques."
+              "question": "Sagesse antique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "Épicure, ataraxie :",
+              "correctAnswers": [0],
+              "explanation": "Mesure des désirs.",
+              "id": "q2",
               "options": [
                 "Tranquillité modérée",
                 "Plaisirs sans limite",
                 "Douleur recherchée",
                 "Richesse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mesure des désirs."
+              "question": "Épicure, ataraxie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Stoïciens, dichotomie :",
+              "correctAnswers": [0],
+              "explanation": "Intérieur vs extérieur.",
+              "id": "q3",
               "options": [
                 "Maîtriser le jugement",
                 "Contrôler tout",
                 "Fuir monde",
                 "Sans éthique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intérieur vs extérieur."
+              "question": "Stoïciens, dichotomie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Spinoza, acquiescement :",
+              "correctAnswers": [0],
+              "explanation": "Joie intellectuelle.",
+              "id": "q4",
               "options": [
                 "Comprendre nécessité",
                 "Résignation aveugle",
                 "Haine",
                 "Hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Joie intellectuelle."
+              "question": "Spinoza, acquiescement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Buddhisme, souffrance :",
+              "correctAnswers": [0],
+              "explanation": "Voie médiane.",
+              "id": "q5",
               "options": [
                 "Quatrième noble vérité",
                 "Sans pratique",
                 "Matérialisme",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voie médiane."
+              "question": "Buddhisme, souffrance :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Humanisme moderne :",
+              "correctAnswers": [0],
+              "explanation": "Mesure des Lumières.",
+              "id": "q6",
               "options": [
                 "Dignité sans promesse infinie",
                 "Dieu obligatoire",
                 "Machine",
                 "Sans laïcité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mesure des Lumières."
+              "question": "Humanisme moderne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Jonas, principe responsabilité :",
+              "correctAnswers": [0],
+              "explanation": "Imagerie du mal possible.",
+              "id": "q7",
               "options": [
                 "Peur justifiée pour agir",
                 "Optimisme aveugle",
                 "Sans technique",
                 "Rejet futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Imagerie du mal possible."
+              "question": "Jonas, principe responsabilité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Littérature de sagesse :",
+              "correctAnswers": [0],
+              "explanation": "Regard sur conduite.",
+              "id": "q8",
               "options": [
                 "Montaigne, La Rochefoucauld",
                 "Sans maxime",
                 "Manuel technique",
                 "Hors HLP"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regard sur conduite."
+              "question": "Littérature de sagesse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Limites et créativité :",
+              "correctAnswers": [0],
+              "explanation": "Paradoxe créateur.",
+              "id": "q9",
               "options": [
                 "Contrainte peut enrichir",
                 "Bloque toujours",
                 "Sans art",
                 "Hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paradoxe créateur."
+              "question": "Limites et créativité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Humanité en question :",
+              "correctAnswers": [0],
+              "explanation": "Thème du programme HLP terminale.",
+              "id": "q10",
               "options": [
                 "Se repenser sans se dissoudre",
                 "Disparaître",
                 "Machine seule",
                 "Sans fraternité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thème du programme HLP terminale."
+              "question": "Humanité en question :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sagesse et acceptation des limites"
         }
-      ]
+      ],
+      "title": "L'humain et ses limites"
     }
-  ]
+  ],
+  "year": "terminale"
 }

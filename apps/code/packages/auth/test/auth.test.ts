@@ -163,8 +163,14 @@ describe("@mdevs/mai-auth", () => {
   })
 
   test("synchronise les modèles et bascule sur le repli hors-ligne si indisponible", async () => {
-    expect(DEFAULT_MAI_MODEL_ID).toBe("mai-2")
-    expect(DEFAULT_MAI_MODELS.map((m) => m.id)).toEqual(["mai-2", "mai-2-mini", "mai-2.5-omni"])
+    expect(DEFAULT_MAI_MODEL_ID).toBe("mai-3-omni")
+    expect(DEFAULT_MAI_MODELS.map((m) => m.id)).toEqual([
+      "mai-3-omni",
+      "mai-3-omni-oss",
+      "mai-2",
+      "mai-2-mini",
+      "mai-2.5-omni",
+    ])
 
     const emptyOffline = await fetchMaiModels("", {
       apiV1Base: "https://mai.test/api/code/v1",
@@ -183,7 +189,13 @@ describe("@mdevs/mai-auth", () => {
       },
     })
     expect(offline.fromFallback).toBe(true)
-    expect(offline.models.map((m) => m.id)).toEqual(["mai-2", "mai-2-mini", "mai-2.5-omni"])
+    expect(offline.models.map((m) => m.id)).toEqual([
+      "mai-3-omni",
+      "mai-3-omni-oss",
+      "mai-2",
+      "mai-2-mini",
+      "mai-2.5-omni",
+    ])
 
     const rejected = await fetchMaiModels("token.valid.sig", {
       apiV1Base: "https://mai.test/api/code/v1",

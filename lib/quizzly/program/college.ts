@@ -231,6 +231,8 @@ export const PROGRAM_COLLEGE: Record<
     langue("arabe", "Arabe", "l'arabe"),
     langue("russe", "Russe", "le russe"),
     langue("coreen", "Coréen", "le coréen"),
+    langue("latin", "Latin", "le latin"),
+    langue("grec", "Grec", "le grec ancien"),
   ],
   "4e": [
     matiere(

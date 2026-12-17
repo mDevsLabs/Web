@@ -52,16 +52,22 @@ const SCHEMA_DRIFT_SQLSTATES = new Set(["42P01", "42703"]);
 
 // Remonte la chaîne des causes (postgres.js encapsule l'erreur SQL dans la
 // propriété `cause` de l'Error « Failed query ») pour trouver un SQLSTATE.
-function findSqlState(error: unknown): string | null {
+export function findSqlState(error: unknown): string | null {
   let current: unknown = error;
   for (let depth = 0; current && depth < 8; depth += 1) {
     const code = (current as { code?: unknown }).code;
     if (typeof code === "string") {
       return code;
     }
-    current = (current as { cause?: unknown }).cause;
+    current =
+      (current as { cause?: unknown }).cause ??
+      (current as { originalError?: unknown }).originalError;
   }
   return null;
+}
+
+export function isUniqueViolationError(error: unknown): boolean {
+  return findSqlState(error) === "23505";
 }
 
 export function isSchemaDriftError(error: unknown): boolean {

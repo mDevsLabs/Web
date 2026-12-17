@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "admin": "bun scripts/admin.ts",
-    "build": "node scripts/validate-site-news.mjs && node scripts/build-vibe-css.mjs && node scripts/build-site-css.mjs && node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs && node scripts/build-next.mjs",
+    "build": "node scripts/validate-site-news.mjs && node scripts/build-vibe-css.mjs && node scripts/build-site-css.mjs && node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs && pnpm run quizzly:manifest && node scripts/build-next.mjs",
     "build:all": "pnpm run build && pnpm --dir apps/code/packages/cli run build && pnpm --dir apps/desktop run build",
     "build:blackline": "node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs",
     "build:cli": "pnpm --dir apps/code/packages/cli run build",
@@ -33,6 +33,7 @@
     "plugins:gen": "tsx scripts/gen-plugin-catalog.ts",
     "prepare": "husky",
     "publish:code": "pnpm --dir apps/code run publish:npm",
+    "quizzly:manifest": "tsx scripts/build-quizzly-manifest.ts",
     "start": "next start",
     "test": "cross-env PLAYWRIGHT=True playwright test",
     "test:integration": "vitest run --config vitest.integration.config.ts",

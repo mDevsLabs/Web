@@ -1,2203 +1,2425 @@
 {
+  "flashcards": [
+    {
+      "answer": "Buongiorno / Ciao",
+      "hint": "« Buongiorno » est la salutation formelle du matin ; « Ciao » est informel mais très courant à toute heure entre proches.",
+      "id": "terminale-italien-01-fc-1",
+      "question": "Quelles expressions conviennent pour saluer quelqu'un le matin en italien ?"
+    },
+    {
+      "answer": "Entre amis du même âge / Entre membres d'une même famille proche",
+      "hint": "Le « tu » est naturel entre pairs, amis et famille ; le vouvoiement reste la norme avec des inconnus ou en contexte professionnel.",
+      "id": "terminale-italien-01-fc-2",
+      "question": "Dans quels contextes emploie-t-on généralement « tu » (tu/ti) en italien ?"
+    },
+    {
+      "answer": "italiano / italiana / francese",
+      "hint": "Les nationalités s'accordent en genre ; « francese » est invariable au singulier ; « francés » n'est pas italien.",
+      "id": "terminale-italien-01-fc-3",
+      "question": "Quels adjectifs de nationalité sont corrects en italien ?"
+    },
+    {
+      "answer": "Per favore / Grazie",
+      "hint": "« Per favore » et « Grazie » sont indispensables ; « Prego » aussi en réponse ; le troisième terme est une insulte à éviter.",
+      "id": "terminale-italien-01-fc-4",
+      "question": "Quelles expressions relèvent de la politesse quotidienne ?"
+    }
+  ],
   "id": "terminale-italien-01",
-  "year": "terminale",
-  "subject": "italien",
-  "title": "Découvrir l'italien",
   "order": 1,
+  "subject": "italien",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Omettre l'accord du participe passé avec l'auxiliaire « essere » au passato prossimo.",
+      "Confondre il/lo devant s+consonne, z, gn, ps (lo studente, gli studenti)."
+    ],
+    "formulaOrRule": "Essere + Participe accordé en genre/nombre | Avere + Participe invariable",
+    "keyPoints": [
+      "L'article défini masculin dépend de l'initiale du mot : il (pluriel i), lo/l' (pluriel gli).",
+      "Au passato prossimo, les verbes de mouvement ou pronominaux prennent « essere ».",
+      "La forme de politesse utilise « Lei » avec le verbe à la 3e personne du singulier."
+    ],
+    "mnemonic": "Devant s impur ou z : LO au singulier, GLI au pluriel !",
+    "summary": "Articles définis italiens, passé composé (passato prossimo) et politesse au singulier et au pluriel.",
+    "title": "Articles, Passato Prossimo & Politesse"
+  },
+  "title": "Découvrir l'italien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Saluer et se présenter",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Formules de base",
           "questions": [
             {
-              "question": "Quelles expressions conviennent pour saluer quelqu'un le matin en italien ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 2],
+              "explanation": "« Buongiorno » est la salutation formelle du matin ; « Ciao » est informel mais très courant à toute heure entre proches.",
+              "id": "q1",
               "options": [
                 "Buongiorno",
                 "Buonanotte",
                 "Ciao",
                 "Buon pomeriggio"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "« Buongiorno » est la salutation formelle du matin ; « Ciao » est informel mais très courant à toute heure entre proches."
+              "question": "Quelles expressions conviennent pour saluer quelqu'un le matin en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Comment dit-on « Bonsoir » en italien ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Buonasera » s'utilise à partir de la fin d'après-midi jusqu'au soir, avant le coucher.",
+              "id": "q2",
               "options": ["Buonasera", "Buongiorno", "Buonanotte", "Salve"],
-              "correctAnswers": [0],
-              "explanation": "« Buonasera » s'utilise à partir de la fin d'après-midi jusqu'au soir, avant le coucher."
+              "question": "Comment dit-on « Bonsoir » en italien ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie « Arrivederci » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Arrivederci » est une formule de politesse pour prendre congé, plus soignée que « Ciao ».",
+              "id": "q3",
               "options": ["Au revoir", "Bonjour", "Merci", "S'il vous plaît"],
-              "correctAnswers": [0],
-              "explanation": "« Arrivederci » est une formule de politesse pour prendre congé, plus soignée que « Ciao »."
+              "question": "Que signifie « Arrivederci » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quelle réponse correspond à « Come stai ? » (tu) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Come stai ? » demande l'état de santé ou le moral ; on répond souvent « Sto bene, grazie ».",
+              "id": "q4",
               "options": [
                 "Sto bene, grazie",
                 "Mi chiamo Marco",
                 "Ho vent'anni",
                 "Sono italiano"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Come stai ? » demande l'état de santé ou le moral ; on répond souvent « Sto bene, grazie »."
+              "question": "Quelle réponse correspond à « Come stai ? » (tu) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment se présente-t-on en disant son prénom ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Mi chiamo » + prénom est la structure standard pour indiquer son nom.",
+              "id": "q5",
               "options": [
                 "Mi chiamo Lucia",
                 "Come stai?",
                 "Dove abiti?",
                 "Quanti anni hai?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Mi chiamo » + prénom est la structure standard pour indiquer son nom."
+              "question": "Comment se présente-t-on en disant son prénom ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que veut dire « Piacere » dans une présentation ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "On dit « Piacere » ou « Piacere di conoscerti » en rencontrant quelqu'un pour la première fois.",
+              "id": "q6",
               "options": ["Enchanté(e)", "Désolé(e)", "Au revoir", "Bienvenue"],
-              "correctAnswers": [0],
-              "explanation": "On dit « Piacere » ou « Piacere di conoscerti » en rencontrant quelqu'un pour la première fois."
+              "question": "Que veut dire « Piacere » dans une présentation ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quelle formule est appropriée avec une personne inconnue en contexte formel ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Le vouvoiement « Lei » et « si chiama » conviennent à un registre formel ou respectueux.",
+              "id": "q7",
               "options": [
                 "Lei come si chiama?",
                 "Tu come ti chiami?",
                 "Ciao bello!",
                 "Ehi ragazzo!"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le vouvoiement « Lei » et « si chiama » conviennent à un registre formel ou respectueux."
+              "question": "Quelle formule est appropriée avec une personne inconnue en contexte formel ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment demander « Comment vous appelez-vous ? » (vouvoiement) ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Come si chiama ? » avec « si » renvoie au pronom de politesse « Lei ».",
+              "id": "q8",
               "options": [
                 "Come si chiama?",
                 "Come ti chiami?",
                 "Come sta?",
                 "Dove va?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Come si chiama ? » avec « si » renvoie au pronom de politesse « Lei »."
+              "question": "Comment demander « Comment vous appelez-vous ? » (vouvoiement) ?",
+              "type": "single_choice"
             },
             {
-              "question": "Que signifie « Scusi » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Scusi » (vouvoiement) ou « Scusa » (tu) sert à s'excuser ou à attirer poliment l'attention.",
+              "id": "q9",
               "options": [
                 "Excusez-moi / Pardon",
                 "Merci",
                 "Bonjour",
                 "Félicitations"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Scusi » (vouvoiement) ou « Scusa » (tu) sert à s'excuser ou à attirer poliment l'attention."
+              "question": "Que signifie « Scusi » ?",
+              "type": "single_choice"
             },
             {
-              "question": "Quelle phrase exprime « Je suis français / française » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Sono » + adjectif de nationalité indique l'origine ou la nationalité.",
+              "id": "q10",
               "options": [
                 "Sono francese",
                 "Parlo francese",
                 "Vado in Francia",
                 "Mi piace la Francia"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Sono » + adjectif de nationalité indique l'origine ou la nationalité."
+              "question": "Quelle phrase exprime « Je suis français / française » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Formules de base"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Tu ou Lei",
           "questions": [
             {
-              "question": "Dans quels contextes emploie-t-on généralement « tu » (tu/ti) en italien ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 3],
+              "explanation": "Le « tu » est naturel entre pairs, amis et famille ; le vouvoiement reste la norme avec des inconnus ou en contexte professionnel.",
+              "id": "q1",
               "options": [
                 "Entre amis du même âge",
                 "Avec un professeur en classe",
                 "Avec un inconnu âgé en rue",
                 "Entre membres d'une même famille proche"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Le « tu » est naturel entre pairs, amis et famille ; le vouvoiement reste la norme avec des inconnus ou en contexte professionnel."
+              "question": "Dans quels contextes emploie-t-on généralement « tu » (tu/ti) en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Quel pronom sujet correspond au vouvoiement ?",
-              "type": "single_choice",
-              "options": ["Lei", "Tu", "Voi", "Loro"],
               "correctAnswers": [0],
-              "explanation": "« Lei » (majuscule en politesse) est le pronom de la troisième personne utilisé pour vouvoyer."
+              "explanation": "« Lei » (majuscule en politesse) est le pronom de la troisième personne utilisé pour vouvoyer.",
+              "id": "q2",
+              "options": ["Lei", "Tu", "Voi", "Loro"],
+              "question": "Quel pronom sujet correspond au vouvoiement ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment conjuguer « chiamarsi » à la forme « tu » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Chiamarsi » au présent : mi chiamo, ti chiami, si chiama…",
+              "id": "q3",
               "options": [
                 "ti chiami",
                 "si chiama",
                 "ci chiamiamo",
                 "vi chiamate"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Chiamarsi » au présent : mi chiamo, ti chiami, si chiama…"
+              "question": "Comment conjuguer « chiamarsi » à la forme « tu » ?",
+              "type": "single_choice"
             },
             {
-              "question": "« Come ti chiami ? » s'adresse à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Ti » marque la deuxième personne du singulier informelle.",
+              "id": "q4",
               "options": [
                 "Une seule personne familière",
                 "Plusieurs personnes",
                 "Une personne vouvoyée",
                 "Un groupe formel"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Ti » marque la deuxième personne du singulier informelle."
+              "question": "« Come ti chiami ? » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "question": "Quelle salutation est neutre et polie avec un inconnu ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Salve » est un peu plus formel que « Ciao » sans être aussi marqué que « Buongiorno ».",
+              "id": "q5",
               "options": ["Salve", "Ciao ciao", "Ehi", "A dopo bello"],
-              "correctAnswers": [0],
-              "explanation": "« Salve » est un peu plus formel que « Ciao » sans être aussi marqué que « Buongiorno »."
+              "question": "Quelle salutation est neutre et polie avec un inconnu ?",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « enchanté » au féminin ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Dans la rencontre, « Piacere » reste la formule usuelle pour tous les genres.",
+              "id": "q6",
               "options": [
                 "Piacere (invariable dans l'usage courant)",
                 "Piacera",
                 "Piaceraia",
                 "Piacuto"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans la rencontre, « Piacere » reste la formule usuelle pour tous les genres."
+              "question": "Comment dire « enchanté » au féminin ?",
+              "type": "single_choice"
             },
             {
-              "question": "« Vi presento Marco » signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Vi » est le pronom complément « vous » (pluriel) ; « presento » = je présente.",
+              "id": "q7",
               "options": [
                 "Je vous présente Marco",
                 "Je te présente Marco",
                 "Marco me présente",
                 "Marco part"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Vi » est le pronom complément « vous » (pluriel) ; « presento » = je présente."
+              "question": "« Vi presento Marco » signifie :",
+              "type": "single_choice"
             },
             {
-              "question": "Réponse adaptée à « Grazie mille » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Prego » répond à un remerciement, comme « de rien » ou « je vous en prie ».",
+              "id": "q8",
               "options": ["Prego", "Scusi", "Arrivederci", "Buonanotte"],
-              "correctAnswers": [0],
-              "explanation": "« Prego » répond à un remerciement, comme « de rien » ou « je vous en prie »."
+              "question": "Réponse adaptée à « Grazie mille » :",
+              "type": "single_choice"
             },
             {
-              "question": "« A presto » équivaut à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "On l'emploie en prenant congé quand on espère revoir la personne prochainement.",
+              "id": "q9",
               "options": ["À bientôt", "À demain", "Bonne nuit", "Bon appétit"],
-              "correctAnswers": [0],
-              "explanation": "On l'emploie en prenant congé quand on espère revoir la personne prochainement."
+              "question": "« A presto » équivaut à :",
+              "type": "single_choice"
             },
             {
-              "question": "Pour demander l'âge à quelqu'un (tu), on dit :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Hai » correspond à « tu as » ; « ha » serait vouvoiement ou il/elle.",
+              "id": "q10",
               "options": [
                 "Quanti anni hai?",
                 "Quanti anni ha?",
                 "Quanti anni avete?",
                 "Quanti anni hanno?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Hai » correspond à « tu as » ; « ha » serait vouvoiement ou il/elle."
+              "question": "Pour demander l'âge à quelqu'un (tu), on dit :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tu ou Lei"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Nationalités et origines",
           "questions": [
             {
-              "question": "Quels adjectifs de nationalité sont corrects en italien ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Les nationalités s'accordent en genre ; « francese » est invariable au singulier ; « francés » n'est pas italien.",
+              "id": "q1",
               "options": [
                 "italiano / italiana",
                 "francese",
                 "spagnolo / spagnola",
                 "francés"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les nationalités s'accordent en genre ; « francese » est invariable au singulier ; « francés » n'est pas italien."
+              "question": "Quels adjectifs de nationalité sont corrects en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Sono di Parigi » signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Di » + ville indique la provenance.",
+              "id": "q2",
               "options": [
                 "Je suis de Paris",
                 "Je vais à Paris",
                 "J'aime Paris",
                 "Je parle parisien"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Di » + ville indique la provenance."
+              "question": "« Sono di Parigi » signifie :",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « J'habite à Rome » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Abitare a » + ville pour le lieu de résidence.",
+              "id": "q3",
               "options": [
                 "Abito a Roma",
                 "Vengo da Roma",
                 "Sono Roma",
                 "Studio Roma"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Abitare a » + ville pour le lieu de résidence."
+              "question": "Comment dire « J'habite à Rome » ?",
+              "type": "single_choice"
             },
             {
-              "question": "« Di dove sei? » demande :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Question courante sur l'origine géographique ou la nationalité.",
+              "id": "q4",
               "options": [
                 "D'où es-tu ?",
                 "Où vas-tu ?",
                 "Où habites-tu ?",
                 "D'où viens-tu en ce moment ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question courante sur l'origine géographique ou la nationalité."
+              "question": "« Di dove sei? » demande :",
+              "type": "single_choice"
             },
             {
-              "question": "Féminin de « italiano » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Les adjectifs en -o passent au féminin en -a au singulier.",
+              "id": "q5",
               "options": ["italiana", "italiane", "italiani", "italianissima"],
-              "correctAnswers": [0],
-              "explanation": "Les adjectifs en -o passent au féminin en -a au singulier."
+              "question": "Féminin de « italiano » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Parlo un po' di italiano » veut dire :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Un po' di » = un peu de.",
+              "id": "q6",
               "options": [
                 "Je parle un peu italien",
                 "Je parle bien italien",
                 "Je ne parle pas italien",
                 "J'étudie l'italien"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Un po' di » = un peu de."
+              "question": "« Parlo un po' di italiano » veut dire :",
+              "type": "single_choice"
             },
             {
-              "question": "Pluriel de « sono studente » (nous) :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Siamo » = nous sommes ; l'adjectif prend la terminaison masculine plurielle -i.",
+              "id": "q7",
               "options": [
                 "Siamo studenti",
                 "Sono studenti",
                 "Siete studenti",
                 "Eravamo studenti"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Siamo » = nous sommes ; l'adjectif prend la terminaison masculine plurielle -i."
+              "question": "Pluriel de « sono studente » (nous) :",
+              "type": "single_choice"
             },
             {
-              "question": "« Lui è inglese » décrit :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Essere » + adjectif de nationalité.",
+              "id": "q8",
               "options": [
                 "Sa nationalité (il est anglais)",
                 "Sa langue uniquement",
                 "Son voyage",
                 "Son école"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Essere » + adjectif de nationalité."
+              "question": "« Lui è inglese » décrit :",
+              "type": "single_choice"
             },
             {
-              "question": "Comment présenter son métier : « Je suis étudiant » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Sono » + article + nom de profession ou « studente/studentessa ».",
+              "id": "q9",
               "options": [
                 "Sono uno studente / una studentessa",
                 "Ho uno studente",
                 "Faccio studente",
                 "Studio studente"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Sono » + article + nom de profession ou « studente/studentessa »."
+              "question": "Comment présenter son métier : « Je suis étudiant » ?",
+              "type": "single_choice"
             },
             {
-              "question": "« Vengo dalla Francia » utilise « dalla » car :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Venire da » + article contracté : dalla Francia, dal Portogallo, dagli Stati Uniti.",
+              "id": "q10",
               "options": [
                 "La France est féminine (la Francia)",
                 "C'est une ville",
                 "C'est un pays masculin",
                 "C'est une erreur"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Venire da » + article contracté : dalla Francia, dal Portogallo, dagli Stati Uniti."
+              "question": "« Vengo dalla Francia » utilise « dalla » car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nationalités et origines"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Politesse et formules",
           "questions": [
             {
-              "question": "Quelles expressions relèvent de la politesse quotidienne ?",
-              "type": "multiple_choice",
-              "options": ["Per favore", "Grazie", "Vaffanculo", "Prego"],
               "correctAnswers": [0, 1],
-              "explanation": "« Per favore » et « Grazie » sont indispensables ; « Prego » aussi en réponse ; le troisième terme est une insulte à éviter."
+              "explanation": "« Per favore » et « Grazie » sont indispensables ; « Prego » aussi en réponse ; le troisième terme est une insulte à éviter.",
+              "id": "q1",
+              "options": ["Per favore", "Grazie", "Vaffanculo", "Prego"],
+              "question": "Quelles expressions relèvent de la politesse quotidienne ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Mi scusi » s'adresse à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Forme formelle de « scusami » (excuse-moi).",
+              "id": "q2",
               "options": [
                 "Une personne vouvoyée",
                 "Un ami proche",
                 "Un enfant uniquement",
                 "Plusieurs amis seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme formelle de « scusami » (excuse-moi)."
+              "question": "« Mi scusi » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "question": "Comment dire « s'il vous plaît » ?",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Per favore » est la formule standard.",
+              "id": "q3",
               "options": ["Per favore", "Per caso", "Per sempre", "Per niente"],
-              "correctAnswers": [0],
-              "explanation": "« Per favore » est la formule standard."
+              "question": "Comment dire « s'il vous plaît » ?",
+              "type": "single_choice"
             },
             {
-              "question": "« Auguri ! » s'utilise pour :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Auguri » couvre anniversaires, fêtes, réussites.",
+              "id": "q4",
               "options": [
                 "Souhaiter bon anniversaire ou féliciter",
                 "Dire bonjour le matin",
                 "Commander au restaurant",
                 "Demander son chemin"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Auguri » couvre anniversaires, fêtes, réussites."
+              "question": "« Auguri ! » s'utilise pour :",
+              "type": "single_choice"
             },
             {
-              "question": "Réponse à « Mi dispiace » (je suis désolé) peut être :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Non fa niente » = ce n'est rien / pas de souci.",
+              "id": "q5",
               "options": [
                 "Non fa niente",
                 "Grazie mille",
                 "Buon appetito",
                 "A domani"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Non fa niente » = ce n'est rien / pas de souci."
+              "question": "Réponse à « Mi dispiace » (je suis désolé) peut être :",
+              "type": "single_choice"
             },
             {
-              "question": "« Benvenuto / Benvenuta » signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Accord en genre : benvenuto (m.), benvenuta (f.).",
+              "id": "q6",
               "options": [
                 "Bienvenue",
                 "Bon voyage",
                 "Bon courage",
                 "Bonne chance"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accord en genre : benvenuto (m.), benvenuta (f.)."
+              "question": "« Benvenuto / Benvenuta » signifie :",
+              "type": "single_choice"
             },
             {
-              "question": "Avant un repas, on dit souvent :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Formule culturelle italienne très répandue.",
+              "id": "q7",
               "options": [
                 "Buon appetito",
                 "Buona fortuna",
                 "Buon viaggio",
                 "Buona notte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule culturelle italienne très répandue."
+              "question": "Avant un repas, on dit souvent :",
+              "type": "single_choice"
             },
             {
-              "question": "« Congratulazioni » correspond à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Pour célébrer une réussite ou un événement heureux.",
+              "id": "q8",
               "options": [
                 "Félicitations",
                 "Condoléances",
                 "Invitation",
                 "Permission"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pour célébrer une réussite ou un événement heureux."
+              "question": "« Congratulazioni » correspond à :",
+              "type": "single_choice"
             },
             {
-              "question": "Pour attirer l'attention poliment (tu) :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Scusa » = excuse-moi (informel).",
+              "id": "q9",
               "options": ["Scusa", "Scusi", "Signora", "Arrivederci"],
-              "correctAnswers": [0],
-              "explanation": "« Scusa » = excuse-moi (informel)."
+              "question": "Pour attirer l'attention poliment (tu) :",
+              "type": "single_choice"
             },
             {
-              "question": "« Permesso ? » peut servir à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Courant dans les foules ou avant d'entrer chez quelqu'un.",
+              "id": "q10",
               "options": [
                 "Demander la permission de passer ou entrer",
                 "Refuser une offre",
                 "Saluer le soir",
                 "Se présenter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courant dans les foules ou avant d'entrer chez quelqu'un."
+              "question": "« Permesso ? » peut servir à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Politesse et formules"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Questions personnelles",
           "questions": [
             {
-              "question": "Quelles questions portent sur l'identité ou la situation personnelle ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 2],
+              "explanation": "Métier et âge concernent la personne ; l'heure est une question différente ; l'habitation aussi mais ici les deux premières paires avec l'âge sont les plus typiques de « présentation ».",
+              "id": "q1",
               "options": [
                 "Che lavoro fai?",
                 "Che ore sono?",
                 "Quanti anni hai?",
                 "Dove abiti?"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Métier et âge concernent la personne ; l'heure est une question différente ; l'habitation aussi mais ici les deux premières paires avec l'âge sont les plus typiques de « présentation »."
+              "question": "Quelles questions portent sur l'identité ou la situation personnelle ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Che lavoro fai? » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Lavoro » = travail, emploi.",
+              "id": "q2",
               "options": [
                 "Quel travail fais-tu ?",
                 "Quel temps fait-il ?",
                 "Quelle heure est-il ?",
                 "Quel âge as-tu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Lavoro » = travail, emploi."
+              "question": "« Che lavoro fai? » =",
+              "type": "single_choice"
             },
             {
-              "question": "Répondre à « Dove abiti? » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Structure « abito a » + ville.",
+              "id": "q3",
               "options": [
                 "Abito a Milano",
                 "Sono Milano",
                 "Vado Milano",
                 "Parlo milanese"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure « abito a » + ville."
+              "question": "Répondre à « Dove abiti? » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Come ti senti? » demande plutôt :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Proche de « come stai » mais parfois plus centré sur l'état du moment.",
+              "id": "q4",
               "options": [
                 "Comment te sens-tu (physiquement/moralement) ?",
                 "Comment t'appelles-tu ?",
                 "Où es-tu ?",
                 "Que fais-tu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Proche de « come stai » mais parfois plus centré sur l'état du moment."
+              "question": "« Come ti senti? » demande plutôt :",
+              "type": "single_choice"
             },
             {
-              "question": "« Sei sposato? » (à un homme) signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Sposato/a » = marié(e).",
+              "id": "q5",
               "options": [
                 "Es-tu marié ?",
                 "Es-tu fatigué ?",
                 "Es-tu prêt ?",
                 "Es-tu seul ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Sposato/a » = marié(e)."
+              "question": "« Sei sposato? » (à un homme) signifie :",
+              "type": "single_choice"
             },
             {
-              "question": "Pour dire « J'ai seize ans » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "En italien l'âge s'exprime avec « avere » : ho … anni.",
+              "id": "q6",
               "options": [
                 "Ho sedici anni",
                 "Sono sedici anni",
                 "Ho sedici",
                 "Sono sedici"
               ],
-              "correctAnswers": [0],
-              "explanation": "En italien l'âge s'exprime avec « avere » : ho … anni."
+              "question": "Pour dire « J'ai seize ans » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Studi all'università? » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Studiare » = étudier ; « all'università » = à l'université.",
+              "id": "q7",
               "options": [
                 "Tu étudies à l'université ?",
                 "Tu travailles ?",
                 "Tu voyages ?",
                 "Tu habites seul ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Studiare » = étudier ; « all'università » = à l'université."
+              "question": "« Studi all'università? » =",
+              "type": "single_choice"
             },
             {
-              "question": "Question avec vouvoiement pour l'adresse :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Abita » = forme Lei / il-elle.",
+              "id": "q8",
               "options": [
                 "Dove abita?",
                 "Dove abiti?",
                 "Dove abitiamo?",
                 "Dove abitate?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Abita » = forme Lei / il-elle."
+              "question": "Question avec vouvoiement pour l'adresse :",
+              "type": "single_choice"
             },
             {
-              "question": "« Cosa fai nella vita? » demande :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Question ouverte sur la situation professionnelle ou le parcours.",
+              "id": "q9",
               "options": [
                 "Que fais-tu dans la vie (profession/activité) ?",
                 "Que manges-tu ?",
                 "Où vas-tu ?",
                 "Quelle est ta couleur préférée ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question ouverte sur la situation professionnelle ou le parcours."
+              "question": "« Cosa fai nella vita? » demande :",
+              "type": "single_choice"
             },
             {
-              "question": "« Nato a Napoli » (pour un homme) indique :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Participe passé de « nascere » : né à…",
+              "id": "q10",
               "options": [
                 "Lieu de naissance",
                 "Lieu de vacances",
                 "Nationalité seule",
                 "Adresse actuelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Participe passé de « nascere » : né à…"
+              "question": "« Nato a Napoli » (pour un homme) indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Questions personnelles"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Au téléphone et à l'écrit",
           "questions": [
             {
-              "question": "Quelles formules conviennent au téléphone en italien ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 3],
+              "explanation": "« Pronto ? » en décrochant ; se présenter avec « Buongiorno, sono… » est standard.",
+              "id": "q1",
               "options": [
                 "Pronto?",
                 "Chi parla?",
                 "Arrivederci subito",
                 "Buongiorno, sono…"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "« Pronto ? » en décrochant ; se présenter avec « Buongiorno, sono… » est standard."
+              "question": "Quelles formules conviennent au téléphone en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Pronto » au téléphone signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Mot usuel pour répondre à un appel.",
+              "id": "q2",
               "options": [
                 "Allô / Je vous écoute",
                 "Au revoir",
                 "Un instant",
                 "Répétez"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mot usuel pour répondre à un appel."
+              "question": "« Pronto » au téléphone signifie :",
+              "type": "single_choice"
             },
             {
-              "question": "« Posso parlare con Marco? » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Potere » + infinitif pour demander la permission.",
+              "id": "q3",
               "options": [
                 "Puis-je parler à Marco ?",
                 "Marco parle italien",
                 "Marco arrive",
                 "Marco est occupé"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Potere » + infinitif pour demander la permission."
+              "question": "« Posso parlare con Marco? » =",
+              "type": "single_choice"
             },
             {
-              "question": "Dire « Un moment, s'il vous plaît » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Attimo » = instant.",
+              "id": "q4",
               "options": [
                 "Un attimo, per favore",
                 "Un anno, per favore",
                 "Un attico, per favore",
                 "Un amico, per favore"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Attimo » = instant."
+              "question": "Dire « Un moment, s'il vous plaît » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Ti richiamo dopo » veut dire :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Richiamare » = rappeler (téléphone).",
+              "id": "q5",
               "options": [
                 "Je te rappelle plus tard",
                 "Je t'appelle maintenant",
                 "Tu m'appelles",
                 "N'appelle pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Richiamare » = rappeler (téléphone)."
+              "question": "« Ti richiamo dopo » veut dire :",
+              "type": "single_choice"
             },
             {
-              "question": "Formule de clôture d'e-mail formelle :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Équivalent de « cordialement ».",
+              "id": "q6",
               "options": [
                 "Cordiali saluti",
                 "Ciao ciao",
                 "A domani",
                 "Buon appetito"
               ],
-              "correctAnswers": [0],
-              "explanation": "Équivalent de « cordialement »."
+              "question": "Formule de clôture d'e-mail formelle :",
+              "type": "single_choice"
             },
             {
-              "question": "« Gentile Signora Rossi » convient pour :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Formule d'appel polie avec titre et nom.",
+              "id": "q7",
               "options": [
                 "Une lettre ou e-mail formel",
                 "Un SMS entre amis",
                 "Une blague",
                 "Une commande orale au bar"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule d'appel polie avec titre et nom."
+              "question": "« Gentile Signora Rossi » convient pour :",
+              "type": "single_choice"
             },
             {
-              "question": "« Lascia un messaggio » signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Répondeur ou demande standard.",
+              "id": "q8",
               "options": [
                 "Laisser un message",
                 "Lire un message",
                 "Effacer un message",
                 "Envoyer un colis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répondeur ou demande standard."
+              "question": "« Lascia un messaggio » signifie :",
+              "type": "single_choice"
             },
             {
-              "question": "« Numero sbagliato » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Expression utile en cas d'erreur de composition.",
+              "id": "q9",
               "options": [
                 "Mauvais numéro",
                 "Numéro secret",
                 "Numéro interdit",
                 "Numéro gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression utile en cas d'erreur de composition."
+              "question": "« Numero sbagliato » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Non capisco, può ripetere? » (vouvoiement) =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Capire » = comprendre ; « ripetere » = répéter.",
+              "id": "q10",
               "options": [
                 "Je ne comprends pas, pouvez-vous répéter ?",
                 "Je comprends tout",
                 "Parlez plus vite",
                 "Raccrochez"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Capire » = comprendre ; « ripetere » = répéter."
+              "question": "« Non capisco, può ripetere? » (vouvoiement) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Au téléphone et à l'écrit"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Réponses et réactions",
           "questions": [
             {
-              "question": "Quelles réponses expriment un accord ou un état positif ?",
-              "type": "multiple_choice",
-              "options": ["Certo", "Va bene", "Assolutamente no", "D'accordo"],
               "correctAnswers": [0, 1],
-              "explanation": "« Certo », « Va bene » et « D'accordo » marquent l'accord ; « Assolutamente no » est un refus."
+              "explanation": "« Certo », « Va bene » et « D'accordo » marquent l'accord ; « Assolutamente no » est un refus.",
+              "id": "q1",
+              "options": ["Certo", "Va bene", "Assolutamente no", "D'accordo"],
+              "question": "Quelles réponses expriment un accord ou un état positif ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Non lo so » signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Sapere » à la forme négative.",
+              "id": "q2",
               "options": [
                 "Je ne sais pas",
                 "Je ne veux pas",
                 "Je ne vois pas",
                 "Je n'ai pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Sapere » à la forme négative."
+              "question": "« Non lo so » signifie :",
+              "type": "single_choice"
             },
             {
-              "question": "Pour dire « oui, bien sûr » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Certo » renforce l'affirmation.",
+              "id": "q3",
               "options": ["Sì, certo", "No, certo", "Sì, male", "Forse no"],
-              "correctAnswers": [0],
-              "explanation": "« Certo » renforce l'affirmation."
+              "question": "Pour dire « oui, bien sûr » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Forse » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adverbe de doute ou possibilité.",
+              "id": "q4",
               "options": ["Peut-être", "Jamais", "Toujours", "Maintenant"],
-              "correctAnswers": [0],
-              "explanation": "Adverbe de doute ou possibilité."
+              "question": "« Forse » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Che bello! » exprime :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Exclamation positive fréquente.",
+              "id": "q5",
               "options": [
                 "Enthousiasme / C'est super !",
                 "Tristesse",
                 "Colère",
                 "Ennui"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exclamation positive fréquente."
+              "question": "« Che bello! » exprime :",
+              "type": "single_choice"
             },
             {
-              "question": "Refus poli :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Mi dispiace » adoucit le refus.",
+              "id": "q6",
               "options": [
                 "Mi dispiace, non posso",
                 "Vai via",
                 "Taci",
                 "Subito"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Mi dispiace » adoucit le refus."
+              "question": "Refus poli :",
+              "type": "single_choice"
             },
             {
-              "question": "« Hai ragione » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Avere ragione » = avoir raison.",
+              "id": "q7",
               "options": [
                 "Tu as raison",
                 "Tu as tort",
                 "Tu as faim",
                 "Tu as peur"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Avere ragione » = avoir raison."
+              "question": "« Hai ragione » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Non sono d'accordo » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Expression standard de désaccord.",
+              "id": "q8",
               "options": [
                 "Je ne suis pas d'accord",
                 "Je suis d'accord",
                 "Je suis fatigué",
                 "Je suis content"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression standard de désaccord."
+              "question": "« Non sono d'accordo » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Davvero? » en réaction à une nouvelle :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Marque surprise ou demande de confirmation.",
+              "id": "q9",
               "options": [
                 "Vraiment ? / Sérieusement ?",
                 "Bonjour",
                 "Merci",
                 "Au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marque surprise ou demande de confirmation."
+              "question": "« Davvero? » en réaction à une nouvelle :",
+              "type": "single_choice"
             },
             {
-              "question": "« Va bene così » signifie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Acceptation de la situation telle quelle.",
+              "id": "q10",
               "options": [
                 "C'est bon comme ça",
                 "Ça ne va pas",
                 "Encore une fois",
                 "Plus tard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acceptation de la situation telle quelle."
+              "question": "« Va bene così » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Réponses et réactions"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Présentations en groupe",
           "questions": [
             {
-              "question": "Quels pronoms désignent le « nous » sujet en italien ?",
-              "type": "multiple_choice",
-              "options": ["Noi", "Ci", "Voi", "Loro"],
               "correctAnswers": [0, 1],
-              "explanation": "« Noi » est pronom sujet ; « ci » apparaît aussi comme pronom complément « nous » (ci conosciamo)."
+              "explanation": "« Noi » est pronom sujet ; « ci » apparaît aussi comme pronom complément « nous » (ci conosciamo).",
+              "id": "q1",
+              "options": ["Noi", "Ci", "Voi", "Loro"],
+              "question": "Quels pronoms désignent le « nous » sujet en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Loro sono i miei amici » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Loro » = ils/elles ; « i miei amici » = mes amis (m.pl.).",
+              "id": "q2",
               "options": [
                 "Ce sont mes amis",
                 "C'est mon ami",
                 "Ils partent",
                 "Ils étudient"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Loro » = ils/elles ; « i miei amici » = mes amis (m.pl.)."
+              "question": "« Loro sono i miei amici » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Piacere di conoservi » s'adresse à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Voi » pluriel : conoservi.",
+              "id": "q3",
               "options": [
                 "Plusieurs personnes (vous)",
                 "Une seule personne (tu)",
                 "Une personne (Lei seule)",
                 "Personne"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Voi » pluriel : conoservi."
+              "question": "« Piacere di conoservi » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "question": "« Questa è Anna » présente :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Questa » = celle-ci (f.) pour une personne.",
+              "id": "q4",
               "options": [
                 "Anna (féminin, près de moi)",
                 "Anna (loin)",
                 "Un objet",
                 "Une ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Questa » = celle-ci (f.) pour une personne."
+              "question": "« Questa è Anna » présente :",
+              "type": "single_choice"
             },
             {
-              "question": "« Tutti quanti » suggère :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Renforcement de « tutti ».",
+              "id": "q5",
               "options": [
                 "Tout le monde / tous sans exception",
                 "Personne",
                 "Un seul",
                 "Deux personnes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renforcement de « tutti »."
+              "question": "« Tutti quanti » suggère :",
+              "type": "single_choice"
             },
             {
-              "question": "Inviter : « Venite con noi? » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Impératif / présent « voi » : venite.",
+              "id": "q6",
               "options": [
                 "Vous venez avec nous ? (plusieurs)",
                 "Tu viens ?",
                 "Ils viennent ?",
                 "Partez !"
               ],
-              "correctAnswers": [0],
-              "explanation": "Impératif / présent « voi » : venite."
+              "question": "Inviter : « Venite con noi? » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Ci conosciamo? » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Verbe pronominal « conoscersi » à la première personne du pluriel.",
+              "id": "q7",
               "options": [
                 "On se connaît ?",
                 "Tu me connais ?",
                 "Ils se connaissent ?",
                 "Je ne connais personne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Verbe pronominal « conoscersi » à la première personne du pluriel."
+              "question": "« Ci conosciamo? » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Siamo in classe » indique :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Siamo » = nous sommes.",
+              "id": "q8",
               "options": [
                 "Nous sommes en classe",
                 "Ils sont en classe",
                 "Tu es en classe",
                 "Je suis professeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Siamo » = nous sommes."
+              "question": "« Siamo in classe » indique :",
+              "type": "single_choice"
             },
             {
-              "question": "Présenter deux personnes : « Vi presento… » implique :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Vi » = à vous (pluriel).",
+              "id": "q9",
               "options": [
                 "Je vous (pl.) présente quelqu'un",
                 "Je te présente",
                 "Ils vous présentent",
                 "Présentez-vous seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Vi » = à vous (pluriel)."
+              "question": "Présenter deux personnes : « Vi presento… » implique :",
+              "type": "single_choice"
             },
             {
-              "question": "« Piacere, io sono il prof » est :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Structure « piacere + io sono + rôle ».",
+              "id": "q10",
               "options": [
                 "Une présentation informelle du professeur",
                 "Une question",
                 "Un au revoir",
                 "Une insulte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure « piacere + io sono + rôle »."
+              "question": "« Piacere, io sono il prof » est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Présentations en groupe"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Culture et registre",
           "questions": [
             {
-              "question": "Quels comportements sont valorisés dans un premier contact en Italie ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 2],
+              "explanation": "Le contact visuel et la politesse verbale facilitent la communication ; ignorer ou crier est mal perçu.",
+              "id": "q1",
               "options": [
                 "Regarder la personne en saluant",
                 "Ignorer totalement l'interlocuteur",
                 "Utiliser « grazie » et « prego »",
                 "Crier pour se faire entendre"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Le contact visuel et la politesse verbale facilitent la communication ; ignorer ou crier est mal perçu."
+              "question": "Quels comportements sont valorisés dans un premier contact en Italie ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Baci » ( bises ) en Italie :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Pratique culturelle variable ; en contexte scolaire formel, poignée de main ou salut verbal suffit.",
+              "id": "q2",
               "options": [
                 "Varient selon région et lien social",
                 "Sont toujours exactement trois partout",
                 "Sont interdits",
                 "Remplacent tout salut verbal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pratique culturelle variable ; en contexte scolaire formel, poignée de main ou salut verbal suffit."
+              "question": "« Baci » ( bises ) en Italie :",
+              "type": "single_choice"
             },
             {
-              "question": "Tutoyer un professeur inconnu le premier jour est en général :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Le registre formel protège la relation hiérarchique ou scolaire.",
+              "id": "q3",
               "options": [
                 "Déconseillé ; on vouvoie",
                 "Obligatoire",
                 "Interdit de vouvoyer",
                 "Identique partout sans nuance"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le registre formel protège la relation hiérarchique ou scolaire."
+              "question": "Tutoyer un professeur inconnu le premier jour est en général :",
+              "type": "single_choice"
             },
             {
-              "question": "« Buona giornata » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Souhait en prenant congé dans la journée.",
+              "id": "q4",
               "options": [
                 "Bonne journée (en partant)",
                 "Bonjour (en arrivant)",
                 "Bonne nuit",
                 "Bon week-end uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Souhait en prenant congé dans la journée."
+              "question": "« Buona giornata » =",
+              "type": "single_choice"
             },
             {
-              "question": "« A domani » convient si :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Littéralement « à demain ».",
+              "id": "q5",
               "options": [
                 "On se revoit le lendemain",
                 "On ne se revoit jamais",
                 "C'est minuit",
                 "On est en vacances longues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Littéralement « à demain »."
+              "question": "« A domani » convient si :",
+              "type": "single_choice"
             },
             {
-              "question": "En classe, lever la main et dire « Professore… » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Convention scolaire italienne courante.",
+              "id": "q6",
               "options": [
                 "Montre respect et demande la parole",
                 "Est une insulte",
                 "Remplace les devoirs",
                 "Signifie « je pars »"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention scolaire italienne courante."
+              "question": "En classe, lever la main et dire « Professore… » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Mi chiamo » vs « Mi chiamano » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Voix active réfléchie vs passive « on m'appelle ».",
+              "id": "q7",
               "options": [
                 "Je m'appelle / On m'appelle",
                 "J'appelle / Tu t'appelles",
                 "Nous appelons",
                 "Ils partent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voix active réfléchie vs passive « on m'appelle »."
+              "question": "« Mi chiamo » vs « Mi chiamano » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Ciao » avec un client en boutique (inconnu) est :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Le registre commercial favorise souvent les formules de politesse standard.",
+              "id": "q8",
               "options": [
                 "Parfois entendu mais « buongiorno » est plus sûr",
                 "Toujours grossier sans exception",
                 "Interdit par la loi",
                 "Réservé aux enfants"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le registre commercial favorise souvent les formules de politesse standard."
+              "question": "« Ciao » avec un client en boutique (inconnu) est :",
+              "type": "single_choice"
             },
             {
-              "question": "« Piacere mio » répond à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Réponse symétrique à une présentation.",
+              "id": "q9",
               "options": [
                 "Piacere (l'autre a dit « piacere »)",
                 "Grazie",
                 "Scusi",
                 "Buonanotte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse symétrique à une présentation."
+              "question": "« Piacere mio » répond à :",
+              "type": "single_choice"
             },
             {
-              "question": "Comprendre « Lei » avec majuscule dans un courrier :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Convention typographique pour le vouvoiement.",
+              "id": "q10",
               "options": [
                 "Marque le vouvoiement de politesse",
                 "Indique une femme nommée Lei",
                 "Signifie « ils »",
                 "Est une faute"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention typographique pour le vouvoiement."
+              "question": "Comprendre « Lei » avec majuscule dans un courrier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Culture et registre"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse présentations",
           "questions": [
             {
-              "question": "Quelles phrases forment une mini-présentation cohérente ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 3],
+              "explanation": "Salut + nom + âge + ville ou salut + plaisir + langues sont logiques ; mélanger au revoir ou bonne nuit avec présentation est incohérent.",
+              "id": "q1",
               "options": [
                 "Ciao, mi chiamo Sara, ho diciotto anni e abito a Torino",
                 "Buonanotte, mi chiamo…",
                 "Arrivederci, sono Marco",
                 "Salve, piacere, parlo italiano e francese"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Salut + nom + âge + ville ou salut + plaisir + langues sont logiques ; mélanger au revoir ou bonne nuit avec présentation est incohérent."
+              "question": "Quelles phrases forment une mini-présentation cohérente ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Ordre logique d'une présentation orale :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Structure progressive attendue au oral comme à l'écrit.",
+              "id": "q2",
               "options": [
                 "Salutation → nom → infos personnelles → politesse finale",
                 "Au revoir → nom → insulte",
                 "Nom seul sans salut",
                 "Question d'âge avant salut obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure progressive attendue au oral comme à l'écrit."
+              "question": "Ordre logique d'une présentation orale :",
+              "type": "single_choice"
             },
             {
-              "question": "Traduire : « Enchanté, je m'appelle Paul et je suis belge » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Belga » s'accorde : belga (f.) ou belgo (m.) selon le locuteur.",
+              "id": "q3",
               "options": [
                 "Piacere, mi chiamo Paul e sono belga",
                 "Grazie, mi chiamo Paul e sono belga",
                 "Scusi, mi chiamo Paul",
                 "Arrivederci Paul belga"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Belga » s'accorde : belga (f.) ou belgo (m.) selon le locuteur."
+              "question": "Traduire : « Enchanté, je m'appelle Paul et je suis belge » :",
+              "type": "single_choice"
             },
             {
-              "question": "« E tu? » après « Mi chiamo Luca » sert à :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Tour de rôle conversationnel classique.",
+              "id": "q4",
               "options": [
                 "Relancer la question vers l'interlocuteur",
                 "Dire au revoir",
                 "Corriger une faute",
                 "Changer de sujet vers la météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tour de rôle conversationnel classique."
+              "question": "« E tu? » après « Mi chiamo Luca » sert à :",
+              "type": "single_choice"
             },
             {
-              "question": "« Molto lieto » est surtout :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Variante formelle de « piacere ».",
+              "id": "q5",
               "options": [
                 "Registre soutenu (ravi de vous connaître)",
                 "Argot jeune",
                 "Insulte",
                 "Formule de nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Variante formelle de « piacere »."
+              "question": "« Molto lieto » est surtout :",
+              "type": "single_choice"
             },
             {
-              "question": "Récap : « Come si chiama? » attend :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Réponse directe au nom.",
+              "id": "q6",
               "options": [
                 "Mi chiamo… / Si chiamo… (Lei)",
                 "Sto bene",
                 "Abito a… seul",
                 "Ho fame"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse directe au nom."
+              "question": "Récap : « Come si chiama? » attend :",
+              "type": "single_choice"
             },
             {
-              "question": "« Parli italiano? » — réponse affirmative :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Un po' » = un peu.",
+              "id": "q7",
               "options": [
                 "Sì, un po'",
                 "No, grazie mille",
                 "Forse domani",
                 "A presto"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Un po' » = un peu."
+              "question": "« Parli italiano? » — réponse affirmative :",
+              "type": "single_choice"
             },
             {
-              "question": "Clore une rencontre :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Formule de plaisir passé + au revoir.",
+              "id": "q8",
               "options": [
                 "È stato un piacere, a presto",
                 "Buongiorno di nuovo",
                 "Mi chiamo…",
                 "Quanti anni hai?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule de plaisir passé + au revoir."
+              "question": "Clore une rencontre :",
+              "type": "single_choice"
             },
             {
-              "question": "Erreur fréquente des francophones :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "L'âge se construit avec « avere », pas « essere ».",
+              "id": "q9",
               "options": [
                 "Dire « io sono » pour l'âge au lieu de « ho … anni »",
                 "Utiliser « grazie »",
                 "Dire « ciao »",
                 "Employer « prego »"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'âge se construit avec « avere », pas « essere »."
+              "question": "Erreur fréquente des francophones :",
+              "type": "single_choice"
             },
             {
-              "question": "Objectif du chapitre « Saluer et se présenter » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Compétence A1-A2 de contact et identité, base du niveau terminale en découverte.",
+              "id": "q10",
               "options": [
                 "Interagir poliment et se décrire brièvement en italien",
                 "Conjuguer tous les temps passés",
                 "Lire Dante intégralement",
                 "Maîtriser la cuisine italienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétence A1-A2 de contact et identité, base du niveau terminale en découverte."
+              "question": "Objectif du chapitre « Saluer et se présenter » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse présentations"
         }
-      ]
+      ],
+      "title": "Saluer et se présenter"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Les mots essentiels",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Nombres et quantités",
           "questions": [
             {
-              "question": "Quels nombres sont correctement orthographiés en italien ?",
-              "type": "multiple_choice",
-              "options": ["venti", "trenta", "vingt", "quarante"],
               "correctAnswers": [0, 1],
-              "explanation": "« Venti » et « trenta » sont italiens ; « vingt » et « quarante » sont français."
+              "explanation": "« Venti » et « trenta » sont italiens ; « vingt » et « quarante » sont français.",
+              "id": "q1",
+              "options": ["venti", "trenta", "vingt", "quarante"],
+              "question": "Quels nombres sont correctement orthographiés en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Quindici » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Quindici = quinze.",
+              "id": "q2",
               "options": ["15", "50", "5", "16"],
-              "correctAnswers": [0],
-              "explanation": "Quindici = quinze."
+              "question": "« Quindici » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Cento » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Cento = cent.",
+              "id": "q3",
               "options": ["100", "1000", "10", "200"],
-              "correctAnswers": [0],
-              "explanation": "Cento = cent."
+              "question": "« Cento » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Mille » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Invariable au singulier : mille.",
+              "id": "q4",
               "options": ["1000", "100", "1 000 000", "10000"],
-              "correctAnswers": [0],
-              "explanation": "Invariable au singulier : mille."
+              "question": "« Mille » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Due persone » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Due » = deux ; « persone » = personnes.",
+              "id": "q5",
               "options": [
                 "Deux personnes",
                 "Dix personnes",
                 "Deux maisons",
                 "Deux livres seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Due » = deux ; « persone » = personnes."
+              "question": "« Due persone » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Molto / molta » exprime :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adverbe ou adjectif selon contexte.",
+              "id": "q6",
               "options": [
                 "Beaucoup (accord possible)",
                 "Peu",
                 "Jamais",
                 "Hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adverbe ou adjectif selon contexte."
+              "question": "« Molto / molta » exprime :",
+              "type": "single_choice"
             },
             {
-              "question": "« Poco » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Opposé approximatif de « molto ».",
+              "id": "q7",
               "options": ["Peu", "Plus", "Trop", "Assez"],
-              "correctAnswers": [0],
-              "explanation": "Opposé approximatif de « molto »."
+              "question": "« Poco » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Primo, secondo, terzo » sont :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Premier, second, troisième.",
+              "id": "q8",
               "options": [
                 "Ordinaux",
                 "Couleurs",
                 "Verbes",
                 "Jours de la semaine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier, second, troisième."
+              "question": "« Primo, secondo, terzo » sont :",
+              "type": "single_choice"
             },
             {
-              "question": "« Mezzo » dans « mezzo litro » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Demi-litre.",
+              "id": "q9",
               "options": ["Demi", "Double", "Quart", "Entier"],
-              "correctAnswers": [0],
-              "explanation": "Demi-litre."
+              "question": "« Mezzo » dans « mezzo litro » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Quanto costa? » demande :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Costare » = coûter.",
+              "id": "q10",
               "options": [
                 "Combien ça coûte ?",
                 "Quelle heure ?",
                 "Quel âge ?",
                 "Où ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Costare » = coûter."
+              "question": "« Quanto costa? » demande :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nombres et quantités"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Temps et calendrier",
           "questions": [
             {
-              "question": "Quels mots désignent des jours ou des moments ?",
-              "type": "multiple_choice",
-              "options": ["lunedì", "martedì", "mattina", "penna"],
               "correctAnswers": [0, 1],
-              "explanation": "Lundi, mardi et « mattina » (matin) relèvent du temps ; « penna » = stylo."
+              "explanation": "Lundi, mardi et « mattina » (matin) relèvent du temps ; « penna » = stylo.",
+              "id": "q1",
+              "options": ["lunedì", "martedì", "mattina", "penna"],
+              "question": "Quels mots désignent des jours ou des moments ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Oggi » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adverbe de temps présent.",
+              "id": "q2",
               "options": ["Aujourd'hui", "Hier", "Demain", "Jamais"],
-              "correctAnswers": [0],
-              "explanation": "Adverbe de temps présent."
+              "question": "« Oggi » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Domani » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Opposé courant de « ieri ».",
+              "id": "q3",
               "options": ["Demain", "Hier", "Matin", "Soir"],
-              "correctAnswers": [0],
-              "explanation": "Opposé courant de « ieri »."
+              "question": "« Domani » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Ieri » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Passé proche.",
+              "id": "q4",
               "options": ["Hier", "Aujourd'hui", "Année", "Heure"],
-              "correctAnswers": [0],
-              "explanation": "Passé proche."
+              "question": "« Ieri » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Settimana » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Période de sept jours.",
+              "id": "q5",
               "options": ["Semaine", "Week-end seulement", "Mois", "Siècle"],
-              "correctAnswers": [0],
-              "explanation": "Période de sept jours."
+              "question": "« Settimana » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Che ore sono? » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Question standard pour l'heure.",
+              "id": "q6",
               "options": [
                 "Quelle heure est-il ?",
                 "Quel jour ?",
                 "Quelle année ?",
                 "Combien de temps ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question standard pour l'heure."
+              "question": "« Che ore sono? » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Mezzogiorno » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Milieu de journée.",
+              "id": "q7",
               "options": ["Midi", "Minuit", "Matin", "Après-midi tard"],
-              "correctAnswers": [0],
-              "explanation": "Milieu de journée."
+              "question": "« Mezzogiorno » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Primavera » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Une des quatre stagioni.",
+              "id": "q8",
               "options": ["Printemps", "Été", "Automne", "Hiver"],
-              "correctAnswers": [0],
-              "explanation": "Une des quatre stagioni."
+              "question": "« Primavera » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Ogni giorno » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Fréquence quotidienne.",
+              "id": "q9",
               "options": [
                 "Chaque jour",
                 "Un jour",
                 "Jamais le jour",
                 "Deux jours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fréquence quotidienne."
+              "question": "« Ogni giorno » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Adesso » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Synonyme courant de « ora » dans ce sens.",
+              "id": "q10",
               "options": [
                 "Maintenant",
                 "Avant",
                 "Après",
                 "Tôt le matin seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synonyme courant de « ora » dans ce sens."
+              "question": "« Adesso » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Temps et calendrier"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Famille et personnes",
           "questions": [
             {
-              "question": "Quels termes désignent des membres de la famille proche ?",
-              "type": "multiple_choice",
-              "options": ["madre", "padre", "fratello", "tavolo"],
               "correctAnswers": [0, 1],
-              "explanation": "Mère, père et frère sont familiaux ; « tavolo » = table."
+              "explanation": "Mère, père et frère sont familiaux ; « tavolo » = table.",
+              "id": "q1",
+              "options": ["madre", "padre", "fratello", "tavolo"],
+              "question": "Quels termes désignent des membres de la famille proche ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Nonna » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Ligne maternelle ou paternelle : grand-mère.",
+              "id": "q2",
               "options": ["Grand-mère", "Grand-père", "Tante", "Cousine"],
-              "correctAnswers": [0],
-              "explanation": "Ligne maternelle ou paternelle : grand-mère."
+              "question": "« Nonna » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Marito » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Époux.",
+              "id": "q3",
               "options": ["Mari", "Femme (épouse)", "Fils", "Oncle"],
-              "correctAnswers": [0],
-              "explanation": "Époux."
+              "question": "« Marito » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Moglie » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Partenaire mariée ou épouse.",
+              "id": "q4",
               "options": ["Épouse / femme", "Mère", "Sœur", "Amie"],
-              "correctAnswers": [0],
-              "explanation": "Partenaire mariée ou épouse."
+              "question": "« Moglie » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Bambino / bambina » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Terme général pour enfant.",
+              "id": "q5",
               "options": [
                 "Enfant (garçon / fille)",
                 "Bébé strictement nouveau-né seulement",
                 "Adulte",
                 "Professeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terme général pour enfant."
+              "question": "« Bambino / bambina » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Amico / amica » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Relation affective amicale.",
+              "id": "q6",
               "options": [
                 "Ami / amie",
                 "Ennemi",
                 "Voisin obligatoire",
                 "Collègue uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relation affective amicale."
+              "question": "« Amico / amica » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Vicino » peut signifier :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Nom ou adjectif selon contexte.",
+              "id": "q7",
               "options": [
                 "Voisin ou proche (adj.)",
                 "Loin",
                 "Étranger",
                 "Chef"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nom ou adjectif selon contexte."
+              "question": "« Vicino » peut signifier :",
+              "type": "single_choice"
             },
             {
-              "question": "« Persona » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Nom féminin très fréquent.",
+              "id": "q8",
               "options": ["Personne", "Pièce", "Pays", "Problème"],
-              "correctAnswers": [0],
-              "explanation": "Nom féminin très fréquent."
+              "question": "« Persona » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Uomo / donna » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adulte ou genre humain.",
+              "id": "q9",
               "options": [
                 "Homme / femme",
                 "Garçon / fille seulement",
                 "Oncle / tante",
                 "Enfant / bébé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adulte ou genre humain."
+              "question": "« Uomo / donna » =",
+              "type": "single_choice"
             },
             {
-              "question": "« La mia famiglia è grande » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Grande » = nombreuse ou littéralement grande selon contexte.",
+              "id": "q10",
               "options": [
                 "Ma famille est grande",
                 "Ma famille part",
                 "Ma famille est italienne seulement",
                 "Je n'ai pas de famille"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Grande » = nombreuse ou littéralement grande selon contexte."
+              "question": "« La mia famiglia è grande » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Famille et personnes"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Maison et école",
           "questions": [
             {
-              "question": "Quels mots appartiennent au lexique de la maison ou de l'école ?",
-              "type": "multiple_choice",
-              "options": ["casa", "scuola", "aula", "mare"],
               "correctAnswers": [0, 1],
-              "explanation": "Maison et école ; « aula » aussi (salle de classe) ; « mare » = mer (autre thème)."
+              "explanation": "Maison et école ; « aula » aussi (salle de classe) ; « mare » = mer (autre thème).",
+              "id": "q1",
+              "options": ["casa", "scuola", "aula", "mare"],
+              "question": "Quels mots appartiennent au lexique de la maison ou de l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Stanza » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Espace d'une habitation.",
+              "id": "q2",
               "options": ["Pièce (chambre)", "Rue", "Pont", "Gare"],
-              "correctAnswers": [0],
-              "explanation": "Espace d'une habitation."
+              "question": "« Stanza » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Cucina » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Pièce pour cuisiner.",
+              "id": "q3",
               "options": ["Cuisine", "Salle de bain", "Jardin", "Garage"],
-              "correctAnswers": [0],
-              "explanation": "Pièce pour cuisiner."
+              "question": "« Cucina » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Bagno » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Peut aussi désigner les toilettes publiques selon contexte.",
+              "id": "q4",
               "options": ["Salle de bain", "Balcon", "Couloir", "Toit"],
-              "correctAnswers": [0],
-              "explanation": "Peut aussi désigner les toilettes publiques selon contexte."
+              "question": "« Bagno » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Libro » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Support de lecture.",
+              "id": "q5",
               "options": ["Livre", "Cahier uniquement", "Carte", "Stylo"],
-              "correctAnswers": [0],
-              "explanation": "Support de lecture."
+              "question": "« Libro » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Quaderno » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Fourniture scolaire.",
+              "id": "q6",
               "options": ["Cahier", "Table", "Porte", "Mur"],
-              "correctAnswers": [0],
-              "explanation": "Fourniture scolaire."
+              "question": "« Quaderno » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Lezione » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Séance d'enseignement.",
+              "id": "q7",
               "options": [
                 "Leçon / cours",
                 "Devoir maison",
                 "Vacances",
                 "Cloche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séance d'enseignement."
+              "question": "« Lezione » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Compiti » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Travail à faire chez soi.",
+              "id": "q8",
               "options": [
                 "Devoirs",
                 "Jeux",
                 "Repas",
                 "Notes (musique) seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Travail à faire chez soi."
+              "question": "« Compiti » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Porta » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Entrée ou sortie d'une pièce.",
+              "id": "q9",
               "options": ["Porte", "Fenêtre", "Mur", "Escalier"],
-              "correctAnswers": [0],
-              "explanation": "Entrée ou sortie d'une pièce."
+              "question": "« Porta » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Finestra » =",
-              "type": "single_choice",
-              "options": ["Fenêtre", "Porte", "Plafond", "Sol"],
               "correctAnswers": [0],
-              "explanation": "Ouverture vitrée."
+              "explanation": "Ouverture vitrée.",
+              "id": "q10",
+              "options": ["Fenêtre", "Porte", "Plafond", "Sol"],
+              "question": "« Finestra » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Maison et école"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Nourriture et boisson",
           "questions": [
             {
-              "question": "Quels aliments ou boissons sont des mots italiens courants ?",
-              "type": "multiple_choice",
-              "options": ["acqua", "pane", "fromage", "formaggio"],
               "correctAnswers": [0, 1],
-              "explanation": "Eau et pain ; « formaggio » est l'italien pour fromage (le mot français ne compte pas)."
+              "explanation": "Eau et pain ; « formaggio » est l'italien pour fromage (le mot français ne compte pas).",
+              "id": "q1",
+              "options": ["acqua", "pane", "fromage", "formaggio"],
+              "question": "Quels aliments ou boissons sont des mots italiens courants ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Formaggio » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Produit laitier.",
+              "id": "q2",
               "options": ["Fromage", "Fruit", "Viande", "Poisson"],
-              "correctAnswers": [0],
-              "explanation": "Produit laitier."
+              "question": "« Formaggio » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Caffè » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Boisson emblématique en Italie.",
+              "id": "q3",
               "options": ["Café", "Thé", "Jus", "Lait seul"],
-              "correctAnswers": [0],
-              "explanation": "Boisson emblématique en Italie."
+              "question": "« Caffè » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Latte » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Attention : « latte » en italien = lait (pas la boisson « latte » anglaise).",
+              "id": "q4",
               "options": ["Lait", "Beurre", "Crème glacée seulement", "Eau"],
-              "correctAnswers": [0],
-              "explanation": "Attention : « latte » en italien = lait (pas la boisson « latte » anglaise)."
+              "question": "« Latte » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Pasta » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Aliment de base italien.",
+              "id": "q5",
               "options": [
                 "Pâtes",
                 "Gâteau",
                 "Salade seule",
                 "Soupe uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aliment de base italien."
+              "question": "« Pasta » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Frutta » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Catégorie alimentaire.",
+              "id": "q6",
               "options": ["Fruits (ensemble)", "Légumes", "Viande", "Pain"],
-              "correctAnswers": [0],
-              "explanation": "Catégorie alimentaire."
+              "question": "« Frutta » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Ho fame » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Fame » = faim ; verbe « avere ».",
+              "id": "q7",
               "options": [
                 "J'ai faim",
                 "J'ai soif",
                 "Je suis fatigué",
                 "Je suis malade"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Fame » = faim ; verbe « avere »."
+              "question": "« Ho fame » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Ho sete » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Sete » = soif.",
+              "id": "q8",
               "options": ["J'ai soif", "J'ai faim", "J'ai chaud", "J'ai froid"],
-              "correctAnswers": [0],
-              "explanation": "« Sete » = soif."
+              "question": "« Ho sete » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Colazione » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Premier repas de la journée.",
+              "id": "q9",
               "options": [
                 "Petit-déjeuner",
                 "Dîner",
                 "Goûter anglais",
                 "Souper tard seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier repas de la journée."
+              "question": "« Colazione » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Pranzo » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Repas principal souvent vers midi en Italie.",
+              "id": "q10",
               "options": [
                 "Déjeuner / repas de midi",
                 "Petit-déjeuner",
                 "Snack minuit",
                 "Boisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repas principal souvent vers midi en Italie."
+              "question": "« Pranzo » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nourriture et boisson"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Ville et déplacement",
           "questions": [
             {
-              "question": "Quels termes concernent la ville ou se déplacer ?",
-              "type": "multiple_choice",
-              "options": ["strada", "piazza", "autobus", "zucchero"],
               "correctAnswers": [0, 1],
-              "explanation": "Rue, place et bus ; « zucchero » = sucre."
+              "explanation": "Rue, place et bus ; « zucchero » = sucre.",
+              "id": "q1",
+              "options": ["strada", "piazza", "autobus", "zucchero"],
+              "question": "Quels termes concernent la ville ou se déplacer ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Città » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Centre urbain.",
+              "id": "q2",
               "options": [
                 "Ville",
                 "Campagne seule",
                 "Mer",
                 "Montagne uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Centre urbain."
+              "question": "« Città » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Stazione » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Gare ferroviaire ou terminus de transport.",
+              "id": "q3",
               "options": ["Gare", "Aéroport seulement", "Hôpital", "École"],
-              "correctAnswers": [0],
-              "explanation": "Gare ferroviaire ou terminus de transport."
+              "question": "« Stazione » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Biglietto » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Pour bus, train, musée…",
+              "id": "q4",
               "options": [
                 "Ticket / billet",
                 "Valise",
                 "Carte d'identité",
                 "Passeport seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pour bus, train, musée…"
+              "question": "« Biglietto » =",
+              "type": "single_choice"
             },
             {
-              "question": "« A destra / a sinistra » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Indications directionnelles.",
+              "id": "q5",
               "options": [
                 "À droite / à gauche",
                 "Tout droit",
                 "En arrière",
                 "En haut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indications directionnelles."
+              "question": "« A destra / a sinistra » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Dritto » (direction) =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Continuer sans tourner.",
+              "id": "q6",
               "options": ["Tout droit", "À droite", "Tournez", "Arrêtez"],
-              "correctAnswers": [0],
-              "explanation": "Continuer sans tourner."
+              "question": "« Dritto » (direction) =",
+              "type": "single_choice"
             },
             {
-              "question": "« Vicino a » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Proximité spatiale.",
+              "id": "q7",
               "options": [
                 "Près de",
                 "Loin de",
                 "En face uniquement",
                 "Derrière seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Proximité spatiale."
+              "question": "« Vicino a » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Dove si trova…? » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Demander un lieu.",
+              "id": "q8",
               "options": [
                 "Où se trouve… ?",
                 "Quand part… ?",
                 "Pourquoi… ?",
                 "Combien… ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Demander un lieu."
+              "question": "« Dove si trova…? » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Macchina » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Automobile courante.",
+              "id": "q9",
               "options": ["Voiture", "Vélo", "Train", "Bateau"],
-              "correctAnswers": [0],
-              "explanation": "Automobile courante."
+              "question": "« Macchina » =",
+              "type": "single_choice"
             },
             {
-              "question": "« A piedi » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Mode de déplacement.",
+              "id": "q10",
               "options": [
                 "À pied",
                 "En voiture",
                 "En avion",
                 "En métro seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mode de déplacement."
+              "question": "« A piedi » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ville et déplacement"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Couleurs et descriptions",
           "questions": [
             {
-              "question": "Quelles couleurs sont correctes en italien ?",
-              "type": "multiple_choice",
-              "options": ["rosso", "blu", "rouge", "verde"],
               "correctAnswers": [0, 3],
-              "explanation": "Rosso et verde sont italiens ; « bleu » se dit surtout « blu » en italien moderne ; « rouge » est français."
+              "explanation": "Rosso et verde sont italiens ; « bleu » se dit surtout « blu » en italien moderne ; « rouge » est français.",
+              "id": "q1",
+              "options": ["rosso", "blu", "rouge", "verde"],
+              "question": "Quelles couleurs sont correctes en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Nero / bianco » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Couleurs de base.",
+              "id": "q2",
               "options": [
                 "Noir / blanc",
                 "Bleu / jaune",
                 "Vert / rouge",
                 "Gris / rose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couleurs de base."
+              "question": "« Nero / bianco » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Giallo » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Couleur primaire secondaire.",
+              "id": "q3",
               "options": ["Jaune", "Vert", "Orange", "Violet"],
-              "correctAnswers": [0],
-              "explanation": "Couleur primaire secondaire."
+              "question": "« Giallo » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Grande / piccolo » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adjectifs de taille.",
+              "id": "q4",
               "options": [
                 "Grand / petit",
                 "Beau / laid",
                 "Chaud / froid",
                 "Vieux / jeune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adjectifs de taille."
+              "question": "« Grande / piccolo » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Bello / bella » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Accord en genre.",
+              "id": "q5",
               "options": ["Beau / belle", "Mauvais", "Lent", "Cher"],
-              "correctAnswers": [0],
-              "explanation": "Accord en genre."
+              "question": "« Bello / bella » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Nuovo / vecchio » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Opposition d'âge ou d'état.",
+              "id": "q6",
               "options": [
                 "Nouveau / vieux",
                 "Propre / sale",
                 "Ouvert / fermé",
                 "Plein / vide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition d'âge ou d'état."
+              "question": "« Nuovo / vecchio » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Facile / difficile » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Degré de complexité.",
+              "id": "q7",
               "options": [
                 "Facile / difficile",
                 "Rapide / lent",
                 "Cher / bon marché",
                 "Proche / loin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Degré de complexité."
+              "question": "« Facile / difficile » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Caldo / freddo » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Température ou sensation.",
+              "id": "q8",
               "options": [
                 "Chaud / froid",
                 "Sec / humide",
                 "Lourd / léger",
                 "Sucré / salé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Température ou sensation."
+              "question": "« Caldo / freddo » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Stanco / stanca » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "État physique.",
+              "id": "q9",
               "options": [
                 "Fatigué(e)",
                 "Content(e)",
                 "Malade",
                 "Pressé(e) seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "État physique."
+              "question": "« Stanco / stanca » =",
+              "type": "single_choice"
             },
             {
-              "question": "« È una casa rossa » décrit :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adjectif « rossa » accordé au féminin.",
+              "id": "q10",
               "options": [
                 "Une maison rouge",
                 "Une maison grande seulement",
                 "Une maison à Rome",
                 "Une maison vide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adjectif « rossa » accordé au féminin."
+              "question": "« È una casa rossa » décrit :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Couleurs et descriptions"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Verbes fréquents",
           "questions": [
             {
-              "question": "Quels infinitifs sont des verbes italiens essentiels ?",
-              "type": "multiple_choice",
-              "options": ["essere", "avere", "parler", "parlare"],
               "correctAnswers": [0, 1],
-              "explanation": "Être et avoir ; « parlare » est l'infinitif italien (parler est français)."
+              "explanation": "Être et avoir ; « parlare » est l'infinitif italien (parler est français).",
+              "id": "q1",
+              "options": ["essere", "avere", "parler", "parlare"],
+              "question": "Quels infinitifs sont des verbes italiens essentiels ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Andare » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Verbe de mouvement aller.",
+              "id": "q2",
               "options": [
                 "Aller",
                 "Venir",
                 "Rester",
                 "Partir seulement en passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Verbe de mouvement aller."
+              "question": "« Andare » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Venire » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Mouvement vers le locuteur.",
+              "id": "q3",
               "options": ["Venir", "Aller", "Monter", "Descendre"],
-              "correctAnswers": [0],
-              "explanation": "Mouvement vers le locuteur."
+              "question": "« Venire » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Fare » (io faccio) =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Verbe très polyvalent (faire, préparer…).",
+              "id": "q4",
               "options": ["Faire", "Dire", "Voir", "Savoir"],
-              "correctAnswers": [0],
-              "explanation": "Verbe très polyvalent (faire, préparer…)."
+              "question": "« Fare » (io faccio) =",
+              "type": "single_choice"
             },
             {
-              "question": "« Dire » (io dico) =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Communiquer oralement.",
+              "id": "q5",
               "options": ["Dire", "Écrire", "Lire", "Écouter"],
-              "correctAnswers": [0],
-              "explanation": "Communiquer oralement."
+              "question": "« Dire » (io dico) =",
+              "type": "single_choice"
             },
             {
-              "question": "« Mangiare » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Verbe du repas.",
+              "id": "q6",
               "options": ["Manger", "Boire", "Dormir", "Courir"],
-              "correctAnswers": [0],
-              "explanation": "Verbe du repas."
+              "question": "« Mangiare » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Bere » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Consommer une boisson.",
+              "id": "q7",
               "options": ["Boire", "Manger", "Parler", "Acheter"],
-              "correctAnswers": [0],
-              "explanation": "Consommer une boisson."
+              "question": "« Bere » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Studiare » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Apprentissage scolaire.",
+              "id": "q8",
               "options": [
                 "Étudier",
                 "Enseigner",
                 "Jouer",
                 "Travailler (toujours identique)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissage scolaire."
+              "question": "« Studiare » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Lavorare » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Activité professionnelle.",
+              "id": "q9",
               "options": ["Travailler", "Se reposer", "Voyager", "Dormir"],
-              "correctAnswers": [0],
-              "explanation": "Activité professionnelle."
+              "question": "« Lavorare » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Capire » =",
-              "type": "single_choice",
-              "options": ["Comprendre", "Croire", "Oublier", "Chercher"],
               "correctAnswers": [0],
-              "explanation": "Compréhension intellectuelle ou linguistique."
+              "explanation": "Compréhension intellectuelle ou linguistique.",
+              "id": "q10",
+              "options": ["Comprendre", "Croire", "Oublier", "Chercher"],
+              "question": "« Capire » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Verbes fréquents"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Questions et mots-outils",
           "questions": [
             {
-              "question": "Quels mots interrogatifs ou outils sont italiens ?",
-              "type": "multiple_choice",
-              "options": ["chi", "cosa", "quand", "quando"],
               "correctAnswers": [0, 1],
-              "explanation": "Qui et quoi ; « quando » = quand (quand est français)."
+              "explanation": "Qui et quoi ; « quando » = quand (quand est français).",
+              "id": "q1",
+              "options": ["chi", "cosa", "quand", "quando"],
+              "question": "Quels mots interrogatifs ou outils sont italiens ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "« Chi » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Interrogatif personne.",
+              "id": "q2",
               "options": ["Qui", "Quoi", "Où", "Pourquoi"],
-              "correctAnswers": [0],
-              "explanation": "Interrogatif personne."
+              "question": "« Chi » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Cosa / che cosa » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Interrogatif chose ou action.",
+              "id": "q3",
               "options": ["Quoi / que", "Qui", "Quand", "Combien"],
-              "correctAnswers": [0],
-              "explanation": "Interrogatif chose ou action."
+              "question": "« Cosa / che cosa » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Dove » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Lieu.",
+              "id": "q4",
               "options": ["Où", "Comment", "Pourquoi", "Lequel"],
-              "correctAnswers": [0],
-              "explanation": "Lieu."
+              "question": "« Dove » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Quando » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Temps.",
+              "id": "q5",
               "options": ["Quand", "Où", "Qui", "Quoi"],
-              "correctAnswers": [0],
-              "explanation": "Temps."
+              "question": "« Quando » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Perché » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Peut aussi introduire une explication « parce que » selon intonation.",
+              "id": "q6",
               "options": [
                 "Pourquoi",
                 "Parce que seulement",
                 "Comment",
                 "Combien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peut aussi introduire une explication « parce que » selon intonation."
+              "question": "« Perché » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Come » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Manière ou état (come stai).",
+              "id": "q7",
               "options": ["Comment", "Combien", "Quel", "Où"],
-              "correctAnswers": [0],
-              "explanation": "Manière ou état (come stai)."
+              "question": "« Come » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Quanto / quanta » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Quantité ou prix.",
+              "id": "q8",
               "options": [
                 "Combien / quelle quantité",
                 "Quel nom",
                 "Quelle heure",
                 "Quelle couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quantité ou prix."
+              "question": "« Quanto / quanta » =",
+              "type": "single_choice"
             },
             {
-              "question": "« E » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Conjonction coordinante.",
+              "id": "q9",
               "options": ["Et", "Ou", "Mais", "Donc"],
-              "correctAnswers": [0],
-              "explanation": "Conjonction coordinante."
+              "question": "« E » =",
+              "type": "single_choice"
             },
             {
-              "question": "« Ma » =",
-              "type": "single_choice",
-              "options": ["Mais", "Et", "Car", "Si (oui)"],
               "correctAnswers": [0],
-              "explanation": "Opposition."
+              "explanation": "Opposition.",
+              "id": "q10",
+              "options": ["Mais", "Et", "Car", "Si (oui)"],
+              "question": "« Ma » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Questions et mots-outils"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse vocabulaire",
           "questions": [
             {
-              "question": "Quelles phrases utilisent correctement le vocabulaire essentiel ?",
-              "type": "multiple_choice",
+              "correctAnswers": [0, 1],
+              "explanation": "Aller à l'école et boire de l'eau sont corrects ; « essere formaggio » est absurde ; la phrase sur la maison est aussi correcte mais ici les deux premières illustrent verbes + nom essentiel.",
+              "id": "q1",
               "options": [
                 "Vado a scuola ogni mattina",
                 "Ho sete, bevo acqua",
                 "Sono formaggio",
                 "La mia casa è in centro"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Aller à l'école et boire de l'eau sont corrects ; « essere formaggio » est absurde ; la phrase sur la maison est aussi correcte mais ici les deux premières illustrent verbes + nom essentiel."
+              "question": "Quelles phrases utilisent correctement le vocabulaire essentiel ?",
+              "type": "multiple_choice"
             },
             {
-              "question": "Traduire « J'ai vingt ans et j'habite dans une petite ville » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Ho vent'anni » + « abito in » + adjectif accordé.",
+              "id": "q2",
               "options": [
                 "Ho vent'anni e abito in una piccola città",
                 "Sono vent'anni e piccolo città",
                 "Ho venti e casa piccola",
                 "Abito vent'anni ho città"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Ho vent'anni » + « abito in » + adjectif accordé."
+              "question": "Traduire « J'ai vingt ans et j'habite dans une petite ville » :",
+              "type": "single_choice"
             },
             {
-              "question": "« Mi piace la pasta » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Structure « piacere » + nom.",
+              "id": "q3",
               "options": [
                 "J'aime les pâtes",
                 "Je mange la pasta",
                 "Je cuisine",
                 "Je déteste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure « piacere » + nom."
+              "question": "« Mi piace la pasta » =",
+              "type": "single_choice"
             },
             {
-              "question": "Associer : « rosso » →",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Adjectif de couleur.",
+              "id": "q4",
               "options": ["couleur", "boisson", "verbe", "jour"],
-              "correctAnswers": [0],
-              "explanation": "Adjectif de couleur."
+              "question": "Associer : « rosso » →",
+              "type": "single_choice"
             },
             {
-              "question": "« Oggi fa caldo » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Fare » pour la météo + « caldo ».",
+              "id": "q5",
               "options": [
                 "Aujourd'hui il fait chaud",
                 "Hier il neige",
                 "Demain pluie",
                 "Il est minuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Fare » pour la météo + « caldo »."
+              "question": "« Oggi fa caldo » =",
+              "type": "single_choice"
             },
             {
-              "question": "Demander le prix d'un café :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Quanto costa » pour le prix.",
+              "id": "q6",
               "options": [
                 "Quanto costa un caffè?",
                 "Dove è un caffè?",
                 "Chi è caffè?",
                 "Quando caffè?"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Quanto costa » pour le prix."
+              "question": "Demander le prix d'un café :",
+              "type": "single_choice"
             },
             {
-              "question": "« Non ho tempo » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "« Tempo » = temps.",
+              "id": "q7",
               "options": [
                 "Je n'ai pas le temps",
                 "Je n'ai pas d'argent",
                 "Je n'ai pas faim",
                 "Je ne comprends pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Tempo » = temps."
+              "question": "« Non ho tempo » =",
+              "type": "single_choice"
             },
             {
-              "question": "Vocabulaire scolaire : « esame » =",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Épreuve formelle.",
+              "id": "q8",
               "options": [
                 "Examen",
                 "Exercice minute",
                 "Cloche",
                 "Cour de récréation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Épreuve formelle."
+              "question": "Vocabulaire scolaire : « esame » =",
+              "type": "single_choice"
             },
             {
-              "question": "Antonyme de « facile » :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Opposition directe.",
+              "id": "q9",
               "options": ["difficile", "veloce", "caro", "nuovo"],
-              "correctAnswers": [0],
-              "explanation": "Opposition directe."
+              "question": "Antonyme de « facile » :",
+              "type": "single_choice"
             },
             {
-              "question": "Objectif « Les mots essentiels » pour la terminale :",
-              "type": "single_choice",
+              "correctAnswers": [0],
+              "explanation": "Le lexique de base soutient toutes les compétences orales et écrites.",
+              "id": "q10",
               "options": [
                 "Consolider un socle lexical pour communiquer au quotidien",
                 "Oublier la grammaire",
                 "Ne lire que de la poésie médiévale",
                 "Travailler sans vocabulaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le lexique de base soutient toutes les compétences orales et écrites."
+              "question": "Objectif « Les mots essentiels » pour la terminale :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse vocabulaire"
         }
-      ]
+      ],
+      "title": "Les mots essentiels"
     }
-  ]
+  ],
+  "year": "terminale"
 }

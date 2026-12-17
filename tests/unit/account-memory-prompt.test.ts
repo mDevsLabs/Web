@@ -11,7 +11,7 @@ import {
 describe("Quizzy", () => {
   it("ne demande le GIF que lorsqu'il est animé", () => {
     expect(sourcesQuizzy("think", true)).toEqual([
-      "/quizzly/quizzy-think.gif",
+      "/quizzly/quizzy-think.webp",
       QUIZZY_REPOS,
     ]);
     expect(sourcesQuizzy("think", false)).toEqual([QUIZZY_REPOS]);

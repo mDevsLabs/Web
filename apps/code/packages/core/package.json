@@ -151,6 +151,10 @@
       "node": "./src/database/v1-migration.noop.ts",
       "workerd": "./src/database/v1-migration.noop.ts",
       "default": "./src/database/v1-migration.noop.ts"
+    },
+    "#zstd": {
+      "bun": "./src/codemode/zstd.bun.ts",
+      "default": "./src/codemode/zstd.ts"
     }
   },
   "devDependencies": {
@@ -178,7 +182,8 @@
     "@types/which": "3.0.4",
     "drizzle-kit": "catalog:",
     "fast-check": "catalog:",
-    "miniflare": "4.20260708.1"
+    "miniflare": "4.20260708.1",
+    "@anomaly/tear": "catalog:"
   },
   "dependencies": {
     "@ai-sdk/provider": "3.0.19",

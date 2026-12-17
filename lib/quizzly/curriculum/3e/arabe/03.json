@@ -1,2749 +1,2234 @@
 {
+  "flashcards": [
+    {
+      "answer": "قهوة / شاي",
+      "hint": "Café et thé sont des boissons ; les autres mots ne sont pas des boissons.",
+      "id": "3e-arabe-03-fc-1",
+      "question": "Menu : « قهوة | شاي | ماء ». Quels mots désignent des boissons ?"
+    },
+    {
+      "answer": "Lundi / Mercredi",
+      "hint": "Deux jours affichés à 8:00.",
+      "id": "3e-arabe-03-fc-2",
+      "question": "« الاثنين 8:00 — الأربعاء 8:00 ». Cours à 8 h :"
+    },
+    {
+      "answer": "مدعو / حفلة",
+      "hint": "Invité + fête.",
+      "id": "3e-arabe-03-fc-3",
+      "question": "« أنت مدعو — حفلة ». Indices d'invitation :"
+    },
+    {
+      "answer": "مسابقة / مجاناً",
+      "hint": "Concours gratuit.",
+      "id": "3e-arabe-03-fc-4",
+      "question": "« مسابقة — مجاناً ». Mots clés :"
+    }
+  ],
   "id": "3e-arabe-03",
-  "year": "3e",
-  "subject": "arabe",
-  "title": "Culture et documents",
   "order": 3,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un document court » et « Un repère de civilisation »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un document court",
+      "Unité 2 — Un repère de civilisation",
+      "Café et thé sont des boissons ; les autres mots ne sont pas des boissons.",
+      "Deux jours affichés à 8:00.",
+      "Invité + fête."
+    ],
+    "summary": "Synthèse de Arabe (3e) sur « Culture et documents » : Lire un document court et Un repère de civilisation.",
+    "title": "Culture et documents"
+  },
+  "title": "Culture et documents",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un document court",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Déchiffrer un menu",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Café et thé sont des boissons ; les autres mots ne sont pas des boissons.",
               "id": "q1",
+              "options": ["قهوة", "شاي", "مدرسة", "طائرة"],
               "question": "Menu : « قهوة | شاي | ماء ». Quels mots désignent des boissons ?",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "قهوة" },
-                { "id": "B", "text": "شاي" },
-                { "id": "C", "text": "مدرسة" },
-                { "id": "D", "text": "طائرة" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Café et thé sont des boissons ; les autres mots ne sont pas des boissons."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "عصير = jus, برتقال = orange.",
               "id": "q2",
+              "options": ["Jus d'orange", "Pain", "Soupe", "Bus"],
               "question": "« عصير برتقال » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Jus d'orange" },
-                { "id": "B", "text": "Pain" },
-                { "id": "C", "text": "Soupe" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "عصير = jus, برتقال = orange."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rubrique menu courante.",
               "id": "q3",
+              "options": ["Boissons", "Chaussures", "Livres", "Stylos"],
               "question": "« مشروبات » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Boissons" },
-                { "id": "B", "text": "Chaussures" },
-                { "id": "C", "text": "Livres" },
-                { "id": "D", "text": "Stylos" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Rubrique menu courante."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Section sucrée.",
               "id": "q4",
+              "options": ["Desserts", "Viandes", "Bus", "Cartes"],
               "question": "« حلويات » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Desserts" },
-                { "id": "B", "text": "Viandes" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Cartes" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Section sucrée."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse au restaurant.",
               "id": "q5",
+              "options": ["S'il vous plaît", "Au revoir", "Demain", "Jamais"],
               "question": "« من فضلك » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "S'il vous plaît" },
-                { "id": "B", "text": "Au revoir" },
-                { "id": "C", "text": "Demain" },
-                { "id": "D", "text": "Jamais" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Politesse au restaurant."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Note à payer.",
               "id": "q6",
+              "options": ["Addition", "Invitation", "Horaire", "Affiche"],
               "question": "« فاتورة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Addition" },
-                { "id": "B", "text": "Invitation" },
-                { "id": "C", "text": "Horaire" },
-                { "id": "D", "text": "Affiche" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Note à payer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plat populaire.",
               "id": "q7",
+              "options": ["Grillade", "Boisson", "Jour férié", "Classe"],
               "question": "« كباب » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Grillade" },
-                { "id": "B", "text": "Boisson" },
-                { "id": "C", "text": "Jour férié" },
-                { "id": "D", "text": "Classe" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Plat populaire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chiffre + plat = prix.",
               "id": "q8",
+              "options": ["Tarif", "Heure", "Numéro de rue", "Température"],
               "question": "Prix « 10 » à côté d'un plat :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Tarif" },
-                { "id": "B", "text": "Heure" },
-                { "id": "C", "text": "Numéro de rue" },
-                { "id": "D", "text": "Température" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Chiffre + plat = prix."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Boisson de base.",
               "id": "q9",
+              "options": ["Eau", "Feu", "Vent", "Terre"],
               "question": "« ماء » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Eau" },
-                { "id": "B", "text": "Feu" },
-                { "id": "C", "text": "Vent" },
-                { "id": "D", "text": "Terre" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Boisson de base."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Usage concret du document.",
               "id": "q10",
-              "question": "Lire un menu sert à :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Choisir et payer" },
-                { "id": "B", "text": "Effacer le tableau" },
-                { "id": "C", "text": "Changer de langue maternelle" },
-                { "id": "D", "text": "Oublier les prix" }
+                "Choisir et payer",
+                "Effacer le tableau",
+                "Changer de langue maternelle",
+                "Oublier les prix"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Usage concret du document."
+              "question": "Lire un menu sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Déchiffrer un menu"
         },
         {
           "id": "q02",
-          "title": "Comprendre un horaire",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Deux jours affichés à 8:00.",
               "id": "q1",
+              "options": ["Lundi", "Mercredi", "Vendredi", "Samedi"],
               "question": "« الاثنين 8:00 — الأربعاء 8:00 ». Cours à 8 h :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Lundi" },
-                { "id": "B", "text": "Mercredi" },
-                { "id": "C", "text": "Vendredi" },
-                { "id": "D", "text": "Samedi" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Deux jours affichés à 8:00."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jour repère.",
               "id": "q2",
+              "options": ["Vendredi", "Mardi", "Jeudi", "Dimanche"],
               "question": "« الجمعة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Vendredi" },
-                { "id": "B", "text": "Mardi" },
-                { "id": "C", "text": "Jeudi" },
-                { "id": "D", "text": "Dimanche" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Jour repère."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plage horaire.",
               "id": "q3",
+              "options": [
+                "De 9 h à 11 h",
+                "Neuf mois",
+                "Onze ans",
+                "De minuit à midi"
+              ],
               "question": "« من 9 إلى 11 » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "De 9 h à 11 h" },
-                { "id": "B", "text": "Neuf mois" },
-                { "id": "C", "text": "Onze ans" },
-                { "id": "D", "text": "De minuit à midi" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Plage horaire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Récréation.",
               "id": "q4",
+              "options": ["Pause", "Examen final", "Vacances d'été", "Retard"],
               "question": "« استراحة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Pause" },
-                { "id": "B", "text": "Examen final" },
-                { "id": "C", "text": "Vacances d'été" },
-                { "id": "D", "text": "Retard" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Récréation."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pas de cours.",
               "id": "q5",
+              "options": ["Fermé", "Ouvert", "Gratuit", "Nouveau"],
               "question": "« مغلق » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Fermé" },
-                { "id": "B", "text": "Ouvert" },
-                { "id": "C", "text": "Gratuit" },
-                { "id": "D", "text": "Nouveau" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Pas de cours."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jour de la semaine.",
               "id": "q6",
+              "options": ["Samedi", "Lundi", "Mercredi", "Jeudi"],
               "question": "« السبت » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Samedi" },
-                { "id": "B", "text": "Lundi" },
-                { "id": "C", "text": "Mercredi" },
-                { "id": "D", "text": "Jeudi" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Jour de la semaine."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu du cours.",
               "id": "q7",
+              "options": ["Salle 2", "Deux profs", "Deux euros", "Deux mois"],
               "question": "« قاعة 2 » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Salle 2" },
-                { "id": "B", "text": "Deux profs" },
-                { "id": "C", "text": "Deux euros" },
-                { "id": "D", "text": "Deux mois" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lieu du cours."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Format 24 h.",
               "id": "q8",
+              "options": [
+                "Quatorze heures trente",
+                "Quatre heures du matin",
+                "Trente heures",
+                "Une heure"
+              ],
               "question": "14:30 =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Quatorze heures trente" },
-                { "id": "B", "text": "Quatre heures du matin" },
-                { "id": "C", "text": "Trente heures" },
-                { "id": "D", "text": "Une heure" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Format 24 h."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Premier jour dans plusieurs pays.",
               "id": "q9",
+              "options": ["Dimanche", "Vendredi", "Samedi", "Mardi"],
               "question": "« الأحد » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Dimanche" },
-                { "id": "B", "text": "Vendredi" },
-                { "id": "C", "text": "Samedi" },
-                { "id": "D", "text": "Mardi" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Premier jour dans plusieurs pays."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Organisation scolaire.",
               "id": "q10",
-              "question": "Un emploi du temps indique surtout :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Jours et heures des cours" },
-                { "id": "B", "text": "Recette de gâteau" },
-                { "id": "C", "text": "Prix du pétrole" },
-                { "id": "D", "text": "Nom de tous les océans" }
+                "Jours et heures des cours",
+                "Recette de gâteau",
+                "Prix du pétrole",
+                "Nom de tous les océans"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Organisation scolaire."
+              "question": "Un emploi du temps indique surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Comprendre un horaire"
         },
         {
           "id": "q03",
-          "title": "Lire une invitation",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Invité + fête.",
               "id": "q1",
+              "options": ["مدعو", "حفلة", "امتحان", "مغلق"],
               "question": "« أنت مدعو — حفلة ». Indices d'invitation :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "مدعو" },
-                { "id": "B", "text": "حفلة" },
-                { "id": "C", "text": "امتحان" },
-                { "id": "D", "text": "مغلق" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Invité + fête."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule carte.",
               "id": "q2",
+              "options": [
+                "Tu es invité",
+                "Tu es puni",
+                "Tu es prof",
+                "Tu es absent"
+              ],
               "question": "« أنت مدعو » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Tu es invité" },
-                { "id": "B", "text": "Tu es puni" },
-                { "id": "C", "text": "Tu es prof" },
-                { "id": "D", "text": "Tu es absent" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Formule carte."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fête personnelle.",
               "id": "q3",
+              "options": ["Anniversaire", "Examen", "Marché", "Aéroport"],
               "question": "« عيد ميلاد » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Anniversaire" },
-                { "id": "B", "text": "Examen" },
-                { "id": "C", "text": "Marché" },
-                { "id": "D", "text": "Aéroport" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Fête personnelle."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Où se rendre.",
               "id": "q4",
+              "options": ["Adresse", "Menu", "Heure seule", "Couleur"],
               "question": "« العنوان » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Adresse" },
-                { "id": "B", "text": "Menu" },
-                { "id": "C", "text": "Heure seule" },
-                { "id": "D", "text": "Couleur" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Où se rendre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Demande de présence.",
               "id": "q5",
+              "options": [
+                "Merci de venir",
+                "Ne venez pas",
+                "Payez double",
+                "Cours annulé"
+              ],
               "question": "« نرجو الحضور » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Merci de venir" },
-                { "id": "B", "text": "Ne venez pas" },
-                { "id": "C", "text": "Payez double" },
-                { "id": "D", "text": "Cours annulé" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Demande de présence."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Heure d'après-midi.",
               "id": "q6",
+              "options": [
+                "Seize heures",
+                "Quatre heures matin",
+                "Seize minutes",
+                "Minuit"
+              ],
               "question": "« 16:00 » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Seize heures" },
-                { "id": "B", "text": "Quatre heures matin" },
-                { "id": "C", "text": "Seize minutes" },
-                { "id": "D", "text": "Minuit" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Heure d'après-midi."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Organisateur fréquent.",
               "id": "q7",
+              "options": ["Famille", "Stade", "Avion", "Clavier"],
               "question": "« عائلة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Famille" },
-                { "id": "B", "text": "Stade" },
-                { "id": "C", "text": "Avion" },
-                { "id": "D", "text": "Clavier" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Organisateur fréquent."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fin polie.",
               "id": "q8",
+              "options": ["Cordialement", "Urgence", "Interdit", "Gratuit"],
               "question": "« مع تحيات » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Cordialement" },
-                { "id": "B", "text": "Urgence" },
-                { "id": "C", "text": "Interdit" },
-                { "id": "D", "text": "Gratuit" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Fin polie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse attendue.",
               "id": "q9",
-              "question": "RSVP signifie :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Confirmer sa venue" },
-                { "id": "B", "text": "Changer de monnaie" },
-                { "id": "C", "text": "Acheter un bus" },
-                { "id": "D", "text": "Noter en latin" }
+                "Confirmer sa venue",
+                "Changer de monnaie",
+                "Acheter un bus",
+                "Noter en latin"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Réponse attendue."
+              "question": "RSVP signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Méthode 3e.",
               "id": "q10",
-              "question": "Invitation : lire d'abord :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Événement, date, lieu" },
-                { "id": "B", "text": "Couleur du papier seule" },
-                { "id": "C", "text": "Taille de l'enveloppe" },
-                { "id": "D", "text": "Marque du stylo" }
+                "Événement, date, lieu",
+                "Couleur du papier seule",
+                "Taille de l'enveloppe",
+                "Marque du stylo"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Méthode 3e."
+              "question": "Invitation : lire d'abord :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lire une invitation"
         },
         {
           "id": "q04",
-          "title": "Analyser une affiche",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Concours gratuit.",
               "id": "q1",
+              "options": ["مسابقة", "مجاناً", "فاتورة", "امتحان secret"],
               "question": "« مسابقة — مجاناً ». Mots clés :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "مسابقة" },
-                { "id": "B", "text": "مجاناً" },
-                { "id": "C", "text": "فاتورة" },
-                { "id": "D", "text": "امتحان secret" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Concours gratuit."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Événement.",
               "id": "q2",
+              "options": ["Concours", "Pluie", "Valise", "Montagne"],
               "question": "« مسابقة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Concours" },
-                { "id": "B", "text": "Pluie" },
-                { "id": "C", "text": "Valise" },
-                { "id": "D", "text": "Montagne" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Événement."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sans payer.",
               "id": "q3",
+              "options": ["Gratuit", "Cher", "Fermé", "Privé"],
               "question": "« مجاناً » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Gratuit" },
-                { "id": "B", "text": "Cher" },
-                { "id": "C", "text": "Fermé" },
-                { "id": "D", "text": "Privé" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Sans payer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Appel à l'action.",
               "id": "q4",
+              "options": [
+                "Inscrivez-vous maintenant",
+                "Dormez",
+                "Partez",
+                "Effacez"
+              ],
               "question": "« سجل الآن » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Inscrivez-vous maintenant" },
-                { "id": "B", "text": "Dormez" },
-                { "id": "C", "text": "Partez" },
-                { "id": "D", "text": "Effacez" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Appel à l'action."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quand ?",
               "id": "q5",
+              "options": ["Date", "Animal", "Sport interdit", "Recette"],
               "question": "« تاريخ » sur affiche =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Date" },
-                { "id": "B", "text": "Animal" },
-                { "id": "C", "text": "Sport interdit" },
-                { "id": "D", "text": "Recette" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Quand ?"
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Consigne sécurité.",
               "id": "q6",
+              "options": [
+                "Interdiction de fumer",
+                "Entrée libre",
+                "Cours d'arabe",
+                "Menu"
+              ],
               "question": "« ممنوع التدخين » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Interdiction de fumer" },
-                { "id": "B", "text": "Entrée libre" },
-                { "id": "C", "text": "Cours d'arabe" },
-                { "id": "D", "text": "Menu" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Consigne sécurité."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture visuelle.",
               "id": "q7",
+              "options": [
+                "Résumer l'événement",
+                "Cacher la date",
+                "Remplacer l'adresse",
+                "Effacer le lieu"
+              ],
               "question": "Gros titre sert à :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Résumer l'événement" },
-                { "id": "B", "text": "Cacher la date" },
-                { "id": "C", "text": "Remplacer l'adresse" },
-                { "id": "D", "text": "Effacer le lieu" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lecture visuelle."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu scolaire.",
               "id": "q8",
+              "options": ["École", "Hôpital", "Plage", "Banque"],
               "question": "« مدرسة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "École" },
-                { "id": "B", "text": "Hôpital" },
-                { "id": "C", "text": "Plage" },
-                { "id": "D", "text": "Banque" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lieu scolaire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Infos pratiques.",
               "id": "q9",
-              "question": "Numéro de téléphone sur affiche :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Contact" },
-                { "id": "B", "text": "Heure de prière seule" },
-                { "id": "C", "text": "Note de maths" },
-                { "id": "D", "text": "Prix du thé" }
+                "Contact",
+                "Heure de prière seule",
+                "Note de maths",
+                "Prix du thé"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Infos pratiques."
+              "question": "Numéro de téléphone sur affiche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Types de documents.",
               "id": "q10",
-              "question": "Affiche ≠ menu car :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Elle annonce un événement" },
-                { "id": "B", "text": "Elle liste toujours des plats" },
-                { "id": "C", "text": "Elle n'a jamais de date" },
-                { "id": "D", "text": "Elle est toujours en latin" }
+                "Elle annonce un événement",
+                "Elle liste toujours des plats",
+                "Elle n'a jamais de date",
+                "Elle est toujours en latin"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Types de documents."
+              "question": "Affiche ≠ menu car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Analyser une affiche"
         },
         {
           "id": "q05",
-          "title": "Menu et quantités",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Quantités affichées.",
               "id": "q1",
+              "options": ["Deux thés", "Un café", "Trois eaux", "Un bus"],
               "question": "« 2x شاي — 1x قهوة ». Commandé :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Deux thés" },
-                { "id": "B", "text": "Un café" },
-                { "id": "C", "text": "Trois eaux" },
-                { "id": "D", "text": "Un bus" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Quantités affichées."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Somme à payer.",
               "id": "q2",
+              "options": ["Total 25", "25 heures", "25 salles", "25 profs"],
               "question": "« المجموع : 25 » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Total 25" },
-                { "id": "B", "text": "25 heures" },
-                { "id": "C", "text": "25 salles" },
-                { "id": "D", "text": "25 profs" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Somme à payer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tailles.",
               "id": "q3",
+              "options": [
+                "Petit / grand",
+                "Hier / demain",
+                "Entrée / sortie",
+                "Chaud / froid seuls"
+              ],
               "question": "« صغير / كبير » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Petit / grand" },
-                { "id": "B", "text": "Hier / demain" },
-                { "id": "C", "text": "Entrée / sortie" },
-                { "id": "D", "text": "Chaud / froid seuls" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Tailles."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Précision boisson.",
               "id": "q4",
+              "options": ["Sans sucre", "Avec sucre", "Sans sel", "Avec glace"],
               "question": "« بدون سكر » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Sans sucre" },
-                { "id": "B", "text": "Avec sucre" },
-                { "id": "C", "text": "Sans sel" },
-                { "id": "D", "text": "Avec glace" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Précision boisson."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repas matin.",
               "id": "q5",
+              "options": ["Petit-déjeuner", "Dîner", "Bus", "Devoir"],
               "question": "« فطور » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Petit-déjeuner" },
-                { "id": "B", "text": "Dîner" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Devoir" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Repas matin."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Midi.",
               "id": "q6",
+              "options": ["Déjeuner", "Minuit", "Carte ID", "Stylo"],
               "question": "« غداء » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Déjeuner" },
-                { "id": "B", "text": "Minuit" },
-                { "id": "C", "text": "Carte ID" },
-                { "id": "D", "text": "Stylo" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Midi."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soir.",
               "id": "q7",
+              "options": ["Dîner", "Récréation", "Métro", "Classe"],
               "question": "« عشاء » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Dîner" },
-                { "id": "B", "text": "Récréation" },
-                { "id": "C", "text": "Métro" },
-                { "id": "D", "text": "Classe" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Soir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Restaurant.",
               "id": "q8",
+              "options": ["Serveur", "Pilote", "Juge", "Maçon"],
               "question": "« نادل » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Serveur" },
-                { "id": "B", "text": "Pilote" },
-                { "id": "C", "text": "Juge" },
-                { "id": "D", "text": "Maçon" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Restaurant."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Calcul note.",
               "id": "q9",
+              "options": ["25", "15", "30", "5"],
               "question": "10+10+5 =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "25" },
-                { "id": "B", "text": "15" },
-                { "id": "C", "text": "30" },
-                { "id": "D", "text": "5" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Calcul note."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Multiplicateur.",
               "id": "q10",
-              "question": "x2 devant un plat :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Deux portions" },
-                { "id": "B", "text": "Deux heures" },
-                { "id": "C", "text": "Deux villes" },
-                { "id": "D", "text": "Deux langues" }
+                "Deux portions",
+                "Deux heures",
+                "Deux villes",
+                "Deux langues"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Multiplicateur."
+              "question": "x2 devant un plat :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Menu et quantités"
         },
         {
           "id": "q06",
-          "title": "Emploi du temps détaillé",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Associations jour-matière.",
               "id": "q1",
+              "options": [
+                "Maths mardi",
+                "Physique jeudi",
+                "Maths jeudi",
+                "Physique mardi"
+              ],
               "question": "« رياضيات الثلاثاء — فيزياء الخميس » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Maths mardi" },
-                { "id": "B", "text": "Physique jeudi" },
-                { "id": "C", "text": "Maths jeudi" },
-                { "id": "D", "text": "Physique mardi" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Associations jour-matière."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jour.",
               "id": "q2",
+              "options": ["Mardi", "Mercredi", "Samedi", "Dimanche"],
               "question": "« الثلاثاء » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Mardi" },
-                { "id": "B", "text": "Mercredi" },
-                { "id": "C", "text": "Samedi" },
-                { "id": "D", "text": "Dimanche" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Jour."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jour.",
               "id": "q3",
+              "options": ["Jeudi", "Lundi", "Vendredi", "Mardi"],
               "question": "« الخميس » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Jeudi" },
-                { "id": "B", "text": "Lundi" },
-                { "id": "C", "text": "Vendredi" },
-                { "id": "D", "text": "Mardi" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Jour."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Matière.",
               "id": "q4",
+              "options": ["Cours d'arabe", "Natation", "Cuisine", "Vol"],
               "question": "« لغة عربية » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Cours d'arabe" },
-                { "id": "B", "text": "Natation" },
-                { "id": "C", "text": "Cuisine" },
-                { "id": "D", "text": "Vol" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Matière."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Enseignant.",
               "id": "q5",
+              "options": ["Professeur", "Bus", "Ballon", "Nuage"],
               "question": "« معلم » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Professeur" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Ballon" },
-                { "id": "D", "text": "Nuage" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Enseignant."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Durée cours.",
               "id": "q6",
+              "options": ["Heure", "Semaine", "Montagne", "Océan"],
               "question": "« ساعة » (durée) =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Heure" },
-                { "id": "B", "text": "Semaine" },
-                { "id": "C", "text": "Montagne" },
-                { "id": "D", "text": "Océan" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Durée cours."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Groupe d'élèves.",
               "id": "q7",
+              "options": ["Classe", "Avion", "Gâteau", "Satellite"],
               "question": "« فصل » (classe) =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Classe" },
-                { "id": "B", "text": "Avion" },
-                { "id": "C", "text": "Gâteau" },
-                { "id": "D", "text": "Satellite" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Groupe d'élèves."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture visuelle.",
               "id": "q8",
+              "options": [
+                "Annulé ou déplacé",
+                "Note max",
+                "Vacances",
+                "Examen surprise"
+              ],
               "question": "Cours barré :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Annulé ou déplacé" },
-                { "id": "B", "text": "Note max" },
-                { "id": "C", "text": "Vacances" },
-                { "id": "D", "text": "Examen surprise" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lecture visuelle."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Matière scolaire.",
               "id": "q9",
-              "question": "« رياضيات » =",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Maths" },
-                { "id": "B", "text": "Musique seule" },
-                { "id": "C", "text": "Geographie seule" },
-                { "id": "D", "text": "Sport seul" }
+                "Maths",
+                "Musique seule",
+                "Geographie seule",
+                "Sport seul"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Matière scolaire."
+              "question": "« رياضيات » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Organisation.",
               "id": "q10",
-              "question": "Comparer deux créneaux :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Jour et heure d'abord" },
-                { "id": "B", "text": "Couleur du cartable" },
-                { "id": "C", "text": "Marque de gomme" },
-                { "id": "D", "text": "Taille de chaussure" }
+                "Jour et heure d'abord",
+                "Couleur du cartable",
+                "Marque de gomme",
+                "Taille de chaussure"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Organisation."
+              "question": "Comparer deux créneaux :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Emploi du temps détaillé"
         },
         {
           "id": "q07",
-          "title": "Invitation familiale",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Type + horaire.",
               "id": "q1",
+              "options": [
+                "Mariage (زفاف)",
+                "Heure 18 h",
+                "Examen",
+                "Menu cantine"
+              ],
               "question": "« زفاف — 18:00 ». Repères :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Mariage (زفاف)" },
-                { "id": "B", "text": "Heure 18 h" },
-                { "id": "C", "text": "Examen" },
-                { "id": "D", "text": "Menu cantine" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Type + horaire."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Célébration.",
               "id": "q2",
+              "options": ["Mariage", "Foot", "Pluie", "Bus"],
               "question": "« زفاف » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Mariage" },
-                { "id": "B", "text": "Foot" },
-                { "id": "C", "text": "Pluie" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Célébration."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu réception.",
               "id": "q3",
+              "options": [
+                "Salle des fêtes",
+                "Labo",
+                "Parking seul",
+                "Piscine seule"
+              ],
               "question": "« قاعة الأفراح » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Salle des fêtes" },
-                { "id": "B", "text": "Labo" },
-                { "id": "C", "text": "Parking seul" },
-                { "id": "D", "text": "Piscine seule" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lieu réception."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accueil.",
               "id": "q4",
+              "options": [
+                "Votre présence nous fait plaisir",
+                "Restez chez vous",
+                "Payez double",
+                "Cours annulé"
+              ],
               "question": "« حضوركم يسعدنا » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Votre présence nous fait plaisir" },
-                { "id": "B", "text": "Restez chez vous" },
-                { "id": "C", "text": "Payez double" },
-                { "id": "D", "text": "Cours annulé" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Accueil."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Usage social.",
               "id": "q5",
+              "options": ["Cadeau", "Amende", "Punition", "Devoir"],
               "question": "« هدية » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Cadeau" },
-                { "id": "B", "text": "Amende" },
-                { "id": "C", "text": "Punition" },
-                { "id": "D", "text": "Devoir" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Usage social."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tenue formelle.",
               "id": "q6",
+              "options": [
+                "Habillé",
+                "Pyjama",
+                "Maillot ski",
+                "Uniforme sport seul"
+              ],
               "question": "« رسمي » (tenue) =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Habillé" },
-                { "id": "B", "text": "Pyjama" },
-                { "id": "C", "text": "Maillot ski" },
-                { "id": "D", "text": "Uniforme sport seul" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Tenue formelle."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Utilité carte.",
               "id": "q7",
+              "options": ["Erreur de rendez-vous", "Parler", "Lire", "Saluer"],
               "question": "Lieu + heure évitent :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Erreur de rendez-vous" },
-                { "id": "B", "text": "Parler" },
-                { "id": "C", "text": "Lire" },
-                { "id": "D", "text": "Saluer" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Utilité carte."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Organisateurs.",
               "id": "q8",
+              "options": ["Famille", "Gare", "Usine", "Satellite"],
               "question": "« العائلة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Famille" },
-                { "id": "B", "text": "Gare" },
-                { "id": "C", "text": "Usine" },
-                { "id": "D", "text": "Satellite" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Organisateurs."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contact moderne.",
               "id": "q9",
-              "question": "WhatsApp sur carte :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Confirmer" },
-                { "id": "B", "text": "Commander pizza obligatoire" },
-                { "id": "C", "text": "Changer fuseau horaire mondial" },
-                { "id": "D", "text": "Supprimer l'arabe" }
+                "Confirmer",
+                "Commander pizza obligatoire",
+                "Changer fuseau horaire mondial",
+                "Supprimer l'arabe"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Contact moderne."
+              "question": "WhatsApp sur carte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jour possible de fête.",
               "id": "q10",
+              "options": ["Dimanche", "Lundi", "Mercredi", "Vendredi"],
               "question": "« أحد » souvent =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Dimanche" },
-                { "id": "B", "text": "Lundi" },
-                { "id": "C", "text": "Mercredi" },
-                { "id": "D", "text": "Vendredi" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Jour possible de fête."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Invitation familiale"
         },
         {
           "id": "q08",
-          "title": "Affiche sportive",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Match de foot.",
               "id": "q1",
+              "options": ["Match", "Football", "Addition", "Thé"],
               "question": "« مباراة كرة قدم » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Match" },
-                { "id": "B", "text": "Football" },
-                { "id": "C", "text": "Addition" },
-                { "id": "D", "text": "Thé" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Match de foot."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sport.",
               "id": "q2",
+              "options": ["Match", "Soupe", "Parapluie", "Bibliothèque"],
               "question": "« مباراة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Match" },
-                { "id": "B", "text": "Soupe" },
-                { "id": "C", "text": "Parapluie" },
-                { "id": "D", "text": "Bibliothèque" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Sport."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Joueurs.",
               "id": "q3",
+              "options": ["Équipe", "Horloge", "Table", "Nuage"],
               "question": "« فريق » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Équipe" },
-                { "id": "B", "text": "Horloge" },
-                { "id": "C", "text": "Table" },
-                { "id": "D", "text": "Nuage" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Joueurs."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stade.",
               "id": "q4",
+              "options": ["Terrain", "Cuisine", "Bureau", "Musée"],
               "question": "« ملعب » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Terrain" },
-                { "id": "B", "text": "Cuisine" },
-                { "id": "C", "text": "Bureau" },
-                { "id": "D", "text": "Musée" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Stade."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Supporters.",
               "id": "q5",
+              "options": [
+                "Encourager",
+                "Interdire public",
+                "Fermer école",
+                "Annuler maths"
+              ],
               "question": "« تشجيع » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Encourager" },
-                { "id": "B", "text": "Interdire public" },
-                { "id": "C", "text": "Fermer école" },
-                { "id": "D", "text": "Annuler maths" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Supporters."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Résultat.",
               "id": "q6",
+              "options": [
+                "Victoire",
+                "Défaite obligatoire",
+                "Pause déjeuner",
+                "Devoir"
+              ],
               "question": "« فوز » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Victoire" },
-                { "id": "B", "text": "Défaite obligatoire" },
-                { "id": "C", "text": "Pause déjeuner" },
-                { "id": "D", "text": "Devoir" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Résultat."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "تلاميذ = élèves.",
               "id": "q7",
+              "options": [
+                "Gratuit pour élèves",
+                "Interdit élèves",
+                "Prof payant seul",
+                "Cours supplémentaire"
+              ],
               "question": "« دخول مجاني للتلاميذ » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Gratuit pour élèves" },
-                { "id": "B", "text": "Interdit élèves" },
-                { "id": "C", "text": "Prof payant seul" },
-                { "id": "D", "text": "Cours supplémentaire" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "تلاميذ = élèves."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture affiche.",
               "id": "q8",
+              "options": [
+                "Identité visuelle",
+                "Code postal",
+                "Notes",
+                "Recette"
+              ],
               "question": "Couleurs du lycée :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Identité visuelle" },
-                { "id": "B", "text": "Code postal" },
-                { "id": "C", "text": "Notes" },
-                { "id": "D", "text": "Recette" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lecture affiche."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Info pratique.",
               "id": "q9",
-              "question": "Après lecture tu sais :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Quand/où supporter" },
-                { "id": "B", "text": "Menu du Caire" },
-                { "id": "C", "text": "Calendrier lunaire complet" },
-                { "id": "D", "text": "Rien" }
+                "Quand/où supporter",
+                "Menu du Caire",
+                "Calendrier lunaire complet",
+                "Rien"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Info pratique."
+              "question": "Après lecture tu sais :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sport populaire.",
               "id": "q10",
+              "options": ["Football", "Tennis seul", "Natation", "Échecs"],
               "question": "« كرة قدم » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Football" },
-                { "id": "B", "text": "Tennis seul" },
-                { "id": "C", "text": "Natation" },
-                { "id": "D", "text": "Échecs" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Sport populaire."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Affiche sportive"
         },
         {
           "id": "q09",
-          "title": "Cantine scolaire",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Plats du jour.",
               "id": "q1",
+              "options": ["Lentilles", "Salade", "Avion", "Examen"],
               "question": "« عدس — سلطة — خبز » au menu :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Lentilles" },
-                { "id": "B", "text": "Salade" },
-                { "id": "C", "text": "Avion" },
-                { "id": "D", "text": "Examen" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Plats du jour."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plat.",
               "id": "q2",
+              "options": ["Lentilles", "Glace", "Bus", "Stylo"],
               "question": "« عدس » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Lentilles" },
-                { "id": "B", "text": "Glace" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Stylo" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Plat."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accompagnement.",
               "id": "q3",
+              "options": ["Salade", "Château", "Radio", "Métro"],
               "question": "« سلطة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Salade" },
-                { "id": "B", "text": "Château" },
-                { "id": "C", "text": "Radio" },
-                { "id": "D", "text": "Métro" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Accompagnement."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Base alimentaire.",
               "id": "q4",
+              "options": ["Pain", "Eau", "Chaussure", "Carte"],
               "question": "« خبز » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Pain" },
-                { "id": "B", "text": "Eau" },
-                { "id": "C", "text": "Chaussure" },
-                { "id": "D", "text": "Carte" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Base alimentaire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu repas.",
               "id": "q5",
+              "options": ["Cantine", "Aéroport", "Musée Paris", "Stade seul"],
               "question": "« مطعم المدرسة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Cantine" },
-                { "id": "B", "text": "Aéroport" },
-                { "id": "C", "text": "Musée Paris" },
-                { "id": "D", "text": "Stade seul" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lieu repas."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Option.",
               "id": "q6",
+              "options": [
+                "Végétarien",
+                "Viande obligatoire",
+                "Alcool",
+                "Devoir"
+              ],
               "question": "« نباتي » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Végétarien" },
-                { "id": "B", "text": "Viande obligatoire" },
-                { "id": "C", "text": "Alcool" },
-                { "id": "D", "text": "Devoir" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Option."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Santé.",
               "id": "q7",
+              "options": ["Allergie", "Vitesse", "Sport", "Couleur mur"],
               "question": "« حساسية » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Allergie" },
-                { "id": "B", "text": "Vitesse" },
-                { "id": "C", "text": "Sport" },
-                { "id": "D", "text": "Couleur mur" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Santé."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Organisation.",
               "id": "q8",
+              "options": [
+                "Queue ordonnée",
+                "Sortie secours",
+                "Vacances",
+                "Cinéma"
+              ],
               "question": "« دور » (file) =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Queue ordonnée" },
-                { "id": "B", "text": "Sortie secours" },
-                { "id": "C", "text": "Vacances" },
-                { "id": "D", "text": "Cinéma" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Organisation."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Actualisation.",
               "id": "q9",
-              "question": "« اليوم » en tête =",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Menu du jour" },
-                { "id": "B", "text": "Menu annuel fixe" },
-                { "id": "C", "text": "Phase lunaire" },
-                { "id": "D", "text": "Liste profs" }
+                "Menu du jour",
+                "Menu annuel fixe",
+                "Phase lunaire",
+                "Liste profs"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Actualisation."
+              "question": "« اليوم » en tête =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vie quotidienne.",
               "id": "q10",
-              "question": "Lire cantine aide à :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Prévoir repas et budget" },
-                { "id": "B", "text": "Changer nationalité" },
-                { "id": "C", "text": "Éviter école" },
-                { "id": "D", "text": "Supprimer arabe" }
+                "Prévoir repas et budget",
+                "Changer nationalité",
+                "Éviter école",
+                "Supprimer arabe"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Vie quotidienne."
+              "question": "Lire cantine aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cantine scolaire"
         },
         {
           "id": "q10",
-          "title": "Synthèse documents",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "EDT et invitation.",
               "id": "q1",
+              "options": [
+                "Emploi du temps",
+                "Invitation 16:00",
+                "Menu sans heure",
+                "Affiche sans horaire"
+              ],
               "question": "Documents avec heure précise :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Emploi du temps" },
-                { "id": "B", "text": "Invitation 16:00" },
-                { "id": "C", "text": "Menu sans heure" },
-                { "id": "D", "text": "Affiche sans horaire" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "EDT et invitation."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aspect commercial.",
               "id": "q2",
+              "options": ["Menu", "Hymne", "Carte ID", "Invitation seule"],
               "question": "Prix surtout sur :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Menu" },
-                { "id": "B", "text": "Hymne" },
-                { "id": "C", "text": "Carte ID" },
-                { "id": "D", "text": "Invitation seule" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Aspect commercial."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adresse.",
               "id": "q3",
+              "options": ["Lieu", "Verbes seuls", "Alphabet seul", "Silence"],
               "question": "« عنوان » utile pour :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Lieu" },
-                { "id": "B", "text": "Verbes seuls" },
-                { "id": "C", "text": "Alphabet seul" },
-                { "id": "D", "text": "Silence" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Adresse."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stratégie.",
               "id": "q4",
+              "options": [
+                "Identifier le type de document",
+                "Ignorer chiffres",
+                "Tout lire sans pause",
+                "Refuser traduire"
+              ],
               "question": "Face à texte arabe court :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Identifier le type de document" },
-                { "id": "B", "text": "Ignorer chiffres" },
-                { "id": "C", "text": "Tout lire sans pause" },
-                { "id": "D", "text": "Refuser traduire" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Stratégie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture numérique.",
               "id": "q5",
+              "options": [
+                "12",
+                "21 obligatoire",
+                "Jamais prix",
+                "Interdit menu"
+              ],
               "question": "Chiffres ١٢ =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "12" },
-                { "id": "B", "text": "21 obligatoire" },
-                { "id": "C", "text": "Jamais prix" },
-                { "id": "D", "text": "Interdit menu" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lecture numérique."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accès libre.",
               "id": "q6",
+              "options": ["Affiche", "Amende", "Examen final", "Devoir noté"],
               "question": "« مجاناً » sur :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Affiche" },
-                { "id": "B", "text": "Amende" },
-                { "id": "C", "text": "Examen final" },
-                { "id": "D", "text": "Devoir noté" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Accès libre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse.",
               "id": "q7",
+              "options": ["Café", "Insulte", "Nuit seule", "Jamais école"],
               "question": "« من فضلك » au :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Café" },
-                { "id": "B", "text": "Insulte" },
-                { "id": "C", "text": "Nuit seule" },
-                { "id": "D", "text": "Jamais école" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Politesse."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Organisation.",
               "id": "q8",
+              "options": ["EDT", "Recette thé", "Billet avion", "Poème"],
               "question": "Salle + prof + jour =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "EDT" },
-                { "id": "B", "text": "Recette thé" },
-                { "id": "C", "text": "Billet avion" },
-                { "id": "D", "text": "Poème" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Organisation."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Action.",
               "id": "q9",
-              "question": "« سجل الآن » =",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "S'inscrire" },
-                { "id": "B", "text": "Dormir" },
-                { "id": "C", "text": "Quitter pays" },
-                { "id": "D", "text": "Effacer tableau" }
+                "S'inscrire",
+                "Dormir",
+                "Quitter pays",
+                "Effacer tableau"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Action."
+              "question": "« سجل الآن » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compétence 3e.",
               "id": "q10",
-              "question": "But unité u1 :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Comprendre documents pratiques" },
-                { "id": "B", "text": "Écrire roman" },
-                { "id": "C", "text": "Oublier français" },
-                { "id": "D", "text": "Ignorer chiffres" }
+                "Comprendre documents pratiques",
+                "Écrire roman",
+                "Oublier français",
+                "Ignorer chiffres"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Compétence 3e."
+              "question": "But unité u1 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse documents"
         }
-      ]
+      ],
+      "title": "Lire un document court"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Un repère de civilisation",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Grandes villes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Villes du monde arabe.",
               "id": "q1",
+              "options": ["Le Caire", "Beyrouth", "Paris", "Tokyo"],
               "question": "« القاهرة » et « بيروت » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Le Caire" },
-                { "id": "B", "text": "Beyrouth" },
-                { "id": "C", "text": "Paris" },
-                { "id": "D", "text": "Tokyo" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Villes du monde arabe."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Caire.",
               "id": "q2",
+              "options": ["القاهرة", "الرياض", "باريس", "لندن"],
               "question": "Capitale Égypte :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "القاهرة" },
-                { "id": "B", "text": "الرياض" },
-                { "id": "C", "text": "باريس" },
-                { "id": "D", "text": "لندن" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Le Caire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Péninsule.",
               "id": "q3",
+              "options": ["Arabie saoudite", "Maroc", "Indonésie", "Brésil"],
               "question": "« الرياض » capitale :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Arabie saoudite" },
-                { "id": "B", "text": "Maroc" },
-                { "id": "C", "text": "Indonésie" },
-                { "id": "D", "text": "Brésil" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Péninsule."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Emirats.",
               "id": "q4",
+              "options": [
+                "Ville moderne touristique",
+                "Pôle Nord",
+                "Antarctique",
+                "Amazonie seule"
+              ],
               "question": "« دبي » (EAU) :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Ville moderne touristique" },
-                { "id": "B", "text": "Pôle Nord" },
-                { "id": "C", "text": "Antarctique" },
-                { "id": "D", "text": "Amazonie seule" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Emirats."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Capitale historique.",
               "id": "q5",
+              "options": ["Irak", "Mars", "Suisse", "Pacifique"],
               "question": "« بغداد » :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Irak" },
-                { "id": "B", "text": "Mars" },
-                { "id": "C", "text": "Suisse" },
-                { "id": "D", "text": "Pacifique" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Capitale historique."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maghreb.",
               "id": "q6",
+              "options": ["Alger", "Rome", "Oslo", "Sydney"],
               "question": "« الجزائر » :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Alger" },
-                { "id": "B", "text": "Rome" },
-                { "id": "C", "text": "Oslo" },
-                { "id": "D", "text": "Sydney" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Maghreb."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Géographie.",
               "id": "q7",
+              "options": ["Ville", "Chien", "Stylo", "Nuage"],
               "question": "« مدينة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Ville" },
-                { "id": "B", "text": "Chien" },
-                { "id": "C", "text": "Stylo" },
-                { "id": "D", "text": "Nuage" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Géographie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ville-pays.",
               "id": "q8",
+              "options": [
+                "Capitale tunisienne",
+                "Océan",
+                "Continent",
+                "Langue latine"
+              ],
               "question": "« تونس » peut être :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Capitale tunisienne" },
-                { "id": "B", "text": "Océan" },
-                { "id": "C", "text": "Continent" },
-                { "id": "D", "text": "Langue latine" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Ville-pays."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Carte.",
               "id": "q9",
-              "question": "Méditerranée touche :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Ports arabes du nord" },
-                { "id": "B", "text": "Aucune ville arabe" },
-                { "id": "C", "text": "Antarctique seul" },
-                { "id": "D", "text": "Sahara seul" }
+                "Ports arabes du nord",
+                "Aucune ville arabe",
+                "Antarctique seul",
+                "Sahara seul"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Carte."
+              "question": "Méditerranée touche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère civilisation.",
               "id": "q10",
-              "question": "Apprendre villes :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Diversité monde arabe" },
-                { "id": "B", "text": "Supprimer cartes" },
-                { "id": "C", "text": "Ne plus voyager" },
-                { "id": "D", "text": "Tout confondre" }
+                "Diversité monde arabe",
+                "Supprimer cartes",
+                "Ne plus voyager",
+                "Tout confondre"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Repère civilisation."
+              "question": "Apprendre villes :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Grandes villes"
         },
         {
           "id": "q02",
-          "title": "Fêtes musulmanes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Deux fêtes majeures.",
               "id": "q1",
+              "options": [
+                "Fêtes musulmanes",
+                "Grands Aïd du calendrier hijri",
+                "Matières scolaires",
+                "Plats de poisson"
+              ],
               "question": "« عيد الفطر » et « عيد الأضحى » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Fêtes musulmanes" },
-                { "id": "B", "text": "Grands Aïd du calendrier hijri" },
-                { "id": "C", "text": "Matières scolaires" },
-                { "id": "D", "text": "Plats de poisson" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Deux fêtes majeures."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mot fête.",
               "id": "q2",
+              "options": ["Fête", "Examen", "Pluie", "Bus"],
               "question": "« عيد » souvent =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Fête" },
-                { "id": "B", "text": "Examen" },
-                { "id": "C", "text": "Pluie" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Mot fête."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fin jeûne.",
               "id": "q3",
+              "options": ["Ramadan", "Noël", "Rentree seule", "Examen maths"],
               "question": "Aïd al-Fitr après :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Ramadan" },
-                { "id": "B", "text": "Noël" },
-                { "id": "C", "text": "Rentree seule" },
-                { "id": "D", "text": "Examen maths" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Fin jeûne."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vœu.",
               "id": "q4",
+              "options": ["Bonne fête", "Au revoir", "Interdit", "Fermé"],
               "question": "« مبارك » (Aïd) =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Bonne fête" },
-                { "id": "B", "text": "Au revoir" },
-                { "id": "C", "text": "Interdit" },
-                { "id": "D", "text": "Fermé" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Vœu."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Distinction.",
               "id": "q5",
+              "options": [
+                "Anniversaire personnel",
+                "Toujours jeudi",
+                "Toujours en latin",
+                "Sans date"
+              ],
               "question": "« عيد ميلاد » ≠ Aïd religieux car :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Anniversaire personnel" },
-                { "id": "B", "text": "Toujours jeudi" },
-                { "id": "C", "text": "Toujours en latin" },
-                { "id": "D", "text": "Sans date" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Distinction."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule polie.",
               "id": "q6",
+              "options": [
+                "Vœu de bien-être",
+                "Menu restaurant",
+                "Horaire bus",
+                "Devoir"
+              ],
               "question": "Fête : « كل عام وأنتم بخير » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Vœu de bien-être" },
-                { "id": "B", "text": "Menu restaurant" },
-                { "id": "C", "text": "Horaire bus" },
-                { "id": "D", "text": "Devoir" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Formule polie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère culturel.",
               "id": "q7",
+              "options": [
+                "Lunaire",
+                "Fixe solaire comme grégorien seul",
+                "Sans mois",
+                "Sans fêtes"
+              ],
               "question": "Calendrier musulman :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Lunaire" },
-                { "id": "B", "text": "Fixe solaire comme grégorien seul" },
-                { "id": "C", "text": "Sans mois" },
-                { "id": "D", "text": "Sans fêtes" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Repère culturel."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pratique religieuse.",
               "id": "q8",
+              "options": ["Prière", "Football", "Glace", "Bus"],
               "question": "« صلاة » liée aux fêtes :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Prière" },
-                { "id": "B", "text": "Football" },
-                { "id": "C", "text": "Glace" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Pratique religieuse."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tradition.",
               "id": "q9",
-              "question": "Tenue festive :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Habits propres / neufs souvent" },
-                { "id": "B", "text": "Uniforme obligatoire partout" },
-                { "id": "C", "text": "Pyjama seul" },
-                { "id": "D", "text": "Interdit couleurs" }
+                "Habits propres / neufs souvent",
+                "Uniforme obligatoire partout",
+                "Pyjama seul",
+                "Interdit couleurs"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Tradition."
+              "question": "Tenue festive :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vivre ensemble.",
               "id": "q10",
-              "question": "Respect fêtes autrui :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Souhaiter bonne fête" },
-                { "id": "B", "text": "Moquer" },
-                { "id": "C", "text": "Ignorer" },
-                { "id": "D", "text": "Interdire parler" }
+                "Souhaiter bonne fête",
+                "Moquer",
+                "Ignorer",
+                "Interdire parler"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Vivre ensemble."
+              "question": "Respect fêtes autrui :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fêtes musulmanes"
         },
         {
           "id": "q03",
-          "title": "Ramadan",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Mois + pratique.",
               "id": "q1",
+              "options": ["Mois de Ramadan", "Jeûne", "Football", "Examen"],
               "question": "« رمضان » et « صيام » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Mois de Ramadan" },
-                { "id": "B", "text": "Jeûne" },
-                { "id": "C", "text": "Football" },
-                { "id": "D", "text": "Examen" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Mois + pratique."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mois sacré.",
               "id": "q2",
+              "options": ["Ramadan", "Janvier fixe", "Sport", "Bus"],
               "question": "« رمضان » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Ramadan" },
-                { "id": "B", "text": "Janvier fixe" },
-                { "id": "C", "text": "Sport" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Mois sacré."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pas manger jour.",
               "id": "q3",
+              "options": ["Jeûne", "Natation", "Danse obligatoire", "Devoir"],
               "question": "« صيام » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Jeûne" },
-                { "id": "B", "text": "Natation" },
-                { "id": "C", "text": "Danse obligatoire" },
-                { "id": "D", "text": "Devoir" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Pas manger jour."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soir.",
               "id": "q4",
+              "options": [
+                "Repas rupture jeûne",
+                "Début jeûne",
+                "Bus",
+                "Classe"
+              ],
               "question": "« إفطار » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Repas rupture jeûne" },
-                { "id": "B", "text": "Début jeûne" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Classe" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Soir."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avant lever soleil.",
               "id": "q5",
+              "options": [
+                "Repas avant aube",
+                "Midi",
+                "Gâteau anniversaire",
+                "Examen"
+              ],
               "question": "« سحور » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Repas avant aube" },
-                { "id": "B", "text": "Midi" },
-                { "id": "C", "text": "Gâteau anniversaire" },
-                { "id": "D", "text": "Examen" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Avant lever soleil."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Spiritualité.",
               "id": "q6",
+              "options": [
+                "Nuit bénie du Ramadan",
+                "Veille Noël",
+                "Fin école",
+                "Match foot"
+              ],
               "question": "« ليلة القدر » :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Nuit bénie du Ramadan" },
-                { "id": "B", "text": "Veille Noël" },
-                { "id": "C", "text": "Fin école" },
-                { "id": "D", "text": "Match foot" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Spiritualité."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Décalage dates.",
               "id": "q7",
+              "options": [
+                "Calendrier lunaire plus court",
+                "Terre plate",
+                "Sans mois",
+                "Fixe 25 décembre"
+              ],
               "question": "Ramadan avance chaque année grégorien car :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Calendrier lunaire plus court" },
-                { "id": "B", "text": "Terre plate" },
-                { "id": "C", "text": "Sans mois" },
-                { "id": "D", "text": "Fixe 25 décembre" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Décalage dates."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Annonce mois.",
               "id": "q8",
+              "options": ["Croissant lune", "Bus", "Stylo", "Océan"],
               "question": "« هلال » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Croissant lune" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Stylo" },
-                { "id": "D", "text": "Océan" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Annonce mois."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Respect.",
               "id": "q9",
-              "question": "Politesse en Ramadan :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Ne pas manger devant jeûneur sans need" },
-                { "id": "B", "text": "Forcer manger" },
-                { "id": "C", "text": "Moquer" },
-                { "id": "D", "text": "Crier" }
+                "Ne pas manger devant jeûneur sans need",
+                "Forcer manger",
+                "Moquer",
+                "Crier"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Respect."
+              "question": "Politesse en Ramadan :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lien fêtes.",
               "id": "q10",
-              "question": "Fin Ramadan fête :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Aïd al-Fitr" },
-                { "id": "B", "text": "Halloween" },
-                { "id": "C", "text": "Rentree seule" },
-                { "id": "D", "text": "Examen" }
+                "Aïd al-Fitr",
+                "Halloween",
+                "Rentree seule",
+                "Examen"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Lien fêtes."
+              "question": "Fin Ramadan fête :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ramadan"
         },
         {
           "id": "q04",
-          "title": "Salutations",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Accueil.",
               "id": "q1",
+              "options": [
+                "Salutations",
+                "Formules de paix / bonjour",
+                "Insultes",
+                "Adieux seuls"
+              ],
               "question": "« السلام عليكم » et « مرحبا » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Salutations" },
-                { "id": "B", "text": "Formules de paix / bonjour" },
-                { "id": "C", "text": "Insultes" },
-                { "id": "D", "text": "Adieux seuls" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Accueil."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Échange.",
               "id": "q2",
+              "options": [
+                "وعليكم السلام",
+                "مع السلامة seul",
+                "شكراً seul",
+                "نعم seul"
+              ],
               "question": "« السلام عليكم » réponse courante :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "وعليكم السلام" },
-                { "id": "B", "text": "مع السلامة seul" },
-                { "id": "C", "text": "شكراً seul" },
-                { "id": "D", "text": "نعم seul" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Échange."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accueil.",
               "id": "q3",
+              "options": [
+                "Bonjour / bienvenue",
+                "Au revoir",
+                "Non",
+                "Peut-être"
+              ],
               "question": "« مرحبا » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Bonjour / bienvenue" },
-                { "id": "B", "text": "Au revoir" },
-                { "id": "C", "text": "Non" },
-                { "id": "D", "text": "Peut-être" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Accueil."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse.",
               "id": "q4",
+              "options": ["Merci", "Pardon", "Bonjour", "Demain"],
               "question": "« شكراً » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Merci" },
-                { "id": "B", "text": "Pardon" },
-                { "id": "C", "text": "Bonjour" },
-                { "id": "D", "text": "Demain" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Politesse."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Demande polie.",
               "id": "q5",
+              "options": ["S'il vous plaît", "Jamais", "Fermé", "Gratuit"],
               "question": "« من فضلك » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "S'il vous plaît" },
-                { "id": "B", "text": "Jamais" },
-                { "id": "C", "text": "Fermé" },
-                { "id": "D", "text": "Gratuit" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Demande polie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Départ.",
               "id": "q6",
+              "options": [
+                "Au revoir (paix)",
+                "Bon appétit",
+                "Bonne fête",
+                "Devoir"
+              ],
               "question": "« مع السلامة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Au revoir (paix)" },
-                { "id": "B", "text": "Bon appétit" },
-                { "id": "C", "text": "Bonne fête" },
-                { "id": "D", "text": "Devoir" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Départ."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule amicale.",
               "id": "q7",
+              "options": [
+                "Comment vas-tu ?",
+                "Quelle heure ?",
+                "Quel prix ?",
+                "Quelle ville ?"
+              ],
               "question": "« كيف حالك؟ » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Comment vas-tu ?" },
-                { "id": "B", "text": "Quelle heure ?" },
-                { "id": "C", "text": "Quel prix ?" },
-                { "id": "D", "text": "Quelle ville ?" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Formule amicale."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hospitalité.",
               "id": "q8",
+              "options": ["Bienvenue", "Interdit", "Fermé", "Examen"],
               "question": "« أهلاً وسهلاً » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Bienvenue" },
-                { "id": "B", "text": "Interdit" },
-                { "id": "C", "text": "Fermé" },
-                { "id": "D", "text": "Examen" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Hospitalité."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Langue vivante.",
               "id": "q9",
-              "question": "Saluer en arabe aide à :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Communiquer dans monde arabe" },
-                { "id": "B", "text": "Effacer culture" },
-                { "id": "C", "text": "Ne plus parler français" },
-                { "id": "D", "text": "Ignorer politesse" }
+                "Communiquer dans monde arabe",
+                "Effacer culture",
+                "Ne plus parler français",
+                "Ignorer politesse"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Langue vivante."
+              "question": "Saluer en arabe aide à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponses base.",
               "id": "q10",
-              "question": "« نعم / لا » =",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Oui / non" },
-                { "id": "B", "text": "Merci / pardon" },
-                { "id": "C", "text": "Bonjour / au revoir" },
-                { "id": "D", "text": "Grand / petit" }
+                "Oui / non",
+                "Merci / pardon",
+                "Bonjour / au revoir",
+                "Grand / petit"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Réponses base."
+              "question": "« نعم / لا » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Salutations"
         },
         {
           "id": "q05",
-          "title": "Chiffres et dates",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Lecture arabo-indienne.",
               "id": "q1",
+              "options": ["5", "7", "2", "9"],
               "question": "Chiffres ٥ et ٧ valent :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "5" },
-                { "id": "B", "text": "7" },
-                { "id": "C", "text": "2" },
-                { "id": "D", "text": "9" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Lecture arabo-indienne."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux systèmes.",
               "id": "q2",
+              "options": [
+                "Chiffres occidentaux ou orientaux",
+                "Jamais de chiffres",
+                "Lettres seules",
+                "Symboles interdits"
+              ],
               "question": "« 2026 » en doc arabe peut s'écrire :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Chiffres occidentaux ou orientaux" },
-                { "id": "B", "text": "Jamais de chiffres" },
-                { "id": "C", "text": "Lettres seules" },
-                { "id": "D", "text": "Symboles interdits" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Deux systèmes."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Temps.",
               "id": "q3",
+              "options": ["Année", "Heure", "Minute", "Seconde"],
               "question": "« سنة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Année" },
-                { "id": "B", "text": "Heure" },
-                { "id": "C", "text": "Minute" },
-                { "id": "D", "text": "Seconde" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Temps."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Calendrier.",
               "id": "q4",
+              "options": ["Mois", "Jour", "Semaine", "Siècle"],
               "question": "« شهر » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Mois" },
-                { "id": "B", "text": "Jour" },
-                { "id": "C", "text": "Semaine" },
-                { "id": "D", "text": "Siècle" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Calendrier."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Unité temps.",
               "id": "q5",
+              "options": ["Jour", "Nuit seule", "Année", "Océan"],
               "question": "« يوم » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Jour" },
-                { "id": "B", "text": "Nuit seule" },
-                { "id": "C", "text": "Année" },
-                { "id": "D", "text": "Océan" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Unité temps."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture doc.",
               "id": "q6",
+              "options": [
+                "Jour et mois indiqués",
+                "Toujours heure",
+                "Toujours prix",
+                "Sans sens"
+              ],
               "question": "Date invitation 15/06 :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Jour et mois indiqués" },
-                { "id": "B", "text": "Toujours heure" },
-                { "id": "C", "text": "Toujours prix" },
-                { "id": "D", "text": "Sans sens" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lecture doc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Grand nombre.",
               "id": "q7",
+              "options": ["Mille", "Un", "Dix", "Cent seul"],
               "question": "« ألف » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Mille" },
-                { "id": "B", "text": "Un" },
-                { "id": "C", "text": "Dix" },
-                { "id": "D", "text": "Cent seul" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Grand nombre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Centaine.",
               "id": "q8",
+              "options": ["Cent", "Mille", "Un", "Zéro"],
               "question": "« مئة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Cent" },
-                { "id": "B", "text": "Mille" },
-                { "id": "C", "text": "Un" },
-                { "id": "D", "text": "Zéro" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Centaine."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Documents 3e.",
               "id": "q9",
-              "question": "Compter en arabe sert sur :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Menus et horaires" },
-                { "id": "B", "text": "Effacer texte" },
-                { "id": "C", "text": "Changer alphabet" },
-                { "id": "D", "text": "Supprimer maths" }
+                "Menus et horaires",
+                "Effacer texte",
+                "Changer alphabet",
+                "Supprimer maths"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Documents 3e."
+              "question": "Compter en arabe sert sur :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dix.",
               "id": "q10",
+              "options": ["10", "1", "100", "0"],
               "question": "١٠ =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "10" },
-                { "id": "B", "text": "1" },
-                { "id": "C", "text": "100" },
-                { "id": "D", "text": "0" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Dix."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Chiffres et dates"
         },
         {
           "id": "q06",
-          "title": "Monuments et symboles",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Religion + lieu culte.",
               "id": "q1",
+              "options": [
+                "Kaaba (Mecque)",
+                "Lieu de mosquée",
+                "Stade foot",
+                "Bus"
+              ],
               "question": "« الكعبة » et « مسجد » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Kaaba (Mecque)" },
-                { "id": "B", "text": "Lieu de mosquée" },
-                { "id": "C", "text": "Stade foot" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Religion + lieu culte."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu saint islam.",
               "id": "q2",
+              "options": ["La Mecque", "Paris", "Tokyo", "Sydney"],
               "question": "« الكعبة » à :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "La Mecque" },
-                { "id": "B", "text": "Paris" },
-                { "id": "C", "text": "Tokyo" },
-                { "id": "D", "text": "Sydney" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lieu saint islam."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu prière.",
               "id": "q3",
+              "options": ["Mosquée", "École laïque", "Gare", "Plage"],
               "question": "« مسجد » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Mosquée" },
-                { "id": "B", "text": "École laïque" },
-                { "id": "C", "text": "Gare" },
-                { "id": "D", "text": "Plage" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Lieu prière."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Architecture mosquée.",
               "id": "q4",
+              "options": ["Minaret", "Bus", "Gâteau", "Stylo"],
               "question": "« مئذنة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Minaret" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Gâteau" },
-                { "id": "D", "text": "Stylo" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Architecture mosquée."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patrimoine.",
               "id": "q5",
+              "options": ["Égypte", "Pôle Nord", "Amazonie", "Antarctique"],
               "question": "« أهرامات » liées à :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Égypte" },
-                { "id": "B", "text": "Pôle Nord" },
-                { "id": "C", "text": "Amazonie" },
-                { "id": "D", "text": "Antarctique" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Patrimoine."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fleuve Égypte.",
               "id": "q6",
+              "options": ["Nil", "Seine", "Thames", "Mississippi"],
               "question": "« نيل » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Nil" },
-                { "id": "B", "text": "Seine" },
-                { "id": "C", "text": "Thames" },
-                { "id": "D", "text": "Mississippi" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Fleuve Égypte."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ville sainte.",
               "id": "q7",
+              "options": ["Jérusalem", "Moscou", "Berlin", "Oslo"],
               "question": "Dôme du Rocher à :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Jérusalem" },
-                { "id": "B", "text": "Moscou" },
-                { "id": "C", "text": "Berlin" },
-                { "id": "D", "text": "Oslo" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Ville sainte."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Héritage culturel.",
               "id": "q8",
+              "options": ["Patrimoine", "Bus", "Devoir", "Glace"],
               "question": "« تراث » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Patrimoine" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Devoir" },
-                { "id": "D", "text": "Glace" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Héritage culturel."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Savoir-vivre.",
               "id": "q9",
-              "question": "Respect mosquée :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Calme et tenue adaptée" },
-                { "id": "B", "text": "Crier" },
-                { "id": "C", "text": "Courir" },
-                { "id": "D", "text": "Jeter déchets" }
+                "Calme et tenue adaptée",
+                "Crier",
+                "Courir",
+                "Jeter déchets"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Savoir-vivre."
+              "question": "Respect mosquée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Civilisation.",
               "id": "q10",
-              "question": "Monuments racontent :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Histoire et identité" },
-                { "id": "B", "text": "Menu cantine" },
-                { "id": "C", "text": "Horaire bus seul" },
-                { "id": "D", "text": "Rien" }
+                "Histoire et identité",
+                "Menu cantine",
+                "Horaire bus seul",
+                "Rien"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Civilisation."
+              "question": "Monuments racontent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Monuments et symboles"
         },
         {
           "id": "q07",
-          "title": "Langue arabe",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Désignation langue.",
               "id": "q1",
+              "options": ["Langue arabe", "Mot langue", "Sport", "Bus"],
               "question": "« العربية » et « لغة » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Langue arabe" },
-                { "id": "B", "text": "Mot langue" },
-                { "id": "C", "text": "Sport" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Désignation langue."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fusha médias.",
               "id": "q2",
+              "options": [
+                "Arabe standard moderne",
+                "Latin seul",
+                "Sans écriture",
+                "Chinois"
+              ],
               "question": "Langue officielle des médias panarabes souvent :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Arabe standard moderne" },
-                { "id": "B", "text": "Latin seul" },
-                { "id": "C", "text": "Sans écriture" },
-                { "id": "D", "text": "Chinois" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Fusha médias."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Variété régionale.",
               "id": "q3",
+              "options": [
+                "Arabe parlé local",
+                "Langue sans mots",
+                "Alphabet latin obligatoire",
+                "Code secret"
+              ],
               "question": "Dialecte =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Arabe parlé local" },
-                { "id": "B", "text": "Langue sans mots" },
-                { "id": "C", "text": "Alphabet latin obligatoire" },
-                { "id": "D", "text": "Code secret" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Variété régionale."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sens lecture.",
               "id": "q4",
+              "options": [
+                "Écrit de droite à gauche",
+                "De gauche à droite",
+                "Sans voyelles jamais",
+                "Chiffres romains seuls"
+              ],
               "question": "Alphabet arabe :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Écrit de droite à gauche" },
-                { "id": "B", "text": "De gauche à droite" },
-                { "id": "C", "text": "Sans voyelles jamais" },
-                { "id": "D", "text": "Chiffres romains seuls" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Sens lecture."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objet école.",
               "id": "q5",
+              "options": ["Livre", "Chien", "Bus", "Océan"],
               "question": "« كتاب » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Livre" },
-                { "id": "B", "text": "Chien" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Océan" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Objet école."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Diversité.",
               "id": "q6",
+              "options": [
+                "Dialecte maghrébin",
+                "Pas arabe",
+                "Latin",
+                "Sans sons"
+              ],
               "question": "Arabe parlé au Maroc ≠ fusha car :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Dialecte maghrébin" },
-                { "id": "B", "text": "Pas arabe" },
-                { "id": "C", "text": "Latin" },
-                { "id": "D", "text": "Sans sons" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Diversité."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pronom.",
               "id": "q7",
+              "options": ["Je", "Tu", "Ils", "Nous seul"],
               "question": "« أنا » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Je" },
-                { "id": "B", "text": "Tu" },
-                { "id": "C", "text": "Ils" },
-                { "id": "D", "text": "Nous seul" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Pronom."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pronom.",
               "id": "q8",
+              "options": ["Nous", "Je", "Tu", "Il"],
               "question": "« نحن » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Nous" },
-                { "id": "B", "text": "Je" },
-                { "id": "C", "text": "Tu" },
-                { "id": "D", "text": "Il" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Pronom."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Langue internationale.",
               "id": "q9",
-              "question": "Apprendre arabe ouvre :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "22+ pays et cultures" },
-                { "id": "B", "text": "Aucune communication" },
-                { "id": "C", "text": "Fin du français" },
-                { "id": "D", "text": "Interdiction voyager" }
+                "22+ pays et cultures",
+                "Aucune communication",
+                "Fin du français",
+                "Interdiction voyager"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Langue internationale."
+              "question": "Apprendre arabe ouvre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Unité vocabulaire.",
               "id": "q10",
+              "options": ["Mot", "Phrase entière", "Livre", "Ville"],
               "question": "« كلمة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Mot" },
-                { "id": "B", "text": "Phrase entière" },
-                { "id": "C", "text": "Livre" },
-                { "id": "D", "text": "Ville" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Unité vocabulaire."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Langue arabe"
         },
         {
           "id": "q08",
-          "title": "Géographie",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Paysages arabes.",
               "id": "q1",
+              "options": [
+                "Désert",
+                "Oasis",
+                "Océan Atlantique seul",
+                "Glacier"
+              ],
               "question": "« صحراء » et « واحة » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Désert" },
-                { "id": "B", "text": "Oasis" },
-                { "id": "C", "text": "Océan Atlantique seul" },
-                { "id": "D", "text": "Glacier" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Paysages arabes."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sahara connu.",
               "id": "q2",
+              "options": [
+                "Désert",
+                "Forêt tropicale",
+                "Banquise",
+                "Volcan actif seul"
+              ],
               "question": "« صحراء » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Désert" },
-                { "id": "B", "text": "Forêt tropicale" },
-                { "id": "C", "text": "Banquise" },
-                { "id": "D", "text": "Volcan actif seul" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Sahara connu."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Eau végétation.",
               "id": "q3",
+              "options": ["Oasis", "Tempête", "Bus", "Stylo"],
               "question": "« واحة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Oasis" },
-                { "id": "B", "text": "Tempête" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Stylo" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Eau végétation."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Golfe Persique.",
               "id": "q4",
+              "options": [
+                "Golfe",
+                "Montagne",
+                "Plaine seule",
+                "Désert sans mer"
+              ],
               "question": "« خليج » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Golfe" },
-                { "id": "B", "text": "Montagne" },
-                { "id": "C", "text": "Plaine seule" },
-                { "id": "D", "text": "Désert sans mer" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Golfe Persique."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ressource.",
               "id": "q5",
+              "options": [
+                "Golfe / Moyen-Orient",
+                "Antarctique seul",
+                "Pôle Nord seul",
+                "Lune"
+              ],
               "question": "Pétrole associé région :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Golfe / Moyen-Orient" },
-                { "id": "B", "text": "Antarctique seul" },
-                { "id": "C", "text": "Pôle Nord seul" },
-                { "id": "D", "text": "Lune" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Ressource."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Géographie.",
               "id": "q6",
+              "options": [
+                "Péninsule arabique",
+                "Île Hawaii seule",
+                "Lac",
+                "Rivière"
+              ],
               "question": "« شبه جزيرة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Péninsule arabique" },
-                { "id": "B", "text": "Île Hawaii seule" },
-                { "id": "C", "text": "Lac" },
-                { "id": "D", "text": "Rivière" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Géographie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mer Rouge etc.",
               "id": "q7",
+              "options": ["Mer", "Montagne", "Désert", "Forêt"],
               "question": "« بحر » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Mer" },
-                { "id": "B", "text": "Montagne" },
-                { "id": "C", "text": "Désert" },
-                { "id": "D", "text": "Forêt" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Mer Rouge etc."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Diversité.",
               "id": "q8",
+              "options": [
+                "Méditerranéen et désert",
+                "Glacial permanent",
+                "Sans saisons",
+                "Uniquement tundra"
+              ],
               "question": "Climat Maghreb inclut :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Méditerranéen et désert" },
-                { "id": "B", "text": "Glacial permanent" },
-                { "id": "C", "text": "Sans saisons" },
-                { "id": "D", "text": "Uniquement tundra" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Diversité."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attachement.",
               "id": "q9",
+              "options": ["Patrie", "Bus", "Gâteau", "Stylo"],
               "question": "« وطن » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Patrie" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Gâteau" },
-                { "id": "D", "text": "Stylo" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Attachement."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Étendue.",
               "id": "q10",
-              "question": "Carte monde arabe montre :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Afrique + Asie ouest" },
-                { "id": "B", "text": "Amérique seule" },
-                { "id": "C", "text": "Antarctique seul" },
-                { "id": "D", "text": "Océan seul" }
+                "Afrique + Asie ouest",
+                "Amérique seule",
+                "Antarctique seul",
+                "Océan seul"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Étendue."
+              "question": "Carte monde arabe montre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Géographie"
         },
         {
           "id": "q09",
-          "title": "Cuisine et convivialité",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Traditions culinaires.",
               "id": "q1",
+              "options": ["Plat maghrébin", "Thé à la menthe", "Bus", "Examen"],
               "question": "« كسكس » et « شاي بالنعناع » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Plat maghrébin" },
-                { "id": "B", "text": "Thé à la menthe" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Examen" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Traditions culinaires."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aliment.",
               "id": "q2",
+              "options": ["Pain", "Bus", "Stylo", "Océan"],
               "question": "« خبز » base repas :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Pain" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Stylo" },
-                { "id": "D", "text": "Océan" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Aliment."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fruit palmer.",
               "id": "q3",
+              "options": ["Datte", "Poisson", "Glace", "Bus"],
               "question": "« تمر » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Datte" },
-                { "id": "B", "text": "Poisson" },
-                { "id": "C", "text": "Glace" },
-                { "id": "D", "text": "Bus" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Fruit palmer."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hospitalité.",
               "id": "q4",
+              "options": [
+                "Café traditionnel épicé parfois",
+                "Jus orange seul",
+                "Eau interdite",
+                "Soupe"
+              ],
               "question": "« قهوة عربية » :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Café traditionnel épicé parfois" },
-                { "id": "B", "text": "Jus orange seul" },
-                { "id": "C", "text": "Eau interdite" },
-                { "id": "D", "text": "Soupe" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Hospitalité."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Valeur culturelle.",
               "id": "q5",
+              "options": ["Hospitalité", "Punition", "Examen", "Fermeture"],
               "question": "« ضيافة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Hospitalité" },
-                { "id": "B", "text": "Punition" },
-                { "id": "C", "text": "Examen" },
-                { "id": "D", "text": "Fermeture" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Valeur culturelle."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Savoir-vivre.",
               "id": "q6",
+              "options": [
+                "Signe politesse dans certains contextes",
+                "Interdit parler",
+                "Obligation courir",
+                "Moquer invités"
+              ],
               "question": "Manger main droite (tradition) :",
-              "type": "single_choice",
-              "options": [
-                {
-                  "id": "A",
-                  "text": "Signe politesse dans certains contextes"
-                },
-                { "id": "B", "text": "Interdit parler" },
-                { "id": "C", "text": "Obligation courir" },
-                { "id": "D", "text": "Moquer invités" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Savoir-vivre."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petit-déjeuner cairoote.",
               "id": "q7",
+              "options": ["Fèves (Égypte)", "Glace", "Bus", "Stylo"],
               "question": "« فول » plat :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Fèves (Égypte)" },
-                { "id": "B", "text": "Glace" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Stylo" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Petit-déjeuner cairoote."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règle alimentaire.",
               "id": "q8",
+              "options": [
+                "Permis islam",
+                "Toujours porc",
+                "Sans règle",
+                "Interdit manger"
+              ],
               "question": "« حلال » (nourriture) :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Permis islam" },
-                { "id": "B", "text": "Toujours porc" },
-                { "id": "C", "text": "Sans règle" },
-                { "id": "D", "text": "Interdit manger" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Règle alimentaire."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Social.",
               "id": "q9",
-              "question": "Partager repas =",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Convivialité" },
-                { "id": "B", "text": "Interdit parler" },
-                { "id": "C", "text": "Examen" },
-                { "id": "D", "text": "Devoir seul" }
+                "Convivialité",
+                "Interdit parler",
+                "Examen",
+                "Devoir seul"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Social."
+              "question": "Partager repas =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Boisson.",
               "id": "q10",
+              "options": ["Café (grains)", "Bus", "Mer", "Montagne"],
               "question": "« بُن » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Café (grains)" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Mer" },
-                { "id": "D", "text": "Montagne" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Boisson."
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cuisine et convivialité"
         },
         {
           "id": "q10",
-          "title": "Identité et patrimoine",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Identité collective.",
               "id": "q1",
+              "options": ["Culture", "Patrimoine", "Bus", "Stylo"],
               "question": "« ثقافة » et « تراث » :",
-              "type": "multiple_choice",
-              "options": [
-                { "id": "A", "text": "Culture" },
-                { "id": "B", "text": "Patrimoine" },
-                { "id": "C", "text": "Bus" },
-                { "id": "D", "text": "Stylo" }
-              ],
-              "correctAnswers": ["A", "B"],
-              "explanation": "Identité collective."
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Arts, modes de vie.",
               "id": "q2",
+              "options": ["Culture", "Bus", "Examen", "Glace"],
               "question": "« ثقافة » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Culture" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Examen" },
-                { "id": "D", "text": "Glace" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Arts, modes de vie."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patrimoine UNESCO.",
               "id": "q3",
+              "options": [
+                "Art du beau écrit",
+                "Sport olympique seul",
+                "Code informatique",
+                "Recette"
+              ],
               "question": "Calligraphie arabe :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Art du beau écrit" },
-                { "id": "B", "text": "Sport olympique seul" },
-                { "id": "C", "text": "Code informatique" },
-                { "id": "D", "text": "Recette" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Patrimoine UNESCO."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poésie romans.",
               "id": "q4",
+              "options": ["Littérature", "Bus", "Stade seul", "Océan"],
               "question": "« أدب » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Littérature" },
-                { "id": "B", "text": "Bus" },
-                { "id": "C", "text": "Stade seul" },
-                { "id": "D", "text": "Océan" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Poésie romans."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Diversité.",
               "id": "q5",
+              "options": [
+                "Expression culturelle régionale",
+                "Silence obligatoire",
+                "Interdit écouter",
+                "Examen maths"
+              ],
               "question": "Musique « أود » / traditionnelle :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Expression culturelle régionale" },
-                { "id": "B", "text": "Silence obligatoire" },
-                { "id": "C", "text": "Interdit écouter" },
-                { "id": "D", "text": "Examen maths" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Diversité."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère civilisation u2.",
               "id": "q6",
+              "options": [
+                "Ensemble pays + diaspora liés à l'arabe",
+                "Un seul village",
+                "Continent Amérique",
+                "Planète Mars"
+              ],
               "question": "« عالم عربي » ≈",
-              "type": "single_choice",
-              "options": [
-                {
-                  "id": "A",
-                  "text": "Ensemble pays + diaspora liés à l'arabe"
-                },
-                { "id": "B", "text": "Un seul village" },
-                { "id": "C", "text": "Continent Amérique" },
-                { "id": "D", "text": "Planète Mars" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Repère civilisation u2."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patrimoine mondial.",
               "id": "q7",
+              "options": [
+                "Valeur universelle",
+                "Effacer histoire",
+                "Interdire visite",
+                "Vendre tickets seul"
+              ],
               "question": "UNESCO protège sites car :",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Valeur universelle" },
-                { "id": "B", "text": "Effacer histoire" },
-                { "id": "C", "text": "Interdire visite" },
-                { "id": "D", "text": "Vendre tickets seul" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Patrimoine mondial."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vivre ensemble.",
               "id": "q8",
+              "options": ["Tolérance", "Guerre", "Moquerie", "Fermeture"],
               "question": "« تسامح » =",
-              "type": "single_choice",
-              "options": [
-                { "id": "A", "text": "Tolérance" },
-                { "id": "B", "text": "Guerre" },
-                { "id": "C", "text": "Moquerie" },
-                { "id": "D", "text": "Fermeture" }
-              ],
-              "correctAnswers": ["A"],
-              "explanation": "Vivre ensemble."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ouverture.",
               "id": "q9",
-              "question": "Étudier monde arabe en 3e :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Mieux comprendre voisins culturels" },
-                { "id": "B", "text": "Nier diversité" },
-                { "id": "C", "text": "Supprimer français" },
-                { "id": "D", "text": "Ignorer géographie" }
+                "Mieux comprendre voisins culturels",
+                "Nier diversité",
+                "Supprimer français",
+                "Ignorer géographie"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Ouverture."
+              "question": "Étudier monde arabe en 3e :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Culture + langue.",
               "id": "q10",
-              "question": "Unité u2 objectif :",
-              "type": "single_choice",
               "options": [
-                { "id": "A", "text": "Repères civilisation arabophone" },
-                { "id": "B", "text": "Copier menu 4e seul" },
-                { "id": "C", "text": "Oublier documents" },
-                { "id": "D", "text": "Ne plus lire arabe" }
+                "Repères civilisation arabophone",
+                "Copier menu 4e seul",
+                "Oublier documents",
+                "Ne plus lire arabe"
               ],
-              "correctAnswers": ["A"],
-              "explanation": "Culture + langue."
+              "question": "Unité u2 objectif :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Identité et patrimoine"
         }
-      ]
+      ],
+      "title": "Un repère de civilisation"
     }
-  ]
+  ],
+  "year": "3e"
 }

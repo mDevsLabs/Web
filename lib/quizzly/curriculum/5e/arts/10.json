@@ -1,2713 +1,2774 @@
 {
+  "flashcards": [
+    {
+      "answer": "Demander ce qu on voit / Parler des couleurs",
+      "hint": "On partage l image et on écoute la classe.",
+      "id": "5e-arts-10-fc-1",
+      "question": "Montrer un dessin au tableau, on peut…"
+    },
+    {
+      "answer": "Regarder les tableaux / Lire le cartel",
+      "hint": "On observe calmement les œuvres exposées.",
+      "id": "5e-arts-10-fc-2",
+      "question": "Au musée, on fait souvent…"
+    },
+    {
+      "answer": "Dire ce qu on ressent / Repérer un rythme",
+      "hint": "Le son peut faire ressentir une ambiance.",
+      "id": "5e-arts-10-fc-3",
+      "question": "Écouter une musique en classe, on peut…"
+    },
+    {
+      "answer": "Peut être nombreux / Peut réagir",
+      "hint": "Les spectateurs peuvent réagir différemment.",
+      "id": "5e-arts-10-fc-4",
+      "question": "Le public d une chanson ou d un tableau…"
+    }
+  ],
   "id": "5e-arts-10",
-  "year": "5e",
-  "subject": "arts",
-  "title": "Arts et société",
   "order": 10,
+  "subject": "arts",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « L'œuvre et son public » et « Synthèse artistique »."
+    ],
+    "keyPoints": [
+      "Unité 1 — L'œuvre et son public",
+      "Unité 2 — Synthèse artistique",
+      "On partage l image et on écoute la classe.",
+      "On observe calmement les œuvres exposées.",
+      "Le son peut faire ressentir une ambiance."
+    ],
+    "summary": "Synthèse de Arts (5e) sur « Arts et société » : L'œuvre et son public et Synthèse artistique.",
+    "title": "Arts et société"
+  },
+  "title": "Arts et société",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "L'œuvre et son public",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Montrer un dessin au tableau, on peut…",
+              "correctAnswers": [0, 2],
               "explanation": "On partage l image et on écoute la classe.",
+              "id": "q1",
               "options": [
                 "Demander ce qu on voit",
                 "Cacher le dessin",
                 "Parler des couleurs",
                 "Ignorer le groupe"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Montrer un dessin au tableau, on peut…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le public regarde surtout…",
+              "correctAnswers": [0],
               "explanation": "Ce sont les personnes devant l œuvre.",
+              "id": "q2",
               "options": [
                 "L œuvre",
                 "Le cartable",
                 "La cour de récré",
                 "Le carnet de notes"
               ],
-              "correctAnswers": [0]
+              "question": "Le public regarde surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un commentaire sur une affiche peut être…",
+              "correctAnswers": [0],
               "explanation": "Chacun remarque des choses différentes.",
+              "id": "q3",
               "options": [
                 "Personnel",
                 "Interdit",
                 "Toujours identique",
                 "Sans mots"
               ],
-              "correctAnswers": [0]
+              "question": "Un commentaire sur une affiche peut être…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Projecteur ou tableau numérique sert à…",
+              "correctAnswers": [0],
               "explanation": "Toute la classe voit la même image.",
+              "id": "q4",
               "options": [
                 "Montrer l image à tous",
                 "Effacer la mémoire",
                 "Couper le son",
                 "Peindre les murs"
               ],
-              "correctAnswers": [0]
+              "question": "Projecteur ou tableau numérique sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avant de juger, on peut d abord…",
+              "correctAnswers": [0],
               "explanation": "Décrire aide à mieux regarder.",
+              "id": "q5",
               "options": ["Décrire", "Crier", "Partir", "Fermer les yeux"],
-              "correctAnswers": [0]
+              "question": "Avant de juger, on peut d abord…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Montrer son croquis, c est partager…",
+              "correctAnswers": [0],
               "explanation": "On présente ce qu on a fait.",
+              "id": "q6",
               "options": [
                 "Son travail",
                 "Un devoir de maths",
                 "Un sandwich",
                 "Un test de sport"
               ],
-              "correctAnswers": [0]
+              "question": "Montrer son croquis, c est partager…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Si quelqu un n aime pas l image…",
+              "correctAnswers": [0],
               "explanation": "Les goûts peuvent varier.",
+              "id": "q7",
               "options": [
                 "Son avis peut différer",
                 "Il doit partir",
                 "L image disparaît",
                 "Personne ne parle"
               ],
-              "correctAnswers": [0]
+              "question": "Si quelqu un n aime pas l image…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une affiche dans la salle de classe…",
+              "correctAnswers": [0],
               "explanation": "Elle peut accompagner une leçon.",
+              "id": "q8",
               "options": [
                 "Peut illustrer un thème",
                 "Remplace toujours le prof",
                 "Devient un ballon",
                 "Ne se regarde jamais"
               ],
-              "correctAnswers": [0]
+              "question": "Une affiche dans la salle de classe…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Regarder une image en silence permet…",
+              "correctAnswers": [0],
               "explanation": "On se concentre sur les détails.",
+              "id": "q9",
               "options": [
                 "Mieux observer",
                 "Oublier tout",
                 "Casser le cadre",
                 "Ne plus voir"
               ],
-              "correctAnswers": [0]
+              "question": "Regarder une image en silence permet…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Présenter une œuvre au groupe, c est…",
+              "correctAnswers": [0],
               "explanation": "On la montre aux autres.",
+              "id": "q10",
               "options": [
                 "La montrer aux autres",
                 "La cacher",
                 "La déchirer",
                 "La vendre"
               ],
-              "correctAnswers": [0]
+              "question": "Présenter une œuvre au groupe, c est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Au musée, on fait souvent…",
+              "correctAnswers": [0, 2],
               "explanation": "On observe calmement les œuvres exposées.",
+              "id": "q1",
               "options": [
                 "Regarder les tableaux",
                 "Courir dans les salles",
                 "Lire le cartel",
                 "Jeter des papiers"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Au musée, on fait souvent…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un musée est un lieu où l on…",
+              "correctAnswers": [0],
               "explanation": "Les œuvres y sont présentées.",
+              "id": "q2",
               "options": [
                 "Voit des œuvres",
                 "Joue au foot",
                 "Fait la sieste obligatoire",
                 "Cuisine pour tous"
               ],
-              "correctAnswers": [0]
+              "question": "Un musée est un lieu où l on…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un cartel indique souvent…",
+              "correctAnswers": [0],
               "explanation": "Il aide à identifier l œuvre.",
+              "id": "q3",
               "options": [
                 "Le titre",
                 "La recette du gâteau",
                 "L horaire de sport",
                 "Le numéro de téléphone"
               ],
-              "correctAnswers": [0]
+              "question": "Un cartel indique souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Dans une salle d art, on parle plutôt…",
+              "correctAnswers": [0],
               "explanation": "On respecte le calme du lieu.",
+              "id": "q4",
               "options": [
                 "Bas ou doucement",
                 "Très fort toujours",
                 "Sans arrêt",
                 "En chantant"
               ],
-              "correctAnswers": [0]
+              "question": "Dans une salle d art, on parle plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ne pas toucher une sculpture, c est…",
+              "correctAnswers": [0],
               "explanation": "On protège l œuvre.",
+              "id": "q5",
               "options": [
                 "La protéger",
                 "L effacer",
                 "La transformer",
                 "La peindre"
               ],
-              "correctAnswers": [0]
+              "question": "Ne pas toucher une sculpture, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une visite guidée explique…",
+              "correctAnswers": [0],
               "explanation": "Le guide donne des repères simples.",
+              "id": "q6",
               "options": [
                 "Des informations sur les œuvres",
                 "Comment voler un tableau",
                 "Les notes de maths",
                 "Le menu cantine"
               ],
-              "correctAnswers": [0]
+              "question": "Une visite guidée explique…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Une peinture accrochée au mur est…",
+              "correctAnswers": [0],
               "explanation": "Elle est mise en valeur pour être vue.",
+              "id": "q7",
               "options": ["Exposée", "Cachée", "Mangée", "Jetée"],
-              "correctAnswers": [0]
+              "question": "Une peinture accrochée au mur est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Photographier peut être limité car…",
+              "correctAnswers": [0],
               "explanation": "Certaines règles protègent les œuvres.",
+              "id": "q8",
               "options": [
                 "Des règles protègent parfois",
                 "Les murs disparaissent",
                 "La lumière s éteint toujours",
                 "Les tableaux volent"
               ],
-              "correctAnswers": [0]
+              "question": "Photographier peut être limité car…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Observer un tableau de près permet…",
+              "correctAnswers": [0],
               "explanation": "On voit traits et couleurs.",
+              "id": "q9",
               "options": [
                 "Voir des détails",
                 "Effacer l image",
                 "Changer l auteur",
                 "Ne rien voir"
               ],
-              "correctAnswers": [0]
+              "question": "Observer un tableau de près permet…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sortir du musée, on peut…",
+              "correctAnswers": [0],
               "explanation": "On garde en tête ce qu on a vu.",
+              "id": "q10",
               "options": [
                 "Se souvenir d une œuvre",
                 "Oublier obligatoirement",
                 "Laisser son cartable",
                 "Perdre son nom"
               ],
-              "correctAnswers": [0]
+              "question": "Sortir du musée, on peut…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Écouter une musique en classe, on peut…",
+              "correctAnswers": [0, 2],
               "explanation": "Le son peut faire ressentir une ambiance.",
+              "id": "q1",
               "options": [
                 "Dire ce qu on ressent",
                 "Boucher les oreilles pour tous",
                 "Repérer un rythme",
                 "Couper l électricité"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Écouter une musique en classe, on peut…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le volume fort ou doux change…",
+              "correctAnswers": [0],
               "explanation": "On perçoit l intensité du son.",
+              "id": "q2",
               "options": [
                 "La force du son",
                 "La couleur des murs",
                 "Le goût de l eau",
                 "La taille du stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Le volume fort ou doux change…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une mélodie, c est surtout…",
+              "correctAnswers": [0],
               "explanation": "Les notes s enchaînent.",
+              "id": "q3",
               "options": [
                 "Une suite de sons agréables",
                 "Une image fixe",
                 "Un dessin au crayon",
                 "Une statue"
               ],
-              "correctAnswers": [0]
+              "question": "Une mélodie, c est surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Fermer les yeux en écoutant aide…",
+              "correctAnswers": [0],
               "explanation": "On se concentre sur l oreille.",
+              "id": "q4",
               "options": [
                 "À mieux entendre",
                 "À ne plus entendre",
                 "À peindre",
                 "À courir"
               ],
-              "correctAnswers": [0]
+              "question": "Fermer les yeux en écoutant aide…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un extrait musical court sert à…",
+              "correctAnswers": [0],
               "explanation": "On en parle en classe.",
+              "id": "q5",
               "options": [
                 "Découvrir un morceau",
                 "Remplacer le tableau",
                 "Effacer le tableau noir",
                 "Cacher le prof"
               ],
-              "correctAnswers": [0]
+              "question": "Un extrait musical court sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le silence après un morceau permet…",
+              "correctAnswers": [0],
               "explanation": "On réfléchit à ce qu on a entendu.",
+              "id": "q6",
               "options": [
                 "De réfléchir",
                 "De crier",
                 "De casser un instrument",
                 "De dormir obligatoirement"
               ],
-              "correctAnswers": [0]
+              "question": "Le silence après un morceau permet…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un rythme rapide peut donner…",
+              "correctAnswers": [0],
               "explanation": "Le tempo influence le ressenti.",
+              "id": "q7",
               "options": [
                 "De l énergie",
                 "Une couleur bleue obligatoire",
                 "Un devoir de géo",
                 "Un cartable vide"
               ],
-              "correctAnswers": [0]
+              "question": "Un rythme rapide peut donner…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Instruments et voix produisent…",
+              "correctAnswers": [0],
               "explanation": "La musique est faite de sons.",
+              "id": "q8",
               "options": [
                 "Des sons",
                 "Des odeurs de peinture",
                 "Des murs",
                 "Des feuilles de maths"
               ],
-              "correctAnswers": [0]
+              "question": "Instruments et voix produisent…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Parler après l écoute, c est…",
+              "correctAnswers": [0],
               "explanation": "On partage des impressions.",
+              "id": "q9",
               "options": [
                 "Partager une impression",
                 "Interdit toujours",
                 "Effacer la musique",
                 "Changer l auteur"
               ],
-              "correctAnswers": [0]
+              "question": "Parler après l écoute, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Une musique triste ou joyeuse montre…",
+              "correctAnswers": [0],
               "explanation": "Le son peut porter une humeur.",
+              "id": "q10",
               "options": [
                 "Qu une œuvre sonore émeut",
                 "Que les images n existent pas",
                 "Que le musée ferme",
                 "Que la couleur disparaît"
               ],
-              "correctAnswers": [0]
+              "question": "Une musique triste ou joyeuse montre…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Le public d une chanson ou d un tableau…",
+              "correctAnswers": [0, 2],
               "explanation": "Les spectateurs peuvent réagir différemment.",
+              "id": "q1",
               "options": [
                 "Peut être nombreux",
                 "Doit être invisible",
                 "Peut réagir",
                 "Doit être identique partout"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Le public d une chanson ou d un tableau…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Des élèves regardent la même image…",
+              "correctAnswers": [0],
               "explanation": "Chacun remarque des choses propres.",
+              "id": "q2",
               "options": [
                 "Mais voient des détails différents",
                 "Et voient toujours pareil",
                 "Et ne voient rien",
                 "Et effacent l image"
               ],
-              "correctAnswers": [0]
+              "question": "Des élèves regardent la même image…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un concert a un public qui…",
+              "correctAnswers": [0],
               "explanation": "Les gens écoutent la musique.",
+              "id": "q3",
               "options": [
                 "Écoute",
                 "Peint les murs",
                 "Joue au basket sur scène",
                 "Lit un roman sans son"
               ],
-              "correctAnswers": [0]
+              "question": "Un concert a un public qui…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une affiche dans la rue est vue par…",
+              "correctAnswers": [0],
               "explanation": "Des passants peuvent la regarder.",
+              "id": "q4",
               "options": [
                 "Des passants",
                 "Personne jamais",
                 "Seulement les poissons",
                 "Uniquement la lune"
               ],
-              "correctAnswers": [0]
+              "question": "Une affiche dans la rue est vue par…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le public respectueux…",
+              "correctAnswers": [0],
               "explanation": "On écoute et on observe calmement.",
+              "id": "q5",
               "options": [
                 "Écoute et observe",
                 "Crie sans arrêt",
                 "Casse les œuvres",
                 "Dort debout obligé"
               ],
-              "correctAnswers": [0]
+              "question": "Le public respectueux…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une œuvre pour enfants vise un public…",
+              "correctAnswers": [0],
               "explanation": "Elle est pensée pour des jeunes.",
+              "id": "q6",
               "options": [
                 "Jeune",
                 "Uniquement adulte",
                 "Sans personne",
                 "De robots"
               ],
-              "correctAnswers": [0]
+              "question": "Une œuvre pour enfants vise un public…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Applaudir à la fin d un concert, c est…",
+              "correctAnswers": [0],
               "explanation": "On remercie les musiciens.",
+              "id": "q7",
               "options": [
                 "Montrer qu on a aimé",
                 "Effacer la scène",
                 "Couper le son pour toujours",
                 "Peindre le public"
               ],
-              "correctAnswers": [0]
+              "question": "Applaudir à la fin d un concert, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Regarder une fresque murale, le public…",
+              "correctAnswers": [0],
               "explanation": "Elle est visible dans l espace public.",
+              "id": "q8",
               "options": [
                 "La voit en marchant",
                 "Doit être aveugle",
                 "Ne la voit jamais",
                 "La mange"
               ],
-              "correctAnswers": [0]
+              "question": "Regarder une fresque murale, le public…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Partager une vidéo d art en classe…",
+              "correctAnswers": [0],
               "explanation": "On montre une œuvre en mouvement ou sonore.",
+              "id": "q9",
               "options": [
                 "Montre une œuvre filmée",
                 "Remplace le stylo",
                 "Efface la mémoire",
                 "Supprime les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Partager une vidéo d art en classe…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le public peut poser des questions…",
+              "correctAnswers": [0],
               "explanation": "Les échanges aident à comprendre.",
+              "id": "q10",
               "options": [
                 "Pour comprendre",
                 "Pour casser l œuvre",
                 "Pour interdire l art",
                 "Pour effacer le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Le public peut poser des questions…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Décrire une image, on peut nommer…",
+              "correctAnswers": [0, 2],
               "explanation": "On repère formes et couleurs visibles.",
+              "id": "q1",
               "options": [
                 "Des couleurs",
                 "Des matières secrètes invisibles",
                 "Des personnages",
                 "Le devoir de demain"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Décrire une image, on peut nommer…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un paysage peint montre souvent…",
+              "correctAnswers": [0],
               "explanation": "On voit nature et ciel.",
+              "id": "q2",
               "options": [
                 "Ciel et terre",
                 "Uniquement des chiffres",
                 "Un sandwich",
                 "Un clavier"
               ],
-              "correctAnswers": [0]
+              "question": "Un paysage peint montre souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Au premier regard, on note…",
+              "correctAnswers": [0],
               "explanation": "L ensemble général compte.",
+              "id": "q3",
               "options": [
                 "Ce qui frappe en grand",
                 "La date de naissance du prof",
                 "Le menu cantine",
                 "Le numéro de bus"
               ],
-              "correctAnswers": [0]
+              "question": "Au premier regard, on note…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une ligne courbe ou droite décrit…",
+              "correctAnswers": [0],
               "explanation": "Les traits structurent le dessin.",
+              "id": "q4",
               "options": [
                 "La forme",
                 "Le bruit du couloir",
                 "La température",
                 "Le poids du cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Une ligne courbe ou droite décrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dire c est sombre ou clair parle de…",
+              "correctAnswers": [0],
               "explanation": "La lumière dans l image compte.",
+              "id": "q5",
               "options": [
                 "La lumière",
                 "Le volume sonore",
                 "La vitesse de course",
                 "La taille du cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Dire c est sombre ou clair parle de…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Comparer deux affiches, on voit…",
+              "correctAnswers": [0],
               "explanation": "Les différences sautent aux yeux.",
+              "id": "q6",
               "options": [
                 "Des différences",
                 "Toujours la même chose",
                 "Rien du tout",
                 "Uniquement des maths"
               ],
-              "correctAnswers": [0]
+              "question": "Comparer deux affiches, on voit…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un portrait montre surtout…",
+              "correctAnswers": [0],
               "explanation": "Le visage est central.",
+              "id": "q7",
               "options": [
                 "Un visage",
                 "Une piscine",
                 "Un stade",
                 "Une formule"
               ],
-              "correctAnswers": [0]
+              "question": "Un portrait montre surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nommer les couleurs aide le public à…",
+              "correctAnswers": [0],
               "explanation": "On précise ce qu on voit.",
+              "id": "q8",
               "options": [
                 "Mieux partager sa vision",
                 "Effacer l image",
                 "Couper le son",
                 "Oublier l œuvre"
               ],
-              "correctAnswers": [0]
+              "question": "Nommer les couleurs aide le public à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Décrire sans juger, c est…",
+              "correctAnswers": [0],
               "explanation": "On observe avant d apprécier.",
+              "id": "q9",
               "options": [
                 "Observer d abord",
                 "Insulter l œuvre",
                 "Cacher l image",
                 "Refuser de parler"
               ],
-              "correctAnswers": [0]
+              "question": "Décrire sans juger, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Un croquis rapide peut montrer…",
+              "correctAnswers": [0],
               "explanation": "Quelques traits suffisent parfois.",
+              "id": "q10",
               "options": [
                 "Une idée en peu de traits",
                 "Un roman entier",
                 "Un orchestre complet",
                 "Un musée entier"
               ],
-              "correctAnswers": [0]
+              "question": "Un croquis rapide peut montrer…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Respecter une œuvre au musée, c est…",
+              "correctAnswers": [0, 2],
               "explanation": "On ne touche pas et on reste calme.",
+              "id": "q1",
               "options": [
                 "Ne pas toucher",
                 "Griffer le cadre",
                 "Parler doucement",
                 "Courir entre les statues"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Respecter une œuvre au musée, c est…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Distance de sécurité sert à…",
+              "correctAnswers": [0],
               "explanation": "On évite de heurter l œuvre.",
+              "id": "q2",
               "options": [
                 "Protéger l objet",
                 "Cacher le cartel",
                 "Peindre le sol",
                 "Jeter des déchets"
               ],
-              "correctAnswers": [0]
+              "question": "Distance de sécurité sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Sac à dos serré peut…",
+              "correctAnswers": [0],
               "explanation": "On fait attention dans les salles.",
+              "id": "q3",
               "options": [
                 "Heurter une œuvre si mal géré",
                 "Améliorer toujours la peinture",
                 "Changer la musique",
                 "Allumer le soleil"
               ],
-              "correctAnswers": [0]
+              "question": "Sac à dos serré peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Flash parfois interdit car…",
+              "correctAnswers": [0],
               "explanation": "La lumière forte peut abîmer.",
+              "id": "q4",
               "options": [
                 "La lumière peut nuire",
                 "Les murs disparaissent",
                 "Le son monte",
                 "Les couleurs fuient"
               ],
-              "correctAnswers": [0]
+              "question": "Flash parfois interdit car…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Manger dans certaines salles est…",
+              "correctAnswers": [0],
               "explanation": "On garde la propreté du lieu.",
+              "id": "q5",
               "options": [
                 "Souvent interdit",
                 "Toujours obligatoire",
                 "Nécessaire pour peindre",
                 "Utile pour chanter"
               ],
-              "correctAnswers": [0]
+              "question": "Manger dans certaines salles est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Suivre le groupe en visite, c est…",
+              "correctAnswers": [0],
               "explanation": "On reste avec la classe.",
+              "id": "q6",
               "options": [
                 "Rester avec les autres",
                 "Partir seul loin",
                 "Cacher le guide",
                 "Fermer le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Suivre le groupe en visite, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Signaler une trace sur un tableau…",
+              "correctAnswers": [0],
               "explanation": "Un adulte peut prévenir le personnel.",
+              "id": "q7",
               "options": [
                 "Aide à protéger l œuvre",
                 "Détruit l image",
                 "Efface la musique",
                 "Change le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Signaler une trace sur un tableau…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Respecter le silence aide…",
+              "correctAnswers": [0],
               "explanation": "Chacun peut se concentrer.",
+              "id": "q8",
               "options": [
                 "Tous à mieux écouter et voir",
                 "Personne à voir",
                 "Les œuvres à disparaître",
                 "Le bruit à augmenter"
               ],
-              "correctAnswers": [0]
+              "question": "Respecter le silence aide…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lire les consignes à l entrée…",
+              "correctAnswers": [0],
               "explanation": "Les règles protègent les collections.",
+              "id": "q9",
               "options": [
                 "Indique comment se comporter",
                 "Donne les notes de maths",
                 "Remplace le prof",
                 "Efface les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Lire les consignes à l entrée…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Prendre soin du patrimoine, c est…",
+              "correctAnswers": [0],
               "explanation": "Les œuvres durent pour les générations.",
+              "id": "q10",
               "options": [
                 "Préserver pour plus tard",
                 "Tout casser",
                 "Tout oublier",
                 "Ne jamais regarder"
               ],
-              "correctAnswers": [0]
+              "question": "Prendre soin du patrimoine, c est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Une œuvre peut faire ressentir…",
+              "correctAnswers": [0, 2],
               "explanation": "Image ou son peuvent toucher.",
+              "id": "q1",
               "options": [
                 "De la joie",
                 "Une punition scolaire",
                 "De la surprise",
                 "Un devoir de géographie"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Une œuvre peut faire ressentir…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Une musique douce peut calmer…",
+              "correctAnswers": [0],
               "explanation": "Le tempo et le volume influencent.",
+              "id": "q2",
               "options": [
                 "L ambiance",
                 "La couleur du stylo",
                 "Le poids du cartable",
                 "La cloche"
               ],
-              "correctAnswers": [0]
+              "question": "Une musique douce peut calmer…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une image avec beaucoup de rouge peut…",
+              "correctAnswers": [0],
               "explanation": "Les couleurs portent des effets.",
+              "id": "q3",
               "options": [
                 "Sembler chaude ou intense",
                 "Devenir silencieuse",
                 "Disparaître",
                 "Devenir une statue"
               ],
-              "correctAnswers": [0]
+              "question": "Une image avec beaucoup de rouge peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une scène triste au théâtre ou au cinéma…",
+              "correctAnswers": [0],
               "explanation": "Le public peut être ému.",
+              "id": "q4",
               "options": [
                 "Peut émouvoir",
                 "Efface toujours le son",
                 "Interdit de regarder",
                 "Change le tier"
               ],
-              "correctAnswers": [0]
+              "question": "Une scène triste au théâtre ou au cinéma…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dire j ai peur ou j ai ri, c est…",
+              "correctAnswers": [0],
               "explanation": "On exprime un ressenti.",
+              "id": "q5",
               "options": [
                 "Parler de son ressenti",
                 "Interdit",
                 "Effacer l auteur",
                 "Casser le cadre"
               ],
-              "correctAnswers": [0]
+              "question": "Dire j ai peur ou j ai ri, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Une danse vue en vidéo montre…",
+              "correctAnswers": [0],
               "explanation": "Le corps bouge dans l espace.",
+              "id": "q6",
               "options": [
                 "Le mouvement",
                 "Uniquement des chiffres",
                 "Un sandwich",
                 "Un cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Une danse vue en vidéo montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le contraste clair-sombre peut…",
+              "correctAnswers": [0],
               "explanation": "La lumière guide le regard.",
+              "id": "q7",
               "options": [
                 "Attirer l attention",
                 "Couper l électricité",
                 "Supprimer le public",
                 "Effacer le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Le contraste clair-sombre peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Écouter puis dessiner ce qu on imagine…",
+              "correctAnswers": [0],
               "explanation": "On relie son et image.",
+              "id": "q8",
               "options": [
                 "Relie son et image",
                 "Interdit toujours",
                 "Efface la classe",
                 "Supprime les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter puis dessiner ce qu on imagine…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Une émotion ressentie devant l art…",
+              "correctAnswers": [0],
               "explanation": "Elle est normale et personnelle.",
+              "id": "q9",
               "options": [
                 "Est personnelle",
                 "Doit être identique pour tous",
                 "Est interdite",
                 "Efface l œuvre"
               ],
-              "correctAnswers": [0]
+              "question": "Une émotion ressentie devant l art…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Parler de ce qu on a ressenti aide…",
+              "correctAnswers": [0],
               "explanation": "Le groupe comprend des réactions.",
+              "id": "q10",
               "options": [
                 "À partager des impressions",
                 "À détruire l œuvre",
                 "À fermer le musée",
                 "À oublier les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Parler de ce qu on a ressenti aide…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Donner son avis sur une œuvre, on peut…",
+              "correctAnswers": [0, 2],
               "explanation": "On explique pourquoi on pense cela.",
+              "id": "q1",
               "options": [
                 "Dire ce qu on aime",
                 "Insulter les autres",
                 "Justifier avec des mots",
                 "Refuser toute écoute"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Donner son avis sur une œuvre, on peut…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Je n aime pas mais je respecte…",
+              "correctAnswers": [0],
               "explanation": "On peut être poli.",
+              "id": "q2",
               "options": [
                 "L avis des autres",
                 "Rien du tout",
                 "La consigne de casser",
                 "Le devoir de courir"
               ],
-              "correctAnswers": [0]
+              "question": "Je n aime pas mais je respecte…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un avis s appuie parfois sur…",
+              "correctAnswers": [0],
               "explanation": "On cite ce qu on voit ou entend.",
+              "id": "q3",
               "options": [
                 "Des éléments observés",
                 "Un chiffre au hasard",
                 "La météo demain",
                 "Le poids du stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Un avis s appuie parfois sur…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Dire c est beau sans expliquer…",
+              "correctAnswers": [0],
               "explanation": "On peut préciser ensuite.",
+              "id": "q4",
               "options": [
                 "Est court mais possible",
                 "Est toujours interdit",
                 "Efface l image",
                 "Coupe le son"
               ],
-              "correctAnswers": [0]
+              "question": "Dire c est beau sans expliquer…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Deux avis différents sur un tableau…",
+              "correctAnswers": [0],
               "explanation": "Les goûts varient.",
+              "id": "q5",
               "options": [
                 "Peuvent coexister",
                 "Sont impossibles",
                 "Effacent l œuvre",
                 "Ferment le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Deux avis différents sur un tableau…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "En classe, lever la main pour parler…",
+              "correctAnswers": [0],
               "explanation": "On attend son tour.",
+              "id": "q6",
               "options": [
                 "Organise la discussion",
                 "Interdit l art",
                 "Coupe la lumière",
                 "Supprime les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "En classe, lever la main pour parler…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Critiquer veut dire parfois…",
+              "correctAnswers": [0],
               "explanation": "On analyse ce qui marche ou non.",
+              "id": "q7",
               "options": [
                 "Observer avec des mots",
                 "Casser l objet",
                 "Crier sur l auteur",
                 "Jeter le tableau"
               ],
-              "correctAnswers": [0]
+              "question": "Critiquer veut dire parfois…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Un avis sur une musique peut citer…",
+              "correctAnswers": [0],
               "explanation": "Le rythme ou les instruments comptent.",
+              "id": "q8",
               "options": [
                 "Le rythme entendu",
                 "La couleur du cartable",
                 "Le menu cantine",
                 "Le numéro de classe"
               ],
-              "correctAnswers": [0]
+              "question": "Un avis sur une musique peut citer…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Changer d avis après échange…",
+              "correctAnswers": [0],
               "explanation": "Écouter les autres enrichit.",
+              "id": "q9",
               "options": [
                 "Peut arriver",
                 "Est interdit",
                 "Efface le musée",
                 "Supprime le son"
               ],
-              "correctAnswers": [0]
+              "question": "Changer d avis après échange…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Respecter l auteur même si on n aime pas…",
+              "correctAnswers": [0],
               "explanation": "On reste poli envers la création.",
+              "id": "q10",
               "options": [
                 "Reste important",
                 "Est inutile",
                 "Efface l image",
                 "Coupe le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Respecter l auteur même si on n aime pas…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "L auteur d une œuvre est…",
+              "correctAnswers": [0, 2],
               "explanation": "C est la personne qui a créé.",
+              "id": "q1",
               "options": [
                 "Celui qui a créé",
                 "Toujours le public",
                 "Le gardien du musée",
                 "Le cartable"
               ],
-              "correctAnswers": [0, 2]
+              "question": "L auteur d une œuvre est…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le nom sur un cartel indique souvent…",
+              "correctAnswers": [0],
               "explanation": "On identifie le créateur.",
+              "id": "q2",
               "options": [
                 "L auteur",
                 "Le prix du sandwich",
                 "L heure de sport",
                 "Le numéro de bus"
               ],
-              "correctAnswers": [0]
+              "question": "Le nom sur un cartel indique souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le public regarde, l auteur a…",
+              "correctAnswers": [0],
               "explanation": "Création et réception sont distinctes.",
+              "id": "q3",
               "options": [
                 "Fabriqué l œuvre",
                 "Peint le musée",
                 "Écrit les maths",
                 "Cuisiné la cantine"
               ],
-              "correctAnswers": [0]
+              "question": "Le public regarde, l auteur a…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une illustration de livre est faite par…",
+              "correctAnswers": [0],
               "explanation": "Un illustrateur dessine.",
+              "id": "q4",
               "options": [
                 "Un illustrateur",
                 "Uniquement le lecteur",
                 "Le cartable",
                 "La cloche"
               ],
-              "correctAnswers": [0]
+              "question": "Une illustration de livre est faite par…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Composer une mélodie, c est un travail…",
+              "correctAnswers": [0],
               "explanation": "On organise des sons.",
+              "id": "q5",
               "options": [
                 "De création sonore",
                 "De course à pied",
                 "De géographie",
                 "De cantine"
               ],
-              "correctAnswers": [0]
+              "question": "Composer une mélodie, c est un travail…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Montrer l auteur en classe aide à…",
+              "correctAnswers": [0],
               "explanation": "On situe qui a fait quoi.",
+              "id": "q6",
               "options": [
                 "Situer la création",
                 "Effacer l image",
                 "Couper le son",
                 "Oublier le public"
               ],
-              "correctAnswers": [0]
+              "question": "Montrer l auteur en classe aide à…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Une œuvre collective a plusieurs…",
+              "correctAnswers": [0],
               "explanation": "Plusieurs personnes peuvent créer.",
+              "id": "q7",
               "options": [
                 "Créateurs",
                 "Musées obligatoires",
                 "Devoirs de maths",
                 "Piscines"
               ],
-              "correctAnswers": [0]
+              "question": "Une œuvre collective a plusieurs…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "L auteur choisit couleurs ou sons pour…",
+              "correctAnswers": [0],
               "explanation": "Il exprime une intention.",
+              "id": "q8",
               "options": [
                 "Exprimer une idée",
                 "Effacer le public",
                 "Fermer l école",
                 "Supprimer le volume"
               ],
-              "correctAnswers": [0]
+              "question": "L auteur choisit couleurs ou sons pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le public peut admirer le talent…",
+              "correctAnswers": [0],
               "explanation": "On reconnaît le travail artistique.",
+              "id": "q9",
               "options": [
                 "De l auteur",
                 "Du cartable",
                 "De la cour",
                 "Du stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Le public peut admirer le talent…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sans auteur connu, on peut quand même…",
+              "correctAnswers": [0],
               "explanation": "L œuvre reste observable.",
+              "id": "q10",
               "options": [
                 "Regarder et décrire",
                 "Casser le cadre",
                 "Interdire l art",
                 "Effacer les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Sans auteur connu, on peut quand même…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour le public, une œuvre est faite pour…",
+              "correctAnswers": [0, 2],
               "explanation": "Elle est montrée et reçue.",
+              "id": "q1",
               "options": [
                 "Être vue ou entendue",
                 "Rester toujours cachée",
                 "Être partagée",
                 "Devenir invisible"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Pour le public, une œuvre est faite pour…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Revoir une affiche plusieurs fois…",
+              "correctAnswers": [0],
               "explanation": "On peut remarquer autre chose.",
+              "id": "q2",
               "options": [
                 "Peut donner de nouvelles idées",
                 "Efface la mémoire",
                 "Coupe le son",
                 "Supprime les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Revoir une affiche plusieurs fois…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Le public et l œuvre se rencontrent…",
+              "correctAnswers": [0],
               "explanation": "Dans une salle, une rue ou une classe.",
+              "id": "q3",
               "options": [
                 "Dans un lieu de présentation",
                 "Uniquement dans l espace",
                 "Jamais sur Terre",
                 "Seulement en maths"
               ],
-              "correctAnswers": [0]
+              "question": "Le public et l œuvre se rencontrent…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Parler de ce qu on a vu en sortant…",
+              "correctAnswers": [0],
               "explanation": "On prolonge la visite.",
+              "id": "q4",
               "options": [
                 "Prolonge l expérience",
                 "Détruit le musée",
                 "Efface l auteur",
                 "Coupe le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Parler de ce qu on a vu en sortant…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Une œuvre peut plaire à certains…",
+              "correctAnswers": [0],
               "explanation": "Les réactions varient.",
+              "id": "q5",
               "options": [
                 "Et moins à d autres",
                 "Et à personne jamais",
                 "Et toujours à tout le monde",
                 "Et jamais à personne"
               ],
-              "correctAnswers": [0]
+              "question": "Une œuvre peut plaire à certains…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Le rôle du public inclut…",
+              "correctAnswers": [0],
               "explanation": "Observer et parfois réagir.",
+              "id": "q6",
               "options": [
                 "Regarder ou écouter",
                 "Casser les cadres",
                 "Peindre sur les murs",
                 "Interdire la musique"
               ],
-              "correctAnswers": [0]
+              "question": "Le rôle du public inclut…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "En classe, devenir mini-public…",
+              "correctAnswers": [0],
               "explanation": "On s entraîne à recevoir l art.",
+              "id": "q7",
               "options": [
                 "S entraîne à recevoir l art",
                 "Efface le programme",
                 "Supprime les images",
                 "Coupe les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "En classe, devenir mini-public…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une affiche vue en voyage change…",
+              "correctAnswers": [0],
               "explanation": "Le lieu change le contexte.",
+              "id": "q8",
               "options": [
                 "Le contexte de regard",
                 "Les tables de multiplication",
                 "Le poids du stylo",
                 "La cloche"
               ],
-              "correctAnswers": [0]
+              "question": "Une affiche vue en voyage change…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Respecter le public, c est…",
+              "correctAnswers": [0],
               "explanation": "On écoute aussi les autres.",
+              "id": "q9",
               "options": [
                 "Écouter leurs idées",
                 "Les empêcher de parler",
                 "Effacer leurs croquis",
                 "Couper leur son"
               ],
-              "correctAnswers": [0]
+              "question": "Respecter le public, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "L œuvre et son public forment…",
+              "correctAnswers": [0],
               "explanation": "Création et regard vont ensemble.",
+              "id": "q10",
               "options": [
                 "Un échange",
                 "Un devoir de sport",
                 "Un sandwich",
                 "Un test sans image"
               ],
-              "correctAnswers": [0]
+              "question": "L œuvre et son public forment…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "L'œuvre et son public"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Synthèse artistique",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Couleur et image vont ensemble car…",
+              "correctAnswers": [0, 2],
               "explanation": "La peinture mélange les deux.",
+              "id": "q1",
               "options": [
                 "Les tableaux utilisent des couleurs",
                 "Le son n existe pas",
                 "On voit des teintes",
                 "Les maths remplacent tout"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Couleur et image vont ensemble car…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le bleu et le jaune mélangés donnent…",
+              "correctAnswers": [0],
               "explanation": "Les couleurs se combinent.",
+              "id": "q2",
               "options": [
                 "Du vert",
                 "Du silence",
                 "Un volume fort",
                 "Une statue"
               ],
-              "correctAnswers": [0]
+              "question": "Le bleu et le jaune mélangés donnent…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une affiche colorée attire…",
+              "correctAnswers": [0],
               "explanation": "Le regard se pose sur les teintes.",
+              "id": "q3",
               "options": [
                 "Le regard",
                 "Uniquement les oreilles",
                 "Le cartable",
                 "La cloche"
               ],
-              "correctAnswers": [0]
+              "question": "Une affiche colorée attire…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Couleur chaude comme le rouge peut…",
+              "correctAnswers": [0],
               "explanation": "Elle semble plus vive.",
+              "id": "q4",
               "options": [
                 "Paraître plus chaude",
                 "Devenir un son",
                 "Effacer l image",
                 "Couper le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Couleur chaude comme le rouge peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un dessin au crayon puis colorié…",
+              "correctAnswers": [0],
               "explanation": "On ajoute de la couleur à la forme.",
+              "id": "q5",
               "options": [
                 "Ajoute des teintes aux formes",
                 "Supprime les lignes",
                 "Devient uniquement son",
                 "Disparaît"
               ],
-              "correctAnswers": [0]
+              "question": "Un dessin au crayon puis colorié…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Contraste entre deux couleurs…",
+              "correctAnswers": [0],
               "explanation": "Elles se détachent l une de l autre.",
+              "id": "q6",
               "options": [
                 "Fait ressortir les formes",
                 "Efface le public",
                 "Coupe la musique",
                 "Ferme le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste entre deux couleurs…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Nommer les couleurs dans une image…",
+              "correctAnswers": [0],
               "explanation": "On précise la description.",
+              "id": "q7",
               "options": [
                 "Aide à décrire",
                 "Interdit l écoute",
                 "Supprime le volume",
                 "Efface les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Nommer les couleurs dans une image…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une photo en noir et blanc…",
+              "correctAnswers": [0],
               "explanation": "Elle n utilise pas les couleurs.",
+              "id": "q8",
               "options": [
                 "Utilise surtout gris et noir",
                 "Utilise toujours le rouge",
                 "Est uniquement sonore",
                 "Est un sandwich"
               ],
-              "correctAnswers": [0]
+              "question": "Une photo en noir et blanc…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Palette du peintre, ce sont…",
+              "correctAnswers": [0],
               "explanation": "Les couleurs qu il utilise.",
+              "id": "q9",
               "options": [
                 "Ses couleurs de travail",
                 "Ses devoirs de maths",
                 "Ses chaussures",
                 "Son cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Palette du peintre, ce sont…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Image et couleur ensemble racontent…",
+              "correctAnswers": [0],
               "explanation": "L ensemble porte un message visuel.",
+              "id": "q10",
               "options": [
                 "Une histoire visuelle",
                 "Uniquement des chiffres",
                 "Rien du tout",
                 "Le menu cantine"
               ],
-              "correctAnswers": [0]
+              "question": "Image et couleur ensemble racontent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Volume et son sont liés car…",
+              "correctAnswers": [0, 2],
               "explanation": "Plus fort ou plus doux change l écoute.",
+              "id": "q1",
               "options": [
                 "Le volume règle l intensité",
                 "Le volume peint les murs",
                 "On entend mieux ou moins",
                 "Le son devient une couleur"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Volume et son sont liés car…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Baisser le volume, c est…",
+              "correctAnswers": [0],
               "explanation": "Le son devient moins fort.",
+              "id": "q2",
               "options": [
                 "Rendre le son plus doux",
                 "Effacer l image",
                 "Peindre en bleu",
                 "Couper la lumière"
               ],
-              "correctAnswers": [0]
+              "question": "Baisser le volume, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un son trop fort peut…",
+              "correctAnswers": [0],
               "explanation": "Il gêne les oreilles.",
+              "id": "q3",
               "options": [
                 "Gêner l écoute",
                 "Améliorer toujours la vue",
                 "Colorier le tableau",
                 "Fermer le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Un son trop fort peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Écouter une séquence puis en parler…",
+              "correctAnswers": [0],
               "explanation": "On relie son et mots.",
+              "id": "q4",
               "options": [
                 "Relie son et discussion",
                 "Efface les couleurs",
                 "Supprime l image",
                 "Interdit le regard"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter une séquence puis en parler…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Silence entre deux sons…",
+              "correctAnswers": [0],
               "explanation": "On sépare les moments.",
+              "id": "q5",
               "options": [
                 "Marque une pause",
                 "Peint un portrait",
                 "Devient rouge",
                 "Efface le public"
               ],
-              "correctAnswers": [0]
+              "question": "Silence entre deux sons…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Volume adapté en classe permet…",
+              "correctAnswers": [0],
               "explanation": "Tous entendent sans crier.",
+              "id": "q6",
               "options": [
                 "D entendre confortablement",
                 "De peindre les murs",
                 "D effacer l auteur",
                 "De couper la lumière"
               ],
-              "correctAnswers": [0]
+              "question": "Volume adapté en classe permet…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Un extrait musical a un volume…",
+              "correctAnswers": [0],
               "explanation": "Il peut être réglé.",
+              "id": "q7",
               "options": [
                 "Réglable",
                 "Toujours invisible",
                 "Toujours une image",
                 "Toujours un devoir"
               ],
-              "correctAnswers": [0]
+              "question": "Un extrait musical a un volume…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Parler du volume, c est parler…",
+              "correctAnswers": [0],
               "explanation": "De la force du son.",
+              "id": "q8",
               "options": [
                 "De la force du son",
                 "De la couleur du stylo",
                 "Du poids du cartable",
                 "De la cloche"
               ],
-              "correctAnswers": [0]
+              "question": "Parler du volume, c est parler…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Son et volume ensemble servent à…",
+              "correctAnswers": [0],
               "explanation": "On perçoit une œuvre sonore.",
+              "id": "q9",
               "options": [
                 "Entendre une œuvre",
                 "Effacer une peinture",
                 "Supprimer le public",
                 "Remplacer les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Son et volume ensemble servent à…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Après écoute, dessiner des lignes au rythme…",
+              "correctAnswers": [0],
               "explanation": "On lie oreille et main.",
+              "id": "q10",
               "options": [
                 "Lie son et image",
                 "Efface le musée",
                 "Coupe les couleurs",
                 "Supprime le public"
               ],
-              "correctAnswers": [0]
+              "question": "Après écoute, dessiner des lignes au rythme…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Image et émotion peuvent aller de pair…",
+              "correctAnswers": [0, 2],
               "explanation": "Ce qu on voit peut toucher.",
+              "id": "q1",
               "options": [
                 "Une scène joyeuse peut réjouir",
                 "Une image ne produit jamais rien",
                 "Une scène triste peut toucher",
                 "Une image remplace le sport"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Image et émotion peuvent aller de pair…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Couleurs vives peuvent sembler…",
+              "correctAnswers": [0],
               "explanation": "Elles dynamisent l image.",
+              "id": "q2",
               "options": [
                 "Énergiques",
                 "Silencieuses",
                 "Sans forme",
                 "Sans public"
               ],
-              "correctAnswers": [0]
+              "question": "Couleurs vives peuvent sembler…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un personnage qui sourit sur une affiche…",
+              "correctAnswers": [0],
               "explanation": "Le visage guide le ressenti.",
+              "id": "q3",
               "options": [
                 "Peut paraître content",
                 "Devient un son fort",
                 "Disparaît toujours",
                 "Efface le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Un personnage qui sourit sur une affiche…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Une image sombre peut…",
+              "correctAnswers": [0],
               "explanation": "La lumière faible change l ambiance.",
+              "id": "q4",
               "options": [
                 "Sembler plus grave",
                 "Devenir une mélodie seule",
                 "Supprimer le public",
                 "Peindre le cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Une image sombre peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Relier une musique et un dessin…",
+              "correctAnswers": [0],
               "explanation": "Deux sens travaillent ensemble.",
+              "id": "q5",
               "options": [
                 "Deux sens ensemble",
                 "Interdit toujours",
                 "Efface les couleurs",
                 "Coupe les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Relier une musique et un dessin…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dire cette image me calme…",
+              "correctAnswers": [0],
               "explanation": "On exprime un ressenti visuel.",
+              "id": "q6",
               "options": [
                 "Exprime un ressenti",
                 "Efface l auteur",
                 "Coupe le son",
                 "Ferme l école"
               ],
-              "correctAnswers": [0]
+              "question": "Dire cette image me calme…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Formes arrondies peuvent paraître…",
+              "correctAnswers": [0],
               "explanation": "Les formes influencent l impression.",
+              "id": "q7",
               "options": [
                 "Plus douces",
                 "Toujours bruyantes",
                 "Sans couleur",
                 "Sans public"
               ],
-              "correctAnswers": [0]
+              "question": "Formes arrondies peuvent paraître…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Image forte plus son doux…",
+              "correctAnswers": [0],
               "explanation": "Contraste visuel et sonore.",
+              "id": "q8",
               "options": [
                 "Crée un contraste",
                 "Efface tout",
                 "Supprime le musée",
                 "Interdit l art"
               ],
-              "correctAnswers": [0]
+              "question": "Image forte plus son doux…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En classe, montrer image puis musique…",
+              "correctAnswers": [0],
               "explanation": "On enrichit la perception.",
+              "id": "q9",
               "options": [
                 "Enrichit la perception",
                 "Supprime les couleurs",
                 "Efface le volume",
                 "Interdit de parler"
               ],
-              "correctAnswers": [0]
+              "question": "En classe, montrer image puis musique…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Synthèse image-émotion, c est…",
+              "correctAnswers": [0],
               "explanation": "Lier ce qu on voit et ressent.",
+              "id": "q10",
               "options": [
                 "Lier vue et ressenti",
                 "Oublier le public",
                 "Casser le cadre",
                 "Effacer les sons"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse image-émotion, c est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Couleur et lumière dans une image…",
+              "correctAnswers": [0, 2],
               "explanation": "La clarté change la lecture.",
+              "id": "q1",
               "options": [
                 "Changent l ambiance",
                 "Suppriment toujours le son",
                 "Guident le regard",
                 "Effacent le public"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Couleur et lumière dans une image…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Zone éclairée sur un tableau…",
+              "correctAnswers": [0],
               "explanation": "La lumière attire l œil.",
+              "id": "q2",
               "options": [
                 "Attire le regard",
                 "Coupe le volume",
                 "Devient un sandwich",
                 "Efface les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Zone éclairée sur un tableau…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ombre sur un dessin donne…",
+              "correctAnswers": [0],
               "explanation": "On sent le relief.",
+              "id": "q3",
               "options": [
                 "Du relief",
                 "Uniquement du bruit",
                 "Un devoir de maths",
                 "Un cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Ombre sur un dessin donne…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Couleur claire sur fond sombre…",
+              "correctAnswers": [0],
               "explanation": "Le contraste fait ressortir.",
+              "id": "q4",
               "options": [
                 "Ressort davantage",
                 "Disparaît toujours",
                 "Devient son",
                 "Ferme le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Couleur claire sur fond sombre…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Soleil dans un paysage peint…",
+              "correctAnswers": [0],
               "explanation": "Source de lumière visible.",
+              "id": "q5",
               "options": [
                 "Apporte de la lumière",
                 "Coupe la musique",
                 "Efface le public",
                 "Supprime les lignes"
               ],
-              "correctAnswers": [0]
+              "question": "Soleil dans un paysage peint…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Lumière du projecteur sur une affiche…",
+              "correctAnswers": [0],
               "explanation": "Toute la classe voit.",
+              "id": "q6",
               "options": [
                 "Permet de bien voir",
                 "Peint les murs",
                 "Efface les couleurs",
                 "Supprime le son"
               ],
-              "correctAnswers": [0]
+              "question": "Lumière du projecteur sur une affiche…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Nuit bleue dans une image…",
+              "correctAnswers": [0],
               "explanation": "Teinte et obscurité ensemble.",
+              "id": "q7",
               "options": [
                 "Mélange couleur et faible lumière",
                 "Remplace le volume",
                 "Efface l auteur",
                 "Interdit le regard"
               ],
-              "correctAnswers": [0]
+              "question": "Nuit bleue dans une image…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Reflet sur l eau peinte…",
+              "correctAnswers": [0],
               "explanation": "La lumière se répète.",
+              "id": "q8",
               "options": [
                 "Montre la lumière",
                 "Devient un rythme",
                 "Supprime le public",
                 "Coupe les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Reflet sur l eau peinte…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Couleur plus claire semble parfois…",
+              "correctAnswers": [0],
               "explanation": "La lumière influence la teinte.",
+              "id": "q9",
               "options": [
                 "Plus proche",
                 "Plus bruyante",
                 "Sans image",
                 "Sans public"
               ],
-              "correctAnswers": [0]
+              "question": "Couleur plus claire semble parfois…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lumière et couleur ensemble…",
+              "correctAnswers": [0],
               "explanation": "Ils construisent l image.",
+              "id": "q10",
               "options": [
                 "Construisent l atmosphère visuelle",
                 "Remplacent les maths",
                 "Effacent le son",
                 "Suppriment le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Lumière et couleur ensemble…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Son et rythme en musique…",
+              "correctAnswers": [0, 2],
               "explanation": "Le tempo structure l écoute.",
+              "id": "q1",
               "options": [
                 "Organisent le morceau",
                 "Peignent toujours les murs",
                 "Peuvent faire bouger",
                 "Effacent les couleurs"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Son et rythme en musique…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Battre des mains au tempo…",
+              "correctAnswers": [0],
               "explanation": "On suit le rythme.",
+              "id": "q2",
               "options": [
                 "Suit le rythme",
                 "Peint un tableau",
                 "Efface l image",
                 "Coupe la lumière"
               ],
-              "correctAnswers": [0]
+              "question": "Battre des mains au tempo…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Rythme lent peut…",
+              "correctAnswers": [0],
               "explanation": "Le tempo calme.",
+              "id": "q3",
               "options": [
                 "Calmer",
                 "Devenir rouge",
                 "Supprimer le public",
                 "Fermer le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Rythme lent peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Rythme rapide peut…",
+              "correctAnswers": [0],
               "explanation": "On a envie de bouger.",
+              "id": "q4",
               "options": [
                 "Donner de l énergie",
                 "Effacer les formes",
                 "Couper les couleurs",
                 "Supprimer l auteur"
               ],
-              "correctAnswers": [0]
+              "question": "Rythme rapide peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Silence fait partie…",
+              "correctAnswers": [0],
               "explanation": "Les pauses comptent.",
+              "id": "q5",
               "options": [
                 "De la musique aussi",
                 "Uniquement des images",
                 "Du cartable",
                 "De la cantine"
               ],
-              "correctAnswers": [0]
+              "question": "Silence fait partie…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Marquer le rythme avec des traits…",
+              "correctAnswers": [0],
               "explanation": "On dessine ce qu on entend.",
+              "id": "q6",
               "options": [
                 "Relie son et dessin",
                 "Efface le volume",
                 "Supprime le public",
                 "Interdit l oreille"
               ],
-              "correctAnswers": [0]
+              "question": "Marquer le rythme avec des traits…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Instruments différents…",
+              "correctAnswers": [0],
               "explanation": "Chacun a un timbre.",
+              "id": "q7",
               "options": [
                 "Ont des sons variés",
                 "Ont tous la même couleur",
                 "Ne produisent jamais de son",
                 "Peignent les murs"
               ],
-              "correctAnswers": [0]
+              "question": "Instruments différents…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Chorus répété dans une chanson…",
+              "correctAnswers": [0],
               "explanation": "Une partie revient.",
+              "id": "q8",
               "options": [
                 "Revient plusieurs fois",
                 "Efface l image",
                 "Coupe la lumière",
                 "Supprime le public"
               ],
-              "correctAnswers": [0]
+              "question": "Chorus répété dans une chanson…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Écouter puis classer rapide ou lent…",
+              "correctAnswers": [0],
               "explanation": "On analyse le tempo.",
+              "id": "q9",
               "options": [
                 "Analyse le tempo",
                 "Peint en bleu",
                 "Efface le cartel",
                 "Ferme la classe"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter puis classer rapide ou lent…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Son et rythme avec une image…",
+              "correctAnswers": [0],
               "explanation": "On peut illustrer la musique.",
+              "id": "q10",
               "options": [
                 "Peut inspirer un dessin",
                 "Interdit toujours",
                 "Efface le musée",
                 "Supprime les teintes"
               ],
-              "correctAnswers": [0]
+              "question": "Son et rythme avec une image…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Volume et écoute attentive…",
+              "correctAnswers": [0, 2],
               "explanation": "On règle le son pour bien entendre.",
+              "id": "q1",
               "options": [
                 "Vont ensemble en classe",
                 "Interdisent les images",
                 "Demandent parfois silence",
                 "Effacent les couleurs"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Volume et écoute attentive…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Trop bas, on n entend pas…",
+              "correctAnswers": [0],
               "explanation": "Il faut ajuster.",
+              "id": "q2",
               "options": [
                 "Il faut monter un peu",
                 "Il faut peindre",
                 "Il faut courir",
                 "Il faut fermer les yeux"
               ],
-              "correctAnswers": [0]
+              "question": "Trop bas, on n entend pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Trop haut, on peut…",
+              "correctAnswers": [0],
               "explanation": "Le confort compte.",
+              "id": "q3",
               "options": [
                 "Être gêné",
                 "Mieux voir les couleurs",
                 "Effacer l auteur",
                 "Agrandir le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Trop haut, on peut…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Écoute attentive, c est…",
+              "correctAnswers": [0],
               "explanation": "On se concentre sur le son.",
+              "id": "q4",
               "options": [
                 "Se concentrer sur le son",
                 "Regarder sans entendre",
                 "Peindre le cartable",
                 "Crier"
               ],
-              "correctAnswers": [0]
+              "question": "Écoute attentive, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Après écoute, dire fort ou doux…",
+              "correctAnswers": [0],
               "explanation": "On parle du volume entendu.",
+              "id": "q5",
               "options": [
                 "Parle du volume",
                 "Efface l image",
                 "Supprime le rythme",
                 "Interdit le public"
               ],
-              "correctAnswers": [0]
+              "question": "Après écoute, dire fort ou doux…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Casque en atelier protège…",
+              "correctAnswers": [0],
               "explanation": "Chacun entend à son niveau.",
+              "id": "q6",
               "options": [
                 "L écoute individuelle",
                 "Les tableaux du musée",
                 "Le cartable",
                 "La cour"
               ],
-              "correctAnswers": [0]
+              "question": "Casque en atelier protège…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Volume constant aide à…",
+              "correctAnswers": [0],
               "explanation": "On suit le morceau.",
+              "id": "q7",
               "options": [
                 "Suivre la musique",
                 "Peindre les murs",
                 "Effacer les formes",
                 "Supprimer le public"
               ],
-              "correctAnswers": [0]
+              "question": "Volume constant aide à…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Parler du son entendu…",
+              "correctAnswers": [0],
               "explanation": "On met des mots sur l oreille.",
+              "id": "q8",
               "options": [
                 "Met des mots sur l écoute",
                 "Efface les couleurs",
                 "Coupe la lumière",
                 "Ferme le stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Parler du son entendu…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Volume et respect des autres…",
+              "correctAnswers": [0],
               "explanation": "On ne nuit pas aux voisins.",
+              "id": "q9",
               "options": [
                 "On règle pour ne pas gêner",
                 "On crie toujours",
                 "On casse les œuvres",
                 "On efface l art"
               ],
-              "correctAnswers": [0]
+              "question": "Volume et respect des autres…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bilan volume-écoute en arts…",
+              "correctAnswers": [0],
               "explanation": "On apprend à mieux entendre.",
+              "id": "q10",
               "options": [
                 "Apprend à écouter l œuvre sonore",
                 "Supprime les images",
                 "Efface le public",
                 "Interdit les couleurs"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan volume-écoute en arts…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Synthèse visuelle, on combine…",
+              "correctAnswers": [0, 2],
               "explanation": "Formes, couleurs et lumière.",
+              "id": "q1",
               "options": [
                 "Formes et couleurs",
                 "Uniquement le volume",
                 "Lignes et teintes",
                 "Devoirs de sport"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Synthèse visuelle, on combine…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Affiche maison avec titre et dessin…",
+              "correctAnswers": [0],
               "explanation": "Texte et image ensemble.",
+              "id": "q2",
               "options": [
                 "Mélange texte et image",
                 "Est uniquement son",
                 "Efface le public",
                 "Supprime le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Affiche maison avec titre et dessin…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Collage de papiers colorés…",
+              "correctAnswers": [0],
               "explanation": "Plusieurs matériaux visuels.",
+              "id": "q3",
               "options": [
                 "Combine matières et couleurs",
                 "Devient un concert",
                 "Coupe le son",
                 "Ferme le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Collage de papiers colorés…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Plan puis couleur dans un croquis…",
+              "correctAnswers": [0],
               "explanation": "Étapes qui s additionnent.",
+              "id": "q4",
               "options": [
                 "S additionnent",
                 "S effacent",
                 "Devient silence",
                 "Supprime l auteur"
               ],
-              "correctAnswers": [0]
+              "question": "Plan puis couleur dans un croquis…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Harmonie de couleurs veut dire…",
+              "correctAnswers": [0],
               "explanation": "Les teintes vont bien ensemble.",
+              "id": "q5",
               "options": [
                 "Teintes qui s accordent",
                 "Volume très fort",
                 "Image invisible",
                 "Public absent"
               ],
-              "correctAnswers": [0]
+              "question": "Harmonie de couleurs veut dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Point focal dans une image…",
+              "correctAnswers": [0],
               "explanation": "L endroit où l œil va d abord.",
+              "id": "q6",
               "options": [
                 "Où le regard va en premier",
                 "Où le son est nul",
                 "Où le cartable est",
                 "Où la cloche sonne"
               ],
-              "correctAnswers": [0]
+              "question": "Point focal dans une image…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Équilibre gauche-droite dans un dessin…",
+              "correctAnswers": [0],
               "explanation": "La composition est réfléchie.",
+              "id": "q7",
               "options": [
                 "Organise la composition",
                 "Coupe la musique",
                 "Efface les teintes",
                 "Supprime le public"
               ],
-              "correctAnswers": [0]
+              "question": "Équilibre gauche-droite dans un dessin…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ajouter une bordure colorée…",
+              "correctAnswers": [0],
               "explanation": "On finit la présentation visuelle.",
+              "id": "q8",
               "options": [
                 "Achève la présentation",
                 "Efface le centre",
                 "Devient un rythme",
                 "Supprime l auteur"
               ],
-              "correctAnswers": [0]
+              "question": "Ajouter une bordure colorée…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Revoir son affiche avant exposition…",
+              "correctAnswers": [0],
               "explanation": "On vérifie l ensemble.",
+              "id": "q9",
               "options": [
                 "Vérifie l ensemble visuel",
                 "Coupe le volume",
                 "Efface le musée",
                 "Interdit les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Revoir son affiche avant exposition…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Synthèse visuelle en classe montre…",
+              "correctAnswers": [0],
               "explanation": "Plusieurs choix graphiques réunis.",
+              "id": "q10",
               "options": [
                 "Plusieurs éléments visuels réunis",
                 "Uniquement des chiffres",
                 "Rien",
                 "Le menu"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse visuelle en classe montre…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Synthèse sonore, on assemble…",
+              "correctAnswers": [0, 2],
               "explanation": "Sons, rythmes et volumes.",
+              "id": "q1",
               "options": [
                 "Différents sons",
                 "Uniquement des couleurs",
                 "Rythme et mélodie",
                 "Tables de multiplication"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Synthèse sonore, on assemble…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Superposer voix et percussion en écoute…",
+              "correctAnswers": [0],
               "explanation": "Plusieurs layers sonores.",
+              "id": "q2",
               "options": [
                 "Entend plusieurs layers",
                 "Peint un mur",
                 "Efface l image",
                 "Supprime le public"
               ],
-              "correctAnswers": [0]
+              "question": "Superposer voix et percussion en écoute…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commencer doux puis plus fort…",
+              "correctAnswers": [0],
               "explanation": "Le volume évolue.",
+              "id": "q3",
               "options": [
                 "Volume qui évolue",
                 "Couleur qui disparaît",
                 "Image fixe seule",
                 "Public qui part"
               ],
-              "correctAnswers": [0]
+              "question": "Commencer doux puis plus fort…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Finir par un silence…",
+              "correctAnswers": [0],
               "explanation": "La pause conclut.",
+              "id": "q4",
               "options": [
                 "Conclut le morceau",
                 "Peint en rouge",
                 "Efface le cartel",
                 "Supprime les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Finir par un silence…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Parler des instruments entendus…",
+              "correctAnswers": [0],
               "explanation": "On nomme les timbres.",
+              "id": "q5",
               "options": [
                 "Nomme les timbres",
                 "Efface la lumière",
                 "Coupe les couleurs",
                 "Ferme le stylo"
               ],
-              "correctAnswers": [0]
+              "question": "Parler des instruments entendus…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Rythme plus serré à la fin…",
+              "correctAnswers": [0],
               "explanation": "Le tempo accélère parfois.",
+              "id": "q6",
               "options": [
                 "Accélère parfois",
                 "Devient une affiche",
                 "Supprime l auteur",
                 "Efface le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Rythme plus serré à la fin…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Écouter deux extraits et comparer…",
+              "correctAnswers": [0],
               "explanation": "On synthétise en comparant.",
+              "id": "q7",
               "options": [
                 "Compare deux œuvres sonores",
                 "Peint les murs",
                 "Efface le public",
                 "Supprime le regard"
               ],
-              "correctAnswers": [0]
+              "question": "Écouter deux extraits et comparer…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Dessiner des vagues pour le son…",
+              "correctAnswers": [0],
               "explanation": "Image qui traduit l écoute.",
+              "id": "q8",
               "options": [
                 "Traduit le son en traits",
                 "Efface le volume",
                 "Supprime le rythme",
                 "Interdit l oreille"
               ],
-              "correctAnswers": [0]
+              "question": "Dessiner des vagues pour le son…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Volume plus faible sur une voix…",
+              "correctAnswers": [0],
               "explanation": "Elle passe en arrière-plan.",
+              "id": "q9",
               "options": [
                 "Passe en arrière-plan",
                 "Devient rouge",
                 "Efface le tempo",
                 "Supprime le public"
               ],
-              "correctAnswers": [0]
+              "question": "Volume plus faible sur une voix…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Synthèse sonore en arts, c est…",
+              "correctAnswers": [0],
               "explanation": "Comprendre un morceau dans son ensemble.",
+              "id": "q10",
               "options": [
                 "Voir le morceau comme un tout",
                 "Oublier le rythme",
                 "Effacer les couleurs",
                 "Interdit l image"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse sonore en arts, c est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Image et son ensemble en classe…",
+              "correctAnswers": [0, 2],
               "explanation": "On peut les montrer l un après l autre.",
+              "id": "q1",
               "options": [
                 "On peut les enchaîner",
                 "Ils ne vont jamais ensemble",
                 "Ils enrichissent la leçon",
                 "Ils remplacent le stylo"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Image et son ensemble en classe…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Film court avec musique…",
+              "correctAnswers": [0],
               "explanation": "Image et son synchronisés.",
+              "id": "q2",
               "options": [
                 "Combine image et son",
                 "Est sans couleur",
                 "Efface le public",
                 "Supprime le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Film court avec musique…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Dessiner en écoutant…",
+              "correctAnswers": [0],
               "explanation": "Main et oreille travaillent.",
+              "id": "q3",
               "options": [
                 "Relie écoute et trait",
                 "Efface le musée",
                 "Coupe les teintes",
                 "Supprime l auteur"
               ],
-              "correctAnswers": [0]
+              "question": "Dessiner en écoutant…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Affiche de concert montre…",
+              "correctAnswers": [0],
               "explanation": "Visuel pour annoncer le son.",
+              "id": "q4",
               "options": [
                 "Visuel et titre du show",
                 "Uniquement des maths",
                 "Rien",
                 "Le cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Affiche de concert montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Silence puis image puis musique…",
+              "correctAnswers": [0],
               "explanation": "Trois temps de présentation.",
+              "id": "q5",
               "options": [
                 "Structure la séance",
                 "Efface tout",
                 "Interdit le public",
                 "Supprime les formes"
               ],
-              "correctAnswers": [0]
+              "question": "Silence puis image puis musique…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Couleur chaude plus musique lente…",
+              "correctAnswers": [0],
               "explanation": "Ambiances qui peuvent s accorder.",
+              "id": "q6",
               "options": [
                 "Peuvent s accorder",
                 "Sont impossibles",
                 "Effacent le musée",
                 "Coupent la lumière"
               ],
-              "correctAnswers": [0]
+              "question": "Couleur chaude plus musique lente…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Parler de ce qu on voit et entend…",
+              "correctAnswers": [0],
               "explanation": "Deux sens dans la discussion.",
+              "id": "q7",
               "options": [
                 "Deux sens dans l échange",
                 "Interdit",
                 "Efface l auteur",
                 "Supprime le cartel"
               ],
-              "correctAnswers": [0]
+              "question": "Parler de ce qu on voit et entend…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Projecteur pour image, enceinte pour son…",
+              "correctAnswers": [0],
               "explanation": "Deux outils complémentaires.",
+              "id": "q8",
               "options": [
                 "Deux outils différents",
                 "Un seul outil identique",
                 "Aucun outil",
                 "Un cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Projecteur pour image, enceinte pour son…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Créer une affiche pour un morceau…",
+              "correctAnswers": [0],
               "explanation": "L image annonce le son.",
+              "id": "q9",
               "options": [
                 "Annonce la musique",
                 "Remplace l écoute",
                 "Efface le volume",
                 "Supprime le public"
               ],
-              "correctAnswers": [0]
+              "question": "Créer une affiche pour un morceau…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Image-son ensemble, objectif…",
+              "correctAnswers": [0],
               "explanation": "Comprendre une œuvre multisensorielle.",
+              "id": "q10",
               "options": [
                 "Mieux percevoir l œuvre",
                 "Oublier les couleurs",
                 "Effacer le rythme",
                 "Fermer le musée"
               ],
-              "correctAnswers": [0]
+              "question": "Image-son ensemble, objectif…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bilan artistique en 5e, on retient…",
+              "correctAnswers": [0, 2],
               "explanation": "Couleur, volume, image et son.",
+              "id": "q1",
               "options": [
                 "Couleur et image",
                 "Uniquement les tables",
                 "Volume et son",
                 "Le menu cantine"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Bilan artistique en 5e, on retient…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Montrer une œuvre au public, c est…",
+              "correctAnswers": [0],
               "explanation": "Partager pour qu on la reçoive.",
+              "id": "q2",
               "options": [
                 "La partager",
                 "La cacher",
                 "La détruire",
                 "L oublier"
               ],
-              "correctAnswers": [0]
+              "question": "Montrer une œuvre au public, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Musée simplement, c est…",
+              "correctAnswers": [0],
               "explanation": "Un lieu pour voir des œuvres.",
+              "id": "q3",
               "options": [
                 "Voir des œuvres calmement",
                 "Courir sans regarder",
                 "Faire uniquement des maths",
                 "Ne jamais parler"
               ],
-              "correctAnswers": [0]
+              "question": "Musée simplement, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Volume en musique, c est…",
+              "correctAnswers": [0],
               "explanation": "La force du son.",
+              "id": "q4",
               "options": [
                 "L intensité du son",
                 "La couleur du mur",
                 "Le poids du stylo",
                 "La taille du cartable"
               ],
-              "correctAnswers": [0]
+              "question": "Volume en musique, c est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Couleur en arts plastiques…",
+              "correctAnswers": [0],
               "explanation": "Teinte visible sur l image.",
+              "id": "q5",
               "options": [
                 "Teinte sur l œuvre visuelle",
                 "Bruit du couloir",
                 "Numéro de classe",
                 "Heure de sport"
               ],
-              "correctAnswers": [0]
+              "question": "Couleur en arts plastiques…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Image fixe ou animée…",
+              "correctAnswers": [0],
               "explanation": "On regarde une représentation.",
+              "id": "q6",
               "options": [
                 "Se regarde",
                 "S écoute seule",
                 "Se mange",
                 "Disparaît toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Image fixe ou animée…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Son en classe peut être…",
+              "correctAnswers": [0],
               "explanation": "Musique ou bruit organisé.",
+              "id": "q7",
               "options": [
                 "Musique ou sons choisis",
                 "Uniquement silence",
                 "Un devoir de géo",
                 "Un sandwich"
               ],
-              "correctAnswers": [0]
+              "question": "Son en classe peut être…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Public et œuvre…",
+              "correctAnswers": [0],
               "explanation": "Rencontre entre création et regard.",
+              "id": "q8",
               "options": [
                 "Se rencontrent",
                 "Ne se voient jamais",
                 "Effacent les couleurs",
                 "Suppriment le volume"
               ],
-              "correctAnswers": [0]
+              "question": "Public et œuvre…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Synthèse veut dire…",
+              "correctAnswers": [0],
               "explanation": "Rassembler plusieurs éléments.",
+              "id": "q9",
               "options": [
                 "Rassembler ce qu on a appris",
                 "Tout oublier",
                 "Tout casser",
                 "Ne plus créer"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse veut dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Arts et société en 5e, on apprend surtout…",
+              "correctAnswers": [0],
               "explanation": "Comment on montre et reçoit l art.",
+              "id": "q10",
               "options": [
                 "Montrer et regarder l art",
                 "La sociologie complexe",
                 "Recopier la 6e",
                 "Ignorer le son"
               ],
-              "correctAnswers": [0]
+              "question": "Arts et société en 5e, on apprend surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Synthèse artistique"
     }
-  ]
+  ],
+  "year": "5e"
 }

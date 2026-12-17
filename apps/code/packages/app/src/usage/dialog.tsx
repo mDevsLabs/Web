@@ -362,9 +362,7 @@ export function UsageDialogContent(props: {
                 <Divider />
                 <Item>
                   <div class="flex items-center justify-between self-stretch">
-                    <Line class="font-[530] text-v2-text-text-base">
-                      Génération d'images ({account().images?.usedToday ?? 0} / {account().images?.dailyLimit ?? 0})
-                    </Line>
+                    <Line class="font-[530] text-v2-text-text-base">Génération d'images</Line>
                     <Spend status={`${imgPct()}% consommé`} reached={imgPct() >= 100}>
                       {account().images?.resetsAt
                         ? `Réinit. ${format.shortTime(account().images!.resetsAt!)}`
@@ -376,18 +374,11 @@ export function UsageDialogContent(props: {
                 <Divider />
                 <Item>
                   <div class="flex items-center justify-between self-stretch">
-                    <Line class="font-[530] text-v2-text-text-base">
-                      Audio & Synthèse vocale
-                      {typeof account().speech?.transcriptionDailyMinutesLimit === "number"
-                        ? ` · ${account().speech!.transcriptionDailyMinutesLimit} min/j`
-                        : ""}
-                    </Line>
+                    <Line class="font-[530] text-v2-text-text-base">Audio & Synthèse vocale</Line>
                     <Spend status={`${speechPct()}% consommé`} reached={speechPct() >= 90}>
-                      {`${account().speech?.requestsCount ?? 0} req · ${
-                        account().speech?.resetsAt
-                          ? `Réinit. ${format.shortTime(account().speech!.resetsAt!)}`
-                          : `Réinit. ${format.shortTime(account().ai.resetsAt)}`
-                      }`}
+                      {account().speech?.resetsAt
+                        ? `Réinit. ${format.shortTime(account().speech!.resetsAt!)}`
+                        : `Réinit. ${format.shortTime(account().ai.resetsAt)}`}
                     </Spend>
                   </div>
                   <Track fill={speechPct() / 100} reached={speechPct() >= 90} />
@@ -400,7 +391,7 @@ export function UsageDialogContent(props: {
                       status={`${storagePct()}% consommé`}
                       reached={Boolean(account().storage?.overLimit) || storagePct() >= 90}
                     >
-                      {`${account().storage?.filesCount ?? 0} fichier${(account().storage?.filesCount ?? 0) > 1 ? "s" : ""}`}
+                      Quota du compte
                     </Spend>
                   </div>
                   <Track

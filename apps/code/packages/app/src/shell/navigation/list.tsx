@@ -460,15 +460,19 @@ function SectionView(props: {
   const projectLeading = (heading: Extract<SectionHeading, { type: "project" }>) => {
     const ctx = global.serverCtx(heading.server)
 
-    const project = ctx?.projects.list().find((item) => item.id === heading.projectID)
-
     const first = props.section.rows.find((row) => row.kind === "session")
 
-    const directory = project?.worktree ?? (first?.kind === "session" ? first.session.directory : undefined)
+    const firstDirectory = first?.kind === "session" ? first.session.directory : undefined
+
+    const project =
+      (heading.projectID === "global" && firstDirectory ? ctx?.projects.forDirectory(firstDirectory) : undefined) ??
+      ctx?.projects.list().find((item) => item.id === heading.projectID)
+
+    const directory = project?.worktree ?? firstDirectory
 
     if (!heading.projectID || !directory) return
 
-    return <SessionTabAvatarView project={project} directory={directory} unread={false} />
+    return <SessionTabAvatarView project={project} projectID={heading.projectID} directory={directory} unread={false} />
   }
 
   const leading = () => {

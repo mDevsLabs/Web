@@ -1,2713 +1,2754 @@
 {
+  "flashcards": [
+    {
+      "answer": "Subjectivité / Expression des sentiments",
+      "hint": "Le lyrisme met en scène une voix personnelle et émotionnelle.",
+      "id": "2nde-francais-02-fc-1",
+      "question": "Quels traits sont associés au poème lyrique ?"
+    },
+    {
+      "answer": "Pronoms personnels (je, me, mon) / Adjectifs de sentiment",
+      "hint": "Je et lexique affectif marquent la subjectivité.",
+      "id": "2nde-francais-02-fc-2",
+      "question": "Quels indices signalent la subjectivité ?"
+    },
+    {
+      "answer": "Reflet des états d'âme / Exprimer la mélancolie",
+      "hint": "Paysage et sentiment se répondent ( correspondances ).",
+      "id": "2nde-francais-02-fc-3",
+      "question": "Dans le lyrisme romantique, la nature sert souvent à :"
+    },
+    {
+      "answer": "Méditations sur le temps / Nostalgie",
+      "hint": "Le temps qui passe structure les Méditations.",
+      "id": "2nde-francais-02-fc-4",
+      "question": "Chez Lamartine, on retrouve souvent :"
+    }
+  ],
   "id": "2nde-francais-02",
-  "year": "2nde",
-  "subject": "francais",
-  "title": "La poésie",
   "order": 2,
+  "subject": "francais",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Le lyrisme » et « Images et rythmes »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Le lyrisme",
+      "Unité 2 — Images et rythmes",
+      "Le lyrisme met en scène une voix personnelle et émotionnelle.",
+      "Je et lexique affectif marquent la subjectivité.",
+      "Paysage et sentiment se répondent ( correspondances )."
+    ],
+    "summary": "Synthèse de Français (2nde) sur « La poésie » : Le lyrisme et Images et rythmes.",
+    "title": "La poésie"
+  },
+  "title": "La poésie",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Le lyrisme",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Origine et définition du lyrisme",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Le lyrisme met en scène une voix personnelle et émotionnelle.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels traits sont associés au poème lyrique ?",
               "options": [
                 "Subjectivité",
                 "Description neutre de manuel",
                 "Expression des sentiments",
                 "Argumentation juridique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Le lyrisme met en scène une voix personnelle et émotionnelle."
+              "question": "Quels traits sont associés au poème lyrique ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Héritage grec : poésie chantée, souvent à la lyre.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le terme « lyrisme » renvoie à l'idée de :",
               "options": [
                 "Chant et expression personnelle",
                 "Récit historique objectif",
                 "Théâtre dialogué",
                 "Pamphlet politique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Héritage grec : poésie chantée, souvent à la lyre."
+              "question": "Le terme « lyrisme » renvoie à l'idée de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On distingue le sujet parlant du sujet de l'enoncé.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le « je » lyrique est :",
               "options": [
                 "Une instance subjective d'énonciation",
                 "Toujours le poète biographique",
                 "Un narrateur de roman",
                 "Un personnage comique"
               ],
-              "correctAnswers": [0],
-              "explanation": "On distingue le sujet parlant du sujet de l'enoncé."
+              "question": "Le « je » lyrique est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Joie, tristesse, nostalgie structurent le poème.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Quel objet privilégie souvent le lyrisme ?",
               "options": [
                 "Les émotions",
                 "Un mode d'emploi",
                 "Un compte rendu sportif",
                 "Une notice technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Joie, tristesse, nostalgie structurent le poème."
+              "question": "Quel objet privilégie souvent le lyrisme ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'élégie est un sous-genre lyrique de deuil.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le lyrisme elegiaque exprime surtout :",
               "options": [
                 "La douleur ou la perte",
                 "La joie carnavalesque",
                 "L'instruction civique",
                 "La description cartographique"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'élégie est un sous-genre lyrique de deuil."
+              "question": "Le lyrisme elegiaque exprime surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le présent lyrique intensifie l'affect.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Dans le lyrisme, le temps présent sert souvent à :",
               "options": [
                 "Dramatiser un sentiment immédiat",
                 "Raconter une guerre passée",
                 "Dater un traité",
                 "Lister des chronologies"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le présent lyrique intensifie l'affect."
+              "question": "Dans le lyrisme, le temps présent sert souvent à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La visée expressive prime sur l'information.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un poème lyrique peut viser :",
               "options": [
                 "Communiquer une expérience intérieure",
                 "Rédiger un contrat",
                 "Résumer une encyclopédie",
                 "Rédiger un procès-verbal"
               ],
-              "correctAnswers": [0],
-              "explanation": "La visée expressive prime sur l'information."
+              "question": "Un poème lyrique peut viser :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'épique célèbre une geste collective ; le lyrisme une voix intime.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le registre lyrique se distingue du registre épique par :",
               "options": [
                 "L'absence de héros collectif mythique",
                 "L'usage obligatoire de l'alexandrin",
                 "L'interdiction de la rime",
                 "L'usage exclusif du passé simple"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'épique célèbre une geste collective ; le lyrisme une voix intime."
+              "question": "Le registre lyrique se distingue du registre épique par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le poète s'adresse souvent directement au lecteur.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La confidence au lecteur est typique :",
               "options": [
                 "Du lyrisme",
                 "Du mode impératif administratif",
                 "De la notice d'emballage",
                 "Du compte rendu de réunion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le poète s'adresse souvent directement au lecteur."
+              "question": "La confidence au lecteur est typique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Subjectivité et tonalité orientent l'interprétation.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Analyser un poème lyrique commence par :",
               "options": [
                 "Repérer qui parle et quel sentiment domine",
                 "Compter les pages du recueil",
                 "Chercher une morale unique",
                 "Ignorer les figures de style"
               ],
-              "correctAnswers": [0],
-              "explanation": "Subjectivité et tonalité orientent l'interprétation."
+              "question": "Analyser un poème lyrique commence par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Origine et définition du lyrisme"
         },
         {
           "id": "q02",
-          "title": "Subjectivité et voix poétique",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Je et lexique affectif marquent la subjectivité.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels indices signalent la subjectivité ?",
               "options": [
                 "Pronoms personnels (je, me, mon)",
                 "Tableaux statistiques",
                 "Adjectifs de sentiment",
                 "Mode impersonal administratif"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Je et lexique affectif marquent la subjectivité."
+              "question": "Quels indices signalent la subjectivité ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est la voix qui s'exprime à l'instant du poème.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le sujet de l'énonciation est :",
               "options": [
                 "Celui qui parle dans le poème",
                 "Le héros d'une épopée",
                 "L'éditeur du recueil",
                 "Le typographe"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est la voix qui s'exprime à l'instant du poème."
+              "question": "Le sujet de l'énonciation est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le « je » peut être fictif ou démultiplié.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Confondre poète et « je » lyrique est :",
               "options": [
                 "Une erreur fréquente à éviter",
                 "Une règle absolue",
                 "Interdit en classe",
                 "Obligatoire au bac"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le « je » peut être fictif ou démultiplié."
+              "question": "Confondre poète et « je » lyrique est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'apostrophe dramatise la parole lyrique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un apostrophe (« ô temps ! ») sert à :",
               "options": [
                 "Interpeller une entité absente",
                 "Décrire un paysage neutre",
                 "Rédiger une loi",
                 "Nommer une rue"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'apostrophe dramatise la parole lyrique."
+              "question": "Un apostrophe (« ô temps ! ») sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mélancolie, exaltation, colère… orientent la lecture.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "La tonalité d'un poème lyrique désigne :",
               "options": [
                 "L'atmosphère émotionnelle globale",
                 "Le nombre de vers",
                 "La date de publication",
                 "Le prix du livre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mélancolie, exaltation, colère… orientent la lecture."
+              "question": "La tonalité d'un poème lyrique désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le « tu » crée une relation intime ou dialogique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un poème à la deuxième personne (« tu ») peut :",
               "options": [
                 "S'adresser à un être aimé ou au lecteur",
                 "Être une fiche technique",
                 "Être un mode d'emploi",
                 "Être un bulletin météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le « tu » crée une relation intime ou dialogique."
+              "question": "Un poème à la deuxième personne (« tu ») peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle signale souvent la peine ou le regret.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'interjection lyrique (« hélas ! ») exprime :",
               "options": [
                 "Une émotion marquée",
                 "Une mesure géométrique",
                 "Une unité de temps",
                 "Un code postal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle signale souvent la peine ou le regret."
+              "question": "L'interjection lyrique (« hélas ! ») exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Romantisme place l'individu au centre.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le lyrisme romantique valorise :",
               "options": [
                 "Le moi et la sensibilité",
                 "L'imitation scolaire du latin",
                 "La rime uniquement",
                 "L'absence de figures"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Romantisme place l'individu au centre."
+              "question": "Le lyrisme romantique valorise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les poèmes peuvent former une trajectoire affective.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un recueil lyrique se lit souvent :",
               "options": [
                 "Comme une suite de mouvements intérieurs",
                 "Comme un roman policier linéaire",
                 "Comme un dictionnaire",
                 "Comme un annuaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les poèmes peuvent former une trajectoire affective."
+              "question": "Un recueil lyrique se lit souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'argumentation s'appuie sur le texte.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Pour commenter la subjectivité, on cite :",
               "options": [
                 "Des vers précis et des mots-clés affectifs",
                 "Uniquement la biographie",
                 "Aucun extrait",
                 "Seulement la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'argumentation s'appuie sur le texte."
+              "question": "Pour commenter la subjectivité, on cite :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Subjectivité et voix poétique"
         },
         {
           "id": "q03",
-          "title": "Émotion, nature et paysage intérieur",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Paysage et sentiment se répondent ( correspondances ).",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans le lyrisme romantique, la nature sert souvent à :",
               "options": [
                 "Reflet des états d'âme",
                 "Rédiger un inventaire agricole",
                 "Exprimer la mélancolie",
                 "Remplacer toute émotion humaine"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Paysage et sentiment se répondent ( correspondances )."
+              "question": "Dans le lyrisme romantique, la nature sert souvent à :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le monde extérieur résonne avec l'intérieur.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Les « correspondances » baudelairiennes lient :",
               "options": [
                 "Sens et symboles",
                 "Statistiques et graphiques",
                 "Lois et décrets",
                 "Cartes et échelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le monde extérieur résonne avec l'intérieur."
+              "question": "Les « correspondances » baudelairiennes lient :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nuit intensifie l'introspection.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un paysage lyrique nocturne évoque souvent :",
               "options": [
                 "Solitude ou rêverie",
                 "Mode d'emploi",
                 "Comptabilité",
                 "Plan cadastral"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nuit intensifie l'introspection."
+              "question": "Un paysage lyrique nocturne évoque souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sentiment central chez Lamartine ou Hugo.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La nostalgie lyrique est :",
               "options": [
                 "Regret d'un temps ou lieu perdu",
                 "Joie sportive",
                 "Mode impératif",
                 "Description neutre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sentiment central chez Lamartine ou Hugo."
+              "question": "La nostalgie lyrique est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Procédé fréquent pour lyriser le décor.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Personnifier la nature (« la mer gronde ») :",
               "options": [
                 "Anime le paysage selon l'émotion",
                 "Est une erreur de grammaire toujours",
                 "Supprime la métaphore",
                 "Interdit la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Procédé fréquent pour lyriser le décor."
+              "question": "Personnifier la nature (« la mer gronde ») :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Terme clé chez Baudelaire.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le spleen romantique désigne :",
               "options": [
                 "Ennui profond et mélancolie",
                 "Exaltation triomphante",
                 "Mode d'emploi",
                 "Bulletin scolaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terme clé chez Baudelaire."
+              "question": "Le spleen romantique désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tension entre aspiration et déception.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'idéal lyrique oppose souvent :",
               "options": [
                 "Rêve et réalité",
                 "Page et couverture",
                 "Encre et papier",
                 "Titre et sous-titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tension entre aspiration et déception."
+              "question": "L'idéal lyrique oppose souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture symbolique du décor.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un ciel « bas et lourd » peut traduire :",
               "options": [
                 "Oppression intérieure",
                 "Météo sans interprétation",
                 "Absence de sens",
                 "Mode administratif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture symbolique du décor."
+              "question": "Un ciel « bas et lourd » peut traduire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Thème classique de passage et deuil.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La saison automnale en lyrisme évoque :",
               "options": [
                 "Usure, finitude, mélancolie",
                 "Uniquement les vacances",
                 "Un mode d'emploi",
                 "Un horaire de train"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thème classique de passage et deuil."
+              "question": "La saison automnale en lyrisme évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Analyse des correspondances sens/signifié.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Relier émotion et image, c'est :",
               "options": [
                 "Montrer comment le lexique du paysage sert l'affect",
                 "Ignorer le texte",
                 "Résumer la biographie seule",
                 "Compter les vers sans les lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse des correspondances sens/signifié."
+              "question": "Relier émotion et image, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Émotion, nature et paysage intérieur"
         },
         {
           "id": "q04",
-          "title": "Lamartine et le Mal du siècle",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le temps qui passe structure les Méditations.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Chez Lamartine, on retrouve souvent :",
               "options": [
                 "Méditations sur le temps",
                 "Nostalgie",
                 "Mode d'emploi",
                 "Statistiques"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le temps qui passe structure les Méditations."
+              "question": "Chez Lamartine, on retrouve souvent :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poème emblématique du regret lyrique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Le Lac » célèbre surtout :",
               "options": [
                 "Un souvenir d'amour et de lieu",
                 "Une bataille épique",
                 "Un traité juridique",
                 "Un mode d'emploi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poème emblématique du regret lyrique."
+              "question": "« Le Lac » célèbre surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contexte historique post-révolutionnaire.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le Mal du siècle exprime :",
               "options": [
                 "Désenchantement des générations romantiques",
                 "Joie pure sans nuance",
                 "Mode administratif",
                 "Absence de poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contexte historique post-révolutionnaire."
+              "question": "Le Mal du siècle exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Parole adressée à une entité abstraite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L'invocation aux « voyelles » ou au temps est :",
               "options": [
                 "Apostrophe lyrique",
                 "Notice technique",
                 "Compte rendu",
                 "Mode d'emploi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Parole adressée à une entité abstraite."
+              "question": "L'invocation aux « voyelles » ou au temps est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vœu lyrique face au temps.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le vers « Ô temps ! suspends ton vol » illustre :",
               "options": [
                 "Plaidoyer contre la fugacité",
                 "Description cartographique",
                 "Mode impératif administratif",
                 "Recette de cuisine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vœu lyrique face au temps."
+              "question": "Le vers « Ô temps ! suspends ton vol » illustre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu-miroir de l'émotion passée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L'eau du lac chez Lamartine sert à :",
               "options": [
                 "Fixer un souvenir fragile",
                 "Décrire une usine",
                 "Lister des prix",
                 "Nommer des rues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lieu-miroir de l'émotion passée."
+              "question": "L'eau du lac chez Lamartine sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Regret et mélancolie dominent.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le ton de « Le Lac » est surtout :",
               "options": [
                 "Élégiaque",
                 "Comique",
                 "Didactique neutre",
                 "Administratif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regret et mélancolie dominent."
+              "question": "Le ton de « Le Lac » est surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poète majeur du début du XIXe siècle.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Lamartine appartient à la génération :",
               "options": [
                 "Romantique",
                 "Classique du XVIIe uniquement",
                 "Médievale",
                 "Futuriste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poète majeur du début du XIXe siècle."
+              "question": "Lamartine appartient à la génération :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vers fluides, rimes et sonorités douces.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La musicalité chez Lamartine :",
               "options": [
                 "Soutient la plainte lyrique",
                 "Est absente",
                 "Remplace le sens",
                 "Interdit les figures"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vers fluides, rimes et sonorités douces."
+              "question": "La musicalité chez Lamartine :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture thématique et stylistique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Commenter Lamartine, c'est situer :",
               "options": [
                 "Thème du temps et forme élégiaque",
                 "Uniquement la date de naissance",
                 "Le prix du recueil",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture thématique et stylistique."
+              "question": "Commenter Lamartine, c'est situer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lamartine et le Mal du siècle"
         },
         {
           "id": "q05",
-          "title": "Hugo : lyrisme et vision",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Hugo unit sentiment personnel et ampleur.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Le lyrisme hugolien combine souvent :",
               "options": [
                 "Intimité",
                 "Grandeur visionnaire",
                 "Mode d'emploi",
                 "Comptabilité"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Hugo unit sentiment personnel et ampleur."
+              "question": "Le lyrisme hugolien combine souvent :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marche vers la tombe de sa fille.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Demain, dès l'aube » est :",
               "options": [
                 "Un poème élégiaque",
                 "Un mode d'emploi",
                 "Un atlas",
                 "Un contrat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marche vers la tombe de sa fille."
+              "question": "« Demain, dès l'aube » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Effet théâtral au service de l'émotion.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Hugo utilise l'apostrophe pour :",
               "options": [
                 "Dramatiser la parole",
                 "Rédiger une loi",
                 "Compter des pages",
                 "Décrire un stock"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet théâtral au service de l'émotion."
+              "question": "Hugo utilise l'apostrophe pour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paysages chargés de sens moral ou affectif.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La nature chez Hugo peut devenir :",
               "options": [
                 "Gigantesque et symbolique",
                 "Purement neutre",
                 "Uniquement comptable",
                 "Sans figure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paysages chargés de sens moral ou affectif."
+              "question": "La nature chez Hugo peut devenir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Trajectoire intime du poète.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Les Contemplations » est :",
               "options": [
                 "Un recueil autobiographique lyrique",
                 "Un dictionnaire",
                 "Un code civil",
                 "Un annuaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trajectoire intime du poète."
+              "question": "« Les Contemplations » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dimension spirituelle et mémorielle.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le lyrisme hugolien s'adresse parfois :",
               "options": [
                 "À Dieu ou aux morts",
                 "Uniquement aux machines",
                 "Aux formulaires",
                 "Aux horaires"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension spirituelle et mémorielle."
+              "question": "Le lyrisme hugolien s'adresse parfois :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Figure de contradiction au service du lyrisme.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'oxymore « obscure clarté » ( Hugo ) :",
               "options": [
                 "Condense une émotion contradictoire",
                 "Est une faute",
                 "Supprime la rime",
                 "Est prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure de contradiction au service du lyrisme."
+              "question": "L'oxymore « obscure clarté » ( Hugo ) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poète public et poète intime.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Hugo mêle parfois lyrisme et :",
               "options": [
                 "Engagement social",
                 "Mode d'emploi",
                 "Statistiques",
                 "Plans cadastraux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poète public et poète intime."
+              "question": "Hugo mêle parfois lyrisme et :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Alexandrin et strophes marquées.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le rythme hugolien est souvent :",
               "options": [
                 "Solennel et ample",
                 "Uniquement bref",
                 "Sans césure",
                 "Prose administrative"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alexandrin et strophes marquées."
+              "question": "Le rythme hugolien est souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Singulier qui touche le collectif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Lire Hugo en lyrisme, c'est voir :",
               "options": [
                 "Comment l'intime devient universel",
                 "Seulement la biographie",
                 "Aucune figure",
                 "Uniquement la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Singulier qui touche le collectif."
+              "question": "Lire Hugo en lyrisme, c'est voir :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hugo : lyrisme et vision"
         },
         {
           "id": "q06",
-          "title": "Baudelaire : spleen et idéal",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Tension entre ennui et aspiration esthétique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Les Fleurs du mal explorent :",
               "options": [
                 "Spleen",
                 "Quête de beauté/idéal",
                 "Mode d'emploi",
                 "Comptabilité"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tension entre ennui et aspiration esthétique."
+              "question": "Les Fleurs du mal explorent :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lyrisme de l'évasion sensuelle et rêvée.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Invitation au voyage » exprime :",
               "options": [
                 "Désir d'un ailleurs idéal",
                 "Mode d'emploi",
                 "Bulletin météo",
                 "Plan cadastral"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lyrisme de l'évasion sensuelle et rêvée."
+              "question": "« Invitation au voyage » exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Regard sur la ville et la modernité.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le poète baudelairien est :",
               "options": [
                 "Flâneur moderne",
                 "Notaire",
                 "Comptable",
                 "Cartographe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regard sur la ville et la modernité."
+              "question": "Le poète baudelairien est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte clé sur la poétique symboliste.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Correspondances » théorise :",
               "options": [
                 "Harmonie des sens et symboles",
                 "Statistiques",
                 "Lois fiscales",
                 "Horaires de bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte clé sur la poétique symboliste."
+              "question": "« Correspondances » théorise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "État d'âme récurrent dans le recueil.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le spleen se manifeste par :",
               "options": [
                 "Ennui, lourdeur, désespoir",
                 "Joie simple",
                 "Mode administratif",
                 "Absence de mots"
               ],
-              "correctAnswers": [0],
-              "explanation": "État d'âme récurrent dans le recueil."
+              "question": "Le spleen se manifeste par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nouveaux décors, même intensité lyrique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Baudelaire modernise le lyrisme en :",
               "options": [
                 "Y faisant entrer la ville",
                 "Supprimant toute émotion",
                 "Écrivant en prose seule",
                 "Ignorant les figures"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouveaux décors, même intensité lyrique."
+              "question": "Baudelaire modernise le lyrisme en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Correspondances entre ciel et âme.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Harmonie du soir » mêle :",
               "options": [
                 "Paysage et sentiment",
                 "Mode d'emploi",
                 "Compte rendu",
                 "Notice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Correspondances entre ciel et âme."
+              "question": "« Harmonie du soir » mêle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Esthétique du singulier et du fort.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La beauté chez Baudelaire peut être :",
               "options": [
                 "Inattendue, morbide ou sublime",
                 "Uniquement scolaire",
                 "Sans émotion",
                 "Purement comptable"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esthétique du singulier et du fort."
+              "question": "La beauté chez Baudelaire peut être :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme brève, densité lyrique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le sonnet baudelairien :",
               "options": [
                 "Concentre images et rythme",
                 "Est un roman",
                 "Est un contrat",
                 "Est un atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme brève, densité lyrique."
+              "question": "Le sonnet baudelairien :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Moteur dialectique du recueil.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Relier spleen et idéal, c'est montrer :",
               "options": [
                 "La tension entre chute et élévation",
                 "La biographie seule",
                 "Le prix du livre",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moteur dialectique du recueil."
+              "question": "Relier spleen et idéal, c'est montrer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Baudelaire : spleen et idéal"
         },
         {
           "id": "q07",
-          "title": "Verlaine : musicalité et nuance",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "« De la musique avant toute chose ».",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La poétique verlainienne privilégie :",
               "options": [
                 "Musicalité",
                 "Nuances",
                 "Mode d'emploi",
                 "Statistiques"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "« De la musique avant toute chose »."
+              "question": "La poétique verlainienne privilégie :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Manifeste du symbolisme naissant.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Art poétique » conseille :",
               "options": [
                 "Musique, nuance, vagueness",
                 "Rime uniquement",
                 "Prose administrative",
                 "Absence d'émotion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Manifeste du symbolisme naissant."
+              "question": "« Art poétique » conseille :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poétique de l'indécision et du frisson.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Verlaine cultive souvent :",
               "options": [
                 "Impression et demi-teinte",
                 "Description encyclopédique",
                 "Mode d'emploi",
                 "Comptabilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poétique de l'indécision et du frisson."
+              "question": "Verlaine cultive souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Métaphore saisonnière de la rupture.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Chanson d'automne » évoque :",
               "options": [
                 "Séparation amoureuse",
                 "Mode d'emploi",
                 "Plan cadastral",
                 "Bulletin scolaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métaphore saisonnière de la rupture."
+              "question": "« Chanson d'automne » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Métrique souple, effet de mélodie.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Les vers verlainiens sont souvent :",
               "options": [
                 "Courts, fluides",
                 "Uniquement alexandrins épiques",
                 "Sans rime jamais",
                 "Prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métrique souple, effet de mélodie."
+              "question": "Les vers verlainiens sont souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le son porte l'émotion.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L'allitération en Verlaine sert à :",
               "options": [
                 "Créer une ambiance sonore",
                 "Compter des pages",
                 "Rédiger une loi",
                 "Lister des prix"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le son porte l'émotion."
+              "question": "L'allitération en Verlaine sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lyrisme de la confidence.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le registre verlainien est plutôt :",
               "options": [
                 "Intime et mélancolique",
                 "Épique guerrier",
                 "Didactique neutre",
                 "Administratif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lyrisme de la confidence."
+              "question": "Le registre verlainien est plutôt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Correspondance pluie / pleurs.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Il pleure dans mon cœur » illustre :",
               "options": [
                 "Pluie et tristesse mêlées",
                 "Mode d'emploi",
                 "Compte rendu",
                 "Notice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Correspondance pluie / pleurs."
+              "question": "« Il pleure dans mon cœur » illustre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poète clé de la fin du XIXe siècle.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Verlaine appartient au courant :",
               "options": [
                 "Symboliste",
                 "Classique du XVIIe seul",
                 "Médieval",
                 "Futuriste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poète clé de la fin du XIXe siècle."
+              "question": "Verlaine appartient au courant :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture sensible du poème.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Analyser Verlaine, c'est écouter :",
               "options": [
                 "Rythme, sonorités, impressions",
                 "Uniquement la date",
                 "Le prix",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture sensible du poème."
+              "question": "Analyser Verlaine, c'est écouter :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Verlaine : musicalité et nuance"
         },
         {
           "id": "q08",
-          "title": "Rimbaud : révolte et lyrisme",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Poète en rupture, langage transfiguré.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Rimbaud renouvelle le lyrisme par :",
               "options": [
                 "Révolte",
                 "Vision hallucinée",
                 "Mode d'emploi",
                 "Comptabilité"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Poète en rupture, langage transfiguré."
+              "question": "Rimbaud renouvelle le lyrisme par :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Désintégration du moi lyrique classique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Je est un autre » signifie :",
               "options": [
                 "Le moi poétique se dépasse",
                 "Le poète est toujours biographique",
                 "Le lyrisme est interdit",
                 "Le vers est absent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Désintégration du moi lyrique classique."
+              "question": "« Je est un autre » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ironie tragique, choc final.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Le Dormeur du val » mêle :",
               "options": [
                 "Nature paisible et violence de guerre",
                 "Mode d'emploi",
                 "Compte rendu",
                 "Notice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ironie tragique, choc final."
+              "question": "« Le Dormeur du val » mêle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Programme révolutionnaire du poète.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Rimbaud pratique le :",
               "options": [
                 "Dérèglement des sens",
                 "Mode administratif",
                 "Style neutre",
                 "Absence de métaphore"
               ],
-              "correctAnswers": [0],
-              "explanation": "Programme révolutionnaire du poète."
+              "question": "Rimbaud pratique le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poème synesthésique emblématique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Voyelles » attribue :",
               "options": [
                 "Couleurs et sens aux lettres",
                 "Prix aux livres",
                 "Horaires",
                 "Codes postaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poème synesthésique emblématique."
+              "question": "« Voyelles » attribue :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intensité, ruptures, voyages.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le lyrisme rimbaldien est :",
               "options": [
                 "Visionnaire et incandescent",
                 "Uniquement élégiaque doux",
                 "Sans image",
                 "Prose seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intensité, ruptures, voyages."
+              "question": "Le lyrisme rimbaldien est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Métaphore du poète parcourant l'inconnu.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Bateau ivre » symbolise :",
               "options": [
                 "Errance et quête absolue",
                 "Mode d'emploi",
                 "Plan cadastral",
                 "Bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métaphore du poète parcourant l'inconnu."
+              "question": "« Bateau ivre » symbolise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formes libres, lyrisme intact.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Rimbaud écrit parfois en :",
               "options": [
                 "Prose poétique ( Illuminations )",
                 "Mode d'emploi",
                 "Comptabilité",
                 "Annuaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formes libres, lyrisme intact."
+              "question": "Rimbaud écrit parfois en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poésie comme explosion.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La révolte rimbaldienne vise :",
               "options": [
                 "Langage, société, moi",
                 "Uniquement la rime",
                 "La couverture",
                 "Le prix"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poésie comme explosion."
+              "question": "La révolte rimbaldienne vise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bascule vers le XXe siècle poétique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Situer Rimbaud, c'est montrer :",
               "options": [
                 "Passage du lyrisme romantique à la modernité",
                 "Seule la biographie",
                 "Aucun vers",
                 "Uniquement la date"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bascule vers le XXe siècle poétique."
+              "question": "Situer Rimbaud, c'est montrer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Rimbaud : révolte et lyrisme"
         },
         {
           "id": "q09",
-          "title": "Élégie, ode et formes lyriques",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Perte et mélancolie structurent l'élégie.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'élégie lyrique traite souvent de :",
               "options": [
                 "Deuil",
                 "Regret ou nostalgie",
                 "Mode d'emploi",
                 "Statistiques"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Perte et mélancolie structurent l'élégie."
+              "question": "L'élégie lyrique traite souvent de :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ton elevé, célébration ou invocation.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "L'ode lyrique se caractérise par :",
               "options": [
                 "Exaltation d'un sujet",
                 "Description neutre",
                 "Compte rendu",
                 "Notice technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ton elevé, célébration ou invocation."
+              "question": "L'ode lyrique se caractérise par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme fixe fréquente en lyrisme.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un sonnet lyrique compte :",
               "options": ["14 vers", "12 vers", "20 vers", "10 vers"],
-              "correctAnswers": [0],
-              "explanation": "Forme fixe fréquente en lyrisme."
+              "question": "Un sonnet lyrique compte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux derniers vers orientent le sens.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le distique final d'un sonnet peut :",
               "options": [
                 "Concentrer une chute émotionnelle",
                 "Lister des adresses",
                 "Résumer un contrat",
                 "Donner un horaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux derniers vers orientent le sens."
+              "question": "Le distique final d'un sonnet peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Unité de division du poème.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Une strophe lyrique est :",
               "options": [
                 "Un groupe de vers",
                 "Une page de prose",
                 "Un chapitre de roman",
                 "Un paragraphe d'essai"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unité de division du poème."
+              "question": "Une strophe lyrique est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prose chargée d'affect ( Baudelaire, Rimbaud ).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le poème en prose lyrique :",
               "options": [
                 "Garde l'intensité sans vers",
                 "Est un mode d'emploi",
                 "Est interdit au lycée",
                 "N'a pas de figures"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prose chargée d'affect ( Baudelaire, Rimbaud )."
+              "question": "Le poème en prose lyrique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme narrative revisitée par les Romantiques.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La ballade peut mêler :",
               "options": [
                 "Refrain et émotion",
                 "Statistiques",
                 "Codes postaux",
                 "Plans cadastraux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme narrative revisitée par les Romantiques."
+              "question": "La ballade peut mêler :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petit poème d'amour ou de galanterie.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le madrigal lyrique est :",
               "options": [
                 "Court et tendre",
                 "Un roman",
                 "Un traité",
                 "Un atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petit poème d'amour ou de galanterie."
+              "question": "Le madrigal lyrique est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme et fond interagissent.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Choisir une forme lyrique, c'est observer :",
               "options": [
                 "Comment la contrainte sert l'émotion",
                 "Uniquement la biographie",
                 "Le prix du papier",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme et fond interagissent."
+              "question": "Choisir une forme lyrique, c'est observer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tonalité et visée diffèrent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Distinguer élégie et ode repose sur :",
               "options": [
                 "Deuil/regret vs exaltation",
                 "Nombre de pages",
                 "Date de naissance",
                 "Couleur de l'encre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tonalité et visée diffèrent."
+              "question": "Distinguer élégie et ode repose sur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Élégie, ode et formes lyriques"
         },
         {
           "id": "q10",
-          "title": "Synthèse du lyrisme en 2nde",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Voix personnelle et langage figuré.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Caractériser un poème lyrique, c'est repérer :",
               "options": [
                 "Subjectivité",
                 "Figures de style",
                 "Mode d'emploi",
                 "Bulletin météo neutre"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Voix personnelle et langage figuré."
+              "question": "Caractériser un poème lyrique, c'est repérer :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Évolution des formes et des affects.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Du XVIIe au XIXe, le lyrisme :",
               "options": [
                 "Se transforme ( classique à romantique )",
                 "Disparaît totalement",
                 "Devient prose administrative",
                 "Perd toute émotion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution des formes et des affects."
+              "question": "Du XVIIe au XIXe, le lyrisme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Renaissance : célébration de la vie.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La Pléiade ( Ronsard ) valorise :",
               "options": [
                 "Lyrisme amoureux et nature",
                 "Mode d'emploi",
                 "Statistiques",
                 "Comptabilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renaissance : célébration de la vie."
+              "question": "La Pléiade ( Ronsard ) valorise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Modernité renouvelle le « je » poétique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La poésie lyrique au XXe siècle :",
               "options": [
                 "Invente de nouvelles voix",
                 "Cesse d'exister",
                 "Devient uniquement prose",
                 "Ignore les émotions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modernité renouvelle le « je » poétique."
+              "question": "La poésie lyrique au XXe siècle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Argumentation fondée sur le poème.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un commentaire lyrique cite :",
               "options": [
                 "Vers précis et procédés",
                 "Aucun texte",
                 "Seulement la biographie",
                 "Uniquement la date"
               ],
-              "correctAnswers": [0],
-              "explanation": "Argumentation fondée sur le poème."
+              "question": "Un commentaire lyrique cite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ce n'est pas un récit historique neutre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le lyrisme n'est pas :",
               "options": [
                 "Un résumé d'histoire objectif",
                 "Expression de sentiments",
                 "Parole intime",
                 "Chant intérieur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ce n'est pas un récit historique neutre."
+              "question": "Le lyrisme n'est pas :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mise en perspective au programme.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Relier deux poètes lyriques, c'est :",
               "options": [
                 "Comparer voix, thèmes, formes",
                 "Copier le même paragraphe",
                 "Ignorer les différences",
                 "Ne citer aucun vers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mise en perspective au programme."
+              "question": "Relier deux poètes lyriques, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Son et sens travaillent ensemble.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La musicalité en lyrisme :",
               "options": [
                 "Renforce l'émotion",
                 "Est toujours accessoire",
                 "Remplace le sens",
                 "Interdit la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Son et sens travaillent ensemble."
+              "question": "La musicalité en lyrisme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pluralité des voix poétiques.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le lyrisme contemporain peut être :",
               "options": [
                 "Engagé ou intimiste",
                 "Uniquement épique",
                 "Sans langue",
                 "Purement comptable"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pluralité des voix poétiques."
+              "question": "Le lyrisme contemporain peut être :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compétence de lecture analytique du poème.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif en 2nde sur le lyrisme :",
               "options": [
                 "Lire, analyser, interpréter avec méthode",
                 "Mémoriser toutes les dates",
                 "Ignorer les figures",
                 "Ne jamais citer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétence de lecture analytique du poème."
+              "question": "Objectif en 2nde sur le lyrisme :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse du lyrisme en 2nde"
         }
-      ]
+      ],
+      "title": "Le lyrisme"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Images et rythmes",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Métaphore et comparaison",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Remplacement implicite, effet d'image.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La métaphore consiste à :",
               "options": [
                 "Identifier deux réalités sans outil explicite",
                 "Utiliser « comme »",
                 "Créer une image poétique",
                 "Rédiger une notice"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Remplacement implicite, effet d'image."
+              "question": "La métaphore consiste à :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rapport explicite entre deux termes.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La comparaison se repère à :",
               "options": [
                 "Un mot-outil ( comme, tel que… )",
                 "L'absence de verbe",
                 "Un mode d'emploi",
                 "Un bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rapport explicite entre deux termes."
+              "question": "La comparaison se repère à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Substantif employé en image sans « comme ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Des flots de lumière » est plutôt :",
               "options": [
                 "Métaphore",
                 "Comparaison avec « comme »",
                 "Mode d'emploi",
                 "Statistique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Substantif employé en image sans « comme »."
+              "question": "« Des flots de lumière » est plutôt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Terme dont on parle par analogie.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le comparé désigne :",
               "options": [
                 "Ce qui est comparé",
                 "L'outil de comparaison",
                 "Le poète",
                 "L'éditeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terme dont on parle par analogie."
+              "question": "Le comparé désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Un domaine source structure le poème.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Une métaphore filée :",
               "options": [
                 "Développe la même image",
                 "Change d'image à chaque vers",
                 "Est une faute",
                 "Supprime la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un domaine source structure le poème."
+              "question": "Une métaphore filée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Présence de « comme ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Blanc comme neige » est :",
               "options": [
                 "Comparaison",
                 "Métaphore pure",
                 "Mode d'emploi",
                 "Notice"
               ],
-              "correctAnswers": [0],
-              "explanation": "Présence de « comme »."
+              "question": "« Blanc comme neige » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Image = concentration expressive.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La métaphore sert à :",
               "options": [
                 "Condenser le sens",
                 "Allonger sans sens",
                 "Rédiger une loi",
                 "Compter des pages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Image = concentration expressive."
+              "question": "La métaphore sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Analogie entre deux champs sémantiques.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Métaphore et comparaison créent :",
               "options": [
                 "Un rapprochement imagé",
                 "Un mode d'emploi",
                 "Un compte rendu",
                 "Un atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analogie entre deux champs sémantiques."
+              "question": "Métaphore et comparaison créent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lien terme source / émotion ou idée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Analyser une image, c'est expliquer :",
               "options": [
                 "Champs lexical et effet produit",
                 "Uniquement la biographie",
                 "Le prix",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien terme source / émotion ou idée."
+              "question": "Analyser une image, c'est expliquer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Identification sans « comme ».",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Ton cœur est un oiseau » :",
               "options": [
                 "Métaphore",
                 "Comparaison",
                 "Mode d'emploi",
                 "Bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identification sans « comme »."
+              "question": "« Ton cœur est un oiseau » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Métaphore et comparaison"
         },
         {
           "id": "q02",
-          "title": "Champ lexical et synesthies",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Les mots se regroupent autour d'une idée dominante.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un champ lexical regroupe :",
               "options": [
                 "Mots d'un même domaine",
                 "Termes d'une même thématique",
                 "Mode d'emploi",
                 "Statistiques"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les mots se regroupent autour d'une idée dominante."
+              "question": "Un champ lexical regroupe :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Outil d'analyse thématique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Repérer un champ lexical, c'est :",
               "options": [
                 "Lister les mots d'un même réseau de sens",
                 "Compter les pages",
                 "Dater le poème",
                 "Ignorer le texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil d'analyse thématique."
+              "question": "Repérer un champ lexical, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. : « parfum obscur » ( odorat + vue ).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La synesthie mêle :",
               "options": [
                 "Plusieurs sens ( couleur, son… )",
                 "Uniquement la vue",
                 "Mode d'emploi",
                 "Comptabilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. : « parfum obscur » ( odorat + vue )."
+              "question": "La synesthie mêle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couleurs associées aux lettres.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Voyelles » de Rimbaud illustre :",
               "options": [
                 "Synesthies poétiques",
                 "Mode d'emploi",
                 "Bulletin",
                 "Atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couleurs associées aux lettres."
+              "question": "« Voyelles » de Rimbaud illustre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cohérence sémantique du domaine mer.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un champ lexical maritime inclut :",
               "options": [
                 "Mer, vague, écume",
                 "Stylo, bureau, classe",
                 "Mode d'emploi",
                 "Horaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cohérence sémantique du domaine mer."
+              "question": "Un champ lexical maritime inclut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cohérence des images.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le champ lexical renforce :",
               "options": [
                 "L'univers imaginaire du poème",
                 "Uniquement la biographie",
                 "Le prix",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cohérence des images."
+              "question": "Le champ lexical renforce :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poétique baudelairienne.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Correspondances » évoque des rapports entre :",
               "options": ["Sens et symboles", "Statistiques", "Lois", "Plans"],
-              "correctAnswers": [0],
-              "explanation": "Poétique baudelairienne."
+              "question": "« Correspondances » évoque des rapports entre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture sensible du langage.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Analyser les synesthies, c'est :",
               "options": [
                 "Expliquer l'effet sensoriel produit",
                 "Ignorer le vers",
                 "Résumer la vie du poète",
                 "Compter les rimes seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture sensible du langage."
+              "question": "Analyser les synesthies, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lexique et tonalité convergent.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un réseau de mots sombres crée :",
               "options": [
                 "Une atmosphère souvent mélancolique",
                 "Un mode d'emploi",
                 "Un bulletin neutre",
                 "Un atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lexique et tonalité convergent."
+              "question": "Un réseau de mots sombres crée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Thème et figures se renforcent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Champ lexical et image :",
               "options": [
                 "S'appuient mutuellement",
                 "S'excluent",
                 "Remplacent la rime",
                 "Suppriment le sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thème et figures se renforcent."
+              "question": "Champ lexical et image :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Champ lexical et synesthies"
         },
         {
           "id": "q03",
-          "title": "Personnification, allégorie et symbole",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "On prête action ou sentiment à un non-humain.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La personnification consiste à :",
               "options": [
                 "Donner des traits humains à un non-humain",
                 "Animer une chose ou une idée",
                 "Utiliser obligatoirement « comme »",
                 "Rédiger une notice"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "On prête action ou sentiment à un non-humain."
+              "question": "La personnification consiste à :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La mer reçoit un verbe humain.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« La mer gronde » illustre :",
               "options": [
                 "Personnification",
                 "Comparaison explicite",
                 "Mode d'emploi",
                 "Bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "La mer reçoit un verbe humain."
+              "question": "« La mer gronde » illustre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. : la Justice en femme aux yeux bandés.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une allégorie représente :",
               "options": [
                 "Une idée abstraite par une figure",
                 "Un mode d'emploi",
                 "Un horaire",
                 "Un code postal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. : la Justice en femme aux yeux bandés."
+              "question": "Une allégorie représente :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'interprétation dépend du contexte.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un symbole en poésie :",
               "options": [
                 "Suggère un sens au-delà du littéral",
                 "Se limite au dictionnaire",
                 "Est toujours unique",
                 "Supprime la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'interprétation dépend du contexte."
+              "question": "Un symbole en poésie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ex. : « un air morne » pour « une morne atmosphère ».",
               "id": "q5",
-              "type": "single_choice",
-              "question": "L'hypallage déplace :",
               "options": [
                 "Un adjectif ou un épithète",
                 "Le poète",
                 "La date",
                 "Le nombre de vers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. : « un air morne » pour « une morne atmosphère »."
+              "question": "L'hypallage déplace :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une métaphore peut personnifier.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Personnification et métaphore :",
               "options": [
                 "Peuvent se combiner",
                 "S'excluent toujours",
                 "Remplacent la rime",
                 "Interdisent le sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une métaphore peut personnifier."
+              "question": "Personnification et métaphore :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lexique humain appliqué au temps.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La nuit personnifiée peut :",
               "options": [
                 "Épier, veiller, menacer",
                 "Rédiger une loi",
                 "Compter des pages",
                 "Lister des prix"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lexique humain appliqué au temps."
+              "question": "La nuit personnifiée peut :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Allégorie : correspondance stable idea/figure.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Distinguer symbole et allégorie :",
               "options": [
                 "L'allégorie est plus systématique",
                 "Ils sont identiques toujours",
                 "Aucun n'existe en poésie",
                 "Seul le symbole compte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Allégorie : correspondance stable idea/figure."
+              "question": "Distinguer symbole et allégorie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Procédé au service du sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Analyser une personnification, c'est :",
               "options": [
                 "Montrer l'effet émotionnel ou dramatique",
                 "Ignorer le vers",
                 "Résumer la biographie",
                 "Compter les syllabes seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Procédé au service du sens."
+              "question": "Analyser une personnification, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Figure abstraite incarnée.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« La Mort » avec majuscule peut :",
               "options": [
                 "Personnifier et symboliser",
                 "Être une faute",
                 "Être un mode d'emploi",
                 "Être un bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure abstraite incarnée."
+              "question": "« La Mort » avec majuscule peut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Personnification, allégorie et symbole"
         },
         {
           "id": "q04",
-          "title": "Vers, strophes et métrique",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le texte est découpé en vers, non en prose.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un poème en vers se distingue par :",
               "options": [
                 "Des unités rythmiques mesurées",
                 "Une organisation en vers",
                 "Un mode d'emploi",
                 "Un bulletin"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le texte est découpé en vers, non en prose."
+              "question": "Un poème en vers se distingue par :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Unité de division interne du poème.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une strophe est :",
               "options": [
                 "Un groupe de vers",
                 "Un chapitre de roman",
                 "Une page de prose",
                 "Un paragraphe d'essai"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unité de division interne du poème."
+              "question": "Une strophe est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mètre fréquent en poésie médiévale et moderne.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un octosyllabe compte :",
               "options": [
                 "8 syllabes",
                 "10 syllabes",
                 "12 syllabes",
                 "14 syllabes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mètre fréquent en poésie médiévale et moderne."
+              "question": "Un octosyllabe compte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mètre courant, notamment en chansons.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un décasyllabe compte :",
               "options": [
                 "10 syllabes",
                 "8 syllabes",
                 "12 syllabes",
                 "6 syllabes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mètre courant, notamment en chansons."
+              "question": "Un décasyllabe compte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Étape de base de l'analyse métrique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Compter les syllabes d'un vers, c'est :",
               "options": [
                 "Faire un scansion",
                 "Rédiger une notice",
                 "Dater le poème",
                 "Ignorer le rythme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Étape de base de l'analyse métrique."
+              "question": "Compter les syllabes d'un vers, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paire de vers, souvent clôture.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un distique est :",
               "options": [
                 "Deux vers",
                 "Quatre vers",
                 "Quatorze vers",
                 "Un paragraphe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paire de vers, souvent clôture."
+              "question": "Un distique est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure du terza rima ou strophes ternaires.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un tercet regroupe :",
               "options": ["Trois vers", "Deux vers", "Cinq vers", "Dix vers"],
-              "correctAnswers": [0],
-              "explanation": "Structure du terza rima ou strophes ternaires."
+              "question": "Un tercet regroupe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Strophe très répandue.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un quatrain compte :",
               "options": ["4 vers", "2 vers", "6 vers", "14 vers"],
-              "correctAnswers": [0],
-              "explanation": "Strophe très répandue."
+              "question": "Un quatrain compte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Modernité : rythme sans régularité syllabique stricte.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Vers libres :",
               "options": [
                 "N'obéissent pas à un mètre fixe",
                 "Sont interdits en 2nde",
                 "N'ont pas de rythme",
                 "Sont de la prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modernité : rythme sans régularité syllabique stricte."
+              "question": "Vers libres :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mesure et accentuation composent la musicalité.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Métrique et rythme :",
               "options": [
                 "Travaillent ensemble dans la lecture",
                 "S'excluent",
                 "Remplacent le sens",
                 "Interdisent la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mesure et accentuation composent la musicalité."
+              "question": "Métrique et rythme :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vers, strophes et métrique"
         },
         {
           "id": "q05",
-          "title": "L'alexandrin",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Douze syllabes, vers majeur du répertoire.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'alexandrin est :",
               "options": [
                 "Un vers de 12 syllabes",
                 "Le mètre noble français",
                 "Un mode d'emploi",
                 "Un bulletin"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Douze syllabes, vers majeur du répertoire."
+              "question": "L'alexandrin est :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Coupe au cœur du vers classique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La césure de l'alexandrin se situe en principe :",
               "options": [
                 "Après la 6e syllabe",
                 "Après la 3e syllabe",
                 "Après la 12e syllabe",
                 "Au milieu du mot"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coupe au cœur du vers classique."
+              "question": "La césure de l'alexandrin se situe en principe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règle métrique fondamentale.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un alexandrin régulier compte :",
               "options": [
                 "12 syllabes",
                 "10 syllabes",
                 "8 syllabes",
                 "14 syllabes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle métrique fondamentale."
+              "question": "Un alexandrin régulier compte :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pause rythmique au milieu du vers.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La césure sert à :",
               "options": [
                 "Structurer le rythme du vers",
                 "Supprimer la rime",
                 "Rédiger une loi",
                 "Compter les pages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pause rythmique au milieu du vers."
+              "question": "La césure sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Effet d'insistance ou de surprise.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un rejet place un mot :",
               "options": [
                 "Après la césure en début de suite",
                 "Avant le titre",
                 "Dans la marge",
                 "Hors du poème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet d'insistance ou de surprise."
+              "question": "Un rejet place un mot :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mot isolé avant la pause médiane.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un contre-rejet place un mot :",
               "options": [
                 "Avant la césure en fin de hemistiche",
                 "Dans le titre",
                 "Dans la biographie",
                 "Dans l'édition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mot isolé avant la pause médiane."
+              "question": "Un contre-rejet place un mot :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vers solennel du Romantisme.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Hugo utilise souvent l'alexandrin pour :",
               "options": [
                 "Amplifier la voix lyrique",
                 "Écrire de la prose",
                 "Rédiger des notices",
                 "Lister des prix"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vers solennel du Romantisme."
+              "question": "Hugo utilise souvent l'alexandrin pour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tradition et ruptures au XXe siècle.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un alexandrin peut être :",
               "options": [
                 "Régulier ou modernisé ( césures déplacées )",
                 "Toujours identique",
                 "Sans rythme",
                 "Interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tradition et ruptures au XXe siècle."
+              "question": "Un alexandrin peut être :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règles d'élision et de prononciation poétique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Compter 12 syllabes inclut les :",
               "options": [
                 "Elisions selon les règles de scansion",
                 "Pages du livre",
                 "Notes de bas de page",
                 "Paragraphes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règles d'élision et de prononciation poétique."
+              "question": "Compter 12 syllabes inclut les :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture combinée métrique et syntaxique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Analyser un alexandrin, on note :",
               "options": [
                 "Césure, rimes, enjambements",
                 "Uniquement la date",
                 "Le prix",
                 "La couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture combinée métrique et syntaxique."
+              "question": "Analyser un alexandrin, on note :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'alexandrin"
         },
         {
           "id": "q06",
-          "title": "Rimes et assonances",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Les terminaisons sonores se correspondent.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La rime repose sur :",
               "options": [
                 "Répétition de sons en fin de vers",
                 "Accord des phonèmes finaux",
                 "Mode d'emploi",
                 "Bulletin"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les terminaisons sonores se correspondent."
+              "question": "La rime repose sur :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux vers consécutifs riment.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Rimes plates :",
               "options": ["AABB", "ABAB", "ABBA", "ABC"],
-              "correctAnswers": [0],
-              "explanation": "Deux vers consécutifs riment."
+              "question": "Rimes plates :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Schéma alterné.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Rimes croisées :",
               "options": ["ABAB", "AABB", "AAAA", "ABBA"],
-              "correctAnswers": [0],
-              "explanation": "Schéma alterné."
+              "question": "Rimes croisées :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maximum de sons partagés.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Rime riche :",
               "options": [
                 "Au moins trois phonèmes communs",
                 "Un seul phonème",
                 "Aucun son",
                 "Uniquement la graphie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maximum de sons partagés."
+              "question": "Rime riche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Norme usuelle en poésie.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Rime suffisante :",
               "options": [
                 "Deux phonèmes communs",
                 "Quatre phonèmes",
                 "Aucun",
                 "Uniquement voyelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Norme usuelle en poésie."
+              "question": "Rime suffisante :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rime faible, parfois voulue.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Rime pauvre :",
               "options": [
                 "Un phonème commun",
                 "Trois phonèmes",
                 "Identité totale",
                 "Absence de son"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rime faible, parfois voulue."
+              "question": "Rime pauvre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Harmonie vocalique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'assonance répète :",
               "options": [
                 "Les voyelles",
                 "Les consonnes initiales",
                 "Les pages",
                 "Les titres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harmonie vocalique."
+              "question": "L'assonance répète :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Harmonie consonantique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "L'allitération répète :",
               "options": [
                 "Les consonnes",
                 "Les voyelles seules",
                 "Les chapitres",
                 "Les dates"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harmonie consonantique."
+              "question": "L'allitération répète :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dernière syllabe non accentuée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Rime féminine :",
               "options": [
                 "Se termine par e muet",
                 "Se termine par consonne tonique seule",
                 "N'existe pas",
                 "Est interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dernière syllabe non accentuée."
+              "question": "Rime féminine :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chute tonique sur la rime.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Rime masculine :",
               "options": [
                 "Dernière syllabe accentuée",
                 "Se termine par e muet",
                 "Est prose",
                 "Est un mode d'emploi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chute tonique sur la rime."
+              "question": "Rime masculine :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Rimes et assonances"
         },
         {
           "id": "q07",
-          "title": "Enjambement et contre-rejet",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La syntaxe continue après le vers.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'enjambement :",
               "options": [
                 "Dépasse la fin du vers sans pause",
                 "Prolonge la phrase au vers suivant",
                 "Coupe toujours à la césure",
                 "Est un mode d'emploi"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La syntaxe continue après le vers."
+              "question": "L'enjambement :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Phrase close au bout du vers.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un vers enduité se termine :",
               "options": [
                 "Par une pause syntaxique",
                 "Par enjambement",
                 "Par un titre",
                 "Par une note"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phrase close au bout du vers."
+              "question": "Un vers enduité se termine :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Effet dynamique sur la lecture.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "L'enjambement crée :",
               "options": [
                 "Suspense ou accélération",
                 "Un mode d'emploi",
                 "Un bulletin neutre",
                 "Un atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet dynamique sur la lecture."
+              "question": "L'enjambement crée :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mise en relief rythmique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le rejet isole un mot :",
               "options": [
                 "En début de segment après la césure",
                 "Dans le titre",
                 "Dans la marge",
                 "Hors texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mise en relief rythmique."
+              "question": "Le rejet isole un mot :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Effet de tension avant la pause.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le contre-rejet isole un mot :",
               "options": [
                 "En fin de hemistiche avant la césure",
                 "Après le poème",
                 "Dans la biographie",
                 "Dans l'index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet de tension avant la pause."
+              "question": "Le contre-rejet isole un mot :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pause médiane et débord syntaxique coexistent.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Enjambement et césure :",
               "options": [
                 "Peuvent se combiner",
                 "S'excluent toujours",
                 "Sont identiques",
                 "Interdisent la rime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pause médiane et débord syntaxique coexistent."
+              "question": "Enjambement et césure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture syntaxique du poème.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Repérer un enjambement, c'est :",
               "options": [
                 "Vérifier si la phrase continue",
                 "Compter les pages",
                 "Dater l'édition",
                 "Ignorer le vers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture syntaxique du poème."
+              "question": "Repérer un enjambement, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La phrase peut lier les hemistiches.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un enjambement sur l'alexandrin :",
               "options": [
                 "Peut traverser la césure",
                 "Est impossible",
                 "Supprime les douze syllabes",
                 "Est prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "La phrase peut lier les hemistiches."
+              "question": "Un enjambement sur l'alexandrin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mot clé placé en position forte.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Effet d'un rejet sur un adjectif :",
               "options": [
                 "Insiste sur le qualificatif",
                 "Efface le sens",
                 "Rédige une loi",
                 "Compte les prix"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mot clé placé en position forte."
+              "question": "Effet d'un rejet sur un adjectif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Méthode de commentaire en 2nde.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Analyser rythme et syntaxe :",
               "options": [
                 "Relie versification et sens",
                 "Ignore le texte",
                 "Résume la biographie",
                 "Ne cite rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode de commentaire en 2nde."
+              "question": "Analyser rythme et syntaxe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Enjambement et contre-rejet"
         },
         {
           "id": "q08",
-          "title": "Oxymore, antithèse et hyperbole",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Contradiction apparente dans une expression.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'oxymore associe :",
               "options": [
                 "Deux termes contradictoires",
                 "Des contraires dans un même groupe",
                 "Deux termes synonymes",
                 "Un mode d'emploi"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Contradiction apparente dans une expression."
+              "question": "L'oxymore associe :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opposition de sens dans un même groupe.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Obscure clarté » est :",
               "options": [
                 "Un oxymore",
                 "Une comparaison",
                 "Un mode d'emploi",
                 "Un bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition de sens dans un même groupe."
+              "question": "« Obscure clarté » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure binaire contrastée.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "L'antithèse oppose :",
               "options": [
                 "Deux idées ou deux vers",
                 "Deux pages",
                 "Deux auteurs biographiques",
                 "Deux éditions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure binaire contrastée."
+              "question": "L'antithèse oppose :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Intensification expressive.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L'hyperbole :",
               "options": [
                 "Exagère",
                 "Minimise toujours",
                 "Est neutre",
                 "Est un mode d'emploi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intensification expressive."
+              "question": "L'hyperbole :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exagération de la quantité.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Un fleuve de larmes » illustre :",
               "options": [
                 "Hyperbole",
                 "Oxymore seul",
                 "Rime plate",
                 "Mode d'emploi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exagération de la quantité."
+              "question": "« Un fleuve de larmes » illustre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contradiction signifiante.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Oxymore et émotion :",
               "options": [
                 "Condensent une tension intérieure",
                 "Suppriment le sens",
                 "Interdisent la rime",
                 "Remplacent le vers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contradiction signifiante."
+              "question": "Oxymore et émotion :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opposition lumière/obscurité fréquente.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Antithèse jour/nuit en poésie :",
               "options": [
                 "Structure un contraste thématique",
                 "Est une faute",
                 "Est prose",
                 "Est un bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition lumière/obscurité fréquente."
+              "question": "Antithèse jour/nuit en poésie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture critique du degré.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Repérer une hyperbole, c'est :",
               "options": [
                 "Mesurer l'exagération et son effet",
                 "Ignorer le contexte",
                 "Résumer la biographie",
                 "Compter les pages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture critique du degré."
+              "question": "Repérer une hyperbole, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contradiction sensorielle.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Silence assourdissant » :",
               "options": [
                 "Oxymore",
                 "Comparaison explicite",
                 "Mode d'emploi",
                 "Atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contradiction sensorielle."
+              "question": "« Silence assourdissant » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Expressivité accrue.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Figures de contradiction servent à :",
               "options": [
                 "Intensifier le propos poétique",
                 "Rédiger une notice",
                 "Compter des prix",
                 "Dater l'édition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expressivité accrue."
+              "question": "Figures de contradiction servent à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Oxymore, antithèse et hyperbole"
         },
         {
           "id": "q09",
-          "title": "Musicalité et lecture rythmique",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Son et mesure orientent l'oreille.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La musicalité d'un poème vient de :",
               "options": [
                 "Rimes et sonorités",
                 "Rythme et césures",
                 "Mode d'emploi",
                 "Bulletin"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Son et mesure orientent l'oreille."
+              "question": "La musicalité d'un poème vient de :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture sensible indispensable.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Lire un poème à voix haute aide à :",
               "options": [
                 "Sentir rythme et assonances",
                 "Ignorer le sens",
                 "Résumer la biographie",
                 "Compter les pages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture sensible indispensable."
+              "question": "Lire un poème à voix haute aide à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Symétrie auditive.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une strophe régulière favorise :",
               "options": [
                 "Effet de refrain ou balance",
                 "Mode d'emploi",
                 "Prose",
                 "Bulletin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symétrie auditive."
+              "question": "Une strophe régulière favorise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couleur sonore des terminaisons.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Alternance masculine/féminine en rimes :",
               "options": [
                 "Varie la mélodie des fin de vers",
                 "Est interdite",
                 "Supprime le sens",
                 "Est prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couleur sonore des terminaisons."
+              "question": "Alternance masculine/féminine en rimes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Poétique du frisson sonore.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Verlaine privilégie :",
               "options": [
                 "Musicalité et nuance",
                 "Description encyclopédique",
                 "Mode d'emploi",
                 "Comptabilité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poétique du frisson sonore."
+              "question": "Verlaine privilégie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Suggestion imitative possible.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Allitération en « s » peut suggérer :",
               "options": [
                 "Douceur ou sifflement",
                 "Uniquement la joie",
                 "Mode d'emploi",
                 "Atlas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suggestion imitative possible."
+              "question": "Allitération en « s » peut suggérer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Regroupements de syllabes accentuées.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Rythme ternary vs binaire :",
               "options": [
                 "Organise la pulsation de la lecture",
                 "Est identique toujours",
                 "N'existe pas",
                 "Est prose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regroupements de syllabes accentuées."
+              "question": "Rythme ternary vs binaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Virgule, point, tirets rythment.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Silences de ponctuation en poésie :",
               "options": [
                 "Scandent la lecture",
                 "Sont ignorés",
                 "Remplacent les rimes",
                 "Suppriment les vers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Virgule, point, tirets rythment."
+              "question": "Silences de ponctuation en poésie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Son et signification vont ensemble.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Musicalité sans sens :",
               "options": [
                 "Ne suffit pas à un commentaire",
                 "Suffit toujours",
                 "Remplace les figures",
                 "Efface le poème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Son et signification vont ensemble."
+              "question": "Musicalité sans sens :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Analyse préalable du poème.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Préparer une lecture expressive :",
               "options": [
                 "Repérer césures, rimes, images",
                 "Mémoriser seulement la date",
                 "Ignorer le texte",
                 "Lire la couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse préalable du poème."
+              "question": "Préparer une lecture expressive :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Musicalité et lecture rythmique"
         },
         {
           "id": "q10",
-          "title": "Synthèse : analyser images et rythmes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Style et forme s'articulent.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Commenter un poème en 2nde combine :",
               "options": [
                 "Figures d'images",
                 "Versification et rythme",
                 "Mode d'emploi seul",
                 "Bulletin météo"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Style et forme s'articulent."
+              "question": "Commenter un poème en 2nde combine :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Méthode argumentée.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Plan de commentaire poétique :",
               "options": [
                 "Introduction, vers cités, procédés, conclusion",
                 "Biographie seule",
                 "Résumé du recueil entier",
                 "Liste de dates"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode argumentée."
+              "question": "Plan de commentaire poétique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture intégrée.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Relier image et rythme, c'est :",
               "options": [
                 "Montrer comment la forme sert le sens",
                 "Ignorer les vers",
                 "Copier un paragraphe type",
                 "Ne pas citer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture intégrée."
+              "question": "Relier image et rythme, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme fixe de quatorze vers.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un sonnet se analyse par :",
               "options": [
                 "Structure en quatrains/tercets et rimes",
                 "Nombre de pages",
                 "Prix du livre",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme fixe de quatorze vers."
+              "question": "Un sonnet se analyse par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Outils de description métrique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Vocabulaire de versification à maîtriser :",
               "options": [
                 "Césure, enjambement, strophe",
                 "Uniquement « vers »",
                 "Mode d'emploi",
                 "Horaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outils de description métrique."
+              "question": "Vocabulaire de versification à maîtriser :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Précision terminologique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Une bonne explication de métaphore :",
               "options": [
                 "Nomme les termes et l'effet",
                 "Se limite à « c'est joli »",
                 "Ignore le poème",
                 "Résume la biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Précision terminologique."
+              "question": "Une bonne explication de métaphore :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mise en perspective.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Comparer deux poèmes, c'est :",
               "options": [
                 "Confronter thèmes, images, rythmes",
                 "Recopier le même commentaire",
                 "Ignorer les différences",
                 "Ne pas citer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mise en perspective."
+              "question": "Comparer deux poèmes, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lexique et émotion convergent.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Images poétiques et registre :",
               "options": [
                 "Participent à la tonalité",
                 "Sont décoratives toujours",
                 "Remplacent la rime",
                 "Suppriment le sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lexique et émotion convergent."
+              "question": "Images poétiques et registre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compétence analytique et sensible.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Objectif « Images et rythmes » en 2nde :",
               "options": [
                 "Lire poétiquement avec méthode",
                 "Mémoriser tous les auteurs",
                 "Ignorer la versification",
                 "Ne jamais lire à voix haute"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétence analytique et sensible."
+              "question": "Objectif « Images et rythmes » en 2nde :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Preuve textuelle obligatoire.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Pour valider une réponse sur la rime :",
               "options": [
                 "Citer le schéma et un exemple du texte",
                 "Donner une opinion vague",
                 "Parler seulement de la vie du poète",
                 "Ignorer les vers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Preuve textuelle obligatoire."
+              "question": "Pour valider une réponse sur la rime :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse : analyser images et rythmes"
         }
-      ]
+      ],
+      "title": "Images et rythmes"
     }
-  ]
+  ],
+  "year": "2nde"
 }

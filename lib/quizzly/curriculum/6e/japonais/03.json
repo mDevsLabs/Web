@@ -1,2488 +1,2529 @@
 {
+  "flashcards": [
+    {
+      "answer": "La direction de la sortie / La direction de l'entrée",
+      "hint": "出口 signifie « sortie » et 入口 « entrée », repères fréquents dans les gares japonaises.",
+      "id": "6e-japonais-03-fc-1",
+      "question": "Un panneau affiche 「出口」 (deguchi) et 「入口」 (iriguchi). Quelles informations donne-t-il ?"
+    },
+    {
+      "answer": "Des nouilles au bouillon / Du riz vinaigré avec poisson",
+      "hint": "ラーメン désigne les nouilles et 寿司 le sushi.",
+      "id": "6e-japonais-03-fc-2",
+      "question": "Sur un menu, 「ラーメン」 et 「寿司」 apparaissent. Quels plats sont proposés ?"
+    },
+    {
+      "answer": "Langue japonaise / Mathématiques",
+      "hint": "国語 est la langue nationale et 数学 les mathématiques.",
+      "id": "6e-japonais-03-fc-3",
+      "question": "Un emploi du temps mentionne 「国語」 et 「数学」. Quelles matières sont visées ?"
+    },
+    {
+      "answer": "Salutation de jour / Remerciement",
+      "hint": "こんにちは salue et ありがとう remercie.",
+      "id": "6e-japonais-03-fc-4",
+      "question": "Une carte porte 「こんにちは」 et 「ありがとう」. Quelles formules reconnaît-on ?"
+    }
+  ],
   "id": "6e-japonais-03",
-  "year": "6e",
-  "subject": "japonais",
-  "title": "Culture et documents",
   "order": 3,
+  "subject": "japonais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un document court » et « Un repère de civilisation »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un document court",
+      "Unité 2 — Un repère de civilisation",
+      "出口 signifie « sortie » et 入口 « entrée », repères fréquents dans les gares japonaises.",
+      "ラーメン désigne les nouilles et 寿司 le sushi.",
+      "国語 est la langue nationale et 数学 les mathématiques."
+    ],
+    "summary": "Synthèse de Japonais (6e) sur « Culture et documents » : Lire un document court et Un repère de civilisation.",
+    "title": "Culture et documents"
+  },
+  "title": "Culture et documents",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un document court",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Panneau à la gare",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "出口 signifie « sortie » et 入口 « entrée », repères fréquents dans les gares japonaises.",
               "id": "q1",
-              "question": "Un panneau affiche 「出口」 (deguchi) et 「入口」 (iriguchi). Quelles informations donne-t-il ?",
-              "type": "multiple_choice",
               "options": [
                 "La direction de la sortie",
                 "La direction de l'entrée",
                 "L'horaire des trains",
                 "Le nom de la gare"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "出口 signifie « sortie » et 入口 « entrée », repères fréquents dans les gares japonaises."
+              "question": "Un panneau affiche 「出口」 (deguchi) et 「入口」 (iriguchi). Quelles informations donne-t-il ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "Que signifie le kanji 出 dans 出口 ?",
-              "type": "single_choice",
-              "options": ["Entrer", "Sortir", "Attendre", "Monter"],
               "correctAnswers": [1],
-              "explanation": "出 évoque l'idée de « sortir » ou « partir »."
+              "explanation": "出 évoque l'idée de « sortir » ou « partir ».",
+              "id": "q2",
+              "options": ["Entrer", "Sortir", "Attendre", "Monter"],
+              "question": "Que signifie le kanji 出 dans 出口 ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "question": "Comment lire en romaji le mot 「駅」 vu sur un panneau ?",
-              "type": "single_choice",
-              "options": ["eki", "guchi", "eki-guchi", "machi"],
               "correctAnswers": [0],
-              "explanation": "駅 se lit eki et désigne une gare."
+              "explanation": "駅 se lit eki et désigne une gare.",
+              "id": "q3",
+              "options": ["eki", "guchi", "eki-guchi", "machi"],
+              "question": "Comment lire en romaji le mot 「駅」 vu sur un panneau ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "休業 signifie fermeture d'activité commerciale.",
               "id": "q4",
-              "question": "Un document indique 「本日休業」. Que comprend-on ?",
-              "type": "single_choice",
               "options": [
                 "Ouverture exceptionnelle",
                 "Fermé aujourd'hui",
                 "Réduction de prix",
                 "Dernier jour de soldes"
               ],
-              "correctAnswers": [1],
-              "explanation": "休業 signifie fermeture d'activité commerciale."
+              "question": "Un document indique 「本日休業」. Que comprend-on ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "question": "Sur un plan, 「北」 indique généralement :",
-              "type": "single_choice",
-              "options": ["Le sud", "L'est", "Le nord", "L'ouest"],
               "correctAnswers": [2],
-              "explanation": "北 (kita) est le point cardinal nord."
+              "explanation": "北 (kita) est le point cardinal nord.",
+              "id": "q5",
+              "options": ["Le sud", "L'est", "Le nord", "L'ouest"],
+              "question": "Sur un plan, 「北」 indique généralement :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "question": "Le hiragana あ sur une affiche correspond au son :",
-              "type": "single_choice",
-              "options": ["i", "a", "u", "o"],
               "correctAnswers": [1],
-              "explanation": "あ se prononce [a], première voyelle du syllabaire."
+              "explanation": "あ se prononce [a], première voyelle du syllabaire.",
+              "id": "q6",
+              "options": ["i", "a", "u", "o"],
+              "question": "Le hiragana あ sur une affiche correspond au son :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "禁煙 combine « interdit » et « fumer ».",
               "id": "q7",
-              "question": "「禁煙」 sur une porte signifie :",
-              "type": "single_choice",
               "options": [
                 "Fumer autorisé",
                 "Interdiction de fumer",
                 "Zone enfants",
                 "Accès interdit"
               ],
-              "correctAnswers": [1],
-              "explanation": "禁煙 combine « interdit » et « fumer »."
+              "question": "「禁煙」 sur une porte signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Les repères visuels et mots fréquents aident la compréhension globale.",
               "id": "q8",
-              "question": "Pour lire un document japonais court, on commence souvent par :",
-              "type": "single_choice",
               "options": [
                 "Ignorer les kanji",
                 "Repérer les mots clés et les pictogrammes",
                 "Traduire mot à mot en latin",
                 "Lire de droite à gauche uniquement"
               ],
-              "correctAnswers": [1],
-              "explanation": "Les repères visuels et mots fréquents aident la compréhension globale."
+              "question": "Pour lire un document japonais court, on commence souvent par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "トイレ est un emprunt à l'anglais « toilet ».",
               "id": "q9",
-              "question": "「トイレ」 écrit en katakana désigne :",
-              "type": "single_choice",
               "options": [
                 "Un restaurant",
                 "Des toilettes",
                 "Une boutique",
                 "Un billet"
               ],
-              "correctAnswers": [1],
-              "explanation": "トイレ est un emprunt à l'anglais « toilet »."
+              "question": "「トイレ」 écrit en katakana désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "改札 est la barrière de validation du billet.",
               "id": "q10",
-              "question": "Un panneau 「改札」 oriente le voyageur vers :",
-              "type": "single_choice",
               "options": [
                 "Le quai sans contrôle",
                 "Le contrôle des billets",
                 "La consigne seule",
                 "Le parking"
               ],
-              "correctAnswers": [1],
-              "explanation": "改札 est la barrière de validation du billet."
+              "question": "Un panneau 「改札」 oriente le voyageur vers :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Panneau à la gare"
         },
         {
           "id": "q02",
-          "title": "Menu de restaurant",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "ラーメン désigne les nouilles et 寿司 le sushi.",
               "id": "q1",
-              "question": "Sur un menu, 「ラーメン」 et 「寿司」 apparaissent. Quels plats sont proposés ?",
-              "type": "multiple_choice",
               "options": [
                 "Des nouilles au bouillon",
                 "Du riz vinaigré avec poisson",
                 "Un gâteau français",
                 "Une salade occidentale"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "ラーメン désigne les nouilles et 寿司 le sushi."
+              "question": "Sur un menu, 「ラーメン」 et 「寿司」 apparaissent. Quels plats sont proposés ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "円 (en) est la monnaie du Japon.",
               "id": "q2",
-              "question": "Le prix 「500円」 s'exprime en :",
-              "type": "single_choice",
               "options": ["Dollars", "Yens", "Euros", "Won"],
-              "correctAnswers": [1],
-              "explanation": "円 (en) est la monnaie du Japon."
+              "question": "Le prix 「500円」 s'exprime en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "お茶 (ocha) est le thé, souvent vert au Japon.",
               "id": "q3",
-              "question": "「お茶」 sur une carte signifie :",
-              "type": "single_choice",
               "options": ["Café", "Thé", "Jus", "Lait"],
-              "correctAnswers": [1],
-              "explanation": "お茶 (ocha) est le thé, souvent vert au Japon."
+              "question": "「お茶」 sur une carte signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "お adoucit et marque le respect en japonais courant.",
               "id": "q4",
-              "question": "Le préfixe honorifique お devant un mot indique souvent :",
-              "type": "single_choice",
               "options": [
                 "Une insulte",
                 "Une politesse",
                 "Une interdiction",
                 "Une erreur"
               ],
-              "correctAnswers": [1],
-              "explanation": "お adoucit et marque le respect en japonais courant."
+              "question": "Le préfixe honorifique お devant un mot indique souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "定食 est un repas type avec riz, soupe et plat principal.",
               "id": "q5",
-              "question": "「定食」 (teishoku) correspond à :",
-              "type": "single_choice",
               "options": [
                 "Un menu du jour complet",
                 "Un dessert seul",
                 "Une boisson alcoolisée",
                 "Un ticket de métro"
               ],
-              "correctAnswers": [0],
-              "explanation": "定食 est un repas type avec riz, soupe et plat principal."
+              "question": "「定食」 (teishoku) correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le katakana transcrit souvent les emprunts étrangers comme ラーメン.",
               "id": "q6",
-              "question": "Katakana est surtout utilisé pour :",
-              "type": "single_choice",
               "options": [
                 "Les mots d'origine étrangère",
                 "Tous les verbes",
                 "Les noms propres français",
                 "Les chiffres romains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le katakana transcrit souvent les emprunts étrangers comme ラーメン."
+              "question": "Katakana est surtout utilisé pour :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "question": "「水」 (mizu) sur une liste signifie :",
-              "type": "single_choice",
-              "options": ["Feu", "Eau", "Air", "Terre"],
               "correctAnswers": [1],
-              "explanation": "水 est l'eau, boisson courante au restaurant."
+              "explanation": "水 est l'eau, boisson courante au restaurant.",
+              "id": "q7",
+              "options": ["Feu", "Eau", "Air", "Terre"],
+              "question": "「水」 (mizu) sur une liste signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les documents courts servent à agir : commander, se repérer.",
               "id": "q8",
-              "question": "Lire un menu japonais aide surtout à :",
-              "type": "single_choice",
               "options": [
                 "Choisir un plat en comprenant les grandes catégories",
                 "Apprendre l'histoire du pays",
                 "Écrire un roman",
                 "Compter en kanji uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les documents courts servent à agir : commander, se repérer."
+              "question": "Lire un menu japonais aide surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "question": "「辛い」 (karai) décrit un plat :",
-              "type": "single_choice",
-              "options": ["Sucré", "Épicé", "Froid", "Sans sel"],
               "correctAnswers": [1],
-              "explanation": "辛い signifie piquant ou épicé."
+              "explanation": "辛い signifie piquant ou épicé.",
+              "id": "q9",
+              "options": ["Sucré", "Épicé", "Froid", "Sans sel"],
+              "question": "「辛い」 (karai) décrit un plat :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "Le chiffre 3 en kanji s'écrit :",
-              "type": "single_choice",
-              "options": ["一", "二", "三", "四"],
               "correctAnswers": [2],
-              "explanation": "三 se lit san et vaut trois."
+              "explanation": "三 se lit san et vaut trois.",
+              "id": "q10",
+              "options": ["一", "二", "三", "四"],
+              "question": "Le chiffre 3 en kanji s'écrit :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Menu de restaurant"
         },
         {
           "id": "q03",
-          "title": "Horaire scolaire",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "国語 est la langue nationale et 数学 les mathématiques.",
               "id": "q1",
-              "question": "Un emploi du temps mentionne 「国語」 et 「数学」. Quelles matières sont visées ?",
-              "type": "multiple_choice",
               "options": [
                 "Langue japonaise",
                 "Mathématiques",
                 "Sport uniquement",
                 "Cuisine scolaire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "国語 est la langue nationale et 数学 les mathématiques."
+              "question": "Un emploi du temps mentionne 「国語」 et 「数学」. Quelles matières sont visées ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "「月曜日」 désigne :",
-              "type": "single_choice",
-              "options": ["Dimanche", "Lundi", "Mercredi", "Samedi"],
               "correctAnswers": [1],
-              "explanation": "月曜日 est le lundi dans la semaine japonaise."
+              "explanation": "月曜日 est le lundi dans la semaine japonaise.",
+              "id": "q2",
+              "options": ["Dimanche", "Lundi", "Mercredi", "Samedi"],
+              "question": "「月曜日」 désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "休み renvoie au repos ou à l'absence de cours.",
               "id": "q3",
-              "question": "「休み」 sur un planning signifie :",
-              "type": "single_choice",
               "options": [
                 "Cours obligatoire",
                 "Pause ou vacances",
                 "Examen final",
                 "Retard"
               ],
-              "correctAnswers": [1],
-              "explanation": "休み renvoie au repos ou à l'absence de cours."
+              "question": "「休み」 sur un planning signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Les horaires utilisent souvent les chiffres occidentaux ou 時・分.",
               "id": "q4",
-              "question": "L'heure 「8:30」 se lit en japonais avec :",
-              "type": "single_choice",
               "options": [
                 "Des kanji de couleur",
                 "Des chiffres arabes ou kanji numériques",
                 "Uniquement du hiragana",
                 "Du katakana seul"
               ],
-              "correctAnswers": [1],
-              "explanation": "Les horaires utilisent souvent les chiffres occidentaux ou 時・分."
+              "question": "L'heure 「8:30」 se lit en japonais avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "英語 signifie littéralement « langue anglaise ».",
               "id": "q5",
-              "question": "「英語」 (eigo) est la matière :",
-              "type": "single_choice",
               "options": [
                 "Histoire du Japon",
                 "Anglais",
                 "Musique",
                 "Arts plastiques"
               ],
-              "correctAnswers": [1],
-              "explanation": "英語 signifie littéralement « langue anglaise »."
+              "question": "「英語」 (eigo) est la matière :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jours et heures structurent un emploi du temps.",
               "id": "q6",
-              "question": "Pour comprendre un document d'horaires, il est utile de repérer :",
-              "type": "single_choice",
               "options": [
                 "Les jours de la semaine et les heures",
                 "La météo de Paris",
                 "Les noms des présidents français",
                 "Les codes postaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jours et heures structurent un emploi du temps."
+              "question": "Pour comprendre un document d'horaires, il est utile de repérer :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "question": "「金曜日」 correspond au :",
-              "type": "single_choice",
-              "options": ["Jeudi", "Vendredi", "Mardi", "Lundi"],
               "correctAnswers": [1],
-              "explanation": "金曜日 est le vendredi (jour du métal dans le système des sept."
+              "explanation": "金曜日 est le vendredi (jour du métal dans le système des sept.",
+              "id": "q7",
+              "options": ["Jeudi", "Vendredi", "Mardi", "Lundi"],
+              "question": "「金曜日」 correspond au :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "教室 désigne la salle où l'on enseigne.",
               "id": "q8",
-              "question": "「教室」 (kyoushitsu) signifie :",
-              "type": "single_choice",
               "options": [
                 "Cour de récréation",
                 "Salle de classe",
                 "Cantine",
                 "Bibliothèque municipale"
               ],
-              "correctAnswers": [1],
-              "explanation": "教室 désigne la salle où l'on enseigne."
+              "question": "「教室」 (kyoushitsu) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les grilles horaires ressemblent à celles des collèges français.",
               "id": "q9",
-              "question": "Un document scolaire japonais est souvent organisé en :",
-              "type": "single_choice",
               "options": [
                 "Colonnes de jours et lignes de créneaux",
                 "Un seul paragraphe sans titre",
                 "Images sans texte",
                 "Alphabet latin uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les grilles horaires ressemblent à celles des collèges français."
+              "question": "Un document scolaire japonais est souvent organisé en :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "「先生」 (sensei) sur une liste peut désigner :",
-              "type": "single_choice",
-              "options": ["Un élève", "Un enseignant", "Un bus", "Un repas"],
               "correctAnswers": [1],
-              "explanation": "先生 est le professeur ou maître."
+              "explanation": "先生 est le professeur ou maître.",
+              "id": "q10",
+              "options": ["Un élève", "Un enseignant", "Un bus", "Un repas"],
+              "question": "「先生」 (sensei) sur une liste peut désigner :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Horaire scolaire"
         },
         {
           "id": "q04",
-          "title": "Carte postale",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "こんにちは salue et ありがとう remercie.",
               "id": "q1",
-              "question": "Une carte porte 「こんにちは」 et 「ありがとう」. Quelles formules reconnaît-on ?",
-              "type": "multiple_choice",
               "options": [
                 "Salutation de jour",
                 "Remerciement",
                 "Adieu définitif",
                 "Excuse formelle"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "こんにちは salue et ありがとう remercie."
+              "question": "Une carte porte 「こんにちは」 et 「ありがとう」. Quelles formules reconnaît-on ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "「さくら」 écrit en hiragana évoque :",
-              "type": "single_choice",
-              "options": ["Le cerisier", "Le riz", "La neige", "Le métro"],
               "correctAnswers": [0],
-              "explanation": "Sakura est le cerisier en fleurs, symbole du printemps."
+              "explanation": "Sakura est le cerisier en fleurs, symbole du printemps.",
+              "id": "q2",
+              "options": ["Le cerisier", "Le riz", "La neige", "Le métro"],
+              "question": "「さくら」 écrit en hiragana évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "から marque l'origine (« de », « depuis »).",
               "id": "q3",
-              "question": "Sur une carte, 「から」 indique souvent :",
-              "type": "single_choice",
               "options": [
                 "La destination",
                 "Le point de départ",
                 "Le prix",
                 "L'heure exacte"
               ],
-              "correctAnswers": [1],
-              "explanation": "から marque l'origine (« de », « depuis »)."
+              "question": "Sur une carte, 「から」 indique souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On cherche le sens global du message court.",
               "id": "q4",
-              "question": "Lire une carte postale, c'est surtout :",
-              "type": "single_choice",
               "options": [
                 "Comprendre le message et le contexte",
                 "Recopier tous les kanji",
                 "Traduire en latin lettre par lettre",
                 "Ignorer les salutations"
               ],
-              "correctAnswers": [0],
-              "explanation": "On cherche le sens global du message court."
+              "question": "Lire une carte postale, c'est surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "友だち désigne un ami ou une amie.",
               "id": "q5",
-              "question": "「友だち」 (tomodachi) signifie :",
-              "type": "single_choice",
               "options": ["Ami", "Professeur", "Ville", "Train"],
-              "correctAnswers": [0],
-              "explanation": "友だち désigne un ami ou une amie."
+              "question": "「友だち」 (tomodachi) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "ん est la seule consonne seule, en général en fin de mot.",
               "id": "q6",
-              "question": "Le hiragana ん se place :",
-              "type": "single_choice",
               "options": [
                 "Toujours en début de mot",
                 "En fin de syllabe nasale",
                 "Uniquement en katakana",
                 "Jamais en écriture"
               ],
-              "correctAnswers": [1],
-              "explanation": "ん est la seule consonne seule, en général en fin de mot."
+              "question": "Le hiragana ん se place :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "夏 est l'été au Japon.",
               "id": "q7",
-              "question": "「夏」 (natsu) sur une carte illustrée indique la saison :",
-              "type": "single_choice",
               "options": ["Hiver", "Été", "Automne", "Printemps"],
-              "correctAnswers": [1],
-              "explanation": "夏 est l'été au Japon."
+              "question": "「夏」 (natsu) sur une carte illustrée indique la saison :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le code postal 〒 aide à structurer l'adresse.",
               "id": "q8",
-              "question": "Une adresse japonaise commence souvent par :",
-              "type": "single_choice",
               "options": [
                 "Le code postal puis la préfecture",
                 "Le prénom de l'élève seul",
                 "Un numéro de téléphone sans ville",
                 "Une recette"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le code postal 〒 aide à structurer l'adresse."
+              "question": "Une adresse japonaise commence souvent par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "元気? signifie « Comment vas-tu ? ».",
               "id": "q9",
-              "question": "「元気」 (genki) dans un message exprime :",
-              "type": "single_choice",
               "options": [
                 "Tristesse",
                 "Bonne forme ou salut « ça va »",
                 "Colère",
                 "Sommeil"
               ],
-              "correctAnswers": [1],
-              "explanation": "元気? signifie « Comment vas-tu ? »."
+              "question": "「元気」 (genki) dans un message exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les trois systèmes coexistent dans les documents du quotidien.",
               "id": "q10",
-              "question": "Les cartes postales au Japon utilisent souvent :",
-              "type": "single_choice",
               "options": [
                 "Hiragana, kanji et parfois katakana",
                 "Uniquement l'alphabet grec",
                 "Aucune écriture",
                 "Seulement des chiffres romains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les trois systèmes coexistent dans les documents du quotidien."
+              "question": "Les cartes postales au Japon utilisent souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Carte postale"
         },
         {
           "id": "q05",
-          "title": "Affiche de festival",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "祭り est un matsuri (festival) et 花火 des feux d'artifice.",
               "id": "q1",
-              "question": "Une affiche montre 「祭り」 et 「花火」. Quels éléments de fête repère-t-on ?",
-              "type": "multiple_choice",
               "options": [
                 "Un festival",
                 "Un feu d'artifice",
                 "Un examen scolaire",
                 "Une fermeture de banque"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "祭り est un matsuri (festival) et 花火 des feux d'artifice."
+              "question": "Une affiche montre 「祭り」 et 「花火」. Quels éléments de fête repère-t-on ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "夏祭り est le festival d'été.",
               "id": "q2",
-              "question": "「夏祭り」 se déroule en général en :",
-              "type": "single_choice",
               "options": ["Été", "Hiver", "Mars seulement", "Minuit sans date"],
-              "correctAnswers": [0],
-              "explanation": "夏祭り est le festival d'été."
+              "question": "「夏祭り」 se déroule en général en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "月 est le mois et 日 le jour.",
               "id": "q3",
-              "question": "Une date 「7月15日」 se lit :",
-              "type": "single_choice",
               "options": ["15 juillet", "7 mai", "15 avril", "1er janvier"],
-              "correctAnswers": [0],
-              "explanation": "月 est le mois et 日 le jour."
+              "question": "Une date 「7月15日」 se lit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "会場 signifie lieu ou site de la manifestation.",
               "id": "q4",
-              "question": "「会場」 (kaijou) indique :",
-              "type": "single_choice",
               "options": [
                 "Le lieu de l'événement",
                 "Le prix du billet",
                 "L'âge minimum",
                 "La météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "会場 signifie lieu ou site de la manifestation."
+              "question": "「会場」 (kaijou) indique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dates et heures sont souvent en chiffres occidentaux.",
               "id": "q5",
-              "question": "Sur une affiche, les chiffres arabes servent à :",
-              "type": "single_choice",
               "options": [
                 "Donner dates et horaires clairement",
                 "Remplacer tout le japonais",
                 "Cacher l'information",
                 "Écrire en français"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dates et heures sont souvent en chiffres occidentaux."
+              "question": "Sur une affiche, les chiffres arabes servent à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "無料 annonce l'entrée ou le service gratuit.",
               "id": "q6",
-              "question": "「無料」 (muryou) signifie :",
-              "type": "single_choice",
               "options": ["Gratuit", "Très cher", "Interdit", "Privé"],
-              "correctAnswers": [0],
-              "explanation": "無料 annonce l'entrée ou le service gratuit."
+              "question": "「無料」 (muryou) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Date, lieu et activité sont les informations clés.",
               "id": "q7",
-              "question": "Comprendre une affiche de festival permet de :",
-              "type": "single_choice",
               "options": [
                 "Savoir quand et où se rendre",
                 "Apprendre le alphabet cyrillique",
                 "Étudier la physique",
                 "Oublier la culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Date, lieu et activité sont les informations clés."
+              "question": "Comprendre une affiche de festival permet de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les yatai vendent des snacks pendant les matsuri.",
               "id": "q8",
-              "question": "「屋台」 (yatai) désigne souvent :",
-              "type": "single_choice",
               "options": [
                 "Un stand de nourriture de rue",
                 "Un hôpital",
                 "Une école",
                 "Un avion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les yatai vendent des snacks pendant les matsuri."
+              "question": "「屋台」 (yatai) désigne souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "question": "Le kanji 火 dans 花火 évoque :",
-              "type": "single_choice",
-              "options": ["L'eau", "Le feu", "Le vent", "La terre"],
               "correctAnswers": [1],
-              "explanation": "火 (hi) signifie le feu, présent dans les feux d'artifice."
+              "explanation": "火 (hi) signifie le feu, présent dans les feux d'artifice.",
+              "id": "q9",
+              "options": ["L'eau", "Le feu", "Le vent", "La terre"],
+              "question": "Le kanji 火 dans 花火 évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "注意 demande l'attention ou la prudence.",
               "id": "q10",
-              "question": "「注意」 sur une affiche alerte sur :",
-              "type": "single_choice",
               "options": [
                 "Une consigne de prudence",
                 "Un concours de poésie",
                 "Un menu",
                 "Un horaire de classe"
               ],
-              "correctAnswers": [0],
-              "explanation": "注意 demande l'attention ou la prudence."
+              "question": "「注意」 sur une affiche alerte sur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Affiche de festival"
         },
         {
           "id": "q06",
-          "title": "Heures d'ouverture",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Les heures encadrent la journée et 定休日 est le jour de fermeture hebdomadaire.",
               "id": "q1",
-              "question": "Une vitrine indique 「9:00～18:00」 et 「定休日：水曜日」. Que comprend-on ?",
-              "type": "multiple_choice",
               "options": [
                 "Ouvert de 9 h à 18 h",
                 "Fermé le mercredi",
                 "Ouvert 24 h sur 24",
                 "Fermé le dimanche uniquement"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les heures encadrent la journée et 定休日 est le jour de fermeture hebdomadaire."
+              "question": "Une vitrine indique 「9:00～18:00」 et 「定休日：水曜日」. Que comprend-on ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "営業中 indique que le commerce est ouvert.",
               "id": "q2",
-              "question": "「営業中」 (eigyou-chuu) signifie :",
-              "type": "single_choice",
               "options": [
                 "Ouvert / en service",
                 "Fermé définitivement",
                 "En travaux sans accès",
                 "Réservé aux employés"
               ],
-              "correctAnswers": [0],
-              "explanation": "営業中 indique que le commerce est ouvert."
+              "question": "「営業中」 (eigyou-chuu) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "水曜日 est le jour de l'eau, mercredi.",
               "id": "q3",
-              "question": "水曜日 est le :",
-              "type": "single_choice",
               "options": ["Mercredi", "Jeudi", "Lundi", "Samedi"],
-              "correctAnswers": [0],
-              "explanation": "水曜日 est le jour de l'eau, mercredi."
+              "question": "水曜日 est le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il relie l'heure d'ouverture et de fermeture.",
               "id": "q4",
-              "question": "Le symbole ～ entre deux heures exprime :",
-              "type": "single_choice",
               "options": [
                 "Une plage horaire",
                 "Une interdiction",
                 "Un prix",
                 "Une adresse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il relie l'heure d'ouverture et de fermeture."
+              "question": "Le symbole ～ entre deux heures exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "店 désigne une boutique ou un commerce.",
               "id": "q5",
-              "question": "「店」 (mise) ou 「商店」 renvoie à :",
-              "type": "single_choice",
               "options": ["Un magasin", "Une montagne", "Un poisson", "Un bus"],
-              "correctAnswers": [0],
-              "explanation": "店 désigne une boutique ou un commerce."
+              "question": "「店」 (mise) ou 「商店」 renvoie à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est un document pratique du quotidien.",
               "id": "q6",
-              "question": "Lire les heures d'ouverture évite de :",
-              "type": "single_choice",
               "options": [
                 "Se présenter un jour de fermeture",
                 "Apprendre le hiragana",
                 "Visiter un musée français",
                 "Écrire un devoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est un document pratique du quotidien."
+              "question": "Lire les heures d'ouverture évite de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "本日 est la forme écrite pour « ce jour ».",
               "id": "q7",
-              "question": "「本日」 (honjitsu) signifie :",
-              "type": "single_choice",
               "options": ["Aujourd'hui", "Demain", "Hier", "Chaque semaine"],
-              "correctAnswers": [0],
-              "explanation": "本日 est la forme écrite pour « ce jour »."
+              "question": "「本日」 (honjitsu) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "早い signifie tôt ou rapide selon le contexte.",
               "id": "q8",
-              "question": "「早い」 (hayai) peut décrire un horaire :",
-              "type": "single_choice",
               "options": ["Tôt / rapide", "Tard", "Fermé", "Gratuit"],
-              "correctAnswers": [0],
-              "explanation": "早い signifie tôt ou rapide selon le contexte."
+              "question": "「早い」 (hayai) peut décrire un horaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "時 est l'heure et 分 la minute.",
               "id": "q9",
-              "question": "Un document avec 時 et 分 parle de :",
-              "type": "single_choice",
               "options": ["Heures et minutes", "Couleurs", "Animaux", "Sports"],
-              "correctAnswers": [0],
-              "explanation": "時 est l'heure et 分 la minute."
+              "question": "Un document avec 時 et 分 parle de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "閉店 signifie que la boutique ferme.",
               "id": "q10",
-              "question": "「閉店」 annonce :",
-              "type": "single_choice",
               "options": [
                 "La fermeture du magasin",
                 "Une promotion",
                 "Une fête nationale",
                 "Un nouveau produit"
               ],
-              "correctAnswers": [0],
-              "explanation": "閉店 signifie que la boutique ferme."
+              "question": "「閉店」 annonce :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Heures d'ouverture"
         },
         {
           "id": "q07",
-          "title": "Étiquette de produit",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "日本製 indique la fabrication au Japon et 原材料 les matières premières.",
               "id": "q1",
-              "question": "Une étiquette montre 「日本製」 et 「原材料」. Quelles infos en déduit-on ?",
-              "type": "multiple_choice",
               "options": [
                 "Fabriqué au Japon",
                 "Liste des ingrédients",
                 "Recette française",
                 "Billet de train"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "日本製 indique la fabrication au Japon et 原材料 les matières premières."
+              "question": "Une étiquette montre 「日本製」 et 「原材料」. Quelles infos en déduit-on ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "賞味期限 est la date de péremption recommandée.",
               "id": "q2",
-              "question": "「賞味期限」 concerne :",
-              "type": "single_choice",
               "options": [
                 "La date limite de consommation",
                 "Le prix de vente",
                 "La couleur du paquet",
                 "Le nom du vendeur"
               ],
-              "correctAnswers": [0],
-              "explanation": "賞味期限 est la date de péremption recommandée."
+              "question": "「賞味期限」 concerne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Emprunt à « allergy », souvent sur les emballages.",
               "id": "q3",
-              "question": "「アレルギー」 en katakana renvoie à :",
-              "type": "single_choice",
               "options": ["Allergie alimentaire", "Sport", "Musique", "Voyage"],
-              "correctAnswers": [0],
-              "explanation": "Emprunt à « allergy », souvent sur les emballages."
+              "question": "「アレルギー」 en katakana renvoie à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Origine, ingrédients et dates sont essentiels.",
               "id": "q4",
-              "question": "Lire une étiquette aide les consommateurs à :",
-              "type": "single_choice",
               "options": [
                 "Identifier origine et contenu",
                 "Conduire un train",
                 "Voter",
                 "Nager"
               ],
-              "correctAnswers": [0],
-              "explanation": "Origine, ingrédients et dates sont essentiels."
+              "question": "Lire une étiquette aide les consommateurs à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "卵 est l'œuf, allergène fréquemment listé.",
               "id": "q5",
-              "question": "「卵」 (tamago) signifie :",
-              "type": "single_choice",
               "options": ["Œuf", "Lait", "Pain", "Viande"],
-              "correctAnswers": [0],
-              "explanation": "卵 est l'œuf, allergène fréquemment listé."
+              "question": "「卵」 (tamago) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "小麦 désigne le blé, source de gluten.",
               "id": "q6",
-              "question": "「小麦」 (komugi) est le :",
-              "type": "single_choice",
               "options": ["Blé", "Riz", "Soja", "Sucre"],
-              "correctAnswers": [0],
-              "explanation": "小麦 désigne le blé, source de gluten."
+              "question": "「小麦」 (komugi) est le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "日本 se lit Nihon : « origine du soleil ».",
               "id": "q7",
-              "question": "Le kanji 日 dans 日本 signifie :",
-              "type": "single_choice",
               "options": ["Soleil / jour", "Lune", "Eau", "Feu"],
-              "correctAnswers": [0],
-              "explanation": "日本 se lit Nihon : « origine du soleil »."
+              "question": "Le kanji 日 dans 日本 signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "含む signifie « inclure » ou « contenir ».",
               "id": "q8",
-              "question": "「含む」 (fukumu) sur un emballage indique :",
-              "type": "single_choice",
               "options": [
                 "Contient (un ingrédient)",
                 "Ne contient pas",
                 "Gratuit",
                 "Cuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "含む signifie « inclure » ou « contenir »."
+              "question": "「含む」 (fukumu) sur un emballage indique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Icônes et mots clés facilitent la compréhension.",
               "id": "q9",
-              "question": "Les pictogrammes sur les produits servent à :",
-              "type": "single_choice",
               "options": [
                 "Compléter le texte pour une lecture rapide",
                 "Remplacer la langue japonaise",
                 "Décorer sans sens",
                 "Cacher la date"
               ],
-              "correctAnswers": [0],
-              "explanation": "Icônes et mots clés facilitent la compréhension."
+              "question": "Les pictogrammes sur les produits servent à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "「ml」 ou 「g」 sur une étiquette japonaise indiquent :",
-              "type": "single_choice",
-              "options": ["Volume ou masse", "Température", "Heure", "Couleur"],
               "correctAnswers": [0],
-              "explanation": "Les unités internationales sont courantes."
+              "explanation": "Les unités internationales sont courantes.",
+              "id": "q10",
+              "options": ["Volume ou masse", "Température", "Heure", "Couleur"],
+              "question": "「ml」 ou 「g」 sur une étiquette japonaise indiquent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Étiquette de produit"
         },
         {
           "id": "q08",
-          "title": "Badge et étiquette nominative",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "名前 est le nom et クラス la classe, emprunt scolaire.",
               "id": "q1",
-              "question": "Un badge affiche 「名前」 et 「クラス」. Quelles rubriques lit-on ?",
-              "type": "multiple_choice",
               "options": [
                 "Nom de la personne",
                 "Classe ou groupe",
                 "Prix du déjeuner",
                 "Numéro de train"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "名前 est le nom et クラス la classe, emprunt scolaire."
+              "question": "Un badge affiche 「名前」 et 「クラス」. Quelles rubriques lit-on ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tanaka est l'un des noms de famille les plus courants.",
               "id": "q2",
-              "question": "「田中」 est un exemple de :",
-              "type": "single_choice",
               "options": [
                 "Nom de famille japonais",
                 "Plat typique",
                 "Gare",
                 "Fête"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tanaka est l'un des noms de famille les plus courants."
+              "question": "「田中」 est un exemple de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On dit d'abord le nom de famille, puis le prénom.",
               "id": "q3",
-              "question": "En japonais, l'ordre du nom complet est souvent :",
-              "type": "single_choice",
               "options": [
                 "Famille puis prénom",
                 "Prénom puis famille comme en France",
                 "Un seul mot",
                 "Aucun nom"
               ],
-              "correctAnswers": [0],
-              "explanation": "On dit d'abord le nom de famille, puis le prénom."
+              "question": "En japonais, l'ordre du nom complet est souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "一年生 est un élève de 1re année du collège.",
               "id": "q4",
-              "question": "「一年生」 (ichinen-sei) désigne :",
-              "type": "single_choice",
               "options": [
                 "Un élève de première année",
                 "Un professeur",
                 "Un directeur",
                 "Un parent"
               ],
-              "correctAnswers": [0],
-              "explanation": "一年生 est un élève de 1re année du collège."
+              "question": "「一年生」 (ichinen-sei) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "De nombreux mots scolaires modernes sont en katakana.",
               "id": "q5",
-              "question": "Katakana クラス vient de :",
-              "type": "single_choice",
               "options": [
                 "L'anglais « class »",
                 "Le chinois ancien",
                 "Le latin",
                 "Le sanskrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "De nombreux mots scolaires modernes sont en katakana."
+              "question": "Katakana クラス vient de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nom et classe permettent l'identification à l'école.",
               "id": "q6",
-              "question": "Un document nominatif sert à :",
-              "type": "single_choice",
               "options": [
                 "Identifier une personne dans un groupe",
                 "Décrire la météo",
                 "Vendre un billet",
                 "Cuisiner"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nom et classe permettent l'identification à l'école."
+              "question": "Un document nominatif sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "番号 est le numéro d'élève ou de casier.",
               "id": "q7",
-              "question": "「番号」 (bangou) signifie :",
-              "type": "single_choice",
               "options": ["Numéro", "Couleur", "Saison", "Repas"],
-              "correctAnswers": [0],
-              "explanation": "番号 est le numéro d'élève ou de casier."
+              "question": "「番号」 (bangou) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "さくら se romanise sakura.",
               "id": "q8",
-              "question": "Le hiragana du prénom 「さくら」 se lit :",
-              "type": "single_choice",
               "options": ["sakura", "tanaka", "tokyo", "sensei"],
-              "correctAnswers": [0],
-              "explanation": "さくら se romanise sakura."
+              "question": "Le hiragana du prénom 「さくら」 se lit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "中学校 est l'équivalent du collège au Japon.",
               "id": "q9",
-              "question": "Sur un badge scolaire, 「中学校」 indique :",
-              "type": "single_choice",
               "options": [
                 "Collège (cycle secondaire 1er degré)",
                 "Université",
                 "Crèche",
                 "Supermarché"
               ],
-              "correctAnswers": [0],
-              "explanation": "中学校 est l'équivalent du collège au Japon."
+              "question": "Sur un badge scolaire, 「中学校」 indique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est une marque de respect culturel.",
               "id": "q10",
-              "question": "Lire correctement un nom japonais demande de :",
-              "type": "single_choice",
               "options": [
                 "Respecter l'ordre famille-prénom",
                 "Inverser aléatoirement les syllabes",
                 "Ignorer les kanji",
                 "Parler uniquement en anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est une marque de respect culturel."
+              "question": "Lire correctement un nom japonais demande de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Badge et étiquette nominative"
         },
         {
           "id": "q09",
-          "title": "Bulletin météo simplifié",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "晴れ signifie clair et 雨 la pluie ; les bulletins listent plusieurs prévisions.",
               "id": "q1",
-              "question": "Un bulletin écrit 「晴れ」 et 「雨」 pour demain. Quel temps est annoncé ?",
-              "type": "multiple_choice",
               "options": [
                 "Beau temps possible",
                 "Pluie possible",
                 "Neige obligatoire",
                 "Ouragan certain"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "晴れ signifie clair et 雨 la pluie ; les bulletins listent plusieurs prévisions."
+              "question": "Un bulletin écrit 「晴れ」 et 「雨」 pour demain. Quel temps est annoncé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "「雪」 (yuki) signifie :",
-              "type": "single_choice",
-              "options": ["Neige", "Vent", "Soleil", "Nuage"],
               "correctAnswers": [0],
-              "explanation": "雪 est la neige, fréquente au nord du Japon."
+              "explanation": "雪 est la neige, fréquente au nord du Japon.",
+              "id": "q2",
+              "options": ["Neige", "Vent", "Soleil", "Nuage"],
+              "question": "「雪」 (yuki) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "気温 est la température en degrés.",
               "id": "q3",
-              "question": "「気温」 (kion) désigne :",
-              "type": "single_choice",
               "options": [
                 "La température de l'air",
                 "La vitesse du train",
                 "Le prix du riz",
                 "L'heure de classe"
               ],
-              "correctAnswers": [0],
-              "explanation": "気温 est la température en degrés."
+              "question": "「気温」 (kion) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le symbole universel du degré est utilisé.",
               "id": "q4",
-              "question": "「℃」 sur un document japonais indique :",
-              "type": "single_choice",
               "options": ["Degrés Celsius", "Yens", "Kilomètres", "Litres"],
-              "correctAnswers": [0],
-              "explanation": "Le symbole universel du degré est utilisé."
+              "question": "「℃」 sur un document japonais indique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "台風 est le typhon, mot d'origine japonaise connu en français.",
               "id": "q5",
-              "question": "「台風」 (taifuu) correspond à :",
-              "type": "single_choice",
               "options": [
                 "Un typhon",
                 "Un festival",
                 "Un dessert",
                 "Un examen"
               ],
-              "correctAnswers": [0],
-              "explanation": "台風 est le typhon, mot d'origine japonaise connu en français."
+              "question": "「台風」 (taifuu) correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est un document utile au quotidien.",
               "id": "q6",
-              "question": "Comprendre un bulletin météo court permet de :",
-              "type": "single_choice",
               "options": [
                 "Préparer vêtements et activités",
                 "Changer la monnaie",
                 "Acheter un kimono",
                 "Écrire un kanji rare"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est un document utile au quotidien."
+              "question": "Comprendre un bulletin météo court permet de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "曇り signifie couvert ou nuageux.",
               "id": "q7",
-              "question": "「曇り」 (kumori) décrit un ciel :",
-              "type": "single_choice",
               "options": [
                 "Nuageux",
                 "Dégagé",
                 "Orageux uniquement la nuit",
                 "Sans atmosphère"
               ],
-              "correctAnswers": [0],
-              "explanation": "曇り signifie couvert ou nuageux."
+              "question": "「曇り」 (kumori) décrit un ciel :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "東京 est la capitale Tokyo.",
               "id": "q8",
-              "question": "「東京」 sur la carte météo localise :",
-              "type": "single_choice",
               "options": ["Tokyo", "Kyoto", "Osaka", "Sapporo"],
-              "correctAnswers": [0],
-              "explanation": "東京 est la capitale Tokyo."
+              "question": "「東京」 sur la carte météo localise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Étés chauds et pluies saisonnières structurent les bulletins.",
               "id": "q9",
-              "question": "Les saisons influencent fortement la météo au Japon car :",
-              "type": "single_choice",
               "options": [
                 "Le pays a un climat marqué par mousson et hivers",
                 "Il n'y a qu'une saison",
                 "Il ne pleut jamais",
                 "La température est fixe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Étés chauds et pluies saisonnières structurent les bulletins."
+              "question": "Les saisons influencent fortement la météo au Japon car :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "question": "「予報」 (yohou) signifie :",
-              "type": "single_choice",
-              "options": ["Prévision", "Hier", "Gratuit", "Fermé"],
               "correctAnswers": [0],
-              "explanation": "予報 est la prévision météorologique."
+              "explanation": "予報 est la prévision météorologique.",
+              "id": "q10",
+              "options": ["Prévision", "Hier", "Gratuit", "Fermé"],
+              "question": "「予報」 (yohou) signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Bulletin météo simplifié"
         },
         {
           "id": "q10",
-          "title": "Message affiché à l'école",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "安静に demande le calme et 走らないで interdit de courir.",
               "id": "q1",
-              "question": "Un panneau école affiche 「安静に」 et 「走らないで」. Quelles consignes comprend-on ?",
-              "type": "multiple_choice",
               "options": [
                 "Rester calme",
                 "Ne pas courir",
                 "Courir vite",
                 "Parler fort"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "安静に demande le calme et 走らないで interdit de courir."
+              "question": "Un panneau école affiche 「安静に」 et 「走らないで」. Quelles consignes comprend-on ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "…してください / …ないでください sont des formules polies.",
               "id": "q2",
-              "question": "「ください」 à la fin d'une phrase exprime souvent :",
-              "type": "single_choice",
               "options": [
                 "Une demande polie",
                 "Une question en anglais",
                 "Un nombre",
                 "Une couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "…してください / …ないでください sont des formules polies."
+              "question": "「ください」 à la fin d'une phrase exprime souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "廊下 désigne le couloir de l'école.",
               "id": "q3",
-              "question": "「廊下」 (rouka) est :",
-              "type": "single_choice",
               "options": ["Le couloir", "La cour", "La piscine", "Le toit"],
-              "correctAnswers": [0],
-              "explanation": "廊下 désigne le couloir de l'école."
+              "question": "「廊下」 (rouka) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les consignes visent la sécurité et le respect.",
               "id": "q4",
-              "question": "Lire un règlement affiché, c'est :",
-              "type": "single_choice",
               "options": [
                 "Comprendre les comportements attendus",
                 "Apprendre tous les kanji du monde",
                 "Traduire en espagnol",
                 "Ignorer les pictogrammes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les consignes visent la sécurité et le respect."
+              "question": "Lire un règlement affiché, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On retire souvent ses chaussures à l'intérieur au Japon.",
               "id": "q5",
-              "question": "「靴」 (kutsu) dans « 靴を脱ぐ » renvoie aux :",
-              "type": "single_choice",
               "options": ["Chaussures", "Livres", "Cahiers", "Vélos"],
-              "correctAnswers": [0],
-              "explanation": "On retire souvent ses chaussures à l'intérieur au Japon."
+              "question": "「靴」 (kutsu) dans « 靴を脱ぐ » renvoie aux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "禁止 interdit une action sur le panneau.",
               "id": "q6",
-              "question": "「禁止」 (kinshi) signifie :",
-              "type": "single_choice",
               "options": ["Interdit", "Autorisé", "Gratuit", "Ouvert"],
-              "correctAnswers": [0],
-              "explanation": "禁止 interdit une action sur le panneau."
+              "question": "「禁止」 (kinshi) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les affiches privilégient la clarté immédiate.",
               "id": "q7",
-              "question": "Un message scolaire utilise surtout :",
-              "type": "single_choice",
               "options": [
                 "Formes courtes et claires",
                 "Textes de roman",
                 "Langue latine seule",
                 "Aucun verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les affiches privilégient la clarté immédiate."
+              "question": "Un message scolaire utilise surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "遅刻 signifie arriver en retard.",
               "id": "q8",
-              "question": "「遅刻」 (chikoku) concerne :",
-              "type": "single_choice",
               "options": [
                 "Le retard à l'école",
                 "Le déjeuner",
                 "La musique",
                 "Le sport olympique"
               ],
-              "correctAnswers": [0],
-              "explanation": "遅刻 signifie arriver en retard."
+              "question": "「遅刻」 (chikoku) concerne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "掲示板 regroupe les annonces de l'établissement.",
               "id": "q9",
-              "question": "「掲示板」 (keijiban) est :",
-              "type": "single_choice",
               "options": [
                 "Le tableau d'affichage",
                 "La cantine",
                 "Le gymnase",
                 "La gare"
               ],
-              "correctAnswers": [0],
-              "explanation": "掲示板 regroupe les annonces de l'établissement."
+              "question": "「掲示板」 (keijiban) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est un objectif du programme de 6e en LV japonais.",
               "id": "q10",
-              "question": "Décoder un document court à l'école prépare à :",
-              "type": "single_choice",
               "options": [
                 "Vivre la vie scolaire japonaise en séjour ou échange",
                 "Oublier la politesse",
                 "Ne jamais lire de kanji",
                 "Refuser la culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est un objectif du programme de 6e en LV japonais."
+              "question": "Décoder un document court à l'école prépare à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Message affiché à l'école"
         }
-      ]
+      ],
+      "title": "Lire un document court"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Un repère de civilisation",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Le mont Fuji",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Fuji-san est un volcan sacré et une icône nationale.",
               "id": "q1",
-              "question": "Le mont Fuji est à la fois :",
-              "type": "multiple_choice",
               "options": [
                 "Un volcan emblématique",
                 "Un symbole du Japon",
                 "Le palais impérial",
                 "Une ligne de métro"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fuji-san est un volcan sacré et une icône nationale."
+              "question": "Le mont Fuji est à la fois :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sa silhouette enneigée est reconnue dans l'art et les photos.",
               "id": "q2",
-              "question": "On le voit souvent représenté avec :",
-              "type": "single_choice",
               "options": [
                 "Une cime enneigée",
                 "Un désert de sable",
                 "Des pyramides",
                 "La tour Eiffel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sa silhouette enneigée est reconnue dans l'art et les photos."
+              "question": "On le voit souvent représenté avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Honshu est l'île la plus peuplée où se dresse le Fuji.",
               "id": "q3",
-              "question": "Le Fuji se situe sur l'île principale :",
-              "type": "single_choice",
               "options": [
                 "Honshu",
                 "Hokkaido uniquement",
                 "Okinawa seule",
                 "Madagascar"
               ],
-              "correctAnswers": [0],
-              "explanation": "Honshu est l'île la plus peuplée où se dresse le Fuji."
+              "question": "Le Fuji se situe sur l'île principale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La saison d'ascension est surtout l'été.",
               "id": "q4",
-              "question": "Gravir le Fuji est une pratique :",
-              "type": "single_choice",
               "options": [
                 "Estivale et culturelle",
                 "Interdite depuis 1900",
                 "Réservée aux robots",
                 "Impossible"
               ],
-              "correctAnswers": [0],
-              "explanation": "La saison d'ascension est surtout l'été."
+              "question": "Gravir le Fuji est une pratique :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hokusai a immortalisé le Fuji dans des estampes célèbres.",
               "id": "q5",
-              "question": "Dans l'art ukiyo-e, Hokusai a célèbré :",
-              "type": "single_choice",
               "options": [
                 "Les Trente-six vues du mont Fuji",
                 "Les pyramides",
                 "La Statue de la Liberté",
                 "Le Colisée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hokusai a immortalisé le Fuji dans des estampes célèbres."
+              "question": "Dans l'art ukiyo-e, Hokusai a célèbré :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il est reconnu pour sa valeur culturelle et spirituelle.",
               "id": "q6",
-              "question": "Le mont Fuji est inscrit au patrimoine mondial de l'UNESCO comme :",
-              "type": "single_choice",
               "options": [
                 "Bien culturel",
                 "Stade olympique",
                 "Aéroport",
                 "Mine de charbon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il est reconnu pour sa valeur culturelle et spirituelle."
+              "question": "Le mont Fuji est inscrit au patrimoine mondial de l'UNESCO comme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le volcan est lié au shintoïsme et à la contemplation.",
               "id": "q7",
-              "question": "Pour les Japonais, le Fuji évoque aussi :",
-              "type": "single_choice",
               "options": [
                 "Pureté et respect de la nature",
                 "Un supermarché",
                 "Une langue étrangère",
                 "Un jeu vidéo récent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le volcan est lié au shintoïsme et à la contemplation."
+              "question": "Pour les Japonais, le Fuji évoque aussi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "富士山 se prononce Fujisan avec le suffixe honorifique san.",
               "id": "q8",
-              "question": "「富士山」 se lit :",
-              "type": "single_choice",
               "options": ["Fujisan", "Tokyo", "Kyoto", "Osaka"],
-              "correctAnswers": [0],
-              "explanation": "富士山 se prononce Fujisan avec le suffixe honorifique san."
+              "question": "「富士山」 se lit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les jours dégagés offrent des vues lointaines célèbres.",
               "id": "q9",
-              "question": "Depuis Tokyo, le Fuji est parfois visible par temps :",
-              "type": "single_choice",
               "options": [
                 "Clair",
                 "Toujours nocturne seul",
                 "Jamais",
                 "Uniquement en hiver interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les jours dégagés offrent des vues lointaines célèbres."
+              "question": "Depuis Tokyo, le Fuji est parfois visible par temps :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est un repère de civilisation incontournable.",
               "id": "q10",
-              "question": "Connaître le mont Fuji en 6e, c'est repérer :",
-              "type": "single_choice",
               "options": [
                 "Un lieu qui structure l'imaginaire japonais",
                 "Une recette italienne",
                 "Un personnage de bande dessinée belge",
                 "Un fleuve européen"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est un repère de civilisation incontournable."
+              "question": "Connaître le mont Fuji en 6e, c'est repérer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le mont Fuji"
         },
         {
           "id": "q02",
-          "title": "La cérémonie du thé",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Chanoyu combine esthétique, gestes précis et thé en poudre.",
               "id": "q1",
-              "question": "La cérémonie du thé (chanoyu) met en valeur :",
-              "type": "multiple_choice",
               "options": [
                 "Le rite et la simplicité",
                 "Le thé matcha",
                 "La course automobile",
                 "Le fast-food"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Chanoyu combine esthétique, gestes précis et thé en poudre."
+              "question": "La cérémonie du thé (chanoyu) met en valeur :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chashitsu est le pavillon de thé traditionnel.",
               "id": "q2",
-              "question": "La pièce où se déroule la cérémonie s'appelle souvent :",
-              "type": "single_choice",
               "options": [
                 "Chashitsu",
                 "Gare Shinkansen",
                 "Konbini",
                 "Dojo de judo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chashitsu est le pavillon de thé traditionnel."
+              "question": "La pièce où se déroule la cérémonie s'appelle souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le matcha est fouetté dans un bol.",
               "id": "q3",
-              "question": "Le thé utilisé est principalement :",
-              "type": "single_choice",
               "options": [
                 "Matcha (poudre verte)",
                 "Thé noir sucré",
                 "Café",
                 "Soda"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le matcha est fouetté dans un bol."
+              "question": "Le thé utilisé est principalement :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rikyū a profondément influencé la voie du thé.",
               "id": "q4",
-              "question": "Sen no Rikyū est associé à :",
-              "type": "single_choice",
               "options": [
                 "L'art du thé au XVIe siècle",
                 "L'invention du manga",
                 "La construction de Tokyo",
                 "Le football"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rikyū a profondément influencé la voie du thé."
+              "question": "Sen no Rikyū est associé à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wa (harmonie) est une valeur centrale.",
               "id": "q5",
-              "question": "Dans la cérémonie, chaque geste vise :",
-              "type": "single_choice",
               "options": [
                 "L'harmonie et le respect",
                 "La vitesse maximale",
                 "Le bruit",
                 "L'oubli des invités"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wa (harmonie) est une valeur centrale."
+              "question": "Dans la cérémonie, chaque geste vise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wagashi sont des pâtisseries japonaises saisonnières.",
               "id": "q6",
-              "question": "Les friandises servies avant le thé sont :",
-              "type": "single_choice",
               "options": [
                 "Des wagashi",
                 "Des burgers",
                 "Des pâtes",
                 "Des croissants"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wagashi sont des pâtisseries japonaises saisonnières."
+              "question": "Les friandises servies avant le thé sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "茶道 (sadō ou chadō) est la « voie du thé ».",
               "id": "q7",
-              "question": "「茶道」 désigne :",
-              "type": "single_choice",
               "options": [
                 "La voie du thé",
                 "La voie du bus",
                 "La voie du cinéma",
                 "La voie du ski"
               ],
-              "correctAnswers": [0],
-              "explanation": "茶道 (sadō ou chadō) est la « voie du thé »."
+              "question": "「茶道」 désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle illustre patience, saisonnalité et accueil.",
               "id": "q8",
-              "question": "La cérémonie du thé est un repère car elle montre :",
-              "type": "single_choice",
               "options": [
                 "Une esthétique japonaise du quotidien raffiné",
                 "Un sport collectif",
                 "Une élection",
                 "Un code informatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle illustre patience, saisonnalité et accueil."
+              "question": "La cérémonie du thé est un repère car elle montre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaque bol peut être une œuvre de céramique.",
               "id": "q9",
-              "question": "Le bol de thé est souvent :",
-              "type": "single_choice",
               "options": [
                 "Un objet artisanal unique",
                 "Jetable en plastique",
                 "Interdit de toucher",
                 "Rempli de café"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque bol peut être une œuvre de céramique."
+              "question": "Le bol de thé est souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Elle reste vivante au Japon et à l'étranger.",
               "id": "q10",
-              "question": "Aujourd'hui, la cérémonie du thé :",
-              "type": "single_choice",
               "options": [
                 "Se transmet encore en clubs et écoles",
                 "A totalement disparu",
                 "Est interdite",
                 "N'existe qu'en France"
               ],
-              "correctAnswers": [0],
-              "explanation": "Elle reste vivante au Japon et à l'étranger."
+              "question": "Aujourd'hui, la cérémonie du thé :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La cérémonie du thé"
         },
         {
           "id": "q03",
-          "title": "L'école au Japon",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Primaire et collège sont obligatoires ; le lycée est très fréquent mais payant.",
               "id": "q1",
-              "question": "La scolarité obligatoire au Japon comprend :",
-              "type": "multiple_choice",
               "options": [
                 "L'école primaire",
                 "Le collège (chūgakkō)",
                 "L'université obligatoire",
                 "Le doctorat obligatoire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Primaire et collège sont obligatoires ; le lycée est très fréquent mais payant."
+              "question": "La scolarité obligatoire au Japon comprend :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "小 signifie petit : école du premier cycle.",
               "id": "q2",
-              "question": "「小学校」 (shōgakkō) est :",
-              "type": "single_choice",
               "options": [
                 "L'école primaire",
                 "Le lycée",
                 "La maternelle française",
                 "Une gare"
               ],
-              "correctAnswers": [0],
-              "explanation": "小 signifie petit : école du premier cycle."
+              "question": "「小学校」 (shōgakkō) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'entretien de l'école participe à la vie collective.",
               "id": "q3",
-              "question": "Les élèves japonais nettoient parfois leur classe :",
-              "type": "single_choice",
               "options": [
                 "Oui, c'est une pratique courante (ōsōji)",
                 "Non, jamais",
                 "Seulement les professeurs étrangers",
                 "Uniquement le dimanche"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'entretien de l'école participe à la vie collective."
+              "question": "Les élèves japonais nettoient parfois leur classe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sac à dos traditionnel des écoliers.",
               "id": "q4",
-              "question": "Le randoseru est :",
-              "type": "single_choice",
               "options": [
                 "Un cartable rigide",
                 "Un kimono",
                 "Un train",
                 "Un gateau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sac à dos traditionnel des écoliers."
+              "question": "Le randoseru est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avril marque le printemps et la rentrée.",
               "id": "q5",
-              "question": "L'année scolaire commence en général en :",
-              "type": "single_choice",
               "options": ["Avril", "Janvier", "Juillet", "Décembre"],
-              "correctAnswers": [0],
-              "explanation": "Avril marque le printemps et la rentrée."
+              "question": "L'année scolaire commence en général en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sport, musique ou art s'pratiquent en club.",
               "id": "q6",
-              "question": "Le club scolaire (bukatsu) après les cours :",
-              "type": "single_choice",
               "options": [
                 "Est très répandu",
                 "Est interdit",
                 "N'existe qu'en Europe",
                 "Remplace les matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sport, musique ou art s'pratiquent en club."
+              "question": "Le club scolaire (bukatsu) après les cours :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les cantines servent des menus équilibrés.",
               "id": "q7",
-              "question": "「給食」 (kyūshoku) désigne :",
-              "type": "single_choice",
               "options": [
                 "Le repas scolaire",
                 "Le bus",
                 "L'uniforme",
                 "L'examen"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les cantines servent des menus équilibrés."
+              "question": "「給食」 (kyūshoku) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est un repère de civilisation proche des élèves de 6e.",
               "id": "q8",
-              "question": "Comprendre l'école japonaise aide à :",
-              "type": "single_choice",
               "options": [
                 "Comparer les rythmes de vie des collégiens",
                 "Ignorer la politesse",
                 "Apprendre le latin",
                 "Refuser l'échange"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est un repère de civilisation proche des élèves de 6e."
+              "question": "Comprendre l'école japonaise aide à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gakuran ou sailor fuku selon les écoles.",
               "id": "q9",
-              "question": "Les uniformes au collège sont :",
-              "type": "single_choice",
               "options": [
                 "Fréquents dans de nombreux établissements",
                 "Interdits partout",
                 "Réservés aux enseignants",
                 "Identiques au kimono de mariage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gakuran ou sailor fuku selon les écoles."
+              "question": "Les uniformes au collège sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse et ordre structurent la classe.",
               "id": "q10",
-              "question": "Le respect des enseignants se marque par :",
-              "type": "single_choice",
               "options": [
                 "Salutations et discipline",
                 "Silence total permanent",
                 "Absence de règles",
                 "Insultes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politesse et ordre structurent la classe."
+              "question": "Le respect des enseignants se marque par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'école au Japon"
         },
         {
           "id": "q04",
-          "title": "Saisons et festivals",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Hanami est la contemplation des cerisiers en fleurs.",
               "id": "q1",
-              "question": "Au printemps, on célèbre souvent :",
-              "type": "multiple_choice",
               "options": [
                 "Hanami (cerisiers)",
                 "La floraison des sakura",
                 "Noël en juillet",
                 "Halloween officiel"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Hanami est la contemplation des cerisiers en fleurs."
+              "question": "Au printemps, on célèbre souvent :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Obon est une période de retrouvailles familiales et de mémoire.",
               "id": "q2",
-              "question": "Obon en été honore :",
-              "type": "single_choice",
               "options": [
                 "Les ancêtres",
                 "Les robots",
                 "Les examens",
                 "Les soldes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Obon est une période de retrouvailles familiales et de mémoire."
+              "question": "Obon en été honore :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hanabi signifie feu d'artifice.",
               "id": "q3",
-              "question": "Les feux d'artifice d'été sont appelés :",
-              "type": "single_choice",
               "options": [
                 "Hanabi taikai",
                 "Sushi matsuri",
                 "Randoseru",
                 "Shinkansen"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hanabi signifie feu d'artifice."
+              "question": "Les feux d'artifice d'été sont appelés :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'automne colore les feuillages.",
               "id": "q4",
-              "question": "「紅葉」 (kōyō) désigne :",
-              "type": "single_choice",
               "options": [
                 "Les couleurs d'automne des érables",
                 "La neige",
                 "La pluie de mars",
                 "Le typhon"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'automne colore les feuillages."
+              "question": "「紅葉」 (kōyō) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Shōgatsu est célébré début janvier.",
               "id": "q5",
-              "question": "Le Nouvel An japonais se dit :",
-              "type": "single_choice",
               "options": ["Shōgatsu", "Pâques", "Thanksgiving", "Carnaval"],
-              "correctAnswers": [0],
-              "explanation": "Shōgatsu est célébré début janvier."
+              "question": "Le Nouvel An japonais se dit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Printemps, été, automne et hiver rythment les traditions.",
               "id": "q6",
-              "question": "Les saisons structurent la culture car :",
-              "type": "single_choice",
               "options": [
                 "Art, cuisine et fêtes suivent le calendrier naturel",
                 "Le Japon n'a qu'une saison",
                 "Les festivals sont identiques chaque mois",
                 "Il n'y a pas de calendrier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Printemps, été, automne et hiver rythment les traditions."
+              "question": "Les saisons structurent la culture car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On accroche des vœux sur des bambous.",
               "id": "q7",
-              "question": "Tanabata en juillet évoque :",
-              "type": "single_choice",
               "options": [
                 "Une légende d'étoiles amoureuses",
                 "Un match de sumo",
                 "Un examen de maths",
                 "Un volcan"
               ],
-              "correctAnswers": [0],
-              "explanation": "On accroche des vœux sur des bambous."
+              "question": "Tanabata en juillet évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les matsuri animent les quartiers.",
               "id": "q8",
-              "question": "「祭り」 (matsuri) signifie :",
-              "type": "single_choice",
               "options": ["Festival", "Classe", "Devoir", "Métro"],
-              "correctAnswers": [0],
-              "explanation": "Les matsuri animent les quartiers."
+              "question": "「祭り」 (matsuri) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Décorations et traditions hivernales existent.",
               "id": "q9",
-              "question": "En hiver, on peut voir :",
-              "type": "single_choice",
               "options": [
                 "Illuminations et fêtes de fin d'année",
                 "Uniquement la plage",
                 "Plus aucune fête",
                 "Que des typhons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Décorations et traditions hivernales existent."
+              "question": "En hiver, on peut voir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Festivals et saisons sont des clés de civilisation.",
               "id": "q10",
-              "question": "Connaître ces repères aide à :",
-              "type": "single_choice",
               "options": [
                 "Situer le Japon dans son calendrier culturel",
                 "Oublier la géographie",
                 "Confondre avec la France",
                 "Ignorer les saisons"
               ],
-              "correctAnswers": [0],
-              "explanation": "Festivals et saisons sont des clés de civilisation."
+              "question": "Connaître ces repères aide à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Saisons et festivals"
         },
         {
           "id": "q05",
-          "title": "Tokyo et Kyoto",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Tokyo est la capitale actuelle ; Kyoto fut longtemps la capitale impériale.",
               "id": "q1",
-              "question": "Tokyo et Kyoto représentent :",
-              "type": "multiple_choice",
               "options": [
                 "Une métropole moderne",
                 "Un ancien centre impérial",
                 "Deux villages sans habitants",
                 "Des îles polaires"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tokyo est la capitale actuelle ; Kyoto fut longtemps la capitale impériale."
+              "question": "Tokyo et Kyoto représentent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "question": "La capitale actuelle du Japon est :",
-              "type": "single_choice",
-              "options": ["Tokyo", "Kyoto", "Osaka", "Paris"],
               "correctAnswers": [0],
-              "explanation": "Tokyo concentre institutions et population."
+              "explanation": "Tokyo concentre institutions et population.",
+              "id": "q2",
+              "options": ["Tokyo", "Kyoto", "Osaka", "Paris"],
+              "question": "La capitale actuelle du Japon est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Kyoto preserve temples, jardins et geiko.",
               "id": "q3",
-              "question": "Kyoto est réputée pour :",
-              "type": "single_choice",
               "options": [
                 "Temples et traditions",
                 "Le désert du Sahara",
                 "Les Alpes suisses",
                 "La tour Eiffel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Kyoto preserve temples, jardins et geiko."
+              "question": "Kyoto est réputée pour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "首 est la tête, 都 la capitale.",
               "id": "q4",
-              "question": "「首都」 (shuto) signifie :",
-              "type": "single_choice",
               "options": ["Capitale", "Port", "Montagne", "Plage"],
-              "correctAnswers": [0],
-              "explanation": "首 est la tête, 都 la capitale."
+              "question": "「首都」 (shuto) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Train à grande vitesse emblématique.",
               "id": "q5",
-              "question": "Le Shinkansen relie rapidement :",
-              "type": "single_choice",
               "options": [
                 "Les grandes villes",
                 "Uniquement deux maisons",
                 "L'Europe",
                 "La Lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Train à grande vitesse emblématique."
+              "question": "Le Shinkansen relie rapidement :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mélange de futurisme et de culture.",
               "id": "q6",
-              "question": "Tokyo accueille aussi :",
-              "type": "single_choice",
               "options": [
                 "Quartiers modernes et musées",
                 "Aucun transport",
                 "Zero habitant",
                 "Seulement des temples"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mélange de futurisme et de culture."
+              "question": "Tokyo accueille aussi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sites classiques de la ville.",
               "id": "q7",
-              "question": "Visiter Kyoto permet de voir :",
-              "type": "single_choice",
               "options": [
                 "Fushimi Inari et Kinkaku-ji",
                 "Le mont Saint-Michel",
                 "Le Taj Mahal",
                 "Le Machu Picchu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sites classiques de la ville."
+              "question": "Visiter Kyoto permet de voir :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux visages complémentaires du Japon.",
               "id": "q8",
-              "question": "Comparer Tokyo et Kyoto montre :",
-              "type": "single_choice",
               "options": [
                 "Modernité et mémoire historique",
                 "Identité totale sans différence",
                 "Deux pays différents",
                 "Absence de culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux visages complémentaires du Japon."
+              "question": "Comparer Tokyo et Kyoto montre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "都 et 市 apparaissent dans les noms urbains.",
               "id": "q9",
-              "question": "「都市」 (toshi) signifie :",
-              "type": "single_choice",
               "options": ["Ville", "Campagne", "Mer", "Forêt"],
-              "correctAnswers": [0],
-              "explanation": "都 et 市 apparaissent dans les noms urbains."
+              "question": "「都市」 (toshi) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Géographie culturelle du programme.",
               "id": "q10",
-              "question": "Ces villes sont des repères car :",
-              "type": "single_choice",
               "options": [
                 "Elles orientent l'imaginaire et les cartes",
                 "Elles n'existent pas",
                 "Elles sont en Europe",
                 "Elles remplacent le mont Fuji"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géographie culturelle du programme."
+              "question": "Ces villes sont des repères car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tokyo et Kyoto"
         },
         {
           "id": "q06",
-          "title": "Kimono et vêtements",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Kimono signifie « chose à porter » et reste festif.",
               "id": "q1",
-              "question": "Le kimono est :",
-              "type": "multiple_choice",
               "options": [
                 "Une robe traditionnelle",
                 "Porté lors de cérémonies",
                 "Un véhicule",
                 "Un aliment"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Kimono signifie « chose à porter » et reste festif."
+              "question": "Le kimono est :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'obi structure le vêtement.",
               "id": "q2",
-              "question": "On le noue avec :",
-              "type": "single_choice",
               "options": [
                 "Une obi (ceinture large)",
                 "Des lacets de sport",
                 "Du scotch",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'obi structure le vêtement."
+              "question": "On le noue avec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En coton, porté aux festivals.",
               "id": "q3",
-              "question": "Le yukata est :",
-              "type": "single_choice",
               "options": [
                 "Un kimono léger d'été",
                 "Un manteau d'hiver",
                 "Un uniforme scolaire",
                 "Un casque"
               ],
-              "correctAnswers": [0],
-              "explanation": "En coton, porté aux festivals."
+              "question": "Le yukata est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fleurs et vagues renvoient aux saisons.",
               "id": "q4",
-              "question": "Les motifs du kimono peuvent indiquer :",
-              "type": "single_choice",
               "options": [
                 "Saison ou occasion",
                 "Un code postal",
                 "Un numéro de train",
                 "Une note de maths"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fleurs et vagues renvoient aux saisons."
+              "question": "Les motifs du kimono peuvent indiquer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le kimono reste pour événements spéciaux.",
               "id": "q5",
-              "question": "Au quotidien, les Japonais portent surtout :",
-              "type": "single_choice",
               "options": [
                 "Vêtements occidentaux modernes",
                 "Kimono obligatoire",
                 "Armures samouraï",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le kimono reste pour événements spéciaux."
+              "question": "Au quotidien, les Japonais portent surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "着物 est le terme standard.",
               "id": "q6",
-              "question": "「着物」 se lit :",
-              "type": "single_choice",
               "options": ["Kimono", "Geta", "Hakama", "Tabi"],
-              "correctAnswers": [0],
-              "explanation": "着物 est le terme standard."
+              "question": "「着物」 se lit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaussures traditionnelles sur semelle élevée.",
               "id": "q7",
-              "question": "Les geta sont :",
-              "type": "single_choice",
               "options": [
                 "Des sandales en bois",
                 "Des gants",
                 "Des chapeaux",
                 "Des skis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaussures traditionnelles sur semelle élevée."
+              "question": "Les geta sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Héritage esthétique et social.",
               "id": "q8",
-              "question": "Le kimono enseigne :",
-              "type": "single_choice",
               "options": [
                 "Un art du geste et de l'apparence",
                 "Une langue sans écriture",
                 "Un sport de combat",
                 "Une monnaie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Héritage esthétique et social."
+              "question": "Le kimono enseigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Codes sociaux et esthétiques existent.",
               "id": "q9",
-              "question": "Les couleurs du kimono peuvent être :",
-              "type": "single_choice",
               "options": [
                 "Discrètes ou très vives selon l'âge et l'événement",
                 "Toujours noires",
                 "Interdites",
                 "Uniques au hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Codes sociaux et esthétiques existent."
+              "question": "Les couleurs du kimono peuvent être :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère visuel fort de civilisation.",
               "id": "q10",
-              "question": "Voir un kimono en classe permet de :",
-              "type": "single_choice",
               "options": [
                 "Relier textile et cérémonies japonaises",
                 "Oublier la politesse",
                 "Confondre avec un sari indien identique",
                 "Nier la tradition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repère visuel fort de civilisation."
+              "question": "Voir un kimono en classe permet de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Kimono et vêtements"
         },
         {
           "id": "q07",
-          "title": "Cuisine japonaise",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Riz et produits marins structurent l'alimentation.",
               "id": "q1",
-              "question": "La cuisine japonaise met en avant :",
-              "type": "multiple_choice",
               "options": [
                 "Le riz",
                 "Le poisson et produits de la mer",
                 "Uniquement le pain",
                 "Aucune saisonnalité"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Riz et produits marins structurent l'alimentation."
+              "question": "La cuisine japonaise met en avant :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sushi désigne surtout le riz assaisonné.",
               "id": "q2",
-              "question": "Le sushi combine :",
-              "type": "single_choice",
               "options": [
                 "Riz vinaigré et poisson ou légumes",
                 "Pâte et tomate",
                 "Pain et beurre",
                 "Pomme de terre seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sushi désigne surtout le riz assaisonné."
+              "question": "Le sushi combine :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Miso apporte umami au bouillon.",
               "id": "q3",
-              "question": "La soupe miso contient :",
-              "type": "single_choice",
               "options": [
                 "Pâte de soja fermentée",
                 "Chocolat",
                 "Lait",
                 "Sirop"
               ],
-              "correctAnswers": [0],
-              "explanation": "Miso apporte umami au bouillon."
+              "question": "La soupe miso contient :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "箸 (hashi) sert à manger.",
               "id": "q4",
-              "question": "Les baguettes s'appellent :",
-              "type": "single_choice",
               "options": ["Hashi / chopsticks", "Obi", "Geta", "Randoseru"],
-              "correctAnswers": [0],
-              "explanation": "箸 (hashi) sert à manger."
+              "question": "Les baguettes s'appellent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule de remerciement envers ceux qui ont préparé.",
               "id": "q5",
-              "question": "「いただきます」 avant le repas exprime :",
-              "type": "single_choice",
               "options": [
                 "Gratitude pour la nourriture",
                 "Refus de manger",
                 "Colère",
                 "Sommeil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule de remerciement envers ceux qui ont préparé."
+              "question": "「いただきます」 avant le repas exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le thé accompagne souvent le repas ou la pause.",
               "id": "q6",
-              "question": "Le thé vert courant est :",
-              "type": "single_choice",
               "options": [
                 "Sencha ou matcha selon le contexte",
                 "Thé rouge britannique",
                 "Café",
                 "Limonade"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le thé accompagne souvent le repas ou la pause."
+              "question": "Le thé vert courant est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Manger révèle culture et géographie.",
               "id": "q7",
-              "question": "La cuisine comme repère de civilisation montre :",
-              "type": "single_choice",
               "options": [
                 "Goûts, rituels et produits locaux",
                 "Uniquement la fast-food",
                 "L'absence de règles",
                 "Zero lien avec la saison"
               ],
-              "correctAnswers": [0],
-              "explanation": "Manger révèle culture et géographie."
+              "question": "La cuisine comme repère de civilisation montre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plat populaire aux régions variées.",
               "id": "q8",
-              "question": "Le ramen vient de :",
-              "type": "single_choice",
               "options": [
                 "Nouilles dans un bouillon",
                 "Gâteau sec",
                 "Fruit tropical",
                 "Fromage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plat populaire aux régions variées."
+              "question": "Le ramen vient de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Clôture polie du repas.",
               "id": "q9",
-              "question": "「ごちそうさまでした」 après manger signifie :",
-              "type": "single_choice",
               "options": [
                 "Merci pour ce repas",
                 "Bonjour",
                 "Au revoir pour toujours",
                 "Je n'ai pas faim"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clôture polie du repas."
+              "question": "「ごちそうさまでした」 après manger signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patrimoine culturel immatériel.",
               "id": "q10",
-              "question": "Le washoku est :",
-              "type": "single_choice",
               "options": [
                 "La cuisine traditionnelle japonaise reconnue par l'UNESCO",
                 "Un jeu vidéo",
                 "Un train",
                 "Un kimono"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine culturel immatériel."
+              "question": "Le washoku est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cuisine japonaise"
         },
         {
           "id": "q08",
-          "title": "Temples et sanctuaires",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Bouddhisme et shintoïsme cohabitent.",
               "id": "q1",
-              "question": "Au Japon on distingue :",
-              "type": "multiple_choice",
               "options": [
                 "Temples bouddhistes",
                 "Sanctuaires shinto",
                 "Pyramides égyptiennes officielles",
                 "Cathédrales gothiques partout"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Bouddhisme et shintoïsme cohabitent."
+              "question": "Au Japon on distingue :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Portail rouge emblématique.",
               "id": "q2",
-              "question": "Un torii marque l'entrée d'un :",
-              "type": "single_choice",
               "options": [
                 "Sanctuaire shinto",
                 "Supermarché",
                 "Stade",
                 "Aéroport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Portail rouge emblématique."
+              "question": "Un torii marque l'entrée d'un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fontaine rituelle avant la prière.",
               "id": "q3",
-              "question": "On se purifie parfois avec de l'eau au :",
-              "type": "single_choice",
               "options": ["Temizuya", "Konbini", "Shinkansen", "Randoseru"],
-              "correctAnswers": [0],
-              "explanation": "Fontaine rituelle avant la prière."
+              "question": "On se purifie parfois avec de l'eau au :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Temple avec statues et cloche.",
               "id": "q4",
-              "question": "「お寺」 (otera) désigne :",
-              "type": "single_choice",
               "options": [
                 "Un temple bouddhiste",
                 "Un bus",
                 "Un poisson",
                 "Un examen"
               ],
-              "correctAnswers": [0],
-              "explanation": "Temple avec statues et cloche."
+              "question": "「お寺」 (otera) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieu du culte des kami.",
               "id": "q5",
-              "question": "「神社」 (jinja) est :",
-              "type": "single_choice",
               "options": [
                 "Un sanctuaire shinto",
                 "Une plage",
                 "Une montagne",
                 "Un manga"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lieu du culte des kami."
+              "question": "「神社」 (jinja) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse et silence sont attendus.",
               "id": "q6",
-              "question": "Visiter ces lieux demande :",
-              "type": "single_choice",
               "options": [
                 "Respect et calme",
                 "Courir et crier",
                 "Ignorer les règles",
                 "Photos interdites partout sans exception"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politesse et silence sont attendus."
+              "question": "Visiter ces lieux demande :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patrimoine religieux et architectural.",
               "id": "q7",
-              "question": "Kyoto compte de nombreux :",
-              "type": "single_choice",
               "options": [
                 "Temples classés",
                 "Volcans actifs au centre-ville",
                 "Déserts",
                 "Grands lacs salés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine religieux et architectural."
+              "question": "Kyoto compte de nombreux :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forces de la nature et ancêtres.",
               "id": "q8",
-              "question": "Les kami sont :",
-              "type": "single_choice",
               "options": [
                 "Esprits ou divinités du shintoïsme",
                 "Des robots",
                 "Des professeurs",
                 "Des trains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forces de la nature et ancêtres."
+              "question": "Les kami sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fêtes et pèlerinages restent vivants.",
               "id": "q9",
-              "question": "Ces repères montrent :",
-              "type": "single_choice",
               "options": [
                 "La place de la spiritualité dans la vie locale",
                 "L'absence de religion",
                 "Uniquement le christianisme",
                 "Zero tradition"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fêtes et pèlerinages restent vivants."
+              "question": "Ces repères montrent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Acte de se recueillir au sanctuaire.",
               "id": "q10",
-              "question": "「参拝」 (sanpai) signifie :",
-              "type": "single_choice",
               "options": [
                 "Visite de culte / prière",
                 "Course",
                 "Nager",
                 "Dormir"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acte de se recueillir au sanctuaire."
+              "question": "「参拝」 (sanpai) signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Temples et sanctuaires"
         },
         {
           "id": "q09",
-          "title": "Manga et culture populaire",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Manga couvre tous genres et publics.",
               "id": "q1",
-              "question": "Le manga est :",
-              "type": "multiple_choice",
               "options": [
                 "Une bande dessinée japonaise",
                 "Lu par tous les âges au Japon",
                 "Interdit totalement",
                 "Identique au journal télévisé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Manga couvre tous genres et publics."
+              "question": "Le manga est :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Studio Ghibli et autres studios sont connus.",
               "id": "q2",
-              "question": "Les anime sont :",
-              "type": "single_choice",
               "options": [
                 "Des dessins animés souvent issus de manga",
                 "Des plats",
                 "Des temples",
                 "Des monnaies"
               ],
-              "correctAnswers": [0],
-              "explanation": "Studio Ghibli et autres studios sont connus."
+              "question": "Les anime sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quartier associé aux otaku et jeux.",
               "id": "q3",
-              "question": "Akihabara à Tokyo est célèbre pour :",
-              "type": "single_choice",
               "options": [
                 "Culture geek et électronique",
                 "Ski alpin",
                 "Vignobles",
                 "Pêche en mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quartier associé aux otaku et jeux."
+              "question": "Akihabara à Tokyo est célèbre pour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Format distinct de la BD franco-belge.",
               "id": "q4",
-              "question": "Le manga se lit souvent en :",
-              "type": "single_choice",
               "options": [
                 "Sens de lecture japonais (de droite à gauche pour les pages)",
                 "Sens uniquement vertical sans pages",
                 "Alphabet cyrillique",
                 "Braille obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Format distinct de la BD franco-belge."
+              "question": "Le manga se lit souvent en :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "漫画 = manga.",
               "id": "q5",
-              "question": "「漫画」 se lit :",
-              "type": "single_choice",
               "options": ["Manga", "Anime", "Jinja", "Sushi"],
-              "correctAnswers": [0],
-              "explanation": "漫画 = manga."
+              "question": "「漫画」 se lit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Soft power contemporain.",
               "id": "q6",
-              "question": "Cette culture populaire est un repère car :",
-              "type": "single_choice",
               "options": [
                 "Elle exporte l'imaginaire japonais dans le monde",
                 "Elle n'existe pas",
                 "Elle remplace toute tradition",
                 "Elle est uniquement française"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soft power contemporain."
+              "question": "Cette culture populaire est un repère car :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pionnier du manga moderne.",
               "id": "q7",
-              "question": "Osamu Tezuka est surnommé :",
-              "type": "single_choice",
               "options": [
                 "Le dieu du manga",
                 "Le roi du sushi",
                 "L'inventeur du Fuji",
                 "Le premier empereur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pionnier du manga moderne."
+              "question": "Osamu Tezuka est surnommé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Convenience stores très présents.",
               "id": "q8",
-              "question": "Les konbini vendent aussi :",
-              "type": "single_choice",
               "options": [
                 "Magazines manga",
                 "Volcans",
                 "Kimono de cérémonie uniquement",
                 "Billets d'avion interdits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convenience stores très présents."
+              "question": "Les konbini vendent aussi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux médias liés mais distincts.",
               "id": "q9",
-              "question": "Différence manga / anime :",
-              "type": "single_choice",
               "options": [
                 "BD papier vs animation",
                 "Identiques",
                 "Manga = cuisine",
                 "Anime = temple"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux médias liés mais distincts."
+              "question": "Différence manga / anime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pont entre élèves et pays cible.",
               "id": "q10",
-              "question": "En classe de japonais, étudier la pop culture permet :",
-              "type": "single_choice",
               "options": [
                 "Motiver et relier langue et société",
                 "Ignorer l'écriture",
                 "Refuser la civilisation",
                 "Oublier la politesse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pont entre élèves et pays cible."
+              "question": "En classe de japonais, étudier la pop culture permet :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Manga et culture populaire"
         },
         {
           "id": "q10",
-          "title": "Japon moderne et valeurs",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Innovation et héritage coexistent.",
               "id": "q1",
-              "question": "Le Japon contemporain combine :",
-              "type": "multiple_choice",
               "options": [
                 "Technologie avancée",
                 "Traditions vivantes",
                 "Absence totale d'histoire",
                 "Uniquement l'agriculture sans villes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Innovation et héritage coexistent."
+              "question": "Le Japon contemporain combine :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formules et inclinaisons structurent les échanges.",
               "id": "q2",
-              "question": "La politesse (teinei) se manifeste par :",
-              "type": "single_choice",
               "options": [
                 "Salutations et niveaux de langue",
                 "Silence hostile",
                 "Violence",
                 "Indifférence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formules et inclinaisons structurent les échanges."
+              "question": "La politesse (teinei) se manifeste par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quatre îles principales et nombreuses petites.",
               "id": "q3",
-              "question": "Le Japon est un archipel de :",
-              "type": "single_choice",
               "options": [
                 "Plusieurs milliers d'îles",
                 "Une seule île",
                 "Zero île",
                 "Deux îles seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quatre îles principales et nombreuses petites."
+              "question": "Le Japon est un archipel de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Valeur sociale centrale.",
               "id": "q4",
-              "question": "「和」 (wa) symbolise souvent :",
-              "type": "single_choice",
               "options": ["Harmonie", "Guerre", "Vitesse", "Bruit"],
-              "correctAnswers": [0],
-              "explanation": "Valeur sociale centrale."
+              "question": "「和」 (wa) symbolise souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Résilience face aux séismes et typhons.",
               "id": "q5",
-              "question": "Les catastrophes naturelles ont renforcé :",
-              "type": "single_choice",
               "options": [
                 "Solidarité et préparation",
                 "Abandon du pays",
                 "Fin de la culture",
                 "Interdiction d'écolier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Résilience face aux séismes et typhons."
+              "question": "Les catastrophes naturelles ont renforcé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Règles locales strictes dans les villes.",
               "id": "q6",
-              "question": "Le recyclage et la propreté publique montrent :",
-              "type": "single_choice",
               "options": [
                 "Respect de l'espace collectif",
                 "Désordre volontaire",
                 "Interdiction de poubelles partout sans raison",
                 "Zero civisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règles locales strictes dans les villes."
+              "question": "Le recyclage et la propreté publique montrent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objectif du programme de LV.",
               "id": "q7",
-              "question": "Apprendre un repère de civilisation en 6e sert à :",
-              "type": "single_choice",
               "options": [
                 "Mieux comprendre les Japonais et leur histoire",
                 "Copier sans réfléchir",
                 "Stéréotyper",
                 "Ignorer la langue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif du programme de LV."
+              "question": "Apprendre un repère de civilisation en 6e sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "日本 = pays du soleil levant.",
               "id": "q8",
-              "question": "「国」 (kuni) peut signifier :",
-              "type": "single_choice",
               "options": ["Pays / nation", "Poisson", "Train", "Couleur"],
-              "correctAnswers": [0],
-              "explanation": "日本 = pays du soleil levant."
+              "question": "「国」 (kuni) peut signifier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ouverture internationale croissante.",
               "id": "q9",
-              "question": "Le Japon accueille des :",
-              "type": "single_choice",
               "options": [
                 "Jeux olympiques et échanges scolaires",
                 "Uniquement des touristes interdits",
                 "Zero étranger",
                 "Guerres permanentes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ouverture internationale croissante."
+              "question": "Le Japon accueille des :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fil rouge de cette séquence japonais 03.",
               "id": "q10",
-              "question": "Relier document court et civilisation, c'est :",
-              "type": "single_choice",
               "options": [
                 "Passer de la lecture utile à la compréhension culturelle",
                 "Séparer langue et société",
                 "Refuser les kanji",
                 "Oublier la 6e"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fil rouge de cette séquence japonais 03."
+              "question": "Relier document court et civilisation, c'est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Japon moderne et valeurs"
         }
-      ]
+      ],
+      "title": "Un repère de civilisation"
     }
-  ]
+  ],
+  "year": "6e"
 }

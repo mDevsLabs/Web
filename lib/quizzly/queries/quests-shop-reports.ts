@@ -8,7 +8,7 @@
 
 import "server-only";
 
-import { and, desc, eq, gte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { dbReady, getDb } from "@/lib/db/queries";
 import {
   quizzlyProfile,
@@ -19,7 +19,12 @@ import {
 } from "@/lib/db/schema";
 import { assurerSiege, cloreLiguesEchues } from "@/lib/quizzly/league-store";
 import type { CurriculumIndex } from "@/lib/quizzly/load";
-import type { ChapterFileName, SchoolYear } from "@/lib/quizzly/program";
+import {
+  type ChapterFileName,
+  libelleAnnee,
+  PROGRAM,
+  type SchoolYear,
+} from "@/lib/quizzly/program";
 import {
   catalogueDe,
   type QuetePubliee,
@@ -36,6 +41,7 @@ import {
   MESURES_QUOTIDIENNES,
   normaliserCosmetiques,
   type PorteeQuete,
+  type QuestBump,
   regeneratedHearts,
   semaineIso,
   tirerUneParMesure,
@@ -126,9 +132,79 @@ export async function quetesDuMoment(
   return [...journees, ...semaines];
 }
 
+type QuizzlyDbTx = Parameters<
+  Parameters<ReturnType<typeof getDb>["transaction"]>[0]
+>[0];
+
+/**
+ * Applique en lot les progressions de quêtes d'un utilisateur dans une
+ * transaction (évite les requêtes N+1 en boucle).
+ */
+export async function appliquerMouvementsQuetes(
+  tx: QuizzlyDbTx,
+  userId: string,
+  mouvements: readonly QuestBump[]
+): Promise<void> {
+  if (mouvements.length === 0) {
+    return;
+  }
+  const cles = [...new Set(mouvements.map((m) => m.cle))];
+  const existantes = await tx
+    .select()
+    .from(quizzlyQuest)
+    .where(
+      and(eq(quizzlyQuest.userId, userId), inArray(quizzlyQuest.questKey, cles))
+    )
+    .for("update");
+  const progresParCle = new Map<string, number>(
+    existantes.map((q) => [q.questKey, q.progress])
+  );
+  for (const mouvement of mouvements) {
+    const actuel = progresParCle.get(mouvement.cle);
+    if (actuel === undefined) {
+      progresParCle.set(mouvement.cle, mouvement.valeur);
+    } else if (mouvement.mode === "add") {
+      progresParCle.set(mouvement.cle, actuel + mouvement.valeur);
+    } else {
+      progresParCle.set(mouvement.cle, Math.max(actuel, mouvement.valeur));
+    }
+  }
+  const valeurs = cles.map((questKey) => ({
+    progress: progresParCle.get(questKey) ?? 0,
+    questKey,
+    userId,
+  }));
+  await tx
+    .insert(quizzlyQuest)
+    .values(valeurs)
+    .onConflictDoUpdate({
+      set: { progress: sql`excluded.progress` },
+      target: [quizzlyQuest.userId, quizzlyQuest.questKey],
+    });
+}
+
 export async function listerQuetes(userId: string): Promise<QueteVue[]> {
-  await assurerProfil(userId);
+  const profil = await assurerProfil(userId);
   const jour = jourParis(new Date());
+  const annee: SchoolYear = (Object.keys(PROGRAM) as SchoolYear[]).includes(
+    profil.schoolYear as SchoolYear
+  )
+    ? (profil.schoolYear as SchoolYear)
+    : "6e";
+  const suivies = Array.isArray(profil.subjects)
+    ? (profil.subjects as string[])
+    : [];
+  const matieresAnnee = PROGRAM[annee] ?? [];
+  const activesMatieres =
+    suivies.length > 0
+      ? matieresAnnee.filter((m) => suivies.includes(m.id))
+      : matieresAnnee.slice(0, 3);
+  const focusLabel =
+    activesMatieres
+      .slice(0, 2)
+      .map((m) => m.label)
+      .join(" · ") || libelleAnnee(annee);
+
   const [journees, semaines] = await Promise.all([
     assurerTirage("daily", jour),
     assurerTirage("weekly", jour),
@@ -144,7 +220,7 @@ export async function listerQuetes(userId: string): Promise<QueteVue[]> {
     const ligne = parCle.get(key);
     return {
       claimed: Boolean(ligne?.claimedAt),
-      description: quete.description,
+      description: `${quete.description} (${libelleAnnee(annee)} · ${focusLabel})`,
       key,
       label: quete.titre,
       monnaie: quete.monnaie,

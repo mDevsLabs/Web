@@ -262,6 +262,24 @@ function createServerController(
   const autoApprove = createPermissionAutoApprover({ sdk, data })
   onCleanup(data.on("session.deleted", (event) => sessionPreferences.forget(connKey, event.data.sessionID)))
 
+  const attemptedMissingProjects = new Set<string>()
+  let missingProjectRefresh: Promise<void> | undefined
+  const ensureSessionProjectLoaded = (projectID: string) => {
+    if (!projectID || projectID === "global" || !sync.project.ready()) return
+    if (sync.data.project.some((project) => project.id === projectID)) return
+    if (attemptedMissingProjects.has(projectID)) return
+    attemptedMissingProjects.add(projectID)
+    if (missingProjectRefresh) return
+    missingProjectRefresh = sync.project
+      .refresh()
+      .catch(() => undefined)
+      .finally(() => {
+        missingProjectRefresh = undefined
+      })
+  }
+  onCleanup(data.on("session.created", (event) => ensureSessionProjectLoaded(event.data.projectID)))
+  onCleanup(data.on("session.moved", (event) => ensureSessionProjectLoaded(event.data.projectID)))
+
   const notification = createServerNotificationState({
     sdk,
     data,

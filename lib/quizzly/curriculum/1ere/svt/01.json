@@ -1,2738 +1,2760 @@
 {
+  "flashcards": [
+    {
+      "answer": "Double hélice à deux brins antiparallèles / Appariement A–T et C–G par liaisons hydrogène",
+      "hint": "L'ADN est une double hélice ; les bases complémentaires se lient par des liaisons hydrogène.",
+      "id": "1ere-svt-01-fc-1",
+      "question": "Quelles affirmations décrivent l'ADN ?"
+    },
+    {
+      "answer": "Chaque ADN fils a un brin parental et un brin neuf / L'ADN polymérase ajoute des nucléotides complémentaires",
+      "hint": "Meselson-Stahl ; polymérase ADN sur matrice.",
+      "id": "1ere-svt-01-fc-2",
+      "question": "Réplication semi-conservative :"
+    },
+    {
+      "answer": "Croisement de deux lignées pures donne F1 uniforme / Tous les F1 ont le même phénotype pour le caractère étudié",
+      "hint": "F1 hybride et uniforme pour un caractère avec deux allèles.",
+      "id": "1ere-svt-01-fc-3",
+      "question": "Première loi de Mendel (uniformité F1) :"
+    },
+    {
+      "answer": "Génotype = composition allélique / Phénotype = caractères observables",
+      "hint": "Phénotype dépend du génotype et de l'environnement.",
+      "id": "1ere-svt-01-fc-4",
+      "question": "Phénotype et génotype :"
+    }
+  ],
   "id": "1ere-svt-01",
-  "year": "1ere",
-  "subject": "svt",
-  "title": "La Terre, la vie et l'évolution",
   "order": 1,
+  "subject": "svt",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Penser que les plantes ne respirent pas : elles respirent en permanence (jour et nuit) et font la photosynthèse le jour.",
+      "Confondre chloroplaste (organite de la photosynthèse) et mitochondrie (organite de la respiration)."
+    ],
+    "formulaOrRule": "6 CO₂ + 6 H₂O + Lumière → C₆H₁₂O₆ (Glucose) + 6 O₂",
+    "keyPoints": [
+      "La photosynthèse a lieu dans les chloroplastes des cellules végétales grâce aux pigments chlorophylliens.",
+      "Elle convertit l'énergie lumineuse en énergie chimique stockée sous forme de matière organique (amidon, sucres).",
+      "Elle absorbe du dioxyde de carbone et libère du dioxygène indispensable à la majorité des êtres vivants."
+    ],
+    "mnemonic": "Lumière + CO₂ + Eau = Sucre + Oxygène !",
+    "summary": "La photosynthèse est le mécanisme autotrophe par lequel les végétaux chlorophylliens produisent leur matière organique à partir de lumière, d'eau et de CO₂.",
+    "title": "La Photosynthèse & Métabolisme cellulaire"
+  },
+  "title": "La Terre, la vie et l'évolution",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Génétique",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "L'ADN et le gène",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Quelles affirmations décrivent l'ADN ?",
+              "correctAnswers": [0, 2],
+              "explanation": "L'ADN est une double hélice ; les bases complémentaires se lient par des liaisons hydrogène.",
+              "id": "q1",
               "options": [
                 "Double hélice à deux brins antiparallèles",
                 "Uniquement des protéines histones sans nucléotides",
                 "Appariement A–T et C–G par liaisons hydrogène",
                 "Quatre brins parallèles identiques"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "L'ADN est une double hélice ; les bases complémentaires se lient par des liaisons hydrogène."
+              "question": "Quelles affirmations décrivent l'ADN ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "Base complémentaire de l'adénine dans l'ADN :",
-              "options": ["Thymine", "Guanine", "Uracile", "Cytosine seule"],
               "correctAnswers": [0],
-              "explanation": "A s'apparie avec T dans l'ADN."
+              "explanation": "A s'apparie avec T dans l'ADN.",
+              "id": "q2",
+              "options": ["Thymine", "Guanine", "Uracile", "Cytosine seule"],
+              "question": "Base complémentaire de l'adénine dans l'ADN :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "Un nucléotide comprend :",
+              "correctAnswers": [0],
+              "explanation": "Unité structurale de l'ADN.",
+              "id": "q3",
               "options": [
                 "Base, désoxyribose, phosphate",
                 "Acide aminé, sucre, lipide",
                 "Deux brins d'ARN",
                 "Chromosome entier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unité structurale de l'ADN."
+              "question": "Un nucléotide comprend :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "ADN nucléaire eucaryote localisé :",
+              "correctAnswers": [0],
+              "explanation": "L'ADN est enfermé dans le noyau chez les eucaryotes.",
+              "id": "q4",
               "options": [
                 "Dans le noyau",
                 "Dans le ribosome",
                 "Dans la paroi",
                 "Dans le vacuole seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ADN est enfermé dans le noyau chez les eucaryotes."
+              "question": "ADN nucléaire eucaryote localisé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "Un gène est :",
+              "correctAnswers": [0],
+              "explanation": "Le gène code généralement un ARN puis une protéine.",
+              "id": "q5",
               "options": [
                 "Une séquence d'ADN portant une information fonctionnelle",
                 "Un acide aminé",
                 "Un organite",
                 "Un chromosome sans séquence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le gène code généralement un ARN puis une protéine."
+              "question": "Un gène est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "Le génome désigne :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine génétique total d'une cellule ou d'un individu.",
+              "id": "q6",
               "options": [
                 "L'ensemble de l'information génétique",
                 "Un seul allèle",
                 "Uniquement l'ADN mitochondrial",
                 "Le proteome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine génétique total d'une cellule ou d'un individu."
+              "question": "Le génome désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "La chromatine associe :",
+              "correctAnswers": [0],
+              "explanation": "Condensation de l'ADN avec les protéines histones.",
+              "id": "q7",
               "options": [
                 "ADN et histones",
                 "ARNm et ribosomes",
                 "Glucose et lipides",
                 "Eau et sels"
               ],
-              "correctAnswers": [0],
-              "explanation": "Condensation de l'ADN avec les protéines histones."
+              "question": "La chromatine associe :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "Cellule somatique humaine :",
+              "correctAnswers": [0],
+              "explanation": "Diploïdie : 2n = 46.",
+              "id": "q8",
               "options": [
                 "46 chromosomes (23 paires)",
                 "23 chromosomes haploïdes",
                 "92 paires",
                 "12 chromosomes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diploïdie : 2n = 46."
+              "question": "Cellule somatique humaine :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "L'information génétique est portée par :",
+              "correctAnswers": [0],
+              "explanation": "Séquence des nucléotides = code.",
+              "id": "q9",
               "options": [
                 "L'ordre des bases azotées",
                 "La couleur du noyau",
                 "Le pH du cytoplasme",
                 "La taille du ribosome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séquence des nucléotides = code."
+              "question": "L'information génétique est portée par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "L'ARN diffère souvent de l'ADN car :",
+              "correctAnswers": [0],
+              "explanation": "ARN : ribose et U.",
+              "id": "q10",
               "options": [
                 "Ribose et uracile au lieu de thymine",
                 "Désoxyribose et thymine",
                 "Double brin permanent",
                 "Sans bases"
               ],
-              "correctAnswers": [0],
-              "explanation": "ARN : ribose et U."
+              "question": "L'ARN diffère souvent de l'ADN car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'ADN et le gène"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Réplication et expression",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Réplication semi-conservative :",
+              "correctAnswers": [0, 2],
+              "explanation": "Meselson-Stahl ; polymérase ADN sur matrice.",
+              "id": "q1",
               "options": [
                 "Chaque ADN fils a un brin parental et un brin neuf",
                 "Tous les brins sont neufs",
                 "L'ADN polymérase ajoute des nucléotides complémentaires",
                 "Les ribosomes copient l'ADN"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Meselson-Stahl ; polymérase ADN sur matrice."
+              "question": "Réplication semi-conservative :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "La transcription produit :",
+              "correctAnswers": [0],
+              "explanation": "Copie d'un gène en ARN (souvent ARNm).",
+              "id": "q2",
               "options": [
                 "ARN à partir d'un brin d'ADN",
                 "ADN à partir de protéine",
                 "Glucose",
                 "Chromosomes visibles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Copie d'un gène en ARN (souvent ARNm)."
+              "question": "La transcription produit :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "La traduction a lieu :",
+              "correctAnswers": [0],
+              "explanation": "Assemblage des acides aminés selon l'ARNm.",
+              "id": "q3",
               "options": [
                 "Sur les ribosomes",
                 "Dans le noyau uniquement",
                 "Sur l'ADN nu",
                 "Dans la paroi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Assemblage des acides aminés selon l'ARNm."
+              "question": "La traduction a lieu :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "Un codon est :",
+              "correctAnswers": [0],
+              "explanation": "Code lu par triplets.",
+              "id": "q4",
               "options": [
                 "Triplet de bases sur l'ARNm",
                 "Un chromosome",
                 "Une mutation",
                 "Un ribosome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Code lu par triplets."
+              "question": "Un codon est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "Dogme central :",
+              "correctAnswers": [0],
+              "explanation": "Flux d'information moléculaire classique.",
+              "id": "q5",
               "options": [
                 "ADN → ARN → protéine",
                 "Protéine → ADN",
                 "Lipide → ADN",
                 "ADN → glucose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flux d'information moléculaire classique."
+              "question": "Dogme central :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "Les introns :",
+              "correctAnswers": [0],
+              "explanation": "Séquences non codantes coupées chez les eucaryotes.",
+              "id": "q6",
               "options": [
                 "Sont retirés à l'épissage",
                 "Sont toujours traduits",
                 "Remplacent les exons",
                 "Sont des chromosomes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séquences non codantes coupées chez les eucaryotes."
+              "question": "Les introns :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "Mutation ponctuelle peut :",
+              "correctAnswers": [0],
+              "explanation": "Effet selon le codon touché.",
+              "id": "q7",
               "options": [
                 "Changer un acide aminé ou créer un stop",
                 "Dupliquer toujours un chromosome",
                 "Empêcher toute vie",
                 "Créer de l'ADN à partir d'ARN chez tous"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet selon le codon touché."
+              "question": "Mutation ponctuelle peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "ARNt transporte :",
+              "correctAnswers": [0],
+              "explanation": "Adaptateur codon–acide aminé.",
+              "id": "q8",
               "options": [
                 "Acides aminés vers le ribosome",
                 "ADN vers le noyau",
                 "Oxygène",
                 "Glucose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adaptateur codon–acide aminé."
+              "question": "ARNt transporte :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "Promoteur d'un gène :",
+              "correctAnswers": [0],
+              "explanation": "Recrutement de l'ARN polymérase.",
+              "id": "q9",
               "options": [
                 "Région où débute la transcription",
                 "Site de traduction",
                 "Centromère",
                 "Télomère seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recrutement de l'ARN polymérase."
+              "question": "Promoteur d'un gène :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "Expression différentielle :",
+              "correctAnswers": [0],
+              "explanation": "Différenciation et spécialisation.",
+              "id": "q10",
               "options": [
                 "Active certains gènes selon la cellule",
                 "Tous les gènes actifs partout",
                 "Supprime l'ADN",
                 "Interdit l'ARN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Différenciation et spécialisation."
+              "question": "Expression différentielle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Réplication et expression"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Lois de Mendel",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "Première loi de Mendel (uniformité F1) :",
+              "correctAnswers": [0, 1],
+              "explanation": "F1 hybride et uniforme pour un caractère avec deux allèles.",
+              "id": "q1",
               "options": [
                 "Croisement de deux lignées pures donne F1 uniforme",
                 "Tous les F1 ont le même phénotype pour le caractère étudié",
                 "Les caractères se mélangent en mélange",
                 "Les gènes sont sur le même chromosome sans exception"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "F1 hybride et uniforme pour un caractère avec deux allèles."
+              "question": "Première loi de Mendel (uniformité F1) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "Deuxième loi : autosomes, deux gènes indépendants → F2 :",
+              "correctAnswers": [0],
+              "explanation": "Brassage indépendant des allèles.",
+              "id": "q2",
               "options": [
                 "Proportions 9:3:3:1 pour deux hétérozygotes",
                 "100 % dominants",
                 "50 % seulement",
                 "0 % récessifs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Brassage indépendant des allèles."
+              "question": "Deuxième loi : autosomes, deux gènes indépendants → F2 :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "Allèle dominant :",
+              "correctAnswers": [0],
+              "explanation": "Phénotype dominant avec un seul allèle dominant.",
+              "id": "q3",
               "options": [
                 "S'exprime en hétérozygote",
                 "Jamais visible",
                 "Toujours léthal",
                 "Identique à récessif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phénotype dominant avec un seul allèle dominant."
+              "question": "Allèle dominant :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "Croisement Aa × Aa (un gène) → phénotype récessif :",
+              "correctAnswers": [0],
+              "explanation": "Genotypes aa = 1/4.",
+              "id": "q4",
               "options": ["25 % en moyenne", "50 %", "0 %", "75 %"],
-              "correctAnswers": [0],
-              "explanation": "Genotypes aa = 1/4."
+              "question": "Croisement Aa × Aa (un gène) → phénotype récessif :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "Lignée pure :",
+              "correctAnswers": [0],
+              "explanation": "AA ou aa selon le caractère.",
+              "id": "q5",
               "options": [
                 "Homozygote pour l'allèle considéré",
                 "Toujours hétérozygote",
                 "Sans ADN",
                 "Triploïde"
               ],
-              "correctAnswers": [0],
-              "explanation": "AA ou aa selon le caractère."
+              "question": "Lignée pure :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "Test-cross (rétrocroisement) avec récessif sert à :",
+              "correctAnswers": [0],
+              "explanation": "Croisement avec homozygote récessif.",
+              "id": "q6",
               "options": [
                 "Déterminer si un individu est hétérozygote",
                 "Mesurer l'ADN",
                 "Faire la méiose",
                 "Compter les chromosomes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Croisement avec homozygote récessif."
+              "question": "Test-cross (rétrocroisement) avec récessif sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "Gamète reçoit :",
+              "correctAnswers": [0],
+              "explanation": "Ségrégation des allèles à la méiose.",
+              "id": "q7",
               "options": [
                 "Un allèle par gène (diploïde → haploïde)",
                 "Deux allèles par gène",
                 "46 chromosomes en humain",
                 "Le proteome entier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ségrégation des allèles à la méiose."
+              "question": "Gamète reçoit :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "Caractère récessif visible si :",
+              "correctAnswers": [0],
+              "explanation": "Il faut deux allèles récessifs.",
+              "id": "q8",
               "options": [
                 "Homozygote récessif",
                 "Hétérozygote",
                 "Dominant présent",
                 "Triploïde"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il faut deux allèles récessifs."
+              "question": "Caractère récessif visible si :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "Mendel a travaillé sur :",
+              "correctAnswers": [0],
+              "explanation": "Caractères héréditaires du pois.",
+              "id": "q9",
               "options": [
                 "Pois cultivés et caractères discrets",
                 "Bactéries uniquement",
                 "Humains en laboratoire",
                 "Virus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Caractères héréditaires du pois."
+              "question": "Mendel a travaillé sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "Hétérozygote :",
+              "correctAnswers": [0],
+              "explanation": "Ex. Aa.",
+              "id": "q10",
               "options": [
                 "Deux allèles différents pour un gène",
                 "Deux copies identiques",
                 "Un seul chromosome",
                 "Sans noyau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. Aa."
+              "question": "Hétérozygote :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lois de Mendel"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Génotype et phénotype",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "Phénotype et génotype :",
+              "correctAnswers": [0, 1],
+              "explanation": "Phénotype dépend du génotype et de l'environnement.",
+              "id": "q1",
               "options": [
                 "Génotype = composition allélique",
                 "Phénotype = caractères observables",
                 "Phénotype = toujours identique au génotype sans environnement",
                 "Génotype = couleur des yeux seulement sans gènes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Phénotype dépend du génotype et de l'environnement."
+              "question": "Phénotype et génotype :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "Homozygote dominant :",
-              "options": ["AA", "Aa", "aa", "Ab"],
               "correctAnswers": [0],
-              "explanation": "Deux allèles dominants identiques."
+              "explanation": "Deux allèles dominants identiques.",
+              "id": "q2",
+              "options": ["AA", "Aa", "aa", "Ab"],
+              "question": "Homozygote dominant :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "Allèles d'un gène :",
+              "correctAnswers": [0],
+              "explanation": "Occupent le même locus.",
+              "id": "q3",
               "options": [
                 "Versions différentes du même gène",
                 "Gènes sur chromosomes différents",
                 "Protéines identiques",
                 "ARN ribosomal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Occupent le même locus."
+              "question": "Allèles d'un gène :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "Locus :",
+              "correctAnswers": [0],
+              "explanation": "Position sur le chromosome.",
+              "id": "q4",
               "options": [
                 "Emplacement d'un gène sur chromosome",
                 "Type de mutation",
                 "Organe",
                 "Codon stop"
               ],
-              "correctAnswers": [0],
-              "explanation": "Position sur le chromosome."
+              "question": "Locus :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "Codominance :",
+              "correctAnswers": [0],
+              "explanation": "Phénotype combine les deux.",
+              "id": "q5",
               "options": [
                 "Les deux allèles s'expriment (ex. groupes sanguins AB)",
                 "Un seul allèle visible",
                 "Pas d'ADN",
                 "Létalité systématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phénotype combine les deux."
+              "question": "Codominance :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Allèle récessif léthal en homozygose :",
+              "correctAnswers": [0],
+              "explanation": "Sélection contre aa possible.",
+              "id": "q6",
               "options": [
                 "Peut disparaître si mort avant reproduction",
                 "Toujours fréquent",
                 "Dominant en F1",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sélection contre aa possible."
+              "question": "Allèle récessif léthal en homozygose :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "Environnement peut modifier le phénotype :",
+              "correctAnswers": [0],
+              "explanation": "Ex. couleur du pelage, métabolites.",
+              "id": "q7",
               "options": [
                 "Sans changer le génotype",
                 "En changeant la séquence d'ADN",
                 "En supprimant les chromosomes",
                 "En créant de nouveaux gènes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. couleur du pelage, métabolites."
+              "question": "Environnement peut modifier le phénotype :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "Porteur sain :",
+              "correctAnswers": [0],
+              "explanation": "Phénotype normal, peut transmettre.",
+              "id": "q8",
               "options": [
                 "Hétérozygote pour allèle récessif pathologique",
                 "Homozygote atteint",
                 "Sans gène",
                 "Haploïde"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phénotype normal, peut transmettre."
+              "question": "Porteur sain :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "Caryotype montre :",
+              "correctAnswers": [0],
+              "explanation": "Photographie des chromosomes métaphase.",
+              "id": "q9",
               "options": [
                 "Ensemble des chromosomes d'une cellule",
                 "Séquence de tous les gènes",
                 "Proteome",
                 "ARN total"
               ],
-              "correctAnswers": [0],
-              "explanation": "Photographie des chromosomes métaphase."
+              "question": "Caryotype montre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "Diploïde signifie :",
+              "correctAnswers": [0],
+              "explanation": "2n chez les cellules somatiques.",
+              "id": "q10",
               "options": [
                 "Deux jeux de chromosomes homologues",
                 "Un seul jeu",
                 "Trois jeux",
                 "Sans noyau"
               ],
-              "correctAnswers": [0],
-              "explanation": "2n chez les cellules somatiques."
+              "question": "Diploïde signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Génotype et phénotype"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Méiose",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Méiose produit :",
+              "correctAnswers": [0, 3],
+              "explanation": "Division réductionnelle avec recombinaison ; passage 2n → n.",
+              "id": "q1",
               "options": [
                 "Quatre cellules haploïdes génétiquement différentes",
                 "Deux cellules identiques au parent",
                 "Cellules diploïdes identiques",
                 "Réduction du nombre de chromosomes de moitié"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Division réductionnelle avec recombinaison ; passage 2n → n."
+              "question": "Méiose produit :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "Méiose I sépare :",
+              "correctAnswers": [0],
+              "explanation": "Réduction du nombre de chromosomes.",
+              "id": "q2",
               "options": [
                 "Chromosomes homologues",
                 "Chromatides sœurs",
                 "Ribosomes",
                 "Membranes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduction du nombre de chromosomes."
+              "question": "Méiose I sépare :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Méiose II sépare :",
+              "correctAnswers": [0],
+              "explanation": "Comme une mitose.",
+              "id": "q3",
               "options": [
                 "Chromatides sœurs",
                 "Homologues",
                 "Noyaux entiers",
                 "ADN en brins"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comme une mitose."
+              "question": "Méiose II sépare :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "Crossing-over :",
+              "correctAnswers": [0],
+              "explanation": "Prophase I ; nouvelles combinaisons.",
+              "id": "q4",
               "options": [
                 "Échange de segments entre chromatides non sœurs",
                 "Fusion de noyaux",
                 "Réplication sans division",
                 "Mutation obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prophase I ; nouvelles combinaisons."
+              "question": "Crossing-over :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "Brassage interchromosomique :",
+              "correctAnswers": [0],
+              "explanation": "Indépendance des chromosomes.",
+              "id": "q5",
               "options": [
                 "Distribution aléatoire des homologues en méiose I",
                 "Copie de l'ADN",
                 "Traduction",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indépendance des chromosomes."
+              "question": "Brassage interchromosomique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "Gamètes humains :",
+              "correctAnswers": [0],
+              "explanation": "Haploïdes après méiose.",
+              "id": "q6",
               "options": ["n = 23 chromosomes", "n = 46", "n = 92", "n = 12"],
-              "correctAnswers": [0],
-              "explanation": "Haploïdes après méiose."
+              "question": "Gamètes humains :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "Fécondation :",
+              "correctAnswers": [0],
+              "explanation": "Restaure 2n.",
+              "id": "q7",
               "options": [
                 "Fusion de deux gamètes → zygote diploïde",
                 "Méiose supplémentaire",
                 "Mitose seule",
                 "Mutation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Restaure 2n."
+              "question": "Fécondation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "Synapsis :",
+              "correctAnswers": [0],
+              "explanation": "Complexe synaptonémal.",
+              "id": "q8",
               "options": [
                 "Appariement des homologues en prophase I",
                 "Séparation en anaphase II",
                 "Traduction",
                 "Respiration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complexe synaptonémal."
+              "question": "Synapsis :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "Mitose vs méiose :",
+              "correctAnswers": [0],
+              "explanation": "Méiose = formation des gamètes.",
+              "id": "q9",
               "options": [
                 "Mitose conserve 2n ; méiose produit n",
                 "Les deux produisent n",
                 "Méiose sans réplication",
                 "Mitose uniquement dans gonades"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méiose = formation des gamètes."
+              "question": "Mitose vs méiose :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "Diversité génétique sexuée due surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Brassage + recombinaison.",
+              "id": "q10",
               "options": [
                 "Méiose et fécondation",
                 "Mitose seule",
                 "Clonage",
                 "Absence de mutations"
               ],
-              "correctAnswers": [0],
-              "explanation": "Brassage + recombinaison."
+              "question": "Diversité génétique sexuée due surtout à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Méiose"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Mutations",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "Sources de variation génétique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Mutations + recombinaison.",
+              "id": "q1",
               "options": [
                 "Mutations",
                 "Brassage lors de la méiose",
                 "Photosynthèse uniquement",
                 "Homéostasie seule"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Mutations + recombinaison."
+              "question": "Sources de variation génétique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "Mutation ponctuelle :",
+              "correctAnswers": [0],
+              "explanation": "Substitution, insertion, délétion locale.",
+              "id": "q2",
               "options": [
                 "Changement d'une ou quelques bases",
                 "Perte d'un chromosome entier toujours",
                 "Fusion de deux espèces",
                 "Traduction inverse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Substitution, insertion, délétion locale."
+              "question": "Mutation ponctuelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "Mutation silencieuse :",
+              "correctAnswers": [0],
+              "explanation": "Synonyme au niveau protéique.",
+              "id": "q3",
               "options": [
                 "Ne change pas l'acide aminé (dégénérescence du code)",
                 "Toujours létale",
                 "Crée un chromosome",
                 "Supprime le gène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synonyme au niveau protéique."
+              "question": "Mutation silencieuse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "Mutation nonsense :",
+              "correctAnswers": [0],
+              "explanation": "Arrêt de traduction.",
+              "id": "q4",
               "options": [
                 "Crée un codon stop prématuré",
                 "Allonge la protéine",
                 "Duplique le gène",
                 "Change le ribosome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arrêt de traduction."
+              "question": "Mutation nonsense :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "Mutagènes :",
+              "correctAnswers": [0],
+              "explanation": "UV, certains produits chimiques.",
+              "id": "q5",
               "options": [
                 "Facteurs augmentant la fréquence de mutations",
                 "Protéines de réparation uniquement",
                 "Gamètes",
                 "Hormones seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "UV, certains produits chimiques."
+              "question": "Mutagènes :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "Mutation germinale :",
+              "correctAnswers": [0],
+              "explanation": "Lignée des gamètes.",
+              "id": "q6",
               "options": [
                 "Transmissible à la descendance",
                 "Uniquement dans une cellule somatique",
                 "Sans ADN",
                 "Toujours bénéfique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lignée des gamètes."
+              "question": "Mutation germinale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "Duplication génique :",
+              "correctAnswers": [0],
+              "explanation": "Peut créer de nouvelles fonctions.",
+              "id": "q7",
               "options": [
                 "Copie supplémentaire d'un segment de gène",
                 "Perte de tout le génome",
                 "Crossing-over",
                 "Mitose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peut créer de nouvelles fonctions."
+              "question": "Duplication génique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "Réparation de l'ADN :",
+              "correctAnswers": [0],
+              "explanation": "Enzymes de réparation.",
+              "id": "q8",
               "options": [
                 "Limite les effets des erreurs de réplication",
                 "Empêche toute mutation",
                 "Remplace la méiose",
                 "Traduit l'ARN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enzymes de réparation."
+              "question": "Réparation de l'ADN :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "Délétion chromosomique :",
+              "correctAnswers": [0],
+              "explanation": "Anomalie structurale ou numérique.",
+              "id": "q9",
               "options": [
                 "Perte d'un segment de chromosome",
                 "Gain d'un chromosome entier seulement",
                 "Crossing-over",
                 "Fécondation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anomalie structurale ou numérique."
+              "question": "Délétion chromosomique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "Variation sans mutation immédiate :",
+              "correctAnswers": [0],
+              "explanation": "Nouveaux allèles recombinés.",
+              "id": "q10",
               "options": [
                 "Recombinaison en méiose",
                 "Changement de code génétique universel",
                 "Disparition de l'ADN",
                 "Clonage par mitose seul dans une population"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nouveaux allèles recombinés."
+              "question": "Variation sans mutation immédiate :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mutations"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Chromosomes et anomalies",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "Anomalies du nombre de chromosomes :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ex. trisomie 21 ; monosomies autosomiques rares.",
+              "id": "q1",
               "options": [
                 "Trisomie (2n+1 pour un chromosome)",
                 "Monosomie d'un autosome souvent non viable",
                 "Toujours sans effet phénotypique",
                 "Uniquement chez les plantes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ex. trisomie 21 ; monosomies autosomiques rares."
+              "question": "Anomalies du nombre de chromosomes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "Trisomie 21 :",
+              "correctAnswers": [0],
+              "explanation": "Anomalie la plus fréquente viable.",
+              "id": "q2",
               "options": [
                 "Trois copies du chromosome 21",
                 "Absence du 21",
                 "Fusion 21-22",
                 "Haploïdie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anomalie la plus fréquente viable."
+              "question": "Trisomie 21 :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "Non-disjonction :",
+              "correctAnswers": [0],
+              "explanation": "Cause de trisomie ou monosomie.",
+              "id": "q3",
               "options": [
                 "Mauvaise séparation de chromosomes en méiose",
                 "Traduction",
                 "Respiration",
                 "Épissage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cause de trisomie ou monosomie."
+              "question": "Non-disjonction :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "Chromosomes homologues :",
+              "correctAnswers": [0],
+              "explanation": "Paire d'un même type.",
+              "id": "q4",
               "options": [
                 "Même gènes aux mêmes loci, allèles peuvent différer",
                 "Identiques en séquence toujours",
                 "Uniquement chez haploïdes",
                 "Sans centromère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paire d'un même type."
+              "question": "Chromosomes homologues :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Chromatides sœurs :",
+              "correctAnswers": [0],
+              "explanation": "Séparées en anaphase.",
+              "id": "q5",
               "options": [
                 "Copies identiques liées après réplication",
                 "Homologues de parents différents",
                 "Gamètes",
                 "ARN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séparées en anaphase."
+              "question": "Chromatides sœurs :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "Translocation :",
+              "correctAnswers": [0],
+              "explanation": "Anomalie structurale.",
+              "id": "q6",
               "options": [
                 "Segment déplacé sur un autre chromosome",
                 "Gain d'un bras entier seulement",
                 "Mitose",
                 "Mutation ponctuelle seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anomalie structurale."
+              "question": "Translocation :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "Syndrome de Turner :",
+              "correctAnswers": [0],
+              "explanation": "45 chromosomes, un seul X.",
+              "id": "q7",
               "options": [
                 "Monosomie X (45,X)",
                 "Trisomie X",
                 "XXY",
                 "Trisomie 21"
               ],
-              "correctAnswers": [0],
-              "explanation": "45 chromosomes, un seul X."
+              "question": "Syndrome de Turner :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "Klinefelter :",
+              "correctAnswers": [0],
+              "explanation": "Anomalie sexuelle fréquente.",
+              "id": "q8",
               "options": [
                 "47,XXY",
                 "45,X",
                 "47,XXX seule définition",
                 "46,XY normal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anomalie sexuelle fréquente."
+              "question": "Klinefelter :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "Centromère :",
+              "correctAnswers": [0],
+              "explanation": "Division équitable.",
+              "id": "q9",
               "options": [
                 "Région de attache des microtubules",
                 "Extrémité télomérique seule",
                 "Promoteur",
                 "Ribosome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Division équitable."
+              "question": "Centromère :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "Diagnostic prénatal peut utiliser :",
+              "correctAnswers": [0],
+              "explanation": "Analyses cytogénétiques et moléculaires.",
+              "id": "q10",
               "options": [
                 "Caryotype fœtal",
                 "Mesure de la vitesse de la lumière",
                 "Photosynthèse",
                 "Traduction in vitro seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyses cytogénétiques et moléculaires."
+              "question": "Diagnostic prénatal peut utiliser :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Chromosomes et anomalies"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Hérédité liée au sexe",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Gènes liés à l'X :",
+              "correctAnswers": [0, 1],
+              "explanation": "Mâles hémizygotes pour l'X.",
+              "id": "q1",
               "options": [
                 "Portés sur le chromosome X",
                 "Plus fréquents chez les mâles XY pour allèles récessifs",
                 "Absents chez les femmes",
                 "Toujours dominants"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Mâles hémizygotes pour l'X."
+              "question": "Gènes liés à l'X :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "Père XY : chromosome transmis aux fils :",
-              "options": ["Y", "X", "Les deux X", "Aucun"],
               "correctAnswers": [0],
-              "explanation": "Le père transmet Y aux fils et X aux filles ; la mère transmet X aux deux."
+              "explanation": "Le père transmet Y aux fils et X aux filles ; la mère transmet X aux deux.",
+              "id": "q2",
+              "options": ["Y", "X", "Les deux X", "Aucun"],
+              "question": "Père XY : chromosome transmis aux fils :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "Daltonisme récessif lié à X :",
+              "correctAnswers": [0],
+              "explanation": "Un seul allèle mutant suffit chez l'homme.",
+              "id": "q3",
               "options": [
                 "Plus visible chez hommes XY",
                 "Uniquement femmes",
                 "Autosomique dominant",
                 "Sans gène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Un seul allèle mutant suffit chez l'homme."
+              "question": "Daltonisme récessif lié à X :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "Femme XX porteuse :",
+              "correctAnswers": [0],
+              "explanation": "Hétérozygote sur l'X.",
+              "id": "q4",
               "options": [
                 "Peut transmettre l'allèle sans être atteinte",
                 "Toujours malade",
                 "Sans chromosome X",
                 "Haploïde"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hétérozygote sur l'X."
+              "question": "Femme XX porteuse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "Chromosome Y :",
+              "correctAnswers": [0],
+              "explanation": "SRY déclenche voie mâle.",
+              "id": "q5",
               "options": [
                 "Contient le gène SRY (déterminisme mâle chez mammifères)",
                 "Identique au X en taille",
                 "Absent chez homme",
                 "Porte tous les gènes autosomiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "SRY déclenche voie mâle."
+              "question": "Chromosome Y :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "Hémizygote :",
+              "correctAnswers": [0],
+              "explanation": "Pas de paire pour gènes X chez mâle.",
+              "id": "q6",
               "options": [
                 "Un seul allèle pour un gène (ex. X chez XY)",
                 "Deux allèles identiques",
                 "Triploïde",
                 "Sans ADN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de paire pour gènes X chez mâle."
+              "question": "Hémizygote :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "Hérédité mitochondriale :",
+              "correctAnswers": [0],
+              "explanation": "ADN mt dans le cytoplasme ovocyte.",
+              "id": "q7",
               "options": [
                 "Transmission surtout maternelle",
                 "Paternelle uniquement",
                 "Autosomique récessive classique",
                 "Sans ADN"
               ],
-              "correctAnswers": [0],
-              "explanation": "ADN mt dans le cytoplasme ovocyte."
+              "question": "Hérédité mitochondriale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "Gène récessif lié à X chez femme XX atteinte :",
+              "correctAnswers": [0],
+              "explanation": "Deux allèles mutants ou lyonisation.",
+              "id": "q8",
               "options": [
                 "Homozygote ou composante rare",
                 "Toujours hétérozygote",
                 "Impossible",
                 "Sans phénotype"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux allèles mutants ou lyonisation."
+              "question": "Gène récessif lié à X chez femme XX atteinte :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "Pseudogène autosomique vs lié X :",
+              "correctAnswers": [0],
+              "explanation": "Analyser le pedigree.",
+              "id": "q9",
               "options": [
                 "Mode de transmission différent",
                 "Identiques",
                 "Sans chromosome",
                 "Uniquement Y"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyser le pedigree."
+              "question": "Pseudogène autosomique vs lié X :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "Arbre généalogique : crux lié X récessif :",
+              "correctAnswers": [0],
+              "explanation": "Transmission typique mère → fils.",
+              "id": "q10",
               "options": [
                 "Atteints surtout mâles liés par femmes porteuses",
                 "Uniquement femmes",
                 "Génération sautée impossible",
                 "Dominant autosomal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transmission typique mère → fils."
+              "question": "Arbre généalogique : crux lié X récessif :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hérédité liée au sexe"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Génétique des populations (intro)",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Fréquences alléliques :",
+              "correctAnswers": [0, 1],
+              "explanation": "p + q = 1 ; p² + 2pq + q² = 1 (ideal HW).",
+              "id": "q1",
               "options": [
                 "Proportion d'un allèle dans une population",
                 "Peuvent être calculées à partir des génotypes en équilibre de Hardy-Weinberg",
                 "Fixées à 50 % pour chaque allèle toujours",
                 "Sans lien avec l'évolution"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "p + q = 1 ; p² + 2pq + q² = 1 (ideal HW)."
+              "question": "Fréquences alléliques :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "Hardy-Weinberg suppose (modèle) :",
+              "correctAnswers": [0],
+              "explanation": "Modèle de référence null.",
+              "id": "q2",
               "options": [
                 "Population grande, panmixie, sans mutation/sélection/drift",
                 "Sélection forte",
                 "Migration obligatoire",
                 "Apomixie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modèle de référence null."
+              "question": "Hardy-Weinberg suppose (modèle) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "2pq dans HW :",
+              "correctAnswers": [0],
+              "explanation": "Genotype Aa.",
+              "id": "q3",
               "options": [
                 "Fréquence des hétérozygotes",
                 "Fréquence homozygote dominant",
                 "Fréquence mutation",
                 "Taille population"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genotype Aa."
+              "question": "2pq dans HW :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "Polymorphisme génétique :",
+              "correctAnswers": [0],
+              "explanation": "Diversité allélique.",
+              "id": "q4",
               "options": [
                 "Plusieurs allèles ou variants dans une population",
                 "Un seul allèle",
                 "Absence d'ADN",
                 "Clones uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversité allélique."
+              "question": "Polymorphisme génétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "Dérive génétique :",
+              "correctAnswers": [0],
+              "explanation": "Hasard de la reproduction.",
+              "id": "q5",
               "options": [
                 "Variation aléatoire des fréquences (effet petites populations)",
                 "Sélection naturelle seule",
                 "Crossing-over",
                 "Traduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hasard de la reproduction."
+              "question": "Dérive génétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "Flux génique :",
+              "correctAnswers": [0],
+              "explanation": "Immigration/émigration.",
+              "id": "q6",
               "options": [
                 "Apport d'allèles par migration",
                 "Mitose",
                 "Méiose seule",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Immigration/émigration."
+              "question": "Flux génique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "Allèle fixé :",
+              "correctAnswers": [0],
+              "explanation": "Plus de polymorphisme à ce locus.",
+              "id": "q7",
               "options": [
                 "Fréquence = 1 (autre = 0)",
                 "Fréquence 0,5 toujours",
                 "Absent du génome",
                 "Uniquement récessif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plus de polymorphisme à ce locus."
+              "question": "Allèle fixé :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "Sélection modifie :",
+              "correctAnswers": [0],
+              "explanation": "Lien génétique–évolution.",
+              "id": "q8",
               "options": [
                 "Fréquences alléliques au fil des générations",
                 "Loi de Mendel",
                 "Nombre de bases par codon",
                 "Universalité du code"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien génétique–évolution."
+              "question": "Sélection modifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "Consanguinité :",
+              "correctAnswers": [0],
+              "explanation": "Risque allèles récessifs.",
+              "id": "q9",
               "options": [
                 "Augmente fréquence homozygotes",
                 "Diminue homozygotes",
                 "Sans effet",
                 "Empêche méiose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Risque allèles récessifs."
+              "question": "Consanguinité :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "ADN polymorphe sert à :",
+              "correctAnswers": [0],
+              "explanation": "Marqueurs moléculaires.",
+              "id": "q10",
               "options": [
                 "Étudier parenté et diversité",
                 "Mesurer température",
                 "Remplacer la sélection",
                 "Supprimer les gènes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marqueurs moléculaires."
+              "question": "ADN polymorphe sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Génétique des populations (intro)"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse génétique",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "De l'ADN au caractère héréditaire :",
+              "correctAnswers": [0, 2],
+              "explanation": "Information génétique et transmission sexuée.",
+              "id": "q1",
               "options": [
                 "Expression génique → protéine → phénotype",
                 "Phénotype → ADN direct",
                 "Méiose crée gamètes avec un jeu d'allèles",
                 "Mitose forme les gamètes chez l'humain"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Information génétique et transmission sexuée."
+              "question": "De l'ADN au caractère héréditaire :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "Croisement et méiose expliquent :",
+              "correctAnswers": [0],
+              "explanation": "Recombinaison + gamètes.",
+              "id": "q2",
               "options": [
                 "Diversité des descendants",
                 "Identité clonale",
                 "Absence d'allèles",
                 "Code à deux bases"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recombinaison + gamètes."
+              "question": "Croisement et méiose expliquent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "Gène = séquence ; allèle = :",
+              "correctAnswers": [0],
+              "explanation": "Vocabulaire de première.",
+              "id": "q3",
               "options": [
                 "Variante du gène",
                 "Chromosome entier",
                 "Cellule",
                 "Organe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vocabulaire de première."
+              "question": "Gène = séquence ; allèle = :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "PCR en biologie moléculaire :",
+              "correctAnswers": [0],
+              "explanation": "Outil de copie in vitro.",
+              "id": "q4",
               "options": [
                 "Amplifie un fragment d'ADN",
                 "Traduit des protéines",
                 "Fait la méiose",
                 "Mesure la pression"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil de copie in vitro."
+              "question": "PCR en biologie moléculaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "Électrophorèse d'ADN :",
+              "correctAnswers": [0],
+              "explanation": "Migration dans un gel.",
+              "id": "q5",
               "options": [
                 "Sépare fragments par taille",
                 "Séquence automatiquement sans lecture",
                 "Crée des mutations",
                 "Remplace la fécondation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Migration dans un gel."
+              "question": "Électrophorèse d'ADN :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "OGM : transgène :",
+              "correctAnswers": [0],
+              "explanation": "Ingénierie génétique.",
+              "id": "q6",
               "options": [
                 "Gène introduit d'une espèce à une autre",
                 "Suppression du noyau",
                 "Mitose accélérée",
                 "Sans ADN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ingénierie génétique."
+              "question": "OGM : transgène :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Éthique génétique concerne :",
+              "correctAnswers": [0],
+              "explanation": "Consentement et discrimination.",
+              "id": "q7",
               "options": [
                 "Données sensibles et usage des tests",
                 "Couleur des yeux seule",
                 "Vitesse lumière",
                 "Tectonique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Consentement et discrimination."
+              "question": "Éthique génétique concerne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "Lien génétique–évolution :",
+              "correctAnswers": [0],
+              "explanation": "Base de la théorie synthétique.",
+              "id": "q8",
               "options": [
                 "Variation héréditable + sélection",
                 "Phénotype acquis hérédité",
                 "Sans mutations",
                 "Code non universel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base de la théorie synthétique."
+              "question": "Lien génétique–évolution :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "Cellule souche embryonnaire :",
+              "correctAnswers": [0],
+              "explanation": "Potentiel de différenciation.",
+              "id": "q9",
               "options": [
                 "Pluripotente",
                 "Différenciée terminale",
                 "Sans ADN",
                 "Haploïde obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Potentiel de différenciation."
+              "question": "Cellule souche embryonnaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "Objectif unité Génétique :",
+              "correctAnswers": [0],
+              "explanation": "Fondements moléculaires et mendéliens.",
+              "id": "q10",
               "options": [
                 "Comprendre information, transmission et variation",
                 "Ignorer les chromosomes",
                 "Remplacer Darwin",
                 "Étudier uniquement les fossiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fondements moléculaires et mendéliens."
+              "question": "Objectif unité Génétique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse génétique"
         }
-      ]
+      ],
+      "title": "Génétique"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Sélection naturelle",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Diversité et variation",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "Variation et diversité du vivant :",
+              "correctAnswers": [0, 1],
+              "explanation": "Diversité du vivant et matériel pour l'évolution.",
+              "id": "q1",
               "options": [
                 "Richesse spécifique et variabilité génétique",
                 "Mutations et recombinaison : variation héréditable",
                 "Identité génétique totale",
                 "Absence d'adaptation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Diversité du vivant et matériel pour l'évolution."
+              "question": "Variation et diversité du vivant :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "Biodiversité génétique :",
+              "correctAnswers": [0],
+              "explanation": "Diversité au sein d'une espèce.",
+              "id": "q2",
               "options": [
                 "Variabilité des allèles et génotypes",
                 "Nombre de cellules",
                 "Masse corporelle",
                 "Vitesse de course"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversité au sein d'une espèce."
+              "question": "Biodiversité génétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Caractère quantitatif :",
+              "correctAnswers": [0],
+              "explanation": "Polygénique + environnement.",
+              "id": "q3",
               "options": [
                 "Distribution continue (taille, poids)",
                 "Deux formes seulement toujours",
                 "Sans gènes",
                 "Non héréditaire jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Polygénique + environnement."
+              "question": "Caractère quantitatif :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "Sélection artificielle :",
+              "correctAnswers": [0],
+              "explanation": "Ex. races domestiques.",
+              "id": "q4",
               "options": [
                 "Homme choisit les reproducteurs",
                 "Nature seule",
                 "Sans hérédité",
                 "Mutation dirigée obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. races domestiques."
+              "question": "Sélection artificielle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Espèce (concept biologique) :",
+              "correctAnswers": [0],
+              "explanation": "Isolement reproductif.",
+              "id": "q5",
               "options": [
                 "Populations qui se reproduisent et produisent une descendance viable",
                 "Apparence identique seule",
                 "Même ADN base par base",
                 "Un individu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Isolement reproductif."
+              "question": "Espèce (concept biologique) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Fossiles montrent :",
+              "correctAnswers": [0],
+              "explanation": "Histoire du vivant.",
+              "id": "q6",
               "options": [
                 "Formes disparues et changements dans le temps",
                 "Création instantanée de toutes espèces",
                 "Absence d'extinction",
                 "Uniquement bactéries actuelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Histoire du vivant."
+              "question": "Fossiles montrent :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "Homologie :",
+              "correctAnswers": [0],
+              "explanation": "Même origine évolutive.",
+              "id": "q7",
               "options": [
                 "Structures issues d'un ancêtre commun",
                 "Fonction identique seule",
                 "Convergence sans parenté",
                 "Analogie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même origine évolutive."
+              "question": "Homologie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Analogie (convergence) :",
+              "correctAnswers": [0],
+              "explanation": "Sélection sur formes comparables.",
+              "id": "q8",
               "options": [
                 "Formes similaires sans ancêtre commun récent",
                 "Bras humain et chien",
                 "ADN identique",
                 "Même gène toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sélection sur formes comparables."
+              "question": "Analogie (convergence) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Niche écologique :",
+              "correctAnswers": [0],
+              "explanation": "Interactions avec milieu.",
+              "id": "q9",
               "options": [
                 "Rôle et conditions de vie d'une espèce",
                 "Nid d'oiseau seulement",
                 "Chromosome",
                 "Mutation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interactions avec milieu."
+              "question": "Niche écologique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Extinction :",
+              "correctAnswers": [0],
+              "explanation": "Part de l'histoire évolutive.",
+              "id": "q10",
               "options": [
                 "Disparition d'une espèce",
                 "Nouvelle espèce instantanée",
                 "Mitose",
                 "Traduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Part de l'histoire évolutive."
+              "question": "Extinction :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Diversité et variation"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Darwin et théorie de l'évolution",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Théorie darwinienne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Darwin : variation + sélection + descendance.",
+              "id": "q1",
               "options": [
                 "Descente avec modification",
                 "Sélection naturelle sur variation héréditaire",
                 "Hérédité des caractères acquis de Lamarck seule",
                 "Fixisme des espèces"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Darwin : variation + sélection + descendance."
+              "question": "Théorie darwinienne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "« Origine des espèces » (1859) propose :",
+              "correctAnswers": [0],
+              "explanation": "Ouvrage fondateur de Darwin.",
+              "id": "q2",
               "options": [
                 "Évolution par sélection naturelle",
                 "Création fixe de chaque espèce",
                 "Spontanéité des microbes",
                 "Absence de parenté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ouvrage fondateur de Darwin."
+              "question": "« Origine des espèces » (1859) propose :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Lamarck : idée erronée retenue historiquement :",
+              "correctAnswers": [0],
+              "explanation": "Usage du organe ≠ modification génétique héréditable.",
+              "id": "q3",
               "options": [
                 "Hérédité des caractères acquis",
                 "Changement des espèces dans le temps",
                 "Adaptation au milieu",
                 "Fossiles témoignent du passé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Usage du organe ≠ modification génétique héréditable."
+              "question": "Lamarck : idée erronée retenue historiquement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Wallace :",
+              "correctAnswers": [0],
+              "explanation": "Même idée transmise à Darwin.",
+              "id": "q4",
               "options": [
                 "Co-découvreur de la sélection naturelle",
                 "Auteur du code génétique",
                 "Inventeur du microscope seul",
                 "Fixiste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même idée transmise à Darwin."
+              "question": "Wallace :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "Théorie synthétique de l'évolution :",
+              "correctAnswers": [0],
+              "explanation": "XXe siècle : population genetics + Darwin.",
+              "id": "q5",
               "options": [
                 "Relie génétique mendélienne et sélection",
                 "Nie les mutations",
                 "Ignore la sélection",
                 "Fixisme moderne"
               ],
-              "correctAnswers": [0],
-              "explanation": "XXe siècle : population genetics + Darwin."
+              "question": "Théorie synthétique de l'évolution :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Uniformitarisme (Lyell) suggère :",
+              "correctAnswers": [0],
+              "explanation": "Processus lents et continus.",
+              "id": "q6",
               "options": [
                 "Lois naturelles constantes dans le temps",
                 "Catastrophes seules",
                 "Terre jeune de 6000 ans",
                 "Sans sédiments"
               ],
-              "correctAnswers": [0],
-              "explanation": "Processus lents et continus."
+              "question": "Uniformitarisme (Lyell) suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Malthus a influencé Darwin sur :",
+              "correctAnswers": [0],
+              "explanation": "Surpopulation et lutte pour la vie.",
+              "id": "q7",
               "options": [
                 "Compétition pour ressources limitées",
                 "Structure de l'ADN",
                 "Méiose",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surpopulation et lutte pour la vie."
+              "question": "Malthus a influencé Darwin sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Fossiles de Galápagos (fiches) :",
+              "correctAnswers": [0],
+              "explanation": "Radiation adaptative observée.",
+              "id": "q8",
               "options": [
                 "Variations adaptées entre îles",
                 "Identité sans variation",
                 "Création récente seule",
                 "Sans oiseaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Radiation adaptative observée."
+              "question": "Fossiles de Galápagos (fiches) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Arbre phylogénétique :",
+              "correctAnswers": [0],
+              "explanation": "Hypothèses de relations évolutives.",
+              "id": "q9",
               "options": [
                 "Représente parenté et divergence",
                 "Liste alphabétique d'espèces",
                 "Carte géographique seule",
                 "Tableau périodique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypothèses de relations évolutives."
+              "question": "Arbre phylogénétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "Évolution ≠ :",
+              "correctAnswers": [0],
+              "explanation": "Évolution = changement héréditaire dans les populations.",
+              "id": "q10",
               "options": [
                 "Changement aléatoire sans sélection ni hérédité seule",
                 "Changement des fréquences alléliques",
                 "Adaptation",
                 "Spéciation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution = changement héréditaire dans les populations."
+              "question": "Évolution ≠ :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Darwin et théorie de l'évolution"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Sélection naturelle",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Conditions de la sélection naturelle :",
+              "correctAnswers": [0, 1],
+              "explanation": "Variation + avantage différentiel.",
+              "id": "q1",
               "options": [
                 "Variation héréditaire",
                 "Différences de survie ou reproduction",
                 "Absence de toute variation",
                 "Environnement identique sans pression"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Variation + avantage différentiel."
+              "question": "Conditions de la sélection naturelle :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Sélection naturelle agit sur :",
+              "correctAnswers": [0],
+              "explanation": "Filtrage des variants.",
+              "id": "q2",
               "options": [
                 "Phénotype via survie/reproduction",
                 "Mutations dirigées voulues",
                 "Individu immortel",
                 "Lamarckisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Filtrage des variants."
+              "question": "Sélection naturelle agit sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Sélection stabilisante :",
+              "correctAnswers": [0],
+              "explanation": "Réduit variance autour de la moyenne.",
+              "id": "q3",
               "options": [
                 "Favorise phénotypes intermédiaires",
                 "Favorise deux extrêmes",
                 "Favorise un extrême",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduit variance autour de la moyenne."
+              "question": "Sélection stabilisante :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "Sélection disruptive :",
+              "correctAnswers": [0],
+              "explanation": "Peut favoriser spéciation.",
+              "id": "q4",
               "options": [
                 "Favorise deux phénotypes extrêmes",
                 "Favorise la moyenne",
                 "Fixe un allèle en une génération",
                 "Empêche reproduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peut favoriser spéciation."
+              "question": "Sélection disruptive :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Sélection directionnelle :",
+              "correctAnswers": [0],
+              "explanation": "Favorise un extrême.",
+              "id": "q5",
               "options": [
                 "Déplace la moyenne phénotypique",
                 "Maintient statu quo",
                 "Supprime l'ADN",
                 "Crée des chromosomes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Favorise un extrême."
+              "question": "Sélection directionnelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Résistance aux antibiotiques :",
+              "correctAnswers": [0],
+              "explanation": "Exemple de sélection forte.",
+              "id": "q6",
               "options": [
                 "Sélection de bactéries résistantes",
                 "Acquisition individuelle non héréditaire seule",
                 "Sans mutations",
                 "Toujours instantanée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exemple de sélection forte."
+              "question": "Résistance aux antibiotiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Adaptation locale :",
+              "correctAnswers": [0],
+              "explanation": "Pression de sélection variable.",
+              "id": "q7",
               "options": [
                 "Allèles favorisés dans un milieu donné",
                 "Même phénotype partout",
                 "Sans gènes",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pression de sélection variable."
+              "question": "Adaptation locale :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Sélection ne crée pas directement :",
+              "correctAnswers": [0],
+              "explanation": "La mutation est aléatoire ; la sélection filtre.",
+              "id": "q8",
               "options": [
                 "Mutations ; elle trie la variation existante",
                 "Différences de reproduction",
                 "Changements de fréquences",
                 "Adaptation"
               ],
-              "correctAnswers": [0],
-              "explanation": "La mutation est aléatoire ; la sélection filtre."
+              "question": "Sélection ne crée pas directement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Peppered moth (phénomène industriel) illustre :",
+              "correctAnswers": [0],
+              "explanation": "Camouflage et prédation.",
+              "id": "q9",
               "options": [
                 "Sélection directionnelle sur coloration",
                 "Lamarck",
                 "Absence d'hérédité",
                 "Créationnisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Camouflage et prédation."
+              "question": "Peppered moth (phénomène industriel) illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Fitness (aptitude darwinienne) :",
+              "correctAnswers": [0],
+              "explanation": "Succès reproducteur relatif.",
+              "id": "q10",
               "options": [
                 "Contribution génétique à la génération suivante",
                 "Force musculaire seule",
                 "Taille uniquement",
                 "Intelligence mesurée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Succès reproducteur relatif."
+              "question": "Fitness (aptitude darwinienne) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sélection naturelle"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Adaptation",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Adaptation :",
+              "correctAnswers": [0, 1],
+              "explanation": "Adaptation = adéquation sélective, pas optimal absolu.",
+              "id": "q1",
               "options": [
                 "Caractère favorisé par sélection dans un environnement",
                 "Résultat de l'histoire évolutive",
                 "Toujours parfaite et immuable",
                 "Identique à un caractère acquis non héréditaire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Adaptation = adéquation sélective, pas optimal absolu."
+              "question": "Adaptation :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Adaptation vs adéquation actuelle :",
+              "correctAnswers": [0],
+              "explanation": "Contraintes historiques.",
+              "id": "q2",
               "options": [
                 "Peut être héritée d'un autre contexte (exaptation)",
                 "Toujours optimale",
                 "Sans gènes",
                 "Instantanée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraintes historiques."
+              "question": "Adaptation vs adéquation actuelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Exaptation :",
+              "correctAnswers": [0],
+              "explanation": "Ex. plumes puis vol.",
+              "id": "q3",
               "options": [
                 "Fonction nouvelle d'un trait existant",
                 "Trait créé ex nihilo",
                 "Sans sélection",
                 "Mutation dirigée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. plumes puis vol."
+              "question": "Exaptation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Camouflage est une adaptation à :",
+              "correctAnswers": [0],
+              "explanation": "Sélection visuelle.",
+              "id": "q4",
               "options": [
                 "Échapper prédateurs ou chasser",
                 "Photosynthèse",
                 "Mitose",
                 "Gravity seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sélection visuelle."
+              "question": "Camouflage est une adaptation à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Co-adaptation :",
+              "correctAnswers": [0],
+              "explanation": "Ex. fleur et pollinisateur.",
+              "id": "q5",
               "options": [
                 "Traits de deux espèces évoluent en interaction",
                 "Un organe seul",
                 "Sans coévolution",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. fleur et pollinisateur."
+              "question": "Co-adaptation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Limite d'une adaptation :",
+              "correctAnswers": [0],
+              "explanation": "Pas de optimum global.",
+              "id": "q6",
               "options": [
                 "Compromis et contraintes historiques",
                 "Perfection absolue",
                 "Absence de gènes",
                 "Environnement figé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de optimum global."
+              "question": "Limite d'une adaptation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Mimétisme :",
+              "correctAnswers": [0],
+              "explanation": "Bates, Müller.",
+              "id": "q7",
               "options": [
                 "Ressemblance sélective entre espèces",
                 "Homologie stricte",
                 "Hasard sans sélection",
                 "Clonage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bates, Müller."
+              "question": "Mimétisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Niche et adaptation :",
+              "correctAnswers": [0],
+              "explanation": "Milieu sculpte la sélection.",
+              "id": "q8",
               "options": [
                 "Pressions sélectives liées au rôle écologique",
                 "Sans environnement",
                 "Uniquement génétique labo",
                 "Lamarck"
               ],
-              "correctAnswers": [0],
-              "explanation": "Milieu sculpte la sélection."
+              "question": "Niche et adaptation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Plantes xériques : adaptations à :",
+              "correctAnswers": [0],
+              "explanation": "Réduction transpiration, stockage eau.",
+              "id": "q9",
               "options": [
                 "Sécheresse",
                 "Milieu aquatique",
                 "Froid polaire seul",
                 "Obscurité totale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réduction transpiration, stockage eau."
+              "question": "Plantes xériques : adaptations à :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Test d'adaptation en science :",
+              "correctAnswers": [0],
+              "explanation": "Démarche hypothético-déductive.",
+              "id": "q10",
               "options": [
                 "Hypothèses sur avantage sélectif + données",
                 "Opinion sans preuve",
                 "Un seul fossile",
                 "Ignorer l'hérédité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Démarche hypothético-déductive."
+              "question": "Test d'adaptation en science :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Adaptation"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Preuves de l'évolution",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Preuves de l'évolution :",
+              "correctAnswers": [0, 1],
+              "explanation": "Paléontologie, anatomie, molécules, biogéographie.",
+              "id": "q1",
               "options": [
                 "Fossiles et succession dans les strates",
                 "Anatomie comparée (homologies)",
                 "Absence de parenté moléculaire",
                 "Fixité des espèces"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Paléontologie, anatomie, molécules, biogéographie."
+              "question": "Preuves de l'évolution :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Datation relative des fossiles :",
+              "correctAnswers": [0],
+              "explanation": "Stratigraphie.",
+              "id": "q2",
               "options": [
                 "Position dans les couches sédimentaires",
                 "Couleur seule",
                 "Poids",
                 "Goût"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stratigraphie."
+              "question": "Datation relative des fossiles :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Archaeopteryx montre :",
+              "correctAnswers": [0],
+              "explanation": "Plumes et dents.",
+              "id": "q3",
               "options": [
                 "Forme intermédiaire dinosaure–oiseau",
                 "Poisson moderne",
                 "Bactérie",
                 "Humain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plumes et dents."
+              "question": "Archaeopteryx montre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Os homologues avant-bras vertébrés :",
+              "correctAnswers": [0],
+              "explanation": "Homologie de structure.",
+              "id": "q4",
               "options": [
                 "Même plan d'organisation",
                 "Convergence pure",
                 "Sans ADN",
                 "Création indépendante sans parenté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homologie de structure."
+              "question": "Os homologues avant-bras vertébrés :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "ADN universel chez le vivant :",
+              "correctAnswers": [0],
+              "explanation": "Similarités séquences.",
+              "id": "q5",
               "options": [
                 "Parenté commune (LUCA)",
                 "Preuve de fixisme",
                 "Sans mutation",
                 "Code à 2 bases"
               ],
-              "correctAnswers": [0],
-              "explanation": "Similarités séquences."
+              "question": "ADN universel chez le vivant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Biogéographie : faunes insulaires :",
+              "correctAnswers": [0],
+              "explanation": "Darwin sur les finches.",
+              "id": "q6",
               "options": [
                 "Parenté avec continent proche + spéciation",
                 "Identiques partout",
                 "Sans dispersion",
                 "Création locale instantanée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Darwin sur les finches."
+              "question": "Biogéographie : faunes insulaires :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Organe vestigial :",
+              "correctAnswers": [0],
+              "explanation": "Ex. coccyx, appendice.",
+              "id": "q7",
               "options": [
                 "Réduit, hérité d'un ancêtre",
                 "Toujours fonctionnel optimal",
                 "Sans gène",
                 "Analogie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. coccyx, appendice."
+              "question": "Organe vestigial :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Embryologie comparée :",
+              "correctAnswers": [0],
+              "explanation": "Plans de développement partagés.",
+              "id": "q8",
               "options": [
                 "Stades communs chez vertébrés",
                 "Preuve de fixisme",
                 "Sans gènes",
                 "Identité adulte complète"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plans de développement partagés."
+              "question": "Embryologie comparée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Horloge moléculaire :",
+              "correctAnswers": [0],
+              "explanation": "Approximation calibrée.",
+              "id": "q9",
               "options": [
                 "Estime divergences via taux mutation",
                 "Mesure masse",
                 "Ignore l'ADN",
                 "Datation absolue sans hypothèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approximation calibrée."
+              "question": "Horloge moléculaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Observation en temps réel :",
+              "correctAnswers": [0],
+              "explanation": "Sélection mesurable sur courtes échelles.",
+              "id": "q10",
               "options": [
                 "Évolution bactérienne ou expériences de sélection",
                 "Impossible jamais",
                 "Sans génétique",
                 "Uniquement fossiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sélection mesurable sur courtes échelles."
+              "question": "Observation en temps réel :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Preuves de l'évolution"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Sélection sexuelle",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "Sélection sexuelle :",
+              "correctAnswers": [0, 1],
+              "explanation": "Darwin : traits d'ornement ou armes.",
+              "id": "q1",
               "options": [
                 "Competition intra-sexe pour accès accouplement",
                 "Choix du partenaire (souvent par un sexe)",
                 "Absence de variation",
                 "Sélection uniquement sur survie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Darwin : traits d'ornement ou armes."
+              "question": "Sélection sexuelle :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "Dimorphisme sexuel peut résulter de :",
+              "correctAnswers": [0],
+              "explanation": "Différences morphologie/comportement.",
+              "id": "q2",
               "options": [
                 "Sélection sexuelle",
                 "Sélection naturelle seule toujours",
                 "Sans gènes",
                 "Mitose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Différences morphologie/comportement."
+              "question": "Dimorphisme sexuel peut résulter de :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Handicap de Zahavi (signaux coûteux) :",
+              "correctAnswers": [0],
+              "explanation": "Honest signaling.",
+              "id": "q3",
               "options": [
                 "Trait coûteux prouve qualité génétique",
                 "Sans coût",
                 "Lamarck",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Honest signaling."
+              "question": "Handicap de Zahavi (signaux coûteux) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "Plumes du paon :",
+              "correctAnswers": [0],
+              "explanation": "Choix femelle.",
+              "id": "q4",
               "options": [
                 "Exemple de sélection inter-sexuelle",
                 "Adaptation fuite prédateur seule",
                 "Sans hérédité",
                 "Analogie strict"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix femelle."
+              "question": "Plumes du paon :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Combat entre mâles :",
+              "correctAnswers": [0],
+              "explanation": "Accès aux femelles/territoire.",
+              "id": "q5",
               "options": [
                 "Sélection intra-sexuelle",
                 "Sélection stabilisante seule",
                 "Photosynthèse",
                 "Traduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accès aux femelles/territoire."
+              "question": "Combat entre mâles :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Sélection sexuelle vs naturelle :",
+              "correctAnswers": [0],
+              "explanation": "Compromis survie/reproduction.",
+              "id": "q6",
               "options": [
                 "Peut favoriser traits défavorables à la survie",
                 "Toujours identiques",
                 "Sans reproduction",
                 "Ignore les gènes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compromis survie/reproduction."
+              "question": "Sélection sexuelle vs naturelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Chant d'oiseau :",
+              "correctAnswers": [0],
+              "explanation": "Communication et sélection.",
+              "id": "q7",
               "options": [
                 "Signal sexuel et territorial",
                 "Sans fonction",
                 "Non héréditaire jamais",
                 "Mutation dirigée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communication et sélection."
+              "question": "Chant d'oiseau :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Runaway selection :",
+              "correctAnswers": [0],
+              "explanation": "Boucle préférence–trait.",
+              "id": "q8",
               "options": [
                 "Renforcement runaway d'un trait choisi",
                 "Arrêt immédiat sélection",
                 "Sans choix",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Boucle préférence–trait."
+              "question": "Runaway selection :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Chez humains, certains traits peuvent subir :",
+              "correctAnswers": [0],
+              "explanation": "Interactions bio–culture.",
+              "id": "q9",
               "options": [
                 "Pressions sociales et sexuelles",
                 "Aucune sélection",
                 "Uniquement Lamarck",
                 "Sans culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interactions bio–culture."
+              "question": "Chez humains, certains traits peuvent subir :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Mesure sélection sexuelle :",
+              "correctAnswers": [0],
+              "explanation": "Lien trait–reproduction.",
+              "id": "q10",
               "options": [
                 "Succès reproductif lié au trait",
                 "Masse seule",
                 "Nombre chromosomes",
                 "pH du sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien trait–reproduction."
+              "question": "Mesure sélection sexuelle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sélection sexuelle"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Spéciation",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "Spéciation :",
+              "correctAnswers": [0, 1],
+              "explanation": "Barrières à la reproduction.",
+              "id": "q1",
               "options": [
                 "Formation de nouvelles espèces",
                 "Isolement reproductive entre populations",
                 "Fusion instantanée de tous taxons",
                 "Sans changement génétique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Barrières à la reproduction."
+              "question": "Spéciation :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Spéciation allopatrique :",
+              "correctAnswers": [0],
+              "explanation": "Barrière géographique.",
+              "id": "q2",
               "options": [
                 "Populations séparées géographiquement",
                 "Même lieu sans isolement",
                 "Sans mutations",
                 "Polyploïdie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Barrière géographique."
+              "question": "Spéciation allopatrique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Spéciation sympatrique :",
+              "correctAnswers": [0],
+              "explanation": "Ex. phytophages, polyploïdie.",
+              "id": "q3",
               "options": [
                 "Même zone, isolement reproductif",
                 "Continents séparés obligatoire",
                 "Sans sélection",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. phytophages, polyploïdie."
+              "question": "Spéciation sympatrique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Barrière prézygotique :",
+              "correctAnswers": [0],
+              "explanation": "Avant formation zygote.",
+              "id": "q4",
               "options": [
                 "Empêche fécondation (comportement, temporalité…)",
                 "Hybrid stérile seulement",
                 "Sans effet",
                 "Traduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avant formation zygote."
+              "question": "Barrière prézygotique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Barrière postzygotique :",
+              "correctAnswers": [0],
+              "explanation": "Après zygote.",
+              "id": "q5",
               "options": [
                 "Hybrid inviable ou stérile",
                 "Accouplement impossible",
                 "Identique prézygotique",
                 "Sans gène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Après zygote."
+              "question": "Barrière postzygotique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Polyploïdie chez plantes :",
+              "correctAnswers": [0],
+              "explanation": "Spéciation sympatrique fréquente.",
+              "id": "q6",
               "options": [
                 "Peut créer isolement reproductif instantané",
                 "Impossible",
                 "Sans noyau",
                 "Mitose seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spéciation sympatrique fréquente."
+              "question": "Polyploïdie chez plantes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Divergence génétique :",
+              "correctAnswers": [0],
+              "explanation": "Mutations, sélection, drift.",
+              "id": "q7",
               "options": [
                 "Accumulation différences entre populations isolées",
                 "Identité forcée",
                 "Sans dérive",
                 "Un individu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mutations, sélection, drift."
+              "question": "Divergence génétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Espèce chimique (insectes) :",
+              "correctAnswers": [0],
+              "explanation": "Reconnaissance partenaire.",
+              "id": "q8",
               "options": [
                 "Isolement par phéromones",
                 "Uniquement géographique",
                 "Sans reproduction",
                 "Lamarck"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reconnaissance partenaire."
+              "question": "Espèce chimique (insectes) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Zone hybridation :",
+              "correctAnswers": [0],
+              "explanation": "Espèces sœurs en bordure.",
+              "id": "q9",
               "options": [
                 "Contact avec flux génique partiel",
                 "Absence totale de gènes",
                 "Fixisme",
                 "Sans fossiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espèces sœurs en bordure."
+              "question": "Zone hybridation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Radiation adaptive :",
+              "correctAnswers": [0],
+              "explanation": "Ex. mammifères post-K-Pg.",
+              "id": "q10",
               "options": [
                 "Diversification rapide depuis ancêtre",
                 "Une seule espèce figée",
                 "Extinction seule",
                 "Sans niche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. mammifères post-K-Pg."
+              "question": "Radiation adaptive :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Spéciation"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Phylogénie",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Phylogénie :",
+              "correctAnswers": [0, 1],
+              "explanation": "Reconstruction des liens de parenté.",
+              "id": "q1",
               "options": [
                 "Histoire évolutive des espèces",
                 "Arbre basé sur caractères homologiques ou séquences",
                 "Liste sans parenté",
                 "Fixisme"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Reconstruction des liens de parenté."
+              "question": "Phylogénie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Groupe monophylétique :",
+              "correctAnswers": [0],
+              "explanation": "Clade.",
+              "id": "q2",
               "options": [
                 "Ancêtre commun + tous descendants",
                 "Ancêtre sans tous descendants",
                 "Formes convergentes seules",
                 "Sans ancêtre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clade."
+              "question": "Groupe monophylétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Caractère dérivé (apomorphie) :",
+              "correctAnswers": [0],
+              "explanation": "Synapomorphie pour clades.",
+              "id": "q3",
               "options": [
                 "Nouveau trait chez un groupe",
                 "Trait ancestral seul",
                 "Analogie",
                 "Sans ADN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Synapomorphie pour clades."
+              "question": "Caractère dérivé (apomorphie) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Outgroup :",
+              "correctAnswers": [0],
+              "explanation": "Polarise les caractères.",
+              "id": "q4",
               "options": [
                 "Taxon proche hors du groupe étudié",
                 "Membre interne",
                 "Fossile obligatoire",
                 "Racine sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Polarise les caractères."
+              "question": "Outgroup :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Parcimonie en phylogénie :",
+              "correctAnswers": [0],
+              "explanation": "Critère de reconstruction.",
+              "id": "q5",
               "options": [
                 "Arbre minimisant changements",
                 "Maximise mutations",
                 "Hasard pur",
                 "Sans données"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critère de reconstruction."
+              "question": "Parcimonie en phylogénie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Séquences alignées :",
+              "correctAnswers": [0],
+              "explanation": "Alignement ADN/protéines.",
+              "id": "q6",
               "options": [
                 "Comparaison positions homologues",
                 "Sans homologie",
                 "Couleur des plumes",
                 "pH"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alignement ADN/protéines."
+              "question": "Séquences alignées :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Convergence rend :",
+              "correctAnswers": [0],
+              "explanation": "Similarité non due à parenté.",
+              "id": "q7",
               "options": [
                 "Analogies pouvant brouiller l'arbre",
                 "Homologies claires",
                 "Clades parfaits sans erreur",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Similarité non due à parenté."
+              "question": "Convergence rend :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Nœud de l'arbre :",
+              "correctAnswers": [0],
+              "explanation": "Point de divergence.",
+              "id": "q8",
               "options": [
                 "Ancêtre hypothétique commun",
                 "Espèce actuelle seulement",
                 "Feuille uniquement",
                 "Mutation unique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Point de divergence."
+              "question": "Nœud de l'arbre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "LUCA :",
+              "correctAnswers": [0],
+              "explanation": "Origine commune du vivant actuel.",
+              "id": "q9",
               "options": [
                 "Dernier ancêtre commun universel",
                 "Premier homme",
                 "Première plante seule",
                 "Virus seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Origine commune du vivant actuel."
+              "question": "LUCA :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Classification phylogénétique privilégie :",
+              "correctAnswers": [0],
+              "explanation": "Systematics cladistique.",
+              "id": "q10",
               "options": [
                 "Clades monophylétiques",
                 "Similarité globale sans arbre",
                 "Couleur",
                 "Taille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Systematics cladistique."
+              "question": "Classification phylogénétique privilégie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phylogénie"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Évolution en action",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "Évolution observée :",
+              "correctAnswers": [0, 1],
+              "explanation": "Populations réelles ou expériences.",
+              "id": "q1",
               "options": [
                 "Changement fréquences alléliques dans le temps",
                 "Sélection mesurée en expérience",
                 "Absence de variation",
                 "Fixisme"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Populations réelles ou expériences."
+              "question": "Évolution observée :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Tiques de Darwin (finches) :",
+              "correctAnswers": [0],
+              "explanation": "Radiation adaptative.",
+              "id": "q2",
               "options": [
                 "Becs adaptés aux ressources des îles",
                 "Identiques partout",
                 "Sans hérédité",
                 "Création récente"
               ],
-              "correctAnswers": [0],
-              "explanation": "Radiation adaptative."
+              "question": "Tiques de Darwin (finches) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Guppies (Endler) :",
+              "correctAnswers": [0],
+              "explanation": "Preuve expérimentale.",
+              "id": "q3",
               "options": [
                 "Sélection prédation sur coloration",
                 "Sans prédation",
                 "Lamarck",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Preuve expérimentale."
+              "question": "Guppies (Endler) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "Coévolution hôte–parasite :",
+              "correctAnswers": [0],
+              "explanation": "Red Queen hypothesis.",
+              "id": "q4",
               "options": [
                 "Course évolutive réciproque",
                 "Sans interaction",
                 "Un seul partenaire évolue",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Red Queen hypothesis."
+              "question": "Coévolution hôte–parasite :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Antibiorésistance : éviter surprescription pour :",
+              "correctAnswers": [0],
+              "explanation": "Gestion médicale.",
+              "id": "q5",
               "options": [
                 "Réduire pression sélective",
                 "Augmenter mutations dirigées",
                 "Supprimer gènes",
                 "Arrêter évolution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gestion médicale."
+              "question": "Antibiorésistance : éviter surprescription pour :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Changement climatique peut :",
+              "correctAnswers": [0],
+              "explanation": "Sélection et migration.",
+              "id": "q6",
               "options": [
                 "Modifier sélection et répartition espèces",
                 "Sans effet biologique",
                 "Créer ADN de novo",
                 "Stopper méiose"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sélection et migration."
+              "question": "Changement climatique peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Conservation : diversité génétique :",
+              "correctAnswers": [0],
+              "explanation": "Potentiel adaptatif.",
+              "id": "q7",
               "options": [
                 "Résilience des populations",
                 "Sans intérêt",
                 "Fixisme",
                 "Un gène suffit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Potentiel adaptatif."
+              "question": "Conservation : diversité génétique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Évolution humaine récente :",
+              "correctAnswers": [0],
+              "explanation": "Sélection récente documentée.",
+              "id": "q8",
               "options": [
                 "Ex. lactase adulte, altitude, immunité",
                 "Arrêt complet il y a 100 000 ans",
                 "Sans génétique",
                 "Lamarck seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sélection récente documentée."
+              "question": "Évolution humaine récente :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Domestication :",
+              "correctAnswers": [0],
+              "explanation": "Traits favorisés par l'homme.",
+              "id": "q9",
               "options": [
                 "Sélection artificielle forte",
                 "Sélection naturelle seule",
                 "Sans gènes",
                 "Instantanée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traits favorisés par l'homme."
+              "question": "Domestication :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Super-bactéries :",
+              "correctAnswers": [0],
+              "explanation": "Hôpital et antibiotiques.",
+              "id": "q10",
               "options": [
                 "Multirésistance par sélection",
                 "Apparition magique",
                 "Sans plasmides",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hôpital et antibiotiques."
+              "question": "Super-bactéries :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Évolution en action"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse évolution",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Théorie évolutive moderne :",
+              "correctAnswers": [0, 1],
+              "explanation": "Synthèse néodarwiniste : variation héréditable filtrée par sélection.",
+              "id": "q1",
               "options": [
                 "Variation génétique, sélection, dérive et temps",
                 "Mutations et recombinaison comme source de variation",
                 "Hérédité lamarckienne seule",
                 "Fixisme des espèces"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Synthèse néodarwiniste : variation héréditable filtrée par sélection."
+              "question": "Théorie évolutive moderne :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "Unité du vivant :",
+              "correctAnswers": [0],
+              "explanation": "Origine commune.",
+              "id": "q2",
               "options": [
                 "Code génétique et biochimie communes",
                 "Plans sans parenté",
                 "ADN absent chez certains",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Origine commune."
+              "question": "Unité du vivant :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Gradualisme vs punctué :",
+              "correctAnswers": [0],
+              "explanation": "Gould-Eldredge vs gradualisme.",
+              "id": "q3",
               "options": [
                 "Débat rythme des changements",
                 "Un seul modèle prouvé partout",
                 "Sans fossiles",
                 "Lamarck"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gould-Eldredge vs gradualisme."
+              "question": "Gradualisme vs punctué :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Extinction massive K-Pg :",
+              "correctAnswers": [0],
+              "explanation": "Impact + changements.",
+              "id": "q4",
               "options": [
                 "Disparition dinosaures non aviens + ouverture niches",
                 "Création nouvelles espèces ex nihilo",
                 "Sans fossiles",
                 "Hier seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Impact + changements."
+              "question": "Extinction massive K-Pg :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Évolution n'est pas :",
+              "correctAnswers": [0],
+              "explanation": "Pas de finalité.",
+              "id": "q5",
               "options": [
                 "Progrès moral vers le « meilleur »",
                 "Changement des populations",
                 "Descente avec modification",
                 "Spéciation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de finalité."
+              "question": "Évolution n'est pas :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Science vs croyance :",
+              "correctAnswers": [0],
+              "explanation": "Cadre scolaire français.",
+              "id": "q6",
               "options": [
                 "Théorie évolutive testée ; enseignement scientifique",
                 "Même statut que fixisme non testé",
                 "Sans preuves",
                 "Ignore génétique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre scolaire français."
+              "question": "Science vs croyance :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Lien chapitre Terre-vie-évolution :",
+              "correctAnswers": [0],
+              "explanation": "Programme première SVT.",
+              "id": "q7",
               "options": [
                 "Génétique fournit variation ; sélection oriente",
                 "Sans lien",
                 "Uniquement géologie",
                 "Uniquement chimie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Programme première SVT."
+              "question": "Lien chapitre Terre-vie-évolution :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Intelligence et évolution :",
+              "correctAnswers": [0],
+              "explanation": "Pas de simplification extrême.",
+              "id": "q8",
               "options": [
                 "Traits complexes polygéniques + environnement",
                 "Un seul gène maître",
                 "Lamarck",
                 "Fixisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de simplification extrême."
+              "question": "Intelligence et évolution :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Éthique évolutionniste appliquée :",
+              "correctAnswers": [0],
+              "explanation": "Distinction science/valeurs.",
+              "id": "q9",
               "options": [
                 "Éviter eugénisme social darwinisme",
                 "Justifier discrimination",
                 "Nier médecine",
                 "Fixisme politique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction science/valeurs."
+              "question": "Éthique évolutionniste appliquée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Objectif unité Sélection naturelle :",
+              "correctAnswers": [0],
+              "explanation": "Comprendre mécanismes évolutifs.",
+              "id": "q10",
               "options": [
                 "Expliquer adaptation et diversité du vivant",
                 "Nier génétique",
                 "Remplacer paléontologie",
                 "Ignorer sélection"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comprendre mécanismes évolutifs."
+              "question": "Objectif unité Sélection naturelle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse évolution"
         }
-      ]
+      ],
+      "title": "Sélection naturelle"
     }
-  ]
+  ],
+  "year": "1ere"
 }

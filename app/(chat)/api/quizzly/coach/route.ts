@@ -4,6 +4,7 @@ import {
   streamText,
   toTextStream,
 } from "ai";
+import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
@@ -22,7 +23,9 @@ import {
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
+import { getHttpDb } from "@/lib/db/queries";
 import { getUserPreferences } from "@/lib/db/queries/users";
+import { quizzlyUserSynthese } from "@/lib/db/schema";
 import { ChatbotError } from "@/lib/errors";
 import {
   assemblerTentatives,
@@ -52,6 +55,7 @@ import { libelleLigue } from "@/lib/quizzly/leagues";
 import { obtenirIndex } from "@/lib/quizzly/load";
 import { libelleAnnee, PROGRAM } from "@/lib/quizzly/program";
 import { chargerCoach } from "@/lib/quizzly/queries";
+import { FICHES_SYNTHESE } from "@/lib/quizzly/synthese-data";
 import { enregistrerUsageCoach } from "@/lib/quizzly/usage";
 import { generateUUID } from "@/lib/utils";
 
@@ -70,12 +74,70 @@ const corpsSchema = z
   })
   .strict();
 
+async function chargerContexteFiche(
+  userId: string,
+  sheetInfo?: { sheetId?: string; sheetTitle?: string }
+) {
+  if (!sheetInfo?.sheetId && !sheetInfo?.sheetTitle) {
+    return;
+  }
+  const ficheProgramme = FICHES_SYNTHESE.find(
+    (f) =>
+      (sheetInfo.sheetId && f.id === sheetInfo.sheetId) ||
+      (sheetInfo.sheetTitle && f.title === sheetInfo.sheetTitle)
+  );
+  if (ficheProgramme) {
+    return {
+      commonMistakes: ficheProgramme.commonMistakes,
+      formulaOrRule: ficheProgramme.formulaOrRule,
+      id: ficheProgramme.id,
+      keyPoints: ficheProgramme.keyPoints,
+      mnemonic: ficheProgramme.mnemonic,
+      subjectLabel: ficheProgramme.subjectLabel,
+      summary: ficheProgramme.summary,
+      title: ficheProgramme.title,
+    };
+  }
+  if (sheetInfo.sheetId) {
+    const cleanId = sheetInfo.sheetId.replace(/^user-syn:/, "");
+    const [synUser] = await getHttpDb()
+      .select()
+      .from(quizzlyUserSynthese)
+      .where(
+        and(
+          eq(quizzlyUserSynthese.id, cleanId),
+          eq(quizzlyUserSynthese.userId, userId)
+        )
+      )
+      .limit(1)
+      .catch(() => []);
+    if (synUser) {
+      return {
+        commonMistakes: synUser.commonMistakes,
+        formulaOrRule: synUser.formulaOrRule ?? undefined,
+        id: synUser.id,
+        keyPoints: synUser.keyPoints,
+        mnemonic: synUser.mnemonic ?? undefined,
+        subjectLabel: "Cours personnel",
+        summary: synUser.summary,
+        title: synUser.title,
+      };
+    }
+  }
+  return sheetInfo.sheetTitle
+    ? { id: sheetInfo.sheetId ?? "", title: sheetInfo.sheetTitle }
+    : undefined;
+}
+
 async function contexteDuCompte(
   userId: string,
   sheetInfo?: { sheetId?: string; sheetTitle?: string }
 ) {
-  const charge = await chargerCoach(userId);
-  const index = await obtenirIndex();
+  const [charge, index, sheetContext] = await Promise.all([
+    chargerCoach(userId),
+    obtenirIndex(),
+    chargerContexteFiche(userId, sheetInfo),
+  ]);
   const tentatives = assemblerTentatives(charge.tentatives, (quizId) => {
     const quiz = index.quizzes.get(quizId);
     if (!quiz) {
@@ -97,15 +159,12 @@ async function contexteDuCompte(
   return {
     charge,
     contexte: {
+      coachTone: charge.coachTone,
+      dailyTarget: charge.dailyTarget,
       leagueLabel: libelleLigue(charge.league),
       niveau: charge.niveau,
       passedCount: charge.passedCount,
-      sheetContext: sheetInfo?.sheetTitle
-        ? {
-            id: sheetInfo.sheetId ?? "",
-            title: sheetInfo.sheetTitle,
-          }
-        : undefined,
+      sheetContext,
       streakCount: charge.streakCount,
       subjectsLabels: matieresLabels,
       tentatives,

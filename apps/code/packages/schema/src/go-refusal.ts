@@ -2,12 +2,24 @@ export * as GoRefusal from "./go-refusal.js"
 
 import { Effect, Option, Schema } from "effect"
 
-/** The next step MaiCode Console offers on a Go refusal; clients label it by kind and open its URL. */
-export const ActionKind = Schema.Literals(["renew", "pay", "update_payment", "resume", "extra_usage", "upgrade"])
+/** The next step mAI Code Console offers on a Go refusal; clients label it by kind and open its URL. */
+export const ActionKind = Schema.Literals([
+  "renew",
+  "pay",
+  "update_payment",
+  "resume",
+  "extra_usage",
+  "upgrade",
+  "add_balance",
+])
 export type ActionKind = typeof ActionKind.Type
 
 export const Action = Schema.Struct({ kind: ActionKind, url: Schema.String })
 export type Action = typeof Action.Type
+
+/** What an empty-balance refusal (402) needed balance for: Go's Use balance fallback, or mAI Code API billing. */
+export const FundingSource = Schema.Literals(["go_balance", "balance"])
+export type FundingSource = typeof FundingSource.Type
 
 /** Why a Go subscription refused: none without one, otherwise the access phase that refused. */
 export const Reason = Schema.Literals(["none", "upcoming", "lapsed", "paused", "ended"])
@@ -27,6 +39,7 @@ const decodeBody = Schema.decodeUnknownOption(
         resumesAt: lenient(Schema.String),
         limitName: lenient(Schema.String),
         product: lenient(Schema.String),
+        source: lenient(FundingSource),
         action: lenient(Action),
         secondary: lenient(Action),
       }),
@@ -34,7 +47,7 @@ const decodeBody = Schema.decodeUnknownOption(
   ),
 )
 
-/** What MaiCode Console's Go refusal says in its envelope's top-level `metadata`, from a provider error body. */
+/** What mAI Code Console's Go refusal says in its envelope's top-level `metadata`, from a provider error body. */
 export function decode(body: string | undefined) {
   if (body === undefined) return undefined
   const metadata = Option.getOrUndefined(decodeBody(body))?.metadata
@@ -49,10 +62,10 @@ export function decode(body: string | undefined) {
   }
 }
 
-// Any provider can send an error body, so only an action that opens MaiCode Console is offered.
+// Any provider can send an error body, so only an action that opens mAI Code Console is offered.
 function consoleAction(action: Action | undefined) {
   const url = action && URL.parse(action.url)
-  if (url?.protocol !== "https:" || url.username !== "" || url.password !== "") return undefined
+  if (!url || url.protocol !== "https:" || url.username !== "" || url.password !== "") return undefined
   return url.hostname === "mai-officiel.vercel.app" || url.hostname.endsWith(".mai-officiel.vercel.app")
     ? { ...action, url: url.href }
     : undefined
@@ -60,7 +73,14 @@ function consoleAction(action: Action | undefined) {
 
 export type Info = NonNullable<ReturnType<typeof decode>>
 
-/** The workspace's Go page in MaiCode Console, or Console's own Go page when the refusal names no workspace. */
+/** The plan a refusal's `product` names, as notices and steps say it: Go, Go Plus or Go Teams. */
+export function planName(product: string | undefined) {
+  if (product === "go-teams") return "Go Teams"
+  if (product === "go-plus") return "Go Plus"
+  return "Go"
+}
+
+/** The workspace's Go page in mAI Code Console, or Console's own Go page when the refusal names no workspace. */
 export function goPage(workspace: string | undefined) {
   return workspace
     ? `https://mai-officiel.vercel.app/console/${encodeURIComponent(workspace)}/go`

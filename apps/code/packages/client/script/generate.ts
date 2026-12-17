@@ -45,6 +45,7 @@ import { Question } from "@mdevs/mai-schema/question"
 import { Reference } from "@mdevs/mai-schema/reference"
 import { AbsolutePath, RelativePath } from "@mdevs/mai-schema/schema"
 import { Session } from "@mdevs/mai-schema/session"
+import { SessionAsset } from "@mdevs/mai-schema/session-asset"
 import { SessionContextUsage } from "@mdevs/mai-schema/session-context-usage"
 import { SessionMessage } from "@mdevs/mai-schema/session-message"
 import { SessionInbox } from "@mdevs/mai-schema/session-inbox"
@@ -107,6 +108,7 @@ const effectTypeReferences = [
   ...namespaceTypes("Question", "@mdevs/mai-schema/question", Question),
   ...namespaceTypes("Reference", "@mdevs/mai-schema/reference", Reference),
   ...namespaceTypes("Session", "@mdevs/mai-schema/session", Session),
+  ...namespaceTypes("SessionAsset", "@mdevs/mai-schema/session-asset", SessionAsset),
   ...namespaceTypes("SessionContextUsage", "@mdevs/mai-schema/session-context-usage", SessionContextUsage),
   ...namespaceTypes("SessionMessage", "@mdevs/mai-schema/session-message", SessionMessage),
   ...namespaceTypes("SessionInbox", "@mdevs/mai-schema/session-inbox", SessionInbox),

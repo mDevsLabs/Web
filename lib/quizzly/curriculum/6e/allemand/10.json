@@ -1,2818 +1,2639 @@
 {
+  "flashcards": [
+    {
+      "answer": "Hallo / Guten Tag",
+      "hint": "Hallo et Guten Tag servent à saluer ; Tschüss = au revoir, Danke = merci.",
+      "id": "6e-allemand-10-fc-1",
+      "question": "Quels mots allemands sont des salutations ?"
+    },
+    {
+      "answer": "Ich heiße Tom. / Wie heißt du?",
+      "hint": "heißen = s'appeler ; Wie heißt du? = comment tu t'appelles ?",
+      "id": "6e-allemand-10-fc-2",
+      "question": "Quelles phrases parlent du prénom ?"
+    },
+    {
+      "answer": "Klassenzimmer / Schulhof",
+      "hint": "Klassenzimmer = salle de classe ; Schulhof = cour.",
+      "id": "6e-allemand-10-fc-3",
+      "question": "Quels mots désignent des lieux à l'école ?"
+    },
+    {
+      "answer": "Deutsch / Mathe",
+      "hint": "Deutsch = allemand ; Mathe = maths (familier).",
+      "id": "6e-allemand-10-fc-4",
+      "question": "Quelles matières sont nommées ?"
+    }
+  ],
   "id": "6e-allemand-10",
-  "year": "6e",
-  "subject": "allemand",
-  "title": "Vers l'examen en l'allemand",
   "order": 10,
+  "subject": "allemand",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Compréhension » et « Expression »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Compréhension",
+      "Unité 2 — Expression",
+      "Hallo et Guten Tag servent à saluer ; Tschüss = au revoir, Danke = merci.",
+      "heißen = s'appeler ; Wie heißt du? = comment tu t'appelles ?",
+      "Klassenzimmer = salle de classe ; Schulhof = cour."
+    ],
+    "summary": "Synthèse de Allemand (6e) sur « Vers l'examen en l'allemand » : Compréhension et Expression.",
+    "title": "Vers l'examen en l'allemand"
+  },
+  "title": "Vers l'examen en l'allemand",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Compréhension",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Salutations",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots allemands sont des salutations ?",
-              "options": ["Hallo", "Tschüss", "Guten Tag", "Danke"],
               "correctAnswers": [0, 2],
-              "explanation": "Hallo et Guten Tag servent à saluer ; Tschüss = au revoir, Danke = merci."
+              "explanation": "Hallo et Guten Tag servent à saluer ; Tschüss = au revoir, Danke = merci.",
+              "id": "q1",
+              "options": ["Hallo", "Tschüss", "Guten Tag", "Danke"],
+              "question": "Quels mots allemands sont des salutations ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Tschüss » signifie :",
-              "options": ["Bonjour", "Merci", "Au revoir", "Pardon"],
               "correctAnswers": [2],
-              "explanation": "Tschüss = au revoir (familier)."
+              "explanation": "Tschüss = au revoir (familier).",
+              "id": "q2",
+              "options": ["Bonjour", "Merci", "Au revoir", "Pardon"],
+              "question": "« Tschüss » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question familière sur le bien-être.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Wie geht's? » :",
               "options": [
                 "Comment ça va ?",
                 "Comment tu t'appelles ?",
                 "Quelle heure est-il ?",
                 "Où es-tu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question familière sur le bien-être."
+              "question": "« Wie geht's? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Réponse positive à « comment ça va ».",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Mir geht es gut » veut dire :",
               "options": ["J'ai mal", "Ça va bien", "Au revoir", "Merci"],
-              "correctAnswers": [1],
-              "explanation": "Réponse positive à « comment ça va »."
+              "question": "« Mir geht es gut » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Salutation du soir.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Guten Abend » =",
               "options": ["Bonjour", "Bonsoir", "Bonne nuit", "Au revoir"],
-              "correctAnswers": [1],
-              "explanation": "Salutation du soir."
+              "question": "« Guten Abend » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Remerciement.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Danke » =",
               "options": ["De rien", "Merci", "Pardon", "Bonjour"],
-              "correctAnswers": [1],
-              "explanation": "Remerciement."
+              "question": "« Danke » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Pour s'excuser ou attirer l'attention.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Entschuldigung » =",
               "options": ["Merci", "Excusez-moi", "Bonsoir", "Au revoir"],
-              "correctAnswers": [1],
-              "explanation": "Pour s'excuser ou attirer l'attention."
+              "question": "« Entschuldigung » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Formule de politesse pour partir.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Auf Wiedersehen » =",
               "options": ["Salut", "Au revoir (formel)", "Bonne nuit", "Merci"],
-              "correctAnswers": [1],
-              "explanation": "Formule de politesse pour partir."
+              "question": "« Auf Wiedersehen » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Morgen = matin.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Guten Morgen » s'utilise :",
               "options": ["Le soir", "Le matin", "La nuit", "En partant"],
-              "correctAnswers": [1],
-              "explanation": "Morgen = matin."
+              "question": "« Guten Morgen » s'utilise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse identique = échange de salutations.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Dans « Hallo! — Hallo! », les deux :",
               "options": [
                 "Se saluent",
                 "Disent au revoir",
                 "Remercient",
                 "Demandent l'heure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse identique = échange de salutations."
+              "question": "Dans « Hallo! — Hallo! », les deux :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Salutations"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Se présenter",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "heißen = s'appeler ; Wie heißt du? = comment tu t'appelles ?",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent du prénom ?",
               "options": [
                 "Ich heiße Tom.",
                 "Wie heißt du?",
                 "Guten Tag.",
                 "Ich bin zwölf."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "heißen = s'appeler ; Wie heißt du? = comment tu t'appelles ?"
+              "question": "Quelles phrases parlent du prénom ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Ich heiße + prénom.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Wie heißt du? — Ich heiße Lisa. » Lisa :",
               "options": [
                 "Donne son âge",
                 "Donne son prénom",
                 "Dit au revoir",
                 "Remercie"
               ],
-              "correctAnswers": [1],
-              "explanation": "Ich heiße + prénom."
+              "question": "« Wie heißt du? — Ich heiße Lisa. » Lisa :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "alt = âgé ; wie alt = quel âge.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Wie alt bist du? » demande :",
               "options": ["Le prénom", "L'âge", "La ville", "Le métier"],
-              "correctAnswers": [1],
-              "explanation": "alt = âgé ; wie alt = quel âge."
+              "question": "« Wie alt bist du? » demande :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ich bin + nombre = j'ai X ans.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Ich bin vierzehn. » signifie :",
               "options": [
                 "J'ai 14 ans",
                 "Je suis en 6e",
                 "Je suis allemand",
                 "J'habite à Berlin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ich bin + nombre = j'ai X ans."
+              "question": "« Ich bin vierzehn. » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "wo = où ; wohnen = habiter.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Wo wohnst du? » =",
               "options": [
                 "Où habites-tu ?",
                 "Comment ça va ?",
                 "Quelle heure est-il ?",
                 "Qu'est-ce que tu aimes ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "wo = où ; wohnen = habiter."
+              "question": "« Wo wohnst du? » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "wohnen in + ville.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Ich wohne in Paris. » parle de :",
               "options": [
                 "L'école",
                 "Le lieu de vie",
                 "La nourriture",
                 "Le sport"
               ],
-              "correctAnswers": [1],
-              "explanation": "wohnen in + ville."
+              "question": "« Ich wohne in Paris. » parle de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Freut mich = ravi de te rencontrer.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Freut mich! » après une présentation :",
               "options": ["Enchanté", "Au revoir", "Désolé", "Non merci"],
-              "correctAnswers": [0],
-              "explanation": "Freut mich = ravi de te rencontrer."
+              "question": "« Freut mich! » après une présentation :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Reprise de question à l'autre.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Und du? » veut dire :",
               "options": ["Et toi ?", "Merci", "Bonjour", "Demain"],
-              "correctAnswers": [0],
-              "explanation": "Reprise de question à l'autre."
+              "question": "« Und du? » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "mein Freund = mon ami.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Das ist mein Freund Max. » Max est :",
               "options": [
                 "Un ami présenté",
                 "Un professeur",
                 "Une matière",
                 "Une ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "mein Freund = mon ami."
+              "question": "« Das ist mein Freund Max. » Max est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "kommen aus = venir de.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Ich komme aus Frankreich. » =",
               "options": [
                 "Je viens de France",
                 "Je vais en France",
                 "J'aime la France",
                 "Je parle français"
               ],
-              "correctAnswers": [0],
-              "explanation": "kommen aus = venir de."
+              "question": "« Ich komme aus Frankreich. » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Se présenter"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "À l'école — lieux",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Klassenzimmer = salle de classe ; Schulhof = cour.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots désignent des lieux à l'école ?",
               "options": [
                 "Klassenzimmer",
                 "Schulhof",
                 "Kino",
                 "Bibliothek (Schulbibliothek)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Klassenzimmer = salle de classe ; Schulhof = cour."
+              "question": "Quels mots désignent des lieux à l'école ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« die Schule » =",
-              "options": ["L'école", "La maison", "Le parc", "Le magasin"],
               "correctAnswers": [0],
-              "explanation": "Schule = école."
+              "explanation": "Schule = école.",
+              "id": "q2",
+              "options": ["L'école", "La maison", "Le parc", "Le magasin"],
+              "question": "« die Schule » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Klasse + Zimmer.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« das Klassenzimmer » =",
               "options": [
                 "La cantine",
                 "La salle de classe",
                 "Le gymnase",
                 "La bibliothèque"
               ],
-              "correctAnswers": [1],
-              "explanation": "Klasse + Zimmer."
+              "question": "« das Klassenzimmer » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Lehrer(in) = enseignant(e).",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« der Lehrer / die Lehrerin » =",
               "options": [
                 "L'élève",
                 "Le professeur",
                 "Le directeur",
                 "Le parent"
               ],
-              "correctAnswers": [1],
-              "explanation": "Lehrer(in) = enseignant(e)."
+              "question": "« der Lehrer / die Lehrerin » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Schüler(in) = élève.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« der Schüler / die Schülerin » =",
               "options": ["Le prof", "L'élève", "Le médecin", "Le voisin"],
-              "correctAnswers": [1],
-              "explanation": "Schüler(in) = élève."
+              "question": "« der Schüler / die Schülerin » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Pause = récréation.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« die Pause » =",
               "options": [
                 "Le cours",
                 "La récréation",
                 "Les vacances",
                 "Le devoir"
               ],
-              "correctAnswers": [1],
-              "explanation": "Pause = récréation."
+              "question": "« die Pause » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Hausaufgaben = devoirs à la maison.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« die Hausaufgaben » =",
               "options": [
                 "Les notes",
                 "Les devoirs",
                 "Les livres",
                 "Les cartables"
               ],
-              "correctAnswers": [1],
-              "explanation": "Hausaufgaben = devoirs à la maison."
+              "question": "« die Hausaufgaben » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Stundenplan = planning des heures.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« der Stundenplan » =",
               "options": [
                 "L'emploi du temps",
                 "Le stylo",
                 "Le tableau",
                 "La cloche"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stundenplan = planning des heures."
+              "question": "« der Stundenplan » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "haben + matière = avoir cours de.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Wir haben Mathe. » =",
               "options": [
                 "Nous avons maths (comme cours)",
                 "Nous aimons les maths",
                 "Nous détestons les maths",
                 "Nous finissons les maths"
               ],
-              "correctAnswers": [0],
-              "explanation": "haben + matière = avoir cours de."
+              "question": "« Wir haben Mathe. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "beginnt um = commence à.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Die Schule beginnt um acht Uhr. » =",
               "options": [
                 "L'école commence à 8 h",
                 "L'école finit à 8 h",
                 "Il est 8 h",
                 "Cours de 8 h"
               ],
-              "correctAnswers": [0],
-              "explanation": "beginnt um = commence à."
+              "question": "« Die Schule beginnt um acht Uhr. » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école — lieux"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "À l'école — matières",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles matières sont nommées ?",
-              "options": ["Deutsch", "Sport", "Kochen (cuisine pro)", "Mathe"],
               "correctAnswers": [0, 3],
-              "explanation": "Deutsch = allemand ; Mathe = maths (familier)."
+              "explanation": "Deutsch = allemand ; Mathe = maths (familier).",
+              "id": "q1",
+              "options": ["Deutsch", "Sport", "Kochen (cuisine pro)", "Mathe"],
+              "question": "Quelles matières sont nommées ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Englisch = anglais.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Englisch » =",
               "options": ["Allemand", "Anglais", "Espagnol", "Français"],
-              "correctAnswers": [1],
-              "explanation": "Englisch = anglais."
+              "question": "« Englisch » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Kunst = arts.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Kunst » =",
               "options": ["Musique", "Arts plastiques", "Histoire", "Sport"],
-              "correctAnswers": [1],
-              "explanation": "Kunst = arts."
+              "question": "« Kunst » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Musik » =",
-              "options": ["Musique", "Maths", "Physique", "Géo"],
               "correctAnswers": [0],
-              "explanation": "Musik = musique."
+              "explanation": "Musik = musique.",
+              "id": "q4",
+              "options": ["Musique", "Maths", "Physique", "Géo"],
+              "question": "« Musik » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "mögen/mag = aimer.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Ich mag Sport. » =",
               "options": [
                 "Je n'aime pas le sport",
                 "J'aime le sport",
                 "Je fais du sport demain",
                 "Je regarde le sport"
               ],
-              "correctAnswers": [1],
-              "explanation": "mögen/mag = aimer."
+              "question": "« Ich mag Sport. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "interessant = intéressant.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Deutsch ist interessant. » =",
               "options": [
                 "L'allemand est intéressant",
                 "L'allemand est difficile",
                 "Pas de cours d'allemand",
                 "Au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "interessant = intéressant."
+              "question": "« Deutsch ist interessant. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fach = matière (scolaire).",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Welches Fach magst du? » demande :",
               "options": [
                 "Quelle matière aimes-tu ?",
                 "Quelle heure ?",
                 "Quel prof ?",
                 "Quelle ville ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fach = matière (scolaire)."
+              "question": "« Welches Fach magst du? » demande :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "nicht = ne ... pas.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Ich hasse Mathe nicht. » =",
               "options": [
                 "Je déteste les maths",
                 "Je ne déteste pas les maths",
                 "J'adore les maths",
                 "Je n'ai pas maths"
               ],
-              "correctAnswers": [1],
-              "explanation": "nicht = ne ... pas."
+              "question": "« Ich hasse Mathe nicht. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "nach = après.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Nach der Schule » =",
               "options": [
                 "Avant l'école",
                 "Après l'école",
                 "Pendant le cours",
                 "À l'école"
               ],
-              "correctAnswers": [1],
-              "explanation": "nach = après."
+              "question": "« Nach der Schule » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "sechste Klasse ≈ 6e (Allemagne).",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Ich bin in der sechsten Klasse. » =",
               "options": [
                 "Je suis en 6e",
                 "Je suis prof",
                 "Je suis en terminale",
                 "Je suis absent"
               ],
-              "correctAnswers": [0],
-              "explanation": "sechste Klasse ≈ 6e (Allemagne)."
+              "question": "« Ich bin in der sechsten Klasse. » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école — matières"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Goûts — aimer",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "mögen/lieben = aimer (fort).",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases expriment un goût positif ?",
               "options": [
                 "Ich mag Pizza.",
                 "Ich liebe Schokolade.",
                 "Ich hasse Pizza.",
                 "Das ist langweilig."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "mögen/lieben = aimer (fort)."
+              "question": "Quelles phrases expriment un goût positif ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "mag + nom = j'aime.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Ich mag Apfel. » (Ich mag Äpfel.) =",
               "options": [
                 "J'aime les pommes",
                 "Je mange une pomme",
                 "Je n'aime pas",
                 "Pomme demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "mag + nom = j'aime."
+              "question": "« Ich mag Apfel. » (Ich mag Äpfel.) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ich spiele gern Fußball = j'aime jouer au foot.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« gern » avec un verbe :",
               "options": ["Volontiers / aime", "Jamais", "Hier", "Demain"],
-              "correctAnswers": [0],
-              "explanation": "Ich spiele gern Fußball = j'aime jouer au foot."
+              "question": "« gern » avec un verbe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gern = avec plaisir.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Ich trinke gern Tee. » =",
               "options": [
                 "J'aime boire du thé",
                 "Je bois du thé hier",
                 "Je n'aime pas le thé",
                 "Thé à l'école"
               ],
-              "correctAnswers": [0],
-              "explanation": "gern = avec plaisir."
+              "question": "« Ich trinke gern Tee. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "lecker = délicieux.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« lecker » décrit :",
               "options": [
                 "C'est bon (au goût)",
                 "C'est grand",
                 "C'est cher",
                 "C'est triste"
               ],
-              "correctAnswers": [0],
-              "explanation": "lecker = délicieux."
+              "question": "« lecker » décrit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gern + manger.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Was isst du gern? » =",
               "options": [
                 "Qu'est-ce que tu aimes manger ?",
                 "Qu'as-tu mangé ?",
                 "Manges-tu maintenant ?",
                 "Où manges-tu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "gern + manger."
+              "question": "« Was isst du gern? » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Super = super, d'accord.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Super! » dans un dialogue sur la nourriture :",
               "options": ["D'accord / génial", "Au revoir", "Non", "Pardon"],
-              "correctAnswers": [0],
-              "explanation": "Super = super, d'accord."
+              "question": "« Super! » dans un dialogue sur la nourriture :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fußball = football.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Ich mag Fußball. » =",
               "options": [
                 "J'aime le football",
                 "Je joue demain",
                 "Je déteste",
                 "Je regarde la télé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fußball = football."
+              "question": "« Ich mag Fußball. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "toll = génial.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Das finde ich toll. » =",
               "options": [
                 "Je trouve ça super",
                 "Je trouve ça nul",
                 "Je ne sais pas",
                 "Au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "toll = génial."
+              "question": "« Das finde ich toll. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieblings- = préféré(e).",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Lieblingsfarbe: Blau » =",
               "options": [
                 "Couleur préférée : bleu",
                 "Couleur : rouge",
                 "Je n'aime pas le bleu",
                 "Bleu demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lieblings- = préféré(e)."
+              "question": "« Lieblingsfarbe: Blau » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Goûts — aimer"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Goûts — négatif",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "nicht / schlecht = négatif.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont négatives sur un goût ?",
               "options": [
                 "Ich mag das nicht.",
                 "Das schmeckt schlecht.",
                 "Ich mag das sehr.",
                 "Das ist lecker."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "nicht / schlecht = négatif."
+              "question": "Quelles phrases sont négatives sur un goût ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "hassen = détester.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Ich hasse Brokkoli. » =",
               "options": [
                 "J'adore le brocoli",
                 "Je déteste le brocoli",
                 "Je mange du brocoli",
                 "Brocoli demain"
               ],
-              "correctAnswers": [1],
-              "explanation": "hassen = détester."
+              "question": "« Ich hasse Brokkoli. » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« langweilig » =",
-              "options": ["Ennuyeux", "Drôle", "Rapide", "Cher"],
               "correctAnswers": [0],
-              "explanation": "langweilig = ennuyeux."
+              "explanation": "langweilig = ennuyeux.",
+              "id": "q3",
+              "options": ["Ennuyeux", "Drôle", "Rapide", "Cher"],
+              "question": "« langweilig » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus poli.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Nein, danke. » =",
               "options": [
                 "Non merci (refus poli)",
                 "Oui merci",
                 "Bonjour",
                 "Excusez-moi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Refus poli."
+              "question": "« Nein, danke. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "nicht = pas.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Das mag ich nicht. » =",
               "options": [
                 "Je n'aime pas ça",
                 "J'aime ça",
                 "J'aime beaucoup",
                 "C'est bon"
               ],
-              "correctAnswers": [0],
-              "explanation": "nicht = pas."
+              "question": "« Das mag ich nicht. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "nicht gern = ne ... pas volontiers.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Ich spiele nicht gern Tennis. » =",
               "options": [
                 "J'aime le tennis",
                 "Je n'aime pas jouer au tennis",
                 "Je joue au tennis",
                 "Tennis hier"
               ],
-              "correctAnswers": [1],
-              "explanation": "nicht gern = ne ... pas volontiers."
+              "question": "« Ich spiele nicht gern Tennis. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "schrecklich = terrible.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« schrecklich » (Essen) =",
               "options": ["Affreux", "Excellent", "Petit", "Bleu"],
-              "correctAnswers": [0],
-              "explanation": "schrecklich = terrible."
+              "question": "« schrecklich » (Essen) =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Lieblingsfach? — Mathe, nein! Deutsch! » Il préfère :",
-              "options": ["Les maths", "L'allemand", "Le sport", "Rien"],
               "correctAnswers": [1],
-              "explanation": "nein Mathe = pas les maths ; Deutsch affirmé."
+              "explanation": "nein Mathe = pas les maths ; Deutsch affirmé.",
+              "id": "q8",
+              "options": ["Les maths", "L'allemand", "Le sport", "Rien"],
+              "question": "« Lieblingsfach? — Mathe, nein! Deutsch! » Il préfère :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« zu süß » (Kuchen) =",
-              "options": ["Trop sucré", "Trop salé", "Très bon", "Froid"],
               "correctAnswers": [0],
-              "explanation": "zu = trop ; süß = sucré."
+              "explanation": "zu = trop ; süß = sucré.",
+              "id": "q9",
+              "options": ["Trop sucré", "Trop salé", "Très bon", "Froid"],
+              "question": "« zu süß » (Kuchen) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "pas mon truc = je n'aime pas.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Das ist nicht mein Ding. » (familier) =",
               "options": [
                 "Ce n'est pas mon truc",
                 "C'est mon préféré",
                 "Merci",
                 "Bonsoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "pas mon truc = je n'aime pas."
+              "question": "« Das ist nicht mein Ding. » (familier) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Goûts — négatif"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Hier — passé simple",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots renvoient au passé ou à « hier » ?",
-              "options": ["gestern", "vorher", "morgen", "übermorgen"],
               "correctAnswers": [0, 1],
-              "explanation": "gestern = hier ; vorher = avant (déjà passé). morgen et übermorgen = futur."
+              "explanation": "gestern = hier ; vorher = avant (déjà passé). morgen et übermorgen = futur.",
+              "id": "q1",
+              "options": ["gestern", "vorher", "morgen", "übermorgen"],
+              "question": "Quels mots renvoient au passé ou à « hier » ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "gestern = hier.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« gestern » =",
               "options": [
                 "Demain",
                 "Hier",
                 "Aujourd'hui",
                 "La semaine prochaine"
               ],
-              "correctAnswers": [1],
-              "explanation": "gestern = hier."
+              "question": "« gestern » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "war = était (passé).",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Gestern war Montag. » =",
               "options": [
                 "Hier c'était lundi",
                 "Demain c'est lundi",
                 "Aujourd'hui lundi",
                 "Lundi prochain"
               ],
-              "correctAnswers": [0],
-              "explanation": "war = était (passé)."
+              "question": "« Gestern war Montag. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "war in der Schule = j'étais à l'école.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Ich war in der Schule. » =",
               "options": [
                 "J'étais / je suis allé à l'école (hier)",
                 "Je suis à l'école demain",
                 "Je n'aime pas l'école",
                 "L'école est grande"
               ],
-              "correctAnswers": [0],
-              "explanation": "war in der Schule = j'étais à l'école."
+              "question": "« Ich war in der Schule. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gemacht = fait (Part. II).",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Was hast du gestern gemacht? » =",
               "options": [
                 "Qu'as-tu fait hier ?",
                 "Que fais-tu demain ?",
                 "Comment ça va ?",
                 "Quelle heure ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "gemacht = fait (Part. II)."
+              "question": "« Was hast du gestern gemacht? » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "haben + Part. II = passé composé allemand (Perfekt).",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Ich habe Fußball gespielt. » =",
               "options": [
                 "J'ai joué au foot",
                 "Je joue au foot",
                 "Je jouerai",
                 "Je déteste le foot"
               ],
-              "correctAnswers": [0],
-              "explanation": "haben + Part. II = passé composé allemand (Perfekt)."
+              "question": "« Ich habe Fußball gespielt. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Abend = soir.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« gestern Abend » =",
               "options": [
                 "Hier soir",
                 "Demain matin",
                 "Ce matin",
                 "Après-demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Abend = soir."
+              "question": "« gestern Abend » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gegessen = mangé.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Ich habe Pizza gegessen. » =",
               "options": [
                 "J'ai mangé de la pizza",
                 "Je mange",
                 "Je n'aime pas",
                 "Pizza demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "gegessen = mangé."
+              "question": "« Ich habe Pizza gegessen. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "war schön = c'était agréable.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Es war schön. » =",
               "options": [
                 "C'était bien",
                 "Ce sera bien",
                 "C'est mauvais",
                 "Au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "war schön = c'était agréable."
+              "question": "« Es war schön. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gehabt = eu ; keine = pas de.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Gestern habe ich keine Hausaufgaben gehabt. » =",
               "options": [
                 "Hier je n'avais pas de devoirs",
                 "Demain pas de devoirs",
                 "J'aime les devoirs",
                 "Devoirs maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "gehabt = eu ; keine = pas de."
+              "question": "« Gestern habe ich keine Hausaufgaben gehabt. » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hier — passé simple"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Hier — activités",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels verbes au passé (Perfekt) décrivent une activité d'hier ?",
-              "options": ["gespielt", "geschaut", "spiele", "morgen"],
               "correctAnswers": [0, 1],
-              "explanation": "gespielt = joué ; geschaut = regardé ; spiele = présent ; morgen = demain."
+              "explanation": "gespielt = joué ; geschaut = regardé ; spiele = présent ; morgen = demain.",
+              "id": "q1",
+              "options": ["gespielt", "geschaut", "spiele", "morgen"],
+              "question": "Quels verbes au passé (Perfekt) décrivent une activité d'hier ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "fernsehen → ferngesehen.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Ich habe ferngesehen. » =",
               "options": [
                 "J'ai regardé la télé",
                 "Je regarde la télé",
                 "Demain télé",
                 "Pas de télé"
               ],
-              "correctAnswers": [0],
-              "explanation": "fernsehen → ferngesehen."
+              "question": "« Ich habe ferngesehen. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "sind ... gegangen = allés (mouvement).",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Wir sind ins Kino gegangen. » =",
               "options": [
                 "Nous sommes allés au cinéma",
                 "Nous allons demain",
                 "Nous détestons",
                 "Au cinéma maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "sind ... gegangen = allés (mouvement)."
+              "question": "« Wir sind ins Kino gegangen. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gehört = écouté.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Ich habe Musik gehört. » =",
               "options": [
                 "J'ai écouté de la musique",
                 "J'aime la musique",
                 "Cours de musique",
                 "Demain concert"
               ],
-              "correctAnswers": [0],
-              "explanation": "gehört = écouté."
+              "question": "« Ich habe Musik gehört. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "müde = fatigué.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Gestern war ich müde. » =",
               "options": [
                 "Hier j'étais fatigué(e)",
                 "Demain fatigué",
                 "Jamais fatigué",
                 "Fatigué maintenant seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "müde = fatigué."
+              "question": "« Gestern war ich müde. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "getroffen = rencontré.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Ich habe meine Freunde getroffen. » =",
               "options": [
                 "J'ai rencontré mes amis",
                 "Je rencontre demain",
                 "Pas d'amis",
                 "Au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "getroffen = rencontré."
+              "question": "« Ich habe meine Freunde getroffen. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gelesen = lu.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Am Wochenende habe ich gelesen. » =",
               "options": [
                 "Le week-end j'ai lu",
                 "Je lis demain",
                 "Je n'aime pas lire",
                 "École"
               ],
-              "correctAnswers": [0],
-              "explanation": "gelesen = lu."
+              "question": "« Am Wochenende habe ich gelesen. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wetter = temps (météo).",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Das Wetter war schlecht. » =",
               "options": [
                 "Il faisait mauvais",
                 "Beau temps",
                 "Demain soleil",
                 "Il pleut maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wetter = temps (météo)."
+              "question": "« Das Wetter war schlecht. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ins Bett = au lit.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Ich bin früh ins Bett gegangen. » =",
               "options": [
                 "Je suis allé(e) tôt au lit",
                 "Je me lève tôt",
                 "Demain lit",
                 "Pas dormi"
               ],
-              "correctAnswers": [0],
-              "explanation": "ins Bett = au lit."
+              "question": "« Ich bin früh ins Bett gegangen. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gelernt = appris/révisé.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Hast du gestern gelernt? — Ja! » =",
               "options": [
                 "As-tu révisé hier ? — Oui",
                 "Apprends-tu demain ?",
                 "Tu détestes",
                 "Bonjour"
               ],
-              "correctAnswers": [0],
-              "explanation": "gelernt = appris/révisé."
+              "question": "« Hast du gestern gelernt? — Ja! » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hier — activités"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Demain — futur proche",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "morgen = demain ; übermorgen = après-demain.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots parlent du futur proche ?",
               "options": [
                 "morgen",
                 "übermorgen",
                 "gestern",
                 "heute Abend (ce soir, pas demain matin seul)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "morgen = demain ; übermorgen = après-demain."
+              "question": "Quels mots parlent du futur proche ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« morgen » =",
-              "options": ["Hier", "Demain", "Hier soir", "L'an passé"],
               "correctAnswers": [1],
-              "explanation": "morgen = demain."
+              "explanation": "morgen = demain.",
+              "id": "q2",
+              "options": ["Hier", "Demain", "Hier soir", "L'an passé"],
+              "question": "« morgen » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Futur avec présent + adverbe demain (6e).",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Morgen habe ich Schule. » =",
               "options": [
                 "Demain j'ai école",
                 "Hier école",
                 "Pas d'école",
                 "École finie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Futur avec présent + adverbe demain (6e)."
+              "question": "« Morgen habe ich Schule. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "übermorgen = après-demain.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« übermorgen » =",
               "options": ["Après-demain", "Aujourd'hui", "Hier", "Chaque jour"],
-              "correctAnswers": [0],
-              "explanation": "übermorgen = après-demain."
+              "question": "« übermorgen » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plan futur avec jour + présent.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Am Montag spiele ich Tennis. » =",
               "options": [
                 "Lundi je jouerai / je joue au tennis",
                 "Hier tennis",
                 "Je déteste",
                 "Prof de tennis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plan futur avec jour + présent."
+              "question": "« Am Montag spiele ich Tennis. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "morgen dans la question.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Was machst du morgen? » =",
               "options": [
                 "Que fais-tu demain ?",
                 "Qu'as-tu fait ?",
                 "Comment ça va ?",
                 "Quelle matière ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "morgen dans la question."
+              "question": "« Was machst du morgen? » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gehe = vais.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Ich gehe morgen ins Schwimmbad. » =",
               "options": [
                 "Demain je vais à la piscine",
                 "Hier piscine",
                 "J'aime nager",
                 "Pas demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "gehe = vais."
+              "question": "« Ich gehe morgen ins Schwimmbad. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "nächste = prochaine.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Nächste Woche » =",
               "options": [
                 "La semaine prochaine",
                 "La semaine dernière",
                 "Ce soir",
                 "Hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "nächste = prochaine."
+              "question": "« Nächste Woche » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "früh = tôt / matin.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Morgen früh » =",
               "options": [
                 "Demain matin",
                 "Demain soir",
                 "Hier matin",
                 "Ce soir"
               ],
-              "correctAnswers": [0],
-              "explanation": "früh = tôt / matin."
+              "question": "« Morgen früh » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Bis morgen! » =",
-              "options": ["À demain !", "Bonjour", "Merci", "Hier"],
               "correctAnswers": [0],
-              "explanation": "Formule de départ."
+              "explanation": "Formule de départ.",
+              "id": "q10",
+              "options": ["À demain !", "Bonjour", "Merci", "Hier"],
+              "question": "« Bis morgen! » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Demain — futur proche"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Demain — projets",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "morgen / nächstes Jahr = futur.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases parlent de projets futurs ?",
               "options": [
                 "Morgen lerne ich.",
                 "Nächstes Jahr fahre ich nach Berlin.",
                 "Gestern war Feiertag.",
                 "Ich bin müde."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "morgen / nächstes Jahr = futur."
+              "question": "Quelles phrases parlent de projets futurs ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "werden + infinitif = futur (intro 6e).",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Ich werde Pizza essen. » (simple 6e) ≈",
               "options": [
                 "Je vais manger de la pizza",
                 "J'ai mangé",
                 "Je n'aime pas",
                 "Pizza hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "werden + infinitif = futur (intro 6e)."
+              "question": "« Ich werde Pizza essen. » (simple 6e) ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "treffen = se retrouver.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Wir treffen uns morgen. » =",
               "options": [
                 "On se voit demain",
                 "On s'est vu hier",
                 "Au revoir pour toujours",
                 "On ne se voit pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "treffen = se retrouver."
+              "question": "« Wir treffen uns morgen. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "kaufen = acheter.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Ich kaufe morgen ein Geschenk. » =",
               "options": [
                 "Demain j'achète un cadeau",
                 "Cadeau hier",
                 "Pas de cadeau",
                 "Merci"
               ],
-              "correctAnswers": [0],
-              "explanation": "kaufen = acheter."
+              "question": "« Ich kaufe morgen ein Geschenk. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Test = contrôle.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Der Test ist nächste Woche. » =",
               "options": [
                 "Le contrôle est la semaine prochaine",
                 "Le contrôle était hier",
                 "Pas de contrôle",
                 "Contrôle maintenant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Test = contrôle."
+              "question": "« Der Test ist nächste Woche. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fahrrad = vélo.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Am Wochenende fahre ich mit dem Fahrrad. » =",
               "options": [
                 "Le week-end je vais à vélo",
                 "Hier vélo",
                 "Je déteste",
                 "École"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fahrrad = vélo."
+              "question": "« Am Wochenende fahre ich mit dem Fahrrad. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "helfen = aider.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Ich helfe morgen meiner Mutter. » =",
               "options": [
                 "Demain j'aide ma mère",
                 "Hier maman",
                 "Ma mère est prof",
                 "Au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "helfen = aider."
+              "question": "« Ich helfe morgen meiner Mutter. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "beginnt = commence.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Um neun Uhr beginnt der Unterricht. » (demain implicite) =",
               "options": [
                 "Le cours commence à 9 h",
                 "Le cours finit",
                 "9 h hier",
                 "Pas de cours"
               ],
-              "correctAnswers": [0],
-              "explanation": "beginnt = commence."
+              "question": "« Um neun Uhr beginnt der Unterricht. » (demain implicite) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "vielleicht = peut-être.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Vielleicht gehe ich ins Kino. » =",
               "options": [
                 "Peut-être j'irai au cinéma",
                 "J'y suis allé hier",
                 "Je déteste",
                 "Cinéma fermé"
               ],
-              "correctAnswers": [0],
-              "explanation": "vielleicht = peut-être."
+              "question": "« Vielleicht gehe ich ins Kino. » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formules du coucher.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Gute Nacht — schlaf gut! » le soir avant demain :",
               "options": [
                 "Bonne nuit — dors bien",
                 "Bonjour",
                 "À demain matin (autre formule possible)",
                 "Merci"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formules du coucher."
+              "question": "« Gute Nacht — schlaf gut! » le soir avant demain :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Demain — projets"
         }
-      ]
+      ],
+      "title": "Compréhension"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Expression",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Dire bonjour",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Guten Morgen et Guten Tag saluent ; Gute Nacht et Tschüss servent à partir ou dire au revoir.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles formules sont des salutations (pas des adieux) ?",
               "options": [
                 "Guten Morgen!",
                 "Guten Tag!",
                 "Gute Nacht!",
                 "Tschüss!"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Guten Morgen et Guten Tag saluent ; Gute Nacht et Tschüss servent à partir ou dire au revoir."
+              "question": "Quelles formules sont des salutations (pas des adieux) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Formule polie + Herr/Frau + nom.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Tu rencontres ton professeur (formel). Tu dis :",
               "options": [
                 "Tschüss!",
                 "Guten Tag, Herr Müller!",
                 "Hallo du!",
                 "Gute Nacht!"
               ],
-              "correctAnswers": [1],
-              "explanation": "Formule polie + Herr/Frau + nom."
+              "question": "Tu rencontres ton professeur (formel). Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même registre familier.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Un ami te dit « Hallo! » Tu réponds :",
               "options": [
                 "Hallo!",
                 "Auf Wiedersehen!",
                 "Danke!",
                 "Entschuldigung!"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même registre familier."
+              "question": "Un ami te dit « Hallo! » Tu réponds :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bitte = de rien.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Quelqu'un te dit « Danke! » Tu réponds :",
               "options": ["Bitte!", "Guten Tag!", "Tschüss!", "Wie geht's?"],
-              "correctAnswers": [0],
-              "explanation": "Bitte = de rien."
+              "question": "Quelqu'un te dit « Danke! » Tu réponds :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Excuse.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Tu bouscules quelqu'un. Tu dis :",
               "options": [
                 "Entschuldigung!",
                 "Mir geht es gut.",
                 "Ich heiße Max.",
                 "Guten Abend!"
               ],
-              "correctAnswers": [0],
-              "explanation": "Excuse."
+              "question": "Tu bouscules quelqu'un. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bonsoir en arrivée.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Il est 19 h. Tu arrives chez un ami. Tu dis :",
               "options": [
                 "Guten Abend!",
                 "Guten Morgen!",
                 "Gute Nacht! (en entrant)",
                 "Tschüss!"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bonsoir en arrivée."
+              "question": "Il est 19 h. Tu arrives chez un ami. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Au revoir formel.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Tu quittes le cours (formel). Tu dis :",
               "options": [
                 "Auf Wiedersehen!",
                 "Guten Morgen!",
                 "Wie heißt du?",
                 "Ich mag Sport."
               ],
-              "correctAnswers": [0],
-              "explanation": "Au revoir formel."
+              "question": "Tu quittes le cours (formel). Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse standard positive.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "On te demande « Wie geht's? » Ça va bien. Tu réponds :",
               "options": [
                 "Mir geht es gut, danke!",
                 "Ich bin müde gestern.",
                 "Morgen Schule.",
                 "Pizza lecker."
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse standard positive."
+              "question": "On te demande « Wie geht's? » Ça va bien. Tu réponds :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Salutation matinale.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Tu vois ton voisin le matin. Le plus adapté :",
               "options": [
                 "Guten Morgen!",
                 "Gute Nacht!",
                 "Tschüss!",
                 "Entschuldigung!"
               ],
-              "correctAnswers": [0],
-              "explanation": "Salutation matinale."
+              "question": "Tu vois ton voisin le matin. Le plus adapté :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "À demain.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Tu pars voir un ami demain. Ce soir tu dis :",
               "options": [
                 "Bis morgen!",
                 "Gestern war schön.",
                 "Ich hasse das.",
                 "Die Schule beginnt."
               ],
-              "correctAnswers": [0],
-              "explanation": "À demain."
+              "question": "Tu pars voir un ami demain. Ce soir tu dis :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dire bonjour"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Se présenter",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Nom ou présentation d'une amie.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles phrases présentent quelqu'un ?",
               "options": [
                 "Ich heiße Sara.",
                 "Das ist meine Freundin Lea.",
                 "Guten Tag.",
                 "Tschüss."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nom ou présentation d'une amie."
+              "question": "Quelles phrases présentent quelqu'un ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ich heiße + prénom.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "On te demande ton prénom. Tu dis :",
               "options": [
                 "Ich heiße Paul.",
                 "Ich bin Paul alt.",
                 "Paul wohnen.",
                 "Wie geht's Paul."
               ],
-              "correctAnswers": [0],
-              "explanation": "Ich heiße + prénom."
+              "question": "On te demande ton prénom. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ich bin zwölf ou Ich bin zwölf Jahre alt ; la forme la plus courte suffit en 6e.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Tu as 12 ans. Tu dis :",
               "options": [
                 "Ich bin zwölf.",
                 "Ich bin zwölf Jahre alt.",
                 "Ich zwölf.",
                 "Alt ich zwölf."
               ],
-              "correctAnswers": [0],
-              "explanation": "Ich bin zwölf ou Ich bin zwölf Jahre alt ; la forme la plus courte suffit en 6e."
+              "question": "Tu as 12 ans. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "wohnen in + ville.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Tu habites à Lyon. Tu dis :",
               "options": [
                 "Ich wohne in Lyon.",
                 "Ich komme Lyon.",
                 "Lyon ich bin.",
                 "Wo wohnst du Lyon."
               ],
-              "correctAnswers": [0],
-              "explanation": "wohnen in + ville."
+              "question": "Tu habites à Lyon. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "kommen aus.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Tu viens d'Espagne. Tu dis :",
               "options": [
                 "Ich komme aus Spanien.",
                 "Ich wohne aus Spanien.",
                 "Spanien heiße ich.",
                 "Aus ich Spanien."
               ],
-              "correctAnswers": [0],
-              "explanation": "kommen aus."
+              "question": "Tu viens d'Espagne. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même type de question.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Après « Ich heiße Nina », tu demandes le prénom :",
               "options": [
                 "Wie heißt du?",
                 "Wie alt bist du?",
                 "Wo wohnst du?",
                 "Was magst du?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même type de question."
+              "question": "Après « Ich heiße Nina », tu demandes le prénom :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réciprocité.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Quelqu'un dit « Freut mich! » Tu peux répondre :",
               "options": [
                 "Freut mich auch!",
                 "Tschüss!",
                 "Gestern!",
                 "Nein danke."
               ],
-              "correctAnswers": [0],
-              "explanation": "Réciprocité."
+              "question": "Quelqu'un dit « Freut mich! » Tu peux répondre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Das ist mein Bruder.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Tu présentes ton frère Tim :",
               "options": [
                 "Das ist mein Bruder Tim.",
                 "Tim ist ich Bruder.",
                 "Mein Tim Bruder das.",
                 "Bruder Tim wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "Das ist mein Bruder."
+              "question": "Tu présentes ton frère Tim :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "woher = d'où.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "On demande « Woher kommst du? » Tu réponds :",
               "options": [
                 "Ich komme aus der Schweiz.",
                 "Ich bin in der Schweiz alt.",
                 "Schweiz mag ich.",
                 "Gestern Schweiz."
               ],
-              "correctAnswers": [0],
-              "explanation": "woher = d'où."
+              "question": "On demande « Woher kommst du? » Tu réponds :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule classe.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Tu es en 6e en Allemagne. Tu dis :",
               "options": [
                 "Ich bin in der sechsten Klasse.",
                 "Ich sechste Klasse bin in.",
                 "Klasse sechste ich.",
                 "Sechste ich Klasse wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule classe."
+              "question": "Tu es en 6e en Allemagne. Tu dis :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Se présenter"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "À l'école — demander",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Matière et lieu.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quelles questions concernent l'école ?",
               "options": [
                 "Welches Fach haben wir?",
                 "Wo ist das Klassenzimmer?",
                 "Wie heißt du?",
                 "Was isst du gern?"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Matière et lieu."
+              "question": "Quelles questions concernent l'école ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "wann = quand.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Tu demandes l'heure du cours :",
               "options": [
                 "Wann beginnt der Unterricht?",
                 "Wie alt bist du?",
                 "Wo wohnst du?",
                 "Magst du Pizza?"
               ],
-              "correctAnswers": [0],
-              "explanation": "wann = quand."
+              "question": "Tu demandes l'heure du cours :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wo ist ... ?",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Tu ne trouves pas la salle. Tu demandes :",
               "options": [
                 "Wo ist Raum 204?",
                 "Was ist dein Name?",
                 "Hast du Hunger?",
                 "Bis morgen!"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wo ist ... ?"
+              "question": "Tu ne trouves pas la salle. Tu demandes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Was haben wir = qu'est-ce qu'on a.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Tu demandes la matière de l'après-midi :",
               "options": [
                 "Was haben wir heute Nachmittag?",
                 "Gestern Nachmittag?",
                 "Ich mag Nachmittag.",
                 "Tschüss Nachmittag."
               ],
-              "correctAnswers": [0],
-              "explanation": "Was haben wir = qu'est-ce qu'on a."
+              "question": "Tu demandes la matière de l'après-midi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gibt es = y a-t-il.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Tu demandes si il y a des devoirs :",
               "options": [
                 "Gibt es Hausaufgaben?",
                 "Ich habe Hausaufgaben gestern.",
                 "Hausaufgaben lecker.",
                 "Keine Schule."
               ],
-              "correctAnswers": [0],
-              "explanation": "Gibt es = y a-t-il."
+              "question": "Tu demandes si il y a des devoirs :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "heißen pour les noms.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Tu demandes le nom du prof :",
               "options": [
                 "Wie heißt der Lehrer?",
                 "Wie alt ist der Lehrer?",
                 "Wo wohnt der Lehrer?",
                 "Mag der Lehrer Pizza?"
               ],
-              "correctAnswers": [0],
-              "explanation": "heißen pour les noms."
+              "question": "Tu demandes le nom du prof :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Schulhof = cour.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Tu demandes où est la cour :",
               "options": [
                 "Wo ist der Schulhof?",
                 "Wann ist Pause?",
                 "Ich bin Schulhof.",
                 "Schulhof mag ich."
               ],
-              "correctAnswers": [0],
-              "explanation": "Schulhof = cour."
+              "question": "Tu demandes où est la cour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Kann ich = puis-je.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Kann ich bitte …? » sert à :",
               "options": [
                 "Demander la permission poliment",
                 "Dire au revoir",
                 "Parler d'hier",
                 "Refuser"
               ],
-              "correctAnswers": [0],
-              "explanation": "Kann ich = puis-je."
+              "question": "« Kann ich bitte …? » sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hast du = as-tu.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Tu demandes un stylo :",
               "options": [
                 "Hast du einen Stift?",
                 "Du hast Stift gestern.",
                 "Stift ist Schule.",
                 "Ich esse Stift."
               ],
-              "correctAnswers": [0],
-              "explanation": "Hast du = as-tu."
+              "question": "Tu demandes un stylo :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "vorbei = terminé.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Tu demandes « À quelle heure finit la récré ? » :",
               "options": [
                 "Wann ist die Pause vorbei?",
                 "Pause ist lecker.",
                 "Ich bin Pause.",
                 "Gestern Pause."
               ],
-              "correctAnswers": [0],
-              "explanation": "vorbei = terminé."
+              "question": "Tu demandes « À quelle heure finit la récré ? » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école — demander"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "À l'école — répondre",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Heure et matières.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Bonnes réponses à des questions scolaires :",
               "options": [
                 "Um neun Uhr.",
                 "Deutsch und Mathe.",
                 "Tschüss!",
                 "Ich heiße Anna."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Heure et matières."
+              "question": "Bonnes réponses à des questions scolaires :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ich mag + matière.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Welches Fach magst du? — … » Tu aimes l'allemand :",
               "options": [
                 "Ich mag Deutsch.",
                 "Ich Deutsch mag nicht.",
                 "Deutsch wohne ich.",
                 "Gestern Deutsch."
               ],
-              "correctAnswers": [0],
-              "explanation": "Ich mag + matière."
+              "question": "« Welches Fach magst du? — … » Tu aimes l'allemand :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ja + montrer.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Hast du den Stundenplan? — … » Oui :",
               "options": [
                 "Ja, hier bitte.",
                 "Nein danke Pizza.",
                 "Gestern Stundenplan.",
                 "Tschüss Plan."
               ],
-              "correctAnswers": [0],
-              "explanation": "Ja + montrer."
+              "question": "« Hast du den Stundenplan? — … » Oui :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dort drüben = là-bas.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Wo ist die Toilette? — … »",
               "options": [
                 "Dort drüben.",
                 "Mir geht es gut.",
                 "Ich bin zwölf.",
                 "Morgen Kino."
               ],
-              "correctAnswers": [0],
-              "explanation": "Dort drüben = là-bas."
+              "question": "« Wo ist die Toilette? — … »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "bereit = prêt.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Le prof demande « Seid ihr bereit? » Vous êtes prêts :",
               "options": [
                 "Ja, wir sind bereit.",
                 "Nein, wir sind müde gestern.",
                 "Bereit wohne.",
                 "Tschüss bereit."
               ],
-              "correctAnswers": [0],
-              "explanation": "bereit = prêt."
+              "question": "Le prof demande « Seid ihr bereit? » Vous êtes prêts :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Das heißt = cela signifie.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Was bedeutet das Wort? — … » Tu expliques :",
               "options": [
                 "Das heißt …",
                 "Das wohne …",
                 "Das Tschüss …",
                 "Das gestern …"
               ],
-              "correctAnswers": [0],
-              "explanation": "Das heißt = cela signifie."
+              "question": "« Was bedeutet das Wort? — … » Tu expliques :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "verstehen = comprendre.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "On te demande si tu comprends : « Verstehst du? » Oui :",
               "options": [
                 "Ja, ich verstehe.",
                 "Nein, ich verstehe nicht. (si non)",
                 "Verstehe du ich.",
                 "Verstehe gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "verstehen = comprendre."
+              "question": "On te demande si tu comprends : « Verstehst du? » Oui :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Épeler lettre par lettre.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Wie spellst du das? — … »",
               "options": [
                 "B-I-R-K-E.",
                 "Ich mag Birke.",
                 "Birke ist gestern.",
                 "Tschüss Birke."
               ],
-              "correctAnswers": [0],
-              "explanation": "Épeler lettre par lettre."
+              "question": "« Wie spellst du das? — … »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "alle sind da = tous sont là.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Fehlt jemand? — … » Personne absent :",
               "options": [
                 "Nein, alle sind da.",
                 "Ja, alle sind da.",
                 "Alle gestern.",
                 "Da wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "alle sind da = tous sont là."
+              "question": "« Fehlt jemand? — … » Personne absent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "schwer = difficile.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Wie war der Test? — … » Difficile :",
               "options": [
                 "Er war schwer.",
                 "Er war lecker.",
                 "Er war morgen.",
                 "Er wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "schwer = difficile."
+              "question": "« Wie war der Test? — … » Difficile :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école — répondre"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Exprimer un goût",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "mag / gern = positif.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Phrases pour dire qu'on aime :",
               "options": [
                 "Ich mag …",
                 "Ich esse gern …",
                 "Ich hasse …",
                 "Das ist schlecht."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "mag / gern = positif."
+              "question": "Phrases pour dire qu'on aime :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ich mag + nom.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Tu aimes le chocolat :",
               "options": [
                 "Ich mag Schokolade.",
                 "Ich Schokolade hasse.",
                 "Schokolade wohne.",
                 "Gestern Schokolade."
               ],
-              "correctAnswers": [0],
-              "explanation": "Ich mag + nom."
+              "question": "Tu aimes le chocolat :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "spielen gern.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Tu aimes jouer au basket :",
               "options": [
                 "Ich spiele gern Basketball.",
                 "Ich spiele nicht Basketball gestern.",
                 "Basketball ist Toilette.",
                 "Tschüss Basketball."
               ],
-              "correctAnswers": [0],
-              "explanation": "spielen gern."
+              "question": "Tu aimes jouer au basket :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "lieben = aimer beaucoup.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Tu adores (fort) les chats :",
               "options": [
                 "Ich liebe Katzen.",
                 "Ich Katzen liebe nicht.",
                 "Katzen bin ich.",
                 "Katzen morgen."
               ],
-              "correctAnswers": [0],
-              "explanation": "lieben = aimer beaucoup."
+              "question": "Tu adores (fort) les chats :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "lecker = bon.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "La pizza est bonne. Tu dis :",
               "options": [
                 "Die Pizza ist lecker.",
                 "Die Pizza ist schlecht.",
                 "Die Pizza wohne.",
                 "Die Pizza gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "lecker = bon."
+              "question": "La pizza est bonne. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lieblingsfarbe.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Ta couleur préférée est le vert :",
               "options": [
                 "Meine Lieblingsfarbe ist grün.",
                 "Grün hasse ich Liebling.",
                 "Farbe wohne grün.",
                 "Grün gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "Lieblingsfarbe."
+              "question": "Ta couleur préférée est le vert :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "hören gern.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Tu aimes écouter de la pop :",
               "options": [
                 "Ich höre gern Popmusik.",
                 "Ich höre Popmusik nicht gestern.",
                 "Popmusik ist Raum.",
                 "Tschüss Pop."
               ],
-              "correctAnswers": [0],
-              "explanation": "hören gern."
+              "question": "Tu aimes écouter de la pop :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponse directe.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "On demande « Was magst du? » Tu aimes le sport :",
               "options": [
                 "Ich mag Sport.",
                 "Sport wohne ich.",
                 "Mag Sport du.",
                 "Gestern Sport nur."
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponse directe."
+              "question": "On demande « Was magst du? » Tu aimes le sport :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "toll = super.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Tu trouves un film super :",
               "options": [
                 "Der Film ist toll.",
                 "Der Film ist langweilig.",
                 "Film wohne.",
                 "Film gestern nur."
               ],
-              "correctAnswers": [0],
-              "explanation": "toll = super."
+              "question": "Tu trouves un film super :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "lesen gern.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Tu aimes lire :",
               "options": [
                 "Ich lese gern.",
                 "Ich lese nicht gern. (si non)",
                 "Lese wohne.",
                 "Gern lese gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "lesen gern."
+              "question": "Tu aimes lire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Exprimer un goût"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Refuser poliment",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Nein danke / négation goût.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Refus polis :",
               "options": [
                 "Nein, danke.",
                 "Das mag ich nicht.",
                 "Ja, gern!",
                 "Ich liebe das."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nein danke / négation goût."
+              "question": "Refus polis :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus + raison.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "On te propose du brocoli, tu refuses :",
               "options": [
                 "Nein, danke. Ich mag keinen Brokkoli.",
                 "Ja, lecker Brokkoli!",
                 "Brokkoli wohne.",
                 "Gestern Brokkoli."
               ],
-              "correctAnswers": [0],
-              "explanation": "Refus + raison."
+              "question": "On te propose du brocoli, tu refuses :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "nicht après verbe.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Tu n'aimes pas les maths :",
               "options": [
                 "Ich mag Mathe nicht.",
                 "Ich mag Mathe sehr.",
                 "Mathe ist toll immer.",
                 "Mathe lese gern."
               ],
-              "correctAnswers": [0],
-              "explanation": "nicht après verbe."
+              "question": "Tu n'aimes pas les maths :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "hassen.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Tu détestes (fort) les devoirs :",
               "options": [
                 "Ich hasse Hausaufgaben.",
                 "Ich liebe Hausaufgaben.",
                 "Hausaufgaben lecker.",
                 "Hausaufgaben wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "hassen."
+              "question": "Tu détestes (fort) les devoirs :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "langweilig.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "C'est ennuyeux. Tu dis :",
               "options": [
                 "Das ist langweilig.",
                 "Das ist toll.",
                 "Langweilig wohne.",
                 "Langweilig gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "langweilig."
+              "question": "C'est ennuyeux. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "satt = rassasié.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Tu ne veux pas de gâteau (poli) :",
               "options": [
                 "Nein, danke. Ich bin satt.",
                 "Ja, gern zwei Stück!",
                 "Kuchen wohne.",
                 "Kuchen ist Montag."
               ],
-              "correctAnswers": [0],
-              "explanation": "satt = rassasié."
+              "question": "Tu ne veux pas de gâteau (poli) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "nicht gern.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Tu ne joues pas volontiers au tennis :",
               "options": [
                 "Ich spiele nicht gern Tennis.",
                 "Ich spiele gern Tennis.",
                 "Tennis ist Lehrer.",
                 "Tennis gestern immer."
               ],
-              "correctAnswers": [0],
-              "explanation": "nicht gern."
+              "question": "Tu ne joues pas volontiers au tennis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "leider nicht = malheureusement non.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Tu refuses une invitation ce soir (poli) :",
               "options": [
                 "Heute Abend geht leider nicht.",
                 "Ja, gern heute!",
                 "Heute wohne.",
                 "Heute ist Brokkoli."
               ],
-              "correctAnswers": [0],
-              "explanation": "leider nicht = malheureusement non."
+              "question": "Tu refuses une invitation ce soir (poli) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule standard.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Tu n'aimes pas ça :",
               "options": [
                 "Das mag ich nicht.",
                 "Das mag ich sehr.",
                 "Das wohne.",
                 "Das gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule standard."
+              "question": "Tu n'aimes pas ça :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "keinen = pas de (accusatif).",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "On propose « Möchtest du Kaffee? » Tu es enfant, tu refuses :",
               "options": [
                 "Nein, danke. Ich trinke keinen Kaffee.",
                 "Ja, gern drei Tassen!",
                 "Kaffee ist Klasse.",
                 "Kaffee wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "keinen = pas de (accusatif)."
+              "question": "On propose « Möchtest du Kaffee? » Tu es enfant, tu refuses :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Refuser poliment"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Parler d'hier",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Perfekt ou war + gestern.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Phrases au passé sur hier :",
               "options": [
                 "Gestern habe ich …",
                 "Ich war gestern …",
                 "Morgen werde ich …",
                 "Guten Tag!"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Perfekt ou war + gestern."
+              "question": "Phrases au passé sur hier :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gespielt + gestern.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Hier tu as joué au foot. Tu dis :",
               "options": [
                 "Gestern habe ich Fußball gespielt.",
                 "Morgen spiele ich Fußball.",
                 "Ich spiele Fußball gern.",
                 "Fußball ist lecker."
               ],
-              "correctAnswers": [0],
-              "explanation": "gespielt + gestern."
+              "question": "Hier tu as joué au foot. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "war = était.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Hier c'était dimanche. Tu dis :",
               "options": [
                 "Gestern war Sonntag.",
                 "Morgen ist Sonntag.",
                 "Sonntag wohne.",
                 "Sonntag mag ich."
               ],
-              "correctAnswers": [0],
-              "explanation": "war = était."
+              "question": "Hier c'était dimanche. Tu dis :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gesehen = vu.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Hier tu as regardé un film :",
               "options": [
                 "Gestern habe ich einen Film gesehen.",
                 "Gestern sehe ich Film.",
                 "Film wohne gestern.",
                 "Film morgen gesehen."
               ],
-              "correctAnswers": [0],
-              "explanation": "gesehen = vu."
+              "question": "Hier tu as regardé un film :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "krank = malade.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Hier tu étais malade :",
               "options": [
                 "Gestern war ich krank.",
                 "Gestern bin ich krank morgen.",
                 "Krank lecker.",
                 "Krank wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "krank = malade."
+              "question": "Hier tu étais malade :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gelesen.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "On demande « Was hast du gestern gemacht? » Tu as lu :",
               "options": [
                 "Ich habe ein Buch gelesen.",
                 "Ich lese morgen Buch.",
                 "Buch ist Pause.",
                 "Buch wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "gelesen."
+              "question": "On demande « Was hast du gestern gemacht? » Tu as lu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "geregnet = plu.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Hier il pleuvait. Tu dis (simple) :",
               "options": [
                 "Gestern hat es geregnet.",
                 "Morgen regnet es.",
                 "Regen mag ich.",
                 "Regen wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "geregnet = plu."
+              "question": "Hier il pleuvait. Tu dis (simple) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "schulfrei = pas d'école.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Hier pas de école (vacances scolaires) :",
               "options": [
                 "Gestern hatten wir schulfrei.",
                 "Morgen schulfrei.",
                 "Schulfrei lecker.",
                 "Schulfrei wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "schulfrei = pas d'école."
+              "question": "Hier pas de école (vacances scolaires) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "getroffen.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Hier tu as rencontré Léa :",
               "options": [
                 "Gestern habe ich Lea getroffen.",
                 "Gestern treffe ich Lea morgen.",
                 "Lea ist Stift.",
                 "Lea wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "getroffen."
+              "question": "Hier tu as rencontré Léa :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "schön = bien/agréable.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Hier c'était bien :",
               "options": [
                 "Gestern war es schön.",
                 "Gestern war es schrecklich.",
                 "Schön wohne.",
                 "Schön morgen."
               ],
-              "correctAnswers": [0],
-              "explanation": "schön = bien/agréable."
+              "question": "Hier c'était bien :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parler d'hier"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Parler d'hier — questions",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "gemacht / warst du = hier.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Questions sur le passé récent :",
               "options": [
                 "Was hast du gestern gemacht?",
                 "Warst du gestern in der Schule?",
                 "Was machst du morgen?",
                 "Wie heißt du?"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "gemacht / warst du = hier."
+              "question": "Questions sur le passé récent :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gefällt/gefallen = plaire.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Tu demandes à un ami s'il a aimé hier :",
               "options": [
                 "Hat dir gestern gefallen?",
                 "Gefällt dir morgen?",
                 "Gestern wohne?",
                 "Gefallen Tschüss?"
               ],
-              "correctAnswers": [0],
-              "explanation": "gefällt/gefallen = plaire."
+              "question": "Tu demandes à un ami s'il a aimé hier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Warst du = étais-tu.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Tu demandes « Étais-tu à l'école hier ? » :",
               "options": [
                 "Warst du gestern in der Schule?",
                 "Bist du morgen Schule?",
                 "Schule wohne gestern?",
                 "Warst du lecker?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Warst du = étais-tu."
+              "question": "Tu demandes « Étais-tu à l'école hier ? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "wann war.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Tu demandes l'heure d'hier du match :",
               "options": [
                 "Wann war das Spiel gestern?",
                 "Wann ist das Spiel morgen?",
                 "Spiel wohne?",
                 "Spiel ist Brokkoli?"
               ],
-              "correctAnswers": [0],
-              "explanation": "wann war."
+              "question": "Tu demandes l'heure d'hier du match :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gegessen.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Tu demandes « Qu'as-tu mangé hier ? » :",
               "options": [
                 "Was hast du gestern gegessen?",
                 "Was isst du morgen?",
                 "Essen wohne?",
                 "Gegessen Tschüss?"
               ],
-              "correctAnswers": [0],
-              "explanation": "gegessen."
+              "question": "Tu demandes « Qu'as-tu mangé hier ? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gelernt.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Réponse : « Oui, hier j'ai révisé. » :",
               "options": [
                 "Ja, ich habe gestern gelernt.",
                 "Nein, morgen gelernt.",
                 "Gelernt wohne.",
                 "Ja, Tschüss."
               ],
-              "correctAnswers": [0],
-              "explanation": "gelernt."
+              "question": "Réponse : « Oui, hier j'ai révisé. » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wetter + schön.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Tu demandes si hier il faisait beau :",
               "options": [
                 "War das Wetter gestern schön?",
                 "Ist morgen Wetter?",
                 "Wetter wohne?",
                 "Schön ist Lehrer?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wetter + schön."
+              "question": "Tu demandes si hier il faisait beau :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mit wem.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Tu demandes « Avec qui étais-tu hier ? » :",
               "options": [
                 "Mit wem warst du gestern?",
                 "Mit wem bist du morgen?",
                 "Wem wohne?",
                 "Mit Tschüss?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mit wem."
+              "question": "Tu demandes « Avec qui étais-tu hier ? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sport gemacht.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Tu demandes « As-tu fait du sport hier ? » :",
               "options": [
                 "Hast du gestern Sport gemacht?",
                 "Machst du morgen Sport?",
                 "Sport wohne?",
                 "Gemacht Hallo?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sport gemacht."
+              "question": "Tu demandes « As-tu fait du sport hier ? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "schade = dommage.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Ami : « Gestern war ich müde. » Tu compaties :",
               "options": [
                 "Oh, das ist schade!",
                 "Super, toll!",
                 "Schade wohne.",
                 "Morgen müde!"
               ],
-              "correctAnswers": [0],
-              "explanation": "schade = dommage."
+              "question": "Ami : « Gestern war ich müde. » Tu compaties :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parler d'hier — questions"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Parler de demain",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "morgen / jour futur + présent.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Phrases sur demain :",
               "options": [
                 "Morgen gehe ich …",
                 "Am Samstag spiele ich … (futur proche si contexte)",
                 "Gestern ging ich …",
                 "Danke!"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "morgen / jour futur + présent."
+              "question": "Phrases sur demain :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "morgen + haben.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Demain tu as cours d'allemand :",
               "options": [
                 "Morgen habe ich Deutsch.",
                 "Gestern habe ich Deutsch.",
                 "Deutsch wohne.",
                 "Deutsch Tschüss."
               ],
-              "correctAnswers": [0],
-              "explanation": "morgen + haben."
+              "question": "Demain tu as cours d'allemand :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gehen in.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Demain tu vas au parc :",
               "options": [
                 "Morgen gehe ich in den Park.",
                 "Gestern Park.",
                 "Park lecker.",
                 "Park wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "gehen in."
+              "question": "Demain tu vas au parc :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bis morgen.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Tu dis « À demain ! » à un ami :",
               "options": [
                 "Bis morgen!",
                 "Gestern war schön!",
                 "Morgen wohne!",
                 "Bis gestern!"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bis morgen."
+              "question": "Tu dis « À demain ! » à un ami :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "übermorgen + frei.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Après-demain tu es libre :",
               "options": [
                 "Übermorgen habe ich frei.",
                 "Gestern frei.",
                 "Frei ist Stift.",
                 "Frei wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "übermorgen + frei."
+              "question": "Après-demain tu es libre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "aufstehen.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Demain matin tu te lèves tôt :",
               "options": [
                 "Morgen früh stehe ich früh auf.",
                 "Gestern früh auf.",
                 "Früh wohne.",
                 "Früh lecker."
               ],
-              "correctAnswers": [0],
-              "explanation": "aufstehen."
+              "question": "Demain matin tu te lèves tôt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "nächste Woche.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "La semaine prochaine, contrôle :",
               "options": [
                 "Nächste Woche habe ich einen Test.",
                 "Letzte Woche Test.",
                 "Test wohne.",
                 "Test gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "nächste Woche."
+              "question": "La semaine prochaine, contrôle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question futur.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Tu demandes les plans de demain :",
               "options": [
                 "Was machst du morgen?",
                 "Was hast du gestern gemacht?",
                 "Morgen wohne?",
                 "Machst Tschüss?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question futur."
+              "question": "Tu demandes les plans de demain :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Présent + morgen.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Demain tu iras nager (simple) :",
               "options": [
                 "Morgen schwimme ich.",
                 "Gestern schwimme.",
                 "Schwimmen wohne.",
                 "Schwimmen Danke."
               ],
-              "correctAnswers": [0],
-              "explanation": "Présent + morgen."
+              "question": "Demain tu iras nager (simple) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "anrufen.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Tu promets de téléphoner demain :",
               "options": [
                 "Ich rufe dich morgen an.",
                 "Ich rief gestern an.",
                 "Rufe wohne.",
                 "An Tschüss."
               ],
-              "correctAnswers": [0],
-              "explanation": "anrufen."
+              "question": "Tu promets de téléphoner demain :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Parler de demain"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Mini-dialogues",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Salut/salut et merci/de rien.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Répliques qui vont ensemble (salutations) :",
               "options": [
                 "Guten Tag! — Guten Tag!",
                 "Tschüss! — Tschüss!",
                 "Danke! — Bitte!",
                 "Wie heißt du? — Ich bin müde."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Salut/salut et merci/de rien."
+              "question": "Répliques qui vont ensemble (salutations) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Et toi ?",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Wie geht's? — Mir geht es gut. » Tu réponds ensuite poliment :",
               "options": [
                 "Und dir?",
                 "Gestern schlecht.",
                 "Tschüss sofort.",
                 "Ich wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "Et toi ?"
+              "question": "« Wie geht's? — Mir geht es gut. » Tu réponds ensuite poliment :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Et toi ? (goût)",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Magst du Pizza? — Ja, sehr! » Tu demandes la même chose :",
               "options": [
                 "Und du?",
                 "Wo wohnst du?",
                 "Gestern Pizza.",
                 "Pizza wohne."
               ],
-              "correctAnswers": [0],
-              "explanation": "Et toi ? (goût)"
+              "question": "« Magst du Pizza? — Ja, sehr! » Tu demandes la même chose :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Passé cohérent.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Was hast du gestern gemacht? — Ich habe … » Tu continues avec une activité :",
               "options": [
                 "… Fußball gespielt.",
                 "… morgen schwimmen.",
                 "… Guten Tag.",
                 "… wohne Berlin."
               ],
-              "correctAnswers": [0],
-              "explanation": "Passé cohérent."
+              "question": "« Was hast du gestern gemacht? — Ich habe … » Tu continues avec une activité :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Futur cohérent.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Was machst du morgen? — … »",
               "options": [
                 "Ich gehe ins Kino.",
                 "Ich ging gestern Kino.",
                 "Kino wohne.",
                 "Kino Entschuldigung."
               ],
-              "correctAnswers": [0],
-              "explanation": "Futur cohérent."
+              "question": "« Was machst du morgen? — … »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Indiquer direction.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Tu entends « Entschuldigung, wo ist …? » Tu aides :",
               "options": [
                 "Dort, links.",
                 "Mir geht es gut.",
                 "Ich heiße …",
                 "Tschüss links."
               ],
-              "correctAnswers": [0],
-              "explanation": "Indiquer direction."
+              "question": "Tu entends « Entschuldigung, wo ist …? » Tu aides :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord positif.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Welches Fach hast du? — Deutsch. » Tu réagis (tu aimes) :",
               "options": [
                 "Cool, ich mag Deutsch auch!",
                 "Ich hasse immer alles.",
                 "Deutsch wohne.",
                 "Deutsch gestern."
               ],
-              "correctAnswers": [0],
-              "explanation": "Accord positif."
+              "question": "« Welches Fach hast du? — Deutsch. » Tu réagis (tu aimes) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réciprocité.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Bis morgen! — … »",
               "options": [
                 "Bis morgen!",
                 "Guten Morgen gestern!",
                 "Danke Pizza!",
                 "Wo wohnst du?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réciprocité."
+              "question": "« Bis morgen! — … »",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Kein Problem = pas de souci.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Nein, danke. » contexte : on propose un bonbon. Tu refuses poliment — c'est déjà dit. L'autre peut répondre :",
               "options": [
                 "OK, kein Problem.",
                 "Ja, nimm zwei!",
                 "Problem wohne.",
                 "Gestern Bonbon."
               ],
-              "correctAnswers": [0],
-              "explanation": "Kein Problem = pas de souci."
+              "question": "« Nein, danke. » contexte : on propose un bonbon. Tu refuses poliment — c'est déjà dit. L'autre peut répondre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ich bin + prénom = présentation.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Fin de présentation : « Ich heiße Ben. — Freut mich, ich bin Lara. » Lara :",
               "options": [
                 "Se présente aussi",
                 "Dit au revoir seulement",
                 "Parle d'hier",
                 "Refuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "ich bin + prénom = présentation."
+              "question": "Fin de présentation : « Ich heiße Ben. — Freut mich, ich bin Lara. » Lara :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mini-dialogues"
         }
-      ]
+      ],
+      "title": "Expression"
     }
-  ]
+  ],
+  "year": "6e"
 }

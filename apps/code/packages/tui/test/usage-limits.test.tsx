@@ -161,6 +161,80 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
   expect(picker).not.toContain("per 1M")
 }, 15_000)
 
+test("a Go-active refusal points at the model picker", async () => {
+  await using state = await tmpdir()
+  const session = {
+    id: "ses_go_active",
+    projectID: "proj_test",
+    location: { directory },
+    title: "Go active",
+    agent: "build",
+    model: { providerID: "mai", id: "gpt-5.6-sol" },
+    cost: 0,
+    tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+    time: { created: 1, updated: 1 },
+  }
+  await using setup = await createAppFixture({
+    width: 110,
+    height: 30,
+    state: state.path,
+    args: { sessionID: session.id },
+    config: { animations: false, tabs: { mode: "off" }, experimental: { "new-designs": true } },
+    fetch: (url) => {
+      if (url.pathname === "/api/session") return json({ data: [session], cursor: {} })
+      if (url.pathname === `/api/session/${session.id}`) return json({ data: session })
+      if (url.pathname === `/api/session/${session.id}/message`)
+        return json({
+          data: [
+            {
+              id: "msg_go_active",
+              type: "assistant",
+              agent: "build",
+              model: session.model,
+              content: [],
+              finish: "error",
+              error: {
+                type: "provider.go-active",
+                message: "mAI Code Go is active. Switch to an mAI Code Go model to keep going.",
+                status: 429,
+              },
+              time: { created: 2, completed: 3 },
+            },
+            { id: "msg_user", type: "user", text: "Refactor the parser", time: { created: 1 } },
+          ],
+          cursor: {},
+        })
+      if ([`/api/session/${session.id}/inbox`, `/api/session/${session.id}/permission`].includes(url.pathname))
+        return json({ data: [] })
+      if (url.pathname === "/api/agent")
+        return json({ location, data: [{ id: "build", mode: "primary", hidden: false, permissions: [] }] })
+      if (url.pathname === "/api/provider")
+        return json({ location, data: [{ id: "mai", integrationID: "mai", name: "mAI Code" }] })
+      if (url.pathname === "/api/model") return json({ location, data: [model("gpt-5.6-sol", "GPT 5.6 Sol", 4)] })
+      if (url.pathname === "/api/experimental/usage/limits")
+        return json({
+          location,
+          data: {
+            workspace: {
+              id: "wrk_1",
+              name: "Acme",
+              usageURL: "https://mai-officiel.vercel.app/wrk_1/activity/overview",
+            },
+            budgets: [],
+          },
+        })
+      return undefined
+    },
+  })
+
+  await setup.ready
+  await setup.waitForFrame((frame) => frame.includes("Refactor the parser"))
+  await setup.waitForFrame((frame) => frame.includes("mAI Code Go is active"))
+  const frame = setup.captureCharFrame()
+  expect(frame).toContain("Switch to an mAI Code Go model with")
+  expect(frame).toContain("to continue.")
+})
+
 test("/usage lists the Go allowance above the Console limits once the workspace reports one", async () => {
   const session = {
     id: "ses_go_usage",
@@ -314,12 +388,18 @@ test("/usage shows real mAI AI usage (tokens, images, speech, storage) and sessi
   await setup.waitForFrame((frame) => frame.includes("Compte mAI · Plus") && frame.includes("Session en cours"))
 
   const frame = setup.captureCharFrame()
-  expect(frame).toContain("Jetons IA")
-  expect(frame).toContain("450.0K / 10.0M (5%)")
-  expect(frame).toContain("Images du jour")
-  expect(frame).toContain("2 / 50 (4%)")
-  expect(frame).toContain("Synthèse vocale")
+  expect(frame).toContain("Utilisation de l'IA")
+  expect(frame).toContain("5%")
+  expect(frame).toContain("Génération d'images")
+  expect(frame).toContain("4%")
+  expect(frame).toContain("Audio & Synthèse vocale")
+  expect(frame).toContain("2%")
   expect(frame).toContain("Stockage cloud")
+  expect(frame).toContain("1%")
+  expect(frame).not.toContain("450.0K")
+  expect(frame).not.toContain("2 / 50")
+  expect(frame).not.toContain("fichier")
+  expect(frame).not.toContain("IA    ")
   expect(frame).toContain("2.2K jetons")
   expect(frame).not.toContain("5 heures")
   expect(frame).not.toContain("Mensuel")

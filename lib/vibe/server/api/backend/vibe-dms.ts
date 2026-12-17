@@ -17,6 +17,7 @@
 import type { Hono } from "hono";
 import type { RegisterMultiFn } from "./vibe-common";
 import { registerDMDirectRoutes } from "./vibe-dms-conversations";
+import { canRunLazySchemaEnsure } from "./schema-ensure";
 import { ensureDMTables, ensureMAIAccount } from "./vibe-dms-core";
 import { registerDMGroupRoutes } from "./vibe-dms-groups";
 import { registerDMMessageActionRoutes } from "./vibe-dms-message-actions";
@@ -35,8 +36,10 @@ export function registerVibeDMsRoutes(
   app: Hono,
   registerMulti: RegisterMultiFn
 ) {
-  ensureDMTables();
-  ensureMAIAccount();
+  if (canRunLazySchemaEnsure()) {
+    ensureDMTables();
+    ensureMAIAccount();
+  }
   registerDMDirectRoutes(app, registerMulti);
   registerDMMessageActionRoutes(app, registerMulti);
   registerDMModerationRoutes(app, registerMulti);

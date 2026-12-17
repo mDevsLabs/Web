@@ -41,9 +41,6 @@ export function registerVibePostsRoutes(
   if ((app as any).__vibe_posts_registered) return;
   (app as any).__vibe_posts_registered = true;
 
-  // Garantir les colonnes en tâche de fond dès le chargement du serveur
-  ensurePostColumns().catch(() => {});
-
   // CRUD + extensions (création, sondages, stats, collab, programmés, brouillons…)
   registerPostCrudRoutes(registerMulti);
 

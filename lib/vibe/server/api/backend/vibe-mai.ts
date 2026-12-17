@@ -31,7 +31,6 @@ export function registerVibeMAIRoutes(
   app: Hono,
   registerMulti: RegisterMultiFn
 ) {
-  ensureMAIConversations();
   registerVibeMAIChatRoutes(app, registerMulti);
   registerVibeMAIConversationRoutes(app, registerMulti);
   registerVibeMAIExecuteRoutes(app, registerMulti);

@@ -950,10 +950,10 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
           }
           const lines = [
             `Quota mAI (${info.workspace.name ?? mai.tier}) :`,
-            `  IA      ${bar(mai.ai.percent)} (${mai.ai.tokensUsed.toLocaleString("fr-FR")} / ${mai.ai.limit.toLocaleString("fr-FR")} jetons)`,
-            `  Images  ${bar(mai.images?.percent ?? 0)} (${mai.images?.usedToday ?? 0} / ${mai.images?.dailyLimit ?? 0} aujourd'hui)`,
-            `  Audio   ${bar(mai.speech?.percent ?? 0)} (${mai.speech?.requestsCount ?? 0} req${typeof mai.speech?.transcriptionDailyMinutesLimit === "number" ? ` · ${mai.speech.transcriptionDailyMinutesLimit} min/j` : ""})`,
-            `  Cloud   ${bar(mai.storage?.percent ?? 0)} (${mai.storage?.filesCount ?? 0} fichier${(mai.storage?.filesCount ?? 0) > 1 ? "s" : ""})`,
+            `  IA      ${bar(mai.ai.percent)}`,
+            `  Images  ${bar(mai.images?.percent ?? 0)}`,
+            `  Audio   ${bar(mai.speech?.percent ?? 0)}`,
+            `  Cloud   ${bar(mai.storage?.percent ?? 0)}`,
           ]
           footer.append({
             kind: "system",

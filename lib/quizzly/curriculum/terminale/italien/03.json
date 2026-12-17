@@ -1,2588 +1,2609 @@
 {
+  "flashcards": [
+    {
+      "answer": "Interdiction de fumer / Dimension sanitaire ou préventive",
+      "hint": "L'affiche interdit de fumer ; elle relève de la réglementation pour la santé publique.",
+      "id": "terminale-italien-03-fc-1",
+      "question": "Dans « Divieto di fumare », quelles informations sont explicites ?"
+    },
+    {
+      "answer": "Location meublée / Charges comprises",
+      "hint": "« Affittasi » = location ; « arredato » = meublé ; « spese incluse » = charges comprises.",
+      "id": "terminale-italien-03-fc-2",
+      "question": "« Affittasi monolocale arredato, spese incluse » : quoi est certain ?"
+    },
+    {
+      "answer": "Ne pas toucher les œuvres / Respect du patrimoine exposé",
+      "hint": "Consigne de non-contact pour protéger les œuvres.",
+      "id": "terminale-italien-03-fc-3",
+      "question": "« Si prega di non toccare le opere » : quelles règles ?"
+    },
+    {
+      "answer": "Retard de 20 minutes / Départ prévu 18h05",
+      "hint": "Train de 18h05 avec retard annoncé.",
+      "id": "terminale-italien-03-fc-4",
+      "question": "« Il treno delle 18:05 è in ritardo di 20 minuti » : quoi est sûr ?"
+    }
+  ],
   "id": "terminale-italien-03",
-  "year": "terminale",
-  "subject": "italien",
-  "title": "Culture et documents",
   "order": 3,
+  "subject": "italien",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un document court » et « Un repère de civilisation »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un document court",
+      "Unité 2 — Un repère de civilisation",
+      "L'affiche interdit de fumer ; elle relève de la réglementation pour la santé publique.",
+      "« Affittasi » = location ; « arredato » = meublé ; « spese incluse » = charges comprises.",
+      "Consigne de non-contact pour protéger les œuvres."
+    ],
+    "summary": "Synthèse de Italien (terminale) sur « Culture et documents » : Lire un document court et Un repère de civilisation.",
+    "title": "Culture et documents"
+  },
+  "title": "Culture et documents",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un document court",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Annonces et affiches",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "L'affiche interdit de fumer ; elle relève de la réglementation pour la santé publique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans « Divieto di fumare », quelles informations sont explicites ?",
               "options": [
                 "Interdiction de fumer",
                 "Obligation de porter un masque",
                 "Dimension sanitaire ou préventive",
                 "Horaires d'ouverture"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "L'affiche interdit de fumer ; elle relève de la réglementation pour la santé publique."
+              "question": "Dans « Divieto di fumare », quelles informations sont explicites ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Libero » indique un accès sans paiement.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « Ingresso libero » ?",
               "options": [
                 "Entrée payante",
                 "Entrée gratuite",
                 "Entrée réservée",
                 "Entrée interdite"
               ],
-              "correctAnswers": [1],
-              "explanation": "« Libero » indique un accès sans paiement."
+              "question": "Que signifie « Ingresso libero » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Aperto » et « dalle… alle… » indiquent jours et heures.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Aperto tutti i giorni dalle 9 alle 19 » précise surtout :",
               "options": ["Le prix", "Les horaires", "Le public", "La durée"],
-              "correctAnswers": [1],
-              "explanation": "« Aperto » et « dalle… alle… » indiquent jours et heures."
+              "question": "« Aperto tutti i giorni dalle 9 alle 19 » précise surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Ridotto » s'oppose à « intero ».",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Dans « intero / ridotto », « ridotto » est :",
               "options": [
                 "Plein tarif",
                 "Tarif réduit",
                 "Billet groupé",
                 "Gratuité"
               ],
-              "correctAnswers": [1],
-              "explanation": "« Ridotto » s'oppose à « intero »."
+              "question": "Dans « intero / ridotto », « ridotto » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "La réservation est obligatoire.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Prenotazione obbligatoria » exige :",
               "options": [
                 "Payer sur place",
                 "Réserver",
                 "Venir en groupe",
                 "Un passeport"
               ],
-              "correctAnswers": [1],
-              "explanation": "La réservation est obligatoire."
+              "question": "« Prenotazione obbligatoria » exige :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Cani » = chiens.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Vietato l'accesso ai cani » concerne :",
               "options": ["Enfants", "Chiens", "Vélos", "Sacs"],
-              "correctAnswers": [1],
-              "explanation": "« Cani » = chiens."
+              "question": "« Vietato l'accesso ai cani » concerne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Sortie prévue en cas d'urgence.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Uscita di emergenza » :",
               "options": ["Entrée", "Sortie de secours", "Consigne", "Accueil"],
-              "correctAnswers": [1],
-              "explanation": "Sortie prévue en cas d'urgence."
+              "question": "« Uscita di emergenza » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Annullato » + « maltempo ».",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Spettacolo annullato per maltempo » :",
               "options": [
                 "Reporté",
                 "Annulé pour intempéries",
                 "Complet",
                 "Gratuit"
               ],
-              "correctAnswers": [1],
-              "explanation": "« Annullato » + « maltempo »."
+              "question": "« Spettacolo annullato per maltempo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nombre de places restreint.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Posti limitati » :",
               "options": [
                 "Places limitées",
                 "Prix élevés",
                 "Durée courte",
                 "Langue étrangère"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nombre de places restreint."
+              "question": "« Posti limitati » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Numéro d'appel gratuit pour renseignements.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Numero verde » renvoie souvent à :",
               "options": [
                 "Ligne payante",
                 "Ligne d'info gratuite",
                 "E-mail",
                 "Code QR"
               ],
-              "correctAnswers": [1],
-              "explanation": "Numéro d'appel gratuit pour renseignements."
+              "question": "« Numero verde » renvoie souvent à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Annonces et affiches"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Petites annonces",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "« Affittasi » = location ; « arredato » = meublé ; « spese incluse » = charges comprises.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Affittasi monolocale arredato, spese incluse » : quoi est certain ?",
               "options": [
                 "Location meublée",
                 "Vente",
                 "Charges comprises",
                 "Hôtel"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "« Affittasi » = location ; « arredato » = meublé ; « spese incluse » = charges comprises."
+              "question": "« Affittasi monolocale arredato, spese incluse » : quoi est certain ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Cercasi » + métier = recrutement.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Cercasi cameriera con esperienza » :",
               "options": [
                 "Offre d'emploi",
                 "Annonce immobilière",
                 "Recette",
                 "Horoscope"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Cercasi » + métier = recrutement."
+              "question": "« Cercasi cameriera con esperienza » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Vendesi » + « usata ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Vendesi bicicletta usata » :",
               "options": ["Location", "Vente d'occasion", "Vol", "Réparation"],
-              "correctAnswers": [1],
-              "explanation": "« Vendesi » + « usata »."
+              "question": "« Vendesi bicicletta usata » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Subito » = immédiatement.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Subito disponibile » :",
               "options": ["Plus tard", "Tout de suite", "Jamais", "Sur RDV"],
-              "correctAnswers": [1],
-              "explanation": "« Subito » = immédiatement."
+              "question": "« Subito disponibile » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Le prix se discute.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Trattabile » (prix) :",
               "options": ["Fixe", "Négociable", "Illégal", "Secret"],
-              "correctAnswers": [1],
-              "explanation": "Le prix se discute."
+              "question": "« Trattabile » (prix) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Referenze » = références.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Si richiede referenze » :",
               "options": [
                 "Photos",
                 "Recommandations",
                 "Diplôme seul",
                 "Passeport seul"
               ],
-              "correctAnswers": [1],
-              "explanation": "« Referenze » = références."
+              "question": "« Si richiede referenze » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Non fumatori » exclut :",
-              "options": ["Fumeurs", "Animaux", "Enfants", "Étudiants"],
               "correctAnswers": [0],
-              "explanation": "On demande des non-fumeurs."
+              "explanation": "On demande des non-fumeurs.",
+              "id": "q7",
+              "options": ["Fumeurs", "Animaux", "Enfants", "Étudiants"],
+              "question": "« Non fumatori » exclut :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Tel. » :",
-              "options": ["Télévision", "Téléphone", "Télégramme", "Fax seul"],
               "correctAnswers": [1],
-              "explanation": "Contact téléphonique."
+              "explanation": "Contact téléphonique.",
+              "id": "q8",
+              "options": ["Télévision", "Téléphone", "Télégramme", "Fax seul"],
+              "question": "« Tel. » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [2],
+              "explanation": "« Mansarda » + « terrazzo ».",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Mansarda con terrazzo » :",
               "options": [
                 "Garage",
                 "Sous-sol",
                 "Combles avec terrasse",
                 "Cave"
               ],
-              "correctAnswers": [2],
-              "explanation": "« Mansarda » + « terrazzo »."
+              "question": "« Mansarda con terrazzo » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Solo per studenti » :",
-              "options": ["Retraités", "Étudiants", "Familles", "Touristes"],
               "correctAnswers": [1],
-              "explanation": "Public limité aux étudiants."
+              "explanation": "Public limité aux étudiants.",
+              "id": "q10",
+              "options": ["Retraités", "Étudiants", "Familles", "Touristes"],
+              "question": "« Solo per studenti » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Petites annonces"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Avis et consignes",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Consigne de non-contact pour protéger les œuvres.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Si prega di non toccare le opere » : quelles règles ?",
               "options": [
                 "Ne pas toucher les œuvres",
                 "Photographier sans flash",
                 "Respect du patrimoine exposé",
                 "Parler fort"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Consigne de non-contact pour protéger les œuvres."
+              "question": "« Si prega di non toccare le opere » : quelles règles ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Interdiction de prendre des photos.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Vietato scattare foto » :",
               "options": [
                 "Photos interdites",
                 "Photos obligatoires",
                 "Flash seul",
                 "Vidéo autorisée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interdiction de prendre des photos."
+              "question": "« Vietato scattare foto » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Silenzio » en salle de concert :",
-              "options": ["Applaudir", "Se taire", "Chanter", "Sortir"],
               "correctAnswers": [1],
-              "explanation": "Demande de silence."
+              "explanation": "Demande de silence.",
+              "id": "q3",
+              "options": ["Applaudir", "Se taire", "Chanter", "Sortir"],
+              "question": "« Silenzio » en salle de concert :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Service de consigne.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Deposito bagagli » :",
               "options": [
                 "Vente bagages",
                 "Consigne",
                 "Perdu trouvé",
                 "Douane"
               ],
-              "correctAnswers": [1],
-              "explanation": "Service de consigne."
+              "question": "« Deposito bagagli » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Attenzione: pavimento bagnato » :",
-              "options": ["Sol glissant", "Travaux", "Grève", "Fermeture"],
               "correctAnswers": [0],
-              "explanation": "Sol mouillé : prudence."
+              "explanation": "Sol mouillé : prudence.",
+              "id": "q5",
+              "options": ["Sol glissant", "Travaux", "Grève", "Fermeture"],
+              "question": "« Attenzione: pavimento bagnato » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Document d'identité requis.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Presentarsi allo sportello con documento » :",
               "options": [
                 "Sans pièce",
                 "Avec pièce d'identité",
                 "Avec ticket seul",
                 "Par e-mail"
               ],
-              "correctAnswers": [1],
-              "explanation": "Document d'identité requis."
+              "question": "« Presentarsi allo sportello con documento » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plage horaire saison estivale.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Orario estivo » :",
               "options": [
                 "Horaires d'été",
                 "Horaires d'hiver",
                 "Fermeture",
                 "Grève"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plage horaire saison estivale."
+              "question": "« Orario estivo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Fermeture pour congés.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Chiuso per ferie » :",
               "options": [
                 "Ouvert",
                 "Fermé pour vacances",
                 "Grève",
                 "Rénovation"
               ],
-              "correctAnswers": [1],
-              "explanation": "Fermeture pour congés."
+              "question": "« Chiuso per ferie » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Limite de personnes.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Max 2 persone » :",
               "options": [
                 "Deux personnes max",
                 "Deux heures",
                 "Deux étages",
                 "Deux billets min"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limite de personnes."
+              "question": "« Max 2 persone » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Procédure de sécurité.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« In caso di emergenza seguire le indicazioni » :",
               "options": [
                 "Ignorer",
                 "Suivre les consignes",
                 "Courir n'importe où",
                 "Appeler un ami"
               ],
-              "correctAnswers": [1],
-              "explanation": "Procédure de sécurité."
+              "question": "« In caso di emergenza seguire le indicazioni » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Avis et consignes"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Transports et horaires",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Train de 18h05 avec retard annoncé.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Il treno delle 18:05 è in ritardo di 20 minuti » : quoi est sûr ?",
               "options": [
                 "Retard de 20 minutes",
                 "Train supprimé",
                 "Départ prévu 18h05",
                 "Grève générale"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Train de 18h05 avec retard annoncé."
+              "question": "« Il treno delle 18:05 è in ritardo di 20 minuti » : quoi est sûr ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Binario 3 » :",
-              "options": ["Quai 3", "Bus 3", "Métro 3", "Taxi 3"],
               "correctAnswers": [0],
-              "explanation": "Voie ou quai en gare."
+              "explanation": "Voie ou quai en gare.",
+              "id": "q2",
+              "options": ["Quai 3", "Bus 3", "Métro 3", "Taxi 3"],
+              "question": "« Binario 3 » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Le billet n'est pas accepté.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Biglietto non valido » :",
               "options": [
                 "Billet valide",
                 "Billet invalide",
                 "Gratuit",
                 "Réduit"
               ],
-              "correctAnswers": [1],
-              "explanation": "Le billet n'est pas accepté."
+              "question": "« Biglietto non valido » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Liaison à Rome.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Corrispondenza per Roma » :",
               "options": [
                 "Correspondance pour Rome",
                 "Terminus Rome",
                 "Rome fermée",
                 "Bus seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liaison à Rome."
+              "question": "« Corrispondenza per Roma » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Durée d'utilisation du titre.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Validità 90 minuti » :",
               "options": ["90 min de validité", "90 km", "90 €", "90 jours"],
-              "correctAnswers": [0],
-              "explanation": "Durée d'utilisation du titre."
+              "question": "« Validità 90 minuti » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Prochaine station annoncée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Fermata successiva: Duomo » :",
               "options": [
                 "Arrêt précédent",
                 "Prochain arrêt Duomo",
                 "Fin de ligne",
                 "Grève"
               ],
-              "correctAnswers": [1],
-              "explanation": "Prochaine station annoncée."
+              "question": "« Fermata successiva: Duomo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Interruption du service.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Servizio sospeso » :",
               "options": [
                 "Service suspendu",
                 "Service renforcé",
                 "Gratuit",
                 "Nocturne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interruption du service."
+              "question": "« Servizio sospeso » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Voyage debout.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Posti in piedi » :",
               "options": [
                 "Places assises",
                 "Places debout",
                 "Réservées",
                 "VIP"
               ],
-              "correctAnswers": [1],
-              "explanation": "Voyage debout."
+              "question": "« Posti in piedi » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Achat automatisé.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Biglietteria automatica » :",
               "options": [
                 "Guichet humain",
                 "Distributeur",
                 "Contrôleur",
                 "Chef de gare"
               ],
-              "correctAnswers": [1],
-              "explanation": "Achat automatisé."
+              "question": "« Biglietteria automatica » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Dernier départ de la journée.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Ultimo treno » :",
               "options": [
                 "Premier train",
                 "Dernier train",
                 "Train rapide",
                 "Train annulé"
               ],
-              "correctAnswers": [1],
-              "explanation": "Dernier départ de la journée."
+              "question": "« Ultimo treno » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Transports et horaires"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Courrier administratif",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "« Esito positivo » = acceptation ; « Gentile » = formule courtoise.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Gentile signora, Le comunichiamo l'esito positivo della domanda » :",
               "options": [
                 "Réponse favorable",
                 "Refus",
                 "Formule de politesse",
                 "Demande de paiement immédiat"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "« Esito positivo » = acceptation ; « Gentile » = formule courtoise."
+              "question": "« Gentile signora, Le comunichiamo l'esito positivo della domanda » :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formulaire joint.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Allegato: modulo da compilare » :",
               "options": [
                 "Pièce jointe à remplir",
                 "Facture payée",
                 "Photo",
                 "Carte d'identité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formulaire joint."
+              "question": "« Allegato: modulo da compilare » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Échéance impérative.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Termine ultimo: 15/03 » :",
               "options": [
                 "Date limite",
                 "Date de naissance",
                 "Fête",
                 "Ouverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échéance impérative."
+              "question": "« Termine ultimo: 15/03 » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Salutations distinguées.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Distinti saluti » en clôture :",
               "options": [
                 "Insulte",
                 "Formule de politesse",
                 "Question",
                 "Ordre"
               ],
-              "correctAnswers": [1],
-              "explanation": "Salutations distinguées."
+              "question": "« Distinti saluti » en clôture :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Renvoi à un message antérieur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« In riferimento alla Sua lettera del… » :",
               "options": [
                 "Sans lien",
                 "En référence à votre courrier",
                 "Spam",
                 "Publicité"
               ],
-              "correctAnswers": [1],
-              "explanation": "Renvoi à un message antérieur."
+              "question": "« In riferimento alla Sua lettera del… » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Demande d'envoi.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Si prega di inviare la documentazione » :",
               "options": [
                 "Jeter les papiers",
                 "Envoyer les documents",
                 "Brûler le dossier",
                 "Ne rien faire"
               ],
-              "correctAnswers": [1],
-              "explanation": "Demande d'envoi."
+              "question": "« Si prega di inviare la documentazione » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Résultat défavorable.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Esito negativo » :",
               "options": ["Accepté", "Refusé", "En attente", "Gratuit"],
-              "correctAnswers": [1],
-              "explanation": "Résultat défavorable."
+              "question": "« Esito negativo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Service d'information citoyenne.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Ufficio relazioni con il pubblico » :",
               "options": [
                 "Cuisine",
                 "Accueil du public",
                 "Entrepôt",
                 "Salle sport"
               ],
-              "correctAnswers": [1],
-              "explanation": "Service d'information citoyenne."
+              "question": "« Ufficio relazioni con il pubblico » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Identifiant administratif.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Codice pratica » :",
               "options": [
                 "Numéro de dossier",
                 "Code postal",
                 "Mot de passe Wi-Fi",
                 "Plat du jour"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identifiant administratif."
+              "question": "« Codice pratica » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Si ricorda che » :",
-              "options": ["On oublie", "On rappelle que", "On nie", "On part"],
               "correctAnswers": [1],
-              "explanation": "Rappel d'une obligation ou info."
+              "explanation": "Rappel d'une obligation ou info.",
+              "id": "q10",
+              "options": ["On oublie", "On rappelle que", "On nie", "On part"],
+              "question": "« Si ricorda che » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Courrier administratif"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Presse brève",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "« Alluvione » = inondation ; « sfollati » = personnes évacuées.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Titre : « Alluvione in Emilia: centinaia di sfollati »",
               "options": [
                 "Évacuations massives",
                 "Sécheresse",
                 "Catastrophe hydrique",
                 "Victoire sportive"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "« Alluvione » = inondation ; « sfollati » = personnes évacuées."
+              "question": "Titre : « Alluvione in Emilia: centinaia di sfollati »",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Manovra finanziaria » = budget.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Il governo approva la manovra finanziaria » :",
               "options": [
                 "Loi de finances",
                 "Match de foot",
                 "Recette",
                 "Météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Manovra finanziaria » = budget."
+              "question": "« Il governo approva la manovra finanziaria » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Sciopero » = grève.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Sciopero dei trasporti » :",
               "options": [
                 "Grève transports",
                 "Promo billets",
                 "Nouvelle ligne",
                 "Fête"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Sciopero » = grève."
+              "question": "« Sciopero dei trasporti » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Record di caldo » :",
-              "options": ["Froid record", "Chaleur record", "Pluie", "Neige"],
               "correctAnswers": [1],
-              "explanation": "« Caldo » = chaleur."
+              "explanation": "« Caldo » = chaleur.",
+              "id": "q4",
+              "options": ["Froid record", "Chaleur record", "Pluie", "Neige"],
+              "question": "« Record di caldo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Rigori » = penalties.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Vittoria ai rigori » (sport) :",
               "options": [
                 "Défaite",
                 "Victoire aux tirs au but",
                 "Match nul",
                 "Annulation"
               ],
-              "correctAnswers": [1],
-              "explanation": "« Rigori » = penalties."
+              "question": "« Vittoria ai rigori » (sport) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Inchiesta su corruzione » :",
-              "options": ["Enquête corruption", "Concert", "Mode", "Cuisine"],
               "correctAnswers": [0],
-              "explanation": "« Corruzione » = corruption."
+              "explanation": "« Corruzione » = corruption.",
+              "id": "q6",
+              "options": ["Enquête corruption", "Concert", "Mode", "Cuisine"],
+              "question": "« Inchiesta su corruzione » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« In crescita » = en hausse.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Turismo in crescita » :",
               "options": [
                 "Baisse tourisme",
                 "Hausse tourisme",
                 "Grève hôtelière",
                 "Fermeture frontières"
               ],
-              "correctAnswers": [1],
-              "explanation": "« In crescita » = en hausse."
+              "question": "« Turismo in crescita » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Travaux de conservation.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Restauro del duomo » :",
               "options": [
                 "Destruction",
                 "Restauration de la cathédrale",
                 "Vente",
                 "Déménagement"
               ],
-              "correctAnswers": [1],
-              "explanation": "Travaux de conservation."
+              "question": "« Restauro del duomo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Bilancio positivo » = résultat favorable.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Bilancio positivo per l'export » :",
               "options": [
                 "Export en baisse",
                 "Export favorable",
                 "Import nul",
                 "Grève douanière"
               ],
-              "correctAnswers": [1],
-              "explanation": "« Bilancio positivo » = résultat favorable."
+              "question": "« Bilancio positivo per l'export » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dispositions de santé publique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Nuove misure anti-Covid » :",
               "options": [
                 "Mesures sanitaires",
                 "Recette médicale",
                 "Film",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dispositions de santé publique."
+              "question": "« Nuove misure anti-Covid » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Presse brève"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Menus et commerce",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Menu complet du jour au prix indiqué.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Menu del giorno: primo, secondo, acqua, caffè — 15 € »",
               "options": [
                 "Formule du jour à 15 €",
                 "Un seul plat",
                 "Boissons alcool incluses",
                 "Entrée + plat + eau + café"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Menu complet du jour au prix indiqué."
+              "question": "« Menu del giorno: primo, secondo, acqua, caffè — 15 € »",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Frais de couvert en restaurant.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Coperto 2 € » :",
               "options": [
                 "Pourboire",
                 "Couvert (service table)",
                 "Parking",
                 "Ticket"
               ],
-              "correctAnswers": [1],
-              "explanation": "Frais de couvert en restaurant."
+              "question": "« Coperto 2 € » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Adapté intolérance gluten.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Senza glutine » :",
               "options": ["Avec gluten", "Sans gluten", "Épicé", "Végétarien"],
-              "correctAnswers": [1],
-              "explanation": "Adapté intolérance gluten."
+              "question": "« Senza glutine » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Jour de fermeture hebdomadaire.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Chiuso il lunedì » :",
               "options": [
                 "Ouvert lundi",
                 "Fermé lundi",
                 "Ouvert dimanche",
                 "24h/24"
               ],
-              "correctAnswers": [1],
-              "explanation": "Jour de fermeture hebdomadaire."
+              "question": "« Chiuso il lunedì » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Saldi » = soldes.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Saldi fino al 50% » :",
               "options": [
                 "Soldes jusqu'à -50%",
                 "Prix doublés",
                 "Fermeture",
                 "Gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Saldi » = soldes."
+              "question": "« Saldi fino al 50% » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Prodotto tipico locale » :",
-              "options": ["Import", "Spécialité locale", "Périmé", "Interdit"],
               "correctAnswers": [1],
-              "explanation": "Produit caractéristique du territoire."
+              "explanation": "Produit caractéristique du territoire.",
+              "id": "q6",
+              "options": ["Import", "Spécialité locale", "Périmé", "Interdit"],
+              "question": "« Prodotto tipico locale » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Plats à emporter.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Asporto » :",
               "options": [
                 "Sur place",
                 "À emporter",
                 "Livraison gratuite",
                 "Réservation"
               ],
-              "correctAnswers": [1],
-              "explanation": "Plats à emporter."
+              "question": "« Asporto » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Liste des vins.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Carta dei vini » :",
               "options": [
                 "Carte des vins",
                 "Carte bancaire",
                 "Menu enfants",
                 "Plan de ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liste des vins."
+              "question": "« Carta dei vini » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Paiement par carte possible.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Pagamento con carta accettato » :",
               "options": [
                 "Espèces seules",
                 "CB acceptée",
                 "Chèque refusé toujours",
                 "Gratuit"
               ],
-              "correctAnswers": [1],
-              "explanation": "Paiement par carte possible."
+              "question": "« Pagamento con carta accettato » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Table à réserver.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Su prenotazione » (restaurant) :",
               "options": [
                 "Sans réservation",
                 "Sur réservation",
                 "Buffet libre",
                 "Fast-food"
               ],
-              "correctAnswers": [1],
-              "explanation": "Table à réserver."
+              "question": "« Su prenotazione » (restaurant) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Menus et commerce"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "École et formation",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Événement de découverte de l'université.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Open day università: visite guidate e presentazione corsi »",
               "options": [
                 "Journée portes ouvertes",
                 "Examens finaux",
                 "Visites et présentation des filières",
                 "Grève étudiante"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Événement de découverte de l'université."
+              "question": "« Open day università: visite guidate e presentazione corsi »",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Date limite d'inscription.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Iscrizioni entro il 30 settembre » :",
               "options": [
                 "Inscriptions avant le 30 sept.",
                 "Vacances",
                 "Rentrée des classes uniquement",
                 "Diplôme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Date limite d'inscription."
+              "question": "« Iscrizioni entro il 30 settembre » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montant pour s'inscrire.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Tassa di iscrizione » :",
               "options": ["Frais d'inscription", "Amende", "Bourse", "Loyer"],
-              "correctAnswers": [0],
-              "explanation": "Montant pour s'inscrire."
+              "question": "« Tassa di iscrizione » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Examen de fin de lycée en Italie.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Esame di maturità » :",
               "options": [
                 "Examen du bac",
                 "Permis de conduire",
                 "Concours médical seul",
                 "Test de langue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Examen de fin de lycée en Italie."
+              "question": "« Esame di maturità » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Premier cycle universitaire.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Corso di laurea triennale » :",
               "options": ["Licence (3 ans)", "Doctorat", "CAP", "Primaire"],
-              "correctAnswers": [0],
-              "explanation": "Premier cycle universitaire."
+              "question": "« Corso di laurea triennale » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Annullata » = annulée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Lezione annullata » :",
               "options": [
                 "Cours annulé",
                 "Cours obligatoire",
                 "Examen",
                 "Fête"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Annullata » = annulée."
+              "question": "« Lezione annullata » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Salle principale de cérémonies.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Aula magna » :",
               "options": [
                 "Petite salle",
                 "Grande amphithéâtre",
                 "Cantine",
                 "Parking"
               ],
-              "correctAnswers": [1],
-              "explanation": "Salle principale de cérémonies."
+              "question": "« Aula magna » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Travail de synthèse universitaire.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Tesi di laurea » :",
               "options": [
                 "Mémoire de fin d'études",
                 "Ticket de métro",
                 "Carte étudiante",
                 "Emploi du temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Travail de synthèse universitaire."
+              "question": "« Tesi di laurea » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Aide financière aux études.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Borsa di studio » :",
               "options": [
                 "Sac à dos",
                 "Bourse d'études",
                 "Amende",
                 "Stage payé obligé"
               ],
-              "correctAnswers": [1],
-              "explanation": "Aide financière aux études."
+              "question": "« Borsa di studio » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Assiduité requise.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Frequenza obbligatoria » :",
               "options": [
                 "Présence obligatoire",
                 "Absence libre",
                 "Cours en ligne seul",
                 "Vacances"
               ],
-              "correctAnswers": [0],
-              "explanation": "Assiduité requise."
+              "question": "« Frequenza obbligatoria » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "École et formation"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Santé et services",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Service d'urgence avec délai moyen.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Pronto soccorso: attesa media 45 minuti »",
               "options": [
                 "Urgences hospitalières",
                 "Pharmacie",
                 "Temps d'attente annoncé",
                 "Consultation gratuite systématique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Service d'urgence avec délai moyen."
+              "question": "« Pronto soccorso: attesa media 45 minuti »",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pharmacie ouverte en rotation.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Farmacia di turno » :",
               "options": [
                 "Pharmacie de garde",
                 "Pharmacie fermée",
                 "Hôpital",
                 "Laboratoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pharmacie ouverte en rotation."
+              "question": "« Farmacia di turno » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quote-part patient italienne.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Ticket sanitario » :",
               "options": [
                 "Participation aux frais SSN",
                 "Billet de train",
                 "Carte d'embarquement",
                 "Menu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quote-part patient italienne."
+              "question": "« Ticket sanitario » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Médecin traitant de secteur.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Medico di base » :",
               "options": [
                 "Chirurgien",
                 "Médecin généraliste",
                 "Dentiste seul",
                 "Vétérinaire"
               ],
-              "correctAnswers": [1],
-              "explanation": "Médecin traitant de secteur."
+              "question": "« Medico di base » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prescription informatisée.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Ricetta elettronica » :",
               "options": [
                 "Ordonnance dématérialisée",
                 "Facture restaurant",
                 "Carte d'identité",
                 "CV"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prescription informatisée."
+              "question": "« Ricetta elettronica » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rendez-vous chez un spécialiste.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Visita specialistica » :",
               "options": [
                 "Consultation spécialisée",
                 "Visite touristique",
                 "Contrôle bus",
                 "Examen scolaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rendez-vous chez un spécialiste."
+              "question": "« Visita specialistica » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Numéro d'urgence sanitaire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Numero 118 » (Italie) :",
               "options": [
                 "Pompiers/urgence médicale",
                 "Police seule",
                 "Météo",
                 "Renseignements tourisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Numéro d'urgence sanitaire."
+              "question": "« Numero 118 » (Italie) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« A digiuno » = sans avoir mangé.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Esame del sangue a digiuno » :",
               "options": [
                 "À jeun",
                 "Après festin",
                 "En marchant",
                 "La nuit interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "« A digiuno » = sans avoir mangé."
+              "question": "« Esame del sangue a digiuno » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cabinet ou clinique ambulatoire.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Ambulatorio » :",
               "options": ["Service de consultation", "Stade", "Musée", "Gare"],
-              "correctAnswers": [0],
-              "explanation": "Cabinet ou clinique ambulatoire."
+              "question": "« Ambulatorio » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Carte d'assurance maladie.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Tessera sanitaria » :",
               "options": [
                 "Carte vitale italienne",
                 "Carte bibliothèque",
                 "Abonnement métro",
                 "Passeport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Carte d'assurance maladie."
+              "question": "« Tessera sanitaria » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Santé et services"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse documentaire",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Termes normatifs typiques des consignes.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lire « Divieto » et « Obbligatorio » dans le même règlement :",
               "options": [
                 "Interdiction et obligation coexistent",
                 "Texte purement narratif",
                 "Vocabulaire prescriptif",
                 "Texte poétique"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Termes normatifs typiques des consignes."
+              "question": "Lire « Divieto » et « Obbligatorio » dans le même règlement :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un horaire « dalle 8 alle 13 » dure :",
-              "options": ["5 heures", "8 heures", "13 minutes", "1 heure"],
               "correctAnswers": [0],
-              "explanation": "De 8 h à 13 h = 5 h."
+              "explanation": "De 8 h à 13 h = 5 h.",
+              "id": "q2",
+              "options": ["5 heures", "8 heures", "13 minutes", "1 heure"],
+              "question": "Un horaire « dalle 8 alle 13 » dure :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Mese » = mois.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« €/mese » dans une annonce :",
               "options": [
                 "Prix par mois",
                 "Prix par jour",
                 "Prix à l'heure",
                 "Gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Mese » = mois."
+              "question": "« €/mese » dans une annonce :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Confronta » = comparer/voir.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Cfr. allegato » renvoie :",
               "options": [
                 "Voir pièce jointe",
                 "Ignorer le texte",
                 "Supprimer le dossier",
                 "Traduire en anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Confronta » = comparer/voir."
+              "question": "« Cfr. allegato » renvoie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Clause de réserve.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Salvo imprevisti » :",
               "options": [
                 "Sauf imprévus",
                 "Sans exception",
                 "Définitivement",
                 "Illégalement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Clause de réserve."
+              "question": "« Salvo imprevisti » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Institution officielle.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Document avec logo PA et « URP » :",
               "options": [
                 "Administration publique",
                 "Boutique mode",
                 "Club sportif privé",
                 "Film"
               ],
-              "correctAnswers": [0],
-              "explanation": "Institution officielle."
+              "question": "Document avec logo PA et « URP » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "I = un.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« I » en chiffres romains sur un monument :",
               "options": ["1", "5", "10", "100"],
-              "correctAnswers": [0],
-              "explanation": "I = un."
+              "question": "« I » en chiffres romains sur un monument :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Attention / remarquez.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« NB: » en note :",
               "options": [
                 "Nota bene",
                 "Non bis",
                 "Nulla bene",
                 "Nova biblioteca"
               ],
-              "correctAnswers": [0],
-              "explanation": "Attention / remarquez."
+              "question": "« NB: » en note :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse administrative.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Inférer le ton de « La ringraziamo per la collaborazione » :",
               "options": [
                 "Remerciement formel",
                 "Menace",
                 "Blague",
                 "Ordre brutal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politesse administrative."
+              "question": "Inférer le ton de « La ringraziamo per la collaborazione » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compréhension fine du sens et du registre.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif principal de la lecture documentaire au bac :",
               "options": [
                 "Comprendre infos explicites et implicites",
                 "Recopier sans comprendre",
                 "Ignorer le contexte",
                 "Traduire mot à mot seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compréhension fine du sens et du registre."
+              "question": "Objectif principal de la lecture documentaire au bac :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse documentaire"
         }
-      ]
+      ],
+      "title": "Lire un document court"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Un repère de civilisation",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Unité et identité",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "1861 : royaume d'Italie unifié après le Risorgimento.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'Italia unita (1861) associe :",
               "options": [
                 "Processus d'unification politique",
                 "Chute de l'Empire romain en 476",
                 "Risorgimento",
                 "Création de l'UE"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "1861 : royaume d'Italie unifié après le Risorgimento."
+              "question": "L'Italia unita (1861) associe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Capitale actuelle de l'Italie :",
-              "options": ["Milan", "Rome", "Florence", "Turin"],
               "correctAnswers": [1],
-              "explanation": "Roma est la capitale depuis 1871."
+              "explanation": "Roma est la capitale depuis 1871.",
+              "id": "q2",
+              "options": ["Milan", "Rome", "Florence", "Turin"],
+              "question": "Capitale actuelle de l'Italie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Drapeau national italien.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Tricolore » désigne :",
               "options": [
                 "Drapeau vert-blanc-rouge",
                 "Hymne seul",
                 "Monnaie",
                 "Carte régionale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Drapeau national italien."
+              "question": "« Tricolore » désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Referendum instituant la République.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Fête nationale : 2 giugno commémore :",
               "options": [
                 "République (1946)",
                 "Unité (1861)",
                 "Libération (1945)",
                 "Traité de Rome (1957)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Referendum instituant la République."
+              "question": "Fête nationale : 2 giugno commémore :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hymne officiel depuis 1946.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Hymne :",
               "options": [
                 "Fratelli d'Italia",
                 "La Marseillaise",
                 "God Save the King",
                 "Ciao bella"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hymne officiel depuis 1946."
+              "question": "Hymne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'italiano est langue de l'État.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Langue officielle :",
               "options": ["Italien", "Latin seul", "Français", "Allemand"],
-              "correctAnswers": [0],
-              "explanation": "L'italiano est langue de l'État."
+              "question": "Langue officielle :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Monnaie depuis 2002 :",
-              "options": ["Lire", "Euro", "Dollar", "Franc"],
               "correctAnswers": [1],
-              "explanation": "Adoption de l'euro."
+              "explanation": "Adoption de l'euro.",
+              "id": "q7",
+              "options": ["Lire", "Euro", "Dollar", "Franc"],
+              "question": "Monnaie depuis 2002 :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "République depuis 1946.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Forme d'État actuelle :",
               "options": [
                 "Monarchie",
                 "République parlementaire",
                 "Dictature",
                 "Empire"
               ],
-              "correctAnswers": [1],
-              "explanation": "République depuis 1946."
+              "question": "Forme d'État actuelle :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Figures clés de l'unification.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Cavour, Garibaldi, Mazzini relèvent du :",
               "options": [
                 "Risorgimento",
                 "Futurisme",
                 "Baroque seul",
                 "Renaissance florentine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figures clés de l'unification."
+              "question": "Cavour, Garibaldi, Mazzini relèvent du :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Expression affective pour l'Italie.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Bel paese » évoque souvent :",
               "options": [
                 "Fierté du paysage et patrimoine",
                 "Désert",
                 "Pôle Nord",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression affective pour l'Italie."
+              "question": "« Bel paese » évoque souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Unité et identité"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Géographie humaine",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Sud italien avec écarts de développement.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Le « Mezzogiorno » renvoie à :",
               "options": [
                 "Sud de l'Italie péninsulaire",
                 "Alpes",
                 "Sud et enjeux économiques historiques",
                 "Sicile seule au sens strict"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Sud italien avec écarts de développement."
+              "question": "Le « Mezzogiorno » renvoie à :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cœur industriel du Nord.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Triangolo industriale » associe :",
               "options": [
                 "Milano-Torino-Genova",
                 "Rome-Naples",
                 "Venise seule",
                 "Palerme-Cagliari"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cœur industriel du Nord."
+              "question": "« Triangolo industriale » associe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux grandes îles régions.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Îles majeures :",
               "options": [
                 "Sicile et Sardaigne",
                 "Corse et Malte",
                 "Crète",
                 "Ibiza"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux grandes îles régions."
+              "question": "Îles majeures :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vésuve domine la baie de Naples.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Volcan emblématique près de Naples :",
               "options": ["Vésuve", "Mont Blanc", "Kilauea", "Aucun"],
-              "correctAnswers": [0],
-              "explanation": "Vésuve domine la baie de Naples."
+              "question": "Volcan emblématique près de Naples :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Principal fleuve italien.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Po :",
               "options": ["Fleuve du Nord", "Montagne", "Désert", "Lac"],
-              "correctAnswers": [0],
-              "explanation": "Principal fleuve italien."
+              "question": "Po :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "États souverains sur le territoire.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "San Marino et Vatican :",
               "options": [
                 "Micro-États enclavés",
                 "Régions françaises",
                 "Ports grecs",
                 "Départements"
               ],
-              "correctAnswers": [0],
-              "explanation": "États souverains sur le territoire."
+              "question": "San Marino et Vatican :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Villes musées et monuments.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Rome, Florence, Venise illustrent :",
               "options": [
                 "Patrimoine et villes d'art",
                 "Zones industrielles seules",
                 "Steppes",
                 "Pôles pétroliers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Villes musées et monuments."
+              "question": "Rome, Florence, Venise illustrent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Apennins et zones à risque.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Séismes en Italie :",
               "options": [
                 "Risque géologique fréquent",
                 "Impossible",
                 "Absents du Sud",
                 "Uniquement en mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apennins et zones à risque."
+              "question": "Séismes en Italie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Alpes marquent la frontière nord-ouest.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Frontière alpine avec la France :",
               "options": [
                 "Mont Blanc / cols alpins",
                 "Pyrénées",
                 "Rhine seul",
                 "Aucune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alpes marquent la frontière nord-ouest."
+              "question": "Frontière alpine avec la France :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tendances démographiques contemporaines.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Vieillissement et faible natalité :",
               "options": [
                 "Défis démographiques actuels",
                 "Inexistants",
                 "Typiques du XIXe seul",
                 "Uniquement au Nord"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tendances démographiques contemporaines."
+              "question": "Vieillissement et faible natalité :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Géographie humaine"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Antiquité et héritage",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Empire et République : droit, latin, infrastructures.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Rome antique a légué :",
               "options": [
                 "Droit et urbanisme",
                 "Langue latine",
                 "Rien à l'Europe",
                 "Théâtre grec exclusivement"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Empire et République : droit, latin, infrastructures."
+              "question": "Rome antique a légué :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule emblématique de Rome.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Senatus Populusque Romanus » (SPQR) :",
               "options": [
                 "Sénat et peuple romain",
                 "Société secrète",
                 "Monnaie grecque",
                 "Temple égyptien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule emblématique de Rome."
+              "question": "« Senatus Populusque Romanus » (SPQR) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Amphithéâtre flavien.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Colisée servait surtout :",
               "options": [
                 "Spectacles publics",
                 "Banque",
                 "Mairie moderne",
                 "Aéroport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Amphithéâtre flavien."
+              "question": "Colisée servait surtout :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Archéologie exceptionnelle (79 ap. J.-C.).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pompéi :",
               "options": [
                 "Ville ensevelie par le Vésuve",
                 "Capitale actuelle",
                 "Île grecque",
                 "Fort médiéval"
               ],
-              "correctAnswers": [0],
-              "explanation": "Archéologie exceptionnelle (79 ap. J.-C.)."
+              "question": "Pompéi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Classique de la littérature latine.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Virgile, auteur de l'« Énéide » :",
               "options": [
                 "Poète latin",
                 "Peintre baroque",
                 "Roi savoyard",
                 "Explorateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Classique de la littérature latine."
+              "question": "Virgile, auteur de l'« Énéide » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Artère routière antique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Voie Appia :",
               "options": ["Route romaine", "Rivière", "Palais", "Statue"],
-              "correctAnswers": [0],
-              "explanation": "Artère routière antique."
+              "question": "Voie Appia :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère chronologique majeur.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Chute Empire romain d'Occident (475/476) :",
               "options": [
                 "Fin d'une ère politique",
                 "Début Risorgimento",
                 "Unité 1861",
                 "République 1946"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repère chronologique majeur."
+              "question": "Chute Empire romain d'Occident (475/476) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Architecture romaine célèbre.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Panthéon (Rome) :",
               "options": [
                 "Temple puis église, coupole",
                 "Stade moderne",
                 "Gare",
                 "Usine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Architecture romaine célèbre."
+              "question": "Panthéon (Rome) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dont l'italien.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Latin vulgaire a contribué à :",
               "options": [
                 "Naissance des langues romanes",
                 "Le sanskrit",
                 "Le russe",
                 "Le japonais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dont l'italien."
+              "question": "Latin vulgaire a contribué à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Patrimoine UNESCO.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Mosaïques de Ravenne :",
               "options": [
                 "Art paléochrétien/byzantin",
                 "Street art",
                 "Pop art",
                 "Cubisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine UNESCO."
+              "question": "Mosaïques de Ravenne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Antiquité et héritage"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Renaissance",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Florence : arts, humanisme et famille Médicis.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Florence au Quattrocento :",
               "options": [
                 "Berceau de la Renaissance",
                 "Capitale actuelle de l'Italie",
                 "Mécénat des Médicis",
                 "Centre du fascisme uniquement"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Florence : arts, humanisme et famille Médicis."
+              "question": "Florence au Quattrocento :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peintre, inventeur, humaniste.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Léonard de Vinci, repère :",
               "options": [
                 "Artiste et savant",
                 "Empereur romain",
                 "Dictateur XXe",
                 "Chanteur pop"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peintre, inventeur, humaniste."
+              "question": "Léonard de Vinci, repère :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Génie de la Renaissance.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Michel-Ange : David, Chapelle Sixtine :",
               "options": [
                 "Sculpture et fresques",
                 "Romans seuls",
                 "Opéra",
                 "Cinéma"
               ],
-              "correctAnswers": [0],
-              "explanation": "Génie de la Renaissance."
+              "question": "Michel-Ange : David, Chapelle Sixtine :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Retour aux sources classiques.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Humanisme valorise :",
               "options": [
                 "L'homme, les lettres antiques",
                 "Le rejet de l'Antiquité",
                 "La guerre seule",
                 "L'analphabétisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Retour aux sources classiques."
+              "question": "Humanisme valorise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Famille protectrice des créateurs.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Mécénat des Médicis à Florence :",
               "options": [
                 "Soutien aux arts",
                 "Interdit de peindre",
                 "Exil des artistes",
                 "Destruction musées"
               ],
-              "correctAnswers": [0],
-              "explanation": "Famille protectrice des créateurs."
+              "question": "Mécénat des Médicis à Florence :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Grande galerie d'art.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Uffizi » :",
               "options": ["Musée florentin", "Stade", "Port", "Prison"],
-              "correctAnswers": [0],
-              "explanation": "Grande galerie d'art."
+              "question": "« Uffizi » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Brunelleschi, Alberti…",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Perspective en peinture :",
               "options": [
                 "Innovation Renaissance",
                 "Technique égyptienne seule",
                 "Abstraction XXe",
                 "Hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Brunelleschi, Alberti…"
+              "question": "Perspective en peinture :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réflexion sur le pouvoir.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Machiavel, « Il Principe » :",
               "options": [
                 "Traité politique",
                 "Poème épique",
                 "Cookbook",
                 "Opéra"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réflexion sur le pouvoir."
+              "question": "Machiavel, « Il Principe » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "République marchande et grands peintres.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Venise à la Renaissance :",
               "options": [
                 "Commerce et art",
                 "Désert",
                 "Sans peinture",
                 "Capitale 1861"
               ],
-              "correctAnswers": [0],
-              "explanation": "République marchande et grands peintres."
+              "question": "Venise à la Renaissance :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Master de la Haute Renaissance.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Raphaël :",
               "options": [
                 "Peintre des Stanze vaticanes",
                 "Sculpteur baroque seul",
                 "Compositeur",
                 "Architecte gothique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Master de la Haute Renaissance."
+              "question": "Raphaël :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Renaissance"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "XXe siècle et société",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Après Mussolini : libération puis référendum monarchie/république.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Libération italienne (1945) et République (1946) :",
               "options": [
                 "Fin du régime fasciste",
                 "Unité du Risorgimento",
                 "Naissance de la République",
                 "Adhésion euro immédiate"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Après Mussolini : libération puis référendum monarchie/république."
+              "question": "Libération italienne (1945) et République (1946) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dictature du Partito Nazionale Fascista.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Mussolini et le fascisme :",
               "options": [
                 "Régime autoritaire 1922-1943",
                 "Renaissance",
                 "République actuelle",
                 "Empire romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dictature du Partito Nazionale Fascista."
+              "question": "Mussolini et le fascisme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Terrorisme et tensions des années de plomb.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Anni di piombo » évoque :",
               "options": [
                 "Violence politique des années 1970",
                 "Renaissance",
                 "Guerre mondiale I seule",
                 "Tourisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terrorisme et tensions des années de plomb."
+              "question": "« Anni di piombo » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fondation européenne signée à Rome.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Traité de Rome (1957) :",
               "options": [
                 "Origine CEE/Europe",
                 "Unité italienne",
                 "Fin fascisme",
                 "Bac 2020"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fondation européenne signée à Rome."
+              "question": "Traité de Rome (1957) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fellini et modernité romaine.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Dolce vita » (cinéma) renvoie à :",
               "options": [
                 "Rome des années 60",
                 "Moyen Âge",
                 "Alpes",
                 "Antiquité seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fellini et modernité romaine."
+              "question": "« Dolce vita » (cinéma) renvoie à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rossellini, De Sica…",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Neoréalisme italien :",
               "options": [
                 "Cinéma d'après-guerre",
                 "Opéra baroque",
                 "Futurisme peinture seule",
                 "Comédie US"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rossellini, De Sica…"
+              "question": "Neoréalisme italien :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Premier vote des femmes en 1946.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Femmes et droit de vote (1946) :",
               "options": [
                 "Suffrage lors du référendum",
                 "Jamais voté",
                 "1911",
                 "2000"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier vote des femmes en 1946."
+              "question": "Femmes et droit de vote (1946) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Diversité et débats contemporains.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Immigration récente en Italie :",
               "options": [
                 "Enjeu sociétal majeur",
                 "Inexistante",
                 "Uniquement XIXe",
                 "Interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversité et débats contemporains."
+              "question": "Immigration récente en Italie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mode, gastronomie, industrie créative.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Made in Italy » symbolise :",
               "options": [
                 "Excellence artisanale et design",
                 "Agriculture seule",
                 "Guerre",
                 "Silence médiatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mode, gastronomie, industrie créative."
+              "question": "« Made in Italy » symbolise :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre juridique de la République.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Constitution italienne (1948) :",
               "options": [
                 "Texte fondamental républicain",
                 "Loi scolaire seule",
                 "Traité NATO",
                 "Hymne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre juridique de la République."
+              "question": "Constitution italienne (1948) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "XXe siècle et société"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Littérature et pensée",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Dante consacre l'italien littéraire ; la Comédie est écrite en florentin.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dante, « Divina Commedia » :",
               "options": [
                 "Œuvre fondatrice en italien",
                 "Texte en langue toscane",
                 "Journal sportif",
                 "Manuel de cuisine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dante consacre l'italien littéraire ; la Comédie est écrite en florentin."
+              "question": "Dante, « Divina Commedia » :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Humaniste et lyrique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Petrarque :",
               "options": [
                 "Poète du Canzoniere",
                 "Sculpteur",
                 "General",
                 "Chef"
               ],
-              "correctAnswers": [0],
-              "explanation": "Humaniste et lyrique."
+              "question": "Petrarque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Récits de la peste florentine.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Boccace, « Decameron » :",
               "options": [
                 "Recueil de nouvelles",
                 "Épopée",
                 "Tragédie grecque",
                 "Opéra"
               ],
-              "correctAnswers": [0],
-              "explanation": "Récits de la peste florentine."
+              "question": "Boccace, « Decameron » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Canti » et mélancolie.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Leopardi, XIXe :",
               "options": [
                 "Poète pessimiste romantique",
                 "Peintre futuriste",
                 "Dictateur",
                 "Jockey"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Canti » et mélancolie."
+              "question": "Leopardi, XIXe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Classique du roman italien.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Manzoni, « I promessi sposi » :",
               "options": [
                 "Roman historique national",
                 "Poème épique",
                 "Journal",
                 "Pièce grecque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Classique du roman italien."
+              "question": "Manzoni, « I promessi sposi » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nobel 1934 ; « Six personnages… ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Pirandello :",
               "options": [
                 "Théâtre et relativité identitaire",
                 "Opéra seul",
                 "Peinture",
                 "Architecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nobel 1934 ; « Six personnages… »."
+              "question": "Pirandello :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Littérature contemporaine inventive.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Calvino, XXe :",
               "options": [
                 "Auteur du Baron perché",
                 "Empereur romain",
                 "Chanteur",
                 "Pape"
               ],
-              "correctAnswers": [0],
-              "explanation": "Littérature contemporaine inventive."
+              "question": "Calvino, XXe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Succès mondial ; sémiotique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Umberto Eco, « Le Nom de la rose » :",
               "options": [
                 "Roman médiéval et énigme",
                 "Cookbook",
                 "Hymne",
                 "BD"
               ],
-              "correctAnswers": [0],
-              "explanation": "Succès mondial ; sémiotique."
+              "question": "Umberto Eco, « Le Nom de la rose » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réflexion sur hégémonie culturelle.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Gramsci :",
               "options": [
                 "Penseur marxiste des Quaderni",
                 "Peintre",
                 "Roi",
                 "Explorateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réflexion sur hégémonie culturelle."
+              "question": "Gramsci :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Italie présente au palmarès Nobel.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Nobel de littérature italien :",
               "options": [
                 "Plusieurs lauréats (Dario Fo, etc.)",
                 "Aucun jamais",
                 "Uniquement Dante vivant",
                 "Uniquement français"
               ],
-              "correctAnswers": [0],
-              "explanation": "Italie présente au palmarès Nobel."
+              "question": "Nobel de littérature italien :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Littérature et pensée"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Arts et patrimoine",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "L'Italie compte de très nombreux sites répartis sur tout le territoire.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Patrimoine UNESCO en Italie :",
               "options": [
                 "Nombreux sites classés",
                 "Aucun site",
                 "Diversité régionale du patrimoine",
                 "Uniquement plages"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "L'Italie compte de très nombreux sites répartis sur tout le territoire."
+              "question": "Patrimoine UNESCO en Italie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Opéra italien :",
-              "options": ["Verdi, Puccini", "Jazz US seul", "K-pop", "Silence"],
               "correctAnswers": [0],
-              "explanation": "La Scala, tradition lyrique."
+              "explanation": "La Scala, tradition lyrique.",
+              "id": "q2",
+              "options": ["Verdi, Puccini", "Jazz US seul", "K-pop", "Silence"],
+              "question": "Opéra italien :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Place Saint-Pierre, fontaines.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Baroque romain (Bernini) :",
               "options": [
                 "Sculpture et architecture dynamiques",
                 "Gothique",
                 "Art rupestre",
                 "Minimalisme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Place Saint-Pierre, fontaines."
+              "question": "Baroque romain (Bernini) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vitesse, modernité, manifeste 1909.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Futurisme (Marinetti) :",
               "options": [
                 "Mouvement avant-gardiste XXe",
                 "Renaissance",
                 "Néoclassicisme seul",
                 "Romantisme anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vitesse, modernité, manifeste 1909."
+              "question": "Futurisme (Marinetti) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rendez-vous artistique majeur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Venise Biennale :",
               "options": [
                 "Exposition internationale d'art",
                 "Marché poisson",
                 "Match rugby",
                 "Parlement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rendez-vous artistique majeur."
+              "question": "Venise Biennale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mostra et David di Donatello.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Cinéma : Palme/César — Italie :",
               "options": [
                 "Mostra de Venise, Oscars italiens",
                 "Aucun festival",
                 "Hollywood seul",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mostra et David di Donatello."
+              "question": "Cinéma : Palme/César — Italie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Alessi, Olivetti, Memphis…",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Design italien (Années 60) :",
               "options": [
                 "Mobilier et industrie créative",
                 "Aucun design",
                 "Copie seule",
                 "Guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alessi, Olivetti, Memphis…"
+              "question": "Design italien (Années 60) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Conservation exceptionnelle.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Pompei et Herculanum :",
               "options": [
                 "Sites archéologiques UNESCO",
                 "Stades",
                 "Usines",
                 "Ports actifs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation exceptionnelle."
+              "question": "Pompei et Herculanum :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Orient et Occident.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Basilique Saint-Marc (Venise) :",
               "options": [
                 "Byzantin et mosaïques",
                 "Gothique pur",
                 "Sans art",
                 "Moderne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Orient et Occident."
+              "question": "Basilique Saint-Marc (Venise) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tourisme et mémoire collective.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Restaurer le patrimoine en Italie :",
               "options": [
                 "Enjeu économique et identitaire",
                 "Interdit",
                 "Sans intérêt",
                 "Unique privé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tourisme et mémoire collective."
+              "question": "Restaurer le patrimoine en Italie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Arts et patrimoine"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Gastronomie et territoires",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Mouvement pour alimentation durable et identités locales.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Slow Food » né en Italie :",
               "options": [
                 "Défense du bon manger local",
                 "Fast-food industriel",
                 "Mouvement né à Bra (Piémont)",
                 "Rejet de toute agriculture"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Mouvement pour alimentation durable et identités locales."
+              "question": "« Slow Food » né en Italie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Parmigiano Reggiano :",
-              "options": ["Fromage DOP", "Poisson", "Pâtes sèches", "Vin"],
               "correctAnswers": [0],
-              "explanation": "Produit protégé d'Emilie-Romagne."
+              "explanation": "Produit protégé d'Emilie-Romagne.",
+              "id": "q2",
+              "options": ["Fromage DOP", "Poisson", "Pâtes sèches", "Vin"],
+              "question": "Parmigiano Reggiano :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pizza napoletana reconnue culture immatérielle.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Neapolitan pizza (tradition) :",
               "options": [
                 "Patrimoine UNESCO (art des pizzaioli)",
                 "Plat inventé en France",
                 "Sans tomate",
                 "Interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pizza napoletana reconnue culture immatérielle."
+              "question": "Neapolitan pizza (tradition) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Riz crémeux jaune typique de Milan.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Risotto alla milanese :",
               "options": [
                 "Spécialité lombarde au safran",
                 "Dessert sicilien",
                 "Soupe grecque",
                 "Fromage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Riz crémeux jaune typique de Milan."
+              "question": "Risotto alla milanese :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Zone viticole célèbre.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Chianti :",
               "options": [
                 "Vin de Toscane",
                 "Fromage",
                 "Huile seule",
                 "Eau minérale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Zone viticole célèbre."
+              "question": "Chianti :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Charcuterie emblématique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Prosciutto di Parma :",
               "options": ["Jambon cru", "Pâtes", "Glace", "Café"],
-              "correctAnswers": [0],
-              "explanation": "Charcuterie emblématique."
+              "question": "Prosciutto di Parma :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Spritz, prosecco, amuse-bouches.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Aperitivo italien :",
               "options": [
                 "Rituel social avant le repas",
                 "Petit-déjeuner seul",
                 "Dîner de Noël",
                 "Jeûne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spritz, prosecco, amuse-bouches."
+              "question": "Aperitivo italien :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Protection des produits typiques.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "DOP / IGP :",
               "options": [
                 "Labels de qualité européens",
                 "Marques de voiture",
                 "Partis politiques",
                 "Stades"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protection des produits typiques."
+              "question": "DOP / IGP :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Spécialité côtière, surtout Campanie.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Limoncello :",
               "options": ["Liqueur de citron (Sud)", "Fromage", "Pâtes", "Thé"],
-              "correctAnswers": [0],
-              "explanation": "Spécialité côtière, surtout Campanie."
+              "question": "Limoncello :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure classique du déjeuner/dîner.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Repas italien type :",
               "options": [
                 "Primo, secondo, contorno",
                 "Un seul plat toujours",
                 "Sans légumes jamais",
                 "Sans pain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure classique du déjeuner/dîner."
+              "question": "Repas italien type :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Gastronomie et territoires"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Médias et citoyenneté",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Grands quotidiens nationaux et pluralisme.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Presse italienne (repères) :",
               "options": [
                 "Corriere della Sera, Repubblica",
                 "Un seul journal d'État",
                 "Presse écrite encore influente",
                 "Aucun débat public"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Grands quotidiens nationaux et pluralisme."
+              "question": "Presse italienne (repères) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Radiotelevisione italiana.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "RAI :",
               "options": [
                 "Service public audiovisuel",
                 "Club de foot",
                 "Banque",
                 "Université"
               ],
-              "correctAnswers": [0],
-              "explanation": "Radiotelevisione italiana."
+              "question": "RAI :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rendez-vous musical médiatique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Sanremo (Festival) :",
               "options": [
                 "Concours de chanson",
                 "Opéra",
                 "Élection présidentielle",
                 "Marathon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rendez-vous musical médiatique."
+              "question": "Sanremo (Festival) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Identifiant administratif obligatoire.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Codice fiscale :",
               "options": [
                 "Numéro fiscal personnel",
                 "Code postal",
                 "Plaque voiture",
                 "Hymne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identifiant administratif obligatoire."
+              "question": "Codice fiscale :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Citoyenneté démocratique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Voter en Italie (18 ans) :",
               "options": [
                 "Droit de vote actif",
                 "Interdit",
                 "50 ans minimum",
                 "Réservé hommes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Citoyenneté démocratique."
+              "question": "Voter en Italie (18 ans) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Camera dei deputati et Senato.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Parlement bicaméral :",
               "options": [
                 "Chambre et Sénat",
                 "Une seule chambre",
                 "Monarchie",
                 "Conseil municipal seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Camera dei deputati et Senato."
+              "question": "Parlement bicaméral :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rôle d'arbitrage et représentation.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Président de la République :",
               "options": [
                 "Chef de l'État",
                 "Chef du gouvernement seul",
                 "Maire de Rome",
                 "Pape"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rôle d'arbitrage et représentation."
+              "question": "Président de la République :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vallée d'Aoste, Sicile, etc. : statuts particuliers.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Régions (autonomie) :",
               "options": [
                 "Compétences partagées avec l'État",
                 "Inexistantes",
                 "Uniquement Rome",
                 "Étrangères"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vallée d'Aoste, Sicile, etc. : statuts particuliers."
+              "question": "Régions (autonomie) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vérification des sources en terminale.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Fake news : « bufala » / désinfo :",
               "options": [
                 "Enjeu des médias sociaux",
                 "Absent d'Italie",
                 "Loi du silence",
                 "Uniquement TV"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vérification des sources en terminale."
+              "question": "Fake news : « bufala » / désinfo :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débats climat et citoyenneté.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Jeunesse et engagement (Greta, Fridays) aussi en Italie :",
               "options": [
                 "Mobilisation écologique",
                 "Interdit",
                 "Sans écho",
                 "Antique seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débats climat et citoyenneté."
+              "question": "Jeunesse et engagement (Greta, Fridays) aussi en Italie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Médias et citoyenneté"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse civilisation",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "1861, 1946, 1957 : étapes distinctes d'un ancrage national puis européen.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Relier Risorgimento, République et UE :",
               "options": [
                 "Construction politique progressive",
                 "Même date unique",
                 "Étape européenne après-guerre",
                 "Uniquement art"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "1861, 1946, 1957 : étapes distinctes d'un ancrage national puis européen."
+              "question": "Relier Risorgimento, République et UE :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Image internationale de l'Italie.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Bel Paese » et tourisme :",
               "options": [
                 "Atouts culturels et paysagers",
                 "Désert total",
                 "Sans monuments",
                 "Fermé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Image internationale de l'Italie."
+              "question": "« Bel Paese » et tourisme :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Toscane et médias unifient, dialectes vivants.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Dialectes vs italien standard :",
               "options": [
                 "Coexistence régionale",
                 "Un seul dialecte",
                 "Italien interdit",
                 "Latin parlé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Toscane et médias unifient, dialectes vivants."
+              "question": "Dialectes vs italien standard :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Débat citoyen et œuvres (Saviano…).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Mafia et antimafia (repère) :",
               "options": [
                 "Enjeu de société et de droit",
                 "Légende seule",
                 "Absent du Sud",
                 "Thème scolaire interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat citoyen et œuvres (Saviano…)."
+              "question": "Mafia et antimafia (repère) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Euro, Mondial, rivalités de clubs.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Football et identité (calcio) :",
               "options": [
                 "Passion nationale (Squadra Azzurra)",
                 "Sport inconnu",
                 "Interdit",
                 "US seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Euro, Mondial, rivalités de clubs."
+              "question": "Football et identité (calcio) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lateran, débats bioéthique et société.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Église catholique et laïcité :",
               "options": [
                 "Relations historiques avec l'État",
                 "État théocratique actuel",
                 "Religion absente",
                 "Islam officiel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lateran, débats bioéthique et société."
+              "question": "Église catholique et laïcité :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nord dynamique, recherche et design.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Innovation (Start-up, Milan) :",
               "options": [
                 "Économie contemporaine diversifiée",
                 "Uniquement agriculture",
                 "Sans universités",
                 "Fermée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nord dynamique, recherche et design."
+              "question": "Innovation (Start-up, Milan) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Compétence terminale : croiser texte et culture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Comparer document et repère culturel :",
               "options": [
                 "Contextualiser date et auteur",
                 "Ignorer l'histoire",
                 "Traduire sans lire",
                 "Copier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétence terminale : croiser texte et culture."
+              "question": "Comparer document et repère culturel :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Langue de culture, immigration, Swiss Ticino.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Italophonie dans le monde :",
               "options": [
                 "Communautés et enseignement L2",
                 "Inexistante",
                 "Latin seul",
                 "Un pays"
               ],
-              "correctAnswers": [0],
-              "explanation": "Langue de culture, immigration, Swiss Ticino."
+              "question": "Italophonie dans le monde :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture active et civilisation au programme de terminale.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif du chapitre « Culture et documents » :",
               "options": [
                 "Comprendre l'Italie par textes et repères",
                 "Apprendre seulement des dates",
                 "Oublier la langue",
                 "Reciter sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture active et civilisation au programme de terminale."
+              "question": "Objectif du chapitre « Culture et documents » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse civilisation"
         }
-      ]
+      ],
+      "title": "Un repère de civilisation"
     }
-  ]
+  ],
+  "year": "terminale"
 }

@@ -2,6 +2,7 @@ import { splitDiagramLines } from "../core/text.js"
 import { flowchartHorizontalLabelRankGap, flowchartLabelWidth } from "./labels.js"
 import type { FlowchartDiagramRenderOptions } from "./options.js"
 import { avoidFlowchartFrameBorders, routeFlowchartEdges } from "./routing.js"
+import { DiagramLayoutError } from "../diagnostics.js"
 import type {
   FlowchartDiagram,
   FlowchartDirection,
@@ -184,7 +185,7 @@ function layoutLocalSubgraphDirections(
             break search
           }
         }
-        if (!found) throw new Error(`Subgraph ${subgraph.id} has no collision-free responsive position`)
+        if (!found) throw new DiagramLayoutError(`Subgraph ${subgraph.id} has no collision-free responsive position`)
       }
     }
 

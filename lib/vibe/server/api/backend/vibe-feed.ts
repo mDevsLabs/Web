@@ -80,9 +80,6 @@ export function registerVibeFeedRoutes(
   if ((app as any).__vibe_feed_registered) return;
   (app as any).__vibe_feed_registered = true;
 
-  // Initialisation paresseuse des colonnes critiques en tâche de fond
-  ensurePostColumns().catch(() => {});
-
   // 1. TIMELINE FEED
   const handleFeed = async (c: any) => {
     try {

@@ -153,6 +153,7 @@ export const quizzlyProfile = pgTable("QuizzlyProfile", {
     .$type<Record<string, unknown>>()
     .notNull()
     .default({}),
+  displayName: varchar("displayName", { length: 40 }),
   gems: integer("gems").notNull().default(0),
   hearts: integer("hearts").notNull().default(5),
   heartsUpdatedAt: timestamp("heartsUpdatedAt").notNull().defaultNow(),
@@ -160,6 +161,10 @@ export const quizzlyProfile = pgTable("QuizzlyProfile", {
   league: varchar("league", { length: 12 }).notNull().default("bronze"),
   leagueShieldWeek: varchar("leagueShieldWeek", { length: 8 }),
   modelId: text("modelId"),
+  preferences: jsonb("preferences")
+    .$type<Record<string, unknown>>()
+    .notNull()
+    .default({}),
   schoolYear: varchar("schoolYear", { length: 12 }).notNull().default("6e"),
   streakBest: integer("streakBest").notNull().default(0),
   streakCount: integer("streakCount").notNull().default(0),
@@ -296,15 +301,30 @@ export type QuizzlyUserSyntheseRow = InferSelectModel<
   typeof quizzlyUserSynthese
 >;
 
+export type QuizzlyErrorCardMetadata = {
+  answer: string;
+  explanation?: string;
+  hint?: string;
+  question: string;
+  quizId?: string;
+  subjectId?: string;
+  subjectLabel: string;
+  title: string;
+};
+
 export const quizzlyCardReview = pgTable(
   "QuizzlyCardReview",
   {
     cardId: varchar("cardId", { length: 160 }).notNull(),
+    cardMetadata: jsonb("cardMetadata").$type<QuizzlyErrorCardMetadata>(),
+    difficulty: doublePrecision("difficulty").notNull().default(5),
     dueAt: timestamp("dueAt").notNull().defaultNow(),
     ease: doublePrecision("ease").notNull().default(2.5),
     intervalDays: integer("intervalDays").notNull().default(0),
+    lapses: integer("lapses").notNull().default(0),
     lastGrade: smallint("lastGrade").notNull().default(0),
     repetitions: integer("repetitions").notNull().default(0),
+    stability: doublePrecision("stability").notNull().default(1),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     userId: text("userId").notNull(),
   },
@@ -317,9 +337,126 @@ export const quizzlyCardReview = pgTable(
   })
 );
 
+export type QuizzlyExamQuestionRef = {
+  quizId: string;
+  questionId: string;
+  subjectId: string;
+  subjectLabel: string;
+  title: string;
+};
+
+export const quizzlyExamSession = pgTable(
+  "QuizzlyExamSession",
+  {
+    answers: jsonb("answers")
+      .$type<
+        Array<{
+          questionId: string;
+          selectedIndexes: number[];
+          value?: unknown;
+        }>
+      >()
+      .notNull()
+      .default([]),
+    completedAt: timestamp("completedAt"),
+    durationSeconds: integer("durationSeconds").notNull().default(1800),
+    examType: varchar("examType", { length: 24 }).notNull(),
+    expiresAt: timestamp("expiresAt").notNull(),
+    gemsAwarded: integer("gemsAwarded").notNull().default(0),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    questionRefs: jsonb("questionRefs")
+      .$type<QuizzlyExamQuestionRef[]>()
+      .notNull()
+      .default([]),
+    score: integer("score"),
+    startedAt: timestamp("startedAt").notNull().defaultNow(),
+    status: varchar("status", { length: 16 }).notNull().default("in_progress"),
+    subjectIds: jsonb("subjectIds").$type<string[]>().notNull().default([]),
+    title: varchar("title", { length: 160 }).notNull(),
+    totalCount: integer("totalCount").notNull().default(20),
+    userId: text("userId").notNull(),
+    xpAwarded: integer("xpAwarded").notNull().default(0),
+  },
+  (table) => ({
+    userStatusIdx: index("QuizzlyExamSession_userId_status_idx").on(
+      table.userId,
+      table.status,
+      table.startedAt
+    ),
+  })
+);
+
+export type QuizzlyExamSession = InferSelectModel<typeof quizzlyExamSession>;
+
 export type QuizzlyCardReviewRow = InferSelectModel<typeof quizzlyCardReview>;
 
 export type QuizzlyQuizProgress = InferSelectModel<typeof quizzlyQuizProgress>;
+
+export type QuizzlyRevealedAnswer = {
+  correct: boolean;
+  expectedIndexes: number[];
+  expectedText?: string;
+  explanation: string;
+  givenIndexes: number[];
+  givenValue?: unknown;
+  heartDebited: boolean;
+  revealedAt: string;
+};
+
+// Tentatives granulaires Quizzly (migration 0128).
+// Assure l'idempotence de `phase: reveal` (aucun double débit de cœur) et
+// conserve l'historique réel des tentatives (programme, cours importés, examens).
+export const quizzlyQuizAttempt = pgTable(
+  "QuizzlyQuizAttempt",
+  {
+    answers: jsonb("answers")
+      .$type<
+        Array<{
+          questionId: string;
+          selectedIndexes: number[];
+          value?: unknown;
+        }>
+      >()
+      .notNull()
+      .default([]),
+    completedAt: timestamp("completedAt"),
+    correctCount: integer("correctCount").notNull().default(0),
+    durationMs: integer("durationMs"),
+    gemsAwarded: integer("gemsAwarded").notNull().default(0),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    mode: varchar("mode", { length: 20 }).notNull().default("standard"),
+    quizId: text("quizId").notNull(),
+    quizKind: varchar("quizKind", { length: 20 })
+      .notNull()
+      .default("curriculum"),
+    revealedAnswers: jsonb("revealedAnswers")
+      .$type<Record<string, QuizzlyRevealedAnswer>>()
+      .notNull()
+      .default({}),
+    startedAt: timestamp("startedAt").notNull().defaultNow(),
+    status: varchar("status", { length: 16 }).notNull().default("in_progress"),
+    subjectId: varchar("subjectId", { length: 40 }),
+    subjectLabel: varchar("subjectLabel", { length: 80 }),
+    title: varchar("title", { length: 160 }),
+    totalCount: integer("totalCount").notNull().default(10),
+    updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+    userId: text("userId").notNull(),
+    xpAwarded: integer("xpAwarded").notNull().default(0),
+  },
+  (table) => ({
+    completedIdx: index("QuizzlyQuizAttempt_userId_completedAt_idx").on(
+      table.userId,
+      table.completedAt
+    ),
+    lookupIdx: index("QuizzlyQuizAttempt_userId_quizId_status_idx").on(
+      table.userId,
+      table.quizId,
+      table.status
+    ),
+  })
+);
+
+export type QuizzlyQuizAttempt = InferSelectModel<typeof quizzlyQuizAttempt>;
 
 // Succès persistés (migration 0101). La clé composite garantit qu'un succès
 // n'est jamais écrit deux fois, même si deux requêtes le détectent ensemble.
@@ -501,6 +638,145 @@ export const quizzlyFollowMirror = pgTable(
 );
 
 export type QuizzlyFollowMirror = InferSelectModel<typeof quizzlyFollowMirror>;
+
+export const quizzlyGiftTransaction = pgTable(
+  "QuizzlyGiftTransaction",
+  {
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    fromUserId: text("fromUserId").notNull(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    itemId: varchar("itemId", { length: 64 }).notNull(),
+    itemLabel: varchar("itemLabel", { length: 80 }).notNull(),
+    message: varchar("message", { length: 240 }),
+    priceGems: integer("priceGems").notNull().default(0),
+    toUserId: text("toUserId").notNull(),
+  },
+  (table) => ({
+    toIdx: index("QuizzlyGiftTransaction_to_idx").on(
+      table.toUserId,
+      table.createdAt
+    ),
+  })
+);
+
+export const quizzlyChallenge = pgTable(
+  "QuizzlyChallenge",
+  {
+    challengerId: text("challengerId").notNull(),
+    challengerScore: integer("challengerScore"),
+    completedAt: timestamp("completedAt"),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    opponentId: text("opponentId").notNull(),
+    opponentScore: integer("opponentScore"),
+    quizId: text("quizId").notNull(),
+    quizTitle: varchar("quizTitle", { length: 160 }).notNull(),
+    status: varchar("status", { length: 20 }).notNull().default("pending"),
+    winnerId: text("winnerId"),
+  },
+  (table) => ({
+    usersIdx: index("QuizzlyChallenge_users_idx").on(
+      table.challengerId,
+      table.opponentId,
+      table.createdAt
+    ),
+  })
+);
+
+export const quizzlyPrivateLeague = pgTable(
+  "QuizzlyPrivateLeague",
+  {
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    inviteCode: varchar("inviteCode", { length: 16 }).notNull(),
+    name: varchar("name", { length: 80 }).notNull(),
+    ownerId: text("ownerId").notNull(),
+  },
+  (table) => ({
+    codeUq: uniqueIndex("QuizzlyPrivateLeague_code_uq").on(table.inviteCode),
+  })
+);
+
+export const quizzlyPrivateLeagueMember = pgTable(
+  "QuizzlyPrivateLeagueMember",
+  {
+    joinedAt: timestamp("joinedAt").notNull().defaultNow(),
+    leagueId: uuid("leagueId")
+      .notNull()
+      .references(() => quizzlyPrivateLeague.id, { onDelete: "cascade" }),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.leagueId, table.userId] }),
+  })
+);
+
+export const quizzlyClassroom = pgTable(
+  "QuizzlyClassroom",
+  {
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    inviteCode: varchar("inviteCode", { length: 16 }).notNull(),
+    name: varchar("name", { length: 120 }).notNull(),
+    schoolYear: varchar("schoolYear", { length: 12 }).notNull().default("3e"),
+    teacherId: text("teacherId").notNull(),
+  },
+  (table) => ({
+    codeUq: uniqueIndex("QuizzlyClassroom_code_uq").on(table.inviteCode),
+  })
+);
+
+export const quizzlyClassroomMember = pgTable(
+  "QuizzlyClassroomMember",
+  {
+    classroomId: uuid("classroomId")
+      .notNull()
+      .references(() => quizzlyClassroom.id, { onDelete: "cascade" }),
+    joinedAt: timestamp("joinedAt").notNull().defaultNow(),
+    role: varchar("role", { length: 16 }).notNull().default("student"),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.classroomId, table.userId] }),
+  })
+);
+
+export const quizzlyAssignment = pgTable(
+  "QuizzlyAssignment",
+  {
+    classroomId: uuid("classroomId")
+      .notNull()
+      .references(() => quizzlyClassroom.id, { onDelete: "cascade" }),
+    createdAt: timestamp("createdAt").notNull().defaultNow(),
+    dueAt: timestamp("dueAt"),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    quizId: text("quizId").notNull(),
+    teacherId: text("teacherId").notNull(),
+    title: varchar("title", { length: 160 }).notNull(),
+  },
+  (table) => ({
+    classroomIdx: index("QuizzlyAssignment_classroom_idx").on(
+      table.classroomId,
+      table.createdAt
+    ),
+  })
+);
+
+export const quizzlyAssignmentSubmission = pgTable(
+  "QuizzlyAssignmentSubmission",
+  {
+    assignmentId: uuid("assignmentId")
+      .notNull()
+      .references(() => quizzlyAssignment.id, { onDelete: "cascade" }),
+    completedAt: timestamp("completedAt").notNull().defaultNow(),
+    score: integer("score").notNull(),
+    totalCount: integer("totalCount").notNull().default(10),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.assignmentId, table.userId] }),
+  })
+);
 
 // Historique du Coach (migration 0079). Le fil est la source du modèle :
 // le navigateur n'envoie que le nouveau texte. Renommer, épingler,

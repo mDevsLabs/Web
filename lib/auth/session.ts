@@ -1,5 +1,6 @@
 import { jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import {
   evaluateSessionAuthority,
   invalidateAccountState,
@@ -80,7 +81,8 @@ export async function getMaiSessionToken(): Promise<string | null> {
       return token;
     }
     return isDevPreviewEnabled() ? DEV_PREVIEW_SESSION_TOKEN : null;
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     return isDevPreviewEnabled() ? DEV_PREVIEW_SESSION_TOKEN : null;
   }
 }
@@ -391,7 +393,8 @@ async function clearSessionCookieIfMatches(token: string): Promise<void> {
         cookieStore.delete(name);
       }
     }
-  } catch {
+  } catch (error) {
+    unstable_rethrow(error);
     // Contexte en lecture seule (RSC), test ou CLI : rien à effacer ici.
   }
 }

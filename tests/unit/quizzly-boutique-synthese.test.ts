@@ -29,9 +29,9 @@ describe("Quizzly Boutique Étendue", () => {
     const solaire = articles.find((a) => a.id === "cadre-solaire");
     const nebuleuse = articles.find((a) => a.id === "cadre-nebuleuse");
 
-    expect(diamant?.price).toBe(600);
+    expect(diamant?.price).toBe(320);
     expect(diamant?.kind).toBe("frame");
-    expect(amethyste?.price).toBe(500);
+    expect(amethyste?.price).toBe(260);
     expect(amethyste?.kind).toBe("frame");
     expect(rubis?.kind).toBe("frame");
     expect(saphir?.kind).toBe("frame");
@@ -84,7 +84,7 @@ describe("Quizzly Boutique Étendue", () => {
 
     const apresSoin = appliquerAchat(coeurUnite, base);
     expect(apresSoin.hearts).toBe(4);
-    expect(apresSoin.gems).toBe(975);
+    expect(apresSoin.gems).toBe(985);
 
     const apresPackGels = appliquerAchat(packGels, apresSoin);
     expect(apresPackGels.streakFreezes).toBe(2);

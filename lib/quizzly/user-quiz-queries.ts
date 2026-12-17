@@ -1,7 +1,7 @@
 import "server-only";
 
 import { generateText } from "ai";
-import { and, desc, eq, like, sql } from "drizzle-orm";
+import { and, desc, eq, like } from "drizzle-orm";
 import { extractDocument } from "@/lib/agent/tools/internal/extract";
 import { resolveBillableTotal } from "@/lib/agent/usage";
 import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
@@ -18,9 +18,11 @@ import {
   type QuizzlyUserSyntheseRow,
   quizzlyCardReview,
   quizzlyProfile,
+  quizzlyQuizAttempt,
   quizzlyUserQuiz,
   quizzlyUserSynthese,
 } from "@/lib/db/schema";
+import type { SuccesDebloque } from "@/lib/quizzly/achievements";
 import {
   COURSE_PREVIEW_CHARS,
   type CourseSourceKind,
@@ -29,7 +31,28 @@ import {
   validateCourseText,
   validateCourseUploadBounds,
 } from "@/lib/quizzly/import-course-pure";
-import { quizReussi, recompensesPremiereValidation } from "@/lib/quizzly/rules";
+import { assurerSiege } from "@/lib/quizzly/league-store";
+import {
+  ajouterXpSemaineDansTx,
+  assurerProfil,
+  attribuerSucces,
+} from "@/lib/quizzly/queries/profile-and-stats";
+import {
+  appliquerMouvementsQuetes,
+  quetesDuMoment,
+} from "@/lib/quizzly/queries/quests-shop-reports";
+import {
+  bonusGemmesProgression,
+  boosterActif,
+  jourParis,
+  mouvementsQuetes,
+  recompensesPremiereValidationNormalisee,
+  recordSerie,
+  semaineIso,
+  serieApresTentative,
+  xpAvecBooster,
+} from "@/lib/quizzly/rules";
+import { enregistrerCartesErreursQuiz } from "@/lib/quizzly/srs-queries";
 
 /**
  * Import de cours personnels Quizzly (PDF/DOCX/texte), génération serveur de
@@ -261,93 +284,233 @@ export async function getUserCourseQuizWithSynthese(
 
 /**
  * Correction et attribution serveur anti-triche : 0 XP avant validation,
- * toutes les récompenses calculées exclusivement par `lib/quizzly/rules.ts`.
+ * toutes les récompenses calculées exclusivement par `lib/quizzly/rules.ts`
+ * dans une transaction atomique verrouillée (`FOR UPDATE`), avec mise à jour
+ * de la série, des quêtes, de la ligue, de l'historique et des succès.
  */
 export async function submitUserCourseQuiz(params: {
   answers: Record<string, number[]>;
+  now?: Date;
   quizId: string;
   userId: string;
 }) {
+  const maintenant = params.now ?? new Date();
+  const aujourdhui = jourParis(maintenant);
+  const semaine = semaineIso(aujourdhui);
+
+  // Garantir la création préalable du profil et du siège de ligue, même si
+  // l'élève arrive directement par `/quizzly/cours` sans passer par `/quizzly`.
+  await assurerProfil(params.userId);
+  await assurerSiege(params.userId, maintenant);
+
   const db = await dbReady();
-  const [quiz] = await db
-    .select()
-    .from(quizzlyUserQuiz)
-    .where(
-      and(
-        eq(quizzlyUserQuiz.id, params.quizId),
-        eq(quizzlyUserQuiz.userId, params.userId)
-      )
-    )
-    .limit(1);
-
-  if (!quiz) {
-    return null;
-  }
-
-  let correctCount = 0;
-  const corrections = quiz.questions.map((q) => {
-    const given = [...new Set(params.answers[q.id] ?? [])].sort(
-      (a, b) => a - b
-    );
-    const expected = [...new Set(q.correctAnswers)].sort((a, b) => a - b);
-    const isCorrect =
-      given.length === expected.length &&
-      given.every((val, idx) => val === expected[idx]);
-    if (isCorrect) {
-      correctCount += 1;
+  const txResult = await db.transaction(async (tx) => {
+    const [profil] = await tx
+      .select()
+      .from(quizzlyProfile)
+      .where(eq(quizzlyProfile.userId, params.userId))
+      .for("update")
+      .limit(1);
+    if (!profil) {
+      throw new Error("Profil Quizzly absent.");
     }
+
+    const [quiz] = await tx
+      .select()
+      .from(quizzlyUserQuiz)
+      .where(
+        and(
+          eq(quizzlyUserQuiz.id, params.quizId),
+          eq(quizzlyUserQuiz.userId, params.userId)
+        )
+      )
+      .for("update")
+      .limit(1);
+
+    if (!quiz) {
+      return null;
+    }
+
+    let correctCount = 0;
+    const corrections = quiz.questions.map((q) => {
+      const given = [...new Set(params.answers[q.id] ?? [])]
+        .filter((idx) => idx >= 0 && idx < q.options.length)
+        .sort((a, b) => a - b);
+      const expected = [...new Set(q.correctAnswers)].sort((a, b) => a - b);
+      const isCorrect =
+        given.length === expected.length &&
+        given.every((val, idx) => val === expected[idx]);
+      if (isCorrect) {
+        correctCount += 1;
+      }
+      return {
+        correct: isCorrect,
+        expectedIndexes: expected,
+        explanation: q.explanation,
+        givenIndexes: given,
+        questionId: q.id,
+      };
+    });
+
+    const totalCount = quiz.questions.length;
+    const baseRewards = recompensesPremiereValidationNormalisee(
+      correctCount,
+      totalCount
+    );
+    const passed = baseRewards.gems > 0 || baseRewards.scaledScore >= 8;
+    const firstValidation = passed && !quiz.validatedAt;
+
+    const xpGained = firstValidation
+      ? xpAvecBooster(
+          baseRewards.xp,
+          boosterActif(profil.xpBoostUntil, maintenant)
+        )
+      : 0;
+    const gemsGained = firstValidation ? baseRewards.gems : 0;
+
+    const serie = serieApresTentative(
+      {
+        streakCount: profil.streakCount,
+        streakFreezes: profil.streakFreezes,
+        streakLastDay: profil.streakLastDay,
+      },
+      aujourdhui
+    );
+    const gemsTotal =
+      gemsGained +
+      bonusGemmesProgression({
+        newStreak: serie.streakCount,
+        newXp: profil.xp + xpGained,
+        oldStreak: profil.streakCount,
+        oldXp: profil.xp,
+      });
+
+    await tx
+      .update(quizzlyProfile)
+      .set({
+        gems: profil.gems + gemsTotal,
+        streakBest: recordSerie(serie.streakCount, profil.streakBest),
+        streakCount: serie.streakCount,
+        streakFreezes: serie.streakFreezes,
+        streakLastDay: serie.streakLastDay,
+        updatedAt: maintenant,
+        xp: profil.xp + xpGained,
+      })
+      .where(eq(quizzlyProfile.userId, params.userId));
+
+    await ajouterXpSemaineDansTx(tx, params.userId, semaine, xpGained);
+
+    await tx
+      .update(quizzlyUserQuiz)
+      .set({
+        bestScore: Math.max(quiz.bestScore, correctCount),
+        updatedAt: maintenant,
+        ...(firstValidation ? { validatedAt: maintenant } : {}),
+      })
+      .where(eq(quizzlyUserQuiz.id, quiz.id));
+
+    await tx.insert(quizzlyQuizAttempt).values({
+      answers: quiz.questions.map((q) => ({
+        questionId: q.id,
+        selectedIndexes: [...new Set(params.answers[q.id] ?? [])].sort(
+          (a, b) => a - b
+        ),
+      })),
+      completedAt: maintenant,
+      correctCount,
+      gemsAwarded: gemsGained,
+      mode: "standard",
+      quizId: `user-quiz:${quiz.id}`,
+      quizKind: "user_course",
+      startedAt: maintenant,
+      status: "completed",
+      subjectId:
+        quiz.subjectLabel
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 40) || "cours-personnel",
+      subjectLabel: quiz.subjectLabel,
+      title: quiz.title,
+      totalCount: Math.max(1, totalCount),
+      updatedAt: maintenant,
+      userId: params.userId,
+      xpAwarded: xpGained,
+    });
+
+    const actives = await quetesDuMoment(maintenant);
+    const scaledForPerfect = totalCount > 0 && correctCount === totalCount;
+    const mouvements = mouvementsQuetes(actives, aujourdhui, semaine, {
+      bonnesReponses: baseRewards.scaledScore,
+      firstPass: firstValidation,
+      nouveauJour: profil.streakLastDay !== aujourdhui,
+      parfait: scaledForPerfect,
+      serie: serie.streakCount,
+    });
+
+    await appliquerMouvementsQuetes(tx, params.userId, mouvements);
+
     return {
-      correct: isCorrect,
-      expectedIndexes: expected,
-      explanation: q.explanation,
-      givenIndexes: given,
-      questionId: q.id,
+      correctCount,
+      corrections,
+      firstValidation,
+      gemsGained: gemsTotal,
+      passed,
+      quiz,
+      scaledScore: baseRewards.scaledScore,
+      streakCount: serie.streakCount,
+      streakExtended: serie.streakCount > profil.streakCount,
+      streakFreezeUsed: serie.streakFreezes < profil.streakFreezes,
+      totalCount,
+      xpGained,
     };
   });
 
-  // Seuil normalisé sur 10 questions via `quizReussi` (`lib/quizzly/rules.ts`).
-  const scaledScore =
-    quiz.questions.length > 0
-      ? Math.round((correctCount / quiz.questions.length) * 10)
-      : 0;
-  const passed = quizReussi(scaledScore);
-  const firstValidation = passed && !quiz.validatedAt;
-
-  let xpGained = 0;
-  let gemsGained = 0;
-
-  if (firstValidation) {
-    const rewards = recompensesPremiereValidation(correctCount);
-    xpGained = rewards.xp;
-    gemsGained = rewards.gems;
-
-    await db
-      .update(quizzlyProfile)
-      .set({
-        gems: sql`${quizzlyProfile.gems} + ${gemsGained}`,
-        updatedAt: new Date(),
-        xp: sql`${quizzlyProfile.xp} + ${xpGained}`,
-      })
-      .where(eq(quizzlyProfile.userId, params.userId));
+  if (!txResult) {
+    return null;
   }
 
-  await db
-    .update(quizzlyUserQuiz)
-    .set({
-      bestScore: Math.max(quiz.bestScore, correctCount),
-      updatedAt: new Date(),
-      ...(firstValidation ? { validatedAt: new Date() } : {}),
+  const { quiz: loadedQuiz, ...publicResult } = txResult;
+
+  let newAchievements: SuccesDebloque[] = [];
+  try {
+    newAchievements = await attribuerSucces(params.userId);
+  } catch (error) {
+    console.error("submitUserCourseQuiz attribuerSucces", error);
+  }
+
+  const wrongCards = publicResult.corrections
+    .filter((c) => !c.correct)
+    .map((c) => {
+      const q = loadedQuiz.questions.find((item) => item.id === c.questionId);
+      return {
+        answer: c.expectedIndexes
+          .map((i) => q?.options[i])
+          .filter(Boolean)
+          .join(" / "),
+        explanation: c.explanation,
+        question: q?.prompt ?? "",
+        questionId: c.questionId,
+      };
     })
-    .where(eq(quizzlyUserQuiz.id, quiz.id));
+    .filter((m) => m.question && m.answer);
+
+  if (wrongCards.length > 0) {
+    await enregistrerCartesErreursQuiz({
+      mistakes: wrongCards,
+      quizId: `user-quiz:${loadedQuiz.id}`,
+      subjectId: "cours-personnel",
+      subjectLabel: loadedQuiz.subjectLabel,
+      title: loadedQuiz.title,
+      userId: params.userId,
+    }).catch(() => undefined);
+  }
 
   return {
-    correctCount,
-    corrections,
-    firstValidation,
-    gemsGained,
-    passed,
-    totalCount: quiz.questions.length,
-    xpGained,
+    ...publicResult,
+    newAchievements,
   };
 }
 

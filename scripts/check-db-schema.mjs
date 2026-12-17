@@ -87,6 +87,7 @@ const REQUIRED_TABLES = [
   // ne peut ni lire les cœurs ni enregistrer un quiz.
   "QuizzlyProfile",
   "QuizzlyQuizProgress",
+  "QuizzlyQuizAttempt",
   "QuizzlyQuest",
   // Migration 0101 : succès datés et idempotents.
   "QuizzlyAchievement",
@@ -99,6 +100,15 @@ const REQUIRED_TABLES = [
   "QuizzlyUserQuiz",
   "QuizzlyUserSynthese",
   "QuizzlyCardReview",
+  "QuizzlyExamSession",
+  "QuizzlyGiftTransaction",
+  "QuizzlyChallenge",
+  "QuizzlyPrivateLeague",
+  "QuizzlyPrivateLeagueMember",
+  "QuizzlyClassroom",
+  "QuizzlyClassroomMember",
+  "QuizzlyAssignment",
+  "QuizzlyAssignmentSubmission",
   // Migration 0077 : ligues et amis. Sans ces tables, le classement et
   // les demandes n'ont nulle part où s'écrire.
   "QuizzlyLeagueCohort",
@@ -166,6 +176,9 @@ const REQUIRED_COLUMNS = [
   { column: "gems", table: "QuizzlyProfile" },
   { column: "hearts", table: "QuizzlyProfile" },
   { column: "quizId", table: "QuizzlyQuizProgress" },
+  { column: "revealedAnswers", table: "QuizzlyQuizAttempt" },
+  { column: "status", table: "QuizzlyQuizAttempt" },
+  { column: "mode", table: "QuizzlyQuizAttempt" },
   { column: "achievementId", table: "QuizzlyAchievement" },
   { column: "unlockedAt", table: "QuizzlyAchievement" },
   { column: "passed", table: "QuizzlyQuizProgress" },
@@ -199,6 +212,8 @@ const REQUIRED_COLUMNS = [
   { column: "role", table: "QuizzlyCoachMessage" },
   // Migration 0075 : le Coach relit le modèle du compte et la dernière tentative.
   { column: "modelId", table: "QuizzlyProfile" },
+  { column: "preferences", table: "QuizzlyProfile" },
+  { column: "displayName", table: "QuizzlyProfile" },
   { column: "lastAttempt", table: "QuizzlyQuizProgress" },
   // Migration 0077 : série record, ligue, cadeau du jour et amitiés.
   { column: "streakBest", table: "QuizzlyProfile" },
@@ -221,6 +236,17 @@ const REQUIRED_COLUMNS = [
   { column: "questions", table: "QuizzlyUserQuiz" },
   { column: "quizId", table: "QuizzlyUserSynthese" },
   { column: "dueAt", table: "QuizzlyCardReview" },
+  { column: "stability", table: "QuizzlyCardReview" },
+  { column: "difficulty", table: "QuizzlyCardReview" },
+  { column: "lapses", table: "QuizzlyCardReview" },
+  { column: "examType", table: "QuizzlyExamSession" },
+  { column: "questionRefs", table: "QuizzlyExamSession" },
+  { column: "itemId", table: "QuizzlyGiftTransaction" },
+  { column: "quizId", table: "QuizzlyChallenge" },
+  { column: "inviteCode", table: "QuizzlyPrivateLeague" },
+  { column: "inviteCode", table: "QuizzlyClassroom" },
+  { column: "quizId", table: "QuizzlyAssignment" },
+  { column: "score", table: "QuizzlyAssignmentSubmission" },
   // Migration 0071 : sans ces colonnes, la barre latérale ne peut ni épingler,
   // ni renommer, ni rouvrir la réflexion d'une recherche.
   { column: "pinned", table: "MaiSearchQuery" },

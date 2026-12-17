@@ -9,9 +9,11 @@ export {
   type DonneesStatistiquesQuizzly,
   enregistrerMatieres,
   enregistrerModeleQuizzly,
+  enregistrerPreferencesQuizzly,
   equiperCadre,
   equiperInsigne,
   equiperTitre,
+  lireSelectionMatiereProfil,
   progressionPasse,
   type QueteVue,
   type ResultatQuiz,
@@ -27,6 +29,7 @@ export {
   reclamerQuete,
 } from "./queries/quests-shop-reports";
 export {
+  ouvrirOuReprendreTentative,
   soumettreQuiz,
   traiterReponseQuestion,
 } from "./queries/quiz-attempts";

@@ -5,8 +5,31 @@ Interfaces d’extension et chargeur runtime pour les plugins **mAI Code** V2 :
 - `@mdevs/mai-plugin` — [Promise plugin API](./src/README.md)
 - `@mdevs/mai-plugin/effect` — [Effect plugin API](./src/effect/README.md)
 - `@mdevs/mai-plugin/rpc` — portable RPC contract definitions
-- `@mdevs/mai-plugin/tui` - terminal UI plugin API
-- `@mdevs/mai-plugin/gui/browser` - desktop pane contract, including experimental scoped tab handles
+- `@mdevs/mai-plugin/tui` — terminal UI plugin API
+- `@mdevs/mai-plugin/gui-experimental/*` — generated Psychoscript authoring declarations (`mai.d.ts`, `types/plugin.d.ts`, `types/ui.d.ts`), `tsconfig.json`, and `plugin.schema.json` for mAI Code Desktop GUI plugins
+
+## Desktop GUI Editor Types And Schema (`@mdevs/mai-plugin/gui-experimental/*`)
+
+mAI Code Desktop loads Psychoscript GUI plugins described by a `plugin.toml` manifest. To get TypeScript/JavaScript IntelliSense and TOML validation inside a Psychoscript plugin folder (for example, a `gui/` subfolder inside a hybrid package) without affecting ESM `@mdevs/mai-plugin` server/TUI imports, add a scoped `tsconfig.json` in that folder:
+
+```json
+// gui/tsconfig.json
+{
+  "extends": "@mdevs/mai-plugin/gui-experimental/tsconfig.json"
+}
+```
+
+In `plugin.toml`, point `#:schema` at the bundled JSON schema for editor completion and validation:
+
+```toml
+#:schema ../node_modules/@mdevs/mai-plugin/gui-experimental/plugin.schema.json
+id = "my-plugin"
+name = "My Plugin"
+version = "0.1.0"
+contract = "1.19"
+```
+
+> Note: `@mdevs/mai-plugin/gui-experimental/*` currently ships editor declarations, `tsconfig.json`, and `plugin.schema.json` for authoring (copied from `packages/desktop/plugins/` during `build` and `pack` so the monorepo keeps a single generated source of truth). Package-level `./gui-experimental` `plugin.toml` runtime discovery and loading in mAI Code Desktop are pending runtime support.
 
 ## Packaging And Runtime `effect`
 

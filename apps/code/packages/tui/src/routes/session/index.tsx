@@ -48,11 +48,12 @@ import { rowsAfter, rowsBefore, rowWeight } from "./mount-budget"
 import { QueuedPromptDock } from "./notices"
 import { PermissionPrompt } from "./permission"
 import { context, type PendingAction } from "./render-context"
-import { completeGroupBoundary, createSessionRows, messageBoundaryIDs } from "./rows"
+import { completeGroupBoundary, createSessionRows, messageBoundaryIDs, type SessionRow } from "./rows"
 import { type PermissionRequest } from "@mdevs/mai-client"
 import { SessionTurn } from "@mdevs/mai-util/session-turn"
 import { ScrollBoxRenderable, addDefaultParsers } from "@opentui/core"
-import { useRenderer, useTerminalDimensions } from "@opentui/solid"
+import { useRenderer } from "@opentui/solid"
+import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { batch, createEffect, createMemo, createSignal, For, Match, on, onCleanup, Show, Switch } from "solid-js"
@@ -64,6 +65,7 @@ import { createSessionFind, registerSessionUpsell } from "./session-find"
 import { createSessionCommands } from "./session-commands"
 
 export { InlineToolRow, toolDisplay } from "./message-parts"
+export { ExecuteCallSummaryRow } from "./execute"
 export { executeCallSummary } from "../../util/tool-display"
 export { genericToolSummary, subagentModelLabel } from "./tools"
 export {
@@ -195,8 +197,8 @@ export function Session(props: {
   const disabled = createMemo(() => promptedPermissions().length > 0 || forms().length > 0)
 
   const renderer = useRenderer()
-  // Registered before useTerminalDimensions, so off-screen rows unmount before anything reads the new size.
-  renderer.on("resize", windowTranscript)
+  // Prepended so off-screen rows unmount before the shared terminal dimensions, and anything reading them, update.
+  renderer.prependListener("resize", windowTranscript)
   onCleanup(() => renderer.off("resize", windowTranscript))
   const dimensions = useTerminalDimensions()
   const thinkingMode = createMemo<ThinkingMode>(() => config.session?.thinking ?? "hide")
@@ -206,7 +208,7 @@ export function Session(props: {
   const groupExploration = createMemo(() => config.session?.grouping !== "none")
   const verbosity = createMemo(() => config.session?.verbosity ?? defaultVerbosity)
   // High opens exploration and instruction summaries by default; everything else starts collapsed.
-  const groupExpanded = (groupID: string, kind: GroupKind) =>
+  const groupExpanded = (groupID: string, kind: GroupKind | "compaction") =>
     sessionTabs.groupExpanded(sessionID, groupID) ??
     (verbosity() === "high" && (kind === "exploration" || kind === "instructions"))
   const groupedKind = (kind: GroupKind) =>
@@ -245,6 +247,7 @@ export function Session(props: {
   })
   const editor = useEditorContext()
   const [rowsSynced, setRowsSynced] = createSignal(false)
+  let pendingWindow: { oldest?: string; first?: SessionRow; start: number; end?: number } | undefined
   const rows = createSessionRows(
     () => route.sessionID,
     (id) => {
@@ -252,6 +255,16 @@ export function Session(props: {
     },
     // A scroll-triggered history load joins this boundary load instead of publishing its own page.
     () => pinAbove(),
+    (delta) => {
+      const window = pendingWindow
+      if (!window || messages()[0]?.id === window.oldest) return
+      pendingWindow = undefined
+      const index = window.first ? rows.indexOf(window.first) : -1
+      const shift = index >= 0 ? index - window.start : delta
+      if (shift <= 0) return
+      setHiddenRows(window.start + shift)
+      if (window.end !== undefined) setVisibleRowsEnd(window.end + shift)
+    },
   )
   const boundaries = createMemo(() => messageBoundaryIDs(rows, messages()))
   const anchors = createTimelineAnchors()

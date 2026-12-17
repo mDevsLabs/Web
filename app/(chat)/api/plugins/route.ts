@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import {
   errorResponse,
@@ -52,6 +53,7 @@ export async function GET() {
       }
     );
   } catch (error) {
+    unstable_rethrow(error);
     logError("GET /api/plugins", error);
     return errorResponse("internal_error");
   }

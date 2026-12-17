@@ -10,8 +10,9 @@ import {
   precedentQuiz,
 } from "@/lib/quizzly/load";
 import {
+  lireSelectionMatiereProfil,
+  ouvrirOuReprendreTentative,
   progressionPasse,
-  resumeQuizzly,
   soumettreQuiz,
   traiterReponseQuestion,
 } from "@/lib/quizzly/queries";
@@ -22,18 +23,29 @@ import { matiereSuivie } from "@/lib/quizzly/subjects";
 // `traiterReponseQuestion`, qui enregistre la tentative et débite un cœur en
 // cas d'erreur. Un booléen fourni par le client ne doit jamais ouvrir un
 // chemin de révélation gratuit (`expectedIndexes` compris).
+const PLAY_MODES = ["standard", "training", "timed"] as const;
+
 const corpsSchema = z.discriminatedUnion("phase", [
   z
     .object({
       answers: z.array(answerSchema).max(10).optional(),
+      attemptId: z.string().uuid().optional(),
+      matchingPairs: z.record(z.string(), z.string()).optional(),
+      mode: z.enum(PLAY_MODES).optional(),
       phase: z.literal("reveal"),
       questionId: z.string().regex(/^q(?:[1-9]|10)$/),
-      selectedIndexes: z.array(z.number().int().nonnegative().max(5)).max(4),
+      selectedIndexes: z
+        .array(z.number().int().nonnegative().max(6))
+        .max(6)
+        .default([]),
+      textAnswer: z.string().max(200).optional(),
     })
     .strict(),
   z
     .object({
       answers: z.array(answerSchema).max(10),
+      attemptId: z.string().uuid().optional(),
+      mode: z.enum(PLAY_MODES).optional(),
       phase: z.literal("finish"),
     })
     .strict(),
@@ -47,27 +59,31 @@ function identifiant(segments: string[]): string {
 
 async function matiereEcartee(
   userId: string,
-  user: Parameters<typeof resumeQuizzly>[1],
+  _user: unknown,
   quizId: string
 ): Promise<boolean> {
   const analyse = analyserIdentifiantQuiz(quizId);
   if (!analyse) {
     return false;
   }
-  const resume = await resumeQuizzly(userId, user);
+  const selection = await lireSelectionMatiereProfil(userId);
   return (
-    analyse.year === resume.schoolYear &&
-    !matiereSuivie(resume.subjects, analyse.matiereId)
+    analyse.year === selection.schoolYear &&
+    !matiereSuivie(selection.subjects, analyse.matiereId)
   );
 }
 
-export async function GET(_request: Request, contexte: Contexte) {
+export async function GET(request: Request, contexte: Contexte) {
   const session = await requireUser();
   if (!session) {
     return errorResponse("auth_required");
   }
   const { quizId } = await contexte.params;
   const id = identifiant(quizId);
+  const url = new URL(request.url);
+  const rawMode = url.searchParams.get("mode");
+  const mode =
+    rawMode === "training" || rawMode === "timed" ? rawMode : "standard";
   try {
     const quiz = await obtenirQuiz(id);
     if (!quiz) {
@@ -88,9 +104,25 @@ export async function GET(_request: Request, contexte: Contexte) {
         });
       }
     }
-    return Response.json(versQuizPublic(quiz), {
-      headers: { "Cache-Control": "private, no-store" },
+    const tentative = await ouvrirOuReprendreTentative({
+      mode,
+      quiz,
+      userId: session.userId,
     });
+    return Response.json(
+      {
+        ...versQuizPublic(quiz),
+        attemptId: tentative.attemptId,
+        mode: tentative.mode,
+        resumeIndex: tentative.resumeIndex,
+        revealedAnswers: tentative.revealedAnswers,
+        savedAnswers: tentative.savedAnswers,
+        startedAt: tentative.startedAt,
+      },
+      {
+        headers: { "Cache-Control": "private, no-store" },
+      }
+    );
   } catch (error) {
     console.error("GET /api/quizzly/quiz", error);
     return errorResponse("database_error");
@@ -149,21 +181,70 @@ export async function POST(request: Request, contexte: Contexte) {
       // La correction est calculée côté serveur, mais elle n'est renvoyée
       // qu'après le traitement de la réponse : le débit de cœur et la
       // tentative font partie du contrat, pas d'une option du client.
-      const correction = corrigerQuestion(question, corps.selectedIndexes);
+      const correction = corrigerQuestion(question, corps.selectedIndexes, {
+        matchingPairs: corps.matchingPairs,
+        textAnswer: corps.textAnswer,
+      });
       const reponse = await traiterReponseQuestion({
         answers: corps.answers ?? [
           {
+            ...(corps.matchingPairs
+              ? { matchingPairs: corps.matchingPairs }
+              : {}),
             questionId: corps.questionId,
             selectedIndexes: corps.selectedIndexes,
+            ...(corps.textAnswer ? { textAnswer: corps.textAnswer } : {}),
           },
         ],
+        attemptId: corps.attemptId,
         correct: correction.correct,
+        correction: {
+          correct: correction.correct,
+          expectedIndexes: correction.expectedIndexes,
+          ...(correction.expectedText
+            ? { expectedText: correction.expectedText }
+            : {}),
+          explanation: correction.explanation,
+          givenIndexes: correction.givenIndexes,
+          ...(corps.textAnswer || corps.matchingPairs
+            ? {
+                givenValue: {
+                  ...(corps.textAnswer ? { textAnswer: corps.textAnswer } : {}),
+                  ...(corps.matchingPairs
+                    ? { matchingPairs: corps.matchingPairs }
+                    : {}),
+                },
+              }
+            : {}),
+        },
+        mode: corps.mode,
+        questionId: corps.questionId,
         quiz,
         userId: session.userId,
       });
       return Response.json(
         {
           ...correction,
+          ...(reponse.alreadyRevealed
+            ? {
+                alreadyRevealed: true,
+                ...(reponse.correct === undefined
+                  ? {}
+                  : { correct: reponse.correct }),
+                ...(reponse.expectedIndexes
+                  ? { expectedIndexes: reponse.expectedIndexes }
+                  : {}),
+                ...(reponse.expectedText
+                  ? { expectedText: reponse.expectedText }
+                  : {}),
+                ...(reponse.explanation
+                  ? { explanation: reponse.explanation }
+                  : {}),
+                ...(reponse.givenIndexes
+                  ? { givenIndexes: reponse.givenIndexes }
+                  : {}),
+              }
+            : {}),
           gameOver: reponse.gameOver,
           hearts: reponse.hearts,
         },
@@ -176,7 +257,9 @@ export async function POST(request: Request, contexte: Contexte) {
       session.userId,
       index,
       quiz,
-      corps.answers
+      corps.answers,
+      corps.attemptId,
+      corps.mode
     );
     if (!resultat.ok) {
       const message =

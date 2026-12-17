@@ -72,16 +72,12 @@ export default Runtime.handler(
             },
             images: usage.images
               ? {
-                  usedToday: usage.images.usedToday,
-                  dailyLimit: usage.images.dailyLimit,
                   percent: Math.min(100, Math.max(0, Math.round(usage.images.percent))),
                   resetAt: usage.images.resetAt ?? null,
                 }
               : null,
             speech: usage.speech
               ? {
-                  requestsCount: usage.speech.requestsCount ?? 0,
-                  transcriptionDailyMinutesLimit: usage.speech.transcriptionDailyMinutesLimit ?? null,
                   percent: Math.min(100, Math.max(0, Math.round(usage.speech.percent))),
                   resetAt: usage.speech.resetAt ?? null,
                 }
@@ -89,7 +85,6 @@ export default Runtime.handler(
             storage: usage.storage
               ? {
                   percent: Math.min(100, Math.max(0, Math.round(usage.storage.percent))),
-                  filesCount: usage.storage.filesCount,
                   overLimit: usage.storage.overLimit,
                 }
               : null,

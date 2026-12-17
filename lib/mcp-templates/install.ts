@@ -6,6 +6,7 @@ import {
   getMcpServerByTemplateId,
   getUserMcpPrefs,
 } from "@/lib/db/queries";
+import { isUniqueViolationError } from "@/lib/errors";
 import {
   assertMcpRuntimeEnabled,
   toMcpRuntimePreferences,
@@ -69,15 +70,6 @@ async function rememberAsPlugin(
       error instanceof Error ? error.message : "erreur"
     );
   }
-}
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: unknown }).code === "23505"
-  );
 }
 
 export async function installMcpTemplate(params: {
@@ -219,7 +211,7 @@ export async function installMcpTemplate(params: {
       userId: params.userId,
     });
   } catch (error) {
-    if (isUniqueViolation(error)) {
+    if (isUniqueViolationError(error)) {
       const concurrent = await getMcpServerByTemplateId({
         templateId: template.id,
         userId: params.userId,

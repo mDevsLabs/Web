@@ -8,18 +8,16 @@ export type { DocMetadata };
 // Cache mémoire pour éviter la relecture synchrone systématique du disque sur chaque appel.
 let cachedDocs: DocMetadata[] | null = null;
 
-function resolveDocsDirectory(): string {
-  const candidates = [
-    path.join(process.cwd(), "apps", "site", "docs", "documentation"),
-    path.resolve(import.meta.dirname, "../../apps/site/docs/documentation"),
-  ];
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
-      return candidate;
-    }
-  }
-  return candidates[0];
-}
+// Chemin statiquement ancré sur `apps/site/docs/documentation` pour que
+// Turbopack trace uniquement ce sous-dossier et évite `import.meta.dirname`
+// (indéfini en contexte bundlé).
+const docsDirectory = path.join(
+  process.cwd(),
+  "apps",
+  "site",
+  "docs",
+  "documentation"
+);
 
 const CATEGORY_ORDER_MAP: Record<string, number> = {
   API: 1,
@@ -38,7 +36,6 @@ export function getAllDocs(): DocMetadata[] {
     return cachedDocs;
   }
 
-  const docsDirectory = resolveDocsDirectory();
   if (!fs.existsSync(docsDirectory)) {
     return [];
   }

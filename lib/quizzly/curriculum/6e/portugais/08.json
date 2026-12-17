@@ -1,2188 +1,2249 @@
 {
+  "flashcards": [
+    {
+      "answer": "Vou de autocarro. / O autocarro para.",
+      "hint": "Autocarro = bus ; on voyage de autocarro et il s'arrête.",
+      "id": "6e-portugais-08-fc-1",
+      "question": "Phrases correctes avec « autocarro » ?"
+    },
+    {
+      "answer": "metro / autocarro",
+      "hint": "Metro et autocarro transportent en ville.",
+      "id": "6e-portugais-08-fc-2",
+      "question": "Transports en ville ?"
+    },
+    {
+      "answer": "Vou ao centro / Preciso de um taxi",
+      "hint": "Aller au centre ou demander un taxi.",
+      "id": "6e-portugais-08-fc-3",
+      "question": "Exprimer un déplacement ?"
+    },
+    {
+      "answer": "estação / paragem",
+      "hint": "Estação et paragem servent aux voyages.",
+      "id": "6e-portugais-08-fc-4",
+      "question": "Lieux de transport ?"
+    }
+  ],
   "id": "6e-portugais-08",
-  "year": "6e",
-  "subject": "portugais",
-  "title": "Voyage et ville en portugais",
   "order": 8,
+  "subject": "portugais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Se déplacer » et « Demander son chemin »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Se déplacer",
+      "Unité 2 — Demander son chemin",
+      "Autocarro = bus ; on voyage de autocarro et il s'arrête.",
+      "Metro et autocarro transportent en ville.",
+      "Aller au centre ou demander un taxi."
+    ],
+    "summary": "Synthèse de Portugais (6e) sur « Voyage et ville en portugais » : Se déplacer et Demander son chemin.",
+    "title": "Voyage et ville en portugais"
+  },
+  "title": "Voyage et ville en portugais",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Se déplacer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Autocarro = bus ; on voyage de autocarro et il s'arrête.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases correctes avec « autocarro » ?",
               "options": [
                 "Vou de autocarro.",
                 "O autocarro para.",
                 "Autocarro = avião.",
                 "Autocarro = pomme."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Autocarro = bus ; on voyage de autocarro et il s'arrête."
+              "question": "Phrases correctes avec « autocarro » ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Autocarro est le bus.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Bus » au Portugal :",
               "options": ["autocarro", "comboio", "barco", "maçã"],
-              "correctAnswers": [0],
-              "explanation": "Autocarro est le bus."
+              "question": "« Bus » au Portugal :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paragem = arrêt de bus.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Paragem » :",
               "options": ["arrêt", "cuisine", "plage", "école"],
-              "correctAnswers": [0],
-              "explanation": "Paragem = arrêt de bus."
+              "question": "« Paragem » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bilhete = billet.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Bilhete » :",
               "options": ["billet", "horaire", "quai", "ville"],
-              "correctAnswers": [0],
-              "explanation": "Bilhete = billet."
+              "question": "« Bilhete » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Station des autocarros.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Estação de autocarros » :",
               "options": ["gare routière", "aéroport", "hôpital", "musée"],
-              "correctAnswers": [0],
-              "explanation": "Station des autocarros."
+              "question": "« Estação de autocarros » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Apanhar = prendre le bus.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Prendre le bus :",
               "options": [
                 "Apanho o autocarro",
                 "Apanho o livro",
                 "Apanho a sopa",
                 "Apanho o sol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apanhar = prendre le bus."
+              "question": "Prendre le bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "A pé = à pied.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« A pé » :",
               "options": ["à pied", "en avion", "en train", "en bateau"],
-              "correctAnswers": [0],
-              "explanation": "A pé = à pied."
+              "question": "« A pé » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On attend à la paragem.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Attendre le bus :",
               "options": ["Na paragem", "No mar", "No céu", "Na lua"],
-              "correctAnswers": [0],
-              "explanation": "On attend à la paragem."
+              "question": "Attendre le bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Horário = horaires.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Horário » :",
               "options": ["horaire", "couleur", "poids", "goût"],
-              "correctAnswers": [0],
-              "explanation": "Horário = horaires."
+              "question": "« Horário » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Motorista » :",
-              "options": ["conducteur", "passager", "billet", "arrêt"],
               "correctAnswers": [0],
-              "explanation": "Motorista = chauffeur."
+              "explanation": "Motorista = chauffeur.",
+              "id": "q10",
+              "options": ["conducteur", "passager", "billet", "arrêt"],
+              "question": "« Motorista » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Transports en ville ?",
-              "options": ["metro", "autocarro", "fleur", "chaise"],
               "correctAnswers": [0, 1],
-              "explanation": "Metro et autocarro transportent en ville."
+              "explanation": "Metro et autocarro transportent en ville.",
+              "id": "q1",
+              "options": ["metro", "autocarro", "fleur", "chaise"],
+              "question": "Transports en ville ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Metro = métro.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Metro » :",
               "options": ["métro", "bus", "bateau", "chat"],
-              "correctAnswers": [0],
-              "explanation": "Metro = métro."
+              "question": "« Metro » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comboio = train.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Comboio » :",
               "options": ["train", "bus", "vélo", "taxi"],
-              "correctAnswers": [0],
-              "explanation": "Comboio = train."
+              "question": "« Comboio » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "De comboio = en train.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "En train :",
               "options": ["de comboio", "de maçã", "de cama", "de chuva"],
-              "correctAnswers": [0],
-              "explanation": "De comboio = en train."
+              "question": "En train :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gare ferroviaire.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Estação de comboios » :",
               "options": ["gare", "plage", "forêt", "stade"],
-              "correctAnswers": [0],
-              "explanation": "Gare ferroviaire."
+              "question": "« Estação de comboios » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quai du train.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Plataforma » :",
               "options": ["quai", "toit", "sol", "mur"],
-              "correctAnswers": [0],
-              "explanation": "Quai du train."
+              "question": "« Plataforma » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Apanhar o metro.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Prendre le métro :",
               "options": [
                 "Apanho o metro",
                 "Apanho o peixe",
                 "Apanho a neve",
                 "Apanho o vento"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apanhar o metro."
+              "question": "Prendre le métro :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Linha = ligne de transport.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Linha do metro » :",
               "options": [
                 "ligne de métro",
                 "ligne de poésie",
                 "file d'eau",
                 "route de rêve"
               ],
-              "correctAnswers": [0],
-              "explanation": "Linha = ligne de transport."
+              "question": "« Linha do metro » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Partida = départ.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Partida » :",
               "options": ["départ", "arrivée", "silence", "nuit"],
-              "correctAnswers": [0],
-              "explanation": "Partida = départ."
+              "question": "« Partida » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Chegada » :",
-              "options": ["arrivée", "départ", "billet", "quai"],
               "correctAnswers": [0],
-              "explanation": "Chegada = arrivée."
+              "explanation": "Chegada = arrivée.",
+              "id": "q10",
+              "options": ["arrivée", "départ", "billet", "quai"],
+              "question": "« Chegada » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Aller au centre ou demander un taxi.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Exprimer un déplacement ?",
               "options": [
                 "Vou ao centro",
                 "Preciso de um taxi",
                 "Estou a ler",
                 "Chove muito"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Aller au centre ou demander un taxi."
+              "question": "Exprimer un déplacement ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Taxi = voiture de transport.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Taxi » :",
               "options": ["taxi", "autocarro", "eléctrico", "livro"],
-              "correctAnswers": [0],
-              "explanation": "Taxi = voiture de transport."
+              "question": "« Taxi » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bicicleta = vélo.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Bicicleta » :",
               "options": ["vélo", "moto", "bus", "train"],
-              "correctAnswers": [0],
-              "explanation": "Bicicleta = vélo."
+              "question": "« Bicicleta » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "De bicicleta = à vélo.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "À vélo :",
               "options": ["de bicicleta", "de sopa", "de neve", "de radio"],
-              "correctAnswers": [0],
-              "explanation": "De bicicleta = à vélo."
+              "question": "À vélo :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tramway à Lisbonne.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Eléctrico » :",
               "options": ["tramway", "avion", "métro lourd", "ferry"],
-              "correctAnswers": [0],
-              "explanation": "Tramway à Lisbonne."
+              "question": "« Eléctrico » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Descer = descendre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Descendre du bus :",
               "options": [
                 "Descer do autocarro",
                 "Subir ao autocarro",
                 "Comer o autocarro",
                 "Dormir o autocarro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Descer = descendre."
+              "question": "Descendre du bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Subir ao metro = monter.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Monter dans le métro :",
               "options": [
                 "Subir ao metro",
                 "Fechar o metro",
                 "Quebrar o metro",
                 "Pintar o metro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Subir ao metro = monter."
+              "question": "Monter dans le métro :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avião = avion.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Avião » :",
               "options": ["avion", "bus", "tram", "skate"],
-              "correctAnswers": [0],
-              "explanation": "Avião = avion."
+              "question": "« Avião » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aéroport pour avions.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Aeroporto » :",
               "options": ["aéroport", "gare bus", "port", "arrêt"],
-              "correctAnswers": [0],
-              "explanation": "Aéroport pour avions."
+              "question": "« Aeroporto » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sans moteur :",
-              "options": ["a pé", "de avião", "de comboio", "de taxi"],
               "correctAnswers": [0],
-              "explanation": "A pé = à pied."
+              "explanation": "A pé = à pied.",
+              "id": "q10",
+              "options": ["a pé", "de avião", "de comboio", "de taxi"],
+              "question": "Sans moteur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lieux de transport ?",
-              "options": ["estação", "paragem", "quarto", "jardim secret"],
               "correctAnswers": [0, 1],
-              "explanation": "Estação et paragem servent aux voyages."
+              "explanation": "Estação et paragem servent aux voyages.",
+              "id": "q1",
+              "options": ["estação", "paragem", "quarto", "jardim secret"],
+              "question": "Lieux de transport ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Barco = bateau.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Barco » :",
               "options": ["bateau", "bus", "métro", "taxi"],
-              "correctAnswers": [0],
-              "explanation": "Barco = bateau."
+              "question": "« Barco » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "De avião = en avion.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "En avion :",
               "options": ["de avião", "de pé", "de livro", "de chá"],
-              "correctAnswers": [0],
-              "explanation": "De avião = en avion."
+              "question": "En avion :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Billet pour voler.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Bilhete de avião » :",
               "options": [
                 "billet d'avion",
                 "carte métro",
                 "menu",
                 "carte postale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Billet pour voler."
+              "question": "« Bilhete de avião » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Port pour bateaux.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Porto » (maritime) :",
               "options": ["port", "montagne", "désert", "glace"],
-              "correctAnswers": [0],
-              "explanation": "Port pour bateaux."
+              "question": "« Porto » (maritime) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "À la gare.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Acheter bilhete train :",
               "options": ["Na estação", "No oceano", "Na nuvem", "No passado"],
-              "correctAnswers": [0],
-              "explanation": "À la gare."
+              "question": "Acheter bilhete train :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ir para casa = rentrer.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Vou para casa » :",
               "options": [
                 "Je vais à la maison",
                 "Je dors",
                 "Je mange",
                 "Je lis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ir para casa = rentrer."
+              "question": "« Vou para casa » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Escola = école.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Vou à escola » :",
               "options": [
                 "Je vais à l'école",
                 "Je vais à la plage",
                 "Je vais au cinema",
                 "Je vais au zoo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Escola = école."
+              "question": "« Vou à escola » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Centre de la ville.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Centro da cidade » :",
               "options": [
                 "centre-ville",
                 "banlieue lointaine",
                 "forêt",
                 "ciel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Centre de la ville."
+              "question": "« Centro da cidade » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Praça » souvent :",
-              "options": ["place", "mer", "chaîne", "nuage"],
               "correctAnswers": [0],
-              "explanation": "Praça = place publique."
+              "explanation": "Praça = place publique.",
+              "id": "q10",
+              "options": ["place", "mer", "chaîne", "nuage"],
+              "question": "« Praça » souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Mots liés au billet ?",
-              "options": ["bilhete", "preço", "futebol", "chocolate"],
               "correctAnswers": [0, 1],
-              "explanation": "Bilhete et preço (prix) à l'achat."
+              "explanation": "Bilhete et preço (prix) à l'achat.",
+              "id": "q1",
+              "options": ["bilhete", "preço", "futebol", "chocolate"],
+              "question": "Mots liés au billet ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Quanto custa = combien coûte.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Quanto custa o bilhete? » :",
               "options": [
                 "Combien coûte le billet ?",
                 "Où est le billet ?",
                 "Qui a le billet ?",
                 "Pourquoi le billet ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quanto custa = combien coûte."
+              "question": "« Quanto custa o bilhete? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ida = aller.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Bilhete de ida » :",
               "options": ["aller simple", "retour", "gratuit", "illimité"],
-              "correctAnswers": [0],
-              "explanation": "Ida = aller."
+              "question": "« Bilhete de ida » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ida e volta = A/R.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Bilhete de ida e volta » :",
               "options": [
                 "aller-retour",
                 "une place",
                 "sans ticket",
                 "abonnement vie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ida e volta = A/R."
+              "question": "« Bilhete de ida e volta » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Validar = valider/composter.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Validar o bilhete » :",
               "options": [
                 "composter le billet",
                 "jeter le billet",
                 "manger le billet",
                 "cacher le billet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Validar = valider/composter."
+              "question": "« Validar o bilhete » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Personne au guichet.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Bilheteiro » :",
               "options": ["guichetier", "pilote", "cuisinier", "peintre"],
-              "correctAnswers": [0],
-              "explanation": "Personne au guichet."
+              "question": "« Bilheteiro » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Numéro d'attente ou ticket.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Senha » (transport) :",
               "options": [
                 "ticket avec numéro",
                 "chaussure",
                 "fenêtre",
                 "nuage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Numéro d'attente ou ticket."
+              "question": "« Senha » (transport) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Passe transport réutilisable.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Passe » (mensuel) :",
               "options": ["abonnement", "pomme", "pluie", "chaise"],
-              "correctAnswers": [0],
-              "explanation": "Passe transport réutilisable."
+              "question": "« Passe » (mensuel) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dinheiro = argent liquide.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Payer en espèces :",
               "options": ["Em dinheiro", "Em água", "Em ar", "Em sonho"],
-              "correctAnswers": [0],
-              "explanation": "Dinheiro = argent liquide."
+              "question": "Payer en espèces :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Cartão » (bancaire) :",
-              "options": ["carte", "livre", "route", "montagne"],
               "correctAnswers": [0],
-              "explanation": "Payer com cartão."
+              "explanation": "Payer com cartão.",
+              "id": "q10",
+              "options": ["carte", "livre", "route", "montagne"],
+              "question": "« Cartão » (bancaire) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Verbes de déplacement ?",
-              "options": ["ir", "vir", "dormir", "cozinhar"],
               "correctAnswers": [0, 1],
-              "explanation": "Ir = aller, vir = venir."
+              "explanation": "Ir = aller, vir = venir.",
+              "id": "q1",
+              "options": ["ir", "vir", "dormir", "cozinhar"],
+              "question": "Verbes de déplacement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Eu vou » :",
-              "options": ["Je vais", "Je viens", "Je reste", "Je dors"],
               "correctAnswers": [0],
-              "explanation": "Ir = aller."
+              "explanation": "Ir = aller.",
+              "id": "q2",
+              "options": ["Je vais", "Je viens", "Je reste", "Je dors"],
+              "question": "« Eu vou » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vir = venir.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Ele vem de autocarro » :",
               "options": [
                 "Il vient en bus",
                 "Il part en bus",
                 "Il dort en bus",
                 "Il mange en bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vir = venir."
+              "question": "« Ele vem de autocarro » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nós = nous.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Nós vamos » :",
               "options": ["Nous allons", "Nous venons", "Ils vont", "Tu vas"],
-              "correctAnswers": [0],
-              "explanation": "Nós = nous."
+              "question": "« Nós vamos » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Para onde = vers où.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Para onde vais? » :",
               "options": [
                 "Où vas-tu ?",
                 "Comment vas-tu ?",
                 "Pourquoi dors-tu ?",
                 "Quand manges-tu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Para onde = vers où."
+              "question": "« Para onde vais? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chegar = arriver.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Chego à estação » :",
               "options": [
                 "J'arrive à la gare",
                 "Je quitte la gare",
                 "Je perds la gare",
                 "Je vends la gare"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chegar = arriver."
+              "question": "« Chego à estação » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sair = sortir.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Saio de casa » :",
               "options": [
                 "Je sors de la maison",
                 "Je rentre",
                 "Je reste",
                 "Je tombe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sair = sortir."
+              "question": "« Saio de casa » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Esperar = attendre.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Espero o autocarro » :",
               "options": [
                 "J'attends le bus",
                 "Je conduis le bus",
                 "Je casse le bus",
                 "Je mange le bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esperar = attendre."
+              "question": "« Espero o autocarro » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Perder = perdre / rater.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Perco o comboio » :",
               "options": [
                 "Je rate le train",
                 "Je prends le train",
                 "Je répare le train",
                 "Je dessine le train"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perder = perdre / rater."
+              "question": "« Perco o comboio » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Viajar = voyager.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Viajo de metro » :",
               "options": [
                 "Je voyage en métro",
                 "Je nage en métro",
                 "Je chante en métro",
                 "Je dors toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Viajar = voyager."
+              "question": "« Viajo de metro » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Parler d'heures de transport ?",
-              "options": ["horário", "hora", "mesa", "cadeira"],
               "correctAnswers": [0, 1],
-              "explanation": "Horário et hora = temps."
+              "explanation": "Horário et hora = temps.",
+              "id": "q1",
+              "options": ["horário", "hora", "mesa", "cadeira"],
+              "question": "Parler d'heures de transport ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question sur l'heure.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« A que horas? » :",
               "options": [
                 "À quelle heure ?",
                 "De quelle couleur ?",
                 "Quel poids ?",
                 "Quel goût ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question sur l'heure."
+              "question": "« A que horas? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Às oito = à huit heures.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« O autocarro chega às oito » :",
               "options": [
                 "Le bus arrive à huit heures",
                 "Le bus part à minuit",
                 "Le bus est bleu",
                 "Le bus est petit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Às oito = à huit heures."
+              "question": "« O autocarro chega às oito » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Atrasado = retard.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Atrasado » :",
               "options": ["en retard", "en avance", "à l'heure", "fermé"],
-              "correctAnswers": [0],
-              "explanation": "Atrasado = retard."
+              "question": "« Atrasado » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pontual = ponctuel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Pontual » :",
               "options": ["à l'heure", "en retard", "annulé", "invisible"],
-              "correctAnswers": [0],
-              "explanation": "Pontual = ponctuel."
+              "question": "« Pontual » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cedo = tôt le matin.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Cedo » :",
               "options": ["tôt", "tard", "jamais", "hier"],
-              "correctAnswers": [0],
-              "explanation": "Cedo = tôt le matin."
+              "question": "« Cedo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tarde = tard.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Tarde » (moment) :",
               "options": ["tard", "matin", "hier", "demain matin"],
-              "correctAnswers": [0],
-              "explanation": "Tarde = tard."
+              "question": "« Tarde » (moment) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hoje = aujourd'hui.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Hoje » :",
               "options": ["aujourd'hui", "demain", "hier", "jamais"],
-              "correctAnswers": [0],
-              "explanation": "Hoje = aujourd'hui."
+              "question": "« Hoje » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Amanhã = demain.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Amanhã » :",
               "options": ["demain", "hier", "maintenant", "souvent"],
-              "correctAnswers": [0],
-              "explanation": "Amanhã = demain."
+              "question": "« Amanhã » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fréquence quotidienne.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Todos os dias » :",
               "options": [
                 "tous les jours",
                 "une fois",
                 "jamais",
                 "la nuit seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fréquence quotidienne."
+              "question": "« Todos os dias » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Demander arrêt ou billet.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases utiles dans le bus ?",
               "options": [
                 "Onde é a paragem?",
                 "Um bilhete, por favor",
                 "Gosto de sopa fria",
                 "O céu é quadrado"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Demander arrêt ou billet."
+              "question": "Phrases utiles dans le bus ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Politesse à l'achat.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Por favor » :",
               "options": ["s'il vous plaît", "au revoir", "bonjour", "merci"],
-              "correctAnswers": [0],
-              "explanation": "Politesse à l'achat."
+              "question": "« Por favor » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Remerciement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Obrigado / Obrigada » :",
               "options": ["merci", "pardon", "bonsoir", "salut"],
-              "correctAnswers": [0],
-              "explanation": "Remerciement."
+              "question": "« Obrigado / Obrigada » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pour passer ou demander.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Com licença » :",
               "options": ["excusez-moi", "bravo", "dommage", "silence"],
-              "correctAnswers": [0],
-              "explanation": "Pour passer ou demander."
+              "question": "« Com licença » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "S'excuser.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Desculpe » :",
               "options": ["pardon", "merci", "bon appétit", "à bientôt"],
-              "correctAnswers": [0],
-              "explanation": "S'excuser."
+              "question": "« Desculpe » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Querer ir = vouloir aller.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Quero ir ao centro » :",
               "options": [
                 "Je veux aller au centre",
                 "Je veux dormir",
                 "Je veux nager",
                 "Je veux lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Querer ir = vouloir aller."
+              "question": "« Quero ir ao centro » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Descendre ici.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Esta é a minha paragem » :",
               "options": [
                 "C'est mon arrêt",
                 "C'est mon livre",
                 "C'est mon chat",
                 "C'est mon gateau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Descendre ici."
+              "question": "« Esta é a minha paragem » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question pratique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Onde posso comprar um bilhete? » :",
               "options": [
                 "Où acheter un billet ?",
                 "Où dormir ?",
                 "Où nager ?",
                 "Où peindre ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Question pratique."
+              "question": "« Onde posso comprar um bilhete? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Longe = loin.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Está longe? » :",
               "options": [
                 "C'est loin ?",
                 "C'est bon ?",
                 "C'est chaud ?",
                 "C'est bleu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Longe = loin."
+              "question": "« Está longe? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Perto = proche.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Está perto » :",
               "options": [
                 "C'est proche",
                 "C'est cher",
                 "C'est dur",
                 "C'est vide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perto = proche."
+              "question": "« Está perto » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Ceinture et calme dans le bus.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Consignes de sécurité transport ?",
               "options": [
                 "Cinto de segurança",
                 "Não correr no autocarro",
                 "Comer o motorista",
                 "Dormir na estrada"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ceinture et calme dans le bus."
+              "question": "Consignes de sécurité transport ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avertissement.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Cuidado » :",
               "options": ["attention", "bonjour", "merci", "au revoir"],
-              "correctAnswers": [0],
-              "explanation": "Avertissement."
+              "question": "« Cuidado » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Signal de danger.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Perigo » :",
               "options": ["danger", "joie", "fête", "jeu"],
-              "correctAnswers": [0],
-              "explanation": "Signal de danger."
+              "question": "« Perigo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans bus ou métro.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Saída de emergência » :",
               "options": [
                 "sortie de secours",
                 "entrée secrète",
                 "cuisine",
                 "bibliothèque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans bus ou métro."
+              "question": "« Saída de emergência » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Panneau courant.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Não fumar » :",
               "options": [
                 "interdiction de fumer",
                 "fumer ici",
                 "manger ici",
                 "danser ici"
               ],
-              "correctAnswers": [0],
-              "explanation": "Panneau courant."
+              "question": "« Não fumar » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le véhicule.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Sentar-se » :",
               "options": ["s'asseoir", "courir", "sauter", "crier"],
-              "correctAnswers": [0],
-              "explanation": "Dans le véhicule."
+              "question": "« Sentar-se » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pour descendre à son arrêt.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Levantar-se » :",
               "options": ["se lever", "se coucher", "se taire", "se cacher"],
-              "correctAnswers": [0],
-              "explanation": "Pour descendre à son arrêt."
+              "question": "« Levantar-se » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Porte du bus.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Porta » :",
               "options": ["porte", "fenêtre", "toit", "sol"],
-              "correctAnswers": [0],
-              "explanation": "Porte du bus."
+              "question": "« Porta » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Regarder dehors.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Janela » :",
               "options": ["fenêtre", "roue", "moteur", "billet"],
-              "correctAnswers": [0],
-              "explanation": "Regarder dehors."
+              "question": "« Janela » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Lugar » (assise) :",
-              "options": ["place assise", "ville", "mer", "montagne"],
               "correctAnswers": [0],
-              "explanation": "Lugar = siège."
+              "explanation": "Lugar = siège.",
+              "id": "q10",
+              "options": ["place assise", "ville", "mer", "montagne"],
+              "question": "« Lugar » (assise) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Bus et train revus.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Révision : moyens de transport ?",
               "options": [
                 "autocarro",
                 "comboio",
                 "abacaxi seul",
                 "almofada seule"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Bus et train revus."
+              "question": "Révision : moyens de transport ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Autocarro = bus.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Mot pour bus :",
               "options": ["autocarro", "comboio", "barco", "avião"],
-              "correctAnswers": [0],
-              "explanation": "Autocarro = bus."
+              "question": "Mot pour bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comboio = train.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Mot pour train :",
               "options": ["comboio", "autocarro", "taxi", "eléctrico"],
-              "correctAnswers": [0],
-              "explanation": "Comboio = train."
+              "question": "Mot pour train :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paragem.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Arrêt de bus :",
               "options": ["paragem", "praça", "cozinha", "quarto"],
-              "correctAnswers": [0],
-              "explanation": "Paragem."
+              "question": "Arrêt de bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "A pé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "À pied :",
               "options": ["a pé", "de avião", "de barco", "de comboio"],
-              "correctAnswers": [0],
-              "explanation": "A pé."
+              "question": "À pied :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bilhete.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Billet :",
               "options": ["bilhete", "horário", "motorista", "janela"],
-              "correctAnswers": [0],
-              "explanation": "Bilhete."
+              "question": "Billet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Estação.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Gare :",
               "options": ["estação", "praia", "floresta", "ilha"],
-              "correctAnswers": [0],
-              "explanation": "Estação."
+              "question": "Gare :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Apanhar.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Prendre le bus :",
               "options": [
                 "apanhar o autocarro",
                 "perder o autocarro",
                 "comer o autocarro",
                 "fechar o autocarro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apanhar."
+              "question": "Prendre le bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Horário.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Horaire :",
               "options": ["horário", "cor", "sabor", "tamanho"],
-              "correctAnswers": [0],
-              "explanation": "Horário."
+              "question": "Horaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Je vais :",
-              "options": ["Eu vou", "Eu como", "Eu durmo", "Eu canto"],
               "correctAnswers": [0],
-              "explanation": "Verbe ir."
+              "explanation": "Verbe ir.",
+              "id": "q10",
+              "options": ["Eu vou", "Eu como", "Eu durmo", "Eu canto"],
+              "question": "Je vais :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Se déplacer"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Demander son chemin",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Onde fica = où se trouve.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Questions pour localiser ?",
               "options": [
                 "Onde fica a estação?",
                 "Onde fica o banco?",
                 "Que horas são?",
                 "Como te chamas?"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Onde fica = où se trouve."
+              "question": "Questions pour localiser ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Demander un lieu.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Onde fica » :",
               "options": [
                 "Où se trouve",
                 "Comment ça va",
                 "Quel âge",
                 "Quelle heure"
               ],
-              "correctAnswers": [0],
-              "explanation": "Demander un lieu."
+              "question": "« Onde fica » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Escola = école.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Onde fica a escola? » :",
               "options": [
                 "Où est l'école ?",
                 "Où est la mer ?",
                 "Où est le ciel ?",
                 "Où est la lune ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Escola = école."
+              "question": "« Onde fica a escola? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Perto da praça = près de la place.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Fica perto da praça » :",
               "options": [
                 "C'est près de la place",
                 "C'est loin de la mer",
                 "C'est dans le ciel",
                 "C'est sous l'eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perto da praça = près de la place."
+              "question": "« Fica perto da praça » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Longe = loin.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Fica longe » :",
               "options": [
                 "C'est loin",
                 "C'est proche",
                 "C'est ici",
                 "C'est bon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Longe = loin."
+              "question": "« Fica longe » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aqui = ici.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Aqui » :",
               "options": ["ici", "là-bas", "nulle part", "demain"],
-              "correctAnswers": [0],
-              "explanation": "Aqui = ici."
+              "question": "« Aqui » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ali = là.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Ali » :",
               "options": ["là", "ici", "partout", "jamais"],
-              "correctAnswers": [0],
-              "explanation": "Ali = là."
+              "question": "« Ali » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lá = là-bas.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Lá » :",
               "options": ["là-bas", "ici", "dedans", "dehors"],
-              "correctAnswers": [0],
-              "explanation": "Lá = là-bas."
+              "question": "« Lá » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plan de ville.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Mapa » :",
               "options": ["carte / plan", "chaise", "chaussure", "nuage"],
-              "correctAnswers": [0],
-              "explanation": "Plan de ville."
+              "question": "« Mapa » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Rua » :",
-              "options": ["rue", "place", "pont", "gare"],
               "correctAnswers": [0],
-              "explanation": "Rua = rue."
+              "explanation": "Rua = rue.",
+              "id": "q10",
+              "options": ["rue", "place", "pont", "gare"],
+              "question": "« Rua » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Directions de base ?",
-              "options": ["esquerda", "direita", "céu", "nuage"],
               "correctAnswers": [0, 1],
-              "explanation": "Gauche et droite."
+              "explanation": "Gauche et droite.",
+              "id": "q1",
+              "options": ["esquerda", "direita", "céu", "nuage"],
+              "question": "Directions de base ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Esquerda = gauche.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Esquerda » :",
               "options": ["gauche", "droite", "devant", "derrière"],
-              "correctAnswers": [0],
-              "explanation": "Esquerda = gauche."
+              "question": "« Esquerda » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Direita = droite.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Direita » :",
               "options": ["droite", "gauche", "haut", "bas"],
-              "correctAnswers": [0],
-              "explanation": "Direita = droite."
+              "question": "« Direita » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Virar = tourner.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Vira à esquerda » :",
               "options": [
                 "Tourne à gauche",
                 "Tourne à droite",
                 "Va tout droit",
                 "Recule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Virar = tourner."
+              "question": "« Vira à esquerda » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "À direita.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Vira à direita » :",
               "options": [
                 "Tourne à droite",
                 "Tourne à gauche",
                 "Saute",
                 "Dors"
               ],
-              "correctAnswers": [0],
-              "explanation": "À direita."
+              "question": "« Vira à direita » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Position relative.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« À esquerda da rua » :",
               "options": [
                 "À gauche de la rue",
                 "À droite de la rue",
                 "Sous la rue",
                 "Dans le ciel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Position relative."
+              "question": "« À esquerda da rua » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Direita + do banco.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« À direita do banco » :",
               "options": [
                 "À droite de la banque",
                 "À gauche de la banque",
                 "Dans la banque",
                 "Sur la banque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Direita + do banco."
+              "question": "« À direita do banco » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Premier virage à gauche.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Primeira esquerda » :",
               "options": [
                 "première à gauche",
                 "deuxième à droite",
                 "troisième droite",
                 "dernière droite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier virage à gauche."
+              "question": "« Primeira esquerda » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Segunda = deuxième.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Segunda direita » :",
               "options": [
                 "deuxième à droite",
                 "première à gauche",
                 "troisième gauche",
                 "quatrième droite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Segunda = deuxième."
+              "question": "« Segunda direita » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Depois » (directions) :",
-              "options": ["ensuite", "avant", "jamais", "hier"],
               "correctAnswers": [0],
-              "explanation": "Étape suivante."
+              "explanation": "Étape suivante.",
+              "id": "q10",
+              "options": ["ensuite", "avant", "jamais", "hier"],
+              "question": "« Depois » (directions) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Em frente = tout droit.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Continuer tout droit ?",
               "options": [
                 "Em frente",
                 "Sempre em frente",
                 "Para trás",
                 "De cabeça"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Em frente = tout droit."
+              "question": "Continuer tout droit ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Em frente = en avant.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Em frente » :",
               "options": [
                 "tout droit / devant",
                 "derrière",
                 "à gauche",
                 "en haut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Em frente = en avant."
+              "question": "« Em frente » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Siga = suivez.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Siga em frente » :",
               "options": [
                 "Continuez tout droit",
                 "Tournez à gauche",
                 "Reculez",
                 "Asseyez-vous"
               ],
-              "correctAnswers": [0],
-              "explanation": "Siga = suivez."
+              "question": "« Siga em frente » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Atrás = derrière.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Atrás » :",
               "options": ["derrière", "devant", "à côté", "dedans"],
-              "correctAnswers": [0],
-              "explanation": "Atrás = derrière."
+              "question": "« Atrás » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Devant le bâtiment.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« À frente de » :",
               "options": ["devant", "derrière", "sous", "dans"],
-              "correctAnswers": [0],
-              "explanation": "Devant le bâtiment."
+              "question": "« À frente de » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ao lado = à côté.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Ao lado de » :",
               "options": ["à côté de", "loin de", "dans", "sur"],
-              "correctAnswers": [0],
-              "explanation": "Ao lado = à côté."
+              "question": "« Ao lado de » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Entre deux rues.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Entre » :",
               "options": ["entre", "autour", "sans", "contre"],
-              "correctAnswers": [0],
-              "explanation": "Entre deux rues."
+              "question": "« Entre » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En face.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Em frente ao cinema » :",
               "options": [
                 "En face du cinéma",
                 "Derrière le cinéma",
                 "Dans le cinéma",
                 "Sous le cinéma"
               ],
-              "correctAnswers": [0],
-              "explanation": "En face."
+              "question": "« Em frente ao cinema » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Croisement de rues.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Cruzamento » :",
               "options": ["carrefour", "tunnel", "plage", "forêt"],
-              "correctAnswers": [0],
-              "explanation": "Croisement de rues."
+              "question": "« Cruzamento » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Rotunda » :",
-              "options": ["rond-point", "pont", "gare", "aéroport"],
               "correctAnswers": [0],
-              "explanation": "Rotunda = rond-point."
+              "explanation": "Rotunda = rond-point.",
+              "id": "q10",
+              "options": ["rond-point", "pont", "gare", "aéroport"],
+              "question": "« Rotunda » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Distance en ville ?",
-              "options": ["perto", "longe", "sempre", "nunca"],
               "correctAnswers": [0, 1],
-              "explanation": "Proche et loin."
+              "explanation": "Proche et loin.",
+              "id": "q1",
+              "options": ["perto", "longe", "sempre", "nunca"],
+              "question": "Distance en ville ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Perto = proche.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Perto » :",
               "options": ["proche", "loin", "grand", "petit"],
-              "correctAnswers": [0],
-              "explanation": "Perto = proche."
+              "question": "« Perto » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Longe = loin.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Longe » :",
               "options": ["loin", "proche", "ici", "là"],
-              "correctAnswers": [0],
-              "explanation": "Longe = loin."
+              "question": "« Longe » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Temps de marche.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« A cinco minutos a pé » :",
               "options": [
                 "À cinq minutes à pied",
                 "À cinq heures en avion",
                 "À cinq jours en bus",
                 "À cinq mois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Temps de marche."
+              "question": "« A cinco minutos a pé » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Continuer deux rues.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Duas ruas mais em frente » :",
               "options": [
                 "Encore deux rues tout droit",
                 "Deux rues à gauche",
                 "Deux rues en arrière",
                 "Zero rue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Continuer deux rues."
+              "question": "« Duas ruas mais em frente » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fin de rue.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« No fim da rua » :",
               "options": [
                 "Au bout de la rue",
                 "Au milieu du ciel",
                 "Au fond de l'eau",
                 "Au sommet de l'arbre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin de rue."
+              "question": "« No fim da rua » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Próximo = le plus proche.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Próximo » :",
               "options": [
                 "prochain / proche",
                 "lointain",
                 "invisible",
                 "ancien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Próximo = le plus proche."
+              "question": "« Próximo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Approximation.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Mais ou menos » (distance) :",
               "options": [
                 "à peu près",
                 "exactement",
                 "jamais",
                 "toujours loin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approximation."
+              "question": "« Mais ou menos » (distance) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Durée du trajet.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Quanto tempo demora? » :",
               "options": [
                 "Combien de temps ça prend ?",
                 "Quelle couleur ?",
                 "Quel prix ?",
                 "Quel nom ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Durée du trajet."
+              "question": "« Quanto tempo demora? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Facile à trouver.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« É fácil chegar » :",
               "options": [
                 "C'est facile d'y arriver",
                 "C'est impossible",
                 "C'est dangereux",
                 "C'est interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Facile à trouver."
+              "question": "« É fácil chegar » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Excusez-moi et demander aide.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Demander le chemin poliment ?",
               "options": [
                 "Com licença, onde fica...?",
                 "Pode ajudar-me?",
                 "Dá-me comida",
                 "Fecha os olhos"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Excusez-moi et demander aide."
+              "question": "Demander le chemin poliment ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chegar = arriver.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Como chego ao museu? » :",
               "options": [
                 "Comment j'arrive au musée ?",
                 "Quel est mon nom ?",
                 "Quelle heure ?",
                 "Quel bus mange ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chegar = arriver."
+              "question": "« Como chego ao museu? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Perdido = perdu.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Estou perdido » :",
               "options": [
                 "Je suis perdu",
                 "Je suis content",
                 "Je suis grand",
                 "Je suis bleu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perdido = perdu."
+              "question": "« Estou perdido » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Recommencer directions.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Pode repetir, por favor? » :",
               "options": [
                 "Pouvez-vous répéter ?",
                 "Pouvez-vous courir ?",
                 "Pouvez-vous dormir ?",
                 "Pouvez-vous chanter ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recommencer directions."
+              "question": "« Pode repetir, por favor? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comprendre les indications.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Fala mais devagar » :",
               "options": [
                 "Parlez plus lentement",
                 "Parlez plus vite",
                 "Ne parlez pas",
                 "Criez"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comprendre les indications."
+              "question": "« Fala mais devagar » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Remercier.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Obrigado pela ajuda » :",
               "options": [
                 "Merci pour l'aide",
                 "Bon appétit",
                 "Bonne nuit",
                 "Au revoir seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Remercier."
+              "question": "« Obrigado pela ajuda » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Perceber = comprendre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Desculpe, não percebi » :",
               "options": [
                 "Pardon, je n'ai pas compris",
                 "Merci, j'ai tout compris",
                 "Bravo",
                 "Silence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Perceber = comprendre."
+              "question": "« Desculpe, não percebi » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Confirmer le chemin.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« É por aqui? » :",
               "options": [
                 "C'est par ici ?",
                 "C'est par la mer ?",
                 "C'est par le ciel ?",
                 "C'est par demain ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Confirmer le chemin."
+              "question": "« É por aqui? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Camino = chemin.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Sim, é este caminho » :",
               "options": [
                 "Oui, c'est ce chemin",
                 "Non, jamais",
                 "Peut-être demain",
                 "Non, c'est la lune"
               ],
-              "correctAnswers": [0],
-              "explanation": "Camino = chemin."
+              "question": "« Sim, é este caminho » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mauvaise direction.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Não, é o contrário » :",
               "options": [
                 "Non, c'est l'inverse",
                 "Oui, tout droit",
                 "Merci",
                 "Bonjour"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mauvaise direction."
+              "question": "« Não, é o contrário » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lieux repères en ville ?",
-              "options": ["praça", "igreja", "nuage", "oreille"],
               "correctAnswers": [0, 1],
-              "explanation": "Place et église repères."
+              "explanation": "Place et église repères.",
+              "id": "q1",
+              "options": ["praça", "igreja", "nuage", "oreille"],
+              "question": "Lieux repères en ville ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Place publique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Praça » :",
               "options": ["place", "rue", "pont", "gare"],
-              "correctAnswers": [0],
-              "explanation": "Place publique."
+              "question": "« Praça » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère fréquent.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Igreja » :",
               "options": ["église", "école", "hôpital", "stade"],
-              "correctAnswers": [0],
-              "explanation": "Repère fréquent."
+              "question": "« Igreja » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Onde fica o museu?",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Museu » :",
               "options": ["musée", "métro", "bus", "port"],
-              "correctAnswers": [0],
-              "explanation": "Onde fica o museu?"
+              "question": "« Museu » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hospital = hôpital.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Hospital » :",
               "options": ["hôpital", "hôtel", "harbor", "herbe"],
-              "correctAnswers": [0],
-              "explanation": "Hospital = hôpital."
+              "question": "« Hospital » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Grande gare visible.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Estação » (repère) :",
               "options": ["gare", "plage", "montagne", "rivière"],
-              "correctAnswers": [0],
-              "explanation": "Grande gare visible."
+              "question": "« Estação » (repère) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ponte = pont.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Ponte » :",
               "options": ["pont", "tunnel", "route", "place"],
-              "correctAnswers": [0],
-              "explanation": "Ponte = pont."
+              "question": "« Ponte » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Parque = parc.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Parque » :",
               "options": ["parc", "port", "partie", "parfum"],
-              "correctAnswers": [0],
-              "explanation": "Parque = parc."
+              "question": "« Parque » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marché couvert.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Mercado » :",
               "options": ["marché", "mer", "métro", "mercredi"],
-              "correctAnswers": [0],
-              "explanation": "Marché couvert."
+              "question": "« Mercado » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Farmácia = pharmacie.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Onde fica a farmácia? » :",
               "options": [
                 "Où est la pharmacie ?",
                 "Où est la lune ?",
                 "Où est le vent ?",
                 "Où est le rêve ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Farmácia = pharmacie."
+              "question": "« Onde fica a farmácia? » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Virages au rond-point et carrefour.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Indications avec virages ?",
               "options": [
                 "Vira à esquerda na rotunda",
                 "Vira à direita no cruzamento",
                 "Voa para o sol",
                 "Nada no chão"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Virages au rond-point et carrefour."
+              "question": "Indications avec virages ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Esquina = coin de rue.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Na esquina » :",
               "options": [
                 "au coin",
                 "au milieu",
                 "en haut du ciel",
                 "sous l'eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esquina = coin de rue."
+              "question": "« Na esquina » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Atravessar = traverser.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Atravessa a ponte » :",
               "options": [
                 "Traverse le pont",
                 "Ferme le pont",
                 "Mange le pont",
                 "Dessine le pont"
               ],
-              "correctAnswers": [0],
-              "explanation": "Atravessar = traverser."
+              "question": "« Atravessa a ponte » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Semáforo = feux tricolores.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Passa o semáforo » :",
               "options": [
                 "Passe le feu / semaforo",
                 "Casse le feu",
                 "Ignore tout",
                 "Dors au feu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Semáforo = feux tricolores."
+              "question": "« Passa o semáforo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rue en montée.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Sobe a rua » :",
               "options": [
                 "Monte la rue (pente)",
                 "Descendez",
                 "Sautez",
                 "Nagez"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rue en montée."
+              "question": "« Sobe a rua » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rue en descente.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Desce a rua » :",
               "options": ["Descendez la rue", "Montez", "Volez", "Courez seul"],
-              "correctAnswers": [0],
-              "explanation": "Rue en descente."
+              "question": "« Desce a rua » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Entrar = entrer.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Entra na estação » :",
               "options": ["Entrez dans la gare", "Sortez", "Fermez", "Peignez"],
-              "correctAnswers": [0],
-              "explanation": "Entrar = entrer."
+              "question": "« Entra na estação » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sair = sortir.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Sai da praça » :",
               "options": ["Sortez de la place", "Entrez", "Restez", "Dormez"],
-              "correctAnswers": [0],
-              "explanation": "Sair = sortir."
+              "question": "« Sai da praça » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Devant vous.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Fica em frente » :",
               "options": [
                 "C'est en face",
                 "C'est caché",
                 "C'est loin toujours",
                 "C'est interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Devant vous."
+              "question": "« Fica em frente » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Outro lado = autre côté.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Fica do outro lado » :",
               "options": [
                 "C'est de l'autre côté",
                 "C'est ici",
                 "C'est nulle part",
                 "C'est hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outro lado = autre côté."
+              "question": "« Fica do outro lado » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Comprendre une réponse ?",
-              "options": ["À esquerda", "À direita", "À lua", "À sopa"],
               "correctAnswers": [0, 1],
-              "explanation": "Réponses directionnelles."
+              "explanation": "Réponses directionnelles.",
+              "id": "q1",
+              "options": ["À esquerda", "À direita", "À lua", "À sopa"],
+              "question": "Comprendre une réponse ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Recto = droit.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Tudo recto » :",
               "options": [
                 "tout droit",
                 "tout à gauche",
                 "tout en arrière",
                 "tout en haut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Recto = droit."
+              "question": "« Tudo recto » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Distance modérée.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Não muito longe » :",
               "options": [
                 "Pas très loin",
                 "Très loin",
                 "Très proche toujours",
                 "Invisible"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distance modérée."
+              "question": "« Não muito longe » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Repère visuel.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Vês a igreja? » :",
               "options": [
                 "Tu vois l'église ?",
                 "Tu manges l'église ?",
                 "Tu perds l'église ?",
                 "Tu caches l'église ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repère visuel."
+              "question": "« Vês a igreja? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Très proche.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Fica mesmo ali » :",
               "options": [
                 "C'est juste là",
                 "C'est à Paris",
                 "C'est au pôle",
                 "C'est au ciel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Très proche."
+              "question": "« Fica mesmo ali » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Offrir un plan.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Precisas de mapa? » :",
               "options": [
                 "As-tu besoin d'une carte ?",
                 "As-tu besoin de dormir ?",
                 "As-tu besoin de nager ?",
                 "As-tu besoin de crier ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Offrir un plan."
+              "question": "« Precisas de mapa? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Seguir = suivre.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Segue esta rua » :",
               "options": [
                 "Suis cette rue",
                 "Ferme cette rue",
                 "Mange cette rue",
                 "Oublie cette rue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Seguir = suivre."
+              "question": "« Segue esta rua » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Jusqu'à la fin.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Até ao fim » :",
               "options": [
                 "Jusqu'au bout",
                 "Depuis le début",
                 "Sans fin",
                 "Sans rue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jusqu'à la fin."
+              "question": "« Até ao fim » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordre des étapes.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Depois vira » :",
               "options": [
                 "Ensuite tourne",
                 "Avant tourne",
                 "Jamais tourne",
                 "Hier tourne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre des étapes."
+              "question": "« Depois vira » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Encouragement.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Já estás perto » :",
               "options": [
                 "Tu es déjà proche",
                 "Tu es perdu",
                 "Tu es loin",
                 "Tu es en avion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Encouragement."
+              "question": "« Já estás perto » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Prendre bus à la place, descendre à l'arrêt.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Transport + chemin ?",
               "options": [
                 "Apanha o autocarro na praça",
                 "Desce na próxima paragem",
                 "Come o mapa",
                 "Dorme na rua"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Prendre bus à la place, descendre à l'arrêt."
+              "question": "Transport + chemin ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paragem de autocarro.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Onde fica a paragem de autocarro? » :",
               "options": [
                 "Où est l'arrêt de bus ?",
                 "Où est le bus invisible ?",
                 "Où est la mer ?",
                 "Où est la lune ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paragem de autocarro."
+              "question": "« Onde fica a paragem de autocarro? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ligne de bus.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Linha número cinco » :",
               "options": [
                 "Ligne numéro cinq",
                 "Rue numéro cinq",
                 "Pont numéro cinq",
                 "Ciel numéro cinq"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ligne de bus."
+              "question": "« Linha número cinco » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Destination du bus.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Para onde vai este autocarro? » :",
               "options": [
                 "Où va ce bus ?",
                 "Quelle couleur ?",
                 "Quel goût ?",
                 "Quel rêve ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Destination du bus."
+              "question": "« Para onde vai este autocarro? » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Descer na estação.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Desce na estação » :",
               "options": [
                 "Descends à la gare",
                 "Monte en haut",
                 "Reste dans le bus",
                 "Oublie tout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Descer na estação."
+              "question": "« Desce na estação » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Changer de ligne.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Transbordo » :",
               "options": ["correspondance", "sommeil", "pluie", "chaise"],
-              "correctAnswers": [0],
-              "explanation": "Changer de ligne."
+              "question": "« Transbordo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aller à pied ou étage.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Andar » (étage/marche) :",
               "options": ["monter à pied / étage", "voler", "nager", "dormir"],
-              "correctAnswers": [0],
-              "explanation": "Aller à pied ou étage."
+              "question": "« Andar » (étage/marche) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Entrada do metro.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Entrada » :",
               "options": ["entrée", "sortie", "toit", "mur"],
-              "correctAnswers": [0],
-              "explanation": "Entrada do metro."
+              "question": "« Entrada » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sortie de station.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Saída » :",
               "options": ["sortie", "entrée", "fenêtre", "route"],
-              "correctAnswers": [0],
-              "explanation": "Sortie de station."
+              "question": "« Saída » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Trajet mixte courant.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Combiner marche et bus :",
               "options": [
                 "Vai a pé até à paragem e apanha o autocarro",
                 "Vai de avião à paragem",
                 "Dorme na paragem",
                 "Come o bilhete"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trajet mixte courant."
+              "question": "Combiner marche et bus :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Révision directions ?",
-              "options": ["esquerda", "direita", "ontem", "sempre dormir"],
               "correctAnswers": [0, 1],
-              "explanation": "Gauche et droite revus."
+              "explanation": "Gauche et droite revus.",
+              "id": "q1",
+              "options": ["esquerda", "direita", "ontem", "sempre dormir"],
+              "question": "Révision directions ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Onde fica.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Où se trouve :",
               "options": [
                 "Onde fica",
                 "Como chamas",
                 "Que horas",
                 "Quantos anos"
               ],
-              "correctAnswers": [0],
-              "explanation": "Onde fica."
+              "question": "Où se trouve :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Esquerda.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Gauche :",
               "options": ["esquerda", "direita", "frente", "trás"],
-              "correctAnswers": [0],
-              "explanation": "Esquerda."
+              "question": "Gauche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Direita.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Droite :",
               "options": ["direita", "esquerda", "cima", "baixo"],
-              "correctAnswers": [0],
-              "explanation": "Direita."
+              "question": "Droite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Em frente.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Tout droit :",
               "options": ["em frente", "atrás", "longe", "perto"],
-              "correctAnswers": [0],
-              "explanation": "Em frente."
+              "question": "Tout droit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Perto.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Proche :",
               "options": ["perto", "longe", "grande", "pequeno"],
-              "correctAnswers": [0],
-              "explanation": "Perto."
+              "question": "Proche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Longe.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Loin :",
               "options": ["longe", "perto", "aqui", "ali"],
-              "correctAnswers": [0],
-              "explanation": "Longe."
+              "question": "Loin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Virar à esquerda.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Tourne à gauche :",
               "options": ["Vira à esquerda", "Vira à direita", "Voa", "Dorme"],
-              "correctAnswers": [0],
-              "explanation": "Virar à esquerda."
+              "question": "Tourne à gauche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Como chego.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Comment arriver :",
               "options": [
                 "Como chego",
                 "Como como",
                 "Como durmo",
                 "Como canto"
               ],
-              "correctAnswers": [0],
-              "explanation": "Como chego."
+              "question": "Comment arriver :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Excusez-moi :",
-              "options": ["Com licença", "Obrigado", "Adeus", "Bom proveito"],
               "correctAnswers": [0],
-              "explanation": "Com licença pour demander son chemin."
+              "explanation": "Com licença pour demander son chemin.",
+              "id": "q10",
+              "options": ["Com licença", "Obrigado", "Adeus", "Bom proveito"],
+              "question": "Excusez-moi :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Demander son chemin"
     }
-  ]
+  ],
+  "year": "6e"
 }

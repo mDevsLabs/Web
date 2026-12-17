@@ -1,2553 +1,2374 @@
 {
+  "flashcards": [
+    {
+      "answer": "today / new",
+      "hint": "Today et new sont des mots-clés des titres ; chair et window ne le sont pas.",
+      "id": "6e-anglais-09-fc-1",
+      "question": "Quels mots appartiennent au vocabulaire médias de ce chapitre ?"
+    },
+    {
+      "answer": "New game today / Today at school",
+      "hint": "Les deux premiers titres utilisent new ou today correctement.",
+      "id": "6e-anglais-09-fc-2",
+      "question": "Quels titres emploient « today » ou « new » de façon cohérente ?"
+    },
+    {
+      "answer": "big / small",
+      "hint": "Big et small = taille ; today et think non.",
+      "id": "6e-anglais-09-fc-3",
+      "question": "Quels mots décrivent une taille ?"
+    },
+    {
+      "answer": "New photo today / Big photo",
+      "hint": "Photo = image dans les deux premiers titres.",
+      "id": "6e-anglais-09-fc-4",
+      "question": "Quels titres parlent d'une image ?"
+    }
+  ],
   "id": "6e-anglais-09",
-  "year": "6e",
-  "subject": "anglais",
-  "title": "Médias et actualité en l'anglais",
   "order": 9,
+  "subject": "anglais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un titre » et « Commenter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un titre",
+      "Unité 2 — Commenter",
+      "Today et new sont des mots-clés des titres ; chair et window ne le sont pas.",
+      "Les deux premiers titres utilisent new ou today correctement.",
+      "Big et small = taille ; today et think non."
+    ],
+    "summary": "Synthèse de Anglais (6e) sur « Médias et actualité en l'anglais » : Lire un titre et Commenter.",
+    "title": "Médias et actualité en l'anglais"
+  },
+  "title": "Médias et actualité en l'anglais",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un titre",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Mots clés du titre",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots appartiennent au vocabulaire médias de ce chapitre ?",
-              "options": ["today", "new", "chair", "window"],
               "correctAnswers": [0, 1],
-              "explanation": "Today et new sont des mots-clés des titres ; chair et window ne le sont pas."
+              "explanation": "Today et new sont des mots-clés des titres ; chair et window ne le sont pas.",
+              "id": "q1",
+              "options": ["today", "new", "chair", "window"],
+              "question": "Quels mots appartiennent au vocabulaire médias de ce chapitre ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New veut dire nouveau ou neuf.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Que signifie « new » dans un titre ?",
               "options": ["nouveau", "vieux", "fermé", "lent"],
-              "correctAnswers": [0],
-              "explanation": "New veut dire nouveau ou neuf."
+              "question": "Que signifie « new » dans un titre ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Today = aujourd'hui.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Que signifie « today » ?",
               "options": ["aujourd'hui", "hier", "demain", "souvent"],
-              "correctAnswers": [0],
-              "explanation": "Today = aujourd'hui."
+              "question": "Que signifie « today » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le mot photo est le même en anglais.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Photo » en anglais, c'est :",
               "options": ["photo", "uniquement picture", "camera", "film"],
-              "correctAnswers": [0],
-              "explanation": "Le mot photo est le même en anglais."
+              "question": "« Photo » en anglais, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big = grand, souvent important pour l'info.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Dans « Big news », « big » veut dire :",
               "options": ["grand / important", "petit", "triste", "bleu"],
-              "correctAnswers": [0],
-              "explanation": "Big = grand, souvent important pour l'info."
+              "question": "Dans « Big news », « big » veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small = petit.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Small story » : « small » signifie :",
               "options": ["petit", "grand", "new", "today"],
-              "correctAnswers": [0],
-              "explanation": "Small = petit."
+              "question": "« Small story » : « small » signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Seul today parle d'aujourd'hui.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Quel mot annonce le jour présent ?",
               "options": ["today", "big", "small", "think"],
-              "correctAnswers": [0],
-              "explanation": "Seul today parle d'aujourd'hui."
+              "question": "Quel mot annonce le jour présent ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "A devant un nom = un ou une.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Titre « A new dog » : « A » est :",
               "options": ["un article (un/une)", "un verbe", "today", "penser"],
-              "correctAnswers": [0],
-              "explanation": "A devant un nom = un ou une."
+              "question": "Titre « A new dog » : « A » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "News = nouvelles, informations.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« News » dans un titre, c'est :",
               "options": ["les nouvelles", "une photo", "petit", "je pense"],
-              "correctAnswers": [0],
-              "explanation": "News = nouvelles, informations."
+              "question": "« News » dans un titre, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les titres utilisent peu de mots forts.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Un titre d'actualité est en général :",
               "options": [
                 "très court",
                 "très long",
                 "en français seulement",
                 "sans mots"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les titres utilisent peu de mots forts."
+              "question": "Un titre d'actualité est en général :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mots clés du titre"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Today et new",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Les deux premiers titres utilisent new ou today correctement.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels titres emploient « today » ou « new » de façon cohérente ?",
               "options": [
                 "New game today",
                 "Today at school",
                 "Old news only",
                 "Small think"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Les deux premiers titres utilisent new ou today correctement."
+              "question": "Quels titres emploient « today » ou « new » de façon cohérente ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New = nouvelle, today = aujourd'hui.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« New school today » veut dire environ :",
               "options": [
                 "nouvelle école aujourd'hui",
                 "petite école hier",
                 "grande photo",
                 "penser école"
               ],
-              "correctAnswers": [0],
-              "explanation": "New = nouvelle, today = aujourd'hui."
+              "question": "« New school today » veut dire environ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Today situe l'info à aujourd'hui.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "On met « today » pour indiquer :",
               "options": [
                 "le jour même",
                 "que c'est vieux",
                 "que c'est petit",
                 "une image"
               ],
-              "correctAnswers": [0],
-              "explanation": "Today situe l'info à aujourd'hui."
+              "question": "On met « today » pour indiquer :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New (nouveau) vs old (vieux).",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« New » s'oppose le plus souvent à :",
               "options": ["old", "big", "photo", "I"],
-              "correctAnswers": [0],
-              "explanation": "New (nouveau) vs old (vieux)."
+              "question": "« New » s'oppose le plus souvent à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Photo = image ; new = récente.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« New photo » parle de :",
               "options": [
                 "une image récente",
                 "un long texte",
                 "hier seulement",
                 "I think"
               ],
-              "correctAnswers": [0],
-              "explanation": "Photo = image ; new = récente."
+              "question": "« New photo » parle de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "School = école.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Today at school » : le lieu est :",
               "options": ["school", "today", "new", "small"],
-              "correctAnswers": [0],
-              "explanation": "School = école."
+              "question": "« Today at school » : le lieu est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big décrit une taille, pas un temps.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Quel mot n'indique pas un moment ?",
               "options": ["big", "today", "now", "yesterday"],
-              "correctAnswers": [0],
-              "explanation": "Big décrit une taille, pas un temps."
+              "question": "Quel mot n'indique pas un moment ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Day = jour.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« A new day » : « day » =",
               "options": ["jour", "photo", "news", "think"],
-              "correctAnswers": [0],
-              "explanation": "Day = jour."
+              "question": "« A new day » : « day » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New, today, big aident à comprendre.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Pour lire un titre vite, on repère d'abord :",
               "options": [
                 "les mots connus",
                 "toute la grammaire",
                 "chaque virgule",
                 "rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "New, today, big aident à comprendre."
+              "question": "Pour lire un titre vite, on repère d'abord :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New + news + today = actu du jour.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« New news today » suggère :",
               "options": [
                 "info fraîche du jour",
                 "petite photo",
                 "non",
                 "école fermée"
               ],
-              "correctAnswers": [0],
-              "explanation": "New + news + today = actu du jour."
+              "question": "« New news today » suggère :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Today et new"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Big et small",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots décrivent une taille ?",
-              "options": ["big", "small", "today", "think"],
               "correctAnswers": [0, 1],
-              "explanation": "Big et small = taille ; today et think non."
+              "explanation": "Big et small = taille ; today et think non.",
+              "id": "q1",
+              "options": ["big", "small", "today", "think"],
+              "question": "Quels mots décrivent une taille ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big = grande.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Big storm » : tempête :",
               "options": [
                 "grande / importante",
                 "petite",
                 "photo",
                 "aujourd'hui seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Big = grande."
+              "question": "« Big storm » : tempête :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small = petit.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Small cat in photo » : le chat est :",
               "options": ["petit", "grand", "new", "today"],
-              "correctAnswers": [0],
-              "explanation": "Small = petit."
+              "question": "« Small cat in photo » : le chat est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small oppose big.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Antonyme de « big » :",
               "options": ["small", "new", "photo", "news"],
-              "correctAnswers": [0],
-              "explanation": "Small oppose big."
+              "question": "Antonyme de « big » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big news = grosse info.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Big news today » suggère :",
               "options": [
                 "grande nouvelle aujourd'hui",
                 "petite image",
                 "vieux texte",
                 "I think"
               ],
-              "correctAnswers": [0],
-              "explanation": "Big news = grosse info."
+              "question": "« Big news today » suggère :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Story = histoire ; small = petite.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Small story » :",
               "options": [
                 "petit article",
                 "tempête énorme",
                 "photo new",
                 "demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Story = histoire ; small = petite."
+              "question": "« Small story » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Today = moment.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Lequel n'indique pas une taille ?",
               "options": ["today", "big", "small", "large"],
-              "correctAnswers": [0],
-              "explanation": "Today = moment."
+              "question": "Lequel n'indique pas une taille ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big dog = gros chien.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Big dog » : le chien est :",
               "options": ["gros / grand", "petit", "nouveau jour", "info"],
-              "correctAnswers": [0],
-              "explanation": "Big dog = gros chien."
+              "question": "« Big dog » : le chien est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Win = victoire ; la taille change le sens.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Big win » vs « Small win » diffèrent par :",
               "options": [
                 "big / small",
                 "today / new",
                 "photo / news",
                 "I / think"
               ],
-              "correctAnswers": [0],
-              "explanation": "Win = victoire ; la taille change le sens."
+              "question": "« Big win » vs « Small win » diffèrent par :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Big » dans les médias peut aussi vouloir dire :",
-              "options": ["important", "bleu", "fermé", "hier"],
               "correctAnswers": [0],
-              "explanation": "Big = important dans l'actualité."
+              "explanation": "Big = important dans l'actualité.",
+              "id": "q10",
+              "options": ["important", "bleu", "fermé", "hier"],
+              "question": "« Big » dans les médias peut aussi vouloir dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Big et small"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Photo dans le titre",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Photo = image dans les deux premiers titres.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels titres parlent d'une image ?",
               "options": [
                 "New photo today",
                 "Big photo",
                 "Small think",
                 "Today I"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Photo = image dans les deux premiers titres."
+              "question": "Quels titres parlent d'une image ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Of the day = du jour.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Photo of the day » : « of the day » ≈",
               "options": ["du jour", "petit", "grand", "penser"],
-              "correctAnswers": [0],
-              "explanation": "Of the day = du jour."
+              "question": "« Photo of the day » : « of the day » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Photo annonce une image.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Si le titre dit « photo », on attend :",
               "options": ["une image", "sans image", "un verbe seul", "rien"],
-              "correctAnswers": [0],
-              "explanation": "Photo annonce une image."
+              "question": "Si le titre dit « photo », on attend :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Team = équipe.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Team photo » : on voit :",
               "options": [
                 "l'équipe",
                 "une tempête",
                 "today only",
                 "small news"
               ],
-              "correctAnswers": [0],
-              "explanation": "Team = équipe."
+              "question": "« Team photo » : on voit :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New + today = frais et du jour.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« New photo » + « today » =",
               "options": [
                 "image récente aujourd'hui",
                 "petit texte hier",
                 "big think",
                 "old news"
               ],
-              "correctAnswers": [0],
-              "explanation": "New + today = frais et du jour."
+              "question": "« New photo » + « today » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Photo est le même mot.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Mot français identique à « photo » :",
               "options": ["photo", "nouvelle", "grand", "aujourd'hui"],
-              "correctAnswers": [0],
-              "explanation": "Photo est le même mot."
+              "question": "Mot français identique à « photo » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Picture = image.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Picture » dans un titre ≈",
               "options": ["image", "grand", "small only", "think"],
-              "correctAnswers": [0],
-              "explanation": "Picture = image."
+              "question": "« Picture » dans un titre ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Today = aujourd'hui.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Big photo today » : le troisième mot clé est :",
               "options": ["aujourd'hui", "petit", "vieux", "je"],
-              "correctAnswers": [0],
-              "explanation": "Today = aujourd'hui."
+              "question": "« Big photo today » : le troisième mot clé est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Photo oriente vers le visuel.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Photo » en premier dans le titre aide à :",
               "options": [
                 "savoir qu'il y a une image",
                 "conjuguer",
                 "compter",
                 "oublier new"
               ],
-              "correctAnswers": [0],
-              "explanation": "Photo oriente vers le visuel."
+              "question": "« Photo » en premier dans le titre aide à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small = petit.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Small photo » peut signifier :",
               "options": [
                 "petite image",
                 "image obligatoirement énorme",
                 "sans today",
                 "sans anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Small = petit."
+              "question": "« Small photo » peut signifier :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Photo dans le titre"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "News et story",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots parlent d'info ou de récit ?",
-              "options": ["news", "story", "big", "small"],
               "correctAnswers": [0, 1],
-              "explanation": "News et story ; big/small = taille."
+              "explanation": "News et story ; big/small = taille.",
+              "id": "q1",
+              "options": ["news", "story", "big", "small"],
+              "question": "Quels mots parlent d'info ou de récit ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« School news » : sujet =",
-              "options": ["l'école", "photo only", "think", "small only"],
               "correctAnswers": [0],
-              "explanation": "School = école."
+              "explanation": "School = école.",
+              "id": "q2",
+              "options": ["l'école", "photo only", "think", "small only"],
+              "question": "« School news » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Story = récit.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Story » =",
               "options": [
                 "histoire / article",
                 "aujourd'hui",
                 "grand",
                 "nouveau seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Story = récit."
+              "question": "« Story » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big news = grande info.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Big news » est plus ___ que « small story ».",
               "options": ["important", "petit", "sans image", "sans anglais"],
-              "correctAnswers": [0],
-              "explanation": "Big news = grande info."
+              "question": "« Big news » est plus ___ que « small story ».",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "News + today.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« News today » =",
               "options": [
                 "info aujourd'hui",
                 "photo petit",
                 "think I",
                 "old day"
               ],
-              "correctAnswers": [0],
-              "explanation": "News + today."
+              "question": "« News today » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fun = amusant.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« A fun story » : « fun » ≈",
               "options": ["amusant", "triste", "big", "today"],
-              "correctAnswers": [0],
-              "explanation": "Fun = amusant."
+              "question": "« A fun story » : « fun » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "News = les nouvelles.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« News » ressemble à un pluriel mais désigne :",
               "options": ["l'information", "un verbe", "photo", "small"],
-              "correctAnswers": [0],
-              "explanation": "News = les nouvelles."
+              "question": "« News » ressemble à un pluriel mais désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordre des mots clés.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« New story today » ≈",
               "options": [
                 "nouvelle histoire aujourd'hui",
                 "petite photo hier",
                 "grand think",
                 "info fermée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre des mots clés."
+              "question": "« New story today » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "News = actualité.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« News » indique :",
               "options": ["actualité", "couleur", "prénom", "rien"],
-              "correctAnswers": [0],
-              "explanation": "News = actualité."
+              "question": "« News » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Sports news » : thème =",
-              "options": ["sport", "photo", "think", "small cat"],
               "correctAnswers": [0],
-              "explanation": "Sports = sport."
+              "explanation": "Sports = sport.",
+              "id": "q10",
+              "options": ["sport", "photo", "think", "small cat"],
+              "question": "« Sports news » : thème =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "News et story"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Verbes simples au titre",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Wins et runs sont des verbes.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels titres ont un verbe en -s ?",
               "options": [
                 "Team wins today",
                 "Cat runs fast",
                 "Big photo new",
                 "Small today"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Wins et runs sont des verbes."
+              "question": "Quels titres ont un verbe en -s ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Open = ouvrir.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« School opens today » : « opens » =",
               "options": ["ouvre", "ferme", "photo", "grand"],
-              "correctAnswers": [0],
-              "explanation": "Open = ouvrir."
+              "question": "« School opens today » : « opens » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Visit = visiter.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Star visits school » : « visits » ≈",
               "options": ["visite", "petit", "new", "think"],
-              "correctAnswers": [0],
-              "explanation": "Visit = visiter."
+              "question": "« Star visits school » : « visits » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Rain = pluie.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Rain stops » : sujet =",
               "options": ["la pluie", "photo", "I think", "small news"],
-              "correctAnswers": [0],
-              "explanation": "Rain = pluie."
+              "question": "« Rain stops » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Help = aider.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« New app helps kids » : « helps » =",
               "options": ["aide", "grandit", "today", "image"],
-              "correctAnswers": [0],
-              "explanation": "Help = aider."
+              "question": "« New app helps kids » : « helps » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le verbe raconte l'événement.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Un titre avec verbe donne :",
               "options": [
                 "une action",
                 "seulement une couleur",
                 "aucun sens",
                 "que du français"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le verbe raconte l'événement."
+              "question": "Un titre avec verbe donne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Win = gagner.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Team wins big » =",
               "options": [
                 "grande victoire",
                 "petite photo",
                 "today think",
                 "news small"
               ],
-              "correctAnswers": [0],
-              "explanation": "Win = gagner."
+              "question": "« Team wins big » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Show = montrer.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Photo shows hero » : « shows » =",
               "options": ["montre", "petit", "new", "aujourd'hui"],
-              "correctAnswers": [0],
-              "explanation": "Show = montrer."
+              "question": "« Photo shows hero » : « shows » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le verbe = clé de l'événement.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Repérer le verbe aide à :",
               "options": [
                 "comprendre l'action",
                 "ignorer today",
                 "effacer new",
                 "ne pas lire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le verbe = clé de l'événement."
+              "question": "Repérer le verbe aide à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Shine = briller.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Sun shines today » ≈",
               "options": [
                 "soleil brille aujourd'hui",
                 "grand news",
                 "small photo",
                 "I think"
               ],
-              "correctAnswers": [0],
-              "explanation": "Shine = briller."
+              "question": "« Sun shines today » ≈",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Verbes simples au titre"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Noms et lieux",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels mots sont des lieux fréquents ?",
-              "options": ["school", "park", "think", "new"],
               "correctAnswers": [0, 1],
-              "explanation": "School et park = lieux."
+              "explanation": "School et park = lieux.",
+              "id": "q1",
+              "options": ["school", "park", "think", "new"],
+              "question": "Quels mots sont des lieux fréquents ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "From = provenance.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« News from London » : « from » =",
               "options": ["de / depuis", "petit", "photo seule", "verbe"],
-              "correctAnswers": [0],
-              "explanation": "From = provenance."
+              "question": "« News from London » : « from » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Park = parc.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« At the park today » : lieu =",
               "options": ["park", "today", "big", "story"],
-              "correctAnswers": [0],
-              "explanation": "Park = parc."
+              "question": "« At the park today » : lieu =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "City hall = mairie (sens simple).",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« City hall » parle de :",
               "options": [
                 "bâtiment public / mairie",
                 "photo new",
                 "small think",
                 "I only"
               ],
-              "correctAnswers": [0],
-              "explanation": "City hall = mairie (sens simple)."
+              "question": "« City hall » parle de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "World = monde.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« World news » : « world » ≈",
               "options": ["monde", "petit", "aujourd'hui seul", "image"],
-              "correctAnswers": [0],
-              "explanation": "World = monde."
+              "question": "« World news » : « world » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Paris = ville.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Nom propre dans « Paris today » :",
               "options": ["Paris", "today", "big", "small"],
-              "correctAnswers": [0],
-              "explanation": "Paris = ville."
+              "question": "Nom propre dans « Paris today » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Local = près de chez soi.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Local news » : « local » =",
               "options": ["local / du coin", "grand", "new photo", "think"],
-              "correctAnswers": [0],
-              "explanation": "Local = près de chez soi."
+              "question": "« Local news » : « local » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Zoo = zoo.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Zoo new baby » : lieu =",
               "options": ["zoo", "baby only", "today", "small"],
-              "correctAnswers": [0],
-              "explanation": "Zoo = zoo."
+              "question": "« Zoo new baby » : lieu =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "École comme lieu.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« In school » et « at school » évoquent :",
               "options": ["l'école", "photo", "think", "big only"],
-              "correctAnswers": [0],
-              "explanation": "École comme lieu."
+              "question": "« In school » et « at school » évoquent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le lieu situe l'info.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Un lieu dans le titre indique :",
               "options": [
                 "où ça se passe",
                 "la couleur",
                 "le passé composé",
                 "rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le lieu situe l'info."
+              "question": "Un lieu dans le titre indique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Noms et lieux"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Chiffres et temps",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Monday et Morning = moment.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels titres mentionnent un moment ?",
               "options": [
                 "Monday story",
                 "Morning news",
                 "big small",
                 "think I"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Monday et Morning = moment."
+              "question": "Quels titres mentionnent un moment ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Yesterday = hier.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Yesterday » =",
               "options": ["hier", "demain", "grand", "photo"],
-              "correctAnswers": [0],
-              "explanation": "Yesterday = hier."
+              "question": "« Yesterday » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chiffre = quantité.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« 10 kids win » : « 10 » est :",
               "options": ["un nombre", "un verbe", "today", "think"],
-              "correctAnswers": [0],
-              "explanation": "Chiffre = quantité."
+              "question": "« 10 kids win » : « 10 » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "This week = cette semaine.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« This week » ≈",
               "options": [
                 "cette semaine",
                 "petite photo",
                 "new big",
                 "I think"
               ],
-              "correctAnswers": [0],
-              "explanation": "This week = cette semaine."
+              "question": "« This week » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Morning = matin.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« Morning news » : moment =",
               "options": ["matin", "soir", "small", "photo only"],
-              "correctAnswers": [0],
-              "explanation": "Morning = matin."
+              "question": "« Morning news » : moment =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Now = maintenant.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Now » suggère :",
               "options": ["maintenant", "hier", "grand", "sans info"],
-              "correctAnswers": [0],
-              "explanation": "Now = maintenant."
+              "question": "« Now » suggère :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Friday = vendredi.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Friday photo » : on sait le :",
               "options": ["jour", "verbe", "think", "small only"],
-              "correctAnswers": [0],
-              "explanation": "Friday = vendredi."
+              "question": "« Friday photo » : on sait le :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New year = nouvelle année.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« New year » évoque :",
               "options": [
                 "nouvel an",
                 "petite image",
                 "today cat",
                 "big think"
               ],
-              "correctAnswers": [0],
-              "explanation": "New year = nouvelle année."
+              "question": "« New year » évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chiffres = quantité ou date.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Un chiffre dans un titre sert à :",
               "options": [
                 "compter ou dater",
                 "conjuguer",
                 "effacer new",
                 "parler français"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chiffres = quantité ou date."
+              "question": "Un chiffre dans un titre sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Last day » : « last » ≈",
-              "options": ["dernier", "premier", "photo", "big today"],
               "correctAnswers": [0],
-              "explanation": "Last = dernier."
+              "explanation": "Last = dernier.",
+              "id": "q10",
+              "options": ["dernier", "premier", "photo", "big today"],
+              "question": "« Last day » : « last » ≈",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Chiffres et temps"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Idée générale du titre",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels titres évoquent la météo ?",
-              "options": ["Snow today", "Hot day", "Photo new", "I think"],
               "correctAnswers": [0, 1],
-              "explanation": "Snow = neige ; hot day = chaleur."
+              "explanation": "Snow = neige ; hot day = chaleur.",
+              "id": "q1",
+              "options": ["Snow today", "Hot day", "Photo new", "I think"],
+              "question": "Quels titres évoquent la météo ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fire = feu.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Fire in city » : sujet =",
               "options": ["incendie", "photo sport", "small think", "new cat"],
-              "correctAnswers": [0],
-              "explanation": "Fire = feu."
+              "question": "« Fire in city » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cup final = finale sportive.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Cup final today » : domaine =",
               "options": ["sport", "école only", "think", "small photo"],
-              "correctAnswers": [0],
-              "explanation": "Cup final = finale sportive."
+              "question": "« Cup final today » : domaine =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Law = loi.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« New law » : « law » =",
               "options": ["loi", "photo", "grand", "today only"],
-              "correctAnswers": [0],
-              "explanation": "Law = loi."
+              "question": "« New law » : « law » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vocabulaire clé d'abord.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Stratégie 6e pour un titre :",
               "options": [
                 "mots connus puis thème",
                 "lire comme un roman",
                 "ignorer today",
                 "tout refuser"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vocabulaire clé d'abord."
+              "question": "Stratégie 6e pour un titre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Animal = animal.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Animal hero » : thème =",
               "options": ["animal", "maths", "think only", "small law"],
-              "correctAnswers": [0],
-              "explanation": "Animal = animal."
+              "question": "« Animal hero » : thème =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Space = espace.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Space news » : sujet =",
               "options": ["espace", "photo cuisine", "big small", "I today"],
-              "correctAnswers": [0],
-              "explanation": "Space = espace."
+              "question": "« Space news » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Help + kids.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Help for kids » : idée =",
               "options": [
                 "aide aux enfants",
                 "grand chat",
                 "new photo only",
                 "think big"
               ],
-              "correctAnswers": [0],
-              "explanation": "Help + kids."
+              "question": "« Help for kids » : idée =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Start = commencer.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Festival starts » :",
               "options": [
                 "festival qui commence",
                 "petite loi",
                 "today think",
                 "sans action"
               ],
-              "correctAnswers": [0],
-              "explanation": "Start = commencer."
+              "question": "« Festival starts » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Chaque mot compte.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Un titre court oblige à :",
               "options": [
                 "focus sur mots forts",
                 "lire dix pages",
                 "oublier new",
                 "ne jamais deviner"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque mot compte."
+              "question": "Un titre court oblige à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Idée générale du titre"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse lire un titre",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "New/today et photo/news sont typiques des médias.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Quels couples de mots sont souvent dans les titres 6e ?",
               "options": [
                 "new + today",
                 "photo + news",
                 "table + chair",
                 "run + jump"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "New/today et photo/news sont typiques des médias."
+              "question": "Quels couples de mots sont souvent dans les titres 6e ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mots clés combinés.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Big new photo today » ≈",
               "options": [
                 "grande nouvelle image du jour",
                 "petit texte hier",
                 "think only",
                 "law space"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mots clés combinés."
+              "question": "« Big new photo today » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre annonce.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Le titre sert à :",
               "options": [
                 "première idée du sujet",
                 "remplacer l'article",
                 "effacer photos",
                 "parler français"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre annonce."
+              "question": "Le titre sert à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sens différent.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« News » vs « new » :",
               "options": [
                 "news = infos ; new = nouveau",
                 "identiques",
                 "photo / photo",
                 "think / I"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sens différent."
+              "question": "« News » vs « new » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "I = je, surtout en commentaire.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I » dans un titre d'info est :",
               "options": [
                 "rare ; plutôt pour commenter",
                 "obligatoire",
                 "signifie photo",
                 "signifie small"
               ],
-              "correctAnswers": [0],
-              "explanation": "I = je, surtout en commentaire."
+              "question": "« I » dans un titre d'info est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Combo fréquent.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Photo + today =",
               "options": [
                 "image du jour",
                 "loi internationale",
                 "verbe seul",
                 "sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Combo fréquent."
+              "question": "Photo + today =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small + story.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Small story » =",
               "options": [
                 "petit récit",
                 "grande tempête",
                 "new law",
                 "space win"
               ],
-              "correctAnswers": [0],
-              "explanation": "Small + story."
+              "question": "« Small story » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Niveau collège.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Lire un titre en 6e, c'est :",
               "options": [
                 "décoder mots appris",
                 "analyse presse lycée",
                 "dissertation",
                 "ignorer images"
               ],
-              "correctAnswers": [0],
-              "explanation": "Niveau collège."
+              "question": "Lire un titre en 6e, c'est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Today.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« Team photo today » : troisième indice =",
               "options": ["aujourd'hui", "think", "law", "snow"],
-              "correctAnswers": [0],
-              "explanation": "Today."
+              "question": "« Team photo today » : troisième indice =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre mène au contenu.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Après le titre :",
               "options": [
                 "lire le début ou voir la photo",
                 "fermer la page",
                 "traduire tout le journal",
                 "oublier new"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre mène au contenu."
+              "question": "Après le titre :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse lire un titre"
         }
-      ]
+      ],
+      "title": "Lire un titre"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Commenter",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "I think",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "I think = je pense / je crois : opinion personnelle.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "« I think » peut introduire :",
               "options": [
                 "mon avis",
                 "ce que je crois",
                 "la météo officielle",
                 "un titre sans sujet"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "I think = je pense / je crois : opinion personnelle."
+              "question": "« I think » peut introduire :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "It = ça, la chose évoquée.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« I think it is new » : « it » parle de :",
               "options": [
                 "une chose dont on parle",
                 "today seul",
                 "big seul",
                 "photo seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "It = ça, la chose évoquée."
+              "question": "« I think it is new » : « it » parle de :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On exprime une idée complète.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Après « I think », on met souvent :",
               "options": [
                 "une phrase avec un verbe",
                 "seulement un chiffre",
                 "rien",
                 "que des noms sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "On exprime une idée complète."
+              "question": "Après « I think », on met souvent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big décrit la photo.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« I think the photo is big » : tu commentes :",
               "options": [
                 "la taille de la photo",
                 "la date officielle",
                 "un titre de journal",
                 "un verbe sans sujet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Big décrit la photo."
+              "question": "« I think the photo is big » : tu commentes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est ton point de vue.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I think » est :",
               "options": [
                 "subjectif",
                 "toujours une info vérifiée",
                 "un titre",
                 "un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est ton point de vue."
+              "question": "« I think » est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fun = amusant.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« I think today is fun » : « fun » ≈",
               "options": ["amusant", "triste", "petit", "fermé"],
-              "correctAnswers": [0],
-              "explanation": "Fun = amusant."
+              "question": "« I think today is fun » : « fun » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule d'avis.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Traduction de « I think » :",
               "options": [
                 "Je pense / je trouve",
                 "Aujourd'hui",
                 "Grand",
                 "Photo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule d'avis."
+              "question": "Traduction de « I think » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small = petite importance ici.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« I think the news is small » : tu trouves l'info :",
               "options": [
                 "peu importante",
                 "obligatoirement énorme",
                 "sans today",
                 "sans anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Small = petite importance ici."
+              "question": "« I think the news is small » : tu trouves l'info :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Commentaire personnel.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "On utilise « I think » pour :",
               "options": [
                 "commenter une actu",
                 "signer un contrat",
                 "compter à voix haute",
                 "effacer un titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commentaire personnel."
+              "question": "On utilise « I think » pour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opinion sur le caractère new.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« I think » + « new » :",
               "options": [
                 "je trouve que c'est nouveau",
                 "c'est un titre officiel",
                 "c'est hier",
                 "c'est une photo seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opinion sur le caractère new."
+              "question": "« I think » + « new » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "I think"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Avis sur une photo",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Nice et small commentent une photo ; les autres n'ont pas de sens.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Phrases correctes pour commenter une photo :",
               "options": [
                 "I think the photo is nice",
                 "I think it is small",
                 "I think chair table",
                 "I think 7 8 9"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nice et small commentent une photo ; les autres n'ont pas de sens."
+              "question": "Phrases correctes pour commenter une photo :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nice = sympa, joli.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Nice photo » en commentaire ≈",
               "options": ["belle photo", "mauvaise photo", "today", "law"],
-              "correctAnswers": [0],
-              "explanation": "Nice = sympa, joli."
+              "question": "« Nice photo » en commentaire ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sad = triste.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« I think the photo is sad » : émotion =",
               "options": ["triste", "grand", "new", "today"],
-              "correctAnswers": [0],
-              "explanation": "Sad = triste."
+              "question": "« I think the photo is sad » : émotion =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cool = super.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Cool » dans un commentaire jeune ≈",
               "options": ["super / cool", "petit", "hier", "info"],
-              "correctAnswers": [0],
-              "explanation": "Cool = super."
+              "question": "« Cool » dans un commentaire jeune ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Like = aimer.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I like this photo » : « like » =",
               "options": ["j'aime", "je déteste", "penser", "grand"],
-              "correctAnswers": [0],
-              "explanation": "Like = aimer."
+              "question": "« I like this photo » : « like » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On peut commenter sans I think.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« The photo is big » sans « I think » :",
               "options": [
                 "affirmation plus directe",
                 "impossible en anglais",
                 "signifie today",
                 "signifie news"
               ],
-              "correctAnswers": [0],
-              "explanation": "On peut commenter sans I think."
+              "question": "« The photo is big » sans « I think » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cat = chat dans l'image.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I think the cat in the photo is small » : sujet =",
               "options": ["le chat", "today", "news", "think"],
-              "correctAnswers": [0],
-              "explanation": "Cat = chat dans l'image."
+              "question": "« I think the cat in the photo is small » : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Boring = ennuyeux.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Boring photo » : avis =",
               "options": ["ennuyeux", "excitant", "new", "big today"],
-              "correctAnswers": [0],
-              "explanation": "Boring = ennuyeux."
+              "question": "« Boring photo » : avis =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "OK = correct, pas agressif.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Pour être poli en 6e, on peut dire :",
               "options": [
                 "I think it is OK",
                 "Photo is stupid always",
                 "No words",
                 "Today is chair"
               ],
-              "correctAnswers": [0],
-              "explanation": "OK = correct, pas agressif."
+              "question": "Pour être poli en 6e, on peut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer puis commenter.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Photo + commentaire : on regarde d'abord :",
               "options": [
                 "l'image puis on pense",
                 "le titre seulement",
                 "rien",
                 "que les chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer puis commenter."
+              "question": "Photo + commentaire : on regarde d'abord :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Avis sur une photo"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "New dans un commentaire",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "New = récent ou inédit pour toi.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "« New » peut décrire :",
               "options": [
                 "une info récente",
                 "quelque chose qu'on ne connaissait pas",
                 "un verbe toujours",
                 "today seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "New = récent ou inédit pour toi."
+              "question": "« New » peut décrire :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "For me = pour moi.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« I think this is new for me » :",
               "options": [
                 "c'est nouveau pour moi",
                 "c'est hier",
                 "c'est petit",
                 "c'est une photo sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "For me = pour moi."
+              "question": "« I think this is new for me » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Not = pas.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Not new » ≈",
               "options": ["pas nouveau", "très grand", "today", "think I"],
-              "correctAnswers": [0],
-              "explanation": "Not = pas."
+              "question": "« Not new » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Commentaire sur une histoire du jour.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« I think the story is new today » lie :",
               "options": [
                 "story + new + today",
                 "law + photo",
                 "small only",
                 "think only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commentaire sur une histoire du jour."
+              "question": "« I think the story is new today » lie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Old = vieux, connu.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Opposé de « new » en commentaire :",
               "options": ["old", "big", "photo", "I"],
-              "correctAnswers": [0],
-              "explanation": "Old = vieux, connu."
+              "question": "Opposé de « new » en commentaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "App = application.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« New app » dans un commentaire : sujet =",
               "options": ["application", "chaise", "think", "small cat"],
-              "correctAnswers": [0],
-              "explanation": "App = application."
+              "question": "« New app » dans un commentaire : sujet =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation avec not.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I think it is not new » : tu penses que :",
               "options": [
                 "ce n'est pas nouveau",
                 "c'est énorme",
                 "c'est today",
                 "c'est sans photo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Négation avec not."
+              "question": "« I think it is not new » : tu penses que :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Very = très.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Very new » : « very » =",
               "options": ["très", "petit", "hier", "photo"],
-              "correctAnswers": [0],
-              "explanation": "Very = très."
+              "question": "« Very new » : « very » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New = fraîche.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Commenter « new » sur une actu :",
               "options": [
                 "elle vient de sortir",
                 "elle date de 1990 obligatoire",
                 "sans sens",
                 "sans mots"
               ],
-              "correctAnswers": [0],
-              "explanation": "New = fraîche."
+              "question": "Commenter « new » sur une actu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "News + new = récent.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« I think the news is new » : redondant mais :",
               "options": [
                 "info récente",
                 "photo petit",
                 "big small",
                 "think today"
               ],
-              "correctAnswers": [0],
-              "explanation": "News + new = récent."
+              "question": "« I think the news is new » : redondant mais :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "New dans un commentaire"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Today dans un commentaire",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Deux phrases sensées avec today.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Phrases avec « today » correctes :",
               "options": [
                 "I think today is big news",
                 "School is fun today",
                 "I think chair today",
                 "Today is think only"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Deux phrases sensées avec today."
+              "question": "Phrases avec « today » correctes :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Good day = bonne journée.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« I think today is a good day » :",
               "options": [
                 "bonne journée aujourd'hui",
                 "hier",
                 "petit",
                 "sans photo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Good day = bonne journée."
+              "question": "« I think today is a good day » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Not today = pas ce jour.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Not today » en commentaire ≈",
               "options": [
                 "pas aujourd'hui",
                 "très grand",
                 "new photo",
                 "I think always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Not today = pas ce jour."
+              "question": "« Not today » en commentaire ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big + today.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Big event today » commenté :",
               "options": [
                 "gros événement ce jour",
                 "small story hier",
                 "think law",
                 "photo chair"
               ],
-              "correctAnswers": [0],
-              "explanation": "Big + today."
+              "question": "« Big event today » commenté :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "We = nous.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I think we learn news today » : « we » =",
               "options": ["nous", "je seul", "photo", "small"],
-              "correctAnswers": [0],
-              "explanation": "We = nous."
+              "question": "« I think we learn news today » : « we » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Contraste des jours.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Today vs yesterday en commentaire :",
               "options": [
                 "today = now day ; yesterday = day before",
                 "identiques",
                 "photo",
                 "big only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraste des jours."
+              "question": "Today vs yesterday en commentaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "From today = d'aujourd'hui.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I think the photo is from today » :",
               "options": [
                 "photo d'aujourd'hui",
                 "photo vieille",
                 "sans new",
                 "sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "From today = d'aujourd'hui."
+              "question": "« I think the photo is from today » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Read = lire.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Today I read small news » : action =",
               "options": [
                 "lire de petites infos",
                 "fermer",
                 "think only",
                 "big law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Read = lire."
+              "question": "« Today I read small news » : action =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Today = moment.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Commenter avec today situe :",
               "options": [
                 "quand",
                 "où seulement",
                 "couleur",
                 "verbe sans sujet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Today = moment."
+              "question": "Commenter avec today situe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Not boring = pas ennuyeux.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« I think today is not boring » :",
               "options": [
                 "pas ennuyeux aujourd'hui",
                 "très triste",
                 "photo small",
                 "new law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Not boring = pas ennuyeux."
+              "question": "« I think today is not boring » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Today dans un commentaire"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Big news commentée",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Big news = importante (sens média 6e).",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "« Big news » peut vouloir dire :",
               "options": [
                 "info importante",
                 "nouvelle de grande taille au sens figuré",
                 "uniquement une photo",
                 "today seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Big news = importante (sens média 6e)."
+              "question": "« Big news » peut vouloir dire :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big news = grande nouvelle.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« I think it is big news » : ton avis =",
               "options": [
                 "c'est une grosse info",
                 "c'est petit",
                 "c'est hier",
                 "sans story"
               ],
-              "correctAnswers": [0],
-              "explanation": "Big news = grande nouvelle."
+              "question": "« I think it is big news » : ton avis =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small = moins important.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« Small news » commenté :",
               "options": [
                 "info secondaire",
                 "tempête énorme",
                 "photo obligatoire",
                 "think I only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Small = moins important."
+              "question": "« Small news » commenté :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Game = match ; big + today.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« I think the game is big today » :",
               "options": [
                 "match important aujourd'hui",
                 "photo new",
                 "law",
                 "chair"
               ],
-              "correctAnswers": [0],
-              "explanation": "Game = match ; big + today."
+              "question": "« I think the game is big today » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "But = mais.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Pour nuancer : « I think it is big but sad » :",
               "options": [
                 "important mais triste",
                 "petit et joyeux",
                 "photo only",
                 "new only"
               ],
-              "correctAnswers": [0],
-              "explanation": "But = mais."
+              "question": "Pour nuancer : « I think it is big but sad » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Really = vraiment.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« Really big » : « really » ≈",
               "options": ["vraiment", "petit", "hier", "photo"],
-              "correctAnswers": [0],
-              "explanation": "Really = vraiment."
+              "question": "« Really big » : « really » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Don't think = ne pas penser.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I don't think it is big news » :",
               "options": [
                 "tu ne penses pas que c'est énorme",
                 "tu es sûr à 100 %",
                 "c'est un titre",
                 "c'est today"
               ],
-              "correctAnswers": [0],
-              "explanation": "Don't think = ne pas penser."
+              "question": "« I don't think it is big news » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Big peut décrire impact ou taille.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Big + photo en commentaire :",
               "options": [
                 "grande image ou sujet visuel fort",
                 "obligatoirement petit",
                 "sans today",
                 "sans anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Big peut décrire impact ou taille."
+              "question": "Big + photo en commentaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Bigger = plus grand.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Comparer deux actus : « This is bigger » :",
               "options": [
                 "celle-ci est plus importante",
                 "identiques",
                 "photos only",
                 "think only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bigger = plus grand."
+              "question": "Comparer deux actus : « This is bigger » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Niveau collège : phrases simples.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Commentaire 6e sur big news :",
               "options": [
                 "phrase courte avec I think",
                 "analyse politique longue",
                 "sans mots",
                 "en latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Niveau collège : phrases simples."
+              "question": "Commentaire 6e sur big news :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Big news commentée"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Small story commentée",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Petit récit ou info légère.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "« Small story » peut être :",
               "options": [
                 "anecdote",
                 "info peu importante",
                 "un verbe",
                 "today seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Petit récit ou info légère."
+              "question": "« Small story » peut être :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small story = anecdote.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« I think it is a small story » :",
               "options": [
                 "petite histoire / détail",
                 "grande tempête",
                 "photo law",
                 "new year only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Small story = anecdote."
+              "question": "« I think it is a small story » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fun = amusant.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« I think the story is fun » :",
               "options": [
                 "histoire amusante",
                 "triste",
                 "big only",
                 "today only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fun = amusant."
+              "question": "« I think the story is fun » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "But = mais ; nice = sympa.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Small but nice » :",
               "options": [
                 "petit mais sympa",
                 "grand et mauvais",
                 "photo",
                 "think"
               ],
-              "correctAnswers": [0],
-              "explanation": "But = mais ; nice = sympa."
+              "question": "« Small but nice » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Kids = enfants ; like = aiment.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I think kids like this story » :",
               "options": [
                 "les enfants aiment",
                 "sans sujet",
                 "law",
                 "snow only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Kids = enfants ; like = aiment."
+              "question": "« I think kids like this story » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux types de contenu.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Story vs news en commentaire :",
               "options": [
                 "story = récit ; news = info",
                 "identiques",
                 "photo",
                 "big only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux types de contenu."
+              "question": "Story vs news en commentaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "New + today.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I think the story is new today » :",
               "options": [
                 "récit frais du jour",
                 "vieux texte",
                 "sans photo",
                 "sans I"
               ],
-              "correctAnswers": [0],
-              "explanation": "New + today."
+              "question": "« I think the story is new today » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Too = trop.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Too small » : « too » ≈",
               "options": ["trop", "très peu", "photo", "think"],
-              "correctAnswers": [0],
-              "explanation": "Too = trop."
+              "question": "« Too small » : « too » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "OK reste neutre.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Commenter une small story poliment :",
               "options": [
                 "I think it is OK",
                 "It is stupid",
                 "No comment words",
                 "Chair table"
               ],
-              "correctAnswers": [0],
-              "explanation": "OK reste neutre."
+              "question": "Commenter une small story poliment :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Peut aller avec une photo.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Small story + photo :",
               "options": [
                 "petit article avec image possible",
                 "sans sens",
                 "law",
                 "big today only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peut aller avec une photo."
+              "question": "Small story + photo :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Small story commentée"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Réagir oui / non",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Yes/OK + I think so = d'accord.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Réponses courtes d'accord :",
               "options": [
                 "Yes, I think so",
                 "OK, I think",
                 "Chair no",
                 "Think today big"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Yes/OK + I think so = d'accord."
+              "question": "Réponses courtes d'accord :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Don't think so = pas d'accord.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« No, I don't think so » :",
               "options": [
                 "je ne crois pas",
                 "oui absolu",
                 "photo",
                 "new today"
               ],
-              "correctAnswers": [0],
-              "explanation": "Don't think so = pas d'accord."
+              "question": "« No, I don't think so » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Yes = oui.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« I think yes » :",
               "options": [
                 "je pense que oui",
                 "non",
                 "big law",
                 "small photo only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Yes = oui."
+              "question": "« I think yes » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maybe = peut-être.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Maybe » dans un commentaire ≈",
               "options": ["peut-être", "certain", "today", "news only"],
-              "correctAnswers": [0],
-              "explanation": "Maybe = peut-être."
+              "question": "« Maybe » dans un commentaire ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Right = correct / juste.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I think the title is right » : « right » ≈",
               "options": ["correct", "gauche", "petit", "photo"],
-              "correctAnswers": [0],
-              "explanation": "Right = correct / juste."
+              "question": "« I think the title is right » : « right » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wrong = faux / incorrect.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "« I think the title is wrong » :",
               "options": [
                 "titre incorrect selon toi",
                 "titre parfait",
                 "sans today",
                 "sans new"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wrong = faux / incorrect."
+              "question": "« I think the title is wrong » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répondre à is it new.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "Question : « Is it new? » Réponse : « I think yes » :",
               "options": [
                 "tu crois que oui",
                 "tu dis non",
                 "photo",
                 "big only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répondre à is it new."
+              "question": "Question : « Is it new? » Réponse : « I think yes » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sure = bien sûr.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« Sure » (familier) ≈",
               "options": ["bien sûr", "jamais", "small", "think chair"],
-              "correctAnswers": [0],
-              "explanation": "Sure = bien sûr."
+              "question": "« Sure » (familier) ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Think not = négation courte.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "« I think not » ≈",
               "options": [
                 "je ne pense pas",
                 "je pense oui",
                 "today new",
                 "photo big"
               ],
-              "correctAnswers": [0],
-              "explanation": "Think not = négation courte."
+              "question": "« I think not » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On modère sa réponse.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Oui/non + I think :",
               "options": [
                 "avis nuancé",
                 "titre officiel",
                 "sans sens",
                 "lycée only"
               ],
-              "correctAnswers": [0],
-              "explanation": "On modère sa réponse."
+              "question": "Oui/non + I think :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Réagir oui / non"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Phrases courtes",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Cool et Big news today sont des commentaires.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Commentaires courts valides :",
               "options": [
                 "I think it is cool",
                 "Big news today!",
                 "Table window",
                 "7 8 9 think"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cool et Big news today sont des commentaires."
+              "question": "Commentaires courts valides :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Wow = impression.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "« Wow! » sur une photo :",
               "options": [
                 "surprise / admiration",
                 "tristesse",
                 "law",
                 "small only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Wow = impression."
+              "question": "« Wow! » sur une photo :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Too = aussi.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "« I think so too » :",
               "options": [
                 "moi aussi je pense pareil",
                 "je refuse",
                 "photo",
                 "new only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Too = aussi."
+              "question": "« I think so too » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Great = génial.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« Great story » : « great » ≈",
               "options": ["super / génial", "petit", "hier", "think"],
-              "correctAnswers": [0],
-              "explanation": "Great = génial."
+              "question": "« Great story » : « great » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même mot en français.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I think this is important » : « important » ≈",
               "options": ["important", "photo", "small cat", "today only"],
-              "correctAnswers": [0],
-              "explanation": "Même mot en français."
+              "question": "« I think this is important » : « important » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "! renforce le ton.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Point d'exclamation en commentaire :",
               "options": [
                 "montre l'émotion",
                 "interdit",
                 "signifie law",
                 "signifie chair"
               ],
-              "correctAnswers": [0],
-              "explanation": "! renforce le ton."
+              "question": "Point d'exclamation en commentaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Not bad = pas mal.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« Not bad » ≈",
               "options": ["pas mal", "terrible", "big news", "photo new"],
-              "correctAnswers": [0],
-              "explanation": "Not bad = pas mal."
+              "question": "« Not bad » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Hmm = hésitation.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "« I think hmm » en classe :",
               "options": [
                 "tu hésites",
                 "tu es sûr",
                 "sans photo",
                 "sans today"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hmm = hésitation."
+              "question": "« I think hmm » en classe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Court comme en réseaux simples.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Commentaire sous une actu : souvent :",
               "options": [
                 "1 à 2 phrases",
                 "10 pages",
                 "sans mots",
                 "en espagnol"
               ],
-              "correctAnswers": [0],
-              "explanation": "Court comme en réseaux simples."
+              "question": "Commentaire sous une actu : souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "« Thanks for the news » : « thanks » =",
-              "options": ["merci", "photo", "big", "small"],
               "correctAnswers": [0],
-              "explanation": "Thanks = merci."
+              "explanation": "Thanks = merci.",
+              "id": "q10",
+              "options": ["merci", "photo", "big", "small"],
+              "question": "« Thanks for the news » : « thanks » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Phrases courtes"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Relier titre et avis",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Nice photo et new collent au titre.",
               "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Tu lis « New photo today ». Commentaires logiques :",
               "options": [
                 "I think the photo is nice",
                 "I think it is new",
                 "I think chair",
                 "Today is 999"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nice photo et new collent au titre."
+              "question": "Tu lis « New photo today ». Commentaires logiques :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cohérent avec big + today.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Titre « Big storm today » → commentaire :",
               "options": [
                 "I think it is big news",
                 "I think it is small and boring only",
                 "Photo chair",
                 "Think law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cohérent avec big + today."
+              "question": "Titre « Big storm today » → commentaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fun pour une petite histoire.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Titre « Small story » → tu peux dire :",
               "options": [
                 "I think it is fun",
                 "I think it is a big law",
                 "Today window",
                 "New chair"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fun pour une petite histoire."
+              "question": "Titre « Small story » → tu peux dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répéter today est naturel.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "Si le titre dit « today », ton commentaire peut répéter :",
               "options": [
                 "today pour insister",
                 "obligatoirement yesterday",
                 "sans verbe",
                 "sans sujet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répéter today est naturel."
+              "question": "Si le titre dit « today », ton commentaire peut répéter :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Clear = clair.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "« I think the title is clear » : « clear » ≈",
               "options": ["clair", "confus", "photo", "small"],
-              "correctAnswers": [0],
-              "explanation": "Clear = clair."
+              "question": "« I think the title is clear » : « clear » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pas de photo → parler story.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Titre sans photo : commentaire :",
               "options": [
                 "I think the story is interesting",
                 "I think the photo is big",
                 "Photo photo",
                 "Small image only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas de photo → parler story."
+              "question": "Titre sans photo : commentaire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Agree = d'accord.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I agree with the title » : « agree » ≈",
               "options": ["être d'accord", "refuser", "new", "think only"],
-              "correctAnswers": [0],
-              "explanation": "Agree = d'accord."
+              "question": "« I agree with the title » : « agree » ≈",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Victoire = bonne nouvelle.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "Titre « Team wins » → :",
               "options": [
                 "I think it is great news",
                 "I think photo is law",
                 "Small today chair",
                 "New window"
               ],
-              "correctAnswers": [0],
-              "explanation": "Victoire = bonne nouvelle."
+              "question": "Titre « Team wins » → :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tu peux nuancer.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Commentaire différent du titre :",
               "options": [
                 "possible : tu donnes ton avis",
                 "interdit",
                 "sans anglais",
                 "sans I think jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tu peux nuancer."
+              "question": "Commentaire différent du titre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Méthode 6e simple.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Étape : lire titre puis :",
               "options": [
                 "écrire I think + idée",
                 "ignorer le titre",
                 "effacer new",
                 "analyser le gouvernement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode 6e simple."
+              "question": "Étape : lire titre puis :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Relier titre et avis"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse commenter",
           "questions": [
             {
-              "id": "q1",
-              "order": 1,
-              "type": "multiple_choice",
-              "question": "Mots utiles pour commenter en 6e :",
-              "options": ["I think", "today", "chair", "window"],
               "correctAnswers": [0, 1],
-              "explanation": "I think et today servent aux commentaires."
+              "explanation": "I think et today servent aux commentaires.",
+              "id": "q1",
+              "options": ["I think", "today", "chair", "window"],
+              "question": "Mots utiles pour commenter en 6e :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure simple is + adjectif.",
               "id": "q2",
-              "order": 2,
-              "type": "single_choice",
-              "question": "Modèle de phrase :",
               "options": [
                 "I think + sujet + is + adjectif",
                 "I think sans verbe",
                 "Today only forever",
                 "Photo law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure simple is + adjectif."
+              "question": "Modèle de phrase :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Commentaire = opinion.",
               "id": "q3",
-              "order": 3,
-              "type": "single_choice",
-              "question": "Commenter ≠ lire un titre :",
               "options": [
                 "tu ajoutes ton avis",
                 "tu recopies seulement",
                 "tu effaces new",
                 "tu parles latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commentaire = opinion."
+              "question": "Commenter ≠ lire un titre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "News + big + today + avis.",
               "id": "q4",
-              "order": 4,
-              "type": "single_choice",
-              "question": "« I think the news is big today » résume :",
               "options": [
                 "grosse info ce jour selon moi",
                 "photo petit",
                 "sans story",
                 "lycée"
               ],
-              "correctAnswers": [0],
-              "explanation": "News + big + today + avis."
+              "question": "« I think the news is big today » résume :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Small/big + photo.",
               "id": "q5",
-              "order": 5,
-              "type": "single_choice",
-              "question": "Avec une photo, tu peux dire :",
               "options": [
                 "I think the photo is small",
                 "I think today is law",
                 "Chair big",
                 "Window new"
               ],
-              "correctAnswers": [0],
-              "explanation": "Small/big + photo."
+              "question": "Avec une photo, tu peux dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pas d'insultes en classe.",
               "id": "q6",
-              "order": 6,
-              "type": "single_choice",
-              "question": "Rester poli : éviter :",
               "options": ["insultes", "I think it is OK", "Maybe", "Thanks"],
-              "correctAnswers": [0],
-              "explanation": "Pas d'insultes en classe."
+              "question": "Rester poli : éviter :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Subjectif.",
               "id": "q7",
-              "order": 7,
-              "type": "single_choice",
-              "question": "« I think » montre :",
               "options": [
                 "ce n'est pas une vérité absolue",
                 "info officielle météo",
                 "titre du journal",
                 "nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Subjectif."
+              "question": "« I think » montre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opinion sur new.",
               "id": "q8",
-              "order": 8,
-              "type": "single_choice",
-              "question": "New + I think :",
               "options": [
                 "je trouve que c'est nouveau",
                 "titre obligatoire",
                 "hier",
                 "sans mots"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opinion sur new."
+              "question": "New + I think :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Niveau 6e médias.",
               "id": "q9",
-              "order": 9,
-              "type": "single_choice",
-              "question": "Objectif du chapitre commenter :",
               "options": [
                 "réagir en anglais simple aux médias",
                 "dissertation",
                 "analyse économique",
                 "sans photo jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Niveau 6e médias."
+              "question": "Objectif du chapitre commenter :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Phrase complète et cohérente.",
               "id": "q10",
-              "order": 10,
-              "type": "single_choice",
-              "question": "Dernière phrase type :",
               "options": [
                 "I think this news is interesting today",
                 "Big small think chair",
                 "Law photo window",
                 "999 888 777"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phrase complète et cohérente."
+              "question": "Dernière phrase type :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse commenter"
         }
-      ]
+      ],
+      "title": "Commenter"
     }
-  ]
+  ],
+  "year": "6e"
 }

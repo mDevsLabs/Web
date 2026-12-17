@@ -70,6 +70,7 @@ function lireIntent(valeur: string): CoachIntent {
     valeur === "chat" ||
     valeur === "explain" ||
     valeur === "summary" ||
+    valeur === "weekly_plan" ||
     valeur === "encourage"
   ) {
     return valeur;

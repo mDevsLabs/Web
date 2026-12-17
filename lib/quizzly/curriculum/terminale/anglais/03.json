@@ -1,2558 +1,2779 @@
 {
+  "flashcards": [
+    {
+      "answer": "Citizenship links individuals to a state with rights and duties. / Naturalisation usually requires legal procedures.",
+      "hint": "La citoyenneté associe droits et devoirs ; la naturalisation suit des procédures légales.",
+      "id": "terminale-anglais-03-fc-1",
+      "question": "Which statements about citizenship are accurate in many democracies?"
+    },
+    {
+      "answer": "Identity can evolve over a lifetime. / Identity is shaped by social context.",
+      "hint": "Identité dynamique, contextuelle ; l'auto-image peut diverger des labels externes.",
+      "id": "terminale-anglais-03-fc-2",
+      "question": "Which ideas match contemporary views on identity?"
+    },
+    {
+      "answer": "Shared memory of displacement or exile / Links maintained with a homeland",
+      "hint": "Diaspora : mémoire du départ et liens avec le pays d'origine, sans homogénéité totale.",
+      "id": "terminale-anglais-03-fc-3",
+      "question": "Which features often characterise diasporic communities?"
+    },
+    {
+      "answer": "Patriotism can mean love of country without excluding others. / Nationalism may prioritise the nation over outsiders.",
+      "hint": "Patriotisme vs nationalisme : nuances selon inclusion ou exclusivité.",
+      "id": "terminale-anglais-03-fc-4",
+      "question": "Which distinctions are often made in political theory?"
+    }
+  ],
   "id": "terminale-anglais-03",
-  "year": "terminale",
-  "subject": "anglais",
-  "title": "Frontières et identités",
   "order": 3,
+  "subject": "anglais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Appartenances » et « Diversité et vivre-ensemble »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Appartenances",
+      "Unité 2 — Diversité et vivre-ensemble",
+      "La citoyenneté associe droits et devoirs ; la naturalisation suit des procédures légales.",
+      "Identité dynamique, contextuelle ; l'auto-image peut diverger des labels externes.",
+      "Diaspora : mémoire du départ et liens avec le pays d'origine, sans homogénéité totale."
+    ],
+    "summary": "Synthèse de Anglais (terminale) sur « Frontières et identités » : Appartenances et Diversité et vivre-ensemble.",
+    "title": "Frontières et identités"
+  },
+  "title": "Frontières et identités",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Appartenances",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Nationalité et citoyenneté",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Which statements about citizenship are accurate in many democracies?",
+              "correctAnswers": [0, 2],
+              "explanation": "La citoyenneté associe droits et devoirs ; la naturalisation suit des procédures légales.",
+              "id": "q1",
               "options": [
                 "Citizenship links individuals to a state with rights and duties.",
                 "Citizenship never changes after birth.",
                 "Naturalisation usually requires legal procedures.",
                 "Only hereditary monarchs can be citizens."
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "La citoyenneté associe droits et devoirs ; la naturalisation suit des procédures légales."
+              "question": "Which statements about citizenship are accurate in many democracies?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Dual nationality\" means holding:",
+              "correctAnswers": [0],
+              "explanation": "Double nationalité : être ressortissant de deux États simultanément, si le droit le permet.",
+              "id": "q2",
               "options": [
                 "citizenship of two countries at once",
                 "two jobs in government",
                 "two birth certificates from the same state",
                 "no passport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Double nationalité : être ressortissant de deux États simultanément, si le droit le permet."
+              "question": "\"Dual nationality\" means holding:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "The best synonym for \"denaturalisation\" is:",
+              "correctAnswers": [0],
+              "explanation": "Dénaturalisation : retrait de la citoyenneté accordée par naturalisation.",
+              "id": "q3",
               "options": [
                 "stripping someone of acquired citizenship",
                 "learning a new language",
                 "moving to a suburb",
                 "gaining the right to vote"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dénaturalisation : retrait de la citoyenneté accordée par naturalisation."
+              "question": "The best synonym for \"denaturalisation\" is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Jus soli\" refers to citizenship based on:",
+              "correctAnswers": [0],
+              "explanation": "Jus soli = droit du sol : nationalité liée au lieu de naissance.",
+              "id": "q4",
               "options": [
                 "place of birth",
                 "blood descent only",
                 "wealth",
                 "language tests only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Jus soli = droit du sol : nationalité liée au lieu de naissance."
+              "question": "\"Jus soli\" refers to citizenship based on:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which collocation is correct?",
+              "correctAnswers": [0],
+              "explanation": "Apply for = demander (un passeport) ; collocation standard.",
+              "id": "q5",
               "options": [
                 "apply for a passport",
                 "apply at a passport",
                 "apply against passport",
                 "apply under passport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apply for = demander (un passeport) ; collocation standard."
+              "question": "Which collocation is correct?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Stateless person\" means someone:",
+              "correctAnswers": [0],
+              "explanation": "Apatride : aucun État ne reconnaît sa nationalité.",
+              "id": "q6",
               "options": [
                 "not considered a national by any state",
                 "who refuses to travel",
                 "with three passports",
                 "elected to parliament"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apatride : aucun État ne reconnaît sa nationalité."
+              "question": "\"Stateless person\" means someone:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "An \"oath of allegiance\" is:",
+              "correctAnswers": [0],
+              "explanation": "Serment d'allégeance lors de l'accès à la citoyenneté.",
+              "id": "q7",
               "options": [
                 "a pledge of loyalty to the country",
                 "a tourist brochure",
                 "a trade agreement",
                 "a school exam"
               ],
-              "correctAnswers": [0],
-              "explanation": "Serment d'allégeance lors de l'accès à la citoyenneté."
+              "question": "An \"oath of allegiance\" is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Entitlement\" in civic discourse often means:",
+              "correctAnswers": [0],
+              "explanation": "Entitlement = droit ou avantage auquel on a prétention (parfois connoté négativement ailleurs).",
+              "id": "q8",
               "options": [
                 "a right or benefit one is qualified to receive",
                 "a feeling of guilt",
                 "a border fence",
                 "a type of poem"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entitlement = droit ou avantage auquel on a prétention (parfois connoté négativement ailleurs)."
+              "question": "\"Entitlement\" in civic discourse often means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "EU citizenship (pre-Brexit for UK nationals) included:",
+              "correctAnswers": [0],
+              "explanation": "Citoyenneté UE : libre circulation entre États membres.",
+              "id": "q9",
               "options": [
                 "freedom of movement within member states",
                 "automatic US citizenship",
                 "exemption from all national laws",
                 "unlimited voting in every country"
               ],
-              "correctAnswers": [0],
-              "explanation": "Citoyenneté UE : libre circulation entre États membres."
+              "question": "EU citizenship (pre-Brexit for UK nationals) included:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Naturalisation ceremony\" is:",
+              "correctAnswers": [0],
+              "explanation": "Cérémonie de naturalisation : accueil officiel des nouveaux citoyens.",
+              "id": "q10",
               "options": [
                 "an official event welcoming new citizens",
                 "a scientific experiment",
                 "a deportation hearing",
                 "a sports final"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cérémonie de naturalisation : accueil officiel des nouveaux citoyens."
+              "question": "\"Naturalisation ceremony\" is:",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nationalité et citoyenneté"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Identité personnelle",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Which ideas match contemporary views on identity?",
+              "correctAnswers": [0, 1],
+              "explanation": "Identité dynamique, contextuelle ; l'auto-image peut diverger des labels externes.",
+              "id": "q1",
               "options": [
                 "Identity can evolve over a lifetime.",
                 "Identity is shaped by social context.",
                 "Identity is purely genetic and fixed.",
                 "Labels from others may not match self-image."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Identité dynamique, contextuelle ; l'auto-image peut diverger des labels externes."
+              "question": "Which ideas match contemporary views on identity?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Hyphenated identity\" (e.g. Franco-British) suggests:",
+              "correctAnswers": [0],
+              "explanation": "Identité hyphenée : double appartenance symbolisée par le trait d'union.",
+              "id": "q2",
               "options": [
                 "combined cultural affiliations",
                 "a punctuation error only",
                 "one exclusive tribe",
                 "loss of all roots"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identité hyphenée : double appartenance symbolisée par le trait d'union."
+              "question": "\"Hyphenated identity\" (e.g. Franco-British) suggests:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Grappling with\" one's past means:",
+              "correctAnswers": [0],
+              "explanation": "Grapple with = lutter avec, chercher à résoudre une difficulté.",
+              "id": "q3",
               "options": [
                 "struggling to understand or accept it",
                 "ignoring it completely",
                 "writing fiction only",
                 "moving without luggage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grapple with = lutter avec, chercher à résoudre une difficulté."
+              "question": "\"Grappling with\" one's past means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Self-identify as\" is used when:",
+              "correctAnswers": [0],
+              "explanation": "S'identifier soi-même : choix personnel reconnu en débats contemporains.",
+              "id": "q4",
               "options": [
                 "someone defines their own group or gender",
                 "the state assigns a number",
                 "a teacher grades homework",
                 "a border guard stamps a visa"
               ],
-              "correctAnswers": [0],
-              "explanation": "S'identifier soi-même : choix personnel reconnu en débats contemporains."
+              "question": "Self-identify as\" is used when:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Sense of belonging\" refers to:",
+              "correctAnswers": [0],
+              "explanation": "Sentiment d'appartenance : se sentir intégré à un groupe ou un lieu.",
+              "id": "q5",
               "options": [
                 "feeling accepted in a group or place",
                 "owning property abroad",
                 "speaking loudly",
                 "rejecting all rules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sentiment d'appartenance : se sentir intégré à un groupe ou un lieu."
+              "question": "\"Sense of belonging\" refers to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "An \"identity crisis\" involves:",
+              "correctAnswers": [0],
+              "explanation": "Crise identitaire : doute sur qui l'on est et sa place.",
+              "id": "q6",
               "options": [
                 "uncertainty about roles and self-definition",
                 "lost luggage only",
                 "a stolen wallet",
                 "a power cut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Crise identitaire : doute sur qui l'on est et sa place."
+              "question": "An \"identity crisis\" involves:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Roots\" in a migration narrative means:",
+              "correctAnswers": [0],
+              "explanation": "Roots = racines, origines familiales et culturelles.",
+              "id": "q7",
               "options": [
                 "origins and ancestral ties",
                 "plant diseases",
                 "mathematical units",
                 "shoe types"
               ],
-              "correctAnswers": [0],
-              "explanation": "Roots = racines, origines familiales et culturelles."
+              "question": "\"Roots\" in a migration narrative means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Acculturation is:",
+              "correctAnswers": [0],
+              "explanation": "Acculturation : adaptation culturelle, souvent biculturelle.",
+              "id": "q8",
               "options": [
                 "adopting traits of a new culture while keeping some old ones",
                 "forgetting how to read",
                 "building walls",
                 "avoiding all humans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acculturation : adaptation culturelle, souvent biculturelle."
+              "question": "Acculturation is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"In-between\" often describes migrants who:",
+              "correctAnswers": [0],
+              "explanation": "Entre-deux : position culturelle entre pays d'origine et d'accueil.",
+              "id": "q9",
               "options": [
                 "feel between two worlds",
                 "live in tunnels only",
                 "never eat local food",
                 "speak no language"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entre-deux : position culturelle entre pays d'origine et d'accueil."
+              "question": "\"In-between\" often describes migrants who:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which word completes: \"Her ___ was shaped by exile and return.\"?",
-              "options": ["selfhood", "shellfish", "shipyard", "shortfall"],
               "correctAnswers": [0],
-              "explanation": "Selfhood = le soi, l'identité personnelle."
+              "explanation": "Selfhood = le soi, l'identité personnelle.",
+              "id": "q10",
+              "options": ["selfhood", "shellfish", "shipyard", "shortfall"],
+              "question": "Which word completes: \"Her ___ was shaped by exile and return.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Identité personnelle"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Diaspora et mémoire",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Which features often characterise diasporic communities?",
+              "correctAnswers": [0, 1],
+              "explanation": "Diaspora : mémoire du départ et liens avec le pays d'origine, sans homogénéité totale.",
+              "id": "q1",
               "options": [
                 "Shared memory of displacement or exile",
                 "Links maintained with a homeland",
                 "Complete isolation from all culture",
                 "Uniform identity with no internal debate"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Diaspora : mémoire du départ et liens avec le pays d'origine, sans homogénéité totale."
+              "question": "Which features often characterise diasporic communities?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "The term \"diaspora\" originally referred to:",
+              "correctAnswers": [0],
+              "explanation": "Diaspora : dispersion d'un peuple gardant une conscience collective.",
+              "id": "q2",
               "options": [
                 "scattered populations maintaining collective identity",
                 "only Greek tourists",
                 "internal commuting",
                 "online gaming clans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diaspora : dispersion d'un peuple gardant une conscience collective."
+              "question": "The term \"diaspora\" originally referred to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Collective memory\" in identity studies is:",
+              "correctAnswers": [0],
+              "explanation": "Mémoire collective : récit partagé par une communauté (Halbwachs).",
+              "id": "q3",
               "options": [
                 "shared recollection passed through groups",
                 "a single person's diary",
                 "a computer cache",
                 "a weather forecast"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire collective : récit partagé par une communauté (Halbwachs)."
+              "question": "\"Collective memory\" in identity studies is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Yearning for the homeland\" expresses:",
+              "correctAnswers": [0],
+              "explanation": "Nostalgie du pays natal, thème central des récits diasporiques.",
+              "id": "q4",
               "options": [
                 "nostalgic desire for one's country of origin",
                 "hatred of travel",
                 "refusal to speak",
                 "indifference"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nostalgie du pays natal, thème central des récits diasporiques."
+              "question": "\"Yearning for the homeland\" expresses:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "A \"memorial\" to migration often aims to:",
+              "correctAnswers": [0],
+              "explanation": "Mémorial : commémorer trajectoires migratoires et souffrances.",
+              "id": "q5",
               "options": [
                 "honour experiences of movement and loss",
                 "block all borders",
                 "sell products only",
                 "replace schools"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémorial : commémorer trajectoires migratoires et souffrances."
+              "question": "A \"memorial\" to migration often aims to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Transmission\" of culture to children implies:",
+              "correctAnswers": [0],
+              "explanation": "Transmission intergénérationnelle des pratiques culturelles.",
+              "id": "q6",
               "options": [
                 "passing language, stories, and rituals down",
                 "deleting archives",
                 "banning music",
                 "closing embassies"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transmission intergénérationnelle des pratiques culturelles."
+              "question": "\"Transmission\" of culture to children implies:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Displacement\" means:",
+              "correctAnswers": [0],
+              "explanation": "Déplacement : éloignement du foyer, souvent par conflit ou migration.",
+              "id": "q7",
               "options": [
                 "forced or voluntary removal from one's home",
                 "a maths operation only",
                 "a promotion at work",
                 "a sunny holiday"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déplacement : éloignement du foyer, souvent par conflit ou migration."
+              "question": "\"Displacement\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Oral history\" in diaspora projects:",
+              "correctAnswers": [0],
+              "explanation": "Histoire orale : témoignages enregistrés pour préserver la mémoire.",
+              "id": "q8",
               "options": [
                 "records lived experiences through interviews",
                 "replaces all written law",
                 "is only for celebrities",
                 "ignores elders"
               ],
-              "correctAnswers": [0],
-              "explanation": "Histoire orale : témoignages enregistrés pour préserver la mémoire."
+              "question": "Oral history\" in diaspora projects:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Homeland\" contrasts with:",
+              "correctAnswers": [0],
+              "explanation": "Homeland = pays d'origine vs pays d'accueil (host country).",
+              "id": "q9",
               "options": [
                 "host country or country of settlement",
                 "outer space only",
                 "a grammar book",
                 "a sports league"
               ],
-              "correctAnswers": [0],
-              "explanation": "Homeland = pays d'origine vs pays d'accueil (host country)."
+              "question": "\"Homeland\" contrasts with:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Trauma of exile\" may appear in texts as:",
+              "correctAnswers": [0],
+              "explanation": "Trauma : récits fragmentés, silences, difficile à dire.",
+              "id": "q10",
               "options": [
                 "fragmented narratives and silence",
                 "only cheerful songs",
                 "no emotion",
                 "pure comedy"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trauma : récits fragmentés, silences, difficile à dire."
+              "question": "Trauma of exile\" may appear in texts as:",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Diaspora et mémoire"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Nationalisme et patriotisme",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Which distinctions are often made in political theory?",
+              "correctAnswers": [0, 1],
+              "explanation": "Patriotisme vs nationalisme : nuances selon inclusion ou exclusivité.",
+              "id": "q1",
               "options": [
                 "Patriotism can mean love of country without excluding others.",
                 "Nationalism may prioritise the nation over outsiders.",
                 "Both terms always mean identical things.",
                 "Neither ever appears in public debate."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Patriotisme vs nationalisme : nuances selon inclusion ou exclusivité."
+              "question": "Which distinctions are often made in political theory?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Nation-building\" refers to:",
+              "correctAnswers": [0],
+              "explanation": "Construction nationale : forge identité et institutions communes.",
+              "id": "q2",
               "options": [
                 "creating or strengthening a shared national identity",
                 "constructing houses only",
                 "deleting borders instantly",
-                " banning languages"
+                "banning languages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Construction nationale : forge identité et institutions communes."
+              "question": "\"Nation-building\" refers to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "A \"flag-waving\" demonstration suggests:",
+              "correctAnswers": [0],
+              "explanation": "Flag-waving : patriotisme ostensible, parfois critiqué comme superficiel.",
+              "id": "q3",
               "options": [
                 "visible display of patriotic symbols",
                 "a swimming competition",
                 "a silent library",
                 "a cooking class"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flag-waving : patriotisme ostensible, parfois critiqué comme superficiel."
+              "question": "A \"flag-waving\" demonstration suggests:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Ethnonationalism\" stresses:",
+              "correctAnswers": [0],
+              "explanation": "Ethnonationalisme : nation fondée sur l'ethnie ou l'ascendance.",
+              "id": "q4",
               "options": [
                 "nation defined by ethnicity or ancestry",
                 "only economic trade",
                 "global citizenship only",
                 "random borders"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ethnonationalisme : nation fondée sur l'ethnie ou l'ascendance."
+              "question": "\"Ethnonationalism\" stresses:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Civic nationalism\" emphasises:",
+              "correctAnswers": [0],
+              "explanation": "Nationalisme civique : appartenance par citoyenneté et valeurs républicaines.",
+              "id": "q5",
               "options": [
                 "shared institutions and citizenship",
                 "pure bloodlines only",
                 "no laws",
                 "private clubs only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nationalisme civique : appartenance par citoyenneté et valeurs républicaines."
+              "question": "Civic nationalism\" emphasises:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Othering\" means:",
+              "correctAnswers": [0],
+              "explanation": "Othering : construire l'étranger comme menace ou inférieur.",
+              "id": "q6",
               "options": [
                 "treating a group as fundamentally different and inferior",
                 "helping neighbours",
                 "learning two languages",
                 "sharing food"
               ],
-              "correctAnswers": [0],
-              "explanation": "Othering : construire l'étranger comme menace ou inférieur."
+              "question": "\"Othering\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Populist rhetoric often pits:",
+              "correctAnswers": [0],
+              "explanation": "Populisme : people vertueux vs élites ou étrangers.",
+              "id": "q7",
               "options": [
                 "\"the pure people\" against elites or foreigners",
                 "cats against dogs only",
                 "students against homework always fairly",
                 "oceans against mountains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Populisme : people vertueux vs élites ou étrangers."
+              "question": "Populist rhetoric often pits:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"National anthem\" at sports events symbolises:",
+              "correctAnswers": [0],
+              "explanation": "Hymne : rituel d'appartenance nationale collective.",
+              "id": "q8",
               "options": [
                 "collective belonging to the state",
                 "only the winner's salary",
                 "a tax form",
                 "a bus schedule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hymne : rituel d'appartenance nationale collective."
+              "question": "\"National anthem\" at sports events symbolises:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Secessionist movements seek:",
+              "correctAnswers": [0],
+              "explanation": "Sécession : séparation politique d'une entité territoriale.",
+              "id": "q9",
               "options": [
                 "to break away and form a separate state",
                 "to merge all countries",
                 "to abolish language",
                 "to end agriculture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sécession : séparation politique d'une entité territoriale."
+              "question": "Secessionist movements seek:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Banal nationalism\" (Billig) is nationalism that:",
+              "correctAnswers": [0],
+              "explanation": "Nationalisme banal : drapeaux, habits de langue, routines quotidiennes.",
+              "id": "q10",
               "options": [
                 "is embedded in everyday symbols and habits",
                 "never appears in media",
                 "only happens once a year",
                 "requires war daily"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nationalisme banal : drapeaux, habits de langue, routines quotidiennes."
+              "question": "\"Banal nationalism\" (Billig) is nationalism that:",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nationalisme et patriotisme"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Identités régionales",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Regional identity in the UK or Spain may involve:",
+              "correctAnswers": [0, 1],
+              "explanation": "Identité régionale : langue, histoire, revendications d'autonomie.",
+              "id": "q1",
               "options": [
                 "Distinct languages or dialects",
                 "Historical autonomy claims",
                 "No difference from the capital ever",
                 "Erasure of all local culture by law always"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Identité régionale : langue, histoire, revendications d'autonomie."
+              "question": "Regional identity in the UK or Spain may involve:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Devolution\" in the UK gave:",
+              "correctAnswers": [0],
+              "explanation": "Dévolution : transfert de compétences aux nations constitutives.",
+              "id": "q2",
               "options": [
                 "more powers to Scotland, Wales, and Northern Ireland",
                 "powers only to London tourists",
                 "no change",
                 "EU membership to cities"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dévolution : transfert de compétences aux nations constitutives."
+              "question": "\"Devolution\" in the UK gave:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "A \"separatist\" party typically wants:",
+              "correctAnswers": [0],
+              "explanation": "Séparatisme : indépendance politique vis-à-vis de l'État central.",
+              "id": "q3",
               "options": [
                 "independence from the larger state",
                 "more foreign wars",
                 "one world language only",
                 "no elections"
               ],
-              "correctAnswers": [0],
-              "explanation": "Séparatisme : indépendance politique vis-à-vis de l'État central."
+              "question": "A \"separatist\" party typically wants:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Cultural heritage\" of a region includes:",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine culturel : traditions et lieux identitaires.",
+              "id": "q4",
               "options": [
                 "traditions, landmarks, and arts",
                 "only stock prices",
                 "passwords",
                 "satellite orbits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine culturel : traditions et lieux identitaires."
+              "question": "\"Cultural heritage\" of a region includes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Padania, Catalonia, or Quebec debates show:",
+              "correctAnswers": [0],
+              "explanation": "Double appartenance régionale et nationale souvent conflictuelle.",
+              "id": "q5",
               "options": [
                 "tension between regional and national belonging",
                 "no politics",
                 "only sports",
                 "universal agreement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Double appartenance régionale et nationale souvent conflictuelle."
+              "question": "Padania, Catalonia, or Quebec debates show:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Federal\" systems divide power between:",
+              "correctAnswers": [0],
+              "explanation": "Fédéralisme : répartition des pouvoirs centre / entités.",
+              "id": "q6",
               "options": [
                 "central government and constituent units",
                 "two people only",
                 "companies and customers only",
                 "oceans and rivers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fédéralisme : répartition des pouvoirs centre / entités."
+              "question": "\"Federal\" systems divide power between:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Local patriotism\" can coexist with:",
+              "correctAnswers": [0],
+              "explanation": "Identités multiples : locale + nationale + supranationale possible.",
+              "id": "q7",
               "options": [
-                " broader national or European identity",
+                "broader national or European identity",
                 "nothing else ever",
                 "only isolation",
                 "mandatory emigration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Identités multiples : locale + nationale + supranationale possible."
+              "question": "Local patriotism\" can coexist with:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Gaelic\" or \"Welsh\" revival movements aim to:",
+              "correctAnswers": [0],
+              "explanation": "Revitalisation linguistique pour préserver l'identité régionale.",
+              "id": "q8",
               "options": [
                 "strengthen endangered regional languages",
                 "end all English",
                 "close schools",
                 "ban music"
               ],
-              "correctAnswers": [0],
-              "explanation": "Revitalisation linguistique pour préserver l'identité régionale."
+              "question": "\"Gaelic\" or \"Welsh\" revival movements aim to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Centrifugal forces\" in a state are:",
+              "correctAnswers": [0],
+              "explanation": "Forces centrifuges : tendances à l'éclatement ou à l'autonomie.",
+              "id": "q9",
               "options": [
                 "pressures pulling regions away from unity",
                 "gravity in space only",
                 "trade winds only",
                 "school grades"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forces centrifuges : tendances à l'éclatement ou à l'autonomie."
+              "question": "Centrifugal forces\" in a state are:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Autonomous community\" in Spain is:",
+              "correctAnswers": [0],
+              "explanation": "Communauté autonome : statut constitutionnel espagnol régional.",
+              "id": "q10",
               "options": [
                 "a region with its own parliament and powers",
                 "a private club",
                 "a NATO base only",
                 "a river name"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communauté autonome : statut constitutionnel espagnol régional."
+              "question": "\"Autonomous community\" in Spain is:",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Identités régionales"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Langue et appartenance",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Language and identity are linked because:",
+              "correctAnswers": [0, 1],
+              "explanation": "Langue et accent marquent l'appartenance et peuvent entraîner préjugés.",
+              "id": "q1",
               "options": [
                 "A mother tongue can signal group membership.",
                 "Accent may trigger prejudice or solidarity.",
                 "Language never affects how others see you.",
                 "Everyone speaks one global dialect only."
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Langue et accent marquent l'appartenance et peuvent entraîner préjugés."
+              "question": "Language and identity are linked because:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Code-switching\" means:",
+              "correctAnswers": [0],
+              "explanation": "Alternance codique : passer d'une langue ou variété à une autre.",
+              "id": "q2",
               "options": [
                 "alternating between languages or registers in speech",
                 "changing computer passwords",
                 "breaking codes illegally only",
                 "silent reading"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alternance codique : passer d'une langue ou variété à une autre."
+              "question": "\"Code-switching\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "A \"linguistic minority\" is:",
+              "correctAnswers": [0],
+              "explanation": "Minorité linguistique : langue différente de celle majoritaire du pays.",
+              "id": "q3",
               "options": [
                 "a group using a language not dominant in the state",
                 "people who never speak",
                 "only tourists",
                 "programmers only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Minorité linguistique : langue différente de celle majoritaire du pays."
+              "question": "A \"linguistic minority\" is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Mother tongue\" refers to:",
+              "correctAnswers": [0],
+              "explanation": "Langue maternelle : première langue acquise.",
+              "id": "q4",
               "options": [
                 "the first language learned in childhood",
                 "the language of maths only",
                 "any random app",
                 "Latin always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Langue maternelle : première langue acquise."
+              "question": "\"Mother tongue\" refers to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Language death\" occurs when:",
+              "correctAnswers": [0],
+              "explanation": "Mort d'une langue : plus de locuteurs natifs.",
+              "id": "q5",
               "options": [
                 "a language loses all native speakers",
                 "people take exams",
                 "books are printed",
                 "accents disappear overnight always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mort d'une langue : plus de locuteurs natifs."
+              "question": "Language death\" occurs when:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Glottophobic\" discrimination targets:",
+              "correctAnswers": [0],
+              "explanation": "Glottophobie : rejet lié à l'accent ou à la langue.",
+              "id": "q6",
               "options": [
                 "people because of how they speak",
                 "only written spelling",
                 "height only",
                 "shoe size"
               ],
-              "correctAnswers": [0],
-              "explanation": "Glottophobie : rejet lié à l'accent ou à la langue."
+              "question": "\"Glottophobic\" discrimination targets:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Official language policies may aim to:",
+              "correctAnswers": [0],
+              "explanation": "Politique linguistique : unifier (langue nationale) ou protéger (minorités).",
+              "id": "q7",
               "options": [
-                " unify or protect linguistic communities",
+                "unify or protect linguistic communities",
                 "abolish all communication",
                 "ban education",
                 "stop migration only by magic"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique linguistique : unifier (langue nationale) ou protéger (minorités)."
+              "question": "Official language policies may aim to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Bilingual education\" supports:",
+              "correctAnswers": [0],
+              "explanation": "Enseignement bilingue : développe les deux langues.",
+              "id": "q8",
               "options": [
                 "proficiency in two languages at school",
                 "no reading",
                 "one subject only",
                 "only sports"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enseignement bilingue : développe les deux langues."
+              "question": "\"Bilingual education\" supports:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Shibboleth\" historically was a word used to:",
+              "correctAnswers": [0],
+              "explanation": "Shibboleth : marqueur phonétique distinguant in-group et out-group.",
+              "id": "q9",
               "options": [
                 "identify outsiders by pronunciation",
                 "cook soup",
                 "measure weight",
                 "paint walls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Shibboleth : marqueur phonétique distinguant in-group et out-group."
+              "question": "Shibboleth\" historically was a word used to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which phrase is correct?",
+              "correctAnswers": [0],
+              "explanation": "Language of power = langue dominante politiquement et socialement.",
+              "id": "q10",
               "options": [
                 "speak the language of power",
                 "speak at the language of power",
                 "speak under power language",
                 "speak without language power"
               ],
-              "correctAnswers": [0],
-              "explanation": "Language of power = langue dominante politiquement et socialement."
+              "question": "Which phrase is correct?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Langue et appartenance"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Communautés et rituels",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Communities of belonging may be built through:",
+              "correctAnswers": [0, 1],
+              "explanation": "Rituels et récits communs renforcent le sentiment d'appartenance.",
+              "id": "q1",
               "options": [
                 "Shared rituals and festivals",
                 "Common narratives and symbols",
                 "Complete anonymity only",
                 "Mandatory isolation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Rituels et récits communs renforcent le sentiment d'appartenance."
+              "question": "Communities of belonging may be built through:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Rite of passage\" marks:",
+              "correctAnswers": [0],
+              "explanation": "Rite de passage : transition identitaire (initiation, mariage, etc.).",
+              "id": "q2",
               "options": [
                 "transition to a new social status",
                 "a bus ticket",
                 "a software update",
                 "a typo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rite de passage : transition identitaire (initiation, mariage, etc.)."
+              "question": "\"Rite of passage\" marks:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Communitarian\" values stress:",
+              "correctAnswers": [0],
+              "explanation": "Communautarisme : primauté des liens et devoirs collectifs.",
+              "id": "q3",
               "options": [
                 "duties to the group and social bonds",
                 "pure selfishness only",
                 "no neighbours",
                 "ignoring elders always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Communautarisme : primauté des liens et devoirs collectifs."
+              "question": "Communitarian\" values stress:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Solidarity\" in social movements means:",
+              "correctAnswers": [0],
+              "explanation": "Solidarité : entraide au sein d'un groupe ou d'une cause.",
+              "id": "q4",
               "options": [
                 "mutual support among members",
                 "competition only",
                 "silence",
                 "tax evasion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Solidarité : entraide au sein d'un groupe ou d'une cause."
+              "question": "\"Solidarity\" in social movements means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "A \" diaspora network\" might organise:",
+              "correctAnswers": [0],
+              "explanation": "Réseaux diasporiques : culture et entraide entre expatriés.",
+              "id": "q5",
               "options": [
                 "cultural events and mutual aid abroad",
                 "only wars",
                 "no contact with origin",
                 "random taxes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réseaux diasporiques : culture et entraide entre expatriés."
+              "question": "A \" diaspora network\" might organise:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Insider\" vs \"outsider\" describes:",
+              "correctAnswers": [0],
+              "explanation": "Dedans / dehors : frontière symbolique du groupe.",
+              "id": "q6",
               "options": [
                 "membership perceived within a group boundary",
                 "weather types",
                 "CPU brands",
                 "ocean depths"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dedans / dehors : frontière symbolique du groupe."
+              "question": "\"Insider\" vs \"outsider\" describes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Civil religion\" refers to:",
+              "correctAnswers": [0],
+              "explanation": "Religion civile : sacralisation de la nation (drapeau, martyrs).",
+              "id": "q7",
               "options": [
                 "quasi-sacred national symbols and rituals",
                 "only church services",
-                " atheism laws only",
+                "atheism laws only",
                 "sports scores"
               ],
-              "correctAnswers": [0],
-              "explanation": "Religion civile : sacralisation de la nation (drapeau, martyrs)."
+              "question": "Civil religion\" refers to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Commemoration\" of war dead builds:",
+              "correctAnswers": [0],
+              "explanation": "Commémoration : ciment mémoire collective nationale.",
+              "id": "q8",
               "options": [
                 "shared national memory",
                 "forgetting only",
                 "trade tariffs only",
                 "new languages"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commémoration : ciment mémoire collective nationale."
+              "question": "\"Commemoration\" of war dead builds:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Voluntary association\" means joining:",
+              "correctAnswers": [0],
+              "explanation": "Association volontaire : appartenance choisie (associations, clubs).",
+              "id": "q9",
               "options": [
                 "groups by choice (clubs, NGOs)",
                 "prison",
                 "mandatory armies only",
                 "no groups ever"
               ],
-              "correctAnswers": [0],
-              "explanation": "Association volontaire : appartenance choisie (associations, clubs)."
+              "question": "Voluntary association\" means joining:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Bonding social capital\" links:",
+              "correctAnswers": [0],
+              "explanation": "Capital social liant : liens homogènes (famille, communauté proche).",
+              "id": "q10",
               "options": [
                 "people similar to one another",
                 "only strangers globally always",
                 "only machines",
                 "only animals"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capital social liant : liens homogènes (famille, communauté proche)."
+              "question": "\"Bonding social capital\" links:",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Communautés et rituels"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Genre et identité",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Gender identity debates in English-speaking media often include:",
+              "correctAnswers": [0, 1],
+              "explanation": "Débats sur genre auto-déclaré et pronoms inclusifs.",
+              "id": "q1",
               "options": [
                 "Recognition of self-identified gender",
                 "Discussion of pronouns and inclusion",
                 "Denial that gender ever matters to anyone",
                 "Universal agreement with no conflict"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Débats sur genre auto-déclaré et pronoms inclusifs."
+              "question": "Gender identity debates in English-speaking media often include:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "They\" as a singular pronoun is used for:",
+              "correctAnswers": [0],
+              "explanation": "They singulier : usage inclusif pour personne non binaire ou genre inconnu.",
+              "id": "q2",
               "options": [
                 "non-binary or unspecified individuals",
                 "only plural groups always in old rules",
                 "objects only never",
                 "countries only"
               ],
-              "correctAnswers": [0],
-              "explanation": "They singulier : usage inclusif pour personne non binaire ou genre inconnu."
+              "question": "They\" as a singular pronoun is used for:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Misgendering\" means:",
+              "correctAnswers": [0],
+              "explanation": "Misgendering : attribuer un genre incorrect, vécu comme invalidation.",
+              "id": "q3",
               "options": [
                 "using wrong gender labels for someone",
                 "learning grammar",
                 "changing jobs",
                 "moving house"
               ],
-              "correctAnswers": [0],
-              "explanation": "Misgendering : attribuer un genre incorrect, vécu comme invalidation."
+              "question": "\"Misgendering\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Intersectionality\" examines how:",
+              "correctAnswers": [0],
+              "explanation": "Intersectionnalité : croisement des oppressions (Crenshaw).",
+              "id": "q4",
               "options": [
                 "race, gender, and class overlap in discrimination",
                 "only one factor matters",
                 "oceans cross borders",
                 "phones ring"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intersectionnalité : croisement des oppressions (Crenshaw)."
+              "question": "Intersectionality\" examines how:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Performative\" gender (Butler) suggests gender is:",
+              "correctAnswers": [0],
+              "explanation": "Genre performatif : construit par pratiques répétées.",
+              "id": "q5",
               "options": [
-                " partly enacted through repeated acts",
-                " purely biological only in all theory",
-                " fixed at age five legally always",
-                " unrelated to society"
+                "partly enacted through repeated acts",
+                "purely biological only in all theory",
+                "fixed at age five legally always",
+                "unrelated to society"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre performatif : construit par pratiques répétées."
+              "question": "\"Performative\" gender (Butler) suggests gender is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "LGBTQ+ stands for lesbian, gay, bisexual, transgender, queer, and:",
+              "correctAnswers": [0],
+              "explanation": "Sigle élargi incluant autres identités et orientations.",
+              "id": "q6",
               "options": [
                 "other diverse identities",
                 "only one country",
                 "a tax code",
                 "a car brand"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sigle élargi incluant autres identités et orientations."
+              "question": "LGBTQ+ stands for lesbian, gay, bisexual, transgender, queer, and:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Coming out\" means:",
+              "correctAnswers": [0],
+              "explanation": "Coming out : révéler son identité LGBTQ+ à autrui.",
+              "id": "q7",
               "options": [
                 "disclosing one's sexual or gender identity",
                 "leaving a building only",
                 "graduating only",
                 "buying a flag only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coming out : révéler son identité LGBTQ+ à autrui."
+              "question": "\"Coming out\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Deadnaming\" is:",
+              "correctAnswers": [0],
+              "explanation": "Deadnaming : utiliser le prénom d'avant transition, souvent blessant.",
+              "id": "q8",
               "options": [
                 "using a transgender person's former name without consent",
                 "naming pets",
                 "historical research only",
                 "writing novels"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deadnaming : utiliser le prénom d'avant transition, souvent blessant."
+              "question": "Deadnaming\" is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Inclusive restrooms\" debates concern:",
+              "correctAnswers": [0],
+              "explanation": "Toilettes inclusives : droits et sécurité des personnes trans.",
+              "id": "q9",
               "options": [
                 "access and safety for trans and non-binary people",
                 "only paint colour",
                 "coffee prices",
                 "train timetables"
               ],
-              "correctAnswers": [0],
-              "explanation": "Toilettes inclusives : droits et sécurité des personnes trans."
+              "question": "Inclusive restrooms\" debates concern:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which term means fear or hatred of transgender people?",
+              "correctAnswers": [0],
+              "explanation": "Transphobie : hostilité envers les personnes trans.",
+              "id": "q10",
               "options": [
                 "transphobia",
                 "transparency",
                 "transport",
                 "transcript"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transphobie : hostilité envers les personnes trans."
+              "question": "Which term means fear or hatred of transgender people?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Genre et identité"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Appartenance numérique",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Online communities can:",
+              "correctAnswers": [0, 1],
+              "explanation": "Communautés en ligne : liens transfrontaliers mais aussi bulles filtres.",
+              "id": "q1",
               "options": [
                 "Create belonging across borders",
                 "Reinforce echo chambers and exclusion",
                 "Never affect real-world identity",
                 "Replace all citizenship laws instantly"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Communautés en ligne : liens transfrontaliers mais aussi bulles filtres."
+              "question": "Online communities can:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Digital native\" loosely describes:",
+              "correctAnswers": [0],
+              "explanation": "Natifs du numérique : socialisés avec internet dès l'enfance.",
+              "id": "q2",
               "options": [
                 "people who grew up with internet technology",
                 "people who never use phones",
                 "only programmers over 80",
                 "historical farmers only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Natifs du numérique : socialisés avec internet dès l'enfance."
+              "question": "\"Digital native\" loosely describes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "An \"avatar\" online represents:",
+              "correctAnswers": [0],
+              "explanation": "Avatar : identité visuelle choisie en ligne.",
+              "id": "q3",
               "options": [
                 "a user's chosen digital persona",
                 "a legal passport",
                 "a virus always",
                 "a bank account only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avatar : identité visuelle choisie en ligne."
+              "question": "An \"avatar\" online represents:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Echo chamber\" on social media is:",
+              "correctAnswers": [0],
+              "explanation": "Chambre d'écho : algorithmes renforçant opinions similaires.",
+              "id": "q4",
               "options": [
                 "exposure mainly to like-minded views",
                 "a music studio only",
                 "a court room",
                 "a farm tool"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chambre d'écho : algorithmes renforçant opinions similaires."
+              "question": "\"Echo chamber\" on social media is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Cyberbullying based on identity targets:",
+              "correctAnswers": [0],
+              "explanation": "Harcèlement en ligne peut viser traits identitaires.",
+              "id": "q5",
               "options": [
                 "race, gender, religion, or orientation online",
                 "only hardware",
                 "cloud storage only",
                 "postal codes only randomly"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harcèlement en ligne peut viser traits identitaires."
+              "question": "Cyberbullying based on identity targets:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Online disinhibition\" means people:",
+              "correctAnswers": [0],
+              "explanation": "Désinhibition : comportements plus extrêmes en ligne.",
+              "id": "q6",
               "options": [
                 "may act more harshly or openly behind screens",
                 "always become silent",
                 "lose internet forever",
                 "gain citizenship"
               ],
-              "correctAnswers": [0],
-              "explanation": "Désinhibition : comportements plus extrêmes en ligne."
+              "question": "\"Online disinhibition\" means people:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Hashtag activism\" (#BlackLivesMatter) shows:",
+              "correctAnswers": [0],
+              "explanation": "Mobilisation identitaire via réseaux sociaux.",
+              "id": "q7",
               "options": [
                 "identity-based mobilisation on platforms",
                 "only marketing",
                 "no politics",
                 "ban on speech"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilisation identitaire via réseaux sociaux."
+              "question": "Hashtag activism\" (#BlackLivesMatter) shows:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Digital divide\" refers to:",
+              "correctAnswers": [0],
+              "explanation": "Fracture numérique : inégalités d'accès au numérique.",
+              "id": "q8",
               "options": [
                 "unequal access to technology and connectivity",
                 "a maths problem only",
                 "a mountain range",
                 "a novel genre only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fracture numérique : inégalités d'accès au numérique."
+              "question": "\"Digital divide\" refers to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Moderation policies on platforms address:",
+              "correctAnswers": [0],
+              "explanation": "Modération : lutte contre discours haineux identitaires.",
+              "id": "q9",
               "options": [
                 "hate speech against groups",
                 "only font size",
                 "gravity",
                 "tides"
               ],
-              "correctAnswers": [0],
-              "explanation": "Modération : lutte contre discours haineux identitaires."
+              "question": "Moderation policies on platforms address:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which word fits: \"She found ___ in an fandom community.\"?",
+              "correctAnswers": [0],
+              "explanation": "Belonging = sentiment d'appartenance ; belongings = effets personnels.",
+              "id": "q10",
               "options": [
                 "belonging",
                 "belongings luggage",
                 "belonged",
                 "belongers"
               ],
-              "correctAnswers": [0],
-              "explanation": "Belonging = sentiment d'appartenance ; belongings = effets personnels."
+              "question": "Which word fits: \"She found ___ in an fandom community.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Appartenance numérique"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Exil et frontières intérieures",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Exile literature often explores:",
+              "correctAnswers": [0, 1],
+              "explanation": "Littérature de l'exil : perte, double loyauté, reconstruction identitaire.",
+              "id": "q1",
               "options": [
                 "Loss of homeland and split loyalties",
                 "Rebuilding identity in a new country",
                 "Only happy tourism with no conflict",
                 "Complete erasure of memory always"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Littérature de l'exil : perte, double loyauté, reconstruction identitaire."
+              "question": "Exile literature often explores:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Internal border\" metaphorically can mean:",
+              "correctAnswers": [0],
+              "explanation": "Frontière intérieure : ségrégation sociale ou mentale dans le pays.",
+              "id": "q2",
               "options": [
                 "psychological or social barriers within a society",
                 "a line on a map only",
                 "a book chapter",
                 "a kitchen door"
               ],
-              "correctAnswers": [0],
-              "explanation": "Frontière intérieure : ségrégation sociale ou mentale dans le pays."
+              "question": "\"Internal border\" metaphorically can mean:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Refugee status\" is defined under law by:",
+              "correctAnswers": [0],
+              "explanation": "Réfugié : crainte fondée de persécution (Convention de Genève).",
+              "id": "q3",
               "options": [
                 "well-founded fear of persecution",
                 "desire for better weather only",
                 "shopping abroad",
                 "learning English only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réfugié : crainte fondée de persécution (Convention de Genève)."
+              "question": "Refugee status\" is defined under law by:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Asylum seeker\" is someone who:",
+              "correctAnswers": [0],
+              "explanation": "Demandeur d'asile : sollicite protection, statut en instance.",
+              "id": "q4",
               "options": [
                 "requests international protection",
                 "already holds citizenship everywhere",
                 "visits museums only",
                 "works only online"
               ],
-              "correctAnswers": [0],
-              "explanation": "Demandeur d'asile : sollicite protection, statut en instance."
+              "question": "\"Asylum seeker\" is someone who:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Detention centre\" for migrants raises issues of:",
+              "correctAnswers": [0],
+              "explanation": "Centres de rétention : débats droits humains et dignité.",
+              "id": "q5",
               "options": [
                 "human rights and dignity",
                 "only parking",
                 "recipe books",
                 "video games only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Centres de rétention : débats droits humains et dignité."
+              "question": "Detention centre\" for migrants raises issues of:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Border crossing\" in memoirs symbolises:",
+              "correctAnswers": [0],
+              "explanation": "Franchir la frontière : passage identitaire autant que géographique.",
+              "id": "q6",
               "options": [
                 "transition between worlds and selves",
                 "only paying tolls",
                 "swimming pools",
                 "typing speed"
               ],
-              "correctAnswers": [0],
-              "explanation": "Franchir la frontière : passage identitaire autant que géographique."
+              "question": "\"Border crossing\" in memoirs symbolises:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Undocumented migrant\" means:",
+              "correctAnswers": [0],
+              "explanation": "Sans-papiers : présence sans statut migratoire régulier.",
+              "id": "q7",
               "options": [
                 "living in a country without legal status",
                 "having three passports",
                 "being a diplomat always",
-                " owning land only"
+                "owning land only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sans-papiers : présence sans statut migratoire régulier."
+              "question": "Undocumented migrant\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Hostile environment\" policy (UK term) aimed to:",
+              "correctAnswers": [0],
+              "explanation": "Hostile environment : politique dissuasive envers l'irrégularité.",
+              "id": "q8",
               "options": [
                 "discourage irregular migration through strict checks",
                 "welcome all without rules",
                 "fund arts only",
                 "abolish borders"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hostile environment : politique dissuasive envers l'irrégularité."
+              "question": "\"Hostile environment\" policy (UK term) aimed to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Narrative of \"rootlessness\" emphasises:",
+              "correctAnswers": [0],
+              "explanation": "Déracinement : absence de lieu stable d'appartenance.",
+              "id": "q9",
               "options": [
                 "lack of stable place to belong",
                 "strong farm skills only",
                 "fixed address forever",
                 "never traveling"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déracinement : absence de lieu stable d'appartenance."
+              "question": "Narrative of \"rootlessness\" emphasises:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which verb: \"They were ___ at the border for hours.\"?",
+              "correctAnswers": [0],
+              "explanation": "Detained = retenu par les autorités ; contexte migratoire fréquent.",
+              "id": "q10",
               "options": [
                 "detained",
                 "detailed",
                 "detoured",
                 "deterred only without detention"
               ],
-              "correctAnswers": [0],
-              "explanation": "Detained = retenu par les autorités ; contexte migratoire fréquent."
+              "question": "Which verb: \"They were ___ at the border for hours.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Exil et frontières intérieures"
         }
-      ]
+      ],
+      "title": "Appartenances"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Diversité et vivre-ensemble",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Multiculturalisme",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Multiculturalism as policy may include:",
+              "correctAnswers": [0, 1],
+              "explanation": "Multiculturalisme : reconnaissance légale de la diversité, pas uniformisation forcée.",
+              "id": "q1",
               "options": [
                 "Recognising cultural diversity in public life",
                 "Supporting minority rights within the law",
                 "Forcing one religion on all citizens",
                 "Eliminating all difference by law"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Multiculturalisme : reconnaissance légale de la diversité, pas uniformisation forcée."
+              "question": "Multiculturalism as policy may include:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Melting pot\" (US metaphor) suggests:",
+              "correctAnswers": [0],
+              "explanation": "Melting pot : fusion en une culture américaine commune (métaphore historique).",
+              "id": "q2",
               "options": [
                 "blending into a new unified culture",
                 "no mixing ever",
                 "only cooking shows",
                 "isolation of each group"
               ],
-              "correctAnswers": [0],
-              "explanation": "Melting pot : fusion en une culture américaine commune (métaphore historique)."
+              "question": "Melting pot\" (US metaphor) suggests:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Salad bowl\" contrasts by emphasising:",
+              "correctAnswers": [0],
+              "explanation": "Salad bowl : coexistence des différences sans fusion totale.",
+              "id": "q3",
               "options": [
                 "distinct cultures coexisting",
                 "liquid only",
                 "one ingredient only",
                 "no contact"
               ],
-              "correctAnswers": [0],
-              "explanation": "Salad bowl : coexistence des différences sans fusion totale."
+              "question": "Salad bowl\" contrasts by emphasising:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Canadian multiculturalism act (1971) promoted:",
+              "correctAnswers": [0],
+              "explanation": "Politique canadienne : multiculturalisme officiel.",
+              "id": "q4",
               "options": [
                 "official recognition of diversity",
                 "one language only always",
                 "closed borders forever",
                 "no immigration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politique canadienne : multiculturalisme officiel."
+              "question": "Canadian multiculturalism act (1971) promoted:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Critics of multiculturalism sometimes argue it:",
+              "correctAnswers": [0],
+              "explanation": "Critiques : ghettoisation ou relativisme, selon les auteurs.",
+              "id": "q5",
               "options": [
-                " fragments society or avoids integration",
+                "fragments society or avoids integration",
                 "always ends all racism instantly",
                 "invents gravity",
-                " bans education"
+                "bans education"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critiques : ghettoisation ou relativisme, selon les auteurs."
+              "question": "Critics of multiculturalism sometimes argue it:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Cultural mosaic\" is associated with:",
+              "correctAnswers": [0],
+              "explanation": "Mosaïque culturelle : image utilisée pour le Canada.",
+              "id": "q6",
               "options": [
                 "Canada",
                 "only deserts",
                 "Antarctica only",
                 "the Moon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mosaïque culturelle : image utilisée pour le Canada."
+              "question": "\"Cultural mosaic\" is associated with:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Tolerance\" in civic life means:",
+              "correctAnswers": [0],
+              "explanation": "Tolérance : vivre avec l'autre sans partager toutes les croyances.",
+              "id": "q7",
               "options": [
                 "accepting coexistence with difference within law",
                 "agreeing with everything",
                 "no rules",
                 "silencing debate"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tolérance : vivre avec l'autre sans partager toutes les croyances."
+              "question": "Tolerance\" in civic life means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Plural society\" describes:",
+              "correctAnswers": [0],
+              "explanation": "Société pluraliste : diversité de groupes dans un même État.",
+              "id": "q8",
               "options": [
                 "several ethnic or cultural groups in one state",
                 "one clone population",
                 "no government",
                 "empty land only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Société pluraliste : diversité de groupes dans un même État."
+              "question": "Plural society\" describes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Intercultural dialogue\" aims to:",
+              "correctAnswers": [0],
+              "explanation": "Dialogue interculturel : compréhension mutuelle.",
+              "id": "q9",
               "options": [
-                " foster mutual understanding between groups",
+                "foster mutual understanding between groups",
                 "end all languages",
                 "ban festivals",
                 "stop trade"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dialogue interculturel : compréhension mutuelle."
+              "question": "\"Intercultural dialogue\" aims to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which adjective: \"a ___ society welcomes many traditions.\"?",
+              "correctAnswers": [0],
+              "explanation": "Multicultural = multiethnique et multiculturel.",
+              "id": "q10",
               "options": [
                 "multicultural",
                 "monocultural only always required",
                 "noncultural",
                 "anticultural"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multicultural = multiethnique et multiculturel."
+              "question": "Which adjective: \"a ___ society welcomes many traditions.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Multiculturalisme"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Intégration",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Integration policies may require:",
+              "correctAnswers": [0, 1],
+              "explanation": "Intégration : apprentissage civique et langue, dans le cadre des lois.",
+              "id": "q1",
               "options": [
                 "Language and civic knowledge tests",
                 "Respect for fundamental rights and laws",
                 "Abandoning all personal culture always by law everywhere",
                 "No contact with host society"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Intégration : apprentissage civique et langue, dans le cadre des lois."
+              "question": "Integration policies may require:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Assimilation\" differs from integration by stressing:",
+              "correctAnswers": [0],
+              "explanation": "Assimilation : fusion dans la culture dominante ; intégration plus bidirectionnelle.",
+              "id": "q2",
               "options": [
                 "full absorption into dominant culture",
                 "parallel societies only always",
                 "no change ever",
                 "only tourism"
               ],
-              "correctAnswers": [0],
-              "explanation": "Assimilation : fusion dans la culture dominante ; intégration plus bidirectionnelle."
+              "question": "\"Assimilation\" differs from integration by stressing:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Citizenship test\" in the UK includes:",
+              "correctAnswers": [0],
+              "explanation": "Test britannique : connaissance de la vie et des institutions.",
+              "id": "q3",
               "options": [
                 "Life in the UK questions",
                 "only driving skills",
                 "cooking exams only",
                 "no law content"
               ],
-              "correctAnswers": [0],
-              "explanation": "Test britannique : connaissance de la vie et des institutions."
+              "question": "Citizenship test\" in the UK includes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Contract of integration\" (French model idea) implies:",
+              "correctAnswers": [0],
+              "explanation": "Contrat républicain : droits et devoirs réciproques.",
+              "id": "q4",
               "options": [
-                " mutual obligations of migrant and state",
+                "mutual obligations of migrant and state",
                 "no duties for anyone",
                 "only fines for natives",
                 "closing schools"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrat républicain : droits et devoirs réciproques."
+              "question": "\"Contract of integration\" (French model idea) implies:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Segregated neighbourhoods may result from:",
+              "correctAnswers": [0],
+              "explanation": "Ségrégation urbaine : économie, discriminations, préférences.",
+              "id": "q5",
               "options": [
-                " housing, discrimination, and choice combined",
+                "housing, discrimination, and choice combined",
                 "only random luck always",
                 "moon phases",
                 "grammar rules"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ségrégation urbaine : économie, discriminations, préférences."
+              "question": "Segregated neighbourhoods may result from:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Social mobility\" helps integration when:",
+              "correctAnswers": [0],
+              "explanation": "Mobilité sociale : ascenseur économique favorise l'intégration.",
+              "id": "q6",
               "options": [
-                " newcomers access jobs and education",
-                " borders close",
+                "newcomers access jobs and education",
+                "borders close",
                 "languages ban",
                 "votes disappear"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilité sociale : ascenseur économique favorise l'intégration."
+              "question": "\"Social mobility\" helps integration when:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Host society\" means:",
+              "correctAnswers": [0],
+              "explanation": "Société d'accueil : pays de destination des migrantes et migrants.",
+              "id": "q7",
               "options": [
                 "the country receiving migrants",
                 "only hotels",
                 "the moon",
                 "past centuries only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Société d'accueil : pays de destination des migrantes et migrants."
+              "question": "Host society\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Bridging social capital\" connects:",
+              "correctAnswers": [0],
+              "explanation": "Capital social pont : liens entre groupes différents.",
+              "id": "q8",
               "options": [
                 "different groups across divides",
                 "identical twins only",
                 "machines only",
                 "no one"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capital social pont : liens entre groupes différents."
+              "question": "\"Bridging social capital\" connects:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Integration summit\" typically gathers:",
+              "correctAnswers": [0],
+              "explanation": "Sommet : concertation politiques et société civile.",
+              "id": "q9",
               "options": [
                 "policymakers and community leaders",
                 "only athletes",
                 "only children under five",
                 "no stakeholders"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sommet : concertation politiques et société civile."
+              "question": "Integration summit\" typically gathers:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which verb: \"Refugees need time to ___ into local life.\"?",
+              "correctAnswers": [0],
+              "explanation": "Integrate into = s'intégrer à la vie locale.",
+              "id": "q10",
               "options": [
                 "integrate",
                 "interrogate",
                 "internationalise only without living",
                 "intimidate"
               ],
-              "correctAnswers": [0],
-              "explanation": "Integrate into = s'intégrer à la vie locale."
+              "question": "Which verb: \"Refugees need time to ___ into local life.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Intégration"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Discrimination et égalité",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Anti-discrimination law often covers:",
+              "correctAnswers": [0, 1],
+              "explanation": "Lois anti-discrimination : race, ethnicité, religion, genre, etc.",
+              "id": "q1",
               "options": [
                 "Race and ethnicity",
                 "Religion and gender",
                 "Favourite colour of shoes only",
                 "Private thoughts with no act"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Lois anti-discrimination : race, ethnicité, religion, genre, etc."
+              "question": "Anti-discrimination law often covers:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Systemic racism\" refers to:",
+              "correctAnswers": [0],
+              "explanation": "Racisme systémique : structures et pratiques institutionnelles.",
+              "id": "q2",
               "options": [
                 "discrimination embedded in institutions and practices",
                 "one rude person only",
                 "weather patterns",
                 "math errors"
               ],
-              "correctAnswers": [0],
-              "explanation": "Racisme systémique : structures et pratiques institutionnelles."
+              "question": "\"Systemic racism\" refers to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Equal opportunities\" policies aim to:",
+              "correctAnswers": [0],
+              "explanation": "Égalité des chances : corriger obstacles, pas résultats identiques.",
+              "id": "q3",
               "options": [
                 "reduce unfair barriers in jobs and education",
                 "guarantee identical outcomes always",
                 "ban all hiring",
                 "end schools"
               ],
-              "correctAnswers": [0],
-              "explanation": "Égalité des chances : corriger obstacles, pas résultats identiques."
+              "question": "Equal opportunities\" policies aim to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Positive action\" (UK) or affirmative action (US) may:",
+              "correctAnswers": [0],
+              "explanation": "Discrimination positive encadrée pour réparer déséquilibres historiques.",
+              "id": "q4",
               "options": [
                 "address historical disadvantage in recruitment",
                 "discriminate illegally without limit always",
                 "close universities",
                 "ignore law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discrimination positive encadrée pour réparer déséquilibres historiques."
+              "question": "Positive action\" (UK) or affirmative action (US) may:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Hate crime\" is:",
+              "correctAnswers": [0],
+              "explanation": "Crime haineux : motivation préjudice envers groupe protégé.",
+              "id": "q5",
               "options": [
                 "offence motivated by prejudice against a group",
                 "any traffic ticket",
                 "late homework",
                 "rain on Sunday"
               ],
-              "correctAnswers": [0],
-              "explanation": "Crime haineux : motivation préjudice envers groupe protégé."
+              "question": "Hate crime\" is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Microaggressions\" are:",
+              "correctAnswers": [0],
+              "explanation": "Microagressions : remarques ou gestes stigmatisants discrets.",
+              "id": "q6",
               "options": [
                 "subtle slights reinforcing stereotypes",
                 "large earthquakes",
                 "macro economics only",
                 "public holidays"
               ],
-              "correctAnswers": [0],
-              "explanation": "Microagressions : remarques ou gestes stigmatisants discrets."
+              "question": "\"Microaggressions\" are:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Equality Act 2010 (UK) consolidates:",
+              "correctAnswers": [0],
+              "explanation": "Loi britannique : caractéristiques protégées unifiées.",
+              "id": "q7",
               "options": [
                 "protected characteristics against discrimination",
                 "only tax rates",
                 "sports rules only",
                 "border walls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loi britannique : caractéristiques protégées unifiées."
+              "question": "Equality Act 2010 (UK) consolidates:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Implicit bias\" means:",
+              "correctAnswers": [0],
+              "explanation": "Biais implicite : préjugés inconscients.",
+              "id": "q8",
               "options": [
                 "unconscious attitudes affecting behaviour",
                 "explicit written laws only",
                 "no prejudice possible",
                 "perfect fairness always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biais implicite : préjugés inconscients."
+              "question": "\"Implicit bias\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Segregation\" in history (US Jim Crow) was:",
+              "correctAnswers": [0],
+              "explanation": "Ségrégation raciale légale aux États-Unis (Jim Crow).",
+              "id": "q9",
               "options": [
                 "legal separation by race",
                 "optional friendship only",
                 "integration policy",
                 "EU law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ségrégation raciale légale aux États-Unis (Jim Crow)."
+              "question": "Segregation\" in history (US Jim Crow) was:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which noun: \"They filed a ___ against the employer.\"?",
+              "correctAnswers": [0],
+              "explanation": "Discrimination claim = plainte pour discrimination.",
+              "id": "q10",
               "options": [
                 "discrimination claim",
                 "discriminating vacation",
                 "discriminate party",
                 "discriminatory weather"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discrimination claim = plainte pour discrimination."
+              "question": "Which noun: \"They filed a ___ against the employer.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Discrimination et égalité"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Laïcité et religion",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Secularism debates in France and the UK differ on:",
+              "correctAnswers": [0, 1],
+              "explanation": "Laïcité : école et symboles publics au cœur des débats FR/UK.",
+              "id": "q1",
               "options": [
                 "Role of religion in public schools",
                 "Display of religious symbols in state spaces",
                 "Whether religion exists",
                 "Whether food is eaten"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Laïcité : école et symboles publics au cœur des débats FR/UK."
+              "question": "Secularism debates in France and the UK differ on:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Laïcité\" (French secularism) emphasises:",
+              "correctAnswers": [0],
+              "explanation": "Laïcité française : neutralité de l'État et de l'école publique.",
+              "id": "q2",
               "options": [
-                " separation of religion and public institutions",
+                "separation of religion and public institutions",
                 "state religion mandatory",
                 "no private worship ever",
                 "one church controlling law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Laïcité française : neutralité de l'État et de l'école publique."
+              "question": "Laïcité\" (French secularism) emphasises:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Established church\" in England means:",
+              "correctAnswers": [0],
+              "explanation": "Église d'État : Anglicanisme en Angleterre.",
+              "id": "q3",
               "options": [
                 "Anglican church with official status",
                 "no religion at all",
                 "mosque as state church",
                 "random cult"
               ],
-              "correctAnswers": [0],
-              "explanation": "Église d'État : Anglicanisme en Angleterre."
+              "question": "Established church\" in England means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Religious freedom\" protects:",
+              "correctAnswers": [0],
+              "explanation": "Liberté religieuse encadrée par lois et droits d'autrui.",
+              "id": "q4",
               "options": [
                 "practice and belief within legal limits",
                 "any harm to others freely",
                 "tax evasion",
                 "violence"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liberté religieuse encadrée par lois et droits d'autrui."
+              "question": "\"Religious freedom\" protects:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Headscarf bans in schools (France) illustrate:",
+              "correctAnswers": [0],
+              "explanation": "Voile à l'école : tension laïcité / expression religieuse.",
+              "id": "q5",
               "options": [
                 "conflict between secular rules and religious expression",
                 "only fashion trends",
                 "math curriculum",
                 "sports only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voile à l'école : tension laïcité / expression religieuse."
+              "question": "Headscarf bans in schools (France) illustrate:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Interfaith dialogue\" promotes:",
+              "correctAnswers": [0],
+              "explanation": "Dialogue interreligieux : respect et écoute entre confessions.",
+              "id": "q6",
               "options": [
                 "respectful conversation between faiths",
                 "forced conversion",
                 "closing temples",
                 "banning books"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dialogue interreligieux : respect et écoute entre confessions."
+              "question": "Interfaith dialogue\" promotes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Blasphemy laws\" (where they exist) restrict:",
+              "correctAnswers": [0],
+              "explanation": "Lois sur le blasphème : limitent atteintes aux croyances sacrées.",
+              "id": "q7",
               "options": [
                 "insulting sacred beliefs",
                 "all speech always",
                 "walking",
                 "eating"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lois sur le blasphème : limitent atteintes aux croyances sacrées."
+              "question": "\"Blasphemy laws\" (where they exist) restrict:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Religious pluralism\" accepts:",
+              "correctAnswers": [0],
+              "explanation": "Pluralisme religieux : coexistence de plusieurs religions.",
+              "id": "q8",
               "options": [
                 "multiple faiths coexisting in society",
                 "one faith only by definition always",
                 "no ethics",
                 "no law"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pluralisme religieux : coexistence de plusieurs religions."
+              "question": "Religious pluralism\" accepts:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Reasonable accommodation\" (Canada) balances:",
+              "correctAnswers": [0],
+              "explanation": "Accommodement raisonnable : ajustements possibles sans undue hardship.",
+              "id": "q9",
               "options": [
                 "religious needs and organisational rules",
                 "only employer whims",
                 "no rights",
                 "permanent exemption from all duties always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accommodement raisonnable : ajustements possibles sans undue hardship."
+              "question": "Reasonable accommodation\" (Canada) balances:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which word: \"State ___ requires neutrality in public schools.\"?",
+              "correctAnswers": [0],
+              "explanation": "Secularism = laïcité en anglais politique.",
+              "id": "q10",
               "options": [
                 "secularism",
                 "seasonalism",
                 "secretism",
                 "sectionalism only about geography"
               ],
-              "correctAnswers": [0],
-              "explanation": "Secularism = laïcité en anglais politique."
+              "question": "Which word: \"State ___ requires neutrality in public schools.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Laïcité et religion"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Politiques migratoires",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Migration policy tools include:",
+              "correctAnswers": [0, 1],
+              "explanation": "Politique migratoire : visas, quotas, contrôles, asile.",
+              "id": "q1",
               "options": [
                 "Visas and quotas",
                 "Border controls and asylum procedures",
                 "Deleting all passports worldwide instantly",
                 "Ignoring international law always everywhere"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Politique migratoire : visas, quotas, contrôles, asile."
+              "question": "Migration policy tools include:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Points-based immigration\" (UK post-Brexit) scores:",
+              "correctAnswers": [0],
+              "explanation": "Immigration à points : critères compétences et salaire.",
+              "id": "q2",
               "options": [
                 "skills, salary, and language",
                 "only shoe size",
                 "random lottery only always",
                 "nothing"
               ],
-              "correctAnswers": [0],
-              "explanation": "Immigration à points : critères compétences et salaire."
+              "question": "Points-based immigration\" (UK post-Brexit) scores:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Push factors\" for migration are:",
+              "correctAnswers": [0],
+              "explanation": "Facteurs push : contraintes au pays d'origine.",
+              "id": "q3",
               "options": [
                 "war, poverty, or persecution at home",
                 "better coffee abroad only always",
                 "gravity",
                 "holidays only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Facteurs push : contraintes au pays d'origine."
+              "question": "\"Push factors\" for migration are:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pull factors\" include:",
+              "correctAnswers": [0],
+              "explanation": "Facteurs pull : attractions du pays d'accueil.",
+              "id": "q4",
               "options": [
                 "jobs, safety, and family reunification abroad",
                 "only rain",
                 "mandatory isolation",
                 "no schools"
               ],
-              "correctAnswers": [0],
-              "explanation": "Facteurs pull : attractions du pays d'accueil."
+              "question": "Pull factors\" include:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Family reunification\" allows:",
+              "correctAnswers": [0],
+              "explanation": "Regroupement familial : rejoindre un proche légalement établi.",
+              "id": "q5",
               "options": [
                 "relatives to join legal residents",
                 "anyone without checks always",
                 "only tourists",
                 "no documents ever"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regroupement familial : rejoindre un proche légalement établi."
+              "question": "Family reunification\" allows:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Safe third country\" rule means:",
+              "correctAnswers": [0],
+              "explanation": "Pays tiers sûr : renvoi possible si protection disponible ailleurs.",
+              "id": "q6",
               "options": [
                 "asylum can be processed elsewhere deemed safe",
                 "no asylum anywhere",
                 "only air travel",
                 "open borders"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pays tiers sûr : renvoi possible si protection disponible ailleurs."
+              "question": "\"Safe third country\" rule means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Brain drain\" describes:",
+              "correctAnswers": [0],
+              "explanation": "Fuite des cerveaux : exode des qualifications.",
+              "id": "q7",
               "options": [
                 "skilled workers leaving poorer countries",
                 "water leaks only",
                 "memory loss only medical",
                 "sport injuries"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fuite des cerveaux : exode des qualifications."
+              "question": "Brain drain\" describes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Irregular migration\" refers to:",
+              "correctAnswers": [0],
+              "explanation": "Migration irrégulière : sans statut ou papiers requis.",
+              "id": "q8",
               "options": [
                 "movement without legal authorisation",
                 "all tourism",
                 "diplomatic mail",
                 "internal commuting only always legal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Migration irrégulière : sans statut ou papiers requis."
+              "question": "Irregular migration\" refers to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dublin Regulation\" (EU) concerned:",
+              "correctAnswers": [0],
+              "explanation": "Règlement Dublin : État responsable de la demande d'asile UE.",
+              "id": "q9",
               "options": [
                 "which EU state handles asylum claims",
                 "football rules",
                 "food labels only",
                 "moon landings"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règlement Dublin : État responsable de la demande d'asile UE."
+              "question": "Dublin Regulation\" (EU) concerned:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which term: \"___ immigration rose after the conflict.\"?",
+              "correctAnswers": [0],
+              "explanation": "Forced migration = déplacement contraint (guerre, catastrophe).",
+              "id": "q10",
               "options": [
                 "Forced",
                 "Forceful cooking",
                 "Forcing grammar",
                 "Forced only as adjective with migration flows"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forced migration = déplacement contraint (guerre, catastrophe)."
+              "question": "Which term: \"___ immigration rose after the conflict.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Politiques migratoires"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Cohésion sociale",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Social cohesion requires:",
+              "correctAnswers": [0, 1],
+              "explanation": "Cohésion : confiance et institutions communes, pas unanimité.",
+              "id": "q1",
               "options": [
                 "Trust among citizens",
                 "Shared institutions and rule of law",
                 "Total absence of disagreement",
                 "Closing all media"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cohésion : confiance et institutions communes, pas unanimité."
+              "question": "Social cohesion requires:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Social contract\" in political theory is:",
+              "correctAnswers": [0],
+              "explanation": "Contrat social : échange libertés / protection (Rousseau, Locke).",
+              "id": "q2",
               "options": [
-                " implicit agreement to obey laws for mutual benefit",
+                "implicit agreement to obey laws for mutual benefit",
                 "a paper napkin only",
                 "a sports contract only",
                 "no duties"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrat social : échange libertés / protection (Rousseau, Locke)."
+              "question": "\"Social contract\" in political theory is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Ghettoisation\" means:",
+              "correctAnswers": [0],
+              "explanation": "Ghettoïsation : isolement spatial d'un groupe.",
+              "id": "q3",
               "options": [
-                " concentration of one group in isolated areas",
+                "concentration of one group in isolated areas",
                 "luxury housing only",
                 "random parks",
                 "universal mixing always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ghettoïsation : isolement spatial d'un groupe."
+              "question": "Ghettoisation\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Community policing\" aims to:",
+              "correctAnswers": [0],
+              "explanation": "Police de proximité : confiance avec les quartiers.",
+              "id": "q4",
               "options": [
                 "build trust between police and neighbourhoods",
                 "eliminate all police",
                 "only fines",
                 "ignore crime"
               ],
-              "correctAnswers": [0],
-              "explanation": "Police de proximité : confiance avec les quartiers."
+              "question": "Community policing\" aims to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Social fracture\" (fracture sociale) signals:",
+              "correctAnswers": [0],
+              "explanation": "Fracture sociale : clivages menaçant le vivre-ensemble.",
+              "id": "q5",
               "options": [
                 "deep divisions undermining unity",
                 "broken bones only",
                 "economic boom only",
                 "perfect harmony"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fracture sociale : clivages menaçant le vivre-ensemble."
+              "question": "\"Social fracture\" (fracture sociale) signals:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Volunteering\" strengthens cohesion by:",
+              "correctAnswers": [0],
+              "explanation": "Bénévolat : liens sociaux intercommunautaires.",
+              "id": "q6",
               "options": [
                 "creating bonds across backgrounds",
                 "avoiding all contact",
                 "paying no taxes only",
                 "banning speech"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bénévolat : liens sociaux intercommunautaires."
+              "question": "Volunteering\" strengthens cohesion by:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Inclusive public spaces\" are designed to:",
+              "correctAnswers": [0],
+              "explanation": "Espaces publics inclusifs : accessibles et sûrs pour tous.",
+              "id": "q7",
               "options": [
-                " welcome diverse users safely",
+                "welcome diverse users safely",
                 "exclude youth always",
                 "charge only one group",
                 "ban seating"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espaces publics inclusifs : accessibles et sûrs pour tous."
+              "question": "Inclusive public spaces\" are designed to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Social capital\" (Putnam) is:",
+              "correctAnswers": [0],
+              "explanation": "Capital social : confiance et réseaux civiques.",
+              "id": "q8",
               "options": [
                 "networks of trust and reciprocity",
                 "money in banks only",
                 "physical steel",
                 "internet speed only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capital social : confiance et réseaux civiques."
+              "question": "Social capital\" (Putnam) is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Us vs them\" rhetoric damages:",
+              "correctAnswers": [0],
+              "explanation": "Discours nous/contre eux : affaiblit le lien social.",
+              "id": "q9",
               "options": [
                 "social cohesion",
                 "only computers",
                 "gravity",
                 "alphabet order"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours nous/contre eux : affaiblit le lien social."
+              "question": "\"Us vs them\" rhetoric damages:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which phrase: \"living together in ___\"?",
+              "correctAnswers": [0],
+              "explanation": "Live together in harmony = vivre ensemble harmonieusement.",
+              "id": "q10",
               "options": [
                 "harmony",
                 "harmonic waves only physics",
                 "harmless always adjective wrong slot",
                 "harmonics choir only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Live together in harmony = vivre ensemble harmonieusement."
+              "question": "Which phrase: \"living together in ___\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cohésion sociale"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Stéréotypes et représentations",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Media stereotypes often:",
+              "correctAnswers": [0, 1],
+              "explanation": "Stéréotypes médiatiques : simplification et impact sur opinions.",
+              "id": "q1",
               "options": [
                 "Reduce groups to simplistic traits",
                 "Shape public fear or sympathy",
                 "Always give perfect nuance",
                 "Never affect politics"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Stéréotypes médiatiques : simplification et impact sur opinions."
+              "question": "Media stereotypes often:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "\"Orientalism\" (Said) critiques:",
+              "correctAnswers": [0],
+              "explanation": "Orientalisme : regard occidental stereotypé sur l'Orient.",
+              "id": "q2",
               "options": [
                 "Western representations of the East as exotic inferior",
                 "only maps",
                 "cooking only",
                 "praise only always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Orientalisme : regard occidental stereotypé sur l'Orient."
+              "question": "\"Orientalism\" (Said) critiques:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Tokenism\" in casting means:",
+              "correctAnswers": [0],
+              "explanation": "Tokenisme : présence décorative d'une minorité.",
+              "id": "q3",
               "options": [
-                " including one minority symbolically without real inclusion",
+                "including one minority symbolically without real inclusion",
                 "full equality always",
                 "no actors",
                 "only subtitles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tokenisme : présence décorative d'une minorité."
+              "question": "Tokenism\" in casting means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Representation matters\" because:",
+              "correctAnswers": [0],
+              "explanation": "Représentation : miroir identitaire et changement des attitudes.",
+              "id": "q4",
               "options": [
                 "visibility affects self-esteem and public attitudes",
                 "only box office",
                 "no psychology",
                 "bans art"
               ],
-              "correctAnswers": [0],
-              "explanation": "Représentation : miroir identitaire et changement des attitudes."
+              "question": "Representation matters\" because:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Xenophobic headlines\" may:",
+              "correctAnswers": [0],
+              "explanation": "Titres xenophobes : peur de l'étranger vendue par la presse.",
+              "id": "q5",
               "options": [
                 "spread fear of foreigners",
                 "always tell full truth",
                 "only report sports",
                 "unite all readers always"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titres xenophobes : peur de l'étranger vendue par la presse."
+              "question": "Xenophobic headlines\" may:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Counter-narrative\" aims to:",
+              "correctAnswers": [0],
+              "explanation": "Contre-récit : récit alternatif face aux stéréotypes.",
+              "id": "q6",
               "options": [
                 "challenge dominant stereotypes with other stories",
                 "repeat clichés",
                 "silence minorities",
                 "ban books"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contre-récit : récit alternatif face aux stéréotypes."
+              "question": "Counter-narrative\" aims to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Model minority\" stereotype (US) portrays Asians as:",
+              "correctAnswers": [0],
+              "explanation": "Minorité modèle : cliché masquant inégalités internes.",
+              "id": "q7",
               "options": [
-                " uniformly successful, masking diversity and struggles",
+                "uniformly successful, masking diversity and struggles",
                 "always failing",
                 "nonexistent",
                 "only athletes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Minorité modèle : cliché masquant inégalités internes."
+              "question": "Model minority\" stereotype (US) portrays Asians as:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Islamophobia\" is prejudice against:",
+              "correctAnswers": [0],
+              "explanation": "Islamophobie : hostilité envers musulmans ou islam perçu.",
+              "id": "q8",
               "options": [
-                " Muslims or perceived Muslims",
+                "Muslims or perceived Muslims",
                 "all religions equally by definition",
                 "only buildings",
                 "maths"
               ],
-              "correctAnswers": [0],
-              "explanation": "Islamophobie : hostilité envers musulmans ou islam perçu."
+              "question": "Islamophobia\" is prejudice against:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Dehumanising language\" about migrants:",
+              "correctAnswers": [0],
+              "explanation": "Déshumanisation : vocabulaire animal ou martial contre migrantes et migrants.",
+              "id": "q9",
               "options": [
-                " compares people to animals or invaders",
+                "compares people to animals or invaders",
                 "always humanises",
                 "only poetry",
                 "helps asylum"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déshumanisation : vocabulaire animal ou martial contre migrantes et migrants."
+              "question": "Dehumanising language\" about migrants:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which word: \"Break down ___ about newcomers.\"?",
+              "correctAnswers": [0],
+              "explanation": "Break down stereotypes = déconstruire les stéréotypes.",
+              "id": "q10",
               "options": [
                 "stereotypes",
                 "stereo systems",
                 "sterilisation",
                 "stellar types"
               ],
-              "correctAnswers": [0],
-              "explanation": "Break down stereotypes = déconstruire les stéréotypes."
+              "question": "Which word: \"Break down ___ about newcomers.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Stéréotypes et représentations"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Langage inclusif",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Inclusive language aims to:",
+              "correctAnswers": [0, 1],
+              "explanation": "Langage inclusif : respect et non-exclusion linguistique.",
+              "id": "q1",
               "options": [
                 "Avoid excluding groups by words",
                 "Reflect respect for diversity",
                 "Eliminate all grammar rules instantly",
                 "Offend everyone equally on purpose"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Langage inclusif : respect et non-exclusion linguistique."
+              "question": "Inclusive language aims to:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Gender-neutral job titles (firefighter vs fireman) show:",
+              "correctAnswers": [0],
+              "explanation": "Titres neutres : inclusivité professionnelle.",
+              "id": "q2",
               "options": [
-                " inclusive wording",
+                "inclusive wording",
                 "grammar deletion",
                 "only history",
                 "ban on jobs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Titres neutres : inclusivité professionnelle."
+              "question": "Gender-neutral job titles (firefighter vs fireman) show:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Preferred pronouns\" means:",
+              "correctAnswers": [0],
+              "explanation": "Pronoms choisis : forme de respect identitaire.",
+              "id": "q3",
               "options": [
-                " pronouns someone asks others to use",
+                "pronouns someone asks others to use",
                 "random words",
                 "only legal names",
                 "secret codes illegal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pronoms choisis : forme de respect identitaire."
+              "question": "Preferred pronouns\" means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "People-first language\" (person with disability) emphasises:",
+              "correctAnswers": [0],
+              "explanation": "Langage personne d'abord : la personne avant le handicap.",
+              "id": "q4",
               "options": [
-                " humanity before condition label",
+                "humanity before condition label",
                 "label before person always required",
                 "no person",
                 "only medical jargon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Langage personne d'abord : la personne avant le handicap."
+              "question": "People-first language\" (person with disability) emphasises:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Racial slurs\" in media are avoided because they:",
+              "correctAnswers": [0],
+              "explanation": "Insultes raciales : violence symbolique et oppression.",
+              "id": "q5",
               "options": [
                 "harm and reinforce oppression",
                 "always compliment",
                 "teach history only always fine",
                 "have no effect"
               ],
-              "correctAnswers": [0],
-              "explanation": "Insultes raciales : violence symbolique et oppression."
+              "question": "Racial slurs\" in media are avoided because they:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Latinx\" (US debate) is:",
+              "correctAnswers": [0],
+              "explanation": "Latinx : forme inclusive débattue pour communautés latino-américaines.",
+              "id": "q6",
               "options": [
-                " gender-inclusive alternative to Latino/Latina",
+                "gender-inclusive alternative to Latino/Latina",
                 "a country name",
                 "ancient Rome only",
                 "math term"
               ],
-              "correctAnswers": [0],
-              "explanation": "Latinx : forme inclusive débattue pour communautés latino-américaines."
+              "question": "Latinx\" (US debate) is:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Ableist language\" insults or excludes:",
+              "correctAnswers": [0],
+              "explanation": "Langage ableiste : mépris ou exclusion des personnes handicapées.",
+              "id": "q7",
               "options": [
-                " people with disabilities",
+                "people with disabilities",
                 "only computers",
                 "mountains",
                 "clouds"
               ],
-              "correctAnswers": [0],
-              "explanation": "Langage ableiste : mépris ou exclusion des personnes handicapées."
+              "question": "Ableist language\" insults or excludes:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Microcopy on forms asking optional ethnicity aims for:",
+              "correctAnswers": [0],
+              "explanation": "Auto-identification optionnelle : respect de la vie privée.",
+              "id": "q8",
               "options": [
-                " self-identification without forcing",
+                "self-identification without forcing",
                 "mandatory segregation",
                 "no data ever",
                 "only jokes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Auto-identification optionnelle : respect de la vie privée."
+              "question": "Microcopy on forms asking optional ethnicity aims for:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Politically correct\" is often used to:",
+              "correctAnswers": [0],
+              "explanation": "PC : étiquette polémique pour langage sensible.",
+              "id": "q9",
               "options": [
-                " criticise or defend sensitive wording",
+                "criticise or defend sensitive wording",
                 "measure temperature",
                 "cook food",
                 "fix engines only"
               ],
-              "correctAnswers": [0],
-              "explanation": "PC : étiquette polémique pour langage sensible."
+              "question": "Politically correct\" is often used to:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which is inclusive: \"___ students attended.\"?",
+              "correctAnswers": [0],
+              "explanation": "International students = formulation neutre ; alien/exotic stigmatisent.",
+              "id": "q10",
               "options": [
                 "International",
                 "Alien only dehumanising in US context",
                 "Foreign weird always required",
                 "Exotic"
               ],
-              "correctAnswers": [0],
-              "explanation": "International students = formulation neutre ; alien/exotic stigmatisent."
+              "question": "Which is inclusive: \"___ students attended.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Langage inclusif"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Diversité urbaine",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Global cities like London or New York are:",
+              "correctAnswers": [0, 1],
+              "explanation": "Métropoles globales : diversité et flux migratoires.",
+              "id": "q1",
               "options": [
                 "Ethnically and linguistically diverse",
                 "Hubs of migration and cultural exchange",
                 "Uniform monocultures by law",
                 "Empty of migrants always"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Métropoles globales : diversité et flux migratoires."
+              "question": "Global cities like London or New York are:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Chinatown\" in Western cities illustrates:",
+              "correctAnswers": [0],
+              "explanation": "Quartier ethnique : commerces et culture communautaire.",
+              "id": "q2",
               "options": [
-                " ethnic enclave and cultural commerce",
+                "ethnic enclave and cultural commerce",
                 "only fiction",
                 "one person",
                 "no history"
               ],
-              "correctAnswers": [0],
-              "explanation": "Quartier ethnique : commerces et culture communautaire."
+              "question": "Chinatown\" in Western cities illustrates:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Gentrification\" can:",
+              "correctAnswers": [0],
+              "explanation": "Gentrification : hausse des loyers et expulsion des modestes.",
+              "id": "q3",
               "options": [
                 "displace poorer residents as rents rise",
                 "always help everyone equally",
                 "lower rents always",
                 "ban culture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gentrification : hausse des loyers et expulsion des modestes."
+              "question": "Gentrification\" can:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Urban sprawl\" with suburbs may:",
+              "correctAnswers": [0],
+              "explanation": "Étalement périurbain : ségrégation socio-spatiale fréquente.",
+              "id": "q4",
               "options": [
                 "segregate by income and race",
                 "mix all classes always perfectly",
                 "stop cities",
                 "remove roads"
               ],
-              "correctAnswers": [0],
-              "explanation": "Étalement périurbain : ségrégation socio-spatiale fréquente."
+              "question": "Urban sprawl\" with suburbs may:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Street art celebrating diversity:",
+              "correctAnswers": [0],
+              "explanation": "Art urbain : affirmation identitaire dans l'espace public.",
+              "id": "q5",
               "options": [
-                " claims public visibility for identities",
+                "claims public visibility for identities",
                 "only vandalism by definition always",
                 "replaces all law",
                 "bans museums"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art urbain : affirmation identitaire dans l'espace public."
+              "question": "Street art celebrating diversity:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Food markets in diverse cities show:",
+              "correctAnswers": [0],
+              "explanation": "Marchés : métissage culinaire et diversité migratoire.",
+              "id": "q6",
               "options": [
-                " culinary multiculturalism",
+                "culinary multiculturalism",
                 "one recipe only",
                 "no migration",
                 "ban on taste"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marchés : métissage culinaire et diversité migratoire."
+              "question": "Food markets in diverse cities show:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Public transport connects:",
+              "correctAnswers": [0],
+              "explanation": "Transport public : lien physique entre quartiers et populations.",
+              "id": "q7",
               "options": [
-                " neighbourhoods and social groups",
+                "neighbourhoods and social groups",
                 "only one street",
                 "oceans directly",
                 "nothing"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transport public : lien physique entre quartiers et populations."
+              "question": "Public transport connects:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Sanctuary city\" (US) policies may limit:",
+              "correctAnswers": [0],
+              "explanation": "Ville sanctuaire : limiter collaboration avec expulsions fédérales.",
+              "id": "q8",
               "options": [
-                " cooperation with federal immigration enforcement",
+                "cooperation with federal immigration enforcement",
                 "all police work always",
                 "school teaching",
                 "fire services"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ville sanctuaire : limiter collaboration avec expulsions fédérales."
+              "question": "Sanctuary city\" (US) policies may limit:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Super-diversity\" (Vertovec) means:",
+              "correctAnswers": [0],
+              "explanation": "Super-diversité : complexité migratoire contemporaine.",
+              "id": "q9",
               "options": [
-                " many origins, legal statuses, and languages in one place",
+                "many origins, legal statuses, and languages in one place",
                 "one culture only",
                 "no difference",
                 "empty city"
               ],
-              "correctAnswers": [0],
-              "explanation": "Super-diversité : complexité migratoire contemporaine."
+              "question": "Super-diversity\" (Vertovec) means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which adjective: \"___ neighbourhoods host many languages.\"?",
+              "correctAnswers": [0],
+              "explanation": "Multilingual neighbourhoods = quartiers plurilingues.",
+              "id": "q10",
               "options": [
                 "Multilingual",
                 "Monolingual only always",
                 "Silent",
                 "Antilingual"
               ],
-              "correctAnswers": [0],
-              "explanation": "Multilingual neighbourhoods = quartiers plurilingues."
+              "question": "Which adjective: \"___ neighbourhoods host many languages.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Diversité urbaine"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Citoyenneté mondiale",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Global citizenship education promotes:",
+              "correctAnswers": [0, 1],
+              "explanation": "Citoyenneté mondiale : droits humains et responsabilité planétaire.",
+              "id": "q1",
               "options": [
                 "Awareness of human rights worldwide",
                 "Responsibility toward climate and inequality",
                 "Ignoring all local laws always",
                 "National isolation only"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Citoyenneté mondiale : droits humains et responsabilité planétaire."
+              "question": "Global citizenship education promotes:",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Universal Declaration of Human Rights\" was adopted in:",
+              "correctAnswers": [0],
+              "explanation": "DUDH : 1948, fondement du droit international des droits.",
+              "id": "q2",
               "options": [
                 "1948",
                 "1066",
                 "2025 only future",
                 "1776 always US only"
               ],
-              "correctAnswers": [0],
-              "explanation": "DUDH : 1948, fondement du droit international des droits."
+              "question": "Universal Declaration of Human Rights\" was adopted in:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Cosmopolitan\" identity suggests:",
+              "correctAnswers": [0],
+              "explanation": "Cosmopolitisme : appartenance à l'humanité universelle.",
+              "id": "q3",
               "options": [
-                " belonging to humanity beyond one nation",
+                "belonging to humanity beyond one nation",
                 "only one village always",
                 "rejecting all culture",
                 "no travel ever"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cosmopolitisme : appartenance à l'humanité universelle."
+              "question": "Cosmopolitan\" identity suggests:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Climate refugees\" are debated because:",
+              "correctAnswers": [0],
+              "explanation": "Réfugiés climatiques : statut juridique encore flou.",
+              "id": "q4",
               "options": [
-                " international law lacks clear status for environmental displacement",
+                "international law lacks clear status for environmental displacement",
                 "weather is fictional",
                 "no migration exists",
                 "all are citizens already"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réfugiés climatiques : statut juridique encore flou."
+              "question": "Climate refugees\" are debated because:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "NGOs like Amnesty International defend:",
+              "correctAnswers": [0],
+              "explanation": "ONG : défense des droits humains à l'échelle mondiale.",
+              "id": "q5",
               "options": [
-                " human rights globally",
+                "human rights globally",
                 "only sports",
                 "stock prices",
                 "border walls"
               ],
-              "correctAnswers": [0],
-              "explanation": "ONG : défense des droits humains à l'échelle mondiale."
+              "question": "NGOs like Amnesty International defend:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Fair trade\" movement links:",
+              "correctAnswers": [0],
+              "explanation": "Commerce équitable : justice économique globale.",
+              "id": "q6",
               "options": [
-                " ethical consumption and producer dignity",
+                "ethical consumption and producer dignity",
                 "only smuggling",
                 "child labour promotion",
                 "no economy"
               ],
-              "correctAnswers": [0],
-              "explanation": "Commerce équitable : justice économique globale."
+              "question": "Fair trade\" movement links:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "UN Sustainable Development Goals include:",
+              "correctAnswers": [0],
+              "explanation": "ODD : inégalités, paix, développement durable.",
+              "id": "q7",
               "options": [
                 "reducing inequality and promoting peace",
                 "banning all education",
                 "one language mandate",
                 "closing hospitals"
               ],
-              "correctAnswers": [0],
-              "explanation": "ODD : inégalités, paix, développement durable."
+              "question": "UN Sustainable Development Goals include:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Digital global village\" (McLuhan) means:",
+              "correctAnswers": [0],
+              "explanation": "Village global : interconnexion médiatique planétaire.",
+              "id": "q8",
               "options": [
-                " media connect distant people instantly",
+                "media connect distant people instantly",
                 "only farms online",
                 "no borders in law always",
                 "ban on phones"
               ],
-              "correctAnswers": [0],
-              "explanation": "Village global : interconnexion médiatique planétaire."
+              "question": "Digital global village\" (McLuhan) means:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Solidarity across borders\" appeared in:",
+              "correctAnswers": [0],
+              "explanation": "Solidarité transnationale : mobilisations humanitaires et climat.",
+              "id": "q9",
               "options": [
-                " movements like Live Aid or climate strikes",
+                "movements like Live Aid or climate strikes",
                 "only local feuds",
                 "no history",
                 "silent eras only"
               ],
-              "correctAnswers": [0],
-              "explanation": "Solidarité transnationale : mobilisations humanitaires et climat."
+              "question": "Solidarity across borders\" appeared in:",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Which noun: \"She acts as a ___ citizen volunteering abroad.\"?",
+              "correctAnswers": [0],
+              "explanation": "Global citizen = citoyenne ou citoyen du monde.",
+              "id": "q10",
               "options": [
                 "global",
                 "globular cell",
                 "globe toy only",
                 "globalise verb wrong"
               ],
-              "correctAnswers": [0],
-              "explanation": "Global citizen = citoyenne ou citoyen du monde."
+              "question": "Which noun: \"She acts as a ___ citizen volunteering abroad.\"?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Citoyenneté mondiale"
         }
-      ]
+      ],
+      "title": "Diversité et vivre-ensemble"
     }
-  ]
+  ],
+  "year": "terminale"
 }

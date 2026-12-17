@@ -1,6 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, type SQL, sql } from "drizzle-orm";
+import { findSqlState } from "@/lib/errors";
 import { type Skill, skill, skillUsage, skillVersion } from "../schema";
 import { getDb, getHttpDb } from "./connection";
 
@@ -23,14 +24,68 @@ export function generateSkillShareId(): string {
   return randomBytes(SKILL_SHARE_ID_BYTES).toString("base64url");
 }
 
-export async function getSkillsByUserId({ userId }: { userId: string }) {
+const SKILL_LEGACY_COLUMNS = {
+  id: skill.id,
+  userId: skill.userId,
+  name: skill.name,
+  description: skill.description,
+  instructions: skill.instructions,
+  icon: skill.icon,
+  color: skill.color,
+  tools: skill.tools,
+  parameters: skill.parameters,
+  mcpServerIds: skill.mcpServerIds,
+  mcpToolFilter: skill.mcpToolFilter,
+  templateId: skill.templateId,
+  tags: skill.tags,
+  pinned: skill.pinned,
+  isPublic: skill.isPublic,
+  shareId: skill.shareId,
+  version: skill.version,
+  usageCount: skill.usageCount,
+  lastUsedAt: skill.lastUsedAt,
+  createdAt: skill.createdAt,
+  updatedAt: skill.updatedAt,
+};
+
+async function selectSkillsWithLegacyFallback({
+  where,
+  limit,
+  ordered,
+}: {
+  where?: SQL;
+  limit?: number;
+  ordered?: boolean;
+}): Promise<Skill[]> {
   // Lecture HTTP isolée sans pool TCP persistant.
   const database = getHttpDb();
-  return database
-    .select()
-    .from(skill)
-    .where(eq(skill.userId, userId))
-    .orderBy(desc(skill.pinned), desc(skill.updatedAt));
+  const buildQuery = (columns?: typeof SKILL_LEGACY_COLUMNS) => {
+    const base = (columns ? database.select(columns) : database.select())
+      .from(skill)
+      .where(where)
+      .$dynamic();
+    const sorted = ordered
+      ? base.orderBy(desc(skill.pinned), desc(skill.updatedAt))
+      : base;
+    return limit ? sorted.limit(limit) : sorted;
+  };
+  try {
+    return (await buildQuery()) as Skill[];
+  } catch (error) {
+    // Repli sur schéma pré-0123 si la colonne `isEnabled` manque encore.
+    if (findSqlState(error) !== "42703") {
+      throw error;
+    }
+    const rows = await buildQuery(SKILL_LEGACY_COLUMNS);
+    return rows.map((row) => ({ ...row, isEnabled: true })) as Skill[];
+  }
+}
+
+export async function getSkillsByUserId({ userId }: { userId: string }) {
+  return selectSkillsWithLegacyFallback({
+    where: eq(skill.userId, userId),
+    ordered: true,
+  });
 }
 
 // Skill installé depuis un modèle donné : sert à rendre l'installation d'un
@@ -42,13 +97,10 @@ export async function getSkillByTemplateId({
   userId: string;
   templateId: string;
 }) {
-  // Lecture HTTP isolée sans pool TCP persistant.
-  const database = getHttpDb();
-  const [result] = await database
-    .select()
-    .from(skill)
-    .where(and(eq(skill.userId, userId), eq(skill.templateId, templateId)))
-    .limit(1);
+  const [result] = await selectSkillsWithLegacyFallback({
+    where: and(eq(skill.userId, userId), eq(skill.templateId, templateId)),
+    limit: 1,
+  });
   return result ?? null;
 }
 
@@ -86,7 +138,7 @@ export async function getPublicSkillByShareId({
   return result ?? null;
 }
 
-export async function createSkill(data: {
+type CreateSkillInput = {
   userId: string;
   name: string;
   description?: string;
@@ -109,30 +161,66 @@ export async function createSkill(data: {
   mcpServerIds?: string[];
   mcpToolFilter?: Record<string, string[] | null>;
   templateId?: string | null;
-}) {
-  const database = await getDb();
-  const [created] = await database
-    .insert(skill)
-    .values({
-      color: data.color ?? "#6366f1",
-      description: data.description ?? "",
-      icon: data.icon ?? "sparkles",
-      instructions: data.instructions,
+};
+
+async function insertSkillWithDatabase(
+  database: Awaited<ReturnType<typeof getDb>> | ReturnType<typeof getHttpDb>,
+  data: CreateSkillInput
+): Promise<Skill> {
+  const baseValues = {
+    color: data.color ?? "#6366f1",
+    description: data.description ?? "",
+    icon: data.icon ?? "sparkles",
+    instructions: data.instructions,
+    isPublic: data.isPublic ?? false,
+    mcpServerIds: (data.mcpServerIds as any) ?? [],
+    mcpToolFilter: (data.mcpToolFilter as any) ?? {},
+    name: data.name,
+    parameters: (data.parameters as any) ?? [],
+    pinned: data.pinned ?? false,
+    shareId: data.isPublic ? generateSkillShareId() : null,
+    tags: data.tags ?? [],
+    templateId: (data.templateId as any) ?? null,
+    tools: (data.tools as any) ?? [],
+    userId: data.userId,
+  };
+  try {
+    const [created] = await database
+      .insert(skill)
+      .values({
+        ...baseValues,
+        isEnabled: data.isEnabled ?? true,
+      })
+      .returning();
+    return created;
+  } catch (error) {
+    // Repli sur schéma pré-0123 si la colonne `isEnabled` manque encore.
+    if (findSqlState(error) !== "42703") {
+      throw error;
+    }
+    const [created] = await (database as ReturnType<typeof getHttpDb>)
+      .insert(skill)
+      .values(baseValues)
+      .returning(SKILL_LEGACY_COLUMNS);
+    return {
+      ...created,
       isEnabled: data.isEnabled ?? true,
-      isPublic: data.isPublic ?? false,
-      mcpServerIds: (data.mcpServerIds as any) ?? [],
-      mcpToolFilter: (data.mcpToolFilter as any) ?? {},
-      name: data.name,
-      parameters: (data.parameters as any) ?? [],
-      pinned: data.pinned ?? false,
-      shareId: data.isPublic ? generateSkillShareId() : null,
-      tags: data.tags ?? [],
-      templateId: (data.templateId as any) ?? null,
-      tools: (data.tools as any) ?? [],
-      userId: data.userId,
-    })
-    .returning();
-  return created;
+    } as Skill;
+  }
+}
+
+export async function createSkill(data: CreateSkillInput) {
+  try {
+    const database = await getDb();
+    return await insertSkillWithDatabase(database, data);
+  } catch (error) {
+    // En cas d'erreur de transport/pool TCP sans SQLSTATE PostgreSQL,
+    // repli sur le client HTTP sans état (aligné sur les lectures Skill).
+    if (findSqlState(error) !== null) {
+      throw error;
+    }
+    return await insertSkillWithDatabase(getHttpDb(), data);
+  }
 }
 
 const SKILL_SNAPSHOT_FIELDS = [

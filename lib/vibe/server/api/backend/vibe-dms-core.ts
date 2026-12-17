@@ -19,6 +19,7 @@ import {
   isPaidTier,
 } from "./config";
 import { pushRealtimeEvent } from "./realtime";
+import { canRunLazySchemaEnsure } from "./schema-ensure";
 import {
   type DmRecipientDecision,
   decideDmRecipient,
@@ -55,7 +56,7 @@ export const getDmMessageCharLimit = async (
  */
 let dmTablesReady = false;
 export async function ensureDMTables() {
-  if (dmTablesReady) return;
+  if (dmTablesReady || !canRunLazySchemaEnsure()) return;
   try {
     const sql = getDb();
     await sql`
@@ -236,7 +237,7 @@ export async function ensureDMTables() {
  */
 let maiAccountReady = false;
 export async function ensureMAIAccount() {
-  if (maiAccountReady) return;
+  if (maiAccountReady || !canRunLazySchemaEnsure()) return;
   try {
     const sql = getDb();
     await sql`

@@ -18,4 +18,4 @@ export interface Interface extends TextOperations {
   readonly embedding: EmbeddingClient.Interface
 }
 
-export class AIService extends Context.Service<AIService, Interface>()("@mdevs/mai-AI") {}
+export class AIService extends Context.Service<AIService, Interface>()("@mdevs/mai-ai") {}

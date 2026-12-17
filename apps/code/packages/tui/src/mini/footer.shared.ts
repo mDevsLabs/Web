@@ -1,3 +1,4 @@
+import type { Accessor } from "solid-js"
 import { RUN_SUBAGENT_PANEL_ROWS } from "./footer.command"
 import { type RunTheme } from "./theme"
 import type {
@@ -26,6 +27,7 @@ export type CycleResult = {
 }
 
 export type RunFooterOptions = {
+  session?: Accessor<{ id: string; title?: string }>
   directory: () => string
   findFiles: (query: string) => Promise<string[]>
   agents: RunAgent[]

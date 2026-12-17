@@ -1,2323 +1,2544 @@
 {
+  "flashcards": [
+    {
+      "answer": "чай / кофе",
+      "hint": "чай = thé et кофе = café ; суп et салат sont des plats.",
+      "id": "2nde-russe-03-fc-1",
+      "question": "Sur l'affiche « Меню кафе » : quels mots indiquent des boissons chaudes ?"
+    },
+    {
+      "answer": "07:15 / 18:40",
+      "hint": "Les horaires sont en format 24 h ; улица et остановка ne sont pas des heures.",
+      "id": "2nde-russe-03-fc-2",
+      "question": "Sur « Расписание автобуса № 12 » : quels éléments sont des heures de départ ?"
+    },
+    {
+      "answer": "15 марта / Концертный зал « Зарядье »",
+      "hint": "15 марта = date ; зал = salle de concert.",
+      "id": "2nde-russe-03-fc-3",
+      "question": "Affiche « КОНЦЕРТ » : quels mots donnent date et lieu ?"
+    },
+    {
+      "answer": "борщ / щи",
+      "hint": "борщ et щи = soupes ; мороженое = glace.",
+      "id": "2nde-russe-03-fc-4",
+      "question": "Section « Первые блюда » : quels plats sont des entrées chaudes ?"
+    }
+  ],
   "id": "2nde-russe-03",
-  "year": "2nde",
-  "subject": "russe",
-  "title": "Culture et documents",
   "order": 3,
+  "subject": "russe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un document court » et « Un repère de civilisation »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un document court",
+      "Unité 2 — Un repère de civilisation",
+      "чай = thé et кофе = café ; суп et салат sont des plats.",
+      "Les horaires sont en format 24 h ; улица et остановка ne sont pas des heures.",
+      "15 марта = date ; зал = salle de concert."
+    ],
+    "summary": "Synthèse de Russe (2nde) sur « Culture et documents » : Lire un document court et Un repère de civilisation.",
+    "title": "Culture et documents"
+  },
+  "title": "Culture et documents",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un document court",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Menu d'un café",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Sur l'affiche « Меню кафе » : quels mots indiquent des boissons chaudes ?",
-              "options": ["чай", "кофе", "суп", "салат"],
               "correctAnswers": [0, 1],
-              "explanation": "чай = thé et кофе = café ; суп et салат sont des plats."
+              "explanation": "чай = thé et кофе = café ; суп et салат sont des plats.",
+              "id": "q1",
+              "options": ["чай", "кофе", "суп", "салат"],
+              "question": "Sur l'affiche « Меню кафе » : quels mots indiquent des boissons chaudes ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Капучино — 250 рублей » : que peut-on commander ?",
-              "options": ["un thé", "un cappuccino", "une soupe", "un billet"],
               "correctAnswers": [1],
-              "explanation": "Капучино est emprunté au français ; le prix est en roubles."
+              "explanation": "Капучино est emprunté au français ; le prix est en roubles.",
+              "id": "q2",
+              "options": ["un thé", "un cappuccino", "une soupe", "un billet"],
+              "question": "« Капучино — 250 рублей » : que peut-on commander ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Сок — 180 р. » signifie",
+              "correctAnswers": [0],
+              "explanation": "сок = jus ; р. = roubles.",
+              "id": "q3",
               "options": [
                 "jus — 180 roubles",
                 "soupe — 180 roubles",
                 "fromage — 180 roubles",
                 "eau — 80 roubles"
               ],
-              "correctAnswers": [0],
-              "explanation": "сок = jus ; р. = roubles."
+              "question": "« Сок — 180 р. » signifie",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Без сахара » sur une commande veut dire",
+              "correctAnswers": [0],
+              "explanation": "без = sans ; сахар = sucre.",
+              "id": "q4",
               "options": [
                 "sans sucre",
                 "avec sucre",
                 "sans lait",
                 "très chaud"
               ],
-              "correctAnswers": [0],
-              "explanation": "без = sans ; сахар = sucre."
+              "question": "« Без сахара » sur une commande veut dire",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Круассан » dans un menu russe désigne",
+              "correctAnswers": [0],
+              "explanation": "Mot emprunté, courant dans les cafés urbains.",
+              "id": "q5",
               "options": [
                 "un viennoiserie",
                 "une boisson",
                 "une soupe",
                 "un dessert glacé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mot emprunté, courant dans les cafés urbains."
+              "question": "« Круассан » dans un menu russe désigne",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Открыто до 22:00 » indique",
+              "correctAnswers": [0],
+              "explanation": "до = jusqu'à ; открыто = ouvert.",
+              "id": "q6",
               "options": [
                 "ouvert jusqu'à 22 h",
                 "fermé à 22 h",
                 "ouvert à 22 h seulement",
                 "réouverture à 22 h"
               ],
-              "correctAnswers": [0],
-              "explanation": "до = jusqu'à ; открыто = ouvert."
+              "question": "« Открыто до 22:00 » indique",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Завтрак с 8:00 до 11:00 » concerne",
+              "correctAnswers": [0],
+              "explanation": "завтрак = petit-déjeuner ; с… до… = de… à…",
+              "id": "q7",
               "options": [
                 "le service petit-déjeuner",
                 "le dîner",
                 "la fermeture",
                 "les vacances"
               ],
-              "correctAnswers": [0],
-              "explanation": "завтрак = petit-déjeuner ; с… до… = de… à…"
+              "question": "« Завтрак с 8:00 до 11:00 » concerne",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« С собой » (sur un gobelet) signifie",
+              "correctAnswers": [0],
+              "explanation": "Expression fixe pour les boissons à emporter.",
+              "id": "q8",
               "options": ["à emporter", "sur place", "gratuit", "chaud"],
-              "correctAnswers": [0],
-              "explanation": "Expression fixe pour les boissons à emporter."
+              "question": "« С собой » (sur un gobelet) signifie",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Латте » est généralement classé comme",
+              "correctAnswers": [0],
+              "explanation": "Latte = café au lait, comme en français.",
+              "id": "q9",
               "options": [
                 "boisson au lait/café",
                 "plat principal",
                 "entrée froide",
                 "alcool"
               ],
-              "correctAnswers": [0],
-              "explanation": "Latte = café au lait, comme en français."
+              "question": "« Латте » est généralement classé comme",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Оплата картой » signifie",
+              "correctAnswers": [0],
+              "explanation": "картой = par carte (instrumental).",
+              "id": "q10",
               "options": [
                 "paiement par carte",
                 "paiement en espèces",
                 "réservation obligatoire",
                 "pourboire inclus"
               ],
-              "correctAnswers": [0],
-              "explanation": "картой = par carte (instrumental)."
+              "question": "« Оплата картой » signifie",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Menu d'un café"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Horaire de bus",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Sur « Расписание автобуса № 12 » : quels éléments sont des heures de départ ?",
-              "options": ["07:15", "18:40", "улица", "остановка"],
               "correctAnswers": [0, 1],
-              "explanation": "Les horaires sont en format 24 h ; улица et остановка ne sont pas des heures."
+              "explanation": "Les horaires sont en format 24 h ; улица et остановка ne sont pas des heures.",
+              "id": "q1",
+              "options": ["07:15", "18:40", "улица", "остановка"],
+              "question": "Sur « Расписание автобуса № 12 » : quels éléments sont des heures de départ ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Отправление » en tête de colonne =",
+              "correctAnswers": [0],
+              "explanation": "отправление = départ (transport).",
+              "id": "q2",
               "options": ["départ", "arrivée", "retard", "ticket"],
-              "correctAnswers": [0],
-              "explanation": "отправление = départ (transport)."
+              "question": "« Отправление » en tête de colonne =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Прибытие » =",
+              "correctAnswers": [0],
+              "explanation": "прибытие = arrivée.",
+              "id": "q3",
               "options": ["arrivée", "départ", "arrêt", "quai"],
-              "correctAnswers": [0],
-              "explanation": "прибытие = arrivée."
+              "question": "« Прибытие » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Каждые 15 минут » signifie",
+              "correctAnswers": [0],
+              "explanation": "каждые + chiffre = fréquence.",
+              "id": "q4",
               "options": [
                 "toutes les 15 minutes",
                 "dans 15 minutes",
                 "15 minutes de retard",
                 "15 km"
               ],
-              "correctAnswers": [0],
-              "explanation": "каждые + chiffre = fréquence."
+              "question": "« Каждые 15 минут » signifie",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« По будням » =",
+              "correctAnswers": [0],
+              "explanation": "будни = jours ouvrables.",
+              "id": "q5",
               "options": [
                 "en semaine",
                 "le week-end",
                 "les jours fériés",
                 "la nuit seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "будни = jours ouvrables."
+              "question": "« По будням » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« По выходным » =",
+              "correctAnswers": [0],
+              "explanation": "выходные = week-end.",
+              "id": "q6",
               "options": [
                 "le week-end",
                 "en semaine",
                 "le lundi",
                 "tous les jours"
               ],
-              "correctAnswers": [0],
-              "explanation": "выходные = week-end."
+              "question": "« По выходным » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Конечная остановка » =",
+              "correctAnswers": [0],
+              "explanation": "конечная = terminale.",
+              "id": "q7",
               "options": [
                 "arrêt terminus",
                 "premier arrêt",
                 "arrêt facultatif",
                 "gare routière"
               ],
-              "correctAnswers": [0],
-              "explanation": "конечная = terminale."
+              "question": "« Конечная остановка » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Пересадка на метро » indique",
+              "correctAnswers": [0],
+              "explanation": "пересадка = changement de ligne/moyen.",
+              "id": "q8",
               "options": [
                 "correspondance avec le métro",
                 "interdiction de métro",
                 "prix du métro",
                 "fermeture du métro"
               ],
-              "correctAnswers": [0],
-              "explanation": "пересадка = changement de ligne/moyen."
+              "question": "« Пересадка на метро » indique",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Работает с 6:00 » =",
+              "correctAnswers": [0],
+              "explanation": "работает = fonctionne, est en service.",
+              "id": "q9",
               "options": [
                 "circule / ouvert à partir de 6 h",
                 "fermé à 6 h",
                 "6 bus par heure",
                 "6 arrêts"
               ],
-              "correctAnswers": [0],
-              "explanation": "работает = fonctionne, est en service."
+              "question": "« Работает с 6:00 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Внимание! Изменение расписания » =",
+              "correctAnswers": [0],
+              "explanation": "изменение = modification.",
+              "id": "q10",
               "options": [
                 "Attention : changement d'horaire",
                 "Bus supprimé définitivement",
                 "Grève",
                 "Gratuité"
               ],
-              "correctAnswers": [0],
-              "explanation": "изменение = modification."
+              "question": "« Внимание! Изменение расписания » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Horaire de bus"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Affiche de concert",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Affiche « КОНЦЕРТ » : quels mots donnent date et lieu ?",
+              "correctAnswers": [0, 1],
+              "explanation": "15 марта = date ; зал = salle de concert.",
+              "id": "q1",
               "options": [
                 "15 марта",
                 "Концертный зал « Зарядье »",
                 "чай",
                 "метро"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "15 марта = date ; зал = salle de concert."
+              "question": "Affiche « КОНЦЕРТ » : quels mots donnent date et lieu ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Начало в 19:30 » =",
+              "correctAnswers": [0],
+              "explanation": "начало = début.",
+              "id": "q2",
               "options": [
                 "début à 19 h 30",
                 "fin à 19 h 30",
                 "durée 19 min",
                 "portes 19 h"
               ],
-              "correctAnswers": [0],
-              "explanation": "начало = début."
+              "question": "« Начало в 19:30 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Вход по билетам » =",
+              "correctAnswers": [0],
+              "explanation": "вход по = entrée moyennant.",
+              "id": "q3",
               "options": [
                 "entrée sur présentation de billets",
                 "entrée libre",
                 "réservation téléphone seule",
                 "interdit aux mineurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "вход по = entrée moyennant."
+              "question": "« Вход по билетам » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Билеты в кассе и онлайн » =",
+              "correctAnswers": [0],
+              "explanation": "касса = guichet ; онлайн = en ligne.",
+              "id": "q4",
               "options": [
                 "billets à la guiche et en ligne",
                 "billets uniquement en ligne",
                 "plus de billets",
                 "billets gratuits"
               ],
-              "correctAnswers": [0],
-              "explanation": "касса = guichet ; онлайн = en ligne."
+              "question": "« Билеты в кассе и онлайн » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Программа: русские романсы » annonce",
+              "correctAnswers": [0],
+              "explanation": "романсы = romances (chansons).",
+              "id": "q5",
               "options": [
                 "des romances russes",
                 "un match de foot",
                 "un film",
                 "un examen"
               ],
-              "correctAnswers": [0],
-              "explanation": "романсы = romances (chansons)."
+              "question": "« Программа: русские романсы » annonce",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Длительность: 2 часа » =",
+              "correctAnswers": [0],
+              "explanation": "длительность = durée.",
+              "id": "q6",
               "options": [
                 "durée : 2 heures",
                 "début dans 2 heures",
                 "2 interprètes",
                 "2 salles"
               ],
-              "correctAnswers": [0],
-              "explanation": "длительность = durée."
+              "question": "« Длительность: 2 часа » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Скидка студентам » =",
+              "correctAnswers": [0],
+              "explanation": "скидка = réduction.",
+              "id": "q7",
               "options": [
                 "réduction pour les étudiants",
                 "interdit aux étudiants",
                 "examens",
                 "cours gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "скидка = réduction."
+              "question": "« Скидка студентам » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Фойе открыто в 18:00 » : le foyer ouvre",
+              "correctAnswers": [0],
+              "explanation": "фойе = foyer (salle).",
+              "id": "q8",
               "options": [
                 "à 18 h",
                 "à 19 h 30",
                 "à minuit",
                 "après le concert"
               ],
-              "correctAnswers": [0],
-              "explanation": "фойе = foyer (salle)."
+              "question": "« Фойе открыто в 18:00 » : le foyer ouvre",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Запись запрещена » =",
+              "correctAnswers": [0],
+              "explanation": "запись = enregistrement ; запрещена = interdit (f.).",
+              "id": "q9",
               "options": [
                 "enregistrement interdit",
                 "réservation obligatoire",
                 "photos autorisées",
                 "silence demandé"
               ],
-              "correctAnswers": [0],
-              "explanation": "запись = enregistrement ; запрещена = interdit (f.)."
+              "question": "« Запись запрещена » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Адрес: ул. Варварка, 6 » donne",
+              "correctAnswers": [0],
+              "explanation": "ул. = rue (улица).",
+              "id": "q10",
               "options": [
                 "une rue et un numéro à Moscou",
                 "un horaire de train",
                 "un menu",
                 "un prix"
               ],
-              "correctAnswers": [0],
-              "explanation": "ул. = rue (улица)."
+              "question": "« Адрес: ул. Варварка, 6 » donne",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Affiche de concert"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Menu de restaurant",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Section « Первые блюда » : quels plats sont des entrées chaudes ?",
-              "options": ["борщ", "щи", "мороженое", "компот"],
               "correctAnswers": [0, 1],
-              "explanation": "борщ et щи = soupes ; мороженое = glace."
+              "explanation": "борщ et щи = soupes ; мороженое = glace.",
+              "id": "q1",
+              "options": ["борщ", "щи", "мороженое", "компот"],
+              "question": "Section « Первые блюда » : quels plats sont des entrées chaudes ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Второе блюдо » =",
-              "options": ["plat principal", "dessert", "boisson", "pain seul"],
               "correctAnswers": [0],
-              "explanation": "Deuxième service = plat principal."
+              "explanation": "Deuxième service = plat principal.",
+              "id": "q2",
+              "options": ["plat principal", "dessert", "boisson", "pain seul"],
+              "question": "« Второе блюдо » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Гарнир: картофель » =",
+              "correctAnswers": [0],
+              "explanation": "гарнир = garniture/accompagnement.",
+              "id": "q3",
               "options": [
                 "accompagnement : pommes de terre",
                 "dessert",
                 "sauce",
                 "entrée"
               ],
-              "correctAnswers": [0],
-              "explanation": "гарнир = garniture/accompagnement."
+              "question": "« Гарнир: картофель » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Порция 300 г » indique",
+              "correctAnswers": [0],
+              "explanation": "порция = portion ; г = grammes.",
+              "id": "q4",
               "options": [
                 "portion de 300 g",
                 "300 roubles",
                 "300 kcal obligatoires",
                 "300 places"
               ],
-              "correctAnswers": [0],
-              "explanation": "порция = portion ; г = grammes."
+              "question": "« Порция 300 г » indique",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Вегетарианское блюдо » =",
+              "correctAnswers": [0],
+              "explanation": "вегетарианское = végétarien.",
+              "id": "q5",
               "options": [
                 "plat végétarien",
                 "plat au poisson",
                 "plat épicé",
                 "plat du chef"
               ],
-              "correctAnswers": [0],
-              "explanation": "вегетарианское = végétarien."
+              "question": "« Вегетарианское блюдо » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Острое » sur un plat =",
+              "correctAnswers": [0],
+              "explanation": "острое = piquant/épicé.",
+              "id": "q6",
               "options": ["épicé", "froid", "sans sel", "pour enfant"],
-              "correctAnswers": [0],
-              "explanation": "острое = piquant/épicé."
+              "question": "« Острое » sur un plat =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Счёт, пожалуйста! » (contexte menu) sert à",
+              "correctAnswers": [0],
+              "explanation": "Formule polie au restaurant.",
+              "id": "q7",
               "options": [
                 "demander l'addition",
                 "commander une soupe",
                 "réserver",
                 "refuser"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule polie au restaurant."
+              "question": "« Счёт, пожалуйста! » (contexte menu) sert à",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Детское меню » =",
+              "correctAnswers": [0],
+              "explanation": "детское = pour enfants.",
+              "id": "q8",
               "options": [
                 "menu enfant",
                 "menu du jour",
                 "menu dégustation",
                 "carte des vins"
               ],
-              "correctAnswers": [0],
-              "explanation": "детское = pour enfants."
+              "question": "« Детское меню » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Бизнес-ланч с 12:00 до 15:00 » =",
+              "correctAnswers": [0],
+              "explanation": "ланч = lunch ; plage horaire midi.",
+              "id": "q9",
               "options": [
                 "formule déjeuner en journée",
                 "dîner de gala",
                 "petit-déjeuner nocturne",
                 "buffet illimité nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "ланч = lunch ; plage horaire midi."
+              "question": "« Бизнес-ланч с 12:00 до 15:00 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Чаевые приветствуются » =",
+              "correctAnswers": [0],
+              "explanation": "чаевые = pourboire.",
+              "id": "q10",
               "options": [
                 "pourboire bienvenu",
                 "service compris obligatoire",
                 "interdit de payer",
                 "carte refusée"
               ],
-              "correctAnswers": [0],
-              "explanation": "чаевые = pourboire."
+              "question": "« Чаевые приветствуются » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Menu de restaurant"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Horaire de musée",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Panneau « Музей открыт » : quelles infos sont des jours ou heures ?",
-              "options": ["вторник", "10:00–18:00", "картина", "экскурсия"],
               "correctAnswers": [0, 1],
-              "explanation": "вторник = mardi ; plage horaire classique."
+              "explanation": "вторник = mardi ; plage horaire classique.",
+              "id": "q1",
+              "options": ["вторник", "10:00–18:00", "картина", "экскурсия"],
+              "question": "Panneau « Музей открыт » : quelles infos sont des jours ou heures ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Выходной: понедельник » =",
+              "correctAnswers": [0],
+              "explanation": "выходной = jour de fermeture.",
+              "id": "q2",
               "options": [
                 "fermé le lundi",
                 "ouvert le lundi",
                 "lundi gratuit",
                 "lundi nuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "выходной = jour de fermeture."
+              "question": "« Выходной: понедельник » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Касса закрывается за 30 минут » =",
+              "correctAnswers": [0],
+              "explanation": "закрывается = ferme.",
+              "id": "q3",
               "options": [
                 "guichet ferme 30 min avant le musée",
                 "musée ouvert 30 min",
                 "gratuit 30 min",
                 "visite 30 min max"
               ],
-              "correctAnswers": [0],
-              "explanation": "закрывается = ferme."
+              "question": "« Касса закрывается за 30 минут » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Экскурсия в 14:00 » =",
+              "correctAnswers": [0],
+              "explanation": "экскурсия = visite guidée.",
+              "id": "q4",
               "options": [
                 "visite guidée à 14 h",
                 "fermeture à 14 h",
                 "exposition permanente",
                 "cafétéria"
               ],
-              "correctAnswers": [0],
-              "explanation": "экскурсия = visite guidée."
+              "question": "« Экскурсия в 14:00 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Вход: 500 рублей » =",
+              "correctAnswers": [0],
+              "explanation": "вход = entrée (prix).",
+              "id": "q5",
               "options": [
                 "tarif d'entrée 500 RUB",
                 "500 visiteurs max",
                 "500 m²",
                 "500 œuvres"
               ],
-              "correctAnswers": [0],
-              "explanation": "вход = entrée (prix)."
+              "question": "« Вход: 500 рублей » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Льготный билет » =",
+              "correctAnswers": [0],
+              "explanation": "льготный = préférentiel/réduit.",
+              "id": "q6",
               "options": [
                 "tarif réduit",
                 "billet perdu",
                 "billet VIP",
                 "gratuit pour tous"
               ],
-              "correctAnswers": [0],
-              "explanation": "льготный = préférentiel/réduit."
+              "question": "« Льготный билет » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Последний понедельник месяца — санитарный день » =",
+              "correctAnswers": [0],
+              "explanation": "sanitär = nettoyage/entretien, pas de public.",
+              "id": "q7",
               "options": [
                 "fermeture technique ce lundi-là",
                 "grande fête",
                 "nuit blanche",
                 "entrée double"
               ],
-              "correctAnswers": [0],
-              "explanation": "sanitär = nettoyage/entretien, pas de public."
+              "question": "« Последний понедельник месяца — санитарный день » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Аудиогид на русском и английском » =",
+              "correctAnswers": [0],
+              "explanation": "аудиогид = audioguide.",
+              "id": "q8",
               "options": [
                 "audioguide RU/EN",
                 "film sans son",
                 "guide papier seulement",
                 "interdit de parler"
               ],
-              "correctAnswers": [0],
-              "explanation": "аудиогид = audioguide."
+              "question": "« Аудиогид на русском и английском » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Фотосъёмка без вспышки » =",
+              "correctAnswers": [0],
+              "explanation": "без вспышки = sans flash.",
+              "id": "q9",
               "options": [
                 "photos sans flash autorisées",
                 "photos interdites",
                 "vidéo obligatoire",
                 "flash obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "без вспышки = sans flash."
+              "question": "« Фотосъёмка без вспышки » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Гардероб бесплатно » =",
+              "correctAnswers": [0],
+              "explanation": "гардероб = vestiaire ; бесплатно = gratuit.",
+              "id": "q10",
               "options": [
                 "vestiaire gratuit",
                 "vestiaire interdit",
                 "manteau obligatoire payant",
                 "café gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "гардероб = vestiaire ; бесплатно = gratuit."
+              "question": "« Гардероб бесплатно » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Horaire de musée"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Affiche d'exposition",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Affiche « ВЫСТАВКА » : quels termes renvoient au thème artistique ?",
+              "correctAnswers": [0, 1],
+              "explanation": "peinture et sculpture ; les autres hors contexte.",
+              "id": "q1",
               "options": [
                 "живопись",
                 "скulptура",
                 "расписание автобуса",
                 "борщ"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "peinture et sculpture ; les autres hors contexte."
+              "question": "Affiche « ВЫСТАВКА » : quels termes renvoient au thème artistique ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« До 30 апреля » =",
+              "correctAnswers": [0],
+              "explanation": "до + date = échéance.",
+              "id": "q2",
               "options": [
                 "jusqu'au 30 avril",
                 "à partir du 30 avril",
                 "le 30 avril seulement",
                 "avril interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "до + date = échéance."
+              "question": "« До 30 апреля » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Художник: Репин » présente",
+              "correctAnswers": [0],
+              "explanation": "художник = artiste/peintre.",
+              "id": "q3",
               "options": [
                 "un artiste",
                 "un musicien",
                 "un athlète",
                 "un cuisinier"
               ],
-              "correctAnswers": [0],
-              "explanation": "художник = artiste/peintre."
+              "question": "« Художник: Репин » présente",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Третьяковская галерея » est",
+              "correctAnswers": [0],
+              "explanation": "Repère culturel majeur de Moscou.",
+              "id": "q4",
               "options": [
                 "une célèbre galerie moscovite",
                 "une gare",
                 "un stade",
                 "un aéroport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repère culturel majeur de Moscou."
+              "question": "« Третьяковская галерея » est",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Временная экспозиция » =",
+              "correctAnswers": [0],
+              "explanation": "временная = temporaire.",
+              "id": "q5",
               "options": [
                 "exposition temporaire",
                 "collection permanente",
                 "magasin",
                 "cantine"
               ],
-              "correctAnswers": [0],
-              "explanation": "временная = temporaire."
+              "question": "« Временная экспозиция » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Открытие выставки — 12 мая, 18:00 » =",
+              "correctAnswers": [0],
+              "explanation": "открытие = ouverture/inauguration.",
+              "id": "q6",
               "options": [
                 "vernissage le 12 mai à 18 h",
                 "fermeture",
                 "prix du billet",
                 "fin des travaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "открытие = ouverture/inauguration."
+              "question": "« Открытие выставки — 12 мая, 18:00 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Спонсор: … » indique",
+              "correctAnswers": [0],
+              "explanation": "спонсор = sponsor.",
+              "id": "q7",
               "options": [
                 "mécène / sponsor",
                 "horaire",
                 "langue",
                 "interdiction"
               ],
-              "correctAnswers": [0],
-              "explanation": "спонсор = sponsor."
+              "question": "« Спонсор: … » indique",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Бесплатный вход в первый четверг » =",
+              "correctAnswers": [0],
+              "explanation": "Formule culturelle fréquente en Russie.",
+              "id": "q8",
               "options": [
                 "entrée gratuite le 1er jeudi (du mois)",
                 "toujours gratuit",
                 "jamais gratuit",
                 "jeudi fermé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule culturelle fréquente en Russie."
+              "question": "« Бесплатный вход в первый четверг » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Каталог на русском » =",
+              "correctAnswers": [0],
+              "explanation": "каталог = catalogue.",
+              "id": "q9",
               "options": [
                 "catalogue en russe",
                 "catalogue interdit",
                 "audio seulement",
                 "site en anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "каталог = catalogue."
+              "question": "« Каталог на русском » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Мастер-класс для школьников » =",
+              "correctAnswers": [0],
+              "explanation": "мастер-класс = atelier.",
+              "id": "q10",
               "options": [
                 "atelier pour lycéens/collégiens",
                 "examen",
                 "match",
                 "repas"
               ],
-              "correctAnswers": [0],
-              "explanation": "мастер-класс = atelier."
+              "question": "« Мастер-класс для школьников » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Affiche d'exposition"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Menu de cantine",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "« Меню столовой » : quels plats sont typiques d'une cantine ?",
-              "options": ["котлета с пюре", "компот", "билет", "метро"],
               "correctAnswers": [0, 1],
-              "explanation": "cutlet+puree et compote ; les autres hors menu."
+              "explanation": "cutlet+puree et compote ; les autres hors menu.",
+              "id": "q1",
+              "options": ["котлета с пюре", "компот", "билет", "метро"],
+              "question": "« Меню столовой » : quels plats sont typiques d'une cantine ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Первое / второе / напиток » structure",
+              "correctAnswers": [0],
+              "explanation": "Formule soviétique/post-soviétique encore visible.",
+              "id": "q2",
               "options": [
                 "entrée + plat + boisson",
                 "dessert seulement",
                 "un seul plat",
                 "buffet libre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule soviétique/post-soviétique encore visible."
+              "question": "« Первое / второе / напиток » structure",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Комплексный обед — 350 р. » =",
+              "correctAnswers": [0],
+              "explanation": "комплексный обед = menu complet.",
+              "id": "q3",
               "options": [
                 "formule déjeuner à 350 RUB",
                 "350 g de pain",
                 "350 places",
                 "350 kcal max"
               ],
-              "correctAnswers": [0],
-              "explanation": "комплексный обед = menu complet."
+              "question": "« Комплексный обед — 350 р. » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Салат « Оливье » » est",
+              "correctAnswers": [0],
+              "explanation": "Plat emblématique des fêtes et cantines.",
+              "id": "q4",
               "options": [
                 "salade Olivier (classique)",
                 "soupe",
                 "boisson",
                 "dessert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plat emblématique des fêtes et cantines."
+              "question": "« Салат « Оливье » » est",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Гарячее блюдо » (orthographe ukr./vieille affiche) évoque",
+              "correctAnswers": [0],
+              "explanation": "Même sens que « горячее блюдо ».",
+              "id": "q5",
               "options": ["plat chaud", "plat froid", "boisson chaude", "pain"],
-              "correctAnswers": [0],
-              "explanation": "Même sens que « горячее блюдо »."
+              "question": "« Гарячее блюдо » (orthographe ukr./vieille affiche) évoque",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Очередь с 12:30 » signale",
+              "correctAnswers": [0],
+              "explanation": "очередь = queue.",
+              "id": "q6",
               "options": [
                 "file d'attente attendue à 12 h 30",
                 "fermeture",
                 "gratuité",
                 "menu enfant"
               ],
-              "correctAnswers": [0],
-              "explanation": "очередь = queue."
+              "question": "« Очередь с 12:30 » signale",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Безалкогольные напитки » =",
+              "correctAnswers": [0],
+              "explanation": "безалкогольные = non alcoolisées.",
+              "id": "q7",
               "options": [
                 "boissons sans alcool",
                 "alcools forts",
                 "vins seulement",
                 "interdiction de boire"
               ],
-              "correctAnswers": [0],
-              "explanation": "безалкогольные = non alcoolisées."
+              "question": "« Безалкогольные напитки » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Диетическое меню » =",
+              "correctAnswers": [0],
+              "explanation": "диетическое = diététique.",
+              "id": "q8",
               "options": [
                 "menu diététique",
                 "menu très épicé",
                 "menu géant",
                 "menu interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "диетическое = diététique."
+              "question": "« Диетическое меню » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Стоимость по карте столовой » =",
+              "correctAnswers": [0],
+              "explanation": "Carte prépayée interne fréquente.",
+              "id": "q9",
               "options": [
                 "paiement avec carte de cantine",
                 "carte bancaire seule",
                 "espèces seulement",
                 "gratuit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Carte prépayée interne fréquente."
+              "question": "« Стоимость по карте столовой » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Повторная порция по желанию » (affiche rare) =",
+              "correctAnswers": [0],
+              "explanation": "повторная порция = deuxième portion.",
+              "id": "q10",
               "options": [
                 "second service possible",
                 "portion unique",
                 "interdit de manger",
                 "dessert obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "повторная порция = deuxième portion."
+              "question": "« Повторная порция по желанию » (affiche rare) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Menu de cantine"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Emploi du temps",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Document « Расписание уроков » : quels champs sont des matières ou créneaux ?",
-              "options": ["математика", "10:45–11:30", "улица", "билет"],
               "correctAnswers": [0, 1],
-              "explanation": "maths = matière ; créneau horaire."
+              "explanation": "maths = matière ; créneau horaire.",
+              "id": "q1",
+              "options": ["математика", "10:45–11:30", "улица", "билет"],
+              "question": "Document « Расписание уроков » : quels champs sont des matières ou créneaux ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Урок № 3 » =",
+              "correctAnswers": [0],
+              "explanation": "урок = cours.",
+              "id": "q2",
               "options": [
                 "3e cours de la journée",
                 "3e étage",
                 "3 profs",
                 "3 salles"
               ],
-              "correctAnswers": [0],
-              "explanation": "урок = cours."
+              "question": "« Урок № 3 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Перемена 15 минут » =",
+              "correctAnswers": [0],
+              "explanation": "перемена = récréation.",
+              "id": "q3",
               "options": [
                 "récréation de 15 min",
                 "cours de 15 min",
                 "retard 15 min",
                 "vacances 15 j"
               ],
-              "correctAnswers": [0],
-              "explanation": "перемена = récréation."
+              "question": "« Перемена 15 минут » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Кабинет 204 » =",
+              "correctAnswers": [0],
+              "explanation": "кабинет = salle de classe.",
+              "id": "q4",
               "options": ["salle 204", "bus 204", "204 élèves", "204 roubles"],
-              "correctAnswers": [0],
-              "explanation": "кабинет = salle de classe."
+              "question": "« Кабинет 204 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Русский язык » dans l'emploi du temps =",
+              "correctAnswers": [0],
+              "explanation": "Discipline nationale obligatoire.",
+              "id": "q5",
               "options": [
                 "cours de russe",
                 "cours d'anglais",
                 "sport",
                 "musique seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discipline nationale obligatoire."
+              "question": "« Русский язык » dans l'emploi du temps =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Иностранный язык » =",
+              "correctAnswers": [0],
+              "explanation": "иностранный = étranger.",
+              "id": "q6",
               "options": [
                 "langue étrangère (LV2)",
                 "russe",
                 "maths",
                 "histoire seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "иностранный = étranger."
+              "question": "« Иностранный язык » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Смена: первая » =",
+              "correctAnswers": [0],
+              "explanation": "Écoles parfois en deux shifts.",
+              "id": "q7",
               "options": [
                 "première session (demi-journée)",
                 "deuxième semaine",
                 "nuit",
                 "week-end"
               ],
-              "correctAnswers": [0],
-              "explanation": "Écoles parfois en deux shifts."
+              "question": "« Смена: первая » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« День самоуправления » (note au planning) =",
+              "correctAnswers": [0],
+              "explanation": "Tradition scolaire russe.",
+              "id": "q8",
               "options": [
                 "journée des élèves délégués",
                 "examen",
                 "fermeture",
                 "vacances"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tradition scolaire russe."
+              "question": "« День самоуправления » (note au planning) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Собрание в 17:00 » =",
+              "correctAnswers": [0],
+              "explanation": "собрание = réunion.",
+              "id": "q9",
               "options": [
                 "réunion à 17 h",
                 "cours matinal",
                 "match",
                 "concert"
               ],
-              "correctAnswers": [0],
-              "explanation": "собрание = réunion."
+              "question": "« Собрание в 17:00 » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Замена: физика вместо химии » =",
+              "correctAnswers": [0],
+              "explanation": "вместо = au lieu de.",
+              "id": "q10",
               "options": [
                 "changement : physique à la place de chimie",
                 "annulation",
                 "double chimie",
                 "examen"
               ],
-              "correctAnswers": [0],
-              "explanation": "вместо = au lieu de."
+              "question": "« Замена: физика вместо химии » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Emploi du temps"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Affiche de théâtre",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Affiche « БОЛЬШОЙ ТЕАТР » : quels mots renvoient au spectacle ?",
-              "options": ["балет", "опера", "расписание автобуса", "суп"],
               "correctAnswers": [0, 1],
-              "explanation": "ballet et opéra au Bolchoï."
+              "explanation": "ballet et opéra au Bolchoï.",
+              "id": "q1",
+              "options": ["балет", "опера", "расписание автобуса", "суп"],
+              "question": "Affiche « БОЛЬШОЙ ТЕАТР » : quels mots renvoient au spectacle ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Спектакль » =",
-              "options": ["pièce / spectacle", "exposition", "match", "cours"],
               "correctAnswers": [0],
-              "explanation": "спектакль = représentation."
+              "explanation": "спектакль = représentation.",
+              "id": "q2",
+              "options": ["pièce / spectacle", "exposition", "match", "cours"],
+              "question": "« Спектакль » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Антракт 20 минут » =",
+              "correctAnswers": [0],
+              "explanation": "антракт = entracte.",
+              "id": "q3",
               "options": [
                 "entracte 20 min",
                 "durée totale 20 min",
                 "retard 20 min",
                 "20 actes"
               ],
-              "correctAnswers": [0],
-              "explanation": "антракт = entracte."
+              "question": "« Антракт 20 минут » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Места в партере » =",
+              "correctAnswers": [0],
+              "explanation": "партер = parterre.",
+              "id": "q4",
               "options": [
                 "places en parterre",
                 "places en haut",
                 "carré d'or seulement",
                 "debout"
               ],
-              "correctAnswers": [0],
-              "explanation": "партер = parterre."
+              "question": "« Места в партере » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Дресс-код: вечерний » =",
+              "correctAnswers": [0],
+              "explanation": "вечерний = de soirée.",
+              "id": "q5",
               "options": [
                 "tenue de soirée souhaitée",
                 "tenue sport",
                 "interdit de manteau",
                 "costume national"
               ],
-              "correctAnswers": [0],
-              "explanation": "вечерний = de soirée."
+              "question": "« Дресс-код: вечерний » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Премьера » =",
+              "correctAnswers": [0],
+              "explanation": "премьера = première.",
+              "id": "q6",
               "options": [
                 "première (nouvelle mise en scène)",
                 "dernière représentation",
                 "répétition",
                 "annulation"
               ],
-              "correctAnswers": [0],
-              "explanation": "премьера = première."
+              "question": "« Премьера » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Автор: Чехов » renvoie à",
+              "correctAnswers": [0],
+              "explanation": "Grand auteur de théâtre russe.",
+              "id": "q7",
               "options": [
                 "Anton Tchekhov",
                 "Pouchkine seulement",
                 "Gogol obligatoire",
                 "Tolstoï toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grand auteur de théâtre russe."
+              "question": "« Автор: Чехов » renvoie à",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Билетный стол: +7 … » =",
+              "correctAnswers": [0],
+              "explanation": "билетный стол = guichet.",
+              "id": "q8",
               "options": [
                 "bureau de billetterie (téléphone)",
                 "cafétéria",
                 "vestiaire",
                 "métro"
               ],
-              "correctAnswers": [0],
-              "explanation": "билетный стол = guichet."
+              "question": "« Билетный стол: +7 … » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Детям до 6 лет вход запрещён » =",
+              "correctAnswers": [0],
+              "explanation": "до 6 лет = jusqu'à 6 ans.",
+              "id": "q9",
               "options": [
                 "interdit aux moins de 6 ans",
                 "gratuit pour enfants",
                 "obligatoire pour enfants",
                 "sans billet"
               ],
-              "correctAnswers": [0],
-              "explanation": "до 6 лет = jusqu'à 6 ans."
+              "question": "« Детям до 6 лет вход запрещён » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Субтитры на английском » (tournée) =",
+              "correctAnswers": [0],
+              "explanation": "субтитры = sous-titres.",
+              "id": "q10",
               "options": [
                 "surtitres anglais",
                 "audio russe seulement",
                 "silence",
                 "programme papier"
               ],
-              "correctAnswers": [0],
-              "explanation": "субтитры = sous-titres."
+              "question": "« Субтитры на английском » (tournée) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Affiche de théâtre"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse documents",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Pour lire un document court en russe, quels outils sont utiles ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Titre et indices chiffrés (prix, heures) orientent la compréhension.",
+              "id": "q1",
               "options": [
                 "заголовок (titre)",
                 "цена / время",
                 "alphabet latin seul",
                 "ignorer les chiffres"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Titre et indices chiffrés (prix, heures) orientent la compréhension."
+              "question": "Pour lire un document court en russe, quels outils sont utiles ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Вход / выход » sur un plan =",
+              "correctAnswers": [0],
+              "explanation": "Repères de circulation.",
+              "id": "q2",
               "options": [
                 "entrée / sortie",
                 "achat / vente",
                 "montée / descente",
                 "ouvert / fermé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repères de circulation."
+              "question": "« Вход / выход » sur un plan =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Сегодня / завтра » sur une affiche =",
+              "correctAnswers": [0],
+              "explanation": "Repères temporels fréquents.",
+              "id": "q3",
               "options": [
                 "aujourd'hui / demain",
                 "hier / demain",
                 "toujours / jamais",
                 "ici / là"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repères temporels fréquents."
+              "question": "« Сегодня / завтра » sur une affiche =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Бесплатно » =",
+              "correctAnswers": [0],
+              "explanation": "Mot clé des affiches culturelles.",
+              "id": "q4",
               "options": ["gratuit", "cher", "fermé", "complet"],
-              "correctAnswers": [0],
-              "explanation": "Mot clé des affiches culturelles."
+              "question": "« Бесплатно » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Только » =",
+              "correctAnswers": [0],
+              "explanation": "Restriction (ex. « только наличные »).",
+              "id": "q5",
               "options": ["seulement", "beaucoup", "souvent", "ensemble"],
-              "correctAnswers": [0],
-              "explanation": "Restriction (ex. « только наличные »)."
+              "question": "« Только » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« С … по … » exprime",
+              "correctAnswers": [0],
+              "explanation": "Structure horaire standard.",
+              "id": "q6",
               "options": [
                 "de… à… (plage)",
                 "sans… avec…",
                 "avant… après…",
                 "chez… chez…"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure horaire standard."
+              "question": "« С … по … » exprime",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« № » dans un document =",
+              "correctAnswers": [0],
+              "explanation": "Abréviation universelle.",
+              "id": "q7",
               "options": ["numéro", "non", "nom", "nord"],
-              "correctAnswers": [0],
-              "explanation": "Abréviation universelle."
+              "question": "« № » dans un document =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« р. / руб. » =",
+              "correctAnswers": [0],
+              "explanation": "Monnaie nationale.",
+              "id": "q8",
               "options": ["roubles", "minutes", "mètres", "pages"],
-              "correctAnswers": [0],
-              "explanation": "Monnaie nationale."
+              "question": "« р. / руб. » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« внимание » en majuscules =",
+              "correctAnswers": [0],
+              "explanation": "Équivalent de « attention ».",
+              "id": "q9",
               "options": ["mise en garde", "remise", "menu", "merci"],
-              "correctAnswers": [0],
-              "explanation": "Équivalent de « attention »."
+              "question": "« внимание » en majuscules =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Lire « Меню / Расписание / Афиша » distingue",
+              "correctAnswers": [0],
+              "explanation": "Trois types de documents visés en 2nde.",
+              "id": "q10",
               "options": [
                 "carte alimentaire, horaire, affiche d'événement",
                 "trois villes",
                 "trois langues",
                 "trois examens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trois types de documents visés en 2nde."
+              "question": "Lire « Меню / Расписание / Афиша » distingue",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse documents"
         }
-      ]
+      ],
+      "title": "Lire un document court"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Un repère de civilisation",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Alphabet cyrillique",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles lettres cyrilliques correspondent à des sons proches du français ?",
-              "options": ["А", "М", "Щ", "Ъ"],
               "correctAnswers": [0, 1],
-              "explanation": "А ≈ a ; М ≈ m ; Щ = ch long ; Ъ = signe dur."
+              "explanation": "А ≈ a ; М ≈ m ; Щ = ch long ; Ъ = signe dur.",
+              "id": "q1",
+              "options": ["А", "М", "Щ", "Ъ"],
+              "question": "Quelles lettres cyrilliques correspondent à des sons proches du français ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La lettre « Р » se prononce",
+              "correctAnswers": [0],
+              "explanation": "Piège visuel : Р = r, pas p.",
+              "id": "q2",
               "options": ["r", "p", "n", "v"],
-              "correctAnswers": [0],
-              "explanation": "Piège visuel : Р = r, pas p."
+              "question": "La lettre « Р » se prononce",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Н » =",
+              "correctAnswers": [0],
+              "explanation": "Н = n ; H latine = ache en russe.",
+              "id": "q3",
               "options": ["n", "h", "i", "g"],
-              "correctAnswers": [0],
-              "explanation": "Н = n ; H latine = ache en russe."
+              "question": "« Н » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« В » =",
+              "correctAnswers": [0],
+              "explanation": "В = v.",
+              "id": "q4",
               "options": ["v", "b", "w", "f"],
-              "correctAnswers": [0],
-              "explanation": "В = v."
+              "question": "« В » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« С » dans « сок » =",
+              "correctAnswers": [0],
+              "explanation": "С = s.",
+              "id": "q5",
               "options": ["s", "c", "k", "z"],
-              "correctAnswers": [0],
-              "explanation": "С = s."
+              "question": "« С » dans « сок » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« У » =",
+              "correctAnswers": [0],
+              "explanation": "У = son [ou].",
+              "id": "q6",
               "options": ["ou", "u français fermé", "y", "w"],
-              "correctAnswers": [0],
-              "explanation": "У = son [ou]."
+              "question": "« У » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ж » =",
+              "correctAnswers": [0],
+              "explanation": "Ж ≈ j français dans « jour ».",
+              "id": "q7",
               "options": ["j (son doux)", "ch", "ch long", "s"],
-              "correctAnswers": [0],
-              "explanation": "Ж ≈ j français dans « jour »."
+              "question": "« Ж » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ц » =",
+              "correctAnswers": [0],
+              "explanation": "Ц = ts (pizza).",
+              "id": "q8",
               "options": ["ts", "tch", "k", "s"],
-              "correctAnswers": [0],
-              "explanation": "Ц = ts (pizza)."
+              "question": "« Ц » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Я » en début de mot « я » =",
+              "correctAnswers": [0],
+              "explanation": "Pronom je ; lettre = ya.",
+              "id": "q9",
               "options": ["je", "ya / ia", "a seule", "o"],
-              "correctAnswers": [0],
-              "explanation": "Pronom je ; lettre = ya."
+              "question": "« Я » en début de mot « я » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "33 lettres modernes : combien de voyelles on retient souvent en classe ?",
-              "options": ["10", "5", "15", "1"],
               "correctAnswers": [0],
-              "explanation": "Environ dix voyelles selon le décompte pédagogique."
+              "explanation": "Environ dix voyelles selon le décompte pédagogique.",
+              "id": "q10",
+              "options": ["10", "5", "15", "1"],
+              "question": "33 lettres modernes : combien de voyelles on retient souvent en classe ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Alphabet cyrillique"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Grandes villes",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles paires ville — pays sont correctes ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Moscou et Saint-Pétersbourg sont en Russie.",
+              "id": "q1",
               "options": [
                 "Москва — Россия",
                 "Санкт-Петербург — Россия",
                 "Париж — Россия",
                 "Токio — Россия"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Moscou et Saint-Pétersbourg sont en Russie."
+              "question": "Quelles paires ville — pays sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Москва » est",
+              "correctAnswers": [0],
+              "explanation": "Capitale politique et économique.",
+              "id": "q2",
               "options": [
                 "la capitale",
                 "un village",
                 "une île grecque",
                 "une rivière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Capitale politique et économique."
+              "question": "« Москва » est",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Санкт-Петербург » fondée par Pierre le Grand est surtout connue pour",
+              "correctAnswers": [0],
+              "explanation": "« Venise du Nord », Ermitage…",
+              "id": "q3",
               "options": [
                 "canaux et musées",
                 "désert",
                 "volcans",
                 "grands barrages seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Venise du Nord », Ermitage…"
+              "question": "« Санкт-Петербург » fondée par Pierre le Grand est surtout connue pour",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Кремль » évoque surtout",
+              "correctAnswers": [0],
+              "explanation": "Symbole historique et politique.",
+              "id": "q4",
               "options": [
                 "ensemble fortifié au cœur de Moscou",
                 "gare",
                 "aéroport",
                 "stade"
               ],
-              "correctAnswers": [0],
-              "explanation": "Symbole historique et politique."
+              "question": "« Кремль » évoque surtout",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Красная площадь » =",
+              "correctAnswers": [0],
+              "explanation": "красная = rouge (sens historique « belle » aussi).",
+              "id": "q5",
               "options": [
                 "Place Rouge",
                 "Place Verte",
                 "Place Bleue",
                 "Place Jaune"
               ],
-              "correctAnswers": [0],
-              "explanation": "красная = rouge (sens historique « belle » aussi)."
+              "question": "« Красная площадь » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Невский проспект » est une artère de",
+              "correctAnswers": [0],
+              "explanation": "Avenue centrale spb.",
+              "id": "q6",
               "options": [
                 "Saint-Pétersbourg",
                 "Moscou",
                 "Kazan",
                 "Vladivostok"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avenue centrale spb."
+              "question": "« Невский проспект » est une artère de",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Владивосток » se situe",
+              "correctAnswers": [0],
+              "explanation": "Port du bout du Transsib.",
+              "id": "q7",
               "options": [
                 "à l'extrême Est, sur le Pacifique",
                 "en Crimée",
                 "en Sibérie centrale",
                 "en Finlande"
               ],
-              "correctAnswers": [0],
-              "explanation": "Port du bout du Transsib."
+              "question": "« Владивосток » se situe",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Казань » est capitale de",
+              "correctAnswers": [0],
+              "explanation": "Ville multiculturelle sur la Volga.",
+              "id": "q8",
               "options": ["Tatarstan", "Moscou", "Sibérie", "Arctique"],
-              "correctAnswers": [0],
-              "explanation": "Ville multiculturelle sur la Volga."
+              "question": "« Казань » est capitale de",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Сибирь » désigne",
+              "correctAnswers": [0],
+              "explanation": "Espace continental immense.",
+              "id": "q9",
               "options": [
                 "vaste région est/nord-est",
                 "quartier de Moscou",
                 "lac unique",
                 "montagne caucasienne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espace continental immense."
+              "question": "« Сибирь » désigne",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Русь » dans l'histoire scolaire renvoie à",
+              "correctAnswers": [0],
+              "explanation": "Médievale, avant Empire moderne.",
+              "id": "q10",
               "options": [
                 "origines de l'État russe",
                 "Union soviétique seule",
                 "Fédération d'aujourd'hui seule",
                 "empire romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Médievale, avant Empire moderne."
+              "question": "« Русь » dans l'histoire scolaire renvoie à",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Grandes villes"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Fêtes nationales",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles dates sont des fêtes majeures en Russie ?",
-              "options": ["1 января", "9 мая", "14 juillet", "Thanksgiving US"],
               "correctAnswers": [0, 1],
-              "explanation": "Nouvel An et Victoire ; les autres étrangers."
+              "explanation": "Nouvel An et Victoire ; les autres étrangers.",
+              "id": "q1",
+              "options": ["1 января", "9 мая", "14 juillet", "Thanksgiving US"],
+              "question": "Quelles dates sont des fêtes majeures en Russie ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Новый год » =",
-              "options": ["Nouvel An", "Noël orthodoxe", "Pâques", "1er mai"],
               "correctAnswers": [0],
-              "explanation": "Fête la plus populaire, sapin, Ded Moroz."
+              "explanation": "Fête la plus populaire, sapin, Ded Moroz.",
+              "id": "q2",
+              "options": ["Nouvel An", "Noël orthodoxe", "Pâques", "1er mai"],
+              "question": "« Новый год » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« День Победы » (9 mai) commémore",
+              "correctAnswers": [0],
+              "explanation": "Victoire sur l'Allemagne nazie.",
+              "id": "q3",
               "options": [
                 "1945 / Grande Guerre patriotique",
                 "Révolution 1917",
                 "Fondation de Moscou",
                 "JO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Victoire sur l'Allemagne nazie."
+              "question": "« День Победы » (9 mai) commémore",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Дед Мороз » =",
+              "correctAnswers": [0],
+              "explanation": "Figure du Nouvel An russe.",
+              "id": "q4",
               "options": [
                 "Père Frost (cadeaux)",
                 "Père Noël occidental seul",
                 "Saint Nicolas grec",
                 "lapin de Pâques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure du Nouvel An russe."
+              "question": "« Дед Мороз » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Снегурочка » =",
+              "correctAnswers": [0],
+              "explanation": "Aide de Ded Moroz.",
+              "id": "q5",
               "options": [
                 "petite-fille des neiges (compagne)",
                 "grand-mère des neiges",
                 "reine d'été",
                 "fée de forêt"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aide de Ded Moroz."
+              "question": "« Снегурочка » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Рождество » (7 janvier pour orthodoxes) =",
+              "correctAnswers": [0],
+              "explanation": "Date julienne traditionnelle.",
+              "id": "q6",
               "options": [
                 "Noël (calendrier julien)",
                 "Nouvel An",
                 "Maslenitsa",
                 "Pâques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Date julienne traditionnelle."
+              "question": "« Рождество » (7 janvier pour orthodoxes) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Масленица » =",
+              "correctAnswers": [0],
+              "explanation": "Semaine avant le Carême.",
+              "id": "q7",
               "options": [
                 "carnaval de la crêpe/blini",
                 "Armistice",
                 "Jour de la cosmonautique",
                 "Jour de la Russie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Semaine avant le Carême."
+              "question": "« Масленица » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« День России » (12 juin) célèbre",
+              "correctAnswers": [0],
+              "explanation": "Fête nationale récente.",
+              "id": "q8",
               "options": [
                 "souveraineté / fédération moderne",
                 "chute du mur",
                 "hiver",
                 "moisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fête nationale récente."
+              "question": "« День России » (12 juin) célèbre",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« 8 Марта » =",
+              "correctAnswers": [0],
+              "explanation": "Très célébrée avec fleurs.",
+              "id": "q9",
               "options": [
                 "Journée internationale des femmes",
                 "Jour des hommes",
                 "Victoire",
                 "Rentree"
               ],
-              "correctAnswers": [0],
-              "explanation": "Très célébrée avec fleurs."
+              "question": "« 8 Марта » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Салют » le 9 mai désigne",
+              "correctAnswers": [0],
+              "explanation": "salut / fireworks nocturnes.",
+              "id": "q10",
               "options": [
                 "feu d'artifice",
                 "défilé seulement",
                 "jeûne",
                 "messe"
               ],
-              "correctAnswers": [0],
-              "explanation": "salut / fireworks nocturnes."
+              "question": "« Салют » le 9 mai désigne",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fêtes nationales"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Monuments et patrimoine",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels lieux sont des repères culturels russes ?",
-              "options": ["Эрмитаж", "Байkal", "Tour Eiffel", "Big Ben"],
               "correctAnswers": [0, 1],
-              "explanation": "Ermitage (SPb) et lac Baïkal ; autres hors Russie."
+              "explanation": "Ermitage (SPb) et lac Baïkal ; autres hors Russie.",
+              "id": "q1",
+              "options": ["Эрмитаж", "Байkal", "Tour Eiffel", "Big Ben"],
+              "question": "Quels lieux sont des repères culturels russes ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Эрмитаж » (Государственный) =",
+              "correctAnswers": [0],
+              "explanation": "Millions d'objets, palais d'hiver.",
+              "id": "q2",
               "options": [
                 "grand musée à Saint-Pétersbourg",
                 "théâtre à Moscou",
                 "gare",
                 "monastère seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Millions d'objets, palais d'hiver."
+              "question": "« Эрмитаж » (Государственный) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Собор Василия Блаженного » =",
+              "correctAnswers": [0],
+              "explanation": "Coupoles colorées, Place Rouge.",
+              "id": "q3",
               "options": [
                 "cathédrale Saint-Basile (Moscou)",
                 "Kremlin souterrain",
                 "gare Kazanskaïa",
                 "stade Luzhniki"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coupoles colorées, Place Rouge."
+              "question": "« Собор Василия Блаженного » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Транссиб » =",
+              "correctAnswers": [0],
+              "explanation": "Relie Moscou à l'Extrême-Orient.",
+              "id": "q4",
               "options": [
                 "chemin de fer transsibérien",
                 "métro moscovite",
                 "route de la soie",
                 "canal de Suez"
               ],
-              "correctAnswers": [0],
-              "explanation": "Relie Moscou à l'Extrême-Orient."
+              "question": "« Транссиб » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Байкал » =",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine naturel UNESCO.",
+              "id": "q5",
               "options": [
                 "lac le plus profond / majeur",
                 "mont Elbrus",
                 "volcan Kamtchatka",
                 "désert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine naturel UNESCO."
+              "question": "« Байкал » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Эльбрус » =",
+              "correctAnswers": [0],
+              "explanation": "Montagne emblématique.",
+              "id": "q6",
               "options": [
                 "plus haut sommet européen (Caucase)",
                 "fleuve Volga",
                 "lac Onega",
                 "baie d'Arctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montagne emblématique."
+              "question": "« Эльбрус » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Золотое кольцо » =",
+              "correctAnswers": [0],
+              "explanation": "Suzdal, Vladimir… tourisme culturel.",
+              "id": "q7",
               "options": [
                 "circuit de villes anciennes près de Moscou",
                 "anneau olympique",
                 "ceinture de métro",
                 "route du thé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suzdal, Vladimir… tourisme culturel."
+              "question": "« Золотое кольцо » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Памятник » =",
+              "correctAnswers": [0],
+              "explanation": "Vocabulaire ville + histoire.",
+              "id": "q8",
               "options": ["monument / statue", "billet", "menu", "horaire"],
-              "correctAnswers": [0],
-              "explanation": "Vocabulaire ville + histoire."
+              "question": "« Памятник » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« UNESCO » sur une affiche russe indique",
+              "correctAnswers": [0],
+              "explanation": "Label international.",
+              "id": "q9",
               "options": [
                 "patrimoine mondial protégé",
                 "match de foot",
                 "soldes",
                 "visa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Label international."
+              "question": "« UNESCO » sur une affiche russe indique",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Русский музей » (Санкт-Петербург) est centré sur",
+              "correctAnswers": [0],
+              "explanation": "Peinture/sculpture nationales.",
+              "id": "q10",
               "options": [
                 "art russe",
                 "sport",
                 "technique seule",
                 "marine seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peinture/sculpture nationales."
+              "question": "« Русский музей » (Санкт-Петербург) est centré sur",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Monuments et patrimoine"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Carte et géographie",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Sur une carte en russe, quels mots sont des éléments géographiques ?",
-              "options": ["река", "озеро", "меню", "билет"],
               "correctAnswers": [0, 1],
-              "explanation": "река = fleuve ; озеро = lac."
+              "explanation": "река = fleuve ; озеро = lac.",
+              "id": "q1",
+              "options": ["река", "озеро", "меню", "билет"],
+              "question": "Sur une carte en russe, quels mots sont des éléments géographiques ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Москва река » =",
+              "correctAnswers": [0],
+              "explanation": "Traverse la capitale.",
+              "id": "q2",
               "options": [
                 "la Moskova (fleuve)",
                 "mer Noire",
                 "Baïkal",
                 "Volga seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traverse la capitale."
+              "question": "« Москва река » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Волга » =",
+              "correctAnswers": [0],
+              "explanation": "Axe historique et économique.",
+              "id": "q3",
               "options": [
                 "plus long fleuve européen de Russie",
                 "montagne",
                 "désert",
                 "golf"
               ],
-              "correctAnswers": [0],
-              "explanation": "Axe historique et économique."
+              "question": "« Волга » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Урал » =",
+              "correctAnswers": [0],
+              "explanation": "Frontière conventionnelle.",
+              "id": "q4",
               "options": [
                 "chaîne frontière Europe-Asie",
                 "lac",
                 "cap",
                 "volcan seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Frontière conventionnelle."
+              "question": "« Урал » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Север » / « Юг » =",
+              "correctAnswers": [0],
+              "explanation": "Points cardinaux.",
+              "id": "q5",
               "options": [
                 "nord / sud",
                 "est / ouest",
                 "haut / bas",
                 "gauche / droite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Points cardinaux."
+              "question": "« Север » / « Юг » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Столица » =",
+              "correctAnswers": [0],
+              "explanation": "столица = capitale.",
+              "id": "q6",
               "options": ["capitale", "province", "village", "frontière"],
-              "correctAnswers": [0],
-              "explanation": "столица = capitale."
+              "question": "« Столица » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Федерация » dans « Российская Федерация » =",
+              "correctAnswers": [0],
+              "explanation": "86 sujets fédéraux environ.",
+              "id": "q7",
               "options": [
                 "État fédéral ( régions)",
                 "monarchie",
                 "empire seul",
                 "union avec l'UE"
               ],
-              "correctAnswers": [0],
-              "explanation": "86 sujets fédéraux environ."
+              "question": "« Федерация » dans « Российская Федерация » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Граница » =",
+              "correctAnswers": [0],
+              "explanation": "граница = limite.",
+              "id": "q8",
               "options": ["frontière", "centre", "plage", "forêt"],
-              "correctAnswers": [0],
-              "explanation": "граница = limite."
+              "question": "« Граница » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Остров » =",
+              "correctAnswers": [0],
+              "explanation": "Ex. îles de Saint-Pétersbourg.",
+              "id": "q9",
               "options": ["île", "mont", "plaine", "dune"],
-              "correctAnswers": [0],
-              "explanation": "Ex. îles de Saint-Pétersbourg."
+              "question": "« Остров » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Климат континентale » (cours) décrit",
+              "correctAnswers": [0],
+              "explanation": "Grandes amplitudes en Russie.",
+              "id": "q10",
               "options": [
                 "hivers froids, étés chauds à l'intérieur",
                 "tropical constant",
                 "désert sec partout",
                 "polaire été seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grandes amplitudes en Russie."
+              "question": "« Климат континентale » (cours) décrit",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Carte et géographie"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Traditions",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots relèvent de traditions russes ?",
-              "options": ["блины", "сауна / баня", "smartphone", "homework EN"],
               "correctAnswers": [0, 1],
-              "explanation": "blinis (Maslenitsa) et banya."
+              "explanation": "blinis (Maslenitsa) et banya.",
+              "id": "q1",
+              "options": ["блины", "сауна / баня", "smartphone", "homework EN"],
+              "question": "Quels mots relèvent de traditions russes ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Баня » =",
+              "correctAnswers": [0],
+              "explanation": "Rituel social et santé.",
+              "id": "q2",
               "options": [
                 "bain vapeur traditionnel",
                 "bibliothèque",
                 "banque",
                 "bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituel social et santé."
+              "question": "« Баня » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Чай из самовара » =",
+              "correctAnswers": [0],
+              "explanation": "Samovar = icône culturelle.",
+              "id": "q3",
               "options": [
                 "thé servi au samovar",
                 "café express",
                 "soda",
                 "jus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Samovar = icône culturelle."
+              "question": "« Чай из самовара » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Матрёшка » =",
+              "correctAnswers": [0],
+              "explanation": "Souvenir typique.",
+              "id": "q4",
               "options": [
                 "poupées gigognes",
                 "balalaïka",
                 "ushanka seule",
                 "drapeau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Souvenir typique."
+              "question": "« Матрёшка » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Балалайка » =",
+              "correctAnswers": [0],
+              "explanation": "Triangle caractéristique.",
+              "id": "q5",
               "options": ["instrument à cordes", "danse", "soupe", "fête"],
-              "correctAnswers": [0],
-              "explanation": "Triangle caractéristique."
+              "question": "« Балалайка » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ушанка » =",
+              "correctAnswers": [0],
+              "explanation": "Coiffe hiver.",
+              "id": "q6",
               "options": [
                 "chapka à oreilles",
                 "botte",
                 "gant",
                 "écharpe seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coiffe hiver."
+              "question": "« Ушанка » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Гостеприимство » =",
+              "correctAnswers": [0],
+              "explanation": "Valeur sociale importante.",
+              "id": "q7",
               "options": ["hospitalité", "vitesse", "colère", "tristesse"],
-              "correctAnswers": [0],
-              "explanation": "Valeur sociale importante."
+              "question": "« Гостеприимство » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Подарок » =",
+              "correctAnswers": [0],
+              "explanation": "Nouvel An, 8 mars…",
+              "id": "q8",
               "options": ["cadeau", "punition", "devoir", "ticket"],
-              "correctAnswers": [0],
-              "explanation": "Nouvel An, 8 mars…"
+              "question": "« Подарок » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Тост » (за …) =",
+              "correctAnswers": [0],
+              "explanation": "Discours court lors du repas.",
+              "id": "q9",
               "options": [
                 "toast (porter un verre)",
                 "pain grillé seul",
                 "examen",
                 "poème interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours court lors du repas."
+              "question": "« Тост » (за …) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Сменная обувь » à l'école =",
+              "correctAnswers": [0],
+              "explanation": "Habitude scolaire russe.",
+              "id": "q10",
               "options": [
                 "chaussures d'intérieur",
                 "chaussures de sport seules",
                 "interdit de chaussures",
                 "uniforme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Habitude scolaire russe."
+              "question": "« Сменная обувь » à l'école =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Traditions"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Saint-Pétersbourg",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Saint-Pétersbourg : quels repères culturels ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Ermitage et théâtre Mariinski.",
+              "id": "q1",
               "options": [
                 "Эрмитаж",
                 "Мариинский театр",
                 "Tour Eiffel",
                 "Colisée"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ermitage et théâtre Mariinski."
+              "question": "Saint-Pétersbourg : quels repères culturels ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Город на Неве » =",
+              "correctAnswers": [0],
+              "explanation": "Surnom poétique de SPb.",
+              "id": "q2",
               "options": [
                 "ville sur la Neva",
                 "ville sur la Volga",
                 "ville sur Baïkal",
                 "ville sur Seine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Surnom poétique de SPb."
+              "question": "« Город на Неве » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Белые ночи » =",
+              "correctAnswers": [0],
+              "explanation": "Phénomène estival nordique.",
+              "id": "q3",
               "options": [
                 "nuits claires d'été",
                 "neige permanente",
                 "black-out",
                 "fête de Noël"
               ],
-              "correctAnswers": [0],
-              "explanation": "Phénomène estival nordique."
+              "question": "« Белые ночи » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Дворцовый мост » =",
+              "correctAnswers": [0],
+              "explanation": "Image touristique classique.",
+              "id": "q4",
               "options": [
                 "pont du Palais (levée)",
                 "pont de Brooklyn",
                 "pont du Millénaire seul",
                 "pont romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Image touristique classique."
+              "question": "« Дворцовый мост » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Петергоф » =",
+              "correctAnswers": [0],
+              "explanation": "« Versailles » russe.",
+              "id": "q5",
               "options": [
                 "parcs et fontaines (banlieue)",
                 "Kremlin",
                 "metro",
                 "aéroport Cheremetievo"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Versailles » russe."
+              "question": "« Петергоф » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Пушкин » (ville) / musée lié au poète =",
+              "correctAnswers": [0],
+              "explanation": "Poète national, lyceum.",
+              "id": "q6",
               "options": [
                 "Tsarskoïe Selo / Alexandre Pouchkine",
                 "Léon Tolstoï seul",
                 "Tchekhov seul",
                 "Gogol seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Poète national, lyceum."
+              "question": "« Пушкин » (ville) / musée lié au poète =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Блокада Ленинграда » (histoire) =",
+              "correctAnswers": [0],
+              "explanation": "Mémoire collective intense.",
+              "id": "q7",
               "options": [
                 "siège WWII 1941–1944",
                 "révolution 1905",
                 "guerre froide seule",
                 "JO 1980"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mémoire collective intense."
+              "question": "« Блокада Ленинграда » (histoire) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ленинград » est l'ancien nom de",
+              "correctAnswers": [0],
+              "explanation": "Renommé en 1924–1991.",
+              "id": "q8",
               "options": [
                 "Saint-Pétersbourg (période soviétique)",
                 "Moscou",
                 "Kiev",
                 "Minsk"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renommé en 1924–1991."
+              "question": "« Ленинград » est l'ancien nom de",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Развод мостов » =",
+              "correctAnswers": [0],
+              "explanation": "Spectacle estival navigation.",
+              "id": "q9",
               "options": [
                 "ouverture nocturne des ponts",
                 "fermeture métro",
                 "parade",
                 "feu d'artifice seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spectacle estival navigation."
+              "question": "« Развод мостов » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Кунstkamera » (historique) =",
+              "correctAnswers": [0],
+              "explanation": "Premier musée public russe.",
+              "id": "q10",
               "options": [
                 "musée anthropologie Peter I",
                 "bibliothèque seule",
                 "stade",
                 "gare"
               ],
-              "correctAnswers": [0],
-              "explanation": "Premier musée public russe."
+              "question": "« Кунstkamera » (historique) =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Saint-Pétersbourg"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Symboles de l'État",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Symboles officiels : lesquels sont russes ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Tricolore blanc-bleu-rouge et aigle.",
+              "id": "q1",
               "options": [
                 "трикolor (drapeau)",
                 "герб с aigle bicéphale",
                 "drapeau US",
                 "Union Jack"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tricolore blanc-bleu-rouge et aigle."
+              "question": "Symboles officiels : lesquels sont russes ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Couleurs du drapeau (haut → bas) :",
+              "correctAnswers": [0],
+              "explanation": "Ordre officiel depuis les années 1990.",
+              "id": "q2",
               "options": [
                 "blanc, bleu, rouge",
                 "rouge, blanc, bleu",
                 "bleu, jaune, rouge",
                 "vert, blanc, rouge"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre officiel depuis les années 1990."
+              "question": "Couleurs du drapeau (haut → bas) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Гимн » =",
+              "correctAnswers": [0],
+              "explanation": "Musique de Alexandre Alexandrov (version moderne).",
+              "id": "q3",
               "options": ["hymne national", "poème seul", "devise", "carte"],
-              "correctAnswers": [0],
-              "explanation": "Musique de Alexandre Alexandrov (version moderne)."
+              "question": "« Гимн » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Герб » =",
+              "correctAnswers": [0],
+              "explanation": "Aigle bicéphale sur fond heraldique.",
+              "id": "q4",
               "options": [
                 "armoiries / emblème",
                 "monnaie",
                 "timbre seul",
                 "passeport"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aigle bicéphale sur fond heraldique."
+              "question": "« Герб » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Президент » dirige",
+              "correctAnswers": [0],
+              "explanation": "Institution post-soviétique.",
+              "id": "q5",
               "options": [
                 "l'exécutif fédéral",
                 "le metro seul",
                 "l'Ermitage",
                 "UNESCO"
               ],
-              "correctAnswers": [0],
-              "explanation": "Institution post-soviétique."
+              "question": "« Президент » dirige",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Кремль » comme symbole =",
+              "correctAnswers": [0],
+              "explanation": "Métaphore médiatique fréquente.",
+              "id": "q6",
               "options": [
                 "siège du pouvoir à Moscou",
                 "lac",
                 "fleuve",
                 "chaîne montagneuse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métaphore médiatique fréquente."
+              "question": "« Кремль » comme symbole =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Рубль » (₽) =",
+              "correctAnswers": [0],
+              "explanation": "Code ISO RUB.",
+              "id": "q7",
               "options": ["monnaie nationale", "ville", "fête", "langue"],
-              "correctAnswers": [0],
-              "explanation": "Code ISO RUB."
+              "question": "« Рубль » (₽) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Флаг на Красной площади » (cérémonie) =",
+              "correctAnswers": [0],
+              "explanation": "Rituel touristique au Kremlin.",
+              "id": "q8",
               "options": [
                 "relève de la garde",
                 "match",
                 "concert rock",
                 "marché"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituel touristique au Kremlin."
+              "question": "« Флаг на Красной площади » (cérémonie) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Двуглавый орёл » =",
+              "correctAnswers": [0],
+              "explanation": "Héritage impérial/byzantin.",
+              "id": "q9",
               "options": ["aigle à deux têtes", "lion", "ours seul", "loup"],
-              "correctAnswers": [0],
-              "explanation": "Héritage impérial/byzantin."
+              "question": "« Двуглавый орёл » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Государственный » dans un nom de musée =",
+              "correctAnswers": [0],
+              "explanation": "Préfixe fréquent (Гос. музей…).",
+              "id": "q10",
               "options": [
                 "national / d'État",
                 "privé",
                 "régional seulement",
                 "étranger"
               ],
-              "correctAnswers": [0],
-              "explanation": "Préfixe fréquent (Гос. музей…)."
+              "question": "« Государственный » dans un nom de musée =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Symboles de l'État"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Calendrier scolaire et fêtes",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels événements rythment l'année scolaire russe ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Rentree 1er sept. et vacances.",
+              "id": "q1",
               "options": [
                 "1 сентября",
                 "каникулы",
                 "Black Friday US",
                 "Thanksgiving"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Rentree 1er sept. et vacances."
+              "question": "Quels événements rythment l'année scolaire russe ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« День знаний » (1 septembre) =",
+              "correctAnswers": [0],
+              "explanation": "Cérémonie, fleurs aux profs.",
+              "id": "q2",
               "options": [
                 "rentrée des classes",
                 "dernier jour",
                 "examens seuls",
                 "fête des mères"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cérémonie, fleurs aux profs."
+              "question": "« День знаний » (1 septembre) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Осенние каникулы » =",
+              "correctAnswers": [0],
+              "explanation": "Une des périodes de каникулы.",
+              "id": "q3",
               "options": [
                 "vacances d'automne",
                 "vacances d'été seules",
                 "Noël seulement",
                 "Pâques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une des périodes de каникулы."
+              "question": "« Осенние каникулы » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Зимние каникулы » inclut souvent",
+              "correctAnswers": [0],
+              "explanation": "Longue pause hivernale.",
+              "id": "q4",
               "options": [
                 "Nouvel An et début janvier",
                 "juillet",
                 "mai seul",
                 "septembre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Longue pause hivernale."
+              "question": "« Зимние каникулы » inclut souvent",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Весенние каникулы » =",
+              "correctAnswers": [0],
+              "explanation": "Fin mars / avril selon région.",
+              "id": "q5",
               "options": [
                 "vacances de printemps",
                 "rentrée",
                 "armée seule",
                 "récolte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin mars / avril selon région."
+              "question": "« Весенние каникулы » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Летние каникулы » =",
+              "correctAnswers": [0],
+              "explanation": "Plus longue période.",
+              "id": "q6",
               "options": [
                 "grandes vacances d'été",
                 "une semaine",
                 "un week-end",
                 "jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plus longue période."
+              "question": "« Летние каникулы » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Последний звонок » =",
+              "correctAnswers": [0],
+              "explanation": "Rituel de fin de scolarité.",
+              "id": "q7",
               "options": [
                 "dernier coup de cloche (fin collège/lycée)",
                 "premier cours",
                 "examen",
                 "concert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rituel de fin de scolarité."
+              "question": "« Последний звонок » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Выпускной » =",
+              "correctAnswers": [0],
+              "explanation": "Soirée festive des terminaux.",
+              "id": "q8",
               "options": [
                 "bal de fin d'études",
                 "rentrée",
                 "carnaval Maslenitsa",
                 "9 mai"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soirée festive des terminaux."
+              "question": "« Выпускной » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« День учителя » (5 octobre, calendrier int.) =",
+              "correctAnswers": [0],
+              "explanation": "Fête professionnelle.",
+              "id": "q9",
               "options": [
                 "hommage aux enseignants",
                 "jour des élèves",
                 "fermeture écoles",
                 "examens nationaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fête professionnelle."
+              "question": "« День учителя » (5 octobre, calendrier int.) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« День космонавтики » (12 avril) rappelle",
+              "correctAnswers": [0],
+              "explanation": "Fierté spatiale soviétique/russe.",
+              "id": "q10",
               "options": [
                 "Gagarine 1961",
                 "Lune US",
                 "Spoutnik seul",
                 "ISS seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fierté spatiale soviétique/russe."
+              "question": "« День космонавтики » (12 avril) rappelle",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Calendrier scolaire et fêtes"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse civilisation",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Pour un repère de civilisation russe en 2nde, on retient surtout",
+              "correctAnswers": [0, 1],
+              "explanation": "Géographie culturelle + calendrier festif.",
+              "id": "q1",
               "options": [
                 "une ville emblématique",
                 "une fête nationale",
                 "une recette seule sans contexte",
                 "ignorer l'alphabet"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Géographie culturelle + calendrier festif."
+              "question": "Pour un repère de civilisation russe en 2nde, on retient surtout",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Русский язык » est langue officielle de",
-              "options": ["Fédération de Russie", "France", "Chine", "Brésil"],
               "correctAnswers": [0],
-              "explanation": "Langue d'État, aussi minorités bilingues."
+              "explanation": "Langue d'État, aussi minorités bilingues.",
+              "id": "q2",
+              "options": ["Fédération de Russie", "France", "Chine", "Brésil"],
+              "question": "« Русский язык » est langue officielle de",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Кириллица » honore",
+              "correctAnswers": [0],
+              "explanation": "Alphabet slave ecclésiastique puis laïque.",
+              "id": "q3",
               "options": [
                 "Cyrille et Méthode (tradition)",
                 "Pierre le Grand seul",
                 "Lénine",
                 "Gagarine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alphabet slave ecclésiastique puis laïque."
+              "question": "« Кириллица » honore",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Мультикультурализм » en Russie (cours) mentionne souvent",
+              "correctAnswers": [0],
+              "explanation": "Tatar, tchétchène, iakoute…",
+              "id": "q4",
               "options": [
                 "peuples et langues des régions",
                 "un seul dialecte",
                 "absence de minorités",
                 "anglais seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tatar, tchétchène, iakoute…"
+              "question": "« Мультикультурализм » en Russie (cours) mentionne souvent",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Патриотические » chants / hymnes à l'école visent",
+              "correctAnswers": [0],
+              "explanation": "Dimension civique du programme.",
+              "id": "q5",
               "options": [
                 "identité et histoire partagée",
                 "menu cantine",
                 "horaire bus",
                 "publicité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dimension civique du programme."
+              "question": "« Патриотические » chants / hymnes à l'école visent",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Литература » au programme inclut souvent",
+              "correctAnswers": [0],
+              "explanation": "Classiques nationaux.",
+              "id": "q6",
               "options": [
                 "Pouchkine, Tolstoï, Tchekhov…",
                 "Shakespeare seul",
                 "Cervantes seul",
                 "Homère seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Classiques nationaux."
+              "question": "« Литература » au programme inclut souvent",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Олимпиада по русскому языку » =",
+              "correctAnswers": [0],
+              "explanation": "Olympiades disciplinaires russes.",
+              "id": "q7",
               "options": [
                 "concours scolaire de russe",
                 "JO sport",
                 "examen de conduite",
                 "concours cuisine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Olympiades disciplinaires russes."
+              "question": "« Олимпиада по русскому языку » =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Дружба народов » (expression soviétique encore vue) =",
+              "correctAnswers": [0],
+              "explanation": "Idéal multiculturel historique.",
+              "id": "q8",
               "options": [
                 "amitié des peuples",
                 "guerre des peuples",
                 "isolement",
                 "export seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Idéal multiculturel historique."
+              "question": "« Дружба народов » (expression soviétique encore vue) =",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Relier document + civilisation : une affiche du Bolchoï montre",
+              "correctAnswers": [0],
+              "explanation": "Lecture de l'affiche + repère culturel.",
+              "id": "q9",
               "options": [
                 "lien arts / institution nationale",
                 "horaire de tram",
                 "menu",
                 "carte d'identité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture de l'affiche + repère culturel."
+              "question": "Relier document + civilisation : une affiche du Bolchoï montre",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Objectif 2nde « Culture et documents » :",
+              "correctAnswers": [0],
+              "explanation": "Compétence du chapitre : document + repère.",
+              "id": "q10",
               "options": [
                 "comprendre un support authentique et le situer",
                 "recopier sans lire",
                 "traduire mot à mot sans contexte",
                 "oublier les chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compétence du chapitre : document + repère."
+              "question": "Objectif 2nde « Culture et documents » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse civilisation"
         }
-      ]
+      ],
+      "title": "Un repère de civilisation"
     }
-  ]
+  ],
+  "year": "2nde"
 }

@@ -1,2498 +1,2559 @@
 {
+  "flashcards": [
+    {
+      "answer": "le garçon / un garçon",
+      "hint": "ὁ (ho) est l'article masculin et παῖς (pais) signifie « enfant, garçon » au nominatif.",
+      "id": "5e-grec-10-fc-1",
+      "question": "Quelles traductions conviennent pour ὁ παῖς (ho pais) ?"
+    },
+    {
+      "answer": "ὁ θεός (ho theos) / ἡ τέχνη (hê technê)",
+      "hint": "ὁ θεός (ho theos) et ἡ τέχνη (hê technê) portent l'article au nominatif.",
+      "id": "5e-grec-10-fc-2",
+      "question": "Quels mots sont au nominatif singulier ?"
+    },
+    {
+      "answer": "τὸν λόγον (ton logon) / τὴν ὁδόν (tên hodon)",
+      "hint": "τὸν (ton) et τὴν (tên) marquent l'accusatif masculin et féminin.",
+      "id": "5e-grec-10-fc-3",
+      "question": "Quelles formes sont à l'accusatif singulier ?"
+    },
+    {
+      "answer": "εἰμὶ Ἀθηναῖος (eimi Athênaios) / ἐστὶν ὁ θεός (estin ho theos)",
+      "hint": "εἰμὶ (eimi) et ἐστὶν (estin) sont des formes présentes du verbe « être ».",
+      "id": "5e-grec-10-fc-4",
+      "question": "Quelles phrases contiennent εἰμί (eimi) au présent ?"
+    }
+  ],
   "id": "5e-grec-10",
-  "year": "5e",
-  "subject": "grec",
-  "title": "Vers l'examen en grec ancien",
   "order": 10,
+  "subject": "grec",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Compréhension » et « Expression »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Compréhension",
+      "Unité 2 — Expression",
+      "ὁ (ho) est l'article masculin et παῖς (pais) signifie « enfant, garçon » au nominatif.",
+      "ὁ θεός (ho theos) et ἡ τέχνη (hê technê) portent l'article au nominatif.",
+      "τὸν (ton) et τὴν (tên) marquent l'accusatif masculin et féminin."
+    ],
+    "summary": "Synthèse de Grec (5e) sur « Vers l'examen en grec ancien » : Compréhension et Expression.",
+    "title": "Vers l'examen en grec ancien"
+  },
+  "title": "Vers l'examen en grec ancien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Compréhension",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions conviennent pour ὁ παῖς (ho pais) ?",
-              "options": ["le garçon", "la fille", "un garçon", "des garçons"],
               "correctAnswers": [0, 2],
-              "explanation": "ὁ (ho) est l'article masculin et παῖς (pais) signifie « enfant, garçon » au nominatif."
+              "explanation": "ὁ (ho) est l'article masculin et παῖς (pais) signifie « enfant, garçon » au nominatif.",
+              "id": "q1",
+              "options": ["le garçon", "la fille", "un garçon", "des garçons"],
+              "question": "Quelles traductions conviennent pour ὁ παῖς (ho pais) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἡ (hê) marque le féminin et ἀγορά (agora) désigne la place du marché.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie ἡ ἀγορά (hê agora) ?",
               "options": ["le marché", "la mer", "la porte", "la maison"],
-              "correctAnswers": [0],
-              "explanation": "ἡ (hê) marque le féminin et ἀγορά (agora) désigne la place du marché."
+              "question": "Que signifie ἡ ἀγορά (hê agora) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸ (to) est l'article neutre au nominatif singulier.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Dans τὸ δῶρον (to dôron), quel est le genre du nom ?",
               "options": ["neutre", "masculin", "féminin", "pluriel"],
-              "correctAnswers": [0],
-              "explanation": "τὸ (to) est l'article neutre au nominatif singulier."
+              "question": "Dans τὸ δῶρον (to dôron), quel est le genre du nom ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le présent εἰμί (eimi) signifie « je suis ».",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Comment traduire εἰμί (eimi) à la 1re personne du singulier ?",
               "options": ["je suis", "tu es", "il est", "nous sommes"],
-              "correctAnswers": [0],
-              "explanation": "Le présent εἰμί (eimi) signifie « je suis »."
+              "question": "Comment traduire εἰμί (eimi) à la 1re personne du singulier ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) est l'adverbe de temps « hier ».",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Que veut dire χθές (chthés) ?",
               "options": ["hier", "demain", "aujourd'hui", "souvent"],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) est l'adverbe de temps « hier »."
+              "question": "Que veut dire χθές (chthés) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) indique le jour suivant.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Que veut dire αὔριον (aurion) ?",
               "options": ["demain", "hier", "maintenant", "jamais"],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) indique le jour suivant."
+              "question": "Que veut dire αὔριον (aurion) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La forme du nom sans changement visible sert souvent de sujet au nominatif.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Dans ὁ δοῦλος (ho doulos), quel cas est employé ?",
               "options": ["nominatif", "accusatif", "vocatif", "génitif"],
-              "correctAnswers": [0],
-              "explanation": "La forme du nom sans changement visible sert souvent de sujet au nominatif."
+              "question": "Dans ὁ δοῦλος (ho doulos), quel cas est employé ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν (ton) est l'article masculin à l'accusatif singulier.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Comment traduire τὸν ἄρτον (ton arton) ?",
               "options": [
                 "le pain (complément)",
                 "le pain (sujet)",
                 "les pains",
                 "du pain"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν (ton) est l'article masculin à l'accusatif singulier."
+              "question": "Comment traduire τὸν ἄρτον (ton arton) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "νίκη (nikê) est un nom féminin signifiant « victoire ».",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Que signifie ἡ νίκη (hê nikê) ?",
               "options": ["la victoire", "la nuit", "la voix", "la route"],
-              "correctAnswers": [0],
-              "explanation": "νίκη (nikê) est un nom féminin signifiant « victoire »."
+              "question": "Que signifie ἡ νίκη (hê nikê) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἔστι (esti) correspond à « il/elle est » ou « il y a ».",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Dans ἔστι (esti), quelle personne reconnais-tu ?",
               "options": [
                 "3e singulier",
                 "1re singulier",
                 "2e pluriel",
                 "1re pluriel"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἔστι (esti) correspond à « il/elle est » ou « il y a »."
+              "question": "Dans ἔστι (esti), quelle personne reconnais-tu ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "ὁ θεός (ho theos) et ἡ τέχνη (hê technê) portent l'article au nominatif.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont au nominatif singulier ?",
               "options": [
                 "ὁ θεός (ho theos)",
                 "τὴν νίκην (tên nikên)",
                 "ἡ τέχνη (hê technê)",
                 "τὸν παῖδα (ton paida)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "ὁ θεός (ho theos) et ἡ τέχνη (hê technê) portent l'article au nominatif."
+              "question": "Quels mots sont au nominatif singulier ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ναύτης (nautês) désigne le navigateur ou marin.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment traduire ὁ ναύτης (ho nautês) ?",
               "options": ["le marin", "la mer", "le navire", "le vent"],
-              "correctAnswers": [0],
-              "explanation": "ναύτης (nautês) désigne le navigateur ou marin."
+              "question": "Comment traduire ὁ ναύτης (ho nautês) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le neutre singulier nominatif utilise τό (to).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Quel article accompagne un nom neutre au nominatif ?",
               "options": ["τό (to)", "ὁ (ho)", "ἡ (hê)", "τούς (tous)"],
-              "correctAnswers": [0],
-              "explanation": "Le neutre singulier nominatif utilise τό (to)."
+              "question": "Quel article accompagne un nom neutre au nominatif ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἶ (ei) est la 2e personne du singulier du verbe εἰμί (eimi).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Dans εἶ (ei), que signifie la forme ?",
               "options": ["tu es", "je suis", "ils sont", "tu étais"],
-              "correctAnswers": [0],
-              "explanation": "εἶ (ei) est la 2e personne du singulier du verbe εἰμί (eimi)."
+              "question": "Dans εἶ (ei), que signifie la forme ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) situe l'action hier et ἦν (ên) est l'imparfait de εἰμί (eimi).",
               "id": "q5",
-              "type": "single_choice",
-              "question": "χθὲς ἦν (chthes ên) se traduit plutôt par :",
               "options": [
                 "c'était hier",
                 "ce sera demain",
                 "c'est aujourd'hui",
                 "c'était souvent"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) situe l'action hier et ἦν (ên) est l'imparfait de εἰμί (eimi)."
+              "question": "χθὲς ἦν (chthes ên) se traduit plutôt par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) renvoie au lendemain.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "αὔριον ἔσται (aurion estai) évoque :",
               "options": [
                 "ce sera demain",
                 "c'était hier",
                 "c'est maintenant",
                 "c'était autrefois"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) renvoie au lendemain."
+              "question": "αὔριον ἔσται (aurion estai) évoque :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὴν (tên) est l'article féminin à l'accusatif singulier.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "τὴν θάλατταν (tên thalattan) est :",
               "options": [
                 "accusatif féminin",
                 "nominatif féminin",
                 "accusatif masculin",
                 "nominatif neutre"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὴν (tên) est l'article féminin à l'accusatif singulier."
+              "question": "τὴν θάλατταν (tên thalattan) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ὕδωρ (hudôr) est un neutre signifiant « eau ».",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Que signifie τὸ ὕδωρ (to hudôr) ?",
               "options": ["l'eau", "le feu", "le ciel", "la terre"],
-              "correctAnswers": [0],
-              "explanation": "ὕδωρ (hudôr) est un neutre signifiant « eau »."
+              "question": "Que signifie τὸ ὕδωρ (to hudôr) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἡμέρα (hêmera) oppose le jour à la nuit.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Dans ἡμέρα (hêmera), le sens est :",
               "options": ["jour", "nuit", "heure", "saison"],
-              "correctAnswers": [0],
-              "explanation": "ἡμέρα (hêmera) oppose le jour à la nuit."
+              "question": "Dans ἡμέρα (hêmera), le sens est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ὁ ἥλιος (ho hêlios) désigne :",
-              "options": ["le soleil", "la lune", "l'étoile", "le nuage"],
               "correctAnswers": [0],
-              "explanation": "ἥλιος (hêlios) est le soleil, nom masculin."
+              "explanation": "ἥλιος (hêlios) est le soleil, nom masculin.",
+              "id": "q10",
+              "options": ["le soleil", "la lune", "l'étoile", "le nuage"],
+              "question": "ὁ ἥλιος (ho hêlios) désigne :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "τὸν (ton) et τὴν (tên) marquent l'accusatif masculin et féminin.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont à l'accusatif singulier ?",
               "options": [
                 "τὸν λόγον (ton logon)",
                 "ὁ λόγος (ho logos)",
                 "τὴν ὁδόν (tên hodon)",
                 "ἡ ὁδός (hê hodos)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "τὸν (ton) et τὴν (tên) marquent l'accusatif masculin et féminin."
+              "question": "Quelles formes sont à l'accusatif singulier ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "δένδρον (dendron) est un neutre : « arbre ».",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment traduire τὸ δένδρον (to dendron) ?",
               "options": ["l'arbre", "la forêt", "la feuille", "la racine"],
-              "correctAnswers": [0],
-              "explanation": "δένδρον (dendron) est un neutre : « arbre »."
+              "question": "Comment traduire τὸ δένδρον (to dendron) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἐσμεν (esmen) est la 1re personne du pluriel.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ἐσμεν (esmen) signifie :",
               "options": ["nous sommes", "vous êtes", "ils sont", "je suis"],
-              "correctAnswers": [0],
-              "explanation": "ἐσμεν (esmen) est la 1re personne du pluriel."
+              "question": "ἐσμεν (esmen) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'accusatif après un verbe de perception indique l'objet vu.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Dans βλέπω τὸν ἥλιον (blepô ton hêlion), τὸν ἥλιον (ton hêlion) est :",
               "options": [
                 "complément d'objet",
                 "sujet",
                 "attribut",
                 "apposition"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'accusatif après un verbe de perception indique l'objet vu."
+              "question": "Dans βλέπω τὸν ἥλιον (blepô ton hêlion), τὸν ἥλιον (ton hêlion) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) et ἦσαν (êsan) situent un état passé au pluriel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "χθὲς ἦσαν (chthes êsan) peut se traduire par :",
               "options": [
                 "ils étaient hier",
                 "ils seront demain",
                 "nous sommes hier",
                 "tu es demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) et ἦσαν (êsan) situent un état passé au pluriel."
+              "question": "χθὲς ἦσαν (chthes êsan) peut se traduire par :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) et ἔσεσθε (esesthe) visent le futur pour « vous ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "αὔριον ἔσεσθε (aurion esesthe) signifie :",
               "options": [
                 "vous serez demain",
                 "nous étions hier",
                 "tu es aujourd'hui",
                 "ils étaient demain"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) et ἔσεσθε (esesthe) visent le futur pour « vous »."
+              "question": "αὔριον ἔσεσθε (aurion esesthe) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "γῆ (gê) est un nom féminin très fréquent.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Que signifie ἡ γῆ (hê gê) ?",
               "options": ["la terre", "la guerre", "la joie", "la loi"],
-              "correctAnswers": [0],
-              "explanation": "γῆ (gê) est un nom féminin très fréquent."
+              "question": "Que signifie ἡ γῆ (hê gê) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "πόλεμος (polemos) est masculin : « guerre ».",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ὁ πόλεμος (ho polemos) signifie :",
               "options": ["la guerre", "la paix", "la cité", "le pont"],
-              "correctAnswers": [0],
-              "explanation": "πόλεμος (polemos) est masculin : « guerre »."
+              "question": "ὁ πόλεμος (ho polemos) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τέκνον (teknon) est neutre et général pour « enfant ».",
               "id": "q9",
-              "type": "single_choice",
-              "question": "τὸ τέκνον (to teknon) désigne :",
               "options": ["l'enfant", "le temple", "le texte", "le temps"],
-              "correctAnswers": [0],
-              "explanation": "τέκνον (teknon) est neutre et général pour « enfant »."
+              "question": "τὸ τέκνον (to teknon) désigne :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Dans ἔχω τὸ δῶρον (echô to dôron), le cas de τὸ δῶρον (to dôron) est :",
-              "options": ["accusatif", "nominatif", "vocatif", "génitif"],
               "correctAnswers": [0],
-              "explanation": "L'objet direct de ἔχω (echô, « avoir ») se met à l'accusatif."
+              "explanation": "L'objet direct de ἔχω (echô, « avoir ») se met à l'accusatif.",
+              "id": "q10",
+              "options": ["accusatif", "nominatif", "vocatif", "génitif"],
+              "question": "Dans ἔχω τὸ δῶρον (echô to dôron), le cas de τὸ δῶρον (to dôron) est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "εἰμὶ (eimi) et ἐστὶν (estin) sont des formes présentes du verbe « être ».",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases contiennent εἰμί (eimi) au présent ?",
               "options": [
                 "εἰμὶ Ἀθηναῖος (eimi Athênaios)",
                 "ἐστὶν ὁ θεός (estin ho theos)",
                 "ἦν ὁ βασιλεύς (ên ho basileus)",
                 "ἔσῃ φίλος (esê philos)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "εἰμὶ (eimi) et ἐστὶν (estin) sont des formes présentes du verbe « être »."
+              "question": "Quelles phrases contiennent εἰμί (eimi) au présent ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἰσί (eisi) est la 3e personne du pluriel.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "εἰσί (eisi) correspond à :",
               "options": ["ils/elles sont", "tu es", "je suis", "nous sommes"],
-              "correctAnswers": [0],
-              "explanation": "εἰσί (eisi) est la 3e personne du pluriel."
+              "question": "εἰσί (eisi) correspond à :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἔστε (este) s'adresse à plusieurs interlocuteurs.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Comment traduire ἔστε (este) ?",
               "options": ["vous êtes", "ils sont", "tu es", "je suis"],
-              "correctAnswers": [0],
-              "explanation": "ἔστε (este) s'adresse à plusieurs interlocuteurs."
+              "question": "Comment traduire ἔστε (este) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le nominatif ὁ ἀνὴρ (ho anêr) est le sujet de ἐστί (estí).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Dans ὁ ἀνὴρ ἐστί (ho anêr esti), ὁ ἀνὴρ (ho anêr) est :",
               "options": [
                 "le sujet",
                 "l'objet",
                 "un adverbe",
                 "un complément de temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le nominatif ὁ ἀνὴρ (ho anêr) est le sujet de ἐστί (estí)."
+              "question": "Dans ὁ ἀνὴρ ἐστί (ho anêr esti), ὁ ἀνὴρ (ho anêr) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) et οὐκ (ouk, « ne… pas ») nient un état passé.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "χθὲς οὐκ ἦν (chthes ouk ên) exprime :",
               "options": [
                 "ce n'était pas hier",
                 "ce ne sera pas demain",
                 "ce n'est pas aujourd'hui",
                 "ce n'était jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) et οὐκ (ouk, « ne… pas ») nient un état passé."
+              "question": "χθὲς οὐκ ἦν (chthes ouk ên) exprime :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) et ἔσται (estai) annoncent un futur.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "αὔριον ἔσται καλόν (aurion estai kalon) :",
               "options": [
                 "demain ce sera beau",
                 "hier c'était beau",
                 "aujourd'hui c'est laid",
                 "demain il pleut"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) et ἔσται (estai) annoncent un futur."
+              "question": "αὔριον ἔσται καλόν (aurion estai kalon) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἔργον (ergon) est un neutre courant en classe.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "τὸ ἔργον (to ergon) signifie :",
               "options": ["le travail", "la parole", "la main", "la tête"],
-              "correctAnswers": [0],
-              "explanation": "ἔργον (ergon) est un neutre courant en classe."
+              "question": "τὸ ἔργον (to ergon) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἰρήνη (eirênê) oppose souvent πόλεμος (polemos).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ἡ εἰρήνη (hê eirênê) désigne :",
               "options": ["la paix", "la guerre", "la mer", "la loi"],
-              "correctAnswers": [0],
-              "explanation": "εἰρήνη (eirênê) oppose souvent πόλεμος (polemos)."
+              "question": "ἡ εἰρήνη (hê eirênê) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le masculin singulier accusatif prend τὸν (ton) + λίθον (lithon).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Accusatif de ὁ λίθος (ho lithos) :",
               "options": [
                 "τὸν λίθον (ton lithon)",
                 "ὁ λίθος (ho lithos)",
                 "τοῦ λίθου (tou lithou)",
                 "τῷ λίθῳ (tô lithô)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le masculin singulier accusatif prend τὸν (ton) + λίθον (lithon)."
+              "question": "Accusatif de ὁ λίθος (ho lithos) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "βλέπει (blepei) est « il/elle voit, regarde ».",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Dans βλέπει τὴν θάλατταν (blepei tên thalattan), le verbe signifie :",
               "options": [
                 "il/elle regarde",
                 "il/elle court",
                 "il/elle parle",
                 "il/elle écrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "βλέπει (blepei) est « il/elle voit, regarde »."
+              "question": "Dans βλέπει τὴν θάλατταν (blepei tên thalattan), le verbe signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "χθές (chthés) et αὔριον (aurion) situent hier et demain.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes de temps reconnais-tu ?",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "ἀεί (aei)",
                 "ὁπίσω (opisô)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "χθές (chthés) et αὔριον (aurion) situent hier et demain."
+              "question": "Quels adverbes de temps reconnais-tu ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) et ἡμέρα (hêmera) composent une phrase simple.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "χθὲς ἦν ἡμέρα (chthes ên hêmera) :",
               "options": [
                 "c'était le jour hier",
                 "ce sera demain",
                 "c'est la nuit",
                 "c'était la guerre"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) et ἡμέρα (hêmera) composent une phrase simple."
+              "question": "χθὲς ἦν ἡμέρα (chthes ên hêmera) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) projette l'énoncé vers le lendemain.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "αὔριον ἔσται ἡμέρα (aurion estai hêmera) :",
               "options": [
                 "demain ce sera le jour",
                 "hier c'était la nuit",
                 "aujourd'hui il pleut",
                 "demain c'était hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) projette l'énoncé vers le lendemain."
+              "question": "αὔριον ἔσται ἡμέρα (aurion estai hêmera) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "οἶκος (oikos) désigne le foyer ou la maison.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "ὁ οἶκος (ho oikos) signifie :",
               "options": ["la maison", "le jardin", "le marché", "le temple"],
-              "correctAnswers": [0],
-              "explanation": "οἶκος (oikos) désigne le foyer ou la maison."
+              "question": "ὁ οἶκος (ho oikos) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὴν (tên) marque l'accusatif féminin singulier.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "τὴν εἰρήνην (tên eirênên) est :",
               "options": [
                 "la paix (accusatif)",
                 "la paix (nominatif)",
                 "la guerre (accusatif)",
                 "la loi (accusatif)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὴν (tên) marque l'accusatif féminin singulier."
+              "question": "τὴν εἰρήνην (tên eirênên) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἶναι (einai) est l'infinitif présent de εἰμί (eimi).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "εἶναι (einai) est :",
               "options": [
                 "l'infinitif « être »",
                 "le présent « je suis »",
                 "l'impératif « sois »",
                 "le participe « étant »"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἶναι (einai) est l'infinitif présent de εἰμί (eimi)."
+              "question": "εἶναι (einai) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "νύξ (nux) est féminin et s'oppose à ἡμέρα (hêmera).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "ἡ νύξ (hê nux) signifie :",
               "options": ["la nuit", "le jour", "l'aube", "le soir"],
-              "correctAnswers": [0],
-              "explanation": "νύξ (nux) est féminin et s'oppose à ἡμέρα (hêmera)."
+              "question": "ἡ νύξ (hê nux) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἄστυ (astu) désigne la ville proprement dite.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Dans τὸ ἄστυ (to astu), le nom signifie :",
               "options": [
                 "la cité (centre urbain)",
                 "la campagne",
                 "la mer",
                 "la montagne"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἄστυ (astu) désigne la ville proprement dite."
+              "question": "Dans τὸ ἄστυ (to astu), le nom signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "φίλος (philos) comme nom signifie « ami ».",
               "id": "q9",
-              "type": "single_choice",
-              "question": "ὁ φίλος (ho philos) est :",
               "options": ["l'ami", "l'ennemi", "le roi", "le dieu"],
-              "correctAnswers": [0],
-              "explanation": "φίλος (philos) comme nom signifie « ami »."
+              "question": "ὁ φίλος (ho philos) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Au neutre singulier, nominatif et accusatif sont identiques.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Accusatif de τὸ δῶρον (to dôron) :",
               "options": [
                 "τὸ δῶρον (to dôron)",
                 "τὸν δῶρον (ton dôron)",
                 "τοῦ δώρου (tou dôrou)",
                 "τῷ δώρῳ (tô dôrô)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Au neutre singulier, nominatif et accusatif sont identiques."
+              "question": "Accusatif de τὸ δῶρον (to dôron) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "ἔστιν (estin) peut exprimer l'existence ou un lien attributif selon le contexte.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions conviennent à ἔστιν ὁ θεός (estin ho theos) ?",
               "options": [
                 "le dieu existe",
                 "c'est le dieu",
                 "le dieu marche",
                 "le dieu est (attribut)"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "ἔστιν (estin) peut exprimer l'existence ou un lien attributif selon le contexte."
+              "question": "Quelles traductions conviennent à ἔστιν ὁ θεός (estin ho theos) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ὁ διδάσκαλος (ho didaskalos) :",
-              "options": ["le maître", "l'élève", "le livre", "la leçon"],
               "correctAnswers": [0],
-              "explanation": "διδάσκαλος (didaskalos) désigne celui qui enseigne."
+              "explanation": "διδάσκαλος (didaskalos) désigne celui qui enseigne.",
+              "id": "q2",
+              "options": ["le maître", "l'élève", "le livre", "la leçon"],
+              "question": "ὁ διδάσκαλος (ho didaskalos) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν οὐρανόν (ton ouranon) est l'objet à l'accusatif.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "βλέπω τὸν οὐρανόν (blepô ton ouranon) :",
               "options": [
                 "je regarde le ciel",
                 "je regarde la mer",
                 "je parle au ciel",
                 "j'ouvre la porte"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν οὐρανόν (ton ouranon) est l'objet à l'accusatif."
+              "question": "βλέπω τὸν οὐρανόν (blepô ton ouranon) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) et καλή (kalê) décrivent un état passé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "χθὲς ἦν καλή (chthes ên kalê) :",
               "options": [
                 "hier elle/it était belle",
                 "demain ce sera beau",
                 "aujourd'hui il pleut",
                 "hier nous courons"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) et καλή (kalê) décrivent un état passé."
+              "question": "χθὲς ἦν καλή (chthes ên kalê) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) accompagne le futur pluriel ἔσονται (esontai).",
               "id": "q5",
-              "type": "single_choice",
-              "question": "αὔριον ἔσονται (aurion esontai) :",
               "options": [
                 "ils seront demain",
                 "nous étions hier",
                 "tu es demain",
                 "je serai hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) accompagne le futur pluriel ἔσονται (esontai)."
+              "question": "αὔριον ἔσονται (aurion esontai) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τέχνη (technê) couvre l'idée d'art ou de savoir-faire.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "ἡ τέχνη (hê technê) signifie :",
               "options": [
                 "l'art, le métier",
                 "la guerre",
                 "la route",
                 "la loi"
               ],
-              "correctAnswers": [0],
-              "explanation": "τέχνη (technê) couvre l'idée d'art ou de savoir-faire."
+              "question": "ἡ τέχνη (hê technê) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν (ton) + πόλεμον (polemon) est masculin accusatif.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "τὸν πόλεμον (ton polemon) désigne :",
               "options": [
                 "la guerre (accusatif)",
                 "la paix (accusatif)",
                 "la cité (accusatif)",
                 "le roi (accusatif)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν (ton) + πόλεμον (polemon) est masculin accusatif."
+              "question": "τὸν πόλεμον (ton polemon) désigne :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἰμὶ (eimi) et μαθητής (mathêtês) forment une phrase nominale.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "εἰμὶ μαθητής (eimi mathêtês) :",
               "options": [
                 "je suis élève",
                 "tu es maître",
                 "il est roi",
                 "nous sommes amis"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἰμὶ (eimi) et μαθητής (mathêtês) forment une phrase nominale."
+              "question": "εἰμὶ μαθητής (eimi mathêtês) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἀλήθεια (alêtheia) est un nom féminin abstrait.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "ἡ ἀλήθεια (hê alêtheia) :",
               "options": ["la vérité", "le mensonge", "la force", "la crainte"],
-              "correctAnswers": [0],
-              "explanation": "ἀλήθεια (alêtheia) est un nom féminin abstrait."
+              "question": "ἡ ἀλήθεια (hê alêtheia) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Dans ἔχει τὸ βιβλίον (echei to biblion), τὸ βιβλίον (to biblion) est :",
-              "options": ["objet direct", "sujet", "temps", "lieu"],
               "correctAnswers": [0],
-              "explanation": "ἔχει (echei, « il/elle a ») régit l'accusatif."
+              "explanation": "ἔχει (echei, « il/elle a ») régit l'accusatif.",
+              "id": "q10",
+              "options": ["objet direct", "sujet", "temps", "lieu"],
+              "question": "Dans ἔχει τὸ βιβλίον (echei to biblion), τὸ βιβλίον (to biblion) est :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "ὁ (ho) introduit le masculin ; ἡ (hê) et τὸ (to) indiquent d'autres genres.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels groupes article + nom sont masculins nominatif ?",
               "options": [
                 "ὁ ἄνθρωπος (ho anthrôpos)",
                 "ἡ γυνή (hê gunê)",
                 "ὁ ἵππος (ho hippos)",
                 "τὸ ζῷον (to zôion)"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "ὁ (ho) introduit le masculin ; ἡ (hê) et τὸ (to) indiquent d'autres genres."
+              "question": "Quels groupes article + nom sont masculins nominatif ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἵππος (hippos) est un masculin fréquent.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "ὁ ἵππος (ho hippos) signifie :",
               "options": ["le cheval", "le chien", "le bateau", "le char"],
-              "correctAnswers": [0],
-              "explanation": "ἵππος (hippos) est un masculin fréquent."
+              "question": "ὁ ἵππος (ho hippos) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ζῷον (zôion) est neutre : « être vivant, animal ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "τὸ ζῷον (to zôion) :",
               "options": ["l'animal", "la plante", "la pierre", "la statue"],
-              "correctAnswers": [0],
-              "explanation": "ζῷον (zôion) est neutre : « être vivant, animal »."
+              "question": "τὸ ζῷον (to zôion) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) peut introduire une comparaison temporelle en lecture guidée.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "χθὲς οὐκ ἔστι (chthes ouk esti) est acceptable si l'on veut dire :",
               "options": [
                 "ce n'est pas (valable) comme hier",
                 "demain il sera",
                 "hier nous courons",
                 "aujourd'hui il pleut"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) peut introduire une comparaison temporelle en lecture guidée."
+              "question": "χθὲς οὐκ ἔστι (chthes ouk esti) est acceptable si l'on veut dire :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) et μέλλει (mellei) orientent vers l'avenir proche.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "αὔριον μέλλει (aurion mellei) suggère :",
               "options": [
                 "demain il va (devoir/arriver)",
                 "hier il était",
                 "maintenant il est",
                 "jamais il court"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) et μέλλει (mellei) orientent vers l'avenir proche."
+              "question": "αὔριον μέλλει (aurion mellei) suggère :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "γυνή (gunê) est le féminin courant pour « femme ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "ἡ γυνή (hê gunê) :",
               "options": [
                 "la femme",
                 "l'homme",
                 "l'enfant",
                 "la déesse seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "γυνή (gunê) est le féminin courant pour « femme »."
+              "question": "ἡ γυνή (hê gunê) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le féminin en -ξ change en -κτ- à l'accusatif : νύκτα (nukta).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Accusatif de ἡ νύξ (hê nux) :",
               "options": [
                 "τὴν νύκτα (tên nukta)",
                 "ἡ νύξ (hê nux)",
                 "τῆς νυκτός (tês nuktos)",
                 "τῇ νυκτί (tê nukti)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le féminin en -ξ change en -κτ- à l'accusatif : νύκτα (nukta)."
+              "question": "Accusatif de ἡ νύξ (hê nux) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "βασιλεύς (basileus) est masculin.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ὁ βασιλεύς (ho basileus) :",
               "options": ["le roi", "le prêtre", "le soldat", "le marchand"],
-              "correctAnswers": [0],
-              "explanation": "βασιλεύς (basileus) est masculin."
+              "question": "ὁ βασιλεύς (ho basileus) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἰσί (eisi) + nominatif pluriel φίλοι (philoi).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "εἰσὶ φίλοι (eisi philoi) :",
               "options": [
                 "ils sont amis",
                 "je suis ami",
                 "tu es roi",
                 "nous sommes dieux"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἰσί (eisi) + nominatif pluriel φίλοι (philoi)."
+              "question": "εἰσὶ φίλοι (eisi philoi) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν (ton) marque l'accusatif masculin singulier.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "τὸν ἄνθρωπον (ton anthrôpon) :",
               "options": [
                 "l'homme (accusatif)",
                 "l'homme (nominatif)",
                 "la femme (accusatif)",
                 "les hommes (nominatif)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν (ton) marque l'accusatif masculin singulier."
+              "question": "τὸν ἄνθρωπον (ton anthrôpon) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "τὴν (tên) et τὸν (ton) signalent l'accusatif ; τὸ ὕδωρ (to hudôr) peut être nom ou accusatif neutre.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels noms sont à l'accusatif avec article ?",
               "options": [
                 "τὴν ὁδόν (tên hodon)",
                 "τὸν ἥλιον (ton hêlion)",
                 "ὁ ἥλιος (ho hêlios)",
                 "τὸ ὕδωρ (to hudôr)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "τὴν (tên) et τὸν (ton) signalent l'accusatif ; τὸ ὕδωρ (to hudôr) peut être nom ou accusatif neutre."
+              "question": "Quels noms sont à l'accusatif avec article ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure sujet + verbe + objet accusatif.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "βλέπει τὸν ἥλιον (blepei ton hêlion) :",
               "options": [
                 "il/elle voit le soleil",
                 "le soleil voit",
                 "il/elle est le soleil",
                 "hier le soleil"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure sujet + verbe + objet accusatif."
+              "question": "βλέπει τὸν ἥλιον (blepei ton hêlion) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἔχομεν (echomen) régit l'accusatif τὸν οἶκον (ton oikon).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ἔχομεν τὸν οἶκον (echomen ton oikon) :",
               "options": [
                 "nous avons la maison",
                 "la maison nous a",
                 "nous sommes la maison",
                 "hier la maison"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἔχομεν (echomen) régit l'accusatif τὸν οἶκον (ton oikon)."
+              "question": "ἔχομεν τὸν οἶκον (echomen ton oikon) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) fixe le repère temporel passé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "χθὲς ἐβλέπομεν (chthes eblepomen) avec χθές (chthés) :",
               "options": [
                 "hier nous regardions",
                 "demain nous verrons",
                 "aujourd'hui nous courons",
                 "souvent nous parlons"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) fixe le repère temporel passé."
+              "question": "χθὲς ἐβλέπομεν (chthes eblepomen) avec χθές (chthés) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) accompagne un futur de perception.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "αὔριον ὀψόμεθα (aurion opsometha) :",
               "options": [
                 "demain nous verrons",
                 "hier nous voyions",
                 "nous sommes demain",
                 "tu verras hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) accompagne un futur de perception."
+              "question": "αὔριον ὀψόμεθα (aurion opsometha) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ὁδός (hodos) est féminin : « chemin, route ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "ἡ ὁδός (hê hodos) signifie :",
               "options": ["la route", "la loi", "la voix", "la main"],
-              "correctAnswers": [0],
-              "explanation": "ὁδός (hodos) est féminin : « chemin, route »."
+              "question": "ἡ ὁδός (hê hodos) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "λόγος (logos) au masculin accusatif : λόγον (logon).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "τὸν λόγον (ton logon) :",
               "options": [
                 "la parole / le discours (acc.)",
                 "la parole (nom.)",
                 "le travail (acc.)",
                 "la guerre (acc.)"
               ],
-              "correctAnswers": [0],
-              "explanation": "λόγος (logos) au masculin accusatif : λόγον (logon)."
+              "question": "τὸν λόγον (ton logon) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἐστὲ (este) est « vous êtes » avec un complément du nom.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ἐστὲ Ἀθηναῖοι (este Athênaioi) :",
               "options": [
                 "vous êtes Athéniens",
                 "ils sont Athéniens",
                 "je suis Athénien",
                 "tu es Spartiate"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἐστὲ (este) est « vous êtes » avec un complément du nom."
+              "question": "ἐστὲ Ἀθηναῖοι (este Athênaioi) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "πλοῖον (ploion) est neutre.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "τὸ πλοῖον (to ploion) :",
               "options": ["le bateau", "le pont", "le port", "le vent"],
-              "correctAnswers": [0],
-              "explanation": "πλοῖον (ploion) est neutre."
+              "question": "τὸ πλοῖον (to ploion) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "φέρει (pherei) est « apporter, porter » avec accusatif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Dans φέρει τὸ δῶρον (pherei to dôron), φέρει (pherei) signifie :",
               "options": [
                 "il/elle apporte",
                 "il/elle mange",
                 "il/elle dort",
                 "il/elle écrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "φέρει (pherei) est « apporter, porter » avec accusatif."
+              "question": "Dans φέρει τὸ δῶρον (pherei to dôron), φέρει (pherei) signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "εἰμί (eimi) et ἐστί (esti) appartiennent au présent indicatif.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots grecs indiquent « être » au présent ?",
               "options": [
                 "εἰμί (eimi)",
                 "ἐστί (esti)",
                 "ἦν (ên)",
                 "ἔσομαι (esomai)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "εἰμί (eimi) et ἐστί (esti) appartiennent au présent indicatif."
+              "question": "Quels mots grecs indiquent « être » au présent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "ὁ θεός (ho theos) :",
-              "options": ["le dieu", "la déesse", "le temple", "le prêtre"],
               "correctAnswers": [0],
-              "explanation": "θεός (theos) est masculin au nominatif."
+              "explanation": "θεός (theos) est masculin au nominatif.",
+              "id": "q2",
+              "options": ["le dieu", "la déesse", "le temple", "le prêtre"],
+              "question": "ὁ θεός (ho theos) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὴν (tên) + ἀγοράν (agoran) est féminin accusatif.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "τὴν ἀγοράν (tên agoran) :",
               "options": [
                 "le marché (accusatif)",
                 "le marché (nominatif)",
                 "la maison (accusatif)",
                 "la route (accusatif)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὴν (tên) + ἀγοράν (agoran) est féminin accusatif."
+              "question": "τὴν ἀγοράν (tên agoran) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) et ἦν (ên) décrivent un état passé.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "χθὲς ἦν μαθητής (chthes ên mathêtês) :",
               "options": [
                 "hier il était élève",
                 "demain tu seras roi",
                 "aujourd'hui nous courons",
                 "hier elle apporte"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) et ἦν (ên) décrivent un état passé."
+              "question": "χθὲς ἦν μαθητής (chthes ên mathêtês) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) et ἔσῃ (esê) visent le futur pour « tu ».",
               "id": "q5",
-              "type": "single_choice",
-              "question": "αὔριον ἔσῃ (aurion esê) :",
               "options": [
                 "demain tu seras",
                 "hier tu étais",
                 "aujourd'hui je suis",
                 "demain ils sont"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) et ἔσῃ (esê) visent le futur pour « tu »."
+              "question": "αὔριον ἔσῃ (aurion esê) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "θάλαττα (thalatta) est féminin en -α.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "ἡ θάλαττα (hê thalatta) :",
               "options": ["la mer", "la terre", "le fleuve", "le lac"],
-              "correctAnswers": [0],
-              "explanation": "θάλαττα (thalatta) est féminin en -α."
+              "question": "ἡ θάλαττα (hê thalatta) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ναύτης (nautês) à l'accusatif : ναύτην (nautên).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "τὸν ναύτην (ton nautên) :",
               "options": [
                 "le marin (accusatif)",
                 "le navire (accusatif)",
                 "le port (accusatif)",
                 "le vent (accusatif)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ναύτης (nautês) à l'accusatif : ναύτην (nautên)."
+              "question": "τὸν ναύτην (ton nautên) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adjectif masculin pluriel accordé avec sujet pluriel.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "εἰσὶ καλοί (eisi kaloi) :",
               "options": [
                 "ils sont beaux / de qualité",
                 "je suis belle",
                 "tu es petit",
                 "nous sommes hier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adjectif masculin pluriel accordé avec sujet pluriel."
+              "question": "εἰσὶ καλοί (eisi kaloi) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Article nominatif ὁ (ho) indique le sujet.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "ὁ λόγος (ho logos) dans une phrase sujet :",
               "options": [
                 "le discours (sujet)",
                 "le discours (objet)",
                 "la guerre (sujet)",
                 "la nuit (sujet)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Article nominatif ὁ (ho) indique le sujet."
+              "question": "ὁ λόγος (ho logos) dans une phrase sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif τὴν θάλατταν (tên thalattan) après βλέπω (blepô).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "βλέπω τὴν θάλατταν (blepô tên thalattan) :",
               "options": [
                 "je vois la mer",
                 "je suis la mer",
                 "la mer voit",
                 "hier la mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accusatif τὴν θάλατταν (tên thalattan) après βλέπω (blepô)."
+              "question": "βλέπω τὴν θάλατταν (blepô tên thalattan) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "χθές (chthés) et αὔριον (aurion) encadrent hier et demain avec εἰμί (eimi).",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions situent le temps ?",
               "options": [
                 "χθὲς ἦν (chthes ên)",
                 "αὔριον ἔσται (aurion estai)",
                 "ὁ παῖς (ho pais)",
                 "τὸν ἄρτον (ton arton)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "χθές (chthés) et αὔριον (aurion) encadrent hier et demain avec εἰμί (eimi)."
+              "question": "Quelles expressions situent le temps ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν (ton) est la marque accusative masculine.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : τὸν ἄρτον (ton arton) est :",
               "options": [
                 "accusatif masculin",
                 "nominatif masculin",
                 "accusatif neutre",
                 "nominatif féminin"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν (ton) est la marque accusative masculine."
+              "question": "Révision : τὸν ἄρτον (ton arton) est :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἶ (ei) est la 2e personne singulier.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : εἶ (ei) signifie :",
               "options": ["tu es", "je suis", "il est", "vous êtes"],
-              "correctAnswers": [0],
-              "explanation": "εἶ (ei) est la 2e personne singulier."
+              "question": "Révision : εἶ (ei) signifie :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "πόλις (polis) est féminin.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : ἡ πόλις (hê polis) :",
               "options": ["la cité", "la guerre", "la loi", "la mer"],
-              "correctAnswers": [0],
-              "explanation": "πόλις (polis) est féminin."
+              "question": "Révision : ἡ πόλις (hê polis) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe de temps passé immédiat.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Révision : χθές (chthés) =",
               "options": ["hier", "demain", "souvent", "là-bas"],
-              "correctAnswers": [0],
-              "explanation": "Adverbe de temps passé immédiat."
+              "question": "Révision : χθές (chthés) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe pour le jour suivant.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Révision : αὔριον (aurion) =",
               "options": ["demain", "hier", "maintenant", "autrefois"],
-              "correctAnswers": [0],
-              "explanation": "Adverbe pour le jour suivant."
+              "question": "Révision : αὔριον (aurion) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "δοῦλος (doulos) est masculin nominatif.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Révision : ὁ δοῦλος (ho doulos) :",
               "options": [
                 "l'esclave / serviteur",
                 "le maître",
                 "le roi",
                 "l'ami"
               ],
-              "correctAnswers": [0],
-              "explanation": "δοῦλος (doulos) est masculin nominatif."
+              "question": "Révision : ὁ δοῦλος (ho doulos) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re personne du pluriel de εἰμί (eimi).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Révision : ἐσμεν (esmen) :",
               "options": ["nous sommes", "vous êtes", "ils sont", "tu es"],
-              "correctAnswers": [0],
-              "explanation": "1re personne du pluriel de εἰμί (eimi)."
+              "question": "Révision : ἐσμεν (esmen) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme d'article τὸ (to) au nominatif neutre.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Révision : τὸ δένδρον (to dendron) cas sujet :",
               "options": [
                 "nominatif",
                 "accusatif seulement",
                 "génitif",
                 "vocatif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme d'article τὸ (to) au nominatif neutre."
+              "question": "Révision : τὸ δένδρον (to dendron) cas sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Verbe de perception + accusatif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Révision : βλέπει τὸν οὐρανόν (blepei ton ouranon) :",
               "options": [
                 "il/elle regarde le ciel",
                 "le ciel regarde",
                 "hier le ciel",
                 "demain le ciel"
               ],
-              "correctAnswers": [0],
-              "explanation": "Verbe de perception + accusatif."
+              "question": "Révision : βλέπει τὸν οὐρανόν (blepei ton ouranon) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Compréhension"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Expression",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Nominatif masculin ὁ παῖς (ho pais) ; ἡ παῖς (hê pais) peut désigner la fille au féminin.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes conviennent pour « le garçon » sujet ?",
               "options": [
                 "ὁ παῖς (ho pais)",
                 "τὸν παῖδα (ton paida)",
                 "ὁ παῖδες (ho paides)",
                 "ἡ παῖς (hê pais)"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Nominatif masculin ὁ παῖς (ho pais) ; ἡ παῖς (hê pais) peut désigner la fille au féminin."
+              "question": "Quelles formes conviennent pour « le garçon » sujet ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Choisis l'article nominatif féminin :",
-              "options": ["ἡ (hê)", "ὁ (ho)", "τὸ (to)", "τὸν (ton)"],
               "correctAnswers": [0],
-              "explanation": "ἡ (hê) est le féminin singulier nominatif."
+              "explanation": "ἡ (hê) est le féminin singulier nominatif.",
+              "id": "q2",
+              "options": ["ἡ (hê)", "ὁ (ho)", "τὸ (to)", "τὸν (ton)"],
+              "question": "Choisis l'article nominatif féminin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re personne singulier : εἰμί (eimi).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Je suis » au présent :",
               "options": [
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "1re personne singulier : εἰμί (eimi)."
+              "question": "« Je suis » au présent :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin accusatif : τὸν λόγον (ton logon).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Accusatif masculin de « λόγος (logos) » :",
               "options": [
                 "τὸν λόγον (ton logon)",
                 "ὁ λόγος (ho logos)",
                 "τὸ λόγον (to logon)",
                 "ἡ λόγος (hê logos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masculin accusatif : τὸν λόγον (ton logon)."
+              "question": "Accusatif masculin de « λόγος (logos) » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) = hier.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Adverbe pour traduire « hier » :",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "νῦν (nun)",
                 "ἀεί (aei)"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) = hier."
+              "question": "Adverbe pour traduire « hier » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) = demain.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Adverbe pour « demain » :",
               "options": [
                 "αὔριον (aurion)",
                 "χθές (chthés)",
                 "πάλιν (palin)",
                 "ἐνθάδε (enthade)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) = demain."
+              "question": "Adverbe pour « demain » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e personne singulier : ἐστί (esti).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Il est » :",
               "options": [
                 "ἐστί (esti)",
                 "εἰμί (eimi)",
                 "ἐσμέν (esmen)",
                 "ἔστε (este)"
               ],
-              "correctAnswers": [0],
-              "explanation": "3e personne singulier : ἐστί (esti)."
+              "question": "« Il est » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "δῶρον (dôron) est neutre : τὸ δῶρον (to dôron).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Neutre nominatif « le don » :",
               "options": [
                 "τὸ δῶρον (to dôron)",
                 "τὸν δῶρον (ton dôron)",
                 "ἡ δῶρον (hê dôron)",
                 "ὁ δῶρον (ho dôron)"
               ],
-              "correctAnswers": [0],
-              "explanation": "δῶρον (dôron) est neutre : τὸ δῶρον (to dôron)."
+              "question": "Neutre nominatif « le don » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin accusatif : τὴν νίκην (tên nikên).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Accusatif de « ἡ νίκη (hê nikê) » :",
               "options": [
                 "τὴν νίκην (tên nikên)",
                 "ἡ νίκη (hê nikê)",
                 "τῆς νίκης (tês nikês)",
                 "τῇ νίκῃ (tê nikê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Féminin accusatif : τὴν νίκην (tên nikên)."
+              "question": "Accusatif de « ἡ νίκη (hê nikê) » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re personne pluriel : ἐσμέν (esmen).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Nous sommes » :",
               "options": [
                 "ἐσμέν (esmen)",
                 "ἐστέ (este)",
                 "εἰσί (eisi)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "1re personne pluriel : ἐσμέν (esmen)."
+              "question": "« Nous sommes » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "τὸν/τὴν (ton/tên) marquent l'accusatif ; ὁ/ἡ (ho/hê) sont nominatifs.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont des accusatifs corrects ?",
               "options": [
                 "τὸν ἄρτον (ton arton)",
                 "τὴν ὁδόν (tên hodon)",
                 "ὁ ἄρτος (ho artos)",
                 "ἡ ὁδός (hê hodos)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "τὸν/τὴν (ton/tên) marquent l'accusatif ; ὁ/ἡ (ho/hê) sont nominatifs."
+              "question": "Quelles formes sont des accusatifs corrects ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e personne singulier : εἶ (ei).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Tu es :",
               "options": [
                 "εἶ (ei)",
                 "εἰμί (eimi)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "2e personne singulier : εἶ (ei)."
+              "question": "Tu es :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif féminin : ἡ (hê).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Article avec « θάλαττα (thalatta) » sujet :",
               "options": [
                 "ἡ θάλαττα (hê thalatta)",
                 "ὁ θάλαττα (ho thalatta)",
                 "τὸ θάλαττα (to thalatta)",
                 "τὴν θάλατταν (tên thalattan)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif féminin : ἡ (hê)."
+              "question": "Article avec « θάλαττα (thalatta) » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif masculin τὸν ἥλιον (ton hêlion).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Objet : « le soleil » après « je vois » :",
               "options": [
                 "τὸν ἥλιον (ton hêlion)",
                 "ὁ ἥλιος (ho hêlios)",
                 "τὸ ἥλιος (to hêlios)",
                 "ἡ ἥλιος (hê hêlios)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accusatif masculin τὸν ἥλιον (ton hêlion)."
+              "question": "Objet : « le soleil » après « je vois » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) traduit « hier ».",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Place « hier » en grec :",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "σήμερον (sêmeron)",
                 "πρότερον (proteron)"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) traduit « hier »."
+              "question": "Place « hier » en grec :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) pour le lendemain.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase : « demain il sera » — adverbe :",
               "options": [
                 "αὔριον (aurion)",
                 "χθές (chthés)",
                 "ἄρτι (arti)",
                 "ποτέ (pote)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) pour le lendemain."
+              "question": "Phrase : « demain il sera » — adverbe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e personne pluriel : εἰσί (eisi).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Ils sont :",
               "options": [
                 "εἰσί (eisi)",
                 "ἐστί (esti)",
                 "ἐσμέν (esmen)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0],
-              "explanation": "3e personne pluriel : εἰσί (eisi)."
+              "question": "Ils sont :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin nominatif : ἡ εἰρήνη (hê eirênê).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« La paix » sujet :",
               "options": [
                 "ἡ εἰρήνη (hê eirênê)",
                 "τὴν εἰρήνην (tên eirênên)",
                 "ὁ εἰρήνη (ho eirênê)",
                 "τὸ εἰρήνη (to eirênê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Féminin nominatif : ἡ εἰρήνη (hê eirênê)."
+              "question": "« La paix » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre : forme identique nom/acc. τὸ ὕδωρ (to hudôr).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Accusatif neutre « l'eau » :",
               "options": [
                 "τὸ ὕδωρ (to hudôr)",
                 "ὁ ὕδωρ (ho hudôr)",
                 "τὸν ὕδωρ (ton hudôr)",
                 "ἡ ὕδωρ (hê hudôr)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre : forme identique nom/acc. τὸ ὕδωρ (to hudôr)."
+              "question": "Accusatif neutre « l'eau » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e personne pluriel : ἐστέ (este).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Vous êtes :",
               "options": [
                 "ἐστέ (este)",
                 "ἐσμέν (esmen)",
                 "εἰσί (eisi)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "2e personne pluriel : ἐστέ (este)."
+              "question": "Vous êtes :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "εἰμί (eimi) = je suis ; εἶ (ei) = tu es — choix selon la personne visée dans l'énoncé mixte de révision.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses complètent « … μαθητής (mathêtês) » au sens « je suis élève » ?",
               "options": [
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "εἰμί (eimi) = je suis ; εἶ (ei) = tu es — choix selon la personne visée dans l'énoncé mixte de révision."
+              "question": "Quelles réponses complètent « … μαθητής (mathêtês) » au sens « je suis élève » ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin sujet : ὁ θεός (ho theos).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Choisis le nominatif masculin « le dieu » :",
               "options": [
                 "ὁ θεός (ho theos)",
                 "τὸν θεόν (ton theon)",
                 "τὸ θεός (to theos)",
                 "ἡ θεός (hê theos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masculin sujet : ὁ θεός (ho theos)."
+              "question": "Choisis le nominatif masculin « le dieu » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin accusatif τὴν θάλατταν (tên thalattan).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Accusatif « la mer » :",
               "options": [
                 "τὴν θάλατταν (tên thalattan)",
                 "ἡ θάλαττα (hê thalatta)",
                 "τῆς θαλάττης (tês thalattês)",
                 "τῇ θαλάττῃ (tê thalattê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Féminin accusatif τὴν θάλατταν (tên thalattan)."
+              "question": "Accusatif « la mer » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adverbe χθές (chthés) précède souvent le verbe en phrase simple.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour dire « c'était hier », place l'adverbe :",
               "options": [
                 "χθὲς ἦν (chthes ên)",
                 "ἦν χθές (ên chthés)",
                 "αὔριον ἦν (aurion ên)",
                 "ἦν αὔριον (ên aurion)"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adverbe χθές (chthés) précède souvent le verbe en phrase simple."
+              "question": "Pour dire « c'était hier », place l'adverbe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) + futur ἔσται (estai).",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« Demain ce sera » — combinaison la plus simple :",
               "options": [
                 "αὔριον ἔσται (aurion estai)",
                 "χθὲς ἔσται (chthes estai)",
                 "αὔριον ἦν (aurion ên)",
                 "νῦν ἔσται (nun estai)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) + futur ἔσται (estai)."
+              "question": "« Demain ce sera » — combinaison la plus simple :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "βιβλίον (biblion) est neutre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Neutre « le livre » sujet :",
               "options": [
                 "τὸ βιβλίον (to biblion)",
                 "τὸν βιβλίον (ton biblion)",
                 "ὁ βιβλίον (ho biblion)",
                 "ἡ βιβλίον (hê biblion)"
               ],
-              "correctAnswers": [0],
-              "explanation": "βιβλίον (biblion) est neutre."
+              "question": "Neutre « le livre » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre accusatif identique au nominatif : τὸ ἔργον (to ergon).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Accusatif « le travail » :",
               "options": [
                 "τὸ ἔργον (to ergon)",
                 "ὁ ἔργον (ho ergon)",
                 "τὸν ἔργον (ton ergon)",
                 "ἡ ἔργον (hê ergon)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre accusatif identique au nominatif : τὸ ἔργον (to ergon)."
+              "question": "Accusatif « le travail » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif masculin ὁ βασιλεύς (ho basileus).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Le roi » sujet :",
               "options": [
                 "ὁ βασιλεύς (ho basileus)",
                 "τὸν βασιλέα (ton basilea)",
                 "τὸ βασιλεύς (to basileus)",
                 "ἡ βασιλεύς (hê basileus)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif masculin ὁ βασιλεύς (ho basileus)."
+              "question": "« Le roi » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e singulier εἶ (ei).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Forme « tu es » pour compléter « … φίλος (philos) » :",
               "options": [
                 "εἶ (ei)",
                 "εἰμί (eimi)",
                 "ἐστί (esti)",
                 "ἐσμέν (esmen)"
               ],
-              "correctAnswers": [0],
-              "explanation": "2e singulier εἶ (ei)."
+              "question": "Forme « tu es » pour compléter « … φίλος (philos) » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν φίλον (ton philon) à l'accusatif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Accusatif masculin « l'ami » :",
               "options": [
                 "τὸν φίλον (ton philon)",
                 "ὁ φίλος (ho philos)",
                 "τὸ φίλος (to philos)",
                 "ἡ φίλος (hê philos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν φίλον (ton philon) à l'accusatif."
+              "question": "Accusatif masculin « l'ami » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Masculin ὁ (ho) et féminin ἡ (hê) conviennent ; ἥλιος (hêlios) est masculin.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples article-genre sont corrects au nominatif ?",
               "options": [
                 "ὁ ναύτης (ho nautês)",
                 "ἡ ἀγορά (hê agora)",
                 "τὸς ἀγορά (tos agora)",
                 "ἡ ἥλιος (hê hêlios)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Masculin ὁ (ho) et féminin ἡ (hê) conviennent ; ἥλιος (hêlios) est masculin."
+              "question": "Quels couples article-genre sont corrects au nominatif ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Après ἐγώ (egô), on attend εἰμί (eimi).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : « ἐγὼ … Ἀθηναῖος (Athênaios) » (je suis) :",
               "options": [
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Après ἐγώ (egô), on attend εἰμί (eimi)."
+              "question": "Complète : « ἐγὼ … Ἀθηναῖος (Athênaios) » (je suis) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objet direct féminin : τὴν ὁδόν (tên hodon).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Accusatif après βλέπω (blepô) : « la route » :",
               "options": [
                 "τὴν ὁδόν (tên hodon)",
                 "ἡ ὁδός (hê hodos)",
                 "τῆς ὁδοῦ (tês hodou)",
                 "τῇ ὁδῷ (tê hodô)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objet direct féminin : τὴν ὁδόν (tên hodon)."
+              "question": "Accusatif après βλέπω (blepô) : « la route » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) en ouverture de phrase.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Adverbe en tête pour « hier nous étions » :",
               "options": [
                 "χθὲς (chthés)",
                 "αὔριον (aurion)",
                 "ἐκεῖ (ekei)",
                 "ὧδε (hôde)"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) en ouverture de phrase."
+              "question": "Adverbe en tête pour « hier nous étions » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἔσται (estai) = il/elle sera.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Futur avec αὔριον (aurion) :",
               "options": [
                 "ἔσται (estai)",
                 "ἐστί (esti)",
                 "ἦν (ên)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἔσται (estai) = il/elle sera."
+              "question": "Futur avec αὔριον (aurion) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin nominatif ἡ νύξ (hê nux).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« La nuit » sujet :",
               "options": [
                 "ἡ νύξ (hê nux)",
                 "τὴν νύκτα (tên nukta)",
                 "ὁ νύξ (ho nux)",
                 "τὸ νύξ (to nux)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Féminin nominatif ἡ νύξ (hê nux)."
+              "question": "« La nuit » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν ναύτην (ton nautên).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Accusatif « le marin » :",
               "options": [
                 "τὸν ναύτην (ton nautên)",
                 "ὁ ναύτης (ho nautês)",
                 "τὸ ναύτης (to nautês)",
                 "ἡ ναύτης (hê nautês)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν ναύτην (ton nautên)."
+              "question": "Accusatif « le marin » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pluriel 3 : εἰσί (eisi).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Ils sont amis » — verbe :",
               "options": [
                 "εἰσί (eisi)",
                 "ἐστί (esti)",
                 "εἶ (ei)",
                 "ἐσμέν (esmen)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pluriel 3 : εἰσί (eisi)."
+              "question": "« Ils sont amis » — verbe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸ ζῷον (to zôion) nominatif neutre.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Neutre « l'animal » sujet :",
               "options": [
                 "τὸ ζῷον (to zôion)",
                 "τὸν ζῷον (ton zôion)",
                 "ὁ ζῷον (ho zôion)",
                 "ἡ ζῷον (hê zôion)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸ ζῷον (to zôion) nominatif neutre."
+              "question": "Neutre « l'animal » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin τὸν πόλεμον (ton polemon).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Accusatif « la guerre » :",
               "options": [
                 "τὸν πόλεμον (ton polemon)",
                 "ὁ πόλεμος (ho polemos)",
                 "τὸ πόλεμος (to polemos)",
                 "ἡ πόλεμος (hê polemos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masculin τὸν πόλεμον (ton polemon)."
+              "question": "Accusatif « la guerre » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "ἐσμέν (esmen) et ἐστέ (este) sont pluriel ; εἰμί/εἶ (eimi/ei) sont singulier.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes de εἰμί (eimi) sont au pluriel ?",
               "options": [
                 "ἐσμέν (esmen)",
                 "ἐστέ (este)",
                 "εἰμί (eimi)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "ἐσμέν (esmen) et ἐστέ (este) sont pluriel ; εἰμί/εἶ (eimi/ei) sont singulier."
+              "question": "Quelles formes de εἰμί (eimi) sont au pluriel ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin ὁ ναός (ho naos).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Choisis « le temple » sujet :",
               "options": [
                 "ὁ ναός (ho naos)",
                 "τὸν ναόν (ton naon)",
                 "τὸ ναός (to naos)",
                 "ἡ ναός (hê naos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masculin ὁ ναός (ho naos)."
+              "question": "Choisis « le temple » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe temporal χθές (chthés).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "« Hier » dans une phrase :",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "ἔξω (exô)",
                 "ἔσω (esô)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adverbe temporal χθές (chthés)."
+              "question": "« Hier » dans une phrase :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "« Demain » :",
               "options": [
                 "αὔριον (aurion)",
                 "χθές (chthés)",
                 "ἄνω (anô)",
                 "κάτω (katô)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion)."
+              "question": "« Demain » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν οὐρανόν (ton ouranon).",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Accusatif « le ciel » :",
               "options": [
                 "τὸν οὐρανόν (ton ouranon)",
                 "ὁ οὐρανός (ho ouranos)",
                 "τὸ οὐρανός (to ouranos)",
                 "ἡ οὐρανός (hê ouranos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν οὐρανόν (ton ouranon)."
+              "question": "Accusatif « le ciel » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἐστί (esti) convient pour il/elle.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Elle est » (3e sg.) :",
               "options": [
                 "ἐστί (esti)",
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "ἐσμέν (esmen)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἐστί (esti) convient pour il/elle."
+              "question": "« Elle est » (3e sg.) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἡ ἀλήθεια (hê alêtheia) nominatif.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Féminin « la vérité » sujet :",
               "options": [
                 "ἡ ἀλήθεια (hê alêtheia)",
                 "τὴν ἀλήθειαν (tên alêtheian)",
                 "ὁ ἀλήθεια (ho alêtheia)",
                 "τὸ ἀλήθεια (to alêtheia)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἡ ἀλήθεια (hê alêtheia) nominatif."
+              "question": "Féminin « la vérité » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre τὸ τέκνον (to teknon).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Accusatif « l'enfant » (neutre) :",
               "options": [
                 "τὸ τέκνον (to teknon)",
                 "τὸν τέκνον (ton teknon)",
                 "ὁ τέκνον (ho teknon)",
                 "ἡ τέκνον (hê teknon)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre τὸ τέκνον (to teknon)."
+              "question": "Accusatif « l'enfant » (neutre) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re pluriel ἐσμέν (esmen).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« Nous sommes » :",
               "options": [
                 "ἐσμέν (esmen)",
                 "ἐστέ (este)",
                 "εἰσί (eisi)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0],
-              "explanation": "1re pluriel ἐσμέν (esmen)."
+              "question": "« Nous sommes » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν ἄνθρωπον (ton anthrôpon).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Masculin accusatif « l'homme » :",
               "options": [
                 "τὸν ἄνθρωπον (ton anthrôpon)",
                 "ὁ ἄνθρωπος (ho anthrôpos)",
                 "τὸ ἄνθρωπος (to anthrôpos)",
                 "ἡ ἄνθρωπος (hê anthrôpos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν ἄνθρωπον (ton anthrôpon)."
+              "question": "Masculin accusatif « l'homme » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "τὸ πλοῖον (to ploion) et ἡ πόλις (hê polis) sont sujets ; -ν (n) accusatif en πόλιν (polin).",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles options sont des nominatifs singuliers ?",
               "options": [
                 "τὸ πλοῖον (to ploion)",
                 "ἡ πόλις (hê polis)",
                 "τὸν πόλιν (ton polin)",
                 "τὴν πόλιν (tên polin)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "τὸ πλοῖον (to ploion) et ἡ πόλις (hê polis) sont sujets ; -ν (n) accusatif en πόλιν (polin)."
+              "question": "Quelles options sont des nominatifs singuliers ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avec σύ (su), εἶ (ei).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Complète « σὺ … φίλος (philos) » :",
               "options": [
                 "εἶ (ei)",
                 "εἰμί (eimi)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avec σύ (su), εἶ (ei)."
+              "question": "Complète « σὺ … φίλος (philos) » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre accusatif τὸ δῶρον (to dôron).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Objet : « le don » :",
               "options": [
                 "τὸ δῶρον (to dôron)",
                 "ὁ δῶρον (ho dôron)",
                 "τὸν δῶρον (ton dôron)",
                 "ἡ δῶρον (hê dôron)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre accusatif τὸ δῶρον (to dôron)."
+              "question": "Objet : « le don » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe χθές (chthés).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Début de phrase « Hier … » :",
               "options": [
                 "χθὲς (chthés)",
                 "αὔριον (aurion)",
                 "εἰς (eis)",
                 "ἐκ (ek)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adverbe χθές (chthés)."
+              "question": "Début de phrase « Hier … » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion).",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Début « Demain … » :",
               "options": [
                 "αὔριον (aurion)",
                 "χθὲς (chthés)",
                 "μετά (meta)",
                 "περί (peri)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion)."
+              "question": "Début « Demain … » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif masculin.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Le maître » sujet :",
               "options": [
                 "ὁ διδάσκαλος (ho didaskalos)",
                 "τὸν διδάσκαλον (ton didaskalon)",
                 "τὸ διδάσκαλος (to didaskalos)",
                 "ἡ διδάσκαλος (hê didaskalos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif masculin."
+              "question": "« Le maître » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre τὸ ἄστυ (to astu).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Accusatif « la cité » (centre) :",
               "options": [
                 "τὸ ἄστυ (to astu)",
                 "ὁ ἄστυ (ho astu)",
                 "τὸν ἄστυ (ton astu)",
                 "ἡ ἄστυ (hê astu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre τὸ ἄστυ (to astu)."
+              "question": "Accusatif « la cité » (centre) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e pluriel ἐστέ (este).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "« Vous êtes » :",
               "options": [
                 "ἐστέ (este)",
                 "ἐσμέν (esmen)",
                 "εἰσί (eisi)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "2e pluriel ἐστέ (este)."
+              "question": "« Vous êtes » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif féminin τὴν τέχνην (tên technên).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Féminin accusatif « la loi » (nom générique νόμος masculin — ici ἡ τέχνη révision) : choisis τὴν τέχνην (tên technên) pour « l'art » objet :",
               "options": [
                 "τὴν τέχνην (tên technên)",
                 "ἡ τέχνη (hê technê)",
                 "ὁ τέχνη (ho technê)",
                 "τὸ τέχνη (to technê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accusatif féminin τὴν τέχνην (tên technên)."
+              "question": "Féminin accusatif « la loi » (nom générique νόμος masculin — ici ἡ τέχνη révision) : choisis τὴν τέχνην (tên technên) pour « l'art » objet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e singulier ἐστί (esti).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "« Il est » devant attribut :",
               "options": [
                 "ἐστί (esti)",
                 "εἰμί (eimi)",
                 "ἐσμέν (esmen)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0],
-              "explanation": "3e singulier ἐστί (esti)."
+              "question": "« Il est » devant attribut :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "χθές (chthés) et αὔριον (aurion) situent l'action dans le temps.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes de temps choisis-tu pour une phrase à l'imparfait/futur de εἰμί (eimi) ?",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "ὁ (ho)",
                 "τὸν (ton)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "χθές (chthés) et αὔριον (aurion) situent l'action dans le temps."
+              "question": "Quels adverbes de temps choisis-tu pour une phrase à l'imparfait/futur de εἰμί (eimi) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin nominatif.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Sujet « le cheval » :",
               "options": [
                 "ὁ ἵππος (ho hippos)",
                 "τὸν ἵππον (ton hippon)",
                 "τὸ ἵππος (to hippos)",
                 "ἡ ἵππος (hê hippos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masculin nominatif."
+              "question": "Sujet « le cheval » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν ἄρτον (ton arton).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Accusatif « le pain » :",
               "options": [
                 "τὸν ἄρτον (ton arton)",
                 "ὁ ἄρτος (ho artos)",
                 "τὸ ἄρτος (to artos)",
                 "ἡ ἄρτος (hê artos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν ἄρτον (ton arton)."
+              "question": "Accusatif « le pain » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἰμί (eimi).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Je suis (forme) :",
               "options": [
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἰμί (eimi)."
+              "question": "Je suis (forme) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) = hier.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase courte : adverbe pour le passé proche :",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "ἄγαν (agan)",
                 "λίαν (lian)"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) = hier."
+              "question": "Phrase courte : adverbe pour le passé proche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Adverbe futur proche :",
               "options": [
                 "αὔριον (aurion)",
                 "χθές (chthés)",
                 "ἄρα (ara)",
                 "οὖν (oun)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion)."
+              "question": "Adverbe futur proche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ὁ δοῦλος (ho doulos).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« L'esclave » sujet :",
               "options": [
                 "ὁ δοῦλος (ho doulos)",
                 "τὸν δοῦλον (ton doulon)",
                 "τὸ δοῦλος (to doulos)",
                 "ἡ δοῦλος (hê doulos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ὁ δοῦλος (ho doulos)."
+              "question": "« L'esclave » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὴν νίκην (tên nikên).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Accusatif « la victoire » :",
               "options": [
                 "τὴν νίκην (tên nikên)",
                 "ἡ νίκη (hê nikê)",
                 "τὸ νίκη (to nikê)",
                 "ὁ νίκη (ho nikê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὴν νίκην (tên nikên)."
+              "question": "Accusatif « la victoire » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἰσί (eisi).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Ils sont (verbe) :",
               "options": [
                 "εἰσί (eisi)",
                 "ἐστί (esti)",
                 "ἐσμέν (esmen)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἰσί (eisi)."
+              "question": "Ils sont (verbe) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸ δένδρον (to dendron) accusatif neutre.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Neutre « l'arbre » objet :",
               "options": [
                 "τὸ δένδρον (to dendron)",
                 "τὸν δένδρον (ton dendron)",
                 "ὁ δένδρον (ho dendron)",
                 "ἡ δένδρον (hê dendron)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸ δένδρον (to dendron) accusatif neutre."
+              "question": "Neutre « l'arbre » objet :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "L'objet de βλέπω (blepô) se met à l'accusatif.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes conviennent après « βλέπω (blepô) » ?",
               "options": [
                 "τὸν λίθον (ton lithon)",
                 "τὴν νύκτα (tên nukta)",
                 "ὁ λίθος (ho lithos)",
                 "ἡ νύξ (hê nux)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "L'objet de βλέπω (blepô) se met à l'accusatif."
+              "question": "Quelles formes conviennent après « βλέπω (blepô) » ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin nominatif ὁ οἶκος (ho oikos).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« La maison » sujet :",
               "options": [
                 "ὁ οἶκος (ho oikos)",
                 "τὸν οἶκον (ton oikon)",
                 "τὸ οἶκος (to oikos)",
                 "ἡ οἶκος (hê oikos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masculin nominatif ὁ οἶκος (ho oikos)."
+              "question": "« La maison » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἶ (ei).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Tu es (révision) :",
               "options": [
                 "εἶ (ei)",
                 "εἰμί (eimi)",
                 "ἐστέ (este)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἶ (ei)."
+              "question": "Tu es (révision) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés) + ἦν (ên).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Avec ἦν (ên), adverbe « hier » :",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "μάλα (mala)",
                 "οὐ (ou)"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés) + ἦν (ên)."
+              "question": "Avec ἦν (ên), adverbe « hier » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion) + futur.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Avec ἔσται (estai), adverbe :",
               "options": [
                 "αὔριον (aurion)",
                 "χθές (chthés)",
                 "οὐδέ (oude)",
                 "καί (kai)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion) + futur."
+              "question": "Avec ἔσται (estai), adverbe :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν λόγον (ton logon).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Accusatif « le discours » :",
               "options": [
                 "τὸν λόγον (ton logon)",
                 "ὁ λόγος (ho logos)",
                 "τὸ λόγος (to logos)",
                 "ἡ λόγος (hê logos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν λόγον (ton logon)."
+              "question": "Accusatif « le discours » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif ὁ ἥλιος (ho hêlios).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« Le soleil » sujet :",
               "options": [
                 "ὁ ἥλιος (ho hêlios)",
                 "τὸν ἥλιον (ton hêlion)",
                 "τὸ ἥλιος (to hêlios)",
                 "ἡ ἥλιος (hê hêlios)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif ὁ ἥλιος (ho hêlios)."
+              "question": "« Le soleil » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἐσμέν (esmen).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Nous sommes :",
               "options": [
                 "ἐσμέν (esmen)",
                 "ἐστέ (este)",
                 "εἰσί (eisi)",
                 "εἰμί (eimi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἐσμέν (esmen)."
+              "question": "Nous sommes :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nominatif ἡ γυνή (hê gunê).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Féminin « la femme » sujet :",
               "options": [
                 "ἡ γυνή (hê gunê)",
                 "τὴν γυναῖκα (tên gunaika)",
                 "ὁ γυνή (ho gunê)",
                 "τὸ γυνή (to gunê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nominatif ἡ γυνή (hê gunê)."
+              "question": "Féminin « la femme » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif τὴν γυναῖκα (tên gunaika).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Accusatif « la femme » :",
               "options": [
                 "τὴν γυναῖκα (tên gunaika)",
                 "ἡ γυνή (hê gunê)",
                 "τὸ γυνή (to gunê)",
                 "ὁ γυνή (ho gunê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accusatif τὴν γυναῖκα (tên gunaika)."
+              "question": "Accusatif « la femme » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses sont des articles au nominatif ?",
-              "options": ["ὁ (ho)", "ἡ (hê)", "τὸν (ton)", "τὴν (tên)"],
               "correctAnswers": [0, 1],
-              "explanation": "ὁ (ho) et ἡ (hê) sont nominatifs ; τὸν/τὴν (ton/tên) sont accusatifs."
+              "explanation": "ὁ (ho) et ἡ (hê) sont nominatifs ; τὸν/τὴν (ton/tên) sont accusatifs.",
+              "id": "q1",
+              "options": ["ὁ (ho)", "ἡ (hê)", "τὸν (ton)", "τὴν (tên)"],
+              "question": "Quelles réponses sont des articles au nominatif ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e singulier avec sujet ὁ παῖς (ho pais) : ἐστί (esti).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Complète « ὁ παῖς … (le garçon est) » :",
               "options": [
                 "ἐστί (esti)",
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "ἐσμέν (esmen)"
               ],
-              "correctAnswers": [0],
-              "explanation": "3e singulier avec sujet ὁ παῖς (ho pais) : ἐστί (esti)."
+              "question": "Complète « ὁ παῖς … (le garçon est) » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸ βιβλίον (to biblion).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Choisis l'accusatif neutre « le livre » :",
               "options": [
                 "τὸ βιβλίον (to biblion)",
                 "ὁ βιβλίον (ho biblion)",
                 "τὸν βιβλίον (ton biblion)",
                 "ἡ βιβλίον (hê biblion)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸ βιβλίον (to biblion)."
+              "question": "Choisis l'accusatif neutre « le livre » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Insère « hier » :",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "ἐν (en)",
                 "πρός (pros)"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés)."
+              "question": "Insère « hier » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion).",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Insère « demain » :",
               "options": [
                 "αὔριον (aurion)",
                 "χθές (chthés)",
                 "ἀπό (apo)",
                 "διά (dia)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion)."
+              "question": "Insère « demain » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Neutre nominatif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Le navire » sujet :",
               "options": [
                 "τὸ πλοῖον (to ploion)",
                 "τὸν πλοῖον (ton ploion)",
                 "ὁ πλοῖον (ho ploion)",
                 "ἡ πλοῖον (hê ploion)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutre nominatif."
+              "question": "« Le navire » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif en -έα (ea) pour βασιλεύς (basileus).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Accusatif « le roi » :",
               "options": [
                 "τὸν βασιλέα (ton basilea)",
                 "ὁ βασιλεύς (ho basileus)",
                 "τὸ βασιλεύς (to basileus)",
                 "ἡ βασιλεύς (hê basileus)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accusatif en -έα (ea) pour βασιλεύς (basileus)."
+              "question": "Accusatif « le roi » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἐστί (esti).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Il est (verbe seul) :",
               "options": [
                 "ἐστί (esti)",
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἐστί (esti)."
+              "question": "Il est (verbe seul) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἡ θάλαττα (hê thalatta).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "« La mer » sujet :",
               "options": [
                 "ἡ θάλαττα (hê thalatta)",
                 "τὴν θάλατταν (tên thalattan)",
                 "ὁ θάλαττα (ho thalatta)",
                 "τὸ θάλαττα (to thalatta)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἡ θάλαττα (hê thalatta)."
+              "question": "« La mer » sujet :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν ναόν (ton naon).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Accusatif « le temple » :",
               "options": [
                 "τὸν ναόν (ton naon)",
                 "ὁ ναός (ho naos)",
                 "τὸ ναός (to naos)",
                 "ἡ ναός (hê naos)"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν ναόν (ton naon)."
+              "question": "Accusatif « le temple » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Nominatif pour le sujet, accusatif pour l'objet ; χθές/αὔριον (chthés/aurion) ne marquent pas un cas.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour une révision examen, quels items relient cas et rôle ?",
               "options": [
                 "ὁ … sujet (nominatif)",
                 "τὸν/τὴν … objet (accusatif)",
                 "χθές (chthés) = cas",
                 "αὔριον (aurion) = génitif"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Nominatif pour le sujet, accusatif pour l'objet ; χθές/αὔριον (chthés/aurion) ne marquent pas un cas."
+              "question": "Pour une révision examen, quels items relient cas et rôle ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἰμί (eimi).",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Expression : « je suis » :",
               "options": [
                 "εἰμί (eimi)",
                 "εἶ (ei)",
                 "ἐστί (esti)",
                 "εἰσί (eisi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἰμί (eimi)."
+              "question": "Expression : « je suis » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸν (ton) introduit l'accusatif masculin.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Expression : accusatif masculin standard :",
               "options": [
                 "τὸν (ton)",
                 "ὁ (ho)",
                 "ἡ (hê)",
                 "τὸ (to) seul sans nom"
               ],
-              "correctAnswers": [0],
-              "explanation": "τὸν (ton) introduit l'accusatif masculin."
+              "question": "Expression : accusatif masculin standard :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "χθές (chthés).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Expression : « hier » :",
               "options": [
                 "χθές (chthés)",
                 "αὔριον (aurion)",
                 "νῦν (nun)",
                 "δή (dê)"
               ],
-              "correctAnswers": [0],
-              "explanation": "χθές (chthés)."
+              "question": "Expression : « hier » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "αὔριον (aurion).",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Expression : « demain » :",
               "options": [
                 "αὔριον (aurion)",
                 "χθές (chthés)",
                 "ἤδη (êdê)",
                 "οὔπω (oupô)"
               ],
-              "correctAnswers": [0],
-              "explanation": "αὔριον (aurion)."
+              "question": "Expression : « demain » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "τὸ (to) au nominatif/accusatif neutre singulier.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Expression : nominatif neutre :",
               "options": ["τὸ (to)", "τὸν (ton)", "τὴν (tên)", "τούς (tous)"],
-              "correctAnswers": [0],
-              "explanation": "τὸ (to) au nominatif/accusatif neutre singulier."
+              "question": "Expression : nominatif neutre :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἐσμέν (esmen).",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Expression : « nous sommes » :",
               "options": [
                 "ἐσμέν (esmen)",
                 "ἐστέ (este)",
                 "εἰσί (eisi)",
                 "εἶ (ei)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἐσμέν (esmen)."
+              "question": "Expression : « nous sommes » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "εἶ (ei).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Expression : « tu es » :",
               "options": [
                 "εἶ (ei)",
                 "εἰμί (eimi)",
                 "ἐστί (esti)",
                 "ἐσμέν (esmen)"
               ],
-              "correctAnswers": [0],
-              "explanation": "εἶ (ei)."
+              "question": "Expression : « tu es » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ἡ πόλις (hê polis).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Expression : sujet féminin « la cité » :",
               "options": [
                 "ἡ πόλις (hê polis)",
                 "τὴν πόλιν (tên polin)",
                 "ὁ πόλις (ho polis)",
                 "τὸ πόλις (to polis)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ἡ πόλις (hê polis)."
+              "question": "Expression : sujet féminin « la cité » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accusatif τὴν πόλιν (tên polin).",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Expression : objet « la cité » :",
               "options": [
                 "τὴν πόλιν (tên polin)",
                 "ἡ πόλις (hê polis)",
                 "τὸ πόλις (to polis)",
                 "ὁ πόλις (ho polis)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accusatif τὴν πόλιν (tên polin)."
+              "question": "Expression : objet « la cité » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Expression"
     }
-  ]
+  ],
+  "year": "5e"
 }

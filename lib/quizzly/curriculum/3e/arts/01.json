@@ -1,2743 +1,2785 @@
 {
+  "flashcards": [
+    {
+      "answer": "Ce qui est montré et comment c'est organisé / Le contexte dans lequel l'image circule",
+      "hint": "Forme, contenu et contexte construisent le sens.",
+      "id": "3e-arts-01-fc-1",
+      "question": "L'image comme trace — Pour lire une image en arts plastiques, on s'intéresse notamment à…"
+    },
+    {
+      "answer": "Ce qui est montré et comment c'est organisé / Le contexte dans lequel l'image circule",
+      "hint": "Forme, contenu et contexte construisent le sens.",
+      "id": "3e-arts-01-fc-2",
+      "question": "Signes et symboles — Pour lire une image en arts plastiques, on s'intéresse notamment à…"
+    },
+    {
+      "answer": "Ce qui est montré et comment c'est organisé / Le contexte dans lequel l'image circule",
+      "hint": "Forme, contenu et contexte construisent le sens.",
+      "id": "3e-arts-01-fc-3",
+      "question": "Couleur et expression — Pour lire une image en arts plastiques, on s'intéresse notamment à…"
+    },
+    {
+      "answer": "Ce qui est montré et comment c'est organisé / Le contexte dans lequel l'image circule",
+      "hint": "Forme, contenu et contexte construisent le sens.",
+      "id": "3e-arts-01-fc-4",
+      "question": "Perspective et profondeur — Pour lire une image en arts plastiques, on s'intéresse notamment à…"
+    }
+  ],
   "id": "3e-arts-01",
-  "year": "3e",
-  "subject": "arts",
-  "title": "Arts plastiques — l'image et le message",
   "order": 1,
+  "subject": "arts",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre couleurs primaires en synthèse soustractive (peinture : cyan, magenta, jaune) et additive (lumière : rouge, vert, bleu).",
+      "Oublier de nommer la pulsation ou le tempo dans une analyse musicale."
+    ],
+    "formulaOrRule": "Complémentaires : Rouge ↔ Vert | Bleu ↔ Orange | Jaune ↔ Violet",
+    "keyPoints": [
+      "En arts plastiques, la composition, le cadrage et le contraste chaud/froid guident le regard du spectateur.",
+      "En éducation musicale, le rythme organise les durées sur une pulsation régulière.",
+      "Les nuances (forte, piano) et les timbres distinguent les familles d'instruments."
+    ],
+    "mnemonic": "RVB pour les écrans (lumière), CMJ pour la gouache (pigments).",
+    "summary": "Repères essentiels d'arts plastiques et d'éducation musicale : couleur, cadrage, pulsation, nuances et composition.",
+    "title": "Couleur, Composition & Rythme musical"
+  },
+  "title": "Arts plastiques — l'image et le message",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Image et signification",
       "quizzes": [
         {
           "id": "q01",
-          "title": "L'image comme trace",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'image comme trace — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "L'image comme trace — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "L'image comme trace — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "L'image comme trace — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "L'image comme trace — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "L'image comme trace — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L'image comme trace — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "L'image comme trace — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "L'image comme trace — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "L'image comme trace — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L'image comme trace — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "L'image comme trace — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'image comme trace — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "L'image comme trace — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "L'image comme trace — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "L'image comme trace — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "L'image comme trace — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "L'image comme trace — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "L'image comme trace — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "L'image comme trace — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'image comme trace"
         },
         {
           "id": "q02",
-          "title": "Signes et symboles",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Signes et symboles — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Signes et symboles — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Signes et symboles (2) — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Signes et symboles (2) — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Signes et symboles (2) — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Signes et symboles (2) — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Signes et symboles (2) — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Signes et symboles (2) — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Signes et symboles (2) — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Signes et symboles (2) — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Signes et symboles (2) — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Signes et symboles (2) — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Signes et symboles"
         },
         {
           "id": "q03",
-          "title": "Couleur et expression",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Couleur et expression — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Couleur et expression — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Couleur et expression (3) — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Couleur et expression (3) — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Couleur et expression (3) — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Couleur et expression (3) — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Couleur et expression (3) — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Couleur et expression (3) — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Couleur et expression (3) — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Couleur et expression (3) — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Couleur et expression (3) — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Couleur et expression (3) — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Couleur et expression"
         },
         {
           "id": "q04",
-          "title": "Perspective et profondeur",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Perspective et profondeur — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Perspective et profondeur — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Perspective et profondeur — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Perspective et profondeur — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Perspective et profondeur — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Perspective et profondeur — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Perspective et profondeur — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Perspective et profondeur — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Perspective et profondeur — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Perspective et profondeur — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Perspective et profondeur — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Perspective et profondeur — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Perspective et profondeur"
         },
         {
           "id": "q05",
-          "title": "Portrait et identité",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Portrait et identité — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Portrait et identité — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Portrait et identité (2) — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Portrait et identité (2) — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Portrait et identité (2) — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Portrait et identité (2) — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Portrait et identité (2) — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Portrait et identité (2) — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Portrait et identité (2) — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Portrait et identité (2) — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Portrait et identité (2) — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Portrait et identité (2) — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Portrait et identité"
         },
         {
           "id": "q06",
-          "title": "Nature morte et objet",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Nature morte et objet — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Nature morte et objet — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Nature morte et objet (3) — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Nature morte et objet (3) — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Nature morte et objet (3) — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Nature morte et objet (3) — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Nature morte et objet (3) — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Nature morte et objet (3) — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Nature morte et objet (3) — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Nature morte et objet (3) — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Nature morte et objet (3) — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Nature morte et objet (3) — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nature morte et objet"
         },
         {
           "id": "q07",
-          "title": "Paysage et regard",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Paysage et regard — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Paysage et regard — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Paysage et regard — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Paysage et regard — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Paysage et regard — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Paysage et regard — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Paysage et regard — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Paysage et regard — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Paysage et regard — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Paysage et regard — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Paysage et regard — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Paysage et regard — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Paysage et regard — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Paysage et regard — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Paysage et regard — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Paysage et regard — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Paysage et regard — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Paysage et regard — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Paysage et regard — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Paysage et regard — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Paysage et regard"
         },
         {
           "id": "q08",
-          "title": "Lumière et contraste",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lumière et contraste — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Lumière et contraste — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Lumière et contraste (2) — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Lumière et contraste (2) — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Lumière et contraste (2) — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Lumière et contraste (2) — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Lumière et contraste (2) — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Lumière et contraste (2) — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Lumière et contraste (2) — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Lumière et contraste (2) — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Lumière et contraste (2) — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Lumière et contraste (2) — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lumière et contraste"
         },
         {
           "id": "q09",
-          "title": "Composition et équilibre",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Composition et équilibre — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Composition et équilibre — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Composition et équilibre (3) — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Composition et équilibre (3) — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Composition et équilibre (3) — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Composition et équilibre (3) — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Composition et équilibre (3) — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Composition et équilibre (3) — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Composition et équilibre (3) — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Composition et équilibre (3) — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Composition et équilibre (3) — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Composition et équilibre (3) — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Composition et équilibre"
         },
         {
           "id": "q10",
-          "title": "Lire une œuvre en classe",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Forme, contenu et contexte construisent le sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Lire une œuvre en classe — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
               "options": [
                 "Ce qui est montré et comment c'est organisé",
                 "Le contexte dans lequel l'image circule",
                 "Uniquement la signature sans regarder l'œuvre",
                 "Le format du cahier de brouillon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Forme, contenu et contexte construisent le sens."
+              "question": "Lire une œuvre en classe — Pour lire une image en arts plastiques, on s'intéresse notamment à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'image communique par le visible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — Une image fixe peut transmettre…",
               "options": [
                 "Un message ou une émotion",
                 "Uniquement du bruit",
                 "Un volume réel",
                 "Une perspective obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'image communique par le visible."
+              "question": "Lire une œuvre en classe — Une image fixe peut transmettre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Couper le cadre oriente le regard.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — Le cadrage…",
               "options": [
                 "Décide ce qui entre dans le champ",
                 "Supprime la composition",
                 "Efface la lumière",
                 "Remplace le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couper le cadre oriente le regard."
+              "question": "Lire une œuvre en classe — Le cadrage…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La pub mêle codes visuels et mots.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — Une affiche combine souvent…",
               "options": [
                 "Image, texte et symboles",
                 "Seulement de la sculpture",
                 "Un ready-made sans sens",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "La pub mêle codes visuels et mots."
+              "question": "Lire une œuvre en classe — Une affiche combine souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La description précède l'interprétation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — Décrire une image, c'est…",
               "options": [
                 "Nommer formes, couleurs et sujets visibles",
                 "Deviner sans observer",
                 "Ignorer le fond",
                 "Confondre copie et original"
               ],
-              "correctAnswers": [0],
-              "explanation": "La description précède l'interprétation."
+              "question": "Lire une œuvre en classe — Décrire une image, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Une forme peut en suggérer une autre.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — Une métaphore visuelle…",
               "options": [
                 "Fait lire une idée par une forme",
                 "Efface le message",
                 "Interdit la couleur",
                 "Supprime le spectateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une forme peut en suggérer une autre."
+              "question": "Lire une œuvre en classe — Une métaphore visuelle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Iconographie = thèmes et attributs visibles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — L'iconographie étudie…",
               "options": [
                 "Les sujets et symboles représentés",
                 "Le prix du cadre",
                 "La température de l'atelier",
                 "Le poids du chevalet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Iconographie = thèmes et attributs visibles."
+              "question": "Lire une œuvre en classe — L'iconographie étudie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La comparaison affine la lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — Comparer deux images…",
               "options": [
                 "Met en évidence ressemblances et différences",
                 "Interdit l'analyse",
                 "Supprime le titre",
                 "Efface la perspective"
               ],
-              "correctAnswers": [0],
-              "explanation": "La comparaison affine la lecture."
+              "question": "Lire une œuvre en classe — Comparer deux images…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le titre est un indice de sens.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — Le titre d'une œuvre…",
               "options": [
                 "Peut orienter la compréhension",
                 "Remplace toujours l'image",
                 "Supprime les symboles",
                 "Interdit le détournement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le titre est un indice de sens."
+              "question": "Lire une œuvre en classe — Le titre d'une œuvre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Lecture et pratique se complètent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Lire une œuvre en classe — En 3e, image et signification…",
               "options": [
                 "Se travaillent par observation et création",
                 "Excluent le contexte",
                 "Ignorent le message",
                 "Se limitent au copier-coller"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture et pratique se complètent."
+              "question": "Lire une œuvre en classe — En 3e, image et signification…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lire une œuvre en classe"
         }
-      ]
+      ],
+      "title": "Image et signification"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Détournement",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Qu'est-ce que le détournement ?",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Qu'est-ce que le détournement ? — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Qu'est-ce que le détournement ? — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Qu'est-ce que le détournement ? — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Qu'est-ce que le détournement ? — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Qu'est-ce que le détournement ? — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Qu'est-ce que le détournement ? — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Qu'est-ce que le détournement ? — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Qu'est-ce que le détournement ? — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Qu'est-ce que le détournement ? — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Qu'est-ce que le détournement ? — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Qu'est-ce que le détournement ? — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Qu'est-ce que le détournement ? — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Qu'est-ce que le détournement ?"
         },
         {
           "id": "q02",
-          "title": "Collage et recomposition",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Collage et recomposition — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Collage et recomposition — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Collage et recomposition (2) — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Collage et recomposition (2) — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Collage et recomposition (2) — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Collage et recomposition (2) — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Collage et recomposition (2) — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Collage et recomposition (2) — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Collage et recomposition (2) — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Collage et recomposition (2) — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Collage et recomposition (2) — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Collage et recomposition (2) — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Collage et recomposition"
         },
         {
           "id": "q03",
-          "title": "Ready-made et objet déplacé",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Ready-made et objet déplacé — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Ready-made et objet déplacé — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Ready-made et objet déplacé (3) — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Ready-made et objet déplacé (3) — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Ready-made et objet déplacé (3) — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Ready-made et objet déplacé (3) — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Ready-made et objet déplacé (3) — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Ready-made et objet déplacé (3) — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Ready-made et objet déplacé (3) — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Ready-made et objet déplacé (3) — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Ready-made et objet déplacé (3) — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Ready-made et objet déplacé (3) — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ready-made et objet déplacé"
         },
         {
           "id": "q04",
-          "title": "Pop art et images de masse",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pop art et images de masse — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Pop art et images de masse — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Pop art et images de masse — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Pop art et images de masse — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Pop art et images de masse — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Pop art et images de masse — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Pop art et images de masse — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Pop art et images de masse — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Pop art et images de masse — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Pop art et images de masse — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Pop art et images de masse — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Pop art et images de masse — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Pop art et images de masse"
         },
         {
           "id": "q05",
-          "title": "Série, répétition, variation",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Série, répétition, variation — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Série, répétition, variation — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Série, répétition, variation (2) — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Série, répétition, variation (2) — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Série, répétition, variation (2) — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Série, répétition, variation (2) — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Série, répétition, variation (2) — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Série, répétition, variation (2) — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Série, répétition, variation (2) — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Série, répétition, variation (2) — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Série, répétition, variation (2) — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Série, répétition, variation (2) — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Série, répétition, variation"
         },
         {
           "id": "q06",
-          "title": "Texte et image détournés",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Texte et image détournés — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Texte et image détournés — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Texte et image détournés (3) — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Texte et image détournés (3) — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Texte et image détournés (3) — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Texte et image détournés (3) — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Texte et image détournés (3) — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Texte et image détournés (3) — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Texte et image détournés (3) — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Texte et image détournés (3) — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Texte et image détournés (3) — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Texte et image détournés (3) — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Texte et image détournés"
         },
         {
           "id": "q07",
-          "title": "Publicité et subversion",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Publicité et subversion — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Publicité et subversion — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Publicité et subversion — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Publicité et subversion — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Publicité et subversion — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Publicité et subversion — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Publicité et subversion — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Publicité et subversion — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Publicité et subversion — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Publicité et subversion — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Publicité et subversion — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Publicité et subversion — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Publicité et subversion — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Publicité et subversion"
         },
         {
           "id": "q08",
-          "title": "Citation et remix visuel",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Citation et remix visuel — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Citation et remix visuel — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Citation et remix visuel (2) — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Citation et remix visuel (2) — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Citation et remix visuel (2) — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Citation et remix visuel (2) — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Citation et remix visuel (2) — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Citation et remix visuel (2) — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Citation et remix visuel (2) — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Citation et remix visuel (2) — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Citation et remix visuel (2) — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Citation et remix visuel (2) — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Citation et remix visuel"
         },
         {
           "id": "q09",
-          "title": "Art engagé et message",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Art engagé et message — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Art engagé et message — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Art engagé et message (3) — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Art engagé et message (3) — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Art engagé et message (3) — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Art engagé et message (3) — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Art engagé et message (3) — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Art engagé et message (3) — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Art engagé et message (3) — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Art engagé et message (3) — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Art engagé et message (3) — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Art engagé et message (3) — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Art engagé et message"
         },
         {
           "id": "q10",
-          "title": "Projet : créer un détournement",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Projet : créer un détournement — Le détournement en arts plastiques consiste souvent à…",
               "options": [
                 "Modifier le sens en changeant contexte ou éléments",
                 "Réutiliser des images ou objets existants autrement",
                 "Reproduire à l'identique sans intention",
                 "Supprimer tout regard critique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Déplacer, couper ou recomposer crée un nouvel écart de sens."
+              "question": "Projet : créer un détournement — Le détournement en arts plastiques consiste souvent à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le collage recombine des sources.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Un collage détourné…",
               "options": [
                 "Rassemble des fragments pour un nouveau sens",
                 "Interdit la composition",
                 "Supprime la couleur",
                 "Efface le message"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le collage recombine des sources."
+              "question": "Projet : créer un détournement — Un collage détourné…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'objet banal devient œuvre par le déplacement.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Le ready-made…",
               "options": [
                 "Déplace un objet usuel dans un autre contexte",
                 "Est toujours une peinture",
                 "Supprime l'idée de choix",
                 "Interdit l'humour"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'objet banal devient œuvre par le déplacement."
+              "question": "Projet : créer un détournement — Le ready-made…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Logos, comics et pub nourrissent la pop art.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — La pop art s'inspire souvent…",
               "options": [
                 "De la culture visuelle de masse",
                 "Uniquement du paysage",
                 "De la gravure seule",
                 "D'aucune image connue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Logos, comics et pub nourrissent la pop art."
+              "question": "Projet : créer un détournement — La pop art s'inspire souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La subversion joue sur l'écart attendu/réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Subvertir une publicité, c'est…",
               "options": [
                 "Renverser ou critiquer son message",
                 "La recopier sans changement",
                 "Supprimer toute image",
                 "Ignorer le public"
               ],
-              "correctAnswers": [0],
-              "explanation": "La subversion joue sur l'écart attendu/réel."
+              "question": "Projet : créer un détournement — Subvertir une publicité, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La citation crée un dialogue avec l'original.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Citer une œuvre dans un détournement…",
               "options": [
                 "Assume une référence visible",
                 "Efface l'auteur cité",
                 "Interdit le sens",
                 "Remplace la technique"
               ],
-              "correctAnswers": [0],
-              "explanation": "La citation crée un dialogue avec l'original."
+              "question": "Projet : créer un détournement — Citer une œuvre dans un détournement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Texte et image peuvent se contredire.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Mélanger texte et image détournés…",
               "options": [
                 "Peut créer un décalage ironique",
                 "Supprime la lecture",
                 "Interdit le collage",
                 "Efface le symbole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Texte et image peuvent se contredire."
+              "question": "Projet : créer un détournement — Mélanger texte et image détournés…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition et variation structurent le sens.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Une série d'images répétées…",
               "options": [
                 "Insiste ou varie un motif",
                 "Supprime la composition",
                 "Interdit le message",
                 "Efface le regard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition et variation structurent le sens."
+              "question": "Projet : créer un détournement — Une série d'images répétées…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En classe, on documente ses emprunts.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Créer un détournement responsable…",
               "options": [
                 "Indique ses sources et reste respectueux en classe",
                 "Vole sans mention",
                 "Supprime le contexte",
                 "Ignore l'intention"
               ],
-              "correctAnswers": [0],
-              "explanation": "En classe, on documente ses emprunts."
+              "question": "Projet : créer un détournement — Créer un détournement responsable…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pastiche = style ; détournement = sens décalé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Projet : créer un détournement — Le détournement et le pastiche…",
               "options": [
                 "Ne sont pas identiques : l'un change le sens, l'autre imite le style",
                 "Sont strictement la même chose",
                 "Excluent la couleur",
                 "Interdisent le collage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pastiche = style ; détournement = sens décalé."
+              "question": "Projet : créer un détournement — Le détournement et le pastiche…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Projet : créer un détournement"
         }
-      ]
+      ],
+      "title": "Détournement"
     }
-  ]
+  ],
+  "year": "3e"
 }

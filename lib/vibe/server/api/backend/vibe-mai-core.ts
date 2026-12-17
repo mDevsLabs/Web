@@ -13,6 +13,7 @@
  */
 
 import { getDb } from "./config";
+import { canRunLazySchemaEnsure } from "./schema-ensure";
 import { getStorageNodes } from "./storage";
 import { stripHtmlTags, visibilityFilter } from "./vibe-posts-core";
 
@@ -301,7 +302,7 @@ export async function getOpenRouterKey(
 // idempotemment au démarrage: le migrateur n'exécute pas les SQL) ──
 let maiTablesReady = false;
 export async function ensureMAIConversations() {
-  if (maiTablesReady) return;
+  if (maiTablesReady || !canRunLazySchemaEnsure()) return;
   try {
     const sql = getDb();
     await sql`

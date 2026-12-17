@@ -527,6 +527,7 @@ export function TabNavItem(
             {(directory) => (
               <SessionTabAvatarView
                 project={project()}
+                projectID={props.session?.projectID}
                 directory={directory()}
                 unread={false}
                 label={props.shortcut?.toString()}

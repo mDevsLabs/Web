@@ -1,1678 +1,1899 @@
 {
+  "flashcards": [
+    {
+      "answer": "أُمّ / أَب",
+      "hint": "أُمّ signifie « mère » et أَب « père » ; ce sont les deux parents directs.",
+      "id": "terminale-arabe-02-fc-1",
+      "question": "Quels mots arabes désignent des parents proches ?"
+    },
+    {
+      "answer": "مدرسة / فصل",
+      "hint": "مدرسة = école ; فصل = salle de classe.",
+      "id": "terminale-arabe-02-fc-2",
+      "question": "Quels mots renvoient à l'école ou à la classe ?"
+    },
+    {
+      "answer": "رياضة / سباحة",
+      "hint": "رياضة = sport ; سباحة = natation.",
+      "id": "terminale-arabe-02-fc-3",
+      "question": "Quels mots évoquent des loisirs actifs ?"
+    },
+    {
+      "answer": "أستيقظ / أتناول الفطور",
+      "hint": "أستيقظ = je me réveille ; أتناول الفطور = je prends le petit-déjeuner.",
+      "id": "terminale-arabe-02-fc-4",
+      "question": "Quels verbes décrivent le matin typique ?"
+    }
+  ],
   "id": "terminale-arabe-02",
-  "year": "terminale",
-  "subject": "arabe",
-  "title": "Le quotidien",
   "order": 2,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Famille, école et loisirs » et « Décrire et raconter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Famille, école et loisirs",
+      "Unité 2 — Décrire et raconter",
+      "أُمّ signifie « mère » et أَب « père » ; ce sont les deux parents directs.",
+      "مدرسة = école ; فصل = salle de classe.",
+      "رياضة = sport ; سباحة = natation."
+    ],
+    "summary": "Synthèse de Arabe (terminale) sur « Le quotidien » : Famille, école et loisirs et Décrire et raconter.",
+    "title": "Le quotidien"
+  },
+  "title": "Le quotidien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Famille, école et loisirs",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Vocabulaire familial",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots arabes désignent des parents proches ?",
-              "options": ["أُمّ", "مكتبة", "أَب", "مطعم"],
               "correctAnswers": [0, 2],
-              "explanation": "أُمّ signifie « mère » et أَب « père » ; ce sont les deux parents directs."
+              "explanation": "أُمّ signifie « mère » et أَب « père » ; ce sont les deux parents directs.",
+              "id": "q1",
+              "options": ["أُمّ", "مكتبة", "أَب", "مطعم"],
+              "question": "Quels mots arabes désignent des parents proches ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Comment dit-on « frère » en arabe standard ?",
+              "correctAnswers": [0],
+              "explanation": "أَخ est le terme courant pour « frère » ; أُخت est « sœur ».",
+              "id": "q2",
               "options": ["أَخ", "أُخت", "عَمّ", "خال"],
-              "correctAnswers": [0],
-              "explanation": "أَخ est le terme courant pour « frère » ; أُخت est « sœur »."
+              "question": "Comment dit-on « frère » en arabe standard ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot جَدّ correspond à :",
+              "correctAnswers": [1],
+              "explanation": "جَدّ désigne le grand-père ; la grand-mère se dit جَدَّة.",
+              "id": "q3",
               "options": ["grand-mère", "grand-père", "oncle", "cousin"],
-              "correctAnswers": [1],
-              "explanation": "جَدّ désigne le grand-père ; la grand-mère se dit جَدَّة."
+              "question": "Le mot جَدّ correspond à :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Quelle est la traduction de « famille » ?",
+              "correctAnswers": [1],
+              "explanation": "عائلة / أسرة signifient « famille » selon le registre.",
+              "id": "q4",
               "options": ["مدرسة", "عائلة", "صديق", "جارة"],
-              "correctAnswers": [1],
-              "explanation": "عائلة / أسرة signifient « famille » selon le registre."
+              "question": "Quelle est la traduction de « famille » ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le pluriel de « ابن » (fils) est :",
+              "correctAnswers": [1],
+              "explanation": "Le pluriel masculin sound de « fils » est أبناء.",
+              "id": "q5",
               "options": ["بنات", "أبناء", "إخوة", "أمهات"],
-              "correctAnswers": [1],
-              "explanation": "Le pluriel masculin sound de « fils » est أبناء."
+              "question": "Le pluriel de « ابن » (fils) est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ma sœur » se dit :",
+              "correctAnswers": [1],
+              "explanation": "أُخت + pronom possessif -ي donne « ma sœur ».",
+              "id": "q6",
               "options": ["أَخي", "أُختي", "أَبي", "زوجي"],
-              "correctAnswers": [1],
-              "explanation": "أُخت + pronom possessif -ي donne « ma sœur »."
+              "question": "« Ma sœur » se dit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot زَوج signifie :",
-              "options": ["ami", "voisin", "époux", "enfant"],
               "correctAnswers": [2],
-              "explanation": "زَوج = époux ; زَوجة = épouse."
+              "explanation": "زَوج = époux ; زَوجة = épouse.",
+              "id": "q7",
+              "options": ["ami", "voisin", "époux", "enfant"],
+              "question": "Le mot زَوج signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Comment traduire « les enfants » (masculin pluriel) ?",
+              "correctAnswers": [0],
+              "explanation": "أطفال / أولاد désignent les enfants au quotidien.",
+              "id": "q8",
               "options": ["أطفال", "كبار", "آباء", "أجداد"],
-              "correctAnswers": [0],
-              "explanation": "أطفال / أولاد désignent les enfants au quotidien."
+              "question": "Comment traduire « les enfants » (masculin pluriel) ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le terme « oncle paternel » est :",
-              "options": ["خال", "عَمّ", "ابن", "جَدّ"],
               "correctAnswers": [1],
-              "explanation": "عَمّ = oncle du côté du père ; خال du côté de la mère."
+              "explanation": "عَمّ = oncle du côté du père ; خال du côté de la mère.",
+              "id": "q9",
+              "options": ["خال", "عَمّ", "ابن", "جَدّ"],
+              "question": "Le terme « oncle paternel » est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Notre maison » s'exprime avec :",
-              "options": ["بيتنا", "بيتكم", "بيته", "بيتها"],
               "correctAnswers": [0],
-              "explanation": "بيت + -نا = « notre maison » (1re personne du pluriel)."
+              "explanation": "بيت + -نا = « notre maison » (1re personne du pluriel).",
+              "id": "q10",
+              "options": ["بيتنا", "بيتكم", "بيته", "بيتها"],
+              "question": "« Notre maison » s'exprime avec :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vocabulaire familial"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "À l'école",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots renvoient à l'école ou à la classe ?",
-              "options": ["مدرسة", "فصل", "مطبخ", "حديقة"],
               "correctAnswers": [0, 1],
-              "explanation": "مدرسة = école ; فصل = salle de classe."
+              "explanation": "مدرسة = école ; فصل = salle de classe.",
+              "id": "q1",
+              "options": ["مدرسة", "فصل", "مطبخ", "حديقة"],
+              "question": "Quels mots renvoient à l'école ou à la classe ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Professeur » (m.) s'écrit le plus souvent :",
-              "options": ["طالب", "مُعَلِّم", "كتاب", "قلم"],
               "correctAnswers": [1],
-              "explanation": "مُعَلِّم / أُستاذ désignent l'enseignant."
+              "explanation": "مُعَلِّم / أُستاذ désignent l'enseignant.",
+              "id": "q2",
+              "options": ["طالب", "مُعَلِّم", "كتاب", "قلم"],
+              "question": "« Professeur » (m.) s'écrit le plus souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot طالب signifie :",
+              "correctAnswers": [0],
+              "explanation": "طالب / طالبة = élève (m./f.).",
+              "id": "q3",
               "options": ["élève", "crayon", "table", "cours"],
-              "correctAnswers": [0],
-              "explanation": "طالب / طالبة = élève (m./f.)."
+              "question": "Le mot طالب signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Devoir » (scolaire) se traduit souvent par :",
+              "correctAnswers": [0],
+              "explanation": "واجب منزلي = devoirs à la maison.",
+              "id": "q4",
               "options": ["واجب", "لعبة", "فطور", "سفر"],
-              "correctAnswers": [0],
-              "explanation": "واجب منزلي = devoirs à la maison."
+              "question": "« Devoir » (scolaire) se traduit souvent par :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Quel mot désigne « leçon » ?",
+              "correctAnswers": [0],
+              "explanation": "درس = leçon / cours.",
+              "id": "q5",
               "options": ["درس", "ليل", "باب", "شارع"],
-              "correctAnswers": [0],
-              "explanation": "درس = leçon / cours."
+              "question": "Quel mot désigne « leçon » ?",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Bibliothèque » en arabe :",
+              "correctAnswers": [0],
+              "explanation": "مكتبة = bibliothèque (ou librairie selon le contexte).",
+              "id": "q6",
               "options": ["مكتبة", "مستشفى", "مسجد", "مطار"],
-              "correctAnswers": [0],
-              "explanation": "مكتبة = bibliothèque (ou librairie selon le contexte)."
+              "question": "« Bibliothèque » en arabe :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot امتحان signifie :",
+              "correctAnswers": [0],
+              "explanation": "امتحان / اختبار = examen, contrôle.",
+              "id": "q7",
               "options": ["examen", "vacances", "récréation", "cantine"],
-              "correctAnswers": [0],
-              "explanation": "امتحان / اختبار = examen, contrôle."
+              "question": "Le mot امتحان signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je lis » à la 1re personne :",
+              "correctAnswers": [0],
+              "explanation": "أقرأ = je lis (présent de قَرَأَ).",
+              "id": "q8",
               "options": ["أقرأ", "يقرأ", "تقرأ", "نقرأ"],
-              "correctAnswers": [0],
-              "explanation": "أقرأ = je lis (présent de قَرَأَ)."
+              "question": "« Je lis » à la 1re personne :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Stylo » se dit :",
+              "correctAnswers": [0],
+              "explanation": "قلم = stylo / crayon ; قلم حبر = stylo à encre.",
+              "id": "q9",
               "options": ["قلم", "كرسي", "نافذة", "سقف"],
-              "correctAnswers": [0],
-              "explanation": "قلم = stylo / crayon ; قلم حبر = stylo à encre."
+              "question": "« Stylo » se dit :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "La matière « mathématiques » :",
-              "options": ["رياضيات", "تاريخ", "جغرافيا", "فن"],
               "correctAnswers": [0],
-              "explanation": "رياضيات = mathématiques."
+              "explanation": "رياضيات = mathématiques.",
+              "id": "q10",
+              "options": ["رياضيات", "تاريخ", "جغرافيا", "فن"],
+              "question": "La matière « mathématiques » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "À l'école"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Loisirs et sport",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots évoquent des loisirs actifs ?",
-              "options": ["رياضة", "سباحة", "واجب", "امتحان"],
               "correctAnswers": [0, 1],
-              "explanation": "رياضة = sport ; سباحة = natation."
+              "explanation": "رياضة = sport ; سباحة = natation.",
+              "id": "q1",
+              "options": ["رياضة", "سباحة", "واجب", "امتحان"],
+              "question": "Quels mots évoquent des loisirs actifs ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je joue au football » contient le verbe :",
+              "correctAnswers": [0],
+              "explanation": "لَعِبَ → ألعب = je joue.",
+              "id": "q2",
               "options": ["ألعب", "آكل", "أنام", "أكتب"],
-              "correctAnswers": [0],
-              "explanation": "لَعِبَ → ألعب = je joue."
+              "question": "« Je joue au football » contient le verbe :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot سينما signifie :",
+              "correctAnswers": [0],
+              "explanation": "سينما / مُسْتَقْرَ سينمائي = cinéma.",
+              "id": "q3",
               "options": ["cinéma", "théâtre", "musée", "parc"],
-              "correctAnswers": [0],
-              "explanation": "سينما / مُسْتَقْرَ سينمائي = cinéma."
+              "question": "Le mot سينما signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Musique » :",
+              "correctAnswers": [0],
+              "explanation": "موسيقى = musique.",
+              "id": "q4",
               "options": ["موسيقى", "طبخ", "نوم", "دراسة"],
-              "correctAnswers": [0],
-              "explanation": "موسيقى = musique."
+              "question": "« Musique » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je regarde la télévision » :",
+              "correctAnswers": [0],
+              "explanation": "شاهَدَ → أشاهد ; التلفاز = télévision.",
+              "id": "q5",
               "options": [
                 "أشاهد التلفاز",
                 "أغسل الصحون",
                 "أذهب إلى المدرسة",
                 "أقرأ القرآن فقط"
               ],
-              "correctAnswers": [0],
-              "explanation": "شاهَدَ → أشاهد ; التلفاز = télévision."
+              "question": "« Je regarde la télévision » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot رحلة signifie souvent :",
+              "correctAnswers": [0],
+              "explanation": "رحلة = voyage, excursion.",
+              "id": "q6",
               "options": ["voyage / sortie", "colère", "maladie", "guerre"],
-              "correctAnswers": [0],
-              "explanation": "رحلة = voyage, excursion."
+              "question": "Le mot رحلة signifie souvent :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Parc » / jardin public :",
+              "correctAnswers": [0],
+              "explanation": "حديقة = jardin, parc.",
+              "id": "q7",
               "options": ["حديقة", "مطبخ", "سجن", "مصنع"],
-              "correctAnswers": [0],
-              "explanation": "حديقة = jardin, parc."
+              "question": "« Parc » / jardin public :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je nage » :",
+              "correctAnswers": [0],
+              "explanation": "سَبَحَ → أسبح = je nage.",
+              "id": "q8",
               "options": ["أسبح", "أجري", "أرسم", "أغني"],
-              "correctAnswers": [0],
-              "explanation": "سَبَحَ → أسبح = je nage."
+              "question": "« Je nage » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot لعبة signifie :",
+              "correctAnswers": [0],
+              "explanation": "لعبة = jeu ; لَعِب = jouer.",
+              "id": "q9",
               "options": ["jeu", "pain", "route", "pluie"],
-              "correctAnswers": [0],
-              "explanation": "لعبة = jeu ; لَعِب = jouer."
+              "question": "Le mot لعبة signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Dessin / peinture » (activité) :",
-              "options": ["رسم", "طبخ", "غسيل", "بيع"],
               "correctAnswers": [0],
-              "explanation": "رسم = dessin ; يرسم = il dessine."
+              "explanation": "رسم = dessin ; يرسم = il dessine.",
+              "id": "q10",
+              "options": ["رسم", "طبخ", "غسيل", "بيع"],
+              "question": "« Dessin / peinture » (activité) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loisirs et sport"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Routine quotidienne",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels verbes décrivent le matin typique ?",
-              "options": ["أستيقظ", "أتناول الفطور", "أنام", "أحلم"],
               "correctAnswers": [0, 1],
-              "explanation": "أستيقظ = je me réveille ; أتناول الفطور = je prends le petit-déjeuner."
+              "explanation": "أستيقظ = je me réveille ; أتناول الفطور = je prends le petit-déjeuner.",
+              "id": "q1",
+              "options": ["أستيقظ", "أتناول الفطور", "أنام", "أحلم"],
+              "question": "Quels verbes décrivent le matin typique ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je me lève » :",
+              "correctAnswers": [0],
+              "explanation": "قامَ → أقوم = je me lève.",
+              "id": "q2",
               "options": ["أقوم", "أجلس", "أنام", "أبكي"],
-              "correctAnswers": [0],
-              "explanation": "قامَ → أقوم = je me lève."
+              "question": "« Je me lève » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot صباح signifie :",
+              "correctAnswers": [0],
+              "explanation": "صباح = matin ; صباح الخير = bonjour.",
+              "id": "q3",
               "options": ["matin", "soir", "nuit", "midi"],
-              "correctAnswers": [0],
-              "explanation": "صباح = matin ; صباح الخير = bonjour."
+              "question": "Le mot صباح signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Dîner / souper » (repas du soir) :",
+              "correctAnswers": [0],
+              "explanation": "عشاء = dîner ; غداء = déjeuner ; فطور = petit-déjeuner.",
+              "id": "q4",
               "options": ["عشاء", "فطور", "غداء", "حلوى"],
-              "correctAnswers": [0],
-              "explanation": "عشاء = dîner ; غداء = déjeuner ; فطور = petit-déjeuner."
+              "question": "« Dîner / souper » (repas du soir) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je vais au lit » :",
+              "correctAnswers": [0],
+              "explanation": "الفراش / السرير = lit.",
+              "id": "q5",
               "options": [
                 "أذهب إلى الفراش",
                 "أذهب إلى السوق",
                 "أذهب إلى الشاطئ",
                 "أذهب إلى العمل"
               ],
-              "correctAnswers": [0],
-              "explanation": "الفراش / السرير = lit."
+              "question": "« Je vais au lit » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot دائماً signifie :",
+              "correctAnswers": [0],
+              "explanation": "دائماً = toujours ; أبداً = jamais.",
+              "id": "q6",
               "options": ["toujours", "jamais", "parfois", "hier"],
-              "correctAnswers": [0],
-              "explanation": "دائماً = toujours ; أبداً = jamais."
+              "question": "Le mot دائماً signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Souvent » :",
+              "correctAnswers": [0],
+              "explanation": "غالباً / كثيراً = souvent.",
+              "id": "q7",
               "options": ["غالباً", "أبداً", "مرة واحدة", "أمس"],
-              "correctAnswers": [0],
-              "explanation": "غالباً / كثيراً = souvent."
+              "question": "« Souvent » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je me brosse les dents » utilise :",
+              "correctAnswers": [0],
+              "explanation": "فرشاة = brosse ; يفرش = il brosse.",
+              "id": "q8",
               "options": ["أفرش", "آكل", "أشرب", "أركض"],
-              "correctAnswers": [0],
-              "explanation": "فرشاة = brosse ; يفرش = il brosse."
+              "question": "« Je me brosse les dents » utilise :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot مساء signifie :",
+              "correctAnswers": [0],
+              "explanation": "مساء = soir ; مساء الخير = bonsoir.",
+              "id": "q9",
               "options": ["soir", "aube", "hiver", "printemps"],
-              "correctAnswers": [0],
-              "explanation": "مساء = soir ; مساء الخير = bonsoir."
+              "question": "Le mot مساء signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Aujourd'hui » :",
-              "options": ["اليوم", "غداً", "أمس", "الأسبوع"],
               "correctAnswers": [0],
-              "explanation": "اليوم = aujourd'hui ; غداً = demain ; أمس = hier."
+              "explanation": "اليوم = aujourd'hui ; غداً = demain ; أمس = hier.",
+              "id": "q10",
+              "options": ["اليوم", "غداً", "أمس", "الأسبوع"],
+              "question": "« Aujourd'hui » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Routine quotidienne"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Maison et quartier",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots désignent des pièces ou espaces de la maison ?",
-              "options": ["مطبخ", "غرفة", "مطار", "ميناء"],
               "correctAnswers": [0, 1],
-              "explanation": "مطبخ = cuisine ; غرفة = chambre / pièce."
+              "explanation": "مطبخ = cuisine ; غرفة = chambre / pièce.",
+              "id": "q1",
+              "options": ["مطبخ", "غرفة", "مطار", "ميناء"],
+              "question": "Quels mots désignent des pièces ou espaces de la maison ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Salon / séjour » :",
+              "correctAnswers": [0],
+              "explanation": "صالة = salon ; مجلس = salon de réception.",
+              "id": "q2",
               "options": ["صالة", "حمام", "سقف", "جدار"],
-              "correctAnswers": [0],
-              "explanation": "صالة = salon ; مجلس = salon de réception."
+              "question": "« Salon / séjour » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot جار signifie :",
+              "correctAnswers": [0],
+              "explanation": "جار / جارة = voisin / voisine.",
+              "id": "q3",
               "options": ["voisin", "voleur", "médecin", "pilot"],
-              "correctAnswers": [0],
-              "explanation": "جار / جارة = voisin / voisine."
+              "question": "Le mot جار signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Rue » :",
+              "correctAnswers": [0],
+              "explanation": "شارع = rue.",
+              "id": "q4",
               "options": ["شارع", "بحر", "جبل", "سماء"],
-              "correctAnswers": [0],
-              "explanation": "شارع = rue."
+              "question": "« Rue » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Marché » :",
+              "correctAnswers": [0],
+              "explanation": "سوق = marché.",
+              "id": "q5",
               "options": ["سوق", "مدرسة", "مسجد", "مكتب"],
-              "correctAnswers": [0],
-              "explanation": "سوق = marché."
+              "question": "« Marché » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot باب signifie :",
+              "correctAnswers": [0],
+              "explanation": "باب = porte ; نافذة = fenêtre.",
+              "id": "q6",
               "options": ["porte", "fenêtre", "toit", "sol"],
-              "correctAnswers": [0],
-              "explanation": "باب = porte ; نافذة = fenêtre."
+              "question": "Le mot باب signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Salle de bain » :",
+              "correctAnswers": [0],
+              "explanation": "حمام = salle de bain / bain.",
+              "id": "q7",
               "options": ["حمام", "مطبخ", "مخزن", "شرفة"],
-              "correctAnswers": [0],
-              "explanation": "حمام = salle de bain / bain."
+              "question": "« Salle de bain » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Balcon » :",
+              "correctAnswers": [0],
+              "explanation": "شرفة / بلكونة = balcon.",
+              "id": "q8",
               "options": ["شرفة", "قبو", "سرداب", "ممر"],
-              "correctAnswers": [0],
-              "explanation": "شرفة / بلكونة = balcon."
+              "question": "« Balcon » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot مدينة signifie :",
+              "correctAnswers": [0],
+              "explanation": "مدينة = ville ; قرية = village.",
+              "id": "q9",
               "options": ["ville", "village", "pays", "continent"],
-              "correctAnswers": [0],
-              "explanation": "مدينة = ville ; قرية = village."
+              "question": "Le mot مدينة signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Proche / près de » (préposition) :",
-              "options": ["قريب من", "بعيد عن", "فوق", "تحت"],
               "correctAnswers": [0],
-              "explanation": "قريب من = près de ; بعيد عن = loin de."
+              "explanation": "قريب من = près de ; بعيد عن = loin de.",
+              "id": "q10",
+              "options": ["قريب من", "بعيد عن", "فوق", "تحت"],
+              "question": "« Proche / près de » (préposition) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Maison et quartier"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Nourriture et repas",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels aliments de base sont courants au quotidien ?",
-              "options": ["خبز", "ماء", "حاسوب", "كرسي"],
               "correctAnswers": [0, 1],
-              "explanation": "خبز = pain ; ماء = eau."
+              "explanation": "خبز = pain ; ماء = eau.",
+              "id": "q1",
+              "options": ["خبز", "ماء", "حاسوب", "كرسي"],
+              "question": "Quels aliments de base sont courants au quotidien ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je mange » :",
+              "correctAnswers": [0],
+              "explanation": "أكلَ → آكل = je mange.",
+              "id": "q2",
               "options": ["آكل", "أشرب", "أنام", "أمشي"],
-              "correctAnswers": [0],
-              "explanation": "أكلَ → آكل = je mange."
+              "question": "« Je mange » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot فاكهة signifie :",
+              "correctAnswers": [0],
+              "explanation": "فاكهة = fruit ; خضار = légumes.",
+              "id": "q3",
               "options": ["fruit", "légume", "viande", "poisson"],
-              "correctAnswers": [0],
-              "explanation": "فاكهة = fruit ; خضار = légumes."
+              "question": "Le mot فاكهة signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Thé » :",
+              "correctAnswers": [0],
+              "explanation": "شاي = thé ; قهوة = café.",
+              "id": "q4",
               "options": ["شاي", "قهوة", "حليب", "عصير"],
-              "correctAnswers": [0],
-              "explanation": "شاي = thé ; قهوة = café."
+              "question": "« Thé » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot مطعم signifie :",
+              "correctAnswers": [0],
+              "explanation": "مطعم = restaurant.",
+              "id": "q5",
               "options": ["restaurant", "hôpital", "banque", "poste"],
-              "correctAnswers": [0],
-              "explanation": "مطعم = restaurant."
+              "question": "Le mot مطعم signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Délicieux » (m.) :",
+              "correctAnswers": [0],
+              "explanation": "لذيذ = délicieux ; طيب aussi pour la nourriture.",
+              "id": "q6",
               "options": ["لذيذ", "كريه", "بارد", "قديم"],
-              "correctAnswers": [0],
-              "explanation": "لذيذ = délicieux ; طيب aussi pour la nourriture."
+              "question": "« Délicieux » (m.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« J'ai faim » :",
+              "correctAnswers": [0],
+              "explanation": "جائع = affamé ; عطشان = assoiffé.",
+              "id": "q7",
               "options": ["أنا جائع", "أنا عطشان", "أنا سعيد", "أنا متعب"],
-              "correctAnswers": [0],
-              "explanation": "جائع = affamé ; عطشان = assoiffé."
+              "question": "« J'ai faim » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot طبخ signifie :",
+              "correctAnswers": [0],
+              "explanation": "طبخ = cuisson / cuisine ; يطبخ = il cuisine.",
+              "id": "q8",
               "options": ["cuisine (action)", "lavage", "course", "lecture"],
-              "correctAnswers": [0],
-              "explanation": "طبخ = cuisson / cuisine ; يطبخ = il cuisine."
+              "question": "Le mot طبخ signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Riz » :",
+              "correctAnswers": [0],
+              "explanation": "أرز = riz.",
+              "id": "q9",
               "options": ["أرز", "دجاج", "جبن", "بيض"],
-              "correctAnswers": [0],
-              "explanation": "أرز = riz."
+              "question": "« Riz » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Invite / invité » (à table) :",
-              "options": ["ضيف", "عدو", "غريب", "لص"],
               "correctAnswers": [0],
-              "explanation": "ضيف = invité ; ضيافة = hospitalité."
+              "explanation": "ضيف = invité ; ضيافة = hospitalité.",
+              "id": "q10",
+              "options": ["ضيف", "عدو", "غريب", "لص"],
+              "question": "« Invite / invité » (à table) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nourriture et repas"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Relations et sentiments",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels mots expriment des sentiments positifs courants ?",
-              "options": ["سعيد", "محب", "غاضب", "حزين"],
               "correctAnswers": [0, 1],
-              "explanation": "سعيد = heureux ; محب = affectionné / qui aime."
+              "explanation": "سعيد = heureux ; محب = affectionné / qui aime.",
+              "id": "q1",
+              "options": ["سعيد", "محب", "غاضب", "حزين"],
+              "question": "Quels mots expriment des sentiments positifs courants ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ami » (m.) :",
+              "correctAnswers": [0],
+              "explanation": "صديق = ami ; صديقة = amie.",
+              "id": "q2",
               "options": ["صديق", "عدو", "غريب", "زبون"],
-              "correctAnswers": [0],
-              "explanation": "صديق = ami ; صديقة = amie."
+              "question": "« Ami » (m.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot حب signifie :",
+              "correctAnswers": [0],
+              "explanation": "حب = amour ; كره = haine.",
+              "id": "q3",
               "options": ["amour", "haine", "peur", "colère"],
-              "correctAnswers": [0],
-              "explanation": "حب = amour ; كره = haine."
+              "question": "Le mot حب signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je suis triste » :",
+              "correctAnswers": [0],
+              "explanation": "حزين = triste.",
+              "id": "q4",
               "options": ["أنا حزين", "أنا غني", "أنا طويل", "أنا سريع"],
-              "correctAnswers": [0],
-              "explanation": "حزين = triste."
+              "question": "« Je suis triste » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Merci » :",
+              "correctAnswers": [0],
+              "explanation": "شكراً = merci ; عفواً = de rien.",
+              "id": "q5",
               "options": ["شكراً", "عفواً", "مرحباً", "وداعاً"],
-              "correctAnswers": [0],
-              "explanation": "شكراً = merci ; عفواً = de rien."
+              "question": "« Merci » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot احترام signifie :",
+              "correctAnswers": [0],
+              "explanation": "احترام = respect.",
+              "id": "q6",
               "options": ["respect", "insulte", "mensonge", "trahison"],
-              "correctAnswers": [0],
-              "explanation": "احترام = respect."
+              "question": "Le mot احترام signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« S'il te plaît » (formule) :",
+              "correctAnswers": [0],
+              "explanation": "من فضلك / رجاءً = s'il te plaît.",
+              "id": "q7",
               "options": [
                 "من فضلك",
                 "لا شكر على واجب",
                 "تصبح على خير",
                 "مع السلامة"
               ],
-              "correctAnswers": [0],
-              "explanation": "من فضلك / رجاءً = s'il te plaît."
+              "question": "« S'il te plaît » (formule) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« En colère » :",
+              "correctAnswers": [0],
+              "explanation": "غاضب = en colère ; هادئ = calme.",
+              "id": "q8",
               "options": ["غاضب", "هادئ", "خجول", "جائع"],
-              "correctAnswers": [0],
-              "explanation": "غاضب = en colère ; هادئ = calme."
+              "question": "« En colère » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot مساعدة signifie :",
+              "correctAnswers": [0],
+              "explanation": "مساعدة = aide ; يساعد = il aide.",
+              "id": "q9",
               "options": ["aide", "obstacle", "punition", "silence"],
-              "correctAnswers": [0],
-              "explanation": "مساعدة = aide ; يساعد = il aide."
+              "question": "Le mot مساعدة signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je t'aime » (familier courant) :",
-              "options": ["أحبك", "أكرهك", "أنساك", "أتجاهلك"],
               "correctAnswers": [0],
-              "explanation": "أحب + ك = je t'aime."
+              "explanation": "أحب + ك = je t'aime.",
+              "id": "q10",
+              "options": ["أحبك", "أكرهك", "أنساك", "أتجاهلك"],
+              "question": "« Je t'aime » (familier courant) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Relations et sentiments"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Grammaire : possessifs et pluriels",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles formes sont des suffixes possessifs valides ?",
-              "options": ["ـي (mon/ma)", "ـنا (notre)", "ـهم (leur)", "ـXYZ"],
               "correctAnswers": [0, 1],
-              "explanation": "ـي = mon/ma ; ـنا = notre ; ce sont des marques possessives standard."
+              "explanation": "ـي = mon/ma ; ـنا = notre ; ce sont des marques possessives standard.",
+              "id": "q1",
+              "options": ["ـي (mon/ma)", "ـنا (notre)", "ـهم (leur)", "ـXYZ"],
+              "question": "Quelles formes sont des suffixes possessifs valides ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ton livre » (m. sing.) :",
+              "correctAnswers": [0],
+              "explanation": "كتاب + ـك = ton livre (à toi m.).",
+              "id": "q2",
               "options": ["كتابك", "كتابي", "كتابها", "كتابنا"],
-              "correctAnswers": [0],
-              "explanation": "كتاب + ـك = ton livre (à toi m.)."
+              "question": "« Ton livre » (m. sing.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pluriel sound de « مُعَلِّم » :",
+              "correctAnswers": [0],
+              "explanation": "Pluriel masculin sound en -ون : مُعَلِّمون.",
+              "id": "q3",
               "options": ["مُعَلِّمون", "مُعَلِّمات", "مُعَلِّمان", "مُعَلِّمين"],
-              "correctAnswers": [0],
-              "explanation": "Pluriel masculin sound en -ون : مُعَلِّمون."
+              "question": "Pluriel sound de « مُعَلِّم » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Mes amis » (m. pl.) :",
+              "correctAnswers": [0],
+              "explanation": "أصدقاء + ـي = mes amis.",
+              "id": "q4",
               "options": ["أصدقائي", "صديقي", "صديقك", "صديقها"],
-              "correctAnswers": [0],
-              "explanation": "أصدقاء + ـي = mes amis."
+              "question": "« Mes amis » (m. pl.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le dual de « كتاب » est :",
+              "correctAnswers": [0],
+              "explanation": "Le duel se marque en -ان : كتابان.",
+              "id": "q5",
               "options": ["كتابان", "كتب", "كتابون", "كتابات"],
-              "correctAnswers": [0],
-              "explanation": "Le duel se marque en -ان : كتابان."
+              "question": "Le dual de « كتاب » est :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Leur maison » :",
+              "correctAnswers": [0],
+              "explanation": "بيت + ـهم = leur maison (m. pl.).",
+              "id": "q6",
               "options": ["بيتهم", "بيتنا", "بيتك", "بيتي"],
-              "correctAnswers": [0],
-              "explanation": "بيت + ـهم = leur maison (m. pl.)."
+              "question": "« Leur maison » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Féminin de « طالب » :",
+              "correctAnswers": [0],
+              "explanation": "On ajoute ة : طالبة.",
+              "id": "q7",
               "options": ["طالبة", "طالبون", "طالب", "طلاب"],
-              "correctAnswers": [0],
-              "explanation": "On ajoute ة : طالبة."
+              "question": "Féminin de « طالب » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Pluriel broken de « كتاب » :",
+              "correctAnswers": [0],
+              "explanation": "كتب est le pluriel cassé courant de « livre ».",
+              "id": "q8",
               "options": ["كتب", "كتابان", "كتابون", "كتابة"],
-              "correctAnswers": [0],
-              "explanation": "كتب est le pluriel cassé courant de « livre »."
+              "question": "Pluriel broken de « كتاب » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Votre école » (m. pl. poli) :",
+              "correctAnswers": [0],
+              "explanation": "مدرسة + ـكم = votre école (à vous pl.).",
+              "id": "q9",
               "options": ["مدرستكم", "مدرستنا", "مدرستك", "مدرستي"],
-              "correctAnswers": [0],
-              "explanation": "مدرسة + ـكم = votre école (à vous pl.)."
+              "question": "« Votre école » (m. pl. poli) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "L'article défini « the » s'exprime par :",
+              "correctAnswers": [0],
+              "explanation": "L'article défini arabe est ال préfixé au nom.",
+              "id": "q10",
               "options": [
                 "الـ + nom",
                 "un + nom",
                 "sans marque toujours",
                 "فقط en fin de mot"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'article défini arabe est ال préfixé au nom."
+              "question": "L'article défini « the » s'exprime par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Grammaire : possessifs et pluriels"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Communication quotidienne",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles salutations sont adaptées le matin ?",
+              "correctAnswers": [0, 1],
+              "explanation": "صباح الخير / صباح النور se disent le matin.",
+              "id": "q1",
               "options": [
                 "صباح الخير",
                 "صباح النور",
                 "تصبح على خير",
                 "مع السلامة"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "صباح الخير / صباح النور se disent le matin."
+              "question": "Quelles salutations sont adaptées le matin ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Bonsoir » (salutation) :",
+              "correctAnswers": [0],
+              "explanation": "مساء الخير = bonsoir.",
+              "id": "q2",
               "options": ["مساء الخير", "صباح الخير", "مرحباً", "إلى اللقاء"],
-              "correctAnswers": [0],
-              "explanation": "مساء الخير = bonsoir."
+              "question": "« Bonsoir » (salutation) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Au revoir » :",
+              "correctAnswers": [0],
+              "explanation": "مع السلامة = au revoir (que la paix soit avec toi).",
+              "id": "q3",
               "options": ["مع السلامة", "أهلاً", "تفضل", "كيف حالك"],
-              "correctAnswers": [0],
-              "explanation": "مع السلامة = au revoir (que la paix soit avec toi)."
+              "question": "« Au revoir » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Comment vas-tu ? » :",
+              "correctAnswers": [0],
+              "explanation": "كيف حالك؟ = comment vas-tu ?",
+              "id": "q4",
               "options": ["كيف حالك؟", "ما اسمك؟", "من أين أنت؟", "كم عمرك؟"],
-              "correctAnswers": [0],
-              "explanation": "كيف حالك؟ = comment vas-tu ?"
+              "question": "« Comment vas-tu ? » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Réponse courante « Bien, merci » :",
+              "correctAnswers": [0],
+              "explanation": "بخير = bien ; avec شكراً = merci.",
+              "id": "q5",
               "options": ["بخير، شكراً", "سيء جداً", "لا أعرف", "لا شيء"],
-              "correctAnswers": [0],
-              "explanation": "بخير = bien ; avec شكراً = merci."
+              "question": "Réponse courante « Bien, merci » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Téléphone » :",
+              "correctAnswers": [0],
+              "explanation": "هاتف / جوال = téléphone / portable.",
+              "id": "q6",
               "options": ["هاتف", "حاسوب", "تلفاز", "راديو"],
-              "correctAnswers": [0],
-              "explanation": "هاتف / جوال = téléphone / portable."
+              "question": "« Téléphone » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Message / SMS » (courant) :",
+              "correctAnswers": [0],
+              "explanation": "رسالة = message, lettre.",
+              "id": "q7",
               "options": ["رسالة", "كتاب", "صحيفة", "مجلة"],
-              "correctAnswers": [0],
-              "explanation": "رسالة = message, lettre."
+              "question": "« Message / SMS » (courant) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je t'appelle » :",
+              "correctAnswers": [0],
+              "explanation": "اتصل بـ = appeler quelqu'un.",
+              "id": "q8",
               "options": ["أتصل بك", "أكتب إليك", "أرسل لك", "أزورك"],
-              "correctAnswers": [0],
-              "explanation": "اتصل بـ = appeler quelqu'un."
+              "question": "« Je t'appelle » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot اجتماع signifie :",
+              "correctAnswers": [0],
+              "explanation": "اجتماع = réunion.",
+              "id": "q9",
               "options": ["réunion", "vacances", "match", "film"],
-              "correctAnswers": [0],
-              "explanation": "اجتماع = réunion."
+              "question": "Le mot اجتماع signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Excusez-moi » :",
-              "options": ["عذراً", "مبروك", "بالتوفيق", "عيد سعيد"],
               "correctAnswers": [0],
-              "explanation": "عذراً / آسف = excuse-moi / pardon."
+              "explanation": "عذراً / آسف = excuse-moi / pardon.",
+              "id": "q10",
+              "options": ["عذراً", "مبروك", "بالتوفيق", "عيد سعيد"],
+              "question": "« Excusez-moi » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Communication quotidienne"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse unité 1",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent correctement la vie quotidienne ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Aller à l'école et jouer avec des amis l'après-midi sont des routines plausibles.",
+              "id": "q1",
               "options": [
                 "أذهب إلى المدرسة كل يوم",
                 "ألعب مع أصدقائي بعد الظهر",
                 "أطير إلى القمر كل صباح",
                 "لا آكل أبداً"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Aller à l'école et jouer avec des amis l'après-midi sont des routines plausibles."
+              "question": "Quelles phrases décrivent correctement la vie quotidienne ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Chaque jour » :",
+              "correctAnswers": [0],
+              "explanation": "كل يوم = chaque jour.",
+              "id": "q2",
               "options": ["كل يوم", "مرة واحدة", "أبداً", "أحياناً"],
-              "correctAnswers": [0],
-              "explanation": "كل يوم = chaque jour."
+              "question": "« Chaque jour » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Ordre logique : réveil → … → école",
+              "correctAnswers": [0],
+              "explanation": "Après le réveil vient le petit-déjeuner avant l'école.",
+              "id": "q3",
               "options": ["فطور", "عشاء", "نوم", "حلم"],
-              "correctAnswers": [0],
-              "explanation": "Après le réveil vient le petit-déjeuner avant l'école."
+              "question": "Ordre logique : réveil → … → école",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Mes devoirs » :",
+              "correctAnswers": [0],
+              "explanation": "واجبات + ـي = mes devoirs.",
+              "id": "q4",
               "options": ["واجباتي", "واجباتك", "واجباتهم", "واجباتها"],
-              "correctAnswers": [0],
-              "explanation": "واجبات + ـي = mes devoirs."
+              "question": "« Mes devoirs » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Antonyme de « كبير » (grand) :",
+              "correctAnswers": [0],
+              "explanation": "صغير = petit, opposé de grand.",
+              "id": "q5",
               "options": ["صغير", "طويل", "عريض", "ثقيل"],
-              "correctAnswers": [0],
-              "explanation": "صغير = petit, opposé de grand."
+              "question": "Antonyme de « كبير » (grand) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Nous habitons » :",
+              "correctAnswers": [0],
+              "explanation": "سكنَ → نسكن = nous habitons.",
+              "id": "q6",
               "options": ["نسكن", "يسكن", "تسكن", "أسكن"],
-              "correctAnswers": [0],
-              "explanation": "سكنَ → نسكن = nous habitons."
+              "question": "« Nous habitons » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Le mot وقت signifie :",
+              "correctAnswers": [0],
+              "explanation": "وقت = temps, moment.",
+              "id": "q7",
               "options": ["temps / moment", "lieu", "couleur", "nombre"],
-              "correctAnswers": [0],
-              "explanation": "وقت = temps, moment."
+              "question": "Le mot وقت signifie :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Après-midi » :",
+              "correctAnswers": [0],
+              "explanation": "بعد الظهر = après-midi.",
+              "id": "q8",
               "options": ["بعد الظهر", "قبل الفجر", "منتصف الليل", "الفجر"],
-              "correctAnswers": [0],
-              "explanation": "بعد الظهر = après-midi."
+              "question": "« Après-midi » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ensemble » :",
+              "correctAnswers": [0],
+              "explanation": "معاً = ensemble.",
+              "id": "q9",
               "options": ["معاً", "منفرداً", "بعيداً", "سريعاً"],
-              "correctAnswers": [0],
-              "explanation": "معاً = ensemble."
+              "question": "« Ensemble » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Verbe « aller » à la 1re pers. sing. :",
-              "options": ["أذهب", "يذهب", "تذهب", "نذهب"],
               "correctAnswers": [0],
-              "explanation": "ذهبَ → أذهب = je vais."
+              "explanation": "ذهبَ → أذهب = je vais.",
+              "id": "q10",
+              "options": ["أذهب", "يذهب", "تذهب", "نذهب"],
+              "question": "Verbe « aller » à la 1re pers. sing. :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse unité 1"
         }
-      ]
+      ],
+      "title": "Famille, école et loisirs"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Décrire et raconter",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Adjectifs et description",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels adjectifs décrivent une personne agréable ?",
-              "options": ["لطيف", "ودود", "قاسٍ", "كسول"],
               "correctAnswers": [0, 1],
-              "explanation": "لطيف = gentil ; ودود = chaleureux / amical."
+              "explanation": "لطيف = gentil ; ودود = chaleureux / amical.",
+              "id": "q1",
+              "options": ["لطيف", "ودود", "قاسٍ", "كسول"],
+              "question": "Quels adjectifs décrivent une personne agréable ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Accord : « une fille tall » →",
+              "correctAnswers": [0],
+              "explanation": "L'adjectif s'accorde en genre : طويلة au féminin.",
+              "id": "q2",
               "options": ["فتاة طويلة", "فتاة طويل", "فتى طويلة", "فتى طويل"],
-              "correctAnswers": [0],
-              "explanation": "L'adjectif s'accorde en genre : طويلة au féminin."
+              "question": "Accord : « une fille tall » →",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il est jeune » :",
+              "correctAnswers": [0],
+              "explanation": "شاب = jeune (homme) avec هو.",
+              "id": "q3",
               "options": ["هو شاب", "هي شابة", "هم شبان", "هن شابات"],
-              "correctAnswers": [0],
-              "explanation": "شاب = jeune (homme) avec هو."
+              "question": "« Il est jeune » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Antonyme de « جميل » :",
+              "correctAnswers": [0],
+              "explanation": "قبيح = laid ; جميل = beau.",
+              "id": "q4",
               "options": ["قبيح", "كبير", "سريع", "قديم"],
-              "correctAnswers": [0],
-              "explanation": "قبيح = laid ; جميل = beau."
+              "question": "Antonyme de « جميل » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Vieux » (m.) :",
+              "correctAnswers": [0],
+              "explanation": "عجوز ou كبير في السن = vieux.",
+              "id": "q5",
               "options": ["عجوز / كبير في السن", "صغير", "جديد", "حلو"],
-              "correctAnswers": [0],
-              "explanation": "عجوز ou كبير في السن = vieux."
+              "question": "« Vieux » (m.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« La maison est grande » :",
+              "correctAnswers": [0],
+              "explanation": "بيت masculin → كبير sans ة.",
+              "id": "q6",
               "options": [
                 "البيت كبير",
                 "البيت كبيرة",
                 "البيت كبار",
                 "البيت كبر"
               ],
-              "correctAnswers": [0],
-              "explanation": "بيت masculin → كبير sans ة."
+              "question": "« La maison est grande » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Couleur « bleu » (m.) :",
+              "correctAnswers": [0],
+              "explanation": "أزرق = bleu ; azraq au masculin.",
+              "id": "q7",
               "options": ["أزرق", "حمراء", "خضراء", "صفراء"],
-              "correctAnswers": [0],
-              "explanation": "أزرق = bleu ; azraq au masculin."
+              "question": "Couleur « bleu » (m.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il fait chaud » (météo) :",
+              "correctAnswers": [0],
+              "explanation": "حار = chaud pour le temps.",
+              "id": "q8",
               "options": ["الجو حار", "الجو بارداً", "الجو ممطر", "الجو ثلجي"],
-              "correctAnswers": [0],
-              "explanation": "حار = chaud pour le temps."
+              "question": "« Il fait chaud » (météo) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Riche » (m.) :",
+              "correctAnswers": [0],
+              "explanation": "غني = riche ; فقير = pauvre.",
+              "id": "q9",
               "options": ["غني", "فقير", "ضعيف", "مريض"],
-              "correctAnswers": [0],
-              "explanation": "غني = riche ; فقير = pauvre."
+              "question": "« Riche » (m.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Superlatif courant « très beau » :",
-              "options": ["جميل جداً", "جميل قليلاً", "قبيح جداً", "بارد جداً"],
               "correctAnswers": [0],
-              "explanation": "جداً renforce l'adjectif : très."
+              "explanation": "جداً renforce l'adjectif : très.",
+              "id": "q10",
+              "options": ["جميل جداً", "جميل قليلاً", "قبيح جداً", "بارد جداً"],
+              "question": "Superlatif courant « très beau » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Adjectifs et description"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Passé : raconter hier",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels marqueurs situent l'action dans le passé ?",
-              "options": ["أمس", "البارحة", "غداً", "الآن"],
               "correctAnswers": [0, 1],
-              "explanation": "أمس et البارحة = hier ; غداً et الآن = futur/présent."
+              "explanation": "أمس et البارحة = hier ; غداً et الآن = futur/présent.",
+              "id": "q1",
+              "options": ["أمس", "البارحة", "غداً", "الآن"],
+              "question": "Quels marqueurs situent l'action dans le passé ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il est allé » (verbe ذهب) :",
+              "correctAnswers": [0],
+              "explanation": "Parfait/suffixe passé : ذهبَ = il est allé.",
+              "id": "q2",
               "options": ["ذهب", "يذهب", "اذهب", "سوف يذهب"],
-              "correctAnswers": [0],
-              "explanation": "Parfait/suffixe passé : ذهبَ = il est allé."
+              "question": "« Il est allé » (verbe ذهب) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« J'ai mangé » :",
+              "correctAnswers": [0],
+              "explanation": "أكلت = j'ai mangé (1re pers.).",
+              "id": "q3",
               "options": ["أكلت", "آكل", "سآكل", "كُل"],
-              "correctAnswers": [0],
-              "explanation": "أكلت = j'ai mangé (1re pers.)."
+              "question": "« J'ai mangé » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Elle a écrit » :",
+              "correctAnswers": [0],
+              "explanation": "كتبت avec elle : كتبتْ (contexte) ; forme كتبت pour « j'ai écrit » ou avec sujet elle كتبت.",
+              "id": "q4",
               "options": ["كتبت", "يكتب", "اكتب", "سيكتب"],
-              "correctAnswers": [0],
-              "explanation": "كتبت avec elle : كتبتْ (contexte) ; forme كتبت pour « j'ai écrit » ou avec sujet elle كتبت."
+              "question": "« Elle a écrit » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Négation passée « je n'ai pas vu » :",
+              "correctAnswers": [0],
+              "explanation": "لم + jussif = négation du passé proche : لم أر.",
+              "id": "q5",
               "options": ["لم أر", "لا أرى", "لن أرى", "ما أرى"],
-              "correctAnswers": [0],
-              "explanation": "لم + jussif = négation du passé proche : لم أر."
+              "question": "Négation passée « je n'ai pas vu » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Soudain » (narration) :",
+              "correctAnswers": [0],
+              "explanation": "فجأة = soudainement.",
+              "id": "q6",
               "options": ["فجأة", "دائماً", "أبداً", "ببطء"],
-              "correctAnswers": [0],
-              "explanation": "فجأة = soudainement."
+              "question": "« Soudain » (narration) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Ensuite / puis » :",
+              "correctAnswers": [0],
+              "explanation": "ثم = puis, ensuite.",
+              "id": "q7",
               "options": ["ثم", "قبل", "أولاً", "أخيراً"],
-              "correctAnswers": [0],
-              "explanation": "ثم = puis, ensuite."
+              "question": "« Ensuite / puis » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il a rencontré son ami » verbe rencontrer :",
+              "correctAnswers": [0],
+              "explanation": "التقى = il a rencontré.",
+              "id": "q8",
               "options": ["التقى", "يلتقي", "التق", "سيلتقي"],
-              "correctAnswers": [0],
-              "explanation": "التقى = il a rencontré."
+              "question": "« Il a rencontré son ami » verbe rencontrer :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« La semaine dernière » :",
+              "correctAnswers": [0],
+              "explanation": "الماضي = dernier (passé) ; القادم = prochain.",
+              "id": "q9",
               "options": [
                 "الأسبوع الماضي",
                 "الأسبوع القادم",
                 "هذا الأسبوع",
                 "كل أسبوع"
               ],
-              "correctAnswers": [0],
-              "explanation": "الماضي = dernier (passé) ; القادم = prochain."
+              "question": "« La semaine dernière » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Finalement » :",
-              "options": ["أخيراً", "أولاً", "بداية", "وسط"],
               "correctAnswers": [0],
-              "explanation": "أخيراً = enfin, finalement."
+              "explanation": "أخيراً = enfin, finalement.",
+              "id": "q10",
+              "options": ["أخيراً", "أولاً", "بداية", "وسط"],
+              "question": "« Finalement » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Passé : raconter hier"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Connecteurs narratifs",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels connecteurs introduisent une suite logique ?",
-              "options": ["ثم", "بعد ذلك", "لكن", "مع أن"],
               "correctAnswers": [0, 1],
-              "explanation": "ثم et بعد ذلك enchaînent les événements."
+              "explanation": "ثم et بعد ذلك enchaînent les événements.",
+              "id": "q1",
+              "options": ["ثم", "بعد ذلك", "لكن", "مع أن"],
+              "question": "Quels connecteurs introduisent une suite logique ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Mais » (opposition) :",
+              "correctAnswers": [0],
+              "explanation": "لكن / ولكن = mais.",
+              "id": "q2",
               "options": ["لكن / ولكن", "و", "أو", "لأن"],
-              "correctAnswers": [0],
-              "explanation": "لكن / ولكن = mais."
+              "question": "« Mais » (opposition) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Parce que » :",
+              "correctAnswers": [0],
+              "explanation": "لأن = parce que.",
+              "id": "q3",
               "options": ["لأن", "رغم", "حتى", "كي"],
-              "correctAnswers": [0],
-              "explanation": "لأن = parce que."
+              "question": "« Parce que » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Quand » (temporel) :",
+              "correctAnswers": [0],
+              "explanation": "عندما = quand (événement).",
+              "id": "q4",
               "options": ["عندما / لما", "حيث", "كيف", "لماذا"],
-              "correctAnswers": [0],
-              "explanation": "عندما = quand (événement)."
+              "question": "« Quand » (temporel) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« D'abord » :",
+              "correctAnswers": [0],
+              "explanation": "أولاً = d'abord.",
+              "id": "q5",
               "options": ["أولاً", "أخيراً", "أحياناً", "قليلاً"],
-              "correctAnswers": [0],
-              "explanation": "أولاً = d'abord."
+              "question": "« D'abord » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Pendant que » :",
+              "correctAnswers": [0],
+              "explanation": "بينما = pendant que.",
+              "id": "q6",
               "options": ["بينما", "بعد", "قبل", "منذ"],
-              "correctAnswers": [0],
-              "explanation": "بينما = pendant que."
+              "question": "« Pendant que » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Donc / alors » :",
+              "correctAnswers": [0],
+              "explanation": "إذن / فـ marquent la conclusion.",
+              "id": "q7",
               "options": ["إذن / فـ", "لكن", "رغم", "بدون"],
-              "correctAnswers": [0],
-              "explanation": "إذن / فـ marquent la conclusion."
+              "question": "« Donc / alors » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Si » (condition) :",
+              "correctAnswers": [0],
+              "explanation": "إذا / إن = si (condition).",
+              "id": "q8",
               "options": ["إذا / إن", "لكن", "حتى", "مع"],
-              "correctAnswers": [0],
-              "explanation": "إذا / إن = si (condition)."
+              "question": "« Si » (condition) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Avant » :",
+              "correctAnswers": [0],
+              "explanation": "قبل = avant.",
+              "id": "q9",
               "options": ["قبل", "بعد", "أثناء", "منذ"],
-              "correctAnswers": [0],
-              "explanation": "قبل = avant."
+              "question": "« Avant » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Après » :",
-              "options": ["بعد", "قبل", "عند", "خلال"],
               "correctAnswers": [0],
-              "explanation": "بعد = après."
+              "explanation": "بعد = après.",
+              "id": "q10",
+              "options": ["بعد", "قبل", "عند", "خلال"],
+              "question": "« Après » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Connecteurs narratifs"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Décrire un lieu",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels termes servent à situer dans l'espace ?",
-              "options": ["فوق", "تحت", "أمس", "غداً"],
               "correctAnswers": [0, 1],
-              "explanation": "فوق = au-dessus ; تحت = en dessous."
+              "explanation": "فوق = au-dessus ; تحت = en dessous.",
+              "id": "q1",
+              "options": ["فوق", "تحت", "أمس", "غداً"],
+              "question": "Quels termes servent à situer dans l'espace ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« À côté de » :",
+              "correctAnswers": [0],
+              "explanation": "بجانب = à côté de.",
+              "id": "q2",
               "options": ["بجانب", "داخل", "خارج", "وراء"],
-              "correctAnswers": [0],
-              "explanation": "بجانب = à côté de."
+              "question": "« À côté de » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Derrière » :",
+              "correctAnswers": [0],
+              "explanation": "وراء = derrière ; أمام = devant.",
+              "id": "q3",
               "options": ["وراء", "أمام", "فوق", "تحت"],
-              "correctAnswers": [0],
-              "explanation": "وراء = derrière ; أمام = devant."
+              "question": "« Derrière » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il y a » (existence) :",
+              "correctAnswers": [0],
+              "explanation": "يوجد / هناك = il y a.",
+              "id": "q4",
               "options": ["يوجد / هناك", "ليس", "كان", "سيكون"],
-              "correctAnswers": [0],
-              "explanation": "يوجد / هناك = il y a."
+              "question": "« Il y a » (existence) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Paysage / nature » :",
+              "correctAnswers": [0],
+              "explanation": "منظر طبيعي = paysage naturel.",
+              "id": "q5",
               "options": ["منظر طبيعي", "مبنى", "سيارة", "هاتف"],
-              "correctAnswers": [0],
-              "explanation": "منظر طبيعي = paysage naturel."
+              "question": "« Paysage / nature » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Plage » :",
+              "correctAnswers": [0],
+              "explanation": "شاطئ = plage.",
+              "id": "q6",
               "options": ["شاطئ", "جبل", "صحراء", "غابة"],
-              "correctAnswers": [0],
-              "explanation": "شاطئ = plage."
+              "question": "« Plage » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Bruyant » (endroit) :",
+              "correctAnswers": [0],
+              "explanation": "صاخب = bruyant ; هادئ = calme.",
+              "id": "q7",
               "options": ["صاخب", "هادئ", "فارغ", "نظيف"],
-              "correctAnswers": [0],
-              "explanation": "صاخب = bruyant ; هادئ = calme."
+              "question": "« Bruyant » (endroit) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Propre » :",
+              "correctAnswers": [0],
+              "explanation": "نظيف = propre ; وسخ = sale.",
+              "id": "q8",
               "options": ["نظيف", "وسخ", "قديم", "ضيق"],
-              "correctAnswers": [0],
-              "explanation": "نظيف = propre ; وسخ = sale."
+              "question": "« Propre » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Loin » (adverbe) :",
+              "correctAnswers": [0],
+              "explanation": "بعيد = loin ; قريب = près.",
+              "id": "q9",
               "options": ["بعيد", "قريب", "هنا", "هناك"],
-              "correctAnswers": [0],
-              "explanation": "بعيد = loin ; قريب = près."
+              "question": "« Loin » (adverbe) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Phrase : « La ville est belle » :",
+              "correctAnswers": [0],
+              "explanation": "مدينة féminin → جميلة.",
+              "id": "q10",
               "options": [
                 "المدينة جميلة",
                 "المدينة جميل",
                 "المدينة جمال",
                 "المدينة أجمل"
               ],
-              "correctAnswers": [0],
-              "explanation": "مدينة féminin → جميلة."
+              "question": "Phrase : « La ville est belle » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire un lieu"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Décrire une personne",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels traits décrivent l'apparence physique ?",
-              "options": ["طويل", "قصير", "كريم", "شجاع"],
               "correctAnswers": [0, 1],
-              "explanation": "طويل / قصير = grand / petit (taille)."
+              "explanation": "طويل / قصير = grand / petit (taille).",
+              "id": "q1",
+              "options": ["طويل", "قصير", "كريم", "شجاع"],
+              "question": "Quels traits décrivent l'apparence physique ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Cheveux » :",
+              "correctAnswers": [0],
+              "explanation": "شعر = cheveux / cheveu.",
+              "id": "q2",
               "options": ["شعر", "عين", "أنف", "فم"],
-              "correctAnswers": [0],
-              "explanation": "شعر = cheveux / cheveu."
+              "question": "« Cheveux » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Yeux bleus » (accord) :",
+              "correctAnswers": [0],
+              "explanation": "Pluriel + féminin pluriel : عيون زرقاء.",
+              "id": "q3",
               "options": ["عيون زرقاء", "عيون زرق", "عين زرقاء", "عيون زرقاءة"],
-              "correctAnswers": [0],
-              "explanation": "Pluriel + féminin pluriel : عيون زرقاء."
+              "question": "« Yeux bleus » (accord) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il porte » (vêtement) :",
+              "correctAnswers": [0],
+              "explanation": "يلبس = il porte (vêtements).",
+              "id": "q4",
               "options": ["يلبس", "يأكل", "يشرب", "ينام"],
-              "correctAnswers": [0],
-              "explanation": "يلبس = il porte (vêtements)."
+              "question": "« Il porte » (vêtement) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Barbe » :",
+              "correctAnswers": [0],
+              "explanation": "لحية = barbe.",
+              "id": "q5",
               "options": ["لحية", "شارب", "رأس", "يد"],
-              "correctAnswers": [0],
-              "explanation": "لحية = barbe."
+              "question": "« Barbe » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Âge : vingt ans » :",
+              "correctAnswers": [0],
+              "explanation": "عمر = âge ; سنة = an.",
+              "id": "q6",
               "options": [
                 "عمره عشرون سنة",
                 "طوله عشرون",
                 "وزنه عشرون",
                 "اسمه عشرون"
               ],
-              "correctAnswers": [0],
-              "explanation": "عمر = âge ; سنة = an."
+              "question": "« Âge : vingt ans » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Intelligent » (m.) :",
+              "correctAnswers": [0],
+              "explanation": "ذكي = intelligent.",
+              "id": "q7",
               "options": ["ذكي", "غبي", "كسول", "بطيء"],
-              "correctAnswers": [0],
-              "explanation": "ذكي = intelligent."
+              "question": "« Intelligent » (m.) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Elle sourit » :",
+              "correctAnswers": [0],
+              "explanation": "ابتسم → تبتسم = elle sourit.",
+              "id": "q8",
               "options": ["تبتسم", "تبكي", "تصرخ", "تركض"],
-              "correctAnswers": [0],
-              "explanation": "ابتسم → تبتسم = elle sourit."
+              "question": "« Elle sourit » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Corpulent / gros » (neutre courant) :",
+              "correctAnswers": [0],
+              "explanation": "سمين = corpulent ; نحيف = mince.",
+              "id": "q9",
               "options": ["سمين", "نحيف", "طويل", "قصير"],
-              "correctAnswers": [0],
-              "explanation": "سمين = corpulent ; نحيف = mince."
+              "question": "« Corpulent / gros » (neutre courant) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Question « À quoi ressemble-t-il ? » :",
-              "options": ["كيف يبدو؟", "أين يذهب؟", "متى يأتي؟", "لماذا يرحل؟"],
               "correctAnswers": [0],
-              "explanation": "كيف يبدو؟ = comment paraît-il ?"
+              "explanation": "كيف يبدو؟ = comment paraît-il ?",
+              "id": "q10",
+              "options": ["كيف يبدو؟", "أين يذهب؟", "متى يأتي؟", "لماذا يرحل؟"],
+              "question": "Question « À quoi ressemble-t-il ? » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Décrire une personne"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Imparfait et habitude passée",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles formes expriment l'habitude dans le passé ?",
-              "options": ["كنت أذهب", "كان يقرأ", "سأذهب", "أذهب الآن"],
               "correctAnswers": [0, 1],
-              "explanation": "كان/كنت + présent = imparfait arabe (habitude ou description passée)."
+              "explanation": "كان/كنت + présent = imparfait arabe (habitude ou description passée).",
+              "id": "q1",
+              "options": ["كنت أذهب", "كان يقرأ", "سأذهب", "أذهب الآن"],
+              "question": "Quelles formes expriment l'habitude dans le passé ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« J'étais étudiant » :",
+              "correctAnswers": [0],
+              "explanation": "كنت + nom = j'étais…",
+              "id": "q2",
               "options": [
                 "كنت طالباً",
                 "أصبحت طالباً",
                 "سأكون طالباً",
                 "أنا طالب"
               ],
-              "correctAnswers": [0],
-              "explanation": "كنت + nom = j'étais…"
+              "question": "« J'étais étudiant » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il lisait chaque soir » :",
+              "correctAnswers": [0],
+              "explanation": "كان يقرأ = il lisait (durée/habitude).",
+              "id": "q3",
               "options": [
                 "كان يقرأ كل مساء",
                 "قرأ كل مساء",
                 "سيقرأ",
                 "لا يقرأ"
               ],
-              "correctAnswers": [0],
-              "explanation": "كان يقرأ = il lisait (durée/habitude)."
+              "question": "« Il lisait chaque soir » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Autrefois » :",
+              "correctAnswers": [0],
+              "explanation": "سابقاً / في الماضي = autrefois.",
+              "id": "q4",
               "options": ["في القديم / سابقاً", "الآن", "غداً", "قريباً"],
-              "correctAnswers": [0],
-              "explanation": "سابقاً / في الماضي = autrefois."
+              "question": "« Autrefois » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Contraste passé/présent « avant… maintenant » :",
+              "correctAnswers": [0],
+              "explanation": "سابقاً vs الآن marque le changement.",
+              "id": "q5",
               "options": [
                 "سابقاً… الآن",
                 "غداً… أمس",
                 "دائماً… أبداً",
                 "هنا… هناك"
               ],
-              "correctAnswers": [0],
-              "explanation": "سابقاً vs الآن marque le changement."
+              "question": "Contraste passé/présent « avant… maintenant » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Nous vivions » :",
+              "correctAnswers": [0],
+              "explanation": "كنا نعيش = nous vivions.",
+              "id": "q6",
               "options": ["كنا نعيش", "نعيش", "سنعيش", "عشنا"],
-              "correctAnswers": [0],
-              "explanation": "كنا نعيش = nous vivions."
+              "question": "« Nous vivions » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Pendant mon enfance » :",
+              "correctAnswers": [0],
+              "explanation": "طفولة = enfance.",
+              "id": "q7",
               "options": ["في طفولتي", "في شيخوختي", "في عملي", "في سفري"],
-              "correctAnswers": [0],
-              "explanation": "طفولة = enfance."
+              "question": "« Pendant mon enfance » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Souvent (passé) » avec كان :",
+              "correctAnswers": [1],
+              "explanation": "كنت أذهب غالباً = j'allais souvent.",
+              "id": "q8",
               "options": [
                 "سأذهب غالباً",
                 "كنت أذهب غالباً",
                 "أذهب الآن",
                 "ذهبت مرة"
               ],
-              "correctAnswers": [1],
-              "explanation": "كنت أذهب غالباً = j'allais souvent."
+              "question": "« Souvent (passé) » avec كان :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Le temps était beau » :",
+              "correctAnswers": [0],
+              "explanation": "كان الجو… = le temps était…",
+              "id": "q9",
               "options": [
                 "كان الجو جميلاً",
                 "الجو جميل",
                 "سيكون الجو جميلاً",
                 "ليس الجو جميلاً"
               ],
-              "correctAnswers": [0],
-              "explanation": "كان الجو… = le temps était…"
+              "question": "« Le temps était beau » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Négation imparfaite « il ne jouait pas » :",
-              "options": ["لم يكن يلعب / ما كان يلعب", "يلعب", "لعب", "سيلعب"],
               "correctAnswers": [0],
-              "explanation": "ما كان يلعب ou لم يكن يلعب selon registre."
+              "explanation": "ما كان يلعب ou لم يكن يلعب selon registre.",
+              "id": "q10",
+              "options": ["لم يكن يلعب / ما كان يلعب", "يلعب", "لعب", "سيلعب"],
+              "question": "Négation imparfaite « il ne jouait pas » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Imparfait et habitude passée"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Raconter une visite",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels verbes conviennent pour raconter une visite ?",
-              "options": ["زار", "استقبل", "نام", "نسي"],
               "correctAnswers": [0, 1],
-              "explanation": "زار = il a visité ; استقبل = il a accueilli."
+              "explanation": "زار = il a visité ; استقبل = il a accueilli.",
+              "id": "q1",
+              "options": ["زار", "استقبل", "نام", "نسي"],
+              "question": "Quels verbes conviennent pour raconter une visite ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« J'ai visité ma grand-mère » :",
+              "correctAnswers": [0],
+              "explanation": "زرت = j'ai visité ; جدتي = ma grand-mère.",
+              "id": "q2",
               "options": ["زرت جدتي", "زرت جدي", "نسيت جدتي", "تركت جدتي"],
-              "correctAnswers": [0],
-              "explanation": "زرت = j'ai visité ; جدتي = ma grand-mère."
+              "question": "« J'ai visité ma grand-mère » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Nous sommes arrivés » :",
+              "correctAnswers": [0],
+              "explanation": "وصلنا = nous sommes arrivés.",
+              "id": "q3",
               "options": ["وصلنا", "خرجنا", "عدنا", "تأخرنا"],
-              "correctAnswers": [0],
-              "explanation": "وصلنا = nous sommes arrivés."
+              "question": "« Nous sommes arrivés » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Cadeau » :",
+              "correctAnswers": [0],
+              "explanation": "هدية = cadeau.",
+              "id": "q4",
               "options": ["هدية", "رسالة", "طعام", "كرسي"],
-              "correctAnswers": [0],
-              "explanation": "هدية = cadeau."
+              "question": "« Cadeau » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Nous avons passé une bonne journée » :",
+              "correctAnswers": [0],
+              "explanation": "قضى = passer (du temps) ; يوماً سعيداً = bonne journée.",
+              "id": "q5",
               "options": [
                 "قضينا يوماً سعيداً",
                 "ضيعنا يوماً",
                 "نسينا اليوم",
                 "ألغينا اليوم"
               ],
-              "correctAnswers": [0],
-              "explanation": "قضى = passer (du temps) ; يوماً سعيداً = bonne journée."
+              "question": "« Nous avons passé une bonne journée » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Inviter » :",
+              "correctAnswers": [0],
+              "explanation": "دعا = il a invité.",
+              "id": "q6",
               "options": ["دعا", "طرد", "منع", "نسي"],
-              "correctAnswers": [0],
-              "explanation": "دعا = il a invité."
+              "question": "« Inviter » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Retourner chez soi » :",
+              "correctAnswers": [0],
+              "explanation": "عاد = il est retourné.",
+              "id": "q7",
               "options": ["عاد إلى البيت", "ذهب إلى السوق", "سافر", "بقي"],
-              "correctAnswers": [0],
-              "explanation": "عاد = il est retourné."
+              "question": "« Retourner chez soi » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Raconter / narrer » :",
+              "correctAnswers": [0],
+              "explanation": "روى / حكى = raconter.",
+              "id": "q8",
               "options": ["روى / حكى", "كتب", "قرأ", "سمع"],
-              "correctAnswers": [0],
-              "explanation": "روى / حكى = raconter."
+              "question": "« Raconter / narrer » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Événement » :",
+              "correctAnswers": [0],
+              "explanation": "حدث = événement.",
+              "id": "q9",
               "options": ["حدث", "شيء", "كلمة", "حرف"],
-              "correctAnswers": [0],
-              "explanation": "حدث = événement."
+              "question": "« Événement » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je me souviens » :",
-              "options": ["أتذكر", "أنسى", "أجهل", "أكذب"],
               "correctAnswers": [0],
-              "explanation": "أتذكر = je me souviens ; نسيت = j'ai oublié."
+              "explanation": "أتذكر = je me souviens ; نسيت = j'ai oublié.",
+              "id": "q10",
+              "options": ["أتذكر", "أنسى", "أجهل", "أكذب"],
+              "question": "« Je me souviens » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Raconter une visite"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Comparer et opposer",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quelles structures expriment la comparaison ?",
-              "options": ["أكثر من", "أقل من", "لكن", "لأن"],
               "correctAnswers": [0, 1],
-              "explanation": "أكثر من = plus que ; أقل من = moins que."
+              "explanation": "أكثر من = plus que ; أقل من = moins que.",
+              "id": "q1",
+              "options": ["أكثر من", "أقل من", "لكن", "لأن"],
+              "question": "Quelles structures expriment la comparaison ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Comparatif « plus grand que » :",
+              "correctAnswers": [0],
+              "explanation": "أكبر من = plus grand que.",
+              "id": "q2",
               "options": ["أكبر من", "أصغر من", "مثل", "بدون"],
-              "correctAnswers": [0],
-              "explanation": "أكبر من = plus grand que."
+              "question": "Comparatif « plus grand que » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Comme / semblable à » :",
+              "correctAnswers": [0],
+              "explanation": "مثل = comme, semblable.",
+              "id": "q3",
               "options": ["مثل", "ضد", "مع", "على"],
-              "correctAnswers": [0],
-              "explanation": "مثل = comme, semblable."
+              "question": "« Comme / semblable à » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Superlatif « le plus beau » :",
+              "correctAnswers": [0],
+              "explanation": "الأجمل = le plus beau (elatif défini).",
+              "id": "q4",
               "options": ["الأجمل", "أجمل من", "جميل", "قبيح"],
-              "correctAnswers": [0],
-              "explanation": "الأجمل = le plus beau (elatif défini)."
+              "question": "Superlatif « le plus beau » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Au contraire » :",
+              "correctAnswers": [0],
+              "explanation": "بالعكس = au contraire.",
+              "id": "q5",
               "options": ["بالعكس", "أيضاً", "كذلك", "معاً"],
-              "correctAnswers": [0],
-              "explanation": "بالعكس = au contraire."
+              "question": "« Au contraire » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Même si » :",
+              "correctAnswers": [0],
+              "explanation": "رغم أن = bien que, même si.",
+              "id": "q6",
               "options": ["رغم أن", "لأن", "حتى", "كي"],
-              "correctAnswers": [0],
-              "explanation": "رغم أن = bien que, même si."
+              "question": "« Même si » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Différent » :",
+              "correctAnswers": [0],
+              "explanation": "مختلف = différent.",
+              "id": "q7",
               "options": ["مختلف", "مماثل", "متطابق", "مثل"],
-              "correctAnswers": [0],
-              "explanation": "مختلف = différent."
+              "question": "« Différent » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Préférer » :",
+              "correctAnswers": [0],
+              "explanation": "يفضل = il préfère.",
+              "id": "q8",
               "options": ["يفضل", "يكره", "يتجاهل", "ينسى"],
-              "correctAnswers": [0],
-              "explanation": "يفضل = il préfère."
+              "question": "« Préférer » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Meilleur » (comparatif) :",
+              "correctAnswers": [0],
+              "explanation": "أفضل = meilleur.",
+              "id": "q9",
               "options": ["أفضل", "أسوأ", "أكبر", "أصغر"],
-              "correctAnswers": [0],
-              "explanation": "أفضل = meilleur."
+              "question": "« Meilleur » (comparatif) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Phrase : « Il est aussi grand que son frère » :",
+              "correctAnswers": [0],
+              "explanation": "مثل = aussi… que / comme.",
+              "id": "q10",
               "options": [
                 "هو طويل مثل أخيه",
                 "هو أقصر من أخيه",
                 "هو بعيد عن أخيه",
                 "هو أخ أخيه"
               ],
-              "correctAnswers": [0],
-              "explanation": "مثل = aussi… que / comme."
+              "question": "Phrase : « Il est aussi grand que son frère » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Comparer et opposer"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Futur et projets",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels marqueurs introduisent le futur proche ?",
-              "options": ["سوف", "سـ (préfixe)", "أمس", "كان"],
               "correctAnswers": [0, 1],
-              "explanation": "سوف et le préfixe سـ indiquent le futur."
+              "explanation": "سوف et le préfixe سـ indiquent le futur.",
+              "id": "q1",
+              "options": ["سوف", "سـ (préfixe)", "أمس", "كان"],
+              "question": "Quels marqueurs introduisent le futur proche ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je voyagerai » :",
+              "correctAnswers": [0],
+              "explanation": "س + أُسافر → سأسافر = je voyagerai.",
+              "id": "q2",
               "options": ["سأسافر", "سافرت", "أسافر", "لا أسافر"],
-              "correctAnswers": [0],
-              "explanation": "س + أُسافر → سأسافر = je voyagerai."
+              "question": "« Je voyagerai » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Demain » :",
+              "correctAnswers": [0],
+              "explanation": "غداً = demain.",
+              "id": "q3",
               "options": ["غداً", "أمس", "اليوم", "الآن"],
-              "correctAnswers": [0],
-              "explanation": "غداً = demain."
+              "question": "« Demain » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Projet / projet futur » :",
+              "correctAnswers": [0],
+              "explanation": "مشروع = projet.",
+              "id": "q4",
               "options": ["مشروع", "ذكرى", "حادث", "خطأ"],
-              "correctAnswers": [0],
-              "explanation": "مشروع = projet."
+              "question": "« Projet / projet futur » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Je compte / j'ai l'intention » :",
+              "correctAnswers": [0],
+              "explanation": "نوى → أنوي = j'ai l'intention.",
+              "id": "q5",
               "options": ["أنوي", "أنسى", "أرفض", "أتردد"],
-              "correctAnswers": [0],
-              "explanation": "نوى → أنوي = j'ai l'intention."
+              "question": "« Je compte / j'ai l'intention » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« La semaine prochaine » :",
+              "correctAnswers": [0],
+              "explanation": "القادم = prochain.",
+              "id": "q6",
               "options": [
                 "الأسبوع القادم",
                 "الأسبوع الماضي",
                 "كل أسبوع",
                 "هذا الصباح"
               ],
-              "correctAnswers": [0],
-              "explanation": "القادم = prochain."
+              "question": "« La semaine prochaine » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Peut-être » :",
+              "correctAnswers": [0],
+              "explanation": "ربما = peut-être.",
+              "id": "q7",
               "options": ["ربما", "بالتأكيد", "أبداً", "دائماً"],
-              "correctAnswers": [0],
-              "explanation": "ربما = peut-être."
+              "question": "« Peut-être » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« J'espère » :",
+              "correctAnswers": [0],
+              "explanation": "آمل = j'espère.",
+              "id": "q8",
               "options": ["آمل", "أخاف", "أكره", "أندم"],
-              "correctAnswers": [0],
-              "explanation": "آمل = j'espère."
+              "question": "« J'espère » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Bientôt » :",
+              "correctAnswers": [0],
+              "explanation": "قريباً = bientôt.",
+              "id": "q9",
               "options": ["قريباً", "بعيداً", "أبداً", "سابقاً"],
-              "correctAnswers": [0],
-              "explanation": "قريباً = bientôt."
+              "question": "« Bientôt » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Négation future « je ne partirai pas » :",
-              "options": ["لن أذهب", "لم أذهب", "لا أذهب", "ذهبت"],
               "correctAnswers": [0],
-              "explanation": "لن + présent = futur négatif : لن أذهب."
+              "explanation": "لن + présent = futur négatif : لن أذهب.",
+              "id": "q10",
+              "options": ["لن أذهب", "لم أذهب", "لا أذهب", "ذهبت"],
+              "question": "Négation future « je ne partirai pas » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Futur et projets"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse : récit complet",
           "questions": [
             {
-              "type": "multiple_choice",
-              "question": "Quels éléments structurent un récit au passé ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Contexte avec كان et connecteurs temporels structurent le récit.",
+              "id": "q1",
               "options": [
                 "مقدمة مع كان",
                 "ثم / أخيراً",
                 "فقط des noms",
                 "sans verbes"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Contexte avec كان et connecteurs temporels structurent le récit."
+              "question": "Quels éléments structurent un récit au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Ordre narratif logique :",
+              "correctAnswers": [0],
+              "explanation": "D'abord, puis, enfin est l'ordre canonique.",
+              "id": "q2",
               "options": [
                 "أولاً … ثم … أخيراً",
                 "أخيراً … أولاً … ثم",
                 "ثم فقط",
                 "بدون ترتيب"
               ],
-              "correctAnswers": [0],
-              "explanation": "D'abord, puis, enfin est l'ordre canonique."
+              "question": "Ordre narratif logique :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Il m'a raconté une histoire » :",
+              "correctAnswers": [0],
+              "explanation": "حكى لي = il m'a raconté.",
+              "id": "q3",
               "options": ["حكى لي قصة", "نسي قصة", "كتب قصة فقط", "سمع قصة"],
-              "correctAnswers": [0],
-              "explanation": "حكى لي = il m'a raconté."
+              "question": "« Il m'a raconté une histoire » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Soudain il pleuvait » (style) :",
+              "correctAnswers": [0],
+              "explanation": "فجأة بدأ = soudain il a commencé à pleuvoir.",
+              "id": "q4",
               "options": ["فجأة بدأ المطر", "دائماً مطر", "لا مطر", "مطر غداً"],
-              "correctAnswers": [0],
-              "explanation": "فجأة بدأ = soudain il a commencé à pleuvoir."
+              "question": "« Soudain il pleuvait » (style) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Fin de l'histoire » :",
+              "correctAnswers": [0],
+              "explanation": "نهاية = fin ; بداية = début.",
+              "id": "q5",
               "options": [
                 "نهاية القصة",
                 "بداية القصة",
                 "وسط القصة",
                 "عنوان القصة"
               ],
-              "correctAnswers": [0],
-              "explanation": "نهاية = fin ; بداية = début."
+              "question": "« Fin de l'histoire » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Personnage principal » :",
+              "correctAnswers": [0],
+              "explanation": "شخصية رئيسية = personnage principal.",
+              "id": "q6",
               "options": [
                 "البطل / الشخصية الرئيسية",
                 "الخلفية",
                 "العنوان",
                 "الفهرس"
               ],
-              "correctAnswers": [0],
-              "explanation": "شخصية رئيسية = personnage principal."
+              "question": "« Personnage principal » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« Moral / leçon » (conte) :",
+              "correctAnswers": [0],
+              "explanation": "عبرة = leçon morale.",
+              "id": "q7",
               "options": ["عبرة", "لون", "رقم", "تاريخ"],
-              "correctAnswers": [0],
-              "explanation": "عبرة = leçon morale."
+              "question": "« Moral / leçon » (conte) :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Reformulation : passé → présent descriptif « il décrit » :",
+              "correctAnswers": [0],
+              "explanation": "يصف = il décrit (présent narratif/descriptif).",
+              "id": "q8",
               "options": ["يصف", "وصف", "سوف يصف", "لا يصف"],
-              "correctAnswers": [0],
-              "explanation": "يصف = il décrit (présent narratif/descriptif)."
+              "question": "Reformulation : passé → présent descriptif « il décrit » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "« En résumé » :",
+              "correctAnswers": [0],
+              "explanation": "باختصار = en résumé.",
+              "id": "q9",
               "options": ["باختصار / ملخصاً", "بالتفصيل", "بطول", "بلا معنى"],
-              "correctAnswers": [0],
-              "explanation": "باختصار = en résumé."
+              "question": "« En résumé » :",
+              "type": "single_choice"
             },
             {
-              "type": "single_choice",
-              "question": "Phrase terminale « C'était une belle expérience » :",
+              "correctAnswers": [0],
+              "explanation": "كانت = c'était ; تجربة جميلة = belle expérience.",
+              "id": "q10",
               "options": [
                 "كانت تجربة جميلة",
                 "ستكون تجربة",
                 "ليست تجربة",
                 "تجربة قبيحة"
               ],
-              "correctAnswers": [0],
-              "explanation": "كانت = c'était ; تجربة جميلة = belle expérience."
+              "question": "Phrase terminale « C'était une belle expérience » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse : récit complet"
         }
-      ]
+      ],
+      "title": "Décrire et raconter"
     }
-  ]
+  ],
+  "year": "terminale"
 }

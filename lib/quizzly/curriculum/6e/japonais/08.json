@@ -1,2298 +1,2359 @@
 {
+  "flashcards": [
+    {
+      "answer": "バス signifie « bus » / La transcription est « basu »",
+      "hint": "バス (basu) est le mot japonais emprunté pour désigner le bus.",
+      "id": "6e-japonais-08-fc-1",
+      "question": "Quelles affirmations sur バス (basu) sont correctes ?"
+    },
+    {
+      "answer": "みぎ / migi / ひだり / hidari",
+      "hint": "みぎ = migi et ひだり = hidari sont corrects.",
+      "id": "6e-japonais-08-fc-2",
+      "question": "Quels couples hiragana / transcription sont justes ?"
+    },
+    {
+      "answer": "ひだり (hidari) / みぎ (migi)",
+      "hint": "ひだり et みぎ indiquent des directions.",
+      "id": "6e-japonais-08-fc-3",
+      "question": "Quels mots servent à parler de direction ?"
+    },
+    {
+      "answer": "basu pour バス / doko pour どこ",
+      "hint": "バス→basu et どこ→doko.",
+      "id": "6e-japonais-08-fc-4",
+      "question": "Deux transcriptions correctes :"
+    }
+  ],
   "id": "6e-japonais-08",
-  "year": "6e",
-  "subject": "japonais",
-  "title": "Voyage et ville en japonais",
   "order": 8,
+  "subject": "japonais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Se déplacer » et « Demander son chemin »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Se déplacer",
+      "Unité 2 — Demander son chemin",
+      "バス (basu) est le mot japonais emprunté pour désigner le bus.",
+      "みぎ = migi et ひだり = hidari sont corrects.",
+      "ひだり et みぎ indiquent des directions."
+    ],
+    "summary": "Synthèse de Japonais (6e) sur « Voyage et ville en japonais » : Se déplacer et Demander son chemin.",
+    "title": "Voyage et ville en japonais"
+  },
+  "title": "Voyage et ville en japonais",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Se déplacer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "バス (basu) est le mot japonais emprunté pour désigner le bus.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles affirmations sur バス (basu) sont correctes ?",
               "options": [
                 "バス signifie « bus »",
                 "La transcription est « basu »",
                 "バス signifie « gare »",
                 "La transcription est « doko »"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "バス (basu) est le mot japonais emprunté pour désigner le bus."
+              "question": "Quelles affirmations sur バス (basu) sont correctes ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり (hidari) signifie « à gauche ».",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « à gauche » en japonais ?",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり (hidari) signifie « à gauche »."
+              "question": "Comment dit-on « à gauche » en japonais ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ (migi) signifie « à droite ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Que signifie みぎ (migi) ?",
               "options": ["À droite", "À gauche", "Où ?", "Bus"],
-              "correctAnswers": [0],
-              "explanation": "みぎ (migi) signifie « à droite »."
+              "question": "Que signifie みぎ (migi) ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ se prononce « doko » et sert à demander un lieu.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle est la bonne transcription de どこ ?",
               "options": ["doko", "hidari", "migi", "basu"],
-              "correctAnswers": [0],
-              "explanation": "どこ se prononce « doko » et sert à demander un lieu."
+              "question": "Quelle est la bonne transcription de どこ ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On utilise バス (basu) pour parler du bus.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pour prendre le bus, on monte dans le…",
               "options": [
                 "バス (basu)",
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)"
               ],
-              "correctAnswers": [0],
-              "explanation": "On utilise バス (basu) pour parler du bus."
+              "question": "Pour prendre le bus, on monte dans le…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり indique la direction gauche.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Si tu tournes à ひだり (hidari), tu vas…",
               "options": ["À gauche", "À droite", "Tout droit", "Nulle part"],
-              "correctAnswers": [0],
-              "explanation": "ひだり indique la direction gauche."
+              "question": "Si tu tournes à ひだり (hidari), tu vas…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ (doko) est la question « où ? ».",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le mot pour demander « où ? » est…",
               "options": [
                 "どこ (doko)",
                 "バス (basu)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ (doko) est la question « où ? »."
+              "question": "Le mot pour demander « où ? » est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ se transcrit « migi » (droite).",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Quel hiragana correspond à « migi » ?",
               "options": ["みぎ", "ひだり", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "みぎ se transcrit « migi » (droite)."
+              "question": "Quel hiragana correspond à « migi » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'arrêt est lié au バス (basu).",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour aller à l'arrêt de bus, on cherche souvent…",
               "options": [
                 "バス (basu)",
                 "みぎ (migi) seulement",
                 "ひだり (hidari) seulement",
                 "どこ (doko) comme réponse"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'arrêt est lié au バス (basu)."
+              "question": "Pour aller à l'arrêt de bus, on cherche souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Associe : ひだり → ?",
-              "options": ["hidari", "migi", "doko", "basu"],
               "correctAnswers": [0],
-              "explanation": "ひだり = hidari (gauche)."
+              "explanation": "ひだり = hidari (gauche).",
+              "id": "q10",
+              "options": ["hidari", "migi", "doko", "basu"],
+              "question": "Associe : ひだり → ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "みぎ = migi et ひだり = hidari sont corrects.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples hiragana / transcription sont justes ?",
               "options": [
                 "みぎ / migi",
                 "ひだり / hidari",
                 "どこ / basu",
                 "バス / hidari"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "みぎ = migi et ひだり = hidari sont corrects."
+              "question": "Quels couples hiragana / transcription sont justes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Tu voyages en ville en バス (basu). C'est…",
-              "options": ["Un bus", "Une rue", "Une question", "Une direction"],
               "correctAnswers": [0],
-              "explanation": "バス (basu) = bus."
+              "explanation": "バス (basu) = bus.",
+              "id": "q2",
+              "options": ["Un bus", "Une rue", "Une question", "Une direction"],
+              "question": "Tu voyages en ville en バス (basu). C'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ (migi) = à droite.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Pour dire « à droite », on utilise…",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ (migi) = à droite."
+              "question": "Pour dire « à droite », on utilise…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ → doko.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "「どこ」 en romaji, c'est…",
               "options": ["doko", "migi", "hidari", "basu"],
-              "correctAnswers": [0],
-              "explanation": "どこ → doko."
+              "question": "「どこ」 en romaji, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gauche (hidari) et droite (migi) vont par paire.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le contraire de みぎ (migi) dans une paire simple est souvent…",
               "options": [
                 "ひだり (hidari)",
                 "バス (basu)",
                 "どこ (doko)",
                 "basu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gauche (hidari) et droite (migi) vont par paire."
+              "question": "Le contraire de みぎ (migi) dans une paire simple est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Seul バス désigne un véhicule.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot est un moyen de transport ?",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "ひだり (hidari)",
                 "みぎ (migi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Seul バス désigne un véhicule."
+              "question": "Quel mot est un moyen de transport ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les emprunts comme « bus » utilisent souvent le katakana : バス.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "On écrit « bus » en katakana…",
               "options": ["バス", "ひだり", "みぎ", "どこ"],
-              "correctAnswers": [0],
-              "explanation": "Les emprunts comme « bus » utilisent souvent le katakana : バス."
+              "question": "On écrit « bus » en katakana…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Si l'indication est みぎ (migi), tourne…",
               "options": ["À droite", "À gauche", "En arrière", "Vers le bus"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Si l'indication est みぎ (migi), tourne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ permet de demander un lieu.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour localiser un arrêt, on peut demander…",
               "options": [
                 "どこ (doko) ?",
                 "みぎ (migi) seulement",
                 "ひだり (hidari) seulement",
                 "バス (basu) comme adverbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ permet de demander un lieu."
+              "question": "Pour localiser un arrêt, on peut demander…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription de バス ?",
-              "options": ["basu", "doko", "hidari", "migi"],
               "correctAnswers": [0],
-              "explanation": "バス → basu."
+              "explanation": "バス → basu.",
+              "id": "q10",
+              "options": ["basu", "doko", "hidari", "migi"],
+              "question": "Transcription de バス ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "ひだり et みぎ indiquent des directions.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots servent à parler de direction ?",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "バス (basu) seul comme « où »",
                 "どこ (doko) comme « droite »"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "ひだり et みぎ indiquent des directions."
+              "question": "Quels mots servent à parler de direction ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "En classe, « hidari » correspond à…",
-              "options": ["ひだり", "みぎ", "どこ", "バス"],
               "correctAnswers": [0],
-              "explanation": "ひだり = hidari."
+              "explanation": "ひだり = hidari.",
+              "id": "q2",
+              "options": ["ひだり", "みぎ", "どこ", "バス"],
+              "question": "En classe, « hidari » correspond à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ introduit une question de lieu.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "「Où est le bus ?» commence souvent par…",
               "options": [
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "basu"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ introduit une question de lieu."
+              "question": "「Où est le bus ?» commence souvent par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス (basu).",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le bus en japonais s'écrit…",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "ひだり (hidari)",
                 "みぎ (migi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス (basu)."
+              "question": "Le bus en japonais s'écrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス est un transport, pas une direction.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle option n'est PAS une direction ?",
               "options": [
                 "バス (basu)",
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "Les deux directions gauche/droite"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス est un transport, pas une direction."
+              "question": "Quelle option n'est PAS une direction ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ → migi.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "みぎ se lit…",
               "options": ["migi", "hidari", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "みぎ → migi."
+              "question": "みぎ se lit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Pour monter dans un バス, tu es…",
               "options": [
                 "Dans un bus",
                 "À gauche obligatoirement",
                 "À droite obligatoirement",
                 "En train de demander doko"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "Pour monter dans un バス, tu es…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "ひだり (hidari) en français…",
               "options": ["À gauche", "À droite", "Où", "Bus"],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "ひだり (hidari) en français…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le mot interrogatif « où » est…",
               "options": [
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Le mot interrogatif « où » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Associe katakana du bus :",
-              "options": ["バス", "どこ", "みぎ", "ひだり"],
               "correctAnswers": [0],
-              "explanation": "Bus → バス."
+              "explanation": "Bus → バス.",
+              "id": "q10",
+              "options": ["バス", "どこ", "みぎ", "ひだり"],
+              "question": "Associe katakana du bus :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "バス→basu et どこ→doko.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux transcriptions correctes :",
               "options": [
                 "basu pour バス",
                 "doko pour どこ",
                 "migi pour バス",
                 "hidari pour みぎ seulement si みぎ = hidari"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "バス→basu et どこ→doko."
+              "question": "Deux transcriptions correctes :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Après « tournez à みぎ », on va…",
               "options": ["À droite", "À gauche", "Au bus", "N'importe où"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Après « tournez à みぎ », on va…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "hidari → ひだり.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Quel hiragana pour « hidari » ?",
               "options": ["ひだり", "みぎ", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "hidari → ひだり."
+              "question": "Quel hiragana pour « hidari » ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Se déplacer en バス (basu), c'est utiliser…",
               "options": [
                 "Un bus",
                 "Un mot de direction",
                 "Une question",
                 "Une rue"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "Se déplacer en バス (basu), c'est utiliser…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "どこ (doko) sert à…",
               "options": [
                 "Demander un lieu",
                 "Indiquer la droite",
                 "Indiquer la gauche",
                 "Nommer le bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "どこ (doko) sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり (gauche) et みぎ (droite).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La paire gauche/droite en japonais :",
               "options": [
                 "ひだり / みぎ",
                 "どこ / バス",
                 "basu / doko",
                 "バス / どこ seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり (gauche) et みぎ (droite)."
+              "question": "La paire gauche/droite en japonais :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり → hidari.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Romaji de ひだり :",
               "options": ["hidari", "migi", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "ひだり → hidari."
+              "question": "Romaji de ひだり :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On peut demander où (doko) se trouve l'arrêt.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un arrêt de バス se cherche avec…",
               "options": [
                 "どこ (doko) par exemple",
                 "みぎ (migi) = arrêt",
                 "ひだり = arrêt",
                 "バス = question"
               ],
-              "correctAnswers": [0],
-              "explanation": "On peut demander où (doko) se trouve l'arrêt."
+              "question": "Un arrêt de バス se cherche avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "みぎ (migi) en français :",
               "options": ["À droite", "À gauche", "Bus", "Où"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "みぎ (migi) en français :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel mot est en katakana ?",
-              "options": ["バス", "ひだり", "みぎ", "どこ"],
               "correctAnswers": [0],
-              "explanation": "バス est écrit en katakana (emprunt)."
+              "explanation": "バス est écrit en katakana (emprunt).",
+              "id": "q10",
+              "options": ["バス", "ひだり", "みぎ", "どこ"],
+              "question": "Quel mot est en katakana ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses nomment bien le bus ?",
-              "options": ["バス (basu)", "basu", "hidari", "doko"],
               "correctAnswers": [0, 1],
-              "explanation": "バス et la transcription basu désignent le bus."
+              "explanation": "バス et la transcription basu désignent le bus.",
+              "id": "q1",
+              "options": ["バス (basu)", "basu", "hidari", "doko"],
+              "question": "Quelles réponses nomment bien le bus ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Indique « à gauche » :",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Indique « à gauche » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Signification de どこ :",
               "options": ["Où ?", "Bus", "Droite", "Gauche"],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Signification de どこ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ → migi.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour みぎ, la transcription est…",
               "options": ["migi", "hidari", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "みぎ → migi."
+              "question": "Pour みぎ, la transcription est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le bus se déplace ; どこ aide à situer les lieux.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "En ville, le バス (basu) circule sur…",
               "options": [
                 "Des routes (on demande parfois どこ)",
                 "Uniquement à ひだり",
                 "Uniquement à みぎ",
                 "Sans nom japonais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le bus se déplace ; どこ aide à situer les lieux."
+              "question": "En ville, le バス (basu) circule sur…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり (gauche) n'est pas みぎ (droite).",
               "id": "q6",
-              "type": "single_choice",
-              "question": "ひだり ≠",
               "options": [
                 "みぎ (migi) comme même sens",
                 "みぎ",
                 "droite",
                 "migi"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり (gauche) n'est pas みぎ (droite)."
+              "question": "ひだり ≠",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko → どこ.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Comment écrire « doko » en hiragana ?",
               "options": ["どこ", "みぎ", "ひだり", "バス"],
-              "correctAnswers": [0],
-              "explanation": "doko → どこ."
+              "question": "Comment écrire « doko » en hiragana ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Transport : choisis le bon mot.",
               "options": [
                 "バス (basu)",
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "Transport : choisis le bon mot.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり n'est pas la droite.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Si on dit ひだり (hidari), ce n'est pas…",
               "options": [
                 "À droite (migi)",
                 "À gauche",
                 "Gauche en japonais",
                 "hidari"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり n'est pas la droite."
+              "question": "Si on dit ひだり (hidari), ce n'est pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "バス (basu) — bonne lecture :",
-              "options": ["basu", "doko", "migi", "hidari"],
               "correctAnswers": [0],
-              "explanation": "バス se lit basu."
+              "explanation": "バス se lit basu.",
+              "id": "q10",
+              "options": ["basu", "doko", "migi", "hidari"],
+              "question": "バス (basu) — bonne lecture :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Gauche et droite servent à orienter.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots pour orienter quelqu'un :",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "バス (basu)",
                 "basu seul sans バス"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Gauche et droite servent à orienter."
+              "question": "Deux mots pour orienter quelqu'un :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Question de lieu :",
               "options": [
                 "どこ (doko) ?",
                 "バス (basu) ?",
                 "みぎ (migi) ?",
                 "ひだり (hidari) ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Question de lieu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Transcription basu.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le bus : バス (…)",
               "options": ["basu", "doko", "migi", "hidari"],
-              "correctAnswers": [0],
-              "explanation": "Transcription basu."
+              "question": "Le bus : バス (…)",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Tourne à ひだり (hidari) =",
               "options": ["Gauche", "Droite", "Bus", "Question"],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Tourne à ひだり (hidari) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "みぎ (migi) =",
               "options": ["Droite", "Gauche", "Où", "Basu"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "みぎ (migi) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス n'est pas « où ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas un interrogatif ici ?",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "Où (traduction de doko)",
                 "Question avec どこ"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス n'est pas « où »."
+              "question": "Quel mot n'est pas un interrogatif ici ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "migi → みぎ.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Hiragana de migi :",
               "options": ["みぎ", "ひだり", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "migi → みぎ."
+              "question": "Hiragana de migi :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Pour aller en バス, tu prends…",
               "options": [
                 "Le bus",
                 "La gauche uniquement",
                 "La droite uniquement",
                 "Doko"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "Pour aller en バス, tu prends…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko → どこ.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "doko correspond à…",
               "options": ["どこ", "みぎ", "ひだり", "バス"],
-              "correctAnswers": [0],
-              "explanation": "doko → どこ."
+              "question": "doko correspond à…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "hidari =",
-              "options": ["ひだり", "みぎ", "どこ", "バス"],
               "correctAnswers": [0],
-              "explanation": "hidari → ひだり."
+              "explanation": "hidari → ひだり.",
+              "id": "q10",
+              "options": ["ひだり", "みぎ", "どこ", "バス"],
+              "question": "hidari =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "みぎ = droite, ひだり = gauche.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Choisis deux bonnes équivalences français :",
               "options": [
                 "みぎ → à droite",
                 "ひだり → à gauche",
                 "どこ → bus",
                 "バス → où"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "みぎ = droite, ひだり = gauche."
+              "question": "Choisis deux bonnes équivalences français :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス est en katakana.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Mot katakana du chapitre « se déplacer » :",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "ひだり (hidari)",
                 "みぎ (migi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス est en katakana."
+              "question": "Mot katakana du chapitre « se déplacer » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko = où (où est le bus ?).",
               "id": "q3",
-              "type": "single_choice",
-              "question": "「Basu wa doko desu ka ?» contient…",
               "options": [
                 "どこ (doko) pour « où »",
                 "みぎ pour « bus »",
                 "ひだり pour « bus »",
                 "バス absent"
               ],
-              "correctAnswers": [0],
-              "explanation": "doko = où (où est le bus ?)."
+              "question": "「Basu wa doko desu ka ?» contient…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "À みぎ (migi), c'est…",
               "options": ["La droite", "La gauche", "Le bus", "La question"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "À みぎ (migi), c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり → hidari.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Transcription ひだり :",
               "options": ["hidari", "migi", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "ひだり → hidari."
+              "question": "Transcription ひだり :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On parle du バス pour le transport.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Se déplacer en bus =",
               "options": [
                 "バス (basu) に のる (idée de bus)",
                 "どこ (doko) seulement",
                 "ひだり seulement",
                 "みぎ seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "On parle du バス pour le transport."
+              "question": "Se déplacer en bus =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Quel mot demande un lieu ?",
               "options": [
                 "どこ (doko)",
                 "バス (basu)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Quel mot demande un lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Gauche en japonais :",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Gauche en japonais :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "basu → バス.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "basu s'écrit…",
               "options": ["バス", "どこ", "みぎ", "ひだり"],
-              "correctAnswers": [0],
-              "explanation": "basu → バス."
+              "question": "basu s'écrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "migi en hiragana :",
-              "options": ["みぎ", "ひだり", "どこ", "バス"],
               "correctAnswers": [0],
-              "explanation": "migi → みぎ."
+              "explanation": "migi → みぎ.",
+              "id": "q10",
+              "options": ["みぎ", "ひだり", "どこ", "バス"],
+              "question": "migi en hiragana :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Bus pour se déplacer, doko pour localiser.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots utiles pour voyager en ville (transport + repère) :",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "みぎ = bus",
                 "ひだり = bus"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Bus pour se déplacer, doko pour localiser."
+              "question": "Deux mots utiles pour voyager en ville (transport + repère) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Indique la droite :",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Indique la droite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "バス (basu) en français :",
               "options": ["Bus", "Gauche", "Droite", "Où"],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "バス (basu) en français :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ → migi.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Romaji de みぎ :",
               "options": ["migi", "hidari", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "みぎ → migi."
+              "question": "Romaji de みぎ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "ひだり (hidari) signifie…",
               "options": ["À gauche", "À droite", "Où", "Bus"],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "ひだり (hidari) signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ sert à demander un lieu.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Pour demander l'arrêt de bus :",
               "options": [
                 "どこ (doko) … ?",
                 "みぎ (migi) = arrêt",
                 "ひだり = arrêt",
                 "バス = toujours une question"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ sert à demander un lieu."
+              "question": "Pour demander l'arrêt de bus :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ se lit doko, pas basu.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle paire est fausse ?",
               "options": [
                 "どこ / basu",
                 "どこ / doko",
                 "バス / basu",
                 "みぎ / migi"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ se lit doko, pas basu."
+              "question": "Quelle paire est fausse ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Gauche vs droite.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Direction opposée à みぎ (sens simple) :",
               "options": [
                 "ひだり (hidari)",
                 "バス (basu)",
                 "どこ (doko)",
                 "basu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gauche vs droite."
+              "question": "Direction opposée à みぎ (sens simple) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "hidari → ひだり.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Écris hidari :",
               "options": ["ひだり", "みぎ", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "hidari → ひだり."
+              "question": "Écris hidari :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Écris doko :",
-              "options": ["どこ", "みぎ", "ひだり", "バス"],
               "correctAnswers": [0],
-              "explanation": "doko → どこ."
+              "explanation": "doko → どこ.",
+              "id": "q10",
+              "options": ["どこ", "みぎ", "ひだり", "バス"],
+              "question": "Écris doko :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "バス = bus, lu basu.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles options décrivent バス (basu) ?",
               "options": [
                 "C'est un bus",
                 "Transcription : basu",
                 "C'est « où »",
                 "C'est « droite »"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "バス = bus, lu basu."
+              "question": "Quelles options décrivent バス (basu) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "みぎ (migi) — traduction :",
               "options": ["À droite", "À gauche", "Bus", "Où"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "みぎ (migi) — traduction :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり → hidari.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ひだり — romaji :",
               "options": ["hidari", "migi", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "ひだり → hidari."
+              "question": "ひだり — romaji :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Interrogatif du lieu :",
               "options": [
                 "どこ (doko)",
                 "バス (basu)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Interrogatif du lieu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le bus est un transport.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Voyage en ville : moyen courant =",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "ひだり (hidari)",
                 "みぎ (migi)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le bus est un transport."
+              "question": "Voyage en ville : moyen courant =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ pour demander un lieu.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Si tu ne sais pas où est le bus, tu dis…",
               "options": [
                 "どこ (doko) ?",
                 "みぎ (migi) ?",
                 "ひだり (hidari) ?",
                 "basu ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ pour demander un lieu."
+              "question": "Si tu ne sais pas où est le bus, tu dis…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス est en katakana.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Katakana :",
               "options": ["バス", "ひだり", "みぎ", "どこ"],
-              "correctAnswers": [0],
-              "explanation": "バス est en katakana."
+              "question": "Katakana :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Tourne à みぎ :",
               "options": ["Droite", "Gauche", "Bus", "Où"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Tourne à みぎ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Tourne à ひだり :",
               "options": ["Gauche", "Droite", "Bus", "Où"],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Tourne à ひだり :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "basu en japonais (katakana) :",
-              "options": ["バス", "どこ", "みぎ", "ひだり"],
               "correctAnswers": [0],
-              "explanation": "basu → バス."
+              "explanation": "basu → バス.",
+              "id": "q10",
+              "options": ["バス", "どこ", "みぎ", "ひだり"],
+              "question": "basu en japonais (katakana) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "ひだり gauche, みぎ droite.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Repères de direction corrects :",
               "options": [
                 "ひだり (hidari) = gauche",
                 "みぎ (migi) = droite",
                 "どこ = droite",
                 "バス = gauche"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "ひだり gauche, みぎ droite."
+              "question": "Repères de direction corrects :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "バス (basu) — choix juste :",
               "options": [
                 "Bus en japonais",
                 "Mot pour « où »",
                 "Mot pour « droite »",
                 "Mot pour « gauche »"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "バス (basu) — choix juste :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "どこ (doko) — choix juste :",
               "options": ["Question « où ? »", "Bus", "Droite", "Gauche"],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "どこ (doko) — choix juste :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "migi → みぎ.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "migi =",
               "options": ["みぎ", "ひだり", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "migi → みぎ."
+              "question": "migi =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "hidari → ひだり.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "hidari =",
               "options": ["ひだり", "みぎ", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "hidari → ひだり."
+              "question": "hidari =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko → どこ.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "doko =",
               "options": ["どこ", "みぎ", "ひだり", "バス"],
-              "correctAnswers": [0],
-              "explanation": "doko → どこ."
+              "question": "doko =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus pour se déplacer.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "En résumé u1 : transport clé =",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "ひだり seul",
                 "みぎ seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus pour se déplacer."
+              "question": "En résumé u1 : transport clé =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q8",
-              "type": "single_choice",
+              "options": [
+                "ひだり (hidari)",
+                "みぎ (migi)",
+                "どこ (doko)",
+                "バス (basu)"
+              ],
               "question": "En résumé u1 : gauche =",
-              "options": [
-                "ひだり (hidari)",
-                "みぎ (migi)",
-                "どこ (doko)",
-                "バス (basu)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "En résumé u1 : droite =",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "En résumé u1 : droite =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En résumé u1 : où =",
               "options": [
                 "どこ (doko)",
                 "バス (basu)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "En résumé u1 : où =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Se déplacer"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Demander son chemin",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "On demande où (doko) et on suit gauche/droite.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour demander son chemin, quels mots sont essentiels ?",
               "options": [
                 "どこ (doko)",
                 "ひだり (hidari) / みぎ (migi) pour tourner",
                 "バス (basu) = toujours « tout droit »",
                 "basu = où"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "On demande où (doko) et on suit gauche/droite."
+              "question": "Pour demander son chemin, quels mots sont essentiels ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ introduit la question de lieu.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "« Où est la gare ? » utilise souvent…",
               "options": [
                 "どこ (doko)",
                 "バス (basu) seul",
                 "みぎ (migi) seul",
                 "ひだり (hidari) seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ introduit la question de lieu."
+              "question": "« Où est la gare ? » utilise souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q3",
-              "type": "single_choice",
+              "options": [
+                "ひだり (hidari)",
+                "みぎ (migi)",
+                "どこ (doko)",
+                "バス (basu)"
+              ],
               "question": "L'indication « tournez à gauche » :",
-              "options": [
-                "ひだり (hidari)",
-                "みぎ (migi)",
-                "どこ (doko)",
-                "バス (basu)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L'indication « tournez à droite » :",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "L'indication « tournez à droite » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On demande où (doko) se trouve l'arrêt.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Où est l'arrêt de バス (basu) ? — mot clé :",
               "options": [
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "migi seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "On demande où (doko) se trouve l'arrêt."
+              "question": "Où est l'arrêt de バス (basu) ? — mot clé :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ → doko.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Transcription de どこ dans une question :",
               "options": ["doko", "basu", "hidari", "migi"],
-              "correctAnswers": [0],
-              "explanation": "どこ → doko."
+              "question": "Transcription de どこ dans une question :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Après ひだり (hidari), tu changes de direction vers…",
               "options": [
                 "La gauche",
                 "La droite",
                 "Le bus uniquement",
                 "Une question"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Après ひだり (hidari), tu changes de direction vers…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ sert à localiser.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Pour rejoindre un バス (basu), on peut demander le chemin avec…",
               "options": [
                 "どこ (doko)",
                 "みぎ = adresse",
                 "ひだり = adresse",
                 "Pas de mots japonais"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ sert à localiser."
+              "question": "Pour rejoindre un バス (basu), on peut demander le chemin avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "みぎ (migi) en indication :",
               "options": ["À droite", "À gauche", "Où", "Bus"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "みぎ (migi) en indication :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Hiragana pour « où » :",
-              "options": ["どこ", "みぎ", "ひだり", "バス"],
               "correctAnswers": [0],
-              "explanation": "où → どこ."
+              "explanation": "où → どこ.",
+              "id": "q10",
+              "options": ["どこ", "みぎ", "ひだり", "バス"],
+              "question": "Hiragana pour « où » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "On demande où et on cherche le bus.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux bonnes réponses : demander le chemin du bus",
               "options": [
                 "どこ (doko) desu ka ?",
                 "バス (basu) を さがす (chercher le bus)",
                 "みぎ = question",
                 "ひだり = où"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "On demande où et on cherche le bus."
+              "question": "Deux bonnes réponses : demander le chemin du bus",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ indique la droite.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Réponse d'orientation : みぎ (migi) =",
               "options": [
                 "Prends à droite",
                 "Prends à gauche",
                 "C'est le bus",
                 "C'est où"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ indique la droite."
+              "question": "Réponse d'orientation : みぎ (migi) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり indique la gauche.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse d'orientation : ひだり (hidari) =",
               "options": [
                 "Prends à gauche",
                 "Prends à droite",
                 "Arrêt de bus",
                 "Question"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり indique la gauche."
+              "question": "Réponse d'orientation : ひだり (hidari) =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Mot interrogatif pour un lieu :",
               "options": [
                 "どこ (doko)",
                 "バス (basu)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Mot interrogatif pour un lieu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ oriente, バス est la destination/moyen.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Si on te dit みぎ puis バス (basu), sens simple :",
               "options": [
                 "À droite pour le bus",
                 "Bus = gauche",
                 "Doko = bus",
                 "Hidari = droite"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ oriente, バス est la destination/moyen."
+              "question": "Si on te dit みぎ puis バス (basu), sens simple :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり → hidari.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Romaji de ひだり :",
               "options": ["hidari", "migi", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "ひだり → hidari."
+              "question": "Romaji de ひだり :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ → migi.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Romaji de みぎ :",
               "options": ["migi", "hidari", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "みぎ → migi."
+              "question": "Romaji de みぎ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le bus en katakana :",
               "options": ["バス", "どこ", "ひだり", "みぎ"],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "Le bus en katakana :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ sert à demander un lieu.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Tu es perdu : première question utile avec どこ…",
               "options": [
                 "Où suis-je / où est … ?",
                 "Quelle est la droite ?",
                 "Quel bus s'appelle hidari ?",
                 "Migi desu ka = bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ sert à demander un lieu."
+              "question": "Tu es perdu : première question utile avec どこ…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Gauche en japonais pour une indication :",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Gauche en japonais pour une indication :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "On indique gauche ou droite.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Indications possibles pour un touriste :",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko) comme « tourne à droite »",
                 "バス (basu) comme « tout droit »"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "On indique gauche ou droite."
+              "question": "Indications possibles pour un touriste :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Doko wa バス (basu) desu ka ? — doko signifie…",
-              "options": ["Où", "Droite", "Gauche", "Basu"],
               "correctAnswers": [0],
-              "explanation": "doko = où."
+              "explanation": "doko = où.",
+              "id": "q2",
+              "options": ["Où", "Droite", "Gauche", "Basu"],
+              "question": "Doko wa バス (basu) desu ka ? — doko signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les directions complètent le chemin.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Pour aller au バス (basu), on peut entendre…",
               "options": [
                 "みぎ (migi) ou ひだり (hidari)",
                 "どこ (doko) seulement comme ordre",
                 "バス = tourne à gauche",
                 "Pas de directions"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les directions complètent le chemin."
+              "question": "Pour aller au バス (basu), on peut entendre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ interroge, n'ordonne pas une direction.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Quel mot NE donne PAS une direction ?",
               "options": [
                 "どこ (doko) seul comme ordre « tourne »",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "みぎ / ひだり"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ interroge, n'ordonne pas une direction."
+              "question": "Quel mot NE donne PAS une direction ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "basu → バス.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Transcription basu :",
               "options": ["バス", "どこ", "みぎ", "ひだり"],
-              "correctAnswers": [0],
-              "explanation": "basu → バス."
+              "question": "Transcription basu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko → どこ.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Transcription doko :",
               "options": ["どこ", "みぎ", "ひだり", "バス"],
-              "correctAnswers": [0],
-              "explanation": "doko → どこ."
+              "question": "Transcription doko :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q7",
-              "type": "single_choice",
+              "options": [
+                "みぎ (migi)",
+                "ひだり (hidari)",
+                "どこ (doko)",
+                "バス (basu)"
+              ],
               "question": "À droite :",
-              "options": [
-                "みぎ (migi)",
-                "ひだり (hidari)",
-                "どこ (doko)",
-                "バス (basu)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "À gauche :",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "À gauche :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Demander l'emplacement du バス : mot interrogatif",
               "options": [
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "migi"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Demander l'emplacement du バス : mot interrogatif",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "hidari en hiragana :",
-              "options": ["ひだり", "みぎ", "どこ", "バス"],
               "correctAnswers": [0],
-              "explanation": "hidari → ひだり."
+              "explanation": "hidari → ひだり.",
+              "id": "q10",
+              "options": ["ひだり", "みぎ", "どこ", "バス"],
+              "question": "hidari en hiragana :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "どこ→doko et バス→basu.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Couples corrects pour se repérer :",
               "options": [
                 "どこ / doko",
                 "バス / basu",
                 "どこ / basu",
                 "みぎ / hidari"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "どこ→doko et バス→basu."
+              "question": "Couples corrects pour se repérer :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "On t'indique ひだり (hidari) au carrefour :",
               "options": [
                 "Tourne à gauche",
                 "Tourne à droite",
                 "Où est le bus ?",
                 "Monte dans le bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "On t'indique ひだり (hidari) au carrefour :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "On t'indique みぎ (migi) :",
               "options": [
                 "Tourne à droite",
                 "Tourne à gauche",
                 "Demande doko",
                 "C'est un bus"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "On t'indique みぎ (migi) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "… wa doko desu ka = où est … ?",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase-type : … wa doko desu ka ?",
               "options": [
                 "Question « où est … ? »",
                 "Ordre « à droite »",
                 "Nom du bus uniquement",
                 "Gauche obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "… wa doko desu ka = où est … ?"
+              "question": "Phrase-type : … wa doko desu ka ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On demande où il se trouve.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le バス (basu) est souvent cherché en demandant…",
               "options": [
                 "どこ (doko)",
                 "みぎ comme fin de phrase",
                 "ひだり comme fin de phrase",
                 "Pas de question"
               ],
-              "correctAnswers": [0],
-              "explanation": "On demande où il se trouve."
+              "question": "Le バス (basu) est souvent cherché en demandant…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "migi → みぎ.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "migi en hiragana :",
               "options": ["みぎ", "ひだり", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "migi → みぎ."
+              "question": "migi en hiragana :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ n'est pas basu.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle option mélange mal les sens ?",
               "options": [
                 "どこ = basu",
                 "どこ = doko",
                 "みぎ = droite",
                 "ひだり = gauche"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ n'est pas basu."
+              "question": "Quelle option mélange mal les sens ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q8",
-              "type": "single_choice",
+              "options": [
+                "どこ (doko)",
+                "バス (basu)",
+                "みぎ (migi)",
+                "ひだり (hidari)"
+              ],
               "question": "Pour demander son chemin, le mot « où » :",
-              "options": [
-                "どこ (doko)",
-                "バス (basu)",
-                "みぎ (migi)",
-                "ひだり (hidari)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Bus (véhicule) :",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "Bus (véhicule) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Droite :",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Droite :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "みぎ droite, ひだり gauche.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux réponses vraies sur les indications :",
               "options": [
                 "みぎ (migi) = droite",
                 "ひだり (hidari) = gauche",
                 "どこ (doko) = droite",
                 "バス (basu) = gauche"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "みぎ droite, ひだり gauche."
+              "question": "Deux réponses vraies sur les indications :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "… wa doko = où est le bus ?",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Tu demandes : バス (basu) wa … ?",
               "options": [
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "migi seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "… wa doko = où est le bus ?"
+              "question": "Tu demandes : バス (basu) wa … ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse : ひだり (hidari) — tu…",
               "options": [
                 "Vas à gauche",
                 "Vas à droite",
                 "Demandes où",
                 "Prends un taxi seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Réponse : ひだり (hidari) — tu…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Réponse : みぎ (migi) — tu…",
               "options": [
                 "Vas à droite",
                 "Vas à gauche",
                 "Cherches doko",
                 "Confonds basu"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Réponse : みぎ (migi) — tu…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko → どこ.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Hiragana doko :",
               "options": ["どこ", "みぎ", "ひだり", "バス"],
-              "correctAnswers": [0],
-              "explanation": "doko → どこ."
+              "question": "Hiragana doko :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "basu → バス.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Katakana basu :",
               "options": ["バス", "どこ", "みぎ", "ひだり"],
-              "correctAnswers": [0],
-              "explanation": "basu → バス."
+              "question": "Katakana basu :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ interroge le lieu.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Demander son chemin : mot NON directionnel",
               "options": [
                 "どこ (doko) (interrogatif)",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "Les directions"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ interroge le lieu."
+              "question": "Demander son chemin : mot NON directionnel",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q8",
-              "type": "single_choice",
+              "options": [
+                "みぎ (migi)",
+                "ひだり (hidari)",
+                "どこ (doko)",
+                "バス (basu)"
+              ],
               "question": "Si l'arrêt est « à droite », on entend…",
-              "options": [
-                "みぎ (migi)",
-                "ひだり (hidari)",
-                "どこ (doko)",
-                "バス (basu)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Si l'arrêt est « à gauche », on entend…",
               "options": [
                 "ひだり (hidari)",
                 "みぎ (migi)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Si l'arrêt est « à gauche », on entend…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Transcription みぎ :",
-              "options": ["migi", "hidari", "doko", "basu"],
               "correctAnswers": [0],
-              "explanation": "みぎ → migi."
+              "explanation": "みぎ → migi.",
+              "id": "q10",
+              "options": ["migi", "hidari", "doko", "basu"],
+              "question": "Transcription みぎ :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "D'abord où, puis directions.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour localiser puis orienter, tu utilises…",
               "options": [
                 "どこ (doko)",
                 "ひだり (hidari) ou みぎ (migi)",
                 "バス (basu) = « où »",
                 "basu = « gauche »"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "D'abord où, puis directions."
+              "question": "Pour localiser puis orienter, tu utilises…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Où est … ? en japonais (mot clé) :",
               "options": [
                 "どこ (doko)",
                 "バス (basu)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Où est … ? en japonais (mot clé) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q3",
-              "type": "single_choice",
+              "options": [
+                "ひだり (hidari)",
+                "みぎ (migi)",
+                "どこ (doko)",
+                "バス (basu)"
+              ],
               "question": "Indication gauche :",
-              "options": [
-                "ひだり (hidari)",
-                "みぎ (migi)",
-                "どこ (doko)",
-                "バス (basu)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Indication droite :",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Indication droite :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス nomme le bus.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le bus dans la question de chemin :",
               "options": [
                 "バス (basu)",
                 "どこ (doko) seul",
                 "みぎ seul",
                 "ひだり seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス nomme le bus."
+              "question": "Le bus dans la question de chemin :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Directions opposées.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "hidari ≠ migi car…",
               "options": [
                 "Gauche ≠ droite",
                 "Bus ≠ bus",
                 "Doko ≠ doko",
                 "Basu ≠ basu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Directions opposées."
+              "question": "hidari ≠ migi car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ → doko.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Romaji どこ :",
               "options": ["doko", "migi", "hidari", "basu"],
-              "correctAnswers": [0],
-              "explanation": "どこ → doko."
+              "question": "Romaji どこ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス → basu.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Romaji バス :",
               "options": ["basu", "doko", "migi", "hidari"],
-              "correctAnswers": [0],
-              "explanation": "バス → basu."
+              "question": "Romaji バス :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko concerne le lieu.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Scène : tu montres une carte et dis doko — tu…",
               "options": [
                 "Demandes / indiques un lieu",
                 "Dis seulement « droite »",
                 "Nommes hidari comme bus",
                 "Confonds migi et basu"
               ],
-              "correctAnswers": [0],
-              "explanation": "doko concerne le lieu."
+              "question": "Scène : tu montres une carte et dis doko — tu…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Flèche droite → みぎ.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Scène : flèche vers la droite =",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flèche droite → みぎ."
+              "question": "Scène : flèche vers la droite =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Question avec doko + mot バス.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bonnes associations pour demander le chemin du バス :",
               "options": [
                 "どこ (doko) desu ka",
                 "バス (basu)",
                 "どこ = migi",
                 "ひだり = bus"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Question avec doko + mot バス."
+              "question": "Bonnes associations pour demander le chemin du バス :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Réponses directionnelles fréquentes.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Après avoir demandé どこ, on peut entendre…",
               "options": [
                 "ひだり ou みぎ",
                 "バス = « où »",
                 "どこ = « droite »",
                 "Rien en japonais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réponses directionnelles fréquentes."
+              "question": "Après avoir demandé どこ, on peut entendre…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "ひだり (hidari) sur un plan :",
               "options": [
                 "Côté gauche",
                 "Côté droit",
                 "Lieu « où »",
                 "Véhicule"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "ひだり (hidari) sur un plan :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "みぎ (migi) sur un plan :",
               "options": ["Côté droit", "Côté gauche", "Question", "Bus"],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "みぎ (migi) sur un plan :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり → hidari.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Transcription hidari :",
               "options": ["hidari", "migi", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "ひだり → hidari."
+              "question": "Transcription hidari :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "migi → みぎ.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Écriture みぎ :",
               "options": ["みぎ", "ひだり", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "migi → みぎ."
+              "question": "Écriture みぎ :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "basu → バス.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Écriture バス :",
               "options": ["バス", "どこ", "みぎ", "ひだり"],
-              "correctAnswers": [0],
-              "explanation": "basu → バス."
+              "question": "Écriture バス :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Quel mot pose une question de lieu ?",
               "options": [
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Quel mot pose une question de lieu ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ ordonne/indique droite.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Quel mot est une consigne de virage ?",
               "options": [
                 "みぎ (migi)",
                 "どこ (doko) seul",
                 "バス (basu) seul",
                 "doko seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ ordonne/indique droite."
+              "question": "Quel mot est une consigne de virage ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Autre consigne de virage :",
               "options": [
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)",
                 "basu"
               ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "Autre consigne de virage :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Transcriptions justes (chemin en ville) :",
-              "options": ["doko", "migi", "basu pour どこ", "hidari pour みぎ"],
               "correctAnswers": [0, 1],
-              "explanation": "doko et migi sont corrects ici."
+              "explanation": "doko et migi sont corrects ici.",
+              "id": "q1",
+              "options": ["doko", "migi", "basu pour どこ", "hidari pour みぎ"],
+              "question": "Transcriptions justes (chemin en ville) :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Associer バス et question doko.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Demander : « Où est l'arrêt de bus ? » — バス (basu) +",
               "options": [
                 "どこ (doko)",
                 "みぎ seulement",
                 "ひだり seulement",
                 "Pas de doko"
               ],
-              "correctAnswers": [0],
-              "explanation": "Associer バス et question doko."
+              "question": "Demander : « Où est l'arrêt de bus ? » — バス (basu) +",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "On répond : みぎ (migi) — sens pour marcher :",
               "options": [
                 "Vers la droite",
                 "Vers la gauche",
                 "Vers le bus sans direction",
                 "Vers doko"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "On répond : みぎ (migi) — sens pour marcher :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "On répond : ひだり (hidari) — sens pour marcher :",
               "options": ["Vers la gauche", "Vers la droite", "Où ?", "Basu"],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "question": "On répond : ひだり (hidari) — sens pour marcher :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "バス = bus.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le mot bus pour comprendre l'arrêt :",
               "options": [
                 "バス (basu)",
                 "どこ (doko)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "バス = bus."
+              "question": "Le mot bus pour comprendre l'arrêt :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko ≠ basu.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur fréquente à éviter :",
               "options": [
                 "Confondre どこ (doko) et バス (basu)",
                 "Confondre みぎ et migi (même mot)",
                 "Confondre hidari et ひだり",
                 "Lire basu pour バス"
               ],
-              "correctAnswers": [0],
-              "explanation": "doko ≠ basu."
+              "question": "Erreur fréquente à éviter :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "gauche → ひだり.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Hiragana « gauche » :",
               "options": ["ひだり", "みぎ", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "gauche → ひだり."
+              "question": "Hiragana « gauche » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "droite → みぎ.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Hiragana « droite » :",
               "options": ["みぎ", "ひだり", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "droite → みぎ."
+              "question": "Hiragana « droite » :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "où → どこ.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Hiragana « où » :",
               "options": ["どこ", "みぎ", "ひだり", "バス"],
-              "correctAnswers": [0],
-              "explanation": "où → どこ."
+              "question": "Hiragana « où » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Katakana « bus » :",
-              "options": ["バス", "どこ", "みぎ", "ひだり"],
               "correctAnswers": [0],
-              "explanation": "bus → バス."
+              "explanation": "bus → バス.",
+              "id": "q10",
+              "options": ["バス", "どこ", "みぎ", "ひだり"],
+              "question": "Katakana « bus » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Question lieu + indication.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux éléments d'une dialogue « chemin » :",
               "options": [
                 "Question avec どこ (doko)",
                 "Réponse ひだり (hidari) ou みぎ (migi)",
                 "バス (basu) = question « où »",
                 "みぎ = « où »"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Question lieu + indication."
+              "question": "Deux éléments d'une dialogue « chemin » :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "hidari = gauche.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Tu entends « hidari » : direction…",
               "options": ["Gauche", "Droite", "Bus", "Où"],
-              "correctAnswers": [0],
-              "explanation": "hidari = gauche."
+              "question": "Tu entends « hidari » : direction…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "migi = droite.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Tu entends « migi » : direction…",
               "options": ["Droite", "Gauche", "Bus", "Où"],
-              "correctAnswers": [0],
-              "explanation": "migi = droite."
+              "question": "Tu entends « migi » : direction…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko = où.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Tu entends « doko » : sens…",
               "options": ["Où (lieu)", "Droite", "Gauche", "Basu"],
-              "correctAnswers": [0],
-              "explanation": "doko = où."
+              "question": "Tu entends « doko » : sens…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "basu = bus.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Tu entends « basu » (バス) :",
               "options": ["Bus", "Où", "Gauche", "Droite"],
-              "correctAnswers": [0],
-              "explanation": "basu = bus."
+              "question": "Tu entends « basu » (バス) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko desu ka = où est-ce ?",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Pour le バス (basu), demande…",
               "options": [
                 "どこ (doko) desu ka",
                 "みぎ (migi) desu ka comme « où »",
                 "ひだり (hidari) desu ka comme « où »",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "doko desu ka = où est-ce ?"
+              "question": "Pour le バス (basu), demande…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q7",
-              "type": "single_choice",
+              "options": [
+                "ひだり (hidari)",
+                "みぎ (migi)",
+                "どこ (doko)",
+                "バス (basu)"
+              ],
               "question": "Indique la gauche au touriste :",
-              "options": [
-                "ひだり (hidari)",
-                "みぎ (migi)",
-                "どこ (doko)",
-                "バス (basu)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Indique la droite au touriste :",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Indique la droite au touriste :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ → migi.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "みぎ — romaji :",
               "options": ["migi", "hidari", "doko", "basu"],
-              "correctAnswers": [0],
-              "explanation": "みぎ → migi."
+              "question": "みぎ — romaji :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "ひだり — romaji :",
-              "options": ["hidari", "migi", "doko", "basu"],
               "correctAnswers": [0],
-              "explanation": "ひだり → hidari."
+              "explanation": "ひだり → hidari.",
+              "id": "q10",
+              "options": ["hidari", "migi", "doko", "basu"],
+              "question": "ひだり — romaji :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Doko pour le lieu, hidari/migi pour tourner.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Récap u2 — deux vérités :",
               "options": [
                 "どこ (doko) pour demander un lieu",
                 "ひだり / みぎ pour tourner",
                 "バス (basu) = « où »",
                 "どこ = « droite »"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Doko pour le lieu, hidari/migi pour tourner."
+              "question": "Récap u2 — deux vérités :",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "どこ = où.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Demander son chemin : « où » =",
               "options": [
                 "どこ (doko)",
                 "バス (basu)",
                 "みぎ (migi)",
                 "ひだり (hidari)"
               ],
-              "correctAnswers": [0],
-              "explanation": "どこ = où."
+              "question": "Demander son chemin : « où » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "ひだり = gauche.",
               "id": "q3",
-              "type": "single_choice",
+              "options": [
+                "ひだり (hidari)",
+                "みぎ (migi)",
+                "どこ (doko)",
+                "バス (basu)"
+              ],
               "question": "Demander son chemin : « gauche » =",
-              "options": [
-                "ひだり (hidari)",
-                "みぎ (migi)",
-                "どこ (doko)",
-                "バス (basu)"
-              ],
-              "correctAnswers": [0],
-              "explanation": "ひだり = gauche."
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "みぎ = droite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Demander son chemin : « droite » =",
               "options": [
                 "みぎ (migi)",
                 "ひだり (hidari)",
                 "どこ (doko)",
                 "バス (basu)"
               ],
-              "correctAnswers": [0],
-              "explanation": "みぎ = droite."
+              "question": "Demander son chemin : « droite » =",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On cherche souvent l'arrêt/le bus.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Objectif souvent : trouver le…",
               "options": [
                 "バス (basu)",
                 "どこ (doko) seul",
                 "みぎ (migi) seul",
                 "ひだり (hidari) seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "On cherche souvent l'arrêt/le bus."
+              "question": "Objectif souvent : trouver le…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "doko → どこ.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "doko s'écrit…",
               "options": ["どこ", "みぎ", "ひだり", "バス"],
-              "correctAnswers": [0],
-              "explanation": "doko → どこ."
+              "question": "doko s'écrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "basu → バス.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "basu s'écrit…",
               "options": ["バス", "どこ", "みぎ", "ひだり"],
-              "correctAnswers": [0],
-              "explanation": "basu → バス."
+              "question": "basu s'écrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "migi → みぎ.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "migi s'écrit…",
               "options": ["みぎ", "ひだり", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "migi → みぎ."
+              "question": "migi s'écrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "hidari → ひだり.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "hidari s'écrit…",
               "options": ["ひだり", "みぎ", "どこ", "バス"],
-              "correctAnswers": [0],
-              "explanation": "hidari → ひだり."
+              "question": "hidari s'écrit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure standard pour demander un lieu.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase utile : バス (basu) wa どこ (doko) desu ka ? signifie…",
               "options": [
                 "Où est le bus ?",
                 "Le bus est à droite",
                 "Le bus est à gauche",
                 "Basu = migi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure standard pour demander un lieu."
+              "question": "Phrase utile : バス (basu) wa どこ (doko) desu ka ? signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Demander son chemin"
     }
-  ]
+  ],
+  "year": "6e"
 }

@@ -6,6 +6,7 @@ import { Config } from "../../config"
 import { Context, Effect, FileSystem, Option, Queue, Schedule, Semaphore } from "effect"
 import { CliError } from "effect/cli"
 import { ServerConnection } from "../../services/server-connection"
+import { ServiceConfig } from "../../services/service-config"
 import { Updater, buildCliRestartSpec, schedulePendingCliRestart } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
 import { Npm } from "@mdevs/mai-util/npm"
@@ -113,16 +114,19 @@ export default Runtime.handler(Commands, (input) =>
     const runFork = Effect.runForkWith(context)
     const runPromise = Effect.runPromiseWith(context)
     const service = server.service
+    const channel = process.env.MAI_CODE_TUI_CHANNEL ?? MAI_CODE_CHANNEL
     const { run } = yield* Effect.promise(() => import("@mdevs/mai-tui"))
     const tuiResult = yield* run({
       app: {
         name: process.env.MAI_CODE_CLIENT ?? MAI_CODE_ARTIFACT,
         version: MAI_CODE_VERSION,
-        channel: process.env.MAI_CODE_TUI_CHANNEL ?? MAI_CODE_CHANNEL,
+        channel,
         highlights: MAI_CODE_HIGHLIGHTS,
       },
       server: {
         endpoint: server.endpoint,
+        storageKey:
+          requestedServer === undefined ? undefined : yield* ServiceConfig.storageKey(requestedServer, channel),
         // Managed and standalone servers run here; an explicit --server may be on another machine.
         local: requestedServer === undefined,
         service: service

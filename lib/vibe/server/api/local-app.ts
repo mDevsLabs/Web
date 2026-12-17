@@ -33,5 +33,23 @@ function buildApp(): Hono {
   return app;
 }
 
+let cachedApp: Hono | null = null;
+
+/**
+ * Instanciation paresseuse : construire l'app Hono au chargement du module
+ * déclenchait les routes et leurs `ensure*` SQL dès `next build`, alors que
+ * la base de données n'est pas nécessairement joignable à cette étape.
+ */
+export function getVibeBackend(): Hono {
+  if (!cachedApp) {
+    cachedApp = buildApp();
+  }
+  return cachedApp;
+}
+
 /** Une instance par processus : les handlers n'ont pas d'état de requête. */
-export const vibeBackend = buildApp();
+export const vibeBackend = {
+  fetch(request: Request, ...rest: unknown[]) {
+    return getVibeBackend().fetch(request, ...(rest as []));
+  },
+};

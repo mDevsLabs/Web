@@ -16,6 +16,7 @@ const sqlite = {
 import { type NeonQueryFunction, neon } from "@neondatabase/serverless";
 import { jwtVerify, SignJWT } from "jose";
 import postgres from "postgres";
+import { resolveDatabaseUrl, withPooler } from "@/lib/db/connection-string";
 import { getClientIp } from "@/lib/net/client-ip";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
 import { checkKeyedRateLimit } from "@/lib/ratelimit";
@@ -334,16 +335,9 @@ let _cachedTxDb: ReturnType<typeof postgres> | null = null;
 let _lastTxDbUrl: string | null = null;
 
 export function getDb() {
-  const rawUrl =
-    typeof process === "undefined" ? null : process.env?.DATABASE_URL;
-  if (!rawUrl) {
+  const url = withPooler(resolveDatabaseUrl() ?? "");
+  if (!url) {
     throw new Error("DATABASE_URL not set");
-  }
-
-  // Activer automatiquement le mode connection pooler Neon (-pooler) si disponible
-  let url = rawUrl;
-  if (url.includes(".neon.tech") && !url.includes("-pooler")) {
-    url = url.replace(/@([^:]+)(\.neon\.tech)/, "@$1-pooler$2");
   }
 
   if (!_cachedDb || _lastDbUrl !== url) {
@@ -366,14 +360,9 @@ export async function withTransaction<T>(
   if (typeof db?.begin === "function") {
     return await db.begin(fn);
   }
-  const rawUrl =
-    typeof process === "undefined" ? null : process.env?.DATABASE_URL;
-  if (!rawUrl) {
+  const url = withPooler(resolveDatabaseUrl() ?? "");
+  if (!url) {
     throw new Error("DATABASE_URL not set");
-  }
-  let url = rawUrl;
-  if (url.includes(".neon.tech") && !url.includes("-pooler")) {
-    url = url.replace(/@([^:]+)(\.neon\.tech)/, "@$1-pooler$2");
   }
   if (!_cachedTxDb || _lastTxDbUrl !== url) {
     _cachedTxDb = postgres(url, {

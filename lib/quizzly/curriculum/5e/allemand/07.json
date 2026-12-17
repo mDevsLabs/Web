@@ -1,2523 +1,2564 @@
 {
+  "flashcards": [
+    {
+      "answer": "Ich finde den Film toll. / Ich mag Pizza.",
+      "hint": "« Ich finde … » et « Ich mag … » expriment ce que l'on pense ou aime.",
+      "id": "5e-allemand-07-fc-1",
+      "question": "Quelles phrases allemandes donnent un avis personnel ?"
+    },
+    {
+      "answer": "Ich finde Eis toll. / Ich mag Schokolade.",
+      "hint": "Seules les phrases avec « ich finde/mag » + jugement sont des avis.",
+      "id": "5e-allemand-07-fc-2",
+      "question": "Quelles réponses sont des opinions avec « ich finde » ou « ich mag » ?"
+    },
+    {
+      "answer": "toll / langweilig",
+      "hint": "« Toll » et « langweilig » sont des adjectifs d'opinion fréquents en 5e.",
+      "id": "5e-allemand-07-fc-3",
+      "question": "Quels mots allemands peuvent compléter un avis positif ou négatif ?"
+    },
+    {
+      "answer": "Ich mag Schokolade sehr. / Ich finde den Tag sehr toll.",
+      "hint": "« Sehr » se place souvent après le verbe ou l'adjectif pour dire « très ».",
+      "id": "5e-allemand-07-fc-4",
+      "question": "Quelles phrases utilisent « sehr » pour insister ?"
+    }
+  ],
   "id": "5e-allemand-07",
-  "year": "5e",
-  "subject": "allemand",
-  "title": "Opinions et sentiments en l'allemand",
   "order": 7,
+  "subject": "allemand",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Donner son avis » et « Nuancer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Donner son avis",
+      "Unité 2 — Nuancer",
+      "« Ich finde … » et « Ich mag … » expriment ce que l'on pense ou aime.",
+      "Seules les phrases avec « ich finde/mag » + jugement sont des avis.",
+      "« Toll » et « langweilig » sont des adjectifs d'opinion fréquents en 5e."
+    ],
+    "summary": "Synthèse de Allemand (5e) sur « Opinions et sentiments en l'allemand » : Donner son avis et Nuancer.",
+    "title": "Opinions et sentiments en l'allemand"
+  },
+  "title": "Opinions et sentiments en l'allemand",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Donner son avis",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases allemandes donnent un avis personnel ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Ich finde … » et « Ich mag … » expriment ce que l'on pense ou aime.",
+              "id": "q1",
               "options": [
                 "Ich finde den Film toll.",
                 "Das ist ein Tisch.",
                 "Ich mag Pizza.",
                 "Er heißt Tom."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases allemandes donnent un avis personnel ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « toll » dans « Ich finde das toll » ?",
+              "correctAnswers": [0],
               "explanation": "« Toll » veut dire « super » ou « génial ».",
+              "id": "q2",
               "options": ["super", "ennuyeux", "petit", "lent"],
-              "correctAnswers": [0]
+              "question": "Que signifie « toll » dans « Ich finde das toll » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dit-on « Je trouve que c'est ennuyeux » ?",
+              "correctAnswers": [0],
               "explanation": "On utilise « ich finde » suivi de « langweilig ».",
+              "id": "q3",
               "options": [
                 "Ich finde das langweilig.",
                 "Ich mag das sehr.",
                 "Das ist ein Buch.",
                 "Ich heiße Anna."
               ],
-              "correctAnswers": [0]
+              "question": "Comment dit-on « Je trouve que c'est ennuyeux » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Que signifie « langweilig » ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » correspond à « ennuyeux » en français.",
+              "id": "q4",
               "options": ["ennuyeux", "delicieux", "rapide", "cher"],
-              "correctAnswers": [0]
+              "question": "Que signifie « langweilig » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ich mag Fußball » exprime…",
+              "correctAnswers": [0],
               "explanation": "« Ich mag » indique une affection ou un goût pour quelque chose.",
+              "id": "q5",
               "options": [
                 "un goût pour le football",
                 "l'heure",
                 "une adresse",
                 "un prix"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Fußball » exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel mot complète : « Ich finde den Unterricht ___ » (super) ?",
+              "correctAnswers": [0],
               "explanation": "« Toll » qualifie positivement le cours.",
+              "id": "q6",
               "options": ["toll", "langweilig", "langsam", "klein"],
-              "correctAnswers": [0]
+              "question": "Quel mot complète : « Ich finde den Unterricht ___ » (super) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Dans « Ich finde … », « finde » est…",
+              "correctAnswers": [0],
               "explanation": "« Finde » est la forme « ich » du verbe « finden » (trouver, estimer).",
+              "id": "q7",
               "options": [
                 "la forme je de finden",
                 "un adjectif",
                 "un nombre",
                 "un jour"
               ],
-              "correctAnswers": [0]
+              "question": "Dans « Ich finde … », « finde » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase dit qu'on aime la musique ?",
+              "correctAnswers": [0],
               "explanation": "« Ich mag Musik » signifie « J'aime la musique ».",
+              "id": "q8",
               "options": [
                 "Ich mag Musik.",
                 "Ich bin Musik.",
                 "Musik ist ich.",
                 "Ich habe Musik."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase dit qu'on aime la musique ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ich finde das Spiel langweilig » : quel sentiment ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » montre que le jeu ne plaît pas.",
+              "id": "q9",
               "options": ["ennui", "joie intense", "faim", "peur"],
-              "correctAnswers": [0]
+              "question": "« Ich finde das Spiel langweilig » : quel sentiment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour donner un avis positif court, on peut dire…",
+              "correctAnswers": [0],
               "explanation": "« Ich finde das toll » est une opinion positive simple.",
+              "id": "q10",
               "options": [
                 "Ich finde das toll.",
                 "Das ist Montag.",
                 "Ich wohne hier.",
                 "Wir sind zehn."
               ],
-              "correctAnswers": [0]
+              "question": "Pour donner un avis positif court, on peut dire…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses sont des opinions avec « ich finde » ou « ich mag » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Seules les phrases avec « ich finde/mag » + jugement sont des avis.",
+              "id": "q1",
               "options": [
                 "Ich finde Eis toll.",
                 "Das Fenster ist offen.",
                 "Ich mag Schokolade.",
                 "Sie ist zwölf Jahre alt."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles réponses sont des opinions avec « ich finde » ou « ich mag » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction de « Ich mag den Film nicht » ?",
+              "correctAnswers": [0],
               "explanation": "« Nicht » nie le verbe « mag » : je n'aime pas le film.",
+              "id": "q2",
               "options": [
                 "Je n'aime pas le film.",
                 "J'aime le film.",
                 "Je vois le film.",
                 "Je cherche le film."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction de « Ich mag den Film nicht » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sehr » dans « Ich mag das sehr » signifie…",
+              "correctAnswers": [0],
               "explanation": "« Sehr » renforce l'intensité : beaucoup, très.",
+              "id": "q3",
               "options": ["très / beaucoup", "un peu", "jamais", "demain"],
-              "correctAnswers": [0]
+              "question": "« Sehr » dans « Ich mag das sehr » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel adjectif va avec un avis négatif sur un livre ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » décrit quelque chose d'ennuyeux.",
+              "id": "q4",
               "options": ["langweilig", "toll", "sehr", "mag"],
-              "correctAnswers": [0]
+              "question": "Quel adjectif va avec un avis négatif sur un livre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Structure correcte : opinion + adjectif ?",
+              "correctAnswers": [0],
               "explanation": "Après « ich finde das », on place souvent un adjectif comme « toll ».",
+              "id": "q5",
               "options": [
                 "Ich finde das toll.",
                 "Ich toll finde das.",
                 "Finde ich toll das.",
                 "Das toll ich finde."
               ],
-              "correctAnswers": [0]
+              "question": "Structure correcte : opinion + adjectif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ich finde Mathe langweilig » parle de…",
+              "correctAnswers": [0],
               "explanation": "L'élève donne son ressenti sur les maths.",
+              "id": "q6",
               "options": [
                 "l'avis sur les maths",
                 "l'âge",
                 "la météo exacte",
                 "un code postal"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde Mathe langweilig » parle de…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour dire « J'aime le sport », on dit…",
+              "correctAnswers": [0],
               "explanation": "« Mag » + nom : Ich mag Sport.",
+              "id": "q7",
               "options": [
                 "Ich mag Sport.",
                 "Ich finde Sport.",
                 "Sport mag ich nicht.",
                 "Ich bin Sport."
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « J'aime le sport », on dit…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Antonyme de « toll » dans un avis ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » oppose l'idée de « super ».",
+              "id": "q8",
               "options": ["langweilig", "sehr", "ich", "mag"],
-              "correctAnswers": [0]
+              "question": "Antonyme de « toll » dans un avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ich mag … » est suivi le plus souvent de…",
+              "correctAnswers": [0],
               "explanation": "On aime une chose : un nom (Musik, Tiere…).",
+              "id": "q9",
               "options": [
                 "un nom (Musik, Hunde…)",
                 "seulement un verbe",
                 "un pays sans nom",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag … » est suivi le plus souvent de…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase qui n'est PAS une opinion ?",
+              "correctAnswers": [0],
               "explanation": "« Wir haben Deutsch » est un fait (cours), pas un jugement.",
+              "id": "q10",
               "options": [
                 "Wir haben Deutsch.",
                 "Ich finde Deutsch toll.",
                 "Ich mag Deutsch.",
                 "Ich finde Deutsch langweilig."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase qui n'est PAS une opinion ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots allemands peuvent compléter un avis positif ou négatif ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Toll » et « langweilig » sont des adjectifs d'opinion fréquents en 5e.",
+              "id": "q1",
               "options": ["toll", "langweilig", "Montag", "Berlin"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots allemands peuvent compléter un avis positif ou négatif ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich finde das Konzert toll » : que pense l'élève ?",
+              "correctAnswers": [0],
               "explanation": "« Toll » montre une impression très positive.",
+              "id": "q2",
               "options": [
                 "Il aime le concert.",
                 "Il dort.",
                 "Il est en retard.",
                 "Il ne connaît pas le concert."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde das Konzert toll » : que pense l'élève ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dire « J'aime les animaux » ?",
+              "correctAnswers": [0],
               "explanation": "« Tiere » = animaux ; « ich mag » exprime le goût.",
+              "id": "q3",
               "options": [
                 "Ich mag Tiere.",
                 "Ich finde Tiere.",
                 "Tiere ich bin.",
                 "Ich habe Tiere toll."
               ],
-              "correctAnswers": [0]
+              "question": "Comment dire « J'aime les animaux » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Finde » vient du verbe…",
+              "correctAnswers": [0],
               "explanation": "« Finden » signifie trouver ou estimer (ich finde).",
+              "id": "q4",
               "options": ["finden", "machen", "essen", "wohnen"],
-              "correctAnswers": [0]
+              "question": "« Finde » vient du verbe…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle phrase exprime l'ennui ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » qualifie l'activité comme ennuyeuse.",
+              "id": "q5",
               "options": [
                 "Ich finde das langweilig.",
                 "Ich mag das sehr.",
                 "Ich finde das toll.",
                 "Ich mag das toll."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase exprime l'ennui ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dans « Ich mag Pizza sehr », « sehr »…",
+              "correctAnswers": [0],
               "explanation": "« Sehr » intensifie l'affection.",
+              "id": "q6",
               "options": [
                 "renforce l'affection",
                 "annule l'affection",
                 "indique l'heure",
                 "remplace Pizza"
               ],
-              "correctAnswers": [0]
+              "question": "Dans « Ich mag Pizza sehr », « sehr »…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Opinion sur la télé : négative ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » donne un avis négatif.",
+              "id": "q7",
               "options": [
                 "Ich finde Fernsehen langweilig.",
                 "Ich finde Fernsehen toll.",
                 "Ich mag Fernsehen sehr.",
                 "Fernsehen ist ein Name."
               ],
-              "correctAnswers": [0]
+              "question": "Opinion sur la télé : négative ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ich finde » + nom + adjectif : l'adjectif est…",
+              "correctAnswers": [0],
               "explanation": "« Toll » ou « langweilig » décrivent le nom (Film, Spiel…).",
+              "id": "q8",
               "options": [
                 "toll ou langweilig",
                 "seulement ein",
                 "un verbe conjugué",
                 "toujours sehr"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde » + nom + adjectif : l'adjectif est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduction : « Je trouve le jeu super » ?",
+              "correctAnswers": [0],
               "explanation": "« Spiel » = jeu ; « toll » = super.",
+              "id": "q9",
               "options": [
                 "Ich finde das Spiel toll.",
                 "Ich mag Spiel langweilig.",
                 "Das Spiel ich bin.",
                 "Ich finde toll Spiel das."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Je trouve le jeu super » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Mag » au présent avec « ich » reste…",
+              "correctAnswers": [0],
               "explanation": "« Mögen » : ich mag, du magst… — forme irrégulière mais « mag » pour ich.",
+              "id": "q10",
               "options": ["mag", "mage", "magst", "mögen"],
-              "correctAnswers": [0]
+              "question": "« Mag » au présent avec « ich » reste…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent « sehr » pour insister ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Sehr » se place souvent après le verbe ou l'adjectif pour dire « très ».",
+              "id": "q1",
               "options": [
                 "Ich mag Schokolade sehr.",
                 "Das ist sehr Montag.",
                 "Ich finde den Tag sehr toll.",
                 "Sehr ich heiße Max."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases utilisent « sehr » pour insister ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ein bisschen » signifie…",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen » = un peu (nuance l'intensité).",
+              "id": "q2",
               "options": ["un peu", "beaucoup", "jamais", "toujours"],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Avis mitigé possible en 5e :",
+              "correctAnswers": [0],
               "explanation": "On peut combiner « ein bisschen » avec « langweilig ».",
+              "id": "q3",
               "options": [
                 "Ich finde das ein bisschen langweilig.",
                 "Ich bin ein bisschen.",
                 "Ein bisschen ich mag.",
                 "Langweilig sehr ein."
               ],
-              "correctAnswers": [0]
+              "question": "Avis mitigé possible en 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ich mag den Lehrer » : sujet de l'opinion ?",
+              "correctAnswers": [0],
               "explanation": "« Ich » donne l'avis de la personne qui parle.",
+              "id": "q4",
               "options": ["ich", "der Lehrer", "mag", "den"],
-              "correctAnswers": [0]
+              "question": "« Ich mag den Lehrer » : sujet de l'opinion ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel mot n'est pas un sentiment / jugement ?",
+              "correctAnswers": [0],
               "explanation": "« Tisch » est un objet, pas un adjectif d'opinion.",
+              "id": "q5",
               "options": ["Tisch", "toll", "langweilig", "sehr"],
-              "correctAnswers": [0]
+              "question": "Quel mot n'est pas un sentiment / jugement ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ich finde Hunde toll » parle de…",
+              "correctAnswers": [0],
               "explanation": "C'est un avis positif sur les chiens.",
+              "id": "q6",
               "options": [
                 "chiens appréciés",
                 "heure du cours",
                 "couleur du ciel",
                 "numéro de téléphone"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde Hunde toll » parle de…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Pour nier « ich mag », on ajoute…",
+              "correctAnswers": [0],
               "explanation": "« Nicht » après « mag » : Ich mag das nicht.",
+              "id": "q7",
               "options": ["nicht", "sehr", "toll", "bin"],
-              "correctAnswers": [0]
+              "question": "Pour nier « ich mag », on ajoute…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Langweilig » décrit plutôt…",
+              "correctAnswers": [0],
               "explanation": "C'est un adjectif qui qualifie une activité ou une chose.",
+              "id": "q8",
               "options": [
                 "une activité ou une chose",
                 "un prénom",
                 "un chiffre",
                 "un jour fixe"
               ],
-              "correctAnswers": [0]
+              "question": "« Langweilig » décrit plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse polie avec opinion :",
+              "correctAnswers": [0],
               "explanation": "« Ich finde … toll/langweilig » reste simple et clair en 5e.",
+              "id": "q9",
               "options": [
                 "Ich finde das interessant – toll!",
                 "Das ist ich.",
                 "Finde toll.",
                 "Mag ich das bin."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse polie avec opinion :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Toll » convient dans…",
+              "correctAnswers": [0],
               "explanation": "On l'utilise après « ich finde » pour un avis enthousiaste.",
+              "id": "q10",
               "options": [
                 "Ich finde die Ferien toll.",
                 "Ich bin toll Montag.",
                 "Toll ich esse.",
                 "Das toll ist Uhr."
               ],
-              "correctAnswers": [0]
+              "question": "« Toll » convient dans…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions sont des avis sur une activité ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Ich finde … toll/langweilig » juge une activité.",
+              "id": "q1",
               "options": [
                 "Ich finde Schwimmen toll.",
                 "Schwimmen ist ein Wort.",
                 "Ich finde Lesen langweilig.",
                 "Lesen heißt ich."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles expressions sont des avis sur une activité ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich mag Sommer » vs « Ich finde Sommer toll » : commun ?",
+              "correctAnswers": [0],
               "explanation": "Les deux donnent un sentiment positif sur l'été.",
+              "id": "q2",
               "options": [
                 "sentiment positif",
                 "question",
                 "négation",
                 "adresse"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Sommer » vs « Ich finde Sommer toll » : commun ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Mot pour « ennuyeux » en allemand ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » est le vocabulaire de base.",
+              "id": "q3",
               "options": ["langweilig", "toll", "sehr", "bisschen"],
-              "correctAnswers": [0]
+              "question": "Mot pour « ennuyeux » en allemand ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ich finde das Essen in der Mensa … » (super) ?",
+              "correctAnswers": [0],
               "explanation": "« Toll » complète l'opinion positive.",
+              "id": "q4",
               "options": ["toll", "langweilig", "Montag", "Berlin"],
-              "correctAnswers": [0]
+              "question": "« Ich finde das Essen in der Mensa … » (super) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Mag » exprime plutôt…",
+              "correctAnswers": [0],
               "explanation": "« Mögen » = aimer (affection, goût).",
+              "id": "q5",
               "options": [
                 "aimer / apprécier",
                 "avoir faim",
                 "habiter",
                 "compter"
               ],
-              "correctAnswers": [0]
+              "question": "« Mag » exprime plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase correcte avec « ich finde » ?",
+              "correctAnswers": [0],
               "explanation": "Ordre : sujet + finde + complément + adjectif.",
+              "id": "q6",
               "options": [
                 "Ich finde den Film langweilig.",
                 "Finde ich Film den langweilig.",
                 "Langweilig ich finde.",
                 "Den Film langweilig finde."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte avec « ich finde » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Sehr » ne remplace pas…",
+              "correctAnswers": [0],
               "explanation": "« Sehr » modifie ; il ne remplace pas un nom comme « Pizza ».",
+              "id": "q7",
               "options": [
                 "un nom comme Pizza",
                 "l'intensité de mag",
                 "toll",
                 "langweilig"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » ne remplace pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Opinion : « Le cours d'allemand est super » ?",
+              "correctAnswers": [0],
               "explanation": "« Deutsch » + « toll » avec « ich finde ».",
+              "id": "q8",
               "options": [
                 "Ich finde Deutsch toll.",
                 "Ich bin Deutsch.",
                 "Deutsch mag ich bin.",
                 "Ich finde toll Deutsch ist."
               ],
-              "correctAnswers": [0]
+              "question": "Opinion : « Le cours d'allemand est super » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ich mag … nicht » signifie…",
+              "correctAnswers": [0],
               "explanation": "« Nicht » nie : je n'aime pas …",
+              "id": "q9",
               "options": [
                 "je n'aime pas …",
                 "j'aime beaucoup …",
                 "je trouve …",
                 "j'habite …"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag … nicht » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel adjectif va avec « ich finde das Konzert … » (négatif) ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig » pour un concert qui ennuie.",
+              "id": "q10",
               "options": ["langweilig", "toll", "sehr", "mag"],
-              "correctAnswers": [0]
+              "question": "Quel adjectif va avec « ich finde das Konzert … » (négatif) ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes introduisent souvent une opinion en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Finden » (ich finde) et « mögen » (ich mag) servent à donner son avis.",
+              "id": "q1",
               "options": [
                 "finden (ich finde)",
                 "mögen (ich mag)",
                 "sein (ich bin)",
                 "heißen (ich heiße)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes introduisent souvent une opinion en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich finde » peut être suivi de « das » pour…",
+              "correctAnswers": [0],
               "explanation": "« Das » renvoie à une chose dont on parle.",
+              "id": "q2",
               "options": [
                 "parler de « cette chose »",
                 "donner son nom",
                 "dire l'heure",
                 "compter"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde » peut être suivi de « das » pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduction : « J'aime beaucoup le chocolat » ?",
+              "correctAnswers": [0],
               "explanation": "« Sehr » après « mag » = beaucoup.",
+              "id": "q3",
               "options": [
                 "Ich mag Schokolade sehr.",
                 "Ich finde Schokolade sehr.",
                 "Ich mag sehr Schokolade nicht.",
                 "Schokolade ich bin sehr."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « J'aime beaucoup le chocolat » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Toll » est…",
+              "correctAnswers": [0],
               "explanation": "C'est un adjectif familier pour « super ».",
+              "id": "q4",
               "options": [
                 "un adjectif positif",
                 "un verbe",
                 "un jour",
                 "une ville"
               ],
-              "correctAnswers": [0]
+              "question": "« Toll » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Avis sur les devoirs : négatif ?",
+              "correctAnswers": [0],
               "explanation": "« Hausaufgaben » + « langweilig ».",
+              "id": "q5",
               "options": [
                 "Ich finde Hausaufgaben langweilig.",
                 "Ich mag Hausaufgaben sehr.",
                 "Ich finde Hausaufgaben toll.",
                 "Hausaufgaben ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Avis sur les devoirs : négatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ich mag Kaffee nicht » : sentiment ?",
+              "correctAnswers": [0],
               "explanation": "Négation de l'affection : je n'aime pas le café.",
+              "id": "q6",
               "options": [
                 "je n'aime pas le café",
                 "j'adore le café",
                 "je bois le café",
                 "je vends le café"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Kaffee nicht » : sentiment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Différence ich finde / ich mag ?",
+              "correctAnswers": [0],
               "explanation": "« Finde » = jugement ; « mag » = goût / affection.",
+              "id": "q7",
               "options": [
                 "juger vs aimer",
                 "manger vs dormir",
                 "aller vs venir",
                 "lire vs écrire"
               ],
-              "correctAnswers": [0]
+              "question": "Différence ich finde / ich mag ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : « Ich finde Freunde … » (positif) ?",
+              "correctAnswers": [0],
               "explanation": "« Toll » convient pour les amis.",
+              "id": "q8",
               "options": ["toll", "langweilig", "Uhr", "drei"],
-              "correctAnswers": [0]
+              "question": "Complète : « Ich finde Freunde … » (positif) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Langweilig » dans une phrase d'avis…",
+              "correctAnswers": [0],
               "explanation": "Il décrit ce que l'on trouve ennuyeux.",
+              "id": "q9",
               "options": [
                 "qualifie ce dont on parle",
                 "remplace ich",
                 "indique la date",
                 "est un prénom"
               ],
-              "correctAnswers": [0]
+              "question": "« Langweilig » dans une phrase d'avis…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase d'opinion la plus simple ?",
+              "correctAnswers": [0],
               "explanation": "« Ich finde das toll » est un modèle court.",
+              "id": "q10",
               "options": [
                 "Ich finde das toll.",
                 "Das toll.",
                 "Finde toll ich.",
                 "Ich das bin toll."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase d'opinion la plus simple ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots renforcent ou atténuent un avis ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sehr » intensifie ; « ein bisschen » adoucit.",
+              "id": "q1",
               "options": ["sehr", "ein bisschen", "der", "und"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots renforcent ou atténuent un avis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich mag Musik ein bisschen » suggère…",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen » = un peu, pas énormément.",
+              "id": "q2",
               "options": [
                 "un goût modéré",
                 "une haine",
                 "aucun rapport",
                 "une obligation"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Musik ein bisschen » suggère…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ich finde Videospiele toll » : sujet apprécié ?",
+              "correctAnswers": [0],
               "explanation": "« Videospiele » = jeux vidéo.",
+              "id": "q3",
               "options": ["jeux vidéo", "devoirs", "stylo", "carte"],
-              "correctAnswers": [0]
+              "question": "« Ich finde Videospiele toll » : sujet apprécié ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Opinion positive sur la plage ?",
+              "correctAnswers": [0],
               "explanation": "« Strand » + « toll » avec « ich finde ».",
+              "id": "q4",
               "options": [
                 "Ich finde den Strand toll.",
                 "Ich bin Strand.",
                 "Strand mag ich langweilig.",
                 "Ich finde langweilig Strand."
               ],
-              "correctAnswers": [0]
+              "question": "Opinion positive sur la plage ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Finde » à la 1re personne :",
+              "correctAnswers": [0],
               "explanation": "Ich finde (sans -st, sans -t).",
+              "id": "q5",
               "options": [
                 "ich finde",
                 "ich findet",
                 "ich findest",
                 "ich finden"
               ],
-              "correctAnswers": [0]
+              "question": "« Finde » à la 1re personne :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ich mag … » peut parler de…",
+              "correctAnswers": [0],
               "explanation": "Nourriture, loisirs, matières…",
+              "id": "q6",
               "options": [
                 "nourriture ou loisirs",
                 "uniquement les nombres",
                 "les codes postaux",
                 "les verbes seuls"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag … » peut parler de…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Traduction : « Je trouve ça ennuyeux » ?",
+              "correctAnswers": [0],
               "explanation": "« Das » = ça ; « langweilig » = ennuyeux.",
+              "id": "q7",
               "options": [
                 "Ich finde das langweilig.",
                 "Ich mag das toll.",
                 "Das langweilig ich.",
                 "Ich finde langweilig das sehr."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Je trouve ça ennuyeux » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Sehr toll » en allemand courant ?",
+              "correctAnswers": [0],
               "explanation": "On dit plutôt « sehr toll » ou « total toll » ; ici « sehr » + adjectif.",
+              "id": "q8",
               "options": [
                 "sehr toll",
                 "toll sehr ich",
                 "sehr ich toll",
                 "toll bin sehr"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr toll » en allemand courant ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase juge le temps (météo) positivement ?",
+              "correctAnswers": [0],
               "explanation": "« Das Wetter » + « toll ».",
+              "id": "q9",
               "options": [
                 "Ich finde das Wetter toll.",
                 "Ich mag Wetter nicht essen.",
                 "Wetter ich heiße.",
                 "Ich bin Wetter langweilig."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase juge le temps (météo) positivement ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Langweilig » après « ich finde » indique…",
+              "correctAnswers": [0],
               "explanation": "Un avis négatif sur ce dont on parle.",
+              "id": "q10",
               "options": [
                 "un avis négatif",
                 "une question",
                 "un compliment",
                 "une heure"
               ],
-              "correctAnswers": [0]
+              "question": "« Langweilig » après « ich finde » indique…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent « j'aime » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Ich mag … » avec ou sans « sehr ».",
+              "id": "q1",
               "options": [
                 "Ich mag Tee.",
                 "Ich mag Kino sehr.",
                 "Ich finde Tee langweilig.",
                 "Tee ist ich."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases disent « j'aime » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich finde den Lehrer nett » : en 5e on retient surtout…",
+              "correctAnswers": [0],
               "explanation": "Le chapitre insiste sur toll / langweilig ; « nett » est aussi un jugement avec « finde ».",
+              "id": "q2",
               "options": [
                 "ich finde + jugement",
                 "ich bin + ville",
                 "ich esse + jugement",
                 "ich wohne + toll"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde den Lehrer nett » : en 5e on retient surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Mot opposé à « langweilig » pour un film ?",
+              "correctAnswers": [0],
               "explanation": "« Toll » = super, l'inverse d'ennuyeux.",
+              "id": "q3",
               "options": ["toll", "sehr", "ein", "der"],
-              "correctAnswers": [0]
+              "question": "Mot opposé à « langweilig » pour un film ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ich mag Sport nicht » ?",
+              "correctAnswers": [0],
               "explanation": "Je n'aime pas le sport.",
+              "id": "q4",
               "options": [
                 "Je n'aime pas le sport.",
                 "J'aime le sport.",
                 "Je fais du sport.",
                 "Le sport est mag."
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Sport nicht » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Donner son avis sur la musique pop :",
+              "correctAnswers": [0],
               "explanation": "« Popmusik » + adjectif d'opinion.",
+              "id": "q5",
               "options": [
                 "Ich finde Popmusik toll.",
                 "Ich Popmusik bin.",
                 "Popmusik ich esse.",
                 "Ich finde toll bin."
               ],
-              "correctAnswers": [0]
+              "question": "Donner son avis sur la musique pop :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Sehr » avec « ich mag » se place…",
+              "correctAnswers": [0],
               "explanation": "Souvent en fin de phrase : … sehr.",
+              "id": "q6",
               "options": [
                 "souvent en fin de phrase",
                 "toujours avant ich",
                 "entre deux noms",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » avec « ich mag » se place…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ich finde das Buch langweilig » : quoi ?",
+              "correctAnswers": [0],
               "explanation": "Le livre est jugé ennuyeux.",
+              "id": "q7",
               "options": ["le livre", "la classe", "la gare", "le lundi"],
-              "correctAnswers": [0]
+              "question": "« Ich finde das Buch langweilig » : quoi ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Expression d'enthousiasme simple ?",
+              "correctAnswers": [0],
               "explanation": "« Toll! » ou « Ich finde das toll! »",
+              "id": "q8",
               "options": [
                 "Ich finde das toll!",
                 "Ich bin das.",
                 "Das ich heiße.",
                 "Langweilig sehr."
               ],
-              "correctAnswers": [0]
+              "question": "Expression d'enthousiasme simple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Mag » : quelle personne « ich mag » ?",
+              "correctAnswers": [0],
               "explanation": "1re personne du singulier.",
+              "id": "q9",
               "options": ["je", "tu", "il", "nous"],
-              "correctAnswers": [0]
+              "question": "« Mag » : quelle personne « ich mag » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase factuelle, pas opinion ?",
+              "correctAnswers": [0],
               "explanation": "« Der Film dauert zwei Stunden » = durée, pas jugement.",
+              "id": "q10",
               "options": [
                 "Der Film dauert zwei Stunden.",
                 "Ich finde den Film toll.",
                 "Ich mag den Film.",
                 "Ich finde den Film langweilig."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase factuelle, pas opinion ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adjectifs complètent « Ich finde das … » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Toll » et « langweilig » sont les paires de base.",
+              "id": "q1",
               "options": ["toll", "langweilig", "Berlin", "Montag"],
-              "correctAnswers": [0, 1]
+              "question": "Quels adjectifs complètent « Ich finde das … » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich mag meine Freunde » exprime…",
+              "correctAnswers": [0],
               "explanation": "Affection envers ses amis.",
+              "id": "q2",
               "options": ["affection", "localisation", "heure", "prix"],
-              "correctAnswers": [0]
+              "question": "« Ich mag meine Freunde » exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Avis négatif sur les maths ?",
+              "correctAnswers": [0],
               "explanation": "« Mathe » + « langweilig ».",
+              "id": "q3",
               "options": [
                 "Ich finde Mathe langweilig.",
                 "Ich mag Mathe sehr.",
                 "Ich finde Mathe toll.",
                 "Mathe ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Avis négatif sur les maths ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ein bisschen » s'utilise pour…",
+              "correctAnswers": [0],
               "explanation": "Nuancer : un peu langweilig, un peu mag…",
+              "id": "q4",
               "options": [
                 "atténuer ou modérer",
                 "interdire",
                 "compter",
                 "saluer"
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » s'utilise pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Structure : Ich + mag + …",
+              "correctAnswers": [0],
               "explanation": "Nom ou groupe nominal : Musik, das Essen…",
+              "id": "q5",
               "options": [
                 "nom (Musik, Essen…)",
                 "seulement sehr",
                 "uniquement langweilig",
                 "rien après"
               ],
-              "correctAnswers": [0]
+              "question": "Structure : Ich + mag + …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ich finde Ferien toll » : Ferien = ?",
+              "correctAnswers": [0],
               "explanation": "« Ferien » = vacances.",
+              "id": "q6",
               "options": ["vacances", "devoirs", "classe", "stylo"],
-              "correctAnswers": [0]
+              "question": "« Ich finde Ferien toll » : Ferien = ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Renforcer « ich mag Pizza » ?",
+              "correctAnswers": [0],
               "explanation": "Ajouter « sehr » en fin.",
+              "id": "q7",
               "options": [
                 "Ich mag Pizza sehr.",
                 "Ich mag sehr Pizza nicht.",
                 "Ich finde Pizza mag.",
                 "Pizza ich bin sehr."
               ],
-              "correctAnswers": [0]
+              "question": "Renforcer « ich mag Pizza » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Langweilig » convient si…",
+              "correctAnswers": [0],
               "explanation": "On s'ennuie avec l'activité mentionnée.",
+              "id": "q8",
               "options": ["on s'ennuie", "on est ravi", "on a faim", "on part"],
-              "correctAnswers": [0]
+              "question": "« Langweilig » convient si…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Opinion sur le cinéma (positif) ?",
+              "correctAnswers": [0],
               "explanation": "« Kino » + « toll ».",
+              "id": "q9",
               "options": [
                 "Ich finde Kino toll.",
                 "Ich bin Kino.",
                 "Kino langweilig ich.",
                 "Ich finde toll Kino bin."
               ],
-              "correctAnswers": [0]
+              "question": "Opinion sur le cinéma (positif) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Finden » : traduction principale en contexte d'avis ?",
+              "correctAnswers": [0],
               "explanation": "Trouver / estimer / trouver que…",
+              "id": "q10",
               "options": ["trouver / estimer", "manger", "dormir", "acheter"],
-              "correctAnswers": [0]
+              "question": "« Finden » : traduction principale en contexte d'avis ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont des modèles d'avis en 5e ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Ich finde … toll/langweilig » et « Ich mag … ».",
+              "id": "q1",
               "options": [
                 "Ich finde das toll.",
                 "Ich mag Lesen.",
                 "Ich wohne in Paris.",
                 "Das ist ein Apfel."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases sont des modèles d'avis en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan : « super » en allemand (avis) ?",
+              "correctAnswers": [0],
               "explanation": "« Toll » est le mot clé.",
+              "id": "q2",
               "options": ["toll", "langweilig", "bisschen", "der"],
-              "correctAnswers": [0]
+              "question": "Bilan : « super » en allemand (avis) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Bilan : « ennuyeux » ?",
+              "correctAnswers": [0],
               "explanation": "« Langweilig ».",
+              "id": "q3",
               "options": ["langweilig", "toll", "sehr", "mag"],
-              "correctAnswers": [0]
+              "question": "Bilan : « ennuyeux » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Bilan : exprimer « j'aime » ?",
+              "correctAnswers": [0],
               "explanation": "« Ich mag … ».",
+              "id": "q4",
               "options": [
                 "Ich mag …",
                 "Ich bin …",
                 "Ich heiße …",
                 "Ich wohne …"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : exprimer « j'aime » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Bilan : exprimer « je trouve que » ?",
+              "correctAnswers": [0],
               "explanation": "« Ich finde … ».",
+              "id": "q5",
               "options": [
                 "Ich finde …",
                 "Ich esse …",
                 "Ich habe …",
                 "Ich gehe …"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : exprimer « je trouve que » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ich mag das sehr » : intensité ?",
+              "correctAnswers": [0],
               "explanation": "« Sehr » = beaucoup / très.",
+              "id": "q6",
               "options": ["forte", "nulle", "interdite", "passée"],
-              "correctAnswers": [0]
+              "question": "« Ich mag das sehr » : intensité ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Avis mitigé type u1 :",
+              "correctAnswers": [0],
               "explanation": "On peut dire « ein bisschen langweilig » (préparation u2).",
+              "id": "q7",
               "options": [
                 "Ich finde das ein bisschen langweilig.",
                 "Ich bin ein bisschen.",
                 "Ein bisschen ich.",
                 "Langweilig bin ich sehr."
               ],
-              "correctAnswers": [0]
+              "question": "Avis mitigé type u1 :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nier un goût :",
+              "correctAnswers": [0],
               "explanation": "« … mag … nicht ».",
+              "id": "q8",
               "options": [
                 "Ich mag das nicht.",
                 "Ich mag das sehr.",
                 "Ich finde das toll.",
                 "Ich mag nicht das sehr."
               ],
-              "correctAnswers": [0]
+              "question": "Nier un goût :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase la plus adaptée pour répondre « Was findest du? » ?",
+              "correctAnswers": [0],
               "explanation": "Réponse avec « ich finde » + adjectif.",
+              "id": "q9",
               "options": [
                 "Ich finde das toll!",
                 "Ich bin das.",
                 "Das finde.",
                 "Toll ich mag bin."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase la plus adaptée pour répondre « Was findest du? » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Unité u1 en une idée :",
+              "correctAnswers": [0],
               "explanation": "Donner son avis avec finde, mag, toll, langweilig.",
+              "id": "q10",
               "options": [
                 "exprimer ce qu'on pense ou aime",
                 "conjuguer tous les verbes",
                 "compter jusqu'à 100",
                 "décrire une maison"
               ],
-              "correctAnswers": [0]
+              "question": "Unité u1 en une idée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Donner son avis"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Nuancer",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases nuancent un avis avec « ein bisschen » ou « sehr » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ces adverbes modifient l'intensité du jugement ou du goût.",
+              "id": "q1",
               "options": [
                 "Ich finde das ein bisschen langweilig.",
                 "Ich mag Schokolade sehr.",
                 "Ich bin ein bisschen.",
                 "Sehr ich heiße Leo."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases nuancent un avis avec « ein bisschen » ou « sehr » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ein bisschen » dans « ein bisschen langweilig »…",
+              "correctAnswers": [0],
               "explanation": "L'ennui est partiel, pas total.",
+              "id": "q2",
               "options": [
                 "adoucit le négatif",
                 "rend tout super",
                 "change le sujet",
                 "indique l'heure"
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » dans « ein bisschen langweilig »…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduction : « Je trouve ça un peu ennuyeux » ?",
+              "correctAnswers": [0],
               "explanation": "Ordre : ich finde das ein bisschen langweilig.",
+              "id": "q3",
               "options": [
                 "Ich finde das ein bisschen langweilig.",
                 "Ich mag das sehr toll.",
                 "Ich finde langweilig bisschen.",
                 "Ein bisschen ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Je trouve ça un peu ennuyeux » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sehr » avec « toll » donne…",
+              "correctAnswers": [0],
               "explanation": "Un avis très positif.",
+              "id": "q4",
               "options": [
                 "un avis très positif",
                 "un avis négatif",
                 "une question",
                 "un nom"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » avec « toll » donne…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Nuancer « ich mag Pizza » vers « beaucoup » :",
+              "correctAnswers": [0],
               "explanation": "Ajouter « sehr » en fin.",
+              "id": "q5",
               "options": [
                 "Ich mag Pizza sehr.",
                 "Ich mag sehr Pizza nicht.",
                 "Ich finde Pizza bin.",
                 "Pizza mag ich ein."
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer « ich mag Pizza » vers « beaucoup » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Nicht so toll » (idée) équivaut à…",
+              "correctAnswers": [0],
               "explanation": "On peut dire « ein bisschen langweilig » ou « nicht toll » — moins enthousiaste.",
+              "id": "q6",
               "options": [
                 "avis moins enthousiaste",
                 "avis parfait",
                 "salutation",
                 "adresse"
               ],
-              "correctAnswers": [0]
+              "question": "« Nicht so toll » (idée) équivaut à…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Place courante de « ein bisschen » :",
+              "correctAnswers": [0],
               "explanation": "Avant l'adjectif : ein bisschen langweilig.",
+              "id": "q7",
               "options": [
                 "devant l'adjectif",
                 "après ich seulement",
                 "au début du nom",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "Place courante de « ein bisschen » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ich mag Tanzen ein bisschen » :",
+              "correctAnswers": [0],
               "explanation": "Goût léger pour la danse.",
+              "id": "q8",
               "options": [
                 "goût modéré",
                 "haine totale",
                 "interdit",
                 "fait géographique"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Tanzen ein bisschen » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Opposé d'intensité : sehr vs …",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen » est faible ; « sehr » est fort.",
+              "id": "q9",
               "options": ["ein bisschen", "der", "und", "ich"],
-              "correctAnswers": [0]
+              "question": "Opposé d'intensité : sehr vs …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour nuancer, on garde…",
+              "correctAnswers": [0],
               "explanation": "La structure ich finde / ich mag reste ; on ajoute un adverbe.",
+              "id": "q10",
               "options": [
                 "ich finde / ich mag + nuance",
                 "seulement ich bin",
                 "uniquement des noms",
                 "aucun adjectif"
               ],
-              "correctAnswers": [0]
+              "question": "Pour nuancer, on garde…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formulations sont nuancées (ni tout à fait toll, ni brutal) ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Ein bisschen » et « nicht so » adoucissent le jugement.",
+              "id": "q1",
               "options": [
                 "Ich finde das ein bisschen langweilig.",
                 "Ich finde das sehr toll.",
                 "Das ist ein bisschen okay – ich mag es ein bisschen.",
                 "Ich bin Tisch."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formulations sont nuancées (ni tout à fait toll, ni brutal) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich finde den Film sehr toll » vs « toll » seul :",
+              "correctAnswers": [0],
               "explanation": "« Sehr » renforce l'enthousiasme.",
+              "id": "q2",
               "options": [
                 "plus fort",
                 "plus faible",
                 "identique à langweilig",
                 "une question"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde den Film sehr toll » vs « toll » seul :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Avis : « le cours est plutôt ennuyeux » ?",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen langweilig » nuance.",
+              "id": "q3",
               "options": [
                 "Ich finde den Unterricht ein bisschen langweilig.",
                 "Ich finde den Unterricht sehr toll.",
                 "Ich mag Unterricht sehr.",
                 "Unterricht ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Avis : « le cours est plutôt ennuyeux » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sehr » ne s'accorde pas ; il…",
+              "correctAnswers": [0],
               "explanation": "C'est un adverbe invariable.",
+              "id": "q4",
               "options": [
                 "reste « sehr »",
                 "devient sehre",
                 "devient sehrer",
                 "disparaît"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » ne s'accorde pas ; il…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ein bisschen » + « mag » :",
+              "correctAnswers": [0],
               "explanation": "Ich mag … ein bisschen.",
+              "id": "q5",
               "options": [
                 "Ich mag Kaffee ein bisschen.",
                 "Ich ein bisschen mag.",
                 "Mag ein bisschen ich.",
                 "Kaffee bisschen ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » + « mag » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Nuancer un avis négatif vers « pas totalement » :",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen langweilig » = pas 100 % horrible.",
+              "id": "q6",
               "options": [
                 "ein bisschen langweilig",
                 "sehr toll",
                 "sehr langweilig",
                 "ich bin"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer un avis négatif vers « pas totalement » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ich mag das nicht so sehr » (idée) :",
+              "correctAnswers": [0],
               "explanation": "Moins d'affection qu'avec « sehr » seul.",
+              "id": "q7",
               "options": [
                 "affection réduite",
                 "affection maximale",
                 "salut",
                 "nom"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag das nicht so sehr » (idée) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Renforcer « langweilig » ?",
+              "correctAnswers": [0],
               "explanation": "« Sehr langweilig » = vraiment ennuyeux.",
+              "id": "q8",
               "options": [
                 "Ich finde das sehr langweilig.",
                 "Ich finde das ein bisschen toll.",
                 "Ich mag das sehr.",
                 "Sehr ich finde bin."
               ],
-              "correctAnswers": [0]
+              "question": "Renforcer « langweilig » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduction : « J'aime un peu la musique » ?",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen » après le nom ou en fin.",
+              "id": "q9",
               "options": [
                 "Ich mag Musik ein bisschen.",
                 "Ich finde Musik sehr.",
                 "Musik ich bin.",
                 "Ich mag ein bisschen."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « J'aime un peu la musique » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "But du nuancement :",
+              "correctAnswers": [0],
               "explanation": "Être plus précis que « toll » ou « langweilig » seuls.",
+              "id": "q10",
               "options": [
                 "préciser l'intensité",
                 "donner son adresse",
                 "compter",
                 "conjuguer sein"
               ],
-              "correctAnswers": [0]
+              "question": "But du nuancement :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels couples montrent une intensité différente ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sehr toll » est plus fort que « ein bisschen toll ».",
+              "id": "q1",
               "options": [
                 "sehr toll / ein bisschen toll",
                 "sehr langweilig / ein bisschen langweilig",
                 "ich bin / du bist",
                 "Montag / Dienstag"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels couples montrent une intensité différente ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich finde das nicht toll » (idée simple) :",
+              "correctAnswers": [0],
               "explanation": "Avis négatif ou réservé sans « langweilig ».",
+              "id": "q2",
               "options": [
                 "moins positif que « toll »",
                 "identique à « sehr toll »",
                 "une heure",
                 "un plat"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde das nicht toll » (idée simple) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase : avis très négatif ?",
+              "correctAnswers": [0],
               "explanation": "« Sehr langweilig » pousse l'ennui.",
+              "id": "q3",
               "options": [
                 "Ich finde das sehr langweilig.",
                 "Ich finde das ein bisschen toll.",
                 "Ich mag das ein bisschen.",
                 "Das bin ich."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : avis très négatif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ein bisschen » peut aussi modifier…",
+              "correctAnswers": [0],
               "explanation": "« Ich mag … ein bisschen ».",
+              "id": "q4",
               "options": ["ich mag", "ich heiße", "ich wohne", "es ist"],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » peut aussi modifier…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Comparer : « Ich mag Eis sehr » et « ein bisschen » :",
+              "correctAnswers": [0],
               "explanation": "« Sehr » > « ein bisschen » en intensité.",
+              "id": "q5",
               "options": [
                 "sehr est plus fort",
                 "ein bisschen est plus fort",
                 "égaux toujours",
                 "sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "Comparer : « Ich mag Eis sehr » et « ein bisschen » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Nuancer positivement :",
+              "correctAnswers": [0],
               "explanation": "« Sehr toll » ou « ziemlich toll » (très/plutôt) — ici « sehr toll ».",
+              "id": "q6",
               "options": [
                 "Ich finde das sehr toll.",
                 "Ich finde das langweilig.",
                 "Ich bin sehr.",
                 "Sehr das ich."
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer positivement :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ein bisschen langweilig » implique…",
+              "correctAnswers": [0],
               "explanation": "Un peu d'ennui, pas extrême.",
+              "id": "q7",
               "options": ["ennui partiel", "joie totale", "faim", "vitesse"],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen langweilig » implique…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Où mettre « sehr » dans « Ich mag Fußball … » ?",
+              "correctAnswers": [0],
               "explanation": "En fin : … Fußball sehr.",
+              "id": "q8",
               "options": [
                 "en fin de phrase",
                 "avant ich seulement",
                 "au milieu du nom",
                 "nulle part"
               ],
-              "correctAnswers": [0]
+              "question": "Où mettre « sehr » dans « Ich mag Fußball … » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse nuancée à « Magst du Lesen? » :",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen » modère.",
+              "id": "q9",
               "options": [
                 "Ich mag Lesen ein bisschen.",
                 "Ich bin Lesen.",
                 "Lesen ich heiße.",
                 "Ich mag Lesen sehr sehr ich."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse nuancée à « Magst du Lesen? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Sehr » avec « langweilig » :",
+              "correctAnswers": [0],
               "explanation": "Renforce le côté négatif.",
+              "id": "q10",
               "options": [
                 "très ennuyeux",
                 "un peu super",
                 "salutation",
                 "couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » avec « langweilig » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases évitent un avis « tout ou rien » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Ein bisschen » et formulations modérées nuancent.",
+              "id": "q1",
               "options": [
                 "Ich mag Kino ein bisschen.",
                 "Ich finde das ein bisschen langweilig.",
                 "Ich finde das sehr sehr sehr toll.",
                 "Ich finde alles immer perfekt toll."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases évitent un avis « tout ou rien » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ziemlich » (plutôt) peut accompagner…",
+              "correctAnswers": [0],
               "explanation": "En 5e on retient surtout sehr / ein bisschen ; « ziemlich langweilig » = plutôt ennuyeux.",
+              "id": "q2",
               "options": [
                 "langweilig ou toll (idée)",
                 "uniquement ich",
                 "les chiffres",
                 "les jours"
               ],
-              "correctAnswers": [0]
+              "question": "« Ziemlich » (plutôt) peut accompagner…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduction : « Je n'aime pas beaucoup » (idée avec nuance) :",
+              "correctAnswers": [0],
               "explanation": "« Ich mag … nicht so sehr » ou « ein bisschen » seulement si positif.",
+              "id": "q3",
               "options": [
                 "Ich mag das nicht so sehr.",
                 "Ich mag das sehr.",
                 "Ich finde das toll.",
                 "Ich bin das."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Je n'aime pas beaucoup » (idée avec nuance) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ich finde Sport ein bisschen toll » :",
+              "correctAnswers": [0],
               "explanation": "Plutôt sympa, pas enthousiasme maximal.",
+              "id": "q4",
               "options": ["sympathie modérée", "haine", "geographie", "heure"],
-              "correctAnswers": [0]
+              "question": "« Ich finde Sport ein bisschen toll » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Renforcer « ich finde … langweilig » :",
+              "correctAnswers": [0],
               "explanation": "« Sehr langweilig ».",
+              "id": "q5",
               "options": [
                 "Ich finde das sehr langweilig.",
                 "Ich finde das ein bisschen toll.",
                 "Ich mag das sehr.",
                 "Langweilig bin."
               ],
-              "correctAnswers": [0]
+              "question": "Renforcer « ich finde … langweilig » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ein bisschen » = combien en français ?",
+              "correctAnswers": [0],
               "explanation": "Un peu.",
+              "id": "q6",
               "options": ["un peu", "beaucoup", "toujours", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » = combien en français ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Deux avis sur le même film : nuancés ?",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen langweilig » vs « sehr toll » montrent des degrés.",
+              "id": "q7",
               "options": [
                 "Ich finde den Film ein bisschen langweilig. / Ich finde den Film sehr toll.",
                 "Der Film ist ein Film.",
                 "Ich bin Film.",
                 "Film Film Film."
               ],
-              "correctAnswers": [0]
+              "question": "Deux avis sur le même film : nuancés ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Sehr » avant ou après « toll » ?",
+              "correctAnswers": [0],
               "explanation": "« Sehr toll » — sehr devant l'adjectif.",
+              "id": "q8",
               "options": [
                 "sehr toll",
                 "toll sehr ich",
                 "ich sehr toll finde",
                 "toll sehr bin"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » avant ou après « toll » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mag modéré :",
+              "correctAnswers": [0],
               "explanation": "… ein bisschen en fin.",
+              "id": "q9",
               "options": [
                 "Ich mag Tee ein bisschen.",
                 "Ich mag Tee sehr sehr ich.",
                 "Ich finde Tee mag.",
                 "Tee ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Mag modéré :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Nuancer = ajouter…",
+              "correctAnswers": [0],
               "explanation": "Adverbes d'intensité (sehr, ein bisschen).",
+              "id": "q10",
               "options": [
                 "des adverbes d'intensité",
                 "un nouveau sujet",
                 "un code postal",
                 "un verbe sein"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer = ajouter…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adverbes du chapitre modifient un avis ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sehr » et « ein bisschen » sont les outils de nuance.",
+              "id": "q1",
               "options": ["sehr", "ein bisschen", "der", "ist"],
-              "correctAnswers": [0, 1]
+              "question": "Quels adverbes du chapitre modifient un avis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich finde Hausaufgaben ein bisschen langweilig » :",
+              "correctAnswers": [0],
               "explanation": "Ennui léger, pas extrême.",
+              "id": "q2",
               "options": ["ennui léger", "adoration", "localisation", "nom"],
-              "correctAnswers": [0]
+              "question": "« Ich finde Hausaufgaben ein bisschen langweilig » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ich mag meine Schule sehr » :",
+              "correctAnswers": [0],
               "explanation": "Fort attachement.",
+              "id": "q3",
               "options": [
                 "fort attachement",
                 "aucun goût",
                 "question",
                 "nombre"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag meine Schule sehr » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase incorrecte pour nuancer ?",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen ich finde » — ordre faux.",
+              "id": "q4",
               "options": [
                 "Ein bisschen ich finde toll.",
                 "Ich finde das ein bisschen toll.",
                 "Ich mag das ein bisschen.",
                 "Ich finde das sehr langweilig."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase incorrecte pour nuancer ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Entre « toll » et « sehr toll », le second est…",
+              "correctAnswers": [0],
               "explanation": "Plus enthousiaste.",
+              "id": "q5",
               "options": [
                 "plus enthousiaste",
                 "plus ennuyeux",
                 "une date",
                 "un verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Entre « toll » et « sehr toll », le second est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Répondre avec nuance négative légère :",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen langweilig ».",
+              "id": "q6",
               "options": [
                 "Ich finde das ein bisschen langweilig.",
                 "Ich finde das sehr toll.",
                 "Ich mag das sehr.",
                 "Das ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Répondre avec nuance négative légère :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Sehr » avec « ich mag » :",
+              "correctAnswers": [0],
               "explanation": "J'aime beaucoup.",
+              "id": "q7",
               "options": ["beaucoup", "un peu", "pas", "demain"],
-              "correctAnswers": [0]
+              "question": "« Sehr » avec « ich mag » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ein bisschen » + « toll » :",
+              "correctAnswers": [0],
               "explanation": "Assez bien, pas maximal.",
+              "id": "q8",
               "options": [
                 "Ich finde das ein bisschen toll.",
                 "Ich bin ein bisschen.",
                 "Toll bisschen ich.",
                 "Ich finde toll bin."
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » + « toll » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Contraste utile en conversation :",
+              "correctAnswers": [0],
               "explanation": "« Sehr toll, aber ein bisschen langweilig » (mais…) — idée de deux facets.",
+              "id": "q9",
               "options": [
                 "mélanger intensités selon l'aspect",
                 "ne jamais nuancer",
                 "oublier ich",
                 "parler sans adjectif"
               ],
-              "correctAnswers": [0]
+              "question": "Contraste utile en conversation :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot-clé u2 en français :",
+              "correctAnswers": [0],
               "explanation": "Nuancer = modérer ou renforcer l'avis.",
+              "id": "q10",
               "options": [
                 "nuancer l'intensité",
                 "compter les élèves",
                 "décrire un animal",
                 "conjuguer haben"
               ],
-              "correctAnswers": [0]
+              "question": "Mot-clé u2 en français :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses utilisent correctement « sehr » ou « ein bisschen » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Adverbe près de l'adjectif ou en fin avec « mag ».",
+              "id": "q1",
               "options": [
                 "Ich finde das sehr interessant – toll!",
                 "Ich mag Hunde sehr.",
                 "Sehr ich mag Hunde.",
                 "Ich finde ein bisschen das langweilig."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses utilisent correctement « sehr » ou « ein bisschen » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Avis : « le jeu est plutôt super » (fort) :",
+              "correctAnswers": [0],
               "explanation": "« Sehr toll ».",
+              "id": "q2",
               "options": [
                 "Ich finde das Spiel sehr toll.",
                 "Ich finde das Spiel ein bisschen langweilig.",
                 "Ich bin Spiel.",
                 "Spiel ich heiße."
               ],
-              "correctAnswers": [0]
+              "question": "Avis : « le jeu est plutôt super » (fort) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ein bisschen » dans une réponse orale courte :",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen » seul peut signifier « un peu » (contexte).",
+              "id": "q3",
               "options": [
-                " peut signifier « un peu » (avec contexte)",
+                "peut signifier « un peu » (avec contexte)",
                 "signifie « toujours »",
                 "est un prénom",
                 "remplace ich"
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » dans une réponse orale courte :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Nuancer « langweilig » vers extrême :",
+              "correctAnswers": [0],
               "explanation": "« Sehr langweilig ».",
+              "id": "q4",
               "options": [
                 "sehr langweilig",
                 "ein bisschen toll",
                 "toll sehr ich",
                 "mag langweilig"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer « langweilig » vers extrême :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ich mag Schokolade ein bisschen, aber … sehr » (idée) :",
+              "correctAnswers": [0],
               "explanation": "Contraste possible entre modéré et fort.",
+              "id": "q5",
               "options": [
                 "deux degrés de goût",
                 "interdit en allemand",
                 "sans verbe",
                 "uniquement négatif"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Schokolade ein bisschen, aber … sehr » (idée) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Place de « ein bisschen » :",
+              "correctAnswers": [0],
               "explanation": "Ich finde das ein bisschen langweilig.",
+              "id": "q6",
               "options": [
                 "avant l'adjectif d'opinion",
                 "après toll seulement",
                 "dans ich heiße",
                 "dans der Tisch"
               ],
-              "correctAnswers": [0]
+              "question": "Place de « ein bisschen » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Sehr » sans adjectif/adverbe suivant utile ?",
+              "correctAnswers": [0],
               "explanation": "Avec « mag » en fin, « sehr » suffit.",
+              "id": "q7",
               "options": [
                 "Ich mag das sehr.",
                 "Ich sehr das.",
                 "Sehr ich bin.",
                 "Das sehr Tisch."
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » sans adjectif/adverbe suivant utile ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Film : « pas terrible » nuancé :",
+              "correctAnswers": [0],
               "explanation": "« Ein bisschen langweilig ».",
+              "id": "q8",
               "options": [
                 "Ich finde den Film ein bisschen langweilig.",
                 "Ich finde den Film sehr toll.",
                 "Ich mag den Film sehr.",
                 "Film ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Film : « pas terrible » nuancé :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Intensité croissante :",
+              "correctAnswers": [0],
               "explanation": "ein bisschen toll < toll < sehr toll.",
+              "id": "q9",
               "options": [
                 "ein bisschen toll → toll → sehr toll",
                 "langweilig → ich",
                 "Montag → Freitag",
                 "der → die"
               ],
-              "correctAnswers": [0]
+              "question": "Intensité croissante :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour répondre « Wie findest du das? » avec nuance positive forte :",
+              "correctAnswers": [0],
               "explanation": "« Sehr toll! » ou phrase complète.",
+              "id": "q10",
               "options": [
                 "Ich finde das sehr toll!",
                 "Ich bin das.",
                 "Das finde.",
                 "Langweilig ein."
               ],
-              "correctAnswers": [0]
+              "question": "Pour répondre « Wie findest du das? » avec nuance positive forte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases combinent opinion de base + nuance ?",
+              "correctAnswers": [0, 1],
               "explanation": "Structure ich finde/mag + sehr/ein bisschen + adjectif ou fin.",
+              "id": "q1",
               "options": [
                 "Ich finde Musik ein bisschen langweilig.",
                 "Ich mag Sommer sehr.",
                 "Sommer ist Sommer.",
                 "Ich wohne sehr."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases combinent opinion de base + nuance ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Nicht sehr toll » (idée) ≈",
+              "correctAnswers": [0],
               "explanation": "Pas super — avis mitigé ou négatif léger.",
+              "id": "q2",
               "options": [
                 "pas très super",
                 "extrêmement super",
                 "salut",
                 "chiffre"
               ],
-              "correctAnswers": [0]
+              "question": "« Nicht sehr toll » (idée) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduction : « J'aime beaucoup les vacances » :",
+              "correctAnswers": [0],
               "explanation": "Ich mag Ferien sehr.",
+              "id": "q3",
               "options": [
                 "Ich mag Ferien sehr.",
                 "Ich finde Ferien ein bisschen.",
                 "Ferien ich bin.",
                 "Ich mag ein bisschen."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « J'aime beaucoup les vacances » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ein bisschen langweilig » vs « langweilig » :",
+              "correctAnswers": [0],
               "explanation": "Le premier est moins fort.",
+              "id": "q4",
               "options": [
                 "moins fort",
                 "plus fort",
                 "identique à toll",
                 "une question"
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen langweilig » vs « langweilig » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Renforcer un « mag » modéré vers fort :",
+              "correctAnswers": [0],
               "explanation": "Remplacer ein bisschen par sehr.",
+              "id": "q5",
               "options": [
                 "Ich mag Kaffee sehr.",
                 "Ich mag Kaffee ein bisschen.",
                 "Ich finde Kaffee bin.",
                 "Kaffee mag ich wohne."
               ],
-              "correctAnswers": [0]
+              "question": "Renforcer un « mag » modéré vers fort :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Sehr langweilig » convient si…",
+              "correctAnswers": [0],
               "explanation": "L'activité ennuie vraiment.",
+              "id": "q6",
               "options": [
                 "ennui marqué",
                 "plaisir intense",
                 "faim",
                 "dire son nom"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr langweilig » convient si…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Nuancer avec « ich finde » + « ein bisschen » + …",
+              "correctAnswers": [0],
               "explanation": "Adjectif : toll ou langweilig.",
+              "id": "q7",
               "options": [
                 "toll ou langweilig",
                 "uniquement Berlin",
                 "nur ich",
                 "sein"
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer avec « ich finde » + « ein bisschen » + …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Dialogue : « Magst du Mathe? » — « Un peu » :",
+              "correctAnswers": [0],
               "explanation": "Ich mag Mathe ein bisschen.",
+              "id": "q8",
               "options": [
                 "Ich mag Mathe ein bisschen.",
                 "Ich mag Mathe sehr.",
                 "Ich bin Mathe.",
                 "Mathe mag ich wohne."
               ],
-              "correctAnswers": [0]
+              "question": "Dialogue : « Magst du Mathe? » — « Un peu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Sehr » ne remplace pas l'adjectif ; il le…",
+              "correctAnswers": [0],
               "explanation": "Renforce (sehr toll).",
+              "id": "q9",
               "options": [
                 "renforce",
                 "supprime",
                 "transforme en nom",
                 "met au passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » ne remplace pas l'adjectif ; il le…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif u2 à l'oral :",
+              "correctAnswers": [0],
               "explanation": "Ne pas répondre seulement oui/non ; préciser le degré.",
+              "id": "q10",
               "options": [
                 "préciser le degré d'appréciation",
                 "donner l'heure",
                 "compter",
                 "épeler"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif u2 à l'oral :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels avis sont « modérés » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Ein bisschen » indique modération.",
+              "id": "q1",
               "options": [
                 "Ich mag Lesen ein bisschen.",
                 "Ich finde das ein bisschen toll.",
                 "Ich finde das sehr langweilig.",
                 "Ich mag das sehr."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels avis sont « modérés » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ich finde dich nett » (hors liste) vs chapitre : on nuance avec…",
+              "correctAnswers": [0],
               "explanation": "sehr / ein bisschen + toll/langweilig surtout.",
+              "id": "q2",
               "options": [
                 "sehr / ein bisschen + toll/langweilig",
                 "uniquement Zahlen",
                 "nur Montag",
                 "ohne ich"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde dich nett » (hors liste) vs chapitre : on nuance avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase : goût faible pour le thé :",
+              "correctAnswers": [0],
               "explanation": "Ich mag Tee ein bisschen.",
+              "id": "q3",
               "options": [
                 "Ich mag Tee ein bisschen.",
                 "Ich mag Tee sehr.",
                 "Ich finde Tee sehr toll.",
                 "Tee ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : goût faible pour le thé :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sehr » + « langweilig » en classe :",
+              "correctAnswers": [0],
               "explanation": "Le cours est vraiment ennuyeux.",
+              "id": "q4",
               "options": [
                 "Ich finde den Unterricht sehr langweilig.",
                 "Ich finde den Unterricht ein bisschen toll.",
                 "Ich mag Unterricht.",
                 "Unterricht bin."
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » + « langweilig » en classe :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur fréquente :",
+              "correctAnswers": [0],
               "explanation": "« Ich sehr mag » — ordre : ich mag … sehr.",
+              "id": "q5",
               "options": [
                 "Ich sehr mag Pizza.",
                 "Ich mag Pizza sehr.",
                 "Ich mag Pizza ein bisschen.",
                 "Ich finde Pizza langweilig."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur fréquente :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ein bisschen » peut rendre un avis…",
+              "correctAnswers": [0],
               "explanation": "Moins catégorique.",
+              "id": "q6",
               "options": [
                 "moins catégorique",
                 "obligatoire",
                 "géographique",
                 "temporel"
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » peut rendre un avis…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Comparaison : « sehr toll » / « toll » :",
+              "correctAnswers": [0],
               "explanation": "« Sehr toll » est plus intense.",
+              "id": "q7",
               "options": [
                 "sehr toll plus intense",
                 "toll plus intense",
                 "égaux",
                 "sans adjectif"
               ],
-              "correctAnswers": [0]
+              "question": "Comparaison : « sehr toll » / « toll » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nuancer positivement modéré :",
+              "correctAnswers": [0],
               "explanation": "Ich finde das ein bisschen toll.",
+              "id": "q8",
               "options": [
                 "Ich finde das ein bisschen toll.",
                 "Ich finde das sehr langweilig.",
                 "Ich bin ein bisschen.",
                 "Das toll bin."
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer positivement modéré :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ich mag … nicht sehr » :",
+              "correctAnswers": [0],
               "explanation": "Pas beaucoup / pas vraiment.",
+              "id": "q9",
               "options": ["pas beaucoup", "énormément", "toujours", "hier"],
-              "correctAnswers": [0]
+              "question": "« Ich mag … nicht sehr » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Vocabulaire u2 essentiel :",
+              "correctAnswers": [0],
               "explanation": "sehr, ein bisschen avec finde/mag.",
+              "id": "q10",
               "options": [
                 "sehr, ein bisschen",
                 "nur der, die",
                 "Montag, Dienstag",
                 "essen, trinken"
               ],
-              "correctAnswers": [0]
+              "question": "Vocabulaire u2 essentiel :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases montrent un contraste d'intensité ?",
+              "correctAnswers": [0, 1],
               "explanation": "Sehr vs ein bisschen sur le même type d'avis.",
+              "id": "q1",
               "options": [
                 "Ich mag Kaffee sehr, aber ich mag Tee ein bisschen.",
                 "Ich finde das sehr toll und ich finde das ein bisschen langweilig (deux choses).",
                 "Ich bin Kaffee.",
                 "Der Tee ist Tee."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases montrent un contraste d'intensité ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ein bisschen » + « langweilig » dans une excuse :",
+              "correctAnswers": [0],
               "explanation": "Adoucit une critique.",
+              "id": "q2",
               "options": [
                 "Ich finde das ein bisschen langweilig, aber okay.",
                 "Ich finde das sehr toll.",
                 "Ich bin langweilig.",
                 "Langweilig ich heiße."
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » + « langweilig » dans une excuse :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Renforcer une critique :",
+              "correctAnswers": [0],
               "explanation": "« Sehr langweilig ».",
+              "id": "q3",
               "options": [
                 "Ich finde das sehr langweilig.",
                 "Ich finde das ein bisschen toll.",
                 "Ich mag das ein bisschen.",
                 "Das bin ich."
               ],
-              "correctAnswers": [0]
+              "question": "Renforcer une critique :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sehr » avec « mag » en réponse courte :",
+              "correctAnswers": [0],
               "explanation": "Ja, sehr! / Ich mag das sehr.",
+              "id": "q4",
               "options": [
                 "Ich mag das sehr.",
                 "Ich sehr mag das.",
                 "Sehr ich.",
                 "Mag sehr ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » avec « mag » en réponse courte :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Nuancer : « le concert était bien, pas parfait » :",
+              "correctAnswers": [0],
               "explanation": "Ich finde das Konzert ein bisschen toll.",
+              "id": "q5",
               "options": [
                 "Ich finde das Konzert ein bisschen toll.",
                 "Ich finde das Konzert sehr langweilig.",
                 "Ich bin Konzert.",
                 "Konzert sehr ich."
               ],
-              "correctAnswers": [0]
+              "question": "Nuancer : « le concert était bien, pas parfait » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ein bisschen » s'écrit…",
+              "correctAnswers": [0],
               "explanation": "Deux mots : ein bisschen.",
+              "id": "q6",
               "options": [
                 "ein bisschen (deux mots)",
                 "einbisschen (un mot)",
                 "eine bisschen",
                 "ein bisschene"
               ],
-              "correctAnswers": [0]
+              "question": "« Ein bisschen » s'écrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Intensité maximale positive (chapitre) :",
+              "correctAnswers": [0],
               "explanation": "Ich finde das sehr toll / Ich mag … sehr.",
+              "id": "q7",
               "options": [
                 "sehr toll / … sehr",
                 "ein bisschen langweilig",
                 "nur langweilig",
                 "ich wohne"
               ],
-              "correctAnswers": [0]
+              "question": "Intensité maximale positive (chapitre) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ich finde Winter ein bisschen langweilig, aber ich mag Schnee sehr » :",
+              "correctAnswers": [0],
               "explanation": "Deux nuances dans une même réponse.",
+              "id": "q8",
               "options": [
                 "nuances différentes",
                 "sans opinion",
                 "fait scientifique",
                 "adresse"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich finde Winter ein bisschen langweilig, aber ich mag Schnee sehr » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Adverbe pour « un peu » :",
+              "correctAnswers": [0],
               "explanation": "Ein bisschen.",
+              "id": "q9",
               "options": ["ein bisschen", "sehr", "toll", "mag"],
-              "correctAnswers": [0]
+              "question": "Adverbe pour « un peu » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Adverbe pour « très / beaucoup » (goût) :",
+              "correctAnswers": [0],
               "explanation": "Sehr.",
+              "id": "q10",
               "options": ["sehr", "ein bisschen", "langweilig", "der"],
-              "correctAnswers": [0]
+              "question": "Adverbe pour « très / beaucoup » (goût) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles paires relient l'unité u1 et l'unité u2 du chapitre ?",
+              "correctAnswers": [0, 1],
               "explanation": "u1 : avis avec finde/mag ; u2 : intensité avec sehr et ein bisschen.",
+              "id": "q1",
               "options": [
                 "ich finde / ich mag (u1)",
                 "sehr / ein bisschen (u2)",
                 "nur Montag / Dienstag",
                 "ich wohne / ich heiße"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles paires relient l'unité u1 et l'unité u2 du chapitre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Bilan u2 : nuancer signifie…",
+              "correctAnswers": [0],
               "explanation": "Ajuster l'intensité de l'opinion.",
+              "id": "q2",
               "options": [
                 "ajuster l'intensité",
                 "oublier l'avis",
                 "changer de sujet",
                 "compter"
               ],
-              "correctAnswers": [0]
+              "question": "Bilan u2 : nuancer signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Phrase complète nuancée négative légère :",
+              "correctAnswers": [0],
               "explanation": "Ich finde das ein bisschen langweilig.",
+              "id": "q3",
               "options": [
                 "Ich finde das ein bisschen langweilig.",
                 "Ich finde das sehr toll.",
                 "Ich bin langweilig.",
                 "Das ich mag bin."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète nuancée négative légère :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase complète nuancée positive forte :",
+              "correctAnswers": [0],
               "explanation": "Ich mag das sehr / Ich finde das sehr toll.",
+              "id": "q4",
               "options": [
                 "Ich finde das sehr toll.",
                 "Ich finde das ein bisschen langweilig.",
                 "Ich wohne sehr.",
                 "Sehr ich bin."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complète nuancée positive forte :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sehr » vs « ein bisschen » :",
+              "correctAnswers": [0],
               "explanation": "Opposés d'intensité.",
+              "id": "q5",
               "options": [
                 "opposés d'intensité",
                 "synonymes",
                 "jours",
                 "villes"
               ],
-              "correctAnswers": [0]
+              "question": "« Sehr » vs « ein bisschen » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Donner son avis (u1) + nuancer (u2) : modèle :",
+              "correctAnswers": [0],
               "explanation": "Ich finde X toll, aber ein bisschen langweilig (exemple de degrés).",
+              "id": "q6",
               "options": [
                 "Ich finde das Spiel toll, aber ein bisschen langweilig.",
                 "Ich bin Spiel.",
                 "Spiel toll bin.",
                 "Ich wohne in toll."
               ],
-              "correctAnswers": [0]
+              "question": "Donner son avis (u1) + nuancer (u2) : modèle :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ich mag Freunde sehr » :",
+              "correctAnswers": [0],
               "explanation": "Affection forte.",
+              "id": "q7",
               "options": [
                 "affection forte",
                 "affection nulle",
                 "heure",
                 "carte"
               ],
-              "correctAnswers": [0]
+              "question": "« Ich mag Freunde sehr » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mot pour modérer « langweilig » :",
+              "correctAnswers": [0],
               "explanation": "Ein bisschen.",
+              "id": "q8",
               "options": ["ein bisschen", "sehr", "toll", "ich"],
-              "correctAnswers": [0]
+              "question": "Mot pour modérer « langweilig » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mot pour renforcer « toll » :",
+              "correctAnswers": [0],
               "explanation": "Sehr.",
+              "id": "q9",
               "options": ["sehr", "ein bisschen", "langweilig", "mag"],
-              "correctAnswers": [0]
+              "question": "Mot pour renforcer « toll » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chapitre 07 en une phrase :",
+              "correctAnswers": [0],
               "explanation": "Exprimer et nuancer opinions et sentiments en allemand simple.",
+              "id": "q10",
               "options": [
                 "donner son avis et nuancer avec sehr / ein bisschen",
                 "décrire sa famille uniquement",
                 "conjuguer tous les modaux",
                 "lire une carte"
               ],
-              "correctAnswers": [0]
+              "question": "Chapitre 07 en une phrase :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Nuancer"
     }
-  ]
+  ],
+  "year": "5e"
 }

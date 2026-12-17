@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { IconeClasse } from "@/components/quizzly/icones";
+import { RgpdQuizzlySection } from "@/components/quizzly/rgpd-section";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { IconeMatiere } from "@/components/quizzly/subject-icon";
 import { Label } from "@/components/ui/label";
@@ -85,42 +86,33 @@ export function QuizzlyTab() {
 
   useEffect(() => {
     setSonActif(isSoundEnabled());
-    try {
-      const anim = localStorage.getItem("quizzly_animations");
-      if (anim !== null) {
-        setAnimationsActives(anim === "true");
-      }
-      const tone = localStorage.getItem("quizzly_coach_tone");
-      if (tone) {
-        setTonCoach(tone);
-      }
-      const target = localStorage.getItem("quizzly_daily_target");
-      if (target) {
-        setObjectifQuiz(Number(target));
-      }
-      const rem = localStorage.getItem("quizzly_reminders");
-      if (rem !== null) {
-        setRappelsActifs(rem === "true");
-      }
-      const zones = localStorage.getItem("quizzly_league_zones");
-      if (zones !== null) {
-        setZonesLigue(zones === "true");
-      }
-      const alertes = localStorage.getItem("quizzly_league_alerts");
-      if (alertes !== null) {
-        setAlertesLigue(alertes === "true");
-      }
-      const objectif = localStorage.getItem("quizzly_league_objectif");
-      if (objectif === "maintenir" || objectif === "monter") {
-        setObjectifLigue(objectif);
-      }
-    } catch {
-      // Ignorer si localStorage indisponible
-    }
   }, []);
+
+  useEffect(() => {
+    const prefs = data?.preferences;
+    if (!prefs) {
+      return;
+    }
+    setAnimationsActives(prefs.animations);
+    setTonCoach(prefs.coachTone);
+    setObjectifQuiz(prefs.dailyTarget);
+    setRappelsActifs(prefs.reminders);
+    setZonesLigue(prefs.leagueZones);
+    setAlertesLigue(prefs.leagueAlerts);
+    setObjectifLigue(prefs.leagueGoal);
+  }, [data?.preferences]);
 
   async function enregistrerProfil(corps: {
     modelId?: string | null;
+    preferences?: {
+      animations?: boolean;
+      coachTone?: "bienveillant" | "analytique" | "socratique";
+      dailyTarget?: 1 | 3 | 5;
+      leagueAlerts?: boolean;
+      leagueGoal?: "maintenir" | "monter";
+      leagueZones?: boolean;
+      reminders?: boolean;
+    };
     schoolYear?: SchoolYear;
     subjects?: string[];
   }) {
@@ -161,81 +153,43 @@ export function QuizzlyTab() {
     }
   }
 
-  function toggleAnimations() {
+  async function toggleAnimations() {
     const suivant = !animationsActives;
     setAnimationsActives(suivant);
-    try {
-      localStorage.setItem("quizzly_animations", String(suivant));
-    } catch {}
-    toast.success(
-      suivant ? "Animations et confettis activés." : "Animations réduites."
-    );
+    await enregistrerProfil({ preferences: { animations: suivant } });
   }
 
-  function changerTon(id: string) {
+  async function changerTon(id: "bienveillant" | "analytique" | "socratique") {
     setTonCoach(id);
-    try {
-      localStorage.setItem("quizzly_coach_tone", id);
-    } catch {}
-    playClickSound();
-    toast.success("Style pédagogique du Coach mis à jour.");
+    await enregistrerProfil({ preferences: { coachTone: id } });
   }
 
-  function changerObjectif(target: number) {
+  async function changerObjectif(target: 1 | 3 | 5) {
     setObjectifQuiz(target);
-    try {
-      localStorage.setItem("quizzly_daily_target", String(target));
-    } catch {}
-    playClickSound();
-    toast.success(`Objectif quotidien fixé à ${target} quiz.`);
+    await enregistrerProfil({ preferences: { dailyTarget: target } });
   }
 
-  function toggleRappels() {
+  async function toggleRappels() {
     const suivant = !rappelsActifs;
     setRappelsActifs(suivant);
-    try {
-      localStorage.setItem("quizzly_reminders", String(suivant));
-    } catch {}
-    toast.success(
-      suivant ? "Rappels de série quotidienne activés." : "Rappels désactivés."
-    );
+    await enregistrerProfil({ preferences: { reminders: suivant } });
   }
 
-  function toggleZonesLigue() {
+  async function toggleZonesLigue() {
     const suivant = !zonesLigue;
     setZonesLigue(suivant);
-    try {
-      localStorage.setItem("quizzly_league_zones", String(suivant));
-    } catch {}
-    playClickSound();
-    toast.success(
-      suivant
-        ? "Zones de montée et de relégation affichées dans les ligues."
-        : "Zones de montée et de relégation masquées."
-    );
+    await enregistrerProfil({ preferences: { leagueZones: suivant } });
   }
 
-  function toggleAlertesLigue() {
+  async function toggleAlertesLigue() {
     const suivant = !alertesLigue;
     setAlertesLigue(suivant);
-    try {
-      localStorage.setItem("quizzly_league_alerts", String(suivant));
-    } catch {}
-    playClickSound();
-    toast.success(
-      suivant
-        ? "Alertes de ligue activées sur cet appareil."
-        : "Alertes de ligue désactivées sur cet appareil."
-    );
+    await enregistrerProfil({ preferences: { leagueAlerts: suivant } });
   }
 
-  function changerObjectifLigue(id: "maintenir" | "monter") {
+  async function changerObjectifLigue(id: "maintenir" | "monter") {
     setObjectifLigue(id);
-    try {
-      localStorage.setItem("quizzly_league_objectif", id);
-    } catch {}
-    playClickSound();
-    toast.success("Objectif de ligue mis à jour.");
+    await enregistrerProfil({ preferences: { leagueGoal: id } });
   }
 
   if (isLoading) {
@@ -717,6 +671,8 @@ export function QuizzlyTab() {
           </div>
         </div>
       </section>
+
+      <RgpdQuizzlySection onUpdated={() => void mutate()} />
     </div>
   );
 }

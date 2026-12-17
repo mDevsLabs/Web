@@ -5,12 +5,14 @@ import type { Plugin } from "@mdevs/mai-plugin/effect"
 import type { CommandDefinition } from "@mdevs/mai-plugin/effect/command"
 import { Event } from "@mdevs/mai-schema/event"
 import { Goal } from "@mdevs/mai-schema/goal"
+import { AppNodeBuilder } from "@mdevs/mai-core/effect/app-node-builder"
 import { GoalPlugin } from "@mdevs/mai-core/plugin/goal"
 import { Session } from "@mdevs/mai-core/session"
 import type { SessionEvent } from "@mdevs/mai-core/session/event"
-import { it } from "../lib/effect"
+import { testEffect } from "../lib/effect"
 import { host } from "./host"
 
+const it = testEffect(AppNodeBuilder.build(Session.node))
 const sessionID = Session.ID.make("ses_goal_watchdog")
 // A subagent working for the goal Session, and the subagent's own subagent.
 const child = Session.ID.make("ses_goal_watchdog_child")

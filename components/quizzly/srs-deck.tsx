@@ -1,13 +1,17 @@
 "use client";
 
 import { CheckCircle2Icon, Loader2Icon, RotateCcwIcon } from "@mdevs/icons";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import useSWR from "swr";
+import useSWR, { useSWRConfig } from "swr";
 import type { SrsFlashcard, SrsGrade } from "@/lib/quizzly/srs";
+
+type SrsSourceFilter = "all" | "mistake" | "curriculum" | "user_import";
 
 type SrsQueueResponse = {
   dueCount: number;
+  mistakeCount?: number;
   newCount: number;
   queue: SrsFlashcard[];
   reviewedTotal: number;
@@ -24,18 +28,49 @@ const GRADE_BUTTONS: Array<{
   hint: string;
   label: string;
 }> = [
-  { grade: 0, hint: "Demain", label: "À revoir" },
-  { grade: 1, hint: "Court", label: "Difficile" },
-  { grade: 2, hint: "Normal", label: "Bien" },
-  { grade: 3, hint: "Long", label: "Facile" },
+  { grade: 0, hint: "FSRS · Réinitialiser", label: "À revoir" },
+  { grade: 1, hint: "FSRS · Court", label: "Difficile" },
+  { grade: 2, hint: "FSRS · Optimal", label: "Bien" },
+  { grade: 3, hint: "FSRS · Long", label: "Facile" },
+];
+
+const SOURCE_TABS: Array<{ id: SrsSourceFilter; label: string }> = [
+  { id: "all", label: "Toutes" },
+  { id: "mistake", label: "Erreurs récentes" },
+  { id: "curriculum", label: "Programme" },
+  { id: "user_import", label: "Mes cours" },
 ];
 
 /**
- * File quotidienne « À réviser » (flashcards SRS par retournement + 4 notes).
+ * File quotidienne « À réviser » (FSRS + cartes d'erreurs automatiques + filtres).
  */
 export function SrsDeckClient() {
+  const searchParams = useSearchParams();
+  const initialSource = searchParams.get("source");
+  const { mutate: mutateGlobal } = useSWRConfig();
+  const [sourceFilter, setSourceFilter] = useState<SrsSourceFilter>(
+    initialSource === "mistake" ||
+      initialSource === "curriculum" ||
+      initialSource === "user_import"
+      ? initialSource
+      : "all"
+  );
+  const [subjectFilter, setSubjectFilter] = useState<string>("toutes");
+
+  useEffect(() => {
+    if (
+      initialSource === "mistake" ||
+      initialSource === "curriculum" ||
+      initialSource === "user_import" ||
+      initialSource === "all"
+    ) {
+      setSourceFilter(initialSource);
+    }
+  }, [initialSource]);
+
+  const queryUrl = `/api/quizzly/srs?source=${encodeURIComponent(sourceFilter)}&subject=${encodeURIComponent(subjectFilter)}`;
   const { data, isLoading, mutate } = useSWR<SrsQueueResponse>(
-    "/api/quizzly/srs",
+    queryUrl,
     fetcher,
     { revalidateOnFocus: false }
   );
@@ -45,6 +80,13 @@ export function SrsDeckClient() {
   const [doneToday, setDoneToday] = useState(0);
 
   const currentCard = data?.queue[0] ?? null;
+  const availableSubjects = Array.from(
+    new Map(
+      (data?.queue ?? [])
+        .filter((c) => c.subjectId)
+        .map((c) => [c.subjectId as string, c.subjectLabel])
+    ).entries()
+  );
 
   const handleGrade = async (grade: SrsGrade) => {
     if (!currentCard) return;
@@ -60,9 +102,28 @@ export function SrsDeckClient() {
         toast.error("Impossible d'enregistrer la révision.");
         return;
       }
+      const payload = (await res.json().catch(() => null)) as {
+        gemsAwarded?: number;
+        review?: { intervalDays?: number };
+        xpAwarded?: number;
+      } | null;
+      const interval = payload?.review?.intervalDays;
+      const xp = payload?.xpAwarded ?? 0;
+      const gems = payload?.gemsAwarded ?? 0;
+      if (xp > 0 || gems > 0 || interval) {
+        toast.success(
+          [
+            xp > 0 ? `+${xp} XP` : null,
+            gems > 0 ? `+${gems} gemmes` : null,
+            interval ? `Prochaine révision : ${interval} j` : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        );
+      }
       setFlipped(false);
       setDoneToday((n) => n + 1);
-      await mutate();
+      await Promise.all([mutate(), mutateGlobal("/api/quizzly/resume")]);
     } finally {
       setBusy(false);
     }
@@ -73,19 +134,56 @@ export function SrsDeckClient() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1 className="text-lg font-semibold text-foreground">
-            À réviser aujourd&apos;hui (SRS)
+            À réviser aujourd&apos;hui (FSRS)
           </h1>
           <p className="text-xs text-muted-foreground">
-            Répétition espacée issue de vos fiches de synthèse et cours
-            importés.
+            Répétition espacée adaptative : programme unifié, cours importés et
+            erreurs de quiz.
           </p>
         </div>
         {data && (
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>Restantes : {data.queue.length}</span>
             <span>·</span>
+            <span>Erreurs : {data.mistakeCount ?? 0}</span>
+            <span>·</span>
             <span>Faites : {doneToday}</span>
           </div>
+        )}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        {SOURCE_TABS.map((tab) => (
+          <button
+            className="chip"
+            data-active={sourceFilter === tab.id ? "true" : "false"}
+            key={tab.id}
+            onClick={() => {
+              setFlipped(false);
+              setSourceFilter(tab.id);
+            }}
+            type="button"
+          >
+            {tab.label}
+          </button>
+        ))}
+        {availableSubjects.length > 1 && (
+          <select
+            aria-label="Filtrer par matière"
+            className="field-input ml-auto py-1 text-xs"
+            onChange={(e) => {
+              setFlipped(false);
+              setSubjectFilter(e.target.value);
+            }}
+            value={subjectFilter}
+          >
+            <option value="toutes">Toutes matières</option>
+            {availableSubjects.map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
         )}
       </div>
 
@@ -97,7 +195,10 @@ export function SrsDeckClient() {
       ) : currentCard ? (
         <div className="surface-card flex flex-col gap-4">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>{currentCard.subjectLabel}</span>
+            <span>
+              {currentCard.subjectLabel}
+              {currentCard.source === "mistake" ? " · Carte d'erreur" : ""}
+            </span>
             <span>{currentCard.title}</span>
           </div>
 
@@ -147,8 +248,8 @@ export function SrsDeckClient() {
             Toutes vos cartes du jour sont révisées !
           </p>
           <p className="text-xs text-muted-foreground">
-            Revenez demain ou importez un cours personnel pour enrichir votre
-            paquet.
+            Revenez demain, révisez un autre filtre ou importez un cours
+            personnel.
           </p>
         </div>
       )}

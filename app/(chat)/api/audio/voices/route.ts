@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { type NextRequest, NextResponse } from "next/server";
 import { listSpeechVoicesFromDb } from "@/lib/ai/catalog/media-models";
 import { ModelAccessError } from "@/lib/ai/openrouter-models";
@@ -21,6 +22,7 @@ export async function GET(_req: NextRequest) {
       }
     );
   } catch (error) {
+    unstable_rethrow(error);
     logError("Erreur API audio/voices", error);
     const status = error instanceof ModelAccessError ? error.status : 503;
     return NextResponse.json(

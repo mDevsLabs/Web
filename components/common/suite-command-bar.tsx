@@ -128,6 +128,24 @@ const QUIZZLY_SECTIONS = [
     title: "Fiches de synthèse & révision",
   },
   {
+    href: "/quizzly/cours",
+    icon: BookOpenIcon,
+    id: "cours",
+    title: "Quiz depuis mes cours (PDF / DOCX)",
+  },
+  {
+    href: "/quizzly/revisions",
+    icon: SparklesIcon,
+    id: "revisions",
+    title: "Révisions espacées (Flashcards SRS)",
+  },
+  {
+    href: "/quizzly/examens",
+    icon: TargetIcon,
+    id: "examens",
+    title: "Brevet / Bac blanc & Rattrapage",
+  },
+  {
     href: "/quizzly/coach",
     icon: SparklesIcon,
     id: "coach",
@@ -140,6 +158,18 @@ const QUIZZLY_SECTIONS = [
     title: "Ligues & Classements",
   },
   {
+    href: "/quizzly/amis",
+    icon: CompassIcon,
+    id: "amis",
+    title: "Amis, Défis 1v1 & Ligues privées",
+  },
+  {
+    href: "/quizzly/classe",
+    icon: BookOpenIcon,
+    id: "classe",
+    title: "Espace Classe & Devoirs",
+  },
+  {
     href: "/quizzly/quetes",
     icon: TargetIcon,
     id: "quetes",
@@ -150,12 +180,6 @@ const QUIZZLY_SECTIONS = [
     icon: StoreIcon,
     id: "boutique",
     title: "Boutique d'XP & Boosters",
-  },
-  {
-    href: "/quizzly/amis",
-    icon: UsersIcon,
-    id: "amis",
-    title: "Amis & Défis partagés",
   },
   {
     href: "/quizzly/profil",

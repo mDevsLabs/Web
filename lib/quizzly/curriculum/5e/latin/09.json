@@ -1,2533 +1,2594 @@
 {
+  "flashcards": [
+    {
+      "answer": "Nuntius / Roma",
+      "hint": "« Nuntius » et « Roma » désignent la nouvelle et la ville dont on parle.",
+      "id": "5e-latin-09-fc-1",
+      "question": "Dans le titre « Nuntius hodie de Roma », quels mots indiquent le sujet de l’information ?"
+    },
+    {
+      "answer": "hodie / nuntius",
+      "hint": "« Hodie » marque la date ; « nuntius » est la nouvelle elle-même.",
+      "id": "5e-latin-09-fc-2",
+      "question": "Quels mots du titre « Hodie nuntius de Roma dicitur » sont des indices de date ou de source d’info ?"
+    },
+    {
+      "answer": "de / Roma",
+      "hint": "« De Roma » et « Roma » renvoient à Rome.",
+      "id": "5e-latin-09-fc-3",
+      "question": "Dans « Hodie de Roma nuntius », quels termes aident à repérer le thème géographique ?"
+    },
+    {
+      "answer": "nuntius / hodie",
+      "hint": "« Nuntius » et « hodie » concernent la nouvelle d’aujourd’hui.",
+      "id": "5e-latin-09-fc-4",
+      "question": "Quels mots du titre « Roma dicitur : nuntius hodie » renvoient à l’actualité du jour ?"
+    }
+  ],
   "id": "5e-latin-09",
-  "year": "5e",
-  "subject": "latin",
-  "title": "Médias et actualité en latin",
   "order": 9,
+  "subject": "latin",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un titre » et « Commenter »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un titre",
+      "Unité 2 — Commenter",
+      "« Nuntius » et « Roma » désignent la nouvelle et la ville dont on parle.",
+      "« Hodie » marque la date ; « nuntius » est la nouvelle elle-même.",
+      "« De Roma » et « Roma » renvoient à Rome."
+    ],
+    "summary": "Synthèse de Latin (5e) sur « Médias et actualité en latin » : Lire un titre et Commenter.",
+    "title": "Médias et actualité en latin"
+  },
+  "title": "Médias et actualité en latin",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un titre",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans le titre « Nuntius hodie de Roma », quels mots indiquent le sujet de l’information ?",
+              "correctAnswers": [0, 3],
               "explanation": "« Nuntius » et « Roma » désignent la nouvelle et la ville dont on parle.",
+              "id": "q1",
               "options": ["Nuntius", "hodie", "de", "Roma"],
-              "correctAnswers": [0, 3]
+              "question": "Dans le titre « Nuntius hodie de Roma », quels mots indiquent le sujet de l’information ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie « hodie » dans un titre d’actualité ?",
+              "correctAnswers": [1],
               "explanation": "« Hodie » veut dire « aujourd’hui ».",
+              "id": "q2",
               "options": ["hier", "aujourd’hui", "demain", "souvent"],
-              "correctAnswers": [1]
+              "question": "Que signifie « hodie » dans un titre d’actualité ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Nuntius » dans un journal scolaire latin, c’est surtout…",
+              "correctAnswers": [1],
               "explanation": "« Nuntius » signifie « message » ou « nouvelle ».",
+              "id": "q3",
               "options": [
                 "un soldat",
                 "une nouvelle",
                 "un temple",
                 "un fleuve"
               ],
-              "correctAnswers": [1]
+              "question": "« Nuntius » dans un journal scolaire latin, c’est surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Dans « Dicitur magna res de Roma », « de Roma » indique…",
+              "correctAnswers": [1],
               "explanation": "« De » + nom indique le sujet : « concernant Rome ».",
+              "id": "q4",
               "options": [
                 "le lieu où l’on est",
                 "le sujet dont on parle",
                 "le temps",
                 "l’auteur"
               ],
-              "correctAnswers": [1]
+              "question": "Dans « Dicitur magna res de Roma », « de Roma » indique…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Roma » est…",
+              "correctAnswers": [2],
               "explanation": "« Roma » est un nom propre féminin : Rome.",
+              "id": "q5",
               "options": [
                 "un verbe",
                 "un adverbe",
                 "un nom propre",
                 "une préposition"
               ],
-              "correctAnswers": [2]
+              "question": "« Roma » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Dicitur » se traduit le plus souvent par…",
+              "correctAnswers": [1],
               "explanation": "« Dicitur » est une forme passive : « on dit » / « il est dit ».",
+              "id": "q6",
               "options": ["je dis", "on dit", "tu dis", "nous disons"],
-              "correctAnswers": [1]
+              "question": "« Dicitur » se traduit le plus souvent par…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ordre logique français de « Nuntius hodie de Roma » ?",
+              "correctAnswers": [0],
               "explanation": "On lit d’abord la nouvelle, puis le moment, puis le sujet.",
+              "id": "q7",
               "options": [
                 "Aujourd’hui, nouvelle sur Rome",
                 "Rome dit aujourd’hui",
                 "De Rome, hier, nouvelle",
                 "Nouvelle de demain à Rome"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre logique français de « Nuntius hodie de Roma » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La préposition « de » devant « Roma » donne le sens…",
+              "correctAnswers": [2],
               "explanation": "« De Roma » = « de Rome » / « sur Rome ».",
+              "id": "q8",
               "options": ["vers Rome", "depuis Rome", "sur Rome", "sans Rome"],
-              "correctAnswers": [2]
+              "question": "La préposition « de » devant « Roma » donne le sens…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dans un titre, « hodie » répond à quelle question ?",
+              "correctAnswers": [2],
               "explanation": "« Hodie » répond à « quand ? ».",
+              "id": "q9",
               "options": ["Qui ?", "Où ?", "Quand ?", "Pourquoi ?"],
-              "correctAnswers": [2]
+              "question": "Dans un titre, « hodie » répond à quelle question ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Nuntius novus hodie » signifie…",
+              "correctAnswers": [1],
               "explanation": "« Novus » = nouveau ; « hodie » = aujourd’hui.",
+              "id": "q10",
               "options": [
                 "Vieille nouvelle hier",
                 "Nouvelle aujourd’hui",
                 "Nouvelle demain",
                 "Pas de nouvelle"
               ],
-              "correctAnswers": [1]
+              "question": "« Nuntius novus hodie » signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots du titre « Hodie nuntius de Roma dicitur » sont des indices de date ou de source d’info ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Hodie » marque la date ; « nuntius » est la nouvelle elle-même.",
+              "id": "q1",
               "options": ["hodie", "nuntius", "de", "Roma"],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots du titre « Hodie nuntius de Roma dicitur » sont des indices de date ou de source d’info ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« De » dans « nuntius de Roma » se traduit ici par…",
+              "correctAnswers": [1],
               "explanation": "On parle du contenu : une nouvelle sur Rome.",
+              "id": "q2",
               "options": ["contre", "sur", "sous", "avec"],
-              "correctAnswers": [1]
+              "question": "« De » dans « nuntius de Roma » se traduit ici par…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Dicitur » est à la voix…",
+              "correctAnswers": [1],
               "explanation": "La terminaison « -tur » indique la voix passive.",
+              "id": "q3",
               "options": ["active", "passive", "impérative", "infinitive"],
-              "correctAnswers": [1]
+              "question": "« Dicitur » est à la voix…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le titre « Roma hodie » évoque surtout…",
+              "correctAnswers": [1],
               "explanation": "Rome est au centre, l’actualité est « aujourd’hui ».",
+              "id": "q4",
               "options": [
                 "Rome hier",
                 "Rome aujourd’hui",
                 "Rome demain",
                 "Rome jamais"
               ],
-              "correctAnswers": [1]
+              "question": "Le titre « Roma hodie » évoque surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Nuntius » vient de l’idée de…",
+              "correctAnswers": [1],
               "explanation": "Un nuntius transmet un message.",
+              "id": "q5",
               "options": ["manger", "annoncer", "dormir", "courir"],
-              "correctAnswers": [1]
+              "question": "« Nuntius » vient de l’idée de…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dans « Magna res dicitur de Roma hodie », le mot « hodie » se place en latin…",
+              "correctAnswers": [1],
               "explanation": "L’adverbe de temps peut se placer en tête pour l’emphase.",
+              "id": "q6",
               "options": [
                 "uniquement en fin",
                 "souvent en début ou milieu",
                 "jamais",
                 "seulement après Roma"
               ],
-              "correctAnswers": [1]
+              "question": "Dans « Magna res dicitur de Roma hodie », le mot « hodie » se place en latin…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Res » dans « magna res » signifie…",
+              "correctAnswers": [1],
               "explanation": "« Res » = « chose », « affaire », « événement ».",
+              "id": "q7",
               "options": ["roi", "chose / affaire", "rue", "loi"],
-              "correctAnswers": [1]
+              "question": "« Res » dans « magna res » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour lire « Nuntius de Roma », on comprend…",
+              "correctAnswers": [1],
               "explanation": "Structure : nouvelle + sujet (de Rome).",
+              "id": "q8",
               "options": [
                 "Rome envoie un messager",
                 "Une nouvelle concernant Rome",
                 "Rome est un messager",
                 "Sans nouvelle à Rome"
               ],
-              "correctAnswers": [1]
+              "question": "Pour lire « Nuntius de Roma », on comprend…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Dicitur » convient dans un titre car…",
+              "correctAnswers": [2],
               "explanation": "On rapporte ce que l’on entend dire, sans citer quelqu’un directement.",
+              "id": "q9",
               "options": [
                 "c’est une question",
                 "c’est un ordre",
                 "on rapporte une rumeur ou info",
                 "c’est une exclamation"
               ],
-              "correctAnswers": [2]
+              "question": "« Dicitur » convient dans un titre car…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel mot est une préposition ?",
+              "correctAnswers": [2],
               "explanation": "« De » introduit le complément du nom.",
+              "id": "q10",
               "options": ["nuntius", "hodie", "de", "dicitur"],
-              "correctAnswers": [2]
+              "question": "Quel mot est une préposition ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans « Hodie de Roma nuntius », quels termes aident à repérer le thème géographique ?",
+              "correctAnswers": [1, 2],
               "explanation": "« De Roma » et « Roma » renvoient à Rome.",
+              "id": "q1",
               "options": ["hodie", "de", "Roma", "nuntius"],
-              "correctAnswers": [1, 2]
+              "question": "Dans « Hodie de Roma nuntius », quels termes aident à repérer le thème géographique ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Un titre avec « nuntius » parle plutôt de…",
+              "correctAnswers": [1],
               "explanation": "C’est le vocabulaire de l’information.",
+              "id": "q2",
               "options": [
                 "sport",
                 "information",
                 "cuisine",
                 "météo uniquement"
               ],
-              "correctAnswers": [1]
+              "question": "Un titre avec « nuntius » parle plutôt de…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Hodie » est un…",
+              "correctAnswers": [1],
               "explanation": "« Hodie » modifie le verbe ou la phrase entière : c’est un adverbe.",
+              "id": "q3",
               "options": ["nom", "adverbe", "verbe", "pronom"],
-              "correctAnswers": [1]
+              "question": "« Hodie » est un…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Roma » à l’ablatif donne…",
+              "correctAnswers": [1],
               "explanation": "Ablatif après « de » : « de Rome ».",
+              "id": "q4",
               "options": ["Rome", "Rome (de)", "à Rome", "Rome !"],
-              "correctAnswers": [1]
+              "question": "« Roma » à l’ablatif donne…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Dicitur multa de Roma » : « multa » signifie…",
+              "correctAnswers": [1],
               "explanation": "« Multa » = « beaucoup de choses ».",
+              "id": "q5",
               "options": ["peu", "beaucoup (de choses)", "rien", "toujours"],
-              "correctAnswers": [1]
+              "question": "« Dicitur multa de Roma » : « multa » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Lire un titre latin, c’est d’abord…",
+              "correctAnswers": [1],
               "explanation": "Repérer les mots-clés connus structure la compréhension.",
+              "id": "q6",
               "options": [
                 "traduire mot à mot sans réfléchir",
                 "repérer les mots connus",
                 "ignorer la syntaxe",
                 "lire à l’envers"
               ],
-              "correctAnswers": [1]
+              "question": "Lire un titre latin, c’est d’abord…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« De Roma hodie » sans verbe peut signifier…",
+              "correctAnswers": [1],
               "explanation": "Les titres sont souvent elliptiques : « (nouvelles) sur Rome aujourd’hui ».",
+              "id": "q7",
               "options": [
                 "Rome parle",
                 "Sur Rome aujourd’hui",
                 "Rome est morte",
                 "Hier à Rome"
               ],
-              "correctAnswers": [1]
+              "question": "« De Roma hodie » sans verbe peut signifier…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Nuntius » est masculin ; on dit donc…",
+              "correctAnswers": [1],
               "explanation": "Accord masculin singulier : « nuntius novus ».",
+              "id": "q8",
               "options": [
                 "nuntia nova",
                 "nuntius novus",
                 "nuntium novum",
                 "nuntii novi"
               ],
-              "correctAnswers": [1]
+              "question": "« Nuntius » est masculin ; on dit donc…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Dicitur » ne contient pas…",
+              "correctAnswers": [1],
               "explanation": "Pas de pronom sujet explicite : le sujet est inclus dans la forme verbale.",
+              "id": "q9",
               "options": [
                 "une désinence passive",
                 "un pronom sujet séparé",
                 "un verbe",
                 "du latin classique"
               ],
-              "correctAnswers": [1]
+              "question": "« Dicitur » ne contient pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Titre : « Nuntius bonus hodie de Roma ». « Bonus » signifie…",
+              "correctAnswers": [1],
               "explanation": "« Bonus » = bon ; qualifie le nuntius.",
+              "id": "q10",
               "options": ["mauvais", "bon", "grand", "petit"],
-              "correctAnswers": [1]
+              "question": "Titre : « Nuntius bonus hodie de Roma ». « Bonus » signifie…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots du titre « Roma dicitur : nuntius hodie » renvoient à l’actualité du jour ?",
+              "correctAnswers": [2, 3],
               "explanation": "« Nuntius » et « hodie » concernent la nouvelle d’aujourd’hui.",
+              "id": "q1",
               "options": ["Roma", "dicitur", "nuntius", "hodie"],
-              "correctAnswers": [2, 3]
+              "question": "Quels mots du titre « Roma dicitur : nuntius hodie » renvoient à l’actualité du jour ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le deux-points dans une traduction de titre sépare souvent…",
+              "correctAnswers": [1],
               "explanation": "On annonce le sujet puis le détail ou la citation.",
+              "id": "q2",
               "options": [
                 "rien",
                 "thème et précision",
                 "deux verbes",
                 "deux dates"
               ],
-              "correctAnswers": [1]
+              "question": "Le deux-points dans une traduction de titre sépare souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« De » + ablatif exprime souvent…",
+              "correctAnswers": [2],
               "explanation": "Complément de « de » : origine ou sujet.",
+              "id": "q3",
               "options": [
                 "le direct",
                 "le lieu sans mouvement",
                 "l’appartenance ou le sujet",
                 "le temps"
               ],
-              "correctAnswers": [2]
+              "question": "« De » + ablatif exprime souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Hodie nuntius magnus » = …",
+              "correctAnswers": [1],
               "explanation": "Adjectif après ou avant le nom : grande nouvelle aujourd’hui.",
+              "id": "q4",
               "options": [
                 "Petite nouvelle hier",
                 "Grande nouvelle aujourd’hui",
                 "Grande Rome demain",
                 "Messager petit"
               ],
-              "correctAnswers": [1]
+              "question": "« Hodie nuntius magnus » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Dicitur » est du présent…",
+              "correctAnswers": [1],
               "explanation": "Temps du présent de l’indicatif passif.",
+              "id": "q5",
               "options": ["passé", "présent", "futur", "impératif"],
-              "correctAnswers": [1]
+              "question": "« Dicitur » est du présent…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour « nuntius de bello », « de bello » indique le sujet…",
+              "correctAnswers": [0],
               "explanation": "Même structure que « de Roma » : à propos de la guerre.",
+              "id": "q6",
               "options": [
                 "de la guerre",
                 "contre la paix",
                 "sans guerre",
                 "avant Rome"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « nuntius de bello », « de bello » indique le sujet…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Roma » dans un titre attire l’attention sur…",
+              "correctAnswers": [1],
               "explanation": "Lieu ou acteur central : la ville de Rome.",
+              "id": "q7",
               "options": ["Athènes", "Rome", "Paris", "Londres"],
-              "correctAnswers": [1]
+              "question": "« Roma » dans un titre attire l’attention sur…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Nuntius » au pluriel serait…",
+              "correctAnswers": [0],
               "explanation": "Déclinaison : nuntius → nuntii.",
+              "id": "q8",
               "options": ["nuntii", "nuntia", "nuntium", "nuntiis"],
-              "correctAnswers": [0]
+              "question": "« Nuntius » au pluriel serait…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Un titre sans « dicitur » peut quand même…",
+              "correctAnswers": [1],
               "explanation": "Les titres sont courts ; le verbe est sous-entendu.",
+              "id": "q9",
               "options": [
                 "être incompréhensible",
                 "donner une info claire",
                 "être interdit",
                 "être une question"
               ],
-              "correctAnswers": [1]
+              "question": "Un titre sans « dicitur » peut quand même…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Hodie » ≠ …",
+              "correctAnswers": [0],
               "explanation": "« Heri » = hier ; « hodie » = aujourd’hui.",
+              "id": "q10",
               "options": [
                 "heri",
                 "nunc parfois proche",
                 "aujourd’hui",
                 "ce jour"
               ],
-              "correctAnswers": [0]
+              "question": "« Hodie » ≠ …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans « De Roma hodie dicitur nuntius », quels mots forment le groupe « sur Rome » ?",
+              "correctAnswers": [0, 1],
               "explanation": "« De » + « Roma » = complément introduit par la préposition.",
+              "id": "q1",
               "options": ["de", "Roma", "hodie", "dicitur"],
-              "correctAnswers": [0, 1]
+              "question": "Dans « De Roma hodie dicitur nuntius », quels mots forment le groupe « sur Rome » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Sens global : « Dicitur nuntius de Roma hodie ».",
+              "correctAnswers": [1],
               "explanation": "On dit qu’il y a une nouvelle sur Rome aujourd’hui.",
+              "id": "q2",
               "options": [
                 "Rome dit hier",
                 "On dit une nouvelle sur Rome aujourd’hui",
                 "Personne ne parle",
                 "Demain à Rome"
               ],
-              "correctAnswers": [1]
+              "question": "Sens global : « Dicitur nuntius de Roma hodie ».",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Nuntius » peut désigner aussi…",
+              "correctAnswers": [1],
               "explanation": "Le porteur du message et le message lui-même.",
+              "id": "q3",
               "options": [
                 "uniquement un objet",
                 "un messager ou la nouvelle",
                 "un bâtiment",
                 "une couleur"
               ],
-              "correctAnswers": [1]
+              "question": "« Nuntius » peut désigner aussi…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Repérer « de » dans un titre sert à…",
+              "correctAnswers": [1],
               "explanation": "Il introduit le thème ou l’origine de l’info.",
+              "id": "q4",
               "options": [
                 "trouver le verbe",
                 "introduire le sujet traité",
                 "compter les mots",
                 "conjuguer"
               ],
-              "correctAnswers": [1]
+              "question": "Repérer « de » dans un titre sert à…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Magna res de Roma dicitur » : l’élément central est…",
+              "correctAnswers": [1],
               "explanation": "Grande affaire concernant Rome, qu’on rapporte.",
+              "id": "q5",
               "options": [
                 "une petite chose",
                 "une grande affaire sur Rome",
                 "Rome qui court",
                 "hier seulement"
               ],
-              "correctAnswers": [1]
+              "question": "« Magna res de Roma dicitur » : l’élément central est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Hodie » en début de titre…",
+              "correctAnswers": [1],
               "explanation": "Met l’accent sur l’actualité immédiate.",
+              "id": "q6",
               "options": [
                 "indique le passé",
                 "souligne le « aujourd’hui »",
                 "supprime le sujet",
                 "remplace Roma"
               ],
-              "correctAnswers": [1]
+              "question": "« Hodie » en début de titre…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Dicitur » : le sujet grammatical est…",
+              "correctAnswers": [1],
               "explanation": "En passif, le sujet subit l’action : « il / on » est dit.",
+              "id": "q7",
               "options": [
                 "toujours Roma",
                 "souvent « on » implicite",
                 "toujours nuntius seul",
                 "absent du latin"
               ],
-              "correctAnswers": [1]
+              "question": "« Dicitur » : le sujet grammatical est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Traduire un titre, on évite…",
+              "correctAnswers": [1],
               "explanation": "L’ordre latin diffère ; une traduction naturelle en français suffit.",
+              "id": "q8",
               "options": [
                 "choisir un sens français clair",
                 "copier l’ordre latin mot à mot",
                 "utiliser les mots-clés",
                 "reprendre hodie = aujourd’hui"
               ],
-              "correctAnswers": [1]
+              "question": "Traduire un titre, on évite…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Roma » est en…",
+              "correctAnswers": [0],
               "explanation": "Forme de base au nominatif : Rome (ville).",
+              "id": "q9",
               "options": [
                 "nominatif (ville)",
                 "toujours ablatif",
                 "accusatif seulement",
                 "pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "« Roma » est en…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Titre court « Nuntius Roma » (ellipse) peut signifier…",
+              "correctAnswers": [1],
               "explanation": "Nouvelle (concernant) Rome, le « de » étant sous-entendu.",
+              "id": "q10",
               "options": [
                 "Rome est un messager",
                 "Nouvelle sur Rome",
                 "Sans Rome",
                 "Hier seulement"
               ],
-              "correctAnswers": [1]
+              "question": "Titre court « Nuntius Roma » (ellipse) peut signifier…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Hodie dicitur : de Roma nuntius » — quels mots indiquent qu’on rapporte une information ?",
+              "correctAnswers": [1, 3],
               "explanation": "« Dicitur » rapporte ; « nuntius » est l’information.",
+              "id": "q1",
               "options": ["hodie", "dicitur", "de", "nuntius"],
-              "correctAnswers": [1, 3]
+              "question": "« Hodie dicitur : de Roma nuntius » — quels mots indiquent qu’on rapporte une information ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« De Roma » ne signifie pas…",
+              "correctAnswers": [3],
               "explanation": "« De Roma » ne veut pas dire « à Rome » (ad + acc.).",
+              "id": "q2",
               "options": [
                 "concernant Rome",
                 "de Rome",
                 "sur Rome",
                 "à Rome (dans le sens « vers »)"
               ],
-              "correctAnswers": [3]
+              "question": "« De Roma » ne signifie pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Fréquence de « hodie » dans les titres simule…",
+              "correctAnswers": [1],
               "explanation": "Comme les unes « du jour ».",
+              "id": "q3",
               "options": [
                 "archives",
                 "l’actualité du jour",
                 "mythes anciens",
                 "grammaire seule"
               ],
-              "correctAnswers": [1]
+              "question": "Fréquence de « hodie » dans les titres simule…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Nuntius parvus » signifie…",
+              "correctAnswers": [1],
               "explanation": "« Parvus » = petit.",
+              "id": "q4",
               "options": [
                 "grande nouvelle",
                 "petite nouvelle",
                 "Rome grande",
                 "on dit"
               ],
-              "correctAnswers": [1]
+              "question": "« Nuntius parvus » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Dicitur » se rapproche en français de…",
+              "correctAnswers": [0],
               "explanation": "Formule de report : « il est dit que ».",
+              "id": "q5",
               "options": ["il est dit que", "je veux", "fais", "as-tu"],
-              "correctAnswers": [0]
+              "question": "« Dicitur » se rapproche en français de…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dans un titre, l’ordre des mots latin…",
+              "correctAnswers": [1],
               "explanation": "L’important peut être en première position.",
+              "id": "q6",
               "options": [
                 "est fixe comme en français",
                 "peut mettre un mot clé en tête",
                 "interdit hodie",
                 "oblige dicitur en fin"
               ],
-              "correctAnswers": [1]
+              "question": "Dans un titre, l’ordre des mots latin…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Roma magna » dans une une évoque…",
+              "correctAnswers": [1],
               "explanation": "Rome qualifiée de « grande ».",
+              "id": "q7",
               "options": ["petite Rome", "grande Rome", "messager", "hier"],
-              "correctAnswers": [1]
+              "question": "« Roma magna » dans une une évoque…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Nuntius » + « de » + nom = …",
+              "correctAnswers": [0],
               "explanation": "Structure type : nouvelle sur [sujet].",
+              "id": "q8",
               "options": [
                 "nouvelle sur un sujet",
                 "verbe conjugué",
                 "question",
                 "nombre"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius » + « de » + nom = …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Hodie » répond à l’idée…",
+              "correctAnswers": [0],
               "explanation": "Temporalité du présent jour.",
+              "id": "q9",
               "options": [
                 "maintenant / ce jour",
                 "jamais",
                 "autrefois",
                 "bientôt seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Hodie » répond à l’idée…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lire « dicitur » sans paniquer : c’est…",
+              "correctAnswers": [1],
               "explanation": "Forme régulière du passif présent.",
+              "id": "q10",
               "options": [
                 "une exception rare",
                 "une forme passive courante",
                 "un nom",
                 "une préposition"
               ],
-              "correctAnswers": [1]
+              "question": "Lire « dicitur » sans paniquer : c’est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Titre « Nuntius de Roma : hodie dicitur » — quels mots sont liés au moment présent ?",
+              "correctAnswers": [2, 3],
               "explanation": "« Hodie » et « dicitur » (présent) ancrent au maintenant.",
+              "id": "q1",
               "options": ["nuntius", "de", "hodie", "dicitur"],
-              "correctAnswers": [2, 3]
+              "question": "Titre « Nuntius de Roma : hodie dicitur » — quels mots sont liés au moment présent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« De » ne se traduit pas toujours par « de » en français ; ici « de Roma » plutôt…",
+              "correctAnswers": [0],
               "explanation": "Au sens « à propos de Rome ».",
+              "id": "q2",
               "options": [
                 "sur / concernant Rome",
                 "sans Rome",
                 "avant Rome",
                 "malgré Rome"
               ],
-              "correctAnswers": [0]
+              "question": "« De » ne se traduit pas toujours par « de » en français ; ici « de Roma » plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Roma » en latin est…",
+              "correctAnswers": [1],
               "explanation": "Nom propre féminin singulier.",
+              "id": "q3",
               "options": ["masculin", "féminin", "neutre", "pluriel toujours"],
-              "correctAnswers": [1]
+              "question": "« Roma » en latin est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Nuntius novus de bello hodie » parle de…",
+              "correctAnswers": [1],
               "explanation": "Nouvelle sur la guerre, aujourd’hui.",
+              "id": "q4",
               "options": [
                 "paix éternelle",
                 "nouvelle sur la guerre aujourd’hui",
                 "Rome seule",
                 "sans date"
               ],
-              "correctAnswers": [1]
+              "question": "« Nuntius novus de bello hodie » parle de…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Identifier « nuntius » dans une phrase aide à savoir qu’il s’agit…",
+              "correctAnswers": [1],
               "explanation": "Vocabulaire médias niveau 5e.",
+              "id": "q5",
               "options": [
                 "d’une couleur",
                 "d’une information",
                 "d’un nombre",
                 "d’une préposition"
               ],
-              "correctAnswers": [1]
+              "question": "Identifier « nuntius » dans une phrase aide à savoir qu’il s’agit…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Dicitur res nova » : « res nova » = …",
+              "correctAnswers": [1],
               "explanation": "Chose nouvelle = nouvelle / événement nouveau.",
+              "id": "q6",
               "options": [
                 "vieille chose",
                 "chose nouvelle",
                 "Rome",
                 "messager"
               ],
-              "correctAnswers": [1]
+              "question": "« Dicitur res nova » : « res nova » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Titre sans verbe « Hodie Roma » suggère…",
+              "correctAnswers": [0],
               "explanation": "Ellipse : Rome (à l’honneur) aujourd’hui.",
+              "id": "q7",
               "options": [
                 "Rome aujourd’hui (au fil de l’info)",
                 "Rome hier",
                 "pas de Rome",
                 "question"
               ],
-              "correctAnswers": [0]
+              "question": "Titre sans verbe « Hodie Roma » suggère…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Nuntius » vs « Roma » : le premier est…",
+              "correctAnswers": [1],
               "explanation": "Nuntius = common ; Roma = proper.",
+              "id": "q8",
               "options": [
                 "toujours un verbe",
                 "un nom commun / info",
                 "une préposition",
                 "un adverbe"
               ],
-              "correctAnswers": [1]
+              "question": "« Nuntius » vs « Roma » : le premier est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour un élève de 5e, « dicitur » dans un titre signifie surtout…",
+              "correctAnswers": [1],
               "explanation": "On ne cherche pas qui parle : on reporte.",
+              "id": "q9",
               "options": [
                 "cite quelqu’un au passé",
                 "on rapporte ce qu’on entend",
                 "ordre au lecteur",
                 "question"
               ],
-              "correctAnswers": [1]
+              "question": "Pour un élève de 5e, « dicitur » dans un titre signifie surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« De Roma nuntius hodie » — mot de temps ?",
+              "correctAnswers": [3],
               "explanation": "Seul « hodie » marque le temps.",
+              "id": "q10",
               "options": ["de", "Roma", "nuntius", "hodie"],
-              "correctAnswers": [3]
+              "question": "« De Roma nuntius hodie » — mot de temps ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Roma hodie : nuntius magnus dicitur » — quels termes décrivent la nouvelle ?",
+              "correctAnswers": [1, 2],
               "explanation": "« Nuntius magnus » = grande nouvelle ; « dicitur » la présente comme rapportée.",
+              "id": "q1",
               "options": ["Roma", "nuntius", "magnus", "dicitur"],
-              "correctAnswers": [1, 2]
+              "question": "« Roma hodie : nuntius magnus dicitur » — quels termes décrivent la nouvelle ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Magnas res de Roma dicitur hodie » — sens principal ?",
+              "correctAnswers": [1],
               "explanation": "On dit de grandes choses sur Rome aujourd’hui.",
+              "id": "q2",
               "options": [
                 "Petites nouvelles hier",
                 "Grandes choses sur Rome aujourd’hui",
                 "Rome est petite",
                 "Silence"
               ],
-              "correctAnswers": [1]
+              "question": "« Magnas res de Roma dicitur hodie » — sens principal ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "La préposition « de » attend le…",
+              "correctAnswers": [1],
               "explanation": "De + ablatif.",
+              "id": "q3",
               "options": ["accusatif", "ablatif", "nominatif", "vocatif"],
-              "correctAnswers": [1]
+              "question": "La préposition « de » attend le…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Hodie » dans les titres joue le rôle du…",
+              "correctAnswers": [1],
               "explanation": "Comme « ce jour » en une de journal.",
+              "id": "q4",
               "options": [
                 "titre du journal",
                 "date du jour",
                 "nom d’auteur",
                 "verbe"
               ],
-              "correctAnswers": [1]
+              "question": "« Hodie » dans les titres joue le rôle du…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Nuntius de senatu » = nouvelle…",
+              "correctAnswers": [0],
               "explanation": "De + ablatif : concernant le sénat.",
+              "id": "q5",
               "options": [
                 "du sénat / sur le sénat",
                 "sans sénat",
                 "contre le verbe",
                 "demain"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius de senatu » = nouvelle…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Dicitur » : racine « dic- » signifie…",
+              "correctAnswers": [0],
               "explanation": "Famille de « dire ».",
+              "id": "q6",
               "options": ["dire", "manger", "partir", "voir"],
-              "correctAnswers": [0]
+              "question": "« Dicitur » : racine « dic- » signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lire un titre : après « de Roma », on attend souvent…",
+              "correctAnswers": [1],
               "explanation": "Le thème est Rome ; le reste précise l’info.",
+              "id": "q7",
               "options": [
                 "un autre lieu sans lien",
                 "une précision sur l’événement",
                 "un verbe impératif",
                 "rien"
               ],
-              "correctAnswers": [1]
+              "question": "Lire un titre : après « de Roma », on attend souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Nuntius » au singulier désigne une…",
+              "correctAnswers": [0],
               "explanation": "Une nouvelle / un message.",
+              "id": "q8",
               "options": [
                 "seule nouvelle ou message",
                 "toujours plusieurs",
                 "préposition",
                 "couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius » au singulier désigne une…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Roma dicitur magna hodie » peut se lire…",
+              "correctAnswers": [0],
               "explanation": "On dit que Rome est grande aujourd’hui (une une possible).",
+              "id": "q9",
               "options": [
                 "On dit que Rome est grande aujourd’hui",
                 "Rome dit bonjour",
                 "Hier petit",
                 "Sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "« Roma dicitur magna hodie » peut se lire…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot-clé 5e pour « message d’actualité » ?",
+              "correctAnswers": [0],
               "explanation": "Nuntius = nouvelle / messager.",
+              "id": "q10",
               "options": ["nuntius", "equus", "mensa", "porta"],
-              "correctAnswers": [0]
+              "question": "Mot-clé 5e pour « message d’actualité » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dans « Hodie nuntius de Roma magna dicitur », quels mots qualifient l’info comme importante ?",
+              "correctAnswers": [1, 2],
               "explanation": "« Magna » qualifie ; « nuntius » est l’info elle-même.",
+              "id": "q1",
               "options": ["hodie", "nuntius", "magna", "de"],
-              "correctAnswers": [1, 2]
+              "question": "Dans « Hodie nuntius de Roma magna dicitur », quels mots qualifient l’info comme importante ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« De Roma » en deux mots = …",
+              "correctAnswers": [1],
               "explanation": "Préposition + nom : sur Rome.",
+              "id": "q2",
               "options": [
                 "un seul mot français",
                 "préposition + Rome",
                 "un verbe",
                 "un adverbe"
               ],
-              "correctAnswers": [1]
+              "question": "« De Roma » en deux mots = …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Dicitur nuntius » sans « de » peut signifier…",
+              "correctAnswers": [0],
               "explanation": "On annonce qu’une nouvelle est rapportée.",
+              "id": "q3",
               "options": [
                 "On annonce une nouvelle",
                 "Rome disparaît",
                 "Hier",
                 "Interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« Dicitur nuntius » sans « de » peut signifier…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Erreur fréquente : traduire « hodie » par…",
+              "correctAnswers": [0],
               "explanation": "Hodie ≠ heri (hier).",
+              "id": "q4",
               "options": ["hier", "aujourd’hui", "demain", "souvent"],
-              "correctAnswers": [0]
+              "question": "Erreur fréquente : traduire « hodie » par…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Roma » dans « nuntius de Roma » est à l’…",
+              "correctAnswers": [0],
               "explanation": "De + ablatif : Romā.",
+              "id": "q5",
               "options": [
                 "ablatif",
                 "accusatif seul",
                 "infinitif",
                 "impératif"
               ],
-              "correctAnswers": [0]
+              "question": "« Roma » dans « nuntius de Roma » est à l’…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Titre « Nuntius ! Hodie de Roma ! » — ton…",
+              "correctAnswers": [1],
               "explanation": "Urgence comme une alerte info.",
+              "id": "q6",
               "options": [
                 "neutre",
                 "urgent / annonce",
                 "passé",
                 "interrogatif"
               ],
-              "correctAnswers": [1]
+              "question": "Titre « Nuntius ! Hodie de Roma ! » — ton…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Res de Roma hodie dicitur » met l’accent sur…",
+              "correctAnswers": [1],
               "explanation": "Événement romain du jour.",
+              "id": "q7",
               "options": [
                 "Athènes",
                 "événement sur Rome aujourd’hui",
                 "demain",
                 "sans événement"
               ],
-              "correctAnswers": [1]
+              "question": "« Res de Roma hodie dicitur » met l’accent sur…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Nuntius » et « dicitur » ensemble suggèrent…",
+              "correctAnswers": [0],
               "explanation": "Une nouvelle qu’on transmet / rapporte.",
+              "id": "q8",
               "options": [
                 "une info rapportée",
                 "un silence",
                 "une carte",
                 "une couleur"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius » et « dicitur » ensemble suggèrent…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Pour décoder un titre, la première étape utile est…",
+              "correctAnswers": [0],
               "explanation": "Hodie, nuntius, Roma, de, dicitur sont repères 5e.",
+              "id": "q9",
               "options": [
                 "repérer les mots du chapitre",
                 "conjuguer tout",
                 "ignorer de",
                 "lire en anglais"
               ],
-              "correctAnswers": [0]
+              "question": "Pour décoder un titre, la première étape utile est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Dicitur de Roma hodie » sans nom explicite de « nuntius » reste…",
+              "correctAnswers": [1],
               "explanation": "On parle encore de Rome aujourd’hui, dit-on.",
+              "id": "q10",
               "options": [
                 "incompréhensible",
                 "compréhensible (on parle de Rome)",
                 "sans Rome",
                 "une question"
               ],
-              "correctAnswers": [1]
+              "question": "« Dicitur de Roma hodie » sans nom explicite de « nuntius » reste…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bilan titre : « Nuntius hodie de Roma dicitur » — quels mots-clés reviennent dans le chapitre ?",
+              "correctAnswers": [0, 1],
               "explanation": "Nuntius (info) et hodie (date) sont deux piliers du chapitre.",
+              "id": "q1",
               "options": ["nuntius", "hodie", "Roma ou de+Roma", "equus"],
-              "correctAnswers": [0, 1]
+              "question": "Bilan titre : « Nuntius hodie de Roma dicitur » — quels mots-clés reviennent dans le chapitre ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Sens complet de « Nuntius hodie de Roma dicitur ».",
+              "correctAnswers": [0],
               "explanation": "Formule type de une d’actualité latine scolaire.",
+              "id": "q2",
               "options": [
                 "On dit qu’il y a une nouvelle sur Rome aujourd’hui",
                 "Rome dit bonjour hier",
                 "Pas de nouvelle",
                 "Demain sans Rome"
               ],
-              "correctAnswers": [0]
+              "question": "Sens complet de « Nuntius hodie de Roma dicitur ».",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« De » introduit ici plutôt un…",
+              "correctAnswers": [1],
               "explanation": "Thème de la nouvelle.",
+              "id": "q3",
               "options": [
                 "complément de temps",
                 "complément de sujet / thème",
                 "verbe",
                 "pronom"
               ],
-              "correctAnswers": [1]
+              "question": "« De » introduit ici plutôt un…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Hodie » = antonyme le plus proche en latin scolaire ?",
+              "correctAnswers": [0],
               "explanation": "Heri = hier vs hodie = aujourd’hui.",
+              "id": "q4",
               "options": ["heri", "semper", "bene", "multa"],
-              "correctAnswers": [0]
+              "question": "« Hodie » = antonyme le plus proche en latin scolaire ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Dicitur » permet d’éviter dans un titre…",
+              "correctAnswers": [1],
               "explanation": "Pas de discours direct compliqué : on reporte.",
+              "id": "q5",
               "options": [
                 "toute information",
                 "citer nommément qui parle",
                 "le mot Roma",
                 "hodie"
               ],
-              "correctAnswers": [1]
+              "question": "« Dicitur » permet d’éviter dans un titre…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Roma » seul en une peut annoncer…",
+              "correctAnswers": [0],
               "explanation": "Focus sur la ville au centre de l’info.",
+              "id": "q6",
               "options": [
                 "une info centrée sur Rome",
                 "un messager",
                 "une préposition",
                 "un adverbe"
               ],
-              "correctAnswers": [0]
+              "question": "« Roma » seul en une peut annoncer…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Structure « nuntius de + nom » = …",
+              "correctAnswers": [0],
               "explanation": "Modèle à réutiliser pour d’autres sujets.",
+              "id": "q7",
               "options": [
                 "nouvelle sur [nom]",
                 "verbe passé",
                 "question",
                 "nombre"
               ],
-              "correctAnswers": [0]
+              "question": "Structure « nuntius de + nom » = …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Lire un titre en 5e, l’objectif est…",
+              "correctAnswers": [0],
               "explanation": "Comprendre l’idée générale, pas traduire mot à mot comme au lycée.",
+              "id": "q8",
               "options": [
                 "traduire l’idée en français clair",
                 "apprendre le discours indirect",
                 "oublier de et hodie",
                 "refuser dicitur"
               ],
-              "correctAnswers": [0]
+              "question": "Lire un titre en 5e, l’objectif est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quel mot n’est pas du vocabulaire médias de ce chapitre ?",
+              "correctAnswers": [3],
               "explanation": "Equus = cheval, hors thème.",
+              "id": "q9",
               "options": ["nuntius", "hodie", "dicitur", "equus"],
-              "correctAnswers": [3]
+              "question": "Quel mot n’est pas du vocabulaire médias de ce chapitre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Mot manquant : « ___ nuntius de Roma » (aujourd’hui).",
+              "correctAnswers": [1],
               "explanation": "Hodie complète la date.",
+              "id": "q10",
               "options": ["heri", "hodie", "cras", "numquam"],
-              "correctAnswers": [1]
+              "question": "Mot manquant : « ___ nuntius de Roma » (aujourd’hui).",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Lire un titre"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Commenter",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour commenter « Nuntius hodie de Roma », quelles réactions restent pertinentes en 5e ?",
+              "correctAnswers": [0, 2],
               "explanation": "On peut résumer ou dire que c’est une info du jour sur Rome.",
+              "id": "q1",
               "options": [
                 "C’est une nouvelle d’auujourd’hui sur Rome",
                 "C’est une conjugaison de 6e",
                 "Le titre parle du jour et de Rome",
                 "Roma est un verbe"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Pour commenter « Nuntius hodie de Roma », quelles réactions restent pertinentes en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Commenter un titre, c’est d’abord…",
+              "correctAnswers": [1],
               "explanation": "Reformuler avec ses mots en français.",
+              "id": "q2",
               "options": [
                 "recopier le latin",
                 "dire l’idée en français",
                 "ignorer hodie",
                 "traduire mot à mot"
               ],
-              "correctAnswers": [1]
+              "question": "Commenter un titre, c’est d’abord…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Face à « Dicitur magna res de Roma », tu peux commenter…",
+              "correctAnswers": [0],
               "explanation": "Grande affaire concernant Rome, qu’on rapporte.",
+              "id": "q3",
               "options": [
                 "On parle d’une grande chose sur Rome",
                 "Rome conjugue dicitur",
                 "De signifie demain",
                 "Nuntius est absent donc faux"
               ],
-              "correctAnswers": [0]
+              "question": "Face à « Dicitur magna res de Roma », tu peux commenter…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase de commentaire correcte :",
+              "correctAnswers": [0],
               "explanation": "Hodie = aujourd’hui dans une formule simple.",
+              "id": "q4",
               "options": [
                 "Hodie veut dire aujourd’hui, donc l’info est du jour",
                 "Hodie veut dire hier",
                 "De Roma veut dire sans Rome",
                 "Dicitur veut dire je mange"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase de commentaire correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Nuntius parvus hodie » — commentaire adapté ?",
+              "correctAnswers": [0],
               "explanation": "Petite nouvelle aujourd’hui.",
+              "id": "q5",
               "options": [
                 "Petite nouvelle aujourd’hui",
                 "Grande guerre hier",
                 "Rome est un messager",
                 "De remplace hodie"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius parvus hodie » — commentaire adapté ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour expliquer « de Roma » à un camarade, tu dis…",
+              "correctAnswers": [0],
               "explanation": "Préposition + ville = sujet de l’info.",
+              "id": "q6",
               "options": [
                 "C’est « sur Rome » ou « concernant Rome »",
                 "C’est le verbe",
                 "C’est toujours « à Rome » avec mouvement",
                 "C’est un adverbe"
               ],
-              "correctAnswers": [0]
+              "question": "Pour expliquer « de Roma » à un camarade, tu dis…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Commenter « Roma hodie » en une phrase :",
+              "correctAnswers": [0],
               "explanation": "Ellipse : Rome est au centre de l’actu du jour.",
+              "id": "q7",
               "options": [
                 "L’actualité concerne Rome aujourd’hui",
                 "Rome est un adverbe",
                 "Hodie remplace nuntius",
                 "Dicitur est obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Commenter « Roma hodie » en une phrase :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Dicitur » dans un commentaire oral, tu peux dire…",
+              "correctAnswers": [0],
               "explanation": "Vocabulaire simple de report.",
+              "id": "q8",
               "options": [
                 "On dit / il paraît que",
                 "Je commande",
                 "Tu questions",
                 "Nous partons"
               ],
-              "correctAnswers": [0]
+              "question": "« Dicitur » dans un commentaire oral, tu peux dire…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mauvais commentaire :",
+              "correctAnswers": [1],
               "explanation": "Roma n’est pas un verbe.",
+              "id": "q9",
               "options": [
                 "« Roma » est le nom de la ville",
                 "« Roma » est un verbe au passé",
                 "« Hodie » situe dans le temps",
                 "« Nuntius » évoque une info"
               ],
-              "correctAnswers": [1]
+              "question": "Mauvais commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Après lecture de « Nuntius de bello hodie », tu commentes…",
+              "correctAnswers": [0],
               "explanation": "Même structure que de Roma : sujet de la nouvelle.",
+              "id": "q10",
               "options": [
                 "Nouvelle sur la guerre aujourd’hui",
                 "Nouvelle sur Rome seulement",
                 "Hodie = jamais",
                 "De = cheval"
               ],
-              "correctAnswers": [0]
+              "question": "Après lecture de « Nuntius de bello hodie », tu commentes…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux formulations de commentaire acceptables pour « Hodie nuntius de Roma » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Les deux reformulent date + info + sujet.",
+              "id": "q1",
               "options": [
                 "Aujourd’hui, une nouvelle sur Rome",
                 "Info romaine d’hier",
                 "Le titre parle du jour et de Rome",
                 "Roma signifie messager"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux formulations de commentaire acceptables pour « Hodie nuntius de Roma » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Commenter, ce n’est pas…",
+              "correctAnswers": [1],
               "explanation": "Pas recopier le cours de 6e ni le discours indirect lycée.",
+              "id": "q2",
               "options": [
                 "donner son avis ou reformuler simplement",
                 "refaire le discours indirect avec conjonctions",
                 "expliquer hodie en français",
                 "relier nuntius à « nouvelle »"
               ],
-              "correctAnswers": [1]
+              "question": "Commenter, ce n’est pas…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Dicitur nuntius novus » — tu réagis en disant…",
+              "correctAnswers": [0],
               "explanation": "On rapporte une nouvelle fraîche.",
+              "id": "q3",
               "options": [
                 "On annonce une nouvelle récente",
                 "Rome disparaît",
                 "Hodie = demain",
                 "De = toujours « de » matériel"
               ],
-              "correctAnswers": [0]
+              "question": "« Dicitur nuntius novus » — tu réagis en disant…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Question de commentaire : « De quoi parle le titre ? » — tu réponds…",
+              "correctAnswers": [0],
               "explanation": "Repérer le groupe de + nom.",
+              "id": "q4",
               "options": [
                 "De Rome / d’un événement romain",
                 "Du verbe dicitur seul",
                 "D’hodie uniquement sans sens",
                 "De rien"
               ],
-              "correctAnswers": [0]
+              "question": "Question de commentaire : « De quoi parle le titre ? » — tu réponds…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour « Magna res dicitur », commentaire court :",
+              "correctAnswers": [0],
               "explanation": "Res = affaire ; magna = grande.",
+              "id": "q5",
               "options": [
                 "On dit qu’il s’agit d’une grande affaire",
                 "C’est une petite nouvelle",
                 "Roma est magna seulement",
                 "Hodie manque donc faux"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « Magna res dicitur », commentaire court :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Tu compares deux titres : « Hodie Roma » et « Heri Roma ». Tu commentes…",
+              "correctAnswers": [0],
               "explanation": "Contraste temporel hodie vs heri.",
+              "id": "q6",
               "options": [
                 "Le premier est aujourd’hui, le second hier",
                 "Les deux sont demain",
                 "De change tout",
                 "Nuntius est identique"
               ],
-              "correctAnswers": [0]
+              "question": "Tu compares deux titres : « Hodie Roma » et « Heri Roma ». Tu commentes…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Commentaire avec « parce que » acceptable :",
+              "correctAnswers": [0],
               "explanation": "Lien cause simple niveau 5e.",
+              "id": "q7",
               "options": [
                 "C’est une info du jour parce que hodie signifie aujourd’hui",
                 "C’est hier parce que hodie = heri",
                 "Roma parce que de = verbe",
                 "Dicitur parce que c’est un nom"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire avec « parce que » acceptable :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Nuntius de senatu hodie » — sujet du commentaire ?",
+              "correctAnswers": [0],
               "explanation": "Sénat = thème via de + ablatif.",
+              "id": "q8",
               "options": [
                 "Une nouvelle sur le sénat aujourd’hui",
                 "Un cheval au sénat",
                 "Rome uniquement",
                 "Sans date"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius de senatu hodie » — sujet du commentaire ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Formule polie pour commenter en classe :",
+              "correctAnswers": [0],
               "explanation": "Reformulation + mot latin repère.",
+              "id": "q9",
               "options": [
                 "Je pense que le titre parle d’une nouvelle sur Rome, avec hodie pour aujourd’hui",
                 "Je refuse tout latin",
                 "Hodie n’existe pas",
                 "De Roma = messager"
               ],
-              "correctAnswers": [0]
+              "question": "Formule polie pour commenter en classe :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Si un camarade dit « dicitur = dit Roma », tu corriges…",
+              "correctAnswers": [0],
               "explanation": "Dicitur = on dit ; Roma = ville.",
+              "id": "q10",
               "options": [
                 "Dicitur veut dire « on dit », Roma est Rome",
                 "Ils sont synonymes",
                 "Hodie est un verbe",
                 "Nuntius est une préposition"
               ],
-              "correctAnswers": [0]
+              "question": "Si un camarade dit « dicitur = dit Roma », tu corriges…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Commentaires justes sur « De Roma hodie dicitur nuntius » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ordre latin flexible ; sens : nouvelle romaine rapportée aujourd’hui.",
+              "id": "q1",
               "options": [
                 "On dit une nouvelle sur Rome aujourd’hui",
                 "Hodie signifie demain",
                 "De Roma indique le thème",
                 "Dicitur signifie « on dit »"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Commentaires justes sur « De Roma hodie dicitur nuntius » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Tu dois rédiger deux phrases de commentaire : tu…",
+              "correctAnswers": [0],
               "explanation": "Précision + mot-clé latin.",
+              "id": "q2",
               "options": [
                 "reformules puis cites un mot latin repère",
                 "copies la 6e",
                 "écris en latin seulement",
                 "omets hodie"
               ],
-              "correctAnswers": [0]
+              "question": "Tu dois rédiger deux phrases de commentaire : tu…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Roma magna dicitur hodie » — ton commentaire neutre :",
+              "correctAnswers": [0],
               "explanation": "Report sans exagération.",
+              "id": "q3",
               "options": [
                 "On dit que Rome est grande aujourd’hui (dans l’info)",
                 "Je suis Rome",
                 "C’est une question",
                 "Hodie = jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Roma magna dicitur hodie » — ton commentaire neutre :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Relier titre et vie réelle : commentaire possible",
+              "correctAnswers": [0],
               "explanation": "Analogie journal / une.",
+              "id": "q4",
               "options": [
                 "Comme une une de journal, le titre annonce l’info du jour",
                 "C’est un exercice de maths",
                 "Nuntius est une planète",
                 "De remplace le titre"
               ],
-              "correctAnswers": [0]
+              "question": "Relier titre et vie réelle : commentaire possible",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur à signaler dans le commentaire « hodie = hier » :",
+              "correctAnswers": [0],
               "explanation": "Correction fondamentale du chapitre.",
+              "id": "q5",
               "options": [
                 "Non, hodie = aujourd’hui",
                 "Oui, c’est correct",
                 "De = hier",
                 "Roma = hier"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur à signaler dans le commentaire « hodie = hier » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Nuntius ! » seul — tu commentes l’effet…",
+              "correctAnswers": [0],
               "explanation": "Interjection : alerte ou gros titres.",
+              "id": "q6",
               "options": [
                 "Ça attire l’attention comme un gros titre",
                 "C’est une conjugaison",
                 "C’est une préposition",
                 "Sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius ! » seul — tu commentes l’effet…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Commentaire comparatif : avec et sans « dicitur »",
+              "correctAnswers": [0],
               "explanation": "Dicitur marque le report.",
+              "id": "q7",
               "options": [
                 "Avec dicitur, on insiste sur « on dit / on rapporte »",
                 "Aucune différence",
                 "Sans dicitur, c’est toujours hier",
                 "De disparaît"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire comparatif : avec et sans « dicitur »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Question « Quand ? » sur un titre — tu t’appuies sur…",
+              "correctAnswers": [0],
               "explanation": "Hodie répond à quand.",
+              "id": "q8",
               "options": [
                 "hodie (et parfois contexte)",
                 "de seul",
                 "Roma seule",
                 "dicitur seul"
               ],
-              "correctAnswers": [0]
+              "question": "Question « Quand ? » sur un titre — tu t’appuies sur…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Commentaire avec opinion simple (5e) :",
+              "correctAnswers": [0],
               "explanation": "Avis + reformulation autorisés simplement.",
+              "id": "q9",
               "options": [
                 "Je trouve le titre clair : nouvelle sur Rome aujourd’hui",
                 "Il faut le discours indirect complet",
                 "Roma est un adverbe",
                 "Nuntius = toujours messager physique"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire avec opinion simple (5e) :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Res nova de Roma hodie » — commentaire :",
+              "correctAnswers": [0],
               "explanation": "Res nova = nouveauté / nouvelle chose.",
+              "id": "q10",
               "options": [
                 "Nouvelle chose ou événement nouveau concernant Rome aujourd’hui",
                 "Vieille nouvelle",
                 "Sans Rome",
                 "De = cras"
               ],
-              "correctAnswers": [0]
+              "question": "« Res nova de Roma hodie » — commentaire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux questions utiles pour commenter un titre latin ?",
+              "correctAnswers": [0, 2],
               "explanation": "Quoi / sujet et quand structurent la réponse.",
+              "id": "q1",
               "options": [
                 "De quoi parle-t-on ?",
                 "Quelle est la désinence de amo ?",
                 "Quand cela se passe-t-il ?",
                 "Combien de pieds en métrique ?"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux questions utiles pour commenter un titre latin ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Réponse à « Qui parle ? » pour « dicitur » en 5e :",
+              "correctAnswers": [0],
               "explanation": "Pas de locuteur nommé : on impersonnel.",
+              "id": "q2",
               "options": [
                 "On ne sait pas qui : « on » rapporte l’info",
                 "Toujours César",
                 "Toujours Roma",
                 "Personne ne commente"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse à « Qui parle ? » pour « dicitur » en 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Commentaire du titre « Hodie de bello nuntius » :",
+              "correctAnswers": [0],
               "explanation": "Parallèle de Roma : de + thème.",
+              "id": "q3",
               "options": [
                 "Aujourd’hui, nouvelle sur la guerre",
                 "Hier à Rome seulement",
                 "De = bonus",
                 "Dicitur obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire du titre « Hodie de bello nuntius » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Tu résumes en une phrase « Nuntius hodie de Roma dicitur » :",
+              "correctAnswers": [0],
               "explanation": "Synthèse type bilan u2.",
+              "id": "q4",
               "options": [
                 "On dit qu’il y a une nouvelle sur Rome aujourd’hui",
                 "Rome mange hodie",
                 "De signifie cheval",
                 "Nuntius est adverbe"
               ],
-              "correctAnswers": [0]
+              "question": "Tu résumes en une phrase « Nuntius hodie de Roma dicitur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Commentaire incorrect à éviter :",
+              "correctAnswers": [2],
               "explanation": "Ne pas confondre nuntius et nunc sans réfléchir au sens.",
+              "id": "q5",
               "options": [
                 "Nuntius veut dire nouvelle ou message",
                 "Hodie situe le temps",
                 "De Roma veut dire « sans Rome »",
                 "Dicitur rapporte une information"
               ],
-              "correctAnswers": [2]
+              "question": "Commentaire incorrect à éviter :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour aider un pair, tu expliques « de » par…",
+              "correctAnswers": [0],
               "explanation": "Exemple concret de Roma.",
+              "id": "q6",
               "options": [
                 "un exemple : de Roma = sur Rome",
                 "une règle de 6e sur indirect",
                 "l’anglais seulement",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "Pour aider un pair, tu expliques « de » par…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Parvus nuntius hodie de Roma » — commentaire :",
+              "correctAnswers": [0],
               "explanation": "Parvus = petit.",
+              "id": "q7",
               "options": [
                 "Petite nouvelle sur Rome aujourd’hui",
                 "Grande guerre demain",
                 "Roma parvus",
                 "Dicitur absent = impossible"
               ],
-              "correctAnswers": [0]
+              "question": "« Parvus nuntius hodie de Roma » — commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Commentaire oral court après lecture collective :",
+              "correctAnswers": [0],
               "explanation": "Classer : info + lieu + date.",
+              "id": "q8",
               "options": [
                 "C’est de l’actualité romaine du jour",
                 "C’est de la grammaire pura",
                 "Hodie = préposition",
                 "Roma = verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire oral court après lecture collective :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Si le titre manque « nuntius » mais a « de Roma hodie dicitur » :",
+              "correctAnswers": [0],
               "explanation": "On peut encore commenter le thème et la date.",
+              "id": "q9",
               "options": [
                 "On parle encore de Rome aujourd’hui, dit-on",
                 "Impossible de commenter",
                 "Hodie devient Roma",
                 "De disparaît"
               ],
-              "correctAnswers": [0]
+              "question": "Si le titre manque « nuntius » mais a « de Roma hodie dicitur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Clôture de commentaire niveau 5e :",
+              "correctAnswers": [0],
               "explanation": "Phrase simple avec mot latin.",
+              "id": "q10",
               "options": [
                 "En bref, hodie montre que c’est l’info du jour",
                 "En bref, equus est central",
                 "De remplace le commentaire",
                 "Il faut le subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "Clôture de commentaire niveau 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Éléments à mentionner en commentaire complet sur une une « nuntius de Roma hodie » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Type d’info, sujet, moment.",
+              "id": "q1",
               "options": [
                 "C’est une nouvelle",
                 "Le sujet est Rome (de Roma)",
                 "C’est pour hier",
                 "Hodie = aujourd’hui"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Éléments à mentionner en commentaire complet sur une une « nuntius de Roma hodie » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Transformer le titre en phrase française commentée :",
+              "correctAnswers": [0],
               "explanation": "Phrases complètes autorisées.",
+              "id": "q2",
               "options": [
                 "Aujourd’hui, on parle d’une nouvelle concernant Rome",
                 "Hodie Roma dicitur latin",
                 "De est un verbe",
                 "Nuntius conjuguer"
               ],
-              "correctAnswers": [0]
+              "question": "Transformer le titre en phrase française commentée :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Dicitur multa de Roma » — commentaire :",
+              "correctAnswers": [0],
               "explanation": "Multa = beaucoup de choses.",
+              "id": "q3",
               "options": [
                 "On dit beaucoup de choses sur Rome",
                 "On dit une petite chose",
                 "Roma multa est un verbe",
                 "Hodie obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "« Dicitur multa de Roma » — commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ton camarade confond « nuntius » et « nunc ». Tu commentes…",
+              "correctAnswers": [0],
               "explanation": "Nunc = maintenant ; nuntius = nouvelle.",
+              "id": "q4",
               "options": [
                 "Ce ne sont pas la même chose : nuntius = nouvelle",
                 "Ils sont identiques",
                 "Nunc est Rome",
                 "De = nunc"
               ],
-              "correctAnswers": [0]
+              "question": "Ton camarade confond « nuntius » et « nunc ». Tu commentes…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Commentaire écrit : longueur adaptée 5e",
+              "correctAnswers": [0],
               "explanation": "2–4 phrases simples suffisent.",
+              "id": "q5",
               "options": [
                 "Quelques phrases claires avec les mots-clés",
                 "Trois pages de grammaire",
                 "Zéro mot latin",
                 "Copier le titre seul"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire écrit : longueur adaptée 5e",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Roma ! Hodie nuntius ! » — effet commenté :",
+              "correctAnswers": [0],
               "explanation": "Style headline emphatique.",
+              "id": "q6",
               "options": [
                 "Style gros titres pressés",
                 "Discours indirect lycée",
                 "Texte sans Rome",
                 "Exercice de 6e"
               ],
-              "correctAnswers": [0]
+              "question": "« Roma ! Hodie nuntius ! » — effet commenté :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse à « Où est le sujet de l’info ? » dans « de Roma » :",
+              "correctAnswers": [0],
               "explanation": "Rome est le thème.",
+              "id": "q7",
               "options": [
                 "Dans l’expression de Roma",
                 "Dans dicitur seul",
                 "Dans hodie",
                 "Nulle part"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse à « Où est le sujet de l’info ? » dans « de Roma » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Commentaire après mini-débat : « Est-ce important ? »",
+              "correctAnswers": [0],
               "explanation": "Avis argumenté simple OK.",
+              "id": "q8",
               "options": [
                 "Oui/non avec raison liée au titre (magna, novus…)",
                 "Seulement subjonctif",
                 "Interdit d’opinion",
                 "Roma interdit"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire après mini-débat : « Est-ce important ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase-lien : « Ce titre ressemble à… »",
+              "correctAnswers": [0],
               "explanation": "Analogie média.",
+              "id": "q9",
               "options": [
                 "… une une de site d’info avec date du jour",
                 "… un tableau de conjugaison",
                 "… une carte IGN",
                 "… rien"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase-lien : « Ce titre ressemble à… »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Vérifier son commentaire : dernière étape",
+              "correctAnswers": [0],
               "explanation": "Relecture mots-clés hodie, de, nuntius, dicitur.",
+              "id": "q10",
               "options": [
                 "Relire si hodie, de Roma et le sens de nuntius/dicitur sont corrects",
                 "Ignorer les prépositions",
                 "Changer Roma en verbe",
                 "Supprimer le français"
               ],
-              "correctAnswers": [0]
+              "question": "Vérifier son commentaire : dernière étape",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux reformulations commentées correctes de « Hodie dicitur de Roma » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Sens : report + Rome + aujourd’hui.",
+              "id": "q1",
               "options": [
                 "Aujourd’hui, on dit quelque chose sur Rome",
                 "Demain on dit",
                 "On rapporte une info romaine du jour",
                 "De = toujours demain"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux reformulations commentées correctes de « Hodie dicitur de Roma » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Commenter sans traduire mot à mot signifie…",
+              "correctAnswers": [0],
               "explanation": "Français naturel, pas calque.",
+              "id": "q2",
               "options": [
                 "donner le sens global en français",
                 "aligner chaque mot",
                 "oublier Roma",
                 "refuser dicitur"
               ],
-              "correctAnswers": [0]
+              "question": "Commenter sans traduire mot à mot signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Nuntius de foro hodie » (forum) — commentaire :",
+              "correctAnswers": [0],
               "explanation": "De + lieu abstrait/concret : sujet.",
+              "id": "q3",
               "options": [
                 "Nouvelle sur le forum aujourd’hui",
                 "Nouvelle sans lieu",
                 "Hodie = forum",
                 "Roma seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius de foro hodie » (forum) — commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Tu notes « dicitur » dans ton carnet de commentaire car…",
+              "correctAnswers": [0],
               "explanation": "Marqueur de report pour réutiliser.",
+              "id": "q4",
               "options": [
                 "il indique qu’on rapporte une info",
                 "c’est un nom propre",
                 "il remplace hodie",
                 "il signifie Rome"
               ],
-              "correctAnswers": [0]
+              "question": "Tu notes « dicitur » dans ton carnet de commentaire car…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Commentaire négatif simple : « Le titre est vague » — tu précises…",
+              "correctAnswers": [0],
               "explanation": "Proposer ce qui manque (nuntius, magna…).",
+              "id": "q5",
               "options": [
                 "en disant ce qui manque pour comprendre",
                 "en conjuguant amo",
                 "en supprimant de",
                 "en interdisant hodie"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire négatif simple : « Le titre est vague » — tu précises…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Magna res hodie de Roma » sans dicitur — tu commentes…",
+              "correctAnswers": [0],
               "explanation": "Grande affaire romaine aujourd’hui (titre elliptique).",
+              "id": "q6",
               "options": [
                 "Grande affaire concernant Rome aujourd’hui",
                 "Impossible sans dicitur",
                 "Hier seulement",
                 "De devient verbe"
               ],
-              "correctAnswers": [0]
+              "question": "« Magna res hodie de Roma » sans dicitur — tu commentes…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "En groupe, rôle du commentaire :",
+              "correctAnswers": [0],
               "explanation": "Partager compréhension commune.",
+              "id": "q7",
               "options": [
                 "Mettre d’accord sur le sens du titre",
                 "Réciter la déclinaison seule",
                 "Refuser le français",
                 "Copier 6e"
               ],
-              "correctAnswers": [0]
+              "question": "En groupe, rôle du commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Réponse courte en oral : « C’est quoi nuntius ici ? »",
+              "correctAnswers": [0],
               "explanation": "Sens contexte médias.",
+              "id": "q8",
               "options": [
                 "Une nouvelle / une info",
                 "Un verbe",
                 "Rome",
                 "Hier"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse courte en oral : « C’est quoi nuntius ici ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Commentaire incluant « parce que de Roma » :",
+              "correctAnswers": [0],
               "explanation": "Justifier le thème.",
+              "id": "q9",
               "options": [
                 "… parce que de Roma indique que Rome est le sujet",
                 "… parce que de = cheval",
                 "… parce que hodie = hier",
                 "… parce que dicitur = nom"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire incluant « parce que de Roma » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Auto-évaluation : mon commentaire est bon si…",
+              "correctAnswers": [0],
               "explanation": "Critères 5e du chapitre.",
+              "id": "q10",
               "options": [
                 "il explique l’info, le moment (hodie) et le sujet (de Roma)",
                 "il utilise le subjonctif obligatoire",
                 "il ignore nuntius",
                 "il est en latin pur"
               ],
-              "correctAnswers": [0]
+              "question": "Auto-évaluation : mon commentaire est bon si…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour « Roma dicitur : nuntius hodie », quels commentaires sur le rôle des mots sont justes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Roma thème ; nuntius type d’info ; hodie date.",
+              "id": "q1",
               "options": [
                 "Roma est au centre",
                 "Nuntius désigne l’information",
                 "Hodie = demain",
                 "Dicitur = on dit"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour « Roma dicitur : nuntius hodie », quels commentaires sur le rôle des mots sont justes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Commentaire en une question-réponse : « Quoi de neuf ? »",
+              "correctAnswers": [0],
               "explanation": "Reformulation journalistique.",
+              "id": "q2",
               "options": [
                 "Un nuntius, une nouvelle (sur Rome si de Roma)",
                 "Rien, c’est de la grammaire seule",
                 "De est la nouvelle",
                 "Hodie est Rome"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire en une question-réponse : « Quoi de neuf ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Tu expliques à quoi sert « commenter » dans Quizzly ici :",
+              "correctAnswers": [0],
               "explanation": "Comprendre et reformuler des titres.",
+              "id": "q3",
               "options": [
                 "Comprendre et reformuler des titres d’actu latins",
                 "Apprendre 50 déclinaisons",
                 "Refaire le indirect speech",
                 "Ignorer les médias"
               ],
-              "correctAnswers": [0]
+              "question": "Tu expliques à quoi sert « commenter » dans Quizzly ici :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« De senatu hodie nuntius » — ordre différent, commentaire :",
+              "correctAnswers": [0],
               "explanation": "Ordre flexible, sens stable.",
+              "id": "q4",
               "options": [
                 "Même idée : nouvelle sur le sénat aujourd’hui",
                 "Sens impossible",
                 "Hodie devient sénat",
                 "Roma obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "« De senatu hodie nuntius » — ordre différent, commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Commentaire avec synonyme français de nuntius :",
+              "correctAnswers": [0],
               "explanation": "Nouvelle, info, message.",
+              "id": "q5",
               "options": [
                 "Une information / une nouvelle",
                 "Un cheval",
                 "Une porte",
                 "Un adverbe"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire avec synonyme français de nuntius :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur de commentaire : mélanger « dicitur » et citation directe",
+              "correctAnswers": [0],
               "explanation": "En 5e on reformule, on ne fait pas le discours indirect complet.",
+              "id": "q6",
               "options": [
                 "On reformule simplement sans « il dit que… » complexe",
                 "On doit citer César",
                 "On supprime hodie",
                 "On écrit en grec"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur de commentaire : mélanger « dicitur » et citation directe",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Hodie nulla res de Roma » (nulla = aucune) — commentaire :",
+              "correctAnswers": [0],
               "explanation": "Pas d’événement romain signalé aujourd’hui.",
+              "id": "q7",
               "options": [
                 "Aujourd’hui, rien / aucune affaire sur Rome (dans le titre)",
                 "Grande nouvelle",
                 "De disparaît",
                 "Nuntius partout"
               ],
-              "correctAnswers": [0]
+              "question": "« Hodie nulla res de Roma » (nulla = aucune) — commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Commentaire comparatif Rome / autre ville :",
+              "correctAnswers": [0],
               "explanation": "De Roma spécifique vs autre de + nom.",
+              "id": "q8",
               "options": [
                 "De Roma précise que l’info concerne Rome, pas une autre ville",
                 "Toutes villes identiques",
                 "Hodie change la ville",
                 "Dicitur choisit la ville"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire comparatif Rome / autre ville :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase de commentaire avec « donc » :",
+              "correctAnswers": [0],
               "explanation": "Conséquence logique simple.",
+              "id": "q9",
               "options": [
                 "Hodie est aujourd’hui, donc le titre parle du jour",
                 "De est donc un verbe",
                 "Roma donc hier",
                 "Nuntius donc préposition"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase de commentaire avec « donc » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif final u2 « Commenter » :",
+              "correctAnswers": [0],
               "explanation": "Produire du français à partir de titres latins simples.",
+              "id": "q10",
               "options": [
                 "Produire du français clair à partir de titres latins",
                 "Réciter main.ts",
                 "Copier 6e",
                 "Oublier de et hodie"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif final u2 « Commenter » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Commentaires valides sur l’expression « de Roma » dans l’actu scolaire ?",
+              "correctAnswers": [0, 2],
               "explanation": "Thème géographique / politique de l’info.",
+              "id": "q1",
               "options": [
                 "L’info concerne Rome",
                 "C’est une conjugaison",
                 "On peut le dire « sur Rome »",
                 "Hodie le remplace"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Commentaires valides sur l’expression « de Roma » dans l’actu scolaire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Nuntius novus dicitur hodie de Roma » — commentaire détaillé court :",
+              "correctAnswers": [0],
               "explanation": "Nouvelle + report + date + sujet.",
+              "id": "q2",
               "options": [
                 "On dit qu’il y a une nouvelle fraîche sur Rome aujourd’hui",
                 "Hier sans Rome",
                 "De = novus",
                 "Dicitur = Rome"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius novus dicitur hodie de Roma » — commentaire détaillé court :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Tu réponds au prof : « Pourquoi dicitur et pas « dixit » ? » en 5e",
+              "correctAnswers": [0],
               "explanation": "Présent du report vs passé : titre actuel.",
+              "id": "q3",
               "options": [
                 "Dicitur situe au présent « on dit » comme une info actuelle",
                 "Interdit en latin",
                 "Hodie exige passé",
                 "De exige dixit"
               ],
-              "correctAnswers": [0]
+              "question": "Tu réponds au prof : « Pourquoi dicitur et pas « dixit » ? » en 5e",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Commentaire collaboratif : tu ajoutes…",
+              "correctAnswers": [0],
               "explanation": "Enrichir sans contredire les mots-clés.",
+              "id": "q4",
               "options": [
                 "une précision sur le sujet ou la date",
                 "une règle de lycée",
                 "un autre langage",
                 "l’effacement de nuntius"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire collaboratif : tu ajoutes…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Res publica de Roma hodie » — commentaire approximatif 5e :",
+              "correctAnswers": [0],
               "explanation": "Res publica = chose publique / vie publique.",
+              "id": "q5",
               "options": [
                 "Affaires publiques / vie politique romaine aujourd’hui",
                 "Sport seulement",
                 "De absent",
                 "Nuntius interdit"
               ],
-              "correctAnswers": [0]
+              "question": "« Res publica de Roma hodie » — commentaire approximatif 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Mauvaise réaction : se moquer du latin du titre",
+              "correctAnswers": [1],
               "explanation": "Commenter = respecter l’exercice de lecture.",
+              "id": "q6",
               "options": [
                 "Reformuler utilement",
                 "Se moquer",
                 "Aider avec hodie/de",
                 "Relier aux médias"
               ],
-              "correctAnswers": [1]
+              "question": "Mauvaise réaction : se moquer du latin du titre",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Commentaire « Je suis surpris » + titre « Magna res de Roma hodie dicitur » :",
+              "correctAnswers": [0],
               "explanation": "Opinion + reformulation.",
+              "id": "q7",
               "options": [
                 "Je suis surpris : on dit qu’il y a une grande affaire romaine aujourd’hui",
                 "Surpris sans sens",
                 "De = surprise",
                 "Hodie = peur"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire « Je suis surpris » + titre « Magna res de Roma hodie dicitur » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Checklist commentaire : case à cocher",
+              "correctAnswers": [0],
               "explanation": "Trois piliers : info, quand, sujet.",
+              "id": "q8",
               "options": [
                 "J’ai dit ce que raconte le titre, quand, et sur quoi (Rome)",
                 "J’ai tout mis en latin",
                 "J’ai supprimé dicitur",
                 "J’ai copié 6e"
               ],
-              "correctAnswers": [0]
+              "question": "Checklist commentaire : case à cocher",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Hodie nuntius, cras ? » (cras = demain) — commentaire jeu de mots 5e :",
+              "correctAnswers": [0],
               "explanation": "Contraste hodie / cras pour réfléchir au temps.",
+              "id": "q9",
               "options": [
                 "Aujourd’hui une nouvelle ; demain peut-être autre chose",
                 "Cras = hier",
                 "De = cras",
                 "Roma = demain"
               ],
-              "correctAnswers": [0]
+              "question": "« Hodie nuntius, cras ? » (cras = demain) — commentaire jeu de mots 5e :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Synthèse u2 en une phrase :",
+              "correctAnswers": [0],
               "explanation": "Commenter = français + mots-clés latins.",
+              "id": "q10",
               "options": [
                 "Je reformule en français en m’appuyant sur nuntius, hodie, Roma, de, dicitur",
                 "Je recopie la 6e",
                 "Je refuse Roma",
                 "Je fais du discours indirect lycée"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse u2 en une phrase :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases de commentaire pour débutant sur « Dicitur hodie nuntius de Roma » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Simple + repère latin.",
+              "id": "q1",
               "options": [
                 "On dit aujourd’hui qu’il y a une nouvelle sur Rome",
                 "Hodie signifie demain",
                 "Le mot nuntius évoque une information",
                 "De Roma veut dire loin de Rome sans lien"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases de commentaire pour débutant sur « Dicitur hodie nuntius de Roma » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Commentaire écrit : tu cites un mot latin pour justifier…",
+              "correctAnswers": [0],
               "explanation": "Ex. « hodie » pour la date.",
+              "id": "q2",
               "options": [
                 "ta traduction du temps ou du sujet",
                 "une règle de math",
                 "un autre chapitre",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire écrit : tu cites un mot latin pour justifier…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Parva res de Roma hodie dicitur » — commentaire :",
+              "correctAnswers": [0],
               "explanation": "Parva = petite chose.",
+              "id": "q3",
               "options": [
                 "On dit qu’il s’agit d’une petite affaire romaine aujourd’hui",
                 "Grande guerre",
                 "Roma parva verbe",
                 "Sans dicitur impossible"
               ],
-              "correctAnswers": [0]
+              "question": "« Parva res de Roma hodie dicitur » — commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Relier « commenter » et « lire un titre » (u1) :",
+              "correctAnswers": [0],
               "explanation": "Lire d’abord, commenter ensuite.",
+              "id": "q4",
               "options": [
                 "On décode puis on reformule avec ses mots",
                 "On commente sans lire",
                 "On inverse toujours",
                 "On supprime u1"
               ],
-              "correctAnswers": [0]
+              "question": "Relier « commenter » et « lire un titre » (u1) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Commentaire à l’écrit : ponctuation",
+              "correctAnswers": [0],
               "explanation": "Phrases françaises normales.",
+              "id": "q5",
               "options": [
                 "Phrases complètes en français",
                 "Liste sans verbes",
                 "Latin sans ponctuation",
                 "Chiffres seuls"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire à l’écrit : ponctuation",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Nuntius de Roma » sans hodie — tu commentes la date…",
+              "correctAnswers": [0],
               "explanation": "Date non précisée dans le titre.",
+              "id": "q6",
               "options": [
                 "Le titre ne précise pas le jour ; hodie absent",
                 "C’est obligatoirement hier",
                 "De = hodie",
                 "Dicitur donne hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Nuntius de Roma » sans hodie — tu commentes la date…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Commentaire critique doux : titre trop court",
+              "correctAnswers": [0],
               "explanation": "Proposer mots manquants.",
+              "id": "q7",
               "options": [
                 "J’aimerais hodie ou dicitur pour situer l’info",
                 "Le latin est inutile",
                 "Roma est faux",
                 "Nuntius interdit"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire critique doux : titre trop court",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "En révision, commenter « Roma hodie nuntius magnus » :",
+              "correctAnswers": [0],
               "explanation": "Grande nouvelle, Rome, aujourd’hui.",
+              "id": "q8",
               "options": [
                 "Grande nouvelle sur Rome aujourd’hui (ordre latin)",
                 "Petite info hier",
                 "De obligatoire visible",
                 "Equus central"
               ],
-              "correctAnswers": [0]
+              "question": "En révision, commenter « Roma hodie nuntius magnus » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse à « Quel mot prouve que c’est rapporté ? »",
+              "correctAnswers": [0],
               "explanation": "Dicitur = on dit.",
+              "id": "q9",
               "options": ["dicitur", "de seul", "Roma seule", "hodie seul"],
-              "correctAnswers": [0]
+              "question": "Réponse à « Quel mot prouve que c’est rapporté ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Dernier conseil commentaire 5e :",
+              "correctAnswers": [0],
               "explanation": "Reste simple et francophone.",
+              "id": "q10",
               "options": [
                 "Reste simple : sens, date, sujet, sans grammaire lycée",
                 "Complexifie avec subjonctif",
                 "Copie questions 6e",
                 "Oublie le français"
               ],
-              "correctAnswers": [0]
+              "question": "Dernier conseil commentaire 5e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bilan commentaire : pour « Nuntius hodie de Roma dicitur », tu peux dire…",
+              "correctAnswers": [0, 2],
               "explanation": "Synthèse complète niveau 5e.",
+              "id": "q1",
               "options": [
                 "C’est une nouvelle d’aujourd’hui sur Rome, rapportée",
                 "Hodie = hier",
                 "De Roma précise le sujet",
                 "Dicitur signifie « on dit »"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Bilan commentaire : pour « Nuntius hodie de Roma dicitur », tu peux dire…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Production finale : paragraphe commentaire modèle",
+              "correctAnswers": [0],
               "explanation": "Modèle court attendu.",
+              "id": "q2",
               "options": [
                 "Le titre annonce une nouvelle sur Rome aujourd’hui ; hodie situe le jour, de Roma le sujet, dicitur montre qu’on rapporte l’info",
                 "Paragraphe en latin seul",
                 "Copie 6e complète",
                 "Sans explication"
               ],
-              "correctAnswers": [0]
+              "question": "Production finale : paragraphe commentaire modèle",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Auto-correction : tu as écrit « de Roma = à Rome (mouvement) » — tu…",
+              "correctAnswers": [0],
               "explanation": "De + ablatif ≠ ad + acc.",
+              "id": "q3",
               "options": [
                 "corriges : « sur / concernant Rome »",
                 "laisses l’erreur",
                 "supprimes Roma",
                 "changes hodie"
               ],
-              "correctAnswers": [0]
+              "question": "Auto-correction : tu as écrit « de Roma = à Rome (mouvement) » — tu…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Commentaire oral 30 secondes : structure",
+              "correctAnswers": [0],
               "explanation": "Accroche + mots-clés + sens.",
+              "id": "q4",
               "options": [
                 "Sens global puis hodie / de Roma / nuntius / dicitur",
                 "Déclinaison complète",
                 "Anglais",
                 "Silence"
               ],
-              "correctAnswers": [0]
+              "question": "Commentaire oral 30 secondes : structure",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Évaluer le commentaire d’un pair : tu regardes…",
+              "correctAnswers": [0],
               "explanation": "Tu vérifies le sens, la date et le sujet romain en français clair.",
+              "id": "q5",
               "options": [
                 "si le sens, la date et le sujet romain sont corrects",
                 "s’il a copié 6e",
                 "le nombre de lignes latines",
                 "l’absence de hodie"
               ],
-              "correctAnswers": [0]
+              "question": "Évaluer le commentaire d’un pair : tu regardes…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Hodie de Roma : magna res dicitur » — commentaire titre avec deux parties :",
+              "correctAnswers": [0],
               "explanation": "Deux parties : aujourd’hui Rome, puis on dit qu’il s’agit d’une grande affaire.",
+              "id": "q6",
               "options": [
                 "Aujourd’hui côté Rome : on dit qu’il s’agit d’une grande affaire",
                 "Impossible deux parties",
                 "De supprime magna",
                 "Nuntius visible"
               ],
-              "correctAnswers": [0]
+              "question": "« Hodie de Roma : magna res dicitur » — commentaire titre avec deux parties :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Mot latin à garder dans un commentaire pour le prof (5e) :",
+              "correctAnswers": [0],
               "explanation": "Au moins un repère du chapitre.",
+              "id": "q7",
               "options": [
                 "au moins un parmi nuntius, hodie, Roma, de, dicitur",
                 "aucun",
                 "seulement equus",
                 "seulement amo"
               ],
-              "correctAnswers": [0]
+              "question": "Mot latin à garder dans un commentaire pour le prof (5e) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Différence lire (u1) / commenter (u2) en une phrase :",
+              "correctAnswers": [0],
               "explanation": "Décoder vs reformuler/produire.",
+              "id": "q8",
               "options": [
                 "Lire = comprendre le titre ; commenter = l’expliquer en français",
                 "Identique",
                 "Commenter = conjuguer",
                 "Lire = copier 6e"
               ],
-              "correctAnswers": [0]
+              "question": "Différence lire (u1) / commenter (u2) en une phrase :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Si le titre contient tous les mots du chapitre, tu commentes…",
+              "correctAnswers": [0],
               "explanation": "Exploiter la richesse du titre.",
+              "id": "q9",
               "options": [
                 "Tu montres le rôle de chaque mot-clé dans ton français",
                 "Tu ignores la moitié",
                 "Tu fais du lycée indirect",
                 "Tu refuses"
               ],
-              "correctAnswers": [0]
+              "question": "Si le titre contient tous les mots du chapitre, tu commentes…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase de clôture chapitre 9 en commentaire :",
+              "correctAnswers": [0],
               "explanation": "Médias latins scolaires.",
+              "id": "q10",
               "options": [
                 "Les titres latins imitent l’actu avec nuntius, hodie, Roma, de et dicitur",
                 "Le latin n’a pas de médias",
                 "Hodie interdit",
                 "Chapitre sans Roma"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase de clôture chapitre 9 en commentaire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Commenter"
     }
-  ]
+  ],
+  "year": "5e"
 }

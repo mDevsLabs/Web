@@ -1,2673 +1,2734 @@
 {
+  "flashcards": [
+    {
+      "answer": "좋아요 (joayo) / 수영 좋아요 (suyeong joayo)",
+      "hint": "좋아요 (joayo) positif dans les deux bonnes réponses.",
+      "id": "5e-coreen-07-fc-1",
+      "question": "Avis positif en coréen ?"
+    },
+    {
+      "answer": "게임 좋아요 (geim joayo) / 저는 게임 좋아요 (jeoneun geim joayo)",
+      "hint": "게임 좋아요 (geim joayo) et 저는 게임 좋아요 (jeoneun geim joayo).",
+      "id": "5e-coreen-07-fc-2",
+      "question": "Deux avis + sur les jeux :"
+    },
+    {
+      "answer": "K-pop 좋아요 (K-pop joayo) / 저는 K-pop 좋아요 (jeoneun K-pop joayo)",
+      "hint": "K-pop 좋아요 (K-pop joayo) et 저는 K-pop 좋아요 (jeoneun K-pop joayo).",
+      "id": "5e-coreen-07-fc-3",
+      "question": "K-pop + :"
+    },
+    {
+      "answer": "농구 좋아요 (nonggu joayo) / 저는 농구 좋아요 (jeoneun nonggu joayo)",
+      "hint": "농구 좋아요 (nonggu joayo) et 저는 농구 좋아요 (jeoneun nonggu joayo).",
+      "id": "5e-coreen-07-fc-4",
+      "question": "Basket + (deux formules) :"
+    }
+  ],
   "id": "5e-coreen-07",
-  "year": "5e",
-  "subject": "coreen",
-  "title": "Opinions et sentiments en coréen",
   "order": 7,
+  "subject": "coreen",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Donner son avis » et « Nuancer »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Donner son avis",
+      "Unité 2 — Nuancer",
+      "좋아요 (joayo) positif dans les deux bonnes réponses.",
+      "게임 좋아요 (geim joayo) et 저는 게임 좋아요 (jeoneun geim joayo).",
+      "K-pop 좋아요 (K-pop joayo) et 저는 K-pop 좋아요 (jeoneun K-pop joayo)."
+    ],
+    "summary": "Synthèse de Coréen (5e) sur « Opinions et sentiments en coréen » : Donner son avis et Nuancer.",
+    "title": "Opinions et sentiments en coréen"
+  },
+  "title": "Opinions et sentiments en coréen",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Donner son avis",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Avis positif en coréen ?",
+              "correctAnswers": [0, 2],
               "explanation": "좋아요 (joayo) positif dans les deux bonnes réponses.",
+              "id": "q1",
               "options": [
                 "좋아요 (joayo)",
                 "싫어요 (sireoyo)",
                 "수영 좋아요 (suyeong joayo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Avis positif en coréen ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Je n'aime pas » :",
+              "correctAnswers": [1],
               "explanation": "싫어요 (sireoyo).",
+              "id": "q2",
               "options": [
                 "좋아요 (joayo)",
                 "싫어요 (sireoyo)",
                 "도 되요 (do dwaeyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "« Je n'aime pas » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Oui à « 이 책 좋아요 ? » :",
+              "correctAnswers": [0],
               "explanation": "네, 좋아요 (ne, joayo).",
+              "id": "q3",
               "options": [
                 "네, 좋아요 (ne, joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "하지만 (hajiman)",
                 "도 되요 (do dwaeyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Oui à « 이 책 좋아요 ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "싫어요 (sireoyo) =",
+              "correctAnswers": [1],
               "explanation": "Refus ou dégoût.",
+              "id": "q4",
               "options": ["J'aime", "Je n'aime pas", "Merci", "Bonjour"],
-              "correctAnswers": [1]
+              "question": "싫어요 (sireoyo) =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "J'aime le foot :",
+              "correctAnswers": [1],
               "explanation": "축구 좋아요 (chukgu joayo).",
+              "id": "q5",
               "options": [
                 "축구 싫어요 (chukgu sireoyo)",
                 "축구 좋아요 (chukgu joayo)",
                 "축구 하지만 (chukgu hajiman)",
                 "축구 도 되요 (chukgu do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "J'aime le foot :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pas le café :",
+              "correctAnswers": [1],
               "explanation": "커피 싫어요 (keopi sireoyo).",
+              "id": "q6",
               "options": [
                 "커피 좋아요 (keopi joayo)",
                 "커피 싫어요 (keopi sireoyo)",
                 "커피 도 되요 (keopi do dwaeyo)",
                 "커피 하지만 (keopi hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Pas le café :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Rôle de 좋아요 (joayo) :",
+              "correctAnswers": [1],
               "explanation": "Avis favorable.",
+              "id": "q7",
               "options": ["Saluer", "Aimer / apprécier", "Compter", "Heure"],
-              "correctAnswers": [1]
+              "question": "Rôle de 좋아요 (joayo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mangas, avis + :",
+              "correctAnswers": [1],
               "explanation": "만화 좋아요 (manhwa joayo).",
+              "id": "q8",
               "options": [
                 "만화 싫어요 (manhwa sireoyo)",
                 "만화 좋아요 (manhwa joayo)",
                 "만화 하지만 (manhwa hajiman)",
                 "만화 도 되요 (manhwa do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Mangas, avis + :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Question goût :",
+              "correctAnswers": [1],
               "explanation": "피자 좋아요 ? (pija joayo ?).",
+              "id": "q9",
               "options": [
                 "집에 가요 (jibe gayo)",
                 "피자 좋아요 ? (pija joayo ?)",
                 "이름이 뭐예요 ? (ireumi mwoyeyo ?)",
                 "몇 시예요 ? (myeot siyeyo ?)"
               ],
-              "correctAnswers": [1]
+              "question": "Question goût :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Refus activité :",
+              "correctAnswers": [1],
               "explanation": "아니요, 싫어요 (aniyo, sireoyo).",
+              "id": "q10",
               "options": [
                 "네, 좋아요 (ne, joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "네, 도 되요 (ne, do dwaeyo)",
                 "아니요, 좋아요 (aniyo, joayo)"
               ],
-              "correctAnswers": [1]
+              "question": "Refus activité :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux avis + sur les jeux :",
+              "correctAnswers": [0, 2],
               "explanation": "게임 좋아요 (geim joayo) et 저는 게임 좋아요 (jeoneun geim joayo).",
+              "id": "q1",
               "options": [
                 "게임 좋아요 (geim joayo)",
                 "게임 싫어요 (geim sireoyo)",
                 "저는 게임 좋아요 (jeoneun geim joayo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux avis + sur les jeux :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Opposé sentiment de 좋아요 (joayo) :",
+              "correctAnswers": [0],
               "explanation": "싫어요 (sireoyo).",
+              "id": "q2",
               "options": [
                 "싫어요 (sireoyo)",
                 "도 되요 (do dwaeyo)",
                 "하지만 (hajiman)",
                 "좋아요 (joayo)"
               ],
-              "correctAnswers": [0]
+              "question": "Opposé sentiment de 좋아요 (joayo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Non à « 노래 좋아요 ? » :",
+              "correctAnswers": [1],
               "explanation": "아니요, 싫어요 (aniyo, sireoyo).",
+              "id": "q3",
               "options": [
                 "네, 좋아요 (ne, joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "도 되요 (do dwaeyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Non à « 노래 좋아요 ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "저는 … 좋아요 (jeoneun … joayo) :",
+              "correctAnswers": [0],
               "explanation": "« Moi, j'aime … ».",
+              "id": "q4",
               "options": [
                 "Moi j'aime",
                 "Moi je déteste",
                 "Moi j'attends",
                 "Moi je pars"
               ],
-              "correctAnswers": [0]
+              "question": "저는 … 좋아요 (jeoneun … joayo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Chats + :",
+              "correctAnswers": [1],
               "explanation": "고양이 좋아요 (goyangi joayo).",
+              "id": "q5",
               "options": [
                 "고양이 싫어요 (goyangi sireoyo)",
                 "고양이 좋아요 (goyangi joayo)",
                 "고양이 하지만 (goyangi hajiman)",
                 "고양이 도 되요 (goyangi do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Chats + :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pluie − :",
+              "correctAnswers": [1],
               "explanation": "비 싫어요 (bi sireoyo).",
+              "id": "q6",
               "options": [
                 "비 좋아요 (bi joayo)",
                 "비 싫어요 (bi sireoyo)",
                 "비 도 되요 (bi do dwaeyo)",
                 "비 하지만 (bi hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Pluie − :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Tu aimes le chocolat ?",
+              "correctAnswers": [1],
               "explanation": "초콜릿 좋아요 ? (chokollit joayo ?).",
+              "id": "q7",
               "options": [
                 "초콜릿 싫어요 (chokollit sireoyo)",
                 "초콜릿 좋아요 ? (chokollit joayo ?)",
                 "초콜릿 하지만 (chokollit hajiman)",
                 "초콜릿 도 되요 (chokollit do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Tu aimes le chocolat ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "싫어요 (sireoyo) aussi :",
+              "correctAnswers": [0],
               "explanation": "Refuser une idée.",
+              "id": "q8",
               "options": [
                 "Je refuse / ça ne plaît pas",
                 "Bon appétit",
                 "À demain",
                 "Prix"
               ],
-              "correctAnswers": [0]
+              "question": "싫어요 (sireoyo) aussi :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Oui glace :",
+              "correctAnswers": [1],
               "explanation": "네, 좋아요 (ne, joayo).",
+              "id": "q9",
               "options": [
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "네, 좋아요 (ne, joayo)",
                 "하지만 (hajiman)",
                 "도 되요 (do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Oui glace :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pas une opinion :",
+              "correctAnswers": [0],
               "explanation": "학교에 있어요 (hakgyoe isseoyo) = lieu.",
+              "id": "q10",
               "options": [
                 "학교에 있어요 (hakgyoe isseoyo)",
                 "학교 좋아요 (hakgyo joayo)",
                 "학교 싫어요 (hakgyo sireoyo)",
                 "저는 학교 좋아요 (jeoneun hakgyo joayo)"
               ],
-              "correctAnswers": [0]
+              "question": "Pas une opinion :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "K-pop + :",
+              "correctAnswers": [0, 2],
               "explanation": "K-pop 좋아요 (K-pop joayo) et 저는 K-pop 좋아요 (jeoneun K-pop joayo).",
+              "id": "q1",
               "options": [
                 "K-pop 좋아요 (K-pop joayo)",
                 "K-pop 싫어요 (K-pop sireoyo)",
                 "저는 K-pop 좋아요 (jeoneun K-pop joayo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "K-pop + :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Non au cinéma :",
+              "correctAnswers": [1],
               "explanation": "아니요, 싫어요 (aniyo, sireoyo).",
+              "id": "q2",
               "options": [
                 "네, 좋아요 (ne, joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "도 되요 (do dwaeyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Non au cinéma :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Place de 좋아요 (joayo) :",
+              "correctAnswers": [1],
               "explanation": "Après le thème dont on parle.",
+              "id": "q3",
               "options": [
                 "Avant tout nom",
                 "Après nom/activité",
                 "Milieu aléatoire",
                 "Jamais avec nom"
               ],
-              "correctAnswers": [1]
+              "question": "Place de 좋아요 (joayo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Devoirs − :",
+              "correctAnswers": [1],
               "explanation": "숙제 싫어요 (sukje sireoyo).",
+              "id": "q4",
               "options": [
                 "숙제 좋아요 (sukje joayo)",
                 "숙제 싫어요 (sukje sireoyo)",
                 "숙제 도 되요 (sukje do dwaeyo)",
                 "숙제 하지만 (sukje hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Devoirs − :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Danser + :",
+              "correctAnswers": [1],
               "explanation": "춤 좋아요 (chum joayo).",
+              "id": "q5",
               "options": [
                 "춤 싫어요 (chum sireoyo)",
                 "춤 좋아요 (chum joayo)",
                 "춤 하지만 (chum hajiman)",
                 "춤 도 되요 (chum do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Danser + :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "네 + 좋아요 (joayo) :",
+              "correctAnswers": [1],
               "explanation": "Confirmer « oui j'aime ».",
+              "id": "q6",
               "options": ["Nier", "Confirmer", "Heure", "Nom"],
-              "correctAnswers": [1]
+              "question": "네 + 좋아요 (joayo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Thé ?",
+              "correctAnswers": [1],
               "explanation": "차 좋아요 ? (cha joayo ?).",
+              "id": "q7",
               "options": [
                 "차 싫어요 (cha sireoyo)",
                 "차 좋아요 ? (cha joayo ?)",
                 "차 하지만 (cha hajiman)",
                 "차 도 되요 (cha do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Thé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nom + 싫어요 (sireoyo) :",
+              "correctAnswers": [1],
               "explanation": "Rejet de cette chose.",
+              "id": "q8",
               "options": ["Adoration", "Rejet", "Neutre", "Invitation"],
-              "correctAnswers": [1]
+              "question": "Nom + 싫어요 (sireoyo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Vacances + :",
+              "correctAnswers": [1],
               "explanation": "방학 좋아요 (banghak joayo).",
+              "id": "q9",
               "options": [
                 "방학 싫어요 (banghak sireoyo)",
                 "방학 좋아요 (banghak joayo)",
                 "방학 하지만 (banghak hajiman)",
                 "방학 도 되요 (banghak do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Vacances + :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Paire cohérente :",
+              "correctAnswers": [1],
               "explanation": "사과 좋아요 ? → 아니요, 싫어요 (sagwa joayo ? — aniyo, sireoyo).",
+              "id": "q10",
               "options": [
                 "사과 좋아요 ? — 네, 싫어요 (sagwa joayo ? — ne, sireoyo)",
                 "사과 좋아요 ? — 아니요, 싫어요 (sagwa joayo ? — aniyo, sireoyo)",
                 "사과 싫어요 ? — 네, 좋아요 (sagwa sireoyo ? — ne, joayo)",
                 "사과 도 되요 ? — 하지만 (sagwa do dwaeyo ? — hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Paire cohérente :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Basket + (deux formules) :",
+              "correctAnswers": [0, 2],
               "explanation": "농구 좋아요 (nonggu joayo) et 저는 농구 좋아요 (jeoneun nonggu joayo).",
+              "id": "q1",
               "options": [
                 "농구 좋아요 (nonggu joayo)",
                 "농구 싫어요 (nonggu sireoyo)",
                 "저는 농구 좋아요 (jeoneun nonggu joayo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Basket + (deux formules) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Pommes + :",
+              "correctAnswers": [1],
               "explanation": "사과 좋아요 (sagwa joayo).",
+              "id": "q2",
               "options": [
                 "사과 싫어요 (sagwa sireoyo)",
                 "사과 좋아요 (sagwa joayo)",
                 "사과 하지만 (sagwa hajiman)",
                 "사과 도 되요 (sagwa do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Pommes + :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Brocoli − :",
+              "correctAnswers": [1],
               "explanation": "브로콜리 싫어요 (beurokollri sireoyo).",
+              "id": "q3",
               "options": [
                 "브로콜리 좋아요 (beurokollri joayo)",
                 "브로콜리 싫어요 (beurokollri sireoyo)",
                 "브로콜리 도 되요 (beurokollri do dwaeyo)",
                 "브로콜리 하지만 (beurokollri hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Brocoli − :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« 아니요 » + 싫어요 (sireoyo) :",
+              "correctAnswers": [1],
               "explanation": "Réponse négative à une question de goût.",
+              "id": "q4",
               "options": [
                 "Oui j'aime",
                 "Non je n'aime pas",
                 "Peut-être",
                 "Merci"
               ],
-              "correctAnswers": [1]
+              "question": "« 아니요 » + 싫어요 (sireoyo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Question : ramen ?",
+              "correctAnswers": [1],
               "explanation": "라면 좋아요 ? (ramyeon joayo ?).",
+              "id": "q5",
               "options": [
                 "라면 싫어요 (ramyeon sireoyo)",
                 "라면 좋아요 ? (ramyeon joayo ?)",
                 "라면 하지만 (ramyeon hajiman)",
                 "라면 도 되요 (ramyeon do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Question : ramen ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Neige − :",
+              "correctAnswers": [1],
               "explanation": "눈 싫어요 (nun sireoyo).",
+              "id": "q6",
               "options": [
                 "눈 좋아요 (nun joayo)",
                 "눈 싫어요 (nun sireoyo)",
                 "눈 도 되요 (nun do dwaeyo)",
                 "눈 하지만 (nun hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Neige − :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Soleil + :",
+              "correctAnswers": [1],
               "explanation": "햇빛 좋아요 (haetbit joayo).",
+              "id": "q7",
               "options": [
                 "햇빛 싫어요 (haetbit sireoyo)",
                 "햇빛 좋아요 (haetbit joayo)",
                 "햇빛 하지만 (haetbit hajiman)",
                 "햇빛 도 되요 (haetbit do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Soleil + :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "좋아요 (joayo) ≠",
+              "correctAnswers": [1],
               "explanation": "하지만 (hajiman) nuance, pas avis pur.",
+              "id": "q8",
               "options": [
                 "싫어요 (sireoyo)",
                 "하지만 (hajiman)",
                 "네, 좋아요 (ne, joayo)",
                 "피자 좋아요 (pija joayo)"
               ],
-              "correctAnswers": [1]
+              "question": "좋아요 (joayo) ≠",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dessin + :",
+              "correctAnswers": [1],
               "explanation": "그림 좋아요 (geurim joayo).",
+              "id": "q9",
               "options": [
                 "그림 싫어요 (geurim sireoyo)",
                 "그림 좋아요 (geurim joayo)",
                 "그림 하지만 (geurim hajiman)",
                 "그림 도 되요 (geurim do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Dessin + :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Réponse polie oui :",
+              "correctAnswers": [1],
               "explanation": "네, 좋아요 (ne, joayo).",
+              "id": "q10",
               "options": [
                 "싫어요 (sireoyo)",
                 "네, 좋아요 (ne, joayo)",
                 "하지만 (hajiman)",
                 "도 되요 (do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse polie oui :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases négatives claires :",
+              "correctAnswers": [0, 2],
               "explanation": "싫어요 (sireoyo) seul et avec thème.",
+              "id": "q1",
               "options": [
                 "싫어요 (sireoyo)",
                 "좋아요 (joayo)",
                 "버스 싫어요 (beoseu sireoyo)",
                 "도 되요 (do dwaeyo)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases négatives claires :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Vélo + :",
+              "correctAnswers": [1],
               "explanation": "자전거 좋아요 (jajeongeo joayo).",
+              "id": "q2",
               "options": [
                 "자전거 싫어요 (jajeongeo sireoyo)",
                 "자전거 좋아요 (jajeongeo joayo)",
                 "자전거 하지만 (jajeongeo hajiman)",
                 "자전거 도 되요 (jajeongeo do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Vélo + :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Matin tôt − :",
+              "correctAnswers": [1],
               "explanation": "아침 싫어요 (achim sireoyo).",
+              "id": "q3",
               "options": [
                 "아침 좋아요 (achim joayo)",
                 "아침 싫어요 (achim sireoyo)",
                 "아침 도 되요 (achim do dwaeyo)",
                 "아침 하지만 (achim hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Matin tôt − :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Langue coréenne + :",
+              "correctAnswers": [1],
               "explanation": "한국어 좋아요 (hangugeo joayo).",
+              "id": "q4",
               "options": [
                 "한국어 싫어요 (hangugeo sireoyo)",
                 "한국어 좋아요 (hangugeo joayo)",
                 "한국어 하지만 (hangugeo hajiman)",
                 "한국어 도 되요 (hangugeo do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Langue coréenne + :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Série TV ?",
+              "correctAnswers": [1],
               "explanation": "드라마 좋아요 ? (deurama joayo ?).",
+              "id": "q5",
               "options": [
                 "드라마 싫어요 (deurama sireoyo)",
                 "드라마 좋아요 ? (deurama joayo ?)",
                 "드라마 하지만 (deurama hajiman)",
                 "드라마 도 되요 (deurama do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Série TV ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Poisson − :",
+              "correctAnswers": [1],
               "explanation": "생선 싫어요 (saengseon sireoyo).",
+              "id": "q6",
               "options": [
                 "생선 좋아요 (saengseon joayo)",
                 "생선 싫어요 (saengseon sireoyo)",
                 "생선 도 되요 (saengseon do dwaeyo)",
                 "생선 하지만 (saengseon hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Poisson − :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Amis + :",
+              "correctAnswers": [1],
               "explanation": "친구 좋아요 (chinggu joayo).",
+              "id": "q7",
               "options": [
                 "친구 싫어요 (chinggu sireoyo)",
                 "친구 좋아요 (chinggu joayo)",
                 "친구 하지만 (chinggu hajiman)",
                 "친구 도 되요 (chinggu do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Amis + :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "좋아요 ? (joayo ?) indique :",
+              "correctAnswers": [1],
               "explanation": "Question sur le goût.",
+              "id": "q8",
               "options": ["Ordre", "Question goût", "Adieu", "Prix"],
-              "correctAnswers": [1]
+              "question": "좋아요 ? (joayo ?) indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Hiver − :",
+              "correctAnswers": [1],
               "explanation": "겨울 싫어요 (gyeoul sireoyo).",
+              "id": "q9",
               "options": [
                 "겨울 좋아요 (gyeoul joayo)",
                 "겨울 싫어요 (gyeoul sireoyo)",
                 "겨울 도 되요 (gyeoul do dwaeyo)",
                 "겨울 하지만 (gyeoul hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Hiver − :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Réponse incohérente :",
+              "correctAnswers": [2],
               "explanation": "게임 좋아요 ? — 네, 싫어요 (geim joayo ? — ne, sireoyo) mélange oui et refus.",
+              "id": "q10",
               "options": [
                 "피자 좋아요 ? — 네, 좋아요 (pija joayo ? — ne, joayo)",
                 "수영 좋아요 ? — 아니요, 싫어요 (suyeong joayo ? — aniyo, sireoyo)",
                 "게임 좋아요 ? — 네, 싫어요 (geim joayo ? — ne, sireoyo)",
                 "차 좋아요 ? — 네, 좋아요 (cha joayo ? — ne, joayo)"
               ],
-              "correctAnswers": [2]
+              "question": "Réponse incohérente :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux réponses « oui j'aime » :",
+              "correctAnswers": [0, 2],
               "explanation": "네, 좋아요 (ne, joayo) et thème + 좋아요 (joayo).",
+              "id": "q1",
               "options": [
                 "네, 좋아요 (ne, joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "떡볶이 좋아요 (tteokbokki joayo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux réponses « oui j'aime » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Tteokbokki − :",
+              "correctAnswers": [1],
               "explanation": "떡볶이 싫어요 (tteokbokki sireoyo).",
+              "id": "q2",
               "options": [
                 "떡볶이 좋아요 (tteokbokki joayo)",
                 "떡볶이 싫어요 (tteokbokki sireoyo)",
                 "떡볶이 도 되요 (tteokbokki do dwaeyo)",
                 "떡볶이 하지만 (tteokbokki hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Tteokbokki − :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Maths + :",
+              "correctAnswers": [1],
               "explanation": "수학 좋아요 (suhak joayo).",
+              "id": "q3",
               "options": [
                 "수학 싫어요 (suhak sireoyo)",
                 "수학 좋아요 (suhak joayo)",
                 "수학 하지만 (suhak hajiman)",
                 "수학 도 되요 (suhak do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Maths + :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Question : chiens ?",
+              "correctAnswers": [1],
               "explanation": "개 좋아요 ? (gae joayo ?).",
+              "id": "q4",
               "options": [
                 "개 싫어요 (gae sireoyo)",
                 "개 좋아요 ? (gae joayo ?)",
                 "개 하지만 (gae hajiman)",
                 "개 도 되요 (gae do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Question : chiens ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Escargots − :",
+              "correctAnswers": [1],
               "explanation": "달팽이 싫어요 (dalpaengi sireoyo).",
+              "id": "q5",
               "options": [
                 "달팽이 좋아요 (dalpaengi joayo)",
                 "달팽이 싫어요 (dalpaengi sireoyo)",
                 "달팽이 도 되요 (dalpaengi do dwaeyo)",
                 "달팽이 하지만 (dalpaengi hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Escargots − :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Lecture + :",
+              "correctAnswers": [1],
               "explanation": "책 좋아요 (chaek joayo).",
+              "id": "q6",
               "options": [
                 "책 싫어요 (chaek sireoyo)",
                 "책 좋아요 (chaek joayo)",
                 "책 하지만 (chaek hajiman)",
                 "책 도 되요 (chaek do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Lecture + :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "싫어요 (sireoyo) sans nom :",
+              "correctAnswers": [1],
               "explanation": "Peut refuser une proposition générale.",
+              "id": "q7",
               "options": [
                 "Impossible",
                 "Refus général possible",
                 "Uniquement bonjour",
                 "Heure"
               ],
-              "correctAnswers": [1]
+              "question": "싫어요 (sireoyo) sans nom :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Musique classique + :",
+              "correctAnswers": [1],
               "explanation": "클래식 좋아요 (keullaesik joayo).",
+              "id": "q8",
               "options": [
                 "클래식 싫어요 (keullaesik sireoyo)",
                 "클래식 좋아요 (keullaesik joayo)",
                 "클래식 하지만 (keullaesik hajiman)",
                 "클래식 도 되요 (keullaesik do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Musique classique + :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Non à « 수영 좋아요 ? » :",
+              "correctAnswers": [1],
               "explanation": "아니요, 싫어요 (aniyo, sireoyo).",
+              "id": "q9",
               "options": [
                 "네, 좋아요 (ne, joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "도 되요 (do dwaeyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Non à « 수영 좋아요 ? » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase d'avis :",
+              "correctAnswers": [0],
               "explanation": "저는 BTS 좋아요 (jeoneun BTS joayo) donne un goût personnel.",
+              "id": "q10",
               "options": [
                 "저는 BTS 좋아요 (jeoneun BTS joayo)",
                 "저는 BTS 가요 (jeoneun BTS gayo)",
                 "BTS 몇 시 (BTS myeot si)",
                 "BTS 안녕 (BTS annyeong)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase d'avis :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux refus avec 싫어요 (sireoyo) :",
+              "correctAnswers": [0, 2],
               "explanation": "아니요, 싫어요 (aniyo, sireoyo) et activité + 싫어요 (sireoyo).",
+              "id": "q1",
               "options": [
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "네, 좋아요 (ne, joayo)",
                 "달리기 싫어요 (dalligi sireoyo)",
                 "도 되요 (do dwaeyo)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux refus avec 싫어요 (sireoyo) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Course − :",
+              "correctAnswers": [1],
               "explanation": "달리기 싫어요 (dalligi sireoyo).",
+              "id": "q2",
               "options": [
                 "달리기 좋아요 (dalligi joayo)",
                 "달리기 싫어요 (dalligi sireoyo)",
                 "달리기 도 되요 (dalligi do dwaeyo)",
                 "달리기 하지만 (dalligi hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Course − :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Photos + :",
+              "correctAnswers": [1],
               "explanation": "사진 좋아요 (sajin joayo).",
+              "id": "q3",
               "options": [
                 "사진 싫어요 (sajin sireoyo)",
                 "사진 좋아요 (sajin joayo)",
                 "사진 하지만 (sajin hajiman)",
                 "사진 도 되요 (sajin do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Photos + :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Épinards − :",
+              "correctAnswers": [1],
               "explanation": "시금치 싫어요 (sigeumchi sireoyo).",
+              "id": "q4",
               "options": [
                 "시금치 좋아요 (sigeumchi joayo)",
                 "시금치 싫어요 (sigeumchi sireoyo)",
                 "시금치 도 되요 (sigeumchi do dwaeyo)",
                 "시금치 하지만 (sigeumchi hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Épinards − :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Tu aimes ? » court :",
+              "correctAnswers": [1],
               "explanation": "… 좋아요 ? (… joayo ?) suffit souvent.",
+              "id": "q5",
               "options": [
                 "… 싫어요 (… sireoyo)",
                 "… 좋아요 ? (… joayo ?)",
                 "… 도 되요 (… do dwaeyo)",
                 "… 하지만 (… hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "« Tu aimes ? » court :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Voyage + :",
+              "correctAnswers": [1],
               "explanation": "여행 좋아요 (yeohaeng joayo).",
+              "id": "q6",
               "options": [
                 "여행 싫어요 (yeohaeng sireoyo)",
                 "여행 좋아요 (yeohaeng joayo)",
                 "여행 하지만 (yeohaeng hajiman)",
                 "여행 도 되요 (yeohaeng do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Voyage + :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Bruit fort − :",
+              "correctAnswers": [1],
               "explanation": "큰 소리 싫어요 (keun sori sireoyo).",
+              "id": "q7",
               "options": [
                 "큰 소리 좋아요 (keun sori joayo)",
                 "큰 소리 싫어요 (keun sori sireoyo)",
                 "큰 소리 도 되요 (keun sori do dwaeyo)",
                 "큰 소리 하지만 (keun sori hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Bruit fort − :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "좋아요 (joayo) traduit souvent :",
+              "correctAnswers": [1],
               "explanation": "« J'aime / c'est bien » selon le contexte.",
+              "id": "q8",
               "options": ["Au revoir", "J'aime / c'est bien", "Combien", "Où"],
-              "correctAnswers": [1]
+              "question": "좋아요 (joayo) traduit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nourriture épicée ?",
+              "correctAnswers": [1],
               "explanation": "매운 음식 좋아요 ? (maeun eumsik joayo ?).",
+              "id": "q9",
               "options": [
                 "매운 음식 싫어요 (maeun eumsik sireoyo)",
                 "매운 음식 좋아요 ? (maeun eumsik joayo ?)",
                 "매운 음식 하지만 (maeun eumsik hajiman)",
                 "매운 음식 도 되요 (maeun eumsik do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Nourriture épicée ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Avis négatif cohérent :",
+              "correctAnswers": [1],
               "explanation": "저는 매운 음식 싫어요 (jeoneun maeun eumsik sireoyo).",
+              "id": "q10",
               "options": [
                 "저는 매운 음식 좋아요 (jeoneun maeun eumsik joayo)",
                 "저는 매운 음식 싫어요 (jeoneun maeun eumsik sireoyo)",
                 "저는 매운 음식 도 되요 (jeoneun maeun eumsik do dwaeyo)",
                 "저는 매운 음식 하지만 (jeoneun maeun eumsik hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Avis négatif cohérent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux avis positifs musique :",
+              "correctAnswers": [0, 1],
               "explanation": "음악 좋아요 (eumak joayo) et 저는 음악 좋아요 (jeoneun eumak joayo).",
+              "id": "q1",
               "options": [
                 "음악 좋아요 (eumak joayo)",
                 "저는 음악 좋아요 (jeoneun eumak joayo)",
                 "음악 싫어요 (eumak sireoyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Deux avis positifs musique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Piscine + :",
+              "correctAnswers": [1],
               "explanation": "수영장 좋아요 (suyeongjang joayo).",
+              "id": "q2",
               "options": [
                 "수영장 싫어요 (suyeongjang sireoyo)",
                 "수영장 좋아요 (suyeongjang joayo)",
                 "수영장 하지만 (suyeongjang hajiman)",
                 "수영장 도 되요 (suyeongjang do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Piscine + :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Insectes − :",
+              "correctAnswers": [1],
               "explanation": "벌레 싫어요 (beolle sireoyo).",
+              "id": "q3",
               "options": [
                 "벌레 좋아요 (beolle joayo)",
                 "벌레 싫어요 (beolle sireoyo)",
                 "벌레 도 되요 (beolle do dwaeyo)",
                 "벌레 하지만 (beolle hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Insectes − :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« J'aime » direct :",
+              "correctAnswers": [1],
               "explanation": "김밥 좋아요 (gimbap joayo).",
+              "id": "q4",
               "options": [
                 "김밥 싫어요 (gimbap sireoyo)",
                 "김밥 좋아요 (gimbap joayo)",
                 "김밥 하지만 (gimbap hajiman)",
                 "김밥 도 되요 (gimbap do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "« J'aime » direct :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Français + :",
+              "correctAnswers": [1],
               "explanation": "프랑스어 좋아요 (peurangseueo joayo).",
+              "id": "q5",
               "options": [
                 "프랑스어 싫어요 (peurangseueo sireoyo)",
                 "프랑스어 좋아요 (peurangseueo joayo)",
                 "프랑스어 하지만 (peurangseueo hajiman)",
                 "프랑스어 도 되요 (peurangseueo do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Français + :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Se lever tôt − :",
+              "correctAnswers": [1],
               "explanation": "일찍 일어나기 싫어요 (iljjik ireonagi sireoyo).",
+              "id": "q6",
               "options": [
                 "늦잠 좋아요 (neujjam joayo)",
                 "일찍 일어나기 싫어요 (iljjik ireonagi sireoyo)",
                 "일찍 일어나기 좋아요 (iljjik ireonagi joayo)",
                 "일찍 일어나기 도 되요 (iljjik ireonagi do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Se lever tôt − :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "YouTube + :",
+              "correctAnswers": [1],
               "explanation": "유튜브 좋아요 (yutyubeu joayo).",
+              "id": "q7",
               "options": [
                 "유튜브 싫어요 (yutyubeu sireoyo)",
                 "유튜브 좋아요 (yutyubeu joayo)",
                 "유튜브 하지만 (yutyubeu hajiman)",
                 "유튜브 도 되요 (yutyubeu do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "YouTube + :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "좋아요 / 싫어요 :",
+              "correctAnswers": [1],
               "explanation": "Sens opposé sur le même thème.",
+              "id": "q8",
               "options": [
                 "Même sens",
                 "Sens opposé",
                 "Deux salutations",
                 "Deux nombres"
               ],
-              "correctAnswers": [1]
+              "question": "좋아요 / 싫어요 :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Kimchi ?",
+              "correctAnswers": [1],
               "explanation": "김치 좋아요 ? (gimchi joayo ?).",
+              "id": "q9",
               "options": [
                 "김치 싫어요 (gimchi sireoyo)",
                 "김치 좋아요 ? (gimchi joayo ?)",
                 "김치 하지만 (gimchi hajiman)",
                 "김치 도 되요 (gimchi do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Kimchi ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pas un avis :",
+              "correctAnswers": [0],
               "explanation": "오늘 월요일 (oneul woryoil) = jour.",
+              "id": "q10",
               "options": [
                 "오늘 월요일 (oneul woryoil)",
                 "오늘 좋아요 (oneul joayo)",
                 "월요일 싫어요 (woryoil sireoyo)",
                 "저는 월요일 좋아요 (jeoneun woryoil joayo)"
               ],
-              "correctAnswers": [0]
+              "question": "Pas un avis :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux « je n'aime pas » :",
+              "correctAnswers": [0, 2],
               "explanation": "버섯 싫어요 (beoseot sireoyo) et 아니요, 싫어요 (aniyo, sireoyo).",
+              "id": "q1",
               "options": [
                 "버섯 싫어요 (beoseot sireoyo)",
                 "버섯 좋아요 (beoseot joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "도 되요 (do dwaeyo)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux « je n'aime pas » :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Champignons − :",
+              "correctAnswers": [1],
               "explanation": "버섯 싫어요 (beoseot sireoyo).",
+              "id": "q2",
               "options": [
                 "버섯 좋아요 (beoseot joayo)",
                 "버섯 싫어요 (beoseot sireoyo)",
                 "버섯 도 되요 (beoseot do dwaeyo)",
                 "버섯 하지만 (beoseot hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Champignons − :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Natation + :",
+              "correctAnswers": [1],
               "explanation": "수영 좋아요 (suyeong joayo).",
+              "id": "q3",
               "options": [
                 "수영 싫어요 (suyeong sireoyo)",
                 "수영 좋아요 (suyeong joayo)",
                 "수영 하지만 (suyeong hajiman)",
                 "수영 도 되요 (suyeong do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Natation + :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Devoirs ?",
+              "correctAnswers": [1],
               "explanation": "숙제 좋아요 ? (sukje joayo ?).",
+              "id": "q4",
               "options": [
                 "숙제 싫어요 (sukje sireoyo)",
                 "숙제 좋아요 ? (sukje joayo ?)",
                 "숙제 하지만 (sukje hajiman)",
                 "숙제 도 되요 (sukje do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Devoirs ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Réponse honnête devoirs :",
+              "correctAnswers": [1],
               "explanation": "숙제 싫어요 (sukje sireoyo).",
+              "id": "q5",
               "options": [
                 "숙제 좋아요 (sukje joayo)",
                 "숙제 싫어요 (sukje sireoyo)",
                 "숙제 도 되요 (sukje do dwaeyo)",
                 "숙제 하지만 (sukje hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse honnête devoirs :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Panda + :",
+              "correctAnswers": [1],
               "explanation": "판다 좋아요 (panda joayo).",
+              "id": "q6",
               "options": [
                 "판다 싫어요 (panda sireoyo)",
                 "판다 좋아요 (panda joayo)",
                 "판다 하지만 (panda hajiman)",
                 "판다 도 되요 (panda do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Panda + :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Corée + :",
+              "correctAnswers": [1],
               "explanation": "한국 좋아요 (hanguk joayo).",
+              "id": "q7",
               "options": [
                 "한국 싫어요 (hanguk sireoyo)",
                 "한국 좋아요 (hanguk joayo)",
                 "한국 하지만 (hanguk hajiman)",
                 "한국 도 되요 (hanguk do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Corée + :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "저는 … 싫어요 (jeoneun … sireoyo) :",
+              "correctAnswers": [1],
               "explanation": "« Moi, je n'aime pas … ».",
+              "id": "q8",
               "options": [
                 "Moi j'aime",
                 "Moi je n'aime pas",
                 "Moi je vais",
                 "Moi j'ai"
               ],
-              "correctAnswers": [1]
+              "question": "저는 … 싫어요 (jeoneun … sireoyo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Sushi + :",
+              "correctAnswers": [1],
               "explanation": "초밥 좋아요 (chobap joayo).",
+              "id": "q9",
               "options": [
                 "초밥 싫어요 (chobap sireoyo)",
                 "초밥 좋아요 (chobap joayo)",
                 "초밥 하지만 (chobap hajiman)",
                 "초밥 도 되요 (chobap do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Sushi + :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Exprimer un goût :",
+              "correctAnswers": [1],
               "explanation": "Nom + 좋아요 (joayo) ou 싫어요 (sireoyo).",
+              "id": "q10",
               "options": [
                 "Nom + 가요 (gayo)",
                 "Nom + 좋아요/싫어요 (joayo/sireoyo)",
                 "Nom + 하지만 seul",
                 "Nom + 도 되요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Exprimer un goût :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bilan u1 : deux avis + :",
+              "correctAnswers": [0, 2],
               "explanation": "영화 좋아요 (yeonghwa joayo) et 네, 좋아요 (ne, joayo).",
+              "id": "q1",
               "options": [
                 "영화 좋아요 (yeonghwa joayo)",
                 "영화 싫어요 (yeonghwa sireoyo)",
                 "네, 좋아요 (ne, joayo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Bilan u1 : deux avis + :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Film − :",
+              "correctAnswers": [1],
               "explanation": "영화 싫어요 (yeonghwa sireoyo).",
+              "id": "q2",
               "options": [
                 "영화 좋아요 (yeonghwa joayo)",
                 "영화 싫어요 (yeonghwa sireoyo)",
                 "영화 도 되요 (yeonghwa do dwaeyo)",
                 "영화 하지만 (yeonghwa hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Film − :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Refus standard :",
+              "correctAnswers": [1],
               "explanation": "아니요, 싫어요 (aniyo, sireoyo).",
+              "id": "q3",
               "options": [
                 "네, 좋아요 (ne, joayo)",
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "도 되요 (do dwaeyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Refus standard :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Approbation standard :",
+              "correctAnswers": [1],
               "explanation": "네, 좋아요 (ne, joayo).",
+              "id": "q4",
               "options": [
                 "아니요, 싫어요 (aniyo, sireoyo)",
                 "네, 좋아요 (ne, joayo)",
                 "하지만 (hajiman)",
                 "싫어요 (sireoyo) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Approbation standard :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Citron + :",
+              "correctAnswers": [1],
               "explanation": "레몬 좋아요 (remon joayo).",
+              "id": "q5",
               "options": [
                 "레몬 싫어요 (remon sireoyo)",
                 "레몬 좋아요 (remon joayo)",
                 "레몬 하지만 (remon hajiman)",
                 "레몬 도 되요 (remon do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Citron + :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Sonnerie − :",
+              "correctAnswers": [1],
               "explanation": "알람 소리 싫어요 (allam sori sireoyo).",
+              "id": "q6",
               "options": [
                 "알람 소리 좋아요 (allam sori joayo)",
                 "알람 소리 싫어요 (allam sori sireoyo)",
                 "알람 소리 도 되요 (allam sori do dwaeyo)",
                 "알람 소리 하지만 (allam sori hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Sonnerie − :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Question amis :",
+              "correctAnswers": [1],
               "explanation": "친구 좋아요 ? (chinggu joayo ?).",
+              "id": "q7",
               "options": [
                 "친구 싫어요 (chinggu sireoyo)",
                 "친구 좋아요 ? (chinggu joayo ?)",
                 "친구 하지만 (chinggu hajiman)",
                 "친구 도 되요 (chinggu do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Question amis :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mot-clé avis + :",
+              "correctAnswers": [1],
               "explanation": "좋아요 (joayo).",
+              "id": "q8",
               "options": [
                 "싫어요 (sireoyo)",
                 "좋아요 (joayo)",
                 "하지만 (hajiman)",
                 "도 되요 (do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Mot-clé avis + :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Mot-clé avis − :",
+              "correctAnswers": [1],
               "explanation": "싫어요 (sireoyo).",
+              "id": "q9",
               "options": [
                 "좋아요 (joayo)",
                 "싫어요 (sireoyo)",
                 "도 되요 (do dwaeyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Mot-clé avis − :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Avis perso drame coréen + :",
+              "correctAnswers": [1],
               "explanation": "저는 한국 드라마 좋아요 (jeoneun hanguk deurama joayo).",
+              "id": "q10",
               "options": [
                 "저는 한국 드라마 싫어요 (jeoneun hanguk deurama sireoyo)",
                 "저는 한국 드라마 좋아요 (jeoneun hanguk deurama joayo)",
                 "저는 한국 드라마 도 되요 (jeoneun hanguk deurama do dwaeyo)",
                 "저는 한국 드라마 하지만 (jeoneun hanguk deurama hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Avis perso drame coréen + :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Donner son avis"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Nuancer",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux mots qui nuancent (pas +/− pur) :",
+              "correctAnswers": [0, 2],
               "explanation": "하지만 (hajiman) et 도 되요 (do dwaeyo) adoucissent ou contredisent.",
+              "id": "q1",
               "options": [
                 "하지만 (hajiman)",
                 "좋아요 (joayo)",
                 "도 되요 (do dwaeyo)",
                 "싫어요 (sireoyo)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux mots qui nuancent (pas +/− pur) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) signifie :",
+              "correctAnswers": [0],
               "explanation": "« Mais » — introduit une opposition.",
+              "id": "q2",
               "options": ["Mais", "Merci", "Bonjour", "Toujours"],
-              "correctAnswers": [0]
+              "question": "하지만 (hajiman) signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "도 되요 (do dwaeyo) exprime :",
+              "correctAnswers": [1],
               "explanation": "« Ça va aussi / c'est possible » — compromis.",
+              "id": "q3",
               "options": [
                 "Refus total",
                 "Acceptation nuancée",
                 "Colère",
                 "Question"
               ],
-              "correctAnswers": [1]
+              "question": "도 되요 (do dwaeyo) exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "피자 좋아요, 하지만 … (pija joayo, hajiman …) :",
+              "correctAnswers": [1],
               "explanation": "On aime puis on nuance avec 하지만 (hajiman).",
+              "id": "q4",
               "options": [
                 "On continue positivement sans contraste",
                 "On introduit un « mais »",
                 "On refuse",
                 "On salue"
               ],
-              "correctAnswers": [1]
+              "question": "피자 좋아요, 하지만 … (pija joayo, hajiman …) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Proposition : sushi ou ramen ? Tu acceptes les deux :",
+              "correctAnswers": [1],
               "explanation": "라면도 되요 (ramyeon do dwaeyo) = le ramen va aussi.",
+              "id": "q5",
               "options": [
                 "라면 싫어요 (ramyeon sireoyo)",
                 "라면도 되요 (ramyeon do dwaeyo)",
                 "라면 하지만 (ramyeon hajiman)",
                 "라면 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Proposition : sushi ou ramen ? Tu acceptes les deux :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Place de 하지만 (hajiman) :",
+              "correctAnswers": [1],
               "explanation": "Entre deux idées : d'abord un avis, puis la nuance.",
+              "id": "q6",
               "options": [
                 "Toujours en tête de phrase seule",
                 "Entre deux parties de l'avis",
                 "Après 도 되요 seulement",
                 "Jamais avec 좋아요 (joayo)"
               ],
-              "correctAnswers": [1]
+              "question": "Place de 하지만 (hajiman) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« J'aime le sport mais pas le matin » — mot-clé :",
+              "correctAnswers": [1],
               "explanation": "하지만 (hajiman) marque le contraste.",
+              "id": "q7",
               "options": [
                 "좋아요 (joayo) seul",
                 "하지만 (hajiman)",
                 "도 되요 (do dwaeyo) seul",
                 "싫어요 (sireoyo) seul"
               ],
-              "correctAnswers": [1]
+              "question": "« J'aime le sport mais pas le matin » — mot-clé :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "친구랑 가도 되요 ? (chinggurang gado dwaeyo ?) — sens :",
+              "correctAnswers": [1],
               "explanation": "도 (do) + 되요 (dwaeyo) = « est-ce que … aussi / c'est ok si … ».",
+              "id": "q8",
               "options": [
                 "Interdit d'aller",
                 "Est-ce ok d'aller avec un ami",
                 "Je déteste les amis",
                 "Bonjour ami"
               ],
-              "correctAnswers": [1]
+              "question": "친구랑 가도 되요 ? (chinggurang gado dwaeyo ?) — sens :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nuancer un refus dur :",
+              "correctAnswers": [1],
               "explanation": "도 되요 (do dwaeyo) peut accepter une alternative.",
+              "id": "q9",
               "options": [
                 "싫어요 (sireoyo) seul obligatoire",
                 "… 도 되요 (… do dwaeyo) pour une option acceptable",
                 "하지만 (hajiman) interdit",
                 "Silence"
               ],
-              "correctAnswers": [1]
+              "question": "Nuancer un refus dur :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase avec opposition :",
+              "correctAnswers": [0],
               "explanation": "좋아요 (joayo) + 하지만 (hajiman) + suite négative ou contraire.",
+              "id": "q10",
               "options": [
                 "커피 좋아요, 하지만 너무 비싸요 (keopi joayo, hajiman neomu bissayo)",
                 "커피 좋아요 좋아요 (keopi joayo joayo)",
                 "커피 싫어요 싫어요 (keopi sireoyo sireoyo)",
                 "커피 도 되요 도 되요 (keopi do dwaeyo do dwaeyo)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase avec opposition :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec 도 되요 (do dwaeyo) :",
+              "correctAnswers": [0, 2],
               "explanation": "… 도 되요 (… do dwaeyo) accepte une option.",
+              "id": "q1",
               "options": [
                 "물도 되요 (muldo dwaeyo)",
                 "물 싫어요 (mul sireoyo)",
                 "주스도 되요 (juseudo dwaeyo)",
                 "하지만 (hajiman)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases avec 도 되요 (do dwaeyo) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Boisson : eau ou jus — les deux ok :",
+              "correctAnswers": [1],
               "explanation": "주스도 되요 (juseudo dwaeyo) après avoir choisi l'eau.",
+              "id": "q2",
               "options": [
                 "주스 싫어요 (juseu sireoyo)",
                 "주스도 되요 (juseudo dwaeyo)",
                 "주스 하지만 (juseu hajiman)",
                 "주스 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Boisson : eau ou jus — les deux ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) après 좋아요 (joayo) sert à :",
+              "correctAnswers": [1],
               "explanation": "Ajouter une réserve ou un contraire.",
+              "id": "q3",
               "options": [
                 "Renforcer sans limite",
                 "Introduire une réserve",
                 "Saluer",
                 "Compter"
               ],
-              "correctAnswers": [1]
+              "question": "하지만 (hajiman) après 좋아요 (joayo) sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Film : tu aimes mais c'est long :",
+              "correctAnswers": [1],
               "explanation": "영화 좋아요, 하지만 길어요 (yeonghwa joayo, hajiman gireoyo).",
+              "id": "q4",
               "options": [
                 "영화 싫어요 (yeonghwa sireoyo)",
                 "영화 좋아요, 하지만 길어요 (yeonghwa joayo, hajiman gireoyo)",
                 "영화 도 되요 seul",
                 "영화 좋아요 좋아요"
               ],
-              "correctAnswers": [1]
+              "question": "Film : tu aimes mais c'est long :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "도 (do) devant 되요 (dwaeyo) indique :",
+              "correctAnswers": [0],
               "explanation": "« Aussi / également acceptable ».",
+              "id": "q5",
               "options": ["« Aussi »", "« Jamais »", "« Hier »", "« Deux »"],
-              "correctAnswers": [0]
+              "question": "도 (do) devant 되요 (dwaeyo) indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse nuancée à un menu :",
+              "correctAnswers": [1],
               "explanation": "피자도 되요 (pijado dwaeyo) = la pizza convient aussi.",
+              "id": "q6",
               "options": [
                 "피자 싫어요 (pija sireoyo)",
                 "피자도 되요 (pijado dwaeyo)",
                 "피자 하지만 (pija hajiman) seul",
                 "피자 안녕 (pija annyeong)"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse nuancée à un menu :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Contraste : j'aime la neige mais froid :",
+              "correctAnswers": [1],
               "explanation": "눈 좋아요, 하지만 추워요 (nun joayo, hajiman chuwoyo).",
+              "id": "q7",
               "options": [
                 "눈 싫어요 (nun sireoyo)",
                 "눈 좋아요, 하지만 추워요 (nun joayo, hajiman chuwoyo)",
                 "눈 도 되요 (nun do dwaeyo)",
                 "눈 좋아요 좋아요"
               ],
-              "correctAnswers": [1]
+              "question": "Contraste : j'aime la neige mais froid :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) ≠",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas un simple oui : 좋아요 (joayo) seul.",
+              "id": "q8",
               "options": [
                 "좋아요 (joayo) sans contraste",
                 "Opposition",
                 "Réserve",
                 "Contraste"
               ],
-              "correctAnswers": [0]
+              "question": "하지만 (hajiman) ≠",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Accepter une deuxième idée :",
+              "correctAnswers": [1],
               "explanation": "내일도 되요 (naeildo dwaeyo) = demain ça va aussi.",
+              "id": "q9",
               "options": [
                 "내일 싫어요 (naeil sireoyo)",
                 "내일도 되요 (naeildo dwaeyo)",
                 "내일 하지만 (naeil hajiman)",
                 "내일 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Accepter une deuxième idée :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase incohérente pour nuancer :",
+              "correctAnswers": [1],
               "explanation": "하지만 (hajiman) seul sans deuxième idée est incomplet.",
+              "id": "q10",
               "options": [
                 "좋아요, 하지만 싫어요 (joayo, hajiman sireoyo)",
                 "하지만 (hajiman) seul sans suite",
                 "게임 좋아요, 하지만 어려워요 (geim joayo, hajiman eoryeowoyo)",
                 "차 좋아요, 하지만 비싸요 (cha joayo, hajiman bissayo)"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase incohérente pour nuancer :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux phrases avec 하지만 (hajiman) utiles :",
+              "correctAnswers": [0, 2],
               "explanation": "Contraste après un avis positif.",
+              "id": "q1",
               "options": [
                 "수학 좋아요, 하지만 어려워요 (suhak joayo, hajiman eoryeowoyo)",
                 "수학 싫어요 (suhak sireoyo)",
                 "한국어 좋아요, 하지만 발음이 어려워요 (hangugeo joayo, hajiman bareumi eoryeowoyo)",
                 "도 되요 (do dwaeyo) seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux phrases avec 하지만 (hajiman) utiles :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Corée : j'aime mais prononciation dure :",
+              "correctAnswers": [1],
               "explanation": "한국어 좋아요, 하지만 … (hangugeo joayo, hajiman …).",
+              "id": "q2",
               "options": [
                 "한국어 싫어요 (hangugeo sireoyo)",
                 "한국어 좋아요, 하지만 발음이 어려워요 (hangugeo joayo, hajiman bareumi eoryeowoyo)",
                 "한국어 도 되요 seul",
                 "한국어 하지만 (hangugeo hajiman) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Corée : j'aime mais prononciation dure :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Invitation : samedi ou dimanche — dimanche ok :",
+              "correctAnswers": [1],
               "explanation": "일요일도 되요 (iryoildo dwaeyo).",
+              "id": "q3",
               "options": [
                 "일요일 싫어요 (iryoil sireoyo)",
                 "일요일도 되요 (iryoildo dwaeyo)",
                 "일요일 하지만 (iryoil hajiman)",
                 "일요일 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Invitation : samedi ou dimanche — dimanche ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Sens de « … 도 되요 » :",
+              "correctAnswers": [1],
               "explanation": "L'option mentionnée est acceptable en plus.",
+              "id": "q4",
               "options": [
                 "Option refusée",
                 "Option acceptable aussi",
                 "Insulte",
                 "Question d'âge"
               ],
-              "correctAnswers": [1]
+              "question": "Sens de « … 도 되요 » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "K-pop + mais paroles difficiles :",
+              "correctAnswers": [1],
               "explanation": "K-pop 좋아요, 하지만 가사가 어려워요 (K-pop joayo, hajiman gasaga eoryeowoyo).",
+              "id": "q5",
               "options": [
                 "K-pop 싫어요 (K-pop sireoyo)",
                 "K-pop 좋아요, 하지만 가사가 어려워요 (K-pop joayo, hajiman gasaga eoryeowoyo)",
                 "K-pop 도 되요 seul",
                 "K-pop 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "K-pop + mais paroles difficiles :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse flexible au snack :",
+              "correctAnswers": [1],
               "explanation": "과자도 되요 (gwajado dwaeyo) = les biscuits vont aussi.",
+              "id": "q6",
               "options": [
                 "과자 싫어요 (gwaja sireoyo)",
                 "과자도 되요 (gwajado dwaeyo)",
                 "과자 하지만 (gwaja hajiman) seul",
                 "과자 안녕"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse flexible au snack :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) en français équivalent :",
+              "correctAnswers": [1],
               "explanation": "« Mais » pour opposer deux idées.",
+              "id": "q7",
               "options": ["Parce que", "Mais", "Et", "Donc"],
-              "correctAnswers": [1]
+              "question": "하지만 (hajiman) en français équivalent :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "École : j'aime mais devoirs :",
+              "correctAnswers": [1],
               "explanation": "학교 좋아요, 하지만 숙제가 많아요 (hakgyo joayo, hajiman sukjega manayo).",
+              "id": "q8",
               "options": [
                 "학교 싫어요 (hakgyo sireoyo)",
                 "학교 좋아요, 하지만 숙제가 많아요 (hakgyo joayo, hajiman sukjega manayo)",
                 "학교 도 되요 (hakgyo do dwaeyo)",
                 "학교 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "École : j'aime mais devoirs :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Thé ou café — thé acceptable :",
+              "correctAnswers": [1],
               "explanation": "차도 되요 (chado dwaeyo).",
+              "id": "q9",
               "options": [
                 "차 싫어요 (cha sireoyo)",
                 "차도 되요 (chado dwaeyo)",
                 "차 하지만 (cha hajiman) seul",
                 "차 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Thé ou café — thé acceptable :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Nuancer sans tout refuser :",
+              "correctAnswers": [1],
               "explanation": "도 되요 (do dwaeyo) garde une porte ouverte.",
+              "id": "q10",
               "options": [
                 "싫어요 (sireoyo) systématique",
                 "… 도 되요 (… do dwaeyo)",
                 "Silence",
                 "Bonjour"
               ],
-              "correctAnswers": [1]
+              "question": "Nuancer sans tout refuser :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux acceptations souples :",
+              "correctAnswers": [0, 2],
               "explanation": "커피도 되요 (keopido dwaeyo) et 밀크티도 되요 (milkeutido dwaeyo).",
+              "id": "q1",
               "options": [
                 "커피도 되요 (keopido dwaeyo)",
                 "커피 싫어요 (keopi sireoyo)",
                 "밀크티도 되요 (milkeutido dwaeyo)",
                 "하지만 (hajiman) seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux acceptations souples :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Voyage : j'aime mais cher :",
+              "correctAnswers": [1],
               "explanation": "여행 좋아요, 하지만 비싸요 (yeohaeng joayo, hajiman bissayo).",
+              "id": "q2",
               "options": [
                 "여행 싫어요 (yeohaeng sireoyo)",
                 "여행 좋아요, 하지만 비싸요 (yeohaeng joayo, hajiman bissayo)",
                 "여행 도 되요 seul",
                 "여행 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Voyage : j'aime mais cher :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Après-midi ou matin — après-midi ok :",
+              "correctAnswers": [1],
               "explanation": "오후도 되요 (ohudo dwaeyo).",
+              "id": "q3",
               "options": [
                 "오후 싫어요 (ohu sireoyo)",
                 "오후도 되요 (ohudo dwaeyo)",
                 "오후 하지만 (ohu hajiman)",
                 "오후 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Après-midi ou matin — après-midi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) relie :",
+              "correctAnswers": [1],
               "explanation": "Deux idées dont la seconde limite la première.",
+              "id": "q4",
               "options": [
                 "Deux salutations",
                 "Avis + réserve/contraire",
                 "Deux nombres",
                 "Heure + date"
               ],
-              "correctAnswers": [1]
+              "question": "하지만 (hajiman) relie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Chat : mignon mais allergie (exemple) :",
+              "correctAnswers": [1],
               "explanation": "고양이 좋아요, 하지만 … (goyangi joayo, hajiman …).",
+              "id": "q5",
               "options": [
                 "고양이 싫어요 seul",
                 "고양이 좋아요, 하지만 알레르기가 있어요 (goyangi joayo, hajiman allereugiga isseoyo)",
                 "고양이 도 되요 seul",
                 "고양이 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Chat : mignon mais allergie (exemple) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse « le vert aussi » (couleur) :",
+              "correctAnswers": [1],
               "explanation": "초록색도 되요 (choroksaekdo dwaeyo).",
+              "id": "q6",
               "options": [
                 "초록색 싫어요 (choroksaek sireoyo)",
                 "초록색도 되요 (choroksaekdo dwaeyo)",
                 "초록색 하지만 (choroksaek hajiman)",
                 "초록색 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse « le vert aussi » (couleur) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "도 되요 (do dwaeyo) convient quand :",
+              "correctAnswers": [1],
               "explanation": "On propose ou accepte une alternative.",
+              "id": "q7",
               "options": [
                 "On refuse tout",
                 "On accepte une option en plus",
                 "On insulte",
                 "On compte"
               ],
-              "correctAnswers": [1]
+              "question": "도 되요 (do dwaeyo) convient quand :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Été : j'aime mais chaud :",
+              "correctAnswers": [1],
               "explanation": "여름 좋아요, 하지만 더워요 (yeoreum joayo, hajiman deowoyo).",
+              "id": "q8",
               "options": [
                 "여름 싫어요 (yeoreum sireoyo)",
                 "여름 좋아요, 하지만 더워요 (yeoreum joayo, hajiman deowoyo)",
                 "여름 도 되요 seul",
                 "여름 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Été : j'aime mais chaud :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Bus ou métro — métro ok :",
+              "correctAnswers": [1],
               "explanation": "지하철도 되요 (jihacheoldo dwaeyo).",
+              "id": "q9",
               "options": [
                 "지하철 싫어요 (jihacheol sireoyo)",
                 "지하철도 되요 (jihacheoldo dwaeyo)",
                 "지하철 하지만 (jihacheol hajiman)",
                 "지하철 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Bus ou métro — métro ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Opposition correcte :",
+              "correctAnswers": [1],
               "explanation": "좋아요 (joayo) puis 하지만 (hajiman) puis difficulté.",
+              "id": "q10",
               "options": [
                 "싫어요, 하지만 좋아요 (sireoyo, hajiman joayo) sans sens",
                 "만화 좋아요, 하지만 비싸요 (manhwa joayo, hajiman bissayo) si contexte achat",
                 "안녕, 하지만 (annyeong, hajiman)",
                 "몇 시, 하지만 (myeot si, hajiman)"
               ],
-              "correctAnswers": [1]
+              "question": "Opposition correcte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux réserves avec 하지만 (hajiman) :",
+              "correctAnswers": [0, 2],
               "explanation": "Après 좋아요 (joayo), difficulté ou coût.",
+              "id": "q1",
               "options": [
                 "드라마 좋아요, 하지만 길어요 (deurama joayo, hajiman gireoyo)",
                 "드라마 싫어요 (deurama sireoyo)",
                 "게임 좋아요, 하지만 시간이 없어요 (geim joayo, hajiman sigani eopseoyo)",
                 "도 되요 seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux réserves avec 하지만 (hajiman) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Jeu : j'aime mais pas de temps :",
+              "correctAnswers": [1],
               "explanation": "게임 좋아요, 하지만 시간이 없어요 (geim joayo, hajiman sigani eopseoyo).",
+              "id": "q2",
               "options": [
                 "게임 싫어요 (geim sireoyo)",
                 "게임 좋아요, 하지만 시간이 없어요 (geim joayo, hajiman sigani eopseoyo)",
                 "게임 도 되요 seul",
                 "게임 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Jeu : j'aime mais pas de temps :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Demain soir aussi ok :",
+              "correctAnswers": [1],
               "explanation": "내일 저녁도 되요 (naeil jeonyeokdo dwaeyo).",
+              "id": "q3",
               "options": [
                 "내일 싫어요 (naeil sireoyo)",
                 "내일 저녁도 되요 (naeil jeonyeokdo dwaeyo)",
                 "내일 하지만 (naeil hajiman)",
                 "내일 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Demain soir aussi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) ne remplace pas :",
+              "correctAnswers": [0],
               "explanation": "Il n'équivaut pas à un oui complet seul : 좋아요 (joayo).",
+              "id": "q4",
               "options": [
                 "좋아요 (joayo) pour dire j'aime",
                 "L'opposition entre idées",
                 "Une réserve",
                 "Un contraste"
               ],
-              "correctAnswers": [0]
+              "question": "하지만 (hajiman) ne remplace pas :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Musique : j'aime mais bruyant parfois :",
+              "correctAnswers": [1],
               "explanation": "음악 좋아요, 하지만 시끄러워요 (eumak joayo, hajiman sikkeureowoyo).",
+              "id": "q5",
               "options": [
                 "음악 싫어요 (eumak sireoyo)",
                 "음악 좋아요, 하지만 시끄러워요 (eumak joayo, hajiman sikkeureowoyo)",
                 "음악 도 되요 seul",
                 "음악 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Musique : j'aime mais bruyant parfois :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse : « le parc aussi » :",
+              "correctAnswers": [1],
               "explanation": "공원도 되요 (gongwondo dwaeyo).",
+              "id": "q6",
               "options": [
                 "공원 싫어요 (gongwon sireoyo)",
                 "공원도 되요 (gongwondo dwaeyo)",
                 "공원 하지만 (gongwon hajiman)",
                 "공원 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse : « le parc aussi » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ordre logique nuancé :",
+              "correctAnswers": [1],
               "explanation": "Avis + 하지만 (hajiman) + précision.",
+              "id": "q7",
               "options": [
                 "하지만 + rien",
                 "좋아요 + 하지만 + précision (joayo + hajiman + …)",
                 "싫어요 + 도 되요 sans nom",
                 "도 되요 + 하지만 seuls"
               ],
-              "correctAnswers": [1]
+              "question": "Ordre logique nuancé :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ramen : j'aime mais épicé :",
+              "correctAnswers": [1],
               "explanation": "라면 좋아요, 하지만 매워요 (ramyeon joayo, hajiman maewoyo).",
+              "id": "q8",
               "options": [
                 "라면 싫어요 (ramyeon sireoyo)",
                 "라면 좋아요, 하지만 매워요 (ramyeon joayo, hajiman maewoyo)",
                 "라면 도 되요 seul",
                 "라면 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Ramen : j'aime mais épicé :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Accepter aide d'un ami :",
+              "correctAnswers": [1],
               "explanation": "친구도 되요 (chinggudo dwaeyo) = un ami (vient) aussi, c'est ok.",
+              "id": "q9",
               "options": [
                 "친구 싫어요 (chinggu sireoyo)",
                 "친구도 되요 (chinggudo dwaeyo)",
                 "친구 하지만 (chinggu hajiman) seul",
                 "친구 안녕"
               ],
-              "correctAnswers": [1]
+              "question": "Accepter aide d'un ami :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase qui nuance vraiment :",
+              "correctAnswers": [1],
               "explanation": "좋아요 (joayo) + 하지만 (hajiman) + contrainte.",
+              "id": "q10",
               "options": [
                 "좋아요 좋아요 (joayo joayo)",
                 "축구 좋아요, 하지만 다리가 아파요 (chukgu joayo, hajiman dariga apayo)",
                 "싫어요 싫어요 (sireoyo sireoyo)",
                 "도 되요 도 되요 (do dwaeyo do dwaeyo)"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase qui nuance vraiment :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux formules d'acceptation souple :",
+              "correctAnswers": [0, 2],
               "explanation": "점심도 되요 (jeomsimdo dwaeyo) et 저녁도 되요 (jeonyeokdo dwaeyo).",
+              "id": "q1",
               "options": [
                 "점심도 되요 (jeomsimdo dwaeyo)",
                 "점심 싫어요 (jeomsim sireoyo)",
                 "저녁도 되요 (jeonyeokdo dwaeyo)",
                 "하지만 (hajiman) seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux formules d'acceptation souple :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Dessert : gâteau ou fruit — fruit ok :",
+              "correctAnswers": [1],
               "explanation": "과일도 되요 (gwaildo dwaeyo).",
+              "id": "q2",
               "options": [
                 "과일 싫어요 (gwail sireoyo)",
                 "과일도 되요 (gwaildo dwaeyo)",
                 "과일 하지만 (gwail hajiman)",
                 "과일 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Dessert : gâteau ou fruit — fruit ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Plage : j'aime mais soleil fort :",
+              "correctAnswers": [1],
               "explanation": "바다 좋아요, 하지만 햇빛이 강해요 (bada joayo, hajiman haetbisi ganghaeyo).",
+              "id": "q3",
               "options": [
                 "바다 싫어요 (bada sireoyo)",
                 "바다 좋아요, 하지만 햇빛이 강해요 (bada joayo, hajiman haetbisi ganghaeyo)",
                 "바다 도 되요 seul",
                 "바다 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Plage : j'aime mais soleil fort :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Combinaison pour une réserve :",
+              "correctAnswers": [1],
               "explanation": "좋아요 (joayo) + 하지만 (hajiman) + complément.",
+              "id": "q4",
               "options": [
                 "싫어요 seul",
                 "좋아요 + 하지만 + suite (joayo + hajiman + …)",
                 "도 되요 seul",
                 "안녕 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Combinaison pour une réserve :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Cinéma à la maison aussi ok :",
+              "correctAnswers": [1],
               "explanation": "집에서도 되요 (jibeseodo dwaeyo).",
+              "id": "q5",
               "options": [
                 "집에서 싫어요 (jibeseo sireoyo)",
                 "집에서도 되요 (jibeseodo dwaeyo)",
                 "집에서 하지만 (jibeseo hajiman)",
                 "집에서 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Cinéma à la maison aussi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Sport : j'aime mais fatigue :",
+              "correctAnswers": [1],
               "explanation": "운동 좋아요, 하지만 피곤해요 (undong joayo, hajiman pigonhaeyo).",
+              "id": "q6",
               "options": [
                 "운동 싫어요 (undong sireoyo)",
                 "운동 좋아요, 하지만 피곤해요 (undong joayo, hajiman pigonhaeyo)",
                 "운동 도 되요 seul",
                 "운동 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Sport : j'aime mais fatigue :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "도 되요 (do dwaeyo) après un nom :",
+              "correctAnswers": [1],
               "explanation": "« … aussi, c'est possible ».",
+              "id": "q7",
               "options": [
                 "Refus du nom",
                 "Acceptation de cette option en plus",
                 "Salutation",
                 "Heure"
               ],
-              "correctAnswers": [1]
+              "question": "도 되요 (do dwaeyo) après un nom :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Hiver : j'aime neige mais froid :",
+              "correctAnswers": [1],
               "explanation": "눈 좋아요, 하지만 추워요 (nun joayo, hajiman chuwoyo).",
+              "id": "q8",
               "options": [
                 "눈 싫어요 (nun sireoyo)",
                 "눈 좋아요, 하지만 추워요 (nun joayo, hajiman chuwoyo)",
                 "눈 도 되요 seul",
                 "눈 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Hiver : j'aime neige mais froid :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Réponse : « le bleu aussi » :",
+              "correctAnswers": [1],
               "explanation": "파란색도 되요 (paransaekdo dwaeyo).",
+              "id": "q9",
               "options": [
                 "파란색 싫어요 (paransaek sireoyo)",
                 "파란색도 되요 (paransaekdo dwaeyo)",
                 "파란색 하지만 (paransaek hajiman)",
                 "파란색 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse : « le bleu aussi » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) mal utilisé :",
+              "correctAnswers": [1],
               "explanation": "Sans première partie d'avis, 하지만 (hajiman) flotte.",
+              "id": "q10",
               "options": [
                 "만화 좋아요, 하지만 재미있어요 (manhwa joayo, hajiman jaemiisseoyo)",
                 "하지만 (hajiman) seul en réponse complète",
                 "커피 좋아요, 하지만 비싸요 (keopi joayo, hajiman bissayo)",
                 "K-pop 좋아요, 하지만 어려워요 (K-pop joayo, hajiman eoryeowoyo)"
               ],
-              "correctAnswers": [1]
+              "question": "하지만 (hajiman) mal utilisé :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux contrastes avec 하지만 (hajiman) :",
+              "correctAnswers": [0, 2],
               "explanation": "Après 좋아요 (joayo), limite ou difficulté.",
+              "id": "q1",
               "options": [
                 "피아노 좋아요, 하지만 어려워요 (piano joayo, hajiman eoryeowoyo)",
                 "피아노 싫어요 (piano sireoyo)",
                 "여행 좋아요, 하지만 멀어요 (yeohaeng joayo, hajiman meoreoyo)",
                 "도 되요 seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux contrastes avec 하지만 (hajiman) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Piano : j'aime mais difficile :",
+              "correctAnswers": [1],
               "explanation": "피아노 좋아요, 하지만 어려워요 (piano joayo, hajiman eoryeowoyo).",
+              "id": "q2",
               "options": [
                 "피아노 싫어요 (piano sireoyo)",
                 "피아노 좋아요, 하지만 어려워요 (piano joayo, hajiman eoryeowoyo)",
                 "피아노 도 되요 seul",
                 "피아노 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Piano : j'aime mais difficile :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Vendredi soir aussi ok :",
+              "correctAnswers": [1],
               "explanation": "금요일도 되요 (geumyoildo dwaeyo).",
+              "id": "q3",
               "options": [
                 "금요일 싫어요 (geumyoil sireoyo)",
                 "금요일도 되요 (geumyoildo dwaeyo)",
                 "금요일 하지만 (geumyoil hajiman)",
                 "금요일 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Vendredi soir aussi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) introduit :",
+              "correctAnswers": [1],
               "explanation": "Une seconde idée qui modifie la première.",
+              "id": "q4",
               "options": [
                 "Une répétition identique",
                 "Une nuance ou opposition",
                 "Uniquement bonjour",
                 "Un nombre"
               ],
-              "correctAnswers": [1]
+              "question": "하지만 (hajiman) introduit :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Téléphone : utile mais écran long :",
+              "correctAnswers": [1],
               "explanation": "핸드폰 좋아요, 하지만 오래 봐요 (haendeupon joayo, hajiman orae bwayo).",
+              "id": "q5",
               "options": [
                 "핸드폰 싫어요 (haendeupon sireoyo)",
                 "핸드폰 좋아요, 하지만 오래 봐요 (haendeupon joayo, hajiman orae bwayo)",
                 "핸드폰 도 되요 seul",
                 "핸드폰 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Téléphone : utile mais écran long :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Soupe ou salade — salade ok :",
+              "correctAnswers": [1],
               "explanation": "샐러드도 되요 (saelleodeudo dwaeyo).",
+              "id": "q6",
               "options": [
                 "샐러드 싫어요 (saelleodeu sireoyo)",
                 "샐러드도 되요 (saelleodeudo dwaeyo)",
                 "샐러드 하지만 (saelleodeu hajiman)",
                 "샐러드 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Soupe ou salade — salade ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Coréen en classe : j'aime mais vite :",
+              "correctAnswers": [1],
               "explanation": "한국어 좋아요, 하지만 빨라요 (hangugeo joayo, hajiman ppallayo).",
+              "id": "q7",
               "options": [
                 "한국어 싫어요 (hangugeo sireoyo)",
                 "한국어 좋아요, 하지만 빨라요 (hangugeo joayo, hajiman ppallayo)",
                 "한국어 도 되요 seul",
                 "한국어 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Coréen en classe : j'aime mais vite :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Accepter un plan B :",
+              "correctAnswers": [1],
               "explanation": "다른 것도 되요 (dareun geotdo dwaeyo) = autre chose va aussi.",
+              "id": "q8",
               "options": [
                 "다른 것 싫어요 (dareun geot sireoyo)",
                 "다른 것도 되요 (dareun geotdo dwaeyo)",
                 "다른 것 하지만 (dareun geot hajiman)",
                 "다른 것 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Accepter un plan B :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Concert : j'aime mais cher :",
+              "correctAnswers": [1],
               "explanation": "콘서트 좋아요, 하지만 비싸요 (konseoteu joayo, hajiman bissayo).",
+              "id": "q9",
               "options": [
                 "콘서트 싫어요 (konseoteu sireoyo)",
                 "콘서트 좋아요, 하지만 비싸요 (konseoteu joayo, hajiman bissayo)",
                 "콘서트 도 되요 seul",
                 "콘서트 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Concert : j'aime mais cher :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Meilleure réponse flexible :",
+              "correctAnswers": [1],
               "explanation": "피자도 되요 (pijado dwaeyo) ouvre une option sans tout refuser.",
+              "id": "q10",
               "options": [
                 "피자 싫어요 (pija sireoyo)",
                 "피자도 되요 (pijado dwaeyo)",
                 "피자 하지만 seul",
                 "피자 안녕"
               ],
-              "correctAnswers": [1]
+              "question": "Meilleure réponse flexible :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux « mais » bien formés :",
+              "correctAnswers": [0, 2],
               "explanation": "좋아요 (joayo) puis 하지만 (hajiman) puis précision.",
+              "id": "q1",
               "options": [
                 "책 좋아요, 하지만 많아요 (chaek joayo, hajiman manayo)",
                 "책 싫어요 (chaek sireoyo)",
                 "영화 좋아요, 하지만 슬퍼요 (yeonghwa joayo, hajiman seulpeoyo)",
                 "도 되요 seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux « mais » bien formés :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Livres : j'aime mais trop :",
+              "correctAnswers": [1],
               "explanation": "책 좋아요, 하지만 많아요 (chaek joayo, hajiman manayo).",
+              "id": "q2",
               "options": [
                 "책 싫어요 (chaek sireoyo)",
                 "책 좋아요, 하지만 많아요 (chaek joayo, hajiman manayo)",
                 "책 도 되요 seul",
                 "책 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Livres : j'aime mais trop :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Marcher aussi ok (transport) :",
+              "correctAnswers": [1],
               "explanation": "걸어서도 되요 (georeoseodo dwaeyo).",
+              "id": "q3",
               "options": [
                 "걸어서 싫어요 (georeoseo sireoyo)",
                 "걸어서도 되요 (georeoseodo dwaeyo)",
                 "걸어서 하지만 (georeoseo hajiman)",
                 "걸어서 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Marcher aussi ok (transport) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "도 (do) collé au nom signifie :",
+              "correctAnswers": [0],
               "explanation": "« … aussi » dans … 도 되요 (… do dwaeyo).",
+              "id": "q4",
               "options": [
                 "« … aussi » acceptable",
                 "« … jamais »",
                 "« … hier »",
                 "« … deux »"
               ],
-              "correctAnswers": [0]
+              "question": "도 (do) collé au nom signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Manger dehors : j'aime mais cher :",
+              "correctAnswers": [1],
               "explanation": "외식 좋아요, 하지만 비싸요 (oesik joayo, hajiman bissayo).",
+              "id": "q5",
               "options": [
                 "외식 싫어요 (oesik sireoyo)",
                 "외식 좋아요, 하지만 비싸요 (oesik joayo, hajiman bissayo)",
                 "외식 도 되요 seul",
                 "외식 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Manger dehors : j'aime mais cher :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse : « demain matin aussi » :",
+              "correctAnswers": [1],
               "explanation": "내일 아침도 되요 (naeil achimdo dwaeyo).",
+              "id": "q6",
               "options": [
                 "내일 아침 싫어요 (naeil achim sireoyo)",
                 "내일 아침도 되요 (naeil achimdo dwaeyo)",
                 "내일 아침 하지만 (naeil achim hajiman)",
                 "내일 아침 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse : « demain matin aussi » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Nuancer sans 싫어요 (sireoyo) dur :",
+              "correctAnswers": [1],
               "explanation": "… 도 되요 (… do dwaeyo) propose une alternative.",
+              "id": "q7",
               "options": [
                 "Toujours 싫어요 (sireoyo)",
                 "… 도 되요 (… do dwaeyo)",
                 "Toujours silence",
                 "Toujours bonjour"
               ],
-              "correctAnswers": [1]
+              "question": "Nuancer sans 싫어요 (sireoyo) dur :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Film triste : j'aime mais pleure :",
+              "correctAnswers": [1],
               "explanation": "영화 좋아요, 하지만 슬퍼요 (yeonghwa joayo, hajiman seulpeoyo).",
+              "id": "q8",
               "options": [
                 "영화 싫어요 (yeonghwa sireoyo)",
                 "영화 좋아요, 하지만 슬퍼요 (yeonghwa joayo, hajiman seulpeoyo)",
                 "영화 도 되요 seul",
                 "영화 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Film triste : j'aime mais pleure :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Thé vert aussi ok :",
+              "correctAnswers": [1],
               "explanation": "녹차도 되요 (nokchado dwaeyo).",
+              "id": "q9",
               "options": [
                 "녹차 싫어요 (nokcha sireoyo)",
                 "녹차도 되요 (nokchado dwaeyo)",
                 "녹차 하지만 (nokcha hajiman)",
                 "녹차 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Thé vert aussi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase u2 la plus équilibrée :",
+              "correctAnswers": [1],
               "explanation": "좋아요 (joayo) + 하지만 (hajiman) + raison concrète.",
+              "id": "q10",
               "options": [
                 "좋아요 (joayo) répété dix fois",
                 "춤 좋아요, 하지만 다리가 아파요 (chum joayo, hajiman dariga apayo)",
                 "싫어요 (sireoyo) seul",
                 "도 되요 (do dwaeyo) seul"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase u2 la plus équilibrée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Deux compromis avec 도 되요 (do dwaeyo) :",
+              "correctAnswers": [0, 2],
               "explanation": "온라인도 되요 (onraindo dwaeyo) et 오프라인도 되요 (opeuraindo dwaeyo).",
+              "id": "q1",
               "options": [
                 "온라인도 되요 (onraindo dwaeyo)",
                 "온라인 싫어요 (onrain sireoyo)",
                 "오프라인도 되요 (opeuraindo dwaeyo)",
                 "하지만 (hajiman) seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Deux compromis avec 도 되요 (do dwaeyo) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Cours en ligne aussi ok :",
+              "correctAnswers": [1],
               "explanation": "온라인도 되요 (onraindo dwaeyo).",
+              "id": "q2",
               "options": [
                 "온라인 싫어요 (onrain sireoyo)",
                 "온라인도 되요 (onraindo dwaeyo)",
                 "온라인 하지만 (onrain hajiman)",
                 "온라인 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Cours en ligne aussi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Corée : j'aime culture mais langue dure :",
+              "correctAnswers": [1],
               "explanation": "한국 좋아요, 하지만 한국어가 어려워요 (hanguk joayo, hajiman hangugeoga eoryeowoyo).",
+              "id": "q3",
               "options": [
                 "한국 싫어요 (hanguk sireoyo)",
                 "한국 좋아요, 하지만 한국어가 어려워요 (hanguk joayo, hajiman hangugeoga eoryeowoyo)",
                 "한국 도 되요 seul",
                 "한국 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Corée : j'aime culture mais langue dure :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "하지만 (hajiman) vs 싫어요 (sireoyo) :",
+              "correctAnswers": [1],
               "explanation": "하지만 (hajiman) nuance ; 싫어요 (sireoyo) refuse net.",
+              "id": "q4",
               "options": [
                 "Identiques",
                 "하지만 nuance, 싫어요 refuse",
                 "두 salutations",
                 "Deux nombres"
               ],
-              "correctAnswers": [1]
+              "question": "하지만 (hajiman) vs 싫어요 (sireoyo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Petit-déjeur ou brunch — brunch ok :",
+              "correctAnswers": [1],
               "explanation": "브런치도 되요 (beureunchido dwaeyo).",
+              "id": "q5",
               "options": [
                 "브런치 싫어요 (beureunchi sireoyo)",
                 "브런치도 되요 (beureunchido dwaeyo)",
                 "브런치 하지만 (beureunchi hajiman)",
                 "브런치 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Petit-déjeur ou brunch — brunch ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Jeux vidéo : j'aime mais addictif :",
+              "correctAnswers": [1],
               "explanation": "게임 좋아요, 하지만 많이 해요 (geim joayo, hajiman mani haeyo).",
+              "id": "q6",
               "options": [
                 "게임 싫어요 (geim sireoyo)",
                 "게임 좋아요, 하지만 많이 해요 (geim joayo, hajiman mani haeyo)",
                 "게임 도 되요 seul",
                 "게임 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Jeux vidéo : j'aime mais addictif :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Réponse : « un peu plus tard aussi » :",
+              "correctAnswers": [1],
               "explanation": "조금 늦게도 되요 (jogeum neutgedo dwaeyo).",
+              "id": "q7",
               "options": [
                 "조금 늦게 싫어요 (jogeum neutge sireoyo)",
                 "조금 늦게도 되요 (jogeum neutgedo dwaeyo)",
                 "조금 늦게 하지만 (jogeum neutge hajiman)",
                 "조금 늦게 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Réponse : « un peu plus tard aussi » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Manger épicé : j'aime mais brûle :",
+              "correctAnswers": [1],
               "explanation": "매운 음식 좋아요, 하지만 뜨거워요 (maeun eumsik joayo, hajiman tteugeowoyo).",
+              "id": "q8",
               "options": [
                 "매운 음식 싫어요 (maeun eumsik sireoyo)",
                 "매운 음식 좋아요, 하지만 뜨거워요 (maeun eumsik joayo, hajiman tteugeowoyo)",
                 "매운 음식 도 되요 seul",
                 "매운 음식 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Manger épicé : j'aime mais brûle :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Présentiel aussi ok :",
+              "correctAnswers": [1],
               "explanation": "오프라인도 되요 (opeuraindo dwaeyo).",
+              "id": "q9",
               "options": [
                 "오프라인 싫어요 (opeurain sireoyo)",
                 "오프라인도 되요 (opeuraindo dwaeyo)",
                 "오프라인 하지만 (opeurain hajiman)",
                 "오프라인 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Présentiel aussi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Dialogue nuancé typique :",
+              "correctAnswers": [1],
               "explanation": "좋아요 (joayo), puis 하지만 (hajiman), ou … 도 되요 (… do dwaeyo).",
+              "id": "q10",
               "options": [
                 "Uniquement 싫어요 (sireoyo)",
                 "좋아요 + 하지만 ou … 도 되요 (joayo + hajiman ou … do dwaeyo)",
                 "Uniquement bonjour",
                 "Uniquement heure"
               ],
-              "correctAnswers": [1]
+              "question": "Dialogue nuancé typique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bilan u2 : deux outils de nuance :",
+              "correctAnswers": [0, 2],
               "explanation": "하지만 (hajiman) et 도 되요 (do dwaeyo) modulent l'avis.",
+              "id": "q1",
               "options": [
                 "하지만 (hajiman)",
                 "좋아요 (joayo) seul",
                 "도 되요 (do dwaeyo)",
                 "싫어요 (sireoyo) seul"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Bilan u2 : deux outils de nuance :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Récap : sens de 하지만 (hajiman) :",
+              "correctAnswers": [1],
               "explanation": "« Mais » — opposition ou réserve.",
+              "id": "q2",
               "options": ["Merci", "Mais", "Bonjour", "Toujours"],
-              "correctAnswers": [1]
+              "question": "Récap : sens de 하지만 (hajiman) :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Récap : sens de 도 되요 (do dwaeyo) :",
+              "correctAnswers": [1],
               "explanation": "« Ça va aussi / c'est possible ».",
+              "id": "q3",
               "options": [
                 "Refus total",
                 "Acceptation d'une option en plus",
                 "Colère",
                 "Question d'âge"
               ],
-              "correctAnswers": [1]
+              "question": "Récap : sens de 도 되요 (do dwaeyo) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase finale équilibrée :",
+              "correctAnswers": [1],
               "explanation": "K-pop 좋아요, 하지만 가사가 빨라요 (K-pop joayo, hajiman gasaga ppallayo).",
+              "id": "q4",
               "options": [
                 "K-pop 싫어요 (K-pop sireoyo)",
                 "K-pop 좋아요, 하지만 가사가 빨라요 (K-pop joayo, hajiman gasaga ppallayo)",
                 "K-pop 도 되요 seul",
                 "K-pop 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Phrase finale équilibrée :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Accepter deux activités :",
+              "correctAnswers": [1],
               "explanation": "영화도 되요 (yeonghwado dwaeyo) après un premier choix.",
+              "id": "q5",
               "options": [
                 "영화 싫어요 (yeonghwa sireoyo)",
                 "영화도 되요 (yeonghwado dwaeyo)",
                 "영화 하지만 seul",
                 "영화 안녕"
               ],
-              "correctAnswers": [1]
+              "question": "Accepter deux activités :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Opinion + limite : ordre :",
+              "correctAnswers": [1],
               "explanation": "Avis avec 좋아요 (joayo), puis 하지만 (hajiman), puis détail.",
+              "id": "q6",
               "options": [
                 "하지만 puis rien",
                 "좋아요 puis 하지만 puis détail (joayo puis hajiman puis détail)",
                 "싫어요 puis 도 되요 sans sens",
                 "도 되요 puis bonjour"
               ],
-              "correctAnswers": [1]
+              "question": "Opinion + limite : ordre :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Refus adouci par alternative :",
+              "correctAnswers": [1],
               "explanation": "A avec … 도 되요 (… do dwaeyo) pour B.",
+              "id": "q7",
               "options": [
                 "A 싫어요, B 싫어요 (A sireoyo, B sireoyo)",
                 "A …, B도 되요 (A …, Bdo dwaeyo)",
                 "A 하지만 seul",
                 "Silence"
               ],
-              "correctAnswers": [1]
+              "question": "Refus adouci par alternative :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "École : j'aime amis mais cours tôt :",
+              "correctAnswers": [1],
               "explanation": "학교 좋아요, 하지만 아침에 일찍 가요 (hakgyo joayo, hajiman achime iljjik gayo).",
+              "id": "q8",
               "options": [
                 "학교 싫어요 (hakgyo sireoyo)",
                 "학교 좋아요, 하지만 아침에 일찍 가요 (hakgyo joayo, hajiman achime iljjik gayo)",
                 "학교 도 되요 seul",
                 "학교 하지만 seul"
               ],
-              "correctAnswers": [1]
+              "question": "École : j'aime amis mais cours tôt :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Couleur rose aussi ok :",
+              "correctAnswers": [1],
               "explanation": "분홍색도 되요 (bunhongsaekdo dwaeyo).",
+              "id": "q9",
               "options": [
                 "분홍색 싫어요 (bunhongsaek sireoyo)",
                 "분홍색도 되요 (bunhongsaekdo dwaeyo)",
                 "분홍색 하지만 (bunhongsaek hajiman)",
                 "분홍색 좋아요 seul"
               ],
-              "correctAnswers": [1]
+              "question": "Couleur rose aussi ok :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Message clé du chapitre u2 :",
+              "correctAnswers": [1],
               "explanation": "On peut nuancer avec 하지만 (hajiman) et accepter avec 도 되요 (do dwaeyo).",
+              "id": "q10",
               "options": [
                 "Tout dire avec 싫어요 (sireoyo) seul",
                 "Nuancer avec 하지만 (hajiman) et 도 되요 (do dwaeyo)",
                 "Ne jamais utiliser 좋아요 (joayo)",
                 "Parler uniquement en anglais"
               ],
-              "correctAnswers": [1]
+              "question": "Message clé du chapitre u2 :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Nuancer"
     }
-  ]
+  ],
+  "year": "5e"
 }

@@ -1,2473 +1,2494 @@
 {
+  "flashcards": [
+    {
+      "answer": "المكان et الساعة / Le nom de l'intervenant (الاسم)",
+      "hint": "Lieu, heure et intervenant structurent l'affiche ; ISBN et type de papier ne sont pas des repères usuels.",
+      "id": "terminale-arabe-03-fc-1",
+      "question": "Sur une affiche de conférence en arabe, quels repères situent l'événement ?"
+    },
+    {
+      "answer": "السلام عليكم / تحية طيبة وبعد",
+      "hint": "Registre soutenu ; familiarité inadaptée à l'administratif.",
+      "id": "terminale-arabe-03-fc-2",
+      "question": "Formules d'ouverture d'une lettre formelle arabe :"
+    },
+    {
+      "answer": "عنوان (titre) / متن (corps) et souvent فقرة افتتاحية",
+      "hint": "Titre, lead et corps sont les repères journalistiques.",
+      "id": "terminale-arabe-03-fc-3",
+      "question": "Structure d'un article de presse arabe :"
+    },
+    {
+      "answer": "يجب (obligation) / لا + impératif (interdiction)",
+      "hint": "Obligation et interdiction encadrent les notices.",
+      "id": "terminale-arabe-03-fc-4",
+      "question": "Marqueurs de consigne en arabe :"
+    }
+  ],
   "id": "terminale-arabe-03",
-  "year": "terminale",
-  "subject": "arabe",
-  "title": "Culture et documents",
   "order": 3,
+  "subject": "arabe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Lire un document court » et « Un repère de civilisation »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Lire un document court",
+      "Unité 2 — Un repère de civilisation",
+      "Lieu, heure et intervenant structurent l'affiche ; ISBN et type de papier ne sont pas des repères usuels.",
+      "Registre soutenu ; familiarité inadaptée à l'administratif.",
+      "Titre, lead et corps sont les repères journalistiques."
+    ],
+    "summary": "Synthèse de Arabe (terminale) sur « Culture et documents » : Lire un document court et Un repère de civilisation.",
+    "title": "Culture et documents"
+  },
+  "title": "Culture et documents",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Lire un document court",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Annonces et affiches",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Sur une affiche de conférence en arabe, quels repères situent l'événement ?",
+              "correctAnswers": [0, 1],
+              "explanation": "Lieu, heure et intervenant structurent l'affiche ; ISBN et type de papier ne sont pas des repères usuels.",
+              "id": "q1",
               "options": [
                 "المكان et الساعة",
                 "Le nom de l'intervenant (الاسم)",
                 "Le numéro ISBN du livre",
                 "La marque du papier"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Lieu, heure et intervenant structurent l'affiche ; ISBN et type de papier ne sont pas des repères usuels."
+              "question": "Sur une affiche de conférence en arabe, quels repères situent l'événement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "« ممنوع التدخين » signifie :",
+              "correctAnswers": [0],
+              "explanation": "ممنوع = interdit ; التدخين = tabagisme.",
+              "id": "q2",
               "options": [
                 "Interdiction de fumer",
                 "Entrée libre",
                 "Réduction étudiante",
                 "Horaires d'ouverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "ممنوع = interdit ; التدخين = tabagisme."
+              "question": "« ممنوع التدخين » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "« مجاناً » indique :",
+              "correctAnswers": [0],
+              "explanation": "Accès sans paiement.",
+              "id": "q3",
               "options": ["Gratuit", "Sur réservation", "Annulé", "Reporté"],
-              "correctAnswers": [0],
-              "explanation": "Accès sans paiement."
+              "question": "« مجاناً » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "La date hijrienne est souvent suivie de :",
+              "correctAnswers": [0],
+              "explanation": "هـ marque l'ère hégirienne.",
+              "id": "q4",
               "options": ["هـ", "€", "ISBN", "WWW"],
-              "correctAnswers": [0],
-              "explanation": "هـ marque l'ère hégirienne."
+              "question": "La date hijrienne est souvent suivie de :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "« يرجى الحضور قبل » + heure :",
+              "correctAnswers": [0],
+              "explanation": "Formule de politesse + avant (قبل).",
+              "id": "q5",
               "options": [
                 "Venir avant l'heure indiquée",
                 "Partir après minuit",
                 "Interdiction de photos",
                 "Paiement cash"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule de politesse + avant (قبل)."
+              "question": "« يرجى الحضور قبل » + heure :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "« قاعة المحاضرات » :",
+              "correctAnswers": [0],
+              "explanation": "قاعة = salle ; محاضرات = cours magistraux.",
+              "id": "q6",
               "options": [
                 "Salle de conférences",
                 "Bibliothèque",
                 "Restaurant",
                 "Parking"
               ],
-              "correctAnswers": [0],
-              "explanation": "قاعة = salle ; محاضرات = cours magistraux."
+              "question": "« قاعة المحاضرات » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "« د. » devant un nom :",
+              "correctAnswers": [0],
+              "explanation": "Abréviation académique courante.",
+              "id": "q7",
               "options": [
                 "Docteur",
                 "Directeur de banque",
                 "Diplôme",
                 "Douane"
               ],
-              "correctAnswers": [0],
-              "explanation": "Abréviation académique courante."
+              "question": "« د. » devant un nom :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "« للتسجيل » renvoie à :",
+              "correctAnswers": [0],
+              "explanation": "التسجيل = enregistrement / inscription.",
+              "id": "q8",
               "options": ["L'inscription", "Le menu", "Le métro", "La météo"],
-              "correctAnswers": [0],
-              "explanation": "التسجيل = enregistrement / inscription."
+              "question": "« للتسجيل » renvoie à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "Lecture d'une ligne arabe :",
+              "correctAnswers": [0],
+              "explanation": "Direction scripturaire standard.",
+              "id": "q9",
               "options": [
                 "De droite à gauche",
                 "De bas en haut",
                 "En chiffres romains",
                 "Sans ordre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Direction scripturaire standard."
+              "question": "Lecture d'une ligne arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "« منظم » :",
-              "options": ["Organisateur", "Prix", "Durée", "Sous-titres"],
               "correctAnswers": [0],
-              "explanation": "Celui qui organise l'événement."
+              "explanation": "Celui qui organise l'événement.",
+              "id": "q10",
+              "options": ["Organisateur", "Prix", "Durée", "Sous-titres"],
+              "question": "« منظم » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Annonces et affiches"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Lettres administratives",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Formules d'ouverture d'une lettre formelle arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Registre soutenu ; familiarité inadaptée à l'administratif.",
+              "id": "q1",
               "options": [
                 "السلام عليكم",
                 "تحية طيبة وبعد",
                 "Salut !",
                 "À plus"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Registre soutenu ; familiarité inadaptée à l'administratif."
+              "question": "Formules d'ouverture d'une lettre formelle arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "« سعادة » s'adresse à :",
-              "options": ["Haute fonction", "Enfant", "Animal", "Objet"],
               "correctAnswers": [0],
-              "explanation": "Titre honorifique."
+              "explanation": "Titre honorifique.",
+              "id": "q2",
+              "options": ["Haute fonction", "Enfant", "Animal", "Objet"],
+              "question": "« سعادة » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "« مرفق » :",
+              "correctAnswers": [0],
+              "explanation": "Document annexé.",
+              "id": "q3",
               "options": [
                 "Pièce jointe",
                 "Erreur",
                 "Interdit de répondre",
                 "Devise"
               ],
-              "correctAnswers": [0],
-              "explanation": "Document annexé."
+              "question": "« مرفق » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "« وتفضلوا بقبول فائق الاحترام » clôt :",
+              "correctAnswers": [0],
+              "explanation": "Formule de politesse élevée.",
+              "id": "q4",
               "options": ["Courrier officiel", "SMS", "Blague", "Ticket"],
-              "correctAnswers": [0],
-              "explanation": "Formule de politesse élevée."
+              "question": "« وتفضلوا بقبول فائق الاحترام » clôt :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "« رقم المرجع » sert à :",
+              "correctAnswers": [0],
+              "explanation": "Traçabilité administrative.",
+              "id": "q5",
               "options": [
                 "Identifier le dossier",
                 "Choisir un plat",
                 "Météo",
                 "Traduction auto"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traçabilité administrative."
+              "question": "« رقم المرجع » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "« الموضوع » :",
+              "correctAnswers": [0],
+              "explanation": "Sujet traité.",
+              "id": "q6",
               "options": [
                 "Objet du courrier",
                 "Pied de page",
                 "Cachet",
                 "Filigrane"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sujet traité."
+              "question": "« الموضوع » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "« نود إعلامكم » introduit :",
+              "correctAnswers": [0],
+              "explanation": "Nous souhaitons vous informer.",
+              "id": "q7",
               "options": [
                 "Information officielle",
                 "Recette",
                 "Chanson",
                 "Horoscope"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nous souhaitons vous informer."
+              "question": "« نود إعلامكم » introduit :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "Date en en-tête :",
+              "correctAnswers": [0],
+              "explanation": "Pratiques administratives variables.",
+              "id": "q8",
               "options": [
                 "Grégorien et/ou hijri selon l'institution",
                 "Calendrier chinois seul",
                 "Sans date",
                 "Heure solaire antique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pratiques administratives variables."
+              "question": "Date en en-tête :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "« مع فائق التقدير » :",
+              "correctAnswers": [0],
+              "explanation": "Estime en fin de lettre.",
+              "id": "q9",
               "options": [
                 "Respect en clôture",
                 "Colère",
                 "Demande d'argent",
                 "Refus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Estime en fin de lettre."
+              "question": "« مع فائق التقدير » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "« نسخة إلى » :",
+              "correctAnswers": [0],
+              "explanation": "Destinataires en copie.",
+              "id": "q10",
               "options": [
                 "Copie à",
                 "Erreur d'impression",
                 "Illisible",
                 "Latin obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Destinataires en copie."
+              "question": "« نسخة إلى » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Lettres administratives"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Articles de presse",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "Structure d'un article de presse arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Titre, lead et corps sont les repères journalistiques.",
+              "id": "q1",
               "options": [
                 "عنوان (titre)",
                 "متن (corps) et souvent فقرة افتتاحية",
                 "Code-barres seul",
                 "Mélodie TV"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Titre, lead et corps sont les repères journalistiques."
+              "question": "Structure d'un article de presse arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "« وفقاً ل » :",
+              "correctAnswers": [0],
+              "explanation": "Citation de source.",
+              "id": "q2",
               "options": [
                 "Selon (source)",
                 "Blague",
                 "Pub parfum",
                 "Fin du journal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Citation de source."
+              "question": "« وفقاً ل » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "« أعلن » :",
+              "correctAnswers": [0],
+              "explanation": "Verbe d'annonce.",
+              "id": "q3",
               "options": ["A déclaré", "Silence", "Page blanche", "Change"],
-              "correctAnswers": [0],
-              "explanation": "Verbe d'annonce."
+              "question": "« أعلن » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "Rubrique « اقتصاد » :",
+              "correctAnswers": [0],
+              "explanation": "iqtiṣād = économie.",
+              "id": "q4",
               "options": ["Économie", "Sport seul", "Plages", "Horoscope"],
-              "correctAnswers": [0],
-              "explanation": "iqtiṣād = économie."
+              "question": "Rubrique « اقتصاد » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "« محلل » :",
+              "correctAnswers": [0],
+              "explanation": "Commentateur spécialisé.",
+              "id": "q5",
               "options": ["Analyste", "Cuisinier", "Pilote", "Jardinier"],
-              "correctAnswers": [0],
-              "explanation": "Commentateur spécialisé."
+              "question": "« محلل » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "Guillemets « » :",
+              "correctAnswers": [0],
+              "explanation": "Propos rapportés.",
+              "id": "q6",
               "options": ["Citation directe", "Téléphone", "Image", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "Propos rapportés."
+              "question": "Guillemets « » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "« في سياق » :",
+              "correctAnswers": [0],
+              "explanation": "Expression contextuelle.",
+              "id": "q7",
               "options": [
                 "Dans le contexte de",
                 "Hors logique",
                 "Sans auteur",
                 "En latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expression contextuelle."
+              "question": "« في سياق » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "« خبر عاجل » :",
+              "correctAnswers": [0],
+              "explanation": "Dernière minute.",
+              "id": "q8",
               "options": ["Flash urgent", "Archive", "Pub", "Concours poésie"],
-              "correctAnswers": [0],
-              "explanation": "Dernière minute."
+              "question": "« خبر عاجل » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "« نسب » (titre) :",
+              "correctAnswers": [0],
+              "explanation": "نسب إلى = selon X.",
+              "id": "q9",
               "options": ["Attribue à", "Cuisine", "Peinture", "Danse"],
-              "correctAnswers": [0],
-              "explanation": "نسب إلى = selon X."
+              "question": "« نسب » (titre) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "« خاص » :",
-              "options": ["Exclusif", "Vide", "Interdit de lire", "Latin seul"],
               "correctAnswers": [0],
-              "explanation": "Reportage exclusif."
+              "explanation": "Reportage exclusif.",
+              "id": "q10",
+              "options": ["Exclusif", "Vide", "Interdit de lire", "Latin seul"],
+              "question": "« خاص » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Articles de presse"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Notices et instructions",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "Marqueurs de consigne en arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Obligation et interdiction encadrent les notices.",
+              "id": "q1",
               "options": [
                 "يجب (obligation)",
                 "لا + impératif (interdiction)",
                 "Peut-être",
                 "J'adore"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Obligation et interdiction encadrent les notices."
+              "question": "Marqueurs de consigne en arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "« احفظ في مكان بارد » :",
+              "correctAnswers": [0],
+              "explanation": "Conservation du produit.",
+              "id": "q2",
               "options": [
                 "Stockage au frais",
                 "Match foot",
                 "Discours",
                 "Poème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conservation du produit."
+              "question": "« احفظ في مكان بارد » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "« للاستعمال الخارجي فقط » :",
+              "correctAnswers": [0],
+              "explanation": "Ne pas ingérer.",
+              "id": "q3",
               "options": [
                 "Usage externe",
                 "Livre scolaire",
                 "Billet train",
                 "Carte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ne pas ingérer."
+              "question": "« للاستعمال الخارجي فقط » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "« تحذير » :",
+              "correctAnswers": [0],
+              "explanation": "Signal de danger.",
+              "id": "q4",
               "options": ["Avertissement", "Promo", "Concours", "Fête"],
-              "correctAnswers": [0],
-              "explanation": "Signal de danger."
+              "question": "« تحذير » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "« اقرأ التعليمات بعناية » :",
+              "correctAnswers": [0],
+              "explanation": "بعناية = avec soin.",
+              "id": "q5",
               "options": [
                 "Lire attentivement",
                 "Ignorer",
                 "Jeter",
                 "Changer langue"
               ],
-              "correctAnswers": [0],
-              "explanation": "بعناية = avec soin."
+              "question": "« اقرأ التعليمات بعناية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Pictogrammes :",
+              "correctAnswers": [0],
+              "explanation": "Icones + texte.",
+              "id": "q6",
               "options": [
                 "Complètent le texte",
                 "Remplacent tout l'arabe",
                 "Sans sens",
                 "Marque seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Icones + texte."
+              "question": "Pictogrammes :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "« صلاحية » :",
+              "correctAnswers": [0],
+              "explanation": "Validité / péremption.",
+              "id": "q7",
               "options": ["Date limite", "Prix", "Auteur", "Couleur"],
-              "correctAnswers": [0],
-              "explanation": "Validité / péremption."
+              "question": "« صلاحية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "« يُرجى إعادة التدوير » :",
+              "correctAnswers": [0],
+              "explanation": "Consigne écologique.",
+              "id": "q8",
               "options": ["Recycler", "Détruire", "Enterrer", "Ne pas lire"],
-              "correctAnswers": [0],
-              "explanation": "Consigne écologique."
+              "question": "« يُرجى إعادة التدوير » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "« ١ » dans une liste :",
+              "correctAnswers": [0],
+              "explanation": "Chiffre arabe orientale 1.",
+              "id": "q9",
               "options": ["Première étape", "Dernière", "Pub", "Note latin"],
-              "correctAnswers": [0],
-              "explanation": "Chiffre arabe orientale 1."
+              "question": "« ١ » dans une liste :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "« في حالة الطوارئ » :",
+              "correctAnswers": [0],
+              "explanation": "Section urgence.",
+              "id": "q10",
               "options": [
                 "Mesures d'urgence",
                 "Blague",
                 "Menu",
                 "Bibliothèque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Section urgence."
+              "question": "« في حالة الطوارئ » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Notices et instructions"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Menus et cartes",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Sur une carte de restaurant arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Prix et désignation du plat sont centraux.",
+              "id": "q1",
               "options": [
                 "سعر (prix)",
                 "طبق (plat)",
                 "Code postal",
                 "Température GPU"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Prix et désignation du plat sont centraux."
+              "question": "Sur une carte de restaurant arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "« مشروبات » :",
+              "correctAnswers": [0],
+              "explanation": "Rubrique boissons.",
+              "id": "q2",
               "options": [
                 "Boissons",
                 "Viandes seules",
                 "Desserts seuls",
                 "Pourboires"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rubrique boissons."
+              "question": "« مشروبات » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Mention « حلal » :",
+              "correctAnswers": [0],
+              "explanation": "Licite islamiquement.",
+              "id": "q3",
               "options": [
                 "Conforme charia alimentaire",
                 "Épicé obligatoire",
                 "Surgelé interdit",
                 "Français seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Licite islamiquement."
+              "question": "Mention « حلal » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "« فاتورة » :",
+              "correctAnswers": [0],
+              "explanation": "Note à payer.",
+              "id": "q4",
               "options": [
                 "Addition",
                 "Entrée gratuite",
                 "Changer table",
                 "Carte chef"
               ],
-              "correctAnswers": [0],
-              "explanation": "Note à payer."
+              "question": "« فاتورة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "« يومي » :",
+              "correctAnswers": [0],
+              "explanation": "Suggestion quotidienne.",
+              "id": "q5",
               "options": [
                 "Plat du jour",
                 "Interdit",
                 "Sans sel",
                 "Enfants seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suggestion quotidienne."
+              "question": "« يومي » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "« مكونات » :",
+              "correctAnswers": [0],
+              "explanation": "Liste composants.",
+              "id": "q6",
               "options": ["Ingrédients", "Serveurs", "Chaises", "Musée"],
-              "correctAnswers": [0],
-              "explanation": "Liste composants."
+              "question": "« مكونات » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "« د.إ » ou « ر.س » :",
+              "correctAnswers": [0],
+              "explanation": "Dirham, riyal, etc.",
+              "id": "q7",
               "options": [
                 "Monnaie régionale",
                 "Réduction %",
                 "Téléphone",
                 "Température"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dirham, riyal, etc."
+              "question": "« د.إ » ou « ر.س » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "« حجم كبير » :",
+              "correctAnswers": [0],
+              "explanation": "كبير = grand.",
+              "id": "q8",
               "options": [
                 "Grande portion",
                 "Petite",
                 "Sans gluten auto",
                 "Froid obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "كبير = grand."
+              "question": "« حجم كبير » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "« خدمة » sur additon :",
+              "correctAnswers": [0],
+              "explanation": "Service en restauration.",
+              "id": "q9",
               "options": [
                 "Frais de service",
                 "Plat Service",
                 "Silence",
                 "Pain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Service en restauration."
+              "question": "« خدمة » sur additon :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "« مغلق » :",
+              "correctAnswers": [0],
+              "explanation": "Établissement fermé.",
+              "id": "q10",
               "options": [
                 "Fermé",
                 "Ouvert 24 h",
                 "Avion requis",
                 "Livres interdits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Établissement fermé."
+              "question": "« مغلق » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Menus et cartes"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Programmes culturels",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "Programme de festival arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Activités et durée cadrent le document.",
+              "id": "q1",
               "options": [
                 "الفعاليات (activités)",
                 "المدة (durée)",
                 "Pôle Nord",
                 "Vent en knots"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Activités et durée cadrent le document."
+              "question": "Programme de festival arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "« افتتاح » :",
+              "correctAnswers": [0],
+              "explanation": "Inauguration.",
+              "id": "q2",
               "options": ["Ouverture", "Clôture", "Pause", "Nettoyage"],
-              "correctAnswers": [0],
-              "explanation": "Inauguration."
+              "question": "« افتتاح » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "« ورشة عمل » :",
+              "correctAnswers": [0],
+              "explanation": "Workshop pratique.",
+              "id": "q3",
               "options": ["Atelier", "Tennis", "Voitures", "Examen médical"],
-              "correctAnswers": [0],
-              "explanation": "Workshop pratique."
+              "question": "« ورشة عمل » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "« ضيف شرف » :",
+              "correctAnswers": [0],
+              "explanation": "Personnalité honorée.",
+              "id": "q4",
               "options": [
                 "Invité d'honneur",
                 "Serveur",
                 "Guichetier",
                 "Peintre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Personnalité honorée."
+              "question": "« ضيف شرف » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "« من » … « إلى » :",
+              "correctAnswers": [0],
+              "explanation": "De … à …",
+              "id": "q5",
               "options": [
                 "Période ou horaire",
                 "Secret",
                 "Sécu",
                 "Photo interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "De … à …"
+              "question": "« من » … « إلى » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "« ترجمة فورية » :",
+              "correctAnswers": [0],
+              "explanation": "Traduction orale live.",
+              "id": "q6",
               "options": [
                 "Interprétation simultanée",
                 "Sans son",
                 "Film muet",
                 "Sanskrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Traduction orale live."
+              "question": "« ترجمة فورية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "« للجمهور » :",
+              "correctAnswers": [0],
+              "explanation": "Ouvert au public.",
+              "id": "q7",
               "options": ["Grand public", "Machines", "Animaux", "Robots"],
-              "correctAnswers": [0],
-              "explanation": "Ouvert au public."
+              "question": "« للجمهور » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "« رعاية » :",
+              "correctAnswers": [0],
+              "explanation": "Sponsoring institutionnel.",
+              "id": "q8",
               "options": ["Parrainage", "Pluie", "Fermeture", "Annulation"],
-              "correctAnswers": [0],
-              "explanation": "Sponsoring institutionnel."
+              "question": "« رعاية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "« ندوة » :",
+              "correctAnswers": [0],
+              "explanation": "Séminaire / table ronde.",
+              "id": "q9",
               "options": ["Colloque", "Stade", "Piscine", "Parking"],
-              "correctAnswers": [0],
-              "explanation": "Séminaire / table ronde."
+              "question": "« ندوة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "« ختام » :",
-              "options": ["Clôture", "Début", "Café", "Monnaie"],
               "correctAnswers": [0],
-              "explanation": "Fin du programme."
+              "explanation": "Fin du programme.",
+              "id": "q10",
+              "options": ["Clôture", "Début", "Café", "Monnaie"],
+              "question": "« ختام » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Programmes culturels"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Textes patrimoniaux commentés",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "Fiche sur un extrait classique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Auteur et époque situent le patrimoine.",
+              "id": "q1",
               "options": [
                 "الكاتب (auteur)",
                 "العصر (époque)",
                 "Pointure chaussures",
                 "Voyelles katakana"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Auteur et époque situent le patrimoine."
+              "question": "Fiche sur un extrait classique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "« نص » :",
-              "options": ["Texte", "Image", "Audio seul", "Vidéo muette"],
               "correctAnswers": [0],
-              "explanation": "naṣṣ = texte étudié."
+              "explanation": "naṣṣ = texte étudié.",
+              "id": "q2",
+              "options": ["Texte", "Image", "Audio seul", "Vidéo muette"],
+              "question": "« نص » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "« معاني » :",
+              "correctAnswers": [0],
+              "explanation": "Travail lexical.",
+              "id": "q3",
               "options": [
                 "Sens des mots",
                 "Orthographe FR",
                 "Poids livre",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Travail lexical."
+              "question": "« معاني » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "« استنتاج » :",
+              "correctAnswers": [0],
+              "explanation": "Inférence.",
+              "id": "q4",
               "options": [
                 "Déduire du document",
                 "Recopier",
                 "Ignorer",
                 "Chinois"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inférence."
+              "question": "« استنتاج » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Tashkīl (diacritiques) :",
+              "correctAnswers": [0],
+              "explanation": "Harakāt pour apprenants.",
+              "id": "q5",
               "options": [
                 "Voyelles et prononciation",
                 "Décor",
                 "Prix",
                 "Traduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Harakāt pour apprenants."
+              "question": "Tashkīl (diacritiques) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "« بلاغة » :",
+              "correctAnswers": [0],
+              "explanation": "Art de l'expression.",
+              "id": "q6",
               "options": [
                 "Rhétorique arabe",
                 "Cuisine",
                 "Mécanique",
                 "Couture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art de l'expression."
+              "question": "« بلاغة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "« يُراجع » (note) :",
+              "correctAnswers": [0],
+              "explanation": "Renvoi bibliographique.",
+              "id": "q7",
               "options": [
                 "Consulter référence",
                 "Supprimer",
                 "Quitter examen",
                 "Changer matière"
               ],
-              "correctAnswers": [0],
-              "explanation": "Renvoi bibliographique."
+              "question": "« يُراجع » (note) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "« شعر » en en-tête :",
+              "correctAnswers": [0],
+              "explanation": "Genre poétique.",
+              "id": "q8",
               "options": ["Poésie", "Prose scientifique", "BD muette", "Métro"],
-              "correctAnswers": [0],
-              "explanation": "Genre poétique."
+              "question": "« شعر » en en-tête :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "« نثر » :",
+              "correctAnswers": [0],
+              "explanation": "Opposé au vers.",
+              "id": "q9",
               "options": ["Prose", "Poésie en latin", "Silence", "Musique"],
-              "correctAnswers": [0],
-              "explanation": "Opposé au vers."
+              "question": "« نثر » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "« خلاصة » :",
-              "options": ["Résumé", "Courses", "Métro", "Horoscope"],
               "correctAnswers": [0],
-              "explanation": "Synthèse du document."
+              "explanation": "Synthèse du document.",
+              "id": "q10",
+              "options": ["Résumé", "Courses", "Métro", "Horoscope"],
+              "question": "« خلاصة » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Textes patrimoniaux commentés"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Documents numériques",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Navigation sur site arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Liens standards de portail.",
+              "id": "q1",
               "options": [
                 "الرئيسية (accueil)",
                 "اتصل بنا (contact)",
                 "Pointure",
                 "GPU"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Liens standards de portail."
+              "question": "Navigation sur site arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "« بحث » :",
+              "correctAnswers": [0],
+              "explanation": "baḥth = recherche.",
+              "id": "q2",
               "options": [
                 "Rechercher",
                 "Imprimer",
                 "Supprimer compte",
                 "App interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "baḥth = recherche."
+              "question": "« بحث » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "« تسجيل الدخول » :",
+              "correctAnswers": [0],
+              "explanation": "Login.",
+              "id": "q3",
               "options": [
                 "Connexion",
                 "Déconnexion",
                 "Effacer historique",
                 "Fuseau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Login."
+              "question": "« تسجيل الدخول » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "« مشاركة » :",
+              "correctAnswers": [0],
+              "explanation": "Partage réseaux.",
+              "id": "q4",
               "options": ["Partager", "Amende", "Hôtel", "Couper Internet"],
-              "correctAnswers": [0],
-              "explanation": "Partage réseaux."
+              "question": "« مشاركة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "URL arabophone :",
+              "correctAnswers": [0],
+              "explanation": "Domaines internationalisés.",
+              "id": "q5",
               "options": [
                 "IDN ou translittération",
                 "Hiéroglyphes",
                 "Sans http",
                 "Espaces seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Domaines internationalisés."
+              "question": "URL arabophone :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "« تحميل » :",
+              "correctAnswers": [0],
+              "explanation": "Download.",
+              "id": "q6",
               "options": ["Télécharger", "Supprimer", "Bug", "Langue"],
-              "correctAnswers": [0],
-              "explanation": "Download."
+              "question": "« تحميل » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "« سياسة الخصوصية » :",
+              "correctAnswers": [0],
+              "explanation": "RGPD-like.",
+              "id": "q7",
               "options": [
                 "Données personnelles",
                 "Gâteau",
                 "Lune seule",
                 "Sport"
               ],
-              "correctAnswers": [0],
-              "explanation": "RGPD-like."
+              "question": "« سياسة الخصوصية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "« آخر الأخبار » :",
+              "correctAnswers": [0],
+              "explanation": "Fil d'info.",
+              "id": "q8",
               "options": [
                 "Actualité récente",
                 "Archives XIXe",
                 "Prières seules",
                 "Jeu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fil d'info."
+              "question": "« آخر الأخبار » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "« رجوع » :",
+              "correctAnswers": [0],
+              "explanation": "Retour arrière.",
+              "id": "q9",
               "options": [
                 "Page précédente",
                 "Paiement",
                 "Supprimer site",
                 "Mode avion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Retour arrière."
+              "question": "« رجوع » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "« تعليق » :",
-              "options": ["Commentaire", "Film", "Carte bancaire", "Oral"],
               "correctAnswers": [0],
-              "explanation": "Zone de commentaires."
+              "explanation": "Zone de commentaires.",
+              "id": "q10",
+              "options": ["Commentaire", "Film", "Carte bancaire", "Oral"],
+              "question": "« تعليق » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Documents numériques"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Statistiques et infographies",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Lire une infographie arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Pourcentages et source pour lecture critique.",
+              "id": "q1",
               "options": [
                 "النسبة المئوية",
                 "المصدر (source)",
                 "Chaussures graphiste",
                 "Katakana"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Pourcentages et source pour lecture critique."
+              "question": "Lire une infographie arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "« ارتفاع » :",
+              "correctAnswers": [0],
+              "explanation": "Augmentation.",
+              "id": "q2",
               "options": [
                 "Hausse",
                 "Baisse",
                 "Stagnation",
                 "Erreur obligatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Augmentation."
+              "question": "« ارتفاع » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "« انخفاض » :",
+              "correctAnswers": [0],
+              "explanation": "Baisse.",
+              "id": "q3",
               "options": ["Diminution", "Doublement", "Fête", "Poème"],
-              "correctAnswers": [0],
-              "explanation": "Baisse."
+              "question": "« انخفاض » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "« ٪ » avec chiffres :",
+              "correctAnswers": [0],
+              "explanation": "Lecture statistique.",
+              "id": "q4",
               "options": ["Pourcentage", "Kelvin seul", "Code postal", "ISBN"],
-              "correctAnswers": [0],
-              "explanation": "Lecture statistique."
+              "question": "« ٪ » avec chiffres :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "« مقارنة بين » :",
+              "correctAnswers": [0],
+              "explanation": "Entre deux séries.",
+              "id": "q5",
               "options": ["Comparaison", "Interdit lire", "Menu", "Train"],
-              "correctAnswers": [0],
-              "explanation": "Entre deux séries."
+              "question": "« مقارنة بين » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "« مليون » :",
+              "correctAnswers": [0],
+              "explanation": "Unité numérique.",
+              "id": "q6",
               "options": [
                 "Un million",
                 "Mille",
                 "Milliard systématique",
                 "Zéro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unité numérique."
+              "question": "« مليون » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "« وفق بيانات » :",
+              "correctAnswers": [0],
+              "explanation": "Base statistique citée.",
+              "id": "q7",
               "options": [
                 "Selon les données",
                 "Sans source",
                 "Fiction",
                 "Latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base statistique citée."
+              "question": "« وفق بيانات » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "« السكان » :",
+              "correctAnswers": [0],
+              "explanation": "Habitants.",
+              "id": "q8",
               "options": ["Population", "Volcans", "Constellations", "Marées"],
-              "correctAnswers": [0],
-              "explanation": "Habitants."
+              "question": "« السكان » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "« تقدير » :",
+              "correctAnswers": [0],
+              "explanation": "Projection.",
+              "id": "q9",
               "options": ["Estimation", "Mesure absolue", "Blague", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "Projection."
+              "question": "« تقدير » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "« محور أفقي » :",
+              "correctAnswers": [0],
+              "explanation": "Lecture de graphique.",
+              "id": "q10",
               "options": [
                 "Axe horizontal",
                 "Titre roman",
                 "Couverture",
                 "Billet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture de graphique."
+              "question": "« محور أفقي » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Statistiques et infographies"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse documentaire",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "Synthétiser un dossier arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Contenu et genre documentaire guident la synthèse.",
+              "id": "q1",
               "options": [
                 "Idée principale par texte",
                 "Type de document",
                 "Marges en pouces seules",
                 "Imprimeur XVIIe sans lien"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Contenu et genre documentaire guident la synthèse."
+              "question": "Synthétiser un dossier arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "« ربط » entre textes :",
-              "options": ["Lien logique", "Déchirer", "Ignorer", "Grec"],
               "correctAnswers": [0],
-              "explanation": "Mise en relation."
+              "explanation": "Mise en relation.",
+              "id": "q2",
+              "options": ["Lien logique", "Déchirer", "Ignorer", "Grec"],
+              "question": "« ربط » entre textes :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "Paraphrase fidèle :",
+              "correctAnswers": [0],
+              "explanation": "Même sens, autres mots.",
+              "id": "q3",
               "options": [
                 "Reformuler sans trahir",
                 "Opinions non sourcées",
                 "Supprimer le sens",
                 "Inventer chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même sens, autres mots."
+              "question": "Paraphrase fidèle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "« وجهة نظر » :",
+              "correctAnswers": [0],
+              "explanation": "Position argumentative.",
+              "id": "q4",
               "options": ["Point de vue", "Objet perdu", "Vélo", "Monnaie"],
-              "correctAnswers": [0],
-              "explanation": "Position argumentative."
+              "question": "« وجهة نظر » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "Comparer deux communiqués :",
+              "correctAnswers": [0],
+              "explanation": "Analyse pragmatique.",
+              "id": "q5",
               "options": [
                 "Objectifs, public, ton",
                 "Police seule",
                 "Papier",
                 "Voyelles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse pragmatique."
+              "question": "Comparer deux communiqués :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "« مستند » :",
+              "correctAnswers": [0],
+              "explanation": "Terme administratif.",
+              "id": "q6",
               "options": ["Document", "Chanson", "Montagne", "Nuage"],
-              "correctAnswers": [0],
-              "explanation": "Terme administratif."
+              "question": "« مستند » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Citer le document :",
+              "correctAnswers": [0],
+              "explanation": "Citation loyale.",
+              "id": "q7",
               "options": [
                 "Guillemets + référence",
                 "Sans ponctuation",
                 "Traduction libre cachée",
                 "Emoji seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Citation loyale."
+              "question": "Citer le document :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "« تحيز » :",
+              "correctAnswers": [0],
+              "explanation": "Partialité.",
+              "id": "q8",
               "options": ["Biais", "Vérité math", "Plat", "JO"],
-              "correctAnswers": [0],
-              "explanation": "Partialité."
+              "question": "« تحيز » :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "Cohérence de synthèse :",
+              "correctAnswers": [0],
+              "explanation": "Enchaînement terminale.",
+              "id": "q9",
               "options": [
                 "Fil logique et connecteurs",
                 "Paragraphes sans lien",
                 "Sans conclusion",
                 "Trois langues sans raison"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enchaînement terminale."
+              "question": "Cohérence de synthèse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "« خلاصة عامة » :",
+              "correctAnswers": [0],
+              "explanation": "Bilan final.",
+              "id": "q10",
               "options": [
                 "Conclusion globale",
                 "Introduction seule",
                 "Page blanche",
                 "Index latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bilan final."
+              "question": "« خلاصة عامة » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse documentaire"
         }
-      ]
+      ],
+      "title": "Lire un document court"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Un repère de civilisation",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Langue et identité",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "L'arabe standard moderne (فصحى) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Fusha unifie presse et école ; dialectes coexistent.",
+              "id": "q1",
               "options": [
                 "Médias panarabes",
                 "Enseignement formel",
                 "Remplace tous dialectes partout",
                 "Interdit l'écrit"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fusha unifie presse et école ; dialectes coexistent."
+              "question": "L'arabe standard moderne (فصحى) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "« اللغة العربية » officielle :",
+              "correctAnswers": [0],
+              "explanation": "Statut dans la Ligue arabe.",
+              "id": "q2",
               "options": [
                 "Plusieurs États arabes",
                 "Aucun pays",
                 "Antarctique",
                 "Fidji seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Statut dans la Ligue arabe."
+              "question": "« اللغة العربية » officielle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Calligraphie arabe :",
+              "correctAnswers": [0],
+              "explanation": "Art du Coran et architecture.",
+              "id": "q3",
               "options": [
                 "Esthétique religieuse et culturelle",
                 "Sport olympique",
                 "Diesel",
                 "Botanique seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art du Coran et architecture."
+              "question": "Calligraphie arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "« العامية » :",
+              "correctAnswers": [0],
+              "explanation": "Vernaculaire oral.",
+              "id": "q4",
               "options": [
                 "Dialecte",
                 "Arabe classique seul",
                 "Latin",
                 "Swahili"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vernaculaire oral."
+              "question": "« العامية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Journée internationale langue arabe :",
+              "correctAnswers": [0],
+              "explanation": "Date UNESCO.",
+              "id": "q5",
               "options": [
                 "18 décembre",
                 "1er avril",
                 "31 octobre",
                 "14 juillet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Date UNESCO."
+              "question": "Journée internationale langue arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Alphabet arabe :",
+              "correctAnswers": [0],
+              "explanation": "Direction scripturaire.",
+              "id": "q6",
               "options": [
                 "Droite à gauche",
                 "Haut bas seul",
                 "Cercle",
                 "Romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Direction scripturaire."
+              "question": "Alphabet arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "« ترجمة » historique :",
+              "correctAnswers": [0],
+              "explanation": "Maison de la sagesse, etc.",
+              "id": "q7",
               "options": [
                 "Diffuse savoirs",
                 "Interdit lire",
                 "Supprime poésie",
                 "Efface histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maison de la sagesse, etc."
+              "question": "« ترجمة » historique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Langue du Coran :",
+              "correctAnswers": [0],
+              "explanation": "Étude religieuse.",
+              "id": "q8",
               "options": [
                 "Dimension sacrée",
                 "Oublie grammaire",
                 "Interdit écrire",
                 "Fin alphabet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Étude religieuse."
+              "question": "Langue du Coran :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "« معجم » :",
+              "correctAnswers": [0],
+              "explanation": "Référence lexicale.",
+              "id": "q9",
               "options": ["Dictionnaire", "Stade", "Bateau", "Dessert"],
-              "correctAnswers": [0],
-              "explanation": "Référence lexicale."
+              "question": "« معجم » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Diglossie :",
+              "correctAnswers": [0],
+              "explanation": "Concept sociolinguistique.",
+              "id": "q10",
               "options": [
                 "Fusha écrite / dialecte oral",
                 "FR / latin",
                 "Grec / sanskrit",
                 "Silence / bruit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept sociolinguistique."
+              "question": "Diglossie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Langue et identité"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Islam et société",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Piliers de l'islam incluent :",
+              "correctAnswers": [0, 1],
+              "explanation": "Profession de foi et prière sont piliers.",
+              "id": "q1",
               "options": [
                 "Shahada (foi)",
                 "Salat (prière)",
                 "Tour du monde obligatoire",
                 "Voiture obligatoire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Profession de foi et prière sont piliers."
+              "question": "Piliers de l'islam incluent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Mois de jeûne :",
+              "correctAnswers": [0],
+              "explanation": "Jeûne diurne.",
+              "id": "q2",
               "options": ["Ramadan", "Noël", "Pâques", "Nisan seul"],
-              "correctAnswers": [0],
-              "explanation": "Jeûne diurne."
+              "question": "Mois de jeûne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Zakat :",
+              "correctAnswers": [0],
+              "explanation": "Pilier social.",
+              "id": "q3",
               "options": ["Aumône obligatoire", "Musique", "Plat", "Cartes"],
-              "correctAnswers": [0],
-              "explanation": "Pilier social."
+              "question": "Zakat :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Mecque :",
+              "correctAnswers": [0],
+              "explanation": "Ville sainte, qibla.",
+              "id": "q4",
               "options": ["Hajj", "JO permanents", "Siège ONU", "Pôle Nord"],
-              "correctAnswers": [0],
-              "explanation": "Ville sainte, qibla."
+              "question": "Mecque :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "« مسجد » :",
+              "correctAnswers": [0],
+              "explanation": "Lieu de prière musulman.",
+              "id": "q5",
               "options": ["Mosquée", "Église", "Synagogue", "Stade"],
-              "correctAnswers": [0],
-              "explanation": "Lieu de prière musulman."
+              "question": "« مسجد » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Calendrier musulman :",
+              "correctAnswers": [0],
+              "explanation": "Hijri ~354 jours.",
+              "id": "q6",
               "options": [
                 "Lunaire",
                 "Grégorien solaire seul",
                 "Sans mois",
                 "Antarctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hijri ~354 jours."
+              "question": "Calendrier musulman :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "« فقه » :",
+              "correctAnswers": [0],
+              "explanation": "Droit religieux.",
+              "id": "q7",
               "options": [
                 "Jurisprudence islamique",
                 "Quantique",
                 "Couture",
                 "Plongée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Droit religieux."
+              "question": "« فقه » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Fin du Ramadan :",
+              "correctAnswers": [0],
+              "explanation": "Fête de rupture.",
+              "id": "q8",
               "options": ["Aïd al-Fitr", "Noël", "Pâques", "Diwali"],
-              "correctAnswers": [0],
-              "explanation": "Fête de rupture."
+              "question": "Fin du Ramadan :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "« أذان » :",
+              "correctAnswers": [0],
+              "explanation": "Rappel depuis minaret.",
+              "id": "q9",
               "options": ["Appel à la prière", "Dessert", "Épopée", "Visa"],
-              "correctAnswers": [0],
-              "explanation": "Rappel depuis minaret."
+              "question": "« أذان » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "Diversité islamique :",
+              "correctAnswers": [0],
+              "explanation": "Pluralité historique.",
+              "id": "q10",
               "options": [
                 "Sunna, chiisme, écoles",
                 "Uniformité totale",
                 "Aucune école",
                 "Culture locale interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pluralité historique."
+              "question": "Diversité islamique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Islam et société"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Héritage andalou",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Al-Andalus :",
+              "correctAnswers": [0, 1],
+              "explanation": "Villes et savoirs andalous.",
+              "id": "q1",
               "options": [
                 "Cordoue et Grenade",
                 "Échanges scientifiques et artistiques",
                 "Banquise arctique",
                 "Téléphone 1876 seul"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Villes et savoirs andalous."
+              "question": "Al-Andalus :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Alhambra :",
-              "options": ["Grenade", "Le Caire", "Bagdad", "Riyad"],
               "correctAnswers": [0],
-              "explanation": "Palais nazarí."
+              "explanation": "Palais nazarí.",
+              "id": "q2",
+              "options": ["Grenade", "Le Caire", "Bagdad", "Riyad"],
+              "question": "Alhambra :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "« ماء » en stucs :",
+              "correctAnswers": [0],
+              "explanation": "Mot décoratif.",
+              "id": "q3",
               "options": [
                 "Symbole eau / vie",
                 "Code binaire",
                 "Interdit lire",
                 "Téléphone"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mot décoratif."
+              "question": "« ماء » en stucs :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "1492 en Espagne :",
+              "correctAnswers": [0],
+              "explanation": "Fin émirat grenadin.",
+              "id": "q4",
               "options": [
                 "Chute de Grenade",
                 "Invention écriture",
                 "Fondation Rome",
                 "Sans contexte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin émirat grenadin."
+              "question": "1492 en Espagne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Convivencia :",
+              "correctAnswers": [0],
+              "explanation": "Concept historiographique.",
+              "id": "q5",
               "options": [
                 "Coexistence communautés",
                 "Guerre sans échange",
                 "Sans traduction",
                 "Mythe sans source"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept historiographique."
+              "question": "Convivencia :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Ibn Rushd :",
+              "correctAnswers": [0],
+              "explanation": "Averroès XIIe s.",
+              "id": "q6",
               "options": [
                 "Commentaire Aristote",
                 "Imprimerie",
                 "Joconde",
                 "Amérique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Averroès XIIe s."
+              "question": "Ibn Rushd :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Cordoue omeyyade :",
+              "correctAnswers": [0],
+              "explanation": "Arcs entrelacés.",
+              "id": "q7",
               "options": [
                 "Grande Mosquée-cathédrale",
                 "Tour Eiffel",
                 "Burj Khalifa",
                 "Colisée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arcs entrelacés."
+              "question": "Cordoue omeyyade :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Flamenco :",
+              "correctAnswers": [0],
+              "explanation": "Métissage sud espagnol.",
+              "id": "q8",
               "options": [
                 "Racines andalouses",
                 "Scandinavie seule",
                 "Steppes pures",
                 "Antarctique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métissage sud espagnol."
+              "question": "Flamenco :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Mudéjar :",
+              "correctAnswers": [0],
+              "explanation": "Après Reconquista.",
+              "id": "q9",
               "options": [
                 "Art islamisant chrétien",
                 "Art grec pur",
                 "Pop art NY",
                 "Aborigène seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Après Reconquista."
+              "question": "Mudéjar :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Arabe en espagnol :",
+              "correctAnswers": [0],
+              "explanation": "Substrat lexical.",
+              "id": "q10",
               "options": [
                 "Milliers de mots (ojalá…)",
                 "Aucune trace",
                 "Planètes seules",
                 "Chiffres romains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Substrat lexical."
+              "question": "Arabe en espagnol :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Héritage andalou"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Sciences et savoirs",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "بيت الحكمة (Bagdad) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Centre de savoir abbasside.",
+              "id": "q1",
               "options": [
                 "Traductions grecques",
                 "Astronomie et médecine",
                 "Glaces seules",
                 "Interdit livres"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Centre de savoir abbasside."
+              "question": "بيت الحكمة (Bagdad) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Al-Khwarizmi :",
-              "options": ["Algèbre", "Impressionnisme", "Rugby", "TTS seule"],
               "correctAnswers": [0],
-              "explanation": "Algorithme."
+              "explanation": "Algorithme.",
+              "id": "q2",
+              "options": ["Algèbre", "Impressionnisme", "Rugby", "TTS seule"],
+              "question": "Al-Khwarizmi :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Ibn Sina :",
+              "correctAnswers": [0],
+              "explanation": "Avicenne.",
+              "id": "q3",
               "options": [
                 "Médecine et philosophie",
                 "Basket",
                 "Cinéma muet",
                 "Python"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avicenne."
+              "question": "Ibn Sina :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Chiffres « arabes » :",
+              "correctAnswers": [0],
+              "explanation": "Transmission historique.",
+              "id": "q4",
               "options": [
                 "Inde via monde arabe",
                 "Rome seule",
                 "Mayas isolés",
                 "2020"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transmission historique."
+              "question": "Chiffres « arabes » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Al-Idrisi :",
+              "correctAnswers": [0],
+              "explanation": "Géographe médiéval.",
+              "id": "q5",
               "options": [
                 "Cartographie",
                 "Symphonies",
                 "Hollywood",
                 "Mode Paris"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géographe médiéval."
+              "question": "Al-Idrisi :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "« الكيمياء » →",
+              "correctAnswers": [0],
+              "explanation": "Emprunt lexical.",
+              "id": "q6",
               "options": ["Chimie", "Géographie", "Botanique", "Athlétisme"],
-              "correctAnswers": [0],
-              "explanation": "Emprunt lexical."
+              "question": "« الكيمياء » →",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Astrolabe :",
+              "correctAnswers": [0],
+              "explanation": "Instrument astronomique.",
+              "id": "q7",
               "options": [
                 "Observer et calculer ciel",
                 "Pâtes",
                 "Tapis seul",
                 "Foot"
               ],
-              "correctAnswers": [0],
-              "explanation": "Instrument astronomique."
+              "question": "Astrolabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Ibn al-Haytham :",
+              "correctAnswers": [0],
+              "explanation": "Alhazen.",
+              "id": "q8",
               "options": [
                 "Optique",
                 "Plomberie romaine",
                 "Volcans sans obs",
                 "Réseaux sociaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alhazen."
+              "question": "Ibn al-Haytham :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Bimaristan :",
+              "correctAnswers": [0],
+              "explanation": "Soins et formation.",
+              "id": "q9",
               "options": [
                 "Hôpitaux médiévaux",
                 "Inexistants",
                 "Armes",
                 "Sans hygiène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Soins et formation."
+              "question": "Bimaristan :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Textes antiques :",
+              "correctAnswers": [0],
+              "explanation": "Pont vers Renaissance.",
+              "id": "q10",
               "options": [
                 "Traducteurs arabes",
                 "Oubli total",
                 "Interdit imprimer",
                 "Sans bibliothèques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pont vers Renaissance."
+              "question": "Textes antiques :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Sciences et savoirs"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Arts et architecture",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Art islamique classique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Aniconisme relatif et décor non figuratif.",
+              "id": "q1",
               "options": [
                 "Évite figures humaines en mosquée",
                 "Favorise géométrie et arabesques",
                 "Statues colosses culte",
                 "Interdit couleur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Aniconisme relatif et décor non figuratif."
+              "question": "Art islamique classique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Moucharabieh :",
+              "correctAnswers": [0],
+              "explanation": "Ventilation et intimité.",
+              "id": "q2",
               "options": [
                 "Écran bois ajouré",
                 "Plat épicé",
                 "Instrument vent",
                 "Visa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ventilation et intimité."
+              "question": "Moucharabieh :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Dôme du Rocher :",
+              "correctAnswers": [0],
+              "explanation": "Monument omeyyade.",
+              "id": "q3",
               "options": ["Jérusalem", "Paris", "Tokyo", "Buenos Aires"],
-              "correctAnswers": [0],
-              "explanation": "Monument omeyyade."
+              "question": "Dôme du Rocher :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "« رِوَاق » :",
+              "correctAnswers": [0],
+              "explanation": "Galerie couverte.",
+              "id": "q4",
               "options": [
                 "Portique mosquée / école",
                 "Montagne",
                 "Océan",
                 "Satellite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Galerie couverte."
+              "question": "« رِوَاق » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "Minaret :",
+              "correctAnswers": [0],
+              "explanation": "Tour de l'adhan.",
+              "id": "q5",
               "options": [
                 "Appel prière surélevé",
                 "Blé seul",
                 "Avions",
                 "Vignes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tour de l'adhan."
+              "question": "Minaret :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Thuluth :",
+              "correctAnswers": [0],
+              "explanation": "Lettres majestueuses.",
+              "id": "q6",
               "options": [
                 "Style calligraphique",
                 "Dialecte",
                 "Plat tunisien",
                 "Jeu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lettres majestueuses."
+              "question": "Thuluth :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Tapis Maghreb / Machrek :",
+              "correctAnswers": [0],
+              "explanation": "Art textile.",
+              "id": "q7",
               "options": [
                 "Motifs géométriques",
                 "Toujours unis",
                 "Interdits",
                 "Jamais tissés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Art textile."
+              "question": "Tapis Maghreb / Machrek :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "« قبة » :",
+              "correctAnswers": [0],
+              "explanation": "Élément sanctuaire.",
+              "id": "q8",
               "options": ["Coupole", "Fenêtre", "Porte", "Escalier"],
-              "correctAnswers": [0],
-              "explanation": "Élément sanctuaire."
+              "question": "« قبة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Zellige marocain :",
+              "correctAnswers": [0],
+              "explanation": "Revêtement artisanal.",
+              "id": "q9",
               "options": [
                 "Faïence géométrique",
                 "Danse seule",
                 "Épopée",
                 "Monnaie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Revêtement artisanal."
+              "question": "Zellige marocain :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Jardin islamique :",
+              "correctAnswers": [0],
+              "explanation": "chahar bagh symbolique.",
+              "id": "q10",
               "options": [
                 "Paradis : eau, ombre, quadrilatère",
                 "Désert sans plantes",
                 "Banquise",
                 "Vide"
               ],
-              "correctAnswers": [0],
-              "explanation": "chahar bagh symbolique."
+              "question": "Jardin islamique :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Arts et architecture"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Littérature et poésie",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "Les mu'allaqat :",
+              "correctAnswers": [0, 1],
+              "explanation": "Grandes odes de la Jahiliyya anthologisées.",
+              "id": "q1",
               "options": [
                 "Poèmes préislamiques célèbres",
                 "Odes suspendues dans la tradition",
                 "Manuels plomberie",
                 "Code JavaScript"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Grandes odes de la Jahiliyya anthologisées."
+              "question": "Les mu'allaqat :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "Imru' al-Qays :",
+              "correctAnswers": [0],
+              "explanation": "Figure des mu'allaqat.",
+              "id": "q2",
               "options": [
                 "Poète préislamique",
                 "Calife abbasside",
                 "Philosophe grec",
                 "Général romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure des mu'allaqat."
+              "question": "Imru' al-Qays :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "« قافية » :",
+              "correctAnswers": [0],
+              "explanation": "Terminaison rimée.",
+              "id": "q3",
               "options": [
                 "Rime poétique",
                 "Type de soupe",
                 "Monnaie",
                 "Montagne"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terminaison rimée."
+              "question": "« قافية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "« بحر » en métrique :",
+              "correctAnswers": [0],
+              "explanation": "Prosodie arabe.",
+              "id": "q4",
               "options": ["Mètre poétique", "Océan seul", "Désert", "Ville"],
-              "correctAnswers": [0],
-              "explanation": "Prosodie arabe."
+              "question": "« بحر » en métrique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Maḥmūd Darwīsh :",
+              "correctAnswers": [0],
+              "explanation": "Voix majeure XXe s.",
+              "id": "q5",
               "options": [
                 "Poète palestinien moderne",
                 "Astronome médiéval",
                 "Ministre finance",
                 "Architecte omeyyade"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voix majeure XXe s."
+              "question": "Maḥmūd Darwīsh :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "« ألف ليلة وليلة » :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine narratif.",
+              "id": "q6",
               "options": [
                 "Recueil de contes",
                 "Traité médical",
                 "Code civil",
                 "Carte marine"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine narratif."
+              "question": "« ألف ليلة وليلة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Nagīb Maḥfūẓ :",
+              "correctAnswers": [0],
+              "explanation": "Littérature égyptienne.",
+              "id": "q7",
               "options": [
                 "Romancier prix Nobel",
                 "Calligraphe omeyyade",
                 "Général",
                 "Astronome"
               ],
-              "correctAnswers": [0],
-              "explanation": "Littérature égyptienne."
+              "question": "Nagīb Maḥfūẓ :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "« معلق » :",
+              "correctAnswers": [0],
+              "explanation": "Genre poétique Jahiliyya.",
+              "id": "q8",
               "options": [
                 "Ode suspendue / célèbre",
                 "Lettre administrative",
                 "Notice produit",
                 "Ticket métro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Genre poétique Jahiliyya."
+              "question": "« معلق » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "« بيت » en poésie :",
+              "correctAnswers": [0],
+              "explanation": "Unité métrique.",
+              "id": "q9",
               "options": [
                 "Vers",
                 "Maison uniquement",
                 "Chapitre prose",
                 "Paragraphe presse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unité métrique."
+              "question": "« بيت » en poésie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Adab :",
+              "correctAnswers": [0],
+              "explanation": "Culture lettered classique.",
+              "id": "q10",
               "options": [
                 "Littérature et belles-lettres",
                 "Sport",
                 "Cuisine seule",
                 "Droit pénal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Culture lettered classique."
+              "question": "Adab :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Littérature et poésie"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Géographie et monde arabe",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "Monde arabe contemporain :",
+              "correctAnswers": [0, 1],
+              "explanation": "Pluralité états et variétés linguistiques.",
+              "id": "q1",
               "options": [
                 "Diversité dialectale",
                 "Ressources stratégiques (pétrole, etc.)",
                 "Un seul État",
                 "Langue officielle : latin"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Pluralité états et variétés linguistiques."
+              "question": "Monde arabe contemporain :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Nil :",
+              "correctAnswers": [0],
+              "explanation": "Géographie arabe africaine.",
+              "id": "q2",
               "options": [
                 "Artère de l'Égypte",
                 "Frontière France-Espagne",
                 "Rivière Antarctique",
                 "Canal de Panama"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géographie arabe africaine."
+              "question": "Nil :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "« شبه الجزيرة العربية » :",
+              "correctAnswers": [0],
+              "explanation": "Arabie saoudite, Yémen, etc.",
+              "id": "q3",
               "options": [
                 "Péninsule arabique",
                 "Maghreb",
                 "Anatolie",
                 "Balkans"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arabie saoudite, Yémen, etc."
+              "question": "« شبه الجزيرة العربية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Maghreb :",
+              "correctAnswers": [0],
+              "explanation": "Maroc, Algérie, Tunisie…",
+              "id": "q4",
               "options": [
                 "Afrique du Nord occidentale",
                 "Moyen-Orient seul",
                 "Asie centrale",
                 "Océanie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maroc, Algérie, Tunisie…"
+              "question": "Maghreb :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Mashrek :",
+              "correctAnswers": [0],
+              "explanation": "Terme géopolitique.",
+              "id": "q5",
               "options": [
                 "Orient arabe (Levant + Golfe)",
                 "Amérique latine",
                 "Europe de l'Est",
                 "Scandinavie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terme géopolitique."
+              "question": "Mashrek :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Ligue arabe :",
+              "correctAnswers": [0],
+              "explanation": "Coopération régionale.",
+              "id": "q6",
               "options": [
                 "Organisation d'États arabes",
                 "Club de football",
                 "Banque privée",
                 "ONG environnementale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coopération régionale."
+              "question": "Ligue arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Détroit de Bab el-Mandeb :",
+              "correctAnswers": [0],
+              "explanation": "Porte géostratégique.",
+              "id": "q7",
               "options": [
                 "Mer Rouge / océan Indien",
                 "Atlantique / Méditerranée",
                 "Pacifique / Arctique",
                 "Lacs africains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Porte géostratégique."
+              "question": "Détroit de Bab el-Mandeb :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "« واحات » :",
+              "correctAnswers": [0],
+              "explanation": "Eau et palmeraies.",
+              "id": "q8",
               "options": [
                 "Zones cultivées en désert",
                 "Glaciers",
                 "Volcans actifs",
                 "Archipels polaires"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau et palmeraies."
+              "question": "« واحات » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Capitale Égypte :",
+              "correctAnswers": [0],
+              "explanation": "Métropole du Nil.",
+              "id": "q9",
               "options": ["Le Caire", "Riyad", "Rabat", "Bagdad"],
-              "correctAnswers": [0],
-              "explanation": "Métropole du Nil."
+              "question": "Capitale Égypte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "« خليج » en toponyme :",
+              "correctAnswers": [0],
+              "explanation": "khaleej = golfe.",
+              "id": "q10",
               "options": [
                 "Golfe (Persique, etc.)",
                 "Montagne",
                 "Désert sans eau",
                 "Forêt boréale"
               ],
-              "correctAnswers": [0],
-              "explanation": "khaleej = golfe."
+              "question": "« خليج » en toponyme :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Géographie et monde arabe"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Médias et société numérique",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Médias arabophones modernes :",
+              "correctAnswers": [0, 1],
+              "explanation": "TV satellite et web en arabe standard.",
+              "id": "q1",
               "options": [
                 "Chaînes panarabes (Al Jazeera, etc.)",
                 "Presse en ligne en fusha",
                 "Uniquement en latin",
                 "Sans satellite"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "TV satellite et web en arabe standard."
+              "question": "Médias arabophones modernes :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Réseaux sociaux au Maghreb :",
+              "correctAnswers": [0],
+              "explanation": "Diglossie numérique.",
+              "id": "q2",
               "options": [
                 "Mélange fusha, français, darija",
                 "Arabe classique seul obligatoire",
                 "Interdit Internet",
                 "Sans téléphone"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diglossie numérique."
+              "question": "Réseaux sociaux au Maghreb :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "« hashtag » en arabe :",
+              "correctAnswers": [0],
+              "explanation": "Campagnes # en arabe.",
+              "id": "q3",
               "options": [
                 "هاشتاغ / tags bilingues",
                 "Interdit",
                 "Réservé gouvernements",
                 "Sans Unicode"
               ],
-              "correctAnswers": [0],
-              "explanation": "Campagnes # en arabe."
+              "question": "« hashtag » en arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Podcasts arabes :",
+              "correctAnswers": [0],
+              "explanation": "Croissance audio numérique.",
+              "id": "q4",
               "options": [
                 "Culture, religion, actualité",
                 "Inexistants",
                 "Silence seul",
                 "Latin exclusivement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Croissance audio numérique."
+              "question": "Podcasts arabes :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Censure et presse :",
+              "correctAnswers": [0],
+              "explanation": "Contextes politiques divers.",
+              "id": "q5",
               "options": [
                 "Variabilité selon États",
                 "Identique partout",
                 "Absente partout",
                 "Sans loi"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contextes politiques divers."
+              "question": "Censure et presse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Wikipedia arabe :",
+              "correctAnswers": [0],
+              "explanation": "Production collective de savoir.",
+              "id": "q6",
               "options": [
                 "Encyclopédie collaborative fusha",
                 "Interdit éditer",
                 "Sans sources",
                 "Uniquement images"
               ],
-              "correctAnswers": [0],
-              "explanation": "Production collective de savoir."
+              "question": "Wikipedia arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Streaming musical arabe :",
+              "correctAnswers": [0],
+              "explanation": "Diversité genres régionaux.",
+              "id": "q7",
               "options": [
                 "Khaleeji, raï, pop égyptienne…",
                 "Silence",
                 "Occident seul",
                 "Sans artistes femmes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Diversité genres régionaux."
+              "question": "Streaming musical arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Fake news :",
+              "correctAnswers": [0],
+              "explanation": "Vérifier la source — compétence média.",
+              "id": "q8",
               "options": [
                 "تحقق من المصدر",
                 "Partager sans lire",
                 "Ignorer date",
                 "Croire titre seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vérifier la source — compétence média."
+              "question": "Fake news :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "E-learning arabe :",
+              "correctAnswers": [0],
+              "explanation": "Éducation numérique croissante.",
+              "id": "q9",
               "options": [
                 "MOOC et plateformes régionales",
                 "Inexistant",
                 "Papier seul",
                 "Sans traduction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éducation numérique croissante."
+              "question": "E-learning arabe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Emoji en chat arabe :",
+              "correctAnswers": [0],
+              "explanation": "Pragmatique digitale.",
+              "id": "q10",
               "options": [
                 "Complètent darija / fusha",
                 "Remplacent alphabet",
                 "Interdits",
                 "Sans sens"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pragmatique digitale."
+              "question": "Emoji en chat arabe :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Médias et société numérique"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Patrimoine immatériel",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "UNESCO et monde arabe :",
+              "correctAnswers": [0, 1],
+              "explanation": "Classements matériels et immatériels.",
+              "id": "q1",
               "options": [
                 "Sites du patrimoine mondial",
                 "Pratiques culturelles (maqaam, etc.)",
                 "Aucun site arabe",
                 "Interdit patrimoine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Classements matériels et immatériels."
+              "question": "UNESCO et monde arabe :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Maqaam irakien :",
+              "correctAnswers": [0],
+              "explanation": "Musique savante Bagdad.",
+              "id": "q2",
               "options": [
                 "Tradition musicale modale",
                 "Plat libanais",
                 "Stade",
                 "Monnaie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Musique savante Bagdad."
+              "question": "Maqaam irakien :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Falconry (fauconnerie) :",
+              "correctAnswers": [0],
+              "explanation": "Tradition bedouine et royale.",
+              "id": "q3",
               "options": [
                 "Pratique patrimoniale Golfe",
                 "Sport olympique 2024 seul",
                 "Interdit",
                 "Européen uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tradition bedouine et royale."
+              "question": "Falconry (fauconnerie) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "« سجادة » :",
+              "correctAnswers": [0],
+              "explanation": "Artisanat et culte.",
+              "id": "q4",
               "options": [
                 "Tapis / tapis de prière",
                 "Château",
                 "Bateau",
                 "Satellite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Artisanat et culte."
+              "question": "« سجادة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Calligraphie UNESCO :",
+              "correctAnswers": [0],
+              "explanation": "Reconnaissance 2021.",
+              "id": "q5",
               "options": [
                 "Inscrite patrimoine immatériel",
                 "Oubliée",
                 "Interdite",
                 "Sans apprentissage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reconnaissance 2021."
+              "question": "Calligraphie UNESCO :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Moussem :",
+              "correctAnswers": [0],
+              "explanation": "Pèlerinages et foires au Maghreb.",
+              "id": "q6",
               "options": [
                 "Fête religieuse / culturelle",
                 "Taxe",
                 "Prison",
                 "Autoroute"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pèlerinages et foires au Maghreb."
+              "question": "Moussem :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Henna (حناء) :",
+              "correctAnswers": [0],
+              "explanation": "Mariages et fêtes.",
+              "id": "q7",
               "options": [
                 "Art corporel célébrations",
                 "Epice sans usage social",
                 "Sport",
                 "Devise"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mariages et fêtes."
+              "question": "Henna (حناء) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Contes oralité :",
+              "correctAnswers": [0],
+              "explanation": "Patrimoine oral.",
+              "id": "q8",
               "options": [
                 "Transmission intergénérationnelle",
                 "Disparus totalement",
                 "Sans arabe",
                 "Livres seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Patrimoine oral."
+              "question": "Contes oralité :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Artisanat cuivre Fès :",
+              "correctAnswers": [0],
+              "explanation": "Ville impériale marocaine.",
+              "id": "q9",
               "options": [
                 "Médina et savoir-faire",
                 "Antarctique",
                 "Sans ateliers",
                 "Plastique seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ville impériale marocaine."
+              "question": "Artisanat cuivre Fès :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Préservation patrimoine :",
+              "correctAnswers": [0],
+              "explanation": "Politiques culturelles.",
+              "id": "q10",
               "options": [
                 "Musées et numérisation",
                 "Destruction systématique",
                 "Sans archives",
                 "Interdit étudier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Politiques culturelles."
+              "question": "Préservation patrimoine :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Patrimoine immatériel"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Repères pour la synthèse",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Relier culture et document en terminale :",
+              "correctAnswers": [0, 1],
+              "explanation": "Contexte et intention sont des repères civilisationnels.",
+              "id": "q1",
               "options": [
                 "Contextualiser auteur et époque",
                 "Identifier intention du texte",
                 "Ignorer le public visé",
                 "Recopier sans analyse"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Contexte et intention sont des repères civilisationnels."
+              "question": "Relier culture et document en terminale :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "« حضارة » :",
+              "correctAnswers": [0],
+              "explanation": "Terme central du chapitre.",
+              "id": "q2",
               "options": ["Civilisation", "Désert vide", "Monnaie", "Sport"],
-              "correctAnswers": [0],
-              "explanation": "Terme central du chapitre."
+              "question": "« حضارة » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "« تراث » :",
+              "correctAnswers": [0],
+              "explanation": "Héritage transmis.",
+              "id": "q3",
               "options": ["Patrimoine", "Futur", "Erreur", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "Héritage transmis."
+              "question": "« تراث » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "« هوية » :",
+              "correctAnswers": [0],
+              "explanation": "Identité culturelle et linguistique.",
+              "id": "q4",
               "options": ["Identité", "Poids", "Couleur", "Vitesse"],
-              "correctAnswers": [0],
-              "explanation": "Identité culturelle et linguistique."
+              "question": "« هوية » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Orientalisme (Said) :",
+              "correctAnswers": [0],
+              "explanation": "Repère critique contemporain.",
+              "id": "q5",
               "options": [
                 "Critique représentations Occident",
                 "Louange coloniale",
                 "Recette cuisine",
                 "Carte métro"
               ],
-              "correctAnswers": [0],
-              "explanation": "Repère critique contemporain."
+              "question": "Orientalisme (Said) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "« تنوع » :",
+              "correctAnswers": [0],
+              "explanation": "Pluralité du monde arabe.",
+              "id": "q6",
               "options": ["Diversité", "Uniformité", "Guerre", "Famine"],
-              "correctAnswers": [0],
-              "explanation": "Pluralité du monde arabe."
+              "question": "« تنوع » :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Françophonie et Maghreb :",
+              "correctAnswers": [0],
+              "explanation": "Contexte scolaire terminale FR/AR.",
+              "id": "q7",
               "options": [
                 "Bilinguisme et diglossie",
                 "Arabe absent",
                 "Latin seul",
                 "Sans école"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contexte scolaire terminale FR/AR."
+              "question": "Françophonie et Maghreb :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "« قيم » dans un texte :",
+              "correctAnswers": [0],
+              "explanation": "Analyse axiologique.",
+              "id": "q8",
               "options": [
                 "Valeurs morales / sociales",
                 "Prix du marché",
                 "Chiffres sans sens",
                 "Couleurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse axiologique."
+              "question": "« قيم » dans un texte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Comparer deux documents culturels :",
+              "correctAnswers": [0],
+              "explanation": "Méthode comparée terminale.",
+              "id": "q9",
               "options": [
                 "Thème, registre, public",
                 "Police uniquement",
                 "Grammage papier",
                 "Parfum encre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode comparée terminale."
+              "question": "Comparer deux documents culturels :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "« خلاصة » en dossier civilisation :",
+              "correctAnswers": [0],
+              "explanation": "Bilan des acquis culturels.",
+              "id": "q10",
               "options": [
                 "Synthèse des repères",
                 "Introduction seule",
                 "Bibliographie vide",
                 "Sans conclusion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bilan des acquis culturels."
+              "question": "« خلاصة » en dossier civilisation :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Repères pour la synthèse"
         }
-      ]
+      ],
+      "title": "Un repère de civilisation"
     }
-  ]
+  ],
+  "year": "terminale"
 }

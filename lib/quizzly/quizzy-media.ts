@@ -7,7 +7,7 @@
  * Les PNG de pose n'existent pas ; le seul secours est le repos.
  */
 
-export const QUIZZY_REPOS = "/quizzly/quizzy.png";
+export const QUIZZY_REPOS = "/quizzly/quizzy.webp";
 
 const POSES_ANIMEES = new Set([
   "bad",
@@ -24,5 +24,5 @@ export function sourcesQuizzy(pose: string, anime: boolean): readonly string[] {
   if (!anime || !POSES_ANIMEES.has(pose)) {
     return [QUIZZY_REPOS];
   }
-  return [`/quizzly/quizzy-${pose}.gif`, QUIZZY_REPOS];
+  return [`/quizzly/quizzy-${pose}.webp`, QUIZZY_REPOS];
 }

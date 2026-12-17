@@ -632,7 +632,12 @@ function RowLines(props: {
             data-form="icon"
             class="flex size-4 shrink-0 items-center justify-center"
           >
-            <SessionTabAvatarView project={project()} directory={session().directory} unread={false} />
+            <SessionTabAvatarView
+              project={project()}
+              projectID={props.info.projectID}
+              directory={session().directory}
+              unread={false}
+            />
             <span class="sr-only">{projectName()}</span>
           </span>
         </Tooltip>
@@ -652,7 +657,12 @@ function RowLines(props: {
         >
           <Show when={namedProject()}>
             <span class="flex size-4 shrink-0 items-center justify-center">
-              <SessionTabAvatarView project={project()} directory={session().directory} unread={false} />
+              <SessionTabAvatarView
+                project={project()}
+                projectID={props.info.projectID}
+                directory={session().directory}
+                unread={false}
+              />
             </span>
           </Show>
           <span dir="auto" class="min-w-0 truncate">

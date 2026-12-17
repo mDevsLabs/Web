@@ -1,20 +1,23 @@
 /**
- * Nom affiché lu dans Vibe, replié sur le compte mAI.
+ * Nom affiché lu dans Vibe, replié sur `QuizzlyProfile.displayName` puis sur le compte mAI.
  *
- * L'écriture met à jour `profiles.display_name` et l'indicatif Blackline.
- * Le username de connexion n'est pas modifié : les mentions et l'unicité
- * du compte restent stables.
+ * L'écriture met à jour `profiles.display_name` (si Vibe est présent),
+ * `QuizzlyProfile.displayName` en repli et l'indicatif Blackline.
+ * Le username de connexion (`users.username`) n'est JAMAIS modifié : les mentions,
+ * la règle aucun pseudonyme numérique (§6.3) et l'unicité du compte restent intactes.
  */
 
 import "server-only";
 
+import { eq } from "drizzle-orm";
 import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, invalidateMaiUserCache } from "@/lib/auth/session";
 import {
   getBlacklineSettings,
   saveBlacklineSettings,
 } from "@/lib/blackline/queries";
-import { getRawClient } from "@/lib/db/queries/connection";
+import { dbReady, getDb } from "@/lib/db/queries";
+import { quizzlyProfile } from "@/lib/db/schema";
 import { normaliserNomAffiche, superposerIndicatif } from "@/lib/quizzly/name";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { resolveVibeIdentity } from "@/lib/vibe/server/identity";
@@ -86,17 +89,40 @@ function repliCompte(
 }
 
 export async function lireNomAffiche(
-  repli: Pick<MaiUser, "avatarUrl" | "username">
+  repli: Pick<MaiUser, "avatarUrl" | "username">,
+  userIdHote?: string
 ): Promise<NomAffiche> {
   const secours = repliCompte(repli);
+  let nomProfilQuizzly = "";
+  if (userIdHote) {
+    try {
+      await dbReady();
+      const [ligneProfil] = await getDb()
+        .select({ displayName: quizzlyProfile.displayName })
+        .from(quizzlyProfile)
+        .where(eq(quizzlyProfile.userId, userIdHote))
+        .limit(1);
+      if (ligneProfil?.displayName?.trim()) {
+        nomProfilQuizzly = ligneProfil.displayName.trim();
+      }
+    } catch {
+      // Repli silencieux si la table ou la colonne n'est pas encore migrée
+    }
+  }
   const sql = vibeSql();
   if (!sql) {
-    return secours;
+    return {
+      ...secours,
+      displayName: nomProfilQuizzly || secours.displayName,
+    };
   }
   try {
     const identite = await resolveVibeIdentity();
     if (!identite) {
-      return secours;
+      return {
+        ...secours,
+        displayName: nomProfilQuizzly || secours.displayName,
+      };
     }
     const avecProfil = await tableExists("profiles");
     const avecAvatar = await columnExists("users", "avatar_url");
@@ -108,7 +134,11 @@ export async function lireNomAffiche(
     );
     const ligne = lignes[0] as Record<string, unknown> | undefined;
     if (!ligne) {
-      return { ...secours, username: identite.username || secours.username };
+      return {
+        ...secours,
+        displayName: nomProfilQuizzly || secours.displayName,
+        username: identite.username || secours.username,
+      };
     }
     const texte = (cle: string): string => {
       const brut = ligne[cle];
@@ -119,12 +149,16 @@ export async function lireNomAffiche(
       texte("user_avatar") || texte("profile_avatar") || secours.avatarUrl;
     return {
       avatarUrl: avatar || null,
-      displayName: texte("display_name") || username || "Élève",
+      displayName:
+        texte("display_name") || nomProfilQuizzly || username || "Élève",
       username,
     };
   } catch (erreur) {
     console.warn("Quizzly : lecture du nom affiché impossible", erreur);
-    return secours;
+    return {
+      ...secours,
+      displayName: nomProfilQuizzly || secours.displayName,
+    };
   }
 }
 
@@ -203,47 +237,28 @@ export async function enregistrerNomAffiche(
     ecritVibe = await ecrireDisplayName(identite.userId, nom);
   }
 
-  // Synchronisation du pseudo sur la table `users` du compte mAI si disponible
-  let ecritCompte = false;
+  // Repli persistant sur QuizzlyProfile.displayName (sans jamais muter `users.username`,
+  // afin de respecter strictement l'invariant d'identité §6.3).
+  let ecritQuizzly = false;
   try {
-    const sqlHote = getRawClient() ?? vibeSql();
-    if (sqlHote) {
-      const handle = nom
-        .trim()
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\s+/g, "_")
-        .replace(/[^a-z0-9_]/g, "")
-        .slice(0, 30);
-      const targetUserId = identite?.userId || userIdHote;
-      if (
-        handle.length >= 2 &&
-        handle !== "mai" &&
-        handle !== "bot" &&
-        targetUserId
-      ) {
-        const conflits = await sqlHote`
-          SELECT id FROM users
-          WHERE LOWER(username) = ${handle}
-            AND id::text <> ${String(targetUserId)}::text
-          LIMIT 1
-        `.catch(() => [{ id: "conflict" }]);
-        if (conflits.length === 0) {
-          await sqlHote`
-            UPDATE users
-            SET username = ${handle}
-            WHERE id::text = ${String(targetUserId)}::text
-          `.catch(() => {});
-          ecritCompte = true;
-        }
-      }
-    }
+    await dbReady();
+    const db = getDb();
+    await db
+      .insert(quizzlyProfile)
+      .values({ displayName: nom, userId: userIdHote })
+      .onConflictDoUpdate({
+        set: { displayName: nom, updatedAt: new Date() },
+        target: quizzlyProfile.userId,
+      });
+    ecritQuizzly = true;
   } catch (erreur) {
-    console.warn("Synchronisation users.username ignorée:", erreur);
+    console.warn(
+      "Quizzly : écriture displayName sur profil impossible",
+      erreur
+    );
   }
 
-  if (!ecritVibe && !ecritCompte) {
+  if (!ecritVibe && !ecritQuizzly) {
     if (!identite) {
       return {
         message: "Le profil Vibe de ce compte est introuvable.",

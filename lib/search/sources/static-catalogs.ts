@@ -160,11 +160,51 @@ export const QUIZZLY_STATIC_ENTRIES = [
   },
   {
     description:
+      "Importez vos cours PDF, DOCX ou notes et générez automatiquement des quiz et fiches de synthèse.",
+    href: "/quizzly/cours",
+    id: "quizzly-cours",
+    meta: "Import de cours",
+    title: "Quizzly — Mes cours",
+  },
+  {
+    description:
+      "Flashcards à répétition espacée (SRS) générées depuis vos fiches de synthèse et cours importés.",
+    href: "/quizzly/revisions",
+    id: "quizzly-revisions",
+    meta: "Révisions SRS",
+    title: "Quizzly — Révisions SRS",
+  },
+  {
+    description:
+      "Simulez un Brevet blanc, Bac blanc ou quiz de rattrapage ciblé sur vos erreurs.",
+    href: "/quizzly/examens",
+    id: "quizzly-examens",
+    meta: "Examens & Rattrapage",
+    title: "Quizzly — Examens blancs",
+  },
+  {
+    description:
       "Ligues hebdomadaires (Bronze à Champion) et classement compétitif des élèves.",
     href: "/quizzly/ligues",
     id: "quizzly-ligues",
     meta: "Ligues & Classement",
     title: "Quizzly — Ligues",
+  },
+  {
+    description:
+      "Ajoutez vos amis, envoyez des cadeaux, relevez des défis 1v1 et rejoignez des ligues privées.",
+    href: "/quizzly/amis",
+    id: "quizzly-amis",
+    meta: "Social & Défis",
+    title: "Quizzly — Amis & Défis",
+  },
+  {
+    description:
+      "Groupes-classes, devoirs assignés et suivi de progression pour enseignants et élèves.",
+    href: "/quizzly/classe",
+    id: "quizzly-classe",
+    meta: "Espace Classe",
+    title: "Quizzly — Classe & Devoirs",
   },
   {
     description:
@@ -189,14 +229,6 @@ export const QUIZZLY_STATIC_ENTRIES = [
     id: "quizzly-profil",
     meta: "Profil & Statistiques",
     title: "Quizzly — Profil",
-  },
-  {
-    description:
-      "Suivez vos camarades, comparez vos séries et partagez vos réussites scolaires.",
-    href: "/quizzly/amis",
-    id: "quizzly-amis",
-    meta: "Amis & Social",
-    title: "Quizzly — Amis",
   },
   {
     description:

@@ -1,1988 +1,2049 @@
 {
+  "flashcards": [
+    {
+      "answer": "was / were",
+      "hint": "Au passé, « be » devient « was » ou « were », jamais « am » ou « is ».",
+      "id": "5e-anglais-05-fc-1",
+      "question": "Quelles formes sont le prétérit du verbe « be » ?"
+    },
+    {
+      "answer": "You were happy. / He was sad.",
+      "hint": "« You were » et « He was » sont les bonnes formes passées.",
+      "id": "5e-anglais-05-fc-2",
+      "question": "Quelles phrases utilisent correctement « was » ou « were » ?"
+    },
+    {
+      "answer": "jumped / opened",
+      "hint": "« Jumped » et « opened » se terminent par -ed au passé.",
+      "id": "5e-anglais-05-fc-3",
+      "question": "Quels mots sont des verbes au passé régulier ?"
+    },
+    {
+      "answer": "watched / watched TV",
+      "hint": "« Watched » est la forme en -ed ; « looked at TV » n'est pas l'expression usuelle ici.",
+      "id": "5e-anglais-05-fc-4",
+      "question": "Quelles traductions de « regarder » au passé sont correctes ?"
+    }
+  ],
   "id": "5e-anglais-05",
-  "year": "5e",
-  "subject": "anglais",
-  "title": "Le passé en l'anglais",
   "order": 5,
+  "subject": "anglais",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Raconter hier » et « Marqueurs de temps »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Raconter hier",
+      "Unité 2 — Marqueurs de temps",
+      "Au passé, « be » devient « was » ou « were », jamais « am » ou « is ».",
+      "« You were » et « He was » sont les bonnes formes passées.",
+      "« Jumped » et « opened » se terminent par -ed au passé."
+    ],
+    "summary": "Synthèse de Anglais (5e) sur « Le passé en l'anglais » : Raconter hier et Marqueurs de temps.",
+    "title": "Le passé en l'anglais"
+  },
+  "title": "Le passé en l'anglais",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Raconter hier",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes sont le prétérit du verbe « be » ?",
+              "correctAnswers": [0, 2],
               "explanation": "Au passé, « be » devient « was » ou « were », jamais « am » ou « is ».",
+              "id": "q1",
               "options": ["was", "is", "were", "are"],
-              "correctAnswers": [0, 2]
+              "question": "Quelles formes sont le prétérit du verbe « be » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : She ___ at home yesterday.",
+              "correctAnswers": [0],
               "explanation": "Avec « she », on utilise « was » au passé.",
+              "id": "q2",
               "options": ["was", "were", "are", "is"],
-              "correctAnswers": [0]
+              "question": "Complète : She ___ at home yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : They ___ in the park last Saturday.",
+              "correctAnswers": [1],
               "explanation": "Avec « they », le prétérit de « be » est « were ».",
+              "id": "q3",
               "options": ["was", "were", "is", "am"],
-              "correctAnswers": [1]
+              "question": "Complète : They ___ in the park last Saturday.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quelle phrase raconte correctement hier ?",
+              "correctAnswers": [1],
               "explanation": "« Yesterday » se place en fin ou début ; ici « I was tired » est correct.",
+              "id": "q4",
               "options": [
                 "I am tired yesterday.",
                 "I was tired yesterday.",
                 "I were tired yesterday.",
                 "I was tired today."
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase raconte correctement hier ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Prétérit de « play » :",
+              "correctAnswers": [1],
               "explanation": "Les verbes réguliers ajoutent « -ed » : play → played.",
+              "id": "q5",
               "options": ["plaied", "played", "playd", "playing"],
-              "correctAnswers": [1]
+              "question": "Prétérit de « play » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : We ___ football yesterday.",
+              "correctAnswers": [1],
               "explanation": "« Played » est le passé de « play » avec « we ».",
+              "id": "q6",
               "options": ["play", "played", "playing", "plays"],
-              "correctAnswers": [1]
+              "question": "Complète : We ___ football yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : He ___ TV last night.",
+              "correctAnswers": [1],
               "explanation": "« Watch » devient « watched » au passé régulier.",
+              "id": "q7",
               "options": ["watch", "watched", "watching", "watches"],
-              "correctAnswers": [1]
+              "question": "Complète : He ___ TV last night.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : It ___ cold yesterday.",
+              "correctAnswers": [1],
               "explanation": "« It » prend « was » au passé avec un adjectif.",
+              "id": "q8",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : It ___ cold yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduction : « J'ai visité ma grand-mère hier. »",
+              "correctAnswers": [1],
               "explanation": "« Visited » = visité ; « yesterday » = hier.",
+              "id": "q9",
               "options": [
                 "I visit my grandma yesterday.",
                 "I visited my grandma yesterday.",
                 "I was visit my grandma yesterday.",
                 "I visited my grandma today."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « J'ai visité ma grand-mère hier. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quelle phrase est au passé ?",
+              "correctAnswers": [1],
               "explanation": "« Walked » et « yesterday » indiquent une action passée terminée.",
+              "id": "q10",
               "options": [
                 "I walk to school every day.",
                 "I walked to school yesterday.",
                 "I am walking now.",
                 "I will walk tomorrow."
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase est au passé ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent correctement « was » ou « were » ?",
+              "correctAnswers": [0, 2],
               "explanation": "« You were » et « He was » sont les bonnes formes passées.",
+              "id": "q1",
               "options": [
                 "You were happy.",
                 "You was happy.",
                 "He was sad.",
                 "He were sad."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases utilisent correctement « was » ou « were » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : I ___ at school yesterday morning.",
+              "correctAnswers": [1],
               "explanation": "Avec « I », on dit « I was » au passé.",
+              "id": "q2",
               "options": ["were", "was", "are", "am"],
-              "correctAnswers": [1]
+              "question": "Complète : I ___ at school yesterday morning.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : My parents ___ in London last year.",
+              "correctAnswers": [1],
               "explanation": "« Parents » = they → « were ».",
+              "id": "q3",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : My parents ___ in London last year.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Prétérit de « clean » :",
+              "correctAnswers": [0],
               "explanation": "Clean + ed = cleaned.",
-              "options": ["cleaned", "cleant", "cleaned", "cleans"],
-              "correctAnswers": [0]
+              "id": "q4",
+              "options": ["cleaned", "cleant", "clean", "cleans"],
+              "question": "Prétérit de « clean » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : She ___ her room yesterday.",
+              "correctAnswers": [1],
               "explanation": "Action passée avec « she » : verbe en -ed.",
+              "id": "q5",
               "options": ["clean", "cleaned", "cleaning", "cleans"],
-              "correctAnswers": [1]
+              "question": "Complète : She ___ her room yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : The cat ___ on the sofa last night.",
+              "correctAnswers": [1],
               "explanation": "« The cat » = it → « was ».",
+              "id": "q6",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : The cat ___ on the sofa last night.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Prétérit de « cook » :",
+              "correctAnswers": [0],
               "explanation": "Cook → cooked, verbe régulier.",
+              "id": "q7",
               "options": ["cooked", "cookt", "cooking", "cooks"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « cook » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : My dad ___ pasta yesterday.",
+              "correctAnswers": [1],
               "explanation": "Sujet singulier + action passée → cooked.",
+              "id": "q8",
               "options": ["cook", "cooked", "cooking", "cooks"],
-              "correctAnswers": [1]
+              "question": "Complète : My dad ___ pasta yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Choisis la phrase correcte.",
+              "correctAnswers": [1],
               "explanation": "« We were » + « friends » + marqueur de passé.",
+              "id": "q9",
               "options": [
                 "We was friends yesterday.",
                 "We were friends yesterday.",
                 "We are friends yesterday.",
                 "We were friends today."
               ],
-              "correctAnswers": [1]
+              "question": "Choisis la phrase correcte.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : You ___ late for class yesterday.",
+              "correctAnswers": [1],
               "explanation": "« You » au passé prend « were ».",
+              "id": "q10",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : You ___ late for class yesterday.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont des verbes au passé régulier ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Jumped » et « opened » se terminent par -ed au passé.",
+              "id": "q1",
               "options": ["jumped", "jump", "opened", "open"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots sont des verbes au passé régulier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : The dog ___ in the garden yesterday.",
+              "correctAnswers": [1],
               "explanation": "« The dog » = it → was.",
+              "id": "q2",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : The dog ___ in the garden yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Prétérit de « jump » :",
+              "correctAnswers": [0],
               "explanation": "Jump + ed = jumped.",
+              "id": "q3",
               "options": ["jumped", "jumpt", "jumping", "jumps"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « jump » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : They ___ over the fence yesterday.",
+              "correctAnswers": [1],
               "explanation": "Sujet pluriel + passé → jumped.",
+              "id": "q4",
               "options": ["jump", "jumped", "jumping", "jumps"],
-              "correctAnswers": [1]
+              "question": "Complète : They ___ over the fence yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Prétérit de « open » :",
+              "correctAnswers": [0],
               "explanation": "Open + ed = opened.",
+              "id": "q5",
               "options": ["opened", "opent", "opening", "opens"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « open » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : I ___ the window yesterday.",
+              "correctAnswers": [1],
               "explanation": "Action passée avec « I » → opened.",
+              "id": "q6",
               "options": ["open", "opened", "opening", "opens"],
-              "correctAnswers": [1]
+              "question": "Complète : I ___ the window yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : There ___ many people at the concert.",
+              "correctAnswers": [1],
               "explanation": "« Many people » → « there were ».",
+              "id": "q7",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : There ___ many people at the concert.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : There ___ a problem yesterday.",
+              "correctAnswers": [1],
               "explanation": "« A problem » singulier → there was.",
+              "id": "q8",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : There ___ a problem yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduction : « Il pleuvait hier. » (état)",
+              "correctAnswers": [1],
               "explanation": "Météo passée : It was raining / It was rainy — ici « It was rainy ».",
+              "id": "q9",
               "options": [
                 "It is rainy yesterday.",
                 "It was rainy yesterday.",
                 "It were rainy yesterday.",
                 "It was rainy today."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « Il pleuvait hier. » (état)",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : We ___ happy after the game yesterday.",
+              "correctAnswers": [1],
               "explanation": "« We » + adjectif → were happy.",
+              "id": "q10",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : We ___ happy after the game yesterday.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions de « regarder » au passé sont correctes ?",
+              "correctAnswers": [0, 3],
               "explanation": "« Watched » est la forme en -ed ; « looked at TV » n'est pas l'expression usuelle ici.",
+              "id": "q1",
               "options": ["watched", "watch", "looked at TV", "watched TV"],
-              "correctAnswers": [0, 3]
+              "question": "Quelles traductions de « regarder » au passé sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : She ___ a film yesterday evening.",
+              "correctAnswers": [1],
               "explanation": "Passé de watch → watched.",
+              "id": "q2",
               "options": ["watch", "watched", "watching", "watches"],
-              "correctAnswers": [1]
+              "question": "Complète : She ___ a film yesterday evening.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Prétérit de « visit » :",
+              "correctAnswers": [0],
               "explanation": "Visit + ed = visited.",
+              "id": "q3",
               "options": ["visited", "visitted", "visiting", "visits"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « visit » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : They ___ the museum last week.",
+              "correctAnswers": [1],
               "explanation": "Action passée terminée → visited.",
+              "id": "q4",
               "options": ["visit", "visited", "visiting", "visits"],
-              "correctAnswers": [1]
+              "question": "Complète : They ___ the museum last week.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : He ___ not at home yesterday.",
+              "correctAnswers": [1],
               "explanation": "Négation avec was : was not / wasn't.",
+              "id": "q5",
               "options": ["were", "was", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : He ___ not at home yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : We ___ not tired yesterday.",
+              "correctAnswers": [1],
               "explanation": "Avec « we », la négation utilise « were not ».",
+              "id": "q6",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : We ___ not tired yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Prétérit de « walk » :",
+              "correctAnswers": [0],
               "explanation": "Walk + ed = walked.",
+              "id": "q7",
               "options": ["walked", "walkt", "walking", "walks"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « walk » :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : I ___ to the shop yesterday.",
+              "correctAnswers": [1],
               "explanation": "Déplacement passé → walked.",
+              "id": "q8",
               "options": ["walk", "walked", "walking", "walks"],
-              "correctAnswers": [1]
+              "question": "Complète : I ___ to the shop yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Question : ___ you at the party yesterday ?",
+              "correctAnswers": [1],
               "explanation": "Question avec « you » → Were you...?",
+              "id": "q9",
               "options": ["Was", "Were", "Are", "Is"],
-              "correctAnswers": [1]
+              "question": "Question : ___ you at the party yesterday ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Question : ___ she sick yesterday ?",
+              "correctAnswers": [1],
               "explanation": "Question avec « she » → Was she...?",
+              "id": "q10",
               "options": ["Were", "Was", "Are", "Is"],
-              "correctAnswers": [1]
+              "question": "Question : ___ she sick yesterday ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent une action d'hier ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Played » et « yesterday » situent l'action dans le passé.",
+              "id": "q1",
               "options": [
                 "I played tennis yesterday.",
                 "I play tennis yesterday.",
                 "She watched TV yesterday.",
                 "She watches TV yesterday."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases décrivent une action d'hier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : Tom and Lisa ___ at the beach yesterday.",
+              "correctAnswers": [1],
               "explanation": "Deux personnes = they → were.",
+              "id": "q2",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : Tom and Lisa ___ at the beach yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Prétérit de « listen » :",
+              "correctAnswers": [0],
               "explanation": "Listen + ed = listened.",
+              "id": "q3",
               "options": ["listened", "listent", "listening", "listens"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « listen » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : We ___ to music yesterday.",
+              "correctAnswers": [1],
               "explanation": "Listen to → listened to au passé.",
+              "id": "q4",
               "options": ["listen", "listened", "listening", "listens"],
-              "correctAnswers": [1]
+              "question": "Complète : We ___ to music yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Prétérit de « paint » :",
+              "correctAnswers": [0],
               "explanation": "Paint + ed = painted.",
+              "id": "q5",
               "options": ["painted", "paintted", "painting", "paints"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « paint » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : She ___ a picture yesterday.",
+              "correctAnswers": [1],
               "explanation": "Action artistique passée → painted.",
+              "id": "q6",
               "options": ["paint", "painted", "painting", "paints"],
-              "correctAnswers": [1]
+              "question": "Complète : She ___ a picture yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : My brother ___ sick yesterday.",
+              "correctAnswers": [1],
               "explanation": "« My brother » = he → was.",
+              "id": "q7",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : My brother ___ sick yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : The children ___ in the pool yesterday.",
+              "correctAnswers": [1],
               "explanation": "« The children » = they → were.",
+              "id": "q8",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : The children ___ in the pool yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Choisis la forme correcte : ___ it sunny yesterday ?",
+              "correctAnswers": [1],
               "explanation": "« It » → Was it...?",
+              "id": "q9",
               "options": ["Were", "Was", "Are", "Is"],
-              "correctAnswers": [1]
+              "question": "Choisis la forme correcte : ___ it sunny yesterday ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : I ___ my homework yesterday.",
+              "correctAnswers": [1],
               "explanation": "Finish + ed → finished (verbe régulier).",
+              "id": "q10",
               "options": ["finish", "finished", "finishing", "finishes"],
-              "correctAnswers": [1]
+              "question": "Complète : I ___ my homework yesterday.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels auxiliaires passés conviennent avec « they » ?",
+              "correctAnswers": [0, 3],
               "explanation": "« They were » est correct ; « they was » est incorrect.",
+              "id": "q1",
               "options": [
                 "They were here.",
                 "They was here.",
                 "They are here yesterday.",
                 "They were happy."
               ],
-              "correctAnswers": [0, 3]
+              "question": "Quels auxiliaires passés conviennent avec « they » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Prétérit de « finish » :",
+              "correctAnswers": [0],
               "explanation": "Finish + ed = finished.",
+              "id": "q2",
               "options": ["finished", "finisht", "finishing", "finishes"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « finish » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : The lesson ___ boring yesterday.",
+              "correctAnswers": [1],
               "explanation": "« The lesson » = it → was.",
+              "id": "q3",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : The lesson ___ boring yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : You ___ my best friend last year.",
+              "correctAnswers": [1],
               "explanation": "État passé avec « you » → were.",
+              "id": "q4",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : You ___ my best friend last year.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Prétérit de « help » :",
+              "correctAnswers": [0],
               "explanation": "Help + ed = helped.",
+              "id": "q5",
               "options": ["helped", "helpt", "helping", "helps"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « help » :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : She ___ her mother yesterday.",
+              "correctAnswers": [1],
               "explanation": "Action passée → helped.",
+              "id": "q6",
               "options": ["help", "helped", "helping", "helps"],
-              "correctAnswers": [1]
+              "question": "Complète : She ___ her mother yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : I ___ not hungry yesterday.",
+              "correctAnswers": [1],
               "explanation": "Négation avec I → was not.",
+              "id": "q7",
               "options": ["were", "was", "am", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : I ___ not hungry yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Prétérit de « start » :",
+              "correctAnswers": [0],
               "explanation": "Start + ed = started.",
+              "id": "q8",
               "options": ["started", "startted", "starting", "starts"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « start » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : The film ___ at eight yesterday.",
+              "correctAnswers": [1],
               "explanation": "Événement passé singulier → started.",
+              "id": "q9",
               "options": ["start", "started", "starting", "starts"],
-              "correctAnswers": [1]
+              "question": "Complète : The film ___ at eight yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Traduction : « Nous avons marché hier. »",
+              "correctAnswers": [1],
               "explanation": "We walked yesterday traduit la promenade passée.",
+              "id": "q10",
               "options": [
                 "We walk yesterday.",
                 "We walked yesterday.",
                 "We were walk yesterday.",
                 "We walked today."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « Nous avons marché hier. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions au passé avec « be » sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Was/Were en tête pour interroger au passé.",
+              "id": "q1",
               "options": [
                 "Was he late?",
                 "Were he late?",
                 "Were they ready?",
                 "Was they ready?"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles questions au passé avec « be » sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : ___ your parents at home yesterday ?",
+              "correctAnswers": [1],
               "explanation": "Parents = they → Were your parents...?",
+              "id": "q2",
               "options": ["Was", "Were", "Is", "Are"],
-              "correctAnswers": [1]
+              "question": "Complète : ___ your parents at home yesterday ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : ___ the shop open yesterday ?",
+              "correctAnswers": [1],
               "explanation": "The shop = it → Was the shop...?",
+              "id": "q3",
               "options": ["Were", "Was", "Are", "Is"],
-              "correctAnswers": [1]
+              "question": "Complète : ___ the shop open yesterday ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Prétérit de « talk » :",
+              "correctAnswers": [0],
               "explanation": "Talk + ed = talked.",
+              "id": "q4",
               "options": ["talked", "talkt", "talking", "talks"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « talk » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : We ___ about the trip yesterday.",
+              "correctAnswers": [1],
               "explanation": "Passé → talked.",
+              "id": "q5",
               "options": ["talk", "talked", "talking", "talks"],
-              "correctAnswers": [1]
+              "question": "Complète : We ___ about the trip yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Prétérit de « rain » (verbe) :",
+              "correctAnswers": [0],
               "explanation": "Rain + ed = rained.",
+              "id": "q6",
               "options": ["rained", "raind", "raining", "rains"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « rain » (verbe) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : It ___ all day yesterday.",
+              "correctAnswers": [1],
               "explanation": "Météo passée → rained.",
+              "id": "q7",
               "options": ["rain", "rained", "raining", "rains"],
-              "correctAnswers": [1]
+              "question": "Complète : It ___ all day yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : Emma ___ at the library yesterday.",
+              "correctAnswers": [1],
               "explanation": "Emma = she → was.",
+              "id": "q8",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : Emma ___ at the library yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : The books ___ on the table yesterday.",
+              "correctAnswers": [1],
               "explanation": "Books = they → were.",
+              "id": "q9",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : The books ___ on the table yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : He ___ basketball yesterday afternoon.",
+              "correctAnswers": [1],
               "explanation": "Play → played au passé.",
+              "id": "q10",
               "options": ["play", "played", "playing", "plays"],
-              "correctAnswers": [1]
+              "question": "Complète : He ___ basketball yesterday afternoon.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes sont au prétérit simple régulier ?",
+              "correctAnswers": [0, 2],
               "explanation": "-ed marque le passé pour les verbes réguliers.",
+              "id": "q1",
               "options": ["played", "play", "wanted", "want"],
-              "correctAnswers": [0, 2]
+              "question": "Quels verbes sont au prétérit simple régulier ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Prétérit de « want » :",
+              "correctAnswers": [0],
               "explanation": "Want + ed = wanted.",
+              "id": "q2",
               "options": ["wanted", "wantt", "wanting", "wants"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « want » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : I ___ a new bike last month.",
+              "correctAnswers": [1],
               "explanation": "Désir passé → wanted.",
+              "id": "q3",
               "options": ["want", "wanted", "wanting", "wants"],
-              "correctAnswers": [1]
+              "question": "Complète : I ___ a new bike last month.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : She ___ a letter yesterday.",
+              "correctAnswers": [1],
               "explanation": "« Posted » est le passé régulier de « post » (envoyer).",
+              "id": "q4",
               "options": ["post", "posted", "posting", "posts"],
-              "correctAnswers": [1]
+              "question": "Complète : She ___ a letter yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : They ___ not happy yesterday.",
+              "correctAnswers": [1],
               "explanation": "Négation pluriel → were not.",
+              "id": "q5",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : They ___ not happy yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Prétérit de « post » (envoyer) :",
+              "correctAnswers": [0],
               "explanation": "Post + ed = posted.",
+              "id": "q6",
               "options": ["posted", "postt", "posting", "posts"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « post » (envoyer) :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : My sister ___ in Paris last summer.",
+              "correctAnswers": [1],
               "explanation": "Sister = she → was in.",
+              "id": "q7",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : My sister ___ in Paris last summer.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : We ___ a picnic yesterday.",
+              "correctAnswers": [1],
               "explanation": "« Enjoyed » est le passé régulier de « enjoy ».",
+              "id": "q8",
               "options": ["enjoy", "enjoyed", "enjoying", "enjoys"],
-              "correctAnswers": [1]
+              "question": "Complète : We ___ a picnic yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Prétérit de « enjoy » :",
+              "correctAnswers": [0],
               "explanation": "Enjoy + ed = enjoyed.",
-              "options": ["enjoyed", "enjoyed", "enjoying", "enjoys"],
-              "correctAnswers": [0]
+              "id": "q9",
+              "options": ["enjoyed", "enjoyd", "enjoying", "enjoys"],
+              "question": "Prétérit de « enjoy » :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : The weather ___ nice yesterday.",
+              "correctAnswers": [1],
               "explanation": "Weather = it → was nice.",
+              "id": "q10",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : The weather ___ nice yesterday.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases racontent le passé avec « was/were » ?",
+              "correctAnswers": [0, 2],
               "explanation": "État passé : sujet + was/were + complément.",
+              "id": "q1",
               "options": [
                 "I was ten last year.",
                 "I am ten last year.",
                 "They were students.",
                 "They are students yesterday."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases racontent le passé avec « was/were » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : Last night, I ___ in bed at nine.",
+              "correctAnswers": [1],
               "explanation": "I + was + lieu au passé.",
+              "id": "q2",
               "options": ["were", "was", "are", "am"],
-              "correctAnswers": [1]
+              "question": "Complète : Last night, I ___ in bed at nine.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Prétérit de « look » (regarder) :",
+              "correctAnswers": [0],
               "explanation": "Look + ed = looked.",
+              "id": "q3",
               "options": ["looked", "lookt", "looking", "looks"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « look » (regarder) :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : We ___ at the photos yesterday.",
+              "correctAnswers": [1],
               "explanation": "Look at → looked at.",
+              "id": "q4",
               "options": ["look", "looked", "looking", "looks"],
-              "correctAnswers": [1]
+              "question": "Complète : We ___ at the photos yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : You ___ very kind yesterday.",
+              "correctAnswers": [1],
               "explanation": "You + were + adjectif.",
+              "id": "q5",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : You ___ very kind yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Prétérit de « ask » :",
+              "correctAnswers": [0],
               "explanation": "Ask + ed = asked.",
+              "id": "q6",
               "options": ["asked", "askt", "asking", "asks"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « ask » :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : She ___ a question in class yesterday.",
+              "correctAnswers": [1],
               "explanation": "Passé → asked.",
+              "id": "q7",
               "options": ["ask", "asked", "asking", "asks"],
-              "correctAnswers": [1]
+              "question": "Complète : She ___ a question in class yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : The streets ___ empty yesterday.",
+              "correctAnswers": [1],
               "explanation": "Streets = they → were.",
+              "id": "q8",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : The streets ___ empty yesterday.",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "Repair + ed = repaired.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : He ___ his bike yesterday.",
-              "explanation": "Repair + ed = repaired.",
               "options": ["repair", "repaired", "repairing", "repairs"],
-              "correctAnswers": [1]
+              "question": "Complète : He ___ his bike yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Prétérit de « repair » :",
+              "correctAnswers": [0],
               "explanation": "Repair + ed = repaired.",
+              "id": "q10",
               "options": ["repaired", "repairt", "repairing", "repairs"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « repair » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles actions d'hier sont bien formulées ?",
+              "correctAnswers": [0, 2],
               "explanation": "Verbe en -ed + marqueur de passé cohérent.",
+              "id": "q1",
               "options": [
                 "I visited London yesterday.",
                 "I visit London yesterday.",
                 "We played cards yesterday.",
                 "We play cards yesterday."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles actions d'hier sont bien formulées ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : Yesterday, they ___ at the cinema.",
+              "correctAnswers": [1],
               "explanation": "They + were + lieu.",
+              "id": "q2",
               "options": ["was", "were", "is", "are"],
-              "correctAnswers": [1]
+              "question": "Complète : Yesterday, they ___ at the cinema.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : Yesterday, he ___ his grandparents.",
+              "correctAnswers": [1],
               "explanation": "Visit → visited.",
+              "id": "q3",
               "options": ["visit", "visited", "visiting", "visits"],
-              "correctAnswers": [1]
+              "question": "Complète : Yesterday, he ___ his grandparents.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : I ___ tired after school yesterday.",
+              "correctAnswers": [1],
               "explanation": "I was tired.",
+              "id": "q4",
               "options": ["were", "was", "are", "am"],
-              "correctAnswers": [1]
+              "question": "Complète : I ___ tired after school yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Prétérit de « live » (habiter) :",
+              "correctAnswers": [0],
               "explanation": "Live + d = lived (e mute).",
+              "id": "q5",
               "options": ["lived", "liveed", "living", "lives"],
-              "correctAnswers": [0]
+              "question": "Prétérit de « live » (habiter) :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : She ___ in a small town last year.",
+              "correctAnswers": [1],
               "explanation": "Habitation passée → lived.",
+              "id": "q6",
               "options": ["live", "lived", "living", "lives"],
-              "correctAnswers": [1]
+              "question": "Complète : She ___ in a small town last year.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : ___ we late yesterday ?",
+              "correctAnswers": [1],
               "explanation": "We → Were we...?",
+              "id": "q7",
               "options": ["Was", "Were", "Are", "Is"],
-              "correctAnswers": [1]
+              "question": "Complète : ___ we late yesterday ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : The game ___ exciting yesterday.",
+              "correctAnswers": [1],
               "explanation": "Game = it → was.",
+              "id": "q8",
               "options": ["were", "was", "are", "is"],
-              "correctAnswers": [1]
+              "question": "Complète : The game ___ exciting yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : They ___ TV for two hours yesterday.",
+              "correctAnswers": [1],
               "explanation": "Watch → watched.",
+              "id": "q9",
               "options": ["watch", "watched", "watching", "watches"],
-              "correctAnswers": [1]
+              "question": "Complète : They ___ TV for two hours yesterday.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quelle phrase résume bien « raconter hier » ?",
+              "correctAnswers": [1],
               "explanation": "On combine was/were ou verbe -ed avec yesterday ou last week.",
+              "id": "q10",
               "options": [
                 "I am playing now.",
                 "I played football yesterday.",
                 "I will play tomorrow.",
                 "I play every day."
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase résume bien « raconter hier » ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Raconter hier"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Marqueurs de temps",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots indiquent le passé en anglais ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Yesterday » et « last week » situent l'action avant maintenant.",
+              "id": "q1",
               "options": ["yesterday", "tomorrow", "last week", "next week"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots indiquent le passé en anglais ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction de « hier » :",
+              "correctAnswers": [1],
               "explanation": "Yesterday = hier, jamais today.",
+              "id": "q2",
               "options": ["today", "yesterday", "tomorrow", "now"],
-              "correctAnswers": [1]
+              "question": "Traduction de « hier » :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Où placer « yesterday » dans : I was tired ___.",
+              "correctAnswers": [0],
               "explanation": "Yesterday se met souvent en fin de phrase.",
+              "id": "q3",
               "options": ["yesterday", "tomorrow", "every day", "now"],
-              "correctAnswers": [0]
+              "question": "Où placer « yesterday » dans : I was tired ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Last week » signifie :",
+              "correctAnswers": [1],
               "explanation": "Last week = la semaine dernière.",
+              "id": "q4",
               "options": [
                 "cette semaine",
                 "la semaine dernière",
                 "la semaine prochaine",
                 "chaque semaine"
               ],
-              "correctAnswers": [1]
+              "question": "« Last week » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : She played tennis ___.",
+              "correctAnswers": [1],
               "explanation": "Action passée → yesterday ou last week.",
+              "id": "q5",
               "options": [
                 "tomorrow",
                 "yesterday",
                 "next Monday",
                 "every morning"
               ],
-              "correctAnswers": [1]
+              "question": "Complète : She played tennis ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle phrase utilise « last week » ?",
+              "correctAnswers": [1],
               "explanation": "« Last week » se combine avec le prétérit, par exemple « walked ».",
+              "id": "q6",
               "options": [
                 "I walk last week.",
                 "I walked last week.",
                 "I will walk last week.",
                 "I am walking last week."
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase utilise « last week » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : We visited the zoo ___.",
+              "correctAnswers": [1],
               "explanation": "Visited + last week = semaine passée.",
+              "id": "q7",
               "options": ["next week", "last week", "every week", "this week"],
-              "correctAnswers": [1]
+              "question": "Complète : We visited the zoo ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Yesterday » va avec quel temps ?",
+              "correctAnswers": [1],
               "explanation": "Yesterday exige le prétérit (was/were ou -ed).",
+              "id": "q8",
               "options": [
                 "présent simple",
                 "prétérit",
                 "futur",
                 "present perfect"
               ],
-              "correctAnswers": [1]
+              "question": "« Yesterday » va avec quel temps ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Choisis le marqueur pour une action d'hier.",
+              "correctAnswers": [1],
               "explanation": "Yesterday = hier uniquement.",
+              "id": "q9",
               "options": ["last year", "yesterday", "today", "soon"],
-              "correctAnswers": [1]
+              "question": "Choisis le marqueur pour une action d'hier.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : They were at home ___.",
+              "correctAnswers": [0],
               "explanation": "Were + yesterday = état d'hier.",
+              "id": "q10",
               "options": ["yesterday", "tomorrow", "now", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : They were at home ___.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions parlent du passé récent ?",
+              "correctAnswers": [0, 1],
               "explanation": "Yesterday et last week sont des repères passés courants en 5e.",
+              "id": "q1",
               "options": ["yesterday", "last week", "next month", "right now"],
-              "correctAnswers": [0, 1]
+              "question": "Quelles expressions parlent du passé récent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction : « la semaine dernière »",
+              "correctAnswers": [1],
               "explanation": "Last week = la semaine dernière.",
+              "id": "q2",
               "options": ["this week", "last week", "next week", "a week"],
-              "correctAnswers": [1]
+              "question": "Traduction : « la semaine dernière »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : ___ , I watched a film.",
+              "correctAnswers": [0],
               "explanation": "Yesterday en début de phrase, virgule après.",
+              "id": "q3",
               "options": ["Yesterday", "Tomorrow", "Every day", "Soon"],
-              "correctAnswers": [0]
+              "question": "Complète : ___ , I watched a film.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel marqueur ne convient pas avec « was » ?",
+              "correctAnswers": [2],
               "explanation": "Tomorrow est futur, pas avec was.",
+              "id": "q4",
               "options": ["yesterday", "last week", "tomorrow", "last Monday"],
-              "correctAnswers": [2]
+              "question": "Quel marqueur ne convient pas avec « was » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : He cleaned his room ___.",
+              "correctAnswers": [0],
               "explanation": "Cleaned + yesterday.",
+              "id": "q5",
               "options": ["yesterday", "next day", "always", "later"],
-              "correctAnswers": [0]
+              "question": "Complète : He cleaned his room ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Last » devant une période indique :",
+              "correctAnswers": [1],
               "explanation": "Last + week/month = la période précédente.",
+              "id": "q6",
               "options": [
                 "la prochaine",
                 "la dernière passée",
                 "maintenant",
                 "jamais"
               ],
-              "correctAnswers": [1]
+              "question": "« Last » devant une période indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : I walked to school ___ morning. (hier matin)",
+              "correctAnswers": [0],
               "explanation": "Yesterday morning = hier matin.",
+              "id": "q7",
               "options": ["yesterday", "tomorrow", "every", "next"],
-              "correctAnswers": [0]
+              "question": "Complète : I walked to school ___ morning. (hier matin)",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : We played football ___.",
+              "correctAnswers": [0],
               "explanation": "Last week pour une action la semaine passée.",
+              "id": "q8",
               "options": ["last week", "next week", "this week", "every week"],
-              "correctAnswers": [0]
+              "question": "Complète : We played football ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle phrase est incohérente ?",
+              "correctAnswers": [2],
               "explanation": "Tomorrow n'accompagne pas le prétérit played.",
+              "id": "q9",
               "options": [
                 "I played yesterday.",
                 "I played last week.",
                 "I played tomorrow.",
                 "I played on Monday."
               ],
-              "correctAnswers": [2]
+              "question": "Quelle phrase est incohérente ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : ___ week, she was ill.",
+              "correctAnswers": [0],
               "explanation": "Last week she was ill.",
+              "id": "q10",
               "options": ["Last", "Next", "This", "Every"],
-              "correctAnswers": [0]
+              "question": "Complète : ___ week, she was ill.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels marqueurs se placent avec un verbe au passé ?",
+              "correctAnswers": [0, 1],
               "explanation": "Yesterday et last week décrivent un moment passé.",
+              "id": "q1",
               "options": ["yesterday", "last week", "now", "later"],
-              "correctAnswers": [0, 1]
+              "question": "Quels marqueurs se placent avec un verbe au passé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : It rained ___.",
+              "correctAnswers": [0],
               "explanation": "Rained + yesterday.",
+              "id": "q2",
               "options": ["yesterday", "tomorrow", "soon", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : It rained ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Différence : yesterday vs today",
+              "correctAnswers": [1],
               "explanation": "Yesterday = jour passé ; today = aujourd'hui.",
+              "id": "q3",
               "options": [
                 "même jour",
                 "jour passé vs présent",
                 "futur",
                 "semaine"
               ],
-              "correctAnswers": [1]
+              "question": "Différence : yesterday vs today",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : My friends visited me ___.",
+              "correctAnswers": [0],
               "explanation": "Visited + last week.",
+              "id": "q4",
               "options": ["last week", "next week", "now", "today morning"],
-              "correctAnswers": [0]
+              "question": "Complète : My friends visited me ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Où mettre « last week » ?",
+              "correctAnswers": [1],
               "explanation": "En fin : I was busy last week.",
+              "id": "q5",
               "options": [
                 "I last week was busy.",
                 "I was busy last week.",
                 "Last week I busy was.",
                 "I was last week busy always."
               ],
-              "correctAnswers": [1]
+              "question": "Où mettre « last week » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : ___ , the weather was cold.",
+              "correctAnswers": [0],
               "explanation": "Yesterday en tête avec virgule.",
+              "id": "q6",
               "options": ["Yesterday", "Tomorrow", "Always", "Often"],
-              "correctAnswers": [0]
+              "question": "Complète : ___ , the weather was cold.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Last night » correspond à :",
+              "correctAnswers": [1],
               "explanation": "Last night = la nuit dernière / hier soir.",
+              "id": "q7",
               "options": [
                 "ce soir",
                 "hier soir / nuit passée",
                 "demain soir",
                 "chaque soir"
               ],
-              "correctAnswers": [1]
+              "question": "« Last night » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : She listened to music ___.",
+              "correctAnswers": [0],
               "explanation": "Listened + last night.",
+              "id": "q8",
               "options": [
                 "last night",
                 "next night",
                 "every night future",
                 "now night"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : She listened to music ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quel mot est un marqueur de temps passé ?",
+              "correctAnswers": [0],
               "explanation": "Last week indique le passé.",
+              "id": "q9",
               "options": ["last week", "next week", "today", "now"],
-              "correctAnswers": [0]
+              "question": "Quel mot est un marqueur de temps passé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : They were on holiday ___.",
+              "correctAnswers": [0],
               "explanation": "Were + last week.",
+              "id": "q10",
               "options": ["last week", "next week", "always", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : They were on holiday ___.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases contiennent « last » + période ?",
+              "correctAnswers": [0, 1],
               "explanation": "Last week / last Monday = période passée.",
+              "id": "q1",
               "options": [
                 "last week",
                 "last Monday",
                 "next week",
                 "every Monday"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases contiennent « last » + période ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : I was with him ___. (lundi dernier)",
+              "correctAnswers": [0],
               "explanation": "« Last Monday » signifie lundi dernier.",
+              "id": "q2",
               "options": [
                 "last Monday",
                 "next Monday",
                 "every Monday",
                 "Monday tomorrow"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : I was with him ___. (lundi dernier)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Last Sunday » signifie :",
+              "correctAnswers": [1],
               "explanation": "Last + jour = ce jour dans le passé proche.",
+              "id": "q3",
               "options": [
                 "dimanche prochain",
                 "dimanche dernier",
                 "ce dimanche",
                 "chaque dimanche"
               ],
-              "correctAnswers": [1]
+              "question": "« Last Sunday » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : We played rugby ___.",
+              "correctAnswers": [0],
               "explanation": "Last Sunday + played.",
+              "id": "q4",
               "options": [
                 "last Sunday",
                 "next Sunday",
                 "this Sunday future",
                 "always Sunday"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : We played rugby ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : She was absent ___.",
+              "correctAnswers": [0],
               "explanation": "Was + last week.",
+              "id": "q5",
               "options": ["last week", "next week", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : She was absent ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel marqueur complète : ___ , it was sunny.",
+              "correctAnswers": [0],
               "explanation": "Yesterday it was sunny.",
+              "id": "q6",
               "options": ["Yesterday", "Tomorrow", "Later", "Soon"],
-              "correctAnswers": [0]
+              "question": "Quel marqueur complète : ___ , it was sunny.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : He watched the match ___.",
+              "correctAnswers": [0],
               "explanation": "Last night + watched.",
+              "id": "q7",
               "options": ["last night", "next night", "now", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : He watched the match ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Traduction : « hier soir »",
+              "correctAnswers": [0],
               "explanation": "Last night ou yesterday evening ; ici last night.",
+              "id": "q8",
               "options": [
                 "last night",
                 "next night",
                 "this evening",
                 "every night"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « hier soir »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : The shop was closed ___.",
+              "correctAnswers": [0],
               "explanation": "Closed + yesterday.",
+              "id": "q9",
               "options": ["yesterday", "tomorrow", "now", "often"],
-              "correctAnswers": [0]
+              "question": "Complète : The shop was closed ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Last » ne s'utilise pas avec :",
+              "correctAnswers": [2],
               "explanation": "Next week est futur, pas last.",
+              "id": "q10",
               "options": ["week", "Monday", "next week", "year"],
-              "correctAnswers": [2]
+              "question": "« Last » ne s'utilise pas avec :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels marqueurs vont avec « was/were » ?",
+              "correctAnswers": [0, 1],
               "explanation": "Yesterday et last week situent un état passé.",
+              "id": "q1",
               "options": ["yesterday", "last week", "tomorrow", "next year"],
-              "correctAnswers": [0, 1]
+              "question": "Quels marqueurs vont avec « was/were » ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : I was at the beach ___.",
+              "correctAnswers": [0],
               "explanation": "Last week ou yesterday — last week fits.",
+              "id": "q2",
               "options": ["last week", "next week", "tomorrow", "always now"],
-              "correctAnswers": [0]
+              "question": "Complète : I was at the beach ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ordre correct :",
+              "correctAnswers": [0],
               "explanation": "Sujet + verbe passé + marqueur.",
+              "id": "q3",
               "options": [
                 "Yesterday I was happy.",
                 "I happy was yesterday.",
                 "Was I yesterday happy always.",
                 "I was yesterday happy always wrong"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre correct :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : ___ week we were in Scotland.",
+              "correctAnswers": [0],
               "explanation": "Last week we were...",
+              "id": "q4",
               "options": ["Last", "Next", "This", "Every"],
-              "correctAnswers": [0]
+              "question": "Complète : ___ week we were in Scotland.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : They cooked dinner ___.",
+              "correctAnswers": [0],
               "explanation": "Cooked + yesterday.",
+              "id": "q5",
               "options": ["yesterday", "tomorrow", "later", "next"],
-              "correctAnswers": [0]
+              "question": "Complète : They cooked dinner ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quelle question cite un marqueur passé ?",
+              "correctAnswers": [1],
               "explanation": "Were you there yesterday ?",
+              "id": "q6",
               "options": [
                 "Are you there yesterday?",
                 "Were you there yesterday?",
                 "Will you there yesterday?",
                 "Do you there yesterday?"
               ],
-              "correctAnswers": [1]
+              "question": "Quelle question cite un marqueur passé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : She opened the door ___.",
+              "correctAnswers": [0],
               "explanation": "Opened + last night.",
+              "id": "q7",
               "options": ["last night", "next night", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : She opened the door ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Yesterday afternoon » =",
+              "correctAnswers": [0],
               "explanation": "Hier après-midi.",
+              "id": "q8",
               "options": [
                 "hier après-midi",
                 "demain après-midi",
                 "cet après-midi",
                 "chaque après-midi"
               ],
-              "correctAnswers": [0]
+              "question": "« Yesterday afternoon » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : We talked ___.",
+              "correctAnswers": [0],
               "explanation": "Talked + yesterday afternoon.",
+              "id": "q9",
               "options": [
                 "yesterday afternoon",
                 "tomorrow afternoon",
                 "now afternoon",
                 "every afternoon future"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : We talked ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Quel marqueur indique que l'action n'est pas aujourd'hui ?",
+              "correctAnswers": [0],
               "explanation": "« Yesterday » place l'action la veille du jour present.",
+              "id": "q10",
               "options": ["yesterday", "tomorrow", "next week", "always"],
-              "correctAnswers": [0]
+              "question": "Quel marqueur indique que l'action n'est pas aujourd'hui ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles fins de phrase sont des marqueurs passés ?",
+              "correctAnswers": [0, 2],
               "explanation": "Yesterday et last week en fin de phrase.",
+              "id": "q1",
               "options": [
                 "... yesterday.",
                 "... tomorrow.",
                 "... last week.",
                 "... next Monday."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles fins de phrase sont des marqueurs passés ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : The cat was outside ___.",
+              "correctAnswers": [0],
               "explanation": "Was + yesterday.",
+              "id": "q2",
               "options": ["yesterday", "tomorrow", "next", "always future"],
-              "correctAnswers": [0]
+              "question": "Complète : The cat was outside ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Sens de « last weekend » :",
+              "correctAnswers": [1],
               "explanation": "Last weekend = le week-end dernier.",
+              "id": "q3",
               "options": [
                 "week-end prochain",
                 "week-end passé",
                 "ce week-end",
                 "chaque week-end"
               ],
-              "correctAnswers": [1]
+              "question": "Sens de « last weekend » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : I played video games ___.",
+              "correctAnswers": [0],
               "explanation": "Played + last weekend.",
+              "id": "q4",
               "options": [
                 "last weekend",
                 "next weekend",
                 "this weekend only future",
                 "now"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : I played video games ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : It was windy ___.",
+              "correctAnswers": [0],
               "explanation": "Was + last week.",
+              "id": "q5",
               "options": [
                 "last week",
                 "next week",
                 "today only if past context",
                 "tomorrow"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : It was windy ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quel marqueur est le plus précis pour « hier » ?",
+              "correctAnswers": [0],
               "explanation": "Yesterday = exactement le jour précédent.",
+              "id": "q6",
               "options": ["yesterday", "last week", "last year", "always"],
-              "correctAnswers": [0]
+              "question": "Quel marqueur est le plus précis pour « hier » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : Ben and I were partners ___.",
+              "correctAnswers": [0],
               "explanation": "Were + yesterday in class.",
+              "id": "q7",
               "options": ["yesterday", "tomorrow", "next class", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : Ben and I were partners ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : She visited London ___.",
+              "correctAnswers": [0],
               "explanation": "Visited + last week.",
+              "id": "q8",
               "options": ["last week", "next week", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : She visited London ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase correcte avec marqueur :",
+              "correctAnswers": [1],
               "explanation": "Marqueur + verbe passé cohérent.",
+              "id": "q9",
               "options": [
                 "Last week I play.",
                 "Last week I played.",
                 "Last week I playing.",
                 "Last week I plays."
               ],
-              "correctAnswers": [1]
+              "question": "Phrase correcte avec marqueur :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : ___ , we were late.",
+              "correctAnswers": [0],
               "explanation": "Yesterday, we were late.",
+              "id": "q10",
               "options": ["Yesterday", "Tomorrow", "Next", "Soon"],
-              "correctAnswers": [0]
+              "question": "Complète : ___ , we were late.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots français correspondent à des marqueurs anglais passés ?",
+              "correctAnswers": [0, 2],
               "explanation": "Hier = yesterday ; semaine dernière = last week.",
+              "id": "q1",
               "options": [
                 "hier → yesterday",
                 "demain → yesterday",
                 "semaine dernière → last week",
                 "semaine prochaine → last week"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots français correspondent à des marqueurs anglais passés ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Traduction : « Nous sommes allés au parc la semaine dernière. » (5e: walked)",
+              "correctAnswers": [1],
               "explanation": "We walked to the park last week.",
+              "id": "q2",
               "options": [
                 "We walk to the park last week.",
                 "We walked to the park last week.",
                 "We walking last week.",
                 "We walked next week."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « Nous sommes allés au parc la semaine dernière. » (5e: walked)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : He was tired ___.",
+              "correctAnswers": [0],
               "explanation": "Tired + yesterday.",
+              "id": "q3",
               "options": ["yesterday", "tomorrow", "now", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : He was tired ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Last month » indique :",
+              "correctAnswers": [1],
               "explanation": "Le mois calendaire précédent.",
+              "id": "q4",
               "options": [
                 "mois prochain",
                 "mois passé",
                 "ce mois",
                 "chaque mois futur"
               ],
-              "correctAnswers": [1]
+              "question": "« Last month » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : They cleaned the kitchen ___.",
+              "correctAnswers": [0],
               "explanation": "Cleaned + last month.",
+              "id": "q5",
               "options": ["last month", "next month", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : They cleaned the kitchen ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : I helped my dad ___.",
+              "correctAnswers": [0],
               "explanation": "Helped + yesterday.",
+              "id": "q6",
               "options": ["yesterday", "tomorrow", "later", "next"],
-              "correctAnswers": [0]
+              "question": "Complète : I helped my dad ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quel marqueur suit « was » ?",
+              "correctAnswers": [0],
               "explanation": "Was yesterday / was last week.",
+              "id": "q7",
               "options": ["yesterday", "tomorrow", "next day", "soon"],
-              "correctAnswers": [0]
+              "question": "Quel marqueur suit « was » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : We watched the news ___.",
+              "correctAnswers": [0],
               "explanation": "Watched + last night.",
+              "id": "q8",
               "options": [
                 "last night",
                 "next night",
                 "every future",
                 "now only"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : We watched the news ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Erreur courante :",
+              "correctAnswers": [1],
               "explanation": "On ne met pas « yesterday » avec un verbe au présent.",
+              "id": "q9",
               "options": [
                 "I played yesterday.",
                 "I play yesterday.",
                 "She was here yesterday.",
                 "They visited us last week."
               ],
-              "correctAnswers": [1]
+              "question": "Erreur courante :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : The test was easy ___.",
+              "correctAnswers": [0],
               "explanation": "Was + last week.",
+              "id": "q10",
               "options": ["last week", "next week", "tomorrow", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : The test was easy ___.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels marqueurs conviennent après un verbe en -ed ?",
+              "correctAnswers": [0, 1],
               "explanation": "-ed + yesterday ou last week.",
+              "id": "q1",
               "options": ["yesterday", "last week", "tomorrow", "now"],
-              "correctAnswers": [0, 1]
+              "question": "Quels marqueurs conviennent après un verbe en -ed ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : She painted her room ___.",
+              "correctAnswers": [0],
               "explanation": "Painted + last week.",
+              "id": "q2",
               "options": ["last week", "next week", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : She painted her room ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Choisis le marqueur pour une histoire sur lundi dernier :",
+              "correctAnswers": [0],
               "explanation": "Last Monday.",
+              "id": "q3",
               "options": [
                 "last Monday",
                 "next Monday",
                 "every Monday only present",
                 "Monday tomorrow"
               ],
-              "correctAnswers": [0]
+              "question": "Choisis le marqueur pour une histoire sur lundi dernier :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : I was sick ___. (hier)",
+              "correctAnswers": [0],
               "explanation": "Was sick yesterday.",
+              "id": "q4",
               "options": ["yesterday", "tomorrow", "next", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : I was sick ___. (hier)",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle phrase utilise « last week » correctement ?",
+              "correctAnswers": [0],
               "explanation": "« Last week » exige un verbe au prétérit, comme « played ».",
+              "id": "q5",
               "options": [
                 "We played well last week.",
                 "We play well last week.",
                 "We played next week.",
                 "We playing last week."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase utilise « last week » correctement ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Yesterday » en début de phrase :",
+              "correctAnswers": [0],
               "explanation": "On écrit « Yesterday, » puis le sujet et le verbe au passé.",
+              "id": "q6",
               "options": [
                 "Yesterday, I walked.",
                 "Yesterday I walk.",
                 "Yesterday, I walk.",
                 "Yesterday, I walking."
               ],
-              "correctAnswers": [0]
+              "question": "« Yesterday » en début de phrase :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : They were friends ___.",
+              "correctAnswers": [0],
               "explanation": "Were + last year ok for marker - last year is past marker like last week.",
+              "id": "q7",
               "options": ["last year", "next year", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : They were friends ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Complète : He started work ___.",
+              "correctAnswers": [0],
               "explanation": "Started + yesterday.",
+              "id": "q8",
               "options": ["yesterday", "tomorrow", "later", "next"],
-              "correctAnswers": [0]
+              "question": "Complète : He started work ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Quelle paire marqueur + verbe est correcte ?",
+              "correctAnswers": [0],
               "explanation": "Last week + walked.",
+              "id": "q9",
               "options": [
                 "last week / walked",
                 "last week / walk",
                 "tomorrow / walked",
                 "now / walked yesterday"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle paire marqueur + verbe est correcte ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : We listened in class ___.",
+              "correctAnswers": [0],
               "explanation": "Listened + yesterday.",
+              "id": "q10",
               "options": [
                 "yesterday",
                 "tomorrow",
                 "next class",
                 "always future"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : We listened in class ___.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases mélangent passé et marqueur correctement ?",
+              "correctAnswers": [0, 2],
               "explanation": "Verbe passé + yesterday/last week.",
+              "id": "q1",
               "options": [
                 "I walked yesterday.",
                 "I walk yesterday.",
                 "She was happy last week.",
                 "She is happy last week."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases mélangent passé et marqueur correctement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : ___ week, it rained a lot.",
+              "correctAnswers": [0],
               "explanation": "Last week it rained.",
+              "id": "q2",
               "options": ["Last", "Next", "This", "Every"],
-              "correctAnswers": [0]
+              "question": "Complète : ___ week, it rained a lot.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : My cousins visited ___.",
+              "correctAnswers": [0],
               "explanation": "Visited + yesterday.",
+              "id": "q3",
               "options": ["yesterday", "tomorrow", "soon", "next"],
-              "correctAnswers": [0]
+              "question": "Complète : My cousins visited ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Complète : I was born in Paris — pas marqueur — choose: She lived there ___.",
+              "correctAnswers": [0],
               "explanation": "Lived + last year.",
+              "id": "q4",
               "options": ["last year", "next year", "now", "tomorrow"],
-              "correctAnswers": [0]
+              "question": "Complète : I was born in Paris — pas marqueur — choose: She lived there ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : The bus was late ___.",
+              "correctAnswers": [0],
               "explanation": "Was late yesterday.",
+              "id": "q5",
               "options": ["yesterday", "tomorrow", "always future", "next"],
-              "correctAnswers": [0]
+              "question": "Complète : The bus was late ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Traduction : « Il a regardé la télé hier. »",
+              "correctAnswers": [1],
               "explanation": "He watched TV yesterday.",
+              "id": "q6",
               "options": [
                 "He watches TV yesterday.",
                 "He watched TV yesterday.",
                 "He watch TV yesterday.",
                 "He watched TV tomorrow."
               ],
-              "correctAnswers": [1]
+              "question": "Traduction : « Il a regardé la télé hier. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : We posted photos online ___.",
+              "correctAnswers": [0],
               "explanation": "Posted + last week.",
+              "id": "q7",
               "options": ["last week", "next week", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : We posted photos online ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quel marqueur est le plus large (plus long que hier) ?",
+              "correctAnswers": [1],
               "explanation": "Last week couvre sept jours passés.",
+              "id": "q8",
               "options": ["yesterday", "last week", "last night", "today"],
-              "correctAnswers": [1]
+              "question": "Quel marqueur est le plus large (plus long que hier) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : You were quiet ___.",
+              "correctAnswers": [0],
               "explanation": "Were quiet yesterday.",
+              "id": "q9",
               "options": ["yesterday", "tomorrow", "next", "always"],
-              "correctAnswers": [0]
+              "question": "Complète : You were quiet ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Complète : They played chess ___.",
+              "correctAnswers": [0],
               "explanation": "Played + last Sunday.",
+              "id": "q10",
               "options": [
                 "last Sunday",
                 "next Sunday",
                 "this Sunday only",
                 "always"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : They played chess ___.",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments forment une phrase passée complète en 5e ?",
+              "correctAnswers": [0, 2],
               "explanation": "Sujet + was/were ou -ed + marqueur yesterday/last week.",
+              "id": "q1",
               "options": [
                 "I / was / yesterday",
                 "I / am / yesterday",
                 "We / played / last week",
                 "We / play / last week"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels éléments forment une phrase passée complète en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Complète : ___ , my phone was broken.",
+              "correctAnswers": [0],
               "explanation": "Yesterday, my phone was broken.",
+              "id": "q2",
               "options": ["Yesterday", "Tomorrow", "Next", "Soon"],
-              "correctAnswers": [0]
+              "question": "Complète : ___ , my phone was broken.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Complète : She answered the email ___.",
+              "correctAnswers": [0],
               "explanation": "Answered + last week.",
+              "id": "q3",
               "options": ["last week", "next week", "now", "tomorrow"],
-              "correctAnswers": [0]
+              "question": "Complète : She answered the email ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Rappel : « last week » + verbe au",
+              "correctAnswers": [1],
               "explanation": "Prétérit simple.",
+              "id": "q4",
               "options": ["présent", "prétérit", "futur", "infinitif"],
-              "correctAnswers": [1]
+              "question": "Rappel : « last week » + verbe au",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : We were on a trip ___.",
+              "correctAnswers": [0],
               "explanation": "Were + last week.",
+              "id": "q5",
               "options": ["last week", "next week", "tomorrow", "now"],
-              "correctAnswers": [0]
+              "question": "Complète : We were on a trip ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : He walked the dog ___.",
+              "correctAnswers": [0],
               "explanation": "Walked + yesterday morning.",
+              "id": "q6",
               "options": [
                 "yesterday morning",
                 "tomorrow morning",
                 "next morning",
                 "always"
               ],
-              "correctAnswers": [0]
+              "question": "Complète : He walked the dog ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Complète : I visited my uncle ___.",
+              "correctAnswers": [0],
               "explanation": "Visited + last weekend.",
+              "id": "q7",
               "options": ["last weekend", "next weekend", "now", "soon"],
-              "correctAnswers": [0]
+              "question": "Complète : I visited my uncle ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase utilise deux idées 5e (marqueur + passé) ?",
+              "correctAnswers": [0],
               "explanation": "Last week they were happy.",
+              "id": "q8",
               "options": [
                 "Last week they were happy.",
                 "Last week they are happy.",
                 "Next week they were happy.",
                 "They happy last week were."
               ],
-              "correctAnswers": [0]
+              "question": "Quelle phrase utilise deux idées 5e (marqueur + passé) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Complète : The lesson started late ___.",
+              "correctAnswers": [0],
               "explanation": "Started + yesterday.",
+              "id": "q9",
               "options": ["yesterday", "tomorrow", "later", "next"],
-              "correctAnswers": [0]
+              "question": "Complète : The lesson started late ___.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour parler d'hier en anglais, on dit surtout :",
+              "correctAnswers": [0],
               "explanation": "Yesterday est le marqueur clé de ce chapitre.",
+              "id": "q10",
               "options": ["yesterday", "tomorrow", "now", "always"],
-              "correctAnswers": [0]
+              "question": "Pour parler d'hier en anglais, on dit surtout :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Marqueurs de temps"
     }
-  ]
+  ],
+  "year": "5e"
 }

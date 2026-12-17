@@ -145,6 +145,25 @@ describe("statistiques Quizzly", () => {
     });
   });
 
+  it("compte les matières pratiquées quand subjects est vide (toutes matières actives)", () => {
+    const lignes = [
+      ligne({ matiereId: "mathematiques", quizId: "q1" }),
+      ligne({ matiereId: "francais", quizId: "q2" }),
+      ligne({ matiereId: "svt", quizId: "q3" }),
+    ];
+    const contexte = contexteDepuisStatistiques(
+      { ...entree, sujets: [] },
+      lignes
+    );
+    expect(contexte.matieresSuivies).toBe(3);
+
+    const aucuneLigne = contexteDepuisStatistiques(
+      { ...entree, sujets: [] },
+      []
+    );
+    expect(aucuneLigne.matieresSuivies).toBe(0);
+  });
+
   it("décale les jours civils et libelle les semaines ISO", () => {
     expect(decalerJour("2026-01-01", -1)).toBe("2025-12-31");
     expect(decalerJour("2026-03-01", 1)).toBe("2026-03-02");

@@ -240,7 +240,10 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
       expect(usageRes.exitCode).toBe(0)
       expect(usageRes.stdout).not.toContain(jwt)
       expect(usageRes.stdout).toContain("Forfait : Pro")
-      expect(usageRes.stdout).toContain("Utilisation de l’IA (Forfait Pro) : 1 % consommé")
+      expect(usageRes.stdout).toContain("Utilisation de l’IA (Forfait Pro) : [░░░░░░░░░░░░] 1 %")
+      expect(usageRes.stdout).not.toContain("jetons")
+      expect(usageRes.stdout).not.toContain("req")
+      expect(usageRes.stdout).not.toContain("fichier")
       expect(usageRes.stdout).toContain("Réinitialisation hebdomadaire : 2026-12-20T00:00:00Z")
 
       const logoutRes = await runCli(["logout"], env)

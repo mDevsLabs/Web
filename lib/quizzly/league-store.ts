@@ -10,7 +10,7 @@
 import "server-only";
 
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { dbReady, getDb } from "@/lib/db/queries";
+import { dbReady, getDb, getHttpDb } from "@/lib/db/queries";
 import {
   quizzlyLeagueClosure,
   quizzlyLeagueCohort,
@@ -33,6 +33,7 @@ import {
   semaineSuivante,
   seuilsLigue,
 } from "@/lib/quizzly/leagues";
+import { notifierClotureLigueQuizzly } from "@/lib/quizzly/notifications";
 import {
   jourParis,
   normaliserCosmetiques,
@@ -84,7 +85,7 @@ export async function cloreLiguesEchues(
 
 async function cloreProchaine(courante: string): Promise<string | null> {
   await dbReady();
-  return getDb().transaction(async (tx) => {
+  const outcome = await getDb().transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${VERROU}))`);
     const semaines = await tx
       .selectDistinct({ weekKey: quizzlyLeagueSeat.weekKey })
@@ -116,10 +117,17 @@ async function cloreProchaine(courante: string): Promise<string | null> {
       )
       .where(eq(quizzlyLeagueSeat.weekKey, weekKey));
     const parCohorte = new Map<string, MembreCohorte[]>();
+    const ancienParId = new Map<
+      string,
+      { league: LeagueId; shield: boolean }
+    >();
     for (const siege of sieges) {
+      const oldLeague = ligueOuBronze(siege.league);
+      const hasShield = siege.shield === weekKey;
+      ancienParId.set(siege.userId, { league: oldLeague, shield: hasShield });
       const membre: MembreCohorte = {
-        league: ligueOuBronze(siege.league),
-        shield: siege.shield === weekKey,
+        league: oldLeague,
+        shield: hasShield,
         totalXp: siege.totalXp,
         userId: siege.userId,
         weeklyXp: siege.weeklyXp,
@@ -182,8 +190,30 @@ async function cloreProchaine(courante: string): Promise<string | null> {
       .insert(quizzlyLeagueClosure)
       .values({ weekKey })
       .onConflictDoNothing();
-    return weekKey;
+
+    const notifications = [...destinations.entries()].map(
+      ([userId, newLeague]) => {
+        const prev = ancienParId.get(userId);
+        return {
+          newLeague,
+          oldLeague: prev?.league ?? "bronze",
+          shieldSaved: Boolean(prev?.shield && newLeague === prev.league),
+          userId,
+          weekKey,
+        };
+      }
+    );
+    return { notifications, weekKey };
   });
+
+  if (!outcome) {
+    return null;
+  }
+
+  for (const notif of outcome.notifications) {
+    await notifierClotureLigueQuizzly(notif);
+  }
+  return outcome.weekKey;
 }
 
 export async function assurerSiege(
@@ -191,6 +221,36 @@ export async function assurerSiege(
   maintenant = new Date()
 ): Promise<void> {
   const weekKey = semaineIso(jourParis(maintenant));
+  // Lecture légère avant tout verrou transactionnel : si le siège de la semaine
+  // existe déjà (99 % des appels), aucun verrou advisory ni transaction Neon n'est pris.
+  try {
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    let readDb: ReturnType<typeof getHttpDb> | ReturnType<typeof getDb>;
+    if (hasDbUrl && typeof getHttpDb === "function") {
+      readDb = getHttpDb();
+    } else {
+      await dbReady();
+      readDb = getDb();
+    }
+    const [dejaPresent] = await readDb
+      .select({ userId: quizzlyLeagueSeat.userId })
+      .from(quizzlyLeagueSeat)
+      .where(
+        and(
+          eq(quizzlyLeagueSeat.userId, userId),
+          eq(quizzlyLeagueSeat.weekKey, weekKey)
+        )
+      )
+      .limit(1);
+    if (dejaPresent) {
+      return;
+    }
+  } catch {
+    // Repli vers le chemin transactionnel complet ci-dessous
+  }
+
   await dbReady();
   await getDb().transaction(async (tx) => {
     await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${VERROU}))`);

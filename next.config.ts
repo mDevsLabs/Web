@@ -296,11 +296,13 @@ const nextConfig: NextConfig = {
   // Sans ces entrées, un build tracé (standalone) les oublierait et les
   // pages seraient vides. Les clés sont triées : Biome l'exige.
   outputFileTracingIncludes: {
+    "/api/site/search": ["./apps/site/docs/**/*"],
     "/changelog": ["./CHANGELOG.md"],
     "/site": ["./apps/site/docs/news/**"],
     "/site/changelog": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
     "/site/changelog/mai": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
     "/site/changelog/msearch": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
+    "/site/docs": ["./apps/site/docs/documentation/**/*"],
     // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
     "/site/models": ["./apps/site/docs/*/README.md"],
     "/site/models/[id]": ["./apps/site/docs/*/README.md"],

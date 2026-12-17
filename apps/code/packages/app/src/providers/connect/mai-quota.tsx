@@ -111,7 +111,7 @@ export const MaiQuotaSections: Component<{
       />
 
       <MaiQuotaRow
-        title={`Génération d'images (${props.usage.images?.usedToday ?? 0} / ${props.usage.images?.dailyLimit ?? 0})`}
+        title="Génération d'images"
         tierLabel={tierLabel()}
         percent={props.usage.images?.percent ?? 0}
         resetLabel={imagesReset() ? `Réinitialisation automatique : ${imagesReset()}` : "Réinitialisation quotidienne"}
@@ -120,7 +120,7 @@ export const MaiQuotaSections: Component<{
       />
 
       <MaiQuotaRow
-        title={`Audio & Synthèse vocale (${props.usage.speech?.requestsCount ?? 0} req${typeof props.usage.speech?.transcriptionDailyMinutesLimit === "number" ? ` · ${props.usage.speech.transcriptionDailyMinutesLimit} min/j` : ""})`}
+        title="Audio & Synthèse vocale"
         tierLabel={tierLabel()}
         percent={props.usage.speech?.percent ?? 0}
         resetLabel={speechReset() ? `Réinitialisation hebdomadaire : ${speechReset()}` : null}
@@ -129,7 +129,7 @@ export const MaiQuotaSections: Component<{
 
       <MaiQuotaRow
         title="Stockage cloud"
-        tierLabel={`${props.usage.storage?.filesCount ?? 0} fichier${(props.usage.storage?.filesCount ?? 0) > 1 ? "s" : ""}`}
+        tierLabel={tierLabel()}
         percent={props.usage.storage?.percent ?? 0}
         dangerAt={props.usage.storage?.overLimit ? 0 : 90}
         compact={props.compact}

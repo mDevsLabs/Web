@@ -1,2463 +1,2504 @@
 {
+  "flashcards": [
+    {
+      "answer": "Le russe n'a pas d'article défini ou indéfini / Le genre du nom compte pour accorder certains mots",
+      "hint": "Le russe n'utilise pas d'articles comme « le » ou « un », mais les noms ont un genre.",
+      "id": "5e-russe-04-fc-1",
+      "question": "Quelles affirmations sur les articles en russe sont correctes ?"
+    },
+    {
+      "answer": "стол (stol) / дом (dom)",
+      "hint": "Стол (stol) et дом (dom) sont masculins ; книга (kniga) est féminin.",
+      "id": "5e-russe-04-fc-2",
+      "question": "Quels noms sont masculins ?"
+    },
+    {
+      "answer": "книга (kniga) / школа (shkola)",
+      "hint": "Книга (kniga) et школа (shkola) sont féminins.",
+      "id": "5e-russe-04-fc-3",
+      "question": "Quels mots sont féminins ?"
+    },
+    {
+      "answer": "море (more) / окно (okno)",
+      "hint": "Море (more) et окно (okno) sont neutres.",
+      "id": "5e-russe-04-fc-4",
+      "question": "Quels mots sont neutres ?"
+    }
+  ],
   "id": "5e-russe-04",
-  "year": "5e",
-  "subject": "russe",
-  "title": "La grammaire du russe",
   "order": 4,
+  "subject": "russe",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Accords et articles » et « Phrases simples »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Accords et articles",
+      "Unité 2 — Phrases simples",
+      "Le russe n'utilise pas d'articles comme « le » ou « un », mais les noms ont un genre.",
+      "Стол (stol) et дом (dom) sont masculins ; книга (kniga) est féminin.",
+      "Книга (kniga) et школа (shkola) sont féminins."
+    ],
+    "summary": "Synthèse de Russe (5e) sur « La grammaire du russe » : Accords et articles et Phrases simples.",
+    "title": "La grammaire du russe"
+  },
+  "title": "La grammaire du russe",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Accords et articles",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles affirmations sur les articles en russe sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Le russe n'utilise pas d'articles comme « le » ou « un », mais les noms ont un genre.",
+              "id": "q1",
               "options": [
                 "Le russe n'a pas d'article défini ou indéfini",
                 "On place « le » devant chaque nom",
                 "Le genre du nom compte pour accorder certains mots",
                 "Tous les noms russes sont masculins"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles affirmations sur les articles en russe sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "En français on dit « la table » ; en russe стол (stol) se dit comment ?",
+              "correctAnswers": [0],
               "explanation": "On dit simplement стол (stol), sans article.",
+              "id": "q2",
               "options": [
                 "стол (stol)",
                 "la стол (stol)",
                 "un стол (stol)",
                 "le стол (stol)"
               ],
-              "correctAnswers": [0]
+              "question": "En français on dit « la table » ; en russe стол (stol) se dit comment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Quel mot est masculin ?",
+              "correctAnswers": [0],
               "explanation": "Стол (stol) « table » est un nom masculin.",
+              "id": "q3",
               "options": [
                 "стол (stol)",
                 "книга (kniga)",
                 "море (more)",
                 "это (eto)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot est masculin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Quel mot est féminin ?",
+              "correctAnswers": [1],
               "explanation": "Книга (kniga) « livre » est un nom féminin.",
+              "id": "q4",
               "options": [
                 "стол (stol)",
                 "книга (kniga)",
                 "море (more)",
                 "он (on)"
               ],
-              "correctAnswers": [1]
+              "question": "Quel mot est féminin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel mot est neutre ?",
+              "correctAnswers": [2],
               "explanation": "Море (more) « mer » est un nom neutre.",
+              "id": "q5",
               "options": [
                 "книга (kniga)",
                 "стол (stol)",
                 "море (more)",
                 "ты (ty)"
               ],
-              "correctAnswers": [2]
+              "question": "Quel mot est neutre ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pour accorder un adjectif en russe, on regarde surtout…",
+              "correctAnswers": [0],
               "explanation": "L'adjectif s'accorde en genre (et nombre) avec le nom qu'il décrit.",
+              "id": "q6",
               "options": [
                 "le genre du nom",
                 "la présence d'un article",
                 "l'heure de la phrase",
                 "la traduction française"
               ],
-              "correctAnswers": [0]
+              "question": "Pour accorder un adjectif en russe, on regarde surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Большой стол » (bol'shoy stol) décrit…",
+              "correctAnswers": [0],
               "explanation": "Bol'shoy est à la forme masculine pour accompagner стол (stol).",
+              "id": "q7",
               "options": [
                 "une grande table (masculin)",
                 "une grande mer",
                 "un grand livre",
                 "cette table sans adjectif"
               ],
-              "correctAnswers": [0]
+              "question": "« Большой стол » (bol'shoy stol) décrit…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Большая книга » (bol'shaya kniga) montre un accord…",
+              "correctAnswers": [0],
               "explanation": "Bol'shaya est la forme féminine devant книга (kniga).",
+              "id": "q8",
               "options": ["féminin", "masculin", "neutre", "sans genre"],
-              "correctAnswers": [0]
+              "question": "« Большая книга » (bol'shaya kniga) montre un accord…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En russe, le genre se voit souvent…",
+              "correctAnswers": [0],
               "explanation": "La terminaison du nom donne souvent un indice (consonne, -a, -e…).",
+              "id": "q9",
               "options": [
                 "à la fin du mot",
                 "avant un article",
                 "dans le verbe « être »",
                 "uniquement à l'oral"
               ],
-              "correctAnswers": [0]
+              "question": "En russe, le genre se voit souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lequel n'existe pas en russe comme en français ?",
+              "correctAnswers": [0],
               "explanation": "Il n'y a pas d'équivalent de « un » ou « une » devant le nom.",
+              "id": "q10",
               "options": [
                 "l'article indéfini",
                 "le genre",
                 "le nom commun",
                 "l'adjectif"
               ],
-              "correctAnswers": [0]
+              "question": "Lequel n'existe pas en russe comme en français ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels noms sont masculins ?",
+              "correctAnswers": [0, 2],
               "explanation": "Стол (stol) et дом (dom) sont masculins ; книга (kniga) est féminin.",
+              "id": "q1",
               "options": [
                 "стол (stol)",
                 "книга (kniga)",
                 "дом (dom)",
                 "море (more)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels noms sont masculins ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Стол (stol) signifie…",
+              "correctAnswers": [0],
               "explanation": "Stol = table, nom masculin.",
+              "id": "q2",
               "options": ["table", "livre", "mer", "maison"],
-              "correctAnswers": [0]
+              "question": "Стол (stol) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Un nom masculin se termine souvent par…",
+              "correctAnswers": [0],
               "explanation": "Beaucoup de masculins finissent par une consonne, comme стол (stol).",
+              "id": "q3",
               "options": [
                 "une consonne",
                 "toujours -a",
                 "toujours -ие",
                 "un article"
               ],
-              "correctAnswers": [0]
+              "question": "Un nom masculin se termine souvent par…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Новый стол » (novyy stol) : novyy est…",
+              "correctAnswers": [0],
               "explanation": "Novyy est la forme masculine de « nouveau ».",
+              "id": "q4",
               "options": [
                 "masculin",
                 "féminin",
                 "neutre",
                 "pluriel uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "« Новый стол » (novyy stol) : novyy est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel mot va avec « маленький » (malen'kiy) au masculin ?",
+              "correctAnswers": [0],
               "explanation": "Malen'kiy s'accorde avec un nom masculin comme дом (dom).",
+              "id": "q5",
               "options": [
                 "дом (dom)",
                 "книга (kniga)",
                 "море (more)",
                 "она (ona)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel mot va avec « маленький » (malen'kiy) au masculin ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Дом (dom) signifie…",
+              "correctAnswers": [0],
               "explanation": "Dom = maison, généralement masculin.",
+              "id": "q6",
               "options": ["maison", "mer", "livre", "elle"],
-              "correctAnswers": [0]
+              "question": "Дом (dom) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Sans article, « un stylo » se dit simplement…",
+              "correctAnswers": [0],
               "explanation": "On emploie le nom seul, par ex. ручка (ruchka) si on le connaît.",
+              "id": "q7",
               "options": [
                 "le nom seul",
                 "« un » + nom en russe",
                 "« le » + nom",
                 "deux articles"
               ],
-              "correctAnswers": [0]
+              "question": "Sans article, « un stylo » se dit simplement…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Le masculin aide surtout à…",
+              "correctAnswers": [0],
               "explanation": "Il permet de choisir la bonne forme d'adjectif ou de démonstratif.",
+              "id": "q8",
               "options": [
                 "accorder les mots liés",
                 "ajouter « le »",
                 "effacer le nom",
                 "traduire en anglais"
               ],
-              "correctAnswers": [0]
+              "question": "Le masculin aide surtout à…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Это стол » (eto stol) : стол est…",
+              "correctAnswers": [0],
               "explanation": "Стол reste masculin dans cette phrase simple.",
+              "id": "q9",
               "options": ["masculin", "féminin", "neutre", "sans nom"],
-              "correctAnswers": [0]
+              "question": "« Это стол » (eto stol) : стол est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Parmi ces mots, le masculin est…",
+              "correctAnswers": [0],
               "explanation": "Стул (stul) « chaise » est masculin.",
+              "id": "q10",
               "options": [
                 "стул (stul)",
                 "рука (ruka)",
                 "окно (okno)",
                 "это (eto)"
               ],
-              "correctAnswers": [0]
+              "question": "Parmi ces mots, le masculin est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont féminins ?",
+              "correctAnswers": [0, 2],
               "explanation": "Книга (kniga) et школа (shkola) sont féminins.",
+              "id": "q1",
               "options": [
                 "книга (kniga)",
                 "стол (stol)",
                 "школа (shkola)",
                 "море (more)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots sont féminins ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Книга (kniga) signifie…",
+              "correctAnswers": [0],
               "explanation": "Kniga = livre, nom féminin.",
+              "id": "q2",
               "options": ["livre", "table", "mer", "je"],
-              "correctAnswers": [0]
+              "question": "Книга (kniga) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Beaucoup de noms féminins finissent par…",
+              "correctAnswers": [0],
               "explanation": "La terminaison -a est fréquente, comme dans книга (kniga).",
+              "id": "q3",
               "options": [
                 "-a",
                 "toujours -o seul",
                 "un article",
                 "-ть toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Beaucoup de noms féminins finissent par…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Хорошая книга » (khoroshaya kniga) : khoroshaya est…",
+              "correctAnswers": [0],
               "explanation": "Khoroshaya est la forme féminine de « bon/bonne ».",
+              "id": "q4",
               "options": ["féminine", "masculine", "neutre", "anglaise"],
-              "correctAnswers": [0]
+              "question": "« Хорошая книга » (khoroshaya kniga) : khoroshaya est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Quel adjectif féminin va avec книга (kniga) ?",
+              "correctAnswers": [0],
               "explanation": "Novaya (новая) est la forme féminine de « nouveau/nouvelle ».",
+              "id": "q5",
               "options": [
                 "новая (novaya)",
                 "новый (novyy)",
                 "новое (novoye)",
                 "новые (novyye)"
               ],
-              "correctAnswers": [0]
+              "question": "Quel adjectif féminin va avec книга (kniga) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Школа (shkola) est…",
+              "correctAnswers": [0],
               "explanation": "Shkola « école » est un nom féminin.",
+              "id": "q6",
               "options": ["féminin", "masculin", "neutre", "verbe"],
-              "correctAnswers": [0]
+              "question": "Школа (shkola) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "En russe, « la bonne école » sans article se construit avec…",
+              "correctAnswers": [0],
               "explanation": "Un adjectif féminin + nom féminin, sans « la ».",
+              "id": "q7",
               "options": [
                 "adjectif féminin + школа (shkola)",
                 "article + nom",
                 "nom seul obligatoire",
                 "pronon « elle » seul"
               ],
-              "correctAnswers": [0]
+              "question": "En russe, « la bonne école » sans article se construit avec…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Рука (ruka) « main » est…",
+              "correctAnswers": [0],
               "explanation": "Ruka est un nom féminin en -a.",
+              "id": "q8",
               "options": ["féminin", "masculin", "neutre", "pronom"],
-              "correctAnswers": [0]
+              "question": "Рука (ruka) « main » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Это книга » (eto kniga) : le nom est…",
+              "correctAnswers": [0],
               "explanation": "Книга reste féminin après это (eto).",
+              "id": "q9",
               "options": ["féminin", "masculin", "neutre", "pluriel"],
-              "correctAnswers": [0]
+              "question": "« Это книга » (eto kniga) : le nom est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le féminin sert surtout à…",
+              "correctAnswers": [0],
               "explanation": "Comme pour le masculin, il guide l'accord des adjectifs.",
+              "id": "q10",
               "options": [
                 "accorder adjectifs et certains mots",
                 "remplacer les articles",
                 "supprimer le nom",
                 "changer я en ты"
               ],
-              "correctAnswers": [0]
+              "question": "Le féminin sert surtout à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots sont neutres ?",
+              "correctAnswers": [0, 2],
               "explanation": "Море (more) et окно (okno) sont neutres.",
+              "id": "q1",
               "options": [
                 "море (more)",
                 "стол (stol)",
                 "окно (okno)",
                 "книга (kniga)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots sont neutres ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Море (more) signifie…",
+              "correctAnswers": [0],
               "explanation": "More = mer, nom neutre.",
+              "id": "q2",
               "options": ["mer", "livre", "table", "tu"],
-              "correctAnswers": [0]
+              "question": "Море (more) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Окно (okno) signifie…",
+              "correctAnswers": [0],
               "explanation": "Okno = fenêtre, nom neutre.",
+              "id": "q3",
               "options": ["fenêtre", "main", "maison", "il"],
-              "correctAnswers": [0]
+              "question": "Окно (okno) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Большое море » (bol'shoye more) : bol'shoye est…",
+              "correctAnswers": [0],
               "explanation": "Bol'shoye est la forme neutre de « grand/grande ».",
+              "id": "q4",
               "options": ["neutre", "masculin", "féminin", "article"],
-              "correctAnswers": [0]
+              "question": "« Большое море » (bol'shoye more) : bol'shoye est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Un neutre va souvent avec un adjectif en…",
+              "correctAnswers": [0],
               "explanation": "Forme neutre typique : -oe, comme большое (bol'shoye).",
+              "id": "q5",
               "options": [
                 "-ое (oe) comme большое",
                 "toujours -ый seul",
                 "article le",
                 "sans adjectif"
               ],
-              "correctAnswers": [0]
+              "question": "Un neutre va souvent avec un adjectif en…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Это море » (eto more) : more est…",
+              "correctAnswers": [0],
               "explanation": "Море est neutre dans cette phrase.",
+              "id": "q6",
               "options": ["neutre", "masculin", "féminin", "pronom"],
-              "correctAnswers": [0]
+              "question": "« Это море » (eto more) : more est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Le neutre existe en russe…",
+              "correctAnswers": [0],
               "explanation": "Comme en français certains mots, le russe a trois genres.",
+              "id": "q7",
               "options": [
                 "oui, avec masculin et féminin",
                 "non, seulement deux",
                 "non, il n'y a pas de genre",
                 "seulement au pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "Le neutre existe en russe…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Новое окно (novoye okno) signifie environ…",
+              "correctAnswers": [0],
               "explanation": "Novoye okno = nouvelle fenêtre (accord neutre).",
+              "id": "q8",
               "options": [
                 "nouvelle fenêtre",
                 "nouvelle table",
                 "grand livre",
                 "c'est moi"
               ],
-              "correctAnswers": [0]
+              "question": "Новое окно (novoye okno) signifie environ…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Parmi ces noms, le neutre est…",
+              "correctAnswers": [0],
               "explanation": "Море (more) est neutre.",
+              "id": "q9",
               "options": [
                 "море (more)",
                 "дом (dom)",
                 "книга (kniga)",
                 "он (on)"
               ],
-              "correctAnswers": [0]
+              "question": "Parmi ces noms, le neutre est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sans article, « la mer » se dit…",
+              "correctAnswers": [0],
               "explanation": "On dit море (more) ou, avec un adjectif, большое море (bol'shoye more).",
+              "id": "q10",
               "options": ["море (more)", "la море", "un море", "le море"],
-              "correctAnswers": [0]
+              "question": "Sans article, « la mer » se dit…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles paires nom-genre sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Стол masculin, книга féminin ; море neutre.",
+              "id": "q1",
               "options": [
                 "стол (stol) — masculin",
                 "книга (kniga) — masculin",
                 "море (more) — neutre",
                 "море (more) — féminin"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles paires nom-genre sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Trois genres en russe : masculin, féminin et…",
+              "correctAnswers": [0],
               "explanation": "Le troisième genre est le neutre.",
+              "id": "q2",
               "options": [
                 "neutre",
                 "article",
                 "pluriel seulement",
                 "infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "Trois genres en russe : masculin, féminin et…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Deviner le genre aide quand on…",
+              "correctAnswers": [0],
               "explanation": "Il faut choisir la bonne forme d'adjectif.",
+              "id": "q3",
               "options": [
                 "accorde un adjectif",
                 "ajoute « des »",
                 "parle anglais",
                 "efface это"
               ],
-              "correctAnswers": [0]
+              "question": "Deviner le genre aide quand on…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Книга (kniga) — стол (stol) : les genres sont…",
+              "correctAnswers": [0],
               "explanation": "Kniga féminin, stol masculin.",
+              "id": "q4",
               "options": [
                 "féminin et masculin",
                 "tous masculins",
                 "tous neutres",
                 "identiques"
               ],
-              "correctAnswers": [0]
+              "question": "Книга (kniga) — стол (stol) : les genres sont…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Le russe compare-t-il au français pour les articles ?",
+              "correctAnswers": [0],
               "explanation": "Le français en a ; le russe non.",
+              "id": "q5",
               "options": [
                 "le russe n'en a pas",
                 "les deux en ont autant",
                 "le russe en a plus",
                 "seulement au pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "Le russe compare-t-il au français pour les articles ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Маленькая книга » : le nom est…",
+              "correctAnswers": [0],
               "explanation": "Malen'kaya exige un nom féminin comme книга.",
+              "id": "q6",
               "options": ["féminin", "masculin", "neutre", "verbe"],
-              "correctAnswers": [0]
+              "question": "« Маленькая книга » : le nom est…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Маленький стол » : le nom est…",
+              "correctAnswers": [0],
               "explanation": "Malen'kiy va avec un masculin.",
+              "id": "q7",
               "options": ["masculin", "féminin", "neutre", "pronom"],
-              "correctAnswers": [0]
+              "question": "« Маленький стол » : le nom est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Indice : terminaison -a souvent…",
+              "correctAnswers": [0],
               "explanation": "Souvent féminin, pas toujours, mais c'est un bon repère en 5e.",
+              "id": "q8",
               "options": [
                 "féminin",
                 "masculin systématique",
                 "neutre systématique",
                 "article"
               ],
-              "correctAnswers": [0]
+              "question": "Indice : terminaison -a souvent…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Это (eto) n'est pas un article ; c'est…",
+              "correctAnswers": [0],
               "explanation": "Eto = « c'est / ceci » pour présenter.",
+              "id": "q9",
               "options": [
                 "un mot pour dire « c'est »",
                 "« le »",
                 "« une »",
                 "un verbe être seul"
               ],
-              "correctAnswers": [0]
+              "question": "Это (eto) n'est pas un article ; c'est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour « accord », en 5e on retient surtout…",
+              "correctAnswers": [0],
               "explanation": "Adjectif + nom du même genre.",
+              "id": "q10",
               "options": [
                 "adjectif et nom du même genre",
                 "article + nom",
                 "deux verbes",
                 "pronon + article"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « accord », en 5e on retient surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adjectifs sont masculins ?",
+              "correctAnswers": [0, 2],
               "explanation": "Novyy et bol'shoy sont masculins ; novaya est féminin.",
+              "id": "q1",
               "options": [
                 "новый (novyy)",
                 "новая (novaya)",
                 "большой (bol'shoy)",
                 "большая (bol'shaya)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels adjectifs sont masculins ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Accord correct : … стол (stol)",
+              "correctAnswers": [0],
               "explanation": "Novyy stol = nouvelle table (forme masc.).",
+              "id": "q2",
               "options": [
                 "новый (novyy)",
                 "новая (novaya)",
                 "новое (novoye)",
                 "новую (novuyu)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord correct : … стол (stol)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Синий стол » (siniy stol) : siniy est…",
+              "correctAnswers": [0],
               "explanation": "Siniy « bleu » est masculin ici.",
+              "id": "q3",
               "options": ["masculin", "féminin", "neutre", "nom"],
-              "correctAnswers": [0]
+              "question": "« Синий стол » (siniy stol) : siniy est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Erreur d'accord : lequel est faux pour стол (stol) ?",
+              "correctAnswers": [0],
               "explanation": "On ne dit pas novaya avec stol.",
+              "id": "q4",
               "options": [
                 "новая стол (novaya stol)",
                 "новый стол (novyy stol)",
                 "большой стол (bol'shoy stol)",
                 "маленький стол (malen'kiy stol)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur d'accord : lequel est faux pour стол (stol) ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Большой (bol'shoy) avec дом (dom) est…",
+              "correctAnswers": [0],
               "explanation": "Dom est masculin, accord correct.",
+              "id": "q5",
               "options": [
                 "correct",
                 "impossible",
                 "féminin seulement",
                 "sans sens"
               ],
-              "correctAnswers": [0]
+              "question": "Большой (bol'shoy) avec дом (dom) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Un adjectif masculin décrit un nom…",
+              "correctAnswers": [0],
               "explanation": "Même genre masculin.",
+              "id": "q6",
               "options": [
                 "masculin",
                 "toujours féminin",
                 "toujours neutre",
                 "sans nom"
               ],
-              "correctAnswers": [0]
+              "question": "Un adjectif masculin décrit un nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Стол (stol) + adjectif : on choisit la forme…",
+              "correctAnswers": [0],
               "explanation": "Forme masculine de l'adjectif.",
+              "id": "q7",
               "options": ["masculine", "féminine", "neutre seule", "anglaise"],
-              "correctAnswers": [0]
+              "question": "Стол (stol) + adjectif : on choisit la forme…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Хороший дом » (khoroshiy dom) : khoroshiy est…",
+              "correctAnswers": [0],
               "explanation": "Khoroshiy est masculin avec dom.",
+              "id": "q8",
               "options": ["masculin", "féminin", "neutre", "pluriel"],
-              "correctAnswers": [0]
+              "question": "« Хороший дом » (khoroshiy dom) : khoroshiy est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Sans article, l'accord se voit entre…",
+              "correctAnswers": [0],
               "explanation": "Adjectif et nom visibles côte à côte.",
+              "id": "q9",
               "options": [
                 "adjectif et nom",
                 "nom et « le »",
                 "deux articles",
                 "pronon et verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Sans article, l'accord se voit entre…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Masculin + masculin : exemple correct…",
+              "correctAnswers": [0],
               "explanation": "Novyy stul = nouvelle chaise.",
+              "id": "q10",
               "options": [
                 "новый стул (novyy stul)",
                 "новая стул (novaya stul)",
                 "новое стул (novoye stul)",
                 "новая дом (novaya dom)"
               ],
-              "correctAnswers": [0]
+              "question": "Masculin + masculin : exemple correct…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adjectifs sont féminins ?",
+              "correctAnswers": [0, 2],
               "explanation": "Novaya et bol'shaya sont féminins.",
+              "id": "q1",
               "options": [
                 "новая (novaya)",
                 "новый (novyy)",
                 "большая (bol'shaya)",
                 "большой (bol'shoy)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels adjectifs sont féminins ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Accord correct : … книга (kniga)",
+              "correctAnswers": [0],
               "explanation": "Bol'shaya kniga = grand livre.",
+              "id": "q2",
               "options": [
                 "большая (bol'shaya)",
                 "большой (bol'shoy)",
                 "большое (bol'shoye)",
                 "большие (bol'shiye)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord correct : … книга (kniga)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Erreur : avec книга (kniga) on évite…",
+              "correctAnswers": [0],
               "explanation": "Novyy est masculin, incompatible ici.",
+              "id": "q3",
               "options": [
                 "новый (novyy)",
                 "новая (novaya)",
                 "хорошая (khoroshaya)",
                 "маленькая (malen'kaya)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur : avec книга (kniga) on évite…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Красная книга » (krasnaya kniga) : krasnaya est…",
+              "correctAnswers": [0],
               "explanation": "Krasnaya « rouge » est féminin.",
+              "id": "q4",
               "options": ["féminin", "masculin", "neutre", "article"],
-              "correctAnswers": [0]
+              "question": "« Красная книга » (krasnaya kniga) : krasnaya est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Школа (shkola) prend souvent un adjectif en…",
+              "correctAnswers": [0],
               "explanation": "Terminaison féminine -aya.",
+              "id": "q5",
               "options": [
                 "-ая (aya)",
                 "-ый (yy) seul",
                 "-ое (oye) seul",
                 "article"
               ],
-              "correctAnswers": [0]
+              "question": "Школа (shkola) prend souvent un adjectif en…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Хорошая школа (khoroshaya shkola) signifie…",
+              "correctAnswers": [0],
               "explanation": "Bonne école, accord féminin.",
+              "id": "q6",
               "options": [
                 "bonne école",
                 "bonne table",
                 "grand mer",
                 "c'est elle"
               ],
-              "correctAnswers": [0]
+              "question": "Хорошая школа (khoroshaya shkola) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Féminin + féminin : lequel est correct ?",
+              "correctAnswers": [0],
               "explanation": "Malen'kaya ruka = petite main.",
+              "id": "q7",
               "options": [
                 "маленькая рука (malen'kaya ruka)",
                 "маленький рука (malen'kiy ruka)",
                 "маленькое рука (malen'koye ruka)",
                 "новый книга (novyy kniga)"
               ],
-              "correctAnswers": [0]
+              "question": "Féminin + féminin : lequel est correct ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "L'adjectif féminin change surtout…",
+              "correctAnswers": [0],
               "explanation": "La fin du mot (-aya, etc.).",
+              "id": "q8",
               "options": [
                 "sa terminaison",
                 "le nom en article",
                 "я en ты",
                 "l'ordre des mots en français"
               ],
-              "correctAnswers": [0]
+              "question": "L'adjectif féminin change surtout…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Книга (kniga) avec krasnaya montre…",
+              "correctAnswers": [0],
               "explanation": "Accord féminin correct.",
+              "id": "q9",
               "options": [
                 "un bon accord",
                 "un article",
                 "un pronom il",
                 "un neutre"
               ],
-              "correctAnswers": [0]
+              "question": "Книга (kniga) avec krasnaya montre…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "En 5e, pour féminin on retient…",
+              "correctAnswers": [0],
               "explanation": "Nom en -a souvent + adjectif en -aya.",
+              "id": "q10",
               "options": [
                 "nom souvent en -a + adjectif en -aya",
                 "toujours « la »",
                 "pas d'accord",
                 "seulement neutre"
               ],
-              "correctAnswers": [0]
+              "question": "En 5e, pour féminin on retient…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels adjectifs sont neutres ?",
+              "correctAnswers": [0, 2],
               "explanation": "Bol'shoye et novoye sont neutres.",
+              "id": "q1",
               "options": [
                 "большое (bol'shoye)",
                 "большой (bol'shoy)",
                 "новое (novoye)",
                 "новая (novaya)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels adjectifs sont neutres ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Accord correct : … море (more)",
+              "correctAnswers": [0],
               "explanation": "Bol'shoye more = grande mer.",
+              "id": "q2",
               "options": [
                 "большое (bol'shoye)",
                 "большая (bol'shaya)",
                 "большой (bol'shoy)",
                 "большую (bol'shuyu)"
               ],
-              "correctAnswers": [0]
+              "question": "Accord correct : … море (more)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "С окном (s oknom) « avec la fenêtre » : okno est neutre, adjectif…",
+              "correctAnswers": [0],
               "explanation": "Novoye okno = nouvelle fenêtre.",
+              "id": "q3",
               "options": [
                 "новое (novoye)",
                 "новая (novaya)",
                 "новый (novyy)",
                 "новые (novyye)"
               ],
-              "correctAnswers": [0]
+              "question": "С окном (s oknom) « avec la fenêtre » : okno est neutre, adjectif…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Erreur avec море (more) : …",
+              "correctAnswers": [0],
               "explanation": "Bol'shaya est féminin, pas pour more.",
+              "id": "q4",
               "options": [
                 "большая море (bol'shaya more)",
                 "большое море (bol'shoye more)",
                 "синее море (sinee more)",
                 "новое море (novoye more)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur avec море (more) : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Neutre + neutre correct : …",
+              "correctAnswers": [0],
               "explanation": "Sinee okno = fenêtre bleue.",
+              "id": "q5",
               "options": [
                 "синее окно (sinee okno)",
                 "синяя окно (sinaya okno)",
                 "синий окно (siniy okno)",
                 "синяя море (sinaya more)"
               ],
-              "correctAnswers": [0]
+              "question": "Neutre + neutre correct : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bol'shoye (большое) décrit un nom…",
+              "correctAnswers": [0],
               "explanation": "Genre neutre.",
+              "id": "q6",
               "options": [
                 "neutre",
                 "masculin seulement",
                 "féminin seulement",
                 "pronom"
               ],
-              "correctAnswers": [0]
+              "question": "Bol'shoye (большое) décrit un nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Море (more) et окно (okno) prennent un adjectif en…",
+              "correctAnswers": [0],
               "explanation": "Forme -oye / -ee typique neutre.",
+              "id": "q7",
               "options": ["-ое / -ее", "-ая seule", "-ый seule", "article"],
-              "correctAnswers": [0]
+              "question": "Море (more) et окно (okno) prennent un adjectif en…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Это большое окно » : окно est…",
+              "correctAnswers": [0],
               "explanation": "Neutre, adjectif en -oe.",
+              "id": "q8",
               "options": ["neutre", "masculin", "féminin", "verbe"],
-              "correctAnswers": [0]
+              "question": "« Это большое окно » : окно est…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Trois formes d'adjectif (novyy, novaya, novoye) servent à…",
+              "correctAnswers": [0],
               "explanation": "Accorder avec le genre du nom.",
+              "id": "q9",
               "options": [
                 "accorder le genre",
                 "remplacer это",
                 "créer des articles",
                 "conjugaison"
               ],
-              "correctAnswers": [0]
+              "question": "Trois formes d'adjectif (novyy, novaya, novoye) servent à…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sans « le/la », on voit le neutre dans…",
+              "correctAnswers": [0],
               "explanation": "Ex. большое море (bol'shoye more).",
+              "id": "q10",
               "options": [
                 "большое море (bol'shoye more)",
                 "le море",
                 "она море",
                 "ty more"
               ],
-              "correctAnswers": [0]
+              "question": "Sans « le/la », on voit le neutre dans…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels accords nom-adjectif sont corrects ?",
+              "correctAnswers": [0, 2],
               "explanation": "Novyy stol et bol'shaya kniga sont corrects.",
+              "id": "q1",
               "options": [
                 "новый стол (novyy stol)",
                 "новая стол (novaya stol)",
                 "большая книга (bol'shaya kniga)",
                 "большой книга (bol'shoy kniga)"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quels accords nom-adjectif sont corrects ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Lequel est incorrect ?",
+              "correctAnswers": [0],
               "explanation": "Kniga est féminin, pas avec bol'shoy.",
+              "id": "q2",
               "options": [
                 "большой книга (bol'shoy kniga)",
                 "большая книга (bol'shaya kniga)",
                 "новое окно (novoye okno)",
                 "новый дом (novyy dom)"
               ],
-              "correctAnswers": [0]
+              "question": "Lequel est incorrect ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Стол (stol) : choisis l'adjectif…",
+              "correctAnswers": [0],
               "explanation": "Masculin : malen'kiy.",
+              "id": "q3",
               "options": [
                 "маленький (malen'kiy)",
                 "маленькая (malen'kaya)",
                 "маленькое (malen'koye)",
                 "маленькую (malen'kuyu)"
               ],
-              "correctAnswers": [0]
+              "question": "Стол (stol) : choisis l'adjectif…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Книга (kniga) : choisis l'adjectif…",
+              "correctAnswers": [0],
               "explanation": "Féminin : khoroshaya.",
+              "id": "q4",
               "options": [
                 "хорошая (khoroshaya)",
                 "хороший (khoroshiy)",
                 "хорошее (khorosheye)",
                 "хорошие (khoroshiye)"
               ],
-              "correctAnswers": [0]
+              "question": "Книга (kniga) : choisis l'adjectif…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Море (more) : choisis l'adjectif…",
+              "correctAnswers": [0],
               "explanation": "Neutre : sinее.",
+              "id": "q5",
               "options": [
                 "синее (sinee)",
                 "синяя (sinaya)",
                 "синий (siniy)",
                 "синие (siniye)"
               ],
-              "correctAnswers": [0]
+              "question": "Море (more) : choisis l'adjectif…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Pourquoi pas d'article en russe ?",
+              "correctAnswers": [0],
               "explanation": "Le sens se fait avec le nom, les adjectifs et le contexte.",
+              "id": "q6",
               "options": [
                 "le sens n'en a pas besoin comme en français",
                 "le russe refuse les noms",
                 "seulement en 6e",
                 "à cause de я"
               ],
-              "correctAnswers": [0]
+              "question": "Pourquoi pas d'article en russe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Это новая книга » : accord…",
+              "correctAnswers": [0],
               "explanation": "Novaya + kniga, féminin correct.",
+              "id": "q7",
               "options": [
                 "correct",
                 "faux",
                 "neutre obligatoire",
                 "avec article"
               ],
-              "correctAnswers": [0]
+              "question": "« Это новая книга » : accord…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Это новый стол » : accord…",
+              "correctAnswers": [0],
               "explanation": "Novyy + stol, masculin correct.",
+              "id": "q8",
               "options": ["correct", "faux", "féminin obligatoire", "sans nom"],
-              "correctAnswers": [0]
+              "question": "« Это новый стол » : accord…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Genre + accord : la règle de 5e…",
+              "correctAnswers": [0],
               "explanation": "Même genre pour nom et adjectif.",
+              "id": "q9",
               "options": [
                 "même genre pour nom et adjectif",
                 "toujours masculin",
                 "toujours article",
                 "ignorer le nom"
               ],
-              "correctAnswers": [0]
+              "question": "Genre + accord : la règle de 5e…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le plus utile sans articles français…",
+              "correctAnswers": [0],
               "explanation": "Repérer le genre du nom.",
+              "id": "q10",
               "options": [
                 "repérer le genre du nom",
                 "inventer « le »",
                 "ne jamais accorder",
                 "supprimer les adjectifs"
               ],
-              "correctAnswers": [0]
+              "question": "Le plus utile sans articles français…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Vrai sur le russe en 5e ?",
+              "correctAnswers": [0, 2],
               "explanation": "Pas d'articles ; trois genres ; accords d'adjectifs.",
+              "id": "q1",
               "options": [
                 "Pas d'articles comme en français",
                 "Deux genres seulement",
                 "Les adjectifs s'accordent en genre",
                 "Книга (kniga) est masculin"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Vrai sur le russe en 5e ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : стол (stol) est…",
+              "correctAnswers": [0],
               "explanation": "Masculin.",
+              "id": "q2",
               "options": ["masculin", "féminin", "neutre", "pronom"],
-              "correctAnswers": [0]
+              "question": "Révision : стол (stol) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : книга (kniga) est…",
+              "correctAnswers": [0],
               "explanation": "Féminin.",
+              "id": "q3",
               "options": ["féminin", "masculin", "neutre", "verbe"],
-              "correctAnswers": [0]
+              "question": "Révision : книга (kniga) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : море (more) est…",
+              "correctAnswers": [0],
               "explanation": "Neutre.",
+              "id": "q4",
               "options": ["neutre", "masculin", "féminin", "article"],
-              "correctAnswers": [0]
+              "question": "Révision : море (more) est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Bonne phrase : …",
+              "correctAnswers": [0],
               "explanation": "Bol'shaya kniga est correct.",
+              "id": "q5",
               "options": [
                 "большая книга (bol'shaya kniga)",
                 "большой книга (bol'shoy kniga)",
                 "большое книга (bol'shoye kniga)",
                 "la книга"
               ],
-              "correctAnswers": [0]
+              "question": "Bonne phrase : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Bonne phrase : …",
+              "correctAnswers": [0],
               "explanation": "Novyy stol est correct.",
+              "id": "q6",
               "options": [
                 "новый стол (novyy stol)",
                 "новая стол (novaya stol)",
                 "новое стол (novoye stol)",
                 "un stol"
               ],
-              "correctAnswers": [0]
+              "question": "Bonne phrase : …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Bonne phrase : …",
+              "correctAnswers": [0],
               "explanation": "Bol'shoye more est correct.",
+              "id": "q7",
               "options": [
                 "большое море (bol'shoye more)",
                 "большая море (bol'shaya more)",
                 "большой море (bol'shoy more)",
                 "le more"
               ],
-              "correctAnswers": [0]
+              "question": "Bonne phrase : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Это (eto) sert à présenter un nom…",
+              "correctAnswers": [0],
               "explanation": "Ex. Это книга — C'est un livre.",
+              "id": "q8",
               "options": [
                 "sans article séparé",
                 "avec « le » obligatoire",
                 "seulement pour il",
                 "sans nom"
               ],
-              "correctAnswers": [0]
+              "question": "Это (eto) sert à présenter un nom…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "En russe, « les articles » du français…",
+              "correctAnswers": [0],
               "explanation": "On ne les traduit pas mot à mot.",
+              "id": "q9",
               "options": [
                 "ne se traduisent pas",
                 "se disent « le »",
                 "doublent le nom",
                 "remplacent я"
               ],
-              "correctAnswers": [0]
+              "question": "En russe, « les articles » du français…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Message clé de l'unité…",
+              "correctAnswers": [0],
               "explanation": "Genre et accord remplacent le rôle des articles.",
+              "id": "q10",
               "options": [
                 "genre et accord comptent sans articles",
                 "copier le français",
                 "oublier les noms",
                 "tout est neutre"
               ],
-              "correctAnswers": [0]
+              "question": "Message clé de l'unité…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Accords et articles"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Phrases simples",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Que peut signifier это (eto) dans une phrase simple ?",
+              "correctAnswers": [0, 2],
               "explanation": "Eto présente ou identifie : « c'est / ceci ».",
+              "id": "q1",
               "options": [
                 "« c'est » pour présenter",
                 "le pronom « il » seul",
                 "« ceci » pour montrer quelque chose",
                 "un article « la »"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Que peut signifier это (eto) dans une phrase simple ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Это стол » (eto stol) signifie…",
+              "correctAnswers": [0],
               "explanation": "C'est une table.",
+              "id": "q2",
               "options": [
                 "C'est une table.",
                 "Il est table.",
                 "Tu es table.",
                 "La table article."
               ],
-              "correctAnswers": [0]
+              "question": "« Это стол » (eto stol) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Это книга » (eto kniga) signifie…",
+              "correctAnswers": [0],
               "explanation": "C'est un livre.",
+              "id": "q3",
               "options": [
                 "C'est un livre.",
                 "Elle lit.",
                 "C'est la mer.",
                 "Je suis livre."
               ],
-              "correctAnswers": [0]
+              "question": "« Это книга » (eto kniga) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Это море » (eto more) signifie…",
+              "correctAnswers": [0],
               "explanation": "C'est la mer.",
+              "id": "q4",
               "options": [
                 "C'est la mer.",
                 "C'est la maison.",
                 "Tu es mer.",
                 "Il table."
               ],
-              "correctAnswers": [0]
+              "question": "« Это море » (eto more) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dans « Это … », le mot après это est…",
+              "correctAnswers": [0],
               "explanation": "Un nom ou un groupe nominal simple.",
+              "id": "q5",
               "options": [
                 "souvent un nom",
                 "toujours un verbe seul",
                 "un article français",
                 "seulement я"
               ],
-              "correctAnswers": [0]
+              "question": "Dans « Это … », le mot après это est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Это (eto) se place…",
+              "correctAnswers": [0],
               "explanation": "En début de phrase simple de présentation.",
+              "id": "q6",
               "options": [
                 "en tête pour présenter",
                 "après « le »",
                 "seulement à la fin",
                 "jamais avec un nom"
               ],
-              "correctAnswers": [0]
+              "question": "Это (eto) se place…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Traduction logique : « C'est une fenêtre » → …",
+              "correctAnswers": [0],
               "explanation": "Это окно (eto okno).",
+              "id": "q7",
               "options": [
                 "Это окно (eto okno)",
                 "Я окно (ya okno)",
                 "Он окно (on okno)",
                 "Ты окно (ty okno)"
               ],
-              "correctAnswers": [0]
+              "question": "Traduction logique : « C'est une fenêtre » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Это remplace-t-il « un/une » en français ?",
+              "correctAnswers": [0],
               "explanation": "Eto rend « c'est », pas l'article devant un nom seul.",
+              "id": "q8",
               "options": [
                 "non, c'est « c'est », pas « un » seul",
                 "oui, c'est « un » toujours",
                 "c'est « le »",
                 "c'est « des »"
               ],
-              "correctAnswers": [0]
+              "question": "Это remplace-t-il « un/une » en français ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase correcte : …",
+              "correctAnswers": [0],
               "explanation": "Это школа = C'est une école.",
+              "id": "q9",
               "options": [
                 "Это школа (eto shkola)",
                 "Это я (eto ya) pour un objet",
                 "Le shkola",
                 "Stol eto seul"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour montrer un objet : on utilise souvent…",
+              "correctAnswers": [0],
               "explanation": "Это + nom.",
+              "id": "q10",
               "options": [
                 "это (eto) + nom",
                 "ty + nom seul",
                 "article le",
                 "on + adjectif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Pour montrer un objet : on utilise souvent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
-          "order": 2,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles traductions de я (ya) sont correctes ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ya = je ; on l'utilise comme sujet.",
+              "id": "q1",
               "options": ["je", "tu", "mot pour parler de soi", "article"],
-              "correctAnswers": [0, 2]
+              "question": "Quelles traductions de я (ya) sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Я (ya) signifie…",
+              "correctAnswers": [0],
               "explanation": "Pronom personnel « je ».",
+              "id": "q2",
               "options": ["je", "tu", "il", "elle"],
-              "correctAnswers": [0]
+              "question": "Я (ya) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Я студент » (ya student) signifie…",
+              "correctAnswers": [0],
               "explanation": "Je suis étudiant (phrase simple, sans « suis » séparé en 5e).",
+              "id": "q3",
               "options": [
                 "Je suis étudiant.",
                 "Tu es étudiant.",
                 "C'est un étudiant.",
                 "Il est mer."
               ],
-              "correctAnswers": [0]
+              "question": "« Я студент » (ya student) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Le pronom pour « je » est…",
+              "correctAnswers": [0],
               "explanation": "Я (ya).",
+              "id": "q4",
               "options": ["я (ya)", "ты (ty)", "он (on)", "это (eto)"],
-              "correctAnswers": [0]
+              "question": "Le pronom pour « je » est…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Я … » exprime…",
+              "correctAnswers": [0],
               "explanation": "Quelque chose à propos de moi.",
+              "id": "q5",
               "options": [
                 "parler de soi",
                 "parler de toi",
                 "présenter un objet avec это",
                 "un article"
               ],
-              "correctAnswers": [0]
+              "question": "« Я … » exprime…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur : « je » se traduit par…",
+              "correctAnswers": [0],
               "explanation": "Pas ty ni on pour « je ».",
+              "id": "q6",
               "options": [
                 "я (ya), pas ты (ty)",
                 "ты (ty)",
                 "она (ona)",
                 "море (more)"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur : « je » se traduit par…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase simple : « Je suis ici » niveau 5e → …",
+              "correctAnswers": [0],
               "explanation": "Я здесь (ya zdes') — modèle simple.",
+              "id": "q7",
               "options": [
                 "Я здесь (ya zdes')",
                 "Ты здесь (ty zdes') pour je",
                 "Это здесь seul pour je",
                 "On я"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase simple : « Je suis ici » niveau 5e → …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Я et это : …",
+              "correctAnswers": [0],
               "explanation": "Rôles différents : je vs c'est.",
+              "id": "q8",
               "options": [
                 "je vs présenter « c'est »",
                 "identiques",
                 "deux articles",
                 "genres"
               ],
-              "correctAnswers": [0]
+              "question": "Я et это : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Я ученик » (ya uchenik) : uchenik est…",
+              "correctAnswers": [0],
               "explanation": "Élève, nom masculin dans ce modèle.",
+              "id": "q9",
               "options": [
                 "élève (modèle masculin)",
                 "mer",
                 "pronom elle",
                 "verbe"
               ],
-              "correctAnswers": [0]
+              "question": "« Я ученик » (ya uchenik) : uchenik est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour dire qui je suis, je commence par…",
+              "correctAnswers": [0],
               "explanation": "Я (ya).",
+              "id": "q10",
               "options": [
                 "я (ya)",
                 "это (eto) seul",
                 "книга (kniga)",
                 "article"
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire qui je suis, je commence par…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
-          "order": 3,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Ты (ty) correspond à…",
+              "correctAnswers": [0, 2],
               "explanation": "Ty = tu (informel) ; s'adresse à une personne.",
+              "id": "q1",
               "options": [
                 "tu",
                 "je",
                 "parler à quelqu'un de façon informelle",
                 "elle seulement"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Ты (ty) correspond à…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ты (ty) signifie…",
+              "correctAnswers": [0],
               "explanation": "Pronom « tu ».",
+              "id": "q2",
               "options": ["tu", "je", "il", "c'est"],
-              "correctAnswers": [0]
+              "question": "Ты (ty) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ты друг » (ty drug) signifie environ…",
+              "correctAnswers": [0],
               "explanation": "Tu es ami / tu es un ami (modèle simple).",
+              "id": "q3",
               "options": [
                 "Tu es ami.",
                 "Je suis ami.",
                 "C'est ami.",
                 "Elle est ami."
               ],
-              "correctAnswers": [0]
+              "question": "« Ты друг » (ty drug) signifie environ…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Opposé de я (ya) pour la 2e personne : …",
+              "correctAnswers": [0],
               "explanation": "Ty = tu.",
+              "id": "q4",
               "options": ["ты (ty)", "он (on)", "она (ona)", "море (more)"],
-              "correctAnswers": [0]
+              "question": "Opposé de я (ya) pour la 2e personne : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase : s'adresser à un camarade → …",
+              "correctAnswers": [0],
               "explanation": "On commence par ty.",
+              "id": "q5",
               "options": ["ты (ty)", "я (ya)", "это (eto)", "стол (stol)"],
-              "correctAnswers": [0]
+              "question": "Phrase : s'adresser à un camarade → …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ты здесь » (ty zdes') signifie…",
+              "correctAnswers": [0],
               "explanation": "Tu es ici.",
+              "id": "q6",
               "options": [
                 "Tu es ici.",
                 "Je suis ici.",
                 "Il est ici.",
                 "C'est ici objet."
               ],
-              "correctAnswers": [0]
+              "question": "« Ты здесь » (ty zdes') signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur : « tu » en russe…",
+              "correctAnswers": [0],
               "explanation": "C'est ty, pas ya.",
+              "id": "q7",
               "options": ["ты (ty)", "я (ya)", "он (on)", "книга (kniga)"],
-              "correctAnswers": [0]
+              "question": "Erreur : « tu » en russe…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Ty s'utilise quand on…",
+              "correctAnswers": [0],
               "explanation": "Parle directement à l'interlocuteur.",
+              "id": "q8",
               "options": [
                 "parle à l'interlocuteur",
                 "décrit un meuble seul",
                 "remplace это",
                 "accorde un adjectif"
               ],
-              "correctAnswers": [0]
+              "question": "Ty s'utilise quand on…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Я … / Ты … : la différence est…",
+              "correctAnswers": [0],
               "explanation": "Je vs tu.",
+              "id": "q9",
               "options": ["je vs tu", "il vs elle", "c'est vs mer", "genre"],
-              "correctAnswers": [0]
+              "question": "Я … / Ты … : la différence est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pronom correct pour « Tu es élève » : …",
+              "correctAnswers": [0],
               "explanation": "Ты ученик (ty uchenik).",
+              "id": "q10",
               "options": [
                 "Ты ученик (ty uchenik)",
                 "Я ученик (ya uchenik)",
                 "Это ученик pour tu",
                 "Он ученик pour tu"
               ],
-              "correctAnswers": [0]
+              "question": "Pronom correct pour « Tu es élève » : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
-          "order": 4,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Он (on) sert à…",
+              "correctAnswers": [0, 2],
               "explanation": "On = il pour une personne ou parfois un objet masculin connu.",
+              "id": "q1",
               "options": [
                 "dire « il »",
                 "dire « je »",
                 "parler d'un garçon ou d'un mâle",
                 "remplacer это toujours"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Он (on) sert à…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Он (on) signifie…",
+              "correctAnswers": [0],
               "explanation": "Il.",
+              "id": "q2",
               "options": ["il", "elle", "tu", "je"],
-              "correctAnswers": [0]
+              "question": "Он (on) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Он друг » (on drug) signifie…",
+              "correctAnswers": [0],
               "explanation": "Il est ami.",
+              "id": "q3",
               "options": [
                 "Il est ami.",
                 "Elle est amie.",
                 "Tu es ami.",
                 "C'est ami."
               ],
-              "correctAnswers": [0]
+              "question": "« Он друг » (on drug) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour « il » on utilise…",
+              "correctAnswers": [0],
               "explanation": "Он (on).",
+              "id": "q4",
               "options": [
                 "он (on)",
                 "она (ona)",
                 "ты (ty)",
                 "это (eto) pour il toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « il » on utilise…",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Он et она : …",
+              "correctAnswers": [0],
               "explanation": "Il vs elle.",
+              "id": "q5",
               "options": ["il vs elle", "je vs tu", "c'est vs nom", "article"],
-              "correctAnswers": [0]
+              "question": "Он et она : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Phrase : parler d'un garçon → …",
+              "correctAnswers": [0],
               "explanation": "Commencer par on.",
+              "id": "q6",
               "options": ["он (on)", "она (ona)", "я (ya)", "книга (kniga)"],
-              "correctAnswers": [0]
+              "question": "Phrase : parler d'un garçon → …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Он здесь » (on zdes') signifie…",
+              "correctAnswers": [0],
               "explanation": "Il est ici.",
+              "id": "q7",
               "options": [
                 "Il est ici.",
                 "Elle est ici.",
                 "Tu es ici.",
                 "C'est ici."
               ],
-              "correctAnswers": [0]
+              "question": "« Он здесь » (on zdes') signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Erreur : « il » en russe…",
+              "correctAnswers": [0],
               "explanation": "On, pas ona.",
+              "id": "q8",
               "options": ["он (on)", "она (ona)", "ты (ty)", "море (more)"],
-              "correctAnswers": [0]
+              "question": "Erreur : « il » en russe…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "On remplace parfois un nom masculin…",
+              "correctAnswers": [0],
               "explanation": "Comme en français « il » pour un homme.",
+              "id": "q9",
               "options": [
                 "personne masculine",
                 "toujours la mer",
                 "article le",
                 "adjectif seul"
               ],
-              "correctAnswers": [0]
+              "question": "On remplace parfois un nom masculin…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Modèle simple : Il est étudiant → …",
+              "correctAnswers": [0],
               "explanation": "Он студент (on student).",
+              "id": "q10",
               "options": [
                 "Он студент (on student)",
                 "Она студент (ona student)",
                 "Ты студент (ty student)",
                 "Это студент pour il obligé"
               ],
-              "correctAnswers": [0]
+              "question": "Modèle simple : Il est étudiant → …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
-          "order": 5,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Она (ona) correspond à…",
+              "correctAnswers": [0, 2],
               "explanation": "Ona = elle.",
+              "id": "q1",
               "options": ["elle", "il", "parler d'une fille ou femme", "tu"],
-              "correctAnswers": [0, 2]
+              "question": "Она (ona) correspond à…",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Она (ona) signifie…",
+              "correctAnswers": [0],
               "explanation": "Elle.",
+              "id": "q2",
               "options": ["elle", "il", "je", "c'est"],
-              "correctAnswers": [0]
+              "question": "Она (ona) signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Она здесь » (ona zdes') signifie…",
+              "correctAnswers": [0],
               "explanation": "Elle est ici.",
+              "id": "q3",
               "options": [
                 "Elle est ici.",
                 "Il est ici.",
                 "Tu es ici.",
                 "C'est ici."
               ],
-              "correctAnswers": [0]
+              "question": "« Она здесь » (ona zdes') signifie…",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour « elle » : …",
+              "correctAnswers": [0],
               "explanation": "Она (ona).",
+              "id": "q4",
               "options": ["она (ona)", "он (on)", "я (ya)", "стол (stol)"],
-              "correctAnswers": [0]
+              "question": "Pour « elle » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Она ученица » (ona uchenitsa) : uchenitsa est…",
+              "correctAnswers": [0],
               "explanation": "Élève (féminin).",
+              "id": "q5",
               "options": ["élève (féminin)", "table", "mer", "pronom il"],
-              "correctAnswers": [0]
+              "question": "« Она ученица » (ona uchenitsa) : uchenitsa est…",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Ona s'oppose à…",
+              "correctAnswers": [0],
               "explanation": "On = il.",
+              "id": "q6",
               "options": ["он (on)", "ты (ty)", "это (eto)", "книга (kniga)"],
-              "correctAnswers": [0]
+              "question": "Ona s'oppose à…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase : une fille est amie → …",
+              "correctAnswers": [0],
               "explanation": "Она подруга (ona podruga) — modèle simple.",
+              "id": "q7",
               "options": [
                 "Она подруга (ona podruga)",
                 "Он подруга (on podruga)",
                 "Я подруга pour elle",
                 "Это подруга pour il"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase : une fille est amie → …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Erreur : « elle » …",
+              "correctAnswers": [0],
               "explanation": "Ona, pas on.",
+              "id": "q8",
               "options": [
                 "она (ona)",
                 "он (on)",
                 "ты (ty)",
                 "я (ya) pour elle"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur : « elle » …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Les pronoms il/elle en russe…",
+              "correctAnswers": [0],
               "explanation": "On et ona.",
+              "id": "q9",
               "options": [
                 "он et она",
                 "я et ты seulement",
                 "это seulement",
                 "articles"
               ],
-              "correctAnswers": [0]
+              "question": "Les pronoms il/elle en russe…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Elle est à l'école (modèle) → …",
+              "correctAnswers": [0],
               "explanation": "Она в школе (ona v shkole).",
+              "id": "q10",
               "options": [
                 "Она в школе (ona v shkole)",
                 "Он в школе pour elle",
                 "Ты в школе pour elle",
                 "Это в школе pour elle seule"
               ],
-              "correctAnswers": [0]
+              "question": "Elle est à l'école (modèle) → …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
-          "order": 6,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases simples correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Это kniga et Ya student sont des modèles valides.",
+              "id": "q1",
               "options": [
                 "Это книга (eto kniga)",
                 "Я студент (ya student)",
                 "Ты море (ty more) pour « c'est la mer »",
                 "Le kniga"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases simples correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Présenter : « C'est un livre » → …",
+              "correctAnswers": [0],
               "explanation": "Это книга.",
+              "id": "q2",
               "options": [
                 "Это книга (eto kniga)",
                 "Я книга (ya kniga)",
                 "Он книга (on kniga)",
                 "Книга это (kniga eto) seul"
               ],
-              "correctAnswers": [0]
+              "question": "Présenter : « C'est un livre » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Présenter : « C'est une table » → …",
+              "correctAnswers": [0],
               "explanation": "Это стол.",
+              "id": "q3",
               "options": [
                 "Это стол (eto stol)",
                 "Ты стол (ty stol)",
                 "Она стол (ona stol)",
                 "La stol"
               ],
-              "correctAnswers": [0]
+              "question": "Présenter : « C'est une table » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Je + nom : « Je suis élève (f) » → …",
+              "correctAnswers": [0],
               "explanation": "Я ученица (ya uchenitsa).",
+              "id": "q4",
               "options": [
                 "Я ученица (ya uchenitsa)",
                 "Ты ученица (ty uchenitsa)",
                 "Это ученица pour je",
                 "Он ученица"
               ],
-              "correctAnswers": [0]
+              "question": "Je + nom : « Je suis élève (f) » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Tu + nom : « Tu es ami » → …",
+              "correctAnswers": [0],
               "explanation": "Ты друг (ty drug).",
+              "id": "q5",
               "options": [
                 "Ты друг (ty drug)",
                 "Я друг (ya drug)",
                 "Она друг (ona drug)",
                 "Это друг pour tu"
               ],
-              "correctAnswers": [0]
+              "question": "Tu + nom : « Tu es ami » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Il + nom : « Il est étudiant » → …",
+              "correctAnswers": [0],
               "explanation": "Он студент (on student).",
+              "id": "q6",
               "options": [
                 "Он студент (on student)",
                 "Она студент (ona student)",
                 "Я студент (ya student)",
                 "Это студент pour il seul"
               ],
-              "correctAnswers": [0]
+              "question": "Il + nom : « Il est étudiant » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Elle + nom : « Elle est étudiante » → …",
+              "correctAnswers": [0],
               "explanation": "Она студентка (ona studentka).",
+              "id": "q7",
               "options": [
                 "Она студентка (ona studentka)",
                 "Он студентка (on studentka)",
                 "Ты студентка (ty studentka) pour elle",
                 "Stol studentka"
               ],
-              "correctAnswers": [0]
+              "question": "Elle + nom : « Elle est étudiante » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase incohérente : …",
+              "correctAnswers": [0],
               "explanation": "Ty more ne signifie pas « c'est la mer ».",
+              "id": "q8",
               "options": [
                 "Ты море (ty more) = « tu es la mer »",
                 "Это море (eto more)",
                 "Я здесь (ya zdes')",
                 "Он друг (on drug)"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase incohérente : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ordre simple le plus fréquent : …",
+              "correctAnswers": [0],
               "explanation": "Pronom ou это + reste.",
+              "id": "q9",
               "options": [
                 "это/я/ты/он/она + mot suivant",
                 "nom + article le",
                 "verbe être français",
                 "adjectif seul"
               ],
-              "correctAnswers": [0]
+              "question": "Ordre simple le plus fréquent : …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Sans « suis/es/est » séparé en 5e, on…",
+              "correctAnswers": [0],
               "explanation": "Met pronom + nom adjectif : Я студент.",
+              "id": "q10",
               "options": [
                 "met pronom + nom",
                 "ajoute « le »",
                 "supprime le nom",
                 "utilise только море"
               ],
-              "correctAnswers": [0]
+              "question": "Sans « suis/es/est » séparé en 5e, on…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
-          "order": 7,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles associations pronom français-russe sont correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Je → я, tu → ты ; il → он et elle → она sont aussi des paires justes à connaître.",
+              "id": "q1",
               "options": [
                 "je → я (ya)",
                 "tu → ты (ty)",
                 "je → ты (ty)",
                 "il → она (ona)"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles associations pronom français-russe sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Associe : je → …",
+              "correctAnswers": [0],
               "explanation": "Я (ya).",
+              "id": "q2",
               "options": ["я (ya)", "ты (ty)", "он (on)", "она (ona)"],
-              "correctAnswers": [0]
+              "question": "Associe : je → …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Associe : tu → …",
+              "correctAnswers": [0],
               "explanation": "Ты (ty).",
+              "id": "q3",
               "options": ["ты (ty)", "я (ya)", "он (on)", "это (eto)"],
-              "correctAnswers": [0]
+              "question": "Associe : tu → …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Associe : il → …",
+              "correctAnswers": [0],
               "explanation": "Он (on).",
+              "id": "q4",
               "options": ["он (on)", "она (ona)", "ты (ty)", "я (ya)"],
-              "correctAnswers": [0]
+              "question": "Associe : il → …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Associe : elle → …",
+              "correctAnswers": [0],
               "explanation": "Она (ona).",
+              "id": "q5",
               "options": ["она (ona)", "он (on)", "я (ya)", "стол (stol)"],
-              "correctAnswers": [0]
+              "question": "Associe : elle → …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« C'est … » utilise plutôt…",
+              "correctAnswers": [0],
               "explanation": "Это (eto).",
+              "id": "q6",
               "options": ["это (eto)", "я (ya)", "он (on)", "ты (ty)"],
-              "correctAnswers": [0]
+              "question": "« C'est … » utilise plutôt…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Quatre pronoms appris : я, ты, …",
+              "correctAnswers": [0],
               "explanation": "Он et она complètent il/elle.",
+              "id": "q7",
               "options": [
                 "он et она",
                 "море et стол",
                 "le et la",
                 "книга et школа"
               ],
-              "correctAnswers": [0]
+              "question": "Quatre pronoms appris : я, ты, …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Dans une phrase, le pronom…",
+              "correctAnswers": [0],
               "explanation": "Indique qui parle ou de qui on parle.",
+              "id": "q8",
               "options": [
                 "indique la personne",
                 "remplace tous les articles",
                 "change le genre de la mer",
                 "supprime это"
               ],
-              "correctAnswers": [0]
+              "question": "Dans une phrase, le pronom…",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Choix : parler de toi-même → …",
+              "correctAnswers": [0],
               "explanation": "Я.",
+              "id": "q9",
               "options": ["я (ya)", "ты (ty)", "он (on)", "она (ona)"],
-              "correctAnswers": [0]
+              "question": "Choix : parler de toi-même → …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Choix : parler d'une fille → …",
+              "correctAnswers": [0],
               "explanation": "Она.",
+              "id": "q10",
               "options": [
                 "она (ona)",
                 "он (on)",
                 "я (ya)",
                 "это (eto) pour elle toujours"
               ],
-              "correctAnswers": [0]
+              "question": "Choix : parler d'une fille → …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
-          "order": 8,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Traductions françaises plausibles ?",
+              "correctAnswers": [0, 2],
               "explanation": "Eto stol = c'est une table ; On doma ≈ il est à la maison (modèle).",
+              "id": "q1",
               "options": [
                 "Это стол → c'est une table",
                 "Я ty → je tu",
                 "Он дома → il est à la maison (modèle)",
                 "Книга → pronom je"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Traductions françaises plausibles ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« C'est la mer » → …",
+              "correctAnswers": [0],
               "explanation": "Это море.",
+              "id": "q2",
               "options": [
                 "Это море (eto more)",
                 "Я море (ya more)",
                 "Ты море (ty more) sens c'est",
                 "La more"
               ],
-              "correctAnswers": [0]
+              "question": "« C'est la mer » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Je suis ici » → …",
+              "correctAnswers": [0],
               "explanation": "Я здесь.",
+              "id": "q3",
               "options": [
                 "Я здесь (ya zdes')",
                 "Ты здесь (ty zdes')",
                 "Это здесь pour je",
                 "Она здесь pour je"
               ],
-              "correctAnswers": [0]
+              "question": "« Je suis ici » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Tu es ici » → …",
+              "correctAnswers": [0],
               "explanation": "Ты здесь.",
+              "id": "q4",
               "options": [
                 "Ты здесь (ty zdes')",
                 "Я здесь (ya zdes')",
                 "Он здесь pour tu",
                 "Это здесь pour tu"
               ],
-              "correctAnswers": [0]
+              "question": "« Tu es ici » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Il est ici » → …",
+              "correctAnswers": [0],
               "explanation": "Он здесь.",
+              "id": "q5",
               "options": [
                 "Он здесь (on zdes')",
                 "Она здесь (ona zdes')",
                 "Я здесь (ya zdes')",
                 "Это здесь pour il"
               ],
-              "correctAnswers": [0]
+              "question": "« Il est ici » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Elle est ici » → …",
+              "correctAnswers": [0],
               "explanation": "Она здесь.",
+              "id": "q6",
               "options": [
                 "Она здесь (ona zdes')",
                 "Он здесь (on zdes')",
                 "Ты здесь (ty zdes')",
                 "Stol zdes'"
               ],
-              "correctAnswers": [0]
+              "question": "« Elle est ici » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Mini-dialogue : « C'est une école » → …",
+              "correctAnswers": [0],
               "explanation": "Это школа.",
+              "id": "q7",
               "options": [
                 "Это школа (eto shkola)",
                 "Я школа (ya shkola)",
                 "Ty shkola pour c'est",
                 "Article shkola"
               ],
-              "correctAnswers": [0]
+              "question": "Mini-dialogue : « C'est une école » → …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Sens de « Это дом » (eto dom) …",
+              "correctAnswers": [0],
               "explanation": "C'est une maison.",
+              "id": "q8",
               "options": [
                 "C'est une maison.",
                 "Il est maison.",
                 "Tu es maison.",
                 "La maison le."
               ],
-              "correctAnswers": [0]
+              "question": "Sens de « Это дом » (eto dom) …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrases simples : pas de mot pour…",
+              "correctAnswers": [0],
               "explanation": "Pas d'« un/une/le/la » séparé comme en français.",
+              "id": "q9",
               "options": [
                 "articles français séparés",
                 "noms russes",
                 "pronoms",
                 "это"
               ],
-              "correctAnswers": [0]
+              "question": "Phrases simples : pas de mot pour…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour vérifier une phrase, je regarde…",
+              "correctAnswers": [0],
               "explanation": "Le bon pronom ou это + sens du nom.",
+              "id": "q10",
               "options": [
                 "pronom/это + sens",
                 "article le",
                 "déclinaison complète",
                 "six cas"
               ],
-              "correctAnswers": [0]
+              "question": "Pour vérifier une phrase, je regarde…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
-          "order": 9,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Affirmations vraies (phrases simples) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Pas d'articles ; это présente ; pronoms distincts.",
+              "id": "q1",
               "options": [
                 "On peut dire Это книга sans article",
                 "Я signifie tu",
                 "Он et она sont il et elle",
                 "Il faut « le » devant stol"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Affirmations vraies (phrases simples) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Vrai ou faux : « Это стол » = présentation d'un objet.",
+              "correctAnswers": [0],
               "explanation": "Vrai : c'est une table.",
+              "id": "q2",
               "options": [
                 "vrai",
                 "faux",
                 "faux car article",
                 "faux car neutre seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Vrai ou faux : « Это стол » = présentation d'un objet.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Faux : …",
+              "correctAnswers": [0],
               "explanation": "Ya = je, pas tu.",
+              "id": "q3",
               "options": [
                 "Я = tu",
                 "Ты = tu",
                 "Она = elle",
                 "Это = c'est (souvent)"
               ],
-              "correctAnswers": [0]
+              "question": "Faux : …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Phrase acceptable en 5e : …",
+              "correctAnswers": [0],
               "explanation": "Он друг.",
+              "id": "q4",
               "options": [
                 "Он друг (on drug)",
                 "Drug on français",
                 "Le on drug",
                 "On la drug"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase acceptable en 5e : …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Impossible comme traduction de « je » : …",
+              "correctAnswers": [0],
               "explanation": "Ty = tu.",
+              "id": "q5",
               "options": ["ты (ty)", "я (ya)", "я (ya) seul correct", "—"],
-              "correctAnswers": [0]
+              "question": "Impossible comme traduction de « je » : …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Это + книга (kniga) : le nom reste…",
+              "correctAnswers": [0],
               "explanation": "Féminin.",
+              "id": "q6",
               "options": ["féminin", "masculin", "verbe", "pronom il"],
-              "correctAnswers": [0]
+              "question": "Это + книга (kniga) : le nom reste…",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Это + стол (stol) : le nom est…",
+              "correctAnswers": [0],
               "explanation": "Masculin.",
+              "id": "q7",
               "options": ["masculin", "féminin", "pronom", "article"],
-              "correctAnswers": [0]
+              "question": "Это + стол (stol) : le nom est…",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Mélange à éviter : …",
+              "correctAnswers": [0],
               "explanation": "Ne pas confondre rôle de это et des pronoms personnels.",
+              "id": "q8",
               "options": [
                 "utiliser это à la place de я sans raison",
                 "Это море pour objet",
                 "Я здесь pour je",
                 "Она здесь pour elle"
               ],
-              "correctAnswers": [0]
+              "question": "Mélange à éviter : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Phrase simple = …",
+              "correctAnswers": [0],
               "explanation": "Peu de mots, sujet + information.",
+              "id": "q9",
               "options": [
                 "structure courte claire",
                 "tous les cas russes",
                 "paragraph français",
                 "liste d'articles"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase simple = …",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Objectif de l'unité : …",
+              "correctAnswers": [0],
               "explanation": "Construire Это… et phrases avec je/tu/il/elle.",
+              "id": "q10",
               "options": [
                 "présenter et parler de personnes simplement",
                 "maîtriser six cas",
                 "copier la 6e",
                 "apprendre « le »"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif de l'unité : …",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
-          "order": 10,
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Révision : quoi retenir ?",
+              "correctAnswers": [0, 1],
               "explanation": "Eto, ya, ty, on, ona ; pas d'articles.",
+              "id": "q1",
               "options": [
                 "это pour « c'est »",
                 "я/ты/он/она pour personnes",
                 "articles obligatoires",
                 "pas de phrases sans verbe français"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Révision : quoi retenir ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Révision : это (eto) …",
+              "correctAnswers": [0],
               "explanation": "Présente un nom.",
+              "id": "q2",
               "options": [
                 "présente un nom",
                 "signifie je",
                 "signifie tu",
                 "est « le »"
               ],
-              "correctAnswers": [0]
+              "question": "Révision : это (eto) …",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Révision : je …",
+              "correctAnswers": [0],
               "explanation": "Я (ya).",
+              "id": "q3",
               "options": ["я (ya)", "ты (ty)", "он (on)", "она (ona)"],
-              "correctAnswers": [0]
+              "question": "Révision : je …",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Révision : tu …",
+              "correctAnswers": [0],
               "explanation": "Ты (ty).",
+              "id": "q4",
               "options": ["ты (ty)", "я (ya)", "он (on)", "это (eto)"],
-              "correctAnswers": [0]
+              "question": "Révision : tu …",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Révision : il …",
+              "correctAnswers": [0],
               "explanation": "Он (on).",
+              "id": "q5",
               "options": ["он (on)", "она (ona)", "я (ya)", "книга (kniga)"],
-              "correctAnswers": [0]
+              "question": "Révision : il …",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Révision : elle …",
+              "correctAnswers": [0],
               "explanation": "Она (ona).",
+              "id": "q6",
               "options": ["она (ona)", "он (on)", "ты (ty)", "море (more)"],
-              "correctAnswers": [0]
+              "question": "Révision : elle …",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase modèle objet : …",
+              "correctAnswers": [0],
               "explanation": "Это книга.",
+              "id": "q7",
               "options": [
                 "Это книга (eto kniga)",
                 "Я книга (ya kniga)",
                 "Он книга (on kniga)",
                 "La kniga"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle objet : …",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Phrase modèle personne : …",
+              "correctAnswers": [0],
               "explanation": "Я студент ou Она студентка selon le cas.",
+              "id": "q8",
               "options": [
                 "Я студент (ya student) / Она студентка (ona studentka)",
                 "Это студент pour toute phrase",
                 "Ty on",
                 "Article student"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle personne : …",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Lien avec u1 : книга (kniga) dans Это книга est…",
+              "correctAnswers": [0],
               "explanation": "Féminin, sans article.",
+              "id": "q9",
               "options": [
                 "féminin sans article",
                 "masculin avec le",
                 "neutre avec la",
                 "pronom"
               ],
-              "correctAnswers": [0]
+              "question": "Lien avec u1 : книга (kniga) dans Это книга est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Tu peux maintenant former…",
+              "correctAnswers": [0],
               "explanation": "Des phrases courtes de présentation et d'identité.",
+              "id": "q10",
               "options": [
                 "phrases courtes avec это et pronoms",
                 "textes avec six cas",
                 "français avec « le » partout",
                 "uniquement des adjectifs"
               ],
-              "correctAnswers": [0]
+              "question": "Tu peux maintenant former…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Phrases simples"
     }
-  ]
+  ],
+  "year": "5e"
 }

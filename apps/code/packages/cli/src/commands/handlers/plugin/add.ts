@@ -109,11 +109,14 @@ export default Runtime.handler(
       )
     const npm = yield* Npm.Service
     const installed = yield* npm.add(input.package)
-    const target = configurationTarget(Host.resolve(installed))
+    const entrypoints = Host.resolve(installed)
+    const target = configurationTarget(entrypoints)
     if (!target)
       return yield* Effect.fail(
         new Error(`Le paquet plugin ne contient aucun point d’entrée serveur, GUI ou TUI : ${input.package}`),
       )
+    const warning = legacyGuiWarning(input.package, entrypoints)
+    if (warning) process.stderr.write(warning + EOL)
 
     if (target === "server") {
       const global = yield* Global.Service
@@ -129,9 +132,18 @@ export default Runtime.handler(
     }
 
     const config = yield* Config.Service
+    const info = yield* config.get()
+    const previous = yield* Effect.promise(() => configured(info.plugins, input.package))
     yield* config.update((draft) => {
-      if (configured(draft.plugins, input.package)) return
-      draft.plugins = [...(draft.plugins ?? []), input.package]
+      const plugins = (draft.plugins ??= [])
+      if (plugins.some((entry) => targetOf(entry) === input.package)) return
+      const index = plugins.findIndex((entry) => targetOf(entry) === previous)
+      if (index < 0) {
+        plugins.push(input.package)
+        return
+      }
+      const entry = plugins[index]
+      plugins[index] = typeof entry === "string" ? input.package : { ...entry, package: input.package }
     })
     yield* notifyRunningMaiServerReload()
     process.stdout.write(`Plugin TUI « ${input.package} » installé et ajouté dans ${config.path}${EOL}`)
@@ -145,6 +157,10 @@ export function configurationTarget(entrypoints: Host.Entrypoints) {
   if (entrypoints.tui) return "tui" as const
 }
 
+export function legacyGuiWarning(spec: string, entrypoints: Host.Entrypoints) {
+  if (entrypoints.gui?.format !== "legacy-cjs") return undefined
+  return `Avertissement : le plugin « ${spec} » exporte un bundle CommonJS ./gui-experimental obsolète qui n’est plus pris en charge par mAI Code Desktop ; exportez plutôt un manifeste Psychoscript plugin.toml depuis ./gui-experimental.`
+}
 export async function writePluginConfig(configPath: string, spec: string) {
   const text = await readFile(configPath, "utf8").catch((error) => {
     if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") return "{}"
@@ -157,11 +173,20 @@ export async function writePluginConfig(configPath: string, spec: string) {
   const plugins = "plugins" in config ? config.plugins : undefined
   if (plugins !== undefined && !Array.isArray(plugins))
     throw new Error(`Configuration plugins invalide : ${configPath}`)
-  if (configured(plugins, spec)) return false
+  const previous = await configured(plugins, spec)
+  const list = [...(plugins ?? [])]
+  if (list.some((entry) => targetOf(entry) === spec)) return false
+  const index = list.findIndex((entry) => targetOf(entry) === previous)
+  if (index < 0) {
+    list.push(spec)
+  } else {
+    const entry = list[index]
+    list[index] = typeof entry === "string" ? spec : { ...entry, package: spec }
+  }
 
   const updated = applyEdits(
     text,
-    modify(text, ["plugins"], [...(plugins ?? []), spec], { formattingOptions: { tabSize: 2, insertSpaces: true } }),
+    modify(text, ["plugins"], list, { formattingOptions: { tabSize: 2, insertSpaces: true } }),
   )
   await mkdir(path.dirname(configPath), { recursive: true })
   const temporary = configPath + ".tmp"
@@ -170,9 +195,21 @@ export async function writePluginConfig(configPath: string, spec: string) {
   return true
 }
 
-function configured(plugins: readonly unknown[] | undefined, spec: string) {
-  return plugins?.some(
-    (entry) =>
-      entry === spec || (typeof entry === "object" && entry !== null && "package" in entry && entry.package === spec),
-  )
+function targetOf(entry: unknown) {
+  if (typeof entry === "string") return entry
+  if (typeof entry === "object" && entry !== null && "package" in entry && typeof entry.package === "string")
+    return entry.package
+}
+
+async function configured(plugins: readonly unknown[] | undefined, spec: string) {
+  if (!plugins?.length) return
+  const targets = plugins.map(targetOf)
+  if (targets.includes(spec)) return spec
+  if (!(await Npm.isRegistryPackage(spec))) return
+  const name = await Npm.installs(spec)
+  if (!name) return
+  // A named Git spec can also start with "name@". Never replace it with a registry package.
+  for (const target of targets) {
+    if (target === name || (target?.startsWith(name + "@") && (await Npm.isRegistryPackage(target)))) return target
+  }
 }

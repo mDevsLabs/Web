@@ -7,8 +7,8 @@ settings:
 catalogs:
   default:
     '@anomaly/tear':
-      specifier: 0.1.0
-      version: 0.1.0
+      specifier: 0.3.1
+      version: 0.3.1
     '@corvu/drawer':
       specifier: 0.2.4
       version: 0.2.4
@@ -687,7 +687,7 @@ importers:
     devDependencies:
       '@anomaly/tear':
         specifier: 'catalog:'
-        version: 0.1.0(@typescript/typescript6@6.0.2)(effect@4.2.1)(vitest@5.1.2)
+        version: 0.3.1(@typescript/typescript6@6.0.2)(effect@4.2.1)(vitest@5.1.2)
       '@ast-grep/cli':
         specifier: 0.51.3
         version: 0.51.3
@@ -767,6 +767,9 @@ importers:
       '@mdevs/mai-http-recorder':
         specifier: workspace:*
         version: link:../http-recorder
+      '@standard-schema/spec':
+        specifier: 'catalog:'
+        version: 1.1.0
       '@tsconfig/bun':
         specifier: 'catalog:'
         version: 1.0.12
@@ -1158,8 +1161,8 @@ importers:
         specifier: 4.2.1
         version: 4.2.1
       psychoscript:
-        specifier: 0.16.0
-        version: 0.16.0(effect@4.2.1)
+        specifier: 0.20.0
+        version: 0.20.0(effect@4.2.1)
     devDependencies:
       '@tsconfig/bun':
         specifier: 'catalog:'
@@ -1291,6 +1294,9 @@ importers:
       '@ai-sdk/openai-compatible':
         specifier: 2.0.41
         version: 2.0.41(patch_hash=b26cf35cfbeb627144c9d03eb1cd3f101022970e8e011071aae5d3e65d353acb)(zod@4.6.7)
+      '@anomaly/tear':
+        specifier: 'catalog:'
+        version: 0.3.1(effect@4.2.1)(typescript@7.0.2)(vitest@5.1.2)
       '@hona/strobe':
         specifier: 'catalog:'
         version: 0.44.1
@@ -2689,40 +2695,40 @@ packages:
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
 
-  '@anomaly/tear-cli-darwin-arm64@0.1.0':
-    resolution: {integrity: sha512-F8+8Q9Sp6lMbUjgp7+fLamTpRf7L/RHKCjyGYkXNm1OZmnLV840TY/je90mcsMHkWeuFYI1qfa+QkihI7CGdBw==}
+  '@anomaly/tear-cli-darwin-arm64@0.3.1':
+    resolution: {integrity: sha512-c4POHTqXfoz0uVhh4rqWjXiVQ4hNaWAR7gq/uGR/KCDCAt+vgDMcasJzzL9Gi7Fr50lFCAndNq2qPyoRux1TTA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@anomaly/tear-cli-darwin-x64@0.1.0':
-    resolution: {integrity: sha512-ngk6Q/ZvupYYmL8rR8wOU1QnHi32HdREKUTM6JIBl7NweyGSZ1Hqd6OX7zkaRApJA4F0TImYEDhMsa/x39XahA==}
+  '@anomaly/tear-cli-darwin-x64@0.3.1':
+    resolution: {integrity: sha512-UfnIW4Jl4NjVTa9ZRMe+vePyW2xObzuzXmIuV2KkMd8+2xoCYNXomIa03VXFkxo/r3oABjzflv82tFyUGL70VA==}
     cpu: [x64]
     os: [darwin]
 
-  '@anomaly/tear-cli-linux-arm64@0.1.0':
-    resolution: {integrity: sha512-0fnQKW8seajle0Utjtya4E7UHsh60bvc6MN0+vNkSGeAEXgZ9JEMOXCH2cMZP07Zo54tnCyQzMrwTuS6DDkxiw==}
+  '@anomaly/tear-cli-linux-arm64@0.3.1':
+    resolution: {integrity: sha512-Icrp4CN5Uo467Su+iG470qGhiHQJbzTFYV/OqPeXwYLbFFhNcm7U9RQc+Z5hDrAmnaogDAQJsSAu2DBNpAxaoA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@anomaly/tear-cli-linux-x64@0.1.0':
-    resolution: {integrity: sha512-t0oAHtoO/4dEkTTVHA5MVhFkyz+ZOUc/rdEqhs/42e3ZmpRlmP3g5KTfAqqe+qpiDrpEeCET3BbE5STinqeO5w==}
+  '@anomaly/tear-cli-linux-x64@0.3.1':
+    resolution: {integrity: sha512-P2Q6m4ExjmyHAJg5l1baQ3yYgYdfPGym9N4KGvQfYrzwVF8OrYCHa9Rw/mopcmMAq79g5FKH6LOnbx4Skq31Fw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@anomaly/tear-cli-win32-arm64@0.1.0':
-    resolution: {integrity: sha512-TSw4cFa5Hwt9lKyxqdi2Qt+SYeAutIZM6e6DuIk2vfhGpcJepK/4Bm9Ub7N088yZ9F8n+tltNYS0nFdtimQ25g==}
+  '@anomaly/tear-cli-win32-arm64@0.3.1':
+    resolution: {integrity: sha512-PpEaPJyjqwEfqYqfIwJTY0Vo33Uzw6g2FV6iuMz9Y0KHMnfnKs8iy4fH80aUMoL+Otr1wrX/Uw+zNvvw8nIuuA==}
     cpu: [arm64]
     os: [win32]
 
-  '@anomaly/tear-cli-win32-x64@0.1.0':
-    resolution: {integrity: sha512-C1Y1kvkm+ovpg1zy2+t8SqQX0hK3TB8/8n1U83J3qE34oURDAgroYsQSuF/H5AMgi0aHa4sDv7r5m7pVc91iPA==}
+  '@anomaly/tear-cli-win32-x64@0.3.1':
+    resolution: {integrity: sha512-ADweZJMb5LAh870331xhFwgupLQmW63BqnzgFEpnYCfKxkIfXxfvuOE9U2SkSYJcKSJNIrRMte2CTHsJVnghqQ==}
     cpu: [x64]
     os: [win32]
 
-  '@anomaly/tear@0.1.0':
-    resolution: {integrity: sha512-gke/88UP3jlT1EPbHA1GmS0JBDw3pmvoaimo94hWa0Avrax8gKuYu3wmCPJuSoX3IEoMZRZ2cBwA8e9BUPG7AA==}
+  '@anomaly/tear@0.3.1':
+    resolution: {integrity: sha512-6js2miEDbKt+cd5QjAwKfN1Ume/9AS1daFE5J4DgOX6QBqRVf5TlfLBvwNAkoJP1qrwsjF2pCiomeKPdV7t5pA==}
     engines: {node: '>=18'}
     hasBin: true
     peerDependencies:
@@ -2732,7 +2738,7 @@ packages:
       jest-environment-node: '>=29.0.0'
       jest-runner: '>=29.0.0'
       typescript: '>=5.0.0'
-      vitest: '>=5.0.0'
+      vitest: '>=1.0.0'
     peerDependenciesMeta:
       '@jest/globals':
         optional: true
@@ -11750,8 +11756,8 @@ packages:
   prosemirror-view@1.44.3:
     resolution: {integrity: sha512-LwbCCaUUVoIPMIcux3uan/52h4OK02wRzFBEBw4odpgcMgKDfnF/UZKdx56FztMCEfiN+gzLTYvYoacCutQrhw==}
 
-  psychoscript@0.16.0:
-    resolution: {integrity: sha512-0Wf+o5kut5kLbILX58RqNoF61rqwwD7wdhqPhoVO1oyaDB22Gkn+6Iuz4oABty1hGTZiPunpF0jSN6TlqFrQxg==}
+  psychoscript@0.20.0:
+    resolution: {integrity: sha512-XuQOSsg2hPnbqc6CMougR5RiZTLa+pkvxBtOsqglEUiZ1Ip4cqCEhw9n2REARShZjUlF4NBeI3ArEJ2mEGqYaQ==}
     engines: {bun: '>=1.4', node: '>=24'}
     peerDependencies:
       effect: 4.2.1
@@ -13664,34 +13670,46 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
-  '@anomaly/tear-cli-darwin-arm64@0.1.0':
+  '@anomaly/tear-cli-darwin-arm64@0.3.1':
     optional: true
 
-  '@anomaly/tear-cli-darwin-x64@0.1.0':
+  '@anomaly/tear-cli-darwin-x64@0.3.1':
     optional: true
 
-  '@anomaly/tear-cli-linux-arm64@0.1.0':
+  '@anomaly/tear-cli-linux-arm64@0.3.1':
     optional: true
 
-  '@anomaly/tear-cli-linux-x64@0.1.0':
+  '@anomaly/tear-cli-linux-x64@0.3.1':
     optional: true
 
-  '@anomaly/tear-cli-win32-arm64@0.1.0':
+  '@anomaly/tear-cli-win32-arm64@0.3.1':
     optional: true
 
-  '@anomaly/tear-cli-win32-x64@0.1.0':
+  '@anomaly/tear-cli-win32-x64@0.3.1':
     optional: true
 
-  '@anomaly/tear@0.1.0(@typescript/typescript6@6.0.2)(effect@4.2.1)(vitest@5.1.2)':
+  '@anomaly/tear@0.3.1(@typescript/typescript6@6.0.2)(effect@4.2.1)(vitest@5.1.2)':
     optionalDependencies:
-      '@anomaly/tear-cli-darwin-arm64': 0.1.0
-      '@anomaly/tear-cli-darwin-x64': 0.1.0
-      '@anomaly/tear-cli-linux-arm64': 0.1.0
-      '@anomaly/tear-cli-linux-x64': 0.1.0
-      '@anomaly/tear-cli-win32-arm64': 0.1.0
-      '@anomaly/tear-cli-win32-x64': 0.1.0
+      '@anomaly/tear-cli-darwin-arm64': 0.3.1
+      '@anomaly/tear-cli-darwin-x64': 0.3.1
+      '@anomaly/tear-cli-linux-arm64': 0.3.1
+      '@anomaly/tear-cli-linux-x64': 0.3.1
+      '@anomaly/tear-cli-win32-arm64': 0.3.1
+      '@anomaly/tear-cli-win32-x64': 0.3.1
       effect: 4.2.1
       typescript: '@typescript/typescript6@6.0.2'
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@24.12.2)(@vitest/coverage-v8@5.1.2)(happy-dom@20.11.1(bufferutil@4.2.0))(jsdom@25.0.1(bufferutil@4.2.0))(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
+
+  '@anomaly/tear@0.3.1(effect@4.2.1)(typescript@7.0.2)(vitest@5.1.2)':
+    optionalDependencies:
+      '@anomaly/tear-cli-darwin-arm64': 0.3.1
+      '@anomaly/tear-cli-darwin-x64': 0.3.1
+      '@anomaly/tear-cli-linux-arm64': 0.3.1
+      '@anomaly/tear-cli-linux-x64': 0.3.1
+      '@anomaly/tear-cli-win32-arm64': 0.3.1
+      '@anomaly/tear-cli-win32-x64': 0.3.1
+      effect: 4.2.1
+      typescript: 7.0.2
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@24.12.2)(@vitest/coverage-v8@5.1.2)(happy-dom@20.11.1(bufferutil@4.2.0))(jsdom@25.0.1(bufferutil@4.2.0))(vite@8.4.2(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
 
   '@antfu/install-pkg@2.1.0':
@@ -23055,7 +23073,7 @@ snapshots:
       prosemirror-state: 1.4.4
       prosemirror-transform: 1.13.0
 
-  psychoscript@0.16.0(effect@4.2.1):
+  psychoscript@0.20.0(effect@4.2.1):
     dependencies:
       acorn: 8.16.0
     optionalDependencies:

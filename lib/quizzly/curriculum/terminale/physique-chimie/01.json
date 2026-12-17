@@ -1,2193 +1,2215 @@
 {
+  "flashcards": [
+    {
+      "answer": "pH = −log₁₀([H₃O⁺]) / pOH = −log₁₀([HO⁻])",
+      "hint": "pH et pOH se définissent par les logarithmes des concentrations. Leur somme vaut pKe (14), pas 7 sauf en eau pure.",
+      "id": "terminale-physique-chimie-01-fc-1",
+      "question": "À 25 °C, quelles relations sont exactes ?"
+    },
+    {
+      "answer": "Dissociation quasi totale / Ka très grand",
+      "hint": "Fort = dissocié et Ka >> 1 ; réagit avec l'eau.",
+      "id": "terminale-physique-chimie-01-fc-2",
+      "question": "Acide fort en eau diluée :"
+    },
+    {
+      "answer": "Transfert de H⁺ / Forme couples conjugués",
+      "hint": "H⁺ d'un acide vers une base ; nouveaux couples.",
+      "id": "terminale-physique-chimie-01-fc-3",
+      "question": "Réaction acide-base de Brønsted :"
+    },
+    {
+      "answer": "[H₃O⁺] ≈ C / pH = −log C",
+      "hint": "Dissociation totale puis pH = −log C.",
+      "id": "terminale-physique-chimie-01-fc-4",
+      "question": "Acide fort monoprotique concentration C (C >> 10⁻⁶) :"
+    }
+  ],
   "id": "terminale-physique-chimie-01",
-  "year": "terminale",
-  "subject": "physique-chimie",
-  "title": "Acides, bases et cinétique",
   "order": 1,
+  "subject": "physique-chimie",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Mesurer l'absorbance à une longueur d'onde quelconque au lieu de la longueur d'onde d'absorption maximale (λmax).",
+      "Appliquer la loi de Beer-Lambert à des solutions trop concentrées (non-linéarité au-delà de C ≈ 0,1 mol/L)."
+    ],
+    "formulaOrRule": "A = ε · l · C = k · C  (A sans unité, C en mol/L, l en cm)",
+    "keyPoints": [
+      "L'absorbance A mesure la proportion de lumière absorbée par une solution colorée pour une longueur d'onde donnée.",
+      "La loi de Beer-Lambert établit la proportionnalité directe entre l'absorbance et la concentration de l'espèce absorbante.",
+      "La droite d'étalonnage permet de déterminer graphiquement ou par calcul la concentration inconnue d'une solution."
+    ],
+    "mnemonic": "Absorbance proportionnelle à la Concentration : la couleur trahit la quantité !",
+    "summary": "Le dosage spectrophotométrique repose sur la loi de Beer-Lambert pour quantifier la concentration d'espèces chimiques colorées en solution.",
+    "title": "Dosage par Spectrophotométrie & Beer-Lambert"
+  },
+  "title": "Acides, bases et cinétique",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Acide-base",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Couples acide-base et pH",
           "questions": [
             {
-              "id": "q01-01",
-              "type": "multiple_choice",
-              "question": "À 25 °C, quelles relations sont exactes ?",
+              "correctAnswers": [0, 1],
+              "explanation": "pH et pOH se définissent par les logarithmes des concentrations. Leur somme vaut pKe (14), pas 7 sauf en eau pure.",
+              "id": "q1",
               "options": [
                 "pH = −log₁₀([H₃O⁺])",
                 "pOH = −log₁₀([HO⁻])",
                 "pH + pOH = 7 en tout milieu",
                 "Ke = 10⁻⁷ mol·L⁻¹"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "pH et pOH se définissent par les logarithmes des concentrations. Leur somme vaut pKe (14), pas 7 sauf en eau pure."
+              "question": "À 25 °C, quelles relations sont exactes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q01-02",
-              "type": "single_choice",
-              "question": "Un acide de Brønsted :",
+              "correctAnswers": [1],
+              "explanation": "Acide = donneur de proton ; base = accepteur.",
+              "id": "q2",
               "options": [
                 "Capte un proton H⁺",
                 "Cède un proton H⁺",
                 "Cède un électron",
                 "Capte un électron"
               ],
-              "correctAnswers": [1],
-              "explanation": "Acide = donneur de proton ; base = accepteur."
+              "question": "Un acide de Brønsted :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-03",
-              "type": "single_choice",
-              "question": "Dans NH₄⁺/NH₃, la base conjuguée est :",
+              "correctAnswers": [1],
+              "explanation": "NH₄⁺ cède H⁺ pour former NH₃.",
+              "id": "q3",
               "options": ["NH₄⁺", "NH₃", "H₃O⁺", "HO⁻"],
-              "correctAnswers": [1],
-              "explanation": "NH₄⁺ cède H⁺ pour former NH₃."
+              "question": "Dans NH₄⁺/NH₃, la base conjuguée est :",
+              "type": "single_choice"
             },
             {
-              "id": "q01-04",
-              "type": "single_choice",
-              "question": "Si [H₃O⁺] = 1,0×10⁻³ mol·L⁻¹, pH =",
+              "correctAnswers": [0],
+              "explanation": "pH = −log(10⁻³) = 3.",
+              "id": "q4",
               "options": ["3,0", "11,0", "−3,0", "1,0"],
-              "correctAnswers": [0],
-              "explanation": "pH = −log(10⁻³) = 3."
+              "question": "Si [H₃O⁺] = 1,0×10⁻³ mol·L⁻¹, pH =",
+              "type": "single_choice"
             },
             {
-              "id": "q01-05",
-              "type": "single_choice",
-              "question": "pH 9 à 25 °C : milieu",
-              "options": ["Neutre", "Acide", "Basique", "Anhydre"],
               "correctAnswers": [2],
-              "explanation": "pH > 7 : basique."
+              "explanation": "pH > 7 : basique.",
+              "id": "q5",
+              "options": ["Neutre", "Acide", "Basique", "Anhydre"],
+              "question": "pH 9 à 25 °C : milieu",
+              "type": "single_choice"
             },
             {
-              "id": "q01-06",
-              "type": "single_choice",
-              "question": "Ke à 25 °C vaut",
-              "options": ["10⁻¹⁴ mol²·L⁻²", "10⁻⁷", "14", "1"],
               "correctAnswers": [0],
-              "explanation": "Produit ionique de l'eau."
+              "explanation": "Produit ionique de l'eau.",
+              "id": "q6",
+              "options": ["10⁻¹⁴ mol²·L⁻²", "10⁻⁷", "14", "1"],
+              "question": "Ke à 25 °C vaut",
+              "type": "single_choice"
             },
             {
-              "id": "q01-07",
-              "type": "single_choice",
-              "question": "pH + pOH à 25 °C =",
-              "options": ["7", "14", "0", "1"],
               "correctAnswers": [1],
-              "explanation": "Somme égale à pKe."
+              "explanation": "Somme égale à pKe.",
+              "id": "q7",
+              "options": ["7", "14", "0", "1"],
+              "question": "pH + pOH à 25 °C =",
+              "type": "single_choice"
             },
             {
-              "id": "q01-08",
-              "type": "single_choice",
-              "question": "L'échelle pH est",
+              "correctAnswers": [1],
+              "explanation": "Définition logarithmique décimale.",
+              "id": "q8",
               "options": [
                 "Linéaire en [H₃O⁺]",
                 "Logarithmique",
                 "Identique au pKa",
                 "Sans unité d'ordre"
               ],
-              "correctAnswers": [1],
-              "explanation": "Définition logarithmique décimale."
+              "question": "L'échelle pH est",
+              "type": "single_choice"
             },
             {
-              "id": "q01-09",
-              "type": "single_choice",
-              "question": "Diluer 10× une solution acide : pH",
+              "correctAnswers": [1],
+              "explanation": "[H₃O⁺] diminue, pH augmente.",
+              "id": "q9",
               "options": ["−1", "+1", "Inchangé", "−10"],
-              "correctAnswers": [1],
-              "explanation": "[H₃O⁺] diminue, pH augmente."
+              "question": "Diluer 10× une solution acide : pH",
+              "type": "single_choice"
             },
             {
-              "id": "q01-10",
-              "type": "single_choice",
-              "question": "H₃O⁺ en solution provient surtout de",
+              "correctAnswers": [0],
+              "explanation": "Sources acides et équilibre de l'eau.",
+              "id": "q10",
               "options": [
                 "Acides dissous et autoprotolyse",
                 "Électrons libres",
                 "Sel neutre seul",
                 "Oxygène gazeux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sources acides et équilibre de l'eau."
+              "question": "H₃O⁺ en solution provient surtout de",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Couples acide-base et pH"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Force des acides et Ka",
           "questions": [
             {
-              "id": "q02-01",
-              "type": "multiple_choice",
-              "question": "Acide fort en eau diluée :",
+              "correctAnswers": [0, 1],
+              "explanation": "Fort = dissocié et Ka >> 1 ; réagit avec l'eau.",
+              "id": "q1",
               "options": [
                 "Dissociation quasi totale",
                 "Ka très grand",
                 "pH toujours 7",
                 "Ne réagit pas avec H₂O"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Fort = dissocié et Ka >> 1 ; réagit avec l'eau."
+              "question": "Acide fort en eau diluée :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q02-02",
-              "type": "single_choice",
-              "question": "HCl(aq) est",
+              "correctAnswers": [1],
+              "explanation": "Acide minéral fort.",
+              "id": "q2",
               "options": ["Faible", "Fort", "Base", "Amphotère seule"],
-              "correctAnswers": [1],
-              "explanation": "Acide minéral fort."
+              "question": "HCl(aq) est",
+              "type": "single_choice"
             },
             {
-              "id": "q02-03",
-              "type": "single_choice",
-              "question": "CH₃COOH est",
+              "correctAnswers": [1],
+              "explanation": "Ka ≈ 10⁻⁴,⁸.",
+              "id": "q3",
               "options": ["Fort", "Faible", "Base forte", "Neutre"],
-              "correctAnswers": [1],
-              "explanation": "Ka ≈ 10⁻⁴,⁸."
+              "question": "CH₃COOH est",
+              "type": "single_choice"
             },
             {
-              "id": "q02-04",
-              "type": "single_choice",
-              "question": "Ka pour AH + H₂O ⇌ A⁻ + H₃O⁺ :",
+              "correctAnswers": [1],
+              "explanation": "Expression standard à l'équilibre.",
+              "id": "q4",
               "options": ["[AH][H₃O⁺]/[A⁻]", "[A⁻][H₃O⁺]/[AH]", "C²", "Ke"],
-              "correctAnswers": [1],
-              "explanation": "Expression standard à l'équilibre."
+              "question": "Ka pour AH + H₂O ⇌ A⁻ + H₃O⁺ :",
+              "type": "single_choice"
             },
             {
-              "id": "q02-05",
-              "type": "single_choice",
-              "question": "Ka grand ⇒ acide",
+              "correctAnswers": [1],
+              "explanation": "Équilibre vers produits.",
+              "id": "q5",
               "options": ["Plus faible", "Plus fort", "Plus dilué", "Sans H⁺"],
-              "correctAnswers": [1],
-              "explanation": "Équilibre vers produits."
+              "question": "Ka grand ⇒ acide",
+              "type": "single_choice"
             },
             {
-              "id": "q02-06",
-              "type": "single_choice",
-              "question": "pKa =",
-              "options": ["−log Ka", "log Ka", "14 − pH", "Ke"],
               "correctAnswers": [0],
-              "explanation": "Analogie avec pH."
+              "explanation": "Analogie avec pH.",
+              "id": "q6",
+              "options": ["−log Ka", "log Ka", "14 − pH", "Ke"],
+              "question": "pKa =",
+              "type": "single_choice"
             },
             {
-              "id": "q02-07",
-              "type": "single_choice",
-              "question": "pKa 3 plus fort que pKa 5 car",
+              "correctAnswers": [0],
+              "explanation": "Petit pKa, grand Ka.",
+              "id": "q7",
               "options": [
                 "pKa plus petit",
                 "pKa plus grand",
                 "Plus dilué",
                 "Kb grand"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petit pKa, grand Ka."
+              "question": "pKa 3 plus fort que pKa 5 car",
+              "type": "single_choice"
             },
             {
-              "id": "q02-08",
-              "type": "single_choice",
-              "question": "Conjuguée d'un acide fort",
+              "correctAnswers": [0],
+              "explanation": "Ex. Cl⁻ inerte en acide-base.",
+              "id": "q8",
               "options": [
                 "Base très faible",
                 "Base forte",
                 "Toujours OH⁻",
                 "Acide fort"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ex. Cl⁻ inerte en acide-base."
+              "question": "Conjuguée d'un acide fort",
+              "type": "single_choice"
             },
             {
-              "id": "q02-09",
-              "type": "single_choice",
-              "question": "H₂O est",
+              "correctAnswers": [0],
+              "explanation": "Donne ou accepte H⁺.",
+              "id": "q9",
               "options": ["Amphotère", "Acide seul", "Base seule", "Inerte"],
-              "correctAnswers": [0],
-              "explanation": "Donne ou accepte H⁺."
+              "question": "H₂O est",
+              "type": "single_choice"
             },
             {
-              "id": "q02-10",
-              "type": "single_choice",
-              "question": "Comparer acides faibles via",
-              "options": ["Ka ou pKa", "Masse seule", "Couleur", "Volume"],
               "correctAnswers": [0],
-              "explanation": "Constantes caractéristiques."
+              "explanation": "Constantes caractéristiques.",
+              "id": "q10",
+              "options": ["Ka ou pKa", "Masse seule", "Couleur", "Volume"],
+              "question": "Comparer acides faibles via",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Force des acides et Ka"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Réactions acide-base",
           "questions": [
             {
-              "id": "q03-01",
-              "type": "multiple_choice",
-              "question": "Réaction acide-base de Brønsted :",
+              "correctAnswers": [0, 1],
+              "explanation": "H⁺ d'un acide vers une base ; nouveaux couples.",
+              "id": "q1",
               "options": [
                 "Transfert de H⁺",
                 "Forme couples conjugués",
                 "Toujours gaz",
                 "Sans solvatation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "H⁺ d'un acide vers une base ; nouveaux couples."
+              "question": "Réaction acide-base de Brønsted :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q03-02",
-              "type": "single_choice",
-              "question": "H₃O⁺ + HO⁻ → 2 H₂O est",
+              "correctAnswers": [0],
+              "explanation": "Fort + fort.",
+              "id": "q2",
               "options": [
                 "Quasi totale",
                 "Très lente",
                 "Impossible",
                 "Sans eau"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fort + fort."
+              "question": "H₃O⁺ + HO⁻ → 2 H₂O est",
+              "type": "single_choice"
             },
             {
-              "id": "q03-03",
-              "type": "single_choice",
-              "question": "NaCl(aq) pH",
+              "correctAnswers": [0],
+              "explanation": "Ions spectateurs.",
+              "id": "q3",
               "options": ["≈ 7", "≈ 0", "≈ 14", "Indéfini"],
-              "correctAnswers": [0],
-              "explanation": "Ions spectateurs."
+              "question": "NaCl(aq) pH",
+              "type": "single_choice"
             },
             {
-              "id": "q03-04",
-              "type": "single_choice",
-              "question": "CH₃COONa pH",
+              "correctAnswers": [0],
+              "explanation": "Hydrolyse de CH₃COO⁻.",
+              "id": "q4",
               "options": ["Basique", "Acide", "0", "Sans ion"],
-              "correctAnswers": [0],
-              "explanation": "Hydrolyse de CH₃COO⁻."
+              "question": "CH₃COONa pH",
+              "type": "single_choice"
             },
             {
-              "id": "q03-05",
-              "type": "single_choice",
-              "question": "NH₄Cl pH",
+              "correctAnswers": [0],
+              "explanation": "NH₄⁺ acide faible.",
+              "id": "q5",
               "options": ["Acide", "Basique", "7 strict", "14"],
-              "correctAnswers": [0],
-              "explanation": "NH₄⁺ acide faible."
+              "question": "NH₄Cl pH",
+              "type": "single_choice"
             },
             {
-              "id": "q03-06",
-              "type": "single_choice",
-              "question": "NH₃ + H₂O : l'eau est",
+              "correctAnswers": [0],
+              "explanation": "Donne H⁺ à NH₃.",
+              "id": "q6",
               "options": ["Acide", "Base", "Oxydant", "Catalyseur"],
-              "correctAnswers": [0],
-              "explanation": "Donne H⁺ à NH₃."
+              "question": "NH₃ + H₂O : l'eau est",
+              "type": "single_choice"
             },
             {
-              "id": "q03-07",
-              "type": "single_choice",
-              "question": "En aqueux on écrit souvent",
+              "correctAnswers": [0],
+              "explanation": "Proton solvaté.",
+              "id": "q7",
               "options": ["H₃O⁺", "H⁺ seul", "O²⁻ libre", "e⁻"],
-              "correctAnswers": [0],
-              "explanation": "Proton solvaté."
+              "question": "En aqueux on écrit souvent",
+              "type": "single_choice"
             },
             {
-              "id": "q03-08",
-              "type": "single_choice",
-              "question": "Amphotère signifie",
+              "correctAnswers": [0],
+              "explanation": "Double rôle Brønsted.",
+              "id": "q8",
               "options": [
                 "Acide ou base",
                 "Oxydant seul",
                 "Inerte",
                 "Ion métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Double rôle Brønsted."
+              "question": "Amphotère signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q03-09",
-              "type": "single_choice",
-              "question": "K d'équilibre utilise",
+              "correctAnswers": [0],
+              "explanation": "Loi de mass action.",
+              "id": "q9",
               "options": [
                 "Concentrations à l'équilibre",
                 "Masses",
                 "Pression seule",
                 "Couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loi de mass action."
+              "question": "K d'équilibre utilise",
+              "type": "single_choice"
             },
             {
-              "id": "q03-10",
-              "type": "single_choice",
-              "question": "Acide le plus fort réagit avec",
-              "options": ["Base disponible", "Rien", "Métal seul", "Noble gaz"],
               "correctAnswers": [0],
-              "explanation": "Transfert de proton favorisé."
+              "explanation": "Transfert de proton favorisé.",
+              "id": "q10",
+              "options": ["Base disponible", "Rien", "Métal seul", "Noble gaz"],
+              "question": "Acide le plus fort réagit avec",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Réactions acide-base"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "pH des solutions",
           "questions": [
             {
-              "id": "q04-01",
-              "type": "multiple_choice",
-              "question": "Acide fort monoprotique concentration C (C >> 10⁻⁶) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Dissociation totale puis pH = −log C.",
+              "id": "q1",
               "options": [
                 "[H₃O⁺] ≈ C",
                 "pH = −log C",
                 "pH = 14 + log C",
                 "Autoprotolyse domine"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dissociation totale puis pH = −log C."
+              "question": "Acide fort monoprotique concentration C (C >> 10⁻⁶) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q04-02",
-              "type": "single_choice",
-              "question": "HCl 0,010 mol·L⁻¹ : pH",
+              "correctAnswers": [1],
+              "explanation": "−log(0,01)=2.",
+              "id": "q2",
               "options": ["1", "2", "12", "7"],
-              "correctAnswers": [1],
-              "explanation": "−log(0,01)=2."
+              "question": "HCl 0,010 mol·L⁻¹ : pH",
+              "type": "single_choice"
             },
             {
-              "id": "q04-03",
-              "type": "single_choice",
-              "question": "NaOH 10⁻³ mol·L⁻¹ : pH",
+              "correctAnswers": [1],
+              "explanation": "pOH=3, pH=11.",
+              "id": "q3",
               "options": ["3", "11", "7", "1"],
-              "correctAnswers": [1],
-              "explanation": "pOH=3, pH=11."
+              "question": "NaOH 10⁻³ mol·L⁻¹ : pH",
+              "type": "single_choice"
             },
             {
-              "id": "q04-04",
-              "type": "single_choice",
-              "question": "Ka =",
+              "correctAnswers": [0],
+              "explanation": "Quotient à l'équilibre.",
+              "id": "q4",
               "options": ["[A⁻][H₃O⁺]/[AH]", "[AH]/[A⁻]", "Ke", "C"],
-              "correctAnswers": [0],
-              "explanation": "Quotient à l'équilibre."
+              "question": "Ka =",
+              "type": "single_choice"
             },
             {
-              "id": "q04-05",
-              "type": "single_choice",
-              "question": "Acide faible : [H₃O⁺] ≈",
+              "correctAnswers": [0],
+              "explanation": "Approximation classique.",
+              "id": "q5",
               "options": ["√(Ka·C)", "Ka/C", "C²", "Ke"],
-              "correctAnswers": [0],
-              "explanation": "Approximation classique."
+              "question": "Acide faible : [H₃O⁺] ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q04-06",
-              "type": "single_choice",
-              "question": "Base forte : [HO⁻]",
+              "correctAnswers": [0],
+              "explanation": "Dissociation totale.",
+              "id": "q6",
               "options": ["≈ C", "≈ 0", "Ke", "Ka"],
-              "correctAnswers": [0],
-              "explanation": "Dissociation totale."
+              "question": "Base forte : [HO⁻]",
+              "type": "single_choice"
             },
             {
-              "id": "q04-07",
-              "type": "single_choice",
-              "question": "Base forte pH =",
+              "correctAnswers": [0],
+              "explanation": "À 25 °C.",
+              "id": "q7",
               "options": ["14 + log C", "−log C", "7", "pKa"],
-              "correctAnswers": [0],
-              "explanation": "À 25 °C."
+              "question": "Base forte pH =",
+              "type": "single_choice"
             },
             {
-              "id": "q04-08",
-              "type": "single_choice",
-              "question": "Autoprotolyse notable si C",
+              "correctAnswers": [0],
+              "explanation": "Ke contribue au pH.",
+              "id": "q8",
               "options": ["Très faible", "Très grande", "1 mol·L⁻¹", "Infinie"],
-              "correctAnswers": [0],
-              "explanation": "Ke contribue au pH."
+              "question": "Autoprotolyse notable si C",
+              "type": "single_choice"
             },
             {
-              "id": "q04-09",
-              "type": "single_choice",
-              "question": "Ka·Kb pour couple conjugué =",
+              "correctAnswers": [0],
+              "explanation": "Relation à 25 °C.",
+              "id": "q9",
               "options": ["Ke", "1", "Ka²", "0"],
-              "correctAnswers": [0],
-              "explanation": "Relation à 25 °C."
+              "question": "Ka·Kb pour couple conjugué =",
+              "type": "single_choice"
             },
             {
-              "id": "q04-10",
-              "type": "single_choice",
-              "question": "α diminue quand C",
-              "options": ["Augmente", "Diminue", "Nulle", "Fixe Ke"],
               "correctAnswers": [0],
-              "explanation": "Le Chatelier qualitatif."
+              "explanation": "Le Chatelier qualitatif.",
+              "id": "q10",
+              "options": ["Augmente", "Diminue", "Nulle", "Fixe Ke"],
+              "question": "α diminue quand C",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "pH des solutions"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Dosages acide-base",
           "questions": [
             {
-              "id": "q05-01",
-              "type": "multiple_choice",
-              "question": "Équivalence acide fort / base forte :",
+              "correctAnswers": [0, 1],
+              "explanation": "Stœchiométrie et eau seule.",
+              "id": "q1",
               "options": [
                 "n acide = n base",
                 "pH ≈ 7",
                 "pH = pKa",
                 "Reste acide"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Stœchiométrie et eau seule."
+              "question": "Équivalence acide fort / base forte :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q05-02",
-              "type": "single_choice",
-              "question": "Équivalence =",
+              "correctAnswers": [0],
+              "explanation": "Point équimolaire réactifs.",
+              "id": "q2",
               "options": [
                 "Égalité stœchiométrique",
                 "pH 0",
                 "Début titrage",
                 "pKa"
               ],
-              "correctAnswers": [0],
-              "explanation": "Point équimolaire réactifs."
+              "question": "Équivalence =",
+              "type": "single_choice"
             },
             {
-              "id": "q05-03",
-              "type": "single_choice",
-              "question": "Titrage pH-métrique mesure",
+              "correctAnswers": [0],
+              "explanation": "Courbe pH(V).",
+              "id": "q3",
               "options": [
                 "pH vs volume versé",
                 "Masse",
                 "Couleur fixe",
                 "P seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courbe pH(V)."
+              "question": "Titrage pH-métrique mesure",
+              "type": "single_choice"
             },
             {
-              "id": "q05-04",
-              "type": "single_choice",
-              "question": "Faible + fort à équivalence pH",
+              "correctAnswers": [0],
+              "explanation": "A⁻ basique.",
+              "id": "q4",
               "options": ["> 7", "< 7", "0", "14"],
-              "correctAnswers": [0],
-              "explanation": "A⁻ basique."
+              "question": "Faible + fort à équivalence pH",
+              "type": "single_choice"
             },
             {
-              "id": "q05-05",
-              "type": "single_choice",
-              "question": "Fort + faible à équivalence pH",
+              "correctAnswers": [0],
+              "explanation": "BH⁺ acide.",
+              "id": "q5",
               "options": ["< 7", "> 7", "7", "14"],
-              "correctAnswers": [0],
-              "explanation": "BH⁺ acide."
+              "question": "Fort + faible à équivalence pH",
+              "type": "single_choice"
             },
             {
-              "id": "q05-06",
-              "type": "single_choice",
-              "question": "Demi-équivalence faible/fort : pH",
+              "correctAnswers": [0],
+              "explanation": "[AH]=[A⁻].",
+              "id": "q6",
               "options": ["pKa", "14", "0", "7"],
-              "correctAnswers": [0],
-              "explanation": "[AH]=[A⁻]."
+              "question": "Demi-équivalence faible/fort : pH",
+              "type": "single_choice"
             },
             {
-              "id": "q05-07",
-              "type": "single_choice",
-              "question": "Indicateur choisi pour",
+              "correctAnswers": [0],
+              "explanation": "Zone de virage adaptée.",
+              "id": "q7",
               "options": [
                 "Virage près pH équivalence",
                 "pH 0",
                 "Hors gamme",
                 "Couleur aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Zone de virage adaptée."
+              "question": "Indicateur choisi pour",
+              "type": "single_choice"
             },
             {
-              "id": "q05-08",
-              "type": "single_choice",
-              "question": "C₁V₁ = C₂V₂ signifie",
+              "correctAnswers": [0],
+              "explanation": "Monoprotique usuel.",
+              "id": "q8",
               "options": [
                 "n réactifs égaux",
                 "Volumes égaux",
                 "pH égaux",
                 "m égaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Monoprotique usuel."
+              "question": "C₁V₁ = C₂V₂ signifie",
+              "type": "single_choice"
             },
             {
-              "id": "q05-09",
-              "type": "single_choice",
-              "question": "Fort-fort : saut de pH",
+              "correctAnswers": [0],
+              "explanation": "Autour équivalence.",
+              "id": "q9",
               "options": ["Brusque", "Absent", "Au début seul", "Linéaire"],
-              "correctAnswers": [0],
-              "explanation": "Autour équivalence."
+              "question": "Fort-fort : saut de pH",
+              "type": "single_choice"
             },
             {
-              "id": "q05-10",
-              "type": "single_choice",
-              "question": "Conductimétrie titrage suit",
+              "correctAnswers": [0],
+              "explanation": "Ionique en solution.",
+              "id": "q10",
               "options": [
                 "Conductivité",
                 "Absorbance seule",
                 "Masse",
                 "Volume molaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ionique en solution."
+              "question": "Conductimétrie titrage suit",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dosages acide-base"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Relation pH-pKa",
           "questions": [
             {
-              "id": "q06-01",
-              "type": "multiple_choice",
-              "question": "Henderson-Hasselbalch AH/A⁻ :",
+              "correctAnswers": [0, 1],
+              "explanation": "Tampon ; éviter dilutions extrêmes.",
+              "id": "q1",
               "options": [
                 "pH = pKa + log([A⁻]/[AH])",
                 "Valide si [AH],[A⁻] >> 10⁻⁶",
                 "pH = 14 − pKa toujours",
                 "Pour acides forts seuls"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Tampon ; éviter dilutions extrêmes."
+              "question": "Henderson-Hasselbalch AH/A⁻ :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q06-02",
-              "type": "single_choice",
-              "question": "[A⁻]=[AH] ⇒ pH",
+              "correctAnswers": [0],
+              "explanation": "log(1)=0.",
+              "id": "q2",
               "options": ["pKa", "0", "14", "7"],
-              "correctAnswers": [0],
-              "explanation": "log(1)=0."
+              "question": "[A⁻]=[AH] ⇒ pH",
+              "type": "single_choice"
             },
             {
-              "id": "q06-03",
-              "type": "single_choice",
-              "question": "Doubler [A⁻] : ΔpH",
+              "correctAnswers": [0],
+              "explanation": "log₂ ≈ 0,3.",
+              "id": "q3",
               "options": ["+0,3", "+1", "+14", "0"],
-              "correctAnswers": [0],
-              "explanation": "log₂ ≈ 0,3."
+              "question": "Doubler [A⁻] : ΔpH",
+              "type": "single_choice"
             },
             {
-              "id": "q06-04",
-              "type": "single_choice",
-              "question": "Diagramme prédominance indique",
+              "correctAnswers": [0],
+              "explanation": "Zones AH et A⁻.",
+              "id": "q4",
               "options": [
                 "Espèce majoritaire vs pH",
                 "Vitesse",
                 "Masse",
                 "Couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Zones AH et A⁻."
+              "question": "Diagramme prédominance indique",
+              "type": "single_choice"
             },
             {
-              "id": "q06-05",
-              "type": "single_choice",
-              "question": "pH < pKa − 1 : domine",
+              "correctAnswers": [0],
+              "explanation": "Milieu acide.",
+              "id": "q5",
               "options": ["AH", "A⁻", "HO⁻", "H₂"],
-              "correctAnswers": [0],
-              "explanation": "Milieu acide."
+              "question": "pH < pKa − 1 : domine",
+              "type": "single_choice"
             },
             {
-              "id": "q06-06",
-              "type": "single_choice",
-              "question": "pH > pKa + 1 : domine",
+              "correctAnswers": [0],
+              "explanation": "Milieu basique.",
+              "id": "q6",
               "options": ["A⁻", "AH", "H₃O⁺ pur", "Na"],
-              "correctAnswers": [0],
-              "explanation": "Milieu basique."
+              "question": "pH > pKa + 1 : domine",
+              "type": "single_choice"
             },
             {
-              "id": "q06-07",
-              "type": "single_choice",
-              "question": "pKa(H₂O/HO⁻) ≈",
+              "correctAnswers": [0],
+              "explanation": "À 25 °C.",
+              "id": "q7",
               "options": ["14", "0", "7", "1"],
-              "correctAnswers": [0],
-              "explanation": "À 25 °C."
+              "question": "pKa(H₂O/HO⁻) ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q06-08",
-              "type": "single_choice",
-              "question": "pKa mesure",
+              "correctAnswers": [0],
+              "explanation": "Constante intrinsèque.",
+              "id": "q8",
               "options": [
                 "Force acide du couple",
                 "Volume",
                 "Densité",
                 "Vitesse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Constante intrinsèque."
+              "question": "pKa mesure",
+              "type": "single_choice"
             },
             {
-              "id": "q06-09",
-              "type": "single_choice",
-              "question": "Polyacide a",
+              "correctAnswers": [0],
+              "explanation": "Étapes successives.",
+              "id": "q9",
               "options": ["Plusieurs pKa", "Un seul", "Aucun", "pKa négatif"],
-              "correctAnswers": [0],
-              "explanation": "Étapes successives."
+              "question": "Polyacide a",
+              "type": "single_choice"
             },
             {
-              "id": "q06-10",
-              "type": "single_choice",
-              "question": "H₃PO₄ a",
-              "options": ["3 pKa", "1 pKa", "0", "pKa 14"],
               "correctAnswers": [0],
-              "explanation": "Triacide."
+              "explanation": "Triacide.",
+              "id": "q10",
+              "options": ["3 pKa", "1 pKa", "0", "pKa 14"],
+              "question": "H₃PO₄ a",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Relation pH-pKa"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Solutions tampons",
           "questions": [
             {
-              "id": "q07-01",
-              "type": "multiple_choice",
-              "question": "Tampon acide faible / sel conjugué :",
+              "correctAnswers": [0, 1],
+              "explanation": "Couple en proportions comparables.",
+              "id": "q1",
               "options": [
                 "Stabilise le pH",
                 "Contient AH et A⁻",
                 "pH toujours 0",
                 "Sans sel"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Couple en proportions comparables."
+              "question": "Tampon acide faible / sel conjugué :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q07-02",
-              "type": "single_choice",
-              "question": "Acide fort ajouté au tampon",
+              "correctAnswers": [0],
+              "explanation": "Consommation modérée de H₃O⁺.",
+              "id": "q2",
               "options": ["Réagit sur A⁻", "pH → 0", "Rien", "Précipite"],
-              "correctAnswers": [0],
-              "explanation": "Consommation modérée de H₃O⁺."
+              "question": "Acide fort ajouté au tampon",
+              "type": "single_choice"
             },
             {
-              "id": "q07-03",
-              "type": "single_choice",
-              "question": "Base forte au tampon",
+              "correctAnswers": [0],
+              "explanation": "Formation A⁻.",
+              "id": "q3",
               "options": ["AH consomme HO⁻", "pH 14 fixe", "Stop", "Gaz"],
-              "correctAnswers": [0],
-              "explanation": "Formation A⁻."
+              "question": "Base forte au tampon",
+              "type": "single_choice"
             },
             {
-              "id": "q07-04",
-              "type": "single_choice",
-              "question": "Capacité max si",
+              "correctAnswers": [0],
+              "explanation": "pH = pKa.",
+              "id": "q4",
               "options": ["[AH]=[A⁻]", "[AH]=0", "pH 0", "C 0"],
-              "correctAnswers": [0],
-              "explanation": "pH = pKa."
+              "question": "Capacité max si",
+              "type": "single_choice"
             },
             {
-              "id": "q07-05",
-              "type": "single_choice",
-              "question": "Tampon sang : couple",
+              "correctAnswers": [0],
+              "explanation": "Carbonique/bicarbonate.",
+              "id": "q5",
               "options": ["H₂CO₃/HCO₃⁻", "HCl/Cl⁻", "Na/Na⁺", "O₂/H₂"],
-              "correctAnswers": [0],
-              "explanation": "Carbonique/bicarbonate."
+              "question": "Tampon sang : couple",
+              "type": "single_choice"
             },
             {
-              "id": "q07-06",
-              "type": "single_choice",
-              "question": "Préparer tampon pH ≈ pKa",
+              "correctAnswers": [0],
+              "explanation": "Stœchiométrie adaptée.",
+              "id": "q6",
               "options": [
                 "Mélange acide faible + conjuguée",
                 "Deux forts",
                 "Eau seule",
                 "Métal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stœchiométrie adaptée."
+              "question": "Préparer tampon pH ≈ pKa",
+              "type": "single_choice"
             },
             {
-              "id": "q07-07",
-              "type": "single_choice",
-              "question": "Dilution excessive tampon",
+              "correctAnswers": [0],
+              "explanation": "Ke peut compter.",
+              "id": "q7",
               "options": [
                 "Affaiblit l'effet",
                 "pH −5",
                 "Change Ka",
                 "Interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ke peut compter."
+              "question": "Dilution excessive tampon",
+              "type": "single_choice"
             },
             {
-              "id": "q07-08",
-              "type": "single_choice",
-              "question": "Tampon base faible autour de",
+              "correctAnswers": [0],
+              "explanation": "Même logique HH.",
+              "id": "q8",
               "options": ["pKa BH⁺/B", "0", "14 exact", "Ke"],
-              "correctAnswers": [0],
-              "explanation": "Même logique HH."
+              "question": "Tampon base faible autour de",
+              "type": "single_choice"
             },
             {
-              "id": "q07-09",
-              "type": "single_choice",
-              "question": "Dépassement capacité : pH",
+              "correctAnswers": [0],
+              "explanation": "Excès acide/base libre.",
+              "id": "q9",
               "options": ["Varie fort", "Fixe", "7", "0"],
-              "correctAnswers": [0],
-              "explanation": "Excès acide/base libre."
+              "question": "Dépassement capacité : pH",
+              "type": "single_choice"
             },
             {
-              "id": "q07-10",
-              "type": "single_choice",
-              "question": "pH tampon dépend surtout",
+              "correctAnswers": [0],
+              "explanation": "Henderson-Hasselbalch.",
+              "id": "q10",
               "options": [
                 "Rapport [base]/[acide] et pKa",
                 "Forme bécher",
                 "Agitation",
                 "Couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Henderson-Hasselbalch."
+              "question": "pH tampon dépend surtout",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Solutions tampons"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Espèces en solution",
           "questions": [
             {
-              "id": "q08-01",
-              "type": "multiple_choice",
-              "question": "Ions n'altérant pas le pH (sel neutre) :",
-              "options": ["Na⁺", "Cl⁻", "CH₃COO⁻", "NH₄⁺"],
               "correctAnswers": [0, 1],
-              "explanation": "Conjugués forts spectateurs."
+              "explanation": "Conjugués forts spectateurs.",
+              "id": "q1",
+              "options": ["Na⁺", "Cl⁻", "CH₃COO⁻", "NH₄⁺"],
+              "question": "Ions n'altérant pas le pH (sel neutre) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q08-02",
-              "type": "single_choice",
-              "question": "Hydrolyse =",
+              "correctAnswers": [0],
+              "explanation": "Acide ou basique du ion.",
+              "id": "q2",
               "options": [
                 "Réaction ion-eau change pH",
                 "Combustion",
                 "Fusion",
                 "Sublimation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Acide ou basique du ion."
+              "question": "Hydrolyse =",
+              "type": "single_choice"
             },
             {
-              "id": "q08-03",
-              "type": "single_choice",
-              "question": "Sel faible + fort : pH",
+              "correctAnswers": [0],
+              "explanation": "Anion A⁻.",
+              "id": "q3",
               "options": ["Basique", "Acide", "7", "0"],
-              "correctAnswers": [0],
-              "explanation": "Anion A⁻."
+              "question": "Sel faible + fort : pH",
+              "type": "single_choice"
             },
             {
-              "id": "q08-04",
-              "type": "single_choice",
-              "question": "Sel fort + faible : pH",
+              "correctAnswers": [0],
+              "explanation": "Cation NH₄⁺ type.",
+              "id": "q4",
               "options": ["Acide", "Basique", "7", "14"],
-              "correctAnswers": [0],
-              "explanation": "Cation NH₄⁺ type."
+              "question": "Sel fort + faible : pH",
+              "type": "single_choice"
             },
             {
-              "id": "q08-05",
-              "type": "single_choice",
-              "question": "Sel faible + faible : pH selon",
+              "correctAnswers": [0],
+              "explanation": "Compétition hydrolyses.",
+              "id": "q5",
               "options": ["Ka et Kb relatifs", "Volume", "Couleur", "P"],
-              "correctAnswers": [0],
-              "explanation": "Compétition hydrolyses."
+              "question": "Sel faible + faible : pH selon",
+              "type": "single_choice"
             },
             {
-              "id": "q08-06",
-              "type": "single_choice",
-              "question": "PO₄³⁻ peut",
+              "correctAnswers": [0],
+              "explanation": "Base polyprotonée.",
+              "id": "q6",
               "options": [
                 "Se protoner plusieurs fois",
                 "Être gaz",
                 "Être métal",
                 "Oxider tout"
               ],
-              "correctAnswers": [0],
-              "explanation": "Base polyprotonée."
+              "question": "PO₄³⁻ peut",
+              "type": "single_choice"
             },
             {
-              "id": "q08-07",
-              "type": "single_choice",
-              "question": "HCO₃⁻ est",
+              "correctAnswers": [0],
+              "explanation": "Acide-base avec eau.",
+              "id": "q7",
               "options": ["Amphotère", "Inerte", "Acide fort", "Gaz"],
-              "correctAnswers": [0],
-              "explanation": "Acide-base avec eau."
+              "question": "HCO₃⁻ est",
+              "type": "single_choice"
             },
             {
-              "id": "q08-08",
-              "type": "single_choice",
-              "question": "[HO⁻] =",
+              "correctAnswers": [0],
+              "explanation": "Produit ionique.",
+              "id": "q8",
               "options": ["Ke/[H₃O⁺]", "[H₃O⁺]", "0", "Ka"],
-              "correctAnswers": [0],
-              "explanation": "Produit ionique."
+              "question": "[HO⁻] =",
+              "type": "single_choice"
             },
             {
-              "id": "q08-09",
-              "type": "single_choice",
-              "question": "Base forte en eau",
+              "correctAnswers": [0],
+              "explanation": "Kb effectif grand.",
+              "id": "q9",
               "options": ["Réaction quasi totale", "K nul", "pH 0", "Sans HO⁻"],
-              "correctAnswers": [0],
-              "explanation": "Kb effectif grand."
+              "question": "Base forte en eau",
+              "type": "single_choice"
             },
             {
-              "id": "q08-10",
-              "type": "single_choice",
-              "question": "pH mélange : d'abord",
+              "correctAnswers": [0],
+              "explanation": "Méthode terminale.",
+              "id": "q10",
               "options": [
                 "Stœchiométrie puis équilibre",
                 "Couleur",
                 "Masse",
                 "Hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode terminale."
+              "question": "pH mélange : d'abord",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Espèces en solution"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Grandeurs acide-base",
           "questions": [
             {
-              "id": "q09-01",
-              "type": "multiple_choice",
-              "question": "25 °C aqueux :",
+              "correctAnswers": [0, 1],
+              "explanation": "pKe et Ke ; pH/pOH = −log.",
+              "id": "q1",
               "options": [
                 "pKe = 14",
                 "Ke = 10⁻¹⁴ mol²·L⁻²",
                 "pH = log[H₃O⁺]",
                 "pOH = log[HO⁻]"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "pKe et Ke ; pH/pOH = −log."
+              "question": "25 °C aqueux :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q09-02",
-              "type": "single_choice",
-              "question": "ΔpH = 1 ⇒ [H₃O⁺] facteur",
+              "correctAnswers": [0],
+              "explanation": "Échelle log.",
+              "id": "q2",
               "options": ["10", "2", "0,1", "100"],
-              "correctAnswers": [0],
-              "explanation": "Échelle log."
+              "question": "ΔpH = 1 ⇒ [H₃O⁺] facteur",
+              "type": "single_choice"
             },
             {
-              "id": "q09-03",
-              "type": "single_choice",
-              "question": "pH 4,3 ⇒ [H₃O⁺] ordre",
+              "correctAnswers": [0],
+              "explanation": "10⁻⁴,³ ≈ 5×10⁻⁵.",
+              "id": "q3",
               "options": ["10⁻⁵ mol·L⁻¹", "4,3 mol·L⁻¹", "10⁻⁴³", "0,43"],
-              "correctAnswers": [0],
-              "explanation": "10⁻⁴,³ ≈ 5×10⁻⁵."
+              "question": "pH 4,3 ⇒ [H₃O⁺] ordre",
+              "type": "single_choice"
             },
             {
-              "id": "q09-04",
-              "type": "single_choice",
-              "question": "HCl 10⁻⁸ mol·L⁻¹ pH ≠ 8 car",
+              "correctAnswers": [0],
+              "explanation": "Ke domine.",
+              "id": "q4",
               "options": ["Autoprotolyse", "Faible", "Base", "Cl⁻ basique"],
-              "correctAnswers": [0],
-              "explanation": "Ke domine."
+              "question": "HCl 10⁻⁸ mol·L⁻¹ pH ≠ 8 car",
+              "type": "single_choice"
             },
             {
-              "id": "q09-05",
-              "type": "single_choice",
-              "question": "Kb =",
+              "correctAnswers": [0],
+              "explanation": "Basicité.",
+              "id": "q5",
               "options": ["[BH⁺][HO⁻]/[B]", "[B]/[BH⁺]", "Ke²", "1"],
-              "correctAnswers": [0],
-              "explanation": "Basicité."
+              "question": "Kb =",
+              "type": "single_choice"
             },
             {
-              "id": "q09-06",
-              "type": "single_choice",
-              "question": "pKb petit ⇒ base",
+              "correctAnswers": [0],
+              "explanation": "Kb grand.",
+              "id": "q6",
               "options": ["Forte", "Faible", "Neutre", "Solide"],
-              "correctAnswers": [0],
-              "explanation": "Kb grand."
+              "question": "pKb petit ⇒ base",
+              "type": "single_choice"
             },
             {
-              "id": "q09-07",
-              "type": "single_choice",
-              "question": "Q vs K prédit",
+              "correctAnswers": [0],
+              "explanation": "Quotient réactionnel.",
+              "id": "q7",
               "options": ["Sens évolution", "Masse", "Couleur", "Vm"],
-              "correctAnswers": [0],
-              "explanation": "Quotient réactionnel."
+              "question": "Q vs K prédit",
+              "type": "single_choice"
             },
             {
-              "id": "q09-08",
-              "type": "single_choice",
-              "question": "Unité Ke",
+              "correctAnswers": [0],
+              "explanation": "Produit concentrations.",
+              "id": "q8",
               "options": ["mol²·L⁻²", "mol·L⁻¹", "J", "Pa"],
-              "correctAnswers": [0],
-              "explanation": "Produit concentrations."
+              "question": "Unité Ke",
+              "type": "single_choice"
             },
             {
-              "id": "q09-09",
-              "type": "single_choice",
-              "question": "T ↑ sur eau : Ke",
+              "correctAnswers": [0],
+              "explanation": "Autoprotolyse endothermique.",
+              "id": "q9",
               "options": ["Augmente", "Fixe", "0", "Disparaît"],
-              "correctAnswers": [0],
-              "explanation": "Autoprotolyse endothermique."
+              "question": "T ↑ sur eau : Ke",
+              "type": "single_choice"
             },
             {
-              "id": "q09-10",
-              "type": "single_choice",
-              "question": "pH = 14 − pOH à",
-              "options": ["25 °C", "0 K", "Toute T sans changement", "Jamais"],
               "correctAnswers": [0],
-              "explanation": "pKe = 14 référence."
+              "explanation": "pKe = 14 référence.",
+              "id": "q10",
+              "options": ["25 °C", "0 K", "Toute T sans changement", "Jamais"],
+              "question": "pH = 14 − pOH à",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Grandeurs acide-base"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse acide-base",
           "questions": [
             {
-              "id": "q10-01",
-              "type": "multiple_choice",
-              "question": "Neutralisation H₃O⁺/HO⁻ complète :",
+              "correctAnswers": [0, 1],
+              "explanation": "Stœchiométrie et solvat.",
+              "id": "q1",
               "options": [
                 "n(H₃O⁺)=n(HO⁻)",
                 "Eau formée",
                 "pH toujours 0",
                 "Ka annulé"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Stœchiométrie et solvat."
+              "question": "Neutralisation H₃O⁺/HO⁻ complète :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q10-02",
-              "type": "single_choice",
-              "question": "Plus basique parmi pH 2,9,12,5",
+              "correctAnswers": [0],
+              "explanation": "Max pH.",
+              "id": "q2",
               "options": ["12", "2", "9", "5"],
-              "correctAnswers": [0],
-              "explanation": "Max pH."
+              "question": "Plus basique parmi pH 2,9,12,5",
+              "type": "single_choice"
             },
             {
-              "id": "q10-03",
-              "type": "single_choice",
-              "question": "pH 4 tampon pKa 4,8 : rapport [A⁻]/[AH]",
+              "correctAnswers": [0],
+              "explanation": "pH < pKa.",
+              "id": "q3",
               "options": ["< 1", "> 10", "0", "Infini"],
-              "correctAnswers": [0],
-              "explanation": "pH < pKa."
+              "question": "pH 4 tampon pKa 4,8 : rapport [A⁻]/[AH]",
+              "type": "single_choice"
             },
             {
-              "id": "q10-04",
-              "type": "single_choice",
-              "question": "Acide Lewis",
+              "correctAnswers": [0],
+              "explanation": "Définition électronique.",
+              "id": "q4",
               "options": [
                 "Accepte paire e⁻",
                 "Donne H⁺ seul",
                 "Toujours Brønsted",
                 "Alcalin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Définition électronique."
+              "question": "Acide Lewis",
+              "type": "single_choice"
             },
             {
-              "id": "q10-05",
-              "type": "single_choice",
-              "question": "Base Lewis",
+              "correctAnswers": [0],
+              "explanation": "Donneur paire.",
+              "id": "q5",
               "options": [
                 "Donne paire e⁻",
                 "Capte H⁺ seul",
                 "Toujours OH⁻",
                 "He"
               ],
-              "correctAnswers": [0],
-              "explanation": "Donneur paire."
+              "question": "Base Lewis",
+              "type": "single_choice"
             },
             {
-              "id": "q10-06",
-              "type": "single_choice",
-              "question": "Échelle pKa eau limitée par",
+              "correctAnswers": [0],
+              "explanation": "Niveaux acide/base solvant.",
+              "id": "q6",
               "options": [
                 "Niveaux H₃O⁺/HO⁻",
                 "Gravité",
                 "Couleur",
                 "Pression seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Niveaux acide/base solvant."
+              "question": "Échelle pKa eau limitée par",
+              "type": "single_choice"
             },
             {
-              "id": "q10-07",
-              "type": "single_choice",
-              "question": "Fort+fort quantités égales",
+              "correctAnswers": [0],
+              "explanation": "Neutralisation.",
+              "id": "q7",
               "options": ["Neutre sans excès", "Acide", "Basique", "Solide"],
-              "correctAnswers": [0],
-              "explanation": "Neutralisation."
+              "question": "Fort+fort quantités égales",
+              "type": "single_choice"
             },
             {
-              "id": "q10-08",
-              "type": "single_choice",
-              "question": "K(AH+B⁻) =",
+              "correctAnswers": [0],
+              "explanation": "Rapport constantes couples.",
+              "id": "q8",
               "options": ["Ka(AH)/Ka(HB)", "Ka·Kb", "Ke", "C"],
-              "correctAnswers": [0],
-              "explanation": "Rapport constantes couples."
+              "question": "K(AH+B⁻) =",
+              "type": "single_choice"
             },
             {
-              "id": "q10-09",
-              "type": "single_choice",
-              "question": "K >> 1 : réaction",
+              "correctAnswers": [0],
+              "explanation": "Favorisée thermodynamiquement.",
+              "id": "q9",
               "options": ["Vers produits", "Bloquée", "Sans A⁻", "Impossible"],
-              "correctAnswers": [0],
-              "explanation": "Favorisée thermodynamiquement."
+              "question": "K >> 1 : réaction",
+              "type": "single_choice"
             },
             {
-              "id": "q10-10",
-              "type": "single_choice",
-              "question": "pH en terminale relie",
+              "correctAnswers": [0],
+              "explanation": "Chimie aqueuse.",
+              "id": "q10",
               "options": [
                 "Acidité et équilibres",
                 "Vitesse seule",
                 "Noyau",
                 "Cristaux"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chimie aqueuse."
+              "question": "pH en terminale relie",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse acide-base"
         }
-      ]
+      ],
+      "title": "Acide-base"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Vitesse de réaction",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Vitesse et facteurs",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "Vitesse volumique (définitions exactes) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Débit d'avancement par volume ; unité cohérente.",
+              "id": "q1",
               "options": [
                 "v = (1/V) dξ/dt",
                 "Unité mol·L⁻¹·s⁻¹ possible",
                 "v = K thermodynamique",
                 "Indépendante de T"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Débit d'avancement par volume ; unité cohérente."
+              "question": "Vitesse volumique (définitions exactes) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "T ↑ ⇒ v car",
+              "correctAnswers": [0],
+              "explanation": "Arrhenius qualitatif.",
+              "id": "q2",
               "options": [
                 "Plus de chocs efficaces",
                 "Ea augmente",
                 "K change toujours",
                 "c diminue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arrhenius qualitatif."
+              "question": "T ↑ ⇒ v car",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Catalyseur",
+              "correctAnswers": [0],
+              "explanation": "Autre mécanisme.",
+              "id": "q3",
               "options": [
                 "Baisse Ea, régénéré",
                 "Change ΔG",
                 "Consommé",
                 "Ralentit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autre mécanisme."
+              "question": "Catalyseur",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "[Réactif] ↑ souvent",
+              "correctAnswers": [0],
+              "explanation": "Collisions.",
+              "id": "q4",
               "options": ["v ↑", "v ↓", "v=0", "K fixe v"],
-              "correctAnswers": [0],
-              "explanation": "Collisions."
+              "question": "[Réactif] ↑ souvent",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Poudre vs bloc : v",
+              "correctAnswers": [0],
+              "explanation": "Surface.",
+              "id": "q5",
               "options": ["Plus grande", "Plus petite", "Nulle", "Egale"],
-              "correctAnswers": [0],
-              "explanation": "Surface."
+              "question": "Poudre vs bloc : v",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Unité v volumique",
+              "correctAnswers": [0],
+              "explanation": "Concentration/temps.",
+              "id": "q6",
               "options": ["mol·L⁻¹·s⁻¹", "J·K⁻¹", "Pa", "m"],
-              "correctAnswers": [0],
-              "explanation": "Concentration/temps."
+              "question": "Unité v volumique",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "[A](t) : v disparition A",
+              "correctAnswers": [0],
+              "explanation": "Dérivée concentration.",
+              "id": "q7",
               "options": ["−d[A]/dt", "Aire", "Pente nulle", "Ord origine"],
-              "correctAnswers": [0],
-              "explanation": "Dérivée concentration."
+              "question": "[A](t) : v disparition A",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Vitesse initiale : tangente à",
+              "correctAnswers": [0],
+              "explanation": "Pente origine.",
+              "id": "q8",
               "options": ["t = 0", "Équilibre", "[A]=0", "Fin"],
-              "correctAnswers": [0],
-              "explanation": "Pente origine."
+              "question": "Vitesse initiale : tangente à",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Inhibiteur",
+              "correctAnswers": [0],
+              "explanation": "Freinage.",
+              "id": "q9",
               "options": ["Diminue v", "Augmente K", "Catalyse", "Change n"],
-              "correctAnswers": [0],
-              "explanation": "Freinage."
+              "question": "Inhibiteur",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Cinétique étudie",
-              "options": ["Rapidité", "ΔG seul", "Noyau", "Couleur"],
               "correctAnswers": [0],
-              "explanation": "Temps vs thermo."
+              "explanation": "Temps vs thermo.",
+              "id": "q10",
+              "options": ["Rapidité", "ΔG seul", "Noyau", "Couleur"],
+              "question": "Cinétique étudie",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Vitesse et facteurs"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Loi de vitesse",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "v = k[A]^m[B]^n :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ordres mesurés ; k varie avec T.",
+              "id": "q1",
               "options": [
                 "m,n ordres expérimentaux",
                 "Ordre total m+n",
                 "k indépendant de T",
                 "m toujours stœchiométrique"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ordres mesurés ; k varie avec T."
+              "question": "v = k[A]^m[B]^n :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "Ordre 1 en [A] : v ∝",
+              "correctAnswers": [0],
+              "explanation": "Linéaire.",
+              "id": "q2",
               "options": ["[A]", "[A]²", "1/[A]", "Constante"],
-              "correctAnswers": [0],
-              "explanation": "Linéaire."
+              "question": "Ordre 1 en [A] : v ∝",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Ordre 0 en [A] : v",
+              "correctAnswers": [0],
+              "explanation": "Saturation ou autre RDS.",
+              "id": "q3",
               "options": ["Indépendante de [A]", "∝ [A]", "Nulle", "∝ [A]²"],
-              "correctAnswers": [0],
-              "explanation": "Saturation ou autre RDS."
+              "question": "Ordre 0 en [A] : v",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "k unité ordre 2 global",
+              "correctAnswers": [0],
+              "explanation": "Cohérence dimensions.",
+              "id": "q4",
               "options": ["L·mol⁻¹·s⁻¹", "s⁻¹", "mol·L⁻¹·s⁻¹", "sans"],
-              "correctAnswers": [0],
-              "explanation": "Cohérence dimensions."
+              "question": "k unité ordre 2 global",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "Méthode des tangentes détermine",
+              "correctAnswers": [0],
+              "explanation": "Pente courbe.",
+              "id": "q5",
               "options": ["v à un instant", "K", "ΔH", "Masse"],
-              "correctAnswers": [0],
-              "explanation": "Pente courbe."
+              "question": "Méthode des tangentes détermine",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Méthode des vitesses initiales isole",
+              "correctAnswers": [0],
+              "explanation": "Variation [A]₀.",
+              "id": "q6",
               "options": [
                 "Ordres partiels",
                 "K final",
                 "Couleur",
                 "Volume molaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Variation [A]₀."
+              "question": "Méthode des vitesses initiales isole",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Si v = k[A]², doubler [A]",
+              "correctAnswers": [0],
+              "explanation": "Carré.",
+              "id": "q7",
               "options": ["v ×4", "v ×2", "v /2", "v fixe"],
-              "correctAnswers": [0],
-              "explanation": "Carré."
+              "question": "Si v = k[A]², doubler [A]",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Loi de vitesse valide si",
+              "correctAnswers": [0],
+              "explanation": "Vérification expérimentale.",
+              "id": "q8",
               "options": [
                 "Mécanisme et expérience OK",
                 "Toujours stœchiométrie",
                 "pH 7",
                 "Solide pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vérification expérimentale."
+              "question": "Loi de vitesse valide si",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "RDS =",
+              "correctAnswers": [0],
+              "explanation": "Limite v globale.",
+              "id": "q9",
               "options": [
                 "Étape la plus lente",
                 "Plus rapide",
                 "Dernière",
                 "Initiale toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Limite v globale."
+              "question": "RDS =",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "Cinétique d'ordre 1 : t₁/₂",
+              "correctAnswers": [0],
+              "explanation": "t₁/₂ = ln2/k.",
+              "id": "q10",
               "options": [
                 "Constant si [A]₀ change",
                 "Double si [A]₀ double",
                 "Nul",
                 "Infini"
               ],
-              "correctAnswers": [0],
-              "explanation": "t₁/₂ = ln2/k."
+              "question": "Cinétique d'ordre 1 : t₁/₂",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Loi de vitesse"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Suivi temporel",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Suivi cinétique peut utiliser",
+              "correctAnswers": [0, 1],
+              "explanation": "Grandeurs physiques liées à concentration.",
+              "id": "q1",
               "options": [
                 "Spectrophotométrie",
                 "Conductimétrie",
                 "Uniquement balance",
                 "Théorie seule"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Grandeurs physiques liées à concentration."
+              "question": "Suivi cinétique peut utiliser",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Loi Beer-Lambert A=εℓc sert à",
+              "correctAnswers": [0],
+              "explanation": "Suivi optique.",
+              "id": "q2",
               "options": [
                 "Relier absorbance et c",
                 "Mesurer K",
                 "Calculer Ea",
                 "Dosage acide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suivi optique."
+              "question": "Loi Beer-Lambert A=εℓc sert à",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Ordre 1 : ln[A] vs t",
+              "correctAnswers": [0],
+              "explanation": "ln[A]=ln[A]₀−kt.",
+              "id": "q3",
               "options": ["Droite", "Parabole", "Horizontale", "Hyperbole"],
-              "correctAnswers": [0],
-              "explanation": "ln[A]=ln[A]₀−kt."
+              "question": "Ordre 1 : ln[A] vs t",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "Ordre 2 : 1/[A] vs t",
+              "correctAnswers": [0],
+              "explanation": "Forme intégrée.",
+              "id": "q4",
               "options": ["Droite", "Horizontale", "ln", "Expo"],
-              "correctAnswers": [0],
-              "explanation": "Forme intégrée."
+              "question": "Ordre 2 : 1/[A] vs t",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "t₁/₂ ordre 1",
+              "correctAnswers": [0],
+              "explanation": "Indépendant de [A]₀.",
+              "id": "q5",
               "options": ["ln(2)/k", "1/k[A]₀", "k", "[A]₀/k"],
-              "correctAnswers": [0],
-              "explanation": "Indépendant de [A]₀."
+              "question": "t₁/₂ ordre 1",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "t₁/₂ ordre 2",
+              "correctAnswers": [0],
+              "explanation": "Dépend de [A]₀.",
+              "id": "q6",
               "options": ["1/(k[A]₀)", "ln2/k", "k", "0"],
-              "correctAnswers": [0],
-              "explanation": "Dépend de [A]₀."
+              "question": "t₁/₂ ordre 2",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Mélange stœchiométrique simplifie",
+              "correctAnswers": [0],
+              "explanation": "Une concentration trace.",
+              "id": "q7",
               "options": [
                 "Loi de vitesse apparente",
                 "K toujours",
                 "Couleur",
                 "Masse molaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Une concentration trace."
+              "question": "Mélange stœchiométrique simplifie",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Réactif en large excès : ordre vis-à-vis souvent",
+              "correctAnswers": [0],
+              "explanation": "Concentration quasi constante.",
+              "id": "q8",
               "options": ["0", "2", "−1", "Infini"],
-              "correctAnswers": [0],
-              "explanation": "Concentration quasi constante."
+              "question": "Réactif en large excès : ordre vis-à-vis souvent",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Pente −k sur ln[A]=f(t) ordre",
+              "correctAnswers": [0],
+              "explanation": "Coefficient k.",
+              "id": "q9",
               "options": ["1", "0", "2", "3"],
-              "correctAnswers": [0],
-              "explanation": "Coefficient k."
+              "question": "Pente −k sur ln[A]=f(t) ordre",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Données cinétiques valident",
-              "options": ["Modèle d'ordre", "Couleur", "Goût", "Densité seule"],
               "correctAnswers": [0],
-              "explanation": "Linéarisation."
+              "explanation": "Linéarisation.",
+              "id": "q10",
+              "options": ["Modèle d'ordre", "Couleur", "Goût", "Densité seule"],
+              "question": "Données cinétiques valident",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Suivi temporel"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Arrhenius",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Loi d'Arrhenius k = A e^(−Ea/RT) :",
+              "correctAnswers": [0, 1],
+              "explanation": "Ea barrière ; T absolue ; k augmente avec T.",
+              "id": "q1",
               "options": [
                 "Ea = énergie d'activation",
                 "T en kelvin",
                 "A sans dimension toujours",
                 "k diminue si T augmente"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ea barrière ; T absolue ; k augmente avec T."
+              "question": "Loi d'Arrhenius k = A e^(−Ea/RT) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "ln k = f(1/T) : pente",
+              "correctAnswers": [0],
+              "explanation": "Linéarisation Arrhenius.",
+              "id": "q2",
               "options": ["−Ea/R", "Ea/R", "A", "k"],
-              "correctAnswers": [0],
-              "explanation": "Linéarisation Arrhenius."
+              "question": "ln k = f(1/T) : pente",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Ea grande ⇒ à T donnée k",
+              "correctAnswers": [0],
+              "explanation": "Exponentiel pénalisant.",
+              "id": "q3",
               "options": ["Petit", "Grand", "Infini", "Nul toujours"],
-              "correctAnswers": [0],
-              "explanation": "Exponentiel pénalisant."
+              "question": "Ea grande ⇒ à T donnée k",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Facteur pré-exponentiel A lie",
+              "correctAnswers": [0],
+              "explanation": "Terme de fréquence.",
+              "id": "q4",
               "options": [
                 "Fréquence chocs/facteur stérique",
                 "K",
                 "pH",
                 "Volume"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terme de fréquence."
+              "question": "Facteur pré-exponentiel A lie",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "+10 °C peut doubler v si",
+              "correctAnswers": [0],
+              "explanation": "Règle de van't Hoff qualitative.",
+              "id": "q5",
               "options": [
                 "Règle empirique parfois",
                 "Toujours exact",
                 "Jamais",
                 "K double"
               ],
-              "correctAnswers": [0],
-              "explanation": "Règle de van't Hoff qualitative."
+              "question": "+10 °C peut doubler v si",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Graphique Arrhenius abscisse",
+              "correctAnswers": [0],
+              "explanation": "Linéarisation.",
+              "id": "q6",
               "options": ["1/T", "T", "t", "[A]"],
-              "correctAnswers": [0],
-              "explanation": "Linéarisation."
+              "question": "Graphique Arrhenius abscisse",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Catalyseur change surtout",
+              "correctAnswers": [0],
+              "explanation": "Chemin réactionnel.",
+              "id": "q7",
               "options": ["Ea", "ΔH réaction", "Stœchiométrie", "Masse"],
-              "correctAnswers": [0],
-              "explanation": "Chemin réactionnel."
+              "question": "Catalyseur change surtout",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "R constante vaut",
+              "correctAnswers": [0],
+              "explanation": "SI en Ea/R.",
+              "id": "q8",
               "options": ["8,314 J·mol⁻¹·K⁻¹", "0,0821 L·atm", "1", "Ke"],
-              "correctAnswers": [0],
-              "explanation": "SI en Ea/R."
+              "question": "R constante vaut",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Deux T : ln(k₂/k₁) =",
+              "correctAnswers": [0],
+              "explanation": "Formule deux températures.",
+              "id": "q9",
               "options": ["−(Ea/R)(1/T₂−1/T₁)", "Ea/T", "k₁+k₂", "0"],
-              "correctAnswers": [0],
-              "explanation": "Formule deux températures."
+              "question": "Deux T : ln(k₂/k₁) =",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Ea s'exprime souvent en",
-              "options": ["kJ·mol⁻¹", "mol·L⁻¹", "s⁻¹", "Pa"],
               "correctAnswers": [0],
-              "explanation": "Énergie molaire."
+              "explanation": "Énergie molaire.",
+              "id": "q10",
+              "options": ["kJ·mol⁻¹", "mol·L⁻¹", "s⁻¹", "Pa"],
+              "question": "Ea s'exprime souvent en",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Arrhenius"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Mécanismes",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Élémentary step :",
+              "correctAnswers": [0, 1],
+              "explanation": "Acte simple ; loi de mass action cinétique.",
+              "id": "q1",
               "options": [
                 "Se produit en un acte",
                 "Loi v = k produit concentrations",
                 "Toujours RDS",
                 "Ignore les collisions"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Acte simple ; loi de mass action cinétique."
+              "question": "Élémentary step :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Intermédiaire réactionnel",
+              "correctAnswers": [0],
+              "explanation": "Espèce transitoire.",
+              "id": "q2",
               "options": [
                 "Formé puis consommé",
                 "Produit final",
                 "Catalyseur permanent",
                 "Solvant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Espèce transitoire."
+              "question": "Intermédiaire réactionnel",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "RDS détermine",
+              "correctAnswers": [0],
+              "explanation": "Approximation stationnaire.",
+              "id": "q3",
               "options": [
                 "Loi de vitesse globale",
                 "K seul",
                 "Couleur",
                 "Masse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Approximation stationnaire."
+              "question": "RDS détermine",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Pré-équilibre rapide avant RDS",
+              "correctAnswers": [0],
+              "explanation": "Hypothèse équilibre.",
+              "id": "q4",
               "options": [
                 "Méthode courante",
                 "Impossible",
                 "Sans intermédiaire",
                 "Change n"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypothèse équilibre."
+              "question": "Pré-équilibre rapide avant RDS",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "Stœchiométrie ≠ ordre car",
+              "correctAnswers": [0],
+              "explanation": "RDS et dépendances.",
+              "id": "q5",
               "options": ["Mécanisme multi-étapes", "Erreur", "T=0", "K petit"],
-              "correctAnswers": [0],
-              "explanation": "RDS et dépendances."
+              "question": "Stœchiométrie ≠ ordre car",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "2 A → produits élémentaire : v",
+              "correctAnswers": [0],
+              "explanation": "Collision bimoléculaire.",
+              "id": "q6",
               "options": ["k[A]²", "k[A]", "k", "k[A]⁰"],
-              "correctAnswers": [0],
-              "explanation": "Collision bimoléculaire."
+              "question": "2 A → produits élémentaire : v",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "A → produits élémentaire : v",
+              "correctAnswers": [0],
+              "explanation": "Unimoléculaire.",
+              "id": "q7",
               "options": ["k[A]", "k[A]²", "k", "k²"],
-              "correctAnswers": [0],
-              "explanation": "Unimoléculaire."
+              "question": "A → produits élémentaire : v",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Mécanisme validé si",
+              "correctAnswers": [0],
+              "explanation": "Cohérence expérience.",
+              "id": "q8",
               "options": ["Loi v prédite = exp", "Couleur", "Goût", "Densité"],
-              "correctAnswers": [0],
-              "explanation": "Cohérence expérience."
+              "question": "Mécanisme validé si",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Catalyse homogène : catalyseur",
+              "correctAnswers": [0],
+              "explanation": "Phase identique réactifs.",
+              "id": "q9",
               "options": ["Même phase", "Surface solide", "Gaz seul", "Absent"],
-              "correctAnswers": [0],
-              "explanation": "Phase identique réactifs."
+              "question": "Catalyse homogène : catalyseur",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Catalyse hétérogène :",
+              "correctAnswers": [0],
+              "explanation": "Adsorption surface.",
+              "id": "q10",
               "options": [
                 "Surface solide",
                 "Phase identique",
                 "Sans adsorption",
                 "Toujours enzymatique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Adsorption surface."
+              "question": "Catalyse hétérogène :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mécanismes"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Cinétique et équilibre",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "À l'équilibre dynamique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Égalité vitesses ; pas de variation nette.",
+              "id": "q1",
               "options": [
                 "v_directe = v_inverse",
                 "Concentrations macro constantes",
                 "Réaction arrêtée",
                 "k_direct = 0"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Égalité vitesses ; pas de variation nette."
+              "question": "À l'équilibre dynamique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "K =",
+              "correctAnswers": [0],
+              "explanation": "Thermodynamique.",
+              "id": "q2",
               "options": [
                 "Produits/réactifs à équilibre",
                 "Vitesse",
                 "Ea",
                 "t₁/₂"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thermodynamique."
+              "question": "K =",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Catalyseur à l'équilibre",
+              "correctAnswers": [0],
+              "explanation": "Accélère atteinte.",
+              "id": "q3",
               "options": [
                 "N'change pas K",
                 "Change K",
                 "Bloque",
                 "Supprime produits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accélère atteinte."
+              "question": "Catalyseur à l'équilibre",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "T ↑ favorise endothermique (Le Chatelier) : K",
+              "correctAnswers": [0],
+              "explanation": "Van't Hoff.",
+              "id": "q4",
               "options": ["Augmente si endo", "Diminue toujours", "0", "Fixe"],
-              "correctAnswers": [0],
-              "explanation": "Van't Hoff."
+              "question": "T ↑ favorise endothermique (Le Chatelier) : K",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "Cinétique lente + K grand :",
+              "correctAnswers": [0],
+              "explanation": "Thermo ≠ vitesse.",
+              "id": "q5",
               "options": [
                 "Réaction favorisée mais lente",
                 "Impossible",
                 "Instantanée",
                 "Sans produits"
               ],
-              "correctAnswers": [0],
-              "explanation": "Thermo ≠ vitesse."
+              "question": "Cinétique lente + K grand :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Quotient Q < K : sens",
+              "correctAnswers": [0],
+              "explanation": "Évolution vers équilibre.",
+              "id": "q6",
               "options": [
                 "Vers produits",
                 "Vers réactifs",
                 "Stop",
                 "Inverse toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Évolution vers équilibre."
+              "question": "Quotient Q < K : sens",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "État d'équilibre atteint quand",
+              "correctAnswers": [0],
+              "explanation": "Condition thermodynamique.",
+              "id": "q7",
               "options": ["Q = K", "v = 0 micro", "t = 0", "[A]=0"],
-              "correctAnswers": [0],
-              "explanation": "Condition thermodynamique."
+              "question": "État d'équilibre atteint quand",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Microscopiquement à l'équilibre",
+              "correctAnswers": [0],
+              "explanation": "Dynamique.",
+              "id": "q8",
               "options": [
                 "Réactions continuent",
                 "Tout stop",
                 "Sans collisions",
                 "Sans énergie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dynamique."
+              "question": "Microscopiquement à l'équilibre",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Ajout catalyseur avant équilibre",
+              "correctAnswers": [0],
+              "explanation": "Cinétique seulement.",
+              "id": "q9",
               "options": [
                 "Raccourcit temps",
                 "Change K",
                 "Change ΔH",
                 "Change n"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cinétique seulement."
+              "question": "Ajout catalyseur avant équilibre",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Constante K dépend surtout de",
-              "options": ["T", "Catalyseur", "Agitation", "Couleur"],
               "correctAnswers": [0],
-              "explanation": "Thermodynamique."
+              "explanation": "Thermodynamique.",
+              "id": "q10",
+              "options": ["T", "Catalyseur", "Agitation", "Couleur"],
+              "question": "Constante K dépend surtout de",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Cinétique et équilibre"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Applications industrielles",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "Optimiser rendement industriel :",
+              "correctAnswers": [0, 1],
+              "explanation": "Compromis v, K, coût.",
+              "id": "q1",
               "options": [
                 "Cinétique et équilibre",
                 "Température et pression",
                 "Ignorer sécurité",
                 "Couleur réacteur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Compromis v, K, coût."
+              "question": "Optimiser rendement industriel :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Synthèse ammoniaque : haute P favorise",
+              "correctAnswers": [0],
+              "explanation": "Le Chatelier pression.",
+              "id": "q2",
               "options": [
                 "Côté moins moles gaz",
                 "Toujours produits",
                 "Réactifs",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Chatelier pression."
+              "question": "Synthèse ammoniaque : haute P favorise",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Catalyseur industriel sert à",
+              "correctAnswers": [0],
+              "explanation": "Économie énergie.",
+              "id": "q3",
               "options": [
                 "Accélérer sans trop chauffer",
                 "Changer K",
                 "Remplacer réactifs",
                 "Refroidir seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie énergie."
+              "question": "Catalyseur industriel sert à",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Réacteur batch :",
+              "correctAnswers": [0],
+              "explanation": "Discontinu.",
+              "id": "q4",
               "options": [
                 "Charge puis vide",
                 "Flux continu",
                 "Sans mélange",
                 "Sans T"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discontinu."
+              "question": "Réacteur batch :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Réacteur continu CSTR",
+              "correctAnswers": [0],
+              "explanation": "Régime permanent possible.",
+              "id": "q5",
               "options": [
                 "Alimentation et sortie flux",
                 "Fermé",
                 "Sans agitation",
                 "Vide"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régime permanent possible."
+              "question": "Réacteur continu CSTR",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Temps de séjour lié à",
+              "correctAnswers": [0],
+              "explanation": "τ = V/Q.",
+              "id": "q6",
               "options": ["Volume/débit", "K seul", "Couleur", "Masse"],
-              "correctAnswers": [0],
-              "explanation": "τ = V/Q."
+              "question": "Temps de séjour lié à",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Conversion élevée demande souvent",
+              "correctAnswers": [0],
+              "explanation": "Avancement.",
+              "id": "q7",
               "options": [
                 "Temps ou excès réactif",
                 "K nul",
                 "T 0 K",
                 "Sans catalyseur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avancement."
+              "question": "Conversion élevée demande souvent",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Contrôle qualité suit",
+              "correctAnswers": [0],
+              "explanation": "Analyses.",
+              "id": "q8",
               "options": [
                 "Concentrations en sortie",
                 "Couleur seule",
                 "Rien",
                 "Pression seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyses."
+              "question": "Contrôle qualité suit",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Sécurité procédé tient compte de",
+              "correctAnswers": [0],
+              "explanation": "Runaway possible.",
+              "id": "q9",
               "options": ["Chaleur dégagée et v", "Couleur", "Goût", "Logo"],
-              "correctAnswers": [0],
-              "explanation": "Runaway possible."
+              "question": "Sécurité procédé tient compte de",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Piège : K grand implique",
+              "correctAnswers": [0],
+              "explanation": "Distinction thermo/cinétique.",
+              "id": "q10",
               "options": [
                 "Pas toujours rapide",
                 "Toujours instantané",
                 "Sans produits",
                 "v infinie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction thermo/cinétique."
+              "question": "Piège : K grand implique",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Applications industrielles"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Collisions et Ea",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Collision efficace requiert",
+              "correctAnswers": [0, 1],
+              "explanation": "Modèle collisionnel.",
+              "id": "q1",
               "options": [
                 "Énergie ≥ Ea",
                 "Orientation favorable",
                 "Toujours trois corps",
                 "Sans mouvement"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Modèle collisionnel."
+              "question": "Collision efficace requiert",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "Ea représente",
+              "correctAnswers": [0],
+              "explanation": "Sommet barrier.",
+              "id": "q2",
               "options": [
                 "Barrière énergétique",
                 "Enthalpie totale",
                 "K",
                 "pH"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sommet barrier."
+              "question": "Ea représente",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "Complexe activé",
+              "correctAnswers": [0],
+              "explanation": "Théorie transition state.",
+              "id": "q3",
               "options": [
                 "État transition",
                 "Produit stable",
                 "Catalyseur",
                 "Solvant"
               ],
-              "correctAnswers": [0],
-              "explanation": "Théorie transition state."
+              "question": "Complexe activé",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Plus T, fraction molécules ≥ Ea",
+              "correctAnswers": [0],
+              "explanation": "Distribution Maxwell-Boltzmann.",
+              "id": "q4",
               "options": ["Augmente", "Diminue", "Nulle", "Fixe"],
-              "correctAnswers": [0],
-              "explanation": "Distribution Maxwell-Boltzmann."
+              "question": "Plus T, fraction molécules ≥ Ea",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Réactions en phase gaz : v souvent ↑ avec P car",
+              "correctAnswers": [0],
+              "explanation": "Concentrations.",
+              "id": "q5",
               "options": [
                 "[espèces] ↑",
                 "K change",
                 "Ea nulle",
                 "Masse change"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concentrations."
+              "question": "Réactions en phase gaz : v souvent ↑ avec P car",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Stérique : orientation mauvaise",
+              "correctAnswers": [0],
+              "explanation": "Facteur stérique.",
+              "id": "q6",
               "options": [
                 "Collision non efficace",
                 "Toujours réaction",
                 "Ea négative",
                 "K infini"
               ],
-              "correctAnswers": [0],
-              "explanation": "Facteur stérique."
+              "question": "Stérique : orientation mauvaise",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "Lumière (photchimie) fournit",
+              "correctAnswers": [0],
+              "explanation": "Photons.",
+              "id": "q7",
               "options": ["Énergie activation", "K seul", "Catalyseur", "pH"],
-              "correctAnswers": [0],
-              "explanation": "Photons."
+              "question": "Lumière (photchimie) fournit",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Enzyme abaisse surtout",
+              "correctAnswers": [0],
+              "explanation": "Catalyse biologique.",
+              "id": "q8",
               "options": ["Ea", "ΔG", "Masse réactifs", "Volume"],
-              "correctAnswers": [0],
-              "explanation": "Catalyse biologique."
+              "question": "Enzyme abaisse surtout",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "Réaction très lente à 298 K peut être",
+              "correctAnswers": [0],
+              "explanation": "Peu de chocs efficaces.",
+              "id": "q9",
               "options": [
                 "Ea élevée",
                 "K nul",
                 "Sans réactifs",
                 "Ordre 0 seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Peu de chocs efficaces."
+              "question": "Réaction très lente à 298 K peut être",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Mesurer Ea nécessite",
-              "options": ["k à plusieurs T", "Une mesure", "Couleur", "pH"],
               "correctAnswers": [0],
-              "explanation": "Arrhenius."
+              "explanation": "Arrhenius.",
+              "id": "q10",
+              "options": ["k à plusieurs T", "Une mesure", "Couleur", "pH"],
+              "question": "Mesurer Ea nécessite",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Collisions et Ea"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Calculs terminale",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "Ordre 1 : relations vraies",
+              "correctAnswers": [0, 1],
+              "explanation": "Décroissance expo et demi-vie.",
+              "id": "q1",
               "options": [
                 "[A]=[A]₀e^(−kt)",
                 "t₁/₂ = ln2/k",
                 "t₁/₂ ∝ [A]₀",
                 "v = k[A]²"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Décroissance expo et demi-vie."
+              "question": "Ordre 1 : relations vraies",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "k=0,10 s⁻¹ ordre 1 : t₁/₂",
+              "correctAnswers": [0],
+              "explanation": "ln2/0,1 ≈ 6,93 s.",
+              "id": "q2",
               "options": ["6,9 s", "10 s", "0,1 s", "1 s"],
-              "correctAnswers": [0],
-              "explanation": "ln2/0,1 ≈ 6,93 s."
+              "question": "k=0,10 s⁻¹ ordre 1 : t₁/₂",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Après 2 t₁/₂ ordre 1 reste",
+              "correctAnswers": [0],
+              "explanation": "Deux demi-vies.",
+              "id": "q3",
               "options": ["25 % [A]₀", "50 %", "0 %", "75 %"],
-              "correctAnswers": [0],
-              "explanation": "Deux demi-vies."
+              "question": "Après 2 t₁/₂ ordre 1 reste",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "v = 2×10⁻³ mol·L⁻¹·s⁻¹ signifie",
+              "correctAnswers": [0],
+              "explanation": "Interprétation unité.",
+              "id": "q4",
               "options": [
                 "2 mmol·L⁻¹ par seconde",
                 "2 mol instant",
                 "K=2",
                 "Ea=2"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interprétation unité."
+              "question": "v = 2×10⁻³ mol·L⁻¹·s⁻¹ signifie",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Doubler k (autre identique) : t₁/₂ ordre 1",
+              "correctAnswers": [0],
+              "explanation": "t₁/₂ ∝ 1/k.",
+              "id": "q5",
               "options": ["Divisé par 2", "Double", "Inchangé", "×4"],
-              "correctAnswers": [0],
-              "explanation": "t₁/₂ ∝ 1/k."
+              "question": "Doubler k (autre identique) : t₁/₂ ordre 1",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Pente ln k vs 1/T : −Ea/R = −12000 K, Ea ≈",
+              "correctAnswers": [0],
+              "explanation": "Ea = 12000×8,314 J ≈ 100 kJ·mol⁻¹.",
+              "id": "q6",
               "options": ["100 kJ·mol⁻¹", "12 kJ·mol⁻¹", "8,314 kJ", "0"],
-              "correctAnswers": [0],
-              "explanation": "Ea = 12000×8,314 J ≈ 100 kJ·mol⁻¹."
+              "question": "Pente ln k vs 1/T : −Ea/R = −12000 K, Ea ≈",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "v = k[A][B], doubler A et B : v",
+              "correctAnswers": [0],
+              "explanation": "2×2.",
+              "id": "q7",
               "options": ["×4", "×2", "÷2", "Fixe"],
-              "correctAnswers": [0],
-              "explanation": "2×2."
+              "question": "v = k[A][B], doubler A et B : v",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Si ordre global 0, [A] triple : v",
+              "correctAnswers": [0],
+              "explanation": "Indépendance.",
+              "id": "q8",
               "options": ["Inchangée", "×3", "×9", "0"],
-              "correctAnswers": [0],
-              "explanation": "Indépendance."
+              "question": "Si ordre global 0, [A] triple : v",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Temps pour 75 % conversion ordre 1",
+              "correctAnswers": [0],
+              "explanation": "25 % restant.",
+              "id": "q9",
               "options": ["2 t₁/₂", "1 t₁/₂", "3 t₁/₂", "0"],
-              "correctAnswers": [0],
-              "explanation": "25 % restant."
+              "question": "Temps pour 75 % conversion ordre 1",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Dimension k ordre 1",
-              "options": ["s⁻¹", "L·mol⁻¹·s⁻¹", "mol·L⁻¹", "sans"],
               "correctAnswers": [0],
-              "explanation": "v=k[A]."
+              "explanation": "v=k[A].",
+              "id": "q10",
+              "options": ["s⁻¹", "L·mol⁻¹·s⁻¹", "mol·L⁻¹", "sans"],
+              "question": "Dimension k ordre 1",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Calculs terminale"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse cinétique",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Pour accélérer une réaction utile :",
+              "correctAnswers": [0, 1],
+              "explanation": "T et catalyse augmentent k.",
+              "id": "q1",
               "options": [
                 "Augmenter T",
                 "Ajouter catalyseur",
                 "Toujours diminuer [réactifs]",
                 "Ignorer Ea"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "T et catalyse augmentent k."
+              "question": "Pour accélérer une réaction utile :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "Cinétique ≠ thermodynamique car",
+              "correctAnswers": [0],
+              "explanation": "Deux questions distinctes.",
+              "id": "q2",
               "options": [
                 "v vs favorabilité",
                 "Identiques",
                 "Sans K",
                 "Sans T"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux questions distinctes."
+              "question": "Cinétique ≠ thermodynamique car",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Suivi pH-métrique possible si",
+              "correctAnswers": [0],
+              "explanation": "Variation concentration ionique.",
+              "id": "q3",
               "options": [
                 "H⁺ ou HO⁻ impliqués",
                 "Sans ions",
                 "Solide seul",
                 "Gaz inerte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Variation concentration ionique."
+              "question": "Suivi pH-métrique possible si",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Loi de vitesse déterminée par",
+              "correctAnswers": [0],
+              "explanation": "Ordres empiriques.",
+              "id": "q4",
               "options": [
                 "Expérience",
                 "Seule stœchiométrie",
                 "Couleur",
                 "Hasard"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordres empiriques."
+              "question": "Loi de vitesse déterminée par",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Réaction explosive : v",
+              "correctAnswers": [0],
+              "explanation": "Libération rapide.",
+              "id": "q5",
               "options": [
                 "Très grande",
                 "Nulle",
                 "Constante K",
                 "Ordre 0 seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Libération rapide."
+              "question": "Réaction explosive : v",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Stockage aliments : basse T pour",
+              "correctAnswers": [0],
+              "explanation": "Cinétique ralentie.",
+              "id": "q6",
               "options": [
                 "Ralentir décomposition",
                 "Augmenter K",
                 "Catalyser",
                 "Changer pH"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cinétique ralentie."
+              "question": "Stockage aliments : basse T pour",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Mélange réactifs : v initiale max si",
+              "correctAnswers": [0],
+              "explanation": "Loi de vitesse.",
+              "id": "q7",
               "options": [
                 "Concentrations élevées",
                 "T 0 K",
                 "Sans collision",
                 "K petit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loi de vitesse."
+              "question": "Mélange réactifs : v initiale max si",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Interpréter pente [A] vs t négative",
+              "correctAnswers": [0],
+              "explanation": "Réactif diminue.",
+              "id": "q8",
               "options": [
                 "Consommation A",
                 "Formation A",
                 "Équilibre",
                 "Erreur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Réactif diminue."
+              "question": "Interpréter pente [A] vs t négative",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Programme terminale : constante k dépend de",
+              "correctAnswers": [0],
+              "explanation": "Arrhenius.",
+              "id": "q9",
               "options": [
                 "T et mécanisme",
                 "Couleur",
                 "Volume bécher",
                 "Indicateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arrhenius."
+              "question": "Programme terminale : constante k dépend de",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Objectif chapitre cinétique",
+              "correctAnswers": [0],
+              "explanation": "Lien temps-concentration.",
+              "id": "q10",
               "options": [
                 "Prédire évolution temporelle",
                 "Calculer pH seul",
                 "Structure cristalline",
                 "Isotopes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien temps-concentration."
+              "question": "Objectif chapitre cinétique",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse cinétique"
         }
-      ]
+      ],
+      "title": "Vitesse de réaction"
     }
-  ]
+  ],
+  "year": "terminale"
 }

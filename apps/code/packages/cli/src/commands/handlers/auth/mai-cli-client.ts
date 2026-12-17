@@ -168,27 +168,18 @@ export function formatUsageReport(usage: MaiUsageSnapshot): string {
     `Compte mAI : ${usage.email || usage.username || "Connecté"}`,
     ...(usage.username ? [`Nom d’utilisateur : @${usage.username}`] : []),
     `Forfait : ${tierLabel}`,
-    `Utilisation de l’IA (Forfait ${tierLabel}) : ${formatCliBar(aiPercent)} (${formatTokensCount(usage.ai?.tokensUsed ?? usage.tokensUsed)} / ${formatTokensCount(usage.ai?.limit ?? usage.limit)} jetons)`,
+    `Utilisation de l’IA (Forfait ${tierLabel}) : ${formatCliBar(aiPercent)}`,
   ]
   const aiReset = usage.ai?.resetAt ?? usage.resetAt
   if (aiReset) lines.push(`  Réinitialisation hebdomadaire : ${aiReset}`)
 
-  lines.push(
-    `Génération d’images (Forfait ${tierLabel}) : ${formatCliBar(imgPct)} (${usage.images?.usedToday ?? 0} / ${usage.images?.dailyLimit ?? 0} aujourd’hui)`,
-  )
+  lines.push(`Génération d’images (Forfait ${tierLabel}) : ${formatCliBar(imgPct)}`)
   if (usage.images?.resetAt) lines.push(`  Réinitialisation automatique : ${usage.images.resetAt}`)
 
-  const transcriptionMin = usage.speech?.transcriptionDailyMinutesLimit
-  const audioExtra = [
-    `${usage.speech?.requestsCount ?? 0} req`,
-    ...(typeof transcriptionMin === "number" ? [`${transcriptionMin} min/j transcription`] : []),
-  ].join(" · ")
-  lines.push(`Audio & Synthèse vocale (Forfait ${tierLabel}) : ${formatCliBar(speechPct)} (${audioExtra})`)
+  lines.push(`Audio & Synthèse vocale (Forfait ${tierLabel}) : ${formatCliBar(speechPct)}`)
   if (usage.speech?.resetAt) lines.push(`  Réinitialisation hebdomadaire : ${usage.speech.resetAt}`)
 
-  const filesCount = usage.storage?.filesCount ?? 0
-  const files = `${filesCount} fichier${filesCount > 1 ? "s" : ""}`
-  lines.push(`Stockage cloud (${files}) : ${formatCliBar(storagePct)}`)
+  lines.push(`Stockage cloud : ${formatCliBar(storagePct)}`)
 
   if (aiPercent >= 100) {
     lines.push("Avertissement : quota hebdomadaire mAI atteint. Aucun fournisseur de repli tiers n’est utilisé.")
