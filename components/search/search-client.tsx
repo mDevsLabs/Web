@@ -1,17 +1,10 @@
 "use client";
 
 import {
-  AtomIcon,
-  BookIcon,
-  GithubIcon,
-  GlobeIcon,
-  ImageIcon,
   Loader2Icon,
-  NewspaperIcon,
   RotateCcwIcon,
   SearchIcon,
   Share2Icon,
-  VideoIcon,
   XIcon,
 } from "@mdevs/icons";
 import { motion } from "framer-motion";
@@ -20,24 +13,29 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import { SearchAlertsPanel } from "@/components/search/search-alerts-panel";
-import { SearchDedicatedFilters } from "@/components/search/search-dedicated-filters";
-import { SearchDedicatedResults } from "@/components/search/search-dedicated-results";
+import {
+  EMPTY_SUMMARY_BLOCK,
+  emptySummaries,
+  isWikipediaHit,
+  SearchCategoryTabs,
+  SearchDedicatedTabPanels,
+  SearchMediaTabPanels,
+  type SearchTab,
+  type SummaryBlock,
+  type SummaryScope,
+} from "@/components/search/search-client-parts";
 import { SearchDrawerConversation } from "@/components/search/search-drawer-conversation";
 import { SearchHistoryPopover } from "@/components/search/search-history-popover";
 import { SearchHomeLanding } from "@/components/search/search-home-landing";
-import { SearchImagesView } from "@/components/search/search-images-view";
-import { SearchNewsView } from "@/components/search/search-news-view";
 import {
   modelLabelFromResponse,
   SearchSummaryCard,
 } from "@/components/search/search-summary-card";
-import { SearchVideosView } from "@/components/search/search-videos-view";
 import { SearchWebResults } from "@/components/search/search-web-results";
 import { useTargetConversation } from "@/components/search/use-target-conversation";
 import { useRecentSearches } from "@/hooks/use-recent-searches";
 import {
   type ArxivSearchFilters,
-  DEDICATED_SEARCH_TABS,
   DEFAULT_ARXIV_FILTERS,
   DEFAULT_GITHUB_FILTERS,
   type DedicatedSearchSourceKey,
@@ -57,51 +55,12 @@ import {
   readSummaryStream,
   type SummarySource,
 } from "@/lib/search/summary-stream";
-import { isWikipediaArticleUrl } from "@/lib/search/wikipedia";
 import type {
   SearchImageHit,
   SearchNewsHit,
   SearchVideoHit,
   SearchWebHit,
 } from "@/lib/search/you-client";
-
-type SearchTab =
-  "web" | "news" | "images" | "videos" | "wikipedia" | "github" | "arxiv";
-
-type SummaryScope = "all" | DedicatedSearchSourceKey;
-
-/** Une synthèse appartient à UNE portée : « Tout » ou une catégorie. */
-type SummaryBlock = {
-  isLoading: boolean;
-  length: "normal" | "short" | "long";
-  model: string | null;
-  reasoning: string;
-  sources: SummarySource[];
-  substituted: boolean;
-  summary: string;
-};
-
-const EMPTY_SUMMARY_BLOCK: SummaryBlock = {
-  isLoading: false,
-  length: "normal",
-  model: null,
-  reasoning: "",
-  sources: [],
-  substituted: false,
-  summary: "",
-};
-
-function emptySummaries(): Record<SummaryScope, SummaryBlock> {
-  return {
-    all: { ...EMPTY_SUMMARY_BLOCK },
-    arxiv: { ...EMPTY_SUMMARY_BLOCK },
-    github: { ...EMPTY_SUMMARY_BLOCK },
-  };
-}
-
-function isWikipediaHit(hit: { origin?: string; url: string }): boolean {
-  return hit.origin === "wikipedia" || isWikipediaArticleUrl(hit.url);
-}
 
 export function SearchClient() {
   const router = useRouter();
@@ -999,87 +958,19 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                 </button>
               </div>
 
-              <div className="max-w-6xl mx-auto flex items-center gap-1.5 pt-3 overflow-x-auto w-full no-scrollbar">
-                <button
-                  className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
-                  data-active={activeTab === "web" ? "true" : undefined}
-                  onClick={() => setActiveTab("web")}
-                  type="button"
-                >
-                  <GlobeIcon className="size-3.5" />
-                  <span>Tous ({results.length})</span>
-                </button>
-
-                <button
-                  className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
-                  data-active={activeTab === "news" ? "true" : undefined}
-                  onClick={() => setActiveTab("news")}
-                  type="button"
-                >
-                  <NewspaperIcon className="size-3.5" />
-                  <span>Actualités ({news.length})</span>
-                </button>
-
-                <button
-                  className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
-                  data-active={activeTab === "images" ? "true" : undefined}
-                  onClick={() => setActiveTab("images")}
-                  type="button"
-                >
-                  <ImageIcon className="size-3.5" />
-                  <span>Images ({images.length})</span>
-                </button>
-
-                <button
-                  className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
-                  data-active={activeTab === "videos" ? "true" : undefined}
-                  onClick={() => setActiveTab("videos")}
-                  type="button"
-                >
-                  <VideoIcon className="size-3.5" />
-                  <span>Vidéos ({videos.length})</span>
-                </button>
-
-                <button
-                  className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
-                  data-active={activeTab === "wikipedia" ? "true" : undefined}
-                  onClick={() => setActiveTab("wikipedia")}
-                  type="button"
-                >
-                  <BookIcon className="size-3.5" />
-                  <span>Wikipédia ({wikipediaCount})</span>
-                </button>
-
-                {enabledSources?.includes("github") ? (
-                  <button
-                    className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
-                    data-active={activeTab === "github" ? "true" : undefined}
-                    onClick={() => handleTabChange("github")}
-                    type="button"
-                  >
-                    <GithubIcon className="size-3.5" />
-                    <span>
-                      {DEDICATED_SEARCH_TABS.github.label} (
-                      {githubResults.length})
-                    </span>
-                  </button>
-                ) : null}
-
-                {enabledSources?.includes("arxiv") ? (
-                  <button
-                    className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
-                    data-active={activeTab === "arxiv" ? "true" : undefined}
-                    onClick={() => handleTabChange("arxiv")}
-                    type="button"
-                  >
-                    <AtomIcon className="size-3.5" />
-                    <span>
-                      {DEDICATED_SEARCH_TABS.arxiv.label} ({arxivResults.length}
-                      )
-                    </span>
-                  </button>
-                ) : null}
-              </div>
+              <SearchCategoryTabs
+                activeTab={activeTab}
+                arxivCount={arxivResults.length}
+                enabledSources={enabledSources}
+                githubCount={githubResults.length}
+                imagesCount={images.length}
+                newsCount={news.length}
+                onSelectDedicatedTab={handleTabChange}
+                onSelectTab={setActiveTab}
+                resultsCount={results.length}
+                videosCount={videos.length}
+                wikipediaCount={wikipediaCount}
+              />
             </header>
 
             <main className="max-w-6xl mx-auto w-full p-4 sm:p-6 flex flex-col gap-6">
@@ -1212,89 +1103,36 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                     />
                   ) : null}
 
-                  {activeTab === "github" ? (
-                    <>
-                      <SearchDedicatedFilters
-                        arxiv={arxivFilters}
-                        disabled={dedicatedLoading !== null}
-                        github={githubFilters}
-                        onChange={handleDedicatedFilterChange}
-                        source="github"
-                      />
-                      <SearchDedicatedResults
-                        copiedUrl={copiedUrl}
-                        error={dedicatedErrors.github ?? null}
-                        hits={githubResults}
-                        loading={dedicatedLoading === "github"}
-                        onCopyLink={handleCopyLink}
-                        onRequestTargetSummary={handleRequestTargetSummary}
-                        onSummarize={handleSummarizeDedicated}
-                        requestedCount={
-                          dedicatedMeta.github?.requestedCount ?? null
-                        }
-                        source="github"
-                        submittedQuery={submittedQuery}
-                        truncated={dedicatedMeta.github?.truncated ?? false}
-                      />
-                    </>
-                  ) : null}
-
-                  {activeTab === "arxiv" ? (
-                    <>
-                      <SearchDedicatedFilters
-                        arxiv={arxivFilters}
-                        disabled={dedicatedLoading !== null}
-                        github={githubFilters}
-                        onChange={handleDedicatedFilterChange}
-                        source="arxiv"
-                      />
-                      <SearchDedicatedResults
-                        copiedUrl={copiedUrl}
-                        error={dedicatedErrors.arxiv ?? null}
-                        hits={arxivResults}
-                        loading={dedicatedLoading === "arxiv"}
-                        onCopyLink={handleCopyLink}
-                        onRequestTargetSummary={handleRequestTargetSummary}
-                        onSummarize={handleSummarizeDedicated}
-                        requestedCount={
-                          dedicatedMeta.arxiv?.requestedCount ?? null
-                        }
-                        source="arxiv"
-                        submittedQuery={submittedQuery}
-                        truncated={dedicatedMeta.arxiv?.truncated ?? false}
-                      />
-                    </>
-                  ) : null}
+                  <SearchDedicatedTabPanels
+                    activeTab={activeTab}
+                    arxivFilters={arxivFilters}
+                    arxivResults={arxivResults}
+                    copiedUrl={copiedUrl}
+                    dedicatedErrors={dedicatedErrors}
+                    dedicatedLoading={dedicatedLoading}
+                    dedicatedMeta={dedicatedMeta}
+                    githubFilters={githubFilters}
+                    githubResults={githubResults}
+                    handleCopyLink={handleCopyLink}
+                    handleDedicatedFilterChange={handleDedicatedFilterChange}
+                    handleRequestTargetSummary={handleRequestTargetSummary}
+                    handleSummarizeDedicated={handleSummarizeDedicated}
+                    submittedQuery={submittedQuery}
+                  />
                 </div>
               ) : null}
 
-              {activeTab === "news" && !isLoading ? (
-                <SearchNewsView
-                  copiedUrl={copiedUrl}
-                  onCopyLink={handleCopyLink}
-                  onRequestTargetSummary={handleRequestTargetSummary}
-                  orderedNews={orderedNews}
-                  submittedQuery={submittedQuery}
-                />
-              ) : null}
-
-              {activeTab === "images" && !isLoading ? (
-                <SearchImagesView
-                  onCopyLink={handleCopyLink}
-                  onRequestTargetSummary={handleRequestTargetSummary}
-                  orderedImages={orderedImages}
-                  submittedQuery={submittedQuery}
-                />
-              ) : null}
-
-              {activeTab === "videos" && !isLoading ? (
-                <SearchVideosView
-                  onCopyLink={handleCopyLink}
-                  onRequestTargetSummary={handleRequestTargetSummary}
-                  orderedVideos={orderedVideos}
-                  submittedQuery={submittedQuery}
-                />
-              ) : null}
+              <SearchMediaTabPanels
+                activeTab={activeTab}
+                copiedUrl={copiedUrl}
+                handleCopyLink={handleCopyLink}
+                handleRequestTargetSummary={handleRequestTargetSummary}
+                isLoading={isLoading}
+                orderedImages={orderedImages}
+                orderedNews={orderedNews}
+                orderedVideos={orderedVideos}
+                submittedQuery={submittedQuery}
+              />
 
               <SearchAlertsPanel
                 currentQuery={submittedQuery || query}

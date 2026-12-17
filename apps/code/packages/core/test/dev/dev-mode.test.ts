@@ -109,7 +109,7 @@ describe("dev-mode upstream sync & saved commands", () => {
       expect(syncResult.state.conflicts[0]!.path).toBe("brand.ts")
       expect(syncResult.state.conflicts[0]!.ours).toContain("mAI Code")
       expect(syncResult.state.conflicts[0]!.theirs).toContain("UpstreamBrand")
-      expect(syncResult.prompt).toContain("Synchronisation upstream → mAI Code")
+      expect(syncResult.prompt).toContain("Synchronisation upstream → mAICLI")
       expect(syncResult.prompt).toContain("brand.ts")
 
       const customPrompt = buildUpstreamConflictPrompt({
@@ -119,7 +119,7 @@ describe("dev-mode upstream sync & saved commands", () => {
         targetRef: "upstream/dev",
         conflicts: syncResult.state.conflicts,
       })
-      expect(customPrompt).toContain("Invariants obligatoires de mAI Code")
+      expect(customPrompt).toContain("Invariants obligatoires de mAICLI")
 
       // Résoudre avec stratégie personnalisée combinant les deux
       const afterResolve = await resolveUpstreamConflict(forkWork, {

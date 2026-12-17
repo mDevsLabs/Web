@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SqlClient } from "../../scripts/openrouter-models";
+import type { SqlClient } from "@/lib/ai/openrouter-models";
 
 interface UpdateModelsModule {
   fetchCometImageModels: (
@@ -18,14 +18,9 @@ interface UpdateModelsModule {
 }
 
 // Import dynamique par variable : `scripts/updateModels.ts` est exclu de
-// `tsconfig.json` car il reste compatible Deno/Val Town (`Deno.env`, `npm:`).
+// `tsconfig.json`.
 async function loadUpdateModels(): Promise<UpdateModelsModule> {
   const modulePath = ["..", "..", "scripts", "updateModels"].join("/");
-  return (await import(modulePath)) as UpdateModelsModule;
-}
-
-async function loadRootUpdateModels(): Promise<UpdateModelsModule> {
-  const modulePath = ["..", "..", "updateModels"].join("/");
   return (await import(modulePath)) as UpdateModelsModule;
 }
 
@@ -123,19 +118,19 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     ).toBe(false);
   });
 
-  it("expose updateModels.ts à la racine sans top-level await et via package.json", async () => {
+  it("expose scripts/updateModels.ts sans top-level await et via package.json", async () => {
     const pkg = JSON.parse(
       readFileSync(join(process.cwd(), "package.json"), "utf8")
     ) as { scripts?: Record<string, string> };
-    expect(pkg.scripts?.["models:update"]).toBe("tsx updateModels.ts");
+    expect(pkg.scripts?.["models:update"]).toBe("tsx scripts/updateModels.ts");
 
-    const rootMod = await loadRootUpdateModels();
-    expect(typeof rootMod.updateModels).toBe("function");
-    expect(typeof rootMod.fetchCometImageModels).toBe("function");
+    const scriptMod = await loadUpdateModels();
+    expect(typeof scriptMod.updateModels).toBe("function");
+    expect(typeof scriptMod.fetchCometImageModels).toBe("function");
   });
 
   it("attribue le fournisseur black-forest-labs aux modèles d'images Flux même via canaux tiers", async () => {
-    const { fetchCometImageModels } = await loadRootUpdateModels();
+    const { fetchCometImageModels } = await loadUpdateModels();
     const fetcher = vi.fn(
       async () =>
         new Response(

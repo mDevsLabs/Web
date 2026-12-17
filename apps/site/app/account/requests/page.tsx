@@ -20,7 +20,7 @@ export default function ApiRequestsPage() {
     return (
       <div className="flex justify-center items-center py-40 min-h-[100dvh]">
         <div className="flex items-center gap-3 text-slate-500 font-medium">
-          <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
+          <Loader2 className="w-6 h-6 animate-spin text-zinc-900" />
           <span>Vérification de la session...</span>
         </div>
       </div>
@@ -35,7 +35,7 @@ export default function ApiRequestsPage() {
           <div className="text-left space-y-3">
             <h1 className="text-4xl sm:text-5xl font-black italic tracking-tighter leading-[0.9] uppercase text-slate-900">
               Studio de <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-900">
                 Requêtes API
               </span>
             </h1>

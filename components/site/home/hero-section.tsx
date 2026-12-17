@@ -42,7 +42,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           Just{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-500">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-700">
             build.
           </span>
         </motion.h1>
@@ -54,7 +54,7 @@ export function HeroSection() {
           transition={{ delay: 0.15, duration: 0.8, ease: "easeOut" }}
         >
           L&apos;écosystème IA et outils développeur conçu par{" "}
-          <span className="text-purple-600 font-bold">mDevsLabs</span>.
+          <span className="text-zinc-900 font-bold">mDevsLabs</span>.
         </motion.p>
 
         <motion.p
@@ -76,7 +76,7 @@ export function HeroSection() {
         >
           <Link className="w-full sm:w-auto" href="/models">
             <motion.button
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-gradient-to-r from-purple-600 via-blue-600 to-slate-900 text-white font-bold flex items-center justify-center gap-2.5 shadow-[0_10px_30px_rgba(147,51,234,0.3)] hover:shadow-[0_15px_35px_rgba(147,51,234,0.4)] transition-all"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-gradient-to-r from-zinc-900 via-zinc-900 to-slate-900 text-white font-bold flex items-center justify-center gap-2.5 shadow-[0_10px_30px_rgba(147,51,234,0.3)] hover:shadow-[0_15px_35px_rgba(147,51,234,0.4)] transition-all"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
             >
@@ -85,14 +85,14 @@ export function HeroSection() {
             </motion.button>
           </Link>
 
-          <Link className="w-full sm:w-auto" href="/downloads#coder">
+          <Link className="w-full sm:w-auto" href="/downloads">
             <motion.button
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-white/60 backdrop-blur-md border border-slate-200 text-slate-900 font-bold flex items-center justify-center gap-2.5 hover:bg-white/90 hover:border-purple-300 transition-all shadow-sm"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-white/60 backdrop-blur-md border border-slate-200 text-slate-900 font-bold flex items-center justify-center gap-2.5 hover:bg-white/90 hover:border-zinc-300 transition-all shadow-sm"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
             >
-              <Sparkles className="w-5 h-5 text-purple-600" />
-              Télécharger mAI Code
+              <Sparkles className="w-5 h-5 text-zinc-900" />
+              Télécharger mAI Desktop
             </motion.button>
           </Link>
 
@@ -116,7 +116,7 @@ export function HeroSection() {
         >
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-2xl bg-slate-950/95 border border-slate-800 px-3.5 py-2.5 shadow-md text-left">
             <div className="flex items-center gap-2 min-w-0 flex-1 overflow-x-auto">
-              <Terminal className="w-4 h-4 text-purple-400 shrink-0" />
+              <Terminal className="w-4 h-4 text-zinc-500 shrink-0" />
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
                 mAI Code
               </span>
@@ -126,13 +126,13 @@ export function HeroSection() {
             </div>
             <div className="flex items-center justify-end gap-1.5 shrink-0">
               <button
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-slate-950 hover:bg-purple-100 text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-slate-950 hover:bg-zinc-100 text-xs font-bold transition-colors cursor-pointer"
                 onClick={copyInstall}
                 type="button"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <Check className="w-3.5 h-3.5 text-zinc-900" />
                     <span>Copié</span>
                   </>
                 ) : (
@@ -156,19 +156,19 @@ export function HeroSection() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 w-full max-w-4xl">
           {[
             {
-              color: "text-purple-600",
+              color: "text-zinc-900",
               icon: Cpu,
               label: "Modèles IA Disponibles",
               value: "8+",
             },
             {
-              color: "text-blue-600",
+              color: "text-zinc-900",
               icon: Layers,
               label: "Projets",
               value: "5",
             },
             {
-              color: "text-emerald-600",
+              color: "text-zinc-900",
               icon: Database,
               label: "Tokens de Contexte Max",
               value: "1M",
@@ -182,7 +182,7 @@ export function HeroSection() {
           ].map((stat, i) => (
             <motion.div
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-2xl p-4 flex flex-col items-center text-center shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-purple-200 transition-colors"
+              className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-2xl p-4 flex flex-col items-center text-center shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-zinc-200 transition-colors"
               initial={{ opacity: 0, y: 20 }}
               key={stat.label}
               transition={{ delay: 0.45 + i * 0.08, duration: 0.5 }}

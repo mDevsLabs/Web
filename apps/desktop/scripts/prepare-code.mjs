@@ -1,4 +1,4 @@
-// Prépare la CLI `mai` (`apps/code/packages/cli`) et l'application Electron `mAI Code` (`apps/code`)
+// Prépare la CLI `mai` (`apps/code/packages/cli`) et l'application Electron `mAICLI` (`apps/code`)
 // pour l'embarquement dans mAI Desktop (build/cli-<arch> et build/code-<arch>).
 import { spawnSync } from "node:child_process";
 import {
@@ -40,11 +40,11 @@ for (const [name, ver] of [
 
 const arch = process.argv[2] || process.arch;
 if (!["x64", "arm64"].includes(arch)) {
-  throw new Error(`Architecture non prise en charge pour mAI Code / CLI : ${arch}`);
+  throw new Error(`Architecture non prise en charge pour mAICLI / CLI : ${arch}`);
 }
 const osTarget = { win32: "win", darwin: "mac", linux: "linux" }[process.platform];
 if (!osTarget) {
-  throw new Error(`Plateforme non prise en charge pour mAI Code / CLI : ${process.platform}`);
+  throw new Error(`Plateforme non prise en charge pour mAICLI / CLI : ${process.platform}`);
 }
 const cliPlatform = { win32: "windows", darwin: "darwin", linux: "linux" }[process.platform];
 const targetKey = `${cliPlatform}-${arch}`;
@@ -139,8 +139,8 @@ writeFileSync(
   "utf8"
 );
 
-// 2. Construire et packager en dossier (--dir) l'application mAI Code Desktop
-runBun(["run", "script/build.ts"], codeDesktopDir, `Build Desktop mAI Code (${osTarget}/${arch})`);
+// 2. Construire et packager en dossier (--dir) l'application mAICLI Desktop
+runBun(["run", "script/build.ts"], codeDesktopDir, `Build Desktop mAICLI (${osTarget}/${arch})`);
 runBun(
   [
     "x",
@@ -155,7 +155,7 @@ runBun(
     ...(osTarget === "mac" ? ["-c.mac.identity=null"] : []),
   ],
   codeDesktopDir,
-  `Packaging unpacked mAI Code (${osTarget}/${arch})`
+  `Packaging unpacked mAICLI (${osTarget}/${arch})`
 );
 
 const codeDistRoot = path.join(codeDesktopDir, "dist");
@@ -164,25 +164,25 @@ if (osTarget === "mac") {
   const macFolder = arch === "arm64" ? "mac-arm64" : "mac";
   const parent = path.join(codeDistRoot, macFolder);
   const appBundle = readdirSync(parent).find((entry) => entry.endsWith(".app"));
-  if (!appBundle) throw new Error(`Paquet .app mAI Code absent dans ${parent}.`);
+  if (!appBundle) throw new Error(`Paquet .app mAICLI absent dans ${parent}.`);
   sourceDir = path.join(parent, appBundle);
 } else {
   const suffix = arch === "arm64" ? "-arm64" : "";
   sourceDir = path.join(codeDistRoot, `${osTarget}${suffix}-unpacked`);
 }
 if (!existsSync(sourceDir)) {
-  throw new Error(`Payload mAI Code introuvable après packaging : ${sourceDir}`);
+  throw new Error(`Payload mAICLI introuvable après packaging : ${sourceDir}`);
 }
 
 const codeDest = path.join(desktopRoot, `build/code-${arch}`);
 if (path.dirname(path.resolve(codeDest)) !== buildRoot) {
-  throw new Error("Destination mAI Code hors du dossier de build.");
+  throw new Error("Destination mAICLI hors du dossier de build.");
 }
 rmSync(codeDest, { recursive: true, force: true });
 mkdirSync(codeDest, { recursive: true });
 cpSync(
   sourceDir,
-  osTarget === "mac" ? path.join(codeDest, "mAI Code.app") : codeDest,
+  osTarget === "mac" ? path.join(codeDest, "mAICLI.app") : codeDest,
   { recursive: true, verbatimSymlinks: true }
 );
 
@@ -201,4 +201,4 @@ writeFileSync(
   "utf8"
 );
 
-console.log(`[prepare-code] mAI Code & mAI CLI (${osTarget}/${arch} v${desktopPkg.version}) prêts pour mAI Desktop.`);
+console.log(`[prepare-code] mAICLI & mAI CLI (${osTarget}/${arch} v${desktopPkg.version}) prêts pour mAI Desktop.`);

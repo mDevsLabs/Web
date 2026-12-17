@@ -13,7 +13,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { PASSWORD_MIN_LENGTH } from "@/auth-password-policy";
 import { TotpSecurityCard } from "@/components/settings/totp-security-card";
 import {
   AlertDialog,
@@ -31,6 +30,7 @@ import { Label } from "@/components/ui/label";
 import { requestOnboardingReplay } from "@/hooks/use-onboarding";
 import { useSettings } from "@/hooks/use-settings";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
+import { PASSWORD_MIN_LENGTH } from "@/lib/auth/password-policy";
 import { usePlatform } from "@/lib/platform";
 
 export function ProfileTab() {

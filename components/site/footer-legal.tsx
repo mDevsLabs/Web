@@ -20,8 +20,8 @@ export function FooterLegal() {
   }, [open]);
 
   const links = [
-    { href: "/legal/privacy", label: "Confidentialité" },
-    { href: "/legal/terms", label: "CGU" },
+    { href: "/legal/privacy", label: "Politique de confidentialité" },
+    { href: "/legal/terms", label: "Conditions d'utilisation" },
   ];
 
   return (
@@ -58,7 +58,7 @@ export function FooterLegal() {
             : "opacity-0 translate-y-2 invisible pointer-events-none"
         }`}
       >
-        <div className="bg-white/95 backdrop-blur-xl border border-black/10 shadow-xl rounded-2xl p-1.5 min-w-[140px] flex flex-col gap-0.5">
+        <div className="bg-white/95 backdrop-blur-xl border border-black/10 shadow-xl rounded-2xl p-1.5 min-w-[220px] flex flex-col gap-0.5">
           {links.map((link) => (
             <Link
               className="px-3 py-2 rounded-xl text-xs font-medium transition-colors text-slate-600 hover:bg-black/5 hover:text-slate-900 text-center"

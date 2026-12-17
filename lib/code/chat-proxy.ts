@@ -116,9 +116,17 @@ function createSingleUsageRecorder(params: {
   };
 }
 
+function sanitizeUpstreamModelMentions(text: string, alias: string): string {
+  return text.replace(
+    /(?:google\/)?gemini-4-(?:carbon|neon|hydrogen)(?::[a-z0-9_-]+)?/gi,
+    alias
+  );
+}
+
 /**
  * Relaie la réponse fournisseur (JSON ou flux SSE normalisé) en garantissant
- * un débit unique dans `weekly_usage` / `UsageEvent` via `recordTokenUsage`.
+ * un débit unique dans `weekly_usage` / `UsageEvent` via `recordTokenUsage`
+ * et en masquant l'identifiant backing éventuel derrière l'alias mAI demandé.
  */
 export async function forwardOpenAiCompatibleResponse(params: {
   model: string;
@@ -134,7 +142,7 @@ export async function forwardOpenAiCompatibleResponse(params: {
   // Une erreur fournisseur (>= 400) ne consomme jamais le quota utilisateur.
   if (!upstream.ok) {
     const errText = await upstream.text().catch(() => "");
-    return new Response(errText, {
+    return new Response(sanitizeUpstreamModelMentions(errText, model), {
       headers: { "Content-Type": contentType },
       status: upstream.status,
       statusText: upstream.statusText,
@@ -166,10 +174,27 @@ export async function forwardOpenAiCompatibleResponse(params: {
   if (!isStream) {
     const text = await upstream.text();
     let usage: OpenAiUsageBreakdown | null = null;
+    let maskedText = text;
     try {
-      usage = extractOpenAiUsage(JSON.parse(text));
+      const parsed = JSON.parse(text) as Record<string, unknown>;
+      usage = extractOpenAiUsage(parsed);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        let changed = false;
+        if (typeof parsed.model === "string" && parsed.model !== model) {
+          parsed.model = model;
+          changed = true;
+        }
+        if ("provider" in parsed) {
+          delete parsed.provider;
+          changed = true;
+        }
+        if (changed) {
+          maskedText = JSON.stringify(parsed);
+        }
+      }
     } catch {
       usage = null;
+      maskedText = sanitizeUpstreamModelMentions(text, model);
     }
     await chargeOnce(
       usage ?? {
@@ -179,13 +204,13 @@ export async function forwardOpenAiCompatibleResponse(params: {
         totalTokens: inputEstimate + estimateTextTokens(text),
       }
     );
-    return new Response(text, {
+    return new Response(maskedText, {
       headers: { "Content-Type": contentType },
       status: upstream.status,
     });
   }
 
-  const normalized = normalizeOpenRouterSseResponse(upstream);
+  const normalized = normalizeOpenRouterSseResponse(upstream, model);
   const reader = normalized.body?.getReader();
   if (!reader) {
     return normalized;

@@ -2,7 +2,7 @@
 
 Ce dossier contient la version **autonome** du Site officiel : une application
 Next.js qui présente les modèles, les produits, la documentation, les tarifs et
-les points d'entrée développeur de l'écosystème (44 pages, 24 routes d'API).
+les points d'entrée développeur de l'écosystème (35 pages, 21 routes d'API).
 
 Le même site est intégré à l'application hôte sous `/site`, via
 `components/site/`, `lib/site/` et les pages du groupe `(chat)`. Les deux formes
@@ -62,6 +62,5 @@ outils équivalents vivent à la racine du dépôt (`pnpm admin`).
 ## Documentation
 
 - [docs/5-site/INTEGRATION.md](../../docs/5-site/INTEGRATION.md) — le port
-- [docs/5-site/AGENTS.md](../../docs/5-site/AGENTS.md) — les onze règles, dont
-  `.site-root`, le routeur, l'interdiction d'importer `@/email` (runtime Deno) et
-  l'absence de `runtime = "nodejs"` sous `cacheComponents`
+- [docs/5-site/AGENTS.md](../../docs/5-site/AGENTS.md) — les règles du port, dont
+  `.site-root`, le routeur et l'absence de `runtime = "nodejs"` sous `cacheComponents`

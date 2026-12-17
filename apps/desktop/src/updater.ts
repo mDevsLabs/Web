@@ -161,11 +161,11 @@ export function resolveRequestedChannel(
   return "stable";
 }
 
-// Exclure les anciens installateurs Coder et les paquets dédiés mAI Code
+// Exclure les anciens installateurs Coder et les paquets dédiés mAICLI
 // publiés sur la même release GitHub.
 function isOtherAppInstaller(name: string): boolean {
   const lower = name.toLowerCase();
-  return lower.includes("coder") || lower.includes("mai-code");
+  return lower.includes("coder") || lower.includes("mai-code") || lower.includes("maicli");
 }
 
 export function selectAssetForCurrentPlatform(

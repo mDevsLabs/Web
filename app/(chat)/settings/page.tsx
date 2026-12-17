@@ -183,10 +183,14 @@ function SettingsPageInner() {
 
   useEffect(() => {
     const t = searchParams.get("tab") as SettingsTab | null;
+    if (t === "applications") {
+      router.replace("/tools");
+      return;
+    }
     setActiveTab(
       t && SETTINGS_TABS.some((tab) => tab.id === t) ? t : "profile"
     );
-  }, [searchParams]);
+  }, [router, searchParams]);
 
   useEffect(() => {
     document.getElementById(`settings-tab-${activeTab}`)?.scrollIntoView({

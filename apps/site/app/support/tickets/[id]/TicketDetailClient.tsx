@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertCircleIcon as AlertCircle, ArrowLeftIcon as ArrowLeft, Loader2Icon as Loader2, RefreshCwIcon as RefreshCw } from "@mdevs/icons";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 import { useAuth } from "@/components/auth-provider";
 import {
   addTicketResponse,
@@ -214,7 +214,7 @@ export default function TicketDetailClient({ ticketId }: { ticketId: string }) {
   };
 
   if (authLoading || loading) {
-    return <div className="flex items-center justify-center rounded-3xl border border-black/5 bg-white py-32"><div className="flex items-center gap-3 text-sm font-medium text-slate-500"><Loader2 className="h-5 w-5 animate-spin text-purple-600" aria-hidden="true" /><span>Chargement du dossier…</span></div></div>;
+    return <div className="flex items-center justify-center rounded-3xl border border-black/5 bg-white py-32"><div className="flex items-center gap-3 text-sm font-medium text-slate-500"><Loader2 className="h-5 w-5 animate-spin text-zinc-900" aria-hidden="true" /><span>Chargement du dossier…</span></div></div>;
   }
 
   if (!ticket) {
@@ -223,7 +223,7 @@ export default function TicketDetailClient({ ticketId }: { ticketId: string }) {
         <AlertCircle className="mx-auto h-10 w-10 text-red-500" aria-hidden="true" />
         <h2 className="text-xl font-bold text-slate-900">Ticket non trouvé</h2>
         <p className="text-xs text-slate-500">Introuvable ou accès refusé.</p>
-        <Link href="/support/tickets" className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-purple-500"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Retour</Link>
+        <Link href="/support/tickets" className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-xs font-bold text-white hover:bg-zinc-700"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> Retour</Link>
       </div>
     );
   }

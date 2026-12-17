@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de openrouter-models.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 export type SqlClient = (
   strings: TemplateStringsArray,
@@ -46,6 +42,22 @@ export class ModelAccessError extends Error {
   }
 }
 
+const HIDDEN_BACKING_MODEL_BASES = new Set([
+  "google/gemini-4-carbon",
+  "google/gemini-4-neon",
+  "google/gemini-4-hydrogen",
+]);
+
+export function isHiddenBackingModelId(
+  id: string | null | undefined
+): boolean {
+  if (typeof id !== "string") return false;
+  const trimmed = id.trim().toLowerCase();
+  if (!trimmed) return false;
+  const base = trimmed.split(":", 1)[0];
+  return HIDDEN_BACKING_MODEL_BASES.has(base);
+}
+
 export function isFreeModelId(id: string): boolean {
   return id.endsWith(":free");
 }
@@ -58,13 +70,19 @@ function stripInstaboxPrefix(id: string): string {
 }
 
 export function isInstaboxFamilyModelId(id: string): boolean {
-  return /^mai-1(?:\.\d+)?(?:$|-|:)/.test(stripInstaboxPrefix(id));
+  const stripped = stripInstaboxPrefix(id);
+  return (
+    /^mai-1(?:\.\d+)?(?:$|-|:)/.test(stripped) ||
+    /^mai-3-(?:oss|omni-oss|coder-oss)(?:$|:)/.test(stripped)
+  );
 }
 
 export function isFreeInstaboxModelId(id: string): boolean {
   const normalized = stripInstaboxPrefix(id);
   if (!normalized) return false;
   if (normalized.endsWith(":free")) return true;
+  if (/^mai-3-omni-oss(?:$|:)/.test(normalized)) return true;
+  if (/^mai-3-(?:oss|coder-oss)(?:$|:)/.test(normalized)) return false;
   return (
     /(?:^|-)light(?:$|:|-)/.test(normalized) &&
     !/(?:^|-)apex(?:$|:|-)/.test(normalized) &&
@@ -484,6 +502,7 @@ export function isPublicChatModel(model: StoredModel): boolean {
   return (
     model.isActive &&
     model.is_available &&
+    !isHiddenBackingModelId(model.id) &&
     (effectiveType(model) === "chat" || !model.type) &&
     !model.id.startsWith("openrouter/") &&
     !model.id.toLowerCase().includes(":batch") &&
@@ -647,11 +666,20 @@ export async function requireChatModel(
       "Un identifiant de modèle valide est requis."
     );
   }
-  const normalizedRequested = requested.toLowerCase();
+  if (isHiddenBackingModelId(requested)) {
+    throw new ModelAccessError(
+      404,
+      "model_not_found",
+      "Ce modèle est absent du catalogue."
+    );
+  }
+  const normalizedRequested = stripInstaboxPrefix(requested);
   const isFreeMaiCloud =
     normalizedRequested === "mai-2" ||
     normalizedRequested === "mai-2-mini" ||
-    normalizedRequested === "mai-2.5-omni";
+    normalizedRequested === "mai-2.5-omni" ||
+    normalizedRequested === "mai-3-omni" ||
+    normalizedRequested === "mai-3-omni-oss";
 
   const mightBeDynamicFreeInstabox =
     !requested.includes("/") && isFreeInstaboxModelId(requested);
@@ -668,19 +696,25 @@ export async function requireChatModel(
     throw new ModelAccessError(
       403,
       "model_access_denied",
-      "Le forfait Free autorise uniquement les modèles :free et les modèles mAI gratuits (mAI-2, mAI-2-Mini, mAI-2.5-Omni, mAI-1-Light, mAI-1.2-Light, mAI-1.5-Light). Les modèles mAI-1, mAI-1.2/1.5 Apex et Opal et mAI-2.5 Opal et Apex nécessitent un forfait Plus, Pro ou Max."
+      "Le forfait Free autorise uniquement les modèles :free et les modèles mAI gratuits (mAI-3-Omni, mAI-3-Omni-OSS, mAI-2, mAI-2-Mini, mAI-2.5-Omni, mAI-1-Light, mAI-1.2-Light, mAI-1.5-Light). Les modèles mAI-3 Opal/Apex/OSS/Coder-OSS, mAI-2.5 Opal/Apex et mAI-1/1.2/1.5 payants nécessitent un forfait Plus, Pro ou Max."
     );
   }
   const catalog = await getModelCatalog(sql);
-  const lookupKey = aliasBackend || requested;
-  let model = catalog.byId.get(lookupKey);
-  if (!model && !lookupKey.includes("/")) {
-    const strippedLookup = stripInstaboxPrefix(lookupKey);
+  let model = catalog.byId.get(requested);
+  if (!model && !requested.includes("/")) {
+    const strippedLookup = stripInstaboxPrefix(requested);
     for (const candidate of catalog.models) {
       if (candidate.id.toLowerCase() === strippedLookup) {
         model = candidate;
         break;
       }
+    }
+  }
+  let resolvedViaHiddenAlias = false;
+  if (!model && aliasBackend) {
+    model = catalog.byId.get(aliasBackend);
+    if (model && isHiddenBackingModelId(model.id)) {
+      resolvedViaHiddenAlias = true;
     }
   }
   if (!model) {
@@ -713,7 +747,7 @@ export async function requireChatModel(
       );
     }
   }
-  if (!model.isActive) {
+  if (!resolvedViaHiddenAlias && !model.isActive) {
     throw new ModelAccessError(
       403,
       "model_inactive",
@@ -727,7 +761,7 @@ export async function requireChatModel(
       "Ce modèle est un générateur d'images. Veuillez utiliser l'endpoint d'images (/v1/images/generations)."
     );
   }
-  if (!isPublicChatModel(model)) {
+  if (!resolvedViaHiddenAlias && !isPublicChatModel(model)) {
     throw new ModelAccessError(
       404,
       "model_unavailable",

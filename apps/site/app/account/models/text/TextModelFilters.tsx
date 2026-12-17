@@ -194,7 +194,7 @@ export function TextModelFilters({
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Rechercher un modèle par nom, ID, laboratoire, mot-clé..."
-            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:bg-white focus:border-purple-200 text-slate-900 placeholder-slate-400 transition-all"
+            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/20 focus:bg-white focus:border-zinc-200 text-slate-900 placeholder-slate-400 transition-all"
           />
           {searchQuery && (
             <button
@@ -211,7 +211,7 @@ export function TextModelFilters({
           <select
             value={selectedProvider}
             onChange={(event) => setSelectedProvider(event.target.value)}
-            className="w-full pl-8 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:bg-white focus:border-purple-200 cursor-pointer appearance-none transition-all"
+            className="w-full pl-8 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-zinc-700/20 focus:bg-white focus:border-zinc-200 cursor-pointer appearance-none transition-all"
             aria-label="Filtrer par laboratoire IA"
           >
             <option value="all">Tous les labos ({models.length})</option>
@@ -224,7 +224,7 @@ export function TextModelFilters({
       <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-700">
-            <Layers className="w-4 h-4 text-blue-500" />
+            <Layers className="w-4 h-4 text-zinc-700" />
             Fourchettes de contexte
             <span className="ml-1 text-[11px] font-bold normal-case tracking-normal text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
               {formatRangeLabel(controller)}
@@ -276,7 +276,7 @@ export function TextModelFilters({
                       if (!Number.isNaN(parsed) && parsed >= 0) setter(parsed);
                     }}
                     placeholder={bound === "min" ? "ex: 32" : "ex: 256"}
-                    className="w-full pl-3 pr-12 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-200 text-slate-900 placeholder-slate-400"
+                    className="w-full pl-3 pr-12 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/20 focus:border-zinc-200 text-slate-900 placeholder-slate-400"
                   />
                   <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">K</span>
                 </div>
@@ -299,7 +299,7 @@ export function TextModelFilters({
           <button
             type="button"
             onClick={() => setToolsOpen((open) => !open)}
-            className="w-full flex items-center justify-between pl-8 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-white hover:border-purple-200 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all cursor-pointer"
+            className="w-full flex items-center justify-between pl-8 pr-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 hover:bg-white hover:border-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-700/20 transition-all cursor-pointer"
             aria-label="Sélectionner les outils"
             aria-expanded={toolsOpen}
           >
@@ -308,7 +308,7 @@ export function TextModelFilters({
               {selectedTools.length === 0 ? "Tous les outils" : `${selectedTools.length} outil${selectedTools.length > 1 ? "s" : ""} sélectionné${selectedTools.length > 1 ? "s" : ""}`}
             </span>
             <span className="flex items-center gap-1 shrink-0">
-              {selectedTools.length > 0 && <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-purple-600 text-white text-[11px] font-black">{selectedTools.length}</span>}
+              {selectedTools.length > 0 && <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-zinc-900 text-white text-[11px] font-black">{selectedTools.length}</span>}
               <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${toolsOpen ? "rotate-180" : ""}`} />
             </span>
           </button>
@@ -317,7 +317,7 @@ export function TextModelFilters({
               <div className="p-3 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
                 <p className="text-xs font-black text-slate-700 uppercase tracking-wider">Outils supportés</p>
                 <div className="flex items-center gap-1">
-                  <button onClick={() => setSelectedTools([...availableTools])} className="text-[11px] font-bold text-purple-600 hover:text-purple-700 px-2 py-1 rounded-lg hover:bg-purple-50">Tout</button>
+                  <button onClick={() => setSelectedTools([...availableTools])} className="text-[11px] font-bold text-zinc-900 hover:text-zinc-800 px-2 py-1 rounded-lg hover:bg-zinc-50">Tout</button>
                   <button onClick={() => setSelectedTools([])} className="text-[11px] font-bold text-slate-500 hover:text-slate-700 px-2 py-1 rounded-lg hover:bg-slate-100">Effacer</button>
                 </div>
               </div>
@@ -326,10 +326,10 @@ export function TextModelFilters({
                   const checked = selectedTools.includes(tool);
                   const count = models.filter((model) => (model.supported_parameters || []).includes(tool)).length;
                   return (
-                    <label key={tool} className={`flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition-colors ${checked ? "bg-purple-50 border border-purple-200" : "hover:bg-slate-50 border border-transparent"}`}>
-                      <input type="checkbox" checked={checked} onChange={() => setSelectedTools((current) => current.includes(tool) ? current.filter((item) => item !== tool) : [...current, tool])} className="w-4 h-4 rounded border-slate-300 text-purple-600" />
-                      <span className={`flex-1 text-xs font-mono font-bold truncate ${checked ? "text-purple-700" : "text-slate-700"}`}>{tool}</span>
-                      <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full ${checked ? "bg-purple-600 text-white" : "bg-slate-100 text-slate-500"}`}>{count}</span>
+                    <label key={tool} className={`flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition-colors ${checked ? "bg-zinc-50 border border-zinc-200" : "hover:bg-slate-50 border border-transparent"}`}>
+                      <input type="checkbox" checked={checked} onChange={() => setSelectedTools((current) => current.includes(tool) ? current.filter((item) => item !== tool) : [...current, tool])} className="w-4 h-4 rounded border-slate-300 text-zinc-900" />
+                      <span className={`flex-1 text-xs font-mono font-bold truncate ${checked ? "text-zinc-800" : "text-slate-700"}`}>{tool}</span>
+                      <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full ${checked ? "bg-zinc-900 text-white" : "bg-slate-100 text-slate-500"}`}>{count}</span>
                     </label>
                   );
                 })}
@@ -346,7 +346,7 @@ export function TextModelFilters({
           <select
             value={sortBy}
             onChange={(event) => setSortBy(event.target.value as SortOption)}
-            className="w-full pl-8 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:bg-white focus:border-purple-200 cursor-pointer appearance-none transition-all"
+            className="w-full pl-8 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-zinc-700/20 focus:bg-white focus:border-zinc-200 cursor-pointer appearance-none transition-all"
             aria-label="Trier les modèles"
           >
             <option value="default">Tri : Défaut</option>
@@ -366,13 +366,13 @@ export function TextModelFilters({
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
         <p className="text-xs text-slate-500 font-medium">
           <span className="font-bold text-slate-900">{loading ? "…" : filteredModels.length}</span> modèle{filteredModels.length !== 1 ? "s" : ""} trouvé{filteredModels.length !== 1 ? "s" : ""} <span className="text-slate-400">sur {models.length}</span>
-          {hasActiveFilters && !loading && <span className="ml-2 text-purple-600">• filtres actifs</span>}
+          {hasActiveFilters && !loading && <span className="ml-2 text-zinc-900">• filtres actifs</span>}
         </p>
         {hasActiveFilters && (
           <div className="flex flex-wrap items-center gap-1.5 max-w-full">
-            {searchQuery && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-[11px] font-bold text-purple-700"><Search className="w-3 h-3" />&quot;{searchQuery.slice(0, 18)}{searchQuery.length > 18 ? "…" : ""}&quot;<button onClick={() => setSearchQuery("")}><X className="w-3 h-3" /></button></span>}
-            {selectedProvider !== "all" && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-bold text-blue-700"><Building2 className="w-3 h-3" />{selectedProvider}<button onClick={() => setSelectedProvider("all")}><X className="w-3 h-3" /></button></span>}
-            {(contextMinK !== null || contextMaxK !== null) && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700"><Layers className="w-3 h-3" />{formatRangeLabel(controller)}<button onClick={() => { setContextMinK(null); setContextMaxK(null); }}><X className="w-3 h-3" /></button></span>}
+            {searchQuery && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-200 text-[11px] font-bold text-zinc-800"><Search className="w-3 h-3" />&quot;{searchQuery.slice(0, 18)}{searchQuery.length > 18 ? "…" : ""}&quot;<button onClick={() => setSearchQuery("")}><X className="w-3 h-3" /></button></span>}
+            {selectedProvider !== "all" && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-200 text-[11px] font-bold text-zinc-800"><Building2 className="w-3 h-3" />{selectedProvider}<button onClick={() => setSelectedProvider("all")}><X className="w-3 h-3" /></button></span>}
+            {(contextMinK !== null || contextMaxK !== null) && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-50 border border-zinc-200 text-[11px] font-bold text-zinc-800"><Layers className="w-3 h-3" />{formatRangeLabel(controller)}<button onClick={() => { setContextMinK(null); setContextMaxK(null); }}><X className="w-3 h-3" /></button></span>}
             {selectedTools.length > 0 && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700 max-w-[220px]"><Wrench className="w-3 h-3 shrink-0" /><span className="truncate">{selectedTools.slice(0, 2).join(", ")}{selectedTools.length > 2 ? ` +${selectedTools.length - 2}` : ""}</span><button onClick={() => setSelectedTools([])}><X className="w-3 h-3" /></button></span>}
             {sortBy !== "default" && <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600"><ArrowUpDown className="w-3 h-3" />{sortBy === "name-asc" ? "A→Z" : sortBy === "name-desc" ? "Z→A" : sortBy === "context-desc" ? "Ctx ↓" : "Ctx ↑"}<button onClick={() => setSortBy("default")}><X className="w-3 h-3" /></button></span>}
           </div>

@@ -25,7 +25,7 @@ export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
         <div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tighter uppercase text-slate-900">
             Activité{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-blue-600">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 to-zinc-900">
               Récente
             </span>
           </h2>
@@ -36,11 +36,11 @@ export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
         </div>
 
         <Link
-          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/70 backdrop-blur-sm border border-slate-200 hover:border-emerald-300 text-slate-900 text-sm font-bold transition-all shadow-xs w-fit"
+          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/70 backdrop-blur-sm border border-slate-200 hover:border-zinc-300 text-slate-900 text-sm font-bold transition-all shadow-xs w-fit"
           href="/news"
         >
           Tous les articles
-          <ArrowRight className="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-zinc-900 group-hover:translate-x-1 transition-transform" />
         </Link>
       </motion.div>
 
@@ -60,7 +60,7 @@ export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
               whileInView={{ opacity: 1, y: 0 }}
             >
               <Link
-                className="group flex flex-col justify-between h-full bg-white/60 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-6 hover:border-emerald-300 transition-colors duration-200 shadow-xs"
+                className="group flex flex-col justify-between h-full bg-white/60 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-6 hover:border-zinc-300 transition-colors duration-200 shadow-xs"
                 href={`/news/${article.slug}`}
               >
                 <div>
@@ -77,11 +77,11 @@ export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
                   )}
 
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-700/10 text-zinc-800">
                       {article.category || article.label || "Article"}
                     </span>
                     {article.pinned && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-800">
                         Épinglé
                       </span>
                     )}
@@ -91,7 +91,7 @@ export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors mb-2 line-clamp-2 leading-snug">
+                  <h3 className="text-xl font-black text-slate-900 group-hover:text-zinc-900 transition-colors mb-2 line-clamp-2 leading-snug">
                     {article.title}
                   </h3>
 
@@ -100,7 +100,7 @@ export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
                   </p>
                 </div>
 
-                <div className="pt-3.5 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+                <div className="pt-3.5 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-slate-900 group-hover:text-zinc-900 transition-colors">
                   <span>Lire l&apos;article</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>

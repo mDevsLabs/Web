@@ -2,6 +2,9 @@
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Input } from "@mdevs/ui/primitives/input";
+import { Textarea } from "@mdevs/ui/primitives/textarea";
 import { Edit3Icon as Edit3, EyeIcon as Eye } from "@mdevs/icons";
 
 export function TicketProblemStep({
@@ -30,7 +33,7 @@ export function TicketProblemStep({
             {title.length}/120
           </span>
         </div>
-        <input
+        <Input
           id="ticket-title"
           name="title"
           type="text"
@@ -40,7 +43,7 @@ export function TicketProblemStep({
           placeholder="Ex. Erreur HTTP 429 sur /v1/chat/completions…"
           maxLength={120}
           aria-describedby="ticket-title-help"
-          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10"
+          className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-zinc-700 focus:bg-white focus:ring-4 focus:ring-zinc-700/10"
         />
         <p id="ticket-title-help" className="text-[11px] text-slate-400">
           Résumez le problème en 3 à 120 caractères.
@@ -53,22 +56,24 @@ export function TicketProblemStep({
             Description <span className="text-red-500">*</span>
           </label>
           <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1" role="group" aria-label="Mode de saisie de la description">
-            <button
-              type="button"
+            <Button
+              variant={previewMode ? "ghost" : "soft"}
+              size="sm"
               onClick={() => onPreviewModeChange(false)}
               aria-pressed={!previewMode}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold ${!previewMode ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500"}`}
             >
               <Edit3 className="h-3.5 w-3.5" aria-hidden="true" /> Rédiger
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant={previewMode ? "soft" : "ghost"}
+              size="sm"
               onClick={() => onPreviewModeChange(true)}
               aria-pressed={previewMode}
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-bold ${previewMode ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500"}`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" /> Aperçu
-            </button>
+            </Button>
           </div>
         </div>
         {previewMode ? (
@@ -76,7 +81,7 @@ export function TicketProblemStep({
             {description.trim() ? <ReactMarkdown remarkPlugins={[remarkGfm]}>{description}</ReactMarkdown> : <p className="text-xs italic text-slate-400">Aucun texte.</p>}
           </div>
         ) : (
-          <textarea
+          <Textarea
             id="ticket-description"
             name="description"
             rows={8}
@@ -85,7 +90,7 @@ export function TicketProblemStep({
             onChange={(event) => onDescriptionChange(event.target.value)}
             placeholder="Décrivez : 1. Que faisiez-vous ? 2. Quel résultat attendiez-vous ? 3. Quelle erreur est apparue ?"
             aria-describedby="ticket-description-help"
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-zinc-700 focus:bg-white focus:ring-4 focus:ring-zinc-700/10"
           />
         )}
         <p id="ticket-description-help" className="text-[11px] text-slate-400">

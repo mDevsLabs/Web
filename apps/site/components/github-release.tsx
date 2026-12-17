@@ -73,7 +73,7 @@ return (
           href={`https://github.com/${repo}/releases/tag/${latestPreRelease}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-purple-600 text-xs font-bold uppercase tracking-wider hover:bg-white/60 transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-zinc-900 text-xs font-bold uppercase tracking-wider hover:bg-white/60 transition-colors"
         >
           <Tag className="w-3 h-3" />
           Pre-release: {latestPreRelease}

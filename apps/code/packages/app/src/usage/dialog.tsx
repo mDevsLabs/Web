@@ -359,49 +359,55 @@ export function UsageDialogContent(props: {
                   </div>
                   <Track fill={aiPct() / 100} reached={aiPct() >= 90} />
                 </Item>
-                <Show when={account().images && account().images!.dailyLimit > 0}>
-                  <Divider />
-                  <Item>
-                    <div class="flex items-center justify-between self-stretch">
-                      <Line class="font-[530] text-v2-text-text-base">Génération d'images</Line>
-                      <Spend status={`${imgPct()}% consommé`} reached={imgPct() >= 100}>
-                        {account().images!.resetsAt
-                          ? `Réinit. ${format.shortTime(account().images!.resetsAt!)}`
-                          : "Réinitialisation automatique"}
-                      </Spend>
-                    </div>
-                    <Track fill={imgPct() / 100} reached={imgPct() >= 100} />
-                  </Item>
-                </Show>
-                <Show when={account().speech && account().speech!.limit > 0}>
-                  <Divider />
-                  <Item>
-                    <div class="flex items-center justify-between self-stretch">
-                      <Line class="font-[530] text-v2-text-text-base">Création d'audio</Line>
-                      <Spend status={`${speechPct()}% consommé`} reached={speechPct() >= 90}>
-                        {account().speech!.resetsAt
+                <Divider />
+                <Item>
+                  <div class="flex items-center justify-between self-stretch">
+                    <Line class="font-[530] text-v2-text-text-base">
+                      Génération d'images ({account().images?.usedToday ?? 0} / {account().images?.dailyLimit ?? 0})
+                    </Line>
+                    <Spend status={`${imgPct()}% consommé`} reached={imgPct() >= 100}>
+                      {account().images?.resetsAt
+                        ? `Réinit. ${format.shortTime(account().images!.resetsAt!)}`
+                        : "Réinitialisation quotidienne"}
+                    </Spend>
+                  </div>
+                  <Track fill={imgPct() / 100} reached={imgPct() >= 100} />
+                </Item>
+                <Divider />
+                <Item>
+                  <div class="flex items-center justify-between self-stretch">
+                    <Line class="font-[530] text-v2-text-text-base">
+                      Audio & Synthèse vocale
+                      {typeof account().speech?.transcriptionDailyMinutesLimit === "number"
+                        ? ` · ${account().speech!.transcriptionDailyMinutesLimit} min/j`
+                        : ""}
+                    </Line>
+                    <Spend status={`${speechPct()}% consommé`} reached={speechPct() >= 90}>
+                      {`${account().speech?.requestsCount ?? 0} req · ${
+                        account().speech?.resetsAt
                           ? `Réinit. ${format.shortTime(account().speech!.resetsAt!)}`
-                          : `Réinit. ${format.shortTime(account().ai.resetsAt)}`}
-                      </Spend>
-                    </div>
-                    <Track fill={speechPct() / 100} reached={speechPct() >= 90} />
-                  </Item>
-                </Show>
-                <Show when={account().storage && account().storage!.bytesLimit > 0}>
-                  <Divider />
-                  <Item>
-                    <div class="flex items-center justify-between self-stretch">
-                      <Line class="font-[530] text-v2-text-text-base">Stockage cloud</Line>
-                      <Spend
-                        status={`${storagePct()}% consommé`}
-                        reached={account().storage!.overLimit || storagePct() >= 90}
-                      >
-                        {`${account().storage!.filesCount} fichier${account().storage!.filesCount > 1 ? "s" : ""}`}
-                      </Spend>
-                    </div>
-                    <Track fill={storagePct() / 100} reached={account().storage!.overLimit || storagePct() >= 90} />
-                  </Item>
-                </Show>
+                          : `Réinit. ${format.shortTime(account().ai.resetsAt)}`
+                      }`}
+                    </Spend>
+                  </div>
+                  <Track fill={speechPct() / 100} reached={speechPct() >= 90} />
+                </Item>
+                <Divider />
+                <Item>
+                  <div class="flex items-center justify-between self-stretch">
+                    <Line class="font-[530] text-v2-text-text-base">Stockage cloud</Line>
+                    <Spend
+                      status={`${storagePct()}% consommé`}
+                      reached={Boolean(account().storage?.overLimit) || storagePct() >= 90}
+                    >
+                      {`${account().storage?.filesCount ?? 0} fichier${(account().storage?.filesCount ?? 0) > 1 ? "s" : ""}`}
+                    </Spend>
+                  </div>
+                  <Track
+                    fill={storagePct() / 100}
+                    reached={Boolean(account().storage?.overLimit) || storagePct() >= 90}
+                  />
+                </Item>
               </Panel>
             </Section>
           )

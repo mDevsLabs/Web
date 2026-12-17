@@ -69,6 +69,16 @@ export function AgentModeProvider({
   const preferenceLoadedRef = useRef(false);
 
   useEffect(() => {
+    // Priorité au paramètre d'URL explicite (?mode=chat|agent|plan), notamment
+    // lors des redirections /coder -> /?mode=agent&source=code ou mai://code.
+    if (typeof window !== "undefined" && !chatId) {
+      const urlMode = new URLSearchParams(window.location.search).get("mode");
+      if (isAgentMode(urlMode)) {
+        setModeState(urlMode);
+        document.cookie = `${AGENT_MODE_COOKIE_NAME}=${encodeURIComponent(urlMode)}; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
+        return;
+      }
+    }
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (isAgentMode(stored) && stored !== mode) {
@@ -80,7 +90,7 @@ export function AgentModeProvider({
     } catch {
       // Stockage indisponible : on reste sur Chat.
     }
-  }, [mode]);
+  }, [chatId, mode]);
 
   const { data: preference } = useSWR<AgentModePayload>(
     apiEndpoints.agentMode(),
@@ -141,8 +151,8 @@ export function AgentModeProvider({
       setIsForced(false);
       return;
     }
-    if (data?.mode === "agent") {
-      setModeState("agent");
+    if (data?.mode === "agent" || data?.mode === "plan") {
+      setModeState(data.mode);
       setIsForced(true);
       return;
     }

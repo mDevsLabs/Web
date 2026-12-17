@@ -6,7 +6,7 @@ import { KeyRoundIcon as KeyRound, PlusIcon as Plus, Trash2Icon as Trash2, Shiel
 import type { ApiKeyMetadata, CreatedApiKeyResult } from '@/lib/api-key-types';
 import { KeyModals } from './KeyModals';
 import { useRouter } from 'next/navigation';
-import toast from 'react-hot-toast';
+import { toast } from "@/components/ui/toast-provider";
 import { useAuth } from '@/components/auth-provider';
 import { formatDisplayDateTime } from '@/lib/date-format';
 
@@ -313,7 +313,7 @@ export default function KeysClient() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/60 backdrop-blur-xl border border-white/80 rounded-3xl p-6 shadow-sm">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-purple-600" />
+            <KeyRound className="w-5 h-5 text-zinc-900" />
             Vos Clés API Actives
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -326,7 +326,7 @@ export default function KeysClient() {
 
         <button
           onClick={() => setIsCreateOpen(true)}
-          className="px-5 py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg"
+          className="px-5 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-700 text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md hover:shadow-lg"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
           Créer une clé API
@@ -340,21 +340,21 @@ export default function KeysClient() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex items-center justify-between bg-purple-50 border border-purple-200 rounded-3xl p-4 shadow-sm overflow-hidden"
+            className="flex items-center justify-between bg-zinc-50 border border-zinc-200 rounded-3xl p-4 shadow-sm overflow-hidden"
           >
-            <span className="text-purple-700 font-bold text-sm ml-2">
+            <span className="text-zinc-800 font-bold text-sm ml-2">
               {selectedKeys.length} clé(s) sélectionnée(s)
             </span>
             <div className="flex gap-2">
               <button
                 onClick={handleExportEnv}
-                className="px-4 py-2 bg-white border border-purple-200 rounded-xl text-purple-700 font-bold text-xs hover:bg-purple-100 transition-colors flex items-center gap-2"
+                className="px-4 py-2 bg-white border border-zinc-200 rounded-xl text-zinc-800 font-bold text-xs hover:bg-zinc-100 transition-colors flex items-center gap-2"
               >
                 <Download className="w-3.5 h-3.5" /> Exporter (.env)
               </button>
               <button
                 onClick={handleExportTxt}
-                className="px-4 py-2 bg-white border border-purple-200 rounded-xl text-purple-700 font-bold text-xs hover:bg-purple-100 transition-colors flex items-center gap-2"
+                className="px-4 py-2 bg-white border border-zinc-200 rounded-xl text-zinc-800 font-bold text-xs hover:bg-zinc-100 transition-colors flex items-center gap-2"
               >
                 <Download className="w-3.5 h-3.5" /> Exporter (.txt)
               </button>
@@ -373,7 +373,7 @@ export default function KeysClient() {
       <div className="bg-white/60 backdrop-blur-xl border border-white/80 rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] overflow-hidden">
         {loading ? (
           <div className="p-12 text-center text-slate-500 flex items-center justify-center gap-3">
-            <Loader2 className="w-5 h-5 animate-spin text-purple-600" />
+            <Loader2 className="w-5 h-5 animate-spin text-zinc-900" />
             <span>Chargement des clés API...</span>
           </div>
         ) : keys.length === 0 ? (
@@ -382,7 +382,7 @@ export default function KeysClient() {
             <p className="text-slate-600 font-medium">Aucune clé API active trouvée.</p>
             <button
               onClick={() => setIsCreateOpen(true)}
-              className="text-xs text-purple-600 font-bold hover:underline"
+              className="text-xs text-zinc-900 font-bold hover:underline"
             >
               Générez votre première clé développeur
             </button>
@@ -393,7 +393,7 @@ export default function KeysClient() {
               <thead>
                 <tr className="border-b border-slate-200/80 bg-slate-50/50 text-slate-500 uppercase text-[11px] font-bold tracking-wider">
                   <th className="py-4 px-6 text-center w-12">
-                    <button onClick={toggleAllSelection} className="text-slate-400 hover:text-purple-600">
+                    <button onClick={toggleAllSelection} className="text-slate-400 hover:text-zinc-900">
                       <CheckSquare className="w-4 h-4" />
                     </button>
                   </th>
@@ -406,13 +406,13 @@ export default function KeysClient() {
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
                 {keys.map((k) => (
-                  <tr key={k.keyRef} className="hover:bg-purple-50/30 transition-colors">
+                  <tr key={k.keyRef} className="hover:bg-zinc-50/30 transition-colors">
                     <td className="py-4 px-6 text-center">
                       <input 
                         type="checkbox"
                         checked={selectedKeys.includes(k.id)}
                         onChange={() => toggleSelection(k.id)}
-                        className="w-4 h-4 text-purple-600 rounded border-slate-300 focus:ring-purple-500"
+                        className="w-4 h-4 text-zinc-900 rounded border-slate-300 focus:ring-zinc-700"
                       />
                     </td>
                     <td className="py-4 px-2 font-bold text-slate-900">
@@ -434,8 +434,8 @@ export default function KeysClient() {
                     </td>
                     <td className="py-4 px-2 text-center font-extrabold text-slate-900 text-xs">
                       <div className="flex flex-col items-center gap-1">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-purple-50 text-purple-700 border border-purple-100">
-                          <Activity className="w-3 h-3 text-purple-600" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-50 text-zinc-800 border border-zinc-100">
+                          <Activity className="w-3 h-3 text-zinc-900" />
                           {k.usageCount.toLocaleString()}
                         </span>
                         {k.maxLimit !== null && k.maxLimit !== undefined && (

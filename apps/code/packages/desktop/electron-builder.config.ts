@@ -81,7 +81,7 @@ const getBase = (appId: string): Configuration => {
   const desktopName = `${appId}.desktop`
 
   return {
-    artifactName: "mai-code-desktop-${os}-${arch}.${ext}",
+    artifactName: "maicli-desktop-${os}-${arch}.${ext}",
     directories: {
       output: "dist",
       buildResources: "resources",
@@ -212,8 +212,8 @@ const getBase = (appId: string): Configuration => {
       target: ["dmg", "zip"],
     },
     protocols: {
-      name: "mAI Code",
-      schemes: ["mai-code"],
+      name: "mAICLI",
+      schemes: ["maicli", "mai-code"],
     },
     win: {
       icon: `resources/icons/icon.ico`,
@@ -257,7 +257,7 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "mAI Code Dev",
+        productName: "mAICLI Dev",
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
           packageName: "mai-dev",
@@ -270,9 +270,9 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "mAI Code Beta",
+        productName: "mAICLI Beta",
         publish: GITHUB_PUBLISH.beta,
-        protocols: { name: "mAI Code Beta", schemes: ["mai-code"] },
+        protocols: { name: "mAICLI Beta", schemes: ["maicli", "mai-code"] },
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
           packageName: "mai-beta",
@@ -285,9 +285,9 @@ export function getConfig() {
       return {
         ...base,
         appId,
-        productName: "mAI Code",
+        productName: "mAICLI",
         publish: GITHUB_PUBLISH.prod,
-        protocols: { name: "mAI Code", schemes: ["mai-code"] },
+        protocols: { name: "mAICLI", schemes: ["maicli", "mai-code"] },
         // An Icon Composer package compiles to Assets.car, which macOS 26 and later draw the app icon from
         // (Dock, Finder, system dialogs and the system icon styles). Older macOS keeps using the ICNS.
         mac: { ...base.mac, icon: "resources/icons/icon.icon" },

@@ -22,7 +22,7 @@ await $`bun ./script/copy-metainfo.ts ${channel}`
 const built = (await Promise.all(resolveBuiltCliDir(cli).map((candidate) => exists(candidate)))).some(Boolean)
 
 if (!built) {
-  throw new Error(`Le build Desktop mAI Code requiert d'abord le binaire CLI compilé dans ${cli}.`)
+  throw new Error(`Le build Desktop mAICLI requiert d'abord le binaire CLI compilé dans ${cli}.`)
 }
 
 await copyBuiltCliToResources(cli)

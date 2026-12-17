@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ActivityIcon as Activity, ChevronDownIcon as ChevronDown, CloudIcon as Cloud, DownloadIcon as Download, GaugeIcon as Gauge, ImageIcon, UserRoundIcon as UserRound, Volume2Icon as Volume2 } from "@mdevs/icons";
+import { ChevronDownIcon as ChevronDown, DownloadIcon as Download, ExternalLinkIcon as ExternalLink, GaugeIcon as Gauge, MonitorIcon as Monitor, UserRoundIcon as UserRound } from "@mdevs/icons";
 import Link from "next/link";
 import { Sheet } from "@/components/sheet";
 import { PageSearch } from "@/components/ui/search-bar";
 import { handleAccountAnchorClick } from "@/components/navbar/account-anchor";
 import { checkLinkActive, checkSubActive, navLinks } from "@/components/navbar/navigation-config";
 import { SocialLinks } from "@/components/navbar/social-links";
-import { StorageMeter } from "@/components/navbar/storage-meter";
 import type { NavbarAccount } from "@/components/navbar/use-navbar-account";
 
 interface MobileNavigationProps {
@@ -55,7 +54,7 @@ export function MobileNavigation({
                   onClick={() => onOpenChange(false)}
                   className={`flex-1 px-4 py-3 text-sm font-semibold transition-colors flex items-center gap-2 rounded-2xl ${
                     isActive
-                      ? "bg-purple-50 text-purple-600"
+                      ? "bg-zinc-50 text-zinc-900"
                       : "text-slate-700 hover:bg-black/5 hover:text-slate-900"
                   }`}
                 >
@@ -91,13 +90,13 @@ export function MobileNavigation({
                             onClick={() => onOpenChange(false)}
                             className={`flex-1 px-4 py-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-between ${
                               isSubActive
-                                ? "bg-purple-50 text-purple-600"
+                                ? "bg-zinc-50 text-zinc-900"
                                 : "text-slate-600 hover:bg-black/5 hover:text-slate-900"
                             }`}
                           >
                             <span>{subitem.name}</span>
                             {pathname === subitem.href && (
-                              <span className="w-2 h-2 rounded-full bg-purple-500" />
+                              <span className="w-2 h-2 rounded-full bg-zinc-700" />
                             )}
                           </Link>
                           {hasNested && (
@@ -116,7 +115,7 @@ export function MobileNavigation({
                         </div>
 
                         {hasNested && isNestedOpen && (
-                          <div className="pl-4 pr-2 py-1 flex flex-col gap-1 border-l-2 border-purple-200 ml-3 my-1">
+                          <div className="pl-4 pr-2 py-1 flex flex-col gap-1 border-l-2 border-zinc-200 ml-3 my-1">
                             {subitem.subitems?.map((nested) => (
                               <Link
                                 key={nested.name}
@@ -124,7 +123,7 @@ export function MobileNavigation({
                                 onClick={() => onOpenChange(false)}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${
                                   pathname === nested.href
-                                    ? "bg-purple-100/60 text-purple-700 font-semibold"
+                                    ? "bg-zinc-100/60 text-zinc-800 font-semibold"
                                     : "text-slate-600 hover:bg-black/5"
                                 }`}
                               >
@@ -157,7 +156,7 @@ export function MobileNavigation({
           onClick={() => onOpenChange(false)}
           className={`mt-2 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors flex items-center gap-3 ${
             pathname.startsWith("/account")
-              ? "bg-purple-50 text-purple-600"
+              ? "bg-zinc-50 text-zinc-900"
               : "text-slate-700 hover:bg-black/5"
           }`}
         >
@@ -168,7 +167,7 @@ export function MobileNavigation({
               className="w-8 h-8 rounded-full object-cover bg-white ring-1 ring-black/10 shadow-sm"
             />
           ) : account.accountInitials ? (
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 text-white text-xs font-bold flex items-center justify-center shadow-sm">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700 text-white text-xs font-bold flex items-center justify-center shadow-sm">
               {account.accountInitials}
             </span>
           ) : (
@@ -193,73 +192,40 @@ export function MobileNavigation({
         {account.isAuthenticated && (
           <div className="flex flex-col gap-1.5 mt-1">
             <Link
-              href="/account#usage-mai"
+              href="/account#profil"
               onClick={() => {
                 onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-mai");
+                handleAccountAnchorClick(pathname, "profil");
               }}
-              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
+              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-zinc-50 hover:text-zinc-800 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
             >
-              <Gauge className="w-4 h-4 text-purple-600" />
-              <span>Usage mAI</span>
+              <UserRound className="w-4 h-4 text-zinc-900" />
+              <span>Profil &amp; Paramètres</span>
             </Link>
             <Link
-              href="/account#usage-api"
+              href="/account#appareils"
               onClick={() => {
                 onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-api");
+                handleAccountAnchorClick(pathname, "appareils");
               }}
-              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
+              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-zinc-50 hover:text-zinc-800 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
             >
-              <Activity className="w-4 h-4 text-purple-600" />
-              <span>Usage API</span>
+              <Monitor className="w-4 h-4 text-zinc-900" />
+              <span>Appareils Connectés</span>
             </Link>
-            <Link
-              href="/account#usage-images"
-              onClick={() => {
-                onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-images");
-              }}
-              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
+            <a
+              href="https://mai-officiel.vercel.app/settings?tab=usage"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => onOpenChange(false)}
+              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-zinc-50 hover:text-zinc-800 transition-colors flex items-center justify-between gap-2.5 bg-black/[0.02]"
             >
-              <ImageIcon className="w-4 h-4 text-purple-600" />
-              <span>Usage Images</span>
-            </Link>
-            <Link
-              href="/account#usage-audio"
-              onClick={() => {
-                onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-audio");
-              }}
-              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
-            >
-              <Volume2 className="w-4 h-4 text-purple-600" />
-              <span>Usage Audio</span>
-            </Link>
-            <Link
-              href="/account#usage-cloud"
-              onClick={() => {
-                onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-cloud");
-              }}
-              className="px-4 py-2.5 mx-1 rounded-2xl bg-purple-50/50 border border-purple-100/60 space-y-1.5 hover:bg-purple-50 transition-colors block"
-            >
-              <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                <div className="flex items-center gap-2">
-                  <Cloud className="w-3.5 h-3.5 text-purple-600" />
-                  <span>Stockage Cloud</span>
-                </div>
-                <span className="text-[11px] font-extrabold text-purple-700">
-                  {account.storagePercent}%
-                </span>
-              </div>
-              <StorageMeter
-                used={account.storageUsed}
-                limit={account.storageLimit}
-                percent={account.storagePercent}
-                variant="mobile"
-              />
-            </Link>
+              <span className="flex items-center gap-2.5">
+                <Gauge className="w-4 h-4 text-zinc-900" />
+                <span>Quotas dans mAI</span>
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+            </a>
           </div>
         )}
 

@@ -33,7 +33,7 @@ export function SocialLinks({ variant }: { variant: "desktop" | "mobile" }) {
         </a>
         <a
           aria-label="Discord"
-          className="p-3 rounded-full border border-indigo-500 bg-indigo-600 hover:bg-indigo-500 transition-all text-white flex justify-center w-full"
+          className="p-3 rounded-full border border-zinc-700 bg-zinc-900 hover:bg-zinc-700 transition-all text-white flex justify-center w-full"
           href="https://discord.gg/invite/fV7zwdGPpY"
           rel="noreferrer"
           target="_blank"
@@ -63,7 +63,7 @@ export function SocialLinks({ variant }: { variant: "desktop" | "mobile" }) {
       </a>
       <a
         aria-label="Discord"
-        className="group relative p-2 rounded-full border border-indigo-500 bg-indigo-600 hover:bg-indigo-500 hover:scale-110 active:scale-95 hover:shadow-lg transition-[background-color,transform,box-shadow] duration-200 text-white"
+        className="group relative p-2 rounded-full border border-zinc-700 bg-zinc-900 hover:bg-zinc-700 hover:scale-110 active:scale-95 hover:shadow-lg transition-[background-color,transform,box-shadow] duration-200 text-white"
         href="https://discord.gg/invite/fV7zwdGPpY"
         rel="noreferrer"
         target="_blank"

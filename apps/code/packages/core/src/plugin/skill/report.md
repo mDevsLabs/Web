@@ -13,7 +13,7 @@ diagnostics plus the context needed to reproduce and resolve it.
 ## Workflow
 
 1. Check that it is a bug. Read the documentation page for the area at
-   <https://mai-officiel.vercel.app/docs/>. If mAI Code works as documented, tell the user
+   <https://mai-officiel.vercel.app/docs/>. If mAICLI works as documented, tell the user
    instead of filing an issue.
 2. Search for an existing issue with
    `gh issue list --repo anomalyco/mai --state all --search "<keywords>"`.
@@ -61,7 +61,7 @@ guessing.
 
 ## Logs
 
-mAI Code writes logs to `mai.log` in the log directory named in the
+mAICLI writes logs to `mai.log` in the log directory named in the
 snapshot, or `mai-<channel>.log` for builds run from source. Find the
 lines around the failure, such as the error and the few lines before it, and
 include only those, at most about 40 lines. Never attach a whole log file.

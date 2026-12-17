@@ -12,9 +12,9 @@ import {
   hasInstaboxApiKey,
 } from "@/lib/ai/instabox-client";
 import type { ChatModel } from "@/lib/ai/models";
+import type { StoredModel } from "@/lib/ai/openrouter-models";
+import { effectiveModel, isPublicChatModel } from "@/lib/ai/openrouter-models";
 import { maiModelsList } from "@/lib/site/mai-models";
-import type { StoredModel } from "@/openrouter-models";
-import { effectiveModel, isPublicChatModel } from "@/openrouter-models";
 
 /**
  * Synchronisation dynamique du catalogue Instabox (`GET /v1/models`).

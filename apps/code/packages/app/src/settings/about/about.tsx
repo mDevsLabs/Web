@@ -127,7 +127,7 @@ export function SettingsAbout(props: { active: boolean }) {
       </div>
 
       <div class="settings-about-copyright">
-        <p>© 2026 mDevsLabs — mAI Code (Licence MIT).</p>
+        <p>© 2027 mDevsLabs — mAICLI (Licence MIT).</p>
       </div>
     </div>
   )

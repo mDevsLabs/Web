@@ -1,6 +1,7 @@
 @layer theme, base, mdevs, components, utilities;
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
+@import "./styles/editor-and-chrome.css";
 
 @source "../node_modules/streamdown/dist/index.js";
 
@@ -126,17 +127,17 @@
   --warning: oklch(0.51 0.11 68);
   --info: oklch(0.52 0.13 250);
 
-  /* Tokens dédiés : identité payante (forfaits, CTA création) et mode fantôme */
-  --ghost: oklch(0.5 0.18 300);
-  --tier-plus-from: oklch(0.53 0.11 235);
-  --tier-plus-to: oklch(0.48 0.14 255);
-  --tier-pro-from: oklch(0.5 0.2 290);
-  --tier-pro-to: oklch(0.44 0.2 305);
-  --tier-max-from: oklch(0.52 0.11 65);
-  --tier-max-to: oklch(0.49 0.14 42);
-  --studio-cta-from: oklch(0.45 0.2 270);
-  --studio-cta-via: oklch(0.45 0.21 305);
-  --studio-cta-to: oklch(0.47 0.19 345);
+  /* Tokens neutres (forfaits, CTA création et mode fantôme) */
+  --ghost: oklch(0.35 0 0);
+  --tier-plus-from: oklch(0.32 0 0);
+  --tier-plus-to: oklch(0.2 0 0);
+  --tier-pro-from: oklch(0.25 0 0);
+  --tier-pro-to: oklch(0.14 0 0);
+  --tier-max-from: oklch(0.18 0 0);
+  --tier-max-to: oklch(0.08 0 0);
+  --studio-cta-from: oklch(0.18 0 0);
+  --studio-cta-via: oklch(0.26 0 0);
+  --studio-cta-to: oklch(0.12 0 0);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -167,6 +168,7 @@
 
   /* Tokens Liquid Glass (@mdevs/ui) harmonisés avec l'achromatisme mAI */
   --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
   --md-text: var(--foreground);
   --md-bg: var(--background);
   --md-surface: oklch(1 0 0 / 0.94);
@@ -208,16 +210,16 @@
   --success: oklch(0.72 0.14 152);
   --warning: oklch(0.75 0.13 75);
   --info: oklch(0.7 0.12 250);
-  --ghost: oklch(0.72 0.16 300);
-  --tier-plus-from: oklch(0.53 0.11 235);
-  --tier-plus-to: oklch(0.48 0.14 255);
-  --tier-pro-from: oklch(0.5 0.2 290);
-  --tier-pro-to: oklch(0.44 0.2 305);
-  --tier-max-from: oklch(0.52 0.11 65);
-  --tier-max-to: oklch(0.49 0.14 42);
-  --studio-cta-from: oklch(0.45 0.2 270);
-  --studio-cta-via: oklch(0.45 0.21 305);
-  --studio-cta-to: oklch(0.47 0.19 345);
+  --ghost: oklch(0.76 0 0);
+  --tier-plus-from: oklch(0.84 0 0);
+  --tier-plus-to: oklch(0.7 0 0);
+  --tier-pro-from: oklch(0.92 0 0);
+  --tier-pro-to: oklch(0.78 0 0);
+  --tier-max-from: oklch(0.98 0 0);
+  --tier-max-to: oklch(0.86 0 0);
+  --studio-cta-from: oklch(0.92 0 0);
+  --studio-cta-via: oklch(0.84 0 0);
+  --studio-cta-to: oklch(0.96 0 0);
 
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -247,6 +249,7 @@
 
   /* Tokens Liquid Glass (@mdevs/ui) harmonisés avec l'achromatisme mAI */
   --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
   --md-text: var(--foreground);
   --md-bg: var(--background);
   --md-surface: oklch(0.18 0 0 / 0.92);
@@ -1069,190 +1072,4 @@ html[data-economy="true"] *::after {
       0 0 0 3px color-mix(in oklab, var(--foreground) 12%, transparent),
       inset 0 1px 0 var(--md-highlight);
   }
-}
-
-.ProseMirror {
-  outline: none;
-}
-
-.cm-editor {
-  font-family:
-    "SF Mono", "Cascadia Code", "Fira Code", "JetBrains Mono", ui-monospace,
-    monospace !important;
-  @apply bg-transparent! outline-hidden! text-[13px]! leading-[1.6]!;
-}
-
-.cm-gutters {
-  @apply bg-transparent! border-r-0! outline-hidden!;
-}
-
-.cm-gutter.cm-lineNumbers {
-  @apply min-w-[3rem] text-muted-foreground/40 text-[11px]!;
-}
-
-.cm-scroller {
-  @apply overflow-auto!;
-}
-
-.ͼo.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
-.ͼo.cm-selectionBackground,
-.ͼo.cm-content::selection {
-  background: oklch(0.55 0.12 250 / 0.15) !important;
-}
-
-.dark
-  .ͼo.cm-focused
-  > .cm-scroller
-  > .cm-selectionLayer
-  .cm-selectionBackground,
-.dark .ͼo.cm-selectionBackground,
-.dark .ͼo.cm-content::selection {
-  background: oklch(0.55 0.12 250 / 0.2) !important;
-}
-
-.cm-activeLine {
-  @apply bg-muted/50! rounded-sm!;
-}
-
-.cm-activeLineGutter {
-  @apply bg-transparent!;
-}
-
-.cm-activeLineGutter .cm-gutterElement {
-  color: var(--foreground) !important;
-  opacity: 0.7;
-}
-
-.cm-gutter.cm-lineNumbers .cm-gutterElement {
-  padding-right: 12px !important;
-}
-
-.cm-foldGutter {
-  @apply min-w-3;
-}
-
-.cm-cursor {
-  border-left-color: oklch(0.55 0.12 250) !important;
-  border-left-width: 2px !important;
-}
-
-.cm-matchingBracket {
-  outline: 1px solid oklch(0.55 0.12 250 / 0.3);
-  background: oklch(0.55 0.12 250 / 0.12) !important;
-  border-radius: 2px;
-}
-
-.suggestion-highlight {
-  -webkit-user-select: none;
-  user-select: none;
-  @apply cursor-pointer rounded-sm bg-blue-200 transition-colors hover:bg-blue-300 dark:bg-blue-500/40 dark:text-blue-50 dark:hover:bg-blue-400/50;
-}
-
-@layer base {
-  * {
-    scrollbar-color: oklch(0 0 0 / 0.12) transparent;
-    scrollbar-width: thin;
-  }
-
-  .dark * {
-    scrollbar-color: oklch(1 0 0 / 0.1) transparent;
-  }
-
-  *::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
-  }
-
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background: oklch(0 0 0 / 0.12);
-    border-radius: 9999px;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    background: oklch(0 0 0 / 0.25);
-  }
-
-  .dark *::-webkit-scrollbar-thumb {
-    background: oklch(1 0 0 / 0.1);
-  }
-
-  .dark *::-webkit-scrollbar-thumb:hover {
-    background: oklch(1 0 0 / 0.2);
-  }
-
-  *::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-}
-
-[data-testid="artifact"] {
-  isolation: isolate;
-}
-
-/* Mobile polyvalence — touch targets et safe-area */
-@media (max-width: 768px) {
-  [data-sidebar="menu-button"] {
-    min-height: 44px;
-  }
-  [data-sidebar="menu-sub-button"] {
-    min-height: 40px;
-  }
-  /* Composer : éviter que le clavier iOS masque l'input */
-  @supports (height: 100dvh) {
-    .h-dvh {
-      height: 100dvh;
-    }
-  }
-}
-
-[data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 90%, transparent);
-  border-right: 1px solid var(--sidebar-border);
-  -webkit-backdrop-filter: blur(var(--md-blur));
-  backdrop-filter: blur(var(--md-blur));
-}
-
-/* Thème sombre subtil — améliorations de lisibilité */
-.dark [data-sidebar="sidebar"] {
-  background-color: var(--sidebar);
-}
-.dark .bg-background {
-  background-color: var(--background);
-}
-.dark .border-border\/40 {
-  border-color: oklch(0.28 0 0 / 0.55);
-}
-
-/* Chrome & Navigation Liquid Glass (@mdevs/ui) */
-.dark [data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 88%, transparent);
-}
-
-[data-sidebar="menu-button"]:hover,
-[data-sidebar="menu-sub-button"]:hover {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-foreground) 5%,
-    transparent
-  );
-}
-
-[data-sidebar="menu-button"][data-active="true"] {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-foreground) 8%,
-    transparent
-  );
-}
-
-/* Chat Header Liquid Glass */
-.chat-header-glass {
-  background-color: color-mix(in oklab, var(--background) 88%, transparent);
-  border-bottom: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(var(--md-blur));
-  backdrop-filter: blur(var(--md-blur));
 }

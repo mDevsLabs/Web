@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import { CoderInstallBar } from "@/components/coder/coder-install-bar";
 import { Button } from "@/components/ui/button";
 import { pagePath } from "@/lib/client/api-endpoints";
+import { APP_VERSION } from "@/lib/version";
 
 // Garde d'accès à mAI Code : l'application exige des terminaux PTY natifs,
 // l'accès Git et le disque local — impossibles depuis un navigateur. Sur le
@@ -51,7 +52,7 @@ function detectOs(): DetectedOs {
 }
 
 export function CoderDesktopRequired({
-  codeVersion = "0.9.8",
+  codeVersion = APP_VERSION,
 }: {
   codeVersion?: string;
 }) {

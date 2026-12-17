@@ -43,6 +43,9 @@ const GARDE = new RegExp(
 const ROUTES_PUBLIQUES_ASSUMEES = new Set([
   "agents/templates/route.ts", // catalogue statique de modèles d'agents
   "notifications/digest/unsubscribe/route.ts", // désinscription e-mail authentifiée par jeton HMAC signé
+  "site/v1/auth/login/route.ts", // entrée publique de connexion Site (émet le cookie httpOnly après vérification du mot de passe + rate-limit)
+  "site/v1/auth/verify-login/route.ts", // validation OTP/TOTP connexion Site (émet le cookie httpOnly + rate-limit)
+  "site/v1/auth/verify-register/route.ts", // validation OTP inscription Site (émet le cookie httpOnly + rate-limit)
   "skills/share/[shareId]/route.ts", // skill partagé, lu par son jeton public
 ]);
 

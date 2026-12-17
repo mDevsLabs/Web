@@ -95,7 +95,7 @@ export default function SupportStatsClient({
           d&apos;être connecté.
         </p>
         <Link
-          className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-purple-500"
+          className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-zinc-700"
           href="/support"
         >
           Retour au support
@@ -133,17 +133,17 @@ export default function SupportStatsClient({
         >
           <RefreshCw
             aria-hidden="true"
-            className={`h-3.5 w-3.5 ${loading ? "animate-spin text-purple-600" : ""}`}
+            className={`h-3.5 w-3.5 ${loading ? "animate-spin text-zinc-900" : ""}`}
           />
           <span>Actualiser</span>
         </button>
       </div>
 
       {isAdmin ? (
-        <div className="flex items-center gap-3 rounded-2xl border border-purple-200 bg-purple-50/70 p-4 text-xs text-purple-900">
+        <div className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4 text-xs text-zinc-900">
           <ShieldCheck
             aria-hidden="true"
-            className="h-5 w-5 shrink-0 text-purple-600"
+            className="h-5 w-5 shrink-0 text-zinc-900"
           />
           <span>
             <strong>Vue Administrateur :</strong> Les métriques affichées
@@ -181,10 +181,10 @@ export default function SupportStatsClient({
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Dossiers résolus
           </span>
-          <p className="text-3xl font-black text-emerald-600">
+          <p className="text-3xl font-black text-zinc-900">
             {stats.resolved || 0}
           </p>
-          <p className="text-xs font-medium text-emerald-600">
+          <p className="text-xs font-medium text-zinc-900">
             Interventions réussies
           </p>
         </div>
@@ -192,23 +192,23 @@ export default function SupportStatsClient({
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Taux de résolution
           </span>
-          <p className="text-3xl font-black text-purple-600">
+          <p className="text-3xl font-black text-zinc-900">
             {typeof stats.resolutionRate === "number" && (stats.total ?? 0) > 0
               ? `${stats.resolutionRate}%`
               : "—"}
           </p>
-          <p className="text-xs font-medium text-purple-600">Clôture globale</p>
+          <p className="text-xs font-medium text-zinc-900">Clôture globale</p>
         </div>
         <div className="col-span-2 space-y-2 rounded-3xl border border-black/5 bg-white p-5 shadow-2xs lg:col-span-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Délai moyen
           </span>
-          <p className="text-3xl font-black text-blue-600">
+          <p className="text-3xl font-black text-zinc-900">
             {typeof stats.avgResolutionHours === "number"
               ? `${stats.avgResolutionHours}h`
               : "—"}
           </p>
-          <p className="text-xs font-medium text-blue-600">
+          <p className="text-xs font-medium text-zinc-900">
             Temps de traitement
           </p>
         </div>

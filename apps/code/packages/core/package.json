@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "name": "@mdevs/mai-core",
   "type": "module",
   "license": "MIT",
@@ -223,7 +223,7 @@
   "optionalDependencies": {
     "@number0/iroh": "1.2.0"
   },
-  "description": "Moteur principal, agents, sessions et outils mAI Code",
+  "description": "Moteur principal, agents, sessions et outils mAICLI",
   "author": "mDevsLabs <contact@mdevslabs.com>",
   "homepage": "https://mai-officiel.vercel.app/coder",
   "bugs": {

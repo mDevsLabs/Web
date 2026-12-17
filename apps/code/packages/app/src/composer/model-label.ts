@@ -12,7 +12,7 @@ export function composerModelLabelKey(providerID: string, modelID: string) {
   return JSON.stringify([providerID, modelID])
 }
 
-// Native Console models need no provider. A managed provider says it routes through mAI Code only when the same
+// Native Console models need no provider. A managed provider says it routes through mAICLI only when the same
 // provider is also connected directly.
 export function composerProviderName(
   providerID: string,
@@ -36,7 +36,7 @@ export function composerProviderName(
       (item.integrationID ?? item.id) === provider.canonical,
   )
 
-  return direct ? `mAI Code / ${provider.name}` : provider.name
+  return direct ? `mAICLI / ${provider.name}` : provider.name
 }
 
 export function composerModelLabels(

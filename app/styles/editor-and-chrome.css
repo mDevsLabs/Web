@@ -1,0 +1,218 @@
+/* Éditeur (ProseMirror / CodeMirror), scrollbars, sidebar et header Liquid Glass */
+
+.ProseMirror {
+  outline: none;
+}
+
+.cm-editor {
+  font-family:
+    var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    monospace !important;
+  background-color: transparent !important;
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+
+.cm-gutters {
+  background-color: transparent !important;
+  border-right-width: 0 !important;
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+}
+
+.cm-gutter.cm-lineNumbers {
+  min-width: 3rem !important;
+  color: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+  font-size: 11px !important;
+}
+
+.cm-scroller {
+  overflow: auto !important;
+}
+
+.ͼo.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
+.ͼo.cm-selectionBackground,
+.ͼo.cm-content::selection {
+  background: oklch(0.12 0 0 / 0.12) !important;
+}
+
+.dark
+  .ͼo.cm-focused
+  > .cm-scroller
+  > .cm-selectionLayer
+  .cm-selectionBackground,
+.dark .ͼo.cm-selectionBackground,
+.dark .ͼo.cm-content::selection {
+  background: oklch(0.94 0 0 / 0.18) !important;
+}
+
+.cm-activeLine {
+  background-color: color-mix(
+    in oklab,
+    var(--muted) 50%,
+    transparent
+  ) !important;
+  border-radius: 0.125rem !important;
+}
+
+.cm-activeLineGutter {
+  background-color: transparent !important;
+}
+
+.cm-activeLineGutter .cm-gutterElement {
+  color: var(--foreground) !important;
+  opacity: 0.7;
+}
+
+.cm-gutter.cm-lineNumbers .cm-gutterElement {
+  padding-right: 12px !important;
+}
+
+.cm-foldGutter {
+  min-width: 0.75rem;
+}
+
+.cm-cursor {
+  border-left-color: var(--foreground) !important;
+  border-left-width: 2px !important;
+}
+
+.cm-matchingBracket {
+  outline: 1px solid oklch(0.12 0 0 / 0.28);
+  background: oklch(0.12 0 0 / 0.1) !important;
+  border-radius: 2px;
+}
+
+.suggestion-highlight {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  border-radius: 0.125rem;
+  background-color: #e4e4e7;
+  transition-property: color, background-color, border-color;
+  transition-duration: 150ms;
+}
+
+.suggestion-highlight:hover {
+  background-color: #d4d4d8;
+}
+
+.dark .suggestion-highlight {
+  background-color: rgb(63 63 70 / 0.6);
+  color: #fafafa;
+}
+
+.dark .suggestion-highlight:hover {
+  background-color: rgb(82 82 91 / 0.7);
+}
+
+@layer base {
+  * {
+    scrollbar-color: oklch(0 0 0 / 0.12) transparent;
+    scrollbar-width: thin;
+  }
+
+  .dark * {
+    scrollbar-color: oklch(1 0 0 / 0.1) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: oklch(0 0 0 / 0.12);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: oklch(0 0 0 / 0.25);
+  }
+
+  .dark *::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 0.1);
+  }
+
+  .dark *::-webkit-scrollbar-thumb:hover {
+    background: oklch(1 0 0 / 0.2);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+[data-testid="artifact"] {
+  isolation: isolate;
+}
+
+/* Mobile polyvalence — touch targets et safe-area */
+@media (max-width: 768px) {
+  [data-sidebar="menu-button"] {
+    min-height: 44px;
+  }
+  [data-sidebar="menu-sub-button"] {
+    min-height: 40px;
+  }
+  /* Composer : éviter que le clavier iOS masque l'input */
+  @supports (height: 100dvh) {
+    .h-dvh {
+      height: 100dvh;
+    }
+  }
+}
+
+[data-sidebar="sidebar"] {
+  background-color: color-mix(in oklab, var(--sidebar) 90%, transparent);
+  border-right: 1px solid var(--sidebar-border);
+  -webkit-backdrop-filter: blur(var(--md-blur));
+  backdrop-filter: blur(var(--md-blur));
+}
+
+/* Thème sombre subtil — améliorations de lisibilité */
+.dark [data-sidebar="sidebar"] {
+  background-color: var(--sidebar);
+}
+.dark .bg-background {
+  background-color: var(--background);
+}
+.dark .border-border\/40 {
+  border-color: oklch(0.28 0 0 / 0.55);
+}
+
+/* Chrome & Navigation Liquid Glass (@mdevs/ui) */
+.dark [data-sidebar="sidebar"] {
+  background-color: color-mix(in oklab, var(--sidebar) 88%, transparent);
+}
+
+[data-sidebar="menu-button"]:hover,
+[data-sidebar="menu-sub-button"]:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--sidebar-foreground) 5%,
+    transparent
+  );
+}
+
+[data-sidebar="menu-button"][data-active="true"] {
+  background-color: color-mix(
+    in oklab,
+    var(--sidebar-foreground) 8%,
+    transparent
+  );
+}
+
+/* Chat Header Liquid Glass */
+.chat-header-glass {
+  background-color: color-mix(in oklab, var(--background) 88%, transparent);
+  border-bottom: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(var(--md-blur));
+  backdrop-filter: blur(var(--md-blur));
+}

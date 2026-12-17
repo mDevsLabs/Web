@@ -126,7 +126,7 @@ describe("plan plugin mutations", () => {
       expect(
         Permission.evaluate("external_directory", path.join(planDirectory, "*"), planAgent.permissions).effect,
       ).toBe("allow")
-      expect(Permission.evaluate("external_directory", "/outside/*", planAgent.permissions).effect).toBe("allow")
+      expect(Permission.evaluate("external_directory", "/outside/*", planAgent.permissions).effect).toBe("ask")
     }),
   )
 
@@ -146,7 +146,7 @@ describe("plan plugin mutations", () => {
           }),
         )
         yield* toolHook(event)
-        expect(event.error.message).toContain("outside the Plan directory")
+        expect(event.error.message).toContain("hors du dossier Plan")
         expect(event.error.message).toContain(planDirectory)
       }
     }),

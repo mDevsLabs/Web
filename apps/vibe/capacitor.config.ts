@@ -10,7 +10,7 @@ const config: CapacitorConfig = {
   appName: 'mAI Vibe',
   webDir: 'dist',
   server: {
-    // L'app native charge l'URL de production (API https://mai.val.run utilisée par le SPA)
+    // L'app native charge l'URL de production déployée sur Vercel.
     url: process.env.VIBE_WEB_URL || 'https://mai-officiel.vercel.app/vibe',
     cleartext: false,
     androidScheme: 'https',

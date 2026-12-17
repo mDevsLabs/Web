@@ -5,9 +5,9 @@ import {
   DownloadIcon as Download,
   MenuIcon as Menu,
   SearchIcon as Search,
-  UserRoundIcon as UserRound,
   XIcon as X,
 } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -18,7 +18,7 @@ import { MobileNavigation } from "@/components/site/navbar/mobile-navigation";
 import { SocialLinks } from "@/components/site/navbar/social-links";
 import { useNavbarAccount } from "@/components/site/navbar/use-navbar-account";
 import { useScrolled } from "@/components/site/navbar/use-scrolled";
-import { HostLink, Link } from "@/components/site/router";
+import { Link } from "@/components/site/router";
 import { PageSearch } from "@/components/site/ui/search-bar";
 import type { ChangelogsByProject } from "@/lib/site/changelog";
 import type { NewsArticle } from "@/lib/site/news";
@@ -36,7 +36,6 @@ interface NavbarProps {
 export function Navbar({ changelogs, news }: NavbarProps) {
   const pathname = usePathname();
   const account = useNavbarAccount();
-  const AccountLink = account.isAuthenticated ? Link : HostLink;
   const scrolled = useScrolled();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCommandOpen, setIsCommandOpen] = useState(false);
@@ -83,7 +82,7 @@ export function Navbar({ changelogs, news }: NavbarProps) {
               />
             </div>
 
-            <AccountMenu account={account} pathname={pathname} />
+            <AccountMenu account={account} />
             <SocialLinks variant="desktop" />
 
             {/* CTA Télécharger (desktop) */}
@@ -96,42 +95,20 @@ export function Navbar({ changelogs, news }: NavbarProps) {
             </Link>
 
             {/* Recherche (mobile & tablette) */}
-            <button
+            <Button
               aria-label="Rechercher"
-              className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
+              className="lg:hidden !h-11 !w-11 !min-h-11 !min-w-11 !justify-center !rounded-full !p-0 text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 setIsCommandOpen(true);
               }}
-              type="button"
+              variant="ghost"
             >
               <Search className="w-5 h-5" />
-            </button>
-
-            {/* Compte (mobile icon) */}
-            <AccountLink
-              aria-label={account.accountLabel}
-              className={`md:hidden flex h-11 w-11 items-center justify-center rounded-full border transition-[background-color,transform] duration-150 active:scale-95 ${
-                pathname.startsWith("/account")
-                  ? "border-purple-300 bg-purple-50 text-purple-700"
-                  : "border-black/10 bg-black/5 text-slate-600 hover:bg-black/10"
-              }`}
-              href={
-                account.isAuthenticated ? account.accountHref : account.authHref
-              }
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {account.accountInitials ? (
-                <span className="w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 text-white text-[9px] font-bold flex items-center justify-center">
-                  {account.accountInitials}
-                </span>
-              ) : (
-                <UserRound className="w-5 h-5" />
-              )}
-            </AccountLink>
+            </Button>
 
             {/* Mobile Menu Toggle */}
-            <button
+            <Button
               aria-expanded={isMobileMenuOpen}
               aria-haspopup="dialog"
               aria-label={
@@ -139,16 +116,16 @@ export function Navbar({ changelogs, news }: NavbarProps) {
                   ? "Fermer la navigation"
                   : "Ouvrir la navigation"
               }
-              className="md:hidden flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
+              className="md:hidden !h-11 !w-11 !min-h-11 !min-w-11 !justify-center !rounded-full !p-0 text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              type="button"
+              variant="ghost"
             >
               {isMobileMenuOpen ? (
                 <X className="w-5 h-5" />
               ) : (
                 <Menu className="w-5 h-5" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </header>

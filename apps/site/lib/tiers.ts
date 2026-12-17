@@ -1,6 +1,6 @@
 /**
  * Source unique de vérité pour les quotas par forfait.
- * Backend (Val Town) et frontend (Next.js) doivent importer depuis ce fichier.
+ * Serveur et frontend (Next.js) doivent importer depuis ce fichier.
  * Toute modification des limites doit se faire ici uniquement.
  */
 

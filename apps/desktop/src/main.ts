@@ -2,6 +2,7 @@
 import { app, BrowserWindow, Menu, shell, dialog, nativeImage, ipcMain, globalShortcut } from "electron";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { openCliWindow, registerCliSessionTokenProvider } from "./cli-window";
 import {
   codeVersionError,
@@ -24,6 +25,7 @@ import {
 import { pickSessionToken, sessionTokenError } from "./session-token";
 import { parseDeepLink } from "./deep-link";
 import { notifierBureau } from "./notifications";
+import { LocalRuntimeViewController } from "./local-runtime-view";
 import { createTray, destroyTray } from "./tray";
 import { checkForUpdates } from "./updater";
 
@@ -105,20 +107,42 @@ function persistAppUrl(url: string): void {
 async function askAppUrl(prefill: string): Promise<string | null> {
   // Electron n'a pas de dialogue de saisie natif : on ouvre une petite fenêtre
   // autonome et on récupère la valeur via executeJavaScript (Promise).
+  const localFontUrl = (file: string) => {
+    const candidate = path.join(__dirname, "terminal", file);
+    return fs.existsSync(candidate) ? pathToFileURL(candidate).href : "";
+  };
+  const interUrl = localFontUrl("inter-variable.woff2");
+  const monoLatinUrl = localFontUrl("jetbrains-mono-latin-wght-normal.woff2");
+  const monoLatinExtUrl = localFontUrl("jetbrains-mono-latin-ext-wght-normal.woff2");
+  const fontFacesCss = [
+    interUrl
+      ? `@font-face { font-family:'Inter'; font-style:normal; font-weight:100 900; font-display:swap; src:url('${interUrl}') format('woff2'); }`
+      : "",
+    monoLatinExtUrl
+      ? `@font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url('${monoLatinExtUrl}') format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }`
+      : "",
+    monoLatinUrl
+      ? `@font-face { font-family:'JetBrains Mono'; font-style:normal; font-weight:100 800; font-display:swap; src:url('${monoLatinUrl}') format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n  ");
+
   const html = `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
 <style>
+  ${fontFacesCss}
   :root { color-scheme: dark; }
-  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0d0d10; color:#e4e4e7; display:flex; align-items:center; justify-content:center; height:100vh; }
+  body { margin:0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background:#0d0d10; color:#e4e4e7; display:flex; align-items:center; justify-content:center; height:100vh; }
   .card { background:#17171a; border:1px solid #2a2a30; border-radius:14px; padding:18px; width:360px; max-width:92vw; }
   h1 { font-size:15px; margin:0 0 6px; font-weight:600; }
   p { margin:0 0 12px; font-size:12px; color:#a1a1aa; line-height:1.5; }
-  input { width:100%; box-sizing:border-box; padding:9px 11px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; font-size:13px; }
+  input { width:100%; box-sizing:border-box; padding:9px 11px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; }
   input:focus { outline:2px solid #7f92de; outline-offset:1px; }
   .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
-  button { padding:7px 14px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; cursor:pointer; font-size:13px; }
+  button { padding:7px 14px; border-radius:9px; border:1px solid #2a2a30; background:#0c0c0e; color:#e4e4e7; cursor:pointer; font-family:inherit; font-size:13px; }
   button.primary { background:#7f92de; color:#0c0c0e; border-color:#7f92de; }
 </style>
 </head>
@@ -496,20 +520,20 @@ async function ouvrirCodeDepuisBureau(opts?: { workspacePath?: string }): Promis
   const sessionToken = await lireJetonSessionBureau();
   if (!sessionToken) {
     notifierBureau({
-      body: "Connectez-vous à mAI dans la fenêtre principale avant d’ouvrir mAI Code.",
+      body: "Connectez-vous à mAI dans la fenêtre principale avant d’ouvrir mAICLI.",
       iconPath: getIconPath(),
       onClick: showMainWindow,
-      title: "mAI Code",
+      title: "mAICLI",
     });
     return;
   }
   const resultat = await launchCode({ ...(opts ?? {}), sessionToken });
   if (!resultat.success) {
     notifierBureau({
-      body: resultat.error ?? "Impossible d’ouvrir mAI Code.",
+      body: resultat.error ?? "Impossible d’ouvrir mAICLI.",
       iconPath: getIconPath(),
       onClick: showMainWindow,
-      title: "mAI Code",
+      title: "mAICLI",
     });
   }
 }
@@ -742,7 +766,7 @@ function createMenu(): void {
       label: "Applications",
       submenu: [
         {
-          label: "Ouvrir mAI Code",
+          label: "Ouvrir mAICLI",
           click: () => {
             void ouvrirCodeDepuisBureau();
           },
@@ -844,9 +868,6 @@ app.whenReady().then(async () => {
   createTray({
     iconPath: getIconPath(),
     onCheckUpdates: openAboutWindow,
-    onLaunchMaiCode: () => {
-      void ouvrirCodeDepuisBureau();
-    },
     onOpenCli: () => {
       void openCliWindow();
     },
@@ -989,16 +1010,16 @@ async function handleLaunchCodeIpc(
   opts?: { workspacePath?: string }
 ) {
   if (!trustedSender(event)) {
-    return { success: false, error: "Ouverture de mAI Code refusée depuis cette fenêtre." };
+    return { success: false, error: "Ouverture de mAICLI refusée depuis cette fenêtre." };
   }
   // Le cookie de session mAI est httpOnly : seul le Main peut le lire. Il est
-  // transmis à mAI Code via l environnement et un fichier 0600, jamais par CLI argv ou renderer.
+  // transmis à mAICLI via l environnement et un fichier 0600, jamais par CLI argv ou renderer.
   const trustedOrigin = getTrustedOrigin(
     event.senderFrame?.url,
     getUrlValidationOptions()
   );
   if (!trustedOrigin) {
-    return { success: false, error: "Ouverture de mAI Code refusée depuis cette origine." };
+    return { success: false, error: "Ouverture de mAICLI refusée depuis cette origine." };
   }
   let sessionToken: string | null = null;
   try {
@@ -1026,6 +1047,39 @@ function handleGetCodeStatusIpc(event: Electron.IpcMainInvokeEvent) {
   };
 }
 
+const localRuntimeView = new LocalRuntimeViewController();
+
 ipcMain.handle("desktop:launch-mai-code", (event, opts) => handleLaunchCodeIpc(event, opts));
 ipcMain.handle("desktop:open-code", (event, opts) => handleLaunchCodeIpc(event, opts));
 ipcMain.handle("desktop:get-code-status", (event) => handleGetCodeStatusIpc(event));
+ipcMain.handle("desktop:list-local-sessions", async (event) => {
+  if (!trustedSender(event)) return [];
+  return localRuntimeView.listLocalSessions();
+});
+ipcMain.handle(
+  "desktop:open-local-session",
+  (event, opts: { mode: "agent" | "plan"; sessionId?: string }) => {
+    if (!trustedSender(event) || !mainWindow || mainWindow.isDestroyed()) {
+      return { ok: false };
+    }
+    const mode = opts?.mode === "plan" ? "plan" : "agent";
+    const ok = localRuntimeView.ensureAttached(mainWindow, {
+      mode,
+      sessionId: opts?.sessionId,
+    });
+    return { ok };
+  }
+);
+ipcMain.handle(
+  "desktop:set-local-view-bounds",
+  (event, bounds: { height: number; width: number; x: number; y: number }) => {
+    if (!trustedSender(event)) return;
+    localRuntimeView.setBounds(bounds);
+  }
+);
+ipcMain.handle("desktop:set-local-view-visible", (event, visible: boolean) => {
+  if (!trustedSender(event)) return;
+  if (!visible) {
+    localRuntimeView.hide();
+  }
+});

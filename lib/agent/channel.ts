@@ -24,13 +24,19 @@ export const AGENT_HOME_TITLE = "Sur quoi travaille-t-on ?";
 export const AGENT_HOME_PLACEHOLDER = "Travaillez sur n'importe quoi";
 export const AGENT_COMPOSER_ARIA_LABEL = "Décrire la tâche à confier à Agent";
 
+export const PLAN_HOME_TITLE = "Que souhaitez-vous analyser et planifier ?";
+export const PLAN_HOME_PLACEHOLDER =
+  "Explorez vos sources, dépôts ou projets et préparez un plan d'action en lecture seule";
+export const PLAN_COMPOSER_ARIA_LABEL =
+  "Décrire l'objectif à analyser en mode Plan (lecture seule)";
+
 export const AGENT_UPGRADE_TITLE =
   "Agent est disponible avec mAI Plus, Pro et Max.";
 export const AGENT_UPGRADE_DESCRIPTION =
   "Agent enchaîne plusieurs étapes, utilise vos outils et vos fichiers pour produire un résultat complet. Il fait partie des forfaits payants.";
 export const AGENT_UPGRADE_CTA = "Améliorer mon forfait";
 
-export const AGENT_MODES = ["chat", "agent"] as const;
+export const AGENT_MODES = ["chat", "agent", "plan"] as const;
 export type AgentMode = (typeof AGENT_MODES)[number];
 
 // Garde partagée « identité propriétaire de la conversation ».
@@ -75,6 +81,7 @@ export function chatOwnerMatches(params: {
 export const AGENT_MODE_LABELS: Record<AgentMode, string> = {
   agent: "Agent",
   chat: "Chat",
+  plan: "Plan",
 };
 
 export function isAgentMode(value: unknown): value is AgentMode {

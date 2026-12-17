@@ -6,13 +6,13 @@ Ce document décrit l'intégration côté serveur de l'API compatible OpenAI hé
 
 ## 1. Architecture et sécurité
 
-- **Clé secrète côté serveur uniquement** : `MAI_API_KEY` est lue exclusivement dans des modules `"server-only"` (`lib/ai/instabox-client.ts`, `lib/ai/instabox-models.ts`) et dans le script CLI/cron (`scripts/updateModels.ts`, `updateModels.ts`). Elle n'est jamais exposée aux composants clients ni transmise au navigateur.
+- **Clé secrète côté serveur uniquement** : `MAI_API_KEY` est lue exclusivement dans des modules `"server-only"` (`lib/ai/instabox-client.ts`, `lib/ai/instabox-models.ts`) et dans le script CLI (`scripts/updateModels.ts`). Elle n'est jamais exposée aux composants clients ni transmise au navigateur.
 - **SDK officiel OpenAI** : `createInstaboxOpenAIClient()` instancie `new OpenAI({ baseURL: getInstaboxBaseUrl(), apiKey: getInstaboxApiKey(), ... })` avec `baseURL` par défaut à `https://mai.tunnel.to/v1` (surchargeable via `MAI_API_BASE_URL`) et un délai d'attente de `120_000 ms` (`INSTABOX_DEFAULT_TIMEOUT_MS`, relevé de `60_000 ms` après mesure en direct à `73,6 s` sur `mAI-1.5-Light` en streaming).
 - **Adaptateur AI SDK v3** : `createInstaboxLanguageModel()` implémente un `LanguageModel` AI SDK v3 (`doGenerate` et `doStream`) au-dessus de `client.chat.completions.create(...)`, appelé automatiquement par `getLanguageModel()` dans `lib/ai/providers.ts`.
 - **Découverte dynamique (`GET /v1/models`)** :
   - À l'exécution, `lib/ai/instabox-models.ts` appelle `client.models.list()` avec un cache mémoire TTL de **2 minutes** (`INSTABOX_CATALOG_TTL_MS = 120_000`) et un timeout de **5 secondes** (`INSTABOX_FETCH_TIMEOUT_MS = 5_000`).
   - Tout nouveau modèle installé sur Instabox apparaît automatiquement dans `fetchModelsForUser()` et `fetchUserModels()` sans modification manuelle du code, et son identifiant exact est enregistré pour le routage.
-  - Lors de la synchronisation planifiée (`scripts/updateModels.ts` / `updateModels.ts`), `fetchInstaboxSyncModels()` récupère également `/v1/models` et synchronise les entrées en base PostgreSQL Neon avec `fournisseur = 'mai-api'`.
+  - Lors de la synchronisation (`scripts/updateModels.ts`), `fetchInstaboxSyncModels()` récupère également `/v1/models` et synchronise les entrées en base PostgreSQL Neon avec `fournisseur = 'mai-api'`.
 - **Migration SQL** : `lib/db/migrations/0094_mai_instabox_models.sql` étend la contrainte `openrouter_models_fournisseur_check` à `'mai-api'`, adapte la fonction PL/pgSQL `public.sync_openrouter_models` aux identifiants sans préfixe `/` et pré-enregistre les métadonnées des 8 modèles initiaux.
 
 ---
@@ -51,7 +51,7 @@ Testé en direct le `2026-11-29` avec la clé `MAI_API_KEY` de `.env` (préfixe 
 
 1. **Catalogue `/v1/models` minimal et public** :
    - Ne fournit que `id`, `object: "model"`, `created: 0` et `owned_by: "mDevsLabs"` (aucun `architecture`, `context_length`, `max_output_tokens`, `pricing`, `supported_parameters` ni `reasoning`).
-   - Les identifiants utilisent une casse mixte sans préfixe `/` (`mAI-1.5-Light`) ; l'adaptateur et PostgreSQL (`0094_mai_instabox_models.sql`, `openrouter-models.ts`, `updateModels.ts`) conservent la casse exacte et acceptent les IDs sans `/`.
+   - Les identifiants utilisent une casse mixte sans préfixe `/` (`mAI-1.5-Light`) ; l'adaptateur et PostgreSQL (`0094_mai_instabox_models.sql`, `lib/ai/openrouter-models.ts`, `scripts/updateModels.ts`) conservent la casse exacte et acceptent les IDs sans `/`.
    - `GET /v1/models` répond HTTP `200` sans clé valide, contrairement à `/v1/chat/completions` (`401`).
 2. **Raisonnement interne masqué sur `mAI-1.5-Light` (réponses vides sous `max_tokens <= 512`)** :
    - Sur `mAI-1.5-Light`, la passerelle `uvicorn`/Ollama consomme des tokens en réflexion interne sans les sérialiser dans `reasoning`, `reasoning_content` ni `<think>...</think>`.

@@ -15,7 +15,7 @@ import {
 } from "@opentui/core"
 import { Locale } from "../util/locale"
 import { stringWidth } from "../util/string-width"
-import { monogram } from "../logo"
+import { monogram, palette } from "../logo"
 import { monoTruncate } from "./mono"
 import type { RunSplashTheme } from "./theme"
 
@@ -190,7 +190,7 @@ function buildExit(input: SplashWriterInput, ctx: ScrollbackRenderContext): Scro
       draw(lines, mark[i] ?? "", {
         left: 0,
         top: top + i,
-        fg: left,
+        fg: input.mono ? left : (palette[i % palette.length] ?? left),
         shadow: leftShadow,
       })
     }
@@ -285,9 +285,10 @@ export function entrySplashLayout(input: { width: number; version: string; detai
     .map((_, index) => ellipsis + slash + segments.slice(index + 1).join(slash))
     .reverse()
     .filter((path) => stringWidth(path) < stringWidth(detail))
-  let layout = { label: Locale.takeWidth("mAI mini", input.width), version: "", path: "", metadata: "" }
+  const prismGlyph = input.mono ? "[M]" : "▪"
+  let layout = { label: Locale.takeWidth("mAICLI mini", input.width), version: "", path: "", metadata: "" }
   const stages = [
-    { label: `${input.mono ? "[M]" : "▪"} mAI mini` },
+    { label: `${prismGlyph} mAICLI mini` },
     ...(leaf ? [{ path: leaf }] : []),
     ...(input.version ? [{ version: input.version }] : []),
     ...paths.concat(detail ? [detail] : []).map((path) => ({ path })),

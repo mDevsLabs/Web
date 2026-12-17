@@ -14,10 +14,12 @@ import { Config } from "../../../config"
 import {
   fetchMaiPlugins,
   looksLikeNpmOrLocalPluginSpec,
+  notifyRunningMaiServerReload,
   promptCredentialField,
   requireMaiCliSession,
   resolveMaiPluginCatalogMatch,
   resolveOptionalMaiCliSession,
+  syncAfterMaiCliMutation,
   unwrapMaiApi,
   updateMaiPlugin,
 } from "../auth/mai-extensions"
@@ -96,6 +98,7 @@ export default Runtime.handler(
             )
           }
         }
+        yield* syncAfterMaiCliMutation(maybeMaiSession.session.token)
         return
       }
     }
@@ -121,6 +124,7 @@ export default Runtime.handler(
           ? `Plugin « ${input.package} » installé et ajouté dans ${configPath}${EOL}`
           : `Le plugin « ${input.package} » est déjà configuré dans ${configPath}${EOL}`,
       )
+      yield* notifyRunningMaiServerReload()
       return
     }
 
@@ -129,6 +133,7 @@ export default Runtime.handler(
       if (configured(draft.plugins, input.package)) return
       draft.plugins = [...(draft.plugins ?? []), input.package]
     })
+    yield* notifyRunningMaiServerReload()
     process.stdout.write(`Plugin TUI « ${input.package} » installé et ajouté dans ${config.path}${EOL}`)
   }),
 )

@@ -18,7 +18,7 @@ import {
   type SupportTicket,
 } from "@/app/(chat)/site/actions/support-utils";
 import { useAuth } from "@/components/site/auth-provider";
-import Link from "@/components/site/router";
+import Link, { HostLink } from "@/components/site/router";
 import { SupportKnowledgeBase } from "@/components/site/support/SupportKnowledgeBase";
 import { SupportServiceStatus } from "@/components/site/support/SupportServiceStatus";
 import {
@@ -185,9 +185,9 @@ export default function SupportDashboardClient({
   return (
     <div className="space-y-8">
       {isAdmin ? (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-purple-200 bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-blue-500/10 p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-gradient-to-r from-zinc-700/10 via-zinc-700/10 to-zinc-700/10 p-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-purple-600 p-2 text-white shadow-sm">
+            <div className="rounded-xl bg-zinc-900 p-2 text-white shadow-sm">
               <ShieldCheck aria-hidden="true" className="h-5 w-5" />
             </div>
             <div>
@@ -196,7 +196,7 @@ export default function SupportDashboardClient({
               </p>
               <p className="text-xs text-slate-500">
                 Connecté en tant que{" "}
-                <span className="font-semibold text-purple-700">
+                <span className="font-semibold text-zinc-800">
                   {user?.email}
                 </span>{" "}
                 — vue globale.
@@ -204,7 +204,7 @@ export default function SupportDashboardClient({
             </div>
           </div>
           <Link
-            className="shrink-0 rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-purple-500"
+            className="shrink-0 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-zinc-700"
             href="/support/tickets"
           >
             Gérer tous les tickets (
@@ -243,10 +243,10 @@ export default function SupportDashboardClient({
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Résolus
             </p>
-            <p className="mt-1 text-3xl font-black text-emerald-600">
+            <p className="mt-1 text-3xl font-black text-zinc-900">
               {formatCount(stats.resolved)}
             </p>
-            <p className="mt-1 text-[11px] font-medium text-emerald-600">
+            <p className="mt-1 text-[11px] font-medium text-zinc-900">
               Dossiers traités
             </p>
           </div>
@@ -254,10 +254,10 @@ export default function SupportDashboardClient({
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Taux de résolution
             </p>
-            <p className="mt-1 text-3xl font-black text-purple-600">
+            <p className="mt-1 text-3xl font-black text-zinc-900">
               {resolutionRate === null ? "—" : `${resolutionRate}%`}
             </p>
-            <p className="mt-1 text-[11px] font-medium text-purple-600">
+            <p className="mt-1 text-[11px] font-medium text-zinc-900">
               {resolutionRate === null ? "Donnée non calculée" : "Efficacité"}
             </p>
           </div>
@@ -265,10 +265,10 @@ export default function SupportDashboardClient({
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Temps moyen
             </p>
-            <p className="mt-1 text-3xl font-black text-blue-600">
+            <p className="mt-1 text-3xl font-black text-zinc-900">
               {formatHours(avgResolutionHours)}
             </p>
-            <p className="mt-1 text-[11px] font-medium text-blue-600">
+            <p className="mt-1 text-[11px] font-medium text-zinc-900">
               {avgResolutionHours === null
                 ? "Donnée non calculée"
                 : "Délai observé"}
@@ -292,12 +292,12 @@ export default function SupportDashboardClient({
               >
                 {isAdmin ? "Tickets actifs" : "Vos tickets actifs"}
               </h2>
-              <span className="rounded-full bg-purple-50 px-2.5 py-0.5 text-xs font-bold text-purple-700">
+              <span className="rounded-full bg-zinc-50 px-2.5 py-0.5 text-xs font-bold text-zinc-800">
                 {activeCount}
               </span>
             </div>
             <Link
-              className="flex items-center gap-1 text-xs font-bold text-purple-600 hover:text-purple-700 hover:underline"
+              className="flex items-center gap-1 text-xs font-bold text-zinc-900 hover:text-zinc-800 hover:underline"
               href="/support/tickets"
             >
               Voir tous{" "}
@@ -312,7 +312,7 @@ export default function SupportDashboardClient({
               <div className="space-y-3 rounded-3xl border border-black/5 bg-white p-8 text-center">
                 <CheckCircle2
                   aria-hidden="true"
-                  className="mx-auto h-10 w-10 text-emerald-500/80"
+                  className="mx-auto h-10 w-10 text-zinc-700/80"
                 />
                 <h3 className="text-base font-bold text-slate-800">
                   Aucun ticket actif
@@ -339,14 +339,14 @@ export default function SupportDashboardClient({
                     PRIORITY_BADGES[ticket.priority] ?? PRIORITY_BADGES.medium;
                   return (
                     <Link
-                      className="group block rounded-2xl border border-black/5 bg-white p-4 transition-all hover:border-purple-200 hover:shadow-md sm:p-5"
+                      className="group block rounded-2xl border border-black/5 bg-white p-4 transition-all hover:border-zinc-200 hover:shadow-md sm:p-5"
                       href={`/support/tickets/${ticket.id}`}
                       key={ticket.id}
                     >
                       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                         <div className="min-w-0 space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-purple-700">
+                            <span className="font-mono text-xs font-bold text-zinc-800">
                               #TICK-
                               {ticket.ticket_number || ticket.id.slice(0, 6)}
                             </span>
@@ -362,7 +362,7 @@ export default function SupportDashboardClient({
                               {priorityConfig.label}
                             </span>
                           </div>
-                          <h3 className="truncate text-sm font-bold text-slate-900 transition-colors group-hover:text-purple-600 sm:text-base">
+                          <h3 className="truncate text-sm font-bold text-slate-900 transition-colors group-hover:text-zinc-900 sm:text-base">
                             {ticket.title}
                           </h3>
                           {isAdmin ? (
@@ -387,7 +387,7 @@ export default function SupportDashboardClient({
                           </span>
                           <ChevronRight
                             aria-hidden="true"
-                            className="h-4 w-4 text-slate-400 transition-all group-hover:translate-x-1 group-hover:text-purple-600"
+                            className="h-4 w-4 text-slate-400 transition-all group-hover:translate-x-1 group-hover:text-zinc-900"
                           />
                         </div>
                       </div>
@@ -409,12 +409,12 @@ export default function SupportDashboardClient({
                 Le suivi nécessite une authentification pour garantir la
                 traçabilité.
               </p>
-              <Link
-                className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-purple-500"
-                href="/account/login?next=/support"
+              <HostLink
+                className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-zinc-700"
+                href={`/login?redirectUrl=${encodeURIComponent("/site/support")}`}
               >
                 Se connecter
-              </Link>
+              </HostLink>
             </div>
           )}
         </section>
@@ -459,14 +459,14 @@ export default function SupportDashboardClient({
                     STATUS_CONFIG[ticket.status] ?? STATUS_CONFIG.open;
                   return (
                     <Link
-                      className="group block rounded-2xl border border-slate-100 bg-slate-50 p-3 transition-all hover:border-purple-200 hover:bg-white hover:shadow-2xs"
+                      className="group block rounded-2xl border border-slate-100 bg-slate-50 p-3 transition-all hover:border-zinc-200 hover:bg-white hover:shadow-2xs"
                       href={`/support/tickets/${ticket.id}`}
                       key={ticket.id}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[11px] font-bold text-purple-700">
+                            <span className="font-mono text-[11px] font-bold text-zinc-800">
                               #{ticket.ticket_number || ticket.id.slice(0, 4)}
                             </span>
                             <span
@@ -475,7 +475,7 @@ export default function SupportDashboardClient({
                               {statusConfig.label}
                             </span>
                           </div>
-                          <p className="truncate text-xs font-bold text-slate-800 group-hover:text-purple-700">
+                          <p className="truncate text-xs font-bold text-slate-800 group-hover:text-zinc-800">
                             {ticket.title}
                           </p>
                           <p className="text-[11px] text-slate-400">
@@ -488,14 +488,14 @@ export default function SupportDashboardClient({
                         </div>
                         <ChevronRight
                           aria-hidden="true"
-                          className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-purple-600"
+                          className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-zinc-900"
                         />
                       </div>
                     </Link>
                   );
                 })}
                 <Link
-                  className="block py-2 text-center text-xs font-bold text-purple-600 hover:text-purple-700 hover:underline"
+                  className="block py-2 text-center text-xs font-bold text-zinc-900 hover:text-zinc-800 hover:underline"
                   href="/support/tickets"
                 >
                   Ouvrir l&apos;historique complet
@@ -508,7 +508,7 @@ export default function SupportDashboardClient({
             <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700">
               <TrendingUp
                 aria-hidden="true"
-                className="h-4 w-4 text-purple-600"
+                className="h-4 w-4 text-zinc-900"
               />
               Conseils
             </h3>

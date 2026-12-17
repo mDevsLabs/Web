@@ -69,19 +69,19 @@ export const SUPPORT_FAQS = [
     category: "account",
     id: "session-expired",
     keywords: ["session", "connexion", "expiration", "login"],
-    link: { external: false, href: "/account", label: "Ouvrir mon compte" },
+    link: { external: false, href: "/support/new", label: "Créer un ticket" },
     question: "Pourquoi ma session expire-t-elle ?",
   },
   {
     answer:
-      "Un quota atteint (tokens mAI, audio ou images quotidiennes) limite temporairement les générations jusqu'à la prochaine réinitialisation automatique. Vous pouvez consulter l'ensemble de vos compteurs et réinitialisations disponibles depuis votre espace compte.",
+      "Une limite atteinte (requêtes, audio ou images quotidiennes) réduit temporairement les générations jusqu'à la prochaine réinitialisation automatique. La page Tarifs présente les limites de chaque forfait.",
     category: "models",
     id: "quota",
     keywords: ["quota", "limite", "débit", "tokens", "images"],
     link: {
       external: false,
-      href: "/account#usage-mai",
-      label: "Consulter mes quotas",
+      href: "/pricing",
+      label: "Voir les forfaits",
     },
     question: "Comment vérifier mes quotas d'utilisation ?",
   },
@@ -158,12 +158,12 @@ export const SUPPORT_GUIDES = [
   {
     category: "models",
     description:
-      "Suivre votre consommation hebdomadaire (mAI, Audio, Images et Cloud) et réinitialiser vos compteurs.",
-    href: "/account",
+      "Comparer les limites de chaque forfait et retrouver les conditions d'utilisation.",
+    href: "/pricing",
     id: "account-quotas",
-    keywords: ["quota", "limite", "compte", "réinitialisation"],
+    keywords: ["limite", "forfait", "compte", "réinitialisation"],
     readTime: "3 min",
-    title: "Gérer ses quotas & forfaits",
+    title: "Comparer les forfaits et leurs limites",
   },
   {
     category: "apps",
@@ -198,8 +198,8 @@ export const SUPPORT_GUIDES = [
   {
     category: "models",
     description:
-      "Suivre vos générations d'images quotidiennes et comparer les plafonds par forfait.",
-    href: "/account#usage-images",
+      "Comparer les limites de génération d'images de chaque forfait.",
+    href: "/pricing",
     id: "images",
     keywords: ["image", "génération", "visuel", "quota"],
     readTime: "3 min",

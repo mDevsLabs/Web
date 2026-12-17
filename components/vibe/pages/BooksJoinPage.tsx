@@ -72,7 +72,7 @@ export const BooksJoinPage: React.FC<{
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <span className="p-2 rounded-xl text-sky-300 bg-sky-500/10 border border-sky-500/30">
+        <span className="p-2 rounded-xl text-zinc-200 bg-zinc-500/10 border border-zinc-400/30">
           <Users className="w-4 h-4" />
         </span>
         <h1 className="text-lg font-bold text-white">Rejoindre un Livre</h1>
@@ -81,7 +81,7 @@ export const BooksJoinPage: React.FC<{
       <div className="flex flex-col items-center justify-center py-24 px-6 text-center space-y-4">
         {isJoining && !error ? (
           <>
-            <span className="p-4 rounded-full bg-zinc-900 text-sky-300">
+            <span className="p-4 rounded-full bg-zinc-900 text-zinc-200">
               <Loader2 className="w-8 h-8 animate-spin" />
             </span>
             <p className="text-sm text-zinc-400">Adhésion au Livre en cours…</p>

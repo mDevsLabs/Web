@@ -6,14 +6,14 @@ import { describe, expect, it } from "vitest";
  * Garde-fou du plafond d'upload de médias.
  *
  * Deux chiffres doivent rester un seul contrat : la limite que le serveur applique
- * (`MEDIA_UPLOAD_LIMITS_BYTES`, dans `config.ts`) et celle que l'interface Vibe
- * promet (`MEDIA_BYTES_PAID`, dans `lib/vibe/services/tierLimits.ts`). Avant cette
- * correction, le client annonçait 1 Go aux payants pendant que `storage.ts`
- * refusait tout ce qui dépassait 50 Mo : l'utilisateur découvrait le vrai plafond
- * en recevant un 413 après une validation cliente réussie.
+ * (`MEDIA_UPLOAD_LIMITS_BYTES`, dans `lib/vibe/server/api/backend/config.ts`)
+ * et celle que l'interface Vibe promet (`MEDIA_BYTES_PAID`, dans
+ * `lib/vibe/services/tierLimits.ts`). Avant cette correction, le client
+ * annonçait 1 Go aux payants pendant que `storage.ts` refusait tout ce qui
+ * dépassait 50 Mo : l'utilisateur découvrait le vrai plafond en recevant un 413
+ * après une validation cliente réussie.
  *
- * Les modules backend sont hors du typecheck Next (import `npm:` Deno) : ils ne
- * peuvent pas être importés ici, donc le contrat est vérifié sur le source.
+ * Le contrat est vérifié directement sur le source du backend Vibe.
  */
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
@@ -26,7 +26,8 @@ const MIB = 1024 * 1024;
 const GIB = 1024 * MIB;
 
 describe("Plafond d'upload des médias par forfait", () => {
-  const config = source("config.ts");
+  const config = source("lib/vibe/server/api/backend/config.ts");
+  const storage = source("lib/vibe/server/api/backend/storage.ts");
 
   it("déclare une table de limites dépendante du forfait", () => {
     expect(config).toContain("MEDIA_UPLOAD_LIMITS_BYTES: Record<Tier, number>");
@@ -54,7 +55,6 @@ describe("Plafond d'upload des médias par forfait", () => {
   });
 
   it("applique la limite dans le handler d'upload, sans plafond en dur", () => {
-    const storage = source("storage.ts");
     const handler = storage.slice(
       storage.indexOf("const handleUploadFile"),
       storage.indexOf('app.post("/upload-file"')
@@ -69,7 +69,6 @@ describe("Plafond d'upload des médias par forfait", () => {
   });
 
   it("relit le forfait actuel en base, sans privilège de préfixe", () => {
-    const storage = source("storage.ts");
     const handler = storage.slice(
       storage.indexOf("const handleUploadFile"),
       storage.indexOf('app.post("/upload-file"')
@@ -84,7 +83,6 @@ describe("Plafond d'upload des médias par forfait", () => {
     // avant le contrôle de taille. Le handler doit donc lire le flux avec un
     // plafond (`readRequestBodyWithCap`, qui vérifie Content-Length puis
     // annule le flux au dépassement) AVANT de parser le multipart.
-    const storage = source("storage.ts");
     const handler = storage.slice(
       storage.indexOf("const handleUploadFile"),
       storage.indexOf('app.post("/upload-file"')
@@ -107,7 +105,6 @@ describe("Plafond d'upload des médias par forfait", () => {
   it("laisse l'avatar et le Cloud hors du plafond par forfait", () => {
     // Seule la route des médias change de calibre. L'avatar reste à 10 Mo et
     // `/cloud/upload` à 10 Mo, comptabilisé dans le quota de stockage.
-    const storage = source("storage.ts");
     const avatar = storage.slice(
       storage.indexOf("const handleUploadAvatar"),
       storage.indexOf('app.post("/upload-avatar"')
@@ -136,8 +133,11 @@ describe("Plafond d'upload des médias par forfait", () => {
     expect(serverTable).toContain("Plus: GIB");
   });
 
-  it("garde les copies backend à la racine valides", () => {
-    for (const fichier of ["config.ts", "storage.ts"]) {
+  it("garde les sources backend Vibe valides", () => {
+    for (const fichier of [
+      "lib/vibe/server/api/backend/config.ts",
+      "lib/vibe/server/api/backend/storage.ts",
+    ]) {
       expect(source(fichier).length).toBeGreaterThan(0);
     }
   });

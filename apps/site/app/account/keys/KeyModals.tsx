@@ -1,7 +1,14 @@
 "use client";
 
+import {
+  Button,
+} from "@mdevs/ui/primitives/button";
+import { Checkbox } from "@mdevs/ui/primitives/checkbox";
+import { ConfirmDialog } from "@mdevs/ui/primitives/confirm-dialog";
+import { Dialog } from "@mdevs/ui/primitives/dialog";
+import { Input } from "@mdevs/ui/primitives/input";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangleIcon as AlertTriangle, CheckIcon as Check, CopyIcon as Copy, EditIcon as Edit, Loader2Icon as Loader2, LockIcon as Lock, PlusIcon as Plus, Trash2Icon as Trash2, XIcon as X } from "@mdevs/icons";
+import { AlertTriangleIcon as AlertTriangle, CheckIcon as Check, CopyIcon as Copy, EditIcon as Edit, LockIcon as Lock, PlusIcon as Plus, Trash2Icon as Trash2, XIcon as X } from "@mdevs/icons";
 import type { FormEvent } from "react";
 import type { ApiKeyMetadata, CreatedApiKeyResult } from "@/lib/api-key-types";
 
@@ -51,17 +58,106 @@ export function KeyModals(props: KeyModalsProps) {
         )}
       </AnimatePresence>
 
-      <AnimatePresence>
-        {isCreateOpen && <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"><motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-100 space-y-6 relative"><div className="flex items-center justify-between border-b border-slate-100 pb-4"><h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2"><Plus className="w-5 h-5 text-purple-600" />Créer une nouvelle clé API</h3><button onClick={() => setIsCreateOpen(false)} className="p-1 rounded-full hover:bg-slate-100 text-slate-400"><X className="w-5 h-5" /></button></div><form onSubmit={onCreate} className="space-y-4"><div><label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nom de l&apos;application / Clé</label><input type="text" value={newKeyName} onChange={(event) => setNewKeyName(event.target.value)} placeholder="Ex: Serveur Backend Prod, Bot Discord..." required autoFocus className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500/30" /></div><div><label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Limite max. requêtes (optionnel)</label><input type="number" value={newKeyLimit} onChange={(event) => setNewKeyLimit(event.target.value)} placeholder="Laissez vide pour aucune limite" className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500/30" /></div><div className="flex justify-end gap-3 pt-4"><button type="button" onClick={() => setIsCreateOpen(false)} className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm">Annuler</button><button type="submit" disabled={creating || !newKeyName.trim()} className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-sm flex items-center gap-2 disabled:opacity-50">{creating && <Loader2 className="w-4 h-4 animate-spin" />}Générer la clé</button></div></form></motion.div></div>}
-      </AnimatePresence>
+      <Dialog
+        open={isCreateOpen}
+        onOpenChange={setIsCreateOpen}
+        title="Créer une nouvelle clé API"
+        className="!rounded-3xl"
+      >
+        <form onSubmit={onCreate} className="space-y-4">
+          <div className="md-field">
+            <label htmlFor="createKeyName">Nom de l&apos;application / Clé</label>
+            <Input
+              id="createKeyName"
+              type="text"
+              value={newKeyName}
+              onChange={(event) => setNewKeyName(event.target.value)}
+              placeholder="Ex: Serveur Backend Prod, Bot Discord..."
+              required
+              autoFocus
+            />
+          </div>
+          <div className="md-field">
+            <label htmlFor="createKeyLimit">Limite max. requêtes (optionnel)</label>
+            <Input
+              id="createKeyLimit"
+              type="number"
+              value={newKeyLimit}
+              onChange={(event) => setNewKeyLimit(event.target.value)}
+              placeholder="Laissez vide pour aucune limite"
+            />
+          </div>
+          <div className="flex justify-end gap-3 pt-2">
+            <Button type="button" variant="outline" onClick={() => setIsCreateOpen(false)}>
+              Annuler
+            </Button>
+            <Button type="submit" variant="solid" loading={creating} disabled={creating || !newKeyName.trim()}>
+              <Plus className="w-4 h-4" />
+              Générer la clé
+            </Button>
+          </div>
+        </form>
+      </Dialog>
 
-      <AnimatePresence>
-        {keyToEdit && <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"><motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-100 space-y-6 relative"><div className="flex items-center justify-between border-b border-slate-100 pb-4"><h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2"><Edit className="w-5 h-5 text-purple-600" />Configurer la clé API</h3><button onClick={onDismissEdit} className="p-1 rounded-full hover:bg-slate-100 text-slate-400"><X className="w-5 h-5" /></button></div><form onSubmit={onEditSubmit} className="space-y-4"><div><label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Limite max. requêtes (optionnel)</label><input type="number" value={editLimit} onChange={(event) => setEditLimit(event.target.value)} placeholder="Laissez vide pour aucune limite" className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500/30" /><p className="text-xs text-slate-500 mt-2">Actuellement: {keyToEdit.usageCount} requêtes effectuées.</p></div><div className="flex items-center gap-3 pt-2"><input type="checkbox" id="isActiveCheck" checked={editIsActive} onChange={(event) => setEditIsActive(event.target.checked)} className="w-5 h-5 text-purple-600 rounded border-slate-300" /><label htmlFor="isActiveCheck" className="text-sm font-bold text-slate-700 cursor-pointer">Clé API active</label></div><div className="flex justify-end gap-3 pt-4"><button type="button" onClick={onDismissEdit} className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm">Annuler</button><button type="submit" disabled={editing} className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-sm flex items-center gap-2 disabled:opacity-50">{editing && <Loader2 className="w-4 h-4 animate-spin" />}Enregistrer</button></div></form></motion.div></div>}
-      </AnimatePresence>
+      <Dialog
+        open={Boolean(keyToEdit)}
+        onOpenChange={(open) => {
+          if (!open) onDismissEdit();
+        }}
+        title="Configurer la clé API"
+        className="!rounded-3xl"
+      >
+        {keyToEdit && (
+          <form onSubmit={onEditSubmit} className="space-y-4">
+            <div className="md-field">
+              <label htmlFor="editKeyLimit">Limite max. requêtes (optionnel)</label>
+              <Input
+                id="editKeyLimit"
+                type="number"
+                value={editLimit}
+                onChange={(event) => setEditLimit(event.target.value)}
+                placeholder="Laissez vide pour aucune limite"
+              />
+              <p className="text-xs text-slate-500 mt-1">
+                Actuellement: {keyToEdit.usageCount} requêtes effectuées.
+              </p>
+            </div>
+            <Checkbox
+              id="isActiveCheck"
+              label="Clé API active"
+              checked={editIsActive}
+              onCheckedChange={(checked) => setEditIsActive(checked === true)}
+            />
+            <div className="flex justify-end gap-3 pt-2">
+              <Button type="button" variant="outline" onClick={onDismissEdit}>
+                Annuler
+              </Button>
+              <Button type="submit" variant="solid" loading={editing} disabled={editing}>
+                <Edit className="w-4 h-4" />
+                Enregistrer
+              </Button>
+            </div>
+          </form>
+        )}
+      </Dialog>
 
-      <AnimatePresence>
-        {keyToRevoke && <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs"><motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-100 space-y-6 relative"><div className="flex items-start gap-4"><div className="w-10 h-10 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shrink-0"><Trash2 className="w-5 h-5" /></div><div><h3 className="text-lg font-extrabold text-slate-900">Révoquer la clé API &quot;{keyToRevoke.name}&quot; ?</h3><p className="text-xs text-slate-500 mt-1 leading-relaxed">Cette action est définitive. Toutes les applications utilisant le préfixe <code className="font-mono text-slate-700 bg-slate-100 px-1 rounded">{keyToRevoke.keyRef}</code> perdront immédiatement l&apos;accès à l&apos;API.</p></div></div><div className="flex justify-end gap-3 pt-2 border-t border-slate-100"><button onClick={onDismissRevoke} disabled={revoking} className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm">Annuler</button><button onClick={onConfirmRevoke} disabled={revoking} className="px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm flex items-center gap-2 disabled:opacity-50">{revoking && <Loader2 className="w-4 h-4 animate-spin" />}Confirmer la révocation</button></div></motion.div></div>}
-      </AnimatePresence>
+      <ConfirmDialog
+        open={Boolean(keyToRevoke)}
+        onOpenChange={(open) => {
+          if (!open && !revoking) onDismissRevoke();
+        }}
+        title={keyToRevoke ? `Révoquer la clé API "${keyToRevoke.name}" ?` : "Révoquer la clé API ?"}
+        description={
+          keyToRevoke
+            ? `Cette action est définitive. Toutes les applications utilisant le préfixe ${keyToRevoke.keyRef} perdront immédiatement l'accès à l'API.`
+            : ""
+        }
+        tone="destructive"
+        confirmLabel="Confirmer la révocation"
+        cancelLabel="Annuler"
+        loading={revoking}
+        onConfirm={onConfirmRevoke}
+      />
     </>
   );
 }

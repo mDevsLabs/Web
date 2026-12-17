@@ -1,8 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { Badge } from "@mdevs/ui/primitives/badge";
+import { Button } from "@mdevs/ui/primitives/button";
+import { ConfirmDialog } from "@mdevs/ui/primitives/confirm-dialog";
+import { Input } from "@mdevs/ui/primitives/input";
 import { SmartphoneIcon as Smartphone, Trash2Icon as Trash2, Edit2Icon as Edit2, Loader2Icon as Loader2, CheckIcon as Check, XIcon as X, RefreshCwIcon as RefreshCw, ShieldCheckIcon as ShieldCheck, GlobeIcon as Globe, ClockIcon as Clock, LogOutIcon as LogOut, SearchIcon as Search, LaptopIcon as Laptop, BanIcon as Ban, UnlockIcon as Unlock } from "@mdevs/icons";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
+import { useSitePortalContainer } from "@/components/ui/portal-container";
 import { useAuth } from "@/components/auth-provider";
 import { formatDisplayDate } from "@/lib/date-format";
 
@@ -21,6 +26,7 @@ type Device = {
 
 export function DevicesList() {
   const { isAuthenticated, logout } = useAuth();
+  const portalContainer = useSitePortalContainer();
   const [devices, setDevices] = useState<Device[]>([]);
   const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -196,7 +202,7 @@ export function DevicesList() {
   if (loading && devices.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-12 space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-zinc-900" />
         <p className="text-xs text-slate-500 font-medium">Recherche des appareils connectés...</p>
       </div>
     );
@@ -207,75 +213,77 @@ export function DevicesList() {
       {/* Barre d'actions supérieures */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-700">
+          <Badge className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-zinc-100 text-zinc-800" tone="accent">
             {activeDevicesCount} {activeDevicesCount > 1 ? "appareils connectés" : "appareil connecté"}
-          </span>
+          </Badge>
           {devices.some((d) => d.is_current) && (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">
+            <Badge className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700" tone="success">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               En ligne
-            </span>
+            </Badge>
           )}
         </div>
 
         <div className="flex items-center gap-2">
           <div className="flex bg-slate-100 p-1 rounded-xl">
-            <button
+            <Button
+              variant={showBlocked ? "ghost" : "soft"}
+              size="sm"
               onClick={() => setShowBlocked(false)}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
                 !showBlocked ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
               }`}
             >
               Actifs ({activeDevicesCount})
-            </button>
-            <button
+            </Button>
+            <Button
+              variant={showBlocked ? "soft" : "ghost"}
+              size="sm"
               onClick={() => setShowBlocked(true)}
               className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
                 showBlocked ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
               }`}
             >
               Bloqués ({blockedDevicesCount})
-            </button>
+            </Button>
           </div>
           {/* Bouton Actualiser */}
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => fetchDevices(true)}
             disabled={isRefreshing}
-            className="p-2 rounded-xl text-slate-600 hover:text-purple-700 hover:bg-purple-50 transition-colors border border-slate-200/80 bg-white/70 shadow-2xs text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            className="p-2 rounded-xl text-slate-600 hover:text-zinc-800 hover:bg-zinc-50 transition-colors border border-slate-200/80 bg-white/70 shadow-2xs text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             title="Rafraîchir la liste"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-purple-600" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin text-zinc-900" : ""}`} />
             <span className="hidden sm:inline">Actualiser</span>
-          </button>
+          </Button>
 
           {/* Déconnecter les autres appareils */}
           {otherDevicesCount > 0 && (
-            confirmDisconnectOthers ? (
-              <div className="flex items-center gap-1 bg-red-50 p-1 rounded-xl border border-red-200 animate-in fade-in">
-                <span className="text-[11px] text-red-700 font-bold px-1.5">Confirmer ?</span>
-                <button
-                  onClick={handleDisconnectOthers}
-                  disabled={actionLoading === "disconnect-others"}
-                  className="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition-colors flex items-center gap-1"
+            <ConfirmDialog
+              open={confirmDisconnectOthers}
+              onOpenChange={setConfirmDisconnectOthers}
+              container={portalContainer}
+              tone="destructive"
+              loading={actionLoading === "disconnect-others"}
+              title="Déconnecter les autres appareils ?"
+              description={`Vous allez révoquer ${otherDevicesCount} autre${otherDevicesCount > 1 ? "s" : ""} session${otherDevicesCount > 1 ? "s" : ""} active${otherDevicesCount > 1 ? "s" : ""}. Seule votre session actuelle restera connectée.`}
+              confirmLabel="Déconnecter"
+              cancelLabel="Annuler"
+              onConfirm={handleDisconnectOthers}
+              trigger={
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 transition-colors border border-red-200/80 bg-white/70 shadow-2xs text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
-                  {actionLoading === "disconnect-others" ? <Loader2 className="w-3 h-3 animate-spin" /> : "Oui"}
-                </button>
-                <button
-                  onClick={() => setConfirmDisconnectOthers(false)}
-                  className="p-1 rounded-lg text-slate-500 hover:bg-slate-200/60"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => setConfirmDisconnectOthers(true)}
-                className="px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 transition-colors border border-red-200/80 bg-white/70 shadow-2xs text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Déconnecter les autres ({otherDevicesCount})</span>
-              </button>
-            )
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Déconnecter les autres ({otherDevicesCount})</span>
+                </Button>
+              }
+            />
           )}
         </div>
       </div>
@@ -284,12 +292,12 @@ export function DevicesList() {
       {devices.length > 2 && (
         <div className="relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
+          <Input
             type="text"
             placeholder="Rechercher par nom, modèle, IP ou système..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-white/70 border border-slate-200 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition-all placeholder:text-slate-400 text-slate-900"
+            className="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-white/70 border border-slate-200 focus:outline-none focus:border-zinc-700 focus:ring-2 focus:ring-zinc-200 transition-all placeholder:text-slate-400 text-slate-900"
           />
         </div>
       )}
@@ -315,8 +323,8 @@ export function DevicesList() {
                 key={device.id}
                 className={`relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl transition-all ${
                   device.is_current 
-                    ? "bg-purple-50/50 border-2 border-purple-300 shadow-sm" 
-                    : "bg-white/70 border border-slate-200/80 hover:border-purple-200 shadow-2xs"
+                    ? "bg-zinc-50/50 border-2 border-zinc-300 shadow-sm" 
+                    : "bg-white/70 border border-slate-200/80 hover:border-zinc-200 shadow-2xs"
                 }`}
               >
                 <div className="flex items-start sm:items-center gap-3.5">
@@ -345,7 +353,7 @@ export function DevicesList() {
                             type="text"
                             value={editName}
                             onChange={(e) => setEditName(e.target.value)}
-                            className="px-2.5 py-1 text-xs font-bold border-2 border-purple-400 rounded-lg focus:outline-none bg-white text-slate-900 shadow-2xs"
+                            className="px-2.5 py-1 text-xs font-bold border-2 border-zinc-500 rounded-lg focus:outline-none bg-white text-slate-900 shadow-2xs"
                             autoFocus
                             onKeyDown={(e) => {
                               if (e.key === "Enter") handleRename(device.id);
@@ -382,7 +390,7 @@ export function DevicesList() {
                               setEditingId(device.id);
                               setEditName(device.device_name);
                             }}
-                            className="text-slate-400 hover:text-purple-600 transition-colors cursor-pointer p-0.5"
+                            className="text-slate-400 hover:text-zinc-900 transition-colors cursor-pointer p-0.5"
                             title="Renommer l'appareil"
                           >
                             <Edit2 className="w-3 h-3" />
@@ -392,10 +400,10 @@ export function DevicesList() {
 
                       {/* Badge Session Actuelle */}
                       {device.is_current && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        <Badge tone="success" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
                           <ShieldCheck className="w-3 h-3 text-emerald-600" />
                           Cet appareil
-                        </span>
+                        </Badge>
                       )}
                     </div>
 

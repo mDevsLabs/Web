@@ -22,16 +22,6 @@ function read(path: string): string {
 }
 
 describe("server API security boundaries", () => {
-  it("does not trust x-user-id or a tier encoded in an unverified key", () => {
-    if (!existsSync(join(process.cwd(), "api-middleware.ts"))) {
-      return;
-    }
-    const middleware = read("api-middleware.ts");
-    expect(middleware).not.toMatch(/\.header\(["']x-user-id["']/i);
-    expect(middleware).not.toMatch(/\.get\(["']x-user-id["']/i);
-    expect(middleware).not.toContain("extractTierFromApiKey");
-  });
-
   it("does not forward x-user-id through the Next model proxy", () => {
     const route = read("app/api/v1/models/route.ts");
     expect(route).not.toMatch(/\.get\(["']x-user-id["']/i);
@@ -43,7 +33,8 @@ describe("server API security boundaries", () => {
   it("uses an allowlisted fixed upstream in the browser request executor", () => {
     const executor = read("app/api/account/api-executor/route.ts");
     expect(executor).toContain("isAllowedRoute");
-    expect(executor).toContain('fetch(`https://mai.val.run/${path}`');
+    expect(executor).toContain("UPSTREAM_ORIGIN");
+    expect(executor).toContain('fetch(`${UPSTREAM_ORIGIN}/${path}`');
     expect(executor).not.toContain("fetch(body.url");
     expect(executor).not.toContain("new URL(body.");
   });

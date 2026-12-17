@@ -386,6 +386,10 @@ export type FooterEvent =
       type: "stream.subagent"
       state: FooterSubagentState
     }
+  | {
+      type: "auth"
+      authenticated: boolean
+    }
 
 export type PermissionReply = Parameters<MaiCodeClient["permission"]["reply"]>[0]
 

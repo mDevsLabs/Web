@@ -59,8 +59,8 @@ describe("Quota d'agents par forfait", () => {
     expect(getTierAgentLimit("inconnu")).toBe(getTierAgentLimit("free"));
   });
 
-  it("garde le miroir backend (config.ts) aligné sur lib/plans/tier-limits.ts", () => {
-    const config = source("config.ts");
+  it("garde le miroir Vibe (lib/vibe/server/api/backend/config.ts) aligné sur lib/plans/tier-limits.ts", () => {
+    const config = source("lib/vibe/server/api/backend/config.ts");
 
     // Le quota d'agents par forfait n'a PAS de pendant backend : les agents
     // vivent dans la base Next et la limite est appliquée par la BFF

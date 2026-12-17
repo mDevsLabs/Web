@@ -271,7 +271,7 @@ describe("Lot 6 (I-10, I-08) — Routes API propres et documentation alignée", 
     expect(apiEndpoints.audioModels()).toBe("/api/models/audio");
   });
 
-  it("I-08 : AI_AGENTS_API, BACKEND_API, README et docs/1-web/README reflètent le code réel", () => {
+  it("I-08 : AI_AGENTS_API, README et docs/1-web/README reflètent le code réel", () => {
     const aiAgentsApi = readFileSync(
       path.join(ROOT, "docs/1-web/AI_AGENTS_API.md"),
       "utf8"
@@ -282,17 +282,6 @@ describe("Lot 6 (I-10, I-08) — Routes API propres et documentation alignée", 
     expect(aiAgentsApi).toContain("10 Gio");
     expect(aiAgentsApi).toContain("21474836480");
     expect(aiAgentsApi).not.toContain(".web.val.run");
-
-    const backendApi = readFileSync(
-      path.join(ROOT, "docs/1-web/BACKEND_API.md"),
-      "utf8"
-    );
-    expect(backendApi).not.toContain("MAI_API_URL est supprimée");
-    expect(backendApi).toContain(
-      "app/(chat)/api/site/backend/[...path]/route.ts"
-    );
-    expect(backendApi).toContain("GET /api/models/image");
-    expect(backendApi).toContain("GET /api/models/audio");
 
     const webReadme = readFileSync(
       path.join(ROOT, "docs/1-web/README.md"),

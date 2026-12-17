@@ -18,11 +18,13 @@ import { cn } from "@/lib/utils";
 // tests/unit/home-mode-switcher.test.ts.
 export function HomeModeSwitcher({
   className,
+  lockedModes,
   mode,
   onBlockedAgentSelect,
   onModeChange,
 }: {
   className?: string;
+  lockedModes?: Partial<Record<AgentMode, boolean>>;
   mode: AgentMode;
   onBlockedAgentSelect?: () => void;
   onModeChange: (mode: AgentMode) => void;
@@ -33,6 +35,7 @@ export function HomeModeSwitcher({
       data-testid="home-mode-switcher"
     >
       <AgentModeSwitcher
+        lockedModes={lockedModes}
         mode={mode}
         onBlockedAgentSelect={onBlockedAgentSelect}
         onModeChange={onModeChange}

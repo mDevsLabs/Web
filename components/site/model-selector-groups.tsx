@@ -220,7 +220,7 @@ export function SiteModelSelector({
                   <ModelSelectorItem
                     className={cn(
                       "flex w-full cursor-pointer flex-col transition-colors px-3 py-2",
-                      model.id === selectedModelId && "bg-purple-50 font-medium"
+                      model.id === selectedModelId && "bg-zinc-50 font-medium"
                     )}
                     key={model.id}
                     onSelect={() => {

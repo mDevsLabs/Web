@@ -618,7 +618,7 @@ export function BlacklineHost({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#17211e]">
+    <div className="relative h-full w-full overflow-hidden bg-zinc-950">
       {/*
         La RACINE DU JEU. Elle porte la classe `blackline-root` : c'est
         l'élément sous lequel toute la feuille de style du jeu est re-ancrée,
@@ -645,33 +645,35 @@ export function BlacklineHost({
           role="dialog"
         >
           <form
-            className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-white/15 bg-[#121c18] p-6 text-[#eef4e4] shadow-2xl"
+            className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-white/15 bg-zinc-900 p-6 text-zinc-100 shadow-2xl"
             onSubmit={enregistrerProfil}
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-[#c6dd94]/70">
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400">
                   Profil unifié · Suite mAI
                 </p>
                 <h2
-                  className="mt-0.5 text-lg font-bold text-[#eef4e4]"
+                  className="mt-0.5 text-lg font-bold text-white"
                   id="blackline-edit-profile-title"
                 >
                   Modifier votre profil
                 </h2>
               </div>
-              <button
+              <Button
                 aria-label="Fermer"
-                className="rounded-lg p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+                className="text-white/70 hover:bg-white/10 hover:text-white"
                 onClick={() => setEditionProfilOuverte(false)}
+                size="icon-sm"
                 type="button"
+                variant="ghost"
               >
                 <XIcon className="size-4" />
-              </button>
+              </Button>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-full border border-[#c6dd94]/50 bg-[#192720] flex items-center justify-center">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-full border border-white/30 bg-zinc-800 flex items-center justify-center">
                 {avatarActuel ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -680,7 +682,7 @@ export function BlacklineHost({
                     src={avatarActuel}
                   />
                 ) : (
-                  <span className="text-xl font-bold text-[#c6dd94]">
+                  <span className="text-xl font-bold text-white">
                     {(pseudoSaisi || pseudoActuel || "O")
                       .trim()
                       .charAt(0)
@@ -690,22 +692,24 @@ export function BlacklineHost({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <button
-                  className="inline-flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/15 cursor-pointer disabled:opacity-50"
+                <Button
+                  className="w-fit border-white/20 bg-white/5 text-white hover:bg-white/15"
                   disabled={televersementAvatar}
                   onClick={() => fichierAvatarRef.current?.click()}
+                  size="sm"
                   type="button"
+                  variant="outline"
                 >
                   {televersementAvatar ? (
                     <Loader2Icon className="size-3.5 animate-spin" />
                   ) : (
-                    <CameraIcon className="size-3.5 text-[#c6dd94]" />
+                    <CameraIcon className="size-3.5 text-zinc-300" />
                   )}
                   {televersementAvatar
                     ? "Téléversement…"
                     : "Changer la photo d'avatar"}
-                </button>
-                <span className="text-[11px] text-[#c6dd94]/70">
+                </Button>
+                <span className="text-[11px] text-zinc-400">
                   S&apos;applique à Blackline, Vibe, Quizzly et votre compte
                   mAI.
                 </span>
@@ -721,13 +725,13 @@ export function BlacklineHost({
 
             <div className="flex flex-col gap-1.5">
               <label
-                className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#c6dd94]"
+                className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-300"
                 htmlFor="blackline-profile-pseudo"
               >
                 Pseudo
               </label>
               <input
-                className="h-10 w-full rounded-xl border border-white/15 bg-black/30 px-3 text-sm text-white placeholder:text-white/40 focus:border-[#c6dd94] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c6dd94]/40"
+                className="h-10 w-full rounded-xl border border-white/15 bg-black/50 px-3 text-sm text-white placeholder:text-white/40 focus:border-white/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                 id="blackline-profile-pseudo"
                 maxLength={40}
                 minLength={2}
@@ -737,21 +741,22 @@ export function BlacklineHost({
                 type="text"
                 value={pseudoSaisi}
               />
-              <span className="text-[11px] text-[#c6dd94]/70">
+              <span className="text-[11px] text-zinc-400">
                 Identité d&apos;opérateur utilisée dans BlackWorld et BlackLine.
               </span>
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-1">
-              <button
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
+              <Button
+                className="border-white/25 bg-white/5 text-white hover:bg-white/15"
                 onClick={() => setEditionProfilOuverte(false)}
                 type="button"
+                variant="outline"
               >
                 Annuler
-              </button>
-              <button
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#c6dd94] px-4 py-2 text-sm font-medium text-[#0f1714] transition-colors hover:bg-[#d6e9ac] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
+              </Button>
+              <Button
+                className="bg-white text-zinc-950 hover:bg-zinc-200"
                 disabled={enregistrementProfil}
                 type="submit"
               >
@@ -763,7 +768,7 @@ export function BlacklineHost({
                 ) : (
                   "Enregistrer"
                 )}
-              </button>
+              </Button>
             </div>
           </form>
         </div>
@@ -783,8 +788,8 @@ export function BlacklineHost({
       </AppSwitcherMenu>
 
       {chargement === "chargement" && (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 text-[#c6dd94]">
-          <div className="size-10 animate-spin rounded-full border-2 border-[#c6dd94]/30 border-t-[#c6dd94]" />
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
+          <div className="size-10 animate-spin rounded-full border-2 border-white/25 border-t-white" />
           <p className="text-xs font-semibold uppercase tracking-[0.25em]">
             Préparation de l&apos;opération
           </p>

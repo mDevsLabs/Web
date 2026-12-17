@@ -24,11 +24,11 @@ export function ModelNavigation({ active }: { active: ModelCatalogSection }) {
             href={item.href}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
               isActive
-                ? "bg-white text-purple-700 shadow-xs"
+                ? "bg-white text-zinc-800 shadow-xs"
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            {Icon && <Icon className="w-3.5 h-3.5 text-purple-600" />}
+            {Icon && <Icon className="w-3.5 h-3.5 text-zinc-900" />}
             {item.label}
           </Link>
         );

@@ -171,7 +171,7 @@ export default async function ArticlePage({
                 const isInline = !className;
                 return isInline ? (
                   <code
-                    className="bg-purple-100/60 text-purple-800 px-1.5 py-0.5 rounded text-xs font-mono font-semibold"
+                    className="bg-zinc-100/60 text-zinc-900 px-1.5 py-0.5 rounded text-xs font-mono font-semibold"
                     {...props}
                   >
                     {children}
@@ -190,7 +190,7 @@ export default async function ArticlePage({
               ),
               blockquote: ({ node: _node, ...props }) => (
                 <blockquote
-                  className="border-l-4 border-purple-500 bg-purple-50/50 italic p-4 rounded-r-2xl my-6 text-slate-700 shadow-sm"
+                  className="border-l-4 border-zinc-700 bg-zinc-50/50 italic p-4 rounded-r-2xl my-6 text-slate-700 shadow-sm"
                   {...props}
                 />
               ),
@@ -207,7 +207,7 @@ export default async function ArticlePage({
               a: ({ node: _node, href, children, ...props }) => (
                 <a
                   href={href}
-                  className="text-purple-600 hover:text-purple-800 underline font-medium transition-colors"
+                  className="text-zinc-900 hover:text-zinc-900 underline font-medium transition-colors"
                   target={href?.startsWith("http") ? "_blank" : "_self"}
                   rel={href?.startsWith("http") ? "noreferrer" : undefined}
                   {...props}

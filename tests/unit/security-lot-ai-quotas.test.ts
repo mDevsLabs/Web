@@ -385,7 +385,6 @@ describe("S-03 — /api/mai-search et /api/mai-search/summary exigent une sessio
     vi.doUnmock("@/lib/ai/providers");
 
     process.env.MAI_JWT_SECRET = "local-secret-for-tests-at-least-32-bytes";
-    process.env.MAI_API_URL = "https://mai.test";
 
     const forgedExp = Math.floor(Date.now() / 1000) + 3600;
     const forgedCookie = [

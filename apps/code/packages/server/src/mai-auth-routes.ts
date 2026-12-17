@@ -29,6 +29,10 @@ import {
 } from "@mdevs/mai-auth"
 import { LocationServiceMap } from "@mdevs/mai-core/location-service-map"
 import { Context, Effect, Option } from "effect"
+import { spawnSync } from "node:child_process"
+import fs from "node:fs"
+import os from "node:os"
+import path from "node:path"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 import { ServerAuth } from "./auth"
 import { authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
@@ -703,6 +707,108 @@ export const layer = HttpRouter.use((router) =>
             status: usage.ok ? 200 : usage.status,
           })
         }),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/update",
+      guarded((_client, body) =>
+        Effect.tryPromise(async () => {
+          const requestedAction = readString(body, "action") || "check"
+          const requestedTarget = readString(body, "target").trim()
+          const installCmd = "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash"
+
+          if (process.env.MAI_CODE_EMBEDDED === "1") {
+            return HttpServerResponse.jsonUnsafe({
+              ok: true,
+              status: "embedded",
+              embedded: true,
+              canAutoUpdate: false,
+              command: installCmd,
+              message: "mAICLI est intégré à mAI Desktop ; utilisez les mises à jour de mAI Desktop.",
+            })
+          }
+
+          const findCliExecutable = (): string | undefined => {
+            const explicit = process.env.MAI_CODE_CLI_BIN?.trim()
+            if (explicit && fs.existsSync(explicit)) return explicit
+            const binName = process.platform === "win32" ? "mai.exe" : "mai"
+            const homeBin = path.join(os.homedir(), ".mai", "bin", binName)
+            if (fs.existsSync(homeBin)) return homeBin
+            const locator = process.platform === "win32" ? "where" : "which"
+            const lookup = spawnSync(locator, ["mai"], { encoding: "utf8", timeout: 3000 })
+            const found = lookup.status === 0 ? lookup.stdout.split(/\r?\n/)[0]?.trim() : undefined
+            return found && fs.existsSync(found) ? found : undefined
+          }
+
+          const cliBin = findCliExecutable()
+          if (requestedAction === "apply") {
+            if (!cliBin) {
+              return HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  status: "manual_required",
+                  canAutoUpdate: false,
+                  command: installCmd,
+                  message: "Binaire « mai » introuvable sur cette machine. Lancez la commande d'installation.",
+                },
+                { status: 400 },
+              )
+            }
+            const safeTarget =
+              requestedTarget && /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(requestedTarget)
+                ? requestedTarget
+                : undefined
+            const args = ["upgrade", "--yes", ...(safeTarget ? [safeTarget] : [])]
+            const execResult = spawnSync(cliBin, args, { encoding: "utf8", timeout: 120_000 })
+            if (execResult.status === 0) {
+              return HttpServerResponse.jsonUnsafe({
+                ok: true,
+                status: "installed",
+                canAutoUpdate: true,
+                command: installCmd,
+                message: execResult.stdout?.trim() || "Mise à jour de mAICLI installée avec succès.",
+              })
+            }
+            return HttpServerResponse.jsonUnsafe(
+              {
+                ok: false,
+                status: "failed",
+                canAutoUpdate: Boolean(cliBin),
+                command: installCmd,
+                message:
+                  execResult.stderr?.trim() ||
+                  execResult.stdout?.trim() ||
+                  "Impossible d'appliquer la mise à jour automatiquement.",
+              },
+              { status: 500 },
+            )
+          }
+
+          return HttpServerResponse.jsonUnsafe({
+            ok: true,
+            status: "ready",
+            canAutoUpdate: Boolean(cliBin),
+            command: installCmd,
+          })
+        }).pipe(
+          Effect.catch((error) =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  status: "failed",
+                  canAutoUpdate: false,
+                  command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+                  message:
+                    error instanceof Error ? error.message : "Erreur interne lors de la vérification de mise à jour.",
+                },
+                { status: 500 },
+              ),
+            ),
+          ),
+        ),
       ),
     )
   }),

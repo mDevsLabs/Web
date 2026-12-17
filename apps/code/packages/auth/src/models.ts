@@ -27,9 +27,31 @@ export interface MaiModelEntry {
   readonly minTier?: string
 }
 
-export const DEFAULT_MAI_MODEL_ID = "mai-2"
+export const DEFAULT_MAI_MODEL_ID = "mai-3-omni"
 
 export const DEFAULT_MAI_MODELS: readonly MaiModelEntry[] = [
+  {
+    id: "mai-3-omni",
+    name: "mAI-3-Omni",
+    ownedBy: "mai",
+    maxContext: 1_000_000,
+    maxOutput: 128_000,
+    reasoning: true,
+    toolcall: true,
+    vision: true,
+    minTier: "free",
+  },
+  {
+    id: "mai-3-omni-oss",
+    name: "mAI-3-Omni-OSS",
+    ownedBy: "mai",
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    reasoning: true,
+    toolcall: true,
+    vision: true,
+    minTier: "free",
+  },
   {
     id: "mai-2",
     name: "mAI 2",

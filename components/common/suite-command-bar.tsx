@@ -200,17 +200,40 @@ const BLACKLINE_ACTIONS = [
     description: "Sensibilité, réticule, audio et qualité graphique WebGL",
     href: "/blackline",
     id: "bl-settings",
-    title: "Options & Commandes Blackline",
+    title: "Options & Commandes BlackWorld",
   },
 ];
 
 const MAI_SUITE_APPS = [
   {
-    description: "Conversations, bots et agents autonomes",
-    href: "/",
+    description: "Assistant conversationnel généraliste et outils compatibles",
+    href: "/?mode=chat",
     icon: MessageSquareIcon,
     id: "app-chat",
-    title: "mAI Chat & Agents",
+    title: "mAI — Mode Chat",
+  },
+  {
+    description:
+      "Agent autonome multi-étapes (Cloud sur Web, Local sur Desktop)",
+    href: "/?mode=agent",
+    icon: Code2Icon,
+    id: "app-agent",
+    title: "mAI — Mode Agent",
+  },
+  {
+    description: "Analyse et planification en lecture seule avant exécution",
+    href: "/?mode=plan",
+    icon: TerminalIcon,
+    id: "app-plan",
+    title: "mAI — Mode Plan",
+  },
+  {
+    description:
+      "Catalogue d'applications natives, communautaires, MCP et Skills",
+    href: "/tools",
+    icon: FolderKanbanIcon,
+    id: "app-tools",
+    title: "mAI Tools",
   },
   {
     description: "Moteur de recherche web avec synthèse IA",
@@ -239,20 +262,6 @@ const MAI_SUITE_APPS = [
     icon: CrosshairIcon,
     id: "app-blackline",
     title: "BlackWorld (Jeu 3D)",
-  },
-  {
-    description: "Agent de code autonome, terminaux PTY et LSP/MCP",
-    href: "/coder",
-    icon: Code2Icon,
-    id: "app-code",
-    title: "mAI Code",
-  },
-  {
-    description: "Terminal CLI agentique mAI Code (commande `mai`)",
-    href: "/coder#cli",
-    icon: TerminalIcon,
-    id: "app-cli",
-    title: "mAI CLI",
   },
   {
     description: "Réseau social, créations et vidéos",

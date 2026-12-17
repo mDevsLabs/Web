@@ -20,6 +20,7 @@ import {
   resolveLiveInstaboxChatModels,
   resolveRegisteredInstaboxModelId,
 } from "@/lib/ai/instabox-models";
+import { resolveMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import {
   groupModelsByProvider,
   isRecommendedModel,
@@ -28,12 +29,11 @@ import {
 } from "@/lib/ai/model-selector/order";
 import { MAI_PROVIDER_KEY } from "@/lib/ai/model-selector/provider";
 import { FALLBACK_MODELS } from "@/lib/ai/models";
+import { ModelAccessError, requireChatModel } from "@/lib/ai/openrouter-models";
 import {
   filterModelsForTier,
   isModelAllowedForTier,
 } from "@/lib/ai/registry/tiers";
-import { resolveMaiIdentityPrompt } from "@/mai-identity";
-import { ModelAccessError, requireChatModel } from "@/openrouter-models";
 
 const REPO_ROOT = process.cwd();
 

@@ -1,7 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { OFFICIAL_APPS, WEB_RELEASE_URL } from "@/lib/site/downloads-data";
+import {
+  buildReleaseAssetUrl,
+  DESKTOP_APP,
+  getDesktopPlatforms,
+} from "@/lib/site/downloads-data";
 import { maiModelsList } from "@/lib/site/mai-models";
 import { modelsData } from "@/lib/site/models-data";
 import { getNewsArticles } from "@/lib/site/news";
@@ -12,7 +16,7 @@ function readRepoFile(relPath: string): string {
   return readFileSync(resolve(ROOT, relPath), "utf8");
 }
 
-describe("Mises à jour BlackLine et Site (novembre 2026)", () => {
+describe("Mises à jour BlackLine et Site (novembre-décembre 2026)", () => {
   it("remplace les boutons sombres BlackLine par des boutons natifs lisibles", () => {
     const ageGate = readRepoFile("components/blackline/age-gate.tsx");
     const host = readRepoFile("components/blackline/blackline-host.tsx");
@@ -25,16 +29,22 @@ describe("Mises à jour BlackLine et Site (novembre 2026)", () => {
     );
   });
 
-  it("synchronise les menus déroulants du site sans persistance group-focus-within", () => {
+  it("synchronise le menu déroulant du site sans persistance group-focus-within", () => {
     const desktopNav = readRepoFile(
       "components/site/navbar/desktop-navigation.tsx"
     );
-    const accountMenu = readRepoFile("components/site/navbar/account-menu.tsx");
 
     expect(desktopNav).not.toContain("group-focus-within");
     expect(desktopNav).toContain('isOpen ? "rotate-180" : ""');
+  });
+
+  it("simplifie le menu de compte du site en un seul bouton", () => {
+    const accountMenu = readRepoFile("components/site/navbar/account-menu.tsx");
+
     expect(accountMenu).not.toContain("group-focus-within");
-    expect(accountMenu).toContain('isOpen ? "rotate-180" : ""');
+    expect(accountMenu).not.toContain("ChevronDown");
+    expect(accountMenu).toContain("Connexion");
+    expect(accountMenu).toContain("Se déconnecter");
   });
 
   it("positionne la date de sortie mAI-2.5 sur 12/2026", () => {
@@ -49,31 +59,54 @@ describe("Mises à jour BlackLine et Site (novembre 2026)", () => {
     expect(modelsPage).toContain('releaseDate: "12/2026"');
   });
 
-  it("limite les applications de Téléchargements à Desktop, Coder et Vibe vers Web/releases/latest", () => {
-    expect(WEB_RELEASE_URL).toBe(
-      "https://github.com/mDevsLabs/Web/releases/latest"
-    );
-    expect(OFFICIAL_APPS.map((app) => app.id)).toEqual([
-      "desktop",
-      "coder",
-      "vibe",
+  it("expose les téléchargements mAI Desktop par plateforme et architecture", () => {
+    const platforms = getDesktopPlatforms("1.0.0");
+
+    expect(DESKTOP_APP.image).toBe("/download.png");
+    expect(platforms.map((platform) => platform.id)).toEqual([
+      "windows",
+      "macos",
+      "linux",
+      "ios",
+      "android",
     ]);
 
-    const expectedPlatforms: Record<string, string[]> = {
-      coder: ["macOS", "Windows", "Linux"],
-      desktop: ["macOS", "Windows", "Linux", "Android", "iOS"],
-      vibe: ["Android", "iOS"],
-    };
+    expect(
+      platforms
+        .find((platform) => platform.id === "windows")
+        ?.assets.map((asset) => asset.fileName)
+    ).toEqual([
+      "mAI-1.0.0-win-x64-setup.exe",
+      "mAI-1.0.0-win-x64-portable.exe",
+    ]);
+    expect(
+      platforms
+        .find((platform) => platform.id === "macos")
+        ?.assets.map((asset) => asset.fileName)
+    ).toEqual(["mAI-1.0.0.dmg", "mAI-1.0.0-arm64.dmg"]);
+    expect(
+      platforms
+        .find((platform) => platform.id === "linux")
+        ?.assets.map((asset) => asset.fileName)
+    ).toEqual([
+      "mAI-1.0.0-linux-x86_64.AppImage",
+      "mAI-1.0.0-linux-amd64.deb",
+      "mAI-1.0.0-linux-x86_64.rpm",
+    ]);
+    expect(
+      platforms
+        .find((platform) => platform.id === "ios")
+        ?.assets.map((asset) => asset.fileName)
+    ).toEqual(["mAI-unsigned.ipa"]);
+    expect(
+      platforms
+        .find((platform) => platform.id === "android")
+        ?.assets.map((asset) => asset.fileName)
+    ).toEqual(["mai-mobile-android-debug-app-debug.apk"]);
 
-    for (const app of OFFICIAL_APPS) {
-      expect(app.releaseUrl).toBe(WEB_RELEASE_URL);
-      expect(app.platforms?.map((p) => p.label)).toEqual(
-        expectedPlatforms[app.id]
-      );
-      for (const platform of app.platforms ?? []) {
-        expect(platform.url).toBe(WEB_RELEASE_URL);
-      }
-    }
+    expect(buildReleaseAssetUrl("1.0.0", "mAI-1.0.0-win-x64-setup.exe")).toBe(
+      "https://github.com/mDevsLabs/Web/releases/download/stable.1.0.0/mAI-1.0.0-win-x64-setup.exe"
+    );
   });
 
   it("publie les deux articles d'annonce sur l'arrêt de l'API et la fin des mises à jour de mAI CLI", () => {

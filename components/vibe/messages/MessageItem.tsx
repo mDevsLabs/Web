@@ -232,7 +232,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           matchesSearch ? "rounded-2xl ring-1 ring-yellow-400/60" : ""
         } ${
           highlightedMessageId === String(m.id)
-            ? "rounded-2xl ring-2 ring-sky-400/70 bg-sky-500/10 px-1"
+            ? "rounded-2xl ring-2 ring-zinc-400/70 bg-zinc-500/10 px-1"
             : ""
         } ${animationsEnabled ? "animate-messageIn" : ""}`}
         key={m.id}
@@ -678,7 +678,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
                       animationsEnabled ? "animate-reactionPop" : ""
                     } ${
                       r.mine
-                        ? "bg-sky-500/20 border-sky-500 text-sky-600 vibe-dark:text-sky-300"
+                        ? "bg-zinc-500/20 border-zinc-400 text-zinc-600 vibe-dark:text-zinc-200"
                         : ""
                     }`}
                     key={r.emoji}
@@ -738,7 +738,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           {isMe &&
             (m.is_read || (m as any).read_at ? (
               <span
-                className="inline-flex items-center gap-0.5 text-sky-400 font-medium"
+                className="inline-flex items-center gap-0.5 text-zinc-400 font-medium"
                 title="Vu"
               >
                 <Eye className="w-3 h-3" />

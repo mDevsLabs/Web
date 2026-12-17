@@ -4,11 +4,6 @@ node_modules
 .agents
 .env*
 !.env.example
-# Val Town backend — versionné localement, déployé via Val Town (historique hors Git)
-main.ts
-main-projects.ts
-aiModels.ts
-maiModels.ts
 .neon
 
 # Build / caches

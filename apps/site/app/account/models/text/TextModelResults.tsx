@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckIcon as Check, ChevronDownIcon as ChevronDown, ChevronUpIcon as ChevronUp, CopyIcon as Copy, LayersIcon as Layers, Loader2Icon as Loader2, WrenchIcon as Wrench, XIcon as X } from "@mdevs/icons";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 import type { TextModelItem } from "./text-model-types";
 import { formatModelTokens } from "./TextModelFilters";
 
@@ -46,7 +46,7 @@ export function TextModelResults({
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 bg-white/60 backdrop-blur-md rounded-3xl border border-slate-200/80 shadow-xs">
-        <Loader2 className="w-8 h-8 animate-spin text-purple-600 mb-3" />
+        <Loader2 className="w-8 h-8 animate-spin text-zinc-900 mb-3" />
         <p className="text-sm font-medium text-slate-500">Chargement des modèles de l&apos;API...</p>
       </div>
     );
@@ -82,7 +82,7 @@ export function TextModelResults({
               </div>
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
                 <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200"><Layers className="w-3 h-3" />{contextShort}</span>
-                {hasTools ? <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200"><Wrench className="w-3 h-3" /><span className="hidden sm:inline">Tools</span></span> : <span className="hidden sm:inline-flex text-[11px] font-medium px-2 py-1 rounded-full bg-slate-50 text-slate-400 border border-slate-200">Sans tools</span>}
+                {hasTools ? <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-zinc-50 text-zinc-800 border border-zinc-200"><Wrench className="w-3 h-3" /><span className="hidden sm:inline">Tools</span></span> : <span className="hidden sm:inline-flex text-[11px] font-medium px-2 py-1 rounded-full bg-slate-50 text-slate-400 border border-slate-200">Sans tools</span>}
                 <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 text-white border border-slate-800 uppercase tracking-wider">{provider || "—"}</span>
               </div>
             </button>
@@ -93,28 +93,28 @@ export function TextModelResults({
                     <p className="text-slate-600 text-sm leading-relaxed">{model.description || "Modèle de langage et d'intelligence artificielle haute performance accessible via l'API unifiée mAI."}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
-                        <p className="text-xs text-slate-500 font-medium flex items-center gap-1.5"><Layers className="w-3.5 h-3.5 text-blue-500" />Max context length:</p>
+                        <p className="text-xs text-slate-500 font-medium flex items-center gap-1.5"><Layers className="w-3.5 h-3.5 text-zinc-700" />Max context length:</p>
                         <p className="text-base font-bold text-slate-900">{formatModelTokens(model.maxContext)} tokens</p>
                         <p className="text-[11px] text-slate-400 font-medium">≈ {contextShort} contexte</p>
                       </div>
                       <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
                         <p className="text-xs text-slate-500 font-medium">Max output length:</p>
                         <p className="text-base font-bold text-slate-900">{formatModelTokens(model.maxOutput)} tokens</p>
-                        <p className="text-[11px] text-slate-400 font-medium">{hasTools ? <span className="inline-flex items-center gap-1 text-emerald-600 font-bold"><Wrench className="w-3 h-3" />Tools supportés</span> : <span className="text-slate-400">Sans function calling</span>}</p>
+                        <p className="text-[11px] text-slate-400 font-medium">{hasTools ? <span className="inline-flex items-center gap-1 text-zinc-900 font-bold"><Wrench className="w-3 h-3" />Tools supportés</span> : <span className="text-slate-400">Sans function calling</span>}</p>
                       </div>
                       <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2 sm:col-span-2">
                         <p className="text-xs text-slate-500 font-medium">Paramètres supportés (Supported parameters):</p>
                         <div className="flex flex-wrap gap-1.5 pt-0.5">
                           {model.supported_parameters && model.supported_parameters.length > 0 ? model.supported_parameters.map((parameter) => {
                             const isSelected = selectedTools.includes(parameter);
-                            return <span key={parameter} className={`text-xs font-mono font-medium px-2.5 py-1 rounded-lg border shadow-2xs transition-colors ${parameter === "tools" ? (hasTools ? "bg-emerald-50 border-emerald-200 text-emerald-700" : "bg-white border-slate-200 text-slate-700") : isSelected ? "bg-purple-50 border-purple-200 text-purple-700" : "bg-white border-slate-200 text-slate-700"}`}>{parameter}</span>;
+                            return <span key={parameter} className={`text-xs font-mono font-medium px-2.5 py-1 rounded-lg border shadow-2xs transition-colors ${parameter === "tools" ? (hasTools ? "bg-zinc-50 border-zinc-200 text-zinc-800" : "bg-white border-slate-200 text-slate-700") : isSelected ? "bg-zinc-50 border-zinc-200 text-zinc-800" : "bg-white border-slate-200 text-slate-700"}`}>{parameter}</span>;
                           }) : <span className="text-xs font-mono font-medium text-slate-500">temperature, top_p, max_tokens, stream, stop</span>}
                         </div>
                       </div>
                       <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-2 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div className="min-w-0 flex-1"><p className="text-xs text-slate-500 font-medium">Identifiant du modèle (API ID):</p><p className="text-sm font-mono font-bold text-purple-700 mt-0.5 select-all break-all">{model.id}</p></div>
-                        <button onClick={() => handleCopy(model.id)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-purple-50 hover:border-purple-200 text-slate-700 hover:text-purple-700 text-xs font-bold transition-all cursor-pointer shrink-0">
-                          {copiedId === model.id ? <><Check className="w-3.5 h-3.5 text-emerald-600" /><span>Copié !</span></> : <><Copy className="w-3.5 h-3.5" /><span>Copier l&apos;ID</span></>}
+                        <div className="min-w-0 flex-1"><p className="text-xs text-slate-500 font-medium">Identifiant du modèle (API ID):</p><p className="text-sm font-mono font-bold text-zinc-800 mt-0.5 select-all break-all">{model.id}</p></div>
+                        <button onClick={() => handleCopy(model.id)} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-zinc-50 hover:border-zinc-200 text-slate-700 hover:text-zinc-800 text-xs font-bold transition-all cursor-pointer shrink-0">
+                          {copiedId === model.id ? <><Check className="w-3.5 h-3.5 text-zinc-900" /><span>Copié !</span></> : <><Copy className="w-3.5 h-3.5" /><span>Copier l&apos;ID</span></>}
                         </button>
                       </div>
                     </div>

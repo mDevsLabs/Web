@@ -179,10 +179,6 @@ jobs:
         run: pnpm run check
       - name: Typecheck (application Next)
         run: pnpm run typecheck
-      # Issue #17 : `pnpm run typecheck:backend` (tsconfig.backend.json) couvre
-      # les modules racine déployés sur Val Town. Périmètre de l'issue #15 : ce
-      # job n'exige pas encore son exécution — la commande est prête à être
-      # appelée ici en une ligne dès que le lot suivant le décide.
       - name: Tests unitaires (vitest)
         run: pnpm run test:unit
       - name: Vérifier l'idempotence du codemod OpenCode -> mAI Code
@@ -247,6 +243,7 @@ jobs:
     environment:
       name: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || 'preview' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -289,41 +286,17 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: vercel pull --yes --environment="$DEPLOY_TARGET" --token="$VERCEL_TOKEN"
-      # N'exécuter les migrations que si au moins un nouveau fichier `.sql` a été
-      # créé dans `lib/db/migrations/`. Un échec de migration ou de garde de schéma
-      # BLOQUE le build et le déploiement : livrer une application incompatible
-      # avec le schéma de production produirait des 500 et des corruptions.
-      # Ce workflow ne se déclenche jamais sur une pull request : aucune
-      # migration n'est donc appliquée depuis une PR sur une base partagée.
-      - name: Détecter les nouvelles migrations
-        id: migrations
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-        run: |-
-          if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-            NEW_MIGRATIONS=$(git diff --name-only --no-renames --diff-filter=A "$BEFORE_SHA" HEAD -- ':(glob)lib/db/migrations/*.sql' ':(glob)lib/db/migrations/**/*.sql')
-          elif git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
-            NEW_MIGRATIONS=$(git diff --name-only --no-renames --diff-filter=A HEAD^1 HEAD -- ':(glob)lib/db/migrations/*.sql' ':(glob)lib/db/migrations/**/*.sql')
-          else
-            NEW_MIGRATIONS=$(git diff-tree --no-commit-id --name-only --no-renames --diff-filter=A -r --root HEAD -- ':(glob)lib/db/migrations/*.sql' ':(glob)lib/db/migrations/**/*.sql')
-          fi
-
-          if [ -n "$NEW_MIGRATIONS" ]; then
-            echo "Nouvelles migrations détectées :"
-            echo "$NEW_MIGRATIONS"
-            echo "has_new=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Aucune nouvelle migration créée dans le commit : migration ignorée."
-            echo "has_new=false" >> "$GITHUB_OUTPUT"
-          fi
+      # Les migrations sont IDEMPOTENTES : elles s'exécutent à CHAQUE
+      # déploiement, pas seulement quand le commit courant ajoute un `.sql`.
+      # L'ancien filtre `has_new` laissait un push ultérieur déployer sur une
+      # base partiellement migrée (le fichier SQL était dans un commit
+      # antérieur). Un échec de migration ou de garde BLOQUE le déploiement.
       - name: Afficher l'empreinte de la base migrée
-        if: steps.migrations.outputs.has_new == 'true'
         continue-on-error: true
         run: node scripts/print-db-target.mjs
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Migrer la base de données
-        if: steps.migrations.outputs.has_new == 'true'
         run: pnpm exec tsx lib/db/migrate.ts
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -333,7 +306,6 @@ jobs:
           MIGRATIONS_STRICT: "true"
       - name: Garde de schéma après migration
         id: guard
-        if: steps.migrations.outputs.has_new == 'true'
         run: node scripts/check-db-schema.mjs
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -645,8 +617,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Compiler l'application web
         run: pnpm run build
-        env:
-          VITE_API_BASE: https://mai.val.run
       - name: Ajouter les plateformes Capacitor
         run: |
           pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/android@8
@@ -691,8 +661,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Compiler l'application web
         run: pnpm run build
-        env:
-          VITE_API_BASE: https://mai.val.run
       - name: Ajouter la plateforme Capacitor iOS
         run: |
           pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/ios@8
@@ -1338,7 +1306,9 @@ jobs:
     name: Publier les packages @mdevs sur NPM
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [version, quality]
+    # Aucun paquet npm ne part avant que la release GitHub (binaires +
+    # manifeste d'intégrité) n'existe et que tous les contrôles soient verts.
+    needs: [version, quality, code-check, cli-build, publish]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: read

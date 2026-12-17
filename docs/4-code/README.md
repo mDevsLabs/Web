@@ -30,7 +30,7 @@ Toutes les mentions de copyright et de licence MIT upstream sont conservées san
 
 ```
 apps/
-├── code/               Environnement mAI Code complet (Bun workspaces, 29 paquets `@mdevs/mai-*`)
+├── code/               Environnement mAI Code complet (29 paquets `@mdevs/*`, dont `@mdevs/cli`)
 │   └── packages/
 │       ├── auth/       Client OTP mAI unique, lecture session Desktop/CLI, quota (/usage), résolution base API
 │       ├── ai/         Adaptateur fournisseur `mai` unique OpenAI-compatible + nettoyage clés tierces
@@ -79,11 +79,11 @@ L'interface de **mAI Code** repose sur **SolidJS** (et non React). Conformément
 | Paramètre | Comportement |
 | --- | --- |
 | Base API par défaut | `https://mai-officiel.vercel.app/api/code` (`MAI_CODE_API_BASE` / `MAI_API_BASE` / `MAI_API_URL`) |
-| Routes Next.js BFF (`/api/code/*`) | `POST /login`, `POST /verify-login`, `POST /register`, `POST /verify-register`, `POST /resend-code`, `GET /usage`, `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/responses`, `GET /sync`, `POST /mcp/[target]` |
-| Synchronisation Plugins / MCP / Skills | `MaiSyncPlugin` (`packages/core/src/plugin/mai-sync.ts`) interroge `GET /api/code/sync` avec le jeton mAI actif (`/login`, `/logout`, `/reload`), injecte les `skills` en mémoire et monte les serveurs MCP distants `mai_plugins` + `server-<id>` vers `/api/code/mcp/[target]` ; les secrets MCP et jetons OAuth restent déchiffrés **côté serveur Next.js uniquement** (`lib/code/sync.ts`, `lib/code/mcp-gateway.ts`). |
+| Routes Next.js BFF (`/api/code/*`) | `POST /login`, `POST /verify-login`, `POST /register`, `POST /verify-register`, `POST /resend-code`, `GET /usage`, `GET /v1/models`, `POST /v1/chat/completions`, `GET /sync?mode=agent\|plan`, `POST /mcp/[target]?mode=agent\|plan` *(note : `/v1/responses` n'est pas implémentée)* |
+| Synchronisation Plugins / MCP / Skills | `MaiSyncPlugin` (`packages/core/src/plugin/mai-sync.ts`) interroge `GET /api/code/sync?mode=agent\|plan` avec le jeton mAI actif (`/login`, `/logout`, `/reload`), injecte les `skills` en mémoire et monte les serveurs MCP distants `mai_plugins` + `server-<id>` vers `/api/code/mcp/[target]?mode=agent\|plan`. En `mode=plan`, le serveur Next masque et refuse tout outil non `read`. Les secrets MCP et jetons restent déchiffrés **côté serveur Next.js uniquement** (`lib/code/sync.ts`, `lib/code/mcp-gateway.ts`). |
 | Stockage du JWT | Desktop : Electron `safeStorage` + handoff via fichier temporaire `0600` (`--mai-session-token-file=…`, supprimé après 120 s) ou `MAI_SESSION_TOKEN` en env enfant ; CLI : stockage `0600` sous `~/.local/share/mai/`. Jamais écrit en clair dans la config versionnée ni dans les logs. |
-| Quota hebdomadaire | Vérifié et décompté **côté serveur** sur PostgreSQL Neon (`weekly_usage.tokens_used`, `resolveBillableTotal`) à chaque appel `/v1/chat/completions` et `/v1/responses`. **Zéro appel `/log-usage` côté client** (évite tout double comptage). |
-| Base legacy | `https://mai.val.run` reste documentée comme héritée en cours de décommissionnement ; la valeur par défaut cible désormais `/api/code` sur `mai-officiel.vercel.app`. |
+| Quota hebdomadaire | Vérifié et décompté **côté serveur** sur PostgreSQL Neon (`weekly_usage.tokens_used`, `resolveBillableTotal`) à chaque appel `/v1/chat/completions`. **Zéro appel `/log-usage` côté client** (évite tout double comptage). Sur mAI Desktop, Agent et Plan locaux sont ouverts dès le forfait Free (avec les modèles gratuits du catalogue). |
+| Intégration mAI Desktop 1.0.0 | mAI Code n'est plus affiché comme application indépendante dans la navigation principale ni le tray : `mai://code` redirige vers `/?mode=agent` et `apps/desktop/src/local-runtime-view.ts` embarque l'UI SolidJS en `WebContentsView` reliée à `mai serve`, tout en conservant `mAI CLI` (`mai://cli`) comme outil terminal secondaire. |
 
 ---
 
@@ -117,7 +117,7 @@ La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web`
 | Catégorie | Exemples concrets |
 | --- | --- |
 | **Gardé** | Moteur agentique (`packages/core`), serveur local/API (`packages/server`), TUI OpenTUI (`packages/tui`), shell éditeur/diff/terminal/fichiers (`packages/app`), enveloppe Electron (`packages/desktop`), support MCP & LSP, `LICENSE`, `NOTICE.md`. |
-| **Adapté** | Scope `@mdevs/mai-*`, chemins config `~/.config/mai/` & `.mai/`, `mai.json(c)`, `packages/auth` (OTP mAI + `/usage` + `/sync`), `packages/core` (synchro MCP/plugins/skills, modes `Agent`/`Plan`/`Chat`), `packages/ai` (fournisseur unique `mai` + `sanitizeThirdPartyProviderEnv`), policy `provider.use: deny * / allow mai`, icônes `@mdevs/icons/svg/*` & CSS `@mdevs/ui`, affichage `mAI Code`, UI française (`["fr"]`), `/login`, `/update` vers `mDevsLabs/Web`, accès UI hors connexion sans modèle/envoi + `mai run` protégé, version `0.9.8`. |
+| **Adapté** | Scope `@mdevs/mai-*`, chemins config `~/.config/mai/` & `.mai/`, `mai.json(c)`, `packages/auth` (OTP mAI + `/usage` + `/sync`), `packages/core` (synchro MCP/plugins/skills, modes `Agent`/`Plan`/`Chat`), `packages/ai` (fournisseur unique `mai` + `sanitizeThirdPartyProviderEnv`), policy `provider.use: deny * / allow mai`, icônes `@mdevs/icons/svg/*` & CSS `@mdevs/ui`, affichage `mAI Code`, UI française (`["fr"]`), `/login`, `/update` vers `mDevsLabs/Web`, accès UI hors connexion sans modèle/envoi + `mai run` protégé, version `1.0.0`. |
 | **Supprimé** | `services/**`, `salesforce/**`, `nix/**`, `sdks/**`, `.github/**` upstream, `packages/ai/src/providers/{openai,anthropic,google,openrouter,...}`, `packages/core/src/models-dev/**`, `packages/core/src/plugin/provider/*` tiers, catalogues et prix tiers (`catalog.ts`, `models-snapshot.ts`), écrans `/connect` OAuth tiers, OpenCode Go/Zen, menus Desktop **Pairing** & **Expérimental**, télémétrie/share upstream, 79 SVG fournisseurs tiers & polices `OpenMono`, langues UI autres que le français, tips « Getting Started ». |
 
 ---
@@ -182,15 +182,15 @@ pnpm run build:cli && (cd apps/code/packages/cli && bun run test)
 # Préparer mAI Code + mAI CLI embarqués dans mAI Desktop :
 pnpm --dir apps/desktop run prepare:code
 
-# Typecheck complet apps/code (28 paquets) et apps/desktop :
-(cd apps/code && bun run typecheck)
+# Contrôles complets d'apps/code (29 paquets) et apps/desktop :
+(cd apps/code && pnpm run check && pnpm run typecheck && pnpm run typecheck:tsc)
 pnpm --dir apps/desktop run typecheck && pnpm --dir apps/desktop run build
 ```
 
 Dans **mAI Desktop (`apps/desktop`)** :
-- Le menu **Applications**, le menu système (**Tray**) et le sélecteur d'applications Web proposent **mAI Code** et **mAI CLI**.
-- `code-launcher.ts` injecte le jeton de session mAI via `MAI_SESSION_TOKEN` et un fichier temporaire `0600` (`--mai-session-token-file`, supprimé sous 120 s) et supprime toute clé fournisseur tierce.
-- Le terminal intégré (`cli-window.ts`) lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/cli`).
+- **mAI Code intégré** : l'interface locale SolidJS de mAI Code est embarquée dans la fenêtre principale via `local-runtime-view.ts` (`WebContentsView` reliée au serveur local `mai serve`) pour les modes Agent et Plan locaux ; `mai://code` ouvre `/?mode=agent`. Le menu **Applications** propose « Ouvrir mAICLI » (interface locale intégrée) et « Ouvrir mAI CLI (Terminal) » ; le **Tray** propose « Ouvrir mAI » et « Ouvrir mAI CLI ».
+- **Jeton de session** : `code-launcher.ts` et le runtime local injectent le jeton mAI via `MAI_SESSION_TOKEN` et un fichier temporaire `0600` (`--mai-session-token-file`, supprimé sous 120 s) et suppriment toute clé fournisseur tierce.
+- **Terminal intégré** : `cli-window.ts` lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/cli`).
 
 ---
 

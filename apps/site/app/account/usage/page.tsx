@@ -9,7 +9,7 @@ import { useAuth } from "@/components/auth-provider";
 import { getDashboardStats } from "@/app/actions/api-stats";
 import { getUserApiUsage } from "@/app/actions/api-keys";
 import { useRouter } from "next/navigation";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 import type { UsageChartPoint } from "@/components/account/usage/api-usage-charts";
 import { ApiKeysUsageTable } from "@/components/account/usage/api-keys-usage-table";
 import { UsageMetricCard } from "@/components/account/usage/usage-metric-card";
@@ -120,7 +120,7 @@ export default function ApiUsagePage() {
   if (loadingStats || !user) {
     return (
       <div className="flex justify-center items-center py-40">
-        <Loader2 className="w-8 h-8 text-purple-600 animate-spin" />
+        <Loader2 className="w-8 h-8 text-zinc-900 animate-spin" />
       </div>
     );
   }
@@ -140,7 +140,7 @@ export default function ApiUsagePage() {
             className="text-4xl sm:text-5xl font-black italic tracking-tighter leading-[0.9] uppercase text-slate-900"
           >
             Usage de <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-indigo-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 to-zinc-700">
               l'API
             </span>
           </motion.h1>
@@ -167,7 +167,7 @@ export default function ApiUsagePage() {
           <select
             value={timeRange}
             onChange={(event) => setTimeRange(event.target.value as TimeRange)}
-            className="px-4 py-2.5 rounded-xl bg-white/40 backdrop-blur-md border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 shadow-sm"
+            className="px-4 py-2.5 rounded-xl bg-white/40 backdrop-blur-md border border-slate-200 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-zinc-700/50 shadow-sm"
           >
             <option value="24h">Dernières 24h</option>
             <option value="7d">7 derniers jours</option>
@@ -189,7 +189,7 @@ export default function ApiUsagePage() {
           </button>
 
           <Link
-            className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md cursor-pointer whitespace-nowrap"
+            className="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md cursor-pointer whitespace-nowrap"
             href={`/pricing?plan=${((user?.tier || "free").toLowerCase() === "free" ? "pro" : (user?.tier || "free").toLowerCase() === "plus" ? "pro" : "max")}`}
           >
             <Sparkles className="w-4 h-4 text-yellow-300" />
@@ -202,29 +202,29 @@ export default function ApiUsagePage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <UsageMetricCard
           icon={Database}
-          iconClassName="bg-purple-500/10 text-purple-600"
+          iconClassName="bg-zinc-700/10 text-zinc-900"
           label="Requêtes Totales"
           value={totalRequests?.toLocaleString("fr-FR") ?? "—"}
           badge="Actif"
-          badgeClassName="text-emerald-600 bg-emerald-50"
+          badgeClassName="text-zinc-900 bg-zinc-50"
         />
         <UsageMetricCard
           icon={Zap}
-          iconClassName="bg-blue-500/10 text-blue-600"
+          iconClassName="bg-zinc-700/10 text-zinc-900"
           label="Latence Moyenne"
           value={avgLatency ?? "—"}
           suffix="ms"
           badge="Actif"
-          badgeClassName="text-emerald-600 bg-emerald-50"
+          badgeClassName="text-zinc-900 bg-zinc-50"
         />
         <UsageMetricCard
           icon={CheckCircle2}
-          iconClassName="bg-emerald-500/10 text-emerald-600"
+          iconClassName="bg-zinc-700/10 text-zinc-900"
           label="Taux de Succès"
           value={successRate ?? "—"}
           suffix="%"
           badge="Actif"
-          badgeClassName="text-emerald-600 bg-emerald-50"
+          badgeClassName="text-zinc-900 bg-zinc-50"
         />
         <UsageMetricCard
           icon={AlertTriangle}

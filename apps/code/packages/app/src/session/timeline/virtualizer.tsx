@@ -4,29 +4,14 @@ import {
   elementScroll,
   observeElementRect,
   type Range,
-  type VirtualItem,
 } from "@tanstack/solid-virtual"
-import { isScrollKeyTarget, scrollKey, scrollKeyOwner, ScrollView } from "@mdevs/mai-ui/scroll-view"
+import { isScrollKeyTarget, scrollKey, scrollKeyOwner } from "@mdevs/mai-ui/scroll-view"
 import { Predicate } from "effect"
 import { Timeline, TimelineRow } from "@mdevs/mai-session-ui/timeline/projection"
 import { useLanguage } from "@/runtime/i18n/language"
-import {
-  batch,
-  createEffect,
-  createMemo,
-  createSignal,
-  on,
-  onCleanup,
-  onMount,
-  Show,
-  untrack,
-  type Accessor,
-  type JSX,
-} from "solid-js"
+import { batch, createEffect, createMemo, createSignal, on, onCleanup, onMount, untrack } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
-import { Key } from "@solid-primitives/keyed"
 import { createMediaQuery } from "@solid-primitives/media"
-import type { createTimelineProjection } from "./projection"
 import { observeElementOffsetReconnectAware } from "./observe-element-offset"
 import { filterVirtualIndexes } from "./virtual-items"
 import {
@@ -46,9 +31,7 @@ import {
   type ColdMountEvent,
   type ColdMountSample,
 } from "./cold-mount"
-import { prefersReducedMotion } from "@mdevs/mai-ui/motion"
 import { holdLandingWidth } from "@/shell/panel-motion"
-import type { TimelineFollow } from "./follow"
 import {
   CONTACT_LOST_EVENT,
   defersAdjustments,
@@ -59,94 +42,26 @@ import {
   ZOOM_SLACK,
 } from "./machine"
 
-const fallbackItemSize = 60
+import {
+  fallbackItemSize,
+  pendingMarkdown,
+  upwardKeys,
+  settledEvent,
+  settledAtEndEvent,
+  touchStartEvent,
+  nestedTouchStartEvent,
+  touchEndEvent,
+  touchMomentumEvent,
+  pointerDownEvent,
+  pointerUpEvent,
+  cache,
+  createTimelineVirtualizerView,
+  type MountedRow,
+  type Input,
+  type TimelineRouteReveal,
+} from "./virtualizer-view"
 
-const pendingMarkdown = '[data-component="markdown"]:not([data-markdown-ready])'
-
-const upwardKeys = new Set(["up", "page-up", "home"])
-
-const settledEvent = { type: "scroll.settled", atReachableEnd: false } as const
-
-const settledAtEndEvent = { type: "scroll.settled", atReachableEnd: true } as const
-
-const touchStartEvent = { type: "touch.start", nested: false } as const
-
-const nestedTouchStartEvent = { type: "touch.start", nested: true } as const
-
-const touchEndEvent = { type: "touch.end", scrolling: false } as const
-
-const touchMomentumEvent = { type: "touch.end", scrolling: true } as const
-
-const pointerDownEvent = { type: "pointer.down" } as const
-
-const pointerUpEvent = { type: "pointer.up" } as const
-
-/** A row on screen: its key, the row it draws and where TanStack places it. */
-type MountedRow = { key: string; row: TimelineRow.TimelineRow; item: VirtualItem }
-
-const cache = new Map<
-  string,
-  {
-    measurements: VirtualItem[]
-    toolOpen: Record<string, boolean | undefined>
-    patchGroupKeys: Map<string, string>
-    presentationKey?: string
-  }
->()
-
-type Projection = Pick<
-  ReturnType<typeof createTimelineProjection>,
-  "activeMessageID" | "messageByID" | "messageLastRowIndex" | "messageRowIndex" | "rowByKey" | "rows"
->
-
-type Input = {
-  active?: Accessor<boolean>
-  sessionKey: Accessor<string>
-  presentationKey?: Accessor<string>
-  /** Whether what the user opened or closed survives a change of detail setting, as in the New timeline. */
-  keepsDisclosure?: boolean
-  projection: Projection
-  showHeader: Accessor<boolean>
-  /** Whether the timeline follows the newest content. Drives every anchoring decision. */
-  follow: TimelineFollow
-  scroll: Accessor<{ overflow: boolean; jump: boolean }>
-  onResumeScroll: (behavior?: ScrollBehavior) => void
-  focusComposer?: () => void
-  setScrollRef: (element: HTMLDivElement | undefined) => void
-  /** The rows' content changed height. */
-  onContentResize: () => void
-  /** Height of the composer region floating over the timeline's bottom edge, where the timeline fades out. */
-  bottomInset?: Accessor<number>
-  /** Room the status line needs past the 36px lane, so it keeps its gap to the activity pill. */
-  tailExtra?: Accessor<number>
-  setVisibleRef?: (element: HTMLDivElement | undefined) => void
-  onScheduleScrollState: (element: HTMLDivElement) => void
-  onUserScroll: (target?: EventTarget | null) => void
-  onHistoryScroll: () => void
-  canRenderImmediately?: (
-    row: TimelineRow.TimelineRow,
-    disclosure: Readonly<Record<string, boolean | undefined>>,
-  ) => boolean
-  setRevealMessage?: (fn: (id: string, partID?: string) => void) => void
-  setScrollToEnd?: (fn: (behavior?: ScrollBehavior) => void) => void
-  /** Pages the timeline for keys pressed outside it, such as PageUp in the composer. */
-  setPage?: (fn: (direction: 1 | -1) => void) => void
-  reveal?: TimelineRouteReveal
-}
-
-/** A tool call the route asks this timeline to open on; `consume` marks its history entry attempted. */
-export type TimelineRouteReveal = {
-  pending: () => { readonly entryKey: string; readonly target: string } | undefined
-  consume: (entryKey: string) => void
-}
-
-type ViewProps = {
-  header: JSX.Element
-  headerInset?: JSX.Element
-  bottomSpacer?: JSX.Element
-  deferred: (row: TimelineRow.TimelineRow) => boolean
-  renderRow: (row: Accessor<TimelineRow.TimelineRow>, onSizeChange?: () => void) => JSX.Element
-}
+export type { TimelineRouteReveal }
 
 export function createTimelineVirtualizer(input: Input) {
   const language = useLanguage()
@@ -1096,193 +1011,37 @@ export function createTimelineVirtualizer(input: Input) {
     input.onHistoryScroll()
   }
 
-  function View(props: ViewProps) {
-    // `mounted` only ever holds this row's own key, up to the update that unmounts it.
-    function VirtualRow(rowProps: { mounted: Accessor<MountedRow> }) {
-      let element: HTMLDivElement
-      const initial = rowProps.mounted()
-      const item = createMemo(() => rowProps.mounted().item)
-      const row = createMemo(() => rowProps.mounted().row)
-      const [ready, setReady] = createSignal(initial.item.size <= fallbackItemSize || !props.deferred(initial.row))
-      let contentMeasureFrame: number | undefined
-
-      onMount(() => virtualizer.measureElement(element))
-      // Prepending history changes data-index, not the keyed element's identity.
-      // Its observer reads the current index and delivers any actual size change.
-      onCleanup(() => {
-        if (contentMeasureFrame !== undefined) cancelAnimationFrame(contentMeasureFrame)
-
-        // A row that leaves the mounted range takes its focused control with it, and Chromium then leaves focus on
-        // <body>. The focus rescue would move it to a control in another row, and focusing that scrolls the timeline
-        // to it. The viewport takes focus instead, without scrolling, so the scroll keys keep working.
-        if (element.contains(document.activeElement)) listRoot()?.focus({ preventScroll: true })
-        queueMicrotask(() => virtualizer.measureElement(null))
-      })
-
-      return (
-        <div
-          data-timeline-key={initial.key}
-          style={{
-            position: "absolute",
-            top: `${item().start - topOffset() - rendering.scrollAdjustment}px`,
-            left: "0",
-            width: "100%",
-            height: `${item().size}px`,
-            overflow: "clip",
-            // Room for paint rounding, card shadows and a focus ring (2px at a 2px offset) on a control at the row edge.
-            "overflow-clip-margin": Predicate.isTagged(row(), "TurnGap") ? undefined : "5px",
-          }}
-        >
-          <div
-            ref={(value) => {
-              element = value
-
-              if (
-                !Predicate.isTagged(row(), "UserMessage") ||
-                !addedKeys.has(initial.key) ||
-                !input.follow.following() ||
-                coldHidden()
-              )
-                return
-              // The optimistic row can paint before ResizeObserver corrects the tail estimates.
-              // Measure the mounted tail and pin it in this render's microtask instead.
-              queueMicrotask(() => {
-                if (!input.follow.following() || !virtualContent?.isConnected) return
-                virtualizer.elementsCache.forEach((item) => {
-                  if (item.isConnected) virtualizer.resizeItem(virtualizer.indexFromElement(item), item.offsetHeight)
-                })
-                virtualizer.resizeItem(item().index, element.offsetHeight)
-                virtualContent.style.height = `${virtualizer.getTotalSize()}px`
-                virtualizer.scrollToEnd()
-              })
-            }}
-            data-index={item().index}
-            style={{ "min-height": ready() ? undefined : `${initial.item.size}px` }}
-          >
-            {props.renderRow(row, () => {
-              setReady(true)
-
-              if (contentMeasureFrame !== undefined) cancelAnimationFrame(contentMeasureFrame)
-              contentMeasureFrame = requestAnimationFrame(() => {
-                contentMeasureFrame = undefined
-
-                if (active() && element.isConnected) virtualizer.measureElement(element)
-              })
-            })}
-          </div>
-        </div>
-      )
-    }
-
-    return (
-      <div ref={setViewRoot} class="relative w-full h-full min-w-0">
-        <div
-          class="absolute left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-[opacity,translate]"
-          classList={{
-            "opacity-100 translate-y-0 duration-150 ease-[cubic-bezier(.2,.8,.2,1)]":
-              input.scroll().overflow && input.scroll().jump,
-            "opacity-0 translate-y-1 motion-reduce:translate-y-0 duration-[110ms] ease-[cubic-bezier(.4,0,1,1)]":
-              !input.scroll().overflow || !input.scroll().jump,
-          }}
-          style={{ bottom: `${bottomInset() + 32}px` }}
-          inert={!input.scroll().overflow || !input.scroll().jump}
-        >
-          <button
-            type="button"
-            aria-label={language.t("session.messages.jumpToLatest")}
-            class="pointer-events-auto flex items-center justify-center w-8 h-7 px-2 py-1.5 rounded-lg border-none cursor-pointer text-v2-text-text-base backdrop-blur-[2px] hover:bg-[linear-gradient(var(--v2-overlay-simple-overlay-hover),var(--v2-overlay-simple-overlay-hover))] active:bg-[linear-gradient(var(--v2-overlay-simple-overlay-pressed),var(--v2-overlay-simple-overlay-pressed))]"
-            style={{
-              "background-color": "color-mix(in srgb, var(--v2-background-bg-base) 92%, transparent)",
-              "box-shadow": "var(--v2-elevation-raised), 0px 2px 8px var(--v2-background-bg-base)",
-            }}
-            onClick={(event) => {
-              input.onResumeScroll(prefersReducedMotion() ? "auto" : "smooth")
-
-              // From the keyboard, the button hides under its own focus; the prompt is where the session continues.
-              if (event.detail === 0) input.focusComposer?.()
-            }}
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path
-                d="M12.3333 8.66665L8 13L3.66667 8.66665M8 12.6667V2.83332"
-                stroke="currentColor"
-                stroke-linecap="square"
-              />
-            </svg>
-          </button>
-        </div>
-        <Show when={input.showHeader()}>
-          {/* The scroll viewport's fade masks anything outside the chat, including the review toggle when open. */}
-          <div class="pointer-events-none absolute inset-x-0 top-0 z-30">{props.header}</div>
-        </Show>
-        <ScrollView
-          data-slot="session-timeline-scroll"
-          data-focus-scope
-          viewportRef={bindListRoot}
-          thumbContainer={visibleArea()}
-          thumbHoverTarget={viewRoot()}
-          onBeforeScroll={prepareNavigation}
-          verticalScrollAdjustment={rendering.scrollAdjustment}
-          onWheel={handleListWheel}
-          onTouchStart={handleListTouchStart}
-          onKeyDown={handleListKeyDown}
-          onScroll={handleListScroll}
-          onClick={() => {
-            // Following would scroll a selection away.
-            if (window.getSelection()?.toString()) input.follow.dispatch({ type: "detach" })
-          }}
-          class="relative min-w-0 w-full h-full"
-          style={{ "--sticky-accordion-top": input.showHeader() ? "var(--session-header-height, 48px)" : "0px" }}
-        >
-          <Show when={input.showHeader()} fallback={<div aria-hidden="true" class="h-4 md:hidden" />}>
-            {props.headerInset}
-          </Show>
-          <div
-            data-timeline-virtual-content
-            ref={virtualContent}
-            style={{
-              height: `${virtualizer.getTotalSize() - rendering.scrollAdjustment}px`,
-              position: "relative",
-              width: "100%",
-              // Rows held wider than the timeline mid-flight don't scroll it sideways.
-              "overflow-x": "clip",
-              visibility: coldHidden() ? "hidden" : undefined,
-            }}
-          >
-            <div
-              ref={rowLayer}
-              class="absolute inset-y-0"
-              style={{
-                left: "calc((100% - var(--panel-hold-width, 100%)) / 2)",
-                width: "var(--panel-hold-width, 100%)",
-              }}
-            >
-              <Key each={mountedRows()} by={(mounted) => mounted.key}>
-                {(mounted) => <VirtualRow mounted={mounted} />}
-              </Key>
-            </div>
-            <div
-              data-timeline-row="bottom-spacer"
-              class="absolute top-0 left-0 w-full"
-              style={{
-                height: `${tailSize()}px`,
-                transform: `translateY(${virtualizer.getTotalSize() - tailSize() - rendering.scrollAdjustment}px)`,
-              }}
-            >
-              {props.bottomSpacer}
-            </div>
-          </div>
-          <div aria-hidden="true" data-timeline-inset class="shrink-0" style={{ height: `${bottomInset()}px` }} />
-        </ScrollView>
-        <div
-          ref={setVisibleArea}
-          data-slot="session-timeline-visible"
-          class="pointer-events-none absolute inset-x-0 top-0"
-          style={{ bottom: `${bottomInset()}px` }}
-        />
-      </div>
-    )
-  }
+  const View = createTimelineVirtualizerView({
+    virtualizer,
+    listRoot,
+    topOffset,
+    rendering,
+    addedKeys,
+    input,
+    coldHidden,
+    getVirtualContent: () => virtualContent,
+    setVirtualContent: (el) => {
+      virtualContent = el
+    },
+    setRowLayer: (el) => {
+      rowLayer = el
+    },
+    active,
+    setViewRoot,
+    bottomInset,
+    language,
+    bindListRoot,
+    visibleArea,
+    viewRoot,
+    prepareNavigation,
+    handleListWheel,
+    handleListTouchStart,
+    handleListKeyDown,
+    handleListScroll,
+    mountedRows,
+    tailSize,
+    setVisibleArea,
+  })
 
   onCleanup(() => {
     cache.delete(ownerSessionKey)

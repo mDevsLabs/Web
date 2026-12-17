@@ -7,6 +7,9 @@ import { PageBackButton } from "@/components/chat/page-back-button";
 import { ToolsSwitcher } from "@/components/tools/tools-switcher";
 import { Input } from "@/components/ui/input";
 import { TOOLS_ACTIONS_ID, type ToolsTab } from "@/lib/tools/tabs";
+import AuditPanel from "./audit-panel";
+import CommunityAppsPanel from "./community-apps-panel";
+import McpPanel from "./mcp-panel";
 import PluginsPanel from "./plugins-panel";
 import SkillsPanel from "./skills-panel";
 
@@ -38,10 +41,10 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
-                Applications
+                mAI Tools
               </h1>
               <p className="truncate text-xs text-muted-foreground">
-                Plugins et Skills
+                Applications natives, communautaires, connectées, MCP et Skills
               </p>
             </div>
           </div>
@@ -78,9 +81,17 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
           <PluginsPanel searchQuery={searchQuery} />
         ) : null}
 
+        {activeTab === "community" ? (
+          <CommunityAppsPanel searchQuery={searchQuery} />
+        ) : null}
+
+        {activeTab === "mcp" ? <McpPanel searchQuery={searchQuery} /> : null}
+
         {activeTab === "skills" ? (
           <SkillsPanel searchQuery={searchQuery} />
         ) : null}
+
+        {activeTab === "audit" ? <AuditPanel /> : null}
       </section>
     </div>
   );

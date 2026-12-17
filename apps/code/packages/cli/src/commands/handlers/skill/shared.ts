@@ -10,7 +10,7 @@ import {
   updateMaiSkillTemplate,
 } from "@mdevs/mai-auth"
 import { Effect } from "effect"
-import { requireMaiCliSession, unwrapMaiApi } from "../auth/mai-extensions"
+import { requireMaiCliSession, syncAfterMaiCliMutation, unwrapMaiApi } from "../auth/mai-extensions"
 
 function normalizeKey(value: string): string {
   return value.trim().toLowerCase()
@@ -98,6 +98,7 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
       yield* Effect.promise(() => uninstallMaiSkillTemplate(session.token, tpl.id)).pipe(
         Effect.flatMap((res) => unwrapMaiApi(res, session)),
       )
+      yield* syncAfterMaiCliMutation(session.token)
       process.stdout.write(`Template de skill « ${tpl.name} » désinstallé.${EOL}`)
       return
     }
@@ -105,6 +106,7 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
     yield* Effect.promise(() => updateMaiSkillTemplate(session.token, tpl.id, { isEnabled })).pipe(
       Effect.flatMap((res) => unwrapMaiApi(res, session)),
     )
+    yield* syncAfterMaiCliMutation(session.token)
     process.stdout.write(`Template de skill « ${tpl.name} » ${isEnabled ? "activé" : "désactivé"}.${EOL}`)
     return
   }
@@ -122,6 +124,7 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
     yield* Effect.promise(() => deleteMaiPersonalSkill(session.token, personal.id)).pipe(
       Effect.flatMap((res) => unwrapMaiApi(res, session)),
     )
+    yield* syncAfterMaiCliMutation(session.token)
     process.stdout.write(`Skill personnel « ${personal.name} » supprimé.${EOL}`)
     return
   }
@@ -130,5 +133,6 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
   yield* Effect.promise(() => updateMaiPersonalSkill(session.token, personal.id, { isEnabled })).pipe(
     Effect.flatMap((res) => unwrapMaiApi(res, session)),
   )
+  yield* syncAfterMaiCliMutation(session.token)
   process.stdout.write(`Skill personnel « ${personal.name} » ${isEnabled ? "activé" : "désactivé"}.${EOL}`)
 })

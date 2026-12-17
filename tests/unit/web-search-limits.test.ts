@@ -4,7 +4,7 @@ import {
   clampWebSearchCount,
   normalizeWebSearchQuery,
   webSearchBudget,
-} from "../../web-search-limits";
+} from "../../lib/vibe/server/api/backend/web-search-limits";
 
 describe("Adresse cliente — X-Forwarded-For", () => {
   function headers(values: Record<string, string>) {

@@ -186,7 +186,7 @@ export function MaiModelFilters({
             value={searchQuery}
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Rechercher un modèle mAI par nom, ID, version..."
-            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 text-slate-900"
+            className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/20 text-slate-900"
           />
           {searchQuery && (
             <button
@@ -204,7 +204,7 @@ export function MaiModelFilters({
           <select
             value={selectedSeries}
             onChange={(event) => setSelectedSeries(event.target.value)}
-            className="w-full pl-8 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-purple-500/20"
+            className="w-full pl-8 pr-8 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-zinc-700/20"
             aria-label="Filtrer par série mAI"
           >
             <option value="all">Toutes les séries ({models.length})</option>
@@ -217,7 +217,7 @@ export function MaiModelFilters({
       <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-700">
-            <Cpu className="w-4 h-4 text-purple-600" /> Taille de paramètres
+            <Cpu className="w-4 h-4 text-zinc-900" /> Taille de paramètres
             <span className="text-[11px] font-bold normal-case tracking-normal text-slate-500 bg-white border border-slate-200 px-2 py-0.5 rounded-full">
               {rangeLabel}
             </span>
@@ -261,7 +261,7 @@ export function MaiModelFilters({
                   field.setter(raw === "" ? null : Math.max(0, Number.parseInt(raw, 10) || 0));
                 }}
                 placeholder={field.placeholder}
-                className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:ring-2 focus:ring-purple-500/20"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm focus:ring-2 focus:ring-zinc-700/20"
               />
             </label>
           ))}
@@ -285,14 +285,14 @@ export function MaiModelFilters({
           {capsOpen && (
             <div className="absolute z-20 mt-2 w-full bg-white border border-slate-200 rounded-2xl shadow-xl p-2 space-y-1">
               <div className="flex justify-between border-b border-slate-100 p-2 text-[11px] font-bold">
-                <button type="button" onClick={() => setSelectedCapabilities(CAPABILITIES.map((item) => item.id))} className="text-purple-600">Tout</button>
+                <button type="button" onClick={() => setSelectedCapabilities(CAPABILITIES.map((item) => item.id))} className="text-zinc-900">Tout</button>
                 <button type="button" onClick={() => setSelectedCapabilities([])} className="text-slate-500">Effacer</button>
               </div>
               {CAPABILITIES.map((capability) => {
                 const selected = selectedCapabilities.includes(capability.id);
                 return (
                   <button type="button" key={capability.id} onClick={() => toggleCapability(capability.id)} className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs hover:bg-slate-50 text-left">
-                    {selected ? <CheckSquare className="w-3.5 h-3.5 text-purple-600" /> : <Square className="w-3.5 h-3.5 text-slate-300" />}
+                    {selected ? <CheckSquare className="w-3.5 h-3.5 text-zinc-900" /> : <Square className="w-3.5 h-3.5 text-slate-300" />}
                     {capability.label}
                   </button>
                 );

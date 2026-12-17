@@ -27,7 +27,7 @@ export function DevWorkspaceScreen() {
       <header class="flex flex-wrap items-center justify-between gap-3 border-b border-v2-border-border-base px-4 py-3">
         <div class="flex min-w-0 items-center gap-3">
           <CollapsedSidebarToggleSpace />
-          <BrandBadge label="mAI Code Dev" version={version} channel="dev" pulse={dev.state.pulling} />
+          <BrandBadge label="mAICLI Dev" version={version} channel="dev" pulse={dev.state.pulling} />
           <Show when={dev.state.status}>
             {(status) => (
               <div class="flex flex-wrap items-center gap-2 text-[12px] text-v2-text-text-muted">
@@ -249,10 +249,10 @@ export function DevWorkspaceScreen() {
                 </div>
               </div>
               <div class="flex flex-col gap-2 border-t border-v2-border-border-base p-3">
-                <div class="text-[11px] font-semibold text-v2-text-text-base">Résolution assistée par mAI Code</div>
+                <div class="text-[11px] font-semibold text-v2-text-text-base">Résolution assistée par mAICLI</div>
                 <div class="flex flex-col gap-1.5">
                   <Button variant="contrast" onClick={() => dev.launchAgentWithPrompt()}>
-                    Résoudre tous les conflits avec mAI Code
+                    Résoudre tous les conflits avec mAICLI
                   </Button>
                   <Button variant="outline" onClick={() => void dev.copyPrompt()}>
                     Copier le prompt complet
@@ -298,7 +298,7 @@ export function DevWorkspaceScreen() {
                             when={!file().binary}
                             fallback={
                               <div class="p-4 text-[12px] text-v2-text-text-muted">
-                                Fichier binaire en conflit : choisissez « Garder mAI Code » ou « Prendre amont ».
+                                Fichier binaire en conflit : choisissez « Garder mAICLI » ou « Prendre amont ».
                               </div>
                             }
                           >
@@ -307,7 +307,7 @@ export function DevWorkspaceScreen() {
                                 component={FileDiffViewer}
                                 mode="diff"
                                 diffStyle={dev.state.viewMode === "unified" ? "unified" : "split"}
-                                before={{ name: `${file().path} (mAI Code)`, contents: file().ours }}
+                                before={{ name: `${file().path} (mAICLI)`, contents: file().ours }}
                                 after={{ name: `${file().path} (Upstream)`, contents: file().theirs }}
                               />
                             </div>

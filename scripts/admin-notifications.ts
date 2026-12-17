@@ -112,7 +112,7 @@ async function handleSendNewsInteractive(rl: readline.Interface) {
 
   const link = (
     await rl.question(
-      " 🔗 Lien de redirection (facultatif, ex: /settings ou https://mai.val.run) : "
+      " 🔗 Lien de redirection (facultatif, ex: /settings ou https://mai-officiel.vercel.app) : "
     )
   ).trim();
   if (isBackOrCancel(link)) {

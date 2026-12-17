@@ -8,12 +8,8 @@ function readRepoFile(relPath: string): string {
   return readFileSync(resolve(ROOT, relPath), "utf8");
 }
 
-describe("Page Tarifs (/site/pricing) et espace Mon compte (/site/account)", () => {
+describe("Page Tarifs (/site/pricing)", () => {
   const pricingSource = readRepoFile("app/(chat)/site/pricing/page.tsx");
-  const accountSource = readRepoFile("app/(chat)/site/account/page.tsx");
-  const accountNavSource = readRepoFile(
-    "components/site/account/account-navigation.tsx"
-  );
 
   it("remplace uniquement le Quota mAI par les 4 phrases attendues tout en gardant les autres quotas", () => {
     expect(pricingSource).toContain("Une limite élevée pour tester");
@@ -69,12 +65,10 @@ describe("Page Tarifs (/site/pricing) et espace Mon compte (/site/account)", () 
     expect(publicPaidSection).not.toContain("pluginsMCP");
   });
 
-  it("supprime les sections Code d'Upgrade et Réinitialisations de /site/account et de sa navigation", () => {
-    expect(accountSource).not.toContain("UpgradeCodeSection");
-    expect(accountSource).not.toContain("upgrade-code");
-    expect(accountNavSource).not.toContain("upgrade-code");
-    expect(accountSource).not.toContain("QuotaResetsSection");
-    expect(accountNavSource).not.toContain("resets");
-    expect(accountNavSource).not.toContain("Réinitialisations");
+  it("renvoie un visiteur vers la connexion de l'hôte avec le retour sur Tarifs", () => {
+    expect(pricingSource).toContain("/login?redirectUrl=");
+    expect(pricingSource).toContain("/site/pricing");
+    expect(pricingSource).not.toContain("/account/login");
+    expect(pricingSource).not.toContain("/account/register");
   });
 });

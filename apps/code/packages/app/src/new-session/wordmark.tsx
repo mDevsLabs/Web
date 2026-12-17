@@ -15,135 +15,37 @@ import {
 } from "./wordmark-machine"
 import "./wordmark.css"
 
-// Chaque glyphe de « mAI Code » dans le repère 234×42 (ombre interne, trait principal et pivot bas-centre).
-const LETTERS = [
-  {
-    cx: 15,
-    weak: "M6 18H12V36H6V18ZM18 18H24V36H18V18Z",
-    fill: "var(--icon-base)",
-    stem: "M0 6H30V36H24V12H18V36H12V12H6V36H0V6Z",
-  },
-  {
-    cx: 51,
-    weak: "M42 24H60V36H42V24Z",
-    fill: "var(--icon-base)",
-    stem: "M36 6H66V36H60V24H42V36H36V6ZM42 12V18H60V12H42Z",
-  },
-  {
-    cx: 81,
-    weak: "",
-    fill: "var(--icon-base)",
-    stem: "M72 6H90V12H84V30H90V36H72V30H78V12H72V6Z",
-  },
-  {
-    cx: 132,
-    weak: "M126 12H144V30H126V12Z",
-    fill: "var(--icon-strong-base)",
-    stem: "M144 12H126V30H144V36H120V6H144V12Z",
-  },
-  {
-    cx: 162,
-    weak: "M168 30H156V18H168V30Z",
-    fill: "var(--icon-strong-base)",
-    stem: "M168 12H156V30H168V12ZM174 36H150V6H174V36Z",
-  },
-  {
-    cx: 192,
-    weak: "M198 30H186V18H198V30Z",
-    fill: "var(--icon-strong-base)",
-    stem: "M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z",
-  },
-  {
-    cx: 222,
-    weak: "M234 24V30H216V24H234Z",
-    fill: "var(--icon-strong-base)",
-    stem: "M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z",
-  },
-] as const
+// Chaque glyphe de « mAICLI » dans le repère 174×42 (ombre interne, trait principal et pivot bas-centre).
+import {
+  LETTERS,
+  W,
+  H,
+  HOLE,
+  REST,
+  PIN_SLOT,
+  GROUND,
+  HOME,
+  SLIP,
+  HOLE_MAGNET,
+  GRAB,
+  BALL_DONE,
+  HOP_LANDED,
+  SETTLED,
+  runCues,
+  lerp,
+  clamp,
+  clamp01,
+  seg,
+  easeOut,
+  easeInOut,
+  type LodgerBall,
+  type LetterPose,
+  type DropTarget,
+  type Parts,
+} from "./wordmark-math"
 
-// Lodger geometry, in the logo's 234×42 viewBox units. The lodger is drawn from its bottom centre.
-const W = 234
+export type { LodgerBall } from "./wordmark-math"
 
-const H = 42
-
-const HOLE = { x: 222, y: 15 }
-
-const REST = { x: 222, y: 21 }
-
-const PIN_SLOT = { x: 226.5, y: 10.5 }
-
-const GROUND = 36
-
-const HOME = 246
-
-const SLIP = 60
-
-const HOLE_MAGNET = 24
-
-const GRAB: WordmarkEvent = { type: "grab" }
-
-const BALL_DONE: WordmarkEvent = { type: "ball.done" }
-
-const HOP_LANDED: WordmarkEvent = { type: "cue.step", phase: "hop", cue: 1 }
-
-const SETTLED = {
-  snap: { type: "settled", phase: "snap" },
-  show: { type: "settled", phase: "show" },
-  hop: { type: "settled", phase: "hop" },
-  return: { type: "settled", phase: "return" },
-  pack: { type: "settled", phase: "pack" },
-} as const
-
-/** The lodger curled up as the brick breaker ball. Positions are the ball's centre, relative to the new session panel. */
-export type LodgerBall = {
-  radius: () => number
-  at: () => { x: number; y: number }
-  place: (
-    x: number,
-    y: number,
-    pose: { look: number; lookAngle: number; stretch: number; angle: number; squint: number; curl: number },
-  ) => void
-  blink: () => void
-  /** Uncurls and hops back to its perch beside the pin board. */
-  done: () => void
-}
-
-type LetterPose = {
-  x: number
-  y: number
-  sx: number
-  sy: number
-  opacity: number
-}
-
-type DropTarget = {
-  el: HTMLElement | undefined
-  l: number
-  t: number
-  r: number
-  b: number
-}
-
-type Parts = {
-  box: HTMLDivElement
-  stage: HTMLDivElement
-  svg: SVGSVGElement
-  flat: HTMLDivElement
-  notch: SVGRectElement
-  letters: SVGGElement[]
-  grip: HTMLDivElement
-  neck: SVGLineElement
-  pin: SVGGElement
-  critter: SVGGElement
-  body: SVGRectElement
-  eyes: SVGGElement
-  blink: SVGGElement
-}
-
-/**
- * Reserves the wordmark's space. With `pins`, `NewSessionPinBoard` draws the logo into it. Otherwise it shows
- * the flat logo, and something lives in the top counter of the final "e".
- */
 export function NewSessionWordmark(props: {
   ref: (element: HTMLDivElement) => void
   state: Accessor<WordmarkState>
@@ -168,7 +70,7 @@ export function NewSessionWordmark(props: {
           props.ref(el)
         }}
         data-slot="wordmark-box"
-        class="relative mx-auto aspect-[234/42] w-4/5"
+        class="relative mx-auto aspect-[174/42] w-3/5"
       >
         <Show when={lodger}>
           <WordmarkLodger
@@ -226,7 +128,7 @@ function WordmarkLodger(props: {
   return (
     <div ref={stage} class="absolute">
       <div ref={flat} data-slot="wordmark-flat" class="absolute inset-0">
-        <svg viewBox="0 0 234 42" fill="none" class="block size-full overflow-visible">
+        <svg viewBox="0 0 174 42" fill="none" class="block size-full overflow-visible">
           <For each={LETTERS}>
             {(item, i) => (
               <g ref={(el) => (letters[i()] = el)}>
@@ -237,8 +139,8 @@ function WordmarkLodger(props: {
                 <Show when={i() === LETTERS.length - 1}>
                   <rect
                     ref={notch}
-                    x="224.6"
-                    y="8.6"
+                    x="168.6"
+                    y="7.1"
                     width="3.8"
                     height="3.8"
                     fill="var(--v2-background-bg-base)"
@@ -249,14 +151,14 @@ function WordmarkLodger(props: {
             )}
           </For>
         </svg>
-        <svg viewBox="0 0 234 42" fill="none" class="wordmark-shimmer absolute inset-0 size-full overflow-visible">
+        <svg viewBox="0 0 174 42" fill="none" class="wordmark-shimmer absolute inset-0 size-full overflow-visible">
           <For each={LETTERS}>{(item) => <path d={item.stem} fill="currentColor" />}</For>
         </svg>
       </div>
       <svg
         ref={svg}
         data-slot="wordmark-lodger"
-        viewBox="0 0 234 42"
+        viewBox="0 0 174 42"
         class="absolute inset-0 size-full overflow-visible"
       >
         <line ref={neck} stroke="var(--lodger-body)" stroke-linecap="round" style={{ opacity: 0 }} />
@@ -407,11 +309,11 @@ function mountLodger(
 
     if (!l.width) return
     const s = parts.box.closest('[data-component="new-session"]')?.getBoundingClientRect()
-    const pitch = Math.max(3, Math.round(l.width / 78))
+    const pitch = Math.max(3, Math.round(l.width / 58))
 
     const x = s
-      ? Math.round(l.left - s.left + (l.width - pitch * 78) / 2) - (l.left - s.left)
-      : (l.width - pitch * 78) / 2
+      ? Math.round(l.left - s.left + (l.width - pitch * 58) / 2) - (l.left - s.left)
+      : (l.width - pitch * 58) / 2
 
     const y = s
       ? Math.round(l.top - s.top + (l.height - pitch * 14) / 2) - (l.top - s.top)
@@ -419,12 +321,12 @@ function mountLodger(
 
     parts.stage.style.left = `${x}px`
     parts.stage.style.top = `${y}px`
-    parts.stage.style.width = `${pitch * 78}px`
+    parts.stage.style.width = `${pitch * 58}px`
     parts.stage.style.height = `${pitch * 14}px`
     measure()
   }
 
-  // Moves the interactive hit box between the "e" counter (when hidden) and HOME (when perched beside the board).
+  // Moves the interactive hit box between the "I" recess (when hidden) and HOME (when perched beside the board).
   const placeGrip = (where: string) => {
     if (where === "none") {
       parts.grip.style.display = "none"
@@ -433,7 +335,7 @@ function mountLodger(
     }
 
     parts.grip.style.display = ""
-    const box = where === "hidden" ? { x: 213, y: 8, w: 18, h: 14 } : { x: 234, y: 18, w: 24, h: 24 }
+    const box = where === "hidden" ? { x: 158, y: 8, w: 18, h: 16 } : { x: 174, y: 18, w: 24, h: 24 }
     parts.grip.style.left = `${(box.x / W) * 100}%`
     parts.grip.style.top = `${(box.y / H) * 100}%`
     parts.grip.style.width = `${(box.w / W) * 100}%`
@@ -1194,24 +1096,3 @@ function mountLodger(
     },
   }
 }
-
-// Runs each cue whose time has come, from the first one not yet run, and returns how many have run.
-function runCues(cues: readonly { at: number; run: () => void }[], from: number, t: number) {
-  let cue = from
-
-  while (cue < cues.length && t >= cues[cue].at) cues[cue++].run()
-
-  return cue
-}
-
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t
-
-const clamp = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v))
-
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
-
-const seg = (t: number, from: number, to: number) => clamp01((t - from) / (to - from))
-
-const easeOut = (t: number) => 1 - (1 - t) ** 3
-
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)

@@ -30,7 +30,7 @@ export function ConfettiRocket({
       <Confetti
         width={width}
         height={height}
-        colors={["#8B5CF6", "#EC4899", "#3B82F6", "#10B981", "#F59E0B"]}
+        colors={["#09090b", "#27272a", "#52525b", "#a1a1aa", "#e4e4e7", "#ffffff"]}
         numberOfPieces={180}
         gravity={0.14}
         tweenDuration={5000}
@@ -57,7 +57,7 @@ export function ConfettiRocket({
           >
             <div className="w-full h-full bg-gradient-to-t from-orange-500 to-transparent rounded-full blur-[0.5px]" />
           </motion.div>
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-cyan-300 rounded-full border-2 border-white shadow-sm" />
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-zinc-300 rounded-full border-2 border-white shadow-sm" />
         </div>
       </motion.div>
     </>

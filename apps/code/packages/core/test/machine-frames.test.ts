@@ -790,7 +790,7 @@ for (const protocol of [2, 4]) {
             : '{"type":"hello-refused","reason":"protocol-mismatch","minProtocol":3,"maxProtocol":3}',
         )
         expect(carrier.sent.byHome).toHaveLength(3)
-        const update = protocol < 3 ? "update mai-worker on that machine" : "update mAI Code on this server"
+        const update = protocol < 3 ? "update mai-worker on that machine" : "update mAICLI on this server"
         expect(JSON.stringify(logs)).toContain(
           `Refused machine version-test: worker speaks protocol ${protocol}, this server needs 3; ${update}`,
         )

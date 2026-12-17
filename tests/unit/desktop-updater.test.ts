@@ -9,13 +9,16 @@ const asset = (name: string, size: number) => ({
 
 const assets = [
   asset("latest.yml", 100),
+  asset("maicli-desktop-win32-x64.exe", 120_000_000),
   asset("mai-code-desktop-win32-x64.exe", 120_000_000),
   asset("mAI-win-x64-0.9.1.exe", 125_000_000),
   asset("mAI-0.9.1-win-x64-portable.exe", 125_000_000),
   asset("mAI-Coder-0.9.1-x64.exe", 120_000_000),
+  asset("maicli-desktop-darwin-arm64.dmg", 110_000_000),
   asset("mai-code-desktop-darwin-arm64.dmg", 110_000_000),
   asset("mAI-0.9.1.dmg", 110_000_000),
   asset("mAI-0.9.1-arm64.dmg", 110_000_000),
+  asset("maicli-desktop-linux-x64.AppImage", 115_000_000),
   asset("mai-code-desktop-linux-x64.AppImage", 115_000_000),
   asset("mAI-0.9.1.AppImage", 115_000_000),
   asset("mai-desktop_0.9.1_amd64.deb", 90_000_000),
@@ -31,7 +34,7 @@ function selectFor(platform: string, arch: string) {
 }
 
 describe("updater bureau", () => {
-  it("sélectionne l'installateur Windows sans confondre avec Coder ou mAI Code", () => {
+  it("sélectionne l'installateur Windows sans confondre avec Coder, mAI Code ou mAICLI", () => {
     expect(selectFor("win32", "x64")?.name).toBe("mAI-win-x64-0.9.1.exe");
   });
 

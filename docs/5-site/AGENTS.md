@@ -39,9 +39,8 @@ Le layout racine `app/(chat)/site/layout.tsx` enveloppe l'ensemble des pages du 
 - Ne jamais ajouter `export const runtime = "nodejs"`, `export const dynamic = "force-dynamic"` ni de `revalidate` obsolètes dans les routes ou pages sous `app/(chat)/site/`.
 - Ces directives déclenchent des erreurs bloquantes avec Turbopack et `cacheComponents: true`.
 
-### Règle n° 7 — Deux runtimes: ne jamais importer les modules Deno racine
-- Les fichiers TypeScript à la racine du dépôt (`email.ts`, `main.ts`, etc.) sont réservés au runtime Deno/Val Town (`npm:nodemailer`...).
-- Les modules Next.js du site doivent importer le service compatible Node depuis `@/lib/site/email`, **jamais** depuis `@/email`.
+### Règle n° 7 — E-mails du Site
+- Les modules Next.js du site doivent utiliser le service compatible Node depuis `@/lib/site/email`.
 
 ### Règle n° 8 — Mode sombre: piloté par `html.dark`, écrit dans la source
 - Le Site n'a pas de thème parallèle. `components/site/theme-sync.tsx` recopie le thème résolu de l'hôte (next-themes) en classes `dark` + `data-md-theme` sur `.site-root`; `@mdevs/ui` prend alors ses jetons sombres.

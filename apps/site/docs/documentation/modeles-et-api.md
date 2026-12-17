@@ -1,0 +1,43 @@
+---
+title: Modèles d'IA mAI (Cloud, Locaux & API)
+description: Vue d'ensemble des séries mAI-3, mAI-2.5, mAI-2 et des modèles locaux / hybrides (Ollama, Hugging Face, Instabox).
+category: Modèles d'IA
+order: 1
+---
+
+# Modèles d'IA mAI
+
+La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu'à **1M tokens**) et des modèles **Open Source / Locaux** optimisés pour **Ollama**, **Hugging Face** et **Instabox**. Consultez les fiches détaillées sur la page [Modèles](/models).
+
+## Série mAI-3 (Cloud & Open Source)
+
+| Modèle | Alias API | Usage principal | Contexte / Sortie max | Disponibilité |
+|---|---|---|---|---|
+| **mAI-3-Opal** | `mai-3-opal` | Raisonnement complexe, architecture logicielle et missions critiques | `1M` / `256K` | Cloud (Plus / Pro / Max) |
+| **mAI-3-Apex** | `mai-3-apex` | Hautes performances à coût maîtrisé, code & analyse | `1M` / `256K` | Cloud (Plus / Pro / Max) |
+| **mAI-3-Omni** | `mai-3-omni` | Modèle Cloud agile, vision, outils et tâches quotidiennes | `1M` / `128K` | Cloud gratuit & payants |
+| **mAI-3-OSS** *(4B)* | `mAI-3-OSS` | Modèle ouvert polyvalent, réflexion légère, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants |
+| **mAI-3-Coder-OSS** *(4B)* | `mAI-3-Coder-OSS` | Spécialisé code multi-langages, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants |
+| **mAI-3-Omni-OSS** *(2B)* | `mAI-3-Omni-OSS` | Ultra-rapide, vision & outils pour usages quotidiens | `256K` / `32K` | Local (Ollama / HF) + Cloud gratuit |
+
+## Série mAI-2.5 & mAI-2 (Cloud)
+
+| Modèle | Alias API | Points forts | Contexte / Sortie max |
+|---|---|---|---|
+| **mAI-2.5-Opal** | `mai-2.5-opal` | Intelligence cognitive avancée, code et computer use | `1M` / `384K` |
+| **mAI-2.5-Apex** | `mai-2.5-apex` | Rigueur analytique, audit de sécurité et ingénierie | `1M` / `256K` |
+| **mAI-2.5-Omni** | `mai-2.5-omni` | Exécution rapide, polyvalence quotidienne et automatisation | `1M` / `128K` |
+| **mAI-2** | `mai-2` | Modèle phare équilibré de génération mAI-2 | `1M` / `384K` |
+| **mAI-2-Mini** | `mai-2-mini` | Latence réduite pour tâches courantes | `1M` / `128K` |
+
+## Modèles locaux & hybrides (mAI-1.5, mAI-1.2, mAI-1)
+
+- **Gamme mAI-1.5** : `mAI-1.5-Light` (4B), `mAI-1.5-Apex` (9B), `mAI-1.5-Opal` (27B), contexte `256K`, vision multimodale, raisonnement et appel d'outils.
+- **Gammes mAI-1.2 & mAI-1** : déclinaisons `Light`, `Apex`, `Opal` et `mAI-1` exécutables **100 % localement** via Ollama (`ollama run mDevsLabs/…`) ou en cloud hybride via **Instabox** (les versions `Light` restent gratuites pour tous les forfaits).
+
+## Choisir le bon modèle
+
+- **Raisonnement complexe, refactoring massif, computer use** : privilégiez **mAI-3-Opal** ou **mAI-2.5-Opal**.
+- **Développement rapide et revues de code** : **mAI-3-Apex**, **mAI-3-Coder-OSS** ou **mAI-2.5-Apex**.
+- **Usage quotidien gratuit & latence minimale** : **mAI-3-Omni** (Cloud) ou **mAI-3-Omni-OSS** (local 2B / Cloud gratuit).
+- **Confidentialité stricte hors-ligne** : **mAI-3-OSS** / **mAI-1.5-Opal** via Ollama en local.

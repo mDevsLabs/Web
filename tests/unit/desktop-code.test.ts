@@ -47,7 +47,13 @@ describe("mAI Desktop — intégration mAI Code (apps/code) et CLI (@mdevs/cli)"
       "/res/code/app.mai.officiel.code"
     );
     expect(resolveCodeExecutableCandidates("/res/code", "win32")).toContain(
+      path.join("/res/code", "mAICLI.exe")
+    );
+    expect(resolveCodeExecutableCandidates("/res/code", "win32")).toContain(
       path.join("/res/code", "mAI Code.exe")
+    );
+    expect(resolveCodeExecutableCandidates("/res/code", "darwin")).toContain(
+      path.join("/res/code", "mAICLI.app", "Contents", "MacOS", "mAICLI")
     );
     expect(resolveCodeExecutableCandidates("/res/code", "darwin")).toContain(
       path.join("/res/code", "mAI Code.app", "Contents", "MacOS", "mAI Code")

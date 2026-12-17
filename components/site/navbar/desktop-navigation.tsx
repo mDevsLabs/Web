@@ -135,8 +135,8 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
                             aria-expanded={isNestedOpen}
                             className={`px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all flex items-center justify-between gap-2 ${
                               isSubActive
-                                ? "bg-purple-50 text-purple-600 font-extrabold shadow-2xs"
-                                : "text-slate-700 hover:bg-purple-50/70 hover:text-purple-700"
+                                ? "bg-zinc-50 text-zinc-900 font-extrabold shadow-2xs"
+                                : "text-slate-700 hover:bg-zinc-50/70 hover:text-zinc-800"
                             }`}
                             href={subitem.href}
                             onClick={closeAll}
@@ -162,8 +162,8 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
                                 <Link
                                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                                     pathname === nested.href
-                                      ? "bg-purple-50 text-purple-600 font-extrabold shadow-2xs"
-                                      : "text-slate-700 hover:bg-purple-50/70 hover:text-purple-700"
+                                      ? "bg-zinc-50 text-zinc-900 font-extrabold shadow-2xs"
+                                      : "text-slate-700 hover:bg-zinc-50/70 hover:text-zinc-800"
                                   }`}
                                   href={nested.href}
                                   key={nested.name}
@@ -182,8 +182,8 @@ export function DesktopNavigation({ pathname }: { pathname: string }) {
                       <Link
                         className={`px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
                           isSubActive
-                            ? "bg-purple-50 text-purple-600 font-extrabold shadow-2xs"
-                            : "text-slate-700 hover:bg-purple-50/70 hover:text-purple-700"
+                            ? "bg-zinc-50 text-zinc-900 font-extrabold shadow-2xs"
+                            : "text-slate-700 hover:bg-zinc-50/70 hover:text-zinc-800"
                         }`}
                         href={subitem.href}
                         key={subitem.name}

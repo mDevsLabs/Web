@@ -3,8 +3,8 @@
  * VIBE — APPLICATION LOCALE (lib/vibe/server/api/local-app.ts)
  * ============================================================================
  *
- * Une seule app Hono, en mémoire, qui remplace `https://mai.val.run`. Aucun
- * appel réseau sortant : les handlers portés (`backend/`) parlent directement
+ * Une seule app Hono, en mémoire, pour les routes Vibe. Aucun
+ * appel réseau sortant : les handlers (`backend/`) parlent directement
  * au Neon partagé via `getDb()`.
  *
  * Ordre d'enregistrement, identique à `main.ts` :

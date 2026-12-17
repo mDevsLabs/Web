@@ -16,7 +16,7 @@ describe("desktop native translations", () => {
     const { dict } = await import("./fr")
     const bundle = createDesktopNativeBundle("fr", (key) => dict[key] ?? DESKTOP_NATIVE_FRENCH[key])
 
-    expect(bundle.messages["desktop.menu.app"]).toBe("mAI Code")
+    expect(bundle.messages["desktop.menu.app"]).toBe("mAICLI")
     expect(bundle.messages["desktop.menu.installCli"]).toBe("Installer la CLI…")
     expect(bundle.messages["desktop.menu.supportForum"]).toBe("Forum d’entraide")
     expect(bundle.messages["desktop.cli.installed.title"]).toBe("CLI installée")

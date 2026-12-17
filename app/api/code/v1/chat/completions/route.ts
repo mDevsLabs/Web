@@ -7,8 +7,10 @@ import {
   getInstaboxBaseUrl,
   hasInstaboxApiKey,
 } from "@/lib/ai/instabox-client";
+import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import type { ChatModel } from "@/lib/ai/models";
 import { fetchModelsForUser, fetchUserModels } from "@/lib/ai/models.server";
+import { isHiddenBackingModelId } from "@/lib/ai/openrouter-models";
 import {
   fetchWithModelCallTimeout,
   MAI_BACKING_MODELS,
@@ -17,6 +19,7 @@ import {
   resolveOpenRouterModelId,
 } from "@/lib/ai/providers";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
+import { ensureUsageIncluded } from "@/lib/ai/usage-accounting";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceChatRateLimit, enforceWeeklyTokenQuota } from "@/lib/chat/auth";
@@ -24,7 +27,6 @@ import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { forwardOpenAiCompatibleResponse } from "@/lib/code/chat-proxy";
 import { ChatbotError } from "@/lib/errors";
 import { RateLimitUnavailableError } from "@/lib/ratelimit";
-import { ensureUsageIncluded } from "@/usage-accounting";
 
 export const maxDuration = 300;
 
@@ -140,6 +142,16 @@ export async function POST(request: Request) {
     );
   }
 
+  if (isHiddenBackingModelId(requestedModel)) {
+    return openAiStyleError(
+      `Le modèle « ${requestedModel} » est introuvable dans le catalogue mAI.`,
+      "model_not_found",
+      "invalid_request_error",
+      400,
+      "model"
+    );
+  }
+
   // Vérification du catalogue & du forfait en amont (fail-closed).
   const [fullCatalog, userModels] = await Promise.all([
     fetchUserModels({ tier: "max" }),
@@ -171,7 +183,7 @@ export async function POST(request: Request) {
 
   if (!allowedByTier) {
     return openAiStyleError(
-      `Le modèle « ${effectiveModelId} » nécessite un forfait payant mAI (Plus, Pro ou Max). Choisissez un modèle gratuit (mAI-2, mAI-2-Mini, mAI-2.5-Omni) ou passez à un forfait supérieur.`,
+      `Le modèle « ${effectiveModelId} » nécessite un forfait payant mAI (Plus, Pro ou Max). Choisissez un modèle gratuit (mAI-3-Omni, mAI-3-Omni-OSS, mAI-2, mAI-2-Mini, mAI-2.5-Omni) ou passez à un forfait supérieur.`,
       "model_access_denied",
       "permission_error",
       403,
@@ -214,10 +226,16 @@ export async function POST(request: Request) {
             "Ce modèle souverain local est temporairement indisponible sur cette instance.",
         });
       }
-      const instaboxBody = ensureUsageIncluded({
-        ...safeBody,
-        model: effectiveModelId,
-      });
+      const instaboxBody = ensureUsageIncluded(
+        injectMaiIdentityPrompt(
+          {
+            ...safeBody,
+            model: effectiveModelId,
+          },
+          effectiveModelId,
+          "openai"
+        )
+      );
       const upstream = await fetchWithModelCallTimeout(
         `${getInstaboxBaseUrl()}/chat/completions`,
         {

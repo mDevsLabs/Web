@@ -99,6 +99,11 @@ export const Plugin = {
               if (agent === undefined) return yield* new ToolFailure({ message: `Unknown agent: ${input.agent}` })
               if (agent.mode === "primary")
                 return yield* new ToolFailure({ message: `Agent ${input.agent} cannot run as a subagent` })
+              // Le sous-agent hérite des RESTRICTIONS de son parent (deny/ask),
+              // jamais de ses autorisations. Un enfant lancé depuis Plan ne peut
+              // donc ni éditer ni exécuter de shell, même si son propre agent
+              // les autorise par ailleurs.
+              const parentAgent = yield* agents.resolve(parent.agent)
               yield* permission
                 .assert({
                   action: name,
@@ -140,6 +145,9 @@ export const Plugin = {
               }
 
               const model = override ?? agent.model ?? parent.model
+              const inheritedRestrictions = [...(parentAgent?.permissions ?? []), ...(parent.permissions ?? [])].filter(
+                (rule) => rule.effect !== "allow",
+              )
               const child =
                 existing ??
                 (yield* sessions
@@ -154,6 +162,19 @@ export const Plugin = {
                       (error) => new ToolFailure({ message: `Parent session not found: ${context.sessionID}`, error }),
                     ),
                   ))
+
+              // Seul un nouvel enfant reçoit l'héritage : une session existante
+              // garde les permissions qu'elle a déjà.
+              if (existing === undefined && inheritedRestrictions.length > 0) {
+                yield* sessions
+                  .setPermissions({ permissions: inheritedRestrictions, sessionID: child.id })
+                  .pipe(
+                    Effect.mapError(
+                      (error) =>
+                        new ToolFailure({ message: `Failed to inherit parent permissions for ${child.id}`, error }),
+                    ),
+                  )
+              }
 
               // A child that is not draining yet must be admitted without waking: the job's resume
               // owns the start, so the period cannot run before its boundary is registered.

@@ -347,7 +347,7 @@ const fingerprint = Effect.map(Effect.serviceOption(App.Service), (app) =>
 )
 
 const lost = (runID: string) =>
-  new ToolError({ message: `Script ${runID} was lost: its saved state is gone or from another mAI Code build.` })
+  new ToolError({ message: `Script ${runID} was lost: its saved state is gone or from another mAICLI build.` })
 
 /** A saved run this build can resume. */
 type Resumable = {

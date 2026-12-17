@@ -1,8 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { listSpeechModelsFromDb } from "@/lib/ai/catalog/media-models";
+import { ModelAccessError } from "@/lib/ai/openrouter-models";
 import { logError } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
-import { ModelAccessError } from "@/openrouter-models";
 
 export async function GET(_req: NextRequest) {
   try {

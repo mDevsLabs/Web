@@ -34,7 +34,7 @@ export const dict = {
   "dialog.model.empty": "Aucun résultat de modèle",
   "dialog.model.manage": "Gérer les modèles",
   "dialog.model.manage.description": "Personnalisez les modèles qui apparaissent dans le sélecteur.",
-  "dialog.model.unpaid.freeModels.title": "Modèles gratuits fournis par mAI Code",
+  "dialog.model.unpaid.freeModels.title": "Modèles gratuits fournis par mAICLI",
   "dialog.model.unpaid.addMore.title": "Ajouter plus de modèles de comptes populaires",
   "dialog.model.unpaid.viewMoreProviders": "Voir plus de comptes",
   "dialog.provider.viewAll": "Voir plus de comptes",
@@ -86,7 +86,7 @@ export const dict = {
   "error.page.action.checking": "Vérification…",
   "error.page.action.checkUpdates": "Vérifier les mises à jour",
   "error.page.action.updateTo": "Mettre à jour vers {{version}}",
-  "error.page.report.prefix": "Veuillez signaler cette erreur à l'équipe mAI Code",
+  "error.page.report.prefix": "Veuillez signaler cette erreur à l'équipe mAICLI",
   "error.page.report.discord": "sur Discord",
   "error.page.version": "Version : {{version}}",
   "error.dev.rootNotFound":
@@ -103,7 +103,7 @@ export const dict = {
   "error.chain.modelNotFound": "Modèle introuvable : {{provider}}/{{model}}",
   "error.chain.checkConfig": "Vérifiez les noms de compte et de modèle dans votre configuration (mai.json)",
   "error.chain.mcpFailed":
-    "Le serveur MCP \"{{name}}\" a échoué. Notez qu'mAI Code ne prend pas encore en charge l'authentification MCP.",
+    'Le serveur MCP "{{name}}" a échoué. Notez que mAICLI ne prend pas encore en charge l\'authentification MCP.',
   "error.chain.providerAuthFailed": "Échec de l'authentification du compte ({{provider}}) : {{message}}",
   "error.chain.providerInitFailed":
     'Échec de l\'initialisation du compte "{{provider}}". Vérifiez les identifiants et la configuration.',
@@ -191,13 +191,13 @@ export const dict = {
   "voice.captions.hide": "Masquer les sous-titres",
   "voice.connecting": "Connexion…",
   "voice.you": "Vous :",
-  "voice.assistant": "mAI Code :",
+  "voice.assistant": "mAICLI :",
   "voice.failure.unavailable": "Les appels vocaux nécessitent une clé API OpenAI sur ce serveur.",
   "voice.failure.microphone": "L’accès au microphone est nécessaire pour appeler.",
   "voice.failure.dropped": "L’appel a été interrompu.",
   "voice.failure.connection": "Impossible de connecter l’appel.",
   "dialog.provider.title": "Intégrations",
-  "dialog.provider.description": "Connectez des services pour qu’mAI Code puisse les utiliser.",
+  "dialog.provider.description": "Connectez des services pour que mAICLI puisse les utiliser.",
   "dialog.provider.group.services": "Services",
   "dialog.provider.environmentOnly": "Environnement uniquement",
   "dialog.provider.signInRequired": "Connexion requise →",
@@ -235,7 +235,7 @@ export const dict = {
   "dialog.mcp.signIn": "Se connecter",
   "dialog.mcp.signIn.open": "Se connecter à {{name}}",
   "dialog.mcp.signIn.description":
-    "Votre navigateur s’ouvre pour que vous puissiez vous connecter à {{name}}. S’il ne peut pas joindre la machine qui exécute mAI Code, collez ci-dessous l’URL vers laquelle il a été redirigé.",
+    "Votre navigateur s’ouvre pour que vous puissiez vous connecter à {{name}}. S’il ne peut pas joindre la machine qui exécute mAICLI, collez ci-dessous l’URL vers laquelle il a été redirigé.",
   "dialog.mcp.signIn.syncFailed": "Connecté, mais impossible d’actualiser {{name}} : {{error}}",
   "dialog.mcp.error.details":
     "Serveur MCP : {{name}}\nStatut : échec\nConfiguration : mcp.servers.{{name}}\nErreur : {{error}}",

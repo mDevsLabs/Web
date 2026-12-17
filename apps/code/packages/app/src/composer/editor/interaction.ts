@@ -367,7 +367,7 @@ export function createComposerEditor(input: {
   const commandList = useFilteredList<ComposerSuggestion>({
     items: () => input.commands(),
     key: (item) => item.id,
-    filterKeys: ["trigger", "title"],
+    filterKeys: ["trigger", "aliasesText", "title"],
   })
 
   const list = () => (state.popover.type === "context" ? contextList : commandList)

@@ -6,6 +6,7 @@
  * ============================================================================
  */
 
+import { ThemeProvider as MdevsThemeProvider } from "@mdevs/ui/primitives/theme-provider";
 import type React from "react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
@@ -685,7 +686,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
         ref={rootRef}
         suppressHydrationWarning
       >
-        {children}
+        <MdevsThemeProvider
+          className="contents"
+          glass={true}
+          theme={resolvedTheme}
+        >
+          {children}
+        </MdevsThemeProvider>
       </div>
     </ThemeContext.Provider>
   );

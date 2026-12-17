@@ -110,9 +110,7 @@ export function formatMachineDetails(status: MachineStatus) {
   if (reason.type === "protocol-error")
     return "le worker a envoyé un premier message illisible par ce serveur ; mettez à jour mai-worker sur cette machine"
   const update =
-    reason.worker < reason.server
-      ? "mettez à jour mai-worker sur cette machine"
-      : "mettez à jour mAI Code sur ce serveur"
+    reason.worker < reason.server ? "mettez à jour mai-worker sur cette machine" : "mettez à jour mAICLI sur ce serveur"
   return `le worker utilise le protocole ${reason.worker}, ce serveur requiert ${reason.server} ; ${update}`
 }
 

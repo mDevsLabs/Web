@@ -1,9 +1,9 @@
 import "server-only";
 
 import bcrypt from "bcryptjs";
-import { checkPasswordPolicy } from "@/auth-password-policy";
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
 import {
   generateVerificationCode,
   verifyVerificationCode,

@@ -56,7 +56,7 @@ export function GithubActivity({ repo, title = "Activité Récente" }: { repo?: 
   return (
     <div className="w-full bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl p-6 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]">
       <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-slate-900">
-        <GitCommit className="w-5 h-5 text-purple-500" />
+        <GitCommit className="w-5 h-5 text-zinc-700" />
         {title}
       </h3>
       <div className="flex flex-col gap-3 min-h-[100px]">
@@ -66,7 +66,7 @@ export function GithubActivity({ repo, title = "Activité Récente" }: { repo?: 
           </div>
         ) : items.length > 0 ? items.map((item: any) => (
           <a key={item.id} href={item.url} target="_blank" rel="noreferrer" className="group flex flex-col gap-1 text-sm p-3 rounded-2xl hover:bg-white/60 transition-colors">
-            <span className="font-medium text-slate-800 group-hover:text-purple-600 transition-colors line-clamp-1">{item.message}</span>
+            <span className="font-medium text-slate-800 group-hover:text-zinc-900 transition-colors line-clamp-1">{item.message}</span>
             <span className="text-xs text-slate-500">{formatDisplayDate(item.date, { day: 'numeric', month: 'short', hour: '2-digit', minute:'2-digit' })} • par {item.author}</span>
           </a>
         )) : (

@@ -17,7 +17,7 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self' 'unsafe-inline' https://cdn.botpress.cloud",
   "img-src 'self' data: blob: https://upload.fs.fr https://avatars.githubusercontent.com https://s3.z1storage.com https://*.s3.z1storage.com https://*.r2.dev https://cdn.botpress.cloud https://files.bpcontent.cloud",
   "font-src 'self' data:",
-  "connect-src 'self' https://mai.val.run https://mai.instatus.com https://cdn.botpress.cloud https://files.bpcontent.cloud https://*.botpress.cloud wss://*.botpress.cloud",
+  "connect-src 'self' https://mai.instatus.com https://cdn.botpress.cloud https://files.bpcontent.cloud https://*.botpress.cloud wss://*.botpress.cloud",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://cdn.botpress.cloud",
   "worker-src 'self' blob:",
 ].join("; ");

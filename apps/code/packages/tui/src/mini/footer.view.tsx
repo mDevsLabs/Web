@@ -121,6 +121,7 @@ type RunFooterViewProps = {
   onLayout: (input: { route: FooterPromptRoute; subagentRows: number }) => void
   onStatus: (text: string) => void
   onMiniSettingChange: (change: MiniSettingChange) => void | Promise<void>
+  authenticated?: () => boolean
   onSubagentSelect?: (sessionID: string | undefined) => void
   onSubagentInterrupt?: (sessionID: string) => void
 }
@@ -368,6 +369,7 @@ export function RunFooterView(props: RunFooterViewProps) {
     agents: props.agents,
     references: props.references,
     commands: props.commands,
+    authenticated: props.authenticated,
     state: props.state,
     view: promptView,
     prompt,

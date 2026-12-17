@@ -80,7 +80,7 @@ export const preferApplicationEnvironment = Effect.sync(() => {
     MAI_CODE_EXPERIMENTAL_FILEWATCHER: "true",
     MAI_CODE_CLIENT: "desktop",
   })
-  // Garantit qu'aucune clé API fournisseur tierce du shell utilisateur ne fuie dans mAI Code ni ses sous-processus.
+  // Garantit qu'aucune clé API fournisseur tierce du shell utilisateur ne fuie dans mAICLI ni ses sous-processus.
   sanitizeThirdPartyProviderEnv(process.env)
   const handoff = readSessionTokenFromHandoff({ argv: process.argv.slice(1), env: process.env })
   if (handoff.valid && handoff.token) {
@@ -94,8 +94,10 @@ export const prepareDesktop = Effect.gen(function* () {
   const path = yield* Path.Path
   const paths = yield* DesktopPaths.resolve
 
-  if (app.isPackaged || process.env.MAI_CODE_DESKTOP_DISABLE_PROTOCOL_REGISTRATION !== "1")
+  if (app.isPackaged || process.env.MAI_CODE_DESKTOP_DISABLE_PROTOCOL_REGISTRATION !== "1") {
+    app.setAsDefaultProtocolClient("maicli")
     app.setAsDefaultProtocolClient("mai-code")
+  }
   const runFork = Effect.runForkWith(yield* Effect.context())
   setProtocolReporter((level, message, data) =>
     runFork(scoped("protocol", level === "error" ? Effect.logError(message, data) : Effect.logWarning(message, data))),

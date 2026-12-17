@@ -1,6 +1,4 @@
-// Le catalogue est importé depuis `lib/`. Le fichier racine `maiModels.ts` est
-// volontairement hors Git (c'est la copie Val Town) : l'importer ici rendait le
-// build impossible sur toute machine qui ne l'a pas encore récupéré.
+// Le catalogue est importé depuis `lib/`.
 import { maiModelsList } from "@/lib/mai-models";
 
 export type ConfigTab = "openai" | "python" | "google" | "anthropic" | "curl";
@@ -26,7 +24,7 @@ export function getConfigBaseUrl(hostTarget: ConfigHostTarget): string {
       return "http://localhost:3000/api";
     case "cloud":
     default:
-      return "https://mai.val.run";
+      return "https://mai-officiel.vercel.app/api/code/v1";
   }
 }
 

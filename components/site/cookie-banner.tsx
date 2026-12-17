@@ -1,12 +1,12 @@
 "use client";
 
 import {
-  CheckIcon as Check,
   CookieIcon as Cookie,
   LockIcon as Lock,
-  ShieldCheckIcon as ShieldCheck,
   XIcon as X,
 } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
+import { IconButton } from "@mdevs/ui/primitives/icon-button";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
@@ -30,13 +30,6 @@ export default function CookieBanner() {
     );
   }, [showBanner]);
 
-  const acceptAll = () => {
-    localStorage.setItem("mai_cookie_consent", "accepted");
-    document.cookie =
-      "mai_cookie_consent=accepted; path=/; max-age=31536000; SameSite=Lax";
-    setShowBanner(false);
-  };
-
   const acceptEssentialOnly = () => {
     localStorage.setItem("mai_cookie_consent", "essential");
     document.cookie =
@@ -56,50 +49,41 @@ export default function CookieBanner() {
         >
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-2xl bg-purple-100 border border-purple-200 text-purple-600 flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-9 h-9 rounded-2xl bg-zinc-100 border border-zinc-200 text-zinc-900 flex items-center justify-center shrink-0 shadow-xs">
                 <Cookie className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
-                  Gestion des Cookies &amp; Confidentialité
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <h3 className="font-extrabold text-sm text-slate-900">
+                  Cookies et confidentialité
                 </h3>
                 <p className="text-[11px] text-slate-500 font-medium">
                   mAI Services
                 </p>
               </div>
             </div>
-            <button
-              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-black/5 transition-colors cursor-pointer"
+            <IconButton
+              className="rounded-xl text-slate-400 hover:text-slate-700"
+              label="Fermer"
               onClick={acceptEssentialOnly}
               title="Fermer"
             >
               <X className="w-4 h-4" />
-            </button>
+            </IconButton>
           </div>
 
           <p className="text-xs text-slate-600 leading-relaxed mb-4 font-normal">
-            Nous utilisons des cookies essentiels et sécurisés pour maintenir
-            votre session de connexion, retenir vos préférences API et assurer
-            la protection de vos clés.
+            Nous utilisons uniquement les cookies nécessaires au fonctionnement
+            du site et à votre connexion.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-2">
-            <button
-              className="flex-1 py-2.5 px-4 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white text-xs font-bold transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-              onClick={acceptAll}
-            >
-              <Check className="w-3.5 h-3.5" />
-              Tout accepter
-            </button>
-            <button
-              className="py-2.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all border border-slate-200/80 flex items-center justify-center gap-1.5 cursor-pointer"
-              onClick={acceptEssentialOnly}
-            >
-              <Lock className="w-3.5 h-3.5" />
-              Essentiels uniquement
-            </button>
-          </div>
+          <Button
+            className="w-full rounded-2xl text-xs font-bold gap-1.5"
+            onClick={acceptEssentialOnly}
+            variant="soft"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            Nécessaires uniquement
+          </Button>
         </motion.div>
       )}
     </AnimatePresence>

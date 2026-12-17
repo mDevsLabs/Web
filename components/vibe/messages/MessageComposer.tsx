@@ -63,10 +63,10 @@ import {
   XIcon as X,
   ZapIcon as Zap,
 } from "@mdevs/icons";
+import { useToast } from "@mdevs/ui/primitives/toast-provider";
 import { motion } from "framer-motion";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
 import { ProfileAvatar } from "@/components/vibe/common/ProfileAvatar";
 import { htmlToPlainText } from "@/components/vibe/common/RichContent";
 import { ToolAutocomplete } from "@/components/vibe/layout/ToolAutocomplete";
@@ -265,6 +265,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
    * information autant que le contenu : on écrit rarement un message vide.
    */
   const [focused, setFocused] = useState(false);
+  const { notify } = useToast();
   /** Épinglage manuel de la barre de mise en forme (bouton « Aa »). */
   const [formattingPinned, setFormattingPinned] = useState(false);
   /** Mode rédaction : le composeur occupe l'écran. */
@@ -316,9 +317,10 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
       return;
     }
     if (quickReplies.length >= QUICK_REPLIES_MAX) {
-      toast.warning(
-        `Limite de ${QUICK_REPLIES_MAX} réponses rapides atteinte. Supprimez-en une.`
-      );
+      notify({
+        title: `Limite de ${QUICK_REPLIES_MAX} réponses rapides atteinte. Supprimez-en une.`,
+        tone: "warning",
+      });
       return;
     }
     const next = addQuickReply(quickReplies, {
@@ -326,8 +328,8 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
       text: messagePlain,
     });
     persistQuickReplies(next);
-    toast.success("Réponse rapide enregistrée.");
-  }, [messagePlain, persistQuickReplies, quickReplies, richInputRef]);
+    notify({ title: "Réponse rapide enregistrée.", tone: "success" });
+  }, [messagePlain, notify, persistQuickReplies, quickReplies, richInputRef]);
 
   const recallLastMessage = useCallback(() => {
     if (!lastSentText?.trim()) {

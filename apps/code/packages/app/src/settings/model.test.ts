@@ -229,9 +229,9 @@ test.each(["local", "dev", "beta", "prod", undefined] as const)("Recent availabi
   expect(recentSessionsAvailable("web", channel)).toBe(false)
 })
 
-test("font defaults are Inter and system monospace", () => {
+test("font defaults are Inter and JetBrains Mono", () => {
   expect(sansDefault).toBe("Inter")
-  expect(monoDefault).toBe("ui-monospace")
+  expect(monoDefault).toBe("JetBrains Mono")
 })
 
 test.each([
@@ -239,11 +239,11 @@ test.each([
   { name: "sans", family: sansFontFamily, font: "", prefix: '"Inter", ' },
   { name: "sans", family: sansFontFamily, font: "   ", prefix: '"Inter", ' },
   { name: "sans", family: sansFontFamily, font: "Custom Sans", prefix: '"Custom Sans", "Inter", ' },
-  { name: "mono", family: monoFontFamily, font: undefined, prefix: "ui-monospace, " },
-  { name: "mono", family: monoFontFamily, font: "", prefix: "ui-monospace, " },
-  { name: "mono", family: monoFontFamily, font: "   ", prefix: "ui-monospace, " },
-  { name: "mono", family: monoFontFamily, font: "Custom Mono", prefix: '"Custom Mono", ui-monospace, ' },
-  { name: "terminal", family: terminalFontFamily, font: undefined, prefix: "ui-monospace, " },
+  { name: "mono", family: monoFontFamily, font: undefined, prefix: '"JetBrains Mono", ' },
+  { name: "mono", family: monoFontFamily, font: "", prefix: '"JetBrains Mono", ' },
+  { name: "mono", family: monoFontFamily, font: "   ", prefix: '"JetBrains Mono", ' },
+  { name: "mono", family: monoFontFamily, font: "Custom Mono", prefix: '"Custom Mono", "JetBrains Mono", ' },
+  { name: "terminal", family: terminalFontFamily, font: undefined, prefix: '"JetBrains Mono", ' },
 ])("$name font family for $font starts with $prefix", ({ family, font, prefix }) => {
   expect(family(font)).toStartWith(prefix)
 })

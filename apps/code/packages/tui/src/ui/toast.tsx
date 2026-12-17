@@ -4,6 +4,10 @@ import { useTheme } from "../context/theme"
 import { useRenderer, useTerminalDimensions } from "@opentui/solid"
 import { SplitBorder } from "./border"
 import { TextAttributes } from "@opentui/core"
+import { useConfig } from "../config"
+import { tint } from "../theme/color"
+import { createAnimatable, tween } from "./animation"
+import { shouldAnimateTerminal } from "./shimmer-wave"
 import { errorMessage } from "../util/error"
 export type ToastOptions = {
   title?: string
@@ -24,9 +28,20 @@ function ToastSurface(props: {
   onActivate: () => void
 }) {
   const theme = useTheme()
+  const config = useConfig()
   const dimensions = useTerminalDimensions()
   const renderer = useRenderer()
   const [hovered, setHovered] = createSignal(false)
+  const animated = () => shouldAnimateTerminal(config.data.animations)
+  const borderGlow = createAnimatable(
+    { mix: animated() ? 1 : 0 },
+    { transition: tween({ duration: 350 }), enabled: animated },
+  )
+  borderGlow.jump({ mix: 0 })
+  const borderColor = () => {
+    const base = theme.text.feedback[props.toast.variant].base
+    return animated() ? tint(base, theme.text.base, borderGlow.value().mix * 0.45) : base
+  }
   const hover = (value: boolean) => {
     setHovered(value)
     props.onHover?.(value)
@@ -53,7 +68,7 @@ function ToastSurface(props: {
       maxWidth={Math.min(60, dimensions().width - 6)}
       justifyContent="center"
       alignItems="flex-start"
-      borderColor={theme.text.feedback[props.toast.variant].base}
+      borderColor={borderColor()}
       border={["left", "right"]}
       customBorderChars={SplitBorder.customBorderChars}
       renderAfter={function () {

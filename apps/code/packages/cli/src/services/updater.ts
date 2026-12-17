@@ -11,9 +11,39 @@ import { action, parseReleaseVersion, type Policy } from "./updater-action"
 
 export const methods = ["curl", "npm", "pnpm", "bun", "yarn", "vp", "brew", "winget"] as const
 
+export const AUTO_UPDATE_METHODS = new Set<Method>(["curl", "npm", "pnpm", "bun", "yarn", "brew"])
+
 export type Method = (typeof methods)[number]
-export type RunResult = { readonly type: "available" | "installed"; readonly version: string }
+export type RunResult = {
+  readonly type: "available" | "installed"
+  readonly version: string
+  readonly notes?: string
+  readonly htmlUrl?: string
+}
 export type CheckResult = RunResult | { readonly type: "unavailable"; readonly message: string }
+
+export interface DownloadProgress {
+  readonly downloadedBytes: number
+  readonly totalBytes?: number
+  readonly percent?: number
+}
+
+export interface CliRestartSpec {
+  readonly command: string
+  readonly args: ReadonlyArray<string>
+}
+
+let pendingCliRestart: CliRestartSpec | undefined
+
+export function schedulePendingCliRestart(spec: CliRestartSpec): void {
+  pendingCliRestart = spec
+}
+
+export function consumePendingCliRestart(): CliRestartSpec | undefined {
+  const next = pendingCliRestart
+  pendingCliRestart = undefined
+  return next
+}
 
 export interface ReleaseAsset {
   readonly name: string
@@ -126,15 +156,43 @@ export function resolveCliAssetName(
   return undefined
 }
 
-export function detectInstallMethod(execPath = process.execPath, argv1 = process.argv[1] ?? ""): Method | undefined {
-  const full = `${execPath} ${argv1}`.replaceAll("\\", "/").toLowerCase()
-  if (full.includes("/.pnpm/") || full.includes("pnpm")) return "pnpm"
+function safeRealpath(target: string): string {
+  if (!target) return ""
+  try {
+    return fs.realpathSync(target)
+  } catch {
+    return target
+  }
+}
+
+export function detectInstallMethod(
+  execPath = process.execPath,
+  argv1 = process.argv[1] ?? "",
+  env: Record<string, string | undefined> = process.env,
+): Method | undefined {
+  const override = env.MAI_INSTALL_METHOD?.trim().toLowerCase()
+  if (override && (methods as ReadonlyArray<string>).includes(override)) {
+    return override as Method
+  }
+
+  const realExec = safeRealpath(execPath)
+  const realArgv1 = safeRealpath(argv1)
+  const normalizedArgv1 = `${argv1} ${realArgv1}`.replaceAll("\\", "/").toLowerCase()
+  if (normalizedArgv1.includes("/src/index.ts") || normalizedArgv1.endsWith("src/index.ts")) {
+    return undefined
+  }
+
+  const full = `${execPath} ${realExec} ${argv1} ${realArgv1}`.replaceAll("\\", "/").toLowerCase()
+  if (full.includes("/.pnpm/") || full.includes("/pnpm/global/")) return "pnpm"
+  if (full.includes("/.bun/install/global/") || (full.includes("/.bun/") && full.includes("@mdevs/"))) return "bun"
+  if ((full.includes("/.yarn/") || full.includes("/yarn/global/")) && full.includes("@mdevs/")) return "yarn"
+  if (full.includes("/homebrew/") || full.includes("/linuxbrew/") || full.includes("/cellar/")) return "brew"
   // Le paquet s'appelait `@mdevs/mai-cli` avant 0.9.8 : une installation
   // existante doit encore être reconnue comme npm, sinon `mai upgrade`
   // basculerait sur le chemin « curl » et échouerait.
   if (full.includes("node_modules/@mdevs/cli") || full.includes("node_modules/@mdevs/mai-cli")) return "npm"
   const execBase = path.basename(execPath).toLowerCase()
-  const normalizedExec = execPath.replaceAll("\\", "/").toLowerCase()
+  const normalizedExec = `${execPath} ${realExec}`.replaceAll("\\", "/").toLowerCase()
   if (
     normalizedExec.includes("/.mai/bin/") ||
     (!full.includes("node_modules") && (execBase === "mai" || execBase === "mai.exe"))
@@ -142,6 +200,61 @@ export function detectInstallMethod(execPath = process.execPath, argv1 = process
     return "curl"
   }
   return undefined
+}
+
+export function cleanupStaleUpgradeBackups(dirs?: ReadonlyArray<string>): void {
+  const candidates = new Set<string>(
+    dirs ?? [path.dirname(path.resolve(process.execPath)), path.join(os.homedir(), ".mai", "bin")],
+  )
+  for (const dir of candidates) {
+    if (!dir) continue
+    try {
+      for (const entry of fs.readdirSync(dir)) {
+        if (/^\.?mai(?:\.exe)?\.(?:bak-|old)/.test(entry)) {
+          try {
+            fs.rmSync(path.join(dir, entry), { force: true })
+          } catch {
+            // Fichier encore verrouillé sous Windows : sera nettoyé au prochain lancement.
+          }
+        }
+      }
+    } catch {
+      // Dossier inexistant ou non lisible.
+    }
+  }
+}
+
+export function buildCliRestartSpec(input: {
+  readonly argv: ReadonlyArray<string>
+  readonly execPath?: string
+  readonly argv0?: string
+  readonly scriptPath?: string
+  readonly method?: Method
+  readonly sessionID?: string
+}): CliRestartSpec {
+  const execPath = input.execPath ?? process.execPath
+  const args = [...input.argv]
+  if (input.sessionID && !args.some((arg) => arg === "--session" || arg === "-s" || arg.startsWith("--session="))) {
+    const cleaned = args.filter((arg) => arg !== "--continue" && arg !== "-c")
+    cleaned.unshift("--session", input.sessionID)
+    args.splice(0, args.length, ...cleaned)
+  }
+  const scriptPath = input.scriptPath ?? process.argv[1]
+  const execBase = path.basename(execPath).toLowerCase()
+  if (
+    scriptPath &&
+    (input.method === "npm" ||
+      input.method === "pnpm" ||
+      input.method === "bun" ||
+      input.method === "yarn" ||
+      execBase === "node" ||
+      execBase === "node.exe" ||
+      execBase === "bun" ||
+      execBase === "bun.exe")
+  ) {
+    return { command: execPath, args: [scriptPath, ...args] }
+  }
+  return { command: execPath, args }
 }
 
 export function verifyArchiveIntegrity(
@@ -183,6 +296,8 @@ export async function fetchLatestMaiRelease(input?: {
       readonly version: string
       readonly tagName: string
       readonly htmlUrl: string
+      readonly notes?: string
+      readonly publishedAt?: string
       readonly assets: ReadonlyArray<ReleaseAsset>
     }
   | { readonly ok: false; readonly message: string }
@@ -207,6 +322,8 @@ export async function fetchLatestMaiRelease(input?: {
       tag_name?: unknown
       name?: unknown
       html_url?: unknown
+      body?: unknown
+      published_at?: unknown
       assets?: unknown
     }
     const tagRaw =
@@ -219,6 +336,8 @@ export async function fetchLatestMaiRelease(input?: {
       }
     }
     const htmlUrl = typeof payload.html_url === "string" ? payload.html_url : MAI_RELEASES_PAGE_URL
+    const notes = typeof payload.body === "string" && payload.body.trim() ? payload.body.trim() : undefined
+    const publishedAt = typeof payload.published_at === "string" ? payload.published_at : undefined
     const rawAssets = Array.isArray(payload.assets) ? payload.assets : []
     const assets: ReleaseAsset[] = rawAssets.flatMap((item) => {
       if (typeof item !== "object" || item === null) return []
@@ -232,7 +351,7 @@ export async function fetchLatestMaiRelease(input?: {
         },
       ]
     })
-    return { ok: true, version: semver, tagName: tagRaw, htmlUrl, assets }
+    return { ok: true, version: semver, tagName: tagRaw, htmlUrl, notes, publishedAt, assets }
   } catch {
     return {
       ok: false,
@@ -256,7 +375,7 @@ export async function checkMaiUpdateStatus(input?: {
   }
   const decision = action(currentVersion, latest.version, "notify")
   if (decision !== "none" && compareSemver(latest.version, currentVersion) > 0) {
-    return { type: "available", version: latest.version }
+    return { type: "available", version: latest.version, notes: latest.notes, htmlUrl: latest.htmlUrl }
   }
   return undefined
 }
@@ -268,6 +387,8 @@ export interface ApplyUpdateOptions {
   readonly platform?: string
   readonly arch?: string
   readonly openBrowser?: boolean
+  readonly allowFallbackDir?: boolean
+  readonly onProgress?: (progress: DownloadProgress) => void
 }
 
 function findExtractedBinary(dir: string, binName: string): string | undefined {
@@ -285,6 +406,46 @@ function findExtractedBinary(dir: string, binName: string): string | undefined {
   return undefined
 }
 
+async function readResponseWithProgress(
+  response: Response,
+  expectedSize: number | undefined,
+  onProgress?: (progress: DownloadProgress) => void,
+): Promise<Uint8Array> {
+  const headerLength = Number.parseInt(response.headers?.get?.("content-length") ?? "", 10)
+  const totalBytes = Number.isFinite(headerLength) && headerLength > 0 ? headerLength : expectedSize
+  if (!response.body || typeof response.body.getReader !== "function") {
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    onProgress?.({
+      downloadedBytes: bytes.byteLength,
+      totalBytes: totalBytes ?? bytes.byteLength,
+      percent: 100,
+    })
+    return bytes
+  }
+  const reader = response.body.getReader()
+  const chunks: Uint8Array[] = []
+  let downloadedBytes = 0
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    if (value && value.byteLength > 0) {
+      chunks.push(value)
+      downloadedBytes += value.byteLength
+      const percent =
+        totalBytes && totalBytes > 0 ? Math.min(100, Math.round((downloadedBytes / totalBytes) * 100)) : undefined
+      onProgress?.({ downloadedBytes, totalBytes, percent })
+    }
+  }
+  const merged = new Uint8Array(downloadedBytes)
+  let offset = 0
+  for (const chunk of chunks) {
+    merged.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  onProgress?.({ downloadedBytes, totalBytes: totalBytes ?? downloadedBytes, percent: 100 })
+  return merged
+}
+
 async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions): Promise<void> {
   const platform = options?.platform ?? process.platform
   const arch = options?.arch ?? process.arch
@@ -293,14 +454,30 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
     throw new Error(`Plateforme non prise en charge pour l’auto-mise à jour : ${platform}/${arch}`)
   }
 
-  const targetExec = path.resolve(options?.targetExecPath ?? process.execPath)
-  const targetDir = path.dirname(targetExec)
+  const binName = platform === "win32" ? "mai.exe" : "mai"
+  let targetExec = path.resolve(options?.targetExecPath ?? process.execPath)
+  let targetDir = path.dirname(targetExec)
   try {
     fs.accessSync(targetDir, fs.constants.W_OK)
   } catch {
-    throw new Error(
-      `Dossier « ${targetDir} » en lecture seule. Mettez à jour via mAI Desktop ou « curl -fsSL ${MAI_INSTALL_SCRIPT_URL} | bash ».`,
-    )
+    const fallbackDir = path.join(os.homedir(), ".mai", "bin")
+    const canFallback = options?.allowFallbackDir !== false && !options?.targetExecPath
+    if (canFallback) {
+      try {
+        fs.mkdirSync(fallbackDir, { recursive: true })
+        fs.accessSync(fallbackDir, fs.constants.W_OK)
+        targetDir = fallbackDir
+        targetExec = path.join(fallbackDir, binName)
+      } catch {
+        throw new Error(
+          `Dossier « ${targetDir} » en lecture seule. Mettez à jour via mAI Desktop ou « curl -fsSL ${MAI_INSTALL_SCRIPT_URL} | bash ».`,
+        )
+      }
+    } else {
+      throw new Error(
+        `Dossier « ${targetDir} » en lecture seule. Mettez à jour via mAI Desktop ou « curl -fsSL ${MAI_INSTALL_SCRIPT_URL} | bash ».`,
+      )
+    }
   }
 
   const release = await fetchLatestMaiRelease({
@@ -342,12 +519,9 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
   if (!archiveRes.ok) {
     throw new Error(`Téléchargement de ${assetName} impossible (HTTP ${archiveRes.status}).`)
   }
-  const archiveBytes = new Uint8Array(await archiveRes.arrayBuffer())
-  const integrity = verifyArchiveIntegrity(
-    archiveBytes,
-    manifestEntry.sha256,
-    typeof manifestEntry.size === "number" ? manifestEntry.size : asset.size,
-  )
+  const expectedSize = typeof manifestEntry.size === "number" ? manifestEntry.size : asset.size
+  const archiveBytes = await readResponseWithProgress(archiveRes, expectedSize, options?.onProgress)
+  const integrity = verifyArchiveIntegrity(archiveBytes, manifestEntry.sha256, expectedSize)
   if (!integrity.ok) {
     throw new Error(integrity.reason)
   }
@@ -398,9 +572,6 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
         fs.renameSync(targetExec, backupPath)
       }
       fs.renameSync(stagedPath, targetExec)
-      if (hadTarget && fs.existsSync(backupPath)) {
-        fs.rmSync(backupPath, { force: true })
-      }
     } catch (swapError) {
       fs.rmSync(stagedPath, { force: true })
       if (hadTarget && fs.existsSync(backupPath) && !fs.existsSync(targetExec)) {
@@ -411,6 +582,13 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
         }
       }
       throw swapError
+    }
+    if (hadTarget && fs.existsSync(backupPath)) {
+      try {
+        fs.rmSync(backupPath, { force: true })
+      } catch {
+        // Sous Windows le binaire en cours d'exécution reste verrouillé jusqu'à la sortie.
+      }
     }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true })
@@ -424,15 +602,21 @@ export async function applyMaiUpdate(
 ): Promise<void> {
   const clean = extractSemverFromTag(version)
   if (!clean) {
-    throw new Error(`Version de mise à jour mAI Code invalide : ${version}`)
+    throw new Error(`Version de mise à jour mAICLI invalide : ${version}`)
   }
   if (method === "curl") {
     await applyCurlSelfUpdate(clean, options)
     return
   }
-  if (method === "npm" || method === "pnpm") {
-    const cmd = method === "pnpm" ? "pnpm" : "npm"
-    const args = method === "pnpm" ? ["add", "-g", `@mdevs/cli@${clean}`] : ["install", "-g", `@mdevs/cli@${clean}`]
+  if (method === "npm" || method === "pnpm" || method === "bun" || method === "yarn" || method === "brew") {
+    const commandByMethod: Record<"npm" | "pnpm" | "bun" | "yarn" | "brew", { cmd: string; args: string[] }> = {
+      npm: { cmd: "npm", args: ["install", "-g", `@mdevs/cli@${clean}`] },
+      pnpm: { cmd: "pnpm", args: ["add", "-g", `@mdevs/cli@${clean}`] },
+      bun: { cmd: "bun", args: ["add", "-g", `@mdevs/cli@${clean}`] },
+      yarn: { cmd: "yarn", args: ["global", "add", `@mdevs/cli@${clean}`] },
+      brew: { cmd: "brew", args: ["upgrade", "maicli"] },
+    }
+    const { cmd, args } = commandByMethod[method]
     const result = spawnSync(cmd, args, { encoding: "utf8", timeout: 120_000 })
     if (result.status !== 0) {
       throw new Error(result.stderr?.trim() || `Échec de ${cmd} ${args.join(" ")}`)
@@ -448,7 +632,7 @@ export async function applyMaiUpdate(
 }
 
 /**
- * Service de mise à jour mAI Code (/update et `mai upgrade`).
+ * Service de mise à jour mAICLI (/update et `mai upgrade`).
  * Interroge uniquement les releases officielles mDevsLabs/Web à la demande (jamais l'upstream).
  */
 export const layer = Layer.succeed(

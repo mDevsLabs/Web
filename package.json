@@ -1,9 +1,9 @@
 {
   "name": "@mdevs/web",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "admin": "tsx scripts/admin-cli.ts",
+    "admin": "bun scripts/admin.ts",
     "build": "node scripts/validate-site-news.mjs && node scripts/build-vibe-css.mjs && node scripts/build-site-css.mjs && node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs && node scripts/build-next.mjs",
     "build:all": "pnpm run build && pnpm --dir apps/code/packages/cli run build && pnpm --dir apps/desktop run build",
     "build:blackline": "node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs",
@@ -26,7 +26,7 @@
     "dev:cli": "pnpm --dir apps/code run dev",
     "dev:code": "pnpm --dir apps/code run dev:desktop",
     "fix": "ultracite fix",
-    "models:update": "tsx updateModels.ts",
+    "models:update": "tsx scripts/updateModels.ts",
     "optimizer:check": "tsx scripts/optimizer.ts --ci",
     "optimizer:report": "tsx scripts/optimizer.ts --report",
     "plugins:check": "tsx scripts/validate-plugins.ts",
@@ -38,7 +38,6 @@
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:unit": "vitest run",
     "typecheck": "tsc --noEmit",
-    "typecheck:backend": "tsc -p tsconfig.backend.json",
     "typecheck:code": "pnpm --dir apps/code run typecheck"
   },
   "lint-staged": {

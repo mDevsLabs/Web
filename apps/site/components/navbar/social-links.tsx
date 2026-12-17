@@ -30,7 +30,7 @@ export function SocialLinks({ variant }: { variant: "desktop" | "mobile" }) {
           href="https://discord.gg/invite/fV7zwdGPpY"
           target="_blank"
           rel="noreferrer"
-          className="p-3 rounded-full border border-indigo-500 bg-indigo-600 hover:bg-indigo-500 transition-all text-white flex justify-center w-full"
+          className="p-3 rounded-full border border-zinc-700 bg-zinc-900 hover:bg-zinc-700 transition-all text-white flex justify-center w-full"
           aria-label="Discord"
         >
           <DiscordIcon />
@@ -60,7 +60,7 @@ export function SocialLinks({ variant }: { variant: "desktop" | "mobile" }) {
         href="https://discord.gg/invite/fV7zwdGPpY"
         target="_blank"
         rel="noreferrer"
-        className="group relative p-2 rounded-full border border-indigo-500 bg-indigo-600 hover:bg-indigo-500 hover:scale-110 active:scale-95 hover:shadow-lg transition-[background-color,transform,box-shadow] duration-200 text-white"
+        className="group relative p-2 rounded-full border border-zinc-700 bg-zinc-900 hover:bg-zinc-700 hover:scale-110 active:scale-95 hover:shadow-lg transition-[background-color,transform,box-shadow] duration-200 text-white"
         aria-label="Discord"
       >
         <DiscordIcon />

@@ -120,7 +120,7 @@ const source = {
 
   "dialog.usageExceeded.freeTier.title": "Limite gratuite atteinte",
   "dialog.usageExceeded.freeTier.description":
-    "Abonnez-vous à mAI Code Go pour 10 $ US par mois et accédez de manière fiable aux meilleurs modèles à code source ouvert.",
+    "Abonnez-vous à mAICLI Go pour 10 $ US par mois et accédez de manière fiable aux meilleurs modèles à code source ouvert.",
   "dialog.usageExceeded.freeTier.actionLabel": "S'abonner",
 
   "ui.sessionTurn.status.delegating": "Délégation du travail",
@@ -307,9 +307,9 @@ const source = {
     "Budget du modèle atteint · ce modèle est en pause jusqu’à la réinitialisation",
   "ui.sessionTurn.budgetLimit.useFreeModel": "Utiliser un modèle gratuit",
   "ui.sessionTurn.budgetLimit.switchModel": "Changer de modèle",
-  "ui.sessionTurn.goLimit.title": "Vous avez atteint votre limite d’utilisation d’mAI Code Go.",
+  "ui.sessionTurn.goLimit.title": "Vous avez atteint votre limite d’utilisation d’mAICLI Go.",
   "ui.sessionTurn.goLimit.lineReset":
-    "Vous avez atteint votre limite d’utilisation d’mAI Code Go. Elle sera réinitialisée à {{time}}.",
+    "Vous avez atteint votre limite d’utilisation d’mAICLI Go. Elle sera réinitialisée à {{time}}.",
   "dialog.usageExceeded.freeTier.reset": "Vos messages gratuits seront réinitialisés à {{time}}.",
   "ui.messagePart.compaction.queued": "Compactage de la session en attente",
   "ui.messagePart.compaction.done": "Compactée",
@@ -484,7 +484,7 @@ const source = {
   "ui.secret.card.global": "Secret · Global",
   "ui.secret.card.project": "Secret · Projet",
   "ui.secret.card.tooltip":
-    "Enregistré dans les secrets mAI Code ; retirer cette puce la détache uniquement de ce message.",
+    "Enregistré dans les secrets mAICLI ; retirer cette puce la détache uniquement de ce message.",
   "ui.secret.status.saved": "Enregistré · Écriture seule",
   "ui.secret.status.alreadySet": "Déjà défini · Écriture seule",
   "ui.secret.status.declined": "Refusé",

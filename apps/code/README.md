@@ -9,14 +9,14 @@ Web et l'application de bureau.
 - **Adaptation mAI** : un seul fournisseur d'IA (`mai`), une seule
   authentification (OTP mAI + jeton de session), un seul catalogue de modèles.
   Aucune clé fournisseur tierce.
-- **Gestionnaire** : Bun 1.4.4, workspaces `packages/*`, orchestration Turbo.
-  Ce dossier n'est **pas** un membre du workspace pnpm de la racine mAI.
+- **Gestionnaire** : dépendances installées par le workspace pnpm racine (`apps/code/packages/*` en fait partie, sans lockfile propre) ; Bun 1.4.4 exécute les tests et les builds natifs. Orchestration Turbo.
 
 ## Démarrer
 
+Depuis la racine du dépôt (`pnpm install` couvre aussi `apps/code/packages/*`) :
+
 ```bash
 cd apps/code
-bun install          # postinstall : fix-node-pty
 bun run dev          # CLI + TUI depuis les sources
 bun run dev:web      # interface Web (Vite)
 bun run dev:desktop  # application Electron
@@ -29,9 +29,11 @@ bun dev serve --port 4096                    # serveur d'arrière-plan
 (cd packages/app && bun dev -- --port 4444)  # puis http://localhost:4444
 ```
 
-Vérifications : `bun run typecheck`. Les tests se lancent **dans le paquet**
-(`cd packages/core && bun run test`) : `bun run test` à cette racine échoue
-volontairement.
+Vérifications : `pnpm run check` (Biome), `pnpm run typecheck` et
+`pnpm run typecheck:tsc` depuis `apps/code` — ou depuis la racine `pnpm check:code`
+et `pnpm typecheck:code`. Bun 1.4.4 exécute les tests et les builds natifs ; les
+tests se lancent **dans le paquet** (`cd packages/core && bun run test`) :
+`bun run test` à cette racine échoue volontairement.
 
 ## Installation CLI (utilisateur final)
 

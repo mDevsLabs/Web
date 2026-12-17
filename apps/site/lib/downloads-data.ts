@@ -73,7 +73,7 @@ export const OFFICIAL_APPS: AppDownload[] = [
   },
   {
     id: "coder",
-    name: "mAI Code",
+    name: "mAICLI",
     tagline: "L'atelier de code et terminal natif avec installation cURL en 1 ligne.",
     description:
       "Atelier de développement natif combinant agent IA autonome, diff multi-fichiers, terminaux PTY intégrés, gestion Git, plugins mAI Web et support MCP.",
@@ -157,6 +157,33 @@ export type LocalModel = {
 };
 
 export const LOCAL_MODELS: LocalModel[] = [
+  {
+    id: "mai-3-oss",
+    name: "mAI-3-OSS",
+    description:
+      "Modèle open source 4B pour la réflexion légère et les tâches moyennes. Contexte 256K, vision, outils et exécution Cloud sur l'API mAI.",
+    image: "/mai-3-oss/mAI-3-OSS.png",
+    ollamaCommand: "ollama run mDevsLabs/mAI-3-OSS",
+    hfCommand: "hf download mDevsLabs/mAI-3-OSS",
+  },
+  {
+    id: "mai-3-coder-oss",
+    name: "mAI-3-Coder-OSS",
+    description:
+      "Modèle open source 4B spécialisé pour coder dans de multiples langages. Contexte 256K, vision, outils et API Cloud mAI.",
+    image: "/mai-3-oss/mAI-3-OSS-Coder.png",
+    ollamaCommand: "ollama run mDevsLabs/mAI-3-Coder-OSS",
+    hfCommand: "hf download mDevsLabs/mAI-3-Coder-OSS",
+  },
+  {
+    id: "mai-3-omni-oss",
+    name: "mAI-3-Omni-OSS",
+    description:
+      "Modèle open source 2B optimisé pour la vitesse, l'efficacité et le quotidien. Contexte 256K, vision, outils et accès gratuit Cloud.",
+    image: "/mai-3-oss/mAI-3-OSS-Omni.png",
+    ollamaCommand: "ollama run mDevsLabs/mAI-3-Omni-OSS",
+    hfCommand: "hf download mDevsLabs/mAI-3-Omni-OSS",
+  },
   {
     id: "mai-1.5-light",
     name: "mAI-1.5-Light",

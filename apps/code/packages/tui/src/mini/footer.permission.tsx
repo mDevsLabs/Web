@@ -112,7 +112,7 @@ export function RejectField(props: {
       minHeight={1}
       maxHeight={3}
       wrapMode="word"
-      placeholder="Indiquez à mAI Code quoi faire différemment"
+      placeholder="Indiquez à mAICLI quoi faire différemment"
       placeholderColor={props.theme.muted}
       textColor={props.theme.formfieldText}
       focusedTextColor={props.theme.formfieldFocusedText}
@@ -326,7 +326,7 @@ export function RunPermissionBody(props: {
           {title()}
         </text>
         <Show when={!compact() && stage() === "reject"}>
-          <text fg={props.theme.muted}>Indiquez à mAI Code quoi faire différemment</text>
+          <text fg={props.theme.muted}>Indiquez à mAICLI quoi faire différemment</text>
         </Show>
       </box>
 

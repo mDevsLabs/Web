@@ -15,6 +15,16 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import postcss from "postcss";
 
+function inlineLocalCssImports(filePath, seen = new Set()) {
+  const canonical = resolve(filePath);
+  if (seen.has(canonical)) return "";
+  seen.add(canonical);
+  const raw = readFileSync(canonical, "utf8");
+  return raw.replace(/^@import\s+["'](\.[^"']+\.css)["']\s*;\s*$/gm, (_, rel) =>
+    inlineLocalCssImports(resolve(dirname(canonical), rel), seen)
+  );
+}
+
 const RACINE = resolve(import.meta.dirname, "..");
 const SOURCE = resolve(RACINE, "apps/site/app/globals.css");
 const SORTIE = resolve(RACINE, "components/site/site.css");
@@ -290,7 +300,7 @@ const pluginSite = () => {
 pluginSite.postcss = true;
 
 async function compiler() {
-  const css = readFileSync(SOURCE, "utf8");
+  const css = inlineLocalCssImports(SOURCE);
   const resultat = await postcss([pluginSite()]).process(css, {
     from: SOURCE,
     to: SORTIE,

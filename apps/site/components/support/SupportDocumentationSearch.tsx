@@ -1,6 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { Alert } from "@mdevs/ui/primitives/alert";
+import { Badge } from "@mdevs/ui/primitives/badge";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Input } from "@mdevs/ui/primitives/input";
 import { BookOpenIcon as BookOpen, ExternalLinkIcon as ExternalLink, FileTextIcon as FileText, Loader2Icon as Loader2, SearchIcon as Search, XIcon as X } from "@mdevs/icons";
 import { useEffect, useState } from "react";
 import type { SearchEntry } from "@/lib/search-types";
@@ -103,7 +107,7 @@ export function SupportDocumentationSearch() {
   return (
     <section className="space-y-4" aria-labelledby="support-docs-search-title">
       <div>
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-900">
           <FileText className="h-4 w-4" aria-hidden="true" />
           Documentation
         </p>
@@ -121,25 +125,26 @@ export function SupportDocumentationSearch() {
         </label>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-          <input
+          <Input
             id="support-doc-search"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Ex. authentification, quota, image…"
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-zinc-700 focus:bg-white focus:ring-4 focus:ring-zinc-700/10"
             aria-controls="support-doc-results"
             aria-describedby="support-doc-search-help"
           />
           {query ? (
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setQuery("")}
               aria-label="Effacer la recherche documentaire"
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
             >
               <X className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </Button>
           ) : null}
         </div>
         <p id="support-doc-search-help" className="mt-2 text-[11px] text-slate-400">
@@ -154,13 +159,13 @@ export function SupportDocumentationSearch() {
             </div>
           ) : loading && !isFresh ? (
             <div className="flex items-center justify-center gap-2 rounded-2xl bg-slate-50 px-4 py-6 text-xs text-slate-500">
-              <Loader2 className="h-4 w-4 animate-spin text-blue-600" aria-hidden="true" />
+              <Loader2 className="h-4 w-4 animate-spin text-zinc-900" aria-hidden="true" />
               Recherche en cours…
             </div>
           ) : error ? (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-xs text-amber-800" role="alert">
+            <Alert tone="warning" live className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-xs text-amber-800">
               {error}
-            </div>
+            </Alert>
           ) : results.length === 0 ? (
             <div className="rounded-2xl bg-slate-50 px-4 py-5 text-center text-xs text-slate-500">
               Aucun document ne correspond à cette recherche.
@@ -171,20 +176,20 @@ export function SupportDocumentationSearch() {
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   {results.length} résultat{results.length > 1 ? "s" : ""}
                 </p>
-                {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-500" aria-label="Actualisation de la recherche" /> : null}
+                {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin text-zinc-700" aria-label="Actualisation de la recherche" /> : null}
               </div>
               {results.map((result) => (
                 <Link
                   key={`${result.type}-${result.href}-${result.title}`}
                   href={documentationHref(result.href)}
-                  className="group flex items-start justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 transition hover:border-blue-200 hover:bg-blue-50/50"
+                  className="group flex items-start justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 transition hover:border-zinc-200 hover:bg-zinc-50/50"
                 >
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-slate-800 group-hover:text-blue-700">{result.title}</span>
+                    <span className="block text-sm font-bold text-slate-800 group-hover:text-zinc-800">{result.title}</span>
                     <span className="mt-1 block line-clamp-2 text-xs leading-relaxed text-slate-500">{result.description}</span>
-                    {result.meta ? <span className="mt-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-blue-600">{result.meta}</span> : null}
+                    {result.meta ? <Badge tone="accent" className="mt-1.5 inline-block text-[10px] font-bold uppercase tracking-wider text-zinc-900">{result.meta}</Badge> : null}
                   </span>
-                  <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-blue-600" aria-hidden="true" />
+                  <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-zinc-900" aria-hidden="true" />
                 </Link>
               ))}
             </div>

@@ -3,7 +3,7 @@ import {
   detectOpenRouterModelType,
   type StoredModel,
   selectAudioModels,
-} from "../../scripts/openrouter-models";
+} from "@/lib/ai/openrouter-models";
 
 function model(id: string, overrides: Partial<StoredModel> = {}): StoredModel {
   return {

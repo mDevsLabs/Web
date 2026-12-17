@@ -141,6 +141,7 @@ function toPrintableHtml(
   <style nonce="${nonce}">
 :root {
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --bg: #ffffff;
       --text: #111827;
       --muted: #6b7280;
@@ -239,7 +240,7 @@ function toPrintableHtml(
       background: rgba(120, 120, 120, 0.15);
       padding: 0.15rem 0.35rem;
       border-radius: 0.25rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 0.85em;
     }
 .code-wrapper {
@@ -253,7 +254,7 @@ function toPrintableHtml(
       color: #94a3b8;
       padding: 0.25rem 0.75rem;
       font-size: 0.75rem;
-      font-family: monospace;
+      font-family: var(--font-mono);
       text-transform: uppercase;
       font-weight: 600;
     }
@@ -261,7 +262,7 @@ function toPrintableHtml(
       padding: 0.75rem 1rem;
       overflow-x: auto;
       color: var(--code-text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
       font-size: 0.85rem;
       line-height: 1.45;
     }

@@ -164,5 +164,5 @@ export function pickSessionToken(
 }
 
 export function sessionTokenError(): string {
-  return "Connectez-vous à votre compte mAI avant d’ouvrir mAI Code.";
+  return "Connectez-vous à votre compte mAI avant d’ouvrir mAICLI.";
 }

@@ -85,7 +85,10 @@ const rpcFromEffect = Effect.fn("Plugin.Rpc.fromEffect")(function* (host: HostRp
     const subscribe = (
       name: string,
       options?: Pick<RpcCallOptions, "signal">,
-    ): AsyncIterable<RpcEventPayload<Rpc.PortableDefinition>> => streams(local.events.subscribe(name), options)
+    ): AsyncIterable<RpcEventPayload<Rpc.PortableDefinition>> =>
+      // SAFETY: Local Effect RPC events carry the same wire payload; wire metadata is JSON-serializable.
+      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
+      streams(local.events.subscribe(name), options) as AsyncIterable<RpcEventPayload<Rpc.PortableDefinition>>
     return Object.assign(
       Object.fromEntries(
         Object.keys(definition.methods).map((name) => [

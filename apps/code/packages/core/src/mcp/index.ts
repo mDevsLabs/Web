@@ -1430,7 +1430,7 @@ export const layer = (options?: Options) =>
                     tool: input.name,
                     message:
                       error instanceof McpError.ReplyLostError
-                        ? `MCP tool "${input.name}" on ${owner} "${server}" lost its reply before it finished. It may already have run, and mAI Code did not repeat it. Check before calling it again.`
+                        ? `MCP tool "${input.name}" on ${owner} "${server}" lost its reply before it finished. It may already have run, and mAICLI did not repeat it. Check before calling it again.`
                         : `MCP tool "${input.name}" on ${owner} "${server}" failed: ${error.message}`,
                   }),
             )
@@ -1454,7 +1454,7 @@ export const layer = (options?: Options) =>
                   ? new ToolCallError({
                       server,
                       tool: input.name,
-                      message: `MCP tool "${input.name}" on server "${server}" was interrupted when the connection was replaced. It may already have run, and mAI Code did not repeat it. Check before calling it again.`,
+                      message: `MCP tool "${input.name}" on server "${server}" was interrupted when the connection was replaced. It may already have run, and mAICLI did not repeat it. Check before calling it again.`,
                     })
                   : error,
               ),

@@ -2,13 +2,38 @@ import { Badge } from "@mdevs/mai-ui/badge"
 import { Button } from "@mdevs/mai-ui/button"
 import { useDialog } from "@mdevs/mai-ui/context/dialog"
 import { Dialog, DialogBody, DialogFooter, DialogHeader, DialogTitle } from "@mdevs/mai-ui/dialog"
+import { Icon } from "@mdevs/mai-ui/icon"
 import { TextInput } from "@mdevs/mai-ui/text-input"
-import { type Component, createSignal, Match, onMount, Show, Switch } from "solid-js"
+import { type Component, createSignal, Match, onCleanup, onMount, Show, Switch } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ModelSelection } from "@/providers/models/selection"
 import { showToast } from "@/shell/notifications/toast"
 import { type MaiAuthStatus, type MaiAuthUsageSnapshot, useMaiAccountApi } from "./mai-auth-client"
 import { formatMaiTierLabel, MaiQuotaSections } from "./mai-quota"
+import { normalizeOtpDigits, OTP_CODE_LENGTH, OtpInput6 } from "./otp-input"
+
+const LAST_IDENTIFIER_STORAGE_KEY = "maicli:last-identifier"
+const RESEND_COOLDOWN_SECONDS = 30
+
+function readStoredIdentifier(): string {
+  try {
+    return typeof window !== "undefined" ? (window.localStorage.getItem(LAST_IDENTIFIER_STORAGE_KEY) ?? "") : ""
+  } catch {
+    return ""
+  }
+}
+
+function writeStoredIdentifier(value: string): void {
+  try {
+    if (typeof window === "undefined") return
+    const trimmed = value.trim()
+    if (trimmed) {
+      window.localStorage.setItem(LAST_IDENTIFIER_STORAGE_KEY, trimmed)
+    }
+  } catch {
+    // Stockage local indisponible (sandbox / navigation privée).
+  }
+}
 
 export function useProviderConnectController() {
   const [store, setStore] = createStore<{ selected?: string }>({})
@@ -47,17 +72,50 @@ export const DialogConnectProvider: Component<{
 
   const [mode, setMode] = createSignal<AuthMode>("login")
   const [step, setStep] = createSignal<AuthStep>("credentials")
-  const [identifier, setIdentifier] = createSignal("")
+  const [identifier, setIdentifier] = createSignal(readStoredIdentifier())
   const [email, setEmail] = createSignal("")
   const [username, setUsername] = createSignal("")
   const [password, setPassword] = createSignal("")
+  const [showPassword, setShowPassword] = createSignal(false)
   const [otpCode, setOtpCode] = createSignal("")
   const [totpChallengeToken, setTotpChallengeToken] = createSignal("")
+  const [resendCooldown, setResendCooldown] = createSignal(0)
   const [busy, setBusy] = createSignal(false)
   const [error, setError] = createSignal<string | null>(null)
   const [statusError, setStatusError] = createSignal<string | null>(null)
   const [usageError, setUsageError] = createSignal<string | null>(null)
   const [info, setInfo] = createSignal<string | null>(null)
+
+  let cooldownTimer: ReturnType<typeof setInterval> | undefined
+  const clearCooldownTimer = () => {
+    if (cooldownTimer !== undefined) {
+      clearInterval(cooldownTimer)
+      cooldownTimer = undefined
+    }
+  }
+  const startResendCooldown = (seconds = RESEND_COOLDOWN_SECONDS) => {
+    clearCooldownTimer()
+    setResendCooldown(seconds)
+    cooldownTimer = setInterval(() => {
+      setResendCooldown((prev) => {
+        if (prev <= 1) {
+          clearCooldownTimer()
+          return 0
+        }
+        return prev - 1
+      })
+    }, 1000)
+  }
+
+  onCleanup(() => {
+    clearCooldownTimer()
+  })
+
+  const usernameValid = () => /^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(username().trim().toLowerCase())
+  const emailValid = () => {
+    const clean = email().trim()
+    return clean.includes("@") && clean.includes(".")
+  }
 
   const formatErr = (err: unknown, fallback: string) =>
     err instanceof Error && err.message.trim() ? err.message : fallback
@@ -89,7 +147,7 @@ export const DialogConnectProvider: Component<{
     } catch (err) {
       setStatus(null)
       setUsage(null)
-      setStatusError(formatErr(err, "Impossible de joindre le serveur local mAI Code."))
+      setStatusError(formatErr(err, "Impossible de joindre le serveur local mAICLI."))
     } finally {
       setLoadingStatus(false)
     }
@@ -126,13 +184,11 @@ export const DialogConnectProvider: Component<{
         return
       }
     } else {
-      const cleanEmail = email().trim()
-      const cleanUsername = username().trim().toLowerCase()
-      if (!cleanEmail.includes("@") || !cleanEmail.includes(".")) {
+      if (!emailValid()) {
         setError("Veuillez saisir une adresse e-mail valide.")
         return
       }
-      if (!/^(?=.*[a-z_])[a-z0-9_]{2,30}$/.test(cleanUsername)) {
+      if (!usernameValid()) {
         setError("Le nom d'utilisateur doit contenir 2 à 30 caractères [a-z0-9_] avec au moins une lettre ou '_'.")
         return
       }
@@ -140,20 +196,27 @@ export const DialogConnectProvider: Component<{
         setError("Le mot de passe est requis.")
         return
       }
+      if (password().length < 8) {
+        setError("Le mot de passe doit contenir au moins 8 caractères.")
+        return
+      }
     }
 
     setBusy(true)
     try {
       if (mode() === "login") {
-        const res = await api.login(identifier().trim(), password())
+        const cleanIdentifier = identifier().trim()
+        const res = await api.login(cleanIdentifier, password())
         if (!res.ok) {
           setError(res.message ?? "Identifiants mAI invalides.")
           return
         }
+        writeStoredIdentifier(cleanIdentifier)
         if (res.status === "totp_required" && res.totpChallengeToken) {
-          setEmail(res.email ?? identifier().trim())
+          setEmail(res.email ?? cleanIdentifier)
           setTotpChallengeToken(res.totpChallengeToken)
           setOtpCode("")
+          setShowPassword(false)
           setStep("totp")
           return
         }
@@ -161,10 +224,12 @@ export const DialogConnectProvider: Component<{
           await completeAuth()
           return
         }
-        setEmail(res.email ?? identifier().trim())
+        setEmail(res.email ?? cleanIdentifier)
         setOtpCode("")
+        setShowPassword(false)
         setStep("otp")
-        setInfo("Un code de vérification a été envoyé à votre adresse e-mail.")
+        startResendCooldown()
+        setInfo("Un code de vérification à 6 chiffres a été envoyé à votre adresse e-mail.")
         return
       }
 
@@ -173,9 +238,12 @@ export const DialogConnectProvider: Component<{
         setError(res.message ?? "Impossible de créer votre compte mAI.")
         return
       }
+      writeStoredIdentifier(email().trim())
       setOtpCode("")
+      setShowPassword(false)
       setStep("otp")
-      setInfo("Un code de vérification a été envoyé par e-mail.")
+      startResendCooldown()
+      setInfo("Un code de vérification à 6 chiffres a été envoyé par e-mail.")
     } catch (err) {
       setError(formatErr(err, "Impossible de se connecter à mAI pour le moment. Veuillez réessayer."))
     } finally {
@@ -183,15 +251,17 @@ export const DialogConnectProvider: Component<{
     }
   }
 
-  const handleSubmitCode = async (event: Event) => {
-    event.preventDefault()
+  const submitVerificationCode = async (rawCode = otpCode()) => {
     if (busy()) return
     setError(null)
     setInfo(null)
-    const code = otpCode().trim()
-    if (!code) {
+    const code =
+      step() === "totp" ? normalizeOtpDigits(rawCode, OTP_CODE_LENGTH) : normalizeOtpDigits(rawCode, OTP_CODE_LENGTH)
+    if (code.length !== OTP_CODE_LENGTH) {
       setError(
-        step() === "totp" ? "Veuillez saisir votre code 2FA (TOTP)." : "Veuillez saisir le code OTP envoyé par e-mail.",
+        step() === "totp"
+          ? "Veuillez saisir les 6 chiffres de votre code 2FA (TOTP)."
+          : "Veuillez saisir les 6 chiffres du code OTP envoyé par e-mail.",
       )
       return
     }
@@ -222,8 +292,13 @@ export const DialogConnectProvider: Component<{
     }
   }
 
+  const handleSubmitCode = async (event: Event) => {
+    event.preventDefault()
+    await submitVerificationCode()
+  }
+
   const handleResend = async () => {
-    if (busy()) return
+    if (busy() || resendCooldown() > 0) return
     if (!email().trim()) {
       setError("Adresse e-mail manquante pour renvoyer le code de vérification.")
       return
@@ -237,7 +312,8 @@ export const DialogConnectProvider: Component<{
         setError(res.message || "Impossible de renvoyer le code OTP.")
         return
       }
-      setInfo(res.message || "Un nouveau code OTP a été envoyé par e-mail.")
+      startResendCooldown()
+      setInfo(res.message || "Un nouveau code OTP à 6 chiffres a été envoyé par e-mail.")
     } catch (err) {
       setError(formatErr(err, "Impossible de renvoyer le code OTP pour le moment. Veuillez réessayer."))
     } finally {
@@ -257,8 +333,11 @@ export const DialogConnectProvider: Component<{
         showToast({ variant: "error", title: message })
         return
       }
+      clearCooldownTimer()
+      setResendCooldown(0)
       setStep("credentials")
       setPassword("")
+      setShowPassword(false)
       setOtpCode("")
       await refreshAccount()
       showToast({ variant: "default", title: "Déconnecté de mAI" })
@@ -272,8 +351,11 @@ export const DialogConnectProvider: Component<{
   }
 
   const switchMode = (next: AuthMode) => {
+    clearCooldownTimer()
+    setResendCooldown(0)
     setMode(next)
     setStep("credentials")
+    setShowPassword(false)
     setError(null)
     setInfo(null)
     setOtpCode("")
@@ -304,23 +386,50 @@ export const DialogConnectProvider: Component<{
                   )}
                 </Show>
 
-                <div class="flex items-center gap-2 border-b border-v2-border-border-muted pb-3">
-                  <Button
-                    type="button"
-                    size="small"
-                    variant={mode() === "login" ? "submit" : "ghost"}
-                    onClick={() => switchMode("login")}
-                  >
-                    Connexion
-                  </Button>
-                  <Button
-                    type="button"
-                    size="small"
-                    variant={mode() === "register" ? "submit" : "ghost"}
-                    onClick={() => switchMode("register")}
-                  >
-                    Créer un compte
-                  </Button>
+                <div class="flex items-center justify-between gap-2 border-b border-v2-border-border-muted pb-3">
+                  <div class="flex items-center gap-2">
+                    <Button
+                      type="button"
+                      size="small"
+                      variant={mode() === "login" ? "submit" : "ghost"}
+                      onClick={() => switchMode("login")}
+                    >
+                      Connexion
+                    </Button>
+                    <Button
+                      type="button"
+                      size="small"
+                      variant={mode() === "register" ? "submit" : "ghost"}
+                      onClick={() => switchMode("register")}
+                    >
+                      Créer un compte
+                    </Button>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-[11px]" aria-label="Progression de la connexion">
+                    <span
+                      class="rounded px-1.5 py-0.5 border"
+                      classList={{
+                        "border-v2-border-border-focus text-v2-text-text-base font-medium": step() === "credentials",
+                        "border-v2-border-border-muted text-v2-text-text-muted": step() !== "credentials",
+                      }}
+                    >
+                      {step() === "credentials" ? "1. Identifiants" : "✓ Identifiants"}
+                    </span>
+                    <span
+                      class="rounded px-1.5 py-0.5 border"
+                      classList={{
+                        "border-v2-border-border-focus text-v2-text-text-base font-medium": step() === "otp",
+                        "border-v2-border-border-muted text-v2-text-text-muted": step() !== "otp",
+                      }}
+                    >
+                      {step() === "totp" ? "✓ Code" : "2. Code 6 chiffres"}
+                    </span>
+                    <Show when={step() === "totp"}>
+                      <span class="rounded border border-v2-border-border-focus px-1.5 py-0.5 font-medium text-v2-text-text-base">
+                        3. 2FA
+                      </span>
+                    </Show>
+                  </div>
                 </div>
 
                 <Switch>
@@ -338,6 +447,7 @@ export const DialogConnectProvider: Component<{
                                 appearance="large"
                                 required
                                 autofocus
+                                invalid={email().trim().length > 0 && !emailValid()}
                                 placeholder="vous@exemple.com"
                                 value={email()}
                                 onInput={(e) => setEmail(e.currentTarget.value)}
@@ -350,10 +460,16 @@ export const DialogConnectProvider: Component<{
                                 type="text"
                                 appearance="large"
                                 required
+                                invalid={username().trim().length > 0 && !usernameValid()}
                                 placeholder="votre_pseudo"
                                 value={username()}
                                 onInput={(e) => setUsername(e.currentTarget.value)}
                               />
+                              <Show when={username().trim().length > 0 && !usernameValid()}>
+                                <span class="text-[11px] text-v2-text-text-muted">
+                                  2 à 30 caractères [a-z0-9_] avec au moins une lettre ou « _ ».
+                                </span>
+                              </Show>
                             </label>
                           </>
                         }
@@ -374,16 +490,46 @@ export const DialogConnectProvider: Component<{
                       </Show>
 
                       <label class="flex flex-col gap-1">
-                        <span class="text-xs text-v2-text-text-muted">Mot de passe</span>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs text-v2-text-text-muted">Mot de passe</span>
+                          <Show when={mode() === "login"}>
+                            <a
+                              href="https://mai-officiel.vercel.app/login"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="text-[11px] text-v2-text-text-muted underline hover:text-v2-text-text-base"
+                            >
+                              Mot de passe oublié ?
+                            </a>
+                          </Show>
+                        </div>
                         <TextInput
                           class="w-full"
-                          type="password"
+                          type={showPassword() ? "text" : "password"}
                           appearance="large"
                           required
+                          invalid={mode() === "register" && password().length > 0 && password().length < 8}
                           placeholder="Votre mot de passe mAI"
                           value={password()}
                           onInput={(e) => setPassword(e.currentTarget.value)}
+                          trailing={
+                            <button
+                              type="button"
+                              aria-label={showPassword() ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                              title={showPassword() ? "Masquer le mot de passe" : "Afficher le mot de passe"}
+                              class="flex items-center justify-center rounded px-1.5 py-1 text-v2-text-text-muted hover:text-v2-text-text-base"
+                              onMouseDown={(e) => e.preventDefault()}
+                              onClick={() => setShowPassword((prev) => !prev)}
+                            >
+                              <Icon name={showPassword() ? "outline-eye-slash" : "eye"} size="small" />
+                            </button>
+                          }
                         />
+                        <Show when={mode() === "register" && password().length > 0 && password().length < 8}>
+                          <span class="text-[11px] text-v2-text-text-muted">
+                            Minimum 8 caractères requis ({password().length}/8).
+                          </span>
+                        </Show>
                       </label>
 
                       <Show when={error()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
@@ -406,28 +552,29 @@ export const DialogConnectProvider: Component<{
                     <form noValidate class="flex flex-col gap-3" onSubmit={(e) => void handleSubmitCode(e)}>
                       <p class="text-xs text-v2-text-text-muted">
                         {step() === "totp"
-                          ? "Saisissez le code à 6 chiffres de votre application 2FA."
-                          : `Saisissez le code de vérification envoyé à ${email()}.`}
+                          ? "Saisissez ou collez le code à 6 chiffres de votre application 2FA."
+                          : `Saisissez ou collez le code à 6 chiffres envoyé à ${email()}.`}
                       </p>
 
                       <Show when={info()}>{(msg) => <p class="text-xs text-v2-text-text-muted">{msg()}</p>}</Show>
 
-                      <label class="flex flex-col gap-1">
+                      <div class="flex flex-col gap-2">
                         <span class="text-xs text-v2-text-text-muted">
-                          {step() === "totp" ? "Code 2FA (TOTP)" : "Code OTP par e-mail"}
+                          {step() === "totp" ? "Code 2FA (TOTP)" : "Code OTP à 6 chiffres"}
                         </span>
-                        <TextInput
-                          class="w-full"
-                          type="text"
-                          appearance="large"
-                          numeric
-                          required
-                          autofocus
-                          placeholder="123456"
+                        <OtpInput6
                           value={otpCode()}
-                          onInput={(e) => setOtpCode(e.currentTarget.value)}
+                          onChange={(next) => {
+                            setOtpCode(next)
+                            if (error()) setError(null)
+                          }}
+                          onComplete={(code) => void submitVerificationCode(code)}
+                          disabled={busy()}
+                          autoFocus
+                          error={Boolean(error())}
+                          ariaLabelPrefix={step() === "totp" ? "Chiffre 2FA" : "Chiffre OTP"}
                         />
-                      </label>
+                      </div>
 
                       <Show when={error()}>{(msg) => <p class="text-xs text-v2-state-fg-danger">{msg()}</p>}</Show>
 
@@ -438,7 +585,11 @@ export const DialogConnectProvider: Component<{
                           size="small"
                           disabled={busy()}
                           onClick={() => {
+                            clearCooldownTimer()
+                            setResendCooldown(0)
                             setStep("credentials")
+                            setShowPassword(false)
+                            setOtpCode("")
                             setError(null)
                           }}
                         >
@@ -449,10 +600,10 @@ export const DialogConnectProvider: Component<{
                             type="button"
                             variant="ghost"
                             size="small"
-                            disabled={busy()}
+                            disabled={busy() || resendCooldown() > 0}
                             onClick={() => void handleResend()}
                           >
-                            Renvoyer le code
+                            {resendCooldown() > 0 ? `Renvoyer (${resendCooldown()}s)` : "Renvoyer le code"}
                           </Button>
                         </Show>
                       </div>

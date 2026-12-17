@@ -27,11 +27,10 @@ export default async function LegalIndexPage() {
             className="mb-4 size-7 text-primary"
           />
           <h2 className="text-xl font-bold text-slate-900 group-hover:text-primary">
-            Conditions générales d’utilisation
+            Conditions d’utilisation
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Consultez les règles applicables à l’accès et à l’utilisation des
-            services mAI.
+            Les règles à respecter pour utiliser mAI.
           </p>
         </Link>
 
@@ -47,7 +46,7 @@ export default async function LegalIndexPage() {
             Politique de confidentialité
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Découvrez comment vos données sont traitées et protégées.
+            Comment vos informations sont utilisées et protégées.
           </p>
         </Link>
       </div>

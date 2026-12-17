@@ -47,30 +47,14 @@
     "instrumentation-client.ts",
     ".next/dev/types/**/*.ts"
   ],
-  // Les copies du backend Val Town et sa CLI utilisent Deno/Bun, pas Next.js.
+  // Les scripts CLI de maintenance (`tsx`) utilisent des imports `.ts` ou des outils hors Next.js.
   // Les scripts Node de maintenance restent inclus dans le contrôle des types.
   "exclude": [
     "node_modules",
     "apps",
     "scripts/admin*.ts",
-    "scripts/api-*.ts",
-    "scripts/audio.ts",
-    "scripts/auth.ts",
-    "scripts/config.ts",
     "scripts/create-subscription-code.ts",
-    "scripts/devices.ts",
     "scripts/email.ts",
-    "scripts/images.ts",
-    "scripts/main.ts",
-    "scripts/mai-*.ts",
-    "scripts/models*.ts",
-    "scripts/openrouter-*.ts",
-    "scripts/projects.ts",
-    "scripts/realtime.ts",
-    "scripts/storage.ts",
-    "scripts/translate.ts",
-    "scripts/updateModels.ts",
-    "scripts/vibe*.ts",
-    "scripts/web.ts"
+    "scripts/updateModels.ts"
   ]
 }

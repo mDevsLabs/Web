@@ -95,7 +95,7 @@ export function ConflictDiffCard(props: ConflictDiffCardProps) {
               disabled={local.busy}
               onClick={() => local.onKeepOurs?.()}
             >
-              Garder mAI Code
+              Garder mAICLI
             </button>
           </Show>
           <Show when={local.onTakeTheirs}>
@@ -116,7 +116,7 @@ export function ConflictDiffCard(props: ConflictDiffCardProps) {
               disabled={local.busy}
               onClick={() => local.onLaunchAgent?.()}
             >
-              Résoudre avec mAI Code
+              Résoudre avec mAICLI
             </button>
           </Show>
           <Show when={local.onMarkResolved && local.status === "conflicted"}>

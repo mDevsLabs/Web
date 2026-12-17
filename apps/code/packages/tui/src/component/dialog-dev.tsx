@@ -78,7 +78,7 @@ export function DialogDev() {
 
   return (
     <DialogLayout
-      header={<DialogHeader title="Mode Dev mAI Code" description="Synchronisation upstream, conflits et commandes" />}
+      header={<DialogHeader title="Mode Dev mAICLI" description="Synchronisation upstream, conflits et commandes" />}
       footer={{
         actions: {
           primary: [

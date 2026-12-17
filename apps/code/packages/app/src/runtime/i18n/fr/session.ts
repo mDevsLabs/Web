@@ -110,7 +110,7 @@ export const dict = {
   "session.summary.basedOn": "Basé sur {{branch}}",
   "session.error.incompatible": "Cette version du serveur n'est pas prise en charge",
   "session.error.incompatible.description":
-    "{{server}} exécute mAI Code {{version}}, qui n'est pas compatible avec cette application. Mettez le serveur à niveau vers mAI Code V2 pour continuer.",
+    "{{server}} exécute mAICLI {{version}}, qui n'est pas compatible avec cette application. Mettez le serveur à niveau vers mAICLI V2 pour continuer.",
   "session.background.moveInline": "Appuyez sur {{keybind}} pour placer la tâche en cours en arrière-plan",
   "session.background.runningCount.many": "{{count}} de tâches en cours d'exécution en arrière-plan",
   "prompt.toast.uploading.percent": "{{percent}} %",

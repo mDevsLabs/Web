@@ -1,18 +1,38 @@
 import type * as readline from "node:readline/promises";
 import { neon } from "@neondatabase/serverless";
+import { renderQuotaResetEmailHtml } from "../lib/email/templates";
 import { loadLocalEnv } from "./cli-env";
 
 loadLocalEnv();
 
-const dbUrl = process.env.DATABASE_URL;
-if (!dbUrl) {
-  console.error(
-    "❌ Erreur : DATABASE_URL est introuvable dans votre environnement ou vos fichiers .env."
-  );
-  process.exit(1);
+type NeonClient = ReturnType<typeof neon<false, false>>;
+
+let cachedClient: NeonClient | null = null;
+
+export function getAdminSql(): NeonClient {
+  if (cachedClient) {
+    return cachedClient;
+  }
+  const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (!dbUrl) {
+    throw new Error(
+      "DATABASE_URL (ou POSTGRES_URL) est introuvable dans votre environnement ou vos fichiers .env."
+    );
+  }
+  cachedClient = neon<false, false>(dbUrl);
+  return cachedClient;
 }
 
-export const sql = neon<false, false>(dbUrl);
+const sqlCallable = ((strings: TemplateStringsArray, ...values: unknown[]) =>
+  getAdminSql()(strings, ...values)) as unknown as NeonClient;
+
+export const sql: NeonClient = new Proxy(sqlCallable, {
+  get(_target, prop, receiver) {
+    const client = getAdminSql();
+    const value = Reflect.get(client, prop, receiver);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
 
 export const c = {
   bgBlue: "\x1b[44m",
@@ -105,48 +125,12 @@ export function buildQuotaEmailHtml(
   messageText: string,
   badgeLabel: string
 ) {
-  return `
-    <!DOCTYPE html>
-    <html lang="fr">
-    <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>${title}</title>
-    </head>
-    <body style="margin:0; padding:0; background-color:#080c14; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9;">
-      <div style="max-width:560px; margin:40px auto; background:#0f172a; border:1px solid #1e293b; border-radius:24px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.85);">
-
-        <!-- Header & Logo -->
-        <div style="background:linear-gradient(135deg, #1e1b4b 0%, #31104b 50%, #0f172a 100%); padding:36px 24px 28px 24px; text-align:center; border-bottom:1px solid #2e1065;">
-          <img src="https://upload.fs.fr/azq3C6GLea.png" alt="mAI Logo" style="height:44px; width:auto; max-width:180px; object-fit:contain; display:inline-block;" />
-          <h1 style="color:#ffffff; font-size:20px; font-weight:800; margin:16px 0 0 0; letter-spacing:-0.5px;">${title}</h1>
-        </div>
-
-        <!-- Body Content -->
-        <div style="padding:32px 28px; line-height:1.7; font-size:15px; color:#cbd5e1;">
-          <p style="margin-top:0; font-size:16px; font-weight:600; color:#ffffff;">Bonjour <strong>${username}</strong>,</p>
-          <p>${messageText}</p>
-
-          <div style="background:linear-gradient(180deg, #131d31 0%, #0c1322 100%); border:1px solid #334155; border-radius:16px; padding:22px; text-align:center; margin:26px 0;">
-            <span style="display:inline-block; background:rgba(168,85,247,0.15); color:#c084fc; border:1px solid rgba(168,85,247,0.35); font-weight:800; font-size:13px; padding:6px 18px; border-radius:100px; text-transform:uppercase; letter-spacing:0.5px;">
-              ${badgeLabel}
-            </span>
-            <p style="font-size:13px; color:#94a3b8; margin:12px 0 0 0;">L'intégralité de vos crédits, tokens et clés d'API sont à nouveau disponibles.</p>
-          </div>
-
-          <p style="font-size:12px; color:#64748b; margin-top:24px;">Cet e-mail automatique vous est adressé car les notifications de gestion de quotas sont activées sur votre profil mAI.</p>
-        </div>
-
-        <!-- Footer -->
-        <div style="background-color:#070a12; padding:20px 24px; text-align:center; border-top:1px solid #1e293b; font-size:12px; color:#64748b;">
-          <p style="margin:0 0 4px 0; font-weight:600; color:#94a3b8;">© 2026 mAI — Plateforme d'IA &amp; APIs Souveraines</p>
-          <p style="margin:0; font-size:11px;">Données sécurisées dans l'UE • Priorité Zero Data Retention (ZDR)</p>
-        </div>
-
-      </div>
-    </body>
-    </html>
-  `;
+  return renderQuotaResetEmailHtml({
+    badgeLabel,
+    messageText,
+    title,
+    username,
+  });
 }
 
 // ─────────────────────────────────────────────

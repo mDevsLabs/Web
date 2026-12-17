@@ -7,6 +7,7 @@
  */
 
 import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
+import { ThemeProvider as MdevsThemeProvider } from '@mdevs/ui/primitives/theme-provider';
 import { ApiService } from '../services/api';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
@@ -538,7 +539,20 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setScheduledTheme,
       }}
     >
-      {children}
+      <div
+        className="vibe-root md-root"
+        data-md-theme={resolvedTheme}
+        data-theme={resolvedTheme}
+        data-vibe-root=""
+      >
+        <MdevsThemeProvider
+          className="contents"
+          glass={true}
+          theme={resolvedTheme}
+        >
+          {children}
+        </MdevsThemeProvider>
+      </div>
     </ThemeContext.Provider>
   );
 };

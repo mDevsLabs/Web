@@ -7,7 +7,7 @@ code a tort** : vérifiez la source avant d'appliquer une instruction.
 
 | Espace | Ce qu'il couvre | Entrée |
 | --- | --- | --- |
-| `1-web` | Application Next.js, backend Hono, Agent, base, sécurité, intégrations OAuth | [mAI Web](1-web/README.md) |
+| `1-web` | Application Next.js, modes Chat/Agent/Plan, mAI Tools, Agent, base, sécurité, intégrations OAuth | [mAI Web](1-web/README.md) |
 | `2-vibe` | Source Vite de Vibe et son port sous `/vibe` | [Vibe](2-vibe/README.md) |
 | `4-code` | mAI Code (`apps/code`) et mAI CLI (`apps/code/packages/cli`, `@mdevs/cli`) — fork interne renommé, login mAI unique | [mAI Code & CLI](4-code/README.md) |
 | `5-site` | Site officiel autonome et son port sous `/site` | [Site officiel](5-site/README.md) |
@@ -28,8 +28,8 @@ domaine, à lire **avant** toute modification dans le dossier correspondant.
 
 ## Précaution de lecture
 
-Cette documentation décrit des runtimes qui ne se recouvrent pas : le build Next
-racine, le backend Val Town déployé à part, les applications de `apps/` (qui ne
+Cette documentation décrit des périmètres qui ne se recouvrent pas : le build Next
+racine, les applications de `apps/` (qui ne
 sont pas des membres du workspace pnpm) et les paquets de `packages/`. Une
 commande ou une règle prise dans le mauvais projet échoue silencieusement — ou
 pire, s'applique au mauvais arbre. Vérifiez le chemin avant d'exécuter.

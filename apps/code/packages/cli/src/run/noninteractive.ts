@@ -161,6 +161,7 @@ export async function runNonInteractivePrompt(input: Input) {
       }
       if (!("sessionID" in event.data)) continue
       const sessionID = event.data.sessionID
+      if (typeof sessionID !== "string") continue
       const terminal = terminalOutcome(event)
       if (state.jobSessions.has(sessionID)) {
         if (event.type === "session.execution.started" && state.phase === "cancelling")

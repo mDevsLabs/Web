@@ -34,6 +34,17 @@ export const Plugin = define({
         item.mode = "primary"
         item.instructions = { selected: selected(directory), unselected }
         item.permissions.push({ action: "question", resource: "*", effect: "allow" })
+        // Plan est en LECTURE SEULE : aucune commande, aucune écriture hors du
+        // dossier de plans. `write` et `patch` sont contrôlés par l'action
+        // `edit`, d'où un seul deny couvrant les trois outils.
+        item.permissions.push({ action: "shell", resource: "*", effect: "deny" })
+        // Le dossier de plans vit hors du workspace : accès explicite à ce
+        // seul dossier ; tout le reste reste soumis au défaut `ask`.
+        item.permissions.push({
+          action: "external_directory",
+          resource: path.join(directory, "*"),
+          effect: "allow",
+        })
         item.permissions.push({ action: "edit", resource: "*", effect: "deny" })
         item.permissions.push({ action: "edit", resource: path.join(directory, "*"), effect: "allow" })
       })

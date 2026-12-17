@@ -1,6 +1,7 @@
 import { SignJWT } from "jose";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { markMaiSessionRevoked } from "@/lib/auth/session";
 import { MAI_SESSION_COOKIE } from "@/lib/constants";
 import {
   authenticateSession,
@@ -10,8 +11,9 @@ import {
 } from "@/lib/site/session-auth";
 
 /**
- * Ces tests sont hermétiques : `fetch` est TOUJOURS stubbé. L'API distante est
- * l'autorité de session ; le token local n'est qu'un repli en cas de panne.
+ * Ces tests sont hermétiques : aucune requête sortante n'est effectuée vers une
+ * API distante supprimée. Neon est l'autorité stricte ; la signature HS256
+ * locale est validée sans réveiller /usage.
  */
 
 describe("Authentification Site — resolveSessionIdentity et authenticateSession", () => {
@@ -55,15 +57,10 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     return fetchMock;
   }
 
-  it("authentifie un token JWT HS256 valide localement sans réveiller /usage ni Neon", async () => {
+  it("authentifie un token JWT HS256 valide localement sans appel réseau (/usage supprimé)", async () => {
     const token = await makeToken("user_local_456", "Pro");
-    const fetchMock = stubUsageResponse({
-      id: "user_local_456",
-      limit: 30_000_000,
-      tier: "Pro",
-      tokensUsed: 42,
-      username: "mathias",
-    });
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
 
     const identity = await resolveSessionIdentity(token);
     expect(identity).not.toBeNull();
@@ -71,9 +68,10 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     expect(identity?.tier).toBe("Pro");
     expect(fetchMock).not.toHaveBeenCalled();
 
+    // En mode strict sans Neon disponible, la résolution échoue fermé (null).
     const strictIdentity = await resolveSessionIdentityStrict(token);
-    expect(strictIdentity?.userId).toBe("user_local_456");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(strictIdentity).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
 
     const req = new NextRequest("https://localhost/api/site/test", {
       headers: { Authorization: `Bearer ${token}` },
@@ -86,33 +84,16 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     }
   });
 
-  it("refuse un token révoqué par le backend même si sa signature locale est valide, et ne le ressuscite pas sans réseau", async () => {
+  it("refuse définitivement un token révoqué même si sa signature locale est valide", async () => {
     const token = await makeToken("user_revoked_1", "Max");
     expect(await verifyMaiSessionToken(token)).not.toBeNull();
 
-    const fetchMock = vi.fn(async () => new Response("{}", { status: 401 }));
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
-    const identity = await resolveSessionIdentityStrict(token);
-    expect(identity).toBeNull();
+    markMaiSessionRevoked(token, 60_000);
 
-    // L'entrée négative/refus est mémorisée : même une résolution standard ne
-    // réhabilite pas la signature locale ni ne réinterroge l'API.
-    fetchMock.mockClear();
-    const again = await resolveSessionIdentity(token);
-    expect(again).toBeNull();
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
-
-  it("refuse un compte bloqué (403) en mode strict comme un refus définitif", async () => {
-    const token = await makeToken("user_blocked_1");
-
-    const fetchMock = vi.fn(
-      async () =>
-        new Response(JSON.stringify({ blocked: true }), { status: 403 })
-    );
-    vi.stubGlobal("fetch", fetchMock);
-
+    expect(await resolveSessionIdentity(token)).toBeNull();
     expect(await resolveSessionIdentityStrict(token)).toBeNull();
 
     const req = new NextRequest("https://localhost/api/site/test", {
@@ -123,38 +104,26 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     if (!authResult.ok) {
       expect(authResult.response.status).toBe(401);
     }
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("accepte la signature locale quand l'API est injoignable (panne réseau, pas déconnexion)", async () => {
+  it("accepte la signature locale valide en mode non strict quand l'autorité base est indisponible", async () => {
     const token = await makeToken("user_offline_1", "Plus");
-
-    const fetchMock = vi.fn(async () => {
-      throw new TypeError("fetch failed");
-    });
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
     const identity = await resolveSessionIdentity(token);
     expect(identity).not.toBeNull();
     expect(identity?.userId).toBe("user_offline_1");
     expect(identity?.tier).toBe("Plus");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("accepte la signature locale si un secret différent force le passage par /usage en 503 puis revient sur le token local", async () => {
-    const token = await makeToken("user_503_1", "Plus");
-
-    const fetchMock = vi.fn(async () => new Response("{}", { status: 503 }));
-    vi.stubGlobal("fetch", fetchMock);
-
-    const identity = await resolveSessionIdentity(token);
-    expect(identity).not.toBeNull();
-    expect(identity?.userId).toBe("user_503_1");
-  });
-
-  it("retourne null et 401 pour un token réellement invalide, sans second appel réseau", async () => {
+  it("retourne null et 401 pour un token invalide, sans aucun appel réseau", async () => {
     delete process.env.MAI_JWT_SECRET;
 
     const invalidToken = `completely_invalid_garbage_token_${Math.random()}`;
-    const fetchMock = vi.fn(async () => new Response("{}", { status: 401 }));
+    const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
 
     const identity = await resolveSessionIdentity(invalidToken);
@@ -171,9 +140,7 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
       expect(body.error?.code).toBe("unauthorized");
     }
 
-    // B14 : plus de `mockResolvedValueOnce` épuisé qui laisserait filer un
-    // second appel réseau ; il y a au plus une résolution par invocation.
-    expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(2);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("retourne null et 401 en l'absence totale de session (aucun token)", async () => {

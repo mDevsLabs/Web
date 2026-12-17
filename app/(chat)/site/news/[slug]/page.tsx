@@ -2,20 +2,23 @@ import {
   ArrowLeftIcon as ArrowLeft,
   CalendarIcon as Calendar,
   ClockIcon as Clock,
+  PrinterIcon as Printer,
 } from "@mdevs/icons";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { ArticleToc } from "@/components/site/news/article-toc";
+import { ReadingProgress } from "@/components/site/news/reading-progress";
 import Link from "@/components/site/router";
 import { ArticleAttachmentButton } from "@/components/site/ui/article-attachment";
 import { NewsMedia } from "@/components/site/ui/media";
 import { getCanonicalUrl } from "@/lib/site/app-url";
+import { extractArticleHeadings } from "@/lib/site/article-toc";
 import { headingIdFromChildren } from "@/lib/site/markdown-headings";
 import { getNewsArticle, getNewsArticles } from "@/lib/site/news";
 import { CommentSection, ShareButtons } from "./ArticleClient";
 
-const formatDate = (dateStr: any) => {
-  if (typeof dateStr !== "string") return String(dateStr || "");
+const formatDate = (dateStr: string) => {
   if (!dateStr || dateStr.split("-").length !== 3) return dateStr;
   const [year, month, day] = dateStr.split("-");
   return `${day}/${month}/${year}`;
@@ -46,6 +49,7 @@ export default async function ArticlePage({
   const words = article.content.split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.round(words / 200));
   const category = article.category || article.label;
+  const headings = extractArticleHeadings(article.content);
   // URL absolue calculée côté serveur : les liens de partage sont présents et
   // corrects dans le HTML servi aux crawlers.
   const canonicalUrl = getCanonicalUrl(
@@ -54,197 +58,221 @@ export default async function ArticlePage({
   );
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="mx-auto max-w-6xl">
+      <ReadingProgress />
+
       <Link
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-white/60 transition-all duration-300 mb-8"
+        className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/40 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur-md transition-all duration-300 hover:bg-white/60 hover:text-slate-900"
         href="/news"
       >
-        <ArrowLeft className="w-4 h-4" />
+        <ArrowLeft className="h-4 w-4" />
         Retour aux actualités
       </Link>
 
-      <article className="bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-8 md:p-12 relative">
-        {category && (
-          <div className="mb-6">
-            <span className="px-3 py-1 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-slate-800 text-xs font-bold uppercase tracking-wider">
-              {category}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start">
+        <aside className="order-first space-y-4 lg:sticky lg:top-24 lg:order-none lg:col-start-2 lg:row-start-1">
+          <ArticleToc headings={headings} />
+
+          <Link
+            className="flex items-center justify-center gap-2 rounded-2xl border border-white/60 bg-white/40 px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-md transition-all hover:bg-white/60 hover:text-slate-900"
+            href={`/news/${resolvedParams.slug}/print`}
+          >
+            <Printer className="h-4 w-4" />
+            Imprimer / PDF
+          </Link>
+        </aside>
+
+        <article className="relative min-w-0 rounded-3xl border border-white/60 bg-white/40 p-8 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] backdrop-blur-md md:p-12 lg:col-start-1 lg:row-start-1">
+          {category && (
+            <div className="mb-6">
+              <span className="rounded-full border border-white/60 bg-white/40 px-3 py-1 text-xs font-bold uppercase tracking-wider text-slate-800 shadow-sm backdrop-blur-md">
+                {category}
+              </span>
+            </div>
+          )}
+
+          <h1 className="mb-5 text-3xl font-black uppercase italic leading-[0.9] tracking-tighter text-slate-900 sm:text-4xl md:text-5xl md:leading-[0.85]">
+            {article.title}
+          </h1>
+
+          {article.description && (
+            <p className="mb-8 text-lg font-light leading-relaxed text-slate-600 md:text-xl">
+              {article.description}
+            </p>
+          )}
+
+          <div className="mb-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-black/5 pb-10 text-sm font-medium text-slate-500">
+            <span className="flex items-center gap-1.5">
+              <Calendar className="h-4 w-4" />
+              {formatDate(article.date)}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Clock className="h-4 w-4" />
+              {readingMinutes} min de lecture
             </span>
           </div>
-        )}
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900 mb-5">
-          {article.title}
-        </h1>
+          {article.attachment && (
+            <ArticleAttachmentButton attachment={article.attachment} />
+          )}
 
-        {article.description && (
-          <p className="text-lg md:text-xl text-slate-600 font-light leading-relaxed mb-8">
-            {article.description}
-          </p>
-        )}
+          {article.image && (
+            <div className="relative mb-10 h-56 overflow-hidden rounded-2xl bg-slate-100 sm:h-72 md:h-80">
+              <NewsMedia
+                alt={article.title}
+                fill
+                kind={article.imageType}
+                priority
+                sound
+                src={article.image}
+              />
+            </div>
+          )}
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-500 mb-10 pb-10 border-b border-black/5">
-          <span className="flex items-center gap-1.5">
-            <Calendar className="w-4 h-4" />
-            {formatDate(article.date)}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4" />
-            {readingMinutes} min de lecture
-          </span>
-        </div>
-
-        {article.attachment && (
-          <ArticleAttachmentButton attachment={article.attachment} />
-        )}
-
-        {article.image && (
-          <div className="relative mb-10 h-56 sm:h-72 md:h-80 rounded-2xl overflow-hidden bg-slate-100">
-            <NewsMedia
-              alt={article.title}
-              fill
-              kind={article.imageType}
-              priority
-              sound
-              src={article.image}
-            />
-          </div>
-        )}
-
-        <div className="prose max-w-none text-slate-800 leading-relaxed font-sans">
-          <Markdown
-            components={{
-              a: ({ node: _node, href, children, ...props }) => (
-                <a
-                  className="text-purple-600 hover:text-purple-800 underline font-medium transition-colors"
-                  href={href}
-                  rel={href?.startsWith("http") ? "noreferrer" : undefined}
-                  target={href?.startsWith("http") ? "_blank" : "_self"}
-                  {...props}
-                >
-                  {children}
-                </a>
-              ),
-              blockquote: ({ node: _node, ...props }) => (
-                <blockquote
-                  className="border-l-4 border-purple-500 bg-purple-50/50 italic p-4 rounded-r-2xl my-6 text-slate-700 shadow-sm"
-                  {...props}
-                />
-              ),
-              code: ({ node: _node, className, children, ...props }) => {
-                const isInline = !className;
-                return isInline ? (
-                  <code
-                    className="bg-purple-100/60 text-purple-800 px-1.5 py-0.5 rounded text-xs font-mono font-semibold"
+          <div
+            className="prose max-w-none font-sans text-[1.05rem] leading-8 text-slate-800"
+            id="article-content"
+          >
+            <Markdown
+              components={{
+                a: ({ node: _node, href, children, ...props }) => (
+                  <a
+                    className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-2 transition-colors hover:text-zinc-900"
+                    href={href}
+                    rel={href?.startsWith("http") ? "noreferrer" : undefined}
+                    target={href?.startsWith("http") ? "_blank" : "_self"}
                     {...props}
                   >
                     {children}
-                  </code>
-                ) : (
-                  <code className={`${className} font-mono text-xs`} {...props}>
-                    {children}
-                  </code>
-                );
-              },
-              // Les `id` sont posés ici : sans eux, TOUS les liens `#…` du
-              // sommaire étaient morts (`react-markdown` n'en génère aucun).
-              // `scroll-mt-24` compense la barre de navigation fixe.
-              h1: ({ node: _node, ...props }) => (
-                <h1
-                  className="text-2xl md:text-3xl font-black text-slate-900 mt-8 mb-4 border-b border-black/5 pb-2 scroll-mt-24"
-                  id={headingIdFromChildren(props.children)}
-                  {...props}
-                />
-              ),
-              h2: ({ node: _node, ...props }) => (
-                <h2
-                  className="text-xl md:text-2xl font-bold text-slate-900 mt-6 mb-3 border-b border-black/5 pb-1 scroll-mt-24"
-                  id={headingIdFromChildren(props.children)}
-                  {...props}
-                />
-              ),
-              h3: ({ node: _node, ...props }) => (
-                <h3
-                  className="text-lg font-semibold text-slate-900 mt-5 mb-2 scroll-mt-24"
-                  id={headingIdFromChildren(props.children)}
-                  {...props}
-                />
-              ),
-              h4: ({ node: _node, ...props }) => (
-                <h4
-                  className="text-base font-semibold text-slate-900 mt-4 mb-2 scroll-mt-24"
-                  id={headingIdFromChildren(props.children)}
-                  {...props}
-                />
-              ),
-              img: ({ node: _node, src, alt }) =>
-                src ? (
-                  <span className="block my-6 rounded-2xl overflow-hidden border border-white/60 shadow-md bg-slate-100">
-                    <NewsMedia
-                      alt={alt || "Illustration"}
-                      className="w-full h-auto"
-                      src={String(src)}
-                    />
-                  </span>
-                ) : null,
-              li: ({ node: _node, ...props }) => (
-                <li className="mb-1 text-slate-700" {...props} />
-              ),
-              ol: ({ node: _node, ...props }) => (
-                <ol
-                  className="list-decimal list-inside space-y-2 mb-6 text-slate-700 pl-2"
-                  {...props}
-                />
-              ),
-              p: ({ node: _node, ...props }) => (
-                <p className="mb-5 text-slate-700 leading-relaxed" {...props} />
-              ),
-              pre: ({ node: _node, ...props }) => (
-                <pre
-                  className="bg-slate-950 text-slate-100 p-4 rounded-2xl overflow-x-auto my-6 font-mono text-xs border border-slate-800 shadow-md"
-                  {...props}
-                />
-              ),
-              table: ({ node: _node, ...props }) => (
-                <div className="overflow-x-auto my-6 rounded-2xl border border-white/60 shadow-sm bg-white/30 backdrop-blur-md">
-                  <table
-                    className="w-full text-sm text-left text-slate-700 border-collapse"
+                  </a>
+                ),
+                blockquote: ({ node: _node, ...props }) => (
+                  <blockquote
+                    className="my-8 rounded-r-2xl border-l-4 border-zinc-700 bg-zinc-50/60 px-5 py-4 italic text-slate-700 shadow-sm"
                     {...props}
                   />
-                </div>
-              ),
-              td: ({ node: _node, ...props }) => (
-                <td
-                  className="px-4 py-3 border-b border-black/5 text-slate-700"
-                  {...props}
-                />
-              ),
-              th: ({ node: _node, ...props }) => (
-                <th
-                  className="px-4 py-3 font-bold text-slate-900 bg-slate-900/5 border-b border-black/10"
-                  {...props}
-                />
-              ),
-              ul: ({ node: _node, ...props }) => (
-                <ul
-                  className="list-disc list-inside space-y-2 mb-6 text-slate-700 pl-2"
-                  {...props}
-                />
-              ),
-            }}
-            remarkPlugins={[remarkGfm]}
-          >
-            {article.content}
-          </Markdown>
-        </div>
-      </article>
+                ),
+                code: ({ node: _node, className, children, ...props }) => {
+                  const isInline = !className;
+                  return isInline ? (
+                    <code
+                      className="rounded-md bg-zinc-100/60 px-1.5 py-0.5 font-mono text-[0.9em] font-semibold text-zinc-900"
+                      {...props}
+                    >
+                      {children}
+                    </code>
+                  ) : (
+                    <code
+                      className={`${className} font-mono text-sm`}
+                      {...props}
+                    >
+                      {children}
+                    </code>
+                  );
+                },
+                // Les `id` sont posés ici : sans eux, TOUS les liens `#…` du
+                // sommaire étaient morts (`react-markdown` n'en génère aucun).
+                // `scroll-mt-24` compense la barre de navigation fixe.
+                h1: ({ node: _node, ...props }) => (
+                  <h1
+                    className="mb-4 mt-10 scroll-mt-24 border-b border-black/5 pb-2 text-2xl font-black text-slate-900 md:text-3xl"
+                    id={headingIdFromChildren(props.children)}
+                    {...props}
+                  />
+                ),
+                h2: ({ node: _node, ...props }) => (
+                  <h2
+                    className="mb-3 mt-10 scroll-mt-24 border-b border-black/5 pb-1 text-xl font-bold text-slate-900 md:text-2xl"
+                    id={headingIdFromChildren(props.children)}
+                    {...props}
+                  />
+                ),
+                h3: ({ node: _node, ...props }) => (
+                  <h3
+                    className="mb-2 mt-8 scroll-mt-24 text-lg font-semibold text-slate-900"
+                    id={headingIdFromChildren(props.children)}
+                    {...props}
+                  />
+                ),
+                h4: ({ node: _node, ...props }) => (
+                  <h4
+                    className="mb-2 mt-6 scroll-mt-24 text-base font-semibold text-slate-900"
+                    id={headingIdFromChildren(props.children)}
+                    {...props}
+                  />
+                ),
+                img: ({ node: _node, src, alt }) =>
+                  src ? (
+                    <span className="my-8 block overflow-hidden rounded-2xl border border-white/60 bg-slate-100 shadow-md">
+                      <NewsMedia
+                        alt={alt || "Illustration"}
+                        className="h-auto w-full"
+                        src={String(src)}
+                      />
+                    </span>
+                  ) : null,
+                li: ({ node: _node, ...props }) => (
+                  <li className="mb-1.5 text-slate-700" {...props} />
+                ),
+                ol: ({ node: _node, ...props }) => (
+                  <ol
+                    className="mb-6 list-decimal space-y-2 pl-5 text-slate-700"
+                    {...props}
+                  />
+                ),
+                p: ({ node: _node, ...props }) => (
+                  <p className="mb-6 leading-8 text-slate-700" {...props} />
+                ),
+                pre: ({ node: _node, ...props }) => (
+                  <pre
+                    className="my-8 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 font-mono text-sm text-slate-100 shadow-md"
+                    {...props}
+                  />
+                ),
+                table: ({ node: _node, ...props }) => (
+                  <div className="my-8 overflow-x-auto rounded-2xl border border-white/60 bg-white/30 shadow-sm backdrop-blur-md">
+                    <table
+                      className="w-full border-collapse text-left text-sm text-slate-700"
+                      {...props}
+                    />
+                  </div>
+                ),
+                td: ({ node: _node, ...props }) => (
+                  <td
+                    className="border-b border-black/5 px-4 py-3 text-slate-700"
+                    {...props}
+                  />
+                ),
+                th: ({ node: _node, ...props }) => (
+                  <th
+                    className="border-b border-black/10 bg-slate-900/5 px-4 py-3 font-bold text-slate-900"
+                    {...props}
+                  />
+                ),
+                ul: ({ node: _node, ...props }) => (
+                  <ul
+                    className="mb-6 list-disc space-y-2 pl-5 text-slate-700"
+                    {...props}
+                  />
+                ),
+              }}
+              remarkPlugins={[remarkGfm]}
+            >
+              {article.content}
+            </Markdown>
+          </div>
+        </article>
+      </div>
 
-      <ShareButtons
-        description={article.description}
-        title={article.title}
-        url={canonicalUrl}
-      />
+      <div className="mx-auto max-w-3xl">
+        <ShareButtons
+          description={article.description}
+          title={article.title}
+          url={canonicalUrl}
+        />
 
-      <CommentSection articleSlug={resolvedParams.slug} />
+        <CommentSection articleSlug={resolvedParams.slug} />
+      </div>
     </div>
   );
 }

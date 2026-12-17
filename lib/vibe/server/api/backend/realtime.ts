@@ -1,8 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie adaptée de realtime.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // Optimisations Neon CU-hours : backoff adaptatif, fermeture à 5 min,
 // purge throttlée 1×/min, dm_typing et limite connexions via Redis, zéro DDL.
 // ---------------------------------------------------------------------------

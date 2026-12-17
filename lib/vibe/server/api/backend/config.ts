@@ -1,10 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de config.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 // Portage hôte : le KV SQLite de Val Town n'existe plus. Les parcours
 // e-mail (codes de vérification) ne sont pas servis par Next ; le stub ne
@@ -187,14 +183,7 @@ export function getTierRequestLimit(tier?: string | null): number {
  * Sans elle, seule l'identité canonique est comparée.
  */
 function legacyIdentityMatchEnabled(): boolean {
-  const denoValue = (globalThis as any).Deno?.env?.get?.(
-    "CHAT_OWNER_LEGACY_MATCH"
-  );
-  const processValue =
-    typeof process === "undefined"
-      ? undefined
-      : process.env?.CHAT_OWNER_LEGACY_MATCH;
-  return (denoValue ?? processValue) === "true";
+  return process.env?.CHAT_OWNER_LEGACY_MATCH === "true";
 }
 
 /**
@@ -346,10 +335,7 @@ let _lastTxDbUrl: string | null = null;
 
 export function getDb() {
   const rawUrl =
-    (typeof (globalThis as any).Deno === "undefined"
-      ? null
-      : process.env["DATABASE_URL"]) ||
-    (typeof process === "undefined" ? null : process.env?.DATABASE_URL);
+    typeof process === "undefined" ? null : process.env?.DATABASE_URL;
   if (!rawUrl) {
     throw new Error("DATABASE_URL not set");
   }
@@ -381,10 +367,7 @@ export async function withTransaction<T>(
     return await db.begin(fn);
   }
   const rawUrl =
-    (typeof (globalThis as any).Deno === "undefined"
-      ? null
-      : process.env["DATABASE_URL"]) ||
-    (typeof process === "undefined" ? null : process.env?.DATABASE_URL);
+    typeof process === "undefined" ? null : process.env?.DATABASE_URL;
   if (!rawUrl) {
     throw new Error("DATABASE_URL not set");
   }
@@ -405,15 +388,10 @@ export async function withTransaction<T>(
 }
 
 export function getJwtSecret(): Uint8Array {
-  const denoSecret =
-    typeof Deno === "undefined"
+  const secret =
+    (typeof process === "undefined"
       ? null
-      : process.env["MAI_JWT_SECRET"] || process.env["JWT_SECRET"];
-  const nodeSecret =
-    typeof process === "undefined"
-      ? null
-      : process.env.MAI_JWT_SECRET || process.env.JWT_SECRET;
-  const secret = denoSecret || nodeSecret || "";
+      : process.env.MAI_JWT_SECRET || process.env.JWT_SECRET) || "";
   const encoded = new TextEncoder().encode(secret);
   if (encoded.byteLength < 32) {
     throw new Error(
@@ -453,8 +431,8 @@ export async function signToken(
 }
 
 /**
- * Empreinte SHA-256 d'un jeton de session : la liste noire et
- * `connected_devices` ne doivent plus contenir de JWT en clair.
+ * Empreinte SHA-256 d'un jeton de session : la liste noire ne doit plus
+ * contenir de JWT en clair.
  */
 export async function hashSessionToken(token: string): Promise<string> {
   const digest = await crypto.subtle.digest(
@@ -665,7 +643,7 @@ async function blacklistTokenValue(value: string): Promise<void> {
   // Le chemin rapide de `lib/auth/session.ts` ne lit QUE Redis : une révocation
   // écrite uniquement dans `token_blacklist` restait invisible jusqu'à
   // l'expiration du JWT, et un appareil « supprimé » continuait d'être accepté.
-  if (typeof Deno === "undefined" && process.env.REDIS_URL?.trim()) {
+  if (process.env.REDIS_URL?.trim()) {
     try {
       const {
         revokeJtiInRedis,
@@ -677,7 +655,7 @@ async function blacklistTokenValue(value: string): Promise<void> {
       } else if (value.startsWith("jti:")) {
         await revokeJtiInRedis(value);
       } else if (/^[a-f0-9]{64}$/i.test(value)) {
-        // `connected_devices.token_hash` porte l'empreinte nue.
+        // Une empreinte nue (64 caractères hexadécimaux) est aussi acceptée.
         await revokeTokenHashInRedis(value);
       } else {
         await revokeTokenInRedis(value);
@@ -704,26 +682,12 @@ export async function blacklistSessionToken(
   }
 }
 
-/** Révoque une ligne `connected_devices` telle qu'elle est stockée. */
-export async function blacklistDeviceRecord(
-  stored: string | null | undefined,
-  jti?: string | null
-): Promise<void> {
-  if (stored) {
-    await blacklistTokenValue(String(stored));
-  }
-  if (jti) {
-    await blacklistTokenValue(tokenJtiLabel(String(jti)));
-  }
-}
-
 /**
- * Révoque toutes les sessions d'un compte : incrémente `users.token_version`
- * puis met en liste noire chaque appareil enregistré.
+ * Révoque toutes les sessions d'un compte : incrémente `users.token_version`,
+ * ce qui invalide tous les jetons déjà émis.
  */
 export async function revokeAllUserSessions(
-  userId: string,
-  options?: { deleteDevices?: boolean; keepToken?: string | null }
+  userId: string
 ): Promise<number | null> {
   if (!userId) return null;
   let nextVersion: number | null = null;
@@ -745,30 +709,6 @@ export async function revokeAllUserSessions(
       { message: error instanceof Error ? error.message : String(error) }
     );
     throw new Error("Révocation de toutes les sessions impossible.");
-  }
-
-  try {
-    const sql = getDb();
-    const devices = await sql`
-      SELECT id, token, token_hash, token_jti
-      FROM connected_devices
-      WHERE user_id = ${userId}::text
-    `;
-    for (const row of devices) {
-      const stored = row.token_hash || row.token;
-      if (!stored) continue;
-      if (options?.keepToken && stored === options.keepToken) continue;
-      await blacklistDeviceRecord(stored, row.token_jti);
-    }
-    if (options?.deleteDevices !== false) {
-      await sql`DELETE FROM connected_devices WHERE user_id = ${userId}::text`;
-    }
-  } catch (error) {
-    // Auxiliaire : la version de session a déjà invalidé les jetons.
-    console.error(
-      "[revocation] mise en liste noire des appareils incomplète:",
-      { message: error instanceof Error ? error.message : String(error) }
-    );
   }
 
   return nextVersion;
@@ -804,104 +744,6 @@ export function extractToken(req: Request): string | null {
     return null;
   }
   return auth.slice(7);
-}
-
-export function parseUserAgent(ua: string) {
-  const uaLower = ua.toLowerCase();
-  let os = "linux";
-  let osVersion = "Linux";
-
-  if (uaLower.includes("iphone")) {
-    os = "apple";
-    osVersion = "iPhone (iOS)";
-  } else if (uaLower.includes("ipad")) {
-    os = "apple";
-    osVersion = "iPad (iPadOS)";
-  } else if (uaLower.includes("mac os") || uaLower.includes("macintosh")) {
-    os = "apple";
-    osVersion = "macOS";
-  } else if (
-    uaLower.includes("windows nt 10.0") ||
-    uaLower.includes("windows 11") ||
-    uaLower.includes("windows 10")
-  ) {
-    os = "microsoft";
-    osVersion = "Windows 10/11";
-  } else if (uaLower.includes("win")) {
-    os = "microsoft";
-    osVersion = "Windows";
-  } else if (uaLower.includes("android")) {
-    os = "google";
-    osVersion = "Android";
-  } else if (uaLower.includes("ubuntu")) {
-    os = "linux";
-    osVersion = "Ubuntu Linux";
-  } else if (uaLower.includes("debian")) {
-    os = "linux";
-    osVersion = "Debian Linux";
-  } else if (uaLower.includes("fedora")) {
-    os = "linux";
-    osVersion = "Fedora Linux";
-  }
-
-  let model = "Navigateur Web";
-  let version = "";
-
-  if (uaLower.includes("mai-cli") || uaLower.includes("mai cli")) {
-    model = "mAI CLI";
-    version = "Terminal";
-  } else if (uaLower.includes("pulse-extension") || uaLower.includes("pulse")) {
-    model = "Pulse Extension";
-    version = "Extension";
-  } else if (uaLower.includes("edg/")) {
-    model = "Microsoft Edge";
-    const match = ua.match(/Edg\/([0-9.]+)/i);
-    if (match) {
-      version = `v${match[1].split(".")[0]}`;
-    }
-  } else if (uaLower.includes("opr/") || uaLower.includes("opera/")) {
-    model = "Opera";
-    const match = ua.match(/(?:OPR|Opera)\/([0-9.]+)/i);
-    if (match) {
-      version = `v${match[1].split(".")[0]}`;
-    }
-  } else if (uaLower.includes("chrome/")) {
-    model = "Google Chrome";
-    const match = ua.match(/Chrome\/([0-9.]+)/i);
-    if (match) {
-      version = `v${match[1].split(".")[0]}`;
-    }
-  } else if (uaLower.includes("firefox/")) {
-    model = "Mozilla Firefox";
-    const match = ua.match(/Firefox\/([0-9.]+)/i);
-    if (match) {
-      version = `v${match[1].split(".")[0]}`;
-    }
-  } else if (uaLower.includes("safari/") && !uaLower.includes("chrome")) {
-    model = "Apple Safari";
-    const match = ua.match(/Version\/([0-9.]+)/i);
-    if (match) {
-      version = `v${match[1].split(".")[0]}`;
-    }
-  }
-
-  const fullVersion = version ? `${osVersion} • ${version}` : osVersion;
-  const osLabel =
-    os === "apple"
-      ? "Apple"
-      : os === "microsoft"
-        ? "Windows"
-        : os === "google"
-          ? "Google"
-          : "Linux";
-  const deviceName = `${model} (${osLabel})`;
-
-  return {
-    device_model: model,
-    device_name: deviceName,
-    device_version: fullVersion,
-    os,
-  };
 }
 
 export function getWeekData() {

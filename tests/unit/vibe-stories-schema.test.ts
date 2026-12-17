@@ -6,10 +6,10 @@ import { describe, expect, it } from "vitest";
  * Concordance du schéma de stories.
  *
  * Le DDL Vibe vit à DEUX endroits : `ensureStoriesTables()` dans le module
- * backend (qui crée les tables au chargement) et la migration numérotée appliquée
- * par `apps/vibe/lib/db/migrator.ts` (qui équipe la base de l'app mobile). Les
- * deux doivent décrire la même structure — une divergence ne se voit qu'au
- * premier environnement où l'un des deux seulement a tourné.
+ * backend (`lib/vibe/server/api/backend/vibe-stories.ts`) et la migration SQL
+ * numérotée dans `apps/vibe/lib/db/migrations/`. Les deux doivent décrire la
+ * même structure — une divergence ne se voit qu'au premier environnement où
+ * l'un des deux seulement a tourné.
  */
 
 const RACINE = path.resolve(import.meta.dirname, "..", "..");
@@ -19,7 +19,7 @@ function source(chemin: string): string {
 }
 
 const migration = source("apps/vibe/lib/db/migrations/026_vibe_stories.sql");
-const stories = source("vibe-stories.ts");
+const stories = source("lib/vibe/server/api/backend/vibe-stories.ts");
 
 const TABLES = [
   "vibe_stories",

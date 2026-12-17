@@ -8,6 +8,7 @@ export type MaiReleaseCheckResult =
       readonly currentVersion: string
       readonly latestVersion: string
       readonly url: string
+      readonly notes?: string
     }
   | { readonly status: "unavailable"; readonly currentVersion: string; readonly message: string }
 
@@ -50,7 +51,12 @@ export async function checkMaiCodeReleaseUpdate(
         message: `Current version ${currentVersion}. Unable to reach mDevsLabs/Web releases (HTTP ${response.status}).`,
       }
     }
-    const payload = (await response.json()) as { tag_name?: unknown; name?: unknown; html_url?: unknown }
+    const payload = (await response.json()) as {
+      tag_name?: unknown
+      name?: unknown
+      html_url?: unknown
+      body?: unknown
+    }
     const tagRaw =
       typeof payload.tag_name === "string" ? payload.tag_name : typeof payload.name === "string" ? payload.name : ""
     const parsed = parseSemverTuple(tagRaw)
@@ -63,8 +69,15 @@ export async function checkMaiCodeReleaseUpdate(
     }
     const latestVersion = `${parsed[0]}.${parsed[1]}.${parsed[2]}`
     const url = typeof payload.html_url === "string" ? payload.html_url : MAI_CODE_RELEASES_PAGE_URL
+    const notes = typeof payload.body === "string" && payload.body.trim() ? payload.body.trim() : undefined
     if (isNewerSemver(latestVersion, currentVersion)) {
-      return { status: "available", currentVersion, latestVersion, url }
+      return {
+        status: "available",
+        currentVersion,
+        latestVersion,
+        url,
+        ...(notes ? { notes } : {}),
+      }
     }
     return { status: "up_to_date", currentVersion, latestVersion }
   } catch {

@@ -6,18 +6,15 @@ import {
   detectOpenRouterModelType,
   findModelConflicts,
   invalidateModelCatalog,
+  isHiddenBackingModelId,
   type ModelConflictResolver,
   resolveModelConflicts,
   type SqlClient,
   type StoredSyncModel,
-} from "./openrouter-models.ts";
+} from "../lib/ai/openrouter-models.ts";
 
-// Deno / Val Town acceptent npm:, tandis que la CLI Bun utilise les dépendances locales.
 async function connectDatabase(url: string) {
-  const { neon } =
-    typeof Deno === "undefined"
-      ? await import("@neondatabase/serverless")
-      : await import("npm:@neondatabase/serverless");
+  const { neon } = await import("@neondatabase/serverless");
   return neon(url);
 }
 
@@ -45,7 +42,10 @@ export function normalizeOpenRouterModels(data: unknown): JsonObject[] {
   const models = data
     .filter((value) => {
       const id = object(value).id;
-      return typeof id !== "string" || !id.toLowerCase().includes(":batch");
+      if (typeof id !== "string") return true;
+      return (
+        !id.toLowerCase().includes(":batch") && !isHiddenBackingModelId(id)
+      );
     })
     .map((value) => {
       const m = object(value);
@@ -659,6 +659,66 @@ const INSTABOX_MODEL_PRESETS: Record<
     max_output_tokens: 32_768,
     reasoning: { default_enabled: false, mandatory: false },
   },
+  "mai-3-coder-oss": {
+    architecture: {
+      input_modalities: ["text", "image"],
+      instruct_type: null,
+      modality: "text+image->text",
+      output_modalities: ["text"],
+      tokenizer: "Other",
+    },
+    context_length: 262_144,
+    created: 1_797_292_800,
+    description:
+      "Modèle open source spécialisé code 4B de la famille mAI-3 (local et cloud via API mAI, 256K) pour coder dans de multiples langages, avec vision et outils.",
+    max_output_tokens: 32_768,
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+  },
+  "mai-3-omni-oss": {
+    architecture: {
+      input_modalities: ["text", "image"],
+      instruct_type: null,
+      modality: "text+image->text",
+      output_modalities: ["text"],
+      tokenizer: "Other",
+    },
+    context_length: 262_144,
+    created: 1_797_292_800,
+    description:
+      "Modèle open source compact 2B de la famille mAI-3 (local et cloud gratuit via API mAI, 256K) pour la vitesse, l'efficacité et le quotidien, avec vision et outils.",
+    max_output_tokens: 32_768,
+    reasoning: {
+      default_effort: "low",
+      default_enabled: false,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+  },
+  "mai-3-oss": {
+    architecture: {
+      input_modalities: ["text", "image"],
+      instruct_type: null,
+      modality: "text+image->text",
+      output_modalities: ["text"],
+      tokenizer: "Other",
+    },
+    context_length: 262_144,
+    created: 1_797_292_800,
+    description:
+      "Modèle open source 4B de la famille mAI-3 (local et cloud via API mAI, 256K) pour la réflexion légère et les tâches moyennes, avec vision et outils.",
+    max_output_tokens: 32_768,
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+  },
 };
 
 export async function fetchInstaboxSyncModels(
@@ -773,7 +833,7 @@ export interface SyncOptions {
 }
 
 function env(name: string): string | undefined {
-  return typeof Deno === "undefined" ? process.env[name] : Deno.env.get(name);
+  return process.env[name];
 }
 
 export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
@@ -939,6 +999,15 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   }
 
   await db`DELETE FROM openrouter_models WHERE POSITION(':batch' IN LOWER(id)) > 0`;
+  await db`
+    UPDATE openrouter_models
+    SET "isActive" = FALSE, is_available = FALSE, updated_at = now()
+    WHERE LOWER(split_part(id, ':', 1)) IN (
+      'google/gemini-4-carbon',
+      'google/gemini-4-neon',
+      'google/gemini-4-hydrogen'
+    )
+  `;
   invalidateModelCatalog(db);
   console.log("[updateModels] Cache du catalogue invalidé.");
 
@@ -1046,7 +1115,7 @@ async function loadStoredSyncModels(
   `) as StoredSyncModel[];
 }
 
-// Handler utilisable par un CRON externe (notamment un val CRON Val Town).
+// Point d'entrée programmatique de synchronisation du catalogue.
 export default async function runModelSync() {
   return await updateModels();
 }

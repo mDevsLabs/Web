@@ -6,7 +6,7 @@ import {
   extractUsageTokens,
   MAX_TOKENS_PER_EVENT,
   parseUsageLogPayload,
-} from "../../usage-accounting";
+} from "@/lib/ai/usage-accounting";
 
 describe("/log-usage — validation des consommations", () => {
   it("accepte des valeurs normales et calcule le total", () => {

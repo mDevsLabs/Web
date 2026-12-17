@@ -1,0 +1,648 @@
+/* ══════════════════════════════════════════════════════════════════════
+   VIBE MESSAGES & CHAT SYSTEM — Built from the app-wide global theme
+   Uses the same semantic tokens as the rest of the app (--bg-primary,
+   --bg-secondary, --bg-card, --border-subtle, --text-*) so Messages now
+   follows the global theme instead of being a one-off.
+   Garantit :
+   - Fond blanc & texte noir partout en mode clair (#ffffff / #000000)
+   - Fond noir & texte blanc partout en mode sombre (#000000 / #ffffff)
+   - AUCUNE bulle bleue / contour parasite sur le champ de saisie
+   - Bulles de messages nettes, sans contrastes inversés
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Page principale de messages (mêmes tokens que le layout global) */
+.vibe-chat-page {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Colonne de gauche (liste des conversations) */
+.vibe-chat-sidebar {
+  background-color: var(--bg-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* En-tête de la colonne des conversations */
+.vibe-chat-sidebar-header {
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* Champ de recherche de membres */
+.vibe-chat-search-bar {
+  background-color: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.vibe-chat-search-input {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+.vibe-chat-search-input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Résultats de recherche & panneaux internes de la sidebar */
+.vibe-chat-search-bar [class*="bg-white"] {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Élément de la liste des conversations */
+.vibe-chat-conv-item {
+  background-color: transparent;
+  color: var(--text-primary) !important;
+  transition: background-color 0.15s ease;
+}
+.vibe-chat-conv-item:hover {
+  background-color: var(--chat-hover) !important;
+}
+.vibe-chat-conv-item.active {
+  background-color: var(--chat-active) !important;
+  border-left: 2px solid var(--text-primary) !important;
+}
+
+/* Badge de messages non lus */
+.vibe-chat-badge-unread {
+  background-color: var(--text-primary) !important;
+  color: var(--bg-primary) !important;
+}
+
+/* Colonne droite (chat actif) */
+.vibe-chat-main {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* En-tête supérieur du chat (léger flou glassé, tokens globaux) */
+.vibe-chat-header {
+  background-color: color-mix(in srgb, var(--bg-primary) 94%, transparent) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Zone centrale des messages */
+.vibe-chat-thread {
+  background-color: var(--bg-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * BULLES DE MESSAGES
+ * ───────────────────────────────────────────────────────────── */
+
+/* Bulle reçue (partenaire) — surface secondaire globale */
+.vibe-msg-bubble-partner {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+.vibe-msg-bubble-partner,
+.vibe-msg-bubble-partner *,
+.vibe-msg-bubble-partner .rich-content,
+.vibe-msg-bubble-partner .rich-content * {
+  color: var(--text-primary) !important;
+}
+
+/* Bulle envoyée (monochrome) — inverse net, tokens globaux */
+.vibe-msg-bubble-me-mono {
+  background-color: var(--vibe-sent-bubble-bg) !important;
+  border: var(--vibe-sent-bubble-border) !important;
+  color: var(--vibe-sent-bubble-color) !important;
+}
+.vibe-msg-bubble-me-mono,
+.vibe-msg-bubble-me-mono *,
+.vibe-msg-bubble-me-mono .rich-content,
+.vibe-msg-bubble-me-mono .rich-content * {
+  color: var(--vibe-sent-bubble-color) !important;
+}
+
+/* Bulle média seul (aucune bordure ni padding parasite) */
+.vibe-msg-media-bubble {
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Citation de message auquel on répond */
+.vibe-msg-quote-partner {
+  background-color: var(--chat-surface-muted) !important;
+  border-left: 3px solid #0284c7 !important;
+  color: var(--text-primary) !important;
+}
+.vibe-msg-quote-partner * {
+  color: var(--text-primary) !important;
+}
+
+.vibe-msg-quote-me-mono {
+  background-color: var(--chat-surface-muted) !important;
+  border-left: 3px solid var(--text-primary) !important;
+  color: var(--vibe-sent-bubble-color) !important;
+}
+.vibe-msg-quote-me-mono * {
+  color: var(--vibe-sent-bubble-color) !important;
+}
+
+.vibe-msg-quote-gradient {
+  background-color: rgba(0, 0, 0, 0.25) !important;
+  border-left: 3px solid #ffffff !important;
+  color: #ffffff !important;
+}
+.vibe-msg-quote-gradient * {
+  color: #ffffff !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * BARRE DE SAISIE INFÉRIEURE (tokens globaux, focus net sans halo bleu)
+ * ───────────────────────────────────────────────────────────── */
+
+.vibe-chat-bottom-bar {
+  background-color: var(--bg-primary) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+/* Bulle ronde externe de saisie */
+.vibe-chat-input-pill {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 9999px !important;
+  transition: border-color 0.15s ease;
+}
+.vibe-chat-input-pill:focus-within {
+  border-color: var(--text-muted) !important;
+}
+
+/* CHAMP DE TEXTE : AUCUN CONTOUR BLEU, FOCUS PUR ET NET */
+.vibe-chat-input,
+.vibe-chat-input:focus,
+.vibe-chat-input:focus-visible,
+input.vibe-chat-input,
+input.vibe-chat-input:focus,
+input.vibe-chat-input:focus-visible {
+  outline: none !important;
+  outline-style: none !important;
+  outline-width: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.vibe-chat-input {
+  color: var(--text-primary) !important;
+}
+.vibe-chat-input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * MODE RÉDACTION : le composeur occupe l'écran
+ * La pastille de saisie redevient un panneau : un rayon de 9999px sur toute
+ * la hauteur donnerait une gélule absurde, et le texte doit s'aligner en haut.
+ * ───────────────────────────────────────────────────────────── */
+.vibe-composer-focus .vibe-chat-input-pill {
+  border-radius: 1rem !important;
+  align-items: flex-start !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.vibe-composer-focus .vibe-chat-input {
+  min-height: 40vh;
+}
+
+/* Bouton + */
+.vibe-chat-plus-btn {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  border-radius: 9999px !important;
+  transition: all 0.15s ease;
+}
+.vibe-chat-plus-btn:hover {
+  background-color: var(--chat-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Bouton d'envoi — inverse net, tokens globaux */
+.vibe-chat-send-btn {
+  background-color: var(--text-primary) !important;
+  color: var(--bg-primary) !important;
+  border-radius: 9999px !important;
+  transition: all 0.15s ease;
+}
+.vibe-chat-send-btn:hover:not(:disabled) {
+  filter: brightness(0.85);
+}
+html.dark .vibe-chat-send-btn:hover:not(:disabled),
+[data-theme="dark"] .vibe-chat-send-btn:hover:not(:disabled) {
+  filter: brightness(0.85);
+}
+.vibe-chat-send-btn:disabled {
+  opacity: 0.35 !important;
+  filter: none;
+}
+
+/* Thème clair : icône blanche sur le fond noir du bouton d'envoi (l'override
+   global « boutons clairs » exclut .vibe-chat-send-btn, on force ici l'inverse). */
+html.light .vibe-chat-send-btn,
+[data-theme="light"] .vibe-chat-send-btn {
+  color: var(--bg-primary) !important;
+}
+html.light .vibe-chat-send-btn svg,
+[data-theme="light"] .vibe-chat-send-btn svg {
+  color: var(--bg-primary) !important;
+  stroke: var(--bg-primary) !important;
+}
+
+/* Flash d'envoi réussi (classe, car l'inline style ne bat pas les !important) */
+.vibe-chat-send-btn.just-sent {
+  background-color: #22c55e !important;
+  color: #ffffff !important;
+}
+.vibe-chat-send-btn.just-sent svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Boutons ronds utilitaires de la page messages (retour, X, options) */
+.vibe-chat-icon-btn {
+  color: var(--text-secondary) !important;
+  border-radius: 9999px !important;
+  transition: all 0.15s ease;
+}
+.vibe-chat-icon-btn:hover {
+  background-color: var(--chat-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Puces de réactions sous les bulles (état neutre, tokens globaux) */
+.vibe-chat-reaction-chip {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+}
+.vibe-chat-reaction-chip:hover {
+  border-color: var(--text-muted) !important;
+}
+
+/* Indicateur « en train d'écrire » */
+.vibe-chat-typing {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+/* Bouton de suppression d'un média en aperçu */
+.vibe-chat-remove-media {
+  background-color: var(--text-primary) !important;
+  color: var(--bg-primary) !important;
+  transition: filter 0.15s ease;
+}
+.vibe-chat-remove-media:hover {
+  filter: brightness(0.85);
+}
+
+/* Bouton secondaire des modales (Annuler) */
+.vibe-chat-modal-btn {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 9999px !important;
+  transition: background-color 0.15s ease;
+}
+.vibe-chat-modal-btn:hover {
+  background-color: var(--chat-hover) !important;
+}
+
+/* Bouton d'action coloré des modales (accent mAI, Signaler) */
+.vibe-chat-accent-btn {
+  color: #000000 !important;
+  border-radius: 9999px !important;
+  transition: filter 0.15s ease;
+}
+.vibe-chat-accent-btn:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+/* Bandeaux de modification et réponse */
+.vibe-chat-banner {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  border-radius: 1rem !important;
+}
+.vibe-chat-banner * {
+  color: var(--text-primary) !important;
+}
+
+/* Boutons internes des menus vibe-menu de la page messages */
+.vibe-menu .vibe-chat-menu-item {
+  color: var(--text-secondary) !important;
+}
+.vibe-menu .vibe-chat-menu-item:hover {
+  background-color: var(--chat-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Modales de personnalisation du chat (fond et cartes) */
+.vibe-chat-modal-content {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+.vibe-chat-modal-card {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  transition: all 0.15s ease;
+}
+.vibe-chat-modal-card:hover {
+  background-color: var(--chat-hover) !important;
+  border-color: var(--text-muted) !important;
+}
+.vibe-chat-modal-card.selected {
+  background-color: var(--chat-hover) !important;
+  border: 1.5px solid var(--text-primary) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.vibe-chat-modal-card * {
+  color: var(--text-primary) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────
+ * INTERACTIONS TACTILES & ANIMATIONS DE LIKES (MOBILE FIRST)
+ * NOTE : `vibe-likeBurst` canonique défini plus haut. Alias conservé
+ * pour compatibilité avec les usages existants de `likeBurst`.
+ * ───────────────────────────────────────────────────────────── */
+.animate-likeBurst {
+  animation: vibe-likeBurst 0.42s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+  will-change: transform;
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1.15);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translate(-50%, -70%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -95%) scale(0.7);
+  }
+}
+
+.animate-heartFloat {
+  animation: heartFloat 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Optimisations tactiles mobiles & PWA */
+@media (max-width: 768px) {
+  button, a, [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+
+
+/* ─────────────────────────────────────────────
+   STORIES — anneau, rail, lecteur, compositeur
+   ───────────────────────────────────────────── */
+
+/* L'anneau est une coque autour de ProfileAvatar : le dégradé conique ne se fait
+   pas proprement en classes utilitaires, il vit ici pour rester ajustable en un
+   seul endroit. Deux états seulement — inédit (dégradé) ou vu (gris). */
+.vibe-story-ring {
+  --vibe-story-gradient: conic-gradient(
+    from 210deg,
+    #f56040 0%,
+    #f77737 25%,
+    #fd1d1d 50%,
+    #d62976 75%,
+    #962fbf 90%,
+    #f56040 100%
+  );
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 2px;
+  background: transparent;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vibe-story-ring[data-live="true"] {
+  cursor: pointer;
+  background: var(--vibe-story-gradient);
+}
+
+/* Toutes les stories de l'auteur ont été vues : l'anneau passe en gris, il ne
+   disparaît pas — l'utilisateur doit encore pouvoir rouvrir le lecteur. */
+.vibe-story-ring[data-live="true"][data-seen="true"] {
+  background: #d4d4d8;
+}
+
+[data-theme="dark"] .vibe-story-ring[data-live="true"][data-seen="true"] {
+  background: #3f3f46;
+}
+
+.vibe-story-ring[data-live="true"]:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .vibe-story-ring[data-live="true"]:focus-visible {
+  outline-color: #fafafa;
+}
+
+/* L'espace entre le dégradé et l'avatar : sans lui, l'anneau mord l'image.
+   La couleur suit la surface du rail (blanc en clair, encre en sombre). */
+.vibe-story-ring[data-live="true"] > * {
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+[data-theme="dark"] .vibe-story-ring[data-live="true"] > * {
+  box-shadow: 0 0 0 2px #09090b;
+}
+
+.vibe-story-ring[data-size="sm"] { padding: 2px; }
+.vibe-story-ring[data-size="md"] { padding: 3px; }
+.vibe-story-ring[data-size="lg"] { padding: 3px; }
+.vibe-story-ring[data-size="xl"] { padding: 4px; }
+
+/* Rail du fil : défilement horizontal, sans barre, collé au-dessus des posts.
+   Le rail suit le thème de Vibe : clair par défaut, sombre sur la racine sombre. */
+.vibe-stories-tray {
+  border-bottom: 1px solid #e4e4e7;
+  background: #ffffff;
+}
+
+[data-theme="dark"] .vibe-stories-tray {
+  border-bottom-color: #18181b;
+  background: #09090b;
+}
+
+/* Badge « + » de publication, posé au coin bas-droit de mon propre avatar. */
+.vibe-stories-add {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  background: #10b981;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+}
+
+[data-theme="dark"] .vibe-stories-add {
+  border-color: #09090b;
+}
+
+/* Lecteur plein écran. Le portail se rend dans .vibe-root, jamais sur body : c'est
+   ce qui lui conserve les tokens de thème du conteneur Vibe. */
+.vibe-story-viewer {
+  touch-action: none;
+  user-select: none;
+}
+
+.vibe-story-viewer img,
+.vibe-story-viewer video {
+  -webkit-user-drag: none;
+}
+
+/* Anneau posé AUTOUR d'un avatar déjà en place (en-tête de profil), sans le
+   re-envelopper. Il hérite du dégradé de .vibe-story-ring et ne capte aucun
+   geste : le clic reste celui de l'avatar. */
+.vibe-story-ring-halo {
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 210deg,
+    #f56040 0%,
+    #f77737 25%,
+    #fd1d1d 50%,
+    #d62976 75%,
+    #962fbf 90%,
+    #f56040 100%
+  );
+}
+
+.vibe-story-ring-halo[data-seen="true"] {
+  background: #d4d4d8;
+}
+
+[data-theme="dark"] .vibe-story-ring-halo[data-seen="true"] {
+  background: #3f3f46;
+}
+
+/* Cible cliquable de l'anneau de profil : un disque posé derrière l'avatar, dont
+   seul le bandeau exposé reçoit le clic. `pointer-events` reste actif sur le
+   bandeau, l'avatar au-dessus continue de gérer son propre geste. */
+.vibe-story-ring-hit {
+  position: absolute;
+  inset: -8px;
+  z-index: 0;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: conic-gradient(
+    from 210deg,
+    #f56040 0%,
+    #f77737 25%,
+    #fd1d1d 50%,
+    #d62976 75%,
+    #962fbf 90%,
+    #f56040 100%
+  );
+  transition: filter 150ms ease;
+}
+
+.vibe-story-ring-hit[data-seen="true"] {
+  background: #d4d4d8;
+}
+
+[data-theme="dark"] .vibe-story-ring-hit[data-seen="true"] {
+  background: #3f3f46;
+}
+
+.vibe-story-ring-hit:hover {
+  filter: brightness(1.15);
+}
+
+.vibe-story-ring-hit:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 3px;
+}
+
+[data-theme="dark"] .vibe-story-ring-hit:focus-visible {
+  outline-color: #fafafa;
+}
+
+/* Grille d'archive du profil : vignettes 9:16, datées, sans anneau. */
+.vibe-stories-archive {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .vibe-stories-archive {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Variante des avatars de navigation (32 px) : un bandeau de 4 px, sinon l'anneau
+   mord sur le texte adjacent et sur la bordure de la carte. */
+.vibe-story-ring-hit--compact {
+  inset: -4px;
+}
+
+/* Sticker badge graphique de story (mots-clés, heure, badges stylisés) */
+.vibe-story-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  background-color: #ffffff;
+  color: #09090b;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+  transform: rotate(-3deg);
+  user-select: none;
+}
+

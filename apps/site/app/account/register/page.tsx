@@ -3,10 +3,14 @@
 import { FormEvent, useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Alert } from "@mdevs/ui/primitives/alert";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Checkbox } from "@mdevs/ui/primitives/checkbox";
+import { Input } from "@mdevs/ui/primitives/input";
 import { UserPlusIcon as UserPlus, Loader2Icon as Loader2, GlobeIcon as Globe } from "@mdevs/icons";
 import { useAuth } from "@/components/auth-provider";
 import { MaiApiError } from "@/lib/mai-api";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 
 function RegisterForm() {
   const { register, verifyRegister, isAuthenticated, loading: authLoading } = useAuth();
@@ -151,56 +155,54 @@ function RegisterForm() {
           className="bg-white/40 backdrop-blur-md border border-white/60 rounded-3xl p-6 md:p-8 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] space-y-4"
         >
           {error && (
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 text-sm font-medium">
+            <Alert tone="danger" live className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 text-sm font-medium">
               {error}
-            </div>
+            </Alert>
           )}
 
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5">
               Code de vérification
             </label>
-            <input
+            <Input
               type="text"
               value={verificationCode}
               onChange={(e) => setVerificationCode(e.target.value)}
               placeholder="123456"
-              className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30 text-slate-900 placeholder-slate-400 text-center tracking-widest font-mono text-lg"
+              className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/30 text-slate-900 placeholder-slate-400 text-center tracking-widest font-mono text-lg"
               maxLength={6}
               required
             />
           </div>
 
-          <button
+          <Button
             type="submit"
-            disabled={submitting}
-            className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-60 text-white font-bold text-sm transition-all flex items-center justify-center gap-2"
+            loading={submitting}
+            className="w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-700 disabled:opacity-60 text-white font-bold text-sm transition-all flex items-center justify-center gap-2"
           >
-            {submitting ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              "Vérifier"
-            )}
-          </button>
+            Vérifier
+          </Button>
 
           <p className="text-center text-sm text-slate-600 pt-2">
             Vous n'avez rien reçu ?{" "}
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={handleResend}
-              className="text-purple-600 font-semibold hover:underline"
+              className="text-zinc-900 font-semibold hover:underline"
             >
               Renvoyer le code
-            </button>
+            </Button>
           </p>
           <p className="text-center text-sm text-slate-600">
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setStep("register")}
               className="text-slate-500 font-medium hover:underline"
             >
               Modifier mes informations
-            </button>
+            </Button>
           </p>
         </form>
       </div>
@@ -223,22 +225,22 @@ function RegisterForm() {
         className="bg-white/40 backdrop-blur-md border border-white/60 rounded-3xl p-6 md:p-8 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] space-y-4"
       >
         {error && (
-          <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 text-sm font-medium">
+          <Alert tone="danger" live className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-700 text-sm font-medium">
             {error}
-          </div>
+          </Alert>
         )}
 
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
             Adresse e-mail
           </label>
-          <input
+          <Input
             type="email"
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="vous@exemple.com"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30 text-slate-900 placeholder-slate-400"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/30 text-slate-900 placeholder-slate-400"
             required
           />
         </div>
@@ -247,13 +249,13 @@ function RegisterForm() {
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
             Nom d&apos;utilisateur
           </label>
-          <input
+          <Input
             type="text"
             autoComplete="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="ex. mathias"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30 text-slate-900 placeholder-slate-400"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/30 text-slate-900 placeholder-slate-400"
             required
             minLength={3}
           />
@@ -263,13 +265,13 @@ function RegisterForm() {
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
             Mot de passe
           </label>
-          <input
+          <Input
             type="password"
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Au moins 6 caractères"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30 text-slate-900 placeholder-slate-400"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/30 text-slate-900 placeholder-slate-400"
             required
             minLength={6}
           />
@@ -279,72 +281,66 @@ function RegisterForm() {
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
             Confirmer le mot de passe
           </label>
-          <input
+          <Input
             type="password"
             autoComplete="new-password"
             value={confirm}
             onChange={(e) => setConfirm(e.target.value)}
             placeholder="••••••••"
-            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/30 text-slate-900 placeholder-slate-400"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-700/30 text-slate-900 placeholder-slate-400"
             required
           />
         </div>
 
         <div className="p-3.5 rounded-2xl bg-white/50 border border-slate-200/80 space-y-2">
-          <label className="flex items-start gap-2.5 cursor-pointer select-none group">
-            <input
-              type="checkbox"
-              checked={acceptTerms}
-              onChange={(e) => setAcceptTerms(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded-md border-slate-300 text-purple-600 focus:ring-purple-500/30 focus:ring-2 cursor-pointer transition-all shrink-0 accent-purple-600"
-              required
-            />
-            <span className="text-xs text-slate-700 leading-relaxed font-normal">
-              J'ai lu et j'accepte les{" "}
-              <Link
-                href="/legal/terms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-purple-600 hover:text-purple-700 underline underline-offset-2 transition-colors"
-              >
-                Conditions Générales d'Utilisation
-              </Link>{" "}
-              et la{" "}
-              <Link
-                href="/legal/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-purple-600 hover:text-purple-700 underline underline-offset-2 transition-colors"
-              >
-                Politique de Confidentialité
-              </Link>
-              . <span className="text-purple-600 font-bold">*</span>
-            </span>
-          </label>
+          <Checkbox
+            id="accept-terms"
+            checked={acceptTerms}
+            onCheckedChange={(checked) => setAcceptTerms(checked === true)}
+            label="J'ai lu et j'accepte les CGU et la Politique de Confidentialité *"
+            required
+          />
+          <p className="text-xs text-slate-600 leading-relaxed pl-6.5">
+            Consulter :{" "}
+            <Link
+              href="/legal/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-zinc-900 hover:text-zinc-800 underline underline-offset-2 transition-colors"
+            >
+              Conditions Générales d&apos;Utilisation
+            </Link>{" "}
+            et{" "}
+            <Link
+              href="/legal/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-zinc-900 hover:text-zinc-800 underline underline-offset-2 transition-colors"
+            >
+              Politique de Confidentialité
+            </Link>
+            .
+          </p>
           <div className="flex items-center gap-1.5 text-[11px] text-slate-500 pl-6.5 font-light">
             <Globe className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             <span>Stockage 100% dans l'UE &amp; requêtes d'API protégées (zéro réentraînement).</span>
           </div>
         </div>
 
-        <button
+        <Button
           type="submit"
-          disabled={submitting}
-          className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 disabled:opacity-60 text-white font-bold text-sm transition-all flex items-center justify-center gap-2"
+          loading={submitting}
+          className="w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-700 disabled:opacity-60 text-white font-bold text-sm transition-all flex items-center justify-center gap-2"
         >
-          {submitting ? (
-            <Loader2 className="w-4 h-4 animate-spin" />
-          ) : (
-            <UserPlus className="w-4 h-4" />
-          )}
+          {!submitting && <UserPlus className="w-4 h-4" />}
           Créer mon compte
-        </button>
+        </Button>
 
         <p className="text-center text-sm text-slate-600 pt-2">
           Déjà un compte ?{" "}
           <Link
             href={`/account/login${next !== "/account" ? `?next=${encodeURIComponent(next)}` : ""}`}
-            className="text-purple-600 font-semibold hover:underline"
+            className="text-zinc-900 font-semibold hover:underline"
           >
             Se connecter
           </Link>

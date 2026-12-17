@@ -68,54 +68,55 @@ export default async function SiteLayout({
 
   return (
     <div
-      className="site-root md-root min-h-screen flex flex-col relative bg-white text-slate-900 w-full overflow-x-hidden selection:bg-purple-100 selection:text-purple-900"
+      className="site-root md-root min-h-screen flex flex-col relative bg-white text-zinc-950 w-full overflow-x-hidden selection:bg-zinc-900 selection:text-white"
       data-md-theme="light"
     >
-      <SiteThemeSync />
-      <MotionProvider>
-        <ToastProvider>
-          <AuthProvider initialUser={initialUser}>
-            <OnboardingProvider>
-              <Navbar changelogs={changelogs} news={news} />
-              <CookieBanner />
+      <SiteThemeSync>
+        <MotionProvider>
+          <ToastProvider>
+            <AuthProvider initialUser={initialUser}>
+              <OnboardingProvider>
+                <Navbar changelogs={changelogs} news={news} />
+                <CookieBanner />
 
-              {/* Background Orbs décoratives optimisées GPU */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none fixed inset-0 -z-10 overflow-hidden contain-paint"
-              >
-                <div className="absolute -top-24 -left-24 h-96 w-96 transform-gpu will-change-transform animate-orb-a">
-                  <div className="h-full w-full rounded-full bg-purple-400/20 blur-[90px]" />
+                {/* Voile d'ambiance monochrome optimisé GPU */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none fixed inset-0 -z-10 overflow-hidden contain-paint"
+                >
+                  <div className="absolute -top-24 -left-24 h-96 w-96 transform-gpu will-change-transform animate-orb-a">
+                    <div className="h-full w-full rounded-full bg-zinc-400/15 blur-[90px]" />
+                  </div>
+                  <div className="absolute top-1/3 -right-24 h-80 w-80 transform-gpu will-change-transform animate-orb-b">
+                    <div className="h-full w-full rounded-full bg-neutral-300/20 blur-[80px]" />
+                  </div>
+                  <div className="absolute -bottom-32 left-1/4 h-80 w-80 transform-gpu will-change-transform animate-orb-c [animation-delay:-24s]">
+                    <div className="h-full w-full rounded-full bg-zinc-300/15 blur-[80px]" />
+                  </div>
                 </div>
-                <div className="absolute top-1/3 -right-24 h-80 w-80 transform-gpu will-change-transform animate-orb-b">
-                  <div className="h-full w-full rounded-full bg-blue-400/20 blur-[80px]" />
-                </div>
-                <div className="absolute -bottom-32 left-1/4 h-80 w-80 transform-gpu will-change-transform animate-orb-c [animation-delay:-24s]">
-                  <div className="h-full w-full rounded-full bg-emerald-300/20 blur-[80px]" />
-                </div>
-              </div>
 
-              <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pb-12 pt-24 sm:pt-28 z-10">
-                {/* L’invitation vient après l’espace réservé à la navigation fixe. */}
-                <Suspense fallback={null}>
-                  <LoginInviteBanner />
-                </Suspense>
-                {children}
-              </main>
+                <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pb-12 pt-24 sm:pt-28 z-10">
+                  {/* L’invitation vient après l’espace réservé à la navigation fixe. */}
+                  <Suspense fallback={null}>
+                    <LoginInviteBanner />
+                  </Suspense>
+                  {children}
+                </main>
 
-              <SiteFooter />
+                <SiteFooter />
 
-              {/* Ligne décorative en bas de page */}
-              <div
-                aria-hidden="true"
-                className="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 via-blue-500 to-emerald-400 z-50 pointer-events-none"
-              />
-            </OnboardingProvider>
-          </AuthProvider>
-        </ToastProvider>
-        <BackToTop />
-        <StatusWidget />
-      </MotionProvider>
+                {/* Ligne décorative monochrome en bas de page */}
+                <div
+                  aria-hidden="true"
+                  className="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-zinc-900 via-zinc-500 to-zinc-900 dark:from-zinc-100 dark:via-zinc-500 dark:to-zinc-100 z-50 pointer-events-none"
+                />
+              </OnboardingProvider>
+            </AuthProvider>
+          </ToastProvider>
+          <BackToTop />
+          <StatusWidget />
+        </MotionProvider>
+      </SiteThemeSync>
     </div>
   );
 }

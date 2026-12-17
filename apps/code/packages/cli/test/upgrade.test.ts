@@ -6,10 +6,13 @@ import path from "node:path"
 import { describe, expect, test } from "bun:test"
 import {
   applyMaiUpdate,
+  buildCliRestartSpec,
+  cleanupStaleUpgradeBackups,
   detectInstallMethod,
   resolveCliAssetName,
   verifyArchiveIntegrity,
 } from "../src/services/updater"
+import { MAI_CODE_VERSION } from "../src/version"
 import { renderHelp } from "./fixture/help"
 
 describe("commande upgrade / update", () => {
@@ -19,13 +22,16 @@ describe("commande upgrade / update", () => {
     expect(root.stdout).toContain("upgrade")
     expect(help.exitCode).toBe(0)
 
+    const major = Number.parseInt(MAI_CODE_VERSION.split(".")[0] ?? "1", 10) || 1
+    const nextVersion = `${major + 1}.0.0`
+
     const server = Bun.serve({
       port: 0,
       hostname: "127.0.0.1",
       fetch() {
         return Response.json({
-          tag_name: "v0.9.9",
-          html_url: "https://github.com/mDevsLabs/Web/releases/tag/v0.9.9",
+          tag_name: `v${nextVersion}`,
+          html_url: `https://github.com/mDevsLabs/Web/releases/tag/v${nextVersion}`,
         })
       },
     })
@@ -50,7 +56,7 @@ describe("commande upgrade / update", () => {
       ])
       expect(exitCode).toBe(0)
       expect(stderr).toBe("")
-      expect(stdout).toContain("0.9.9")
+      expect(stdout).toContain(nextVersion)
       expect(stdout).toContain("mAI Desktop")
       expect(stdout).toContain("install.sh")
     } finally {
@@ -128,6 +134,57 @@ describe("commande upgrade / update", () => {
         openBrowser: false,
       })
       expect(fs.readFileSync(installedBin, "utf8")).toContain("0.9.9")
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true })
+    }
+  })
+
+  test("détecte npm, pnpm, bun, yarn, brew et construit le redémarrage post-mise à jour", () => {
+    expect(detectInstallMethod("/usr/bin/bun", "/home/u/.bun/install/global/node_modules/@mdevs/cli/bin/mai", {})).toBe(
+      "bun",
+    )
+    expect(detectInstallMethod("/usr/bin/node", "/home/u/.yarn/global/node_modules/@mdevs/cli/bin/mai", {})).toBe(
+      "yarn",
+    )
+    expect(detectInstallMethod("/opt/homebrew/Cellar/maicli/1.0/bin/mai", "", {})).toBe("brew")
+    expect(detectInstallMethod("/usr/bin/node", "/usr/lib/node_modules/@mdevs/cli/bin/mai", {})).toBe("npm")
+    expect(detectInstallMethod("/usr/bin/node", "/usr/bin/mai", { MAI_INSTALL_METHOD: "pnpm" })).toBe("pnpm")
+    expect(detectInstallMethod("/usr/bin/bun", "/repo/apps/code/packages/cli/src/index.ts", {})).toBeUndefined()
+
+    const nativeRestart = buildCliRestartSpec({
+      argv: ["--continue", "--model", "mai/opal"],
+      execPath: "/home/u/.mai/bin/mai",
+      method: "curl",
+      sessionID: "ses_123",
+    })
+    expect(nativeRestart).toEqual({
+      command: "/home/u/.mai/bin/mai",
+      args: ["--session", "ses_123", "--model", "mai/opal"],
+    })
+
+    const npmRestart = buildCliRestartSpec({
+      argv: ["--model", "mai/opal"],
+      execPath: "/usr/bin/node",
+      scriptPath: "/usr/lib/node_modules/@mdevs/cli/bin/mai.cjs",
+      method: "npm",
+    })
+    expect(npmRestart).toEqual({
+      command: "/usr/bin/node",
+      args: ["/usr/lib/node_modules/@mdevs/cli/bin/mai.cjs", "--model", "mai/opal"],
+    })
+
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mai-cleanup-bak-"))
+    try {
+      const bak = path.join(tmp, ".mai.bak-123")
+      const exeOld = path.join(tmp, "mai.exe.old")
+      const keep = path.join(tmp, "mai")
+      fs.writeFileSync(bak, "old")
+      fs.writeFileSync(exeOld, "old")
+      fs.writeFileSync(keep, "current")
+      cleanupStaleUpgradeBackups([tmp])
+      expect(fs.existsSync(bak)).toBe(false)
+      expect(fs.existsSync(exeOld)).toBe(false)
+      expect(fs.existsSync(keep)).toBe(true)
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true })
     }

@@ -3,9 +3,9 @@
 import {
   ChevronLeftIcon as ChevronLeft,
   ChevronRightIcon as ChevronRight,
-  Loader2Icon as Loader2,
   SendIcon as Send,
 } from "@mdevs/icons";
+import { Button } from "@mdevs/ui/primitives/button";
 import type { TicketStep } from "@/components/site/support/ticket-form/ticket-form-types";
 import { WIZARD_STEPS } from "@/components/site/support/ticket-form/ticket-form-types";
 
@@ -25,41 +25,41 @@ export function TicketWizardFooter({
   return (
     <>
       <div className="flex flex-col-reverse items-center justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row">
-        <button
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+        <Button
+          className="w-full sm:w-auto text-xs font-bold gap-2"
           disabled={step === 0 || submitting}
           onClick={onBack}
-          type="button"
+          variant="ghost"
         >
           <ChevronLeft aria-hidden="true" className="h-4 w-4" /> Retour
-        </button>
+        </Button>
         {step < WIZARD_STEPS.length - 1 ? (
-          <button
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-xs font-bold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          <Button
+            className="w-full sm:w-auto text-xs font-bold gap-2"
             disabled={uploading}
             onClick={onNext}
-            type="button"
+            variant="solid"
           >
             Continuer <ChevronRight aria-hidden="true" className="h-4 w-4" />
-          </button>
+          </Button>
         ) : (
-          <button
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-8 py-3.5 text-sm font-bold text-white shadow-md hover:from-purple-500 hover:to-indigo-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-            disabled={submitting || uploading}
+          <Button
+            className="w-full sm:w-auto text-sm font-bold gap-2 px-8"
+            disabled={uploading}
+            loading={submitting}
+            size="lg"
             type="submit"
+            variant="solid"
           >
             {submitting ? (
-              <>
-                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />{" "}
-                Enregistrement…
-              </>
+              "Enregistrement…"
             ) : (
               <>
                 <Send aria-hidden="true" className="h-4 w-4" /> Envoyer au
                 support mAI
               </>
             )}
-          </button>
+          </Button>
         )}
       </div>
       <p className="text-center text-[11px] text-slate-400">

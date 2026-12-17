@@ -68,6 +68,13 @@ const REQUIRED_TABLES = [
   // Migration 0070 : plugins créés par le compte (serveur MCP ou OAuth).
   "UserPlugin",
   "UserPluginSecret",
+  // Migration 0125 : système central d'applications mAI Tools 1.0.0.
+  "App",
+  "AppVersion",
+  "AppInstallation",
+  "AppInstallationSecret",
+  "AppAuthorSecret",
+  "AppSessionApproval",
   // Migration 0072 : pages Markdown. Sans ces tables, /pages répond 42P01
   // dès l'ouverture de l'éditeur.
   "Page",
@@ -116,10 +123,11 @@ const REQUIRED_TABLES = [
   "verification_codes",
   // Tables d'authentification et de sessions Neon.
   "users",
-  "connected_devices",
   "token_blacklist",
   // Migration 0097 : événements temps réel Vibe (hors chemin de requête).
   "realtime_events",
+  // Migration 0127 : profils de facturation et paiement par code.
+  "subscription_billing_profiles",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
@@ -133,8 +141,6 @@ const REQUIRED_COLUMNS = [
   { column: "is_blocked", table: "users" },
   // Migration 0104 : version de session, incrémentée à chaque révocation globale.
   { column: "token_version", table: "users" },
-  { column: "token_hash", table: "connected_devices" },
-  { column: "token_jti", table: "connected_devices" },
   // Migration 0086 : code d'accès / bypass de maintenance.
   { column: "accessCode", table: "MaintenanceWindow" },
   // Migration 0072 : le verrou de révision et le rattachement projet sont
@@ -379,6 +385,21 @@ const REQUIRED_COLUMNS = [
   { column: "lastMessageAt", table: "Chat" },
   // Migration 0123 : activation/désactivation des Skills (mAI Web & mAI Code).
   { column: "isEnabled", table: "Skill" },
+  // Migration 0124 : mode Plan, filiation Plan -> Agent et audit mAI Tools.
+  { column: "parentChatId", table: "Chat" },
+  { column: "planMeta", table: "Chat" },
+  { column: "appId", table: "ToolExecution" },
+  { column: "channel", table: "ToolExecution" },
+  { column: "sourceKind", table: "ToolExecution" },
+  // Migration 0127 : coordonnées et adresse de facturation pour la page Paiement/Pricing.
+  { column: "user_id", table: "subscription_billing_profiles" },
+  { column: "full_name", table: "subscription_billing_profiles" },
+  { column: "contact_email", table: "subscription_billing_profiles" },
+  { column: "address_line_1", table: "subscription_billing_profiles" },
+  { column: "postal_code", table: "subscription_billing_profiles" },
+  { column: "city", table: "subscription_billing_profiles" },
+  { column: "country", table: "subscription_billing_profiles" },
+  { column: "payment_method", table: "subscription_billing_profiles" },
 ];
 
 // `mprojects_api_keys` (migrations 0040 et 0106) est créée hors Drizzle par
@@ -425,6 +446,14 @@ const REQUIRED_INDEXES = [
   // créer deux comptes avec la même identité.
   "uq_users_email_lower",
   "uq_users_username_lower",
+  // Migrations 0124 & 0125 : filiation Plan -> Agent et mAI Tools.
+  "Chat_parentChatId_idx",
+  "ToolExecution_userId_appId_createdAt_idx",
+  "App_slug_key",
+  "AppVersion_appId_version_key",
+  "AppInstallation_userId_appKey_key",
+  "AppInstallationSecret_installationId_secretKey_key",
+  "AppAuthorSecret_appId_secretKey_key",
 ];
 
 const envFiles =

@@ -263,9 +263,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Aligné sur l'`img-src` de la CSP : les deux listes sont construites par
     // `lib/security/image-hosts.ts`, avec un `pathname` borné pour chaque hôte.
-    remotePatterns: buildImageRemotePatterns(
-      process.env.NEXT_PUBLIC_MAI_API_URL
-    ),
+    remotePatterns: buildImageRemotePatterns(),
   },
   logging: {
     fetches: {

@@ -310,7 +310,7 @@ export interface NotificationItem {
 export interface VibeBook {
   id: string;
   title: string;
-  /** Nom de l'icône lucide-react choisie parmi le picker. */
+  /** Nom de l'icône @mdevs/icons choisie parmi le picker. */
   icon: string;
   created_at?: string;
   items_count?: number;
@@ -338,7 +338,7 @@ export interface VibeBook {
 export interface BookRef {
   id: string;
   title: string;
-  /** Nom de l'icône lucide-react du Livre. */
+  /** Nom de l'icône @mdevs/icons du Livre. */
   icon?: string;
   owner_username?: string;
   owner_display_name?: string;

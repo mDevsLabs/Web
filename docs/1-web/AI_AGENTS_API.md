@@ -1,7 +1,7 @@
 # Guide Exhaustif de l'API mAI pour Agents IA Autonomes (LLMs & Multi-Agents)
 
 > **Document de référence technique et d'intégration pour Agents IA**  
-> Ce document décrit les spécifications exhaustives de l'ensemble des routes de l'API mAI (`https://mai.val.run` ou base locale `/api`), leurs protocoles de communication multi-modèles (formats standards), les quotas, schémas de données et règles de sécurité.
+> Ce document décrit les spécifications des routes de l'API mAI (`/api` ou `https://mai-officiel.vercel.app/api`), leurs protocoles de communication multi-modèles (formats standards), les quotas, schémas de données et règles de sécurité.
 
 ---
 
@@ -28,13 +28,13 @@ L'API unifiée mAI est structurée en micro-modules spécialisés :
 ```mermaid
 graph TD
     A[Client / Agent IA] -->|Bearer API Key ou JWT| B(API Middleware & Auth)
-    B --> C[Module Chat & LLMs - models.ts]
-    B --> D[Module Audio & Speech - audio.ts]
-    B --> E[Module Images - images.ts]
-    B --> F[Module Stockage Cloud - storage.ts]
-    B --> G[Module Projets - projects.ts]
-    B --> H[Module Auth & Subscriptions - auth.ts]
-    B --> I[Module Dispositifs - devices.ts]
+    B --> C[Module Chat & LLMs - lib/ai/models.server.ts]
+    B --> D[Module Audio & Speech - app/(chat)/api/audio]
+    B --> E[Module Images - app/(chat)/api/images]
+    B --> F[Module Stockage Cloud - lib/db/queries/storage.ts]
+    B --> G[Module Projets - app/(chat)/api/projects]
+    B --> H[Module Auth & Subscriptions - lib/auth/server-auth.ts]
+    B --> I[Module Dispositifs - app/(chat)/api/site/v1/devices]
     C --> J[(Base de données PostgreSQL Neon & Cache)]
     D --> J
     E --> J
@@ -74,7 +74,7 @@ Retourne l'état précis de consommation vocale hebdomadaire de l'utilisateur.
 - **Requête** :
   ```http
   GET /v1/audio/usage HTTP/1.1
-  Host: mai.val.run
+  Host: mai-officiel.vercel.app
   Authorization: Bearer mp-votrecleapi
   ```
 - **Réponse Succès (200 OK)** :
@@ -174,7 +174,7 @@ Compatible avec les formats standards OpenAI DALL-E et Comet.
 ### A. Format Standard (`POST /v1/chat/completions`)
 ```http
 POST /v1/chat/completions HTTP/1.1
-Host: mai.val.run
+Host: mai-officiel.vercel.app
 Authorization: Bearer mp-votrecleapi
 Content-Type: application/json
 
@@ -192,7 +192,7 @@ Content-Type: application/json
 ### B. Format Messages (`POST /v1/messages`)
 ```http
 POST /v1/messages HTTP/1.1
-Host: mai.val.run
+Host: mai-officiel.vercel.app
 Authorization: Bearer mp-votrecleapi
 Content-Type: application/json
 
@@ -208,7 +208,7 @@ Content-Type: application/json
 ### C. Format Génération (`POST /v1beta/models/:model:generateContent`)
 ```http
 POST /v1beta/models/mAI-model:generateContent HTTP/1.1
-Host: mai.val.run
+Host: mai-officiel.vercel.app
 Authorization: Bearer mp-votrecleapi
 Content-Type: application/json
 
@@ -283,7 +283,7 @@ Retourne l'ensemble des clés API enregistrées avec leur nom personnalisé (`na
 - **Requête** :
   ```http
   GET /api-keys HTTP/1.1
-  Host: mai.val.run
+  Host: mai-officiel.vercel.app
   Authorization: Bearer mp-votrecleapi
   ```
 - **Réponse Succès (200 OK)** :
@@ -321,7 +321,7 @@ Retourne l'ensemble des clés API enregistrées avec leur nom personnalisé (`na
 import OpenAI from "openai";
 
 const client = new OpenAI({
-  baseURL: "https://mai.val.run/v1",
+  baseURL: "https://mai-officiel.vercel.app/v1",
   apiKey: process.env.MAI_API_KEY, // mp-xxxxxxxx
 });
 
@@ -334,7 +334,7 @@ async function main() {
   console.log("IA:", response.choices[0].message.content);
 
   // 2. Vérification des Quotas Audio
-  const usageRes = await fetch("https://mai.val.run/v1/audio/usage", {
+  const usageRes = await fetch("https://mai-officiel.vercel.app/v1/audio/usage", {
     headers: { Authorization: `Bearer ${process.env.MAI_API_KEY}` },
   });
   const usage = await usageRes.json();
@@ -352,7 +352,7 @@ import requests
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://mai.val.run/v1",
+    base_url="https://mai-officiel.vercel.app/v1",
     api_key=os.environ.get("MAI_API_KEY")
 )
 
@@ -365,7 +365,7 @@ print(completion.choices[0].message.content)
 
 # Consultation du Stockage Cloud
 storage_res = requests.get(
-    "https://mai.val.run/cloud/storage",
+    "https://mai-officiel.vercel.app/cloud/storage",
     headers={"Authorization": f"Bearer {os.environ.get('MAI_API_KEY')}"}
 )
 print("Stockage:", storage_res.json())

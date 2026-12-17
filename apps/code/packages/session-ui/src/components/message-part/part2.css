@@ -1,0 +1,698 @@
+[data-component="diagnostics"] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  background-color: var(--v2-state-bg-danger);
+  border-top: 0.5px solid var(--v2-state-border-danger);
+
+  [data-slot="diagnostic"] {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-large);
+  }
+
+  [data-slot="diagnostic-label"] {
+    color: var(--v2-state-fg-danger);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  [data-slot="diagnostic-location"] {
+    color: var(--v2-state-fg-danger);
+    flex-shrink: 0;
+  }
+
+  [data-slot="diagnostic-message"] {
+    color: var(--v2-state-fg-danger);
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+}
+
+[data-component="user-message"] [data-slot="user-message-text"],
+[data-component="text-part"],
+[data-component="reasoning-part"],
+[data-component="tool-output"],
+[data-component="bash-output"],
+[data-component="edit-content"],
+[data-component="write-content"],
+[data-component="todos"],
+[data-component="diagnostics"],
+.error-card {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+[data-component="tool-part-wrapper"] {
+  width: 100%;
+  /* Revealing a tool lands its title just below the headers that stick above it. */
+  scroll-margin-top: var(--sticky-accordion-top, 0px);
+}
+
+[data-component="dock-prompt"][data-kind="permission"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background-color: var(--v2-background-bg-base);
+  border-radius: 12px;
+  box-shadow:
+    var(--v2-elevation-raised),
+    0 0 0 0.5px var(--v2-background-bg-base);
+  overflow: clip;
+
+  [data-color-scheme="dark"] & {
+    background-color: var(--v2-background-bg-layer-01);
+  }
+}
+
+[data-component="dock-prompt"][data-kind="permission"] {
+  max-height: 100dvh;
+
+  [data-slot="permission-body"] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+    padding: 12px 12px 0;
+  }
+
+  [data-slot="permission-header"] {
+    padding: 0;
+  }
+
+  [data-slot="permission-row"] {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    column-gap: 8px;
+    align-items: start;
+  }
+
+  [data-slot="permission-row"][data-variant="header"] {
+    align-items: center;
+  }
+
+  /* The resource list scrolls within 240px, or less when the header and footer leave less room, so every resource can be reviewed. */
+  [data-slot="permission-row"][data-variant="patterns"] {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  [data-slot="permission-icon"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  [data-slot="permission-icon"] [data-slot="icon-svg"] {
+    color: var(--icon-warning-base);
+  }
+
+  [data-slot="permission-header-title"] {
+    font-family: var(--font-family-sans);
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-base);
+    color: var(--v2-text-text-base);
+    min-width: 0;
+  }
+
+  [data-slot="permission-content"] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  [data-slot="permission-hint"] {
+    font-family: var(--font-family-sans);
+    font-size: 13px;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-base);
+    color: var(--v2-text-text-muted);
+    padding: 0;
+  }
+
+  [data-slot="permission-action"] {
+    font-family: var(--v2-font-family-code);
+    font-size: 13px;
+    font-weight: 440;
+    line-height: var(--line-height-base);
+    letter-spacing: -0.04px;
+    color: var(--v2-text-text-base);
+  }
+
+  [data-slot="permission-input"] {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    max-height: 160px;
+    overflow-y: auto;
+
+    code {
+      font-family: var(--v2-font-family-code);
+      font-size: 13px;
+      font-weight: 440;
+      letter-spacing: -0.04px;
+      line-height: var(--line-height-base);
+      white-space: pre-wrap;
+    }
+  }
+
+  [data-slot="permission-patterns"] {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    padding: 1px 0 8px;
+    flex: 1;
+    min-height: 0;
+    max-height: 240px;
+    overflow-y: auto;
+
+    /* The user approves every command in this list, so its thumb stays visible without hover to show when more are
+       below. Hover and drag still darken it, as in the shared scrollbar. */
+    @media (hover: hover) and (pointer: fine) {
+      &::-webkit-scrollbar-thumb {
+        background-color: var(--v2-border-border-muted);
+      }
+
+      &::-webkit-scrollbar-thumb:hover,
+      &::-webkit-scrollbar-thumb:active {
+        background-color: var(--v2-border-border-strong);
+      }
+
+      @supports not selector(::-webkit-scrollbar) {
+        scrollbar-color: var(--v2-border-border-muted) transparent;
+      }
+    }
+
+    code {
+      font-family: var(--v2-font-family-code);
+      font-size: 13px;
+      font-weight: 440;
+      line-height: var(--line-height-base);
+      letter-spacing: -0.04px;
+    }
+  }
+
+  [data-slot="permission-footer"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 8px;
+  }
+
+  [data-slot="permission-footer-actions"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    [data-component="button-v2"] {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+}
+
+[data-component="question-answers"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0;
+
+  [data-slot="question-answer-item"] {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+
+    [data-slot="question-text"] {
+      color: var(--v2-text-text-muted);
+    }
+
+    [data-slot="answer-text"] {
+      color: var(--v2-text-text-base);
+    }
+  }
+}
+
+[data-component="edit-tool"],
+[data-component="write-tool"],
+[data-component="apply-patch-tool"] {
+  > [data-component="collapsible"].tool-collapsible {
+    /* Only file lists with a tool title reserve space for its sticky row. */
+    --sticky-accordion-offset: calc(32px + var(--tool-content-gap));
+    gap: 0px;
+  }
+
+  > [data-component="collapsible"] > [data-slot="collapsible-content"] {
+    border: none;
+    border-inline-start: none;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    padding-bottom: 0;
+    background: transparent;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  > [data-component="collapsible"] > [data-slot="collapsible-trigger"][aria-expanded="true"],
+  > [data-component="collapsible"] > [data-slot="collapsible-trigger"][data-locked] {
+    position: sticky;
+    top: var(--sticky-accordion-top, 0px);
+    z-index: 20;
+    height: var(--sticky-accordion-offset);
+    padding-bottom: var(--tool-content-gap);
+    background-color: var(--v2-background-bg-base);
+  }
+}
+
+[data-component="accordion"][data-scope="apply-patch"] {
+  /* Keep the sticky header square so its page-colored corners hide the diff scrolling under the rounded trigger. */
+  [data-slot="accordion-header"] {
+    background-color: var(--v2-background-bg-base);
+  }
+
+  [data-slot="apply-patch-trigger-content"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+  }
+
+  [data-slot="apply-patch-file-info"] {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  [data-slot="apply-patch-file-name-container"] {
+    display: flex;
+    flex-grow: 1;
+    min-width: 0;
+    overflow: hidden;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  [data-slot="apply-patch-directory"] {
+    color: var(--v2-text-text-muted);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: rtl;
+    text-align: left;
+  }
+
+  [data-slot="apply-patch-filename"] {
+    color: var(--v2-text-text-base);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-slot="apply-patch-trigger-actions"] {
+    flex-shrink: 0;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  [data-slot="apply-patch-change"] {
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+  }
+
+  [data-slot="apply-patch-change"][data-type="added"] {
+    color: var(--icon-diff-add-base);
+  }
+
+  [data-slot="apply-patch-change"][data-type="removed"] {
+    color: var(--icon-diff-delete-base);
+  }
+
+  [data-slot="apply-patch-change"][data-type="modified"] {
+    color: var(--icon-diff-modified-base);
+  }
+}
+
+[data-component="apply-patch-file-diff"] {
+  border-radius: inherit;
+  overflow-x: hidden;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-component="diff"] {
+    border-radius: inherit;
+    overflow: hidden;
+  }
+}
+
+[data-component="tool-loaded-item"] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-family-sans);
+  font-size: 13px;
+  /* Loaded values truncate, so they require the full compact line box for descenders. */
+  line-height: var(--line-height-compact);
+  letter-spacing: -0.04px;
+  color: var(--v2-text-text-base);
+
+  [data-slot="tool-loaded-label"] {
+    flex-shrink: 0;
+    font-weight: 530;
+  }
+
+  [data-slot="tool-loaded-value"] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 440;
+  }
+
+  [data-slot="tool-loaded-kind"] {
+    flex-shrink: 0;
+    margin-inline-start: -2px;
+    font-weight: 440;
+    color: var(--v2-text-text-muted);
+  }
+}
+
+[data-component="read-tool-group"] {
+  --read-tool-group-height: 32px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--read-tool-group-height);
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+
+  &[role="button"] {
+    cursor: pointer;
+  }
+
+  &:focus-visible {
+    outline: none;
+    background-color: var(--surface-raised-base-hover);
+  }
+
+  [data-slot="read-tool-group-file"] {
+    white-space: nowrap;
+
+    /* Args carry a leading space for their accessible text; the margin completes the 6px row gap. */
+    > [data-slot="basic-tool-tool-arg"] {
+      margin-inline-start: 2px;
+    }
+  }
+
+  [data-slot="read-tool-group-arrow"] {
+    flex-shrink: 0;
+    width: 16px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--icon-weaker);
+    opacity: 0;
+    transform: rotate(-90deg);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+
+    &:dir(rtl) {
+      transform: rotate(90deg);
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+
+    :root[data-motion="reduce"] & {
+      transition: none;
+    }
+  }
+
+  &:hover [data-slot="read-tool-group-arrow"],
+  &:focus-visible [data-slot="read-tool-group-arrow"] {
+    opacity: 1;
+  }
+
+  &[data-expanded="true"] {
+    /* Wrapped lines use body line height; padding keeps the first line where the collapsed row placed it. */
+    padding-block: calc((var(--read-tool-group-height) - var(--line-height-base)) / 2);
+
+    > [data-component="tool-trigger"] {
+      align-items: flex-start;
+    }
+
+    [data-slot="basic-tool-tool-subtitle"] {
+      overflow: visible;
+      white-space: normal;
+      line-height: var(--line-height-base);
+    }
+
+    [data-slot="read-tool-group-arrow"] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+[data-slot="context-tool-group-item"] > [data-component="read-tool-group"] {
+  --read-tool-group-height: 28px;
+}
+
+:root body [data-component="user-message"] {
+  font-weight: 440;
+
+  [data-slot="user-message-text"] {
+    background: var(--v2-background-bg-layer-02);
+    color: var(--v2-text-text-base);
+  }
+
+  [data-slot="user-message-attachments"] + [data-slot="user-message-body"] {
+    margin-top: 8px;
+  }
+
+  [data-slot="user-message-quotes"] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    white-space: normal;
+  }
+
+  [data-slot="user-message-text"] > [data-slot="user-message-quotes"]:not(:first-child),
+  [data-slot="user-message-fold"] > div > [data-slot="user-message-quotes"]:not(:first-child) {
+    margin-top: 8px;
+  }
+
+  [data-slot="user-message-quote-group"] {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  [data-slot="user-message-quote"] {
+    margin: 0;
+    padding-inline-start: 8px;
+    border-inline-start: 2px solid var(--v2-border-border-strong);
+    color: var(--v2-text-text-muted);
+  }
+
+  [data-slot="user-message-quote-text"],
+  [data-slot="user-message-quote-comment"] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    unicode-bidi: plaintext;
+
+    /* Each paragraph reads in its own direction but lines up with the bubble, so an English quote in a Hebrew message
+       starts at the bar. */
+    &:dir(ltr) {
+      text-align: left;
+    }
+
+    &:dir(rtl) {
+      text-align: right;
+    }
+  }
+
+  [data-slot="user-message-quote-text"] {
+    &:not([data-open]) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+
+    &[data-expandable] {
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    &[data-expandable]:hover,
+    &[data-expandable]:focus-visible {
+      color: var(--v2-text-text-base);
+    }
+  }
+
+  /* Inter centers capitals on the line, so lowercase reads about 1px low against the bar. A one-line quote's bar runs
+     1px past the line, which puts the text half a pixel above its middle, between the two. Wrapped quotes already sit
+     evenly between the bar's ends. */
+  [data-slot="user-message-quote"][data-single-line] {
+    padding-bottom: 1px;
+  }
+
+  /* A source's icon leads the quote like a file's. It sits inline, so wrapped lines return to the bar. */
+  [data-slot="user-message-quote-icon"] {
+    display: inline-flex;
+    vertical-align: -2px;
+    margin-inline-end: 6px;
+    color: var(--v2-icon-icon-muted);
+
+    [data-slot="icon-svg"] {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  [data-slot="user-message-quote-reference"] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+
+    [data-component="file-icon"],
+    [data-slot="icon-svg"] {
+      width: 14px;
+      height: 14px;
+      flex: none;
+    }
+  }
+
+  [data-slot="user-message-quote-reference-label"] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Only delivery animates. A steer can render once before its admission marks it pending, and must not fade from the
+   delivered color. */
+:root body [data-component="user-message"][data-pending] [data-slot="user-message-text"] {
+  --user-message-bubble: var(--v2-background-bg-layer-01);
+  background: var(--v2-background-bg-layer-01);
+  color: var(--v2-text-text-muted);
+  transition: none;
+}
+
+:root body [data-component="user-message"][data-pending] [data-slot="user-message-quote"] {
+  border-color: var(--v2-border-border-base);
+  color: var(--v2-text-text-faint);
+}
+
+/* In the current timeline, as in the New timeline, a block is as tall as its text, so the gaps between blocks are the
+   gaps that show and every pair of blocks stands the same 16px apart. A row's 28px click area stays: 6px of padding
+   above and below, taken back by margins of the same size. An open row keeps its header's room above its content.
+   A subagent's card is a block as tall as its own surface, so it keeps its height. */
+[data-timeline-row="AssistantPart"]:not([data-timeline="next"]) {
+  [data-component="collapsible"]
+    > [data-slot="collapsible-trigger"]:not(:where(:has([data-component="task-tool-card"]))) {
+    box-sizing: border-box;
+    height: calc(var(--line-height-compact) + 12px);
+    padding-block: 6px;
+    margin-block: -6px;
+  }
+
+  [data-component="collapsible"] > [data-slot="collapsible-trigger"]:is([aria-expanded="true"], [data-locked]) {
+    margin-bottom: 0;
+  }
+
+  /* An error card's own 24px trigger would leave less room than its text inside the 28px click area and clip it. */
+  [data-component="card"][data-kind="tool-error-card"]
+    > [data-component="collapsible"].tool-collapsible
+    > [data-slot="collapsible-trigger"] {
+    height: calc(var(--line-height-compact) + 12px);
+  }
+
+  /* An open group's header stands as far above its first item as blocks stand apart. */
+  [data-component="collapsed-tool-group"]
+    > [data-component="collapsible"]
+    > [data-slot="collapsible-trigger"][aria-expanded="true"] {
+    height: calc(var(--line-height-compact) + 22px);
+    padding-bottom: 16px;
+  }
+
+  /* Nested sticky file headers stop below that taller header. */
+  [data-component="collapsed-tool-group"] > [data-component="collapsible"] > [data-slot="collapsible-content"] {
+    --sticky-accordion-top: calc(var(--context-group-sticky-top) + var(--line-height-compact) + 22px);
+  }
+
+  [data-component="context-tool-group-list"] [data-slot="context-tool-group-item"] {
+    min-height: var(--line-height-compact);
+  }
+
+  /* A row's action stays centred on its click area, which reaches 6px above the row, without making the row taller. */
+  [data-component="collapsible"] > [data-slot="basic-tool-action"] {
+    margin-top: -4px;
+  }
+
+  /* The flat layout (`full_codemode`): a script's title's text sits above its first call's text as far as one call's
+     text sits above the next, as in the New timeline. */
+  [data-component="collapsible"].tool-collapsible:has(
+    > [data-slot="collapsible-content"] > [data-component="execute-tool-calls"][data-execute-layout="flat"]
+  ) {
+    row-gap: 0;
+
+    > [data-slot="collapsible-trigger"][data-locked] {
+      --execute-title-gap: calc(6px + (var(--line-height-base) - var(--line-height-compact)) / 2);
+      padding-bottom: var(--execute-title-gap);
+      height: calc(var(--line-height-compact) + 6px + var(--execute-title-gap));
+
+      [data-slot="basic-tool-tool-info"] {
+        line-height: var(--line-height-compact);
+      }
+    }
+
+    /* The title's row holds the gap below its text, so the View code button sits at its top, centred on the text. */
+    > [data-slot="basic-tool-action"] {
+      align-self: flex-start;
+    }
+  }
+}

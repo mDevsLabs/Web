@@ -295,7 +295,7 @@ const quirks: ReadonlyArray<{
                   _tag: "Failure",
                   failure: {
                     message:
-                      'MCP tool "echo" on server "fixture" lost its reply before it finished. It may already have run, and mAI Code did not repeat it. Check before calling it again.',
+                      'MCP tool "echo" on server "fixture" lost its reply before it finished. It may already have run, and mAICLI did not repeat it. Check before calling it again.',
                   },
                 },
           )

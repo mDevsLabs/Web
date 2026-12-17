@@ -41,7 +41,7 @@ export const describeRefusal = (refusal: Refusal) => {
   switch (refusal.type) {
     case "protocol-mismatch":
       return `worker speaks protocol ${refusal.worker}, this server needs ${refusal.server}; ${
-        refusal.worker < refusal.server ? "update mai-worker on that machine" : "update mAI Code on this server"
+        refusal.worker < refusal.server ? "update mai-worker on that machine" : "update mAICLI on this server"
       }`
     case "protocol-error":
       return "worker sent a first message this server can't read; update mai-worker on that machine"

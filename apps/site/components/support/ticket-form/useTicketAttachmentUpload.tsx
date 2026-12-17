@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
-import toast from "react-hot-toast";
-import { AlertTriangleIcon as AlertTriangle } from "@mdevs/icons";
+import { toast } from "@/components/ui/toast-provider";
 import type { AuthUser } from "@/components/auth-provider";
 import {
   SUPPORT_ATTACHMENT_LIMITS,
@@ -47,9 +46,8 @@ export function useTicketAttachmentUpload(user: AuthUser | null) {
 
     const toUpload = Array.from(files).slice(0, remaining);
     if (files.length > remaining) {
-      toast(
+      toast.warning(
         `Seuls ${remaining} fichier(s) sur ${files.length} importés (limite ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}).`,
-        { icon: <AlertTriangle className="h-4 w-4 text-amber-500" aria-hidden="true" /> },
       );
     }
 

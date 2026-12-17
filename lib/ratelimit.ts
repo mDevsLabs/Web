@@ -540,7 +540,6 @@ export type ApiRateLimitAction =
   | "plan_upgrade_code"
   | "plan_downgrade"
   | "profile_credentials"
-  | "site_devices"
   | "totp_manage";
 
 type ApiRateLimitResult =
@@ -639,13 +638,6 @@ const API_RATE_LIMITS: Record<
   plan_upgrade_code: {
     ip: { limit: 30, windowSeconds: 900 },
     user: { limit: 10, windowSeconds: 900 },
-  },
-  // Relais des appareils connectés : chaque appel sollicite le backend
-  // historique. Sans seau, la route devenait un amplificateur illimité — une
-  // fois la session exigée, le relais reste un coût par requête.
-  site_devices: {
-    ip: { limit: 120, windowSeconds: 3600 },
-    user: { limit: 120, windowSeconds: 3600 },
   },
   // Enrôlement / activation / désactivation / régénération TOTP.
   totp_manage: {

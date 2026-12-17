@@ -19,6 +19,25 @@ import { fileURLToPath } from "node:url"
 
 const DEFAULT_RELEASES_API_URL = "https://api.github.com/repos/mDevsLabs/Web/releases"
 
+// Hôtes officiels de distribution. Un miroir privé doit être déclaré
+// explicitement dans MAI_CODE_CLI_TRUSTED_HOSTS ; il n'est jamais déduit de
+// l'URL fournie par l'environnement (sinon l'allowlist ne borne rien).
+const OFFICIAL_DOWNLOAD_HOSTS = new Set([
+  "api.github.com",
+  "github.com",
+  "objects.githubusercontent.com",
+  "release-assets.githubusercontent.com",
+  "raw.githubusercontent.com",
+  "codeload.github.com",
+  "registry.npmjs.org",
+])
+for (const host of (process.env.MAI_CODE_CLI_TRUSTED_HOSTS ?? "")
+  .split(",")
+  .map((item) => item.trim().toLowerCase())
+  .filter(Boolean)) {
+  OFFICIAL_DOWNLOAD_HOSTS.add(host)
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PKG_DIR = path.resolve(__dirname, "..")
 
@@ -382,12 +401,36 @@ export async function installBinary(options = {}) {
     expectedSha = findExpectedSha256(manifestJson, assetName, matchedAsset.digest)
   }
 
+  // FAIL-CLOSED : sans empreinte SHA-256, aucune installation. Un manifeste
+  // absent, illisible ou sans empreinte n'est plus un « avertissement » :
+  // c'est un refus, car le binaire téléchargé s'exécuterait avec les droits
+  // de l'utilisateur.
+  if (!expectedSha) {
+    throw new Error(`Empreinte SHA-256 obligatoire absente pour ${assetName}. Installation refusée (fail-closed).`)
+  }
+  const parsedDownloadUrl = new URL(downloadUrl)
+  const loopback =
+    parsedDownloadUrl.hostname === "localhost" ||
+    parsedDownloadUrl.hostname === "127.0.0.1" ||
+    parsedDownloadUrl.hostname === "[::1]" ||
+    parsedDownloadUrl.hostname === "::1"
+  const https = parsedDownloadUrl.protocol === "https:"
+  // HTTP n'est toléré que sur la boucle locale (tests et miroir local).
+  if ((!https && !loopback) || parsedDownloadUrl.username || parsedDownloadUrl.password) {
+    throw new Error(`URL de téléchargement non HTTPS ou porteuse d'identifiants : ${downloadUrl}`)
+  }
+  if (
+    !loopback &&
+    parsedDownloadUrl.hostname !== "github.com" &&
+    !OFFICIAL_DOWNLOAD_HOSTS.has(parsedDownloadUrl.hostname)
+  ) {
+    throw new Error(`Hôte de téléchargement non officiel : ${parsedDownloadUrl.hostname}`)
+  }
+
   const archiveBuffer = await fetchBuffer(downloadUrl, fetchFn)
-  if (expectedSha) {
-    const actualSha = sha256Hex(archiveBuffer)
-    if (actualSha !== expectedSha) {
-      throw new Error(`Vérification SHA-256 échouée pour ${assetName} : attendu ${expectedSha}, obtenu ${actualSha}`)
-    }
+  const actualSha = sha256Hex(archiveBuffer)
+  if (actualSha !== expectedSha) {
+    throw new Error(`Vérification SHA-256 échouée pour ${assetName} : attendu ${expectedSha}, obtenu ${actualSha}`)
   }
 
   const tmpRoot = await fsp.mkdtemp(path.join(os.tmpdir(), "mai-cli-install-"))

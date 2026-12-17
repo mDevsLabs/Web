@@ -7,7 +7,6 @@
  */
 
 import { normalizeModelDisplayName } from "@/lib/ai/models";
-import type { AudioResponseFormat } from "@/lib/audio/format";
 import {
   effectiveFournisseur,
   effectiveModel,
@@ -15,7 +14,8 @@ import {
   isPublicImageModel,
   type StoredModel,
   selectAudioModels,
-} from "@/openrouter-models";
+} from "@/lib/ai/openrouter-models";
+import type { AudioResponseFormat } from "@/lib/audio/format";
 import {
   DEFAULT_AUDIO_MODEL,
   DEFAULT_AUDIO_VOICE,

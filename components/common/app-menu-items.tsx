@@ -21,13 +21,21 @@ import {
   GraduationCapIcon,
   LockIcon,
   MessageCircleIcon,
+  PuzzleIcon,
   TerminalIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
 import type React from "react";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 import type { AppKey } from "@/lib/apps/catalog";
-import { APP_MENU_ORDER } from "@/lib/apps/catalog";
+import {
+  APP_CATALOG,
+  APP_MENU_ORDER,
+  MAI_TOOLS_NAV_ENTRY,
+} from "@/lib/apps/catalog";
 import { cn } from "@/lib/utils";
 
 function VibeGlyph({ className }: { className?: string }) {
@@ -79,23 +87,12 @@ export type AppMenuItemsProps = {
 
 export function AppMenuItems({
   currentApp,
-  isDesktop,
   isAuthenticated,
   onSelectApp,
 }: AppMenuItemsProps) {
   return (
     <>
-      {APP_MENU_ORDER.filter((item) => {
-        // Hors de l'application de bureau mAI Desktop, mAI Code et mAI CLI ne
-        // sont pas disponibles en fenêtre native / PTY local : on les masque.
-        if (
-          !isDesktop &&
-          (item.entry.key === "code" || item.entry.key === "cli")
-        ) {
-          return false;
-        }
-        return true;
-      }).map((item) => {
+      {APP_MENU_ORDER.map((item) => {
         const entry = item.entry;
         const isCurrent = currentApp === entry.key;
         const AppGlyph = APP_MENU_ICONS[entry.key];
@@ -147,6 +144,34 @@ export function AppMenuItems({
           </DropdownMenuItem>
         );
       })}
+      <DropdownMenuSeparator />
+      <DropdownMenuItem
+        asChild
+        className="cursor-pointer rounded-lg"
+        onSelect={() => onSelectApp("mai", MAI_TOOLS_NAV_ENTRY.path)}
+      >
+        <div className="flex items-start gap-2.5 px-2 py-2 rounded-lg">
+          <PuzzleIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="text-[13px] font-semibold text-sidebar-foreground/90">
+              {MAI_TOOLS_NAV_ENTRY.label}
+            </span>
+            <span className="text-[11px] leading-snug text-muted-foreground">
+              {MAI_TOOLS_NAV_ENTRY.description}
+            </span>
+          </div>
+        </div>
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        asChild
+        className="cursor-pointer rounded-lg"
+        onSelect={() => onSelectApp("site", APP_CATALOG.site.path)}
+      >
+        <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-muted-foreground">
+          <GlobeIcon className="size-3.5 shrink-0" />
+          <span className="text-xs font-medium">Site officiel mAI</span>
+        </div>
+      </DropdownMenuItem>
     </>
   );
 }

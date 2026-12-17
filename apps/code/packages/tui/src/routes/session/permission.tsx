@@ -325,7 +325,7 @@ function RejectPrompt(props: {
           <text fg={theme.text.base}>Refuser la permission</text>
         </box>
         <box paddingLeft={1}>
-          <text fg={theme.text.muted}>Indiquez à mAI Code quoi faire différemment</text>
+          <text fg={theme.text.muted}>Indiquez à mAICLI quoi faire différemment</text>
         </box>
       </box>
       <box

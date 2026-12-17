@@ -88,6 +88,12 @@ export const layer = Layer.effect(
                 speech: {
                   tokensUsed: usage.speech.tokensUsed,
                   limit: usage.speech.limit,
+                  ...(typeof usage.speech.requestsCount === "number"
+                    ? { requestsCount: usage.speech.requestsCount }
+                    : {}),
+                  ...(typeof usage.speech.transcriptionDailyMinutesLimit === "number"
+                    ? { transcriptionDailyMinutesLimit: usage.speech.transcriptionDailyMinutesLimit }
+                    : {}),
                   percent: usage.speech.percent,
                   ...(parseOptionalInstant(usage.speech.resetAt) !== undefined
                     ? { resetsAt: parseOptionalInstant(usage.speech.resetAt) }

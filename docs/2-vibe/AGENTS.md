@@ -47,8 +47,8 @@ Ce document contient les règles fondamentales et les consignes de développemen
 ## 4. Données: lectures pré-hydratées, écritures API
 
 Les lectures de premier écran sont servies par `lib/vibe/server/` (Postgres
-direct, `DATABASE_URL` partagé avec le backend); les **écritures, l'IA et le
-SSE restent sur l'API** `mai.val.run`. Details et contrats:
+direct, `DATABASE_URL` partagé) ; les **écritures, l'IA et le SSE passent par
+`/api/vibe/**`** (`lib/vibe/server/api/backend/`). Details et contrats:
 `docs/2-vibe/INTEGRATION.md` § 7bis. Points d'attention pour un agent:
 
 - Une page `app/(chat)/vibe/**` est **générée**: le gabarit async vit dans
@@ -62,9 +62,7 @@ SSE restent sur l'API** `mai.val.run`. Details et contrats:
   `ApiService.seedEndpointFor`/`profileEndpoint`/`feedEndpoint`: une clé qui
   diverge du getter re-déclenche l'appel API supprimé, silencieusement.
 - Suppression de routes backend: un handler ne meurt que si NI le portage NI
-  `apps/vibe/src` (app mobile) ne l'appellent, et la suppression s'applique
-  aux **deux copies** (`vibe-*.ts` racine et `scripts/vibe-*.ts`, identiques
-  au byte près).
+  `apps/vibe/src` ne l'appellent.
 
 ---
 
@@ -137,19 +135,18 @@ comporte **aucun script de génération**: les trois copies dérivent.
 
 | Copie | Rôle | Qui la lit |
 |---|---|---|
-| `vibe-tools.ts` (racine) | **déployée** sur Val Town | `GET /v1/mai/tools`, exécution |
+| `lib/vibe/server/api/backend/vibe-tools.ts` | backend Vibe hôte | `GET /api/vibe/mai/tools`, exécution |
 | `apps/vibe/lib/tools/index.json` | référence | `apps/vibe/lib/tools/index.ts` |
 | `lib/vibe/data/maiTools.ts` | repli client | `MaiToolChips`, `useAvailableMAITools` |
 
 Un outil se déclare à **six endroits**:
 
-1. **`vibe-tools.ts`** — entrée dans `MAI_TOOLS_CATALOG` (id, nom, commande
+1. **`lib/vibe/server/api/backend/vibe-tools.ts`** — entrée dans `MAI_TOOLS_CATALOG` (id, nom, commande
    slash, mention, description, `icon_name`, `category`, `sensitive`,
    `enabled`) **et** dans `TOOL_EXECUTORS`. Bump de `MAI_CATALOG_VERSION`.
-2. **`vibe-mai-creative.ts`** (ou `vibe-mai-fleet.ts` pour un outil purely
-   SQL) — le corps de l'outil. Les outils d'écriture et d'analyse vivent dans
-   `vibe-mai-creative.ts`: Val Town impose une limite de taille de fichier
-   et la flotte approchait de la sienne.
+2. **`lib/vibe/server/api/backend/vibe-mai-creative.ts`** (ou `vibe-mai-fleet.ts` pour un outil purement
+   SQL) — le corps de l'outil. Les outils d'écriture et d'analyse sont isolés dans
+   `vibe-mai-creative.ts` pour garder `vibe-mai-fleet.ts` modulaire.
 3. **`vibe-mai-core.ts`** — une branche dans `detectTool()` (reconnaissance
    `/cmd` et `@mention`) **et** une branche dans `formatToolReply()` (sinon
    la réponse est le générique « Action effectuée.»).

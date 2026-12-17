@@ -37,7 +37,7 @@ import { createComposerSubmit } from "./submit"
 import { composerSubmitView } from "./machine"
 import { isComposerPopoverOpen } from "./suggestions/machine"
 import { useAttachmentDestination } from "./attachments/destination"
-import { parseClientSlashCommand } from "./client-slash-command"
+import { resolveDirectClientSlashCommand } from "./client-slash-command"
 import { composerSecrets, secretScopeKey } from "@/secrets/composer-secret-state"
 
 const NO_ATTACHMENTS: ComposerAttachment[] = []
@@ -378,6 +378,7 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
       .map((item) => ({
         id: item.id,
         trigger: item.slash!,
+        aliases: item.slashAliases,
         title: item.title,
         description: item.description,
         arguments: item.slashArguments,
@@ -391,6 +392,8 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
       kind: "command" as const,
       label: `/${item.trigger}`,
       trigger: item.trigger,
+      aliases: item.type === "builtin" ? item.aliases : undefined,
+      aliasesText: item.type === "builtin" && item.aliases?.length ? item.aliases.join(" ") : undefined,
       title: item.title,
       description: item.description,
       keybind: command.keybindParts(item.id),
@@ -481,7 +484,7 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
       },
     },
     clientCommand: (text) => {
-      const selected = parseClientSlashCommand(slashCommands(), text)
+      const selected = resolveDirectClientSlashCommand(slashCommands(), text)
 
       if (!selected) return
 

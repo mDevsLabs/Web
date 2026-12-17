@@ -109,8 +109,8 @@ writeFileSync(resolve(uiFaviconDir, "favicon-v3.svg"), logoSvg)
 writeFileSync(appCustomProviderSvg, logoSvg)
 
 const manifest = {
-  name: "mAI Code",
-  short_name: "mAI Code",
+  name: "mAICLI",
+  short_name: "mAICLI",
   id: "/",
   start_url: "/",
   scope: "/",
@@ -161,7 +161,7 @@ function writeSocialShare(dest: string, subtitle: string) {
       "Center",
       "-annotate",
       "+0+70",
-      "mAI Code",
+      "mAICLI",
       "-fill",
       "#94A3B8",
       "-font",
@@ -180,7 +180,7 @@ function writeSocialShare(dest: string, subtitle: string) {
 }
 
 writeSocialShare(resolve(uiImagesDir, "social-share.png"), "L'agent de développement IA souverain")
-writeSocialShare(resolve(uiImagesDir, "social-share-black.png"), "mAI Code")
+writeSocialShare(resolve(uiImagesDir, "social-share-black.png"), "mAICLI")
 writeSocialShare(resolve(uiImagesDir, "social-share-zen.png"), "Modèles mAI optimisés pour le code")
 
 // Icônes Electron par canal (prod, beta, dev)

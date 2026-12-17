@@ -35,7 +35,7 @@ if (app) {
   // The installer uses the channel's icons; the rest of the app is already built and signed.
   await $`bun ./script/copy-icons.ts ${resolveChannel()}`
   await $`bunx electron-builder ${flags} --prepackaged ${app}`
-  await cp(`dist/mai-code-desktop-win-${cli.cpu}.exe`, path.join(out, `mai-code-desktop-win-${cli.cpu}.exe`))
+  await cp(`dist/maicli-desktop-win-${cli.cpu}.exe`, path.join(out, `maicli-desktop-win-${cli.cpu}.exe`))
 }
 
 if (!app && os === "linux") {
@@ -50,7 +50,7 @@ if (!app && os === "mac") {
   const bundles = (await readdir(parent)).filter((file) => file.endsWith(".app"))
 
   if (bundles.length !== 1) throw new Error(`Expected one .app bundle in ${parent}, found ${bundles.join(", ")}`)
-  await $`tar -cf ${path.join(out, `mai-code-desktop-mac-${cli.cpu}.app.tar`)} -C ${parent} ${bundles[0]}`
+  await $`tar -cf ${path.join(out, `maicli-desktop-mac-${cli.cpu}.app.tar`)} -C ${parent} ${bundles[0]}`
 }
 
 if (!app && os === "win") {

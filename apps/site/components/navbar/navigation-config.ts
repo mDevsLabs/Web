@@ -18,6 +18,18 @@ export const navLinks: NavItem[] = [
     subitems: [
       { name: "Tous les modèles", href: "/models" },
       {
+        name: "mAI-3",
+        href: "/models#mai-3",
+        subitems: [
+          { name: "mAI-3-Opal", href: "/models/mai-3-opal" },
+          { name: "mAI-3-Apex", href: "/models/mai-3-apex" },
+          { name: "mAI-3-Omni", href: "/models/mai-3-omni" },
+          { name: "mAI-3-OSS", href: "/models/mai-3-oss" },
+          { name: "mAI-3-Coder-OSS", href: "/models/mai-3-coder-oss" },
+          { name: "mAI-3-Omni-OSS", href: "/models/mai-3-omni-oss" },
+        ],
+      },
+      {
         name: "mAI-2.5",
         href: "/models#mai-2.5",
         subitems: [

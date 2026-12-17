@@ -193,9 +193,10 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
         .map((t) => t.replace(/^[#\s]+/, "").trim())
         .filter(Boolean);
 
-      const res = await fetch(`/api/memory/${editingId}`, {
+      const res = await fetch("/api/memory", {
         body: JSON.stringify({
           content: editContent.trim(),
+          id: editingId,
           tags,
         }),
         headers: { "Content-Type": "application/json" },
@@ -220,8 +221,8 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
   const handleToggleEnabled = async (m: MemoryEntry) => {
     const nextState = m.isEnabled === false;
     try {
-      const res = await fetch(`/api/memory/${m.id}`, {
-        body: JSON.stringify({ isEnabled: nextState }),
+      const res = await fetch("/api/memory", {
+        body: JSON.stringify({ id: m.id, isEnabled: nextState }),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       });
@@ -240,8 +241,8 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
   const handleToggleImportant = async (m: MemoryEntry) => {
     const nextState = !m.isImportant;
     try {
-      const res = await fetch(`/api/memory/${m.id}`, {
-        body: JSON.stringify({ isImportant: nextState }),
+      const res = await fetch("/api/memory", {
+        body: JSON.stringify({ id: m.id, isImportant: nextState }),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
       });
@@ -262,7 +263,9 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
   const handleDelete = async (id: string) => {
     setDeletingId(id);
     try {
-      const res = await fetch(`/api/memory/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/memory?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
       if (!res.ok) {
         toast.error("Erreur de suppression");
         return;

@@ -341,7 +341,7 @@ export const makeFactory = Effect.fn("PluginHost.makeFactory")(function* (plugin
             sessionID: session.id,
             directory: session.location.directory,
             time: yield* Clock.currentTimeMillis,
-            title: input.title ?? (session.title || "mAI Code"),
+            title: input.title ?? (session.title || "mAICLI"),
             body: input.body,
             data: {},
             attention: input.attention ?? false,

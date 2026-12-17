@@ -30,7 +30,7 @@ import { batch, createComponent, createSignal, type Accessor, type Setter } from
 import { createStore, reconcile } from "solid-js/store"
 import { Keymap } from "../context/keymap"
 import { Locale } from "../util/locale"
-import { RUN_SUBAGENT_PANEL_ROWS, footerPanelLayout } from "./footer.command"
+import { footerPanelLayout } from "./footer.command"
 import { SUBAGENT_INSPECTOR_ROWS } from "./footer.subagent"
 import { TEXTAREA_MIN_ROWS, footerPromptLayout } from "./footer.prompt"
 import { RunFooterView } from "./footer.view"
@@ -54,111 +54,31 @@ import type {
   MiniSettingChange,
   MiniSettings,
   PermissionReply,
-  QueuedPromptAction,
   RunAgent,
   RunCommand,
   RunInput,
   RunPrompt,
   RunProvider,
   RunReference,
-  RunTuiConfig,
   StreamCommit,
 } from "./types"
 
-type CycleResult = {
-  modelLabel?: string
-  status?: string
-  variant?: string | undefined
-  variants?: string[]
-}
+import {
+  PERMISSION_ROWS,
+  FORM_ROWS,
+  SUBAGENT_ROWS,
+  NOTICE_DURATION,
+  THEME_REFRESH_DELAYS,
+  createEmptySubagentState,
+  eventPatch,
+  resolveRunAgent,
+  toolTranscript,
+  coalesceProgressCommit,
+  type CycleResult,
+  type RunFooterOptions,
+} from "./footer.shared"
 
-type RunFooterOptions = {
-  directory: () => string
-  findFiles: (query: string) => Promise<string[]>
-  agents: RunAgent[]
-  references: RunReference[]
-  wrote?: boolean
-  startup?: { version: string; detail: string }
-  agent: string | undefined
-  modelLabel: string
-  model: RunInput["model"]
-  variant: string | undefined
-  first: boolean
-  history?: RunPrompt[]
-  theme: RunTheme
-  tuiConfig: RunTuiConfig
-  miniSettings: {
-    current: MiniSettings
-    update?: (change: MiniSettingChange) => Promise<MiniSettings>
-  }
-  onMonoChange?: (mono: boolean) => void
-  onPermissionReply: (input: PermissionReply) => void | Promise<void>
-  onFormReply: (input: FormReply) => void | Promise<void>
-  onFormCancel: (input: FormCancel) => void | Promise<void>
-  onCycleVariant?: () => CycleResult | void
-  onAgentSelect?: (agent: string) => void
-  onModelSelect?: (model: NonNullable<RunInput["model"]>) => CycleResult | void | Promise<CycleResult | void>
-  onVariantSelect?: (variant: string | undefined) => CycleResult | void | Promise<CycleResult | void>
-  onInterrupt?: () => void
-  onQueuedPromptAction?: (action: QueuedPromptAction, inboxID: string) => Promise<void>
-  onEditorOpen: (input: { value: string }) => Promise<string | undefined>
-  onSubagentSelect?: (sessionID: string | undefined) => void
-  onSubagentInterrupt?: (sessionID: string) => void
-  subscribeThemeSignal: (listener: () => void) => () => void
-}
-
-export function resolveRunAgent(agents: RunAgent[], current: string | undefined) {
-  const selectable = agents.filter((agent) => agent.mode !== "subagent" && !agent.hidden)
-  if (current === undefined) return selectable.at(0)
-  return selectable.find((agent) => agent.id === current)
-}
-
-const PERMISSION_ROWS = 12
-const FORM_ROWS = 14
-const SUBAGENT_ROWS = RUN_SUBAGENT_PANEL_ROWS
-const NOTICE_DURATION = 3000
-const THEME_REFRESH_DELAYS = [1000, 1000] as const
-
-function createEmptySubagentState(): FooterSubagentState {
-  return {
-    tabs: [],
-    details: {},
-    permissions: [],
-    forms: [],
-  }
-}
-
-function eventPatch(next: FooterEvent): FooterPatch | undefined {
-  if (next.type === "first") {
-    return { first: next.first }
-  }
-
-  if (next.type === "model") {
-    return { model: next.model }
-  }
-
-  if (next.type === "turn.send") {
-    return {
-      phase: "running",
-      status: "sending prompt",
-      interrupt: 0,
-      exit: 0,
-    }
-  }
-
-  if (next.type === "turn.idle") {
-    return {
-      phase: "idle",
-      status: "",
-    }
-  }
-
-  if (next.type === "stream.patch") {
-    return next.patch
-  }
-
-  return undefined
-}
+export { resolveRunAgent, coalesceProgressCommit }
 
 export class RunFooter implements FooterApi {
   private closed = false
@@ -181,6 +101,8 @@ export class RunFooter implements FooterApi {
   private setCommands: Setter<RunCommand[] | undefined>
   private providers: Accessor<RunProvider[] | undefined>
   private setProviders: Setter<RunProvider[] | undefined>
+  private authenticated: Accessor<boolean>
+  private setAuthenticated: Setter<boolean>
   private currentAgent: Accessor<string>
   private currentAgentID: Accessor<string | undefined>
   private setCurrentAgentID: Setter<string | undefined>
@@ -268,6 +190,9 @@ export class RunFooter implements FooterApi {
     const [providers, setProviders] = createSignal<RunProvider[] | undefined>()
     this.providers = providers
     this.setProviders = setProviders
+    const [authenticated, setAuthenticated] = createSignal(Boolean(options.authenticated))
+    this.authenticated = authenticated
+    this.setAuthenticated = setAuthenticated
     const [selectedAgentID, setCurrentAgentID] = createSignal(options.agent)
     const currentAgent = () => resolveRunAgent(this.agents(), selectedAgentID())
     this.currentAgentID = () => currentAgent()?.id ?? selectedAgentID()
@@ -340,6 +265,7 @@ export class RunFooter implements FooterApi {
               references: footer.references,
               commands: footer.commands,
               providers: footer.providers,
+              authenticated: footer.authenticated,
               currentAgent: footer.currentAgent,
               currentAgentID: footer.currentAgentID,
               currentModel: footer.currentModel,
@@ -489,6 +415,15 @@ export class RunFooter implements FooterApi {
       }
 
       this.setProviders(next.providers)
+      return
+    }
+
+    if (next.type === "auth") {
+      if (this.isGone) {
+        return
+      }
+
+      this.setAuthenticated(next.authenticated)
       return
     }
 
@@ -1170,24 +1105,4 @@ export class RunFooter implements FooterApi {
         this.flushError = error
       })
   }
-}
-
-function toolTranscript(commit: StreamCommit) {
-  return commit.kind === "tool" || commit.partID?.startsWith("skill:")
-}
-
-/** @internal Exported for queue identity regression tests. */
-export function coalesceProgressCommit(previous: StreamCommit, current: StreamCommit): StreamCommit | undefined {
-  if (
-    previous.phase !== "progress" ||
-    current.phase !== "progress" ||
-    previous.kind !== current.kind ||
-    previous.source !== current.source ||
-    previous.messageID !== current.messageID ||
-    previous.partID !== current.partID ||
-    previous.tool !== current.tool ||
-    previous.toolState !== current.toolState
-  )
-    return
-  return { ...current, text: previous.text + current.text }
 }

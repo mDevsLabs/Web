@@ -49,6 +49,23 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
       readOnly: false,
     },
   },
+  code_execution: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Exécute du code Python ou JavaScript côté navigateur (Pyodide) pour calculer, traiter des données ou vérifier un algorithme. Jamais exécuté sur le serveur et exclu du mode Plan.",
+    id: "code_execution",
+    name: "Exécution de code (navigateur)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
   create_artifact: {
     availability: {
       categories: ["artifact"],

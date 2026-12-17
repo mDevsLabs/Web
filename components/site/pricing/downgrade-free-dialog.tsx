@@ -3,8 +3,9 @@
 import {
   AlertTriangleIcon as AlertTriangle,
   ArrowRightIcon as ArrowRight,
-  Loader2Icon as Loader2,
 } from "@mdevs/icons";
+import { Alert } from "@mdevs/ui/primitives/alert";
+import { Button } from "@mdevs/ui/primitives/button";
 import { SiteModalShell } from "./site-modal-shell";
 
 interface DowngradeFreeDialogProps {
@@ -73,33 +74,25 @@ export function DowngradeFreeDialog({
         </div>
 
         {error && (
-          <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+          <Alert live tone="danger">
             {error}
-          </p>
+          </Alert>
         )}
 
         <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-1">
-          <button
-            className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm font-bold hover:bg-slate-50 transition-colors disabled:opacity-50 cursor-pointer"
-            disabled={submitting}
-            onClick={onClose}
-            type="button"
-          >
+          <Button disabled={submitting} onClick={onClose} variant="outline">
             Annuler
-          </button>
-          <button
-            className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
+          </Button>
+          <Button
+            className="bg-slate-900 hover:bg-slate-800 text-white"
             disabled={submitting}
+            loading={submitting}
             onClick={onConfirm}
-            type="button"
+            variant="solid"
           >
-            {submitting ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <ArrowRight className="w-4 h-4" />
-            )}
+            {!submitting && <ArrowRight className="w-4 h-4" />}
             {submitting ? "Passage à Free…" : "Confirmer le retour à Free"}
-          </button>
+          </Button>
         </div>
       </div>
     </SiteModalShell>

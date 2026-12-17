@@ -94,5 +94,5 @@ const runRegister = Effect.fn("cli.auth.register.run")(function* (input: {
   } else {
     log.success(`Compte mAI créé et connecté (@${usernameInput}).`)
   }
-  outro("Bienvenue sur mAI Code.")
+  outro("Bienvenue sur mAICLI.")
 })

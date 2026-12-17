@@ -1,9 +1,10 @@
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
-import { buildCodeSyncBundle } from "@/lib/code/sync";
+import { buildCodeSyncBundle, parseCodeSyncMode } from "@/lib/code/sync";
 
 /**
  * Retourne le catalogue synchronisé des plugins, serveurs MCP et skills
  * appartenant au compte authentifié par jeton Bearer mAI Code.
+ * Supporte `?mode=plan` (lecture seule stricte) ou `?mode=agent` (défaut).
  */
 export async function GET(request: Request) {
   const auth = await requireCodeBearerUser(request);
@@ -12,7 +13,10 @@ export async function GET(request: Request) {
   }
 
   try {
-    const bundle = await buildCodeSyncBundle({ userId: auth.userId });
+    const mode = parseCodeSyncMode(
+      new URL(request.url).searchParams.get("mode")
+    );
+    const bundle = await buildCodeSyncBundle({ mode, userId: auth.userId });
     return Response.json(bundle, {
       headers: { "Cache-Control": "no-store" },
       status: 200,

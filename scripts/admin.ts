@@ -21,7 +21,14 @@ import {
   runMaintenanceManager,
 } from "./admin-maintenance.ts";
 import { createConflictResolver, runModelManager } from "./admin-models.ts";
-import { renderMenu, resolveCommand } from "./admin-navigation.ts";
+import {
+  ADMIN_COMMANDS,
+  type AdminCommandDef,
+  findCommandByFlagOrCmd,
+  renderHelp,
+  renderMenu,
+  resolveCommand,
+} from "./admin-navigation.ts";
 import {
   runNotificationManager,
   sendNewsNotificationToEligibleUsers,
@@ -38,7 +45,15 @@ import {
   resetImageUsage,
   resetMaiUsage,
 } from "./admin-quotas.ts";
-import { c, isBackOrCancel, isYes, sql, waitEnter } from "./admin-shared.ts";
+import { isBackOrCancel, isYes, sql, waitEnter } from "./admin-shared.ts";
+import {
+  isTtyInteractive,
+  renderAdminHeader,
+  selectFromPalette,
+  shortTransition,
+  tui,
+  withActivity,
+} from "./admin-tui.ts";
 import {
   applyVersionToAll,
   isValidVersion,
@@ -65,11 +80,13 @@ export {
 
 async function runModelScheduleNow(rl?: readline.Interface) {
   console.log(
-    `\n${c.cyan}🔄 Exécution manuelle de la synchronisation des modèles (OpenRouter & CometAPI)...${c.reset}`
+    `\n${tui.bold("Synchronisation des modèles (OpenRouter & CometAPI)...")}`
   );
   if (!rl) {
     console.log(
-      ` ${c.dim}ℹ️  Mode automatique : les conflits conserveront la version de la base de données.${c.reset}`
+      tui.dim(
+        "  Mode automatique : les conflits conservent la version en base de données."
+      )
     );
   }
   const result = rl
@@ -79,18 +96,22 @@ async function runModelScheduleNow(rl?: readline.Interface) {
       );
   if (result.skipped) {
     console.log(
-      ` ${c.brightYellow}ℹ️  Une synchronisation plus récente a été conservée ; aucun changement appliqué.${c.reset}`
+      tui.warn(
+        "  Une synchronisation plus récente a été conservée ; aucun changement appliqué."
+      )
     );
   } else {
     console.log(
-      ` ${c.brightGreen}✅ Catalogue rafraîchi : ${result.upserted} modèle(s) synchronisé(s), ${result.retired} archivé(s).${c.reset}`
+      tui.ok(
+        `  Catalogue rafraîchi : ${result.upserted} modèle(s) synchronisé(s), ${result.retired} archivé(s).`
+      )
     );
     if ("chatCount" in result) {
       console.log(
-        `   📊 Répartition : ${result.chatCount} Chat, ${result.audioCount} Audio, ${result.imageCount} Image.`
+        `  Répartition : ${result.chatCount} Chat, ${result.audioCount} Audio, ${result.imageCount} Image.`
       );
       console.log(
-        `   🏢 Fournisseurs : ${result.openrouterCount} OpenRouter, ${result.cometCount} CometAPI.`
+        `  Fournisseurs : ${result.openrouterCount} OpenRouter, ${result.cometCount} CometAPI.`
       );
     }
     if ("conflicts" in result && result.conflicts) {
@@ -102,252 +123,222 @@ async function runModelScheduleNow(rl?: readline.Interface) {
         summary.push(`supprimé(s): ${result.conflictsDeleted}`);
       }
       console.log(
-        `   ⚠️  Conflits : ${result.conflicts} (${summary.join(", ")}).`
+        tui.warn(`  Conflits : ${result.conflicts} (${summary.join(", ")}).`)
       );
     }
   }
   return result;
 }
 
-// ─────────────────────────────────────────────
-// 10. MENU PRINCIPAL & DISPATCHER CLI
-// ─────────────────────────────────────────────
-const shortcuts = new Map<string, string>([
-  ["modeles sync", "--update-models"],
-  ["modeles liste", "--models"],
-  ["clients", "--customers"],
-  ["boutiques", "--shops"],
-  ["maintenance", "--maintenance"],
-  ["versions", "--versions"],
-  ["aide", "--help"],
-]);
-
-const terminalEffects = () =>
-  Boolean(
-    output.isTTY &&
-      process.env.TERM !== "dumb" &&
-      process.env.NO_COLOR === undefined
-  );
-
-async function withActivity<T>(
-  label: string,
-  work: () => Promise<T>
-): Promise<T> {
-  if (!terminalEffects() || process.env.MAI_NO_ANIMATION === "1") return work();
-  const frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-  let frame = 0;
-  const draw = () =>
-    output.write(
-      `\r${c.cyan}${frames[frame++ % frames.length]}${c.reset} ${label}`
-    );
-  draw();
-  const timer = setInterval(draw, 100);
-  try {
-    return await work();
-  } finally {
-    clearInterval(timer);
-    output.write("\r\x1b[2K");
-  }
-}
-
-export async function runAdminCli() {
-  const args = process.argv.slice(2);
-  const shortcut = shortcuts.get(
-    args.join(" ").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-  );
-  if (shortcut) args.splice(0, args.length, shortcut);
-  if (args.length === 1 && args[0] === "menu") args.pop();
-  if (["--help", "-h"].includes(args[0] ?? "")) {
-    console.log(
-      [
-        "🛠  Administration mAI · sans argument : ouvrir le menu interactif",
-        `Raccourcis : menu · ${[...shortcuts.keys()].join(" · ")}`,
-        "Animation : MAI_NO_ANIMATION=1 pour la désactiver.",
-        "",
-        "Quotas (sans confirmation CLI) : --reset-api, --reset-mai, --reset-images, --reset-audio, --reset-all",
-        "Accès : --codes, --customers",
-        "Communication : --newsletter, --notifications, --forms",
-        '  --notify-news "Titre" ["Message"] ["Lien"]',
-        "Modèles : --models, --update-models (alias : --models-cron)",
-        "Boutiques : --shops (--boutiques), --quizzly-shop, --blackworld-shop (--bw-shop)",
-        "  --quizzly-credit <pseudo|email|id> <gemmes> <xp>",
-        "Infrastructure : --maintenance (--maint), --versions, --set-version <x.y.z>",
-      ].join("\n")
+async function executeDirectCommand(
+  command: AdminCommandDef,
+  params: string[]
+): Promise<void> {
+  if (command.flag === "--notify-news") {
+    const title = params[0]?.trim();
+    if (!title || params.length > 3 || params.some((s) => s.startsWith("--"))) {
+      console.error(`Usage : bun admin ${command.cmd} ${command.usage ?? ""}`);
+      process.exitCode = 1;
+      return;
+    }
+    await sendNewsNotificationToEligibleUsers(
+      title,
+      params[1] || null,
+      params[2] || null
     );
     return;
   }
-  if (args.includes("--update-models") || args.includes("--models-cron")) {
-    await runModelScheduleNow();
-    return;
-  }
-  if (args.includes("--models")) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      await runModelManager(sql, rl);
-    } finally {
-      rl.close();
-    }
-    return;
-  }
-  if (args.includes("--reset-api")) {
-    await resetApiUsage(true);
-    process.exit(0);
-  }
-  if (args.includes("--reset-mai")) {
-    await resetMaiUsage(true);
-    process.exit(0);
-  }
-  if (args.includes("--reset-images")) {
-    await resetImageUsage();
-    process.exit(0);
-  }
-  if (args.includes("--reset-audio")) {
-    await resetAudioUsage(true);
-    process.exit(0);
-  }
-  if (args.includes("--reset-all")) {
-    await resetAllUsage(true);
-    process.exit(0);
-  }
-  if (args.includes("--codes")) {
-    await runSubscriptionCodeManager();
-    process.exit(0);
-  }
-  if (args.includes("--customers")) {
-    await runCustomerAccountManager();
-    process.exit(0);
-  }
-  if (args.includes("--newsletter")) {
-    await runNewsletterStudio();
-    process.exit(0);
-  }
-  if (args.includes("--notify-news")) {
-    const idx = args.indexOf("--notify-news");
-    const title = args[idx + 1];
-    const body = args[idx + 2] || null;
-    const link = args[idx + 3] || null;
-    if (!title) {
-      console.error('❌ Usage : --notify-news "Titre" ["Body"] ["Link"]');
-      process.exit(1);
-    }
-    await sendNewsNotificationToEligibleUsers(title, body, link);
-    process.exit(0);
-  }
-  if (args.includes("--notifications")) {
-    await runNotificationManager();
-    process.exit(0);
-  }
-  if (args.includes("--forms")) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      await runFormManager(sql, rl);
-    } finally {
-      rl.close();
-    }
-    process.exit(0);
-  }
-  if (args.includes("--quizzly-shop")) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      await runQuizzlyShopManager(rl);
-    } finally {
-      rl.close();
-    }
-    process.exit(0);
-  }
-  if (args.includes("--blackworld-shop") || args.includes("--bw-shop")) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      await runBlackworldShopManager(rl);
-    } finally {
-      rl.close();
-    }
-    process.exit(0);
-  }
-  if (args.includes("--shops") || args.includes("--boutiques")) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      await runShopHubManager(rl);
-    } finally {
-      rl.close();
-    }
-    process.exit(0);
-  }
-  if (args.includes("--quizzly-credit")) {
-    const idx = args.indexOf("--quizzly-credit");
-    const cible = args[idx + 1] ?? "";
-    const gems = Number(args[idx + 2] ?? 0);
-    const xp = Number(args[idx + 3] ?? 0);
+
+  if (command.flag === "--quizzly-credit") {
+    const target = params[0] ?? "";
+    const gems = Number(params[1] ?? 0);
+    const xp = Number(params[2] ?? 0);
     if (
-      !cible ||
+      params.length !== 3 ||
+      !target ||
       !Number.isInteger(gems) ||
       !Number.isInteger(xp) ||
       gems < 0 ||
       xp < 0 ||
       (gems === 0 && xp === 0)
     ) {
-      console.error(
-        '❌ Usage : --quizzly-credit "<pseudo|email|id>" <gemmes> <xp>'
-      );
-      process.exit(1);
+      console.error(`Usage : bun admin ${command.cmd} ${command.usage ?? ""}`);
+      process.exitCode = 1;
+      return;
     }
-    const ok = await crediterQuizzly(cible, gems, xp);
-    process.exit(ok ? 0 : 1);
-  }
-  if (args.includes("--maintenance") || args.includes("--maint")) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      await runMaintenanceManager(sql, rl);
-    } finally {
-      rl.close();
-    }
-    process.exit(0);
-  }
-
-  if (args.includes("--versions")) {
-    const rl = readline.createInterface({ input, output });
-    try {
-      await runVersionManager(rl);
-    } finally {
-      rl.close();
-    }
+    const ok = await crediterQuizzly(target, gems, xp);
+    if (!ok) process.exitCode = 1;
     return;
   }
-  if (args.includes("--set-version")) {
-    const idx = args.indexOf("--set-version");
-    const version = args[idx + 1] ?? "";
-    if (!isValidVersion(version)) {
-      console.error("❌ Usage : --set-version <x.y.z>");
-      process.exit(1);
+
+  if (command.flag === "--set-version") {
+    const version = params[0] ?? "";
+    if (params.length !== 1 || !isValidVersion(version)) {
+      console.error(`Usage : bun admin ${command.cmd} ${command.usage ?? ""}`);
+      process.exitCode = 1;
+      return;
     }
     const result = await applyVersionToAll(version);
     console.log(
-      `🏷️  Version ${version} appliquée à ${result.updated.length} paquet(s), ${result.unchanged.length} inchangé(s), ${result.errors.length} erreur(s).`
+      `Version ${version} appliquée à ${result.updated.length} paquet(s), ${result.unchanged.length} inchangé(s), ${result.errors.length} erreur(s).`
     );
-    for (const error of result.errors) console.error(`   ${error}`);
-    process.exit(result.errors.length ? 1 : 0);
+    for (const error of result.errors) console.error(`  ${error}`);
+    if (result.errors.length) process.exitCode = 1;
+    return;
   }
 
-  // ─────────────────────────────────────────────
-  // Console interactive principale
-  // ─────────────────────────────────────────────
-  if (args.length)
-    throw new Error(
-      "Commande inconnue. Utilisez --help pour voir les commandes."
-    );
+  if (params.length > 0) {
+    console.error(`Arguments inattendus pour ${command.cmd}.`);
+    process.exitCode = 1;
+    return;
+  }
+
+  if (command.flag === "--html") {
+    await openAdminHtml();
+    return;
+  }
+  if (command.flag === "--update-models") {
+    await runModelScheduleNow();
+    return;
+  }
+  if (command.flag === "--reset-api") {
+    await resetApiUsage(true);
+    return;
+  }
+  if (command.flag === "--reset-mai") {
+    await resetMaiUsage(true);
+    return;
+  }
+  if (command.flag === "--reset-images") {
+    await resetImageUsage();
+    return;
+  }
+  if (command.flag === "--reset-audio") {
+    await resetAudioUsage(true);
+    return;
+  }
+  if (command.flag === "--reset-all") {
+    await resetAllUsage(true);
+    return;
+  }
+  if (command.flag === "--codes") {
+    await runSubscriptionCodeManager();
+    return;
+  }
+  if (command.flag === "--customers") {
+    await runCustomerAccountManager();
+    return;
+  }
+  if (command.flag === "--newsletter") {
+    await runNewsletterStudio();
+    return;
+  }
+  if (command.flag === "--notifications") {
+    await runNotificationManager();
+    return;
+  }
+
+  const rl = readline.createInterface({ input, output });
+  try {
+    await dispatchWithRl(command.id, rl);
+  } finally {
+    rl.close();
+  }
+}
+
+async function dispatchWithRl(
+  choiceId: string,
+  rl: readline.Interface
+): Promise<void> {
+  switch (choiceId) {
+    case "1":
+      await resetApiUsage(true);
+      await waitEnter(rl);
+      break;
+    case "2":
+      await resetMaiUsage(true);
+      await waitEnter(rl);
+      break;
+    case "3":
+      await resetImageUsage();
+      await waitEnter(rl);
+      break;
+    case "4":
+      await resetAudioUsage(true);
+      await waitEnter(rl);
+      break;
+    case "5":
+      await resetAllUsage(true, rl);
+      await waitEnter(rl);
+      break;
+    case "6":
+      await runSubscriptionCodeManager(rl);
+      break;
+    case "7":
+      await runCustomerAccountManager(rl);
+      break;
+    case "8":
+      await runNewsletterStudio();
+      await waitEnter(rl);
+      break;
+    case "9":
+      await runNotificationManager(rl);
+      break;
+    case "10":
+      await runFormManager(sql, rl);
+      await waitEnter(rl);
+      break;
+    case "11":
+      await runModelManager(sql, rl);
+      await waitEnter(rl);
+      break;
+    case "12":
+      await runModelScheduleNow(rl);
+      await waitEnter(rl);
+      break;
+    case "13":
+      await runShopHubManager(rl);
+      await waitEnter(rl);
+      break;
+    case "14":
+      await runQuizzlyCreditManager(rl);
+      await waitEnter(rl);
+      break;
+    case "15":
+      await runMaintenanceManager(sql, rl);
+      await waitEnter(rl);
+      break;
+    case "16":
+      await openAdminHtml();
+      break;
+    case "17":
+      await runBlackworldShopManager(rl);
+      await waitEnter(rl);
+      break;
+    case "18":
+      await runVersionManager(rl);
+      await waitEnter(rl);
+      break;
+    case "20":
+      await runQuizzlyShopManager(rl);
+      await waitEnter(rl);
+      break;
+    default:
+      console.log(tui.warn(`Action non prise en charge en menu : ${choiceId}`));
+      break;
+  }
+}
+
+async function runClassicMenu(): Promise<void> {
   const completions = [
     ...new Set([
-      ...renderMenu()
-        .split("\n")
-        .flatMap((line) => {
-          const alias = /^\s*\d+\s+.+ · (\S+)$/.exec(line)?.[1];
-          return alias ? [alias] : [];
-        }),
-      "html",
+      ...ADMIN_COMMANDS.flatMap((c) => [c.id, ...c.aliases]),
+      "palette",
       "aide",
       "quitter",
     ]),
   ];
+
   const rl = readline.createInterface({
     input,
     output,
@@ -356,187 +347,170 @@ export async function runAdminCli() {
       line,
     ],
   });
+
   let filter = "";
   let running = true;
 
-  while (running) {
-    const icons: Record<string, string> = {
-      Quotas: "📊",
-      Accès: "🔑",
-      Communication: "✉️",
-      Modèles: "🧠",
-      Boutiques: "🛍️",
-      Quizzly: "💎",
-      Infrastructure: "⚙️",
-    };
-    console.log(
-      renderMenu(filter)
-        .split("\n")
-        .map((line) =>
-          Object.hasOwn(icons, line)
-            ? `${icons[line]}  ${terminalEffects() ? c.bold + line + c.reset : line}`
-            : line
-        )
-        .join("\n")
-    );
-    if (filter) console.log(`🔎 Filtre : ${filter} · / pour tout afficher`);
-    const raw = (await rl.question("\nmAI admin › ")).trim().toLowerCase();
-    if (raw === "quitter") break;
-    if (raw === "html" || raw === "16") {
-      await openAdminHtml();
-      continue;
-    }
-    if (raw.startsWith("/")) {
-      filter = raw.slice(1);
-      continue;
-    }
-    if (["?", "aide", "help"].includes(raw)) {
-      filter = "";
-      continue;
-    }
-    const choice = resolveCommand(raw) ?? raw;
-    const quota = new Map([
-      ["1", "API"],
-      ["2", "mAI"],
-      ["3", "images"],
-      ["4", "audio"],
-    ]).get(choice);
-    if (
-      quota &&
-      !isYes(
-        await rl.question(
-          `Réinitialiser les quotas ${quota} pour tous les utilisateurs ? (o/N) : `
-        )
-      )
-    ) {
-      console.log("Réinitialisation annulée.");
-      continue;
-    }
+  try {
+    while (running) {
+      console.log(renderAdminHeader("Menu structuré"));
+      console.log(renderMenu(filter));
+      if (filter) {
+        console.log(
+          tui.dim(`Filtre actif : « ${filter} » · / pour réinitialiser`)
+        );
+      }
 
-    if (choice === "1") {
-      await resetApiUsage(true);
-      await waitEnter(rl);
-    } else if (choice === "2") {
-      await resetMaiUsage(true);
-      await waitEnter(rl);
-    } else if (choice === "3") {
-      await resetImageUsage();
-      await waitEnter(rl);
-    } else if (choice === "4") {
-      await resetAudioUsage(true);
-      await waitEnter(rl);
-    } else if (choice === "5") {
-      await resetAllUsage(true, rl);
-      await waitEnter(rl);
-    } else if (choice === "6") {
-      await runSubscriptionCodeManager(rl);
-    } else if (choice === "7") {
-      await runCustomerAccountManager(rl);
-    } else if (choice === "8") {
-      await runNewsletterStudio();
-      await waitEnter(rl);
-    } else if (choice === "9") {
-      await runNotificationManager(rl);
-    } else if (choice === "10") {
-      try {
-        await runFormManager(sql, rl);
-      } catch (error) {
-        console.error(
-          "❌ Erreur gestionnaire de formulaires :",
-          error instanceof Error ? error.message : error
+      const raw = (await rl.question("\nmAI admin › ")).trim();
+      const lower = raw.toLowerCase();
+
+      if (lower === "quitter" || lower === "0" || isBackOrCancel(lower)) {
+        running = false;
+        console.log(
+          tui.dim("\nFermeture de la console d'administration mAI.\n")
         );
+        continue;
       }
-      await waitEnter(rl);
-    } else if (choice === "11") {
-      try {
-        await runModelManager(sql, rl);
-      } catch (error) {
-        console.error(
-          "❌ Catalogue indisponible. Appliquez la migration et lancez --update-models.",
-          error
+      if (lower === "palette") {
+        rl.close();
+        await runInteractivePalette();
+        return;
+      }
+      if (lower.startsWith("/")) {
+        filter = raw.slice(1).trim();
+        continue;
+      }
+      if (["?", "aide", "help"].includes(lower)) {
+        filter = "";
+        continue;
+      }
+
+      const choiceId = resolveCommand(lower) ?? lower;
+      const command = ADMIN_COMMANDS.find((c) => c.id === choiceId);
+      if (!command) {
+        console.log(tui.warn(`Choix invalide : « ${raw} ».`));
+        continue;
+      }
+
+      if (command.confirm && command.id !== "5") {
+        const answer = await rl.question(
+          `${command.label} pour tous les utilisateurs ? (o/N) : `
         );
+        if (!isYes(answer)) {
+          console.log(tui.dim("Opération annulée."));
+          continue;
+        }
       }
-      await waitEnter(rl);
-    } else if (choice === "12") {
-      try {
-        await runModelScheduleNow(rl);
-      } catch (error) {
-        console.error(
-          "❌ Échec du cron de synchronisation des modèles :",
-          error instanceof Error ? error.message : error
+
+      if (command.usage) {
+        console.log(
+          tui.dim(
+            `Pour cette action à arguments, utilisez : bun admin ${command.cmd} ${command.usage}`
+          )
         );
+        continue;
       }
-      await waitEnter(rl);
-    } else if (choice === "13") {
+
       try {
-        await runShopHubManager(rl);
-      } catch (error) {
+        await dispatchWithRl(command.id, rl);
+      } catch (err) {
         console.error(
-          "❌ Erreur gestionnaire des boutiques :",
-          error instanceof Error ? error.message : error
+          tui.err(
+            `Erreur : ${err instanceof Error ? err.message : String(err)}`
+          )
         );
+        await waitEnter(rl);
       }
-      await waitEnter(rl);
-    } else if (choice === "17") {
-      try {
-        await runBlackworldShopManager(rl);
-      } catch (error) {
-        console.error(
-          "❌ Erreur boutique BlackWorld :",
-          error instanceof Error ? error.message : error
-        );
-      }
-      await waitEnter(rl);
-    } else if (choice === "18") {
-      try {
-        await runVersionManager(rl);
-      } catch (error) {
-        console.error(
-          "❌ Erreur gestionnaire de versions :",
-          error instanceof Error ? error.message : error
-        );
-      }
-      await waitEnter(rl);
-    } else if (choice === "14") {
-      try {
-        await runQuizzlyCreditManager(rl);
-      } catch (error) {
-        console.error(
-          "❌ Erreur crédit Quizzly :",
-          error instanceof Error ? error.message : error
-        );
-      }
-      await waitEnter(rl);
-    } else if (choice === "15") {
-      try {
-        await runMaintenanceManager(sql, rl);
-      } catch (error) {
-        console.error(
-          "❌ Erreur gestionnaire de maintenance :",
-          error instanceof Error ? error.message : error
-        );
-      }
-      await waitEnter(rl);
-    } else if (choice === "0" || isBackOrCancel(choice)) {
-      running = false;
-      console.log(
-        `\n${c.dim}👋 Fermeture de la console d'administration mAI. À bientôt !${c.reset}\n`
+    }
+  } finally {
+    rl.close();
+  }
+}
+
+async function runInteractivePalette(): Promise<void> {
+  const paletteChoices = [
+    ...ADMIN_COMMANDS.filter((c) => !c.usage),
+    {
+      id: "menu",
+      group: "Navigation",
+      label: "Menu classique complet par domaines",
+      cmd: "menu",
+      flag: "",
+      aliases: ["menu"],
+    } as const,
+  ];
+
+  const picked = await selectFromPalette(paletteChoices);
+  if (!picked) {
+    return;
+  }
+
+  if (picked.id === "menu") {
+    await runClassicMenu();
+    return;
+  }
+
+  if ("confirm" in picked && picked.confirm) {
+    const rl = readline.createInterface({ input, output });
+    try {
+      const answer = await rl.question(
+        `${picked.label} pour tous les utilisateurs ? Tapez « oui » : `
       );
-    } else {
-      console.log(` ${c.red}⚠️  Choix invalide : « ${raw} ».${c.reset}`);
+      if (answer.trim().toLowerCase() !== "oui") {
+        console.log(tui.dim("Annulé. Aucun quota modifié."));
+        return;
+      }
+    } finally {
+      rl.close();
     }
   }
 
-  rl.close();
+  await shortTransition(`Ouverture : ${picked.label}…`);
+  console.log(tui.bold(`\n› ${picked.label}`));
+  await executeDirectCommand(picked as AdminCommandDef, []);
 }
 
-// Exécution si appelé directement
+export async function runAdminCli(): Promise<void> {
+  const args = process.argv.slice(2);
+  const first = args[0]?.trim();
+
+  if (first && ["--help", "-h", "aide", "help"].includes(first.toLowerCase())) {
+    console.log(renderHelp());
+    return;
+  }
+
+  if (first?.toLowerCase() === "menu") {
+    await runClassicMenu();
+    return;
+  }
+
+  if (args.length > 0) {
+    const found = findCommandByFlagOrCmd(args);
+    if (!found) {
+      throw new Error(
+        `Commande inconnue : « ${args.join(" ")} ». Utilisez « bun admin --help ».`
+      );
+    }
+    await executeDirectCommand(found.command, found.params);
+    return;
+  }
+
+  if (!isTtyInteractive()) {
+    console.log(renderHelp());
+    return;
+  }
+
+  await runInteractivePalette();
+}
+
 if (
   import.meta.url === `file://${process.argv[1]}` ||
   process.argv[1]?.endsWith("admin.ts")
 ) {
   runAdminCli().catch((err) => {
-    console.error("❌ Erreur fatale :", err?.message || err);
+    console.error(
+      tui.err(`✖ ${err instanceof Error ? err.message : String(err)}`)
+    );
     process.exit(1);
   });
 }

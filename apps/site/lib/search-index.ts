@@ -80,7 +80,7 @@ const STATIC_PAGES: SearchEntry[] = [
   {
     type: 'page',
     title: 'Mon compte',
-    description: 'Forfait, quotas, stockage cloud et appareils connectés.',
+    description: 'Profil, préférences du compte et appareils connectés.',
     href: '/account',
   },
 ];

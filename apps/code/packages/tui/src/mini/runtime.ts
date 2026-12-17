@@ -924,6 +924,54 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
       onCompact: async () => {
         await state.sdk.session.compact({ sessionID: state.sessionID }, formRequestOptions(state.location))
       },
+      onUsage: async () => {
+        footer.event({ type: "stream.patch", patch: { status: "chargement du quota…" } })
+        try {
+          const result = await state.sdk.experimental.usage.limits(
+            { location: state.location },
+            formRequestOptions(state.location),
+          )
+          const info = result.data
+          if (!info?.mai) {
+            footer.append({
+              kind: "system",
+              text: "Aucun compte mAI connecté. Exécutez « mai login » ou tapez /login.",
+              phase: "final",
+              source: "system",
+            })
+            footer.event({ type: "stream.patch", patch: { status: "" } })
+            return
+          }
+          const mai = info.mai
+          const bar = (percent: number) => {
+            const p = Math.min(100, Math.max(0, Math.round(percent)))
+            const filled = Math.round((p / 100) * 10)
+            return `[${"█".repeat(filled)}${"░".repeat(10 - filled)}] ${p}%`
+          }
+          const lines = [
+            `Quota mAI (${info.workspace.name ?? mai.tier}) :`,
+            `  IA      ${bar(mai.ai.percent)} (${mai.ai.tokensUsed.toLocaleString("fr-FR")} / ${mai.ai.limit.toLocaleString("fr-FR")} jetons)`,
+            `  Images  ${bar(mai.images?.percent ?? 0)} (${mai.images?.usedToday ?? 0} / ${mai.images?.dailyLimit ?? 0} aujourd'hui)`,
+            `  Audio   ${bar(mai.speech?.percent ?? 0)} (${mai.speech?.requestsCount ?? 0} req${typeof mai.speech?.transcriptionDailyMinutesLimit === "number" ? ` · ${mai.speech.transcriptionDailyMinutesLimit} min/j` : ""})`,
+            `  Cloud   ${bar(mai.storage?.percent ?? 0)} (${mai.storage?.filesCount ?? 0} fichier${(mai.storage?.filesCount ?? 0) > 1 ? "s" : ""})`,
+          ]
+          footer.append({
+            kind: "system",
+            text: lines.join("\n"),
+            phase: "final",
+            source: "system",
+          })
+          footer.event({ type: "stream.patch", patch: { status: "" } })
+        } catch (error) {
+          footer.append({
+            kind: "error",
+            text: `Impossible de charger le quota : ${errorMessage(error)}`,
+            phase: "final",
+            source: "system",
+          })
+          footer.event({ type: "stream.patch", patch: { status: "" } })
+        }
+      },
       settle: async () => {
         const next = await ensureStream()
         await next.handle.waitForIdle()

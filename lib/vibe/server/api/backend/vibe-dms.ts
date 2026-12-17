@@ -1,8 +1,5 @@
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-dms.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce module est désormais entièrement vérifié par TypeScript.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================

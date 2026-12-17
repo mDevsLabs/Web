@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mAI — Studio Newsletter Localhost</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --ink: #09090b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 17px; letter-spacing: -0.02em; }
+    .sub { margin: 2px 0 0; font-size: 12.5px; color: var(--subtle); }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+      margin-top: 12px;
+    }
+    label:first-child { margin-top: 0; }
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    textarea { min-height: 150px; resize: vertical; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button.primary {
+      background: #09090b;
+      color: #ffffff;
+      border-color: #09090b;
+    }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    iframe {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f4f4f5;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.ok { border-color: #bbf7d0; background: #f0fdf4; color: #15803d; }
+    .status.err { border-color: #fecaca; background: #fef2f2; color: #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Studio Newsletter mAI</h1>
+        <p class="sub">Éditeur local Noir &amp; Blanc · © 2027 mAI</p>
+      </div>
+      <div>
+        <button id="quitBtn" type="button">Fermer l'éditeur</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="card">
+        <label for="badgeInput">Badge d'en-tête</label>
+        <input id="badgeInput" value="ANNONCE OFFICIELLE" />
+
+        <label for="subjectInput">Objet de l'e-mail</label>
+        <input id="subjectInput" value="Nouveautés de la plateforme mAI" />
+
+        <label for="contentInput">Contenu (supporte {{username}})</label>
+        <textarea id="contentInput">Nous sommes ravis de vous présenter les dernières avancées de mAI : interface unifiée Noir & Blanc, nouvelle expérience de paiement et outils d'administration améliorés.</textarea>
+
+        <div class="row">
+          <div>
+            <label for="ctaTextInput">Texte du bouton CTA (optionnel)</label>
+            <input id="ctaTextInput" value="Découvrir mAI" />
+          </div>
+          <div>
+            <label for="ctaUrlInput">Lien du bouton CTA</label>
+            <input id="ctaUrlInput" value="https://m-ai.fr" />
+          </div>
+        </div>
+
+        <label for="testEmailInput">E-mail de test</label>
+        <input id="testEmailInput" type="email" placeholder="exemple@domaine.fr" />
+
+        <div class="actions">
+          <button id="testBtn" type="button">Envoyer un test</button>
+          <button id="sendAllBtn" class="primary" type="button">Envoyer aux abonnés</button>
+        </div>
+        <div id="statusBox" class="status" role="status"></div>
+      </div>
+
+      <div class="card">
+        <label>Aperçu en direct (thème clair minimaliste N&amp;B)</label>
+        <iframe id="previewFrame" title="Aperçu de la newsletter"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function esc(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildHtml() {
+      const badge = document.getElementById("badgeInput").value.trim() || "NEWSLETTER";
+      const subject = document.getElementById("subjectInput").value.trim() || "Newsletter mAI";
+      const content = document.getElementById("contentInput").value;
+      const ctaText = document.getElementById("ctaTextInput").value.trim();
+      const ctaUrl = document.getElementById("ctaUrlInput").value.trim();
+
+      const bodyParagraphs = esc(content)
+        .replace(/\n\n/g, '</p><p style="margin:0 0 16px 0;">')
+        .replace(/\n/g, "<br>");
+
+      const ctaHtml = ctaText && ctaUrl
+        ? '<div style="text-align:center;margin:28px 0 12px 0;"><a href="' + esc(ctaUrl) + '" style="display:inline-block;background:#09090b;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;padding:13px 26px;border-radius:10px;">' + esc(ctaText) + ' →</a></div>'
+        : "";
+
+      return '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:24px 12px;background:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#18181b;"><div style="max-width:580px;margin:0 auto;background:#ffffff;border:1px solid #e4e4e7;border-radius:16px;overflow:hidden;"><div style="padding:26px 28px 20px;border-bottom:1px solid #e4e4e7;"><span style="display:inline-block;background:#09090b;color:#ffffff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:8px;">mAI</span><div style="margin-top:16px;"><span style="display:inline-block;background:#f4f4f5;color:#18181b;border:1px solid #e4e4e7;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;">' + esc(badge) + '</span><h1 style="margin:12px 0 0;font-size:20px;color:#09090b;">' + esc(subject) + '</h1></div></div><div style="padding:28px;font-size:14.5px;line-height:1.65;color:#27272a;"><p style="margin-top:0;font-weight:600;color:#09090b;">Bonjour {{username}},</p><p style="margin:0 0 16px 0;">' + bodyParagraphs + '</p>' + ctaHtml + '</div><div style="background:#fafafa;padding:18px 28px;border-top:1px solid #e4e4e7;font-size:12px;color:#71717a;"><p style="margin:0;font-weight:600;color:#3f3f46;">© 2027 mAI — Plateforme d\'IA Souveraine</p></div></div></body></html>';
+    }
+
+    function updatePreview() {
+      const frame = document.getElementById("previewFrame");
+      frame.srcdoc = buildHtml().replace(/\{\{username\}\}/g, "Administrateur");
+    }
+
+    function setStatus(msg, ok = true) {
+      const box = document.getElementById("statusBox");
+      box.textContent = msg;
+      box.className = "status show " + (ok ? "ok" : "err");
+    }
+
+    for (const id of ["badgeInput", "subjectInput", "contentInput", "ctaTextInput", "ctaUrlInput"]) {
+      document.getElementById(id).addEventListener("input", updatePreview);
+    }
+
+    document.getElementById("testBtn").addEventListener("click", async () => {
+      const email = document.getElementById("testEmailInput").value.trim();
+      const subject = document.getElementById("subjectInput").value.trim();
+      if (!email) return setStatus("Saisissez une adresse e-mail de test.", false);
+      const res = await fetch("/send-test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, subject, html: buildHtml().replace(/\{\{username\}\}/g, "Administrateur") }),
+      });
+      const data = await res.json();
+      setStatus(data.message || data.error || "Terminé", Boolean(data.success));
+    });
+
+    document.getElementById("sendAllBtn").addEventListener("click", async () => {
+      if (!confirm("Envoyer cette newsletter à tous les utilisateurs abonnés ?")) return;
+      const subject = document.getElementById("subjectInput").value.trim();
+      const res = await fetch("/send-all", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ subject, html: buildHtml() }),
+      });
+      const data = await res.json();
+      setStatus(data.message || data.error || "Terminé", Boolean(data.success));
+    });
+
+    document.getElementById("quitBtn").addEventListener("click", async () => {
+      await fetch("/quit", { method: "POST" });
+      setStatus("Serveur arrêté. Vous pouvez fermer cet onglet.");
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>

@@ -1,303 +1,132 @@
-"use client";
-
-import {
-  ArrowLeftIcon as ArrowLeft,
-  BanIcon as Ban,
-  CheckCircle2Icon as CheckCircle2,
-  CpuIcon as Cpu,
-  FileTextIcon as FileText,
-  FolderIcon as Folder,
-  GlobeIcon as Globe,
-  LockIcon as Lock,
-  MapPinIcon as MapPin,
-  ScaleIcon as Scale,
-  ScrollTextIcon as ScrollText,
-  ShieldAlertIcon as ShieldAlert,
-  ZapIcon as Zap,
-} from "@mdevs/icons";
-import { motion } from "motion/react";
+import { ArrowLeftIcon as ArrowLeft } from "@mdevs/icons";
 import Link from "@/components/site/router";
 
 export default function TermsPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 relative z-10">
+    <div className="max-w-3xl mx-auto px-4 py-8 relative z-10">
       <Link
         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-white/60 transition-all duration-300 mb-8"
         href="/"
       >
         <ArrowLeft className="w-4 h-4" />
-        Retour à l'accueil
+        Retour à l&apos;accueil
       </Link>
 
-      <motion.div
-        animate={{ opacity: 1, y: 0 }}
-        className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl p-8 md:p-12 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]"
-        initial={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
-        <div className="inline-flex items-center justify-center p-4 mb-6 rounded-full bg-purple-100 text-purple-600">
-          <Scale className="w-8 h-8" />
-        </div>
-
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900 mb-6">
-          Conditions Générales <br className="hidden sm:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-blue-500 to-emerald-500">
-            d'Utilisation
-          </span>{" "}
-          <ScrollText className="inline w-4 h-4 align-middle" />
+      <article className="bg-white/60 backdrop-blur-xl border border-white/60 rounded-3xl p-6 sm:p-10 shadow-sm">
+        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 mb-3">
+          Conditions d&apos;utilisation
         </h1>
-
-        <p className="text-slate-500 font-light mb-8 text-base md:text-lg">
-          Dernière mise à jour : 22 novembre 2026. Bienvenue sur{" "}
-          <strong>mAI</strong>, une plateforme conçue et opérée par{" "}
-          <strong>mDevsLabs</strong>. Les présentes Conditions Générales
-          d'Utilisation (CGU) régissent l'accès, l'inscription et l'exploitation
-          des services mAI, des modèles d'intelligence artificielle et du
-          stockage Cloud.
+        <p className="text-sm text-slate-500 mb-8">
+          Dernière mise à jour : 15 décembre 2026
         </p>
 
-        {/* Bannière récapitulative des piliers */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 text-xs">
-          <div className="p-3.5 bg-purple-50 rounded-2xl border border-purple-200/80 text-purple-950 font-medium flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-purple-600 shrink-0" />
-            <span>Consentement éclairé et adhésion obligatoire aux CGU</span>
-          </div>
-          <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200/80 text-emerald-950 font-medium flex items-center gap-2.5">
-            <Globe className="w-5 h-5 text-emerald-600 shrink-0" />
-            <span>Données en UE / Fichiers aux USA</span>
-          </div>
-          <div className="p-3.5 bg-blue-50 rounded-2xl border border-blue-200/80 text-blue-950 font-medium flex items-center gap-2.5">
-            <Cpu className="w-5 h-5 text-blue-600 shrink-0" />
-            <span>ZDR Priorisée &amp; Zéro Réentraînement IA</span>
-          </div>
-        </div>
+        <p className="text-slate-700 leading-relaxed mb-8">
+          Ces conditions expliquent les règles d&apos;utilisation de mAI, un
+          service édité par mDevsLabs. En utilisant mAI, vous acceptez ces
+          conditions.
+        </p>
 
-        <div className="space-y-10 text-slate-600">
-          {/* Section 1 : Acceptation des Conditions */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-purple-500" />
-              1. Acceptation des Conditions &amp; Création de Compte
+        <div className="space-y-8 text-slate-700">
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              1. Utilisation du service
             </h2>
-            <p className="leading-relaxed font-light">
-              La création d&apos;un compte utilisateur sur mAI ou l&apos;accès à
-              nos services implique l&apos;acceptation expresse et sans réserve
-              des présentes conditions. L&apos;utilisateur confirme être âgé
-              d&apos;au moins 15 ans ou détenir l&apos;autorisation légale
-              nécessaire. Si vous n&apos;acceptez pas l&apos;ensemble de ces
-              termes, vous devez vous abstenir d&apos;utiliser notre plateforme.
+            <p className="leading-relaxed">
+              mAI permet d&apos;utiliser des modèles d&apos;intelligence
+              artificielle et les applications associées. Le service est fourni
+              tel quel, avec des limites qui dépendent du forfait choisi.
             </p>
           </section>
 
-          {/* Section 2 : Stockage et Traitement dans l'Union Européenne et USA */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Globe className="w-5 h-5 text-emerald-600" />
-              2. Hébergement des Données (UE) &amp; Stockage des Fichiers (USA)
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              2. Votre compte
             </h2>
-            <p className="leading-relaxed font-light">
-              mDevsLabs s&apos;engage contractuellement sur la transparence et
-              la sécurité de l&apos;hébergement :
+            <p className="leading-relaxed">
+              Vous devez fournir des informations exactes et garder votre mot de
+              passe confidentiel. Vous êtes responsable de l&apos;activité
+              réalisée avec votre compte. Prévenez-nous sans attendre en cas
+              d&apos;utilisation non autorisée.
             </p>
-            <div className="space-y-2.5 pt-1 text-sm font-light">
-              <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200 space-y-1">
-                <strong className="text-slate-900 text-xs uppercase tracking-wider block">
-                  <MapPin className="inline w-4 h-4 align-middle" /> Données
-                  Structurées dans l&apos;Union Européenne (UE) :
-                </strong>
-                <p className="text-slate-600 text-xs leading-relaxed">
-                  L&apos;ensemble des bases de données relationnelles
-                  (PostgreSQL Neon), comptes utilisateurs, métadonnées et
-                  préférences applicatives sont situés dans des datacenters au
-                  sein de l&apos;Union Européenne (Francfort, Allemagne), sous
-                  conformité intégrale avec le RGPD (Règlement 2016/679).
-                </p>
-              </div>
-              <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200 space-y-1">
-                <strong className="text-slate-900 text-xs uppercase tracking-wider block">
-                  <Folder className="inline w-4 h-4 align-middle" /> Fichiers et
-                  Stockage d&apos;Objets aux États-Unis (USA) :
-                </strong>
-                <p className="text-slate-600 text-xs leading-relaxed">
-                  Les fichiers téléversés, images et artefacts volumineux (mAI
-                  Cloud Storage) sont stockés aux États-Unis sur des
-                  infrastructures chiffrées au repos (AES-256) et en transit
-                  (TLS 1.3) avec clauses contractuelles conformes.
-                </p>
-              </div>
-            </div>
           </section>
 
-          {/* Section 3 : Gestion des Forfaits, Quotas & ZDR */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Cpu className="w-5 h-5 text-blue-500" />
-              3. Accès à la Plateforme, Quotas &amp; Priorité Zero Data
-              Retention (ZDR)
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              3. Usages interdits
             </h2>
-            <p className="leading-relaxed font-light">
-              <strong>Sécurité des Comptes</strong> : Vos identifiants et
-              sessions d&apos;accès à la plateforme mAI sont strictement
-              confidentiels. Vous êtes responsable de l&apos;ensemble des
-              actions effectuées depuis votre compte et pouvez gérer vos
-              appareils connectés à tout moment depuis votre espace client.
-            </p>
-
-            <div className="space-y-3 pt-2">
-              <p className="font-bold text-slate-900 text-sm">
-                Gestion des Forfaits &amp; Accès aux Modèles :
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-white/70 rounded-2xl border border-slate-200">
-                  <span className="font-bold text-slate-900 block">
-                    Compte Free (Gratuit)
-                  </span>
-                  <span className="text-slate-600 mt-1 block">
-                    Accès aux services mAI dans la limite des quotas
-                    hebdomadaires et journaliers du forfait gratuit (tokens mAI,
-                    génération d&apos;images, audio TTS et stockage Cloud 10
-                    Go).
-                  </span>
-                </div>
-                <div className="p-3 bg-white/70 rounded-2xl border border-slate-200">
-                  <span className="font-bold text-purple-700 block">
-                    Comptes Plus, Pro &amp; Max
-                  </span>
-                  <span className="text-slate-600 mt-1 block">
-                    Accès étendu aux modèles Cloud mAI (dont mAI-2.5-Opal et
-                    mAI-2.5-Apex), aux agents autonomes et à des plafonds
-                    augmentés de génération d&apos;images, d&apos;audio TTS et
-                    de stockage Cloud.
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-purple-50/60 border border-purple-200 text-slate-700 text-xs space-y-1.5 font-light">
-              <strong className="text-purple-900 block font-bold">
-                <Lock className="inline w-4 h-4 align-middle" /> Priorité Zero
-                Data Retention (ZDR) sur l&apos;IA :
-              </strong>
-              <p>
-                mDevsLabs priorise et garantit une politique absolue de{" "}
-                <strong>Zero Data Retention (ZDR)</strong> : vos invites
-                (prompts), documents injectés et résultats générés sur la
-                plateforme mAI sont traités en mémoire volatile éphémère et{" "}
-                <strong>
-                  ne sont jamais utilisés pour réentraîner des modèles
-                  d&apos;intelligence artificielle
-                </strong>
-                . Vos données restent votre propriété exclusive.
-              </p>
-            </div>
-          </section>
-
-          {/* Section 4 : Usage Interdit & Sécurité */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <ShieldAlert className="w-5 h-5 text-amber-500" />
-              4. Usages Interdits &amp; Politique de Bonne Conduite (AUP)
-            </h2>
-            <p className="leading-relaxed font-light">
-              L'accès aux services mAI est conditionné au respect des règles de
-              bonne conduite. Sont expressément prohibés :
-            </p>
-            <ul className="list-disc list-inside space-y-1.5 ml-4 text-sm font-light">
+            <p className="leading-relaxed">Il est interdit de :</p>
+            <ul className="list-disc list-inside space-y-1.5 pl-2">
+              <li>contourner les limites ou les mesures de sécurité ;</li>
+              <li>revendre ou partager votre accès sans autorisation ;</li>
               <li>
-                Le contournement des mécanismes de quota, d'abonnement ou de
-                limitation de débit (Rate Limiting)
+                perturber le service ou tenter d&apos;accéder à des informations
+                qui ne vous appartiennent pas ;
               </li>
               <li>
-                La revente, redistribution ou sous-location non autorisée des
-                accès à la plateforme
-              </li>
-              <li>
-                L'exécution d'attaques par déni de service (DDoS), de scan de
-                vulnérabilités ou d'extraction forcée de données
-              </li>
-              <li>
-                La génération ou diffusion de contenus malveillants, haineux,
-                diffamatoires ou enfreignant des droits de propriété
-                intellectuelle tiers
-              </li>
-              <li>
-                L'utilisation de la plateforme pour des activités illégales ou
-                frauduleuses
+                créer ou diffuser des contenus illégaux, dangereux ou portant
+                atteinte aux droits d&apos;autrui.
               </li>
             </ul>
           </section>
 
-          {/* Section 5 : Propriété Intellectuelle */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <FileText className="w-5 h-5 text-blue-500" />
-              5. Propriété Intellectuelle &amp; Données Générées
-            </h2>
-            <p className="leading-relaxed font-light text-sm">
-              <strong>Contenus Utilisateur</strong> : Vous conservez tous les
-              droits de propriété intellectuelle sur les textes, données et
-              fichiers que vous soumettez sur la plateforme mAI ainsi que sur
-              les résultats générés, sous réserve du respect des lois
-              applicables.
-            </p>
-            <p className="leading-relaxed font-light text-sm mt-2">
-              <strong>Plateforme &amp; Marques</strong> : Tous les éléments
-              composant la plateforme mAI (codes sources, marques mDevsLabs /
-              mAI, interfaces, architectures) demeurent la propriété exclusive
-              de mDevsLabs.
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">4. Contenus</h2>
+            <p className="leading-relaxed">
+              Vous conservez vos droits sur les contenus que vous envoyez et sur
+              les résultats que vous obtenez, dans le respect de la loi.
+              mDevsLabs conserve ses droits sur le service, son nom et ses
+              éléments visuels.
             </p>
           </section>
 
-          {/* Section 6 : Disponibilité & Garantie */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Zap className="w-5 h-5 text-emerald-500" />
-              6. Disponibilité des Services &amp; Responsabilité
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              5. Disponibilité
             </h2>
-            <p className="leading-relaxed font-light text-sm">
-              Nous mettons en œuvre tous les moyens raisonnables pour assurer
-              une disponibilité continue des services mAI (objectif de 99,9 %).
-              Toutefois, mDevsLabs ne pourra être tenue pour responsable des
-              éventuelles interruptions de service nécessaires pour la
-              maintenance technique, les mises à jour de sécurité ou résultant
-              de pannes de réseaux tiers. Les services sont fournis « en l'état
-              ».
+            <p className="leading-relaxed">
+              Nous faisons notre possible pour maintenir le service disponible.
+              Des interruptions peuvent survenir pour une maintenance, une mise
+              à jour ou une panne. Nous ne garantissons pas une disponibilité
+              permanente.
             </p>
           </section>
 
-          {/* Section 7 : Suspension et Résiliation */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Ban className="w-5 h-5 text-red-500" />
-              7. Suspension et Résiliation
-            </h2>
-            <p className="leading-relaxed font-light text-sm">
-              Vous pouvez résilier votre compte mAI à tout moment via les
-              paramètres de votre profil. mDevsLabs se réserve le droit de
-              révoquer immédiatement vos accès ou de suspendre un compte en cas
-              d'abus caractérisé, de non-respect des présentes CGU ou d'activité
-              présentant un risque pour la sécurité de l'infrastructure.
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">6. Résiliation</h2>
+            <p className="leading-relaxed">
+              Vous pouvez arrêter d&apos;utiliser mAI à tout moment. Nous
+              pouvons suspendre ou fermer un compte en cas de manquement à ces
+              conditions ou de risque pour le service.
             </p>
           </section>
 
-          {/* Section 8 : Droit Applicable & Modifications */}
-          <section className="space-y-4">
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Scale className="w-5 h-5 text-purple-500" />
-              8. Modification des CGU &amp; Juridiction Compétente
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              7. Modifications
             </h2>
-            <p className="leading-relaxed font-light text-sm">
-              mDevsLabs se réserve le droit d'actualiser les présentes CGU pour
-              refléter les évolutions techniques ou légales. Les utilisateurs
-              seront informés par notification ou par e-mail en cas de révision
-              substantielle. Les présentes conditions sont soumises au{" "}
-              <strong>droit français et européen</strong>. En cas de litige, les
-              tribunaux compétents seront ceux du ressort de la juridiction
-              compétente.
+            <p className="leading-relaxed">
+              Nous pouvons modifier ces conditions pour tenir compte de
+              l&apos;évolution du service ou de la loi. La date en haut de page
+              indique la dernière version. En cas de changement important, nous
+              vous informerons.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">8. Contact</h2>
+            <p className="leading-relaxed">
+              Pour toute question, utilisez la page{" "}
+              <Link
+                className="font-semibold text-zinc-800 hover:underline"
+                href="/support"
+              >
+                Assistance
+              </Link>
+              .
             </p>
           </section>
         </div>
-      </motion.div>
+      </article>
     </div>
   );
 }

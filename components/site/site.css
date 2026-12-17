@@ -5,473 +5,6 @@
  * NE PAS ÉDITER À LA MAIN — relancer le script après toute modification.
  */
 
-.site-root {
-  /* Police Inter (next/font, self-hostée) avec repli système. */
-  --font-sans: var(--font-inter, 'Inter'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-space-grotesk: var(--font-sans);
-
-  /* Tokens Liquid Glass alignés sur @mdevs/ui */
-  --md-surface: rgba(255, 255, 255, 0.85);
-  --md-solid: #ffffff;
-  --md-border: rgba(0, 0, 0, 0.075);
-  --md-highlight: transparent;
-  --md-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.05);
-  --md-blur: 14px;
-  --md-radius: 12px;
-  --md-input-radius: 10px;
-  --md-motion: 160ms;
-
-  /* Ombres douces et diffuses alignées Inter minimaliste */
-  --shadow-glass-sm: var(--md-shadow, 0 1px 3px rgba(15, 23, 42, 0.04));
-  --shadow-glass-lg: 0 2px 10px rgba(15, 23, 42, 0.05), 0 10px 24px -12px rgba(15, 23, 42, 0.12);
-}
-
-.site-root .inter-variable {
-  font-family: var(--font-sans);
-}
-
-.site-root .space-grotesk-variable {
-  font-family: var(--font-space-grotesk);
-}
-
-.site-root {
-  background-color: #fafafa;
-  color: #0f172a;
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  /* Ressenti tactile natif : supprime le flash de surbrillance au tap */
-  -webkit-tap-highlight-color: transparent;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-.site-root ::selection {
-  background-color: rgba(168, 85, 247, 0.2);
-  color: #000;
-}
-
-.site-root .prose p, .site-root .prose li {
-  white-space: pre-wrap;
-}
-
-/* Les blocs de code doivent défiler horizontalement sur mobile
-   au lieu d'être tronqués par le overflow-x-hidden global du body */
-.site-root .prose pre {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.site-root .prose img, .site-root .prose video, .site-root .prose table {
-  max-width: 100%;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.site-root .float-animation {
-  animation: float 6s ease-in-out infinite;
-}
-
-.site-root .pulse-animation {
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.site-root .gradient-bg {
-  background: linear-gradient(120deg, #a855f7, #3b82f6, #10b981);
-  background-size: 200% 200%;
-  animation: gradient 8s ease infinite;
-}
-
-/* ---------------------------------------------------------------------------
-   Surfaces "verre" (glassmorphism clair, style Apple/iOS)
-   `.glass` lit des variables CSS : les déclinaisons (glass-elev, etc.) ne font
-   que redéfinir ces variables, ce qui évite tout conflit de cascade et permet
-   de transitionner background-color sans jamais animer le backdrop-filter.
---------------------------------------------------------------------------- */
-
-/* État "scrolled" : ne change que la teinte et l'ombre (blur identique) */
-
-/* Indicateur de lien actif (pill) : verre teinté violet, signature mAI */
-
-/* ---------------------------------------------------------------------------
-   Safe-areas iOS (actives via viewportFit: "cover")
---------------------------------------------------------------------------- */
-
-/* Utilitaires globaux pour les menus déroulants (Glassmorphism) */
-
-/* Repli sans backdrop-filter (navigateurs anciens) : surfaces quasi-opaques */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-root .glass, .site-root .glass-card, .site-root .glass-tile, .site-root .glass-pill, .site-root .glass-strong, .site-root .glass-dropdown {
-    background-image: none;
-  }
-  .site-root .glass, .site-root .glass-card, .site-root .glass-tile {
-    background-color: rgba(255, 255, 255, 0.94);
-  }
-  .site-root .glass-pill {
-    background-color: rgba(243, 232, 255, 0.97);
-  }
-  .site-root .glass-strong, .site-root .glass-dropdown {
-    background-color: rgba(255, 255, 255, 0.97);
-  }
-}
-
-/* Accessibilité : neutralise les animations si l'utilisateur le demande */
-@media (prefers-reduced-motion: reduce) {
-  .site-root *, .site-root ::before, .site-root ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ============================================================================
-   MODE SOMBRE — le Site suit le thème de l'hôte
-   ----------------------------------------------------------------------------
-   next-themes pose `dark` sur <html> ; `SiteThemeSync` recopie `dark` et
-   `data-md-theme` sur `.site-root` (aucun état parallèle). Toutes les règles
-   ci-dessous s'écrivent donc `html.dark ...`, re-ancrées `.site-root.dark ...`
-   par scripts/build-site-css.mjs.
-
-   Les utilitaires Tailwind du Site lisent des variables partagées par
-   propriété (bg-*, text-*, border-* pointent tous vers `--color-*`) : on ne
-   peut pas basculer les jetons sans casser les contrastes (le blanc de texte
-   doit rester blanc). Chaque classe réellement employée est donc levée
-   explicitement, par propriété. Le Site n'ayant jamais eu de variante
-   sombre, aucune classe `dark:` n'existe : rien à doubler.
-   ========================================================================= */
-
-.site-root.dark {
-  color-scheme: dark;
-  background-color: #0d0d10;
-  color: #f4f4f5;
-
-  /* Jetons Liquid Glass sombres, alignés sur le mode sombre de l'hôte */
-  --md-surface: rgba(24, 24, 27, 0.82);
-  --md-solid: #17171a;
-  --md-border: rgba(255, 255, 255, 0.1);
-  --md-highlight: rgba(255, 255, 255, 0.08);
-  --md-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.55), 0 3px 10px -4px rgba(0, 0, 0, 0.4);
-  --shadow-glass-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -12px rgba(0, 0, 0, 0.5);
-  --shadow-glass-lg: 0 2px 10px rgba(0, 0, 0, 0.45), 0 18px 44px -18px rgba(0, 0, 0, 0.6);
-
-  /* Verre clair → verre sombre : mêmes rôles, valeurs inversées */
-  --glass-bg: rgba(24, 24, 27, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.09);
-}
-
-.site-root.dark {
-  background-color: #0d0d10;
-  color: #f4f4f5;
-}
-
-.site-root.dark ::selection {
-  background-color: rgba(168, 85, 247, 0.32);
-  color: #fafafa;
-}
-
-/* --- Verre (utilitaires @utility + repli sans backdrop-filter) ------------- */
-
-.site-root.dark .glass {
-  box-shadow: var(--shadow-glass-sm), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.site-root.dark .glass-elev {
-  --glass-bg: rgba(24, 24, 27, 0.88);
-  --glass-shadow: var(--shadow-glass-lg);
-}
-
-.site-root.dark .glass-strong {
-  background-color: rgba(24, 24, 27, 0.82);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow-glass-lg), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-.site-root.dark .glass-card {
-  background-color: rgba(24, 24, 27, 0.7);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: var(--shadow-glass-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-.site-root.dark .glass-tile {
-  background-color: rgba(24, 24, 27, 0.55);
-  border-color: rgba(255, 255, 255, 0.07);
-}
-
-.site-root.dark .glass-pill {
-  background-color: rgba(168, 85, 247, 0.2);
-  border-color: rgba(216, 180, 254, 0.35);
-  box-shadow: 0 2px 10px -4px rgba(147, 51, 234, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.site-root.dark .glass-dropdown {
-  background-color: rgba(24, 24, 27, 0.97);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-root.dark .glass, .site-root.dark .glass-card, .site-root.dark .glass-tile {
-    background-image: none;
-    background-color: rgba(24, 24, 27, 0.94);
-  }
-  .site-root.dark .glass-pill {
-    background-image: none;
-    background-color: rgba(46, 16, 101, 0.97);
-  }
-  .site-root.dark .glass-strong, .site-root.dark .glass-dropdown {
-    background-image: none;
-    background-color: rgba(24, 24, 27, 0.97);
-  }
-}
-
-/* --- Surfaces --------------------------------------------------------------
-   Le blanc plein devient carte (#17171a) ; les voiles translucides (verre)
-   deviennent des voiles blancs très faibles, qui se composent sur le fond.
-   La racine elle-même porte `bg-white` : exclue, son fond de page reste
-   #0d0d10 (règle html.dark ci-dessus).                                       */
-
-.site-root.dark .bg-white:not(.site-root) {
-  background-color: #17171a;
-}
-
-.site-root.dark .bg-white\/95 {
-  background-color: rgba(23, 23, 26, 0.95);
-}
-
-.site-root.dark .bg-white\/90 {
-  background-color: rgba(23, 23, 26, 0.9);
-}
-
-.site-root.dark .bg-white\/80 {
-  background-color: rgba(23, 23, 26, 0.8);
-}
-
-.site-root.dark .bg-white\/70 {
-  background-color: rgba(255, 255, 255, 0.07);
-}
-
-.site-root.dark .bg-white\/60 {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
-.site-root.dark .bg-white\/50 {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.site-root.dark .bg-white\/40 {
-  background-color: rgba(255, 255, 255, 0.04);
-}
-
-.site-root.dark .bg-white\/30 {
-  background-color: rgba(255, 255, 255, 0.03);
-}
-
-.site-root.dark .bg-slate-50 {
-  background-color: #131316;
-}
-
-.site-root.dark .bg-slate-50\/80 {
-  background-color: rgba(19, 19, 22, 0.8);
-}
-
-.site-root.dark .bg-slate-50\/70 {
-  background-color: rgba(19, 19, 22, 0.7);
-}
-
-.site-root.dark .bg-slate-50\/50 {
-  background-color: rgba(19, 19, 22, 0.5);
-}
-
-.site-root.dark .bg-slate-100 {
-  background-color: #18181b;
-}
-
-.site-root.dark .bg-slate-100\/80 {
-  background-color: rgba(24, 24, 27, 0.8);
-}
-
-.site-root.dark .bg-slate-100\/70 {
-  background-color: rgba(24, 24, 27, 0.7);
-}
-
-.site-root.dark .bg-slate-200 {
-  background-color: #27272a;
-}
-
-.site-root.dark .bg-slate-200\/80 {
-  background-color: rgba(39, 39, 42, 0.8);
-}
-
-.site-root.dark .bg-slate-200\/60 {
-  background-color: rgba(39, 39, 42, 0.6);
-}
-
-.site-root.dark .bg-slate-200\/50 {
-  background-color: rgba(39, 39, 42, 0.5);
-}
-
-.site-root.dark .bg-slate-300 {
-  background-color: #3f3f46;
-}
-
-.site-root.dark .bg-slate-400 {
-  background-color: #52525b;
-}
-
-.site-root.dark .bg-slate-800, .site-root.dark .bg-slate-900 {
-  background-color: #27272a;
-}
-
-.site-root.dark .bg-slate-800\/80 {
-  background-color: rgba(39, 39, 42, 0.8);
-}
-
-.site-root.dark .bg-slate-900\/90 {
-  background-color: rgba(24, 24, 27, 0.9);
-}
-
-.site-root.dark .bg-slate-900\/80 {
-  background-color: rgba(24, 24, 27, 0.8);
-}
-
-.site-root.dark .bg-slate-900\/25 {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.site-root.dark .bg-slate-900\/20 {
-  background-color: rgba(255, 255, 255, 0.07);
-}
-
-.site-root.dark .bg-slate-900\/15 {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
-.site-root.dark .bg-slate-900\/5 {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.site-root.dark .bg-slate-950 {
-  background-color: #18181b;
-}
-
-.site-root.dark .bg-black\/5 {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
-.site-root.dark .bg-black\/10 {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-.site-root.dark .aria-selected\:bg-black\/5[aria-selected="true"] {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-/* Survols de surfaces ------------------------------------------------------- */
-
-.site-root.dark .hover\:bg-white:hover {
-  background-color: #232327;
-}
-
-.site-root.dark .hover\:bg-white\/90:hover {
-  background-color: rgba(23, 23, 26, 0.9);
-}
-
-.site-root.dark .hover\:bg-white\/80:hover {
-  background-color: rgba(23, 23, 26, 0.8);
-}
-
-.site-root.dark .hover\:bg-white\/70:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.site-root.dark .hover\:bg-white\/60:hover {
-  background-color: rgba(255, 255, 255, 0.07);
-}
-
-.site-root.dark .hover\:bg-white\/50:hover {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
-.site-root.dark .hover\:bg-white\/20:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.site-root.dark .hover\:bg-slate-50:hover {
-  background-color: #18181b;
-}
-
-.site-root.dark .hover\:bg-slate-50\/80:hover {
-  background-color: rgba(24, 24, 27, 0.8);
-}
-
-.site-root.dark .hover\:bg-slate-50\/50:hover {
-  background-color: rgba(24, 24, 27, 0.5);
-}
-
-.site-root.dark .hover\:bg-slate-100:hover {
-  background-color: #1f1f24;
-}
-
-.site-root.dark .hover\:bg-slate-100\/80:hover {
-  background-color: rgba(31, 31, 36, 0.8);
-}
-
-.site-root.dark .hover\:bg-slate-100\/70:hover {
-  background-color: rgba(31, 31, 36, 0.7);
-}
-
-.site-root.dark .hover\:bg-slate-200:hover {
-  background-color: #2b2b31;
-}
-
-.site-root.dark .hover\:bg-slate-200\/60:hover {
-  background-color: rgba(43, 43, 49, 0.6);
-}
-
-.site-root.dark .hover\:bg-slate-700:hover {
-  background-color: #3f3f46;
-}
-
-.site-root.dark .hover\:bg-slate-800:hover {
-  background-color: #323238;
-}
-
-.site-root.dark .hover\:bg-slate-900:hover {
-  background-color: #303036;
-}
-
-.site-root.dark .hover\:bg-black\/5:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.site-root.dark .hover\:bg-black\/10:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-.site-root.dark .focus\:bg-white:focus {
-  background-color: #1f1f24;
-}
-
-.site-root.dark .focus\:bg-white\/80:focus {
-  background-color: rgba(31, 31, 36, 0.8);
-}
-
 /* --- Textes ----------------------------------------------------------------
    L'échelle slate s'inverse : 900 devient quasi blanc, 500 reste la teinte
    muette. Les tons posés sur un fond déjà sombre (200/300) ne bougent pas.  */
@@ -511,31 +44,31 @@
 /* Accents éclaircis pour rester lisibles sur fond sombre */
 
 .site-root.dark .text-purple-950, .site-root.dark .text-purple-900, .site-root.dark .text-purple-800 {
-  color: #e9d5ff;
+  color: #f4f4f5;
 }
 
 .site-root.dark .text-purple-700 {
-  color: #d8b4fe;
+  color: #e4e4e7;
 }
 
 .site-root.dark .text-purple-600, .site-root.dark .text-purple-500 {
-  color: #c084fc;
+  color: #d4d4d8;
 }
 
 .site-root.dark .text-purple-400 {
-  color: #a78bfa;
+  color: #a1a1aa;
 }
 
 .site-root.dark .text-blue-900, .site-root.dark .text-blue-800 {
-  color: #bfdbfe;
+  color: #f4f4f5;
 }
 
 .site-root.dark .text-blue-700 {
-  color: #93c5fd;
+  color: #e4e4e7;
 }
 
 .site-root.dark .text-blue-600, .site-root.dark .text-blue-500 {
-  color: #60a5fa;
+  color: #d4d4d8;
 }
 
 .site-root.dark .text-emerald-950, .site-root.dark .text-emerald-900, .site-root.dark .text-emerald-800 {
@@ -587,27 +120,27 @@
 }
 
 .site-root.dark .text-pink-700 {
-  color: #f9a8d4;
+  color: #e4e4e7;
 }
 
 .site-root.dark .text-pink-600, .site-root.dark .text-pink-500 {
-  color: #f472b6;
+  color: #d4d4d8;
 }
 
 .site-root.dark .text-indigo-600, .site-root.dark .text-indigo-500 {
-  color: #818cf8;
+  color: #d4d4d8;
 }
 
 .site-root.dark .text-sky-700 {
-  color: #7dd3fc;
+  color: #e4e4e7;
 }
 
 .site-root.dark .text-sky-600, .site-root.dark .text-sky-500 {
-  color: #38bdf8;
+  color: #d4d4d8;
 }
 
 .site-root.dark .text-cyan-600 {
-  color: #22d3ee;
+  color: #d4d4d8;
 }
 
 .site-root.dark .text-rose-800, .site-root.dark .text-rose-700 {
@@ -1231,9 +764,480 @@
 }
 
 .site-root {
+  /* Police Inter + JetBrains Mono (next/font, self-hostées) avec repli système. */
+  --font-sans: var(--font-inter, 'Inter'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-mono, 'JetBrains Mono'), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-space-grotesk: var(--font-sans);
+
+  /* Tokens Liquid Glass alignés sur @mdevs/ui */
+  --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
+  --md-surface: rgba(255, 255, 255, 0.85);
+  --md-solid: #ffffff;
+  --md-border: rgba(0, 0, 0, 0.075);
+  --md-highlight: transparent;
+  --md-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.05);
+  --md-blur: 14px;
+  --md-radius: 12px;
+  --md-input-radius: 10px;
+  --md-motion: 160ms;
+
+  /* Ombres douces et diffuses alignées Inter minimaliste */
+  --shadow-glass-sm: var(--md-shadow, 0 1px 3px rgba(15, 23, 42, 0.04));
+  --shadow-glass-lg: 0 2px 10px rgba(15, 23, 42, 0.05), 0 10px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+.site-root .inter-variable {
+  font-family: var(--font-sans);
+}
+
+.site-root .space-grotesk-variable {
+  font-family: var(--font-space-grotesk);
+}
+
+.site-root {
+  background-color: #fafafa;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  /* Ressenti tactile natif : supprime le flash de surbrillance au tap */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.site-root ::selection {
+  background-color: rgba(168, 85, 247, 0.2);
+  color: #000;
+}
+
+.site-root .prose p, .site-root .prose li {
+  white-space: pre-wrap;
+}
+
+/* Les blocs de code doivent défiler horizontalement sur mobile
+   au lieu d'être tronqués par le overflow-x-hidden global du body */
+.site-root .prose pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.site-root .prose img, .site-root .prose video, .site-root .prose table {
+  max-width: 100%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.site-root .float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.site-root .pulse-animation {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.site-root .gradient-bg {
+  background: linear-gradient(120deg, #09090b, #27272a, #09090b);
+  background-size: 200% 200%;
+  animation: gradient 8s ease infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Surfaces "verre" (glassmorphism clair, style Apple/iOS)
+   `.glass` lit des variables CSS : les déclinaisons (glass-elev, etc.) ne font
+   que redéfinir ces variables, ce qui évite tout conflit de cascade et permet
+   de transitionner background-color sans jamais animer le backdrop-filter.
+--------------------------------------------------------------------------- */
+
+/* État "scrolled" : ne change que la teinte et l'ombre (blur identique) */
+
+/* Indicateur de lien actif (pill) : verre monochrome mAI */
+
+/* ---------------------------------------------------------------------------
+   Safe-areas iOS (actives via viewportFit: "cover")
+--------------------------------------------------------------------------- */
+
+/* Utilitaires globaux pour les menus déroulants (Glassmorphism) */
+
+/* Repli sans backdrop-filter (navigateurs anciens) : surfaces quasi-opaques */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-root .glass, .site-root .glass-card, .site-root .glass-tile, .site-root .glass-pill, .site-root .glass-strong, .site-root .glass-dropdown {
+    background-image: none;
+  }
+  .site-root .glass, .site-root .glass-card, .site-root .glass-tile {
+    background-color: rgba(255, 255, 255, 0.94);
+  }
+  .site-root .glass-pill {
+    background-color: rgba(243, 232, 255, 0.97);
+  }
+  .site-root .glass-strong, .site-root .glass-dropdown {
+    background-color: rgba(255, 255, 255, 0.97);
+  }
+}
+
+/* Accessibilité : neutralise les animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  .site-root *, .site-root ::before, .site-root ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   MODE SOMBRE — le Site suit le thème de l'hôte
+   ----------------------------------------------------------------------------
+   next-themes pose `dark` sur <html> ; `SiteThemeSync` recopie `dark` et
+   `data-md-theme` sur `.site-root` (aucun état parallèle). Toutes les règles
+   ci-dessous s'écrivent donc `html.dark ...`, re-ancrées `.site-root.dark ...`
+   par scripts/build-site-css.mjs.
+
+   Les utilitaires Tailwind du Site lisent des variables partagées par
+   propriété (bg-*, text-*, border-* pointent tous vers `--color-*`) : on ne
+   peut pas basculer les jetons sans casser les contrastes (le blanc de texte
+   doit rester blanc). Chaque classe réellement employée est donc levée
+   explicitement, par propriété. Le Site n'ayant jamais eu de variante
+   sombre, aucune classe `dark:` n'existe : rien à doubler.
+   ========================================================================= */
+
+.site-root.dark {
+  color-scheme: dark;
+  background-color: #0d0d10;
+  color: #f4f4f5;
+
+  /* Jetons Liquid Glass sombres, alignés sur le mode sombre de l'hôte */
+  --md-surface: rgba(24, 24, 27, 0.82);
+  --md-solid: #17171a;
+  --md-border: rgba(255, 255, 255, 0.1);
+  --md-highlight: rgba(255, 255, 255, 0.08);
+  --md-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.55), 0 3px 10px -4px rgba(0, 0, 0, 0.4);
+  --shadow-glass-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  --shadow-glass-lg: 0 2px 10px rgba(0, 0, 0, 0.45), 0 18px 44px -18px rgba(0, 0, 0, 0.6);
+
+  /* Verre clair → verre sombre : mêmes rôles, valeurs inversées */
+  --glass-bg: rgba(24, 24, 27, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.09);
+}
+
+.site-root.dark {
+  background-color: #0d0d10;
+  color: #f4f4f5;
+}
+
+.site-root.dark ::selection {
+  background-color: rgba(168, 85, 247, 0.32);
+  color: #fafafa;
+}
+
+/* --- Verre (utilitaires @utility + repli sans backdrop-filter) ------------- */
+
+.site-root.dark .glass {
+  box-shadow: var(--shadow-glass-sm), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.site-root.dark .glass-elev {
+  --glass-bg: rgba(24, 24, 27, 0.88);
+  --glass-shadow: var(--shadow-glass-lg);
+}
+
+.site-root.dark .glass-strong {
+  background-color: rgba(24, 24, 27, 0.82);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-glass-lg), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.site-root.dark .glass-card {
+  background-color: rgba(24, 24, 27, 0.7);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-glass-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.site-root.dark .glass-tile {
+  background-color: rgba(24, 24, 27, 0.55);
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.site-root.dark .glass-pill {
+  background-color: rgba(168, 85, 247, 0.2);
+  border-color: rgba(216, 180, 254, 0.35);
+  box-shadow: 0 2px 10px -4px rgba(147, 51, 234, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.site-root.dark .glass-dropdown {
+  background-color: rgba(24, 24, 27, 0.97);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-root.dark .glass, .site-root.dark .glass-card, .site-root.dark .glass-tile {
+    background-image: none;
+    background-color: rgba(24, 24, 27, 0.94);
+  }
+  .site-root.dark .glass-pill {
+    background-image: none;
+    background-color: rgba(46, 16, 101, 0.97);
+  }
+  .site-root.dark .glass-strong, .site-root.dark .glass-dropdown {
+    background-image: none;
+    background-color: rgba(24, 24, 27, 0.97);
+  }
+}
+
+/* --- Surfaces --------------------------------------------------------------
+   Le blanc plein devient carte (#17171a) ; les voiles translucides (verre)
+   deviennent des voiles blancs très faibles, qui se composent sur le fond.
+   La racine elle-même porte `bg-white` : exclue, son fond de page reste
+   #0d0d10 (règle html.dark ci-dessus).                                       */
+
+.site-root.dark .bg-white:not(.site-root) {
+  background-color: #17171a;
+}
+
+.site-root.dark .bg-white\/95 {
+  background-color: rgba(23, 23, 26, 0.95);
+}
+
+.site-root.dark .bg-white\/90 {
+  background-color: rgba(23, 23, 26, 0.9);
+}
+
+.site-root.dark .bg-white\/80 {
+  background-color: rgba(23, 23, 26, 0.8);
+}
+
+.site-root.dark .bg-white\/70 {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.site-root.dark .bg-white\/60 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.site-root.dark .bg-white\/50 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.site-root.dark .bg-white\/40 {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.site-root.dark .bg-white\/30 {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.site-root.dark .bg-slate-50 {
+  background-color: #131316;
+}
+
+.site-root.dark .bg-slate-50\/80 {
+  background-color: rgba(19, 19, 22, 0.8);
+}
+
+.site-root.dark .bg-slate-50\/70 {
+  background-color: rgba(19, 19, 22, 0.7);
+}
+
+.site-root.dark .bg-slate-50\/50 {
+  background-color: rgba(19, 19, 22, 0.5);
+}
+
+.site-root.dark .bg-slate-100 {
+  background-color: #18181b;
+}
+
+.site-root.dark .bg-slate-100\/80 {
+  background-color: rgba(24, 24, 27, 0.8);
+}
+
+.site-root.dark .bg-slate-100\/70 {
+  background-color: rgba(24, 24, 27, 0.7);
+}
+
+.site-root.dark .bg-slate-200 {
+  background-color: #27272a;
+}
+
+.site-root.dark .bg-slate-200\/80 {
+  background-color: rgba(39, 39, 42, 0.8);
+}
+
+.site-root.dark .bg-slate-200\/60 {
+  background-color: rgba(39, 39, 42, 0.6);
+}
+
+.site-root.dark .bg-slate-200\/50 {
+  background-color: rgba(39, 39, 42, 0.5);
+}
+
+.site-root.dark .bg-slate-300 {
+  background-color: #3f3f46;
+}
+
+.site-root.dark .bg-slate-400 {
+  background-color: #52525b;
+}
+
+.site-root.dark .bg-slate-800, .site-root.dark .bg-slate-900 {
+  background-color: #27272a;
+}
+
+.site-root.dark .bg-slate-800\/80 {
+  background-color: rgba(39, 39, 42, 0.8);
+}
+
+.site-root.dark .bg-slate-900\/90 {
+  background-color: rgba(24, 24, 27, 0.9);
+}
+
+.site-root.dark .bg-slate-900\/80 {
+  background-color: rgba(24, 24, 27, 0.8);
+}
+
+.site-root.dark .bg-slate-900\/25 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-root.dark .bg-slate-900\/20 {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.site-root.dark .bg-slate-900\/15 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.site-root.dark .bg-slate-900\/5 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.site-root.dark .bg-slate-950 {
+  background-color: #18181b;
+}
+
+.site-root.dark .bg-black\/5 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.site-root.dark .bg-black\/10 {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.site-root.dark .aria-selected\:bg-black\/5[aria-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Survols de surfaces ------------------------------------------------------- */
+
+.site-root.dark .hover\:bg-white:hover {
+  background-color: #232327;
+}
+
+.site-root.dark .hover\:bg-white\/90:hover {
+  background-color: rgba(23, 23, 26, 0.9);
+}
+
+.site-root.dark .hover\:bg-white\/80:hover {
+  background-color: rgba(23, 23, 26, 0.8);
+}
+
+.site-root.dark .hover\:bg-white\/70:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-root.dark .hover\:bg-white\/60:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.site-root.dark .hover\:bg-white\/50:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.site-root.dark .hover\:bg-white\/20:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.site-root.dark .hover\:bg-slate-50:hover {
+  background-color: #18181b;
+}
+
+.site-root.dark .hover\:bg-slate-50\/80:hover {
+  background-color: rgba(24, 24, 27, 0.8);
+}
+
+.site-root.dark .hover\:bg-slate-50\/50:hover {
+  background-color: rgba(24, 24, 27, 0.5);
+}
+
+.site-root.dark .hover\:bg-slate-100:hover {
+  background-color: #1f1f24;
+}
+
+.site-root.dark .hover\:bg-slate-100\/80:hover {
+  background-color: rgba(31, 31, 36, 0.8);
+}
+
+.site-root.dark .hover\:bg-slate-100\/70:hover {
+  background-color: rgba(31, 31, 36, 0.7);
+}
+
+.site-root.dark .hover\:bg-slate-200:hover {
+  background-color: #2b2b31;
+}
+
+.site-root.dark .hover\:bg-slate-200\/60:hover {
+  background-color: rgba(43, 43, 49, 0.6);
+}
+
+.site-root.dark .hover\:bg-slate-700:hover {
+  background-color: #3f3f46;
+}
+
+.site-root.dark .hover\:bg-slate-800:hover {
+  background-color: #323238;
+}
+
+.site-root.dark .hover\:bg-slate-900:hover {
+  background-color: #303036;
+}
+
+.site-root.dark .hover\:bg-black\/5:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-root.dark .hover\:bg-black\/10:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.site-root.dark .focus\:bg-white:focus {
+  background-color: #1f1f24;
+}
+
+.site-root.dark .focus\:bg-white\/80:focus {
+  background-color: rgba(31, 31, 36, 0.8);
+}
+
+.site-root {
   --color-background: #ffffff;
   --color-foreground: #000000;
   --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
   --font-space-grotesk: var(--font-space-grotesk);
   --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
   --radius-sheet: 28px;
@@ -1315,11 +1319,11 @@
   border: 1px solid rgba(255, 255, 255, 0.5);
 }
   .site-root .glass-pill {
-  background-color: rgba(168, 85, 247, 0.12);
-  -webkit-backdrop-filter: blur(10px) saturate(170%);
-  backdrop-filter: blur(10px) saturate(170%);
-  border: 1px solid rgba(216, 180, 254, 0.5);
-  box-shadow: 0 2px 10px -4px rgba(147, 51, 234, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background-color: rgba(9, 9, 11, 0.07);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(9, 9, 11, 0.16);
+  box-shadow: 0 2px 10px -4px rgba(9, 9, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
   .site-root .safe-top-4 {
   top: calc(env(safe-area-inset-top, 0px) + 1rem);
@@ -1345,4 +1349,3 @@
     border-radius: 1.5rem;
     padding: 0.75rem;
   }
-

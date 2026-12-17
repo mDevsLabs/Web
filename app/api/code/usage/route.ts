@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { fetchUsageBundle } from "@/lib/account/usage";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
+import { getTierTranscriptionDailyMinutes } from "@/lib/plans/tier-limits";
 
 function percentOf(used: number, limit: number): number {
   return limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
@@ -42,8 +43,11 @@ export async function GET(request: Request) {
             bundle.speechUsage.tokensUsed,
             bundle.speechUsage.limit
           ),
+          requestsCount: bundle.speechUsage.requestsCount ?? 0,
           resetAt: bundle.speechUsage.resetAt ?? null,
           tokensUsed: bundle.speechUsage.tokensUsed,
+          transcriptionDailyMinutesLimit:
+            getTierTranscriptionDailyMinutes(tier),
         }
       : null;
     const storage = bundle.cloudUsage

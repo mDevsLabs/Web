@@ -6,6 +6,7 @@ import {
   InstagramIcon as Instagram,
   SparklesIcon as SiHuggingface,
   SparklesIcon as SiOllama,
+  TwitterIcon as Twitter,
   YoutubeIcon as Youtube,
 } from "@mdevs/icons";
 import { motion } from "motion/react";
@@ -32,15 +33,11 @@ export function CommunitySection() {
     {
       bg: "bg-black text-white hover:bg-slate-900",
       href: "https://x.com/mDevsLabs",
-      icon: (
-        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.007 4.076H5.036z" />
-        </svg>
-      ),
+      icon: <Twitter className="w-5 h-5" />,
       name: "X (Twitter)",
     },
     {
-      bg: "bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-500 text-white hover:opacity-90",
+      bg: "bg-gradient-to-tr from-yellow-400 via-zinc-700 to-zinc-700 text-white hover:opacity-90",
       href: "https://instagram.com/mDevsLabs",
       icon: <Instagram className="w-5 h-5" />,
       name: "Instagram",
@@ -76,7 +73,7 @@ export function CommunitySection() {
       >
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tighter uppercase text-slate-900">
           Rejoignez la{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 to-zinc-900">
             Communauté
           </span>
         </h2>
@@ -113,18 +110,18 @@ export function CommunitySection() {
 
       {/* Banner Call to Action Grand Format */}
       <motion.div
-        className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-purple-950 to-slate-900 p-6 sm:p-10 text-white shadow-xl text-center flex flex-col items-center"
+        className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-zinc-950 to-slate-900 p-6 sm:p-10 text-white shadow-xl text-center flex flex-col items-center"
         initial={{ opacity: 0, y: 20 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         viewport={{ amount: 0.1, once: true }}
         whileInView={{ opacity: 1, y: 0 }}
       >
-        <div className="absolute top-0 right-0 w-72 h-72 bg-purple-500/20 rounded-full blur-[80px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-500/20 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-72 h-72 bg-zinc-700/20 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-zinc-700/20 rounded-full blur-[80px] pointer-events-none" />
 
         <h3 className="text-2xl sm:text-3xl md:text-4xl font-black italic tracking-tighter uppercase mb-3 max-w-xl leading-tight">
           Prêt à propulser votre workflow avec{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-500 to-zinc-500">
             mAI
           </span>{" "}
           ?
@@ -138,7 +135,7 @@ export function CommunitySection() {
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
           <Link className="w-full sm:w-auto" href="/models">
             <motion.span
-              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-purple-500 to-blue-600 font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 shadow-md hover:shadow-purple-500/25 transition-all"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-zinc-700 to-zinc-900 font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 shadow-md hover:shadow-zinc-700/25 transition-all"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
             >

@@ -3,12 +3,13 @@
 import { ensurePluginRuntime } from "@mdevs/mai-plugin/runtime"
 import { readSessionTokenFromHandoff, sanitizeThirdPartyProviderEnv } from "@mdevs/mai-auth"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
+import { spawnSync } from "node:child_process"
 import { Cause, Effect } from "effect"
 import { defaultTeardown, getErrorReported } from "effect/Runtime"
 import { Commands } from "./commands/commands"
 import { Runtime } from "./framework/runtime"
 import { Observability } from "@mdevs/mai-util/observability"
-import { Updater } from "./services/updater"
+import { Updater, cleanupStaleUpgradeBackups, consumePendingCliRestart } from "./services/updater"
 import { MAI_CODE_ARTIFACT, MAI_CODE_CHANNEL, MAI_CODE_LOCAL, MAI_CODE_VERSION } from "./version"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Global } from "@mdevs/mai-util/global"
@@ -64,6 +65,7 @@ for (let i = 0; i < incomingArgs.length; i += 1) {
 process.argv = cleanArgv
 
 ensurePluginRuntime()
+cleanupStaleUpgradeBackups()
 
 if (process.env.MAI_CODE_SSH_ASKPASS_PORT) {
   const { askpass } = await import("./ssh-askpass")
@@ -82,7 +84,7 @@ if (requiresCliMaiAuthentication(args)) {
   const activeSession = resolveActiveCliSession(process.env)
   if (!activeSession && (!process.stdin.isTTY || !process.stdout.isTTY)) {
     process.stderr.write(
-      "Authentification mAI requise pour lancer mAI Code CLI. Exécutez d’abord « mai login » ou connectez-vous via mAI Desktop.\n",
+      "Authentification mAI requise pour lancer mAICLI. Exécutez d’abord « mai login » ou connectez-vous via mAI Desktop.\n",
     )
     process.exit(1)
   }
@@ -260,6 +262,14 @@ Effect.gen(function* () {
       defaultTeardown(exit, (code) => {
         // Commands report failures through process.exitCode.
         const status = code === 0 ? (process.exitCode ?? 0) : code === 130 && terminated ? 143 : code
+        const restartSpec = status === 0 ? consumePendingCliRestart() : undefined
+        if (restartSpec) {
+          const restarted = spawnSync(restartSpec.command, [...restartSpec.args], {
+            stdio: "inherit",
+            env: process.env,
+          })
+          process.exit(restarted.status ?? 0)
+        }
         // process.exit drops output still queued for a pipe; ending the streams waits for it.
         void Promise.all(
           [process.stdout, process.stderr].map((stream) => new Promise<void>((resolve) => stream.end(() => resolve()))),

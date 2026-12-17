@@ -1,6 +1,7 @@
 export * as MaiSyncPlugin from "./mai-sync.js"
 
 import {
+  consumeMaiSyncRefreshRequest,
   fetchMaiSync,
   getMaiCodeApiBase,
   isMaiSyncExplicitlyDisabled,
@@ -34,7 +35,10 @@ export const Plugin = define({
 
     if (bootToken && !isMaiSyncExplicitlyDisabled(process.env)) {
       const apiBase = getMaiCodeApiBase()
-      const res = yield* Effect.promise(() => fetchMaiSync(bootToken, { apiBase, cache: true, env: process.env }))
+      const refresh = consumeMaiSyncRefreshRequest()
+      const res = yield* Effect.promise(() =>
+        fetchMaiSync(bootToken, { apiBase, cache: true, env: process.env, refresh }),
+      )
       if (res.ok) {
         syncedBundle = res.bundle
         syncedForToken = bootToken

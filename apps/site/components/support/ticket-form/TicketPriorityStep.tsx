@@ -74,11 +74,11 @@ export function TicketPriorityStep({
           id="includeDiagnostics"
           checked={includeDiagnostics}
           onChange={(event) => onIncludeDiagnosticsChange(event.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded text-purple-600"
+          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded text-zinc-900"
         />
         <label htmlFor="includeDiagnostics" className="cursor-pointer select-none text-xs leading-relaxed text-slate-600">
           <span className="flex items-center gap-1.5 font-bold text-slate-800">
-            <Laptop className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" /> Métadonnées environnementales
+            <Laptop className="h-3.5 w-3.5 text-zinc-900" aria-hidden="true" /> Métadonnées environnementales
           </span>
           Ajoute le navigateur ({envInfo.platform}) et la résolution pour faciliter la reproduction, sans données sensibles.
         </label>

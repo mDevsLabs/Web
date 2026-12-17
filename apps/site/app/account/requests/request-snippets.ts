@@ -6,7 +6,7 @@ export function computeRequestTargetUrl(customPath: string): string {
   let clean = customPath.trim();
   if (clean.startsWith("/")) clean = clean.substring(1);
   if (clean.startsWith("api/")) clean = clean.substring(4);
-  return `https://mai.val.run/${clean}`;
+  return `https://mai-officiel.vercel.app/api/${clean}`;
 }
 
 export function buildRequestCode(params: {

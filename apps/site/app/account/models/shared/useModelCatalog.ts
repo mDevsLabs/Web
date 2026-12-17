@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 import { getUserApiUsage } from "@/app/actions/api-keys";
 import type { UserApiKeyUsage } from "@/app/actions/api-keys";
 import { useAuth } from "@/components/auth-provider";

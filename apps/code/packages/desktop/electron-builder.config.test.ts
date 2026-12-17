@@ -102,7 +102,7 @@ test.each([
 
 test("legacy Linux launcher stays hidden", async () => {
   const desktop = await Bun.file(path.join(import.meta.dirname, "resources/linux/mai-code-desktop.desktop")).text()
-  expect(desktop).toContain("Exec=/opt/mAI\\ Code/mai-code %U")
+  expect(desktop).toContain("Exec=/opt/mAICLI/maicli %U")
   expect(desktop).toContain("Icon=app.mai.officiel")
   expect(desktop).toContain("StartupWMClass=app.mai.officiel.code")
   expect(desktop).toContain("NoDisplay=true")

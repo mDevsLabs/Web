@@ -8,9 +8,9 @@ import {
   type DeepLinkEvent,
 } from "./machine"
 
-const project = `mai-code://open-project?directory=${encodeURIComponent("C:\\work\\api")}`
+const project = `maicli://open-project?directory=${encodeURIComponent("C:\\work\\api")}`
 
-const session = `mai-code://new-session?directory=%2Frepo&prompt=${encodeURIComponent("fix the build")}`
+const session = `maicli://new-session?directory=%2Frepo&prompt=${encodeURIComponent("fix the build")}`
 
 const ready = transitionDeepLinks(INITIAL_DEEP_LINK_STATE, { type: "server.ready" }).state
 
@@ -35,7 +35,9 @@ const asked = (effects: readonly DeepLinkEffect[]) =>
 describe("deep links", () => {
   test.each([
     { url: project, link: { type: "open-project", directory: "C:\\work\\api" } },
+    { url: "maicli://open-project?directory=/repo", link: { type: "open-project", directory: "/repo" } },
     { url: "mai-code://open-project?directory=/repo", link: { type: "open-project", directory: "/repo" } },
+    { url: "maicli://session/ses_abc123", link: { type: "session", sessionID: "ses_abc123" } },
     { url: "mai-code://open-project?directory=C:/work/api", link: { type: "open-project", directory: "C:/work/api" } },
     { url: session, link: { type: "new-session", directory: "/repo", prompt: "fix the build" } },
     {

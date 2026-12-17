@@ -1,10 +1,9 @@
 "use client";
 
-import { ActivityIcon as Activity, ChevronDownIcon as ChevronDown, CloudIcon as Cloud, GaugeIcon as Gauge, ImageIcon, LogOutIcon as LogOut, UserRoundIcon as UserRound, Volume2Icon as Volume2 } from "@mdevs/icons";
+import { ChevronDownIcon as ChevronDown, ExternalLinkIcon as ExternalLink, GaugeIcon as Gauge, LogOutIcon as LogOut, MonitorIcon as Monitor, UserRoundIcon as UserRound } from "@mdevs/icons";
 import Link from "next/link";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 import { handleAccountAnchorClick } from "@/components/navbar/account-anchor";
-import { StorageMeter } from "@/components/navbar/storage-meter";
 import type { NavbarAccount } from "@/components/navbar/use-navbar-account";
 
 interface AccountMenuProps {
@@ -19,7 +18,7 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
         href={account.accountHref}
         className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] ${
           pathname.startsWith("/account")
-            ? "border-purple-300 bg-purple-50 text-purple-700 shadow-2xs"
+            ? "border-zinc-300 bg-zinc-50 text-zinc-800 shadow-2xs"
             : "border-black/10 bg-black/5 text-slate-700 hover:bg-black/10 hover:scale-105"
         }`}
         title={account.isAuthenticated ? `Compte (${account.user?.tier || "Free"})` : "Se connecter"}
@@ -31,7 +30,7 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
             className="w-6 h-6 rounded-full object-cover bg-white ring-1 ring-black/10 shadow-2xs"
           />
         ) : account.accountInitials ? (
-          <span className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 text-white text-[10px] font-bold flex items-center justify-center shadow-2xs">
+          <span className="w-6 h-6 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700 text-white text-[10px] font-bold flex items-center justify-center shadow-2xs">
             {account.accountInitials}
           </span>
         ) : (
@@ -50,13 +49,13 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
             <>
               <Link
                 href="/account"
-                className="block p-3 rounded-2xl bg-purple-50/70 border border-purple-100 space-y-1 hover:bg-purple-100 transition-colors"
+                className="block p-3 rounded-2xl bg-zinc-50/70 border border-zinc-100 space-y-1 hover:bg-zinc-100 transition-colors"
               >
                 <div className="flex items-center justify-between">
                   <p className="font-extrabold text-slate-900 text-sm truncate">
                     {account.user?.username || "Utilisateur"}
                   </p>
-                  <span className="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-black uppercase">
+                  <span className="px-2 py-0.5 rounded-full bg-zinc-900 text-white text-[10px] font-black uppercase">
                     {account.user?.tier || "Free"}
                   </span>
                 </div>
@@ -65,58 +64,33 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
 
               <div className="pt-1 space-y-0.5">
                 <Link
-                  href="/account#usage-mai"
-                  onClick={() => handleAccountAnchorClick(pathname, "usage-mai")}
-                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5"
+                  href="/account#profil"
+                  onClick={() => handleAccountAnchorClick(pathname, "profil")}
+                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-zinc-50 hover:text-zinc-800 transition-colors flex items-center gap-2.5"
                 >
-                  <Gauge className="w-4 h-4 text-purple-600" />
-                  Usage mAI
+                  <UserRound className="w-4 h-4 text-zinc-900" />
+                  Profil &amp; Paramètres
                 </Link>
                 <Link
-                  href="/account#usage-api"
-                  onClick={() => handleAccountAnchorClick(pathname, "usage-api")}
-                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5"
+                  href="/account#appareils"
+                  onClick={() => handleAccountAnchorClick(pathname, "appareils")}
+                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-zinc-50 hover:text-zinc-800 transition-colors flex items-center gap-2.5"
                 >
-                  <Activity className="w-4 h-4 text-purple-600" />
-                  Usage API
+                  <Monitor className="w-4 h-4 text-zinc-900" />
+                  Appareils Connectés
                 </Link>
-                <Link
-                  href="/account#usage-images"
-                  onClick={() => handleAccountAnchorClick(pathname, "usage-images")}
-                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5"
+                <a
+                  href="https://mai-officiel.vercel.app/settings?tab=usage"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-zinc-50 hover:text-zinc-800 transition-colors flex items-center justify-between gap-2.5"
                 >
-                  <ImageIcon className="w-4 h-4 text-purple-600" />
-                  Usage Images
-                </Link>
-                <Link
-                  href="/account#usage-audio"
-                  onClick={() => handleAccountAnchorClick(pathname, "usage-audio")}
-                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5"
-                >
-                  <Volume2 className="w-4 h-4 text-purple-600" />
-                  Usage Audio
-                </Link>
-                <Link
-                  href="/account#usage-cloud"
-                  onClick={() => handleAccountAnchorClick(pathname, "usage-cloud")}
-                  className="w-full px-3.5 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex flex-col gap-1.5 group/storage"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <Cloud className="w-4 h-4 text-purple-600 shrink-0" />
-                      <span>Stockage Cloud</span>
-                    </div>
-                    <span className="text-[10px] font-extrabold text-slate-500 group-hover/storage:text-purple-700">
-                      {account.storagePercent}%
-                    </span>
-                  </div>
-                  <StorageMeter
-                    used={account.storageUsed}
-                    limit={account.storageLimit}
-                    percent={account.storagePercent}
-                    variant="desktop"
-                  />
-                </Link>
+                  <span className="flex items-center gap-2.5">
+                    <Gauge className="w-4 h-4 text-zinc-900" />
+                    Quotas dans mAI
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                </a>
               </div>
 
               <div className="border-t border-slate-100 pt-1 mt-1">
@@ -137,7 +111,7 @@ export function AccountMenu({ pathname, account }: AccountMenuProps) {
             <div className="p-2 space-y-1">
               <Link
                 href="/account/login"
-                className="w-full px-4 py-2.5 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
+                className="w-full px-4 py-2.5 rounded-2xl bg-zinc-900 hover:bg-zinc-700 text-white font-extrabold text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
               >
                 Se connecter
               </Link>

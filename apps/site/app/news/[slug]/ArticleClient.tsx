@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ThumbsUpIcon as ThumbsUp, ThumbsDownIcon as ThumbsDown, MessageCircleIcon as MessageCircle, SendIcon as Send, Share2Icon as Share2, TwitterIcon as Twitter, FacebookIcon as Facebook, LinkedinIcon as Linkedin, InstagramIcon as Instagram, YoutubeIcon as Youtube, EditIcon as Edit, Trash2Icon as Trash2, LogInIcon as LogIn, UserPlusIcon as UserPlus } from "@mdevs/icons";
-import { toast } from 'react-hot-toast';
+import { toast } from "@/components/ui/toast-provider";
 import { useAuth } from '@/components/auth-provider';
 import { formatDisplayDate } from '@/lib/date-format';
 
@@ -541,14 +541,14 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               href={`/account/login?next=${encodeURIComponent(nextPath)}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-semibold transition-colors"
             >
               <LogIn className="w-4 h-4" />
               Se connecter
             </Link>
             <Link
               href={`/account/register?next=${encodeURIComponent(nextPath)}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 text-sm font-semibold transition-colors"
             >
               <UserPlus className="w-4 h-4" />
               Créer un compte

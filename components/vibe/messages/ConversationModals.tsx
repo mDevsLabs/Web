@@ -225,7 +225,7 @@ export const MessageInfoModal: React.FC<{
             </span>
             <div className="text-right">
               {msg.is_read || msg.read_at ? (
-                <span className="text-sky-500 font-semibold flex items-center gap-1 justify-end">
+                <span className="text-zinc-400 font-semibold flex items-center gap-1 justify-end">
                   <Eye className="w-3.5 h-3.5" /> Lu
                   {msg.read_at && (
                     <span className="font-mono text-[10px] text-zinc-500 vibe-dark:text-zinc-400 font-normal">

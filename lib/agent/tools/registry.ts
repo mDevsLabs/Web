@@ -4,6 +4,7 @@ import { AGENT_TOOL_CATALOG } from "@/lib/agent/tools/catalog";
 import { toRegisteredTool } from "@/lib/agent/tools/define-tool";
 import { askUserTool } from "@/lib/agent/tools/internal/ask-user";
 import { attachToProjectTool } from "@/lib/agent/tools/internal/attach-to-project";
+import { codeExecutionTool } from "@/lib/agent/tools/internal/code-execution";
 import { createArtifactTool } from "@/lib/agent/tools/internal/create-artifact";
 import { exportDeliverableTool } from "@/lib/agent/tools/internal/export-deliverable";
 import { generateAudioTool } from "@/lib/agent/tools/internal/generate-audio";
@@ -41,6 +42,7 @@ export function registerBuiltinAgentTools(): void {
   registerAgentTool(createArtifactTool);
   registerAgentTool(exportDeliverableTool);
   registerAgentTool(attachToProjectTool);
+  registerAgentTool(codeExecutionTool);
   registerAgentTool(tasksTool);
   registerAgentTool(generateImageTool);
   registerAgentTool(generateAudioTool);

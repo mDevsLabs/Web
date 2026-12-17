@@ -11,7 +11,6 @@ import {
   fg,
   measureEditText,
   stripAnsiSequences,
-  type ColorInput,
   type KeyEvent,
   type PasteEvent,
   type TextareaRenderable,
@@ -21,28 +20,16 @@ import { deleteCells, normalizePromptContent } from "../prompt/content"
 import { deduplicatePromptImages, promptAttachmentLabel } from "../prompt/attachment"
 import { resolvePastedAttachments } from "../component/prompt/local-attachment"
 import { createTuiClipboard, type OwnedClipboardService } from "../clipboard"
-import type { ClipboardService } from "../context/clipboard"
-import fuzzysort from "fuzzysort"
-import path from "path"
-import { pathToFileURL } from "node:url"
-import {
-  For,
-  Show,
-  createEffect,
-  createMemo,
-  createResource,
-  createSignal,
-  onCleanup,
-  onMount,
-  type Accessor,
-} from "solid-js"
-import { stringWidth } from "../util/string-width"
+import { createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 import { errorMessage } from "../util/error"
 import {
   createPromptHistory,
-  EXIT_COMMANDS,
   isExitCommand,
   isCompactCommand,
+  isLoginCommand,
+  isLogoutCommand,
+  isSettingsCommand,
+  isUsageCommand,
   mentionTriggerIndex,
   slashTriggerIndex,
   isNewCommand,
@@ -50,291 +37,32 @@ import {
   promptCopy,
   pushPromptHistory,
 } from "./prompt.shared"
-import { parseFileLineRange, parseSlashHead, stripFileLineRange } from "../prompt/parse"
+import { parseSlashHead } from "../prompt/parse"
 import { Keymap } from "../context/keymap"
 import { realignEditorPromptParts, resolveEditorSlashValue } from "./prompt.editor"
-import { FOOTER_COMPACT_WIDTH, FOOTER_MENU_ROWS, createFooterMenuState, type RunFooterMenuItem } from "./footer.menu"
-import type { RunFooterTheme } from "./theme"
-import type {
-  FooterQueuedPrompt,
-  FooterState,
-  RunAgent,
-  RunCommand,
-  RunDelivery,
-  RunPrompt,
-  RunPromptPart,
-  RunReference,
-  RunTuiConfig,
-} from "./types"
-import { EmptyBorder } from "../ui/border"
+import type { RunDelivery, RunPrompt, RunPromptPart } from "./types"
 
-const AUTOCOMPLETE_ROWS = FOOTER_MENU_ROWS
+import {
+  TEXTAREA_MIN_ROWS,
+  emptyPrompt,
+  parseSlashCommand,
+  selectedCommand,
+  type Mention,
+  type PromptOption,
+  type MenuMode,
+  type PromptInput,
+  type PromptState,
+} from "./footer.prompt-view"
+import { createPromptOptions } from "./footer.prompt-options"
 
-export const TEXTAREA_MIN_ROWS = 1
-const TEXTAREA_MAX_ROWS = 6
-export const PROMPT_MAX_ROWS = TEXTAREA_MAX_ROWS + AUTOCOMPLETE_ROWS
-
-export function footerPromptLayout(
-  height: number,
-  lines = TEXTAREA_MIN_ROWS,
-  options = 0,
-  statusRows = 1,
-  images = false,
-) {
-  const padding = height >= PROMPT_MAX_ROWS + 4 ? 1 : 0
-  // Reserve status and, where possible, one transcript row.
-  const available = Math.max(1, height - 1 - statusRows - padding * 2)
-  const preview = images && options === 0 ? Math.min(4, available - Math.min(TEXTAREA_MAX_ROWS, Math.max(1, lines))) : 0
-  const imageRows = preview >= 3 ? preview : 0
-  const textarea = Math.max(1, Math.min(TEXTAREA_MAX_ROWS, available - imageRows - (options > 0 ? 1 : 0)))
-  const rows = Math.min(textarea, Math.max(1, lines))
-  const menu = options > 0 ? Math.max(1, Math.min(AUTOCOMPLETE_ROWS, options, available - rows)) : 0
-  return { padding, textarea, menu, images: imageRows, rows: rows + menu + imageRows }
-}
-
-type Mention = Extract<RunPromptPart, { type: "file" | "agent" | "skill" }>
-
-type Auto = RunFooterMenuItem & {
-  kind: "mention"
-  value: string
-  part: Mention
-  directory?: boolean
-}
-
-type SlashOption = RunFooterMenuItem & {
-  kind: "slash"
-  name: string
-  action?: "editor" | "settings"
-}
-
-type PromptOption = Auto | SlashOption
-
-type MenuMode = false | "mention" | "slash"
-
-type PromptInput = {
-  directory: Accessor<string>
-  findFiles: (query: string) => Promise<string[]>
-  agents: Accessor<RunAgent[]>
-  references: Accessor<RunReference[]>
-  commands: Accessor<RunCommand[] | undefined>
-  state: Accessor<FooterState>
-  view: Accessor<string>
-  prompt: Accessor<boolean>
-  width: Accessor<number>
-  statusRows: Accessor<number>
-  theme: Accessor<RunFooterTheme>
-  mono: Accessor<boolean>
-  imagePreview?: boolean
-  clipboard?: Pick<ClipboardService, "read">
-  history?: Accessor<RunPrompt[]>
-  queuedPrompts: Accessor<FooterQueuedPrompt[]>
-  onQueuedPromptSteer: (inboxID: string) => Promise<boolean>
-  onSubmit: (input: RunPrompt) => boolean | Promise<boolean>
-  onCycle: () => void
-  onInterrupt: () => boolean
-  onEditorOpen: (input: { value: string }) => Promise<string | undefined>
-  onInputClear: () => void
-  onExitRequest?: () => boolean
-  onExit: () => void
-  onSettings: () => void
-  onRows: (rows: number) => void
-  onStatus: (text: string) => void
-}
-
-export type PromptState = {
-  placeholder: Accessor<StyledText | string>
-  shell: Accessor<boolean>
-  visible: Accessor<boolean>
-  options: Accessor<PromptOption[]>
-  selected: Accessor<number>
-  offset: Accessor<number>
-  rows: Accessor<number>
-  images: Accessor<ReadonlyArray<{ uri: string }>>
-  layout: Accessor<ReturnType<typeof footerPromptLayout>>
-  requestExit: () => boolean
-  onSubmit: () => void
-  submitText: (text: string) => void
-  openEditor: (input?: { value?: string }) => Promise<void>
-  onKeyDown: (event: KeyEvent) => void
-  onPaste: (event: PasteEvent) => Promise<void>
-  onContentChange: () => void
-  onSizeChange: () => void
-  current: () => RunPrompt
-  replacePrompt: (prompt: RunPrompt, cursor?: number) => void
-  bind: (area?: TextareaRenderable) => void
-}
-
-function emptyPrompt(shell: boolean): RunPrompt {
-  return shell ? { text: "", parts: [], mode: "shell" } : { text: "", parts: [] }
-}
-
-function parseSlashCommand(text: string, commands: RunCommand[] | undefined) {
-  const head = parseSlashHead(text)
-  if (!head || head.name.length === 0) {
-    return { type: "none" as const }
-  }
-
-  if (!commands) {
-    return { type: "pending" as const }
-  }
-
-  const item = commands.find((entry) => entry.name === head.name)
-  if (!item) {
-    return { type: "none" as const }
-  }
-
-  return {
-    type: "command" as const,
-    command: { name: head.name, arguments: head.arguments, ...(item.source ? { source: item.source } : {}) },
-  }
-}
-
-export function selectedCommand(text: string, command: RunPrompt["command"]) {
-  if (!command) {
-    return
-  }
-
-  const head = parseSlashHead(text)
-  if (!head || head.name !== command.name) {
-    return
-  }
-
-  return {
-    name: command.name,
-    arguments: head.arguments,
-    ...(command.source ? { source: command.source } : {}),
-  }
-}
-
-export function RunPromptBody(props: {
-  theme: () => RunFooterTheme
-  background: () => ColorInput
-  rail: () => ColorInput
-  mono: boolean
-  cursorStyle: RunTuiConfig["cursor"]
-  placeholder: () => StyledText | string
-  onSubmit: () => void
-  onKeyDown: (event: KeyEvent) => void
-  onPaste: (event: PasteEvent) => Promise<void>
-  images: Accessor<ReadonlyArray<{ uri: string }>>
-  layout: Accessor<ReturnType<typeof footerPromptLayout>>
-  onContentChange: () => void
-  onSizeChange: () => void
-  bind: (area?: TextareaRenderable) => void
-}) {
-  const renderer = useRenderer()
-  let area: TextareaRenderable | undefined
-  let pasteTick: ReturnType<typeof setTimeout> | undefined
-
-  const refreshPasteLayout = () => {
-    if (pasteTick) {
-      clearTimeout(pasteTick)
-    }
-
-    pasteTick = setTimeout(() => {
-      pasteTick = undefined
-      if (!area || area.isDestroyed) {
-        return
-      }
-
-      // Paste can leave the textarea layout stale until the next edit.
-      area.invalidateIntrinsicSize()
-      renderer.requestRender()
-      void renderer
-        .idle()
-        .then(() => {
-          if (!area || area.isDestroyed) {
-            return
-          }
-
-          props.onContentChange()
-        })
-        .catch(() => {})
-    }, 0)
-  }
-
-  onMount(() => {
-    props.bind(area)
-  })
-
-  onCleanup(() => {
-    if (pasteTick) {
-      clearTimeout(pasteTick)
-    }
-    props.bind(undefined)
-  })
-
-  return (
-    <box width="100%" paddingTop={props.layout().padding} paddingBottom={props.layout().padding}>
-      <box
-        border={["left"]}
-        borderColor={props.rail()}
-        customBorderChars={{ ...EmptyBorder, vertical: props.mono ? "|" : "┃" }}
-        paddingLeft={1}
-        paddingRight={2}
-        onSizeChange={props.onSizeChange}
-      >
-        <Show when={props.layout().images > 0}>
-          <box width="100%" height={props.layout().images} flexDirection="row" gap={1}>
-            <For
-              each={props
-                .images()
-                .slice(0, 3)
-                .map((image) => image.uri)}
-            >
-              {(image, index) => {
-                const [failed, setFailed] = createSignal(false)
-                return (
-                  <box width={props.layout().images * 2} height="100%" flexShrink={1}>
-                    <Show when={!failed()} fallback={<text fg={props.theme().muted}>Aucun aperçu</text>}>
-                      <image
-                        id={`mini-prompt-image-${index()}`}
-                        source={image}
-                        fit="fit"
-                        protocol="auto"
-                        width="100%"
-                        height="100%"
-                        onError={() => setFailed(true)}
-                      />
-                    </Show>
-                  </box>
-                )
-              }}
-            </For>
-            <Show when={props.images().length > 3}>
-              <text fg={props.theme().muted} wrapMode="none" truncate>
-                +{props.images().length - 3} more
-              </text>
-            </Show>
-          </box>
-        </Show>
-        <textarea
-          width="100%"
-          minHeight={TEXTAREA_MIN_ROWS}
-          maxHeight={props.layout().textarea}
-          wrapMode="word"
-          placeholder={props.placeholder()}
-          placeholderColor={props.theme().muted}
-          textColor={props.theme().text}
-          focusedTextColor={props.theme().text}
-          backgroundColor={props.background()}
-          focusedBackgroundColor={props.background()}
-          cursorColor={props.theme().text}
-          cursorStyle={props.cursorStyle}
-          onSubmit={props.onSubmit}
-          onKeyDown={props.onKeyDown}
-          onPaste={(event) => {
-            void props.onPaste(event).finally(refreshPasteLayout)
-          }}
-          onContentChange={props.onContentChange}
-          ref={(next) => {
-            area = next
-          }}
-        />
-      </box>
-    </box>
-  )
-}
+export {
+  TEXTAREA_MIN_ROWS,
+  PROMPT_MAX_ROWS,
+  footerPromptLayout,
+  selectedCommand,
+  RunPromptBody,
+  type PromptState,
+} from "./footer.prompt-view"
 
 export function createPromptState(input: PromptInput): PromptState {
   const renderer = useRenderer()
@@ -392,6 +120,9 @@ export function createPromptState(input: PromptInput): PromptState {
   const images = createMemo(() =>
     (deduplicatePromptImages(attachments()) ?? []).filter((file) => file.uri.startsWith("data:image/")),
   )
+  const imageParts = createMemo(() =>
+    images().map((file) => ({ type: "file" as const, url: file.uri, filename: file.name })),
+  )
   let clipboard: OwnedClipboardService | undefined
   let pasteQueue: Promise<void> | undefined
   let applyingPaste = false
@@ -409,184 +140,18 @@ export function createPromptState(input: PromptInput): PromptState {
     draft = value ? { ...draft, mode: "shell" } : { text: draft.text, parts: structuredClone(draft.parts) }
   }
 
-  const width = createMemo(() => Math.max(0, input.width() - (input.width() < FOOTER_COMPACT_WIDTH ? 2 : 4)))
-  const agents = createMemo<Auto[]>(() => {
-    return input
-      .agents()
-      .filter((item) => !item.hidden && item.mode !== "primary")
-      .map((item) => ({
-        kind: "mention",
-        display: "@" + item.name,
-        value: item.id,
-        part: {
-          type: "agent",
-          name: item.id,
-          source: {
-            start: 0,
-            end: 0,
-            value: "",
-          },
-        },
-      }))
-  })
-  const references = createMemo<Auto[]>(() => {
-    return input.references().map((item) => ({
-      kind: "mention",
-      display: "@" + item.name,
-      value: item.name,
-      description: item.description ?? (item.source.type === "git" ? item.source.repository : item.source.path),
-      part: {
-        type: "file",
-        mime: "application/x-directory",
-        filename: item.name,
-        url: pathToFileURL(item.path).href,
-        source: {
-          type: "file",
-          path: item.name,
-          text: {
-            start: 0,
-            end: 0,
-            value: "",
-          },
-        },
-      },
-    }))
-  })
-  const [fileResults] = createResource(
+  const { options, layout, menu } = createPromptOptions({
+    input,
+    renderer,
+    term,
     query,
-    async (value) => {
-      if (!visible() || mode() !== "mention") {
-        return []
-      }
-
-      const next = parseFileLineRange(value)
-      const list = await input.findFiles(next.base)
-      return list.map((item): Auto => {
-        const url = pathToFileURL(path.resolve(input.directory(), item))
-        let filename = item
-        if (next.lineRange && !item.endsWith("/")) {
-          filename = `${item}#${next.lineRange.startLine}${next.lineRange.endLine === undefined ? "-" : next.lineRange.endLine !== next.lineRange.startLine ? `-${next.lineRange.endLine}` : ""}`
-          url.searchParams.set("start", String(next.lineRange.startLine))
-          if (next.lineRange.endLine !== undefined) {
-            url.searchParams.set("end", String(next.lineRange.endLine))
-          }
-        }
-
-        return {
-          kind: "mention",
-          display: "@" + filename,
-          value: filename,
-          directory: item.endsWith("/"),
-          part: {
-            type: "file",
-            mime: item.endsWith("/") ? "application/x-directory" : "text/plain",
-            filename,
-            url: url.href,
-            source: {
-              type: "file",
-              path: item,
-              text: {
-                start: 0,
-                end: 0,
-                value: "",
-              },
-            },
-          },
-        }
-      })
-    },
-    { initialValue: [] as Auto[] },
-  )
-  const files = createMemo(() =>
-    fileResults().map((item) => {
-      const parts = item.value.split("/")
-      const paths = parts
-        .slice(0, item.directory ? -1 : undefined)
-        .map((_, index) => "@" + parts.slice(index).join("/"))
-      return { ...item, display: paths.find((value) => stringWidth(value) <= width()) ?? paths.at(-1) ?? item.display }
-    }),
-  )
-  const mentionOptions = createMemo(() => [...agents(), ...files(), ...references()])
-  const slashOptions = createMemo<SlashOption[]>(() => {
-    const builtins = [
-      {
-        kind: "slash",
-        action: "editor" as const,
-        name: "editor",
-        display: "/editor",
-        description: "composer dans votre éditeur externe",
-      } satisfies SlashOption,
-      {
-        kind: "slash",
-        action: "settings" as const,
-        name: "settings",
-        display: "/settings",
-        description: "configurer la sortie de transcription Mini",
-      } satisfies SlashOption,
-      {
-        kind: "slash",
-        name: "new",
-        display: "/new",
-        description: "démarrer une nouvelle session",
-      } satisfies SlashOption,
-      {
-        kind: "slash",
-        name: "compact",
-        display: "/compact",
-        description: "compacter le contexte ancien pour libérer de l’espace",
-      } satisfies SlashOption,
-      ...EXIT_COMMANDS.map(
-        (name) => ({ kind: "slash", name, display: `/${name}`, description: "fermer mAI Code" }) satisfies SlashOption,
-      ),
-    ]
-    const hidden = new Set(builtins.map((item) => item.name))
-    return [
-      ...(input.commands() ?? [])
-        .filter((item) => !hidden.has(item.name))
-        .map(
-          (item) =>
-            ({
-              kind: "slash",
-              name: item.name,
-              display: `/${item.name}${item.source === "mcp" ? ":mcp" : ""}`,
-              description: item.description,
-            }) satisfies SlashOption,
-        ),
-      ...builtins,
-    ].sort((a, b) => a.display.localeCompare(b.display))
+    visible,
+    mode,
+    lines,
+    statusRows,
+    shell,
+    images: imageParts,
   })
-  const options = createMemo<PromptOption[]>(() => {
-    const mixed: PromptOption[] = mode() === "slash" ? slashOptions() : mentionOptions()
-    if (!query()) {
-      return mixed
-    }
-
-    const next = stripFileLineRange(query())
-    if (mode() === "mention") {
-      return [
-        ...fuzzysort.go(next, agents(), { keys: ["value", "display", "description"] }).map((item) => item.obj),
-        ...files(),
-        ...fuzzysort.go(next, references(), { keys: ["value", "display", "description"] }).map((item) => item.obj),
-      ]
-    }
-
-    return fuzzysort
-      .go(next, mixed, {
-        keys: [(item) => (item.kind === "mention" ? item.value : item.name).trimEnd(), "display", "description"],
-      })
-      .map((item) => item.obj)
-  })
-  const layout = createMemo(() => {
-    term()
-    return footerPromptLayout(
-      renderer.terminalHeight,
-      lines(),
-      visible() ? Math.max(1, options().length) : 0,
-      statusRows(),
-      input.imagePreview === true && !input.mono() && !shell() && images().length > 0,
-    )
-  })
-  const menu = createFooterMenuState({ count: () => options().length, limit: () => Math.max(1, layout().menu) })
 
   const hide = () => {
     setMode(false)
@@ -1056,7 +621,13 @@ export function createPromptState(input: PromptInput): PromptState {
 
       const cursor = area.cursorOffset
       const head = parseSlashHead(area.plainText)
-      const local = !shell() && (next.name === "new" || isExitCommand(`/${next.name}`))
+      const local =
+        !shell() &&
+        (next.name === "new" ||
+          isExitCommand(`/${next.name}`) ||
+          isUsageCommand(`/${next.name}`) ||
+          isLoginCommand(`/${next.name}`) ||
+          isLogoutCommand(`/${next.name}`))
       const separator = !shell() && !local && head && /\s/.test(area.plainText[head.end] ?? "") ? "" : " "
       const text = `/${next.name}${separator}`
 
@@ -1384,7 +955,10 @@ export function createPromptState(input: PromptInput): PromptState {
         isNewCommand(next.text) ||
         isCompactCommand(next.text) ||
         isExitCommand(next.text) ||
-        next.text.trim().toLowerCase() === "/settings")
+        isUsageCommand(next.text) ||
+        isLoginCommand(next.text) ||
+        isLogoutCommand(next.text) ||
+        isSettingsCommand(next.text))
     ) {
       input.onStatus("this prompt cannot be queued")
       return
@@ -1394,7 +968,7 @@ export function createPromptState(input: PromptInput): PromptState {
       return
     }
 
-    if (!command && next.mode !== "shell" && next.text.trim().toLowerCase() === "/settings") {
+    if (!command && next.mode !== "shell" && isSettingsCommand(next.text)) {
       resetDraft()
       input.onSettings()
       return

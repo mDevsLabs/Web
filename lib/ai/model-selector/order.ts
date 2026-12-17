@@ -18,9 +18,19 @@ import { MAI_PROVIDER_KEY, resolveProviderKey } from "./provider";
 import type { SharedModel } from "./types";
 
 /**
- * Modèles de la génération mAI-2.5, mis en avant et marqués « Recommandé ».
- *
- * L'ordre est explicite : Opal (phare), Apex (audit/code), Omni (quotidien).
+ * Modèles de la génération mAI-3 (Cloud 1M et OSS 256K), mis en avant et marqués « Recommandé ».
+ */
+export const MAI_3_MODEL_IDS = [
+  "mai-3-opal",
+  "mai-3-apex",
+  "mai-3-omni",
+  "mai-3-oss",
+  "mai-3-coder-oss",
+  "mai-3-omni-oss",
+] as const;
+
+/**
+ * Modèles de la génération mAI-2.5, conservés juste après mAI-3.
  */
 export const MAI_2_5_MODEL_IDS = [
   "mai-2.5-opal",
@@ -29,8 +39,8 @@ export const MAI_2_5_MODEL_IDS = [
 ] as const;
 
 /**
- * Les deux modèles de la génération précédente mAI-2, conservés juste après
- * mAI-2.5 mais sans le label « Recommandé ».
+ * Les deux modèles de la génération mAI-2, conservés après mAI-2.5
+ * mais sans le label « Recommandé ».
  *
  * « mAI-2 » précède « mAI-2-Mini » par convention, pas par tri alphabétique.
  */
@@ -38,6 +48,7 @@ export const MAI_2_MODEL_IDS = ["mai-2", "mai-2-mini"] as const;
 
 /** Ordre de mise en avant des modèles phares mAI dans les listes. */
 const FEATURED_MAI_MODEL_IDS = [
+  ...MAI_3_MODEL_IDS,
   ...MAI_2_5_MODEL_IDS,
   ...MAI_2_MODEL_IDS,
 ] as const;
@@ -70,13 +81,12 @@ function instaboxMaiRank(modelId: string): number {
 /**
  * Le modèle porte-t-il le label « Recommandé » ?
  *
- * Seule la génération mAI-2.5 (Opal, Apex, Omni) est recommandée ; la
- * génération précédente mAI-2 / mAI-2-Mini n'est plus mise en avant par ce
- * badge. La comparaison ignore le préfixe fournisseur (`mdevslabs/...`).
+ * Seule la génération mAI-3 est recommandée ; les générations précédentes
+ * (mAI-2.5, mAI-2, mAI-1.5) restent actives sans ce badge.
  */
 export function isRecommendedModelId(modelId: string): boolean {
   const id = stripMaiPrefix(modelId);
-  return (MAI_2_5_MODEL_IDS as readonly string[]).includes(id);
+  return (MAI_3_MODEL_IDS as readonly string[]).includes(id);
 }
 
 export function isRecommendedModel(model: SharedModel): boolean {

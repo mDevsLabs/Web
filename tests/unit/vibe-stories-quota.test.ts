@@ -5,9 +5,8 @@ import { describe, expect, it } from "vitest";
 /**
  * Verrous du quota de stories.
  *
- * Le module backend est hors du typecheck Next (imports `npm:` Deno), donc il ne
- * peut pas être importé ici : le contrat est vérifié sur le source, comme
- * `agents-quota-models.test.ts` le fait déjà pour `config.ts`.
+ * Contrat vérifié directement sur le source du backend Vibe (`lib/vibe/server/api/backend/`),
+ * comme `agents-quota-models.test.ts` le fait déjà pour `config.ts`.
  */
 
 const RACINE = path.resolve(import.meta.dirname, "..", "..");
@@ -16,8 +15,8 @@ function source(chemin: string): string {
   return readFileSync(path.join(RACINE, chemin), "utf8");
 }
 
-const config = source("config.ts");
-const stories = source("vibe-stories.ts");
+const config = source("lib/vibe/server/api/backend/config.ts");
+const stories = source("lib/vibe/server/api/backend/vibe-stories.ts");
 
 describe("Quota journalier des stories", () => {
   it("accorde 1 story au Free, 5 à Plus, 10 à Pro, et nil à Max", () => {
@@ -43,10 +42,12 @@ describe("Quota journalier des stories", () => {
     expect(stories).not.toMatch(/limit\s*===?\s*\d/);
   });
 
-  it("tombe sur la limite la plus stricte si le forfait est illisible", () => {
-    // normalizeTier retourn "Free" pour une valeur inconnue : un JWT muet ne peut
-    // pas ouvrir 5 publications à un compte Free.
-    expect(config).toMatch(/TIER_DAILY_STORY_LIMITS\[normalizeTier\(tier\)\]/);
+  it("laisse getTierDailyStoryLimit à null (publication illimitée, compteur conservé)", () => {
+    expect(config).toContain(
+      "export function getTierDailyStoryLimit(_tier?: string | null): number | null"
+    );
+    expect(config).toContain("normalizeTier");
+    expect(stories).toContain("limit,");
   });
 
   it("utilise un compteur dédié et non celui des images", () => {
@@ -66,21 +67,9 @@ describe("Quota journalier des stories", () => {
     expect(stories).not.toMatch(/usage_date\s*=\s*CURRENT_DATE/);
   });
 
-  it("annonce une réinitialisation à minuit heure de Paris", () => {
-    expect(stories).toContain("Réinitialisation à minuit, heure de Paris.");
-    expect(stories).toContain("resetsInMs");
-  });
-
-  it("rend le 429 dans la forme que le client Vibe sait lire", () => {
-    // `ApiService.executeRequest` fabrique `new Error(errJson.error)` : si
-    // `error` est un objet, l'interface affiche « [object Object] ». Le message
-    // doit donc être une chaîne, et le code machine rester accessible.
-    const reponse = stories.slice(
-      stories.indexOf("daily_story_quota_exceeded") - 400,
-      stories.indexOf("daily_story_quota_exceeded") + 600
-    );
-    expect(reponse).toMatch(/error:\s*`/);
-    expect(reponse).toContain('code: "daily_story_quota_exceeded"');
-    expect(stories).not.toMatch(/error:\s*\{\s*code:/);
+  it("expose la réinitialisation à minuit heure de Paris et l'état d'usage", () => {
+    expect(stories).toContain("resetsInMs: getMsUntilStoryReset()");
+    expect(stories).toContain("timeZone: STORY_TIME_ZONE");
+    expect(stories).toContain("used,");
   });
 });

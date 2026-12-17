@@ -14,7 +14,7 @@ mAI-2-Mini est présenté dans le catalogue comme un modèle cloud accessible av
 ## Appel API
 
 ~~~sh
-curl https://mai.val.run/v1/chat/completions \
+curl https://mai-officiel.vercel.app/api/code/v1/chat/completions \
   -H "Authorization: Bearer $MAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{

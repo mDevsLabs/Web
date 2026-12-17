@@ -121,7 +121,7 @@ export const Plugin = {
         draft.namespace({
           name: "mai",
           description:
-            "Tools for managing mAI Code itself, such as working with sessions and worktrees, searching the available models, and reading MCP resources.",
+            "Tools for managing mAICLI itself, such as working with sessions and worktrees, searching the available models, and reading MCP resources.",
         })
         draft.add({
           name: "rename",

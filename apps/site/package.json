@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/site",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -14,14 +14,14 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "setup": "pnpm install --frozen-lockfile",
-    "reset:api": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-api",
-    "reset:mai": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-mai",
-    "reset:images": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-images",
-    "reset:all": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-all",
-    "reset:audio": "pnpm --dir ../.. exec tsx scripts/admin.ts --reset-audio",
-    "admin": "pnpm --dir ../.. exec tsx scripts/admin.ts",
-    "newsletter:send": "pnpm --dir ../.. exec tsx scripts/newsletter-send.ts",
-    "code:create": "pnpm --dir ../.. exec tsx scripts/admin.ts --codes"
+    "reset:api": "bun ../../scripts/admin.ts --reset-api",
+    "reset:mai": "bun ../../scripts/admin.ts --reset-mai",
+    "reset:images": "bun ../../scripts/admin.ts --reset-images",
+    "reset:all": "bun ../../scripts/admin.ts --reset-all",
+    "reset:audio": "bun ../../scripts/admin.ts --reset-audio",
+    "admin": "bun ../../scripts/admin.ts",
+    "newsletter:send": "bun ../../scripts/newsletter-send.ts",
+    "code:create": "bun ../../scripts/admin.ts --codes"
   },
   "dependencies": {
     "@mdevs/icons": "workspace:*",
@@ -39,7 +39,6 @@
     "react": "^19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.3.1",
-    "react-hot-toast": "^2.6.1",
     "react-markdown": "^10.1.0",
     "react-use": "^17.6.1",
     "recharts": "^3.11.3",

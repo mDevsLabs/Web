@@ -3,7 +3,7 @@ import { DESKTOP_NATIVE_FRENCH } from "@mdevs/mai-app/i18n/desktop-native"
 import { jumpList, jumpTask } from "./jump-list"
 import { setNativeTranslations } from "./translations"
 
-const program = "C:\\Program Files\\mAI Code\\mAI Code.exe"
+const program = "C:\\Program Files\\mAICLI\\mAICLI.exe"
 
 const tasks = () => jumpList(program).flatMap((category) => category.items ?? [])
 

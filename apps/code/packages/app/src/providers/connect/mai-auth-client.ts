@@ -1,7 +1,18 @@
+import { createSignal } from "solid-js"
 import { authTokenFromCredentials } from "@/runtime/server/api"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useServerSDK } from "@/runtime/server/client"
 import { useData } from "@/runtime/server/current"
+
+const [maiAuthSignedIn, setMaiAuthSignedIn] = createSignal(false)
+
+export function isMaiAuthSignedIn() {
+  return maiAuthSignedIn()
+}
+
+export function setMaiAuthSignedInState(authenticated: boolean) {
+  setMaiAuthSignedIn(authenticated)
+}
 
 export interface MaiAuthStatus {
   readonly ok?: boolean
@@ -43,6 +54,8 @@ export interface MaiAuthUsageSnapshot {
   readonly speech?: {
     readonly tokensUsed: number
     readonly limit: number
+    readonly requestsCount?: number
+    readonly transcriptionDailyMinutesLimit?: number
     readonly percent: number
     readonly resetAt?: string | null
   } | null
@@ -290,7 +303,7 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
         ok: false,
         status: 503,
         code: "server_unavailable",
-        message: "Local mAI Code server URL is unavailable.",
+        message: "Local mAICLI server URL is unavailable.",
       } as T
     }
     const headers = new Headers(init.headers)
@@ -314,7 +327,7 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
         ok: false,
         status: 503,
         code: "network_error",
-        message: `Unable to reach the local mAI Code server (${detail}).`,
+        message: `Unable to reach the local mAICLI server (${detail}).`,
       } as T
     }
     const text = await response.text().catch(() => "")
@@ -345,7 +358,7 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
       const fallbackMessage =
         typeof data.message === "string" && data.message.trim()
           ? data.message
-          : `mAI Code server error (HTTP ${response.status}). Check that the local server is running.`
+          : `mAICLI server error (HTTP ${response.status}). Check that the local server is running.`
       data = {
         ...data,
         ok: data.ok === undefined ? false : data.ok,
@@ -361,7 +374,14 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
   }
 
   return {
-    status: () => request<MaiAuthStatus>("/mai-auth/status"),
+    syncRuntimeCatalog: reloadCatalog,
+    status: async () => {
+      const result = await request<MaiAuthStatus>("/mai-auth/status")
+      if (typeof result.authenticated === "boolean") {
+        setMaiAuthSignedIn(result.authenticated)
+      }
+      return result
+    },
     usage: () =>
       request<MaiAuthUsageSnapshot | { ok: false; status: number; code: string; message: string }>("/mai-auth/usage"),
     login: async (identifier: string, password: string) => {
@@ -369,7 +389,10 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
         method: "POST",
         body: JSON.stringify({ identifier, password }),
       })
-      if (result.ok && result.status === "authenticated") await reloadCatalog()
+      if (result.ok && result.status === "authenticated") {
+        setMaiAuthSignedIn(true)
+        await reloadCatalog()
+      }
       return result
     },
     verifyLogin: async (email: string, code: string) => {
@@ -377,7 +400,10 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
         method: "POST",
         body: JSON.stringify({ email, code }),
       })
-      if (result.ok && result.status === "authenticated") await reloadCatalog()
+      if (result.ok && result.status === "authenticated") {
+        setMaiAuthSignedIn(true)
+        await reloadCatalog()
+      }
       return result
     },
     verifyTotp: async (totpChallengeToken: string, code: string) => {
@@ -385,7 +411,10 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
         method: "POST",
         body: JSON.stringify({ totpChallengeToken, code }),
       })
-      if (result.ok && result.status === "authenticated") await reloadCatalog()
+      if (result.ok && result.status === "authenticated") {
+        setMaiAuthSignedIn(true)
+        await reloadCatalog()
+      }
       return result
     },
     register: (email: string, username: string, password: string) =>
@@ -398,7 +427,10 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
         method: "POST",
         body: JSON.stringify({ email, username, password, code }),
       })
-      if (result.ok && result.status === "authenticated") await reloadCatalog()
+      if (result.ok && result.status === "authenticated") {
+        setMaiAuthSignedIn(true)
+        await reloadCatalog()
+      }
       return result
     },
     resendCode: (email: string, action: "login" | "register") =>
@@ -408,9 +440,24 @@ export function createMaiAccountClient(deps: MaiAccountClientDeps) {
       }),
     logout: async () => {
       const result = await request<{ ok: boolean; message?: string }>("/mai-auth/logout", { method: "POST" })
+      if (result.ok !== false) {
+        setMaiAuthSignedIn(false)
+      }
       await reloadCatalog()
       return result
     },
+    updateCli: (payload?: { readonly action?: "check" | "apply"; readonly target?: string }) =>
+      request<{
+        readonly ok: boolean
+        readonly status?: string
+        readonly embedded?: boolean
+        readonly canAutoUpdate?: boolean
+        readonly command?: string
+        readonly message?: string
+      }>("/mai-auth/update", {
+        method: "POST",
+        body: JSON.stringify(payload ?? { action: "check" }),
+      }),
     catalog: () =>
       request<{
         readonly ok: boolean

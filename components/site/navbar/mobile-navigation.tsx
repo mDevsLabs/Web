@@ -2,26 +2,21 @@
 
 import {
   ChevronDownIcon as ChevronDown,
-  CloudIcon as Cloud,
   DownloadIcon as Download,
-  GaugeIcon as Gauge,
-  ImageIcon,
-  UserRoundIcon as UserRound,
-  Volume2Icon as Volume2,
+  LogOutIcon as LogOut,
 } from "@mdevs/icons";
 import { useState } from "react";
-import { handleAccountAnchorClick } from "@/components/site/navbar/account-anchor";
 import {
   checkLinkActive,
   checkSubActive,
   navLinks,
 } from "@/components/site/navbar/navigation-config";
 import { SocialLinks } from "@/components/site/navbar/social-links";
-import { StorageMeter } from "@/components/site/navbar/storage-meter";
 import type { NavbarAccount } from "@/components/site/navbar/use-navbar-account";
 import { HostLink, Link } from "@/components/site/router";
 import { Sheet } from "@/components/site/sheet";
 import { PageSearch } from "@/components/site/ui/search-bar";
+import { toast } from "@/components/site/ui/toast-provider";
 
 interface MobileNavigationProps {
   account: NavbarAccount;
@@ -40,7 +35,6 @@ export function MobileNavigation({
   const [activeNestedSubmenu, setActiveNestedSubmenu] = useState<string | null>(
     null
   );
-  const AccountLink = account.isAuthenticated ? Link : HostLink;
 
   const toggleSubmenu = (name: string) => {
     setActiveSubmenu((current) => (current === name ? null : name));
@@ -71,7 +65,7 @@ export function MobileNavigation({
                 <Link
                   className={`flex-1 px-4 py-3 text-sm font-semibold transition-colors flex items-center gap-2 rounded-2xl ${
                     isActive
-                      ? "bg-purple-50 text-purple-600"
+                      ? "bg-zinc-50 text-zinc-900"
                       : "text-slate-700 hover:bg-black/5 hover:text-slate-900"
                   }`}
                   href={link.href}
@@ -107,7 +101,7 @@ export function MobileNavigation({
                           <Link
                             className={`flex-1 px-4 py-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-between ${
                               isSubActive
-                                ? "bg-purple-50 text-purple-600"
+                                ? "bg-zinc-50 text-zinc-900"
                                 : "text-slate-600 hover:bg-black/5 hover:text-slate-900"
                             }`}
                             href={subitem.href}
@@ -115,7 +109,7 @@ export function MobileNavigation({
                           >
                             <span>{subitem.name}</span>
                             {pathname === subitem.href && (
-                              <span className="w-2 h-2 rounded-full bg-purple-500" />
+                              <span className="w-2 h-2 rounded-full bg-zinc-700" />
                             )}
                           </Link>
                           {hasNested && (
@@ -134,12 +128,12 @@ export function MobileNavigation({
                         </div>
 
                         {hasNested && isNestedOpen && (
-                          <div className="pl-4 pr-2 py-1 flex flex-col gap-1 border-l-2 border-purple-200 ml-3 my-1">
+                          <div className="pl-4 pr-2 py-1 flex flex-col gap-1 border-l-2 border-zinc-200 ml-3 my-1">
                             {subitem.subitems?.map((nested) => (
                               <Link
                                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center justify-between ${
                                   pathname === nested.href
-                                    ? "bg-purple-100/60 text-purple-700 font-semibold"
+                                    ? "bg-zinc-100/60 text-zinc-800 font-semibold"
                                     : "text-slate-600 hover:bg-black/5"
                                 }`}
                                 href={nested.href}
@@ -170,106 +164,27 @@ export function MobileNavigation({
           Télécharger
         </Link>
 
-        <AccountLink
-          className={`mt-2 px-4 py-3 rounded-2xl text-sm font-semibold transition-colors flex items-center gap-3 ${
-            pathname.startsWith("/account")
-              ? "bg-purple-50 text-purple-600"
-              : "text-slate-700 hover:bg-black/5"
-          }`}
-          href={
-            account.isAuthenticated ? account.accountHref : account.authHref
-          }
-          onClick={() => onOpenChange(false)}
-        >
-          {account.user?.avatarUrl ? (
-            <img
-              alt="Avatar"
-              className="w-8 h-8 rounded-full object-cover bg-white ring-1 ring-black/10 shadow-sm"
-              src={account.user.avatarUrl}
-            />
-          ) : account.accountInitials ? (
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 text-white text-xs font-bold flex items-center justify-center shadow-sm">
-              {account.accountInitials}
-            </span>
-          ) : (
-            <UserRound className="w-5 h-5" />
-          )}
-          <span className="flex flex-col">
-            <span>
-              {account.loading
-                ? "Compte…"
-                : account.isAuthenticated
-                  ? account.accountLabel
-                  : "Se connecter"}
-            </span>
-            {account.isAuthenticated && account.user?.tier && (
-              <span className="text-[11px] font-medium text-slate-500">
-                Forfait {account.user.tier}
-              </span>
-            )}
-          </span>
-        </AccountLink>
-
-        {account.isAuthenticated && (
-          <div className="flex flex-col gap-1.5 mt-1">
-            <Link
-              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
-              href="/account#usage-mai"
-              onClick={() => {
-                onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-mai");
-              }}
-            >
-              <Gauge className="w-4 h-4 text-purple-600" />
-              <span>Utilisation de l&apos;IA</span>
-            </Link>
-            <Link
-              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
-              href="/account#usage-images"
-              onClick={() => {
-                onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-images");
-              }}
-            >
-              <ImageIcon className="w-4 h-4 text-purple-600" />
-              <span>Génération d&apos;images</span>
-            </Link>
-            <Link
-              className="px-4 py-2.5 mx-1 rounded-2xl text-xs font-bold text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors flex items-center gap-2.5 bg-black/[0.02]"
-              href="/account#usage-audio"
-              onClick={() => {
-                onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-audio");
-              }}
-            >
-              <Volume2 className="w-4 h-4 text-purple-600" />
-              <span>Création d&apos;audio</span>
-            </Link>
-            <Link
-              className="px-4 py-2.5 mx-1 rounded-2xl bg-purple-50/50 border border-purple-100/60 space-y-1.5 hover:bg-purple-50 transition-colors block"
-              href="/account#usage-cloud"
-              onClick={() => {
-                onOpenChange(false);
-                handleAccountAnchorClick(pathname, "usage-cloud");
-              }}
-            >
-              <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-                <div className="flex items-center gap-2">
-                  <Cloud className="w-3.5 h-3.5 text-purple-600" />
-                  <span>Stockage Cloud</span>
-                </div>
-                <span className="text-[11px] font-extrabold text-purple-700">
-                  {account.storagePercent}%
-                </span>
-              </div>
-              <StorageMeter
-                limit={account.storageLimit}
-                percent={account.storagePercent}
-                used={account.storageUsed}
-                variant="mobile"
-              />
-            </Link>
-          </div>
+        {account.isAuthenticated ? (
+          <button
+            className="mt-2 flex items-center justify-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 transition-colors hover:bg-red-100"
+            onClick={() => {
+              onOpenChange(false);
+              account.logout();
+              toast.success("Déconnecté avec succès");
+            }}
+            type="button"
+          >
+            <LogOut className="w-4 h-4" />
+            Se déconnecter
+          </button>
+        ) : (
+          <HostLink
+            className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-zinc-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-700"
+            href={account.authHref}
+            onClick={() => onOpenChange(false)}
+          >
+            Connexion
+          </HostLink>
         )}
 
         <SocialLinks variant="mobile" />

@@ -118,15 +118,15 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
         {/* Bouton mAI Assistant avec gradient verre dépoli */}
         <motion.button
           aria-label="Ouvrir l'assistant mAI"
-          className="w-10 h-10 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-purple-500/35 text-purple-300 shadow-xl flex items-center justify-center transition-all hover:brightness-110 active:border-purple-400 group relative touch-manipulation"
+          className="w-10 h-10 rounded-2xl bg-zinc-950/85 backdrop-blur-xl border border-zinc-400/35 text-zinc-200 shadow-xl flex items-center justify-center transition-all hover:brightness-110 active:border-zinc-400 group relative touch-manipulation"
           onClick={handleMAIClick}
           title="Assistant mAI"
           transition={{ damping: 22, stiffness: 500, type: "spring" }}
           whileTap={animationsEnabled ? { scale: 0.85 } : undefined}
         >
           <Sparkles className="w-4 h-4 transition-transform group-hover:rotate-12" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-purple-500 animate-ping opacity-75 pointer-events-none" />
-          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-purple-500 pointer-events-none" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-zinc-500 animate-ping opacity-75 pointer-events-none" />
+          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-zinc-500 pointer-events-none" />
         </motion.button>
 
         {/* Bouton Principal : Créer / Composer une Vibe */}

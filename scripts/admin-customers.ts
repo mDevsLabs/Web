@@ -180,10 +180,6 @@ async function handleViewCustomerDetails(rl: readline.Interface) {
     const u = users[0];
 
     // Récupération des statistiques annexes
-    const [devicesCount] = (await sql`
-      SELECT COUNT(*)::int AS count FROM connected_devices WHERE user_id = ${u.id}::text;
-    `) as any[];
-
     const [keysCount] = (await sql`
       SELECT COUNT(*)::int AS count FROM mprojects_api_keys
       WHERE user_id = ${u.id}::text OR user_id = ${u.username} OR user_id = ${u.email};
@@ -207,9 +203,6 @@ async function handleViewCustomerDetails(rl: readline.Interface) {
     console.log(`  🛡️  Statut du compte : ${badgeBlocked(u.is_blocked)}`);
     console.log(
       `  🔔 Notif de Quota   : ${u.notify_limits ? "🟢 Activées" : "⚪ Désactivées"}`
-    );
-    console.log(
-      `  📱 Sessions actives : ${devicesCount?.count ?? 0} appareil(s) connecté(s)`
     );
     console.log(
       `  🔑 Clés d'API       : ${keysCount?.count ?? 0} clé(s) générée(s)`
@@ -370,10 +363,6 @@ async function handleToggleBlockCustomer(rl: readline.Interface) {
       // Le blocage doit invalider les JWT DÉJÀ émis, pas seulement empêcher
       // une prochaine connexion : `token_version` est la version portée par
       // chaque jeton (`ver`), et un ancien jeton ne la reconnaît plus.
-      await sql`
-        DELETE FROM connected_devices
-        WHERE user_id = ${current.id}::text;
-      `;
       console.log(
         `\n${c.brightGreen}✅ Le client ${c.bold}${current.username}${c.reset} (${current.email}) a été ${c.bold}⛔ BLOQUÉ${c.reset} et toutes ses sessions actives ont été révoquées.\n`
       );
@@ -425,7 +414,7 @@ async function handleDeleteCustomer(rl: readline.Interface) {
     console.log(
       `Vous allez supprimer le compte de : ${current.username} (${current.email})`
     );
-    console.log("Seront supprimés : clés API, appareils, quotas et profil.");
+    console.log("Seront supprimés : clés API, quotas et profil.");
 
     const confirm = (
       await rl.question(
@@ -436,7 +425,6 @@ async function handleDeleteCustomer(rl: readline.Interface) {
       .toUpperCase();
 
     if (confirm === "OUI" || confirm === "O" || confirm === "YES") {
-      await sql`DELETE FROM connected_devices WHERE user_id = ${current.id}::text;`;
       await sql`DELETE FROM mprojects_api_keys WHERE user_id = ${current.id}::text OR user_id = ${current.username} OR user_id = ${current.email};`;
       await sql`DELETE FROM weekly_usage WHERE user_id = ${current.id}::text;`;
       await sql`DELETE FROM weekly_speech_usage WHERE user_id = ${current.id}::text;`;

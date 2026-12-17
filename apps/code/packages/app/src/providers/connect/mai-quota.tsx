@@ -110,36 +110,30 @@ export const MaiQuotaSections: Component<{
         compact={props.compact}
       />
 
-      <Show when={props.usage.images && props.usage.images.dailyLimit > 0}>
-        <MaiQuotaRow
-          title="Génération d'images"
-          tierLabel={tierLabel()}
-          percent={props.usage.images!.percent}
-          resetLabel={imagesReset() ? `Réinitialisation automatique : ${imagesReset()}` : null}
-          dangerAt={100}
-          compact={props.compact}
-        />
-      </Show>
+      <MaiQuotaRow
+        title={`Génération d'images (${props.usage.images?.usedToday ?? 0} / ${props.usage.images?.dailyLimit ?? 0})`}
+        tierLabel={tierLabel()}
+        percent={props.usage.images?.percent ?? 0}
+        resetLabel={imagesReset() ? `Réinitialisation automatique : ${imagesReset()}` : "Réinitialisation quotidienne"}
+        dangerAt={100}
+        compact={props.compact}
+      />
 
-      <Show when={props.usage.speech && props.usage.speech.limit > 0}>
-        <MaiQuotaRow
-          title="Création d'audio"
-          tierLabel={tierLabel()}
-          percent={props.usage.speech!.percent}
-          resetLabel={speechReset() ? `Réinitialisation hebdomadaire : ${speechReset()}` : null}
-          compact={props.compact}
-        />
-      </Show>
+      <MaiQuotaRow
+        title={`Audio & Synthèse vocale (${props.usage.speech?.requestsCount ?? 0} req${typeof props.usage.speech?.transcriptionDailyMinutesLimit === "number" ? ` · ${props.usage.speech.transcriptionDailyMinutesLimit} min/j` : ""})`}
+        tierLabel={tierLabel()}
+        percent={props.usage.speech?.percent ?? 0}
+        resetLabel={speechReset() ? `Réinitialisation hebdomadaire : ${speechReset()}` : null}
+        compact={props.compact}
+      />
 
-      <Show when={props.usage.storage && props.usage.storage.bytesLimit > 0}>
-        <MaiQuotaRow
-          title="Stockage cloud"
-          tierLabel={`${props.usage.storage!.filesCount} fichier${props.usage.storage!.filesCount > 1 ? "s" : ""}`}
-          percent={props.usage.storage!.percent}
-          dangerAt={props.usage.storage!.overLimit ? 0 : 90}
-          compact={props.compact}
-        />
-      </Show>
+      <MaiQuotaRow
+        title="Stockage cloud"
+        tierLabel={`${props.usage.storage?.filesCount ?? 0} fichier${(props.usage.storage?.filesCount ?? 0) > 1 ? "s" : ""}`}
+        percent={props.usage.storage?.percent ?? 0}
+        dangerAt={props.usage.storage?.overLimit ? 0 : 90}
+        compact={props.compact}
+      />
     </div>
   )
 }

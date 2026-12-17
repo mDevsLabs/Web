@@ -1,5 +1,5 @@
 /**
- * Résolution de la base d'API mAI Code.
+ * Résolution de la base d'API mAICLI.
  *
  * Toutes les requêtes passent exclusivement par les routes Next.js /api/code/*
  * de la plateforme mAI (aucun appel à l'ancien backend Val Town).

@@ -386,7 +386,7 @@ async function handleTokenAccounting(params: {
   dataStream: any;
   usage: any;
   chatId: string;
-  chatMode: "chat" | "agent";
+  chatMode: "chat" | "agent" | "plan";
   chatProjectId: string | null;
   chatModel: string;
   email: string;

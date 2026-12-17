@@ -1,32 +1,14 @@
 "use client";
 
-import { CloudIcon as Cloud, GaugeIcon as Gauge, ImageIcon, KeyRoundIcon as KeyRound, MonitorIcon as Monitor, RefreshCwIcon as RefreshCw, SparklesIcon as Sparkles, UserIcon as User, Volume2Icon as Volume2 } from "@mdevs/icons";
-import type { IconProps } from "@mdevs/icons";
+import { ExternalLinkIcon as ExternalLink, MonitorIcon as Monitor, UserIcon as User } from "@mdevs/icons";
 
-export const ACCOUNT_SECTION_IDS = [
-  "profil",
-  "usage-api",
-  "usage-images",
-  "usage-audio",
-  "usage-mai",
-  "usage-cloud",
-  "appareils",
-  "resets",
-  "upgrade-code",
-] as const;
+export const ACCOUNT_SECTION_IDS = ["profil", "appareils"] as const;
 
 export type AccountSectionId = (typeof ACCOUNT_SECTION_IDS)[number];
 
 const ITEMS: Array<{ id: AccountSectionId; label: string; icon: React.ComponentType<any> }> = [
   { id: "profil", label: "Profil & Paramètres", icon: User },
-  { id: "usage-api", label: "Usage API", icon: KeyRound },
-  { id: "usage-images", label: "Usage Images", icon: ImageIcon },
-  { id: "usage-audio", label: "Usage Audio", icon: Volume2 },
-  { id: "usage-mai", label: "Usage mAI", icon: Gauge },
-  { id: "usage-cloud", label: "Stockage Cloud", icon: Cloud },
   { id: "appareils", label: "Appareils Connectés", icon: Monitor },
-  { id: "resets", label: "Réinitialisations", icon: RefreshCw },
-  { id: "upgrade-code", label: "Activer un Code", icon: Sparkles },
 ];
 
 export function AccountNavigation({
@@ -47,17 +29,27 @@ export function AccountNavigation({
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
-              className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all whitespace-nowrap ${
+              className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
                 active
-                  ? "bg-purple-600 text-white shadow-md"
-                  : "bg-white/40 text-slate-600 hover:bg-white border border-slate-200/50"
+                  ? "bg-zinc-900 text-white shadow-md"
+                  : "bg-white/60 text-slate-700 hover:bg-white border border-slate-200/70"
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4 shrink-0" />
               {item.label}
             </button>
           );
         })}
+
+        <a
+          href="https://mai-officiel.vercel.app/settings?tab=usage"
+          target="_blank"
+          rel="noreferrer"
+          className="flex items-center justify-between gap-2 px-4 py-3 rounded-2xl text-xs font-bold text-slate-600 hover:text-zinc-800 bg-white/40 hover:bg-white border border-slate-200/60 transition-all whitespace-nowrap md:mt-2"
+        >
+          <span>Quotas dans mAI</span>
+          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+        </a>
       </nav>
     </aside>
   );

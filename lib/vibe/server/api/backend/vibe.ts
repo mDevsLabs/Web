@@ -1,16 +1,12 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
  * VIBE SOCIAL PLATFORM — API ADAPTER (vibe.ts)
  * Root orchestrator mounting all modular Vibe & mAI sub-routes
- * Compatible with https://mai.val.run (/v1/, /vibe/, /api/vibe/)
+ * Compatible with /v1/, /vibe/, /api/vibe/
  * ============================================================================
  */
 

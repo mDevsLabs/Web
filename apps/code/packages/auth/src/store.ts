@@ -47,6 +47,8 @@ export interface MaiImagesUsageMetrics {
 export interface MaiSpeechUsageMetrics {
   readonly tokensUsed: number
   readonly limit: number
+  readonly requestsCount?: number
+  readonly transcriptionDailyMinutesLimit?: number
   readonly percent: number
   readonly resetAt?: string | null
 }
@@ -656,6 +658,10 @@ export class MaiAuthClient {
           ? {
               tokensUsed: typeof rawSpeech.tokensUsed === "number" ? rawSpeech.tokensUsed : 0,
               limit: typeof rawSpeech.limit === "number" ? rawSpeech.limit : 0,
+              ...(typeof rawSpeech.requestsCount === "number" ? { requestsCount: rawSpeech.requestsCount } : {}),
+              ...(typeof rawSpeech.transcriptionDailyMinutesLimit === "number"
+                ? { transcriptionDailyMinutesLimit: rawSpeech.transcriptionDailyMinutesLimit }
+                : {}),
               percent:
                 typeof rawSpeech.percent === "number"
                   ? rawSpeech.percent

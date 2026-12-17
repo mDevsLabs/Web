@@ -26,6 +26,7 @@ import { Link } from "../ui/link"
 import { DIALOG_LIST_INSET, DialogHeader, DialogLayout, useDialog } from "../ui/dialog"
 import { DialogSelect } from "../ui/dialog-select"
 import { useToast } from "../ui/toast"
+import { formatProgressCells, ProgressBar } from "./progress-bar"
 import {
   formatDollars,
   formatReset,
@@ -241,6 +242,20 @@ export function DialogUsage() {
       }
     })()
     const category = `Compte mAI · Forfait ${tierName}`
+    const barText = (percent: number) => {
+      const cells = formatProgressCells({ ratio: pct(percent) / 100, width: 10 })
+      return `${"█".repeat(cells.full)}${cells.partial}${"░".repeat(cells.empty)}`
+    }
+    const aiPct = pct(account.ai.percent)
+    const imgUsed = account.images?.usedToday ?? 0
+    const imgLimit = account.images?.dailyLimit ?? 0
+    const imgPct = account.images ? pct(account.images.percent) : 0
+    const speechPct = account.speech ? pct(account.speech.percent) : 0
+    const speechReqs = account.speech?.requestsCount ?? 0
+    const transcriptionMin = account.speech?.transcriptionDailyMinutesLimit
+    const storagePct = account.storage ? pct(account.storage.percent) : 0
+    const storageFiles = account.storage?.filesCount ?? 0
+
     const items: Array<{
       title: string
       value: string
@@ -253,53 +268,46 @@ export function DialogUsage() {
         title: "Utilisation de l'IA",
         value: "mai:ai",
         category,
-        description: `Réinitialisation hebdomadaire : ${formatReset(account.ai.resetsAt)}`,
-        footer: `${pct(account.ai.percent)}% consommé`,
+        description: `${Locale.number(account.ai.tokensUsed)} / ${Locale.number(account.ai.limit)} jetons · Réinit. ${formatReset(account.ai.resetsAt)}`,
+        footer: `[${barText(aiPct)}] ${aiPct}%`,
         footerColor:
-          pct(account.ai.percent) >= 90
-            ? theme.text.feedback.error.base
-            : pct(account.ai.percent) >= 70
-              ? theme.text.feedback.warning.base
-              : undefined,
+          aiPct >= 90 ? theme.text.feedback.error.base : aiPct >= 70 ? theme.text.feedback.warning.base : undefined,
       },
-    ]
-    if (account.images && account.images.dailyLimit > 0) {
-      const p = pct(account.images.percent)
-      items.push({
+      {
         title: "Génération d'images",
         value: "mai:images",
         category,
-        description: account.images.resetsAt
-          ? `Réinitialisation automatique : ${formatReset(account.images.resetsAt)}`
-          : "Réinitialisation automatique",
-        footer: `${p}% consommé`,
-        footerColor: p >= 100 ? theme.text.feedback.error.base : p >= 70 ? theme.text.feedback.warning.base : undefined,
-      })
-    }
-    if (account.speech && account.speech.limit > 0) {
-      const p = pct(account.speech.percent)
-      items.push({
-        title: "Création d'audio",
+        description: `${Locale.number(imgUsed)} / ${Locale.number(imgLimit)} images aujourd'hui · ${account.images?.resetsAt ? `Réinit. ${formatReset(account.images.resetsAt)}` : "Réinitialisation quotidienne"}`,
+        footer: `[${barText(imgPct)}] ${imgPct}%`,
+        footerColor:
+          imgPct >= 100 ? theme.text.feedback.error.base : imgPct >= 70 ? theme.text.feedback.warning.base : undefined,
+      },
+      {
+        title: "Audio & Synthèse vocale",
         value: "mai:speech",
         category,
-        description: account.speech.resetsAt
-          ? `Réinitialisation hebdomadaire : ${formatReset(account.speech.resetsAt)}`
-          : `Réinitialisation hebdomadaire : ${formatReset(account.ai.resetsAt)}`,
-        footer: `${p}% consommé`,
-        footerColor: p >= 90 ? theme.text.feedback.error.base : p >= 70 ? theme.text.feedback.warning.base : undefined,
-      })
-    }
-    if (account.storage && account.storage.bytesLimit > 0) {
-      const p = pct(account.storage.percent)
-      items.push({
+        description: [
+          `${speechReqs} req`,
+          ...(typeof transcriptionMin === "number" ? [`Transcription : ${transcriptionMin} min/j`] : []),
+          `Réinit. ${formatReset(account.speech?.resetsAt ?? account.ai.resetsAt)}`,
+        ].join(" · "),
+        footer: `[${barText(speechPct)}] ${speechPct}%`,
+        footerColor:
+          speechPct >= 90
+            ? theme.text.feedback.error.base
+            : speechPct >= 70
+              ? theme.text.feedback.warning.base
+              : undefined,
+      },
+      {
         title: "Stockage cloud",
         value: "mai:storage",
         category,
-        description: `${account.storage.filesCount} fichier${account.storage.filesCount > 1 ? "s" : ""}`,
-        footer: `${p}% consommé`,
-        footerColor: account.storage.overLimit || p >= 90 ? theme.text.feedback.error.base : undefined,
-      })
-    }
+        description: `${storageFiles} fichier${storageFiles > 1 ? "s" : ""}`,
+        footer: `[${barText(storagePct)}] ${storagePct}%`,
+        footerColor: account.storage?.overLimit || storagePct >= 90 ? theme.text.feedback.error.base : undefined,
+      },
+    ]
     return items
   })
   // Spend shared between models would look counted twice on every row, so only the selected one shows it.
@@ -349,6 +357,31 @@ export function DialogUsage() {
               })),
             ]}
             onMove={(option) => setActive(option.value)}
+            footer={
+              mai() ? (
+                <box flexDirection="column" gap={0} paddingLeft={1} paddingRight={1}>
+                  <ProgressBar
+                    label="IA    "
+                    value={mai()!.ai.percent}
+                    width={16}
+                    tone={mai()!.ai.percent >= 90 ? "error" : mai()!.ai.percent >= 70 ? "warning" : "accent"}
+                    shimmer
+                  />
+                  <ProgressBar
+                    label="Images"
+                    value={mai()!.images?.percent ?? 0}
+                    width={16}
+                    tone={(mai()!.images?.percent ?? 0) >= 100 ? "error" : "success"}
+                  />
+                  <ProgressBar
+                    label="Audio "
+                    value={mai()!.speech?.percent ?? 0}
+                    width={16}
+                    tone={(mai()!.speech?.percent ?? 0) >= 90 ? "error" : "accent"}
+                  />
+                </box>
+              ) : undefined
+            }
             emptyView={
               <box paddingLeft={DIALOG_LIST_INSET} paddingRight={DIALOG_LIST_INSET}>
                 <text fg={theme.text.muted} wrapMode="word">
@@ -468,7 +501,7 @@ const GO_WINDOWS = [
   ["monthly", "Mensuel"],
 ] as const
 
-// Chaque alerte s'affiche une fois par modèle pendant l'exécution de mAI Code, quel que soit le nombre de sessions.
+// Chaque alerte s'affiche une fois par modèle pendant l'exécution de mAICLI, quel que soit le nombre de sessions.
 const warned = new Set<string>()
 
 /** Reloads limits as the session's turns end, and warns once as the selected model runs low and once at its limit. */
@@ -528,7 +561,7 @@ export function useLimitNotice(message: () => SessionMessageAssistant) {
       value.model.id
     if (error.type === "provider.go-limit")
       return {
-        title: `Limite d’utilisation mAI Code ${[goLimitName(error), "atteinte"].filter(Boolean).join(" ")}`,
+        title: `Limite d’utilisation mAICLI ${[goLimitName(error), "atteinte"].filter(Boolean).join(" ")}`,
         body: `${resets}Passez à un modèle gratuit avec`,
         key: shortcut() ?? "/models",
         link: {

@@ -86,7 +86,7 @@ export const Plugin = {
                           fields: [
                             {
                               key: "choice",
-                              description: "Allow mAI Code to search the web for up-to-date information?",
+                              description: "Allow mAICLI to search the web for up-to-date information?",
                               type: "string",
                               required: true,
                               custom: false,

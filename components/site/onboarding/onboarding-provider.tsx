@@ -10,10 +10,7 @@ import {
   useState,
 } from "react";
 import { useAuth } from "@/components/site/auth-provider";
-import {
-  useSitePathname as usePathname,
-  useSiteRouter as useRouter,
-} from "@/components/site/router";
+import { useSiteRouter as useRouter } from "@/components/site/router";
 import {
   getMainStore,
   getUpgradeStore,
@@ -48,7 +45,6 @@ export function useOnboarding() {
 export function OnboardingProvider({ children }: { children: ReactNode }) {
   const { user, usage, isAuthenticated } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
 
   const [state, setState] = useState<OnboardingState>({
     email: "",
@@ -110,12 +106,6 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   // auto-open logic: after hydration, if pending main, open
   useEffect(() => {
     if (!isAuthenticated) return;
-    // ne jamais ouvrir sur les pages d'auth (évite flash sur /login /register)
-    if (
-      pathname?.startsWith("/account/login") ||
-      pathname?.startsWith("/account/register")
-    )
-      return;
 
     // demo helpers via query param: ?onboarding=demo | ?onboarding=upgrade-demo
     try {
@@ -148,7 +138,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
       }
     }, 650);
     return () => clearTimeout(t);
-  }, [isAuthenticated, tier, openMain, openUpgrade, pathname]);
+  }, [isAuthenticated, tier, openMain, openUpgrade]);
 
   // listen to global custom events dispatched from auth pages
   useEffect(() => {
@@ -230,14 +220,6 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
     close();
   }, [state.flow, close]);
 
-  const handleGoAccount = useCallback(() => {
-    if (state.flow === "main") markMainCompleted();
-    if (state.flow === "upgrade") markUpgradeCompleted();
-    close();
-    // slight delay to allow exit animation
-    window.setTimeout(() => router.push("/account"), 180);
-  }, [state.flow, close, router]);
-
   const handleGoModels = useCallback(() => {
     if (state.flow === "main") markMainCompleted();
     if (state.flow === "upgrade") markUpgradeCompleted();
@@ -257,7 +239,6 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
         context={context}
         flow={(state.flow as Flow) ?? "main"}
         onComplete={handleComplete}
-        onGoAccount={handleGoAccount}
         onGoModels={handleGoModels}
         onNext={handleNext}
         onPrev={handlePrev}

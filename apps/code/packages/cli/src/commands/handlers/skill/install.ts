@@ -3,7 +3,7 @@ import { fetchMaiSkills, installMaiSkillTemplate } from "@mdevs/mai-auth"
 import { Effect } from "effect"
 import { Commands } from "../../commands"
 import { Runtime } from "../../../framework/runtime"
-import { requireMaiCliSession, unwrapMaiApi } from "../auth/mai-extensions"
+import { requireMaiCliSession, syncAfterMaiCliMutation, unwrapMaiApi } from "../auth/mai-extensions"
 import { resolveSkillTemplateMatch } from "./shared"
 
 export default Runtime.handler(
@@ -25,6 +25,7 @@ export default Runtime.handler(
     const result = yield* Effect.promise(() => installMaiSkillTemplate(session.token, tpl.id)).pipe(
       Effect.flatMap((res) => unwrapMaiApi(res, session)),
     )
+    yield* syncAfterMaiCliMutation(session.token)
 
     const msg = result.alreadyInstalled
       ? `Le template de skill « ${tpl.name} » était déjà installé et activé.`

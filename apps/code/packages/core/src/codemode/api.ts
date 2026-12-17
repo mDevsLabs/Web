@@ -12,10 +12,10 @@ export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-C
 
 const failing = (message: string): Interface => ({ fetch: () => Effect.fail(new Error(message)) })
 
-export const unavailable = failing("mai-code:// URLs are unavailable in this environment.")
+export const unavailable = failing("maicli:// or mai-code:// URLs are unavailable in this environment.")
 
 export const disabled = failing(
-  'mai-code:// URLs are off. In a local or dev build, enable them with MAI_CODE_FLAGS=mai_api or "experimental": { "mai_api": true }.',
+  'maicli:// or mai-code:// URLs are off. In a local or dev build, enable them with MAI_CODE_FLAGS=mai_api or "experimental": { "mai_api": true }.',
 )
 
 export const node = makeGlobalNode({
@@ -31,9 +31,13 @@ export const node = makeGlobalNode({
  */
 export function path(raw: string, sessionID: string) {
   const parsed = URL.parse(raw)
-  if (!parsed || !raw.startsWith("mai-code:///") || !parsed.pathname.startsWith("/api/"))
+  if (
+    !parsed ||
+    (!raw.startsWith("maicli:///") && !raw.startsWith("mai-code:///")) ||
+    !parsed.pathname.startsWith("/api/")
+  )
     return Effect.fail(
-      new TypeError(`Invalid mai URI "${raw}": use mai-code:///api/..., for example "mai-code:///api/session".`),
+      new TypeError(`Invalid mai URI "${raw}": use maicli:///api/..., for example "maicli:///api/session".`),
     )
   const pathname = parsed.pathname.replace(/^\/api\/session\/current(?=\/|$)/, `/api/session/${sessionID}`)
   return Effect.succeed(`${pathname}${parsed.search}`)

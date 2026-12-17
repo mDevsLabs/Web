@@ -27,7 +27,7 @@ export function IntroVideoSection({
       className="scroll-mt-24 bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-10"
     >
       <h2 className="text-2xl font-black text-slate-900 mb-2 pb-4 border-b border-black/10 flex items-center gap-2">
-        <MonitorPlay className="w-5 h-5 text-blue-600" />
+        <MonitorPlay className="w-5 h-5 text-zinc-900" />
         Présentation
       </h2>
       <p className="text-slate-600 text-sm mt-4 mb-6">
@@ -52,7 +52,7 @@ export function IntroVideoSection({
           href={`https://www.youtube.com/watch?v=${videoId}`}
           target="_blank"
           rel="noreferrer"
-          className="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
+          className="text-zinc-900 hover:text-zinc-900 underline font-medium transition-colors"
         >
           Regarder sur YouTube
         </a>

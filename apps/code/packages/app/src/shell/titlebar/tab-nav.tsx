@@ -722,23 +722,7 @@ export function TabNavItem(
 
 /** The bell-slash a muted session shows where its status and close button sit. */
 export function MutedIcon(props: { "data-mark"?: string; class?: string }) {
-  return (
-    <svg
-      data-mark={props["data-mark"]}
-      class={props.class}
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M11.8903 4.13451C11.8879 4.1287 11.8854 4.12291 11.8829 4.11711M11.8829 4.11711C11.2378 2.611 9.74194 1.55566 7.99993 1.55566C5.66838 1.55566 3.77771 3.44633 3.77771 5.77789V9.55566C3.77771 10.5379 2.98215 11.3334 1.99993 11.3334H4.6666M11.8829 4.11711L4.6666 11.3334M11.8829 4.11711L14.2222 1.77789M4.6666 11.3334L1.77771 14.2223M8.43744 11.3334H13.9999C13.0177 11.3334 12.2222 10.5379 12.2222 9.55566V7.54873M9.33327 13.675C9.06704 14.135 8.56962 14.4446 7.99993 14.4446C7.43024 14.4446 6.93282 14.135 6.6666 13.675"
-        stroke="currentColor"
-      />
-    </svg>
-  )
+  return <Icon name="bell-off" size="small" data-mark={props["data-mark"]} class={props.class} aria-hidden="true" />
 }
 
 export function DraftTabItem(
@@ -825,21 +809,13 @@ export function DraftTabItem(
           class="flex h-full min-w-0 flex-1 flex-row items-center gap-1.5 text-[13px] font-medium text-v2-text-text-faint group-data-[active='true']:text-v2-text-text-base [-webkit-user-drag:none]"
         >
           <span class="relative flex size-4 shrink-0 items-center justify-center">
-            <svg
+            <Icon
+              name="pencil-line"
+              size="normal"
               data-slot="tab-icon-face"
               class="text-v2-icon-icon-muted group-data-[active='true']:text-v2-icon-icon-base"
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-            >
-              <path
-                d="M9.00002 13.5H14M2.60419 10.9167V13.3958H5.08335L13.3959 5.08333L10.9167 2.60416L2.60419 10.9167Z"
-                stroke="currentColor"
-              />
-            </svg>
+            />
             <Show when={props.shortcut}>
               {(shortcut) => (
                 <span data-slot="tab-shortcut-face" aria-hidden="true">

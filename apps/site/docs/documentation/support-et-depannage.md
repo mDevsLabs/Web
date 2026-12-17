@@ -1,0 +1,40 @@
+---
+title: Support, statut et dépannage
+description: Ouvrir et suivre un ticket d'assistance, joindre des fichiers, vérifier le statut des services et diagnostiquer les pannes courantes.
+category: Guides
+order: 2
+---
+
+# Support, statut et dépannage
+
+Le centre d'assistance (/support) centralise la base de connaissances, le statut en temps réel des services et la gestion complète de vos tickets.
+
+## 1. Ouvrir et suivre un ticket
+
+1. Rendez-vous sur **Assistance → Nouveau ticket** (`/support/new`).
+2. Sélectionnez la catégorie adaptée (**Compte & accès**, **API & modèles**, **Applications**, **Stockage**, **Incident & dépannage**) et la priorité correspondant à l'impact réel.
+3. Décrivez précisément :
+   - Les étapes exactes de reproduction ;
+   - Le comportement attendu vs le comportement observé ;
+   - L'application concernée (Web, Desktop, CLI, Vibe, API) et sa version.
+4. Suivez l'avancement des réponses depuis **Mes tickets** (`/support/tickets`).
+
+### Pièces jointes acceptées
+
+- **Formats autorisés** : captures d'écran (`JPG`, `PNG`, `WEBP`, `GIF`) et journaux / notes texte (`.txt`, `.md`).
+- **Limites** : **8 Mo maximum** par fichier et jusqu'à **5 fichiers** lors de la création du ticket. Pensez à expurger toute clé secrète (`mai-...`, `sk-or-...`) avant envoi.
+
+## 2. Vérifier la disponibilité des services
+
+- Consultez l'indicateur de statut en bas de l'interface ou dans l'onglet **Assistance**.
+- En cas d'incident global, la page publique **Instatus** (`https://mai.instatus.com/`) affiche l'état détaillé par composant et les opérations de maintenance.
+
+## 3. Dépannage rapide des erreurs fréquentes
+
+| Symptôme | Cause probable | Action recommandée |
+|---|---|---|
+| **Session expirée** | Expiration de sécurité ou invalidation après inactivité | Reconnectez-vous ; l'historique de conversations et de tickets reste conservé sur votre compte. |
+| **Erreur HTTP 429** | Quota hebdomadaire/quotidien ou limite de débit API atteinte | Attendez la réinitialisation ou consultez votre usage dans `/account`. |
+| **« Le coffre de secrets n'est pas configuré »** | Variable d'environnement `MCP_ENCRYPTION_KEY` manquante sur l'instance | Signalez l'anomalie avec la mention exacte du connecteur concerné (OAuth / MCP). |
+| **Serveur inaccessible (Desktop hors-ligne)** | Absence de connexion réseau ou URL serveur incorrecte | Vérifiez votre connexion, cliquez sur **Réessayer** dans la vue hors-ligne ou mettez à jour l'URL du serveur dans mAI Desktop. |
+| **Extension/MCP Web non visible dans CLI ou Desktop** | Cache de synchronisation local périmé | Exécutez `mai reload` en CLI (ou `/reload` dans la TUI) ou cliquez sur **Synchroniser** dans les paramètres d'extensions. |

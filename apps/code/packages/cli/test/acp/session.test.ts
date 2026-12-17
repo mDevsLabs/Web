@@ -33,14 +33,14 @@ describe("acp session lifecycle over the wire", () => {
         sessionCapabilities: { additionalDirectories: {}, close: {}, delete: {}, fork: {}, list: {}, resume: {} },
         _meta: { "mai/child-session-updates": true },
       },
-      agentInfo: { name: "mAI Code" },
+      agentInfo: { name: "mAICLI" },
       _meta: { steering: { supported: true } },
     })
     expect(plain.authMethods).toEqual([
       { id: "mai-login", name: "Se connecter avec mai", description: "Exécuter `mai auth login` dans le terminal" },
     ])
     expect(terminal.authMethods?.[0]?._meta).toEqual({
-      "terminal-auth": { command: "mai", args: ["auth", "login"], label: "Connexion mAI Code" },
+      "terminal-auth": { command: "mai", args: ["auth", "login"], label: "Connexion mAICLI" },
     })
     expect(standard.authMethods).toEqual([
       {

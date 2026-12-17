@@ -22,7 +22,7 @@ export function TicketAttachments({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {attachments.map((attachment) => (
           <a
-            className="group flex items-center gap-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 hover:border-purple-300 hover:shadow-2xs"
+            className="group flex items-center gap-2 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 hover:border-zinc-300 hover:shadow-2xs"
             href={attachment.file_url}
             key={attachment.id}
             rel="noreferrer"
@@ -43,7 +43,7 @@ export function TicketAttachments({
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate text-xs font-bold text-slate-800 group-hover:text-purple-700">
+              <p className="truncate text-xs font-bold text-slate-800 group-hover:text-zinc-800">
                 {attachment.file_name}
               </p>
               <p className="text-[11px] text-slate-400">

@@ -44,7 +44,7 @@ Leur code source demeure consultable en lecture seule sur leurs dépôts GitHub 
 
 Le point d'accès API unifié est disponible à l'adresse suivante :
 ```text
-https://mai.val.run
+https://mai-officiel.vercel.app/api
 ```
 
 L'ensemble des clés API en cours de validité reste pleinement opérationnel.

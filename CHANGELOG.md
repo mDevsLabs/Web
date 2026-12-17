@@ -1,5 +1,34 @@
 # Notes de version
 
+## 1.0.0
+
+### Nouveautés
+
+* **mAI 1.0.0 — plateforme unifiée** : passage de toute la plateforme en version `1.0.0` (application Web, mAI Code, CLI, applications natives et paquets du monorepo).
+* **Génération mAI-3** : arrivée de la famille souveraine mAI-3 avec la gamme Cloud (mAI-3-Opal, mAI-3-Apex et mAI-3-Omni, contexte 1M ; Omni devient le modèle par défaut gratuit) et la gamme Open Source 256K (mAI-3-OSS, mAI-3-Coder-OSS et mAI-3-Omni-OSS, gratuite) exécutée via le serveur Instabox. L'identité mAI-3 est injectée et les modèles sous-jacents restent masqués.
+* **Trois modes Chat, Agent et Plan** : Plan est strictement en lecture seule côté serveur (aucune écriture, mémoire, génération média ou exécution de code) et ouvert dès le forfait Free, en Cloud comme sur Desktop. « Exécuter ce plan dans Agent » crée une conversation enfant liée (`Chat.parentChatId`, `planMeta`) avec le plan Markdown injecté. Sur Desktop, Agent et Plan locaux sont ouverts dès Free avec le quota hebdomadaire partagé ; Agent Cloud reste réservé aux forfaits payants.
+* **mAI Tools** : nouveau système central d'applications sous `/tools` réunissant applications natives, Connected Apps, Community Apps, Bots (`/agents`) et Skills, avec Vibe exposé en lecture seule. Manifeste 1.0.0, huit permissions granulaires (`read`, `write`, `create`, `delete`, `sensitive`, `personal_data`, `network`, `desktop_local`), approbation obligatoire pour les actions destructives ou sensibles, révocation dynamique des permissions et audit unifié.
+* **Community Apps sécurisées** : moteur HTTP déclaratif sans code arbitraire exécuté par Next.js, allowlist d'hôtes HTTPS, protection SSRF avec DNS épinglé, plafonds 30 s / 1 Mo / 2 Mo / 60 requêtes par minute, interface déclarative ou iframe isolée (`sandbox`), secrets auteur/installateur séparés et chiffrés, banc de test, publication et revue administrateur.
+* **Navigation 1.0.0** : les espaces principaux deviennent mAI, Vibe, BlackWorld (`/blackline`) et Quizzly ; mAI Tools a sa propre entrée (`/tools`) et le Site reste accessible via un lien discret. mAI Code et mAI CLI ne figurent plus comme espaces indépendants : `/code` et `/coder` mènent vers Agent (`/?mode=agent&source=code`) et `/settings?tab=applications` vers `/tools`.
+* **mAI Desktop & mAI Code 1.0.0** : mAI Desktop embarque désormais l'interface SolidJS de mAI Code dans une `WebContentsView` reliée au serveur local `mai serve` (`local-runtime-view.ts`) ; `mai://code` ouvre le mode Agent local et `mai://cli` conserve l'outil terminal mAI CLI. Le catalogue de repli de mAI Code passe à mAI-3 (`mai-3-omni`, `mai-3-omni-oss`).
+* **Site officiel & support** : authentification et API du Site passent en direct sur Next.js et Neon (`/api/site/v1/auth/*`), sans relais Val Town ; ajout des pages Documentation et Téléchargements, statistiques et suivi des tickets d'assistance, profils de facturation (`subscription_billing_profiles`) et refonte de la navigation, des actualités, des tarifs et de la recherche du Site.
+* **BlackWorld enrichi** : nouveaux biomes forêt/montagne et lac/zoo, extensions des transports (bus, tramway, métro), nouvelles missions et contrats, superpositions carte et missions, applications téléphone (monde, social, combat).
+* **Documentation & lancement** : guide technique [`docs/1-web/MAI_TOOLS.md`](docs/1-web/MAI_TOOLS.md), README remis à jour pour la 1.0.0
+
+### Améliorations
+
+* **Sécurité & authentification** : politiques dédiées pour la connexion, l'inscription, le renvoi de code et le hachage des mots de passe, gestion du 2FA/TOTP, révocation de session et état de compte synchronisé Redis/Neon.
+* **Modèles & catalogue** : synchronisation OpenRouter qui protège les alias souverains mAI, masque les modèles sous-jacents, intègre Instabox et aligne les valeurs par défaut (`mai-3-omni`) des agents et tâches planifiées.
+* **Base de données** : migrations 0124 à 0127 (modes Plan, mAI Tools, catalogue mAI-3, profils de facturation), toutes idempotentes et inscrites au journal Drizzle.
+* **Applications & architecture** : retrait des derniers modules et relais hérités Val Town, découpage des gros modules Site/Vibe/BlackWorld/Quizzly, backend Vibe modularisé et allègement du coach Quizzly.
+* **Qualité** : nouveaux tests unitaires sur les modes, mAI Tools, permissions, isolation des iframes, catalogue de modèles et documentation du Site ; vérifications Biome et TypeScript disponibles pour la racine et `apps/code`.
+
+### Corrections
+
+* **Vibe & Stories** : contrôles serveur renforcés sur les médias et quotas des Stories, accès Vibe et raisonnement de l'IA révisés, stabilité du fil et de la messagerie.
+* **Site** : suppression des routes de relais Val Town obsolètes, correction des routes d'API, du chargement de la documentation et des redirections de navigation.
+* **mAI Code** : purge des références et variables de fournisseurs tiers, synchronisation fiable du catalogue plugins/MCP et alignement de version 1.0.0 sur les 29 paquets `@mdevs/*` d'`apps/code` (38 `package.json` au total dans le monorepo).
+
 ## 0.9.8
 
 ### Nouveautés

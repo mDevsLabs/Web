@@ -17,11 +17,11 @@ import {
 } from "@mdevs/icons";
 import Image from "next/image";
 import { useState } from "react";
-import { toast } from "react-hot-toast";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { IntroVideoSection } from "@/components/site/models/intro-video-section";
 import Link from "@/components/site/router";
+import { toast } from "@/components/site/ui/toast-provider";
 import type { ModelInfo } from "@/lib/site/models";
 
 interface AppIntegration {
@@ -167,7 +167,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
               />
             </div>
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-700 text-xs font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-700/10 border border-zinc-700/20 text-zinc-800 text-xs font-bold uppercase tracking-wider mb-2">
                 {isCloud ? (
                   <Cloud className="w-4 h-4" />
                 ) : (
@@ -234,9 +234,9 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
           <div className="p-4 rounded-2xl bg-white/50 backdrop-blur-md border border-white/70 shadow-sm flex flex-col gap-1">
             <div className="flex items-center gap-2 text-slate-500 text-xs font-medium">
               {isCloud ? (
-                <Cloud className="w-4 h-4 text-sky-500" />
+                <Cloud className="w-4 h-4 text-zinc-700" />
               ) : (
-                <Cpu className="w-4 h-4 text-blue-500" />
+                <Cpu className="w-4 h-4 text-zinc-700" />
               )}
               {isCloud ? "Exécution" : "Paramètres"}
             </div>
@@ -248,7 +248,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
           <div className="p-4 rounded-2xl bg-white/50 backdrop-blur-md border border-white/70 shadow-sm flex flex-col gap-1">
             <div className="flex items-center gap-2 text-slate-500 text-xs font-medium">
               {model.vision ? (
-                <Eye className="w-4 h-4 text-emerald-500" />
+                <Eye className="w-4 h-4 text-zinc-700" />
               ) : (
                 <EyeOff className="w-4 h-4 text-slate-400" />
               )}
@@ -261,7 +261,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
 
           <div className="p-4 rounded-2xl bg-white/50 backdrop-blur-md border border-white/70 shadow-sm flex flex-col gap-1">
             <div className="flex items-center gap-2 text-slate-500 text-xs font-medium">
-              <Layers className="w-4 h-4 text-blue-500" />
+              <Layers className="w-4 h-4 text-zinc-700" />
               Fenêtre de Contexte
             </div>
             <span className="text-xl font-black text-slate-900">
@@ -291,10 +291,10 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
 
       {/* ─── Modèles cloud : utilisation sur la plateforme mAI ────────────── */}
       {isCloud && (
-        <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-zinc-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-500/30">
+              <div className="p-3 rounded-xl bg-zinc-700/20 text-zinc-500 border border-zinc-700/30">
                 <Cloud className="w-5 h-5" />
               </div>
               <div>
@@ -310,7 +310,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-700 text-white font-semibold text-xs transition-all"
                 href="/"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -332,10 +332,10 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
       {!isCloud && (
         <>
           {model.cloudAccess && (
-            <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
+            <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-zinc-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-500/30">
+                  <div className="p-3 rounded-xl bg-zinc-700/20 text-zinc-500 border border-zinc-700/30">
                     <Cloud className="w-5 h-5" />
                   </div>
                   <div>
@@ -351,7 +351,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                 </div>
 
                 <a
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition-all self-start md:self-center"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-700 text-white font-semibold text-xs transition-all self-start md:self-center"
                   href="/"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -361,9 +361,9 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
             </div>
           )}
 
-          <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
+          <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-zinc-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/30">
+              <div className="p-3 rounded-xl bg-zinc-700/20 text-zinc-500 border border-zinc-700/30">
                 <Terminal className="w-5 h-5" />
               </div>
               <div>
@@ -383,7 +383,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                   <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">
                     Ollama
                   </span>
-                  <code className="text-blue-300 font-bold select-all break-all">
+                  <code className="text-zinc-300 font-bold select-all break-all">
                     {mainCommand}
                   </code>
                 </div>
@@ -392,7 +392,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                     mainCommand,
                     "main",
                     "Commande Ollama",
-                    "bg-blue-600 hover:bg-blue-500 text-white"
+                    "bg-zinc-900 hover:bg-zinc-700 text-white"
                   )}
                   <button
                     className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-all border border-slate-700 shadow"
@@ -466,7 +466,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                     >
                       {copiedKey === app.id ? (
                         <>
-                          <Check className="w-4 h-4 text-emerald-600" />
+                          <Check className="w-4 h-4 text-zinc-900" />
                           Copié !
                         </>
                       ) : (
@@ -495,16 +495,16 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
       {model.readmeContent && (
         <div className="bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-10">
           <h2 className="text-2xl font-black text-slate-900 mb-6 pb-4 border-b border-black/10 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-blue-600" />
+            <Sparkles className="w-5 h-5 text-zinc-900" />
             Documentation Officielle (README.md)
           </h2>
 
-          <div className="prose max-w-none prose-headings:text-slate-900 prose-a:text-blue-600 prose-p:text-slate-700 prose-p:leading-relaxed prose-li:text-slate-700">
+          <div className="prose max-w-none prose-headings:text-slate-900 prose-a:text-zinc-900 prose-p:text-slate-700 prose-p:leading-relaxed prose-li:text-slate-700">
             <Markdown
               components={{
                 a: ({ node: _node, href, children, ...props }) => (
                   <a
-                    className="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
+                    className="text-zinc-900 hover:text-zinc-900 underline font-medium transition-colors"
                     href={href}
                     rel={href?.startsWith("http") ? "noreferrer" : undefined}
                     target={href?.startsWith("http") ? "_blank" : "_self"}
@@ -515,7 +515,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                 ),
                 blockquote: ({ node: _node, ...props }) => (
                   <blockquote
-                    className="border-l-4 border-blue-500 bg-blue-50/50 italic p-4 rounded-r-2xl my-6 text-slate-700 shadow-sm"
+                    className="border-l-4 border-zinc-700 bg-zinc-50/50 italic p-4 rounded-r-2xl my-6 text-slate-700 shadow-sm"
                     {...props}
                   />
                 ),
@@ -523,7 +523,7 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                   const isInline = !className;
                   return isInline ? (
                     <code
-                      className="bg-blue-100/60 text-blue-800 px-1.5 py-0.5 rounded text-xs font-mono font-semibold"
+                      className="bg-zinc-100/60 text-zinc-900 px-1.5 py-0.5 rounded text-xs font-mono font-semibold"
                       {...props}
                     >
                       {children}

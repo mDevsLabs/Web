@@ -13,7 +13,7 @@ export const DEFAULT_MAI_MODELS_CACHE_TTL_MS = 15 * 60 * 1000
 export const DEFAULT_MAI_SYNC_CACHE_TTL_MS = 2 * 60 * 1000
 export const FAST_MAI_STALE_REFRESH_TIMEOUT_MS = 2_500
 
-export type MaiCacheKind = "models" | "sync"
+export type MaiCacheKind = "models" | "sync" | "sync-plan"
 
 interface MaiCacheEnvelope<T> {
   readonly version: 1
@@ -64,20 +64,22 @@ export function resolveMaiCacheFilePath(kind: MaiCacheKind, options?: MaiCacheLo
   if (options?.cacheFilePath?.trim()) {
     return path.resolve(options.cacheFilePath.trim())
   }
-  const fileName = kind === "models" ? "models-cache.json" : "sync-cache.json"
+  const fileName =
+    kind === "models" ? "models-cache.json" : kind === "sync-plan" ? "sync-plan-cache.json" : "sync-cache.json"
   if (options?.sessionFilePath?.trim()) {
     return path.join(path.dirname(path.resolve(options.sessionFilePath.trim())), fileName)
   }
   return path.join(resolveMaiDataDir(options?.env), fileName)
 }
 
-export function buildMaiCacheKey(baseUrl: string, token: string): string {
+export function buildMaiCacheKey(baseUrl: string, token: string, variant?: string): string {
   const cleanedBase = baseUrl.trim().replace(/\/+$/, "")
   const payload = decodeMaiJwtPayload(token)
   const sub = typeof payload?.sub === "string" ? payload.sub.trim() : ""
   const tokenHash = createHash("sha256").update(token).digest("hex").slice(0, 16)
   const identity = sub ? `sub:${sub}` : `tok:${tokenHash}`
-  return createHash("sha256").update(`${cleanedBase}::${identity}`).digest("hex")
+  const suffix = variant?.trim() ? `::${variant.trim()}` : ""
+  return createHash("sha256").update(`${cleanedBase}::${identity}${suffix}`).digest("hex")
 }
 
 export function readMaiCacheEntry<T>(
@@ -176,4 +178,5 @@ export function deleteMaiCacheEntry(kind: MaiCacheKind, key?: string, options?: 
 export function clearAllMaiCaches(options?: Omit<MaiCacheLocationOptions, "cacheFilePath">): void {
   deleteMaiCacheEntry("models", undefined, options)
   deleteMaiCacheEntry("sync", undefined, options)
+  deleteMaiCacheEntry("sync-plan", undefined, options)
 }

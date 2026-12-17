@@ -257,7 +257,7 @@ export function createDevWorkspaceController() {
     if (!text) return
     try {
       await navigator.clipboard.writeText(text)
-      showToast({ variant: "success", title: "Prompt copié", description: "Prêt à coller ou lancer dans mAI Code." })
+      showToast({ variant: "success", title: "Prompt copié", description: "Prêt à coller ou lancer dans mAICLI." })
     } catch {
       showToast({ variant: "error", title: "Copie impossible", description: "Accès au presse-papiers refusé." })
     }
@@ -274,12 +274,12 @@ export function createDevWorkspaceController() {
   const buildFilePrompt = (file: ConflictedFile) => {
     const s = state.status
     const header = [
-      `Résous uniquement le conflit Git du fichier \`${file.path}\` (synchronisation ${s?.upstreamRepo ?? "upstream"} → mAI Code).`,
+      `Résous uniquement le conflit Git du fichier \`${file.path}\` (synchronisation ${s?.upstreamRepo ?? "upstream"} → mAICLI).`,
       `Dépôt : \`${s?.repoDir ?? activeDirectory()}\` · Branche : \`${s?.branch ?? "HEAD"}\` · Cible : \`${state.remoteName}/${state.branch}\`.`,
-      "Invariants obligatoires mAI Code : français uniquement (`fr`), zéro fournisseur tiers, zéro UI mobile dans `apps/code/packages/*`, conserver `@mdevs/mai-*` et `mAI Code`.",
+      "Invariants obligatoires mAICLI : français uniquement (`fr`), zéro fournisseur tiers, zéro UI mobile dans `apps/code/packages/*`, conserver `@mdevs/mai-*` et `mAICLI`.",
       "",
       "```diff",
-      `--- ${file.path} (mAI Code / ours)`,
+      `--- ${file.path} (mAICLI / ours)`,
       `+++ ${file.path} (Upstream / theirs)`,
       ...file.hunks
         .slice(0, 4)

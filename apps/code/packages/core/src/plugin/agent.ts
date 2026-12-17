@@ -51,7 +51,7 @@ Rules:
 
 const buildChatPrompt = () => {
   const today = new Date().toISOString().slice(0, 10)
-  return `Tu es mAI, un assistant conversationnel intelligent dans mAI Code.
+  return `Tu es mAI, un assistant conversationnel intelligent dans mAICLI.
 Date courante : ${today}.
 
 Rôle du mode Chat :
@@ -126,9 +126,10 @@ export const Plugin = define({
           "Agent rapide spécialisé dans l’exploration du code : trouver des fichiers par motif (ex. : « src/components/**/*.tsx »), rechercher des mots-clés ou répondre à des questions sur l’architecture."
         item.system = PROMPT_EXPLORE
         item.mode = "subagent"
+        // Exploration stricte : lecture seule DANS le workspace. Aucun shell,
+        // aucune écriture, aucun accès hors du dépôt.
         item.permissions.push(
           { action: "*", resource: "*", effect: "deny" },
-          { action: "shell", resource: "*", effect: "allow" },
           { action: "grep", resource: "*", effect: "allow" },
           { action: "glob", resource: "*", effect: "allow" },
           { action: "webfetch", resource: "*", effect: "allow" },
@@ -138,7 +139,6 @@ export const Plugin = define({
           { action: "read", resource: "*.env.*", effect: "ask" },
           { action: "read", resource: "*.env.example", effect: "allow" },
           { action: "subagent", resource: "*", effect: "deny" },
-          { action: "external_directory", resource: "*", effect: "allow" },
         )
       })
 

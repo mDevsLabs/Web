@@ -1,5 +1,6 @@
 import { isInstaboxModelAccessAllowed } from "@/lib/ai/instabox-access";
 import type { ChatModel } from "@/lib/ai/models";
+import { isHiddenBackingModelId } from "@/lib/ai/openrouter-models";
 import { isPaidTier, type PaidTier } from "@/lib/auth/plan";
 
 // Accès par forfait : "all" signifie « disponible pour tous les forfaits ».
@@ -8,10 +9,27 @@ import { isPaidTier, type PaidTier } from "@/lib/auth/plan";
 // fait jamais autorité) et alimentent l'UI du sélecteur de modèle.
 export type ModelTierAccess = PaidTier[] | "all";
 
-export const MODEL_TIER_ACCESS_OVERRIDES: Record<string, ModelTierAccess> = {};
+const PAID_ONLY_TIERS: PaidTier[] = ["plus", "pro", "max"];
+
+export const MODEL_TIER_ACCESS_OVERRIDES: Record<string, ModelTierAccess> = {
+  "mai-3-apex": PAID_ONLY_TIERS,
+  "mai-3-coder-oss": PAID_ONLY_TIERS,
+  "mai-3-opal": PAID_ONLY_TIERS,
+  "mai-3-oss": PAID_ONLY_TIERS,
+  "mdevslabs/mai-3-apex": PAID_ONLY_TIERS,
+  "mdevslabs/mai-3-coder-oss": PAID_ONLY_TIERS,
+  "mdevslabs/mai-3-opal": PAID_ONLY_TIERS,
+  "mdevslabs/mai-3-oss": PAID_ONLY_TIERS,
+};
 
 export function getModelTierAccess(modelId: string): ModelTierAccess {
-  return MODEL_TIER_ACCESS_OVERRIDES[modelId] ?? "all";
+  const normalized = modelId.toLowerCase().trim();
+  return (
+    MODEL_TIER_ACCESS_OVERRIDES[modelId] ??
+    MODEL_TIER_ACCESS_OVERRIDES[normalized] ??
+    MODEL_TIER_ACCESS_OVERRIDES[normalized.replace(/^mdevslabs\//, "")] ??
+    "all"
+  );
 }
 
 export function isModelAllowedForTier(
@@ -19,6 +37,9 @@ export function isModelAllowedForTier(
   tier: string | null | undefined,
   options?: { fournisseur?: string | null; isFree?: boolean }
 ): boolean {
+  if (isHiddenBackingModelId(modelId)) {
+    return false;
+  }
   const access = getModelTierAccess(modelId);
   if (access !== "all") {
     const normalized = (tier || "free").toLowerCase().trim();

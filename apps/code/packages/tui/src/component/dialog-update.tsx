@@ -90,7 +90,7 @@ export function DialogUpdate(props: {
         <DialogHeader
           title={
             state().type === "installing"
-              ? "Mise à jour de mAI Code"
+              ? "Mise à jour de mAICLI"
               : state().type === "available" || state().type === "failed"
                 ? "Mise à jour disponible"
                 : "Mise à jour"
@@ -114,22 +114,29 @@ export function DialogUpdate(props: {
               <Spinner shimmer={theme.text.base}>Recherche de mises à jour…</Spinner>
             </Match>
             <Match when={current.type === "available"}>
-              <text fg={theme.text.muted}>
-                {`mAI Code ${current.type === "available" ? current.version : ""} est disponible. Mettez à jour et redémarrez mAI Code.`}
-              </text>
+              <box flexDirection="column" gap={1}>
+                <text fg={theme.text.muted}>
+                  {`mAICLI ${current.type === "available" ? current.version : ""} est disponible. Mettez à jour et redémarrez mAICLI.`}
+                </text>
+                <Show when={current.type === "available" && current.notes}>
+                  <text fg={theme.text.muted} wrapMode="word">
+                    {current.type === "available" ? (current.notes ?? "").split(/\r?\n/).slice(0, 4).join("\n") : ""}
+                  </text>
+                </Show>
+              </box>
             </Match>
             <Match when={current.type === "installing"}>
               <Spinner shimmer={theme.text.base}>
-                {current.type === "installing" ? `Installation de mAI Code ${current.version}…` : ""}
+                {current.type === "installing" ? `Installation de mAICLI ${current.version}…` : ""}
               </Spinner>
             </Match>
             <Match when={current.type === "installed"}>
               <text fg={theme.text.muted} wrapMode="word">
-                Mise à jour réussie ! Redémarrez mAI Code puis exécutez mai pour utiliser la nouvelle version.
+                Mise à jour réussie ! Cliquez sur Redémarrer pour relancer mAICLI automatiquement.
               </text>
             </Match>
             <Match when={current.type === "current"}>
-              <text fg={theme.text.muted}>mAI Code est déjà à jour.</text>
+              <text fg={theme.text.muted}>mAICLI est déjà à jour.</text>
             </Match>
             <Match when={current.type === "unavailable"}>
               <text fg={theme.text.muted} wrapMode="word">
