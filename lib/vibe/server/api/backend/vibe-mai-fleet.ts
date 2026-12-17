@@ -219,12 +219,13 @@ export class MAIAgentFleet {
     const uid = Number(userId);
 
     try {
-      let resultData: any = null;
-
       let resultData: any = await executeSocialTool({
         args,
         assessContentSafety: MAIAgentFleet.assessContentSafety,
         callOpenRouter: MAIAgentFleet.callOpenRouter,
+        invalidateUserModelCache: (uidKey) =>
+          MAIAgentFleet.userModelCache.delete(uidKey),
+        modulateText: MAIAgentFleet.modulateText,
         sql,
         toolName,
         uid,

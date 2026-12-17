@@ -82,6 +82,8 @@ describe("Cron — table cron_ticks", () => {
   });
 
   it("est déclarée dans le schéma Drizzle", () => {
-    expect(lire("lib/db/schema.ts")).toMatch(/pgTable\(\s*"cron_ticks"/);
+    expect(lire("lib/db/schema/integrations-and-prefs.ts")).toMatch(
+      /pgTable\(\s*"cron_ticks"/
+    );
   });
 });

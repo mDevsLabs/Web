@@ -75,7 +75,7 @@ describe("variantes d'identité en lecture", () => {
 
 describe("BUG-C01 — plus de résolution polymorphe sur les routes sensibles", () => {
   it("handleGetFiles / handleGetStorage ne listent que user_id canonique", () => {
-    for (const file of ["lib/vibe/server/api/backend/storage.ts"]) {
+    for (const file of ["lib/vibe/server/api/backend/storage/routes.ts"]) {
       const code = codeOnly(file);
       expect(code, file).not.toContain("IN (SELECT username");
       expect(code, file).not.toContain("IN (SELECT email");

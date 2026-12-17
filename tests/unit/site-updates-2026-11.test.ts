@@ -17,16 +17,15 @@ function readRepoFile(relPath: string): string {
 }
 
 describe("Mises à jour BlackLine et Site (novembre-décembre 2026)", () => {
-  it("remplace les boutons sombres BlackLine par des boutons natifs lisibles", () => {
+  it("conserve des boutons BlackLine contrastés et lisibles (monochrome zinc)", () => {
     const ageGate = readRepoFile("components/blackline/age-gate.tsx");
     const host = readRepoFile("components/blackline/blackline-host.tsx");
 
-    expect(ageGate).not.toContain("<Button");
     expect(ageGate).toContain("text-white");
-    expect(ageGate).toContain("bg-[#c6dd94]");
-    expect(host).toContain(
-      'type="button"\n              >\n                Annuler'
-    );
+    expect(ageGate).toContain("bg-white text-zinc-950");
+    expect(ageGate).not.toContain("bg-[#c6dd94]");
+    expect(host).toContain("border-white/25 bg-white/5 text-white");
+    expect(host).toContain("Annuler");
   });
 
   it("synchronise le menu déroulant du site sans persistance group-focus-within", () => {

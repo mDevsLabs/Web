@@ -48,22 +48,9 @@ export function _resolveOpenRouterModel(model: string): string {
   return model.includes("/") ? model : "poolside/laguna-xs-2.1:free";
 }
 
-/** Période optionnelle en fin de commande ("/audience 90d", "/hashtags 7j", "... 12m"). */
-export function parsePeriodArg(raw: string): "7d" | "30d" | "90d" | "12m" {
-  const m = String(raw)
-    .toLowerCase()
-    .match(/(?:^|\s)(7d|30d|90d|12m|7j|30j|90j|1an|an)\s*$/);
-  if (!m) return "30d";
-  const v = m[1];
-  if (v === "7d" || v === "7j") return "7d";
-  if (v === "90d" || v === "90j") return "90d";
-  if (v === "12m" || v === "1an" || v === "an") return "12m";
-  return "30d";
-}
-
 /** Formatte la réponse conversationnelle après exécution d'un outil. */
 export { formatToolReply } from "./mai-core/format-tool-reply";
-export { detectTool } from "./mai-core/detect-tool";
+export { detectTool, parsePeriodArg } from "./mai-core/detect-tool";
 export const VISION_CAPABLE_MODELS = new Set([
   "openai/gpt-4o",
   "google/gemini-2.5-flash",

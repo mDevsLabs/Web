@@ -56,7 +56,7 @@ describe("confirmation d'âge de Blackline", () => {
   it("annonce la classification et le comportement par défaut", () => {
     expect(source).toContain("PEGI 16");
     expect(source).toContain("16 ans");
-    expect(source).toMatch(/chaque lancement/i);
+    expect(source).toMatch(/chaque\s+lancement/i);
   });
 
   it("propose « Ne plus demander », désactivé par défaut", () => {

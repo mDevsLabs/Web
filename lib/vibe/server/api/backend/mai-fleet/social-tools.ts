@@ -20,11 +20,23 @@ export async function executeSocialTool(params: {
   args: Record<string, any>;
   assessContentSafety: (content: string) => { isSafe: boolean; toxicityScore: number; flagReason?: string };
   callOpenRouter: (uid: number, system: string, user: string, model?: string) => Promise<string | null>;
+  invalidateUserModelCache: (uidKey: string) => void;
+  modulateText: (opts: { text: string; tone?: string; format?: string }) => Promise<string>;
   sql: any;
   toolName: string;
   uid: number;
 }): Promise<any> {
-  const { args, assessContentSafety, callOpenRouter, sql, toolName, uid } = params;
+  const {
+    args,
+    assessContentSafety,
+    callOpenRouter,
+    invalidateUserModelCache,
+    modulateText,
+    sql,
+    toolName,
+    uid,
+  } = params;
+  let resultData: any = null;
   switch (toolName) {
         case "get_account_stats": {
           const [uRows, prRows, pCount] = await Promise.all([
@@ -278,7 +290,7 @@ export async function executeSocialTool(params: {
           );
           const rewritten =
             llm ||
-            (await MAIAgentFleet.modulateText({
+            (await modulateText({
               text: String(text || ""),
               tone: tones[style] || "viral",
             }));
@@ -746,7 +758,7 @@ export async function executeSocialTool(params: {
             }
           }
           try {
-            MAIAgentFleet.userModelCache.delete(String(uid));
+            invalidateUserModelCache(String(uid));
           } catch {}
           resultData = {
             message: "Paramètres mis à jour avec succès via mAI.",
@@ -924,4 +936,5 @@ export async function executeSocialTool(params: {
     default:
       return UNHANDLED_TOOL;
   }
+  return resultData;
 }

@@ -57,7 +57,7 @@ describe("Contrat d'upload de fichier projet", () => {
 
   it("le gestionnaire backend renvoie bien file.id et file.url (contrat)", () => {
     const source = fs.readFileSync(
-      path.join(process.cwd(), "lib/vibe/server/api/backend/storage.ts"),
+      path.join(process.cwd(), "lib/vibe/server/api/backend/storage/routes.ts"),
       "utf8"
     );
     // La forme produite par handleCloudUpload : `{ file: { ...storedRow, url } }`

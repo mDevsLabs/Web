@@ -19,7 +19,10 @@ function source(chemin: string): string {
 }
 
 const migration = source("apps/vibe/lib/db/migrations/026_vibe_stories.sql");
-const stories = source("lib/vibe/server/api/backend/vibe-stories.ts");
+const stories = [
+  source("lib/vibe/server/api/backend/stories/helpers.ts"),
+  source("lib/vibe/server/api/backend/stories/routes.ts"),
+].join("\n");
 
 const TABLES = [
   "vibe_stories",

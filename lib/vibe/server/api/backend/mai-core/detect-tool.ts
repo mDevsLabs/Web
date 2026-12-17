@@ -1,4 +1,17 @@
 // @ts-nocheck
+/** Période optionnelle en fin de commande ("/audience 90d", "/hashtags 7j", "... 12m"). */
+export function parsePeriodArg(raw: string): "7d" | "30d" | "90d" | "12m" {
+  const m = String(raw)
+    .toLowerCase()
+    .match(/(?:^|\s)(7d|30d|90d|12m|7j|30j|90j|1an|an)\s*$/);
+  if (!m) return "30d";
+  const v = m[1];
+  if (v === "7d" || v === "7j") return "7d";
+  if (v === "90d" || v === "90j") return "90d";
+  if (v === "12m" || v === "1an" || v === "an") return "12m";
+  return "30d";
+}
+
 export function detectTool(
   cleanMsg: string
 ): { toolToRun: string; toolArgs: any } | null {

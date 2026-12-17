@@ -7,8 +7,13 @@ import {
   normalizeTier,
   verifyToken,
 } from "../config";
+import { formatQuotaBytes } from "../storage";
 import { decideStoryInteraction } from "../vibe-access-policy";
-import { isBlockEitherWay, type RegisterMultiFn } from "../vibe-common";
+import {
+  isBlockEitherWay,
+  type RegisterMultiFn,
+  resolveHiddenUserIds,
+} from "../vibe-common";
 import {
   assemblerRail,
   construireVotes,

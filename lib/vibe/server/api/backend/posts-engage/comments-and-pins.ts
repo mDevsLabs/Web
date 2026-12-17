@@ -40,6 +40,8 @@ import {
 } from "../vibe-posts-core";
 
 
+export const MAX_PINNED_POSTS = 2;
+
 export function registerPostCommentsAndPinsRoutes(registerMulti: RegisterMultiFn) {
   // 2quinquies. MISE EN AVANT D'UN POST (Y COMPRIS D'AUTRES COMPTES) SUR SON PROFIL
   // La limite de 2 épinglages compte à la fois les posts de l'auteur et ceux mis en avant.

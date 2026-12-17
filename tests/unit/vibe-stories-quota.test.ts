@@ -16,7 +16,10 @@ function source(chemin: string): string {
 }
 
 const config = source("lib/vibe/server/api/backend/config.ts");
-const stories = source("lib/vibe/server/api/backend/vibe-stories.ts");
+const stories = [
+  source("lib/vibe/server/api/backend/stories/helpers.ts"),
+  source("lib/vibe/server/api/backend/stories/routes.ts"),
+].join("\n");
 
 describe("Quota journalier des stories", () => {
   it("accorde 1 story au Free, 5 à Plus, 10 à Pro, et nil à Max", () => {

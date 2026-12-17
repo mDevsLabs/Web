@@ -56,7 +56,10 @@ describe("Invariants d'audit — chemins serveur", () => {
     expect(
       (books.match(/visibilityFilter\(userId\)/g) ?? []).length
     ).toBeGreaterThanOrEqual(2);
-    const engage = read("lib/vibe/server/api/backend/vibe-posts-engage.ts");
+    const engage = [
+      read("lib/vibe/server/api/backend/posts-engage/interactions.ts"),
+      read("lib/vibe/server/api/backend/posts-engage/comments-and-pins.ts"),
+    ].join("\n");
     expect(engage).toContain("canInteractWithPost");
     expect(engage).toContain("canViewPost");
     expect(engage).toContain("WITH inserted");
@@ -90,7 +93,10 @@ describe("Invariants d'audit — chemins serveur", () => {
   });
 
   it("les stories appliquent la garde commune aux vues, réactions et votes", () => {
-    const source = read("lib/vibe/server/api/backend/vibe-stories.ts");
+    const source = [
+      read("lib/vibe/server/api/backend/stories/helpers.ts"),
+      read("lib/vibe/server/api/backend/stories/routes.ts"),
+    ].join("\n");
     expect(
       (source.match(/storyInteractionGuard\(sql, id, userId\)/g) ?? []).length
     ).toBeGreaterThanOrEqual(3);
@@ -98,7 +104,7 @@ describe("Invariants d'audit — chemins serveur", () => {
   });
 
   it("les suppressions cloud ne confirment qu'après le stockage", () => {
-    const storage = read("lib/vibe/server/api/backend/storage.ts");
+    const storage = read("lib/vibe/server/api/backend/storage/routes.ts");
     expect(storage).toContain("remoteDeleted");
     expect(storage).toContain("retryable: true");
     expect(storage).toContain("WITH removed AS");

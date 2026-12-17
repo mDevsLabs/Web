@@ -15,6 +15,8 @@ function source(chemin: string): string {
 describe("Sources backend du module stories", () => {
   it.each([
     "lib/vibe/server/api/backend/vibe-stories.ts",
+    "lib/vibe/server/api/backend/stories/helpers.ts",
+    "lib/vibe/server/api/backend/stories/routes.ts",
     "lib/vibe/server/api/backend/config.ts",
     "lib/vibe/server/api/backend/storage.ts",
     "lib/vibe/server/api/backend/vibe.ts",
@@ -24,7 +26,10 @@ describe("Sources backend du module stories", () => {
 });
 
 describe("Enregistrement des routes de stories", () => {
-  const stories = source("lib/vibe/server/api/backend/vibe-stories.ts");
+  const stories = [
+    source("lib/vibe/server/api/backend/stories/helpers.ts"),
+    source("lib/vibe/server/api/backend/stories/routes.ts"),
+  ].join("\n");
   const vibe = source("lib/vibe/server/api/backend/vibe.ts");
 
   it("monte le module dans l'orchestrateur Vibe", () => {

@@ -193,8 +193,9 @@ describe("Intégration API Instabox (mAI-1 / mAI-1.2 / mAI-1.5 & découverte dyn
       expect(isRecommendedModel(m!)).toBe(false);
     }
 
-    // Seuls les modèles mAI-2.5 restent marqués Recommandé
-    expect(isRecommendedModelId("mai-2.5-opal")).toBe(true);
+    // Seuls les modèles mAI-3 sont marqués Recommandé
+    expect(isRecommendedModelId("mai-3-opal")).toBe(true);
+    expect(isRecommendedModelId("mai-2.5-opal")).toBe(false);
 
     const freeFiltered = filterModelsForTier(FALLBACK_MODELS, "free");
     expect(freeFiltered.some((m) => m.id === "mAI-1.5-Light")).toBe(true);

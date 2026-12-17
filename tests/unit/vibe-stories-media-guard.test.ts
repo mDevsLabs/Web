@@ -17,7 +17,10 @@ function source(chemin: string): string {
   return readFileSync(path.join(RACINE, chemin), "utf8");
 }
 
-const stories = source("lib/vibe/server/api/backend/vibe-stories.ts");
+const stories = [
+  source("lib/vibe/server/api/backend/stories/helpers.ts"),
+  source("lib/vibe/server/api/backend/stories/routes.ts"),
+].join("\n");
 const config = source("lib/vibe/server/api/backend/config.ts");
 
 describe("Bornes des médias de story", () => {

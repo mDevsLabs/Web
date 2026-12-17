@@ -34,11 +34,25 @@ describe("Téléphone OWL-OS : thème clair, icônes noires et intégration @mde
       path.join(ROOT, "apps/blackline/src/ui/bw-phone-app.tsx"),
       "utf8"
     );
-    expect(appSrc).toContain("from '@mdevs/ui/primitives'");
+    const phoneBundleSrc = [
+      appSrc,
+      ...[
+        "phone-types.tsx",
+        "phone-tabs-world.tsx",
+        "phone-tabs-combat.tsx",
+        "phone-tabs-social.tsx",
+      ].map((file) =>
+        fs.readFileSync(
+          path.join(ROOT, "apps/blackline/src/ui/phone", file),
+          "utf8"
+        )
+      ),
+    ].join("\n");
+    expect(appSrc).toMatch(/from ['"]@mdevs\/ui\/primitives['"]/);
     expect(appSrc).toContain("<ThemeProvider");
-    expect(appSrc).toContain("<GlassCard");
-    expect(appSrc).toContain("<SegmentedControl");
-    expect(appSrc).toContain("<Switch");
+    expect(phoneBundleSrc).toContain("<GlassCard");
+    expect(phoneBundleSrc).toContain("<SegmentedControl");
+    expect(phoneBundleSrc).toContain("<Switch");
 
     const manifestPath = path.join(ROOT, "public/blackline/manifest.json");
     if (fs.existsSync(manifestPath)) {

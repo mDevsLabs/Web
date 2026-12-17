@@ -13,8 +13,7 @@ import {
   visibilityFilter,
 } from "../vibe-posts-core";
 import { executeWebSearch } from "../web";
-
-export const UNHANDLED_TOOL = Symbol("unhandled_tool");
+import { UNHANDLED_TOOL } from "./social-tools";
 
 function parsePeriodDays(period: unknown): number {
   return period === "7d"
@@ -44,6 +43,7 @@ export async function executeAnalyticsTool(params: {
   uid: number;
 }): Promise<any> {
   const { args, sql, toolName, uid } = params;
+  let resultData: any = null;
   switch (toolName) {
         case "get_post_stats": {
           const { post_id } = args;
@@ -764,4 +764,5 @@ export async function executeAnalyticsTool(params: {
     default:
       return UNHANDLED_TOOL;
   }
+  return resultData;
 }

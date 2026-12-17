@@ -30,6 +30,7 @@ import { isBlockEitherWay, type RegisterMultiFn } from "../vibe-common";
 import { ensureMAIAccount, getMAIUserId } from "../vibe-dms";
 import { generateMAICommentAnswer } from "../vibe-mai";
 import { MAIAgentFleet } from "../vibe-mai-fleet";
+import { MAX_PINNED_POSTS } from "./comments-and-pins";
 import {
   canInteractWithPost,
   canViewPost,
@@ -666,7 +667,6 @@ export function registerPostInteractionsRoutes(registerMulti: RegisterMultiFn) {
   );
 
   // 2quater. ÉPINGLAGE SUR LE PROFIL (maximum 2 posts épinglés par auteur)
-  const MAX_PINNED_POSTS = 2;
   const handlePinPost = async (c: any) => {
     try {
       const token = extractToken(c.req.raw);

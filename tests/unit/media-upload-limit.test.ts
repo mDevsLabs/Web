@@ -27,7 +27,7 @@ const GIB = 1024 * MIB;
 
 describe("Plafond d'upload des médias par forfait", () => {
   const config = source("lib/vibe/server/api/backend/config.ts");
-  const storage = source("lib/vibe/server/api/backend/storage.ts");
+  const storage = source("lib/vibe/server/api/backend/storage/routes.ts");
 
   it("déclare une table de limites dépendante du forfait", () => {
     expect(config).toContain("MEDIA_UPLOAD_LIMITS_BYTES: Record<Tier, number>");
@@ -137,6 +137,7 @@ describe("Plafond d'upload des médias par forfait", () => {
     for (const fichier of [
       "lib/vibe/server/api/backend/config.ts",
       "lib/vibe/server/api/backend/storage.ts",
+      "lib/vibe/server/api/backend/storage/routes.ts",
     ]) {
       expect(source(fichier).length).toBeGreaterThan(0);
     }

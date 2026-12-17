@@ -11,15 +11,12 @@ function readRepoFile(relPath: string): string {
 describe("Page Tarifs (/site/pricing)", () => {
   const pricingSource = readRepoFile("app/(chat)/site/pricing/page.tsx");
 
-  it("remplace uniquement le Quota mAI par les 4 phrases attendues tout en gardant les autres quotas", () => {
-    expect(pricingSource).toContain("Une limite élevée pour tester");
-    expect(pricingSource).toContain(
-      "Des limites importantes pour des petits projets"
-    );
-    expect(pricingSource).toContain("Une puissance incroyable");
-    expect(pricingSource).toContain(
-      "Les limites les plus élevées pour un travail perfectionné"
-    );
+  it("affiche les quotas hebdomadaires mAI Web, requêtes API et autres quotas attendus", () => {
+    expect(pricingSource).toContain("10 000 000 tokens / semaine");
+    expect(pricingSource).toContain("20 000 000 tokens / semaine");
+    expect(pricingSource).toContain("30 000 000 tokens / semaine");
+    expect(pricingSource).toContain("50 000 000 tokens / semaine");
+    expect(pricingSource).toContain("500 requêtes / semaine");
 
     // Les autres quotas restent intacts
     expect(pricingSource).toContain("Stockage Cloud");
@@ -33,8 +30,8 @@ describe("Page Tarifs (/site/pricing)", () => {
     );
   });
 
-  it("intègre les dialogues et la célébration directement dans /site/pricing sans lien #upgrade-code", () => {
-    expect(pricingSource).toContain("UpgradeCodeDialog");
+  it("intègre le panneau de paiement et la célébration directement dans /site/pricing sans lien #upgrade-code", () => {
+    expect(pricingSource).toContain("PricingCheckoutPanel");
     expect(pricingSource).toContain("DowngradeFreeDialog");
     expect(pricingSource).toContain("UpgradeCelebration");
     expect(pricingSource).not.toContain("#upgrade-code");
