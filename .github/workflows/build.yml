@@ -488,19 +488,41 @@ jobs:
       - name: Générer les raccourcis Android et le widget Quizzly
         working-directory: apps/mobile
         run: node scripts/sync-native.mjs
+      - name: Détecter les secrets Android optionnels
+        id: android_secrets
+        env:
+          ANDROID_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$(printf '%s' "${ANDROID_GOOGLE_SERVICES_JSON_BASE64:-}" | tr -d '[:space:]')" ]; then
+            echo "fcm=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "fcm=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$(printf '%s' "${ANDROID_KEYSTORE_BASE64:-}" | tr -d '[:space:]')" ] \
+            && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] \
+            && [ -n "${ANDROID_KEY_ALIAS:-}" ] \
+            && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "release_signing=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_signing=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Injecter google-services.json (FCM) si configuré
-        if: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 != '' }}
+        if: steps.android_secrets.outputs.fcm == 'true'
         working-directory: apps/mobile
         env:
           ANDROID_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 }}
-        run: echo "$ANDROID_GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
+        run: printf '%s' "$ANDROID_GOOGLE_SERVICES_JSON_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/google-services.json
       - name: Build Android – Debug APK (debug keystore, non production)
         working-directory: apps/mobile/android
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" --no-daemon --stacktrace
       - name: Build Android – Release signé (si secrets présents)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        if: steps.android_secrets.outputs.release_signing == 'true'
         working-directory: apps/mobile/android
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -508,7 +530,8 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > /tmp/mai-release.keystore
+          trap 'rm -f /tmp/mai-release.keystore' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > /tmp/mai-release.keystore
           ./gradlew assembleRelease \
             --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" \
             --no-daemon \
@@ -516,13 +539,20 @@ jobs:
             -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
-          rm -f /tmp/mai-release.keystore
       - name: Upload APK – Debug
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: mai-mobile-android-debug
           path: |
             apps/mobile/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Upload APK – Release signé
+        if: steps.android_secrets.outputs.release_signing == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mai-mobile-android-release
+          path: |
+            apps/mobile/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
   mobile-ios:
     name: Mobile iOS (IPA non signé)
