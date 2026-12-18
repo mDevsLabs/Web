@@ -38,7 +38,14 @@ export function AgentModeSwitcher({
       items={AGENT_MODES.map((candidate) => ({
         badge: candidate === "may" ? mayUrgentBadge : false,
         icon:
-          candidate === "may" ? <MayAvatar alt="" variant="tab" /> : undefined,
+          candidate === "may" ? (
+            <MayAvatar
+              alt=""
+              interactive
+              state={mode === "may" ? "breathing" : "idle"}
+              variant="tab"
+            />
+          ) : undefined,
         id: candidate,
         label: AGENT_MODE_LABELS[candidate],
         locked: Boolean(lockedModes?.[candidate]),

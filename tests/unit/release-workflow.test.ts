@@ -311,4 +311,48 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     );
     expect(mobileAndroid).toContain("- name: Upload APK – Debug");
   });
+
+  it("compile mAI Code, mAI CLI et Desktop même en cas d'échec des autres jobs", () => {
+    const jobSection = (jobName: string, nextJobName: string) => {
+      const start = yaml.indexOf(`\n  ${jobName}:`);
+      const end = yaml.indexOf(`\n  ${nextJobName}:`);
+      expect(start).toBeGreaterThan(-1);
+      expect(end).toBeGreaterThan(start);
+      return yaml.slice(start, end);
+    };
+
+    const changes = jobSection("changes", "quality");
+    expect(changes).toContain("if: ${{ !cancelled() }}");
+    expect(changes).toContain('"pnpm-lock.yaml"');
+
+    const codeCheck = jobSection("code-check", "cli-build");
+    expect(codeCheck).toContain("needs: [changes]");
+    expect(codeCheck).toContain("!cancelled()");
+    expect(codeCheck).toContain("needs.changes.outputs.code != 'false'");
+
+    const cliBuild = jobSection("cli-build", "code-windows");
+    expect(cliBuild).toContain("needs: [changes]");
+    expect(cliBuild).not.toMatch(/needs:.*code-check/);
+    expect(cliBuild).toContain("!cancelled()");
+    expect(cliBuild).toContain("needs.changes.outputs.code != 'false'");
+
+    for (const [job, next] of [
+      ["code-windows", "code-macos"],
+      ["code-macos", "code-linux"],
+      ["code-linux", "publish"],
+    ] as const) {
+      const section = jobSection(job, next);
+      expect(section).toContain("needs: [changes]");
+      expect(section).not.toMatch(/needs:.*code-check/);
+      expect(section).toContain(
+        "if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}"
+      );
+    }
+
+    const desktop = jobSection("desktop", "mobile-android");
+    expect(desktop).not.toContain("code-check");
+    expect(desktop).toContain(
+      "if: ${{ !cancelled() && needs.changes.outputs.desktop != 'false' }}"
+    );
+  });
 });

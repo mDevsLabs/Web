@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { AgentModeSwitcher } from "@/components/agent/agent-mode-switcher";
@@ -13,6 +13,7 @@ import { cn, fetcher } from "@/lib/utils";
 type MayStatusLite = {
   allowed: boolean;
   reason?: string;
+  tier?: string;
   urgentBadgeCount?: number;
 };
 
@@ -31,29 +32,76 @@ export function HomeModeSwitcher({
   onModeChange: (mode: AgentMode) => void;
 }) {
   const router = useRouter();
-  const { isFree, loaded } = useTier();
+  const { isFree, loaded, normalized } = useTier();
   const [mayUpgradeOpen, setMayUpgradeOpen] = useState(false);
 
-  const { data: mayStatus } = useSWR<MayStatusLite>(
+  const { data: mayStatus, mutate: mutateMayStatus } = useSWR<MayStatusLite>(
     "/api/may/status",
     fetcher,
     { dedupingInterval: 30_000, revalidateOnFocus: false }
   );
 
+  // Réactualiser le statut May lorsque le forfait utilisateur change en session
+  // (ex. passage Free -> Plus sans rechargement complet).
+  const prevTierRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!loaded) {
+      return;
+    }
+    if (prevTierRef.current !== normalized) {
+      prevTierRef.current = normalized;
+      void mutateMayStatus();
+    }
+  }, [loaded, normalized, mutateMayStatus]);
+
   const handleSelect = (next: AgentMode) => {
     if (next === "may") {
+      // Un compte Free avec données gelées garde l'accès lecture/export sur /may.
+      if (mayStatus?.allowed && mayStatus.reason === "frozen") {
+        router.push("/may");
+        return;
+      }
       // Aucune exception Desktop Free : un compte Free voit toujours le
       // dialogue d'upgrade sans création de fil ni de donnée May.
       if (
         (loaded && isFree) ||
-        (mayStatus &&
+        (!loaded &&
+          mayStatus &&
           !mayStatus.allowed &&
           mayStatus.reason === "plan_required")
       ) {
         setMayUpgradeOpen(true);
         return;
       }
+      // Si le cache client `/api/may/status` est encore sur un ancien `plan_required`
+      // alors que le profil signale désormais un forfait payant, on laisse `/may`
+      // arbitrer côté serveur et on rafraîchit le cache en arrière-plan.
+      if (
+        loaded &&
+        !isFree &&
+        mayStatus &&
+        !mayStatus.allowed &&
+        mayStatus.reason === "plan_required"
+      ) {
+        void mutateMayStatus();
+        router.push("/may");
+        return;
+      }
       if (mayStatus && !mayStatus.allowed) {
+        if (mayStatus.reason === "unauthorized") {
+          router.push("/may");
+          return;
+        }
+        if (mayStatus.reason === "unavailable") {
+          toast.error(
+            "Impossible de vérifier l'accès à May pour le moment. Réessayez."
+          );
+          return;
+        }
+        if (mayStatus.reason === "global_disabled") {
+          toast.info("May est temporairement indisponible.");
+          return;
+        }
         toast.info("May n'est pas encore activée sur votre compte.");
         return;
       }

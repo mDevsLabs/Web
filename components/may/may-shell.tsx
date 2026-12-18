@@ -8,6 +8,7 @@ import {
   SearchIcon,
   SettingsIcon,
 } from "@mdevs/icons";
+import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -19,7 +20,8 @@ import {
   useState,
 } from "react";
 import { toast } from "sonner";
-import { MayAvatar } from "@/components/may/may-avatar";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { MayAvatar, type MayAvatarState } from "@/components/may/may-avatar";
 import { type MayAttachment, MayComposer } from "@/components/may/may-composer";
 import { MayMessageItem } from "@/components/may/may-message";
 import { MayOnboarding } from "@/components/may/may-onboarding";
@@ -106,9 +108,21 @@ export function MayShell() {
   const [streamingMessageId, setStreamingMessageId] = useState<string | null>(
     null
   );
+  const [animatedMessageIds, setAnimatedMessageIds] = useState<Set<string>>(
+    () => new Set()
+  );
   const [panelMode, setPanelMode] = useState<"search" | "pins" | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
+
+  const markMessageAnimated = useCallback((id: string) => {
+    setAnimatedMessageIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  }, []);
   const [computerStatus, setComputerStatus] = useState<{
     active: boolean;
     estimatedWaitSeconds: number | null;
@@ -239,6 +253,7 @@ export function MayShell() {
       const contentType = res.headers.get("content-type") ?? "";
       if (contentType.includes("text/event-stream") && res.body) {
         const tempId = `briefing-stream-${Date.now()}`;
+        markMessageAnimated(tempId);
         setStreamingMessageId(tempId);
         setMessages((prev) => [
           ...prev,
@@ -302,7 +317,7 @@ export function MayShell() {
     } catch {
       setStreamingMessageId(null);
     }
-  }, [loadThread]);
+  }, [loadThread, markMessageAnimated]);
 
   useEffect(() => {
     if (
@@ -525,6 +540,9 @@ export function MayShell() {
       abortControllerRef.current = controller;
 
       const assistantTempId = targetMessageId ?? `may-stream-${Date.now()}`;
+      if (!targetMessageId) {
+        markMessageAnimated(assistantTempId);
+      }
       setStreamingMessageId(assistantTempId);
 
       if (!targetMessageId) {
@@ -639,7 +657,7 @@ export function MayShell() {
         setStreamingMessageId(null);
       }
     },
-    [loadThread, scrollToBottom]
+    [loadThread, markMessageAnimated, scrollToBottom]
   );
 
   const handleSend = useCallback(
@@ -651,6 +669,7 @@ export function MayShell() {
       text: string;
     }) => {
       const optimisticId = `user-${Date.now()}`;
+      markMessageAnimated(optimisticId);
       const userParts: unknown[] = [
         ...(text ? [{ text, type: "text" }] : []),
         ...attachments.map((a) => ({
@@ -686,7 +705,7 @@ export function MayShell() {
       }
       return ok;
     },
-    [scrollToBottom, streamMayResponse]
+    [markMessageAnimated, scrollToBottom, streamMayResponse]
   );
 
   const handleStop = useCallback(() => {
@@ -893,47 +912,108 @@ export function MayShell() {
     }
   }, []);
 
-  const statusIndicator = useMemo(() => {
+  const statusIndicator = useMemo<{
+    avatarState: MayAvatarState;
+    dot: string;
+    label: string;
+  } | null>(() => {
     if (!thread) return null;
     if (
       thread.settings.lifecycleState === "frozen" ||
       thread.settings.lifecycleState === "deletion_scheduled"
     ) {
-      return { dot: "bg-warning", label: "Gelée" };
+      return { avatarState: "idle", dot: "bg-warning", label: "Gelée" };
     }
     if (thread.quota.exhausted) {
-      return { dot: "bg-destructive", label: "Quota épuisé" };
+      return {
+        avatarState: "idle",
+        dot: "bg-destructive",
+        label: "Quota épuisé",
+      };
     }
     if (streamingMessageId) {
-      return { dot: "bg-foreground animate-pulse", label: "Écrit…" };
+      const currentStream = messages.find((m) => m.id === streamingMessageId);
+      const hasText = Boolean(
+        currentStream?.parts?.some(
+          (p) =>
+            typeof p === "object" &&
+            p !== null &&
+            (p as { type?: unknown }).type === "text" &&
+            String((p as { text?: unknown }).text ?? "").trim().length > 0
+        )
+      );
+      return hasText
+        ? {
+            avatarState: "streaming",
+            dot: "bg-foreground animate-pulse",
+            label: "Écrit…",
+          }
+        : {
+            avatarState: "thinking",
+            dot: "bg-info animate-pulse",
+            label: "Réfléchit…",
+          };
+    }
+    if (computerStatus.active || computerStatus.queuePosition) {
+      return {
+        avatarState: "working",
+        dot: "bg-info animate-pulse",
+        label: computerStatus.queuePosition ? "En file…" : "Ordinateur actif",
+      };
     }
     if (thread.activeBackgroundTasks > 0) {
-      return { dot: "bg-info animate-pulse", label: "Tâche en cours" };
+      return {
+        avatarState: "working",
+        dot: "bg-info animate-pulse",
+        label: "Tâche en cours",
+      };
     }
-    return { dot: "bg-success", label: "Disponible" };
-  }, [streamingMessageId, thread]);
+    return { avatarState: "idle", dot: "bg-success", label: "Disponible" };
+  }, [
+    computerStatus.active,
+    computerStatus.queuePosition,
+    messages,
+    streamingMessageId,
+    thread,
+  ]);
 
   // ── États spéciaux ──────────────────────────────────────────────────────────
 
   if (loading) {
     return (
-      <div className="flex h-[100dvh] w-full flex-col items-center justify-center gap-3 bg-background">
-        <MayAvatar variant="header" />
-        <p className="text-xs text-muted-foreground">Ouverture de May…</p>
+      <div className="flex h-[100dvh] w-full flex-col items-center justify-center gap-4 bg-background px-4">
+        <motion.div
+          animate={{ opacity: 1, scale: 1 }}
+          className="flex flex-col items-center gap-3"
+          initial={{ opacity: 0, scale: 0.94 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <MayAvatar priority state="breathing" variant="onboarding" />
+          <Shimmer as="p" className="text-xs font-medium" duration={1.4}>
+            Ouverture de May…
+          </Shimmer>
+        </motion.div>
       </div>
     );
   }
 
   if (accessError === "auth") {
     return (
-      <div className="flex h-[100dvh] w-full flex-col items-center justify-center gap-4 bg-background px-4 text-center">
-        <MayAvatar variant="onboarding" />
-        <h1 className="text-xl font-semibold">
-          Connectez-vous pour retrouver May
-        </h1>
-        <Button asChild>
-          <Link href="/login">Se connecter</Link>
-        </Button>
+      <div className="flex h-[100dvh] w-full flex-col items-center justify-center bg-background px-4 text-center">
+        <motion.div
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col items-center gap-4"
+          initial={{ opacity: 0, y: 10 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <MayAvatar interactive state="breathing" variant="onboarding" />
+          <h1 className="text-xl font-semibold">
+            Connectez-vous pour retrouver May
+          </h1>
+          <Button asChild>
+            <Link href="/login">Se connecter</Link>
+          </Button>
+        </motion.div>
       </div>
     );
   }
@@ -941,9 +1021,14 @@ export function MayShell() {
   if (accessError === "free") {
     return (
       <div className="flex min-h-[100dvh] w-full flex-col items-center justify-center bg-background px-4 py-12">
-        <div className="surface-card max-w-lg space-y-5 text-center">
+        <motion.div
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          className="surface-card max-w-lg space-y-5 text-center"
+          initial={{ opacity: 0, scale: 0.98, y: 12 }}
+          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="flex justify-center">
-            <MayAvatar priority variant="hero" />
+            <MayAvatar interactive priority state="breathing" variant="hero" />
           </div>
           <div className="space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">
@@ -969,35 +1054,42 @@ export function MayShell() {
               <Link href={MAI_UPGRADE_URL}>Découvrir les forfaits</Link>
             </Button>
           </div>
-        </div>
+        </motion.div>
       </div>
     );
   }
 
   if (accessError === "flag" || accessError === "error" || !thread) {
     return (
-      <div className="flex h-[100dvh] w-full flex-col items-center justify-center gap-4 bg-background px-4 text-center">
-        <MayAvatar variant="onboarding" />
-        <h1 className="text-lg font-semibold">
-          {accessError === "flag"
-            ? "May arrive bientôt sur votre compte"
-            : "Impossible d'ouvrir May pour le moment"}
-        </h1>
-        <p className="max-w-md text-sm text-muted-foreground">
-          {accessError === "flag"
-            ? "May est actuellement en phase d'accès progressif avant son ouverture générale."
-            : "Une erreur temporaire est survenue. Réessayez dans quelques instants."}
-        </p>
-        <div className="flex gap-2">
-          <Button asChild variant="outline">
-            <Link href="/">Retour à Chat</Link>
-          </Button>
-          {accessError === "error" ? (
-            <Button onClick={() => void loadThread()} type="button">
-              Réessayer
+      <div className="flex h-[100dvh] w-full flex-col items-center justify-center bg-background px-4 text-center">
+        <motion.div
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col items-center gap-4"
+          initial={{ opacity: 0, y: 10 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <MayAvatar state="breathing" variant="onboarding" />
+          <h1 className="text-lg font-semibold">
+            {accessError === "flag"
+              ? "May arrive bientôt sur votre compte"
+              : "Impossible d'ouvrir May pour le moment"}
+          </h1>
+          <p className="max-w-md text-sm text-muted-foreground">
+            {accessError === "flag"
+              ? "May est actuellement en phase d'accès progressif avant son ouverture générale."
+              : "Une erreur temporaire est survenue. Réessayez dans quelques instants."}
+          </p>
+          <div className="flex gap-2">
+            <Button asChild variant="outline">
+              <Link href="/">Retour à Chat</Link>
             </Button>
-          ) : null}
-        </div>
+            {accessError === "error" ? (
+              <Button onClick={() => void loadThread()} type="button">
+                Réessayer
+              </Button>
+            ) : null}
+          </div>
+        </motion.div>
       </div>
     );
   }
@@ -1042,26 +1134,53 @@ export function MayShell() {
               <ArrowLeftIcon className="size-4" />
             </Link>
           </Button>
-          <MayAvatar variant="header" />
+          <MayAvatar
+            interactive
+            state={statusIndicator?.avatarState ?? "idle"}
+            variant="header"
+          />
           <div className="flex flex-col">
             <span className="text-sm font-semibold leading-tight text-foreground">
               May
             </span>
             {statusIndicator ? (
-              <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                <span
-                  className={cn(
-                    "inline-block size-1.5 rounded-full",
-                    statusIndicator.dot
-                  )}
-                />
-                {statusIndicator.label}
-              </span>
+              <AnimatePresence initial={false} mode="wait">
+                <motion.span
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-1.5 text-[11px] text-muted-foreground"
+                  exit={{ opacity: 0, y: -3 }}
+                  initial={{ opacity: 0, y: 3 }}
+                  key={statusIndicator.label}
+                  transition={{ duration: 0.16 }}
+                >
+                  <span
+                    className={cn(
+                      "inline-block size-1.5 rounded-full",
+                      statusIndicator.dot
+                    )}
+                  />
+                  {statusIndicator.label}
+                </motion.span>
+              </AnimatePresence>
             ) : null}
           </div>
         </div>
 
         <div className="flex items-center gap-1">
+          {thread.quota.percent >= thread.quota.alertPercent ? (
+            <Link
+              className={cn(
+                "mr-1 hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors sm:inline-flex",
+                thread.quota.exhausted
+                  ? "border-destructive/40 bg-destructive/10 text-destructive hover:bg-destructive/15"
+                  : "border-warning/40 bg-warning/10 text-warning hover:bg-warning/15"
+              )}
+              href="/settings?tab=may"
+              title="Consulter l'usage hebdomadaire"
+            >
+              <span>Quota {thread.quota.percent}%</span>
+            </Link>
+          ) : null}
           {isFrozen ? (
             <Button
               onClick={() => void handleExportMay()}
@@ -1075,7 +1194,10 @@ export function MayShell() {
           ) : null}
           <Button
             aria-label="Rechercher dans le fil May"
-            className={cn(panelMode === "search" && "bg-muted text-foreground")}
+            className={cn(
+              "transition-transform active:scale-90",
+              panelMode === "search" && "bg-muted text-foreground"
+            )}
             onClick={() =>
               setPanelMode((prev) => (prev === "search" ? null : "search"))
             }
@@ -1088,7 +1210,10 @@ export function MayShell() {
           </Button>
           <Button
             aria-label="Afficher les épingles et favoris"
-            className={cn(panelMode === "pins" && "bg-muted text-foreground")}
+            className={cn(
+              "transition-transform active:scale-90",
+              panelMode === "pins" && "bg-muted text-foreground"
+            )}
             onClick={() =>
               setPanelMode((prev) => (prev === "pins" ? null : "pins"))
             }
@@ -1102,12 +1227,19 @@ export function MayShell() {
           <Button
             aria-label="Paramètres de May"
             asChild
+            className="relative transition-transform active:scale-90"
             size="icon-sm"
             title="Paramètres May"
             variant="ghost"
           >
             <Link href="/settings?tab=may">
               <SettingsIcon className="size-4" />
+              {thread.urgentUnreadCount > 0 ? (
+                <span
+                  aria-label={`${thread.urgentUnreadCount} alerte(s) urgente(s)`}
+                  className="absolute right-1.5 top-1.5 inline-block size-1.5 rounded-full bg-destructive"
+                />
+              ) : null}
             </Link>
           </Button>
         </div>
@@ -1141,16 +1273,46 @@ export function MayShell() {
               ) : null}
 
               {messages.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <MayAvatar variant="onboarding" />
-                  <p className="mt-4 text-sm font-medium text-foreground">
+                <motion.div
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex flex-col items-center justify-center py-16 text-center"
+                  initial={{ opacity: 0, y: 10 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <MayAvatar
+                    interactive
+                    priority
+                    state="breathing"
+                    variant="onboarding"
+                  />
+                  <p className="mt-4 text-base font-semibold text-foreground">
                     Bonjour, je suis May.
                   </p>
-                  <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+                  <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-muted-foreground">
                     Je prépare votre premier briefing personnalisé… Vous pouvez
                     déjà m&apos;écrire ici à tout moment.
                   </p>
-                </div>
+                  {composerDisabled ? null : (
+                    <div className="mt-5 flex flex-wrap justify-center gap-2">
+                      {[
+                        "Résume mes priorités du jour",
+                        "Fais le point sur mes plugins",
+                        "Aide-moi à organiser ma semaine",
+                      ].map((prompt) => (
+                        <button
+                          className="chip text-xs transition-transform active:scale-95"
+                          key={prompt}
+                          onClick={() =>
+                            void handleSend({ attachments: [], text: prompt })
+                          }
+                          type="button"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
               ) : (
                 messages.map((msg, index) => {
                   const prevMsg = index > 0 ? messages[index - 1] : null;
@@ -1164,18 +1326,21 @@ export function MayShell() {
                   return (
                     <Fragment key={msg.id}>
                       {showDateSep ? (
-                        <div className="my-2 flex items-center justify-center">
+                        <div className="my-3 flex items-center gap-3">
+                          <div className="h-px flex-1 bg-border/40" />
                           <button
-                            className="cursor-pointer rounded-full border border-border/50 bg-muted/30 px-3 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                            className="cursor-pointer rounded-full border border-border/50 bg-muted/30 px-3 py-0.5 text-[11px] font-medium text-muted-foreground transition-all hover:border-border hover:bg-muted/50 hover:text-foreground"
                             onClick={() => setPanelMode("search")}
                             title="Sauter à une date"
                             type="button"
                           >
                             {formatDateSeparator(msg.createdAt)}
                           </button>
+                          <div className="h-px flex-1 bg-border/40" />
                         </div>
                       ) : null}
                       <MayMessageItem
+                        animateEntrance={animatedMessageIds.has(msg.id)}
                         disabled={composerDisabled}
                         highlighted={highlightedId === msg.id}
                         isStreaming={streamingMessageId === msg.id}
@@ -1199,62 +1364,80 @@ export function MayShell() {
             </div>
           </div>
 
-          {showScrollBottom ? (
-            <Button
-              aria-label="Revenir en bas du fil"
-              className="absolute bottom-24 right-5 z-20 rounded-full shadow-md"
-              onClick={() => scrollToBottom(true)}
-              size="icon-sm"
-              type="button"
-              variant="outline"
-            >
-              <ArrowDownIcon className="size-4" />
-            </Button>
-          ) : null}
-
-          {computerStatus.incidentMessage ||
-          computerStatus.stepSummary ||
-          computerStatus.queuePosition ? (
-            <div className="mx-auto mb-1.5 flex w-full max-w-3xl items-center justify-between gap-3 px-3 md:px-4">
-              <div
-                className={cn(
-                  "flex flex-1 items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs",
-                  computerStatus.incidentMessage
-                    ? "border-warning/40 bg-warning/10 text-warning"
-                    : "border-border/60 bg-muted/40 text-muted-foreground"
-                )}
+          <AnimatePresence>
+            {showScrollBottom ? (
+              <motion.div
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                className="absolute bottom-24 right-5 z-20"
+                exit={{ opacity: 0, scale: 0.9, y: 10 }}
+                initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="flex min-w-0 items-center gap-2">
-                  {computerStatus.incidentMessage ? null : (
-                    <span className="inline-block size-2 shrink-0 animate-pulse rounded-full bg-info" />
+                <Button
+                  aria-label="Revenir en bas du fil"
+                  className="rounded-full border-border/60 bg-card/90 backdrop-blur-md shadow-[var(--shadow-float)] transition-transform active:scale-90"
+                  onClick={() => scrollToBottom(true)}
+                  size="icon-sm"
+                  type="button"
+                  variant="outline"
+                >
+                  <ArrowDownIcon className="size-4" />
+                </Button>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+
+          <AnimatePresence>
+            {computerStatus.incidentMessage ||
+            computerStatus.stepSummary ||
+            computerStatus.queuePosition ? (
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="mx-auto mb-1.5 flex w-full max-w-3xl items-center justify-between gap-3 px-3 md:px-4"
+                exit={{ opacity: 0, y: 6 }}
+                initial={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div
+                  className={cn(
+                    "flex flex-1 items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-xs backdrop-blur-sm",
+                    computerStatus.incidentMessage
+                      ? "border-warning/40 bg-warning/10 text-warning"
+                      : "border-border/60 bg-muted/40 text-muted-foreground"
                   )}
-                  <span className="truncate">
-                    {computerStatus.incidentMessage
-                      ? computerStatus.incidentMessage
-                      : computerStatus.queuePosition
-                        ? `File d'attente : position ${computerStatus.queuePosition} · attente estimée ~${Math.max(1, Math.ceil((computerStatus.estimatedWaitSeconds ?? 60) / 60))} min`
-                        : computerStatus.stepSummary}
-                  </span>
-                  {computerStatus.site && !computerStatus.incidentMessage ? (
-                    <span className="shrink-0 rounded-full border border-border/60 bg-background/80 px-2 py-0.5 text-[10px] font-medium text-foreground">
-                      {computerStatus.site}
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    {computerStatus.incidentMessage ? null : (
+                      <span className="inline-block size-2 shrink-0 animate-pulse rounded-full bg-info" />
+                    )}
+                    <span className="truncate">
+                      {computerStatus.incidentMessage
+                        ? computerStatus.incidentMessage
+                        : computerStatus.queuePosition
+                          ? `File d'attente : position ${computerStatus.queuePosition} · attente estimée ~${Math.max(1, Math.ceil((computerStatus.estimatedWaitSeconds ?? 60) / 60))} min`
+                          : computerStatus.stepSummary}
                     </span>
+                    {computerStatus.site && !computerStatus.incidentMessage ? (
+                      <span className="shrink-0 rounded-full border border-border/60 bg-background/80 px-2 py-0.5 text-[10px] font-medium text-foreground">
+                        {computerStatus.site}
+                      </span>
+                    ) : null}
+                  </div>
+                  {computerStatus.active || computerStatus.queuePosition ? (
+                    <Button
+                      className="h-6 shrink-0 px-2 text-[11px]"
+                      onClick={handleStop}
+                      size="sm"
+                      type="button"
+                      variant="ghost"
+                    >
+                      Arrêter
+                    </Button>
                   ) : null}
                 </div>
-                {computerStatus.active || computerStatus.queuePosition ? (
-                  <Button
-                    className="h-6 shrink-0 px-2 text-[11px]"
-                    onClick={handleStop}
-                    size="sm"
-                    type="button"
-                    variant="ghost"
-                  >
-                    Arrêter
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
 
           <MayComposer
             computerBusy={Boolean(

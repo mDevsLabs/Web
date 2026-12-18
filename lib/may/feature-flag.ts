@@ -7,15 +7,26 @@ import { mayFeatureFlag } from "@/lib/db/schema";
 
 /**
  * Feature flag serveur de May :
- * - Phase dogfooding : ouvert par compte (`MAY_ALLOWED_USER_IDS` / `MAY_ALLOWED_EMAILS`
- *   ou entrée DB `scope = 'user'`).
- * - Ouverture 1.0.0 : activable par forfait (`plus`, `pro`, `max`) via
- *   `MAY_PUBLIC_TIERS` ou entrée DB `scope = 'tier'`.
- * - Interrupteur d'urgence : `MAY_ENABLED=false` ou DB `scope = 'global'`.
- *
- * Fail-closed : sans correspondance explicite (compte ou forfait autorisé),
- * le flag renvoie `false`.
+ * - Interrupteur d'urgence : `MAY_ENABLED=false` (ou `0`/`off`) ou entrée DB
+ *   `scope = 'global'` avec `enabled = false`.
+ * - Ouverture 1.0.0 : activée par défaut pour tous les forfaits payants
+ *   (`plus`, `pro`, `max`). Peut être restreinte à un sous-ensemble via
+ *   `MAY_PUBLIC_TIERS` (ex. `"pro,max"`) ou gérée finement via `MayFeatureFlag`
+ *   (`scope = 'tier'` ou `scope = 'user'`).
+ * - Dérogations individuelles : `MAY_ALLOWED_USER_IDS` / `MAY_ALLOWED_EMAILS`
+ *   ou entrée DB `scope = 'user'`.
  */
+
+const DISABLED_FLAG_VALUES = new Set([
+  "0",
+  "désactivé",
+  "disabled",
+  "false",
+  "inactif",
+  "no",
+  "non",
+  "off",
+]);
 
 function parseCsvEnv(name: string): Set<string> {
   const raw = process.env[name]?.trim();
@@ -46,7 +57,7 @@ export async function evaluateMayFeatureFlag(params: {
   userId: string;
 }): Promise<MayFlagEvaluation> {
   const envEnabled = process.env.MAY_ENABLED?.trim().toLowerCase();
-  if (envEnabled === "false" || envEnabled === "0" || envEnabled === "off") {
+  if (envEnabled && DISABLED_FLAG_VALUES.has(envEnabled)) {
     return { allowed: false, reason: "global_disabled" };
   }
 
@@ -93,7 +104,7 @@ export async function evaluateMayFeatureFlag(params: {
       : { allowed: false, reason: "user_override_denied" };
   }
 
-  // 2. Allowlist environnement par compte (dogfooding Mathias, etc.)
+  // 2. Allowlist environnement par compte (dogfooding / accès anticipé)
   const allowedUserIds = parseCsvEnv("MAY_ALLOWED_USER_IDS");
   const allowedEmails = parseCsvEnv("MAY_ALLOWED_EMAILS");
   if (
@@ -103,7 +114,7 @@ export async function evaluateMayFeatureFlag(params: {
     return { allowed: true, reason: "user_allowed" };
   }
 
-  // 3. Surcharge DB par forfait (jamais `free`)
+  // 3. Forfaits payants (plus, pro, max — jamais free)
   if (canonicalTier && canonicalTier !== "free") {
     const tierDbFlag = dbFlags.find(
       (f) =>
@@ -116,16 +127,19 @@ export async function evaluateMayFeatureFlag(params: {
         : { allowed: false, reason: "not_enrolled" };
     }
 
-    // 4. Env var d'ouverture par forfait (`MAY_PUBLIC_TIERS=plus,pro,max`)
-    const publicTiers = parseCsvEnv("MAY_PUBLIC_TIERS");
-    if (publicTiers.has(canonicalTier)) {
-      return { allowed: true, reason: "tier_allowed" };
+    // 4. Restriction explicite par forfait (`MAY_PUBLIC_TIERS`, ex. `"pro,max"`).
+    // Si la variable est absente ou vide en 1.0.0, tous les forfaits payants
+    // (Plus, Pro, Max) ont accès par défaut dès lors que May n'est pas coupée.
+    const rawPublicTiers = process.env.MAY_PUBLIC_TIERS?.trim();
+    if (rawPublicTiers) {
+      const publicTiers = parseCsvEnv("MAY_PUBLIC_TIERS");
+      if (publicTiers.has(canonicalTier) || globalFlag?.enabled) {
+        return { allowed: true, reason: "tier_allowed" };
+      }
+      return { allowed: false, reason: "not_enrolled" };
     }
 
-    // 5. Flag global DB activé explicitement pour le lancement 1.0.0
-    if (globalFlag?.enabled) {
-      return { allowed: true, reason: "tier_allowed" };
-    }
+    return { allowed: true, reason: "tier_allowed" };
   }
 
   return { allowed: false, reason: "not_enrolled" };

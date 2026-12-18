@@ -796,6 +796,61 @@ textarea:focus-visible {
   }
 }
 
+/* Animations dédiées à May — douces, achromatiques (hors halo subtil de l'étoile)
+   et automatiquement suspendues par `prefers-reduced-motion` ou `data-economy`. */
+@keyframes may-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.018);
+  }
+}
+
+@keyframes may-halo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes may-dot-wave {
+  0%,
+  60%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0) scale(0.88);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+@utility may-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-float 3.8s ease-in-out infinite;
+  }
+}
+
+@utility may-halo {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-halo 2.2s ease-in-out infinite;
+  }
+}
+
+@utility may-dot-wave {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-dot-wave 1.25s ease-in-out infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
   .fade-in,
@@ -805,6 +860,9 @@ textarea:focus-visible {
   .thinking-dot,
   .composer-glow,
   .quizzy-pop,
+  .may-float,
+  .may-halo,
+  .may-dot-wave,
   .skeleton *[class^="text-"],
   .skeleton .skeleton-div {
     animation: none !important;

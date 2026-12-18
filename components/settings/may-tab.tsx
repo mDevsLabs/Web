@@ -407,8 +407,22 @@ export function MayTab() {
 
   if (loading) {
     return (
-      <div className="py-6 text-sm text-muted-foreground">
-        Chargement des paramètres May…
+      <div className="py-6 max-w-4xl space-y-4">
+        <div className="surface-card space-y-4">
+          <div className="flex items-center gap-3">
+            <MayAvatar state="breathing" variant="header" />
+            <div className="space-y-1.5">
+              <div className="h-4 w-32 animate-pulse rounded bg-muted" />
+              <div className="h-3 w-56 animate-pulse rounded bg-muted/70" />
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="h-10 animate-pulse rounded-lg bg-muted/50" />
+            <div className="h-10 animate-pulse rounded-lg bg-muted/50" />
+            <div className="h-10 animate-pulse rounded-lg bg-muted/50" />
+            <div className="h-10 animate-pulse rounded-lg bg-muted/50" />
+          </div>
+        </div>
       </div>
     );
   }
@@ -416,9 +430,9 @@ export function MayTab() {
   if (unavailableReason || !settings) {
     return (
       <div className="py-6 max-w-3xl">
-        <div className="surface-card space-y-4">
+        <div className="surface-card fade-up space-y-4">
           <div className="flex items-center gap-3">
-            <MayAvatar variant="header" />
+            <MayAvatar state="breathing" variant="header" />
             <div>
               <h2 className="text-lg font-semibold">May</h2>
               <p className="text-sm text-muted-foreground">
@@ -448,7 +462,7 @@ export function MayTab() {
       <section className="surface-card space-y-4 scroll-mt-6" id="may-profile">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <MayAvatar variant="header" />
+            <MayAvatar interactive state="breathing" variant="header" />
             <div>
               <h2 className="text-base font-semibold">Profil de May</h2>
               <p className="text-xs text-muted-foreground">

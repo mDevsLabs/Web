@@ -134,8 +134,11 @@ export function PillSwitcher<T extends string>({
               {item.badge ? (
                 <span
                   aria-label="Notification urgente"
-                  className="inline-block size-1.5 rounded-full bg-destructive"
-                />
+                  className="relative inline-flex size-2 items-center justify-center"
+                >
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-destructive/75" />
+                  <span className="relative inline-block size-1.5 rounded-full bg-destructive" />
+                </span>
               ) : null}
               {item.locked ? (
                 <span

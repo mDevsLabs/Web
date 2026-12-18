@@ -8,6 +8,7 @@ import {
   TrashIcon,
   XIcon,
 } from "@mdevs/icons";
+import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -119,220 +120,264 @@ export function MaySidePanel({
     }
   }, [loadPins, mode]);
 
-  if (!mode) {
-    return null;
-  }
-
   const filteredPins =
     pinsTab === "all" ? pins : pins.filter((p) => p.kind === pinsTab);
 
   return (
-    <aside
-      aria-label={
-        mode === "search"
-          ? "Rechercher dans le fil May"
-          : "Épingles et favoris May"
-      }
-      className="fixed inset-0 z-40 flex flex-col bg-background md:static md:inset-auto md:w-80 md:shrink-0 md:border-l md:border-border/50 lg:w-96"
-    >
-      <div className="flex h-12 shrink-0 items-center justify-between border-b border-border/50 px-4">
-        <div className="flex items-center gap-2 text-sm font-semibold">
-          {mode === "search" ? (
-            <>
-              <SearchIcon className="size-4" />
-              <span>Rechercher dans le fil</span>
-            </>
-          ) : (
-            <>
-              <PinIcon className="size-4" />
-              <span>Épingles & favoris</span>
-            </>
-          )}
-        </div>
-        <Button
-          aria-label="Fermer le panneau"
-          onClick={onClose}
-          size="icon-sm"
-          type="button"
-          variant="ghost"
+    <AnimatePresence>
+      {mode ? (
+        <motion.aside
+          animate={{ opacity: 1, x: 0 }}
+          aria-label={
+            mode === "search"
+              ? "Rechercher dans le fil May"
+              : "Épingles et favoris May"
+          }
+          className="fixed inset-0 z-40 flex flex-col bg-background/98 backdrop-blur-md md:static md:inset-auto md:w-80 md:shrink-0 md:border-l md:border-border/50 lg:w-96"
+          exit={{ opacity: 0, x: 24 }}
+          initial={{ opacity: 0, x: 24 }}
+          key="may-side-panel"
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
         >
-          <XIcon className="size-4" />
-        </Button>
-      </div>
-
-      {mode === "search" ? (
-        <div className="flex min-h-0 flex-1 flex-col p-4">
-          <form
-            className="flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void runSearch(query);
-            }}
-          >
-            <Input
-              aria-label="Rechercher un mot ou une phrase"
-              className="field-input flex-1 text-sm"
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher dans tout le fil…"
-              value={query}
-            />
-            <Button disabled={searching} size="sm" type="submit">
-              Chercher
-            </Button>
-          </form>
-
-          <div className="mt-3 flex items-center gap-2 border-b border-border/50 pb-3">
-            <CalendarIcon className="size-4 shrink-0 text-muted-foreground" />
-            <input
-              aria-label="Aller à une date"
-              className="field-input h-8 flex-1 rounded-lg border border-border/60 bg-background px-2 text-xs"
-              onChange={(e) => setJumpDate(e.target.value)}
-              type="date"
-              value={jumpDate}
-            />
+          <div className="flex h-12 shrink-0 items-center justify-between border-b border-border/50 px-4">
+            <div className="flex items-center gap-2 text-sm font-semibold">
+              {mode === "search" ? (
+                <>
+                  <SearchIcon className="size-4" />
+                  <span>Rechercher dans le fil</span>
+                </>
+              ) : (
+                <>
+                  <PinIcon className="size-4" />
+                  <span>Épingles &amp; favoris</span>
+                </>
+              )}
+            </div>
             <Button
-              disabled={!jumpDate}
-              onClick={() => {
-                if (jumpDate) onJumpToDate(jumpDate);
-              }}
-              size="sm"
+              aria-label="Fermer le panneau"
+              className="transition-transform active:scale-90"
+              onClick={onClose}
+              size="icon-sm"
               type="button"
-              variant="outline"
+              variant="ghost"
             >
-              Aller
+              <XIcon className="size-4" />
             </Button>
           </div>
 
-          <div className="mt-3 flex-1 space-y-2 overflow-y-auto">
-            {searching && hits.length === 0 ? (
-              <p className="py-6 text-center text-xs text-muted-foreground">
-                Recherche en cours…
-              </p>
-            ) : hits.length === 0 && query.trim() ? (
-              <p className="py-6 text-center text-xs text-muted-foreground">
-                Aucun résultat pour « {query.trim()} ».
-              </p>
-            ) : (
-              hits.map((hit) => (
-                <button
-                  className="w-full cursor-pointer rounded-xl border border-border/50 bg-card/60 p-3 text-left transition-colors hover:border-border hover:bg-muted/40"
-                  key={hit.messageId}
-                  onClick={() => onJumpToMessage(hit.messageId)}
-                  type="button"
-                >
-                  <div className="mb-1 flex items-center justify-between text-[11px] text-muted-foreground">
-                    <span className="font-medium text-foreground">
-                      {hit.role === "user" ? "Vous" : "May"}
-                    </span>
-                    <span>
-                      {new Date(hit.createdAt).toLocaleDateString("fr-FR", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </span>
-                  </div>
-                  <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
-                    {highlightMatch(hit.excerpt, query)}
-                  </p>
-                </button>
-              ))
-            )}
-
-            {hasMore && nextCursor ? (
-              <Button
-                className="w-full"
-                disabled={searching}
-                onClick={() => void runSearch(query, nextCursor)}
-                size="sm"
-                type="button"
-                variant="outline"
+          <AnimatePresence mode="wait">
+            {mode === "search" ? (
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="flex min-h-0 flex-1 flex-col p-4"
+                exit={{ opacity: 0, y: -4 }}
+                initial={{ opacity: 0, y: 4 }}
+                key="panel-search"
+                transition={{ duration: 0.16 }}
               >
-                Charger plus de résultats
-              </Button>
-            ) : null}
-          </div>
-        </div>
-      ) : (
-        <div className="flex min-h-0 flex-1 flex-col p-4">
-          <div className="mb-3 flex gap-1.5">
-            {(["all", "pin", "favorite"] as const).map((tab) => (
-              <button
-                className="chip text-xs"
-                data-active={pinsTab === tab}
-                key={tab}
-                onClick={() => setPinsTab(tab)}
-                type="button"
-              >
-                {tab === "all"
-                  ? "Tous"
-                  : tab === "pin"
-                    ? "Épingles"
-                    : "Favoris"}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex-1 space-y-2 overflow-y-auto">
-            {loadingPins ? (
-              <p className="py-6 text-center text-xs text-muted-foreground">
-                Chargement…
-              </p>
-            ) : filteredPins.length === 0 ? (
-              <p className="py-6 text-center text-xs text-muted-foreground">
-                Aucun élément enregistré pour le moment.
-              </p>
-            ) : (
-              filteredPins.map((item) => (
-                <div
-                  className="rounded-xl border border-border/50 bg-card/60 p-3"
-                  key={item.id}
+                <form
+                  className="flex gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void runSearch(query);
+                  }}
                 >
-                  <div className="mb-1 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
-                    <span className="inline-flex items-center gap-1 font-medium text-foreground">
-                      {item.kind === "pin" ? (
-                        <PinIcon className="size-3 text-warning" />
-                      ) : (
-                        <StarIcon className="size-3 text-warning" />
-                      )}
-                      {item.role === "user" ? "Vous" : "May"}
-                    </span>
-                    <div className="flex items-center gap-1">
-                      <span>
-                        {new Date(item.messageCreatedAt).toLocaleDateString(
-                          "fr-FR"
-                        )}
-                      </span>
+                  <div className="relative flex-1">
+                    <Input
+                      aria-label="Rechercher un mot ou une phrase"
+                      className="field-input w-full pr-7 text-sm"
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Rechercher dans tout le fil…"
+                      value={query}
+                    />
+                    {query ? (
                       <button
-                        aria-label="Retirer"
-                        className="cursor-pointer rounded p-1 text-muted-foreground hover:text-destructive"
-                        onClick={async () => {
-                          await onUnpin(item.messageId, item.kind);
-                          setPins((prev) =>
-                            prev.filter((p) => p.id !== item.id)
-                          );
+                        aria-label="Effacer la recherche"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 text-muted-foreground hover:text-foreground"
+                        onClick={() => {
+                          setQuery("");
+                          setHits([]);
+                          setHasMore(false);
+                          setNextCursor(null);
                         }}
                         type="button"
                       >
-                        <TrashIcon className="size-3" />
+                        <XIcon className="size-3.5" />
                       </button>
-                    </div>
+                    ) : null}
                   </div>
-                  <button
-                    className={cn(
-                      "w-full cursor-pointer text-left text-xs leading-relaxed text-muted-foreground hover:text-foreground"
-                    )}
-                    onClick={() => onJumpToMessage(item.messageId)}
+                  <Button disabled={searching} size="sm" type="submit">
+                    Chercher
+                  </Button>
+                </form>
+
+                <div className="mt-3 flex items-center gap-2 border-b border-border/50 pb-3">
+                  <CalendarIcon className="size-4 shrink-0 text-muted-foreground" />
+                  <input
+                    aria-label="Aller à une date"
+                    className="field-input h-8 flex-1 rounded-lg border border-border/60 bg-background px-2 text-xs"
+                    onChange={(e) => setJumpDate(e.target.value)}
+                    type="date"
+                    value={jumpDate}
+                  />
+                  <Button
+                    disabled={!jumpDate}
+                    onClick={() => {
+                      if (jumpDate) onJumpToDate(jumpDate);
+                    }}
+                    size="sm"
                     type="button"
+                    variant="outline"
                   >
-                    {item.excerpt || "Message multimédia"}
-                  </button>
+                    Aller
+                  </Button>
                 </div>
-              ))
+
+                <div className="mt-3 flex-1 space-y-2 overflow-y-auto pr-0.5">
+                  {searching && hits.length === 0 ? (
+                    <div className="space-y-2 py-2">
+                      <div className="h-16 animate-pulse rounded-xl bg-muted/40" />
+                      <div className="h-16 animate-pulse rounded-xl bg-muted/30" />
+                    </div>
+                  ) : hits.length === 0 && query.trim() ? (
+                    <p className="py-6 text-center text-xs text-muted-foreground">
+                      Aucun résultat pour « {query.trim()} ».
+                    </p>
+                  ) : (
+                    hits.map((hit) => (
+                      <button
+                        className="w-full cursor-pointer rounded-xl border border-border/50 bg-card/60 p-3 text-left transition-all duration-150 hover:border-border hover:bg-muted/40 hover:shadow-2xs active:scale-[0.99]"
+                        key={hit.messageId}
+                        onClick={() => onJumpToMessage(hit.messageId)}
+                        type="button"
+                      >
+                        <div className="mb-1 flex items-center justify-between text-[11px] text-muted-foreground">
+                          <span className="font-medium text-foreground">
+                            {hit.role === "user" ? "Vous" : "May"}
+                          </span>
+                          <span>
+                            {new Date(hit.createdAt).toLocaleDateString(
+                              "fr-FR",
+                              {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                              }
+                            )}
+                          </span>
+                        </div>
+                        <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+                          {highlightMatch(hit.excerpt, query)}
+                        </p>
+                      </button>
+                    ))
+                  )}
+
+                  {hasMore && nextCursor ? (
+                    <Button
+                      className="w-full"
+                      disabled={searching}
+                      onClick={() => void runSearch(query, nextCursor)}
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                    >
+                      Charger plus de résultats
+                    </Button>
+                  ) : null}
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="flex min-h-0 flex-1 flex-col p-4"
+                exit={{ opacity: 0, y: -4 }}
+                initial={{ opacity: 0, y: 4 }}
+                key="panel-pins"
+                transition={{ duration: 0.16 }}
+              >
+                <div className="mb-3 flex gap-1.5">
+                  {(["all", "pin", "favorite"] as const).map((tab) => (
+                    <button
+                      className="chip text-xs"
+                      data-active={pinsTab === tab}
+                      key={tab}
+                      onClick={() => setPinsTab(tab)}
+                      type="button"
+                    >
+                      {tab === "all"
+                        ? "Tous"
+                        : tab === "pin"
+                          ? "Épingles"
+                          : "Favoris"}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex-1 space-y-2 overflow-y-auto pr-0.5">
+                  {loadingPins ? (
+                    <div className="space-y-2 py-2">
+                      <div className="h-16 animate-pulse rounded-xl bg-muted/40" />
+                      <div className="h-16 animate-pulse rounded-xl bg-muted/30" />
+                    </div>
+                  ) : filteredPins.length === 0 ? (
+                    <p className="py-6 text-center text-xs text-muted-foreground">
+                      Aucun élément enregistré pour le moment.
+                    </p>
+                  ) : (
+                    filteredPins.map((item) => (
+                      <div
+                        className="rounded-xl border border-border/50 bg-card/60 p-3 transition-all duration-150 hover:border-border hover:bg-muted/30"
+                        key={item.id}
+                      >
+                        <div className="mb-1 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                          <span className="inline-flex items-center gap-1 font-medium text-foreground">
+                            {item.kind === "pin" ? (
+                              <PinIcon className="size-3 text-warning" />
+                            ) : (
+                              <StarIcon className="size-3 text-warning" />
+                            )}
+                            {item.role === "user" ? "Vous" : "May"}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            <span>
+                              {new Date(
+                                item.messageCreatedAt
+                              ).toLocaleDateString("fr-FR")}
+                            </span>
+                            <button
+                              aria-label="Retirer"
+                              className="cursor-pointer rounded p-1 text-muted-foreground transition-colors hover:text-destructive"
+                              onClick={async () => {
+                                await onUnpin(item.messageId, item.kind);
+                                setPins((prev) =>
+                                  prev.filter((p) => p.id !== item.id)
+                                );
+                              }}
+                              type="button"
+                            >
+                              <TrashIcon className="size-3" />
+                            </button>
+                          </div>
+                        </div>
+                        <button
+                          className={cn(
+                            "w-full cursor-pointer text-left text-xs leading-relaxed text-muted-foreground transition-colors hover:text-foreground"
+                          )}
+                          onClick={() => onJumpToMessage(item.messageId)}
+                          type="button"
+                        >
+                          {item.excerpt || "Message multimédia"}
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </motion.div>
             )}
-          </div>
-        </div>
-      )}
-    </aside>
+          </AnimatePresence>
+        </motion.aside>
+      ) : null}
+    </AnimatePresence>
   );
 }

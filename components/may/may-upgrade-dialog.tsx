@@ -1,5 +1,6 @@
 "use client";
 
+import { CheckIcon } from "@mdevs/icons";
 import Link from "next/link";
 import { MayAvatar } from "@/components/may/may-avatar";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,13 @@ import {
 } from "@/lib/agent/channel";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 
+const UPGRADE_HIGHLIGHTS = [
+  "Un fil unique infini synchronisé sur Web, Desktop et mobile",
+  "Briefing quotidien personnalisé et revue de vos plugins",
+  "Mémoire partagée, tâches de fond et réactions emoji",
+  "Toutes les fonctions May incluses dès Plus, Pro et Max",
+] as const;
+
 /**
  * Dialogue d'upgrade affiché aux comptes Free au clic sur l'onglet May.
  * Aucun fil ni aucune donnée May ne sont créés avant souscription.
@@ -34,7 +42,7 @@ export function MayUpgradeDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader className="items-center text-center sm:items-start sm:text-left">
           <div className="mb-2 flex items-center gap-3">
-            <MayAvatar variant="header" />
+            <MayAvatar state="breathing" variant="header" />
             <DialogTitle className="text-lg font-semibold">
               {MAY_UPGRADE_TITLE}
             </DialogTitle>
@@ -44,11 +52,13 @@ export function MayUpgradeDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <ul className="surface-muted space-y-1.5 text-xs text-muted-foreground">
-          <li>• Un fil unique infini synchronisé sur Web, Desktop et mobile</li>
-          <li>• Briefing quotidien personnalisé et revue de vos plugins</li>
-          <li>• Mémoire partagée, tâches de fond et réactions emoji</li>
-          <li>• Toutes les fonctions May incluses dès Plus, Pro et Max</li>
+        <ul className="surface-muted space-y-2 text-xs text-muted-foreground">
+          {UPGRADE_HIGHLIGHTS.map((item) => (
+            <li className="flex items-start gap-2" key={item}>
+              <CheckIcon className="mt-0.5 size-3.5 shrink-0 text-success" />
+              <span>{item}</span>
+            </li>
+          ))}
         </ul>
 
         <DialogFooter className="gap-2 sm:gap-2">

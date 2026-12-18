@@ -16,6 +16,8 @@ import { evaluateMayFeatureFlag } from "@/lib/may/feature-flag";
  *
  * Ne crée JAMAIS de fil ni de ligne `MaySettings` pour un compte Free.
  */
+const NO_STORE_HEADERS = { "Cache-Control": "private, no-store" } as const;
+
 export async function GET() {
   const session = await requireUser();
   if (!session) {
@@ -27,19 +29,23 @@ export async function GET() {
         reason: "unauthorized",
         urgentBadgeCount: 0,
       },
-      { status: 200 }
+      { headers: NO_STORE_HEADERS, status: 200 }
     );
   }
 
   const tierRes = await resolveEffectiveUserTier(session.user);
   if (!tierRes.ok) {
-    return Response.json({
-      allowed: false,
-      hasOnboarding: false,
-      lifecycleState: null,
-      reason: "plan_required",
-      urgentBadgeCount: 0,
-    });
+    const isUnavailable = tierRes.response.status >= 500;
+    return Response.json(
+      {
+        allowed: false,
+        hasOnboarding: false,
+        lifecycleState: null,
+        reason: isUnavailable ? "unavailable" : "plan_required",
+        urgentBadgeCount: 0,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 
   const tier = tierRes.tier;
@@ -68,14 +74,17 @@ export async function GET() {
     const isFrozen =
       settingsRow?.lifecycleState === "frozen" ||
       settingsRow?.lifecycleState === "deletion_scheduled";
-    return Response.json({
-      allowed: isFrozen,
-      hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
-      lifecycleState: settingsRow?.lifecycleState ?? null,
-      reason: isFrozen ? "frozen" : "plan_required",
-      tier,
-      urgentBadgeCount: 0,
-    });
+    return Response.json(
+      {
+        allowed: isFrozen,
+        hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
+        lifecycleState: settingsRow?.lifecycleState ?? null,
+        reason: isFrozen ? "frozen" : "plan_required",
+        tier,
+        urgentBadgeCount: 0,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 
   const flag = await evaluateMayFeatureFlag({
@@ -85,14 +94,17 @@ export async function GET() {
   });
 
   if (!flag.allowed) {
-    return Response.json({
-      allowed: false,
-      hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
-      lifecycleState: settingsRow?.lifecycleState ?? null,
-      reason: flag.reason,
-      tier,
-      urgentBadgeCount: 0,
-    });
+    return Response.json(
+      {
+        allowed: false,
+        hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
+        lifecycleState: settingsRow?.lifecycleState ?? null,
+        reason: flag.reason,
+        tier,
+        urgentBadgeCount: 0,
+      },
+      { headers: NO_STORE_HEADERS }
+    );
   }
 
   // Badge discret uniquement pour approbation urgente en attente ou alerte urgente non lue
@@ -132,12 +144,15 @@ export async function GET() {
     urgentBadgeCount = 0;
   }
 
-  return Response.json({
-    allowed: true,
-    hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
-    lifecycleState: settingsRow?.lifecycleState ?? "active",
-    reason: "ok",
-    tier,
-    urgentBadgeCount,
-  });
+  return Response.json(
+    {
+      allowed: true,
+      hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
+      lifecycleState: settingsRow?.lifecycleState ?? "active",
+      reason: "ok",
+      tier,
+      urgentBadgeCount,
+    },
+    { headers: NO_STORE_HEADERS }
+  );
 }

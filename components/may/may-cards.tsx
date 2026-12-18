@@ -14,6 +14,7 @@ import {
   SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -46,15 +47,22 @@ export function MayStructuredCard({
 
   if (card.cardKind === "briefing") {
     return (
-      <div className="surface-card space-y-4">
+      <motion.div
+        animate={{ opacity: 1, y: 0 }}
+        className="surface-card space-y-4 transition-shadow duration-200 hover:shadow-md"
+        initial={{ opacity: 0, y: 6 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
           <div className="flex items-center gap-2">
-            <SparklesIcon className="size-4 text-foreground" />
+            <span className="flex size-6 items-center justify-center rounded-lg border border-border/60 bg-muted/40">
+              <SparklesIcon className="size-3.5 text-foreground" />
+            </span>
             <h3 className="text-sm font-semibold text-foreground">
               Briefing du {card.dateLabel}
             </h3>
           </div>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="rounded-full border border-border/50 bg-muted/30 px-2 py-0.5 text-[11px] text-muted-foreground">
             Préparé par May
           </span>
         </div>
@@ -66,10 +74,10 @@ export function MayStructuredCard({
         ) : null}
 
         {card.topics.length > 0 ? (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {card.topics.map((topic) => (
               <div
-                className="rounded-xl border border-border/50 bg-muted/20 p-3"
+                className="rounded-xl border border-border/50 bg-muted/20 p-3 transition-colors hover:border-border/80 hover:bg-muted/30"
                 key={topic.topic}
               >
                 <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -89,13 +97,13 @@ export function MayStructuredCard({
                       </p>
                       {item.sourceUrl ? (
                         <a
-                          className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-info hover:underline"
+                          className="group/src mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-info hover:underline"
                           href={item.sourceUrl}
                           rel="noopener noreferrer"
                           target="_blank"
                         >
                           <span>{item.sourceTitle || item.sourceUrl}</span>
-                          <ExternalLinkIcon className="size-3" />
+                          <ExternalLinkIcon className="size-3 transition-transform group-hover/src:translate-x-0.5 group-hover/src:-translate-y-0.5" />
                         </a>
                       ) : null}
                     </li>
@@ -139,14 +147,14 @@ export function MayStructuredCard({
           <div className="flex flex-wrap gap-1.5 pt-1">
             {card.sources.slice(0, 8).map((src) => (
               <a
-                className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/30 px-2.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+                className="group/link inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/30 px-2.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-border hover:bg-muted/50 hover:text-foreground"
                 href={src.url}
                 key={src.url}
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 <span className="max-w-[180px] truncate">{src.title}</span>
-                <ArrowUpRightIcon className="size-3 shrink-0" />
+                <ArrowUpRightIcon className="size-3 shrink-0 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
               </a>
             ))}
           </div>
@@ -156,6 +164,7 @@ export function MayStructuredCard({
           {onQuickPrompt ? (
             <>
               <Button
+                className="transition-transform active:scale-95"
                 onClick={() =>
                   onQuickPrompt(
                     "Approfondis le premier sujet de mon briefing du jour."
@@ -169,6 +178,7 @@ export function MayStructuredCard({
               </Button>
               {card.pluginHighlights.length > 0 ? (
                 <Button
+                  className="transition-transform active:scale-95"
                   onClick={() =>
                     onQuickPrompt(
                       "Montre-moi le détail de la revue de mes plugins."
@@ -184,7 +194,7 @@ export function MayStructuredCard({
             </>
           ) : null}
         </div>
-      </div>
+      </motion.div>
     );
   }
 
@@ -413,9 +423,17 @@ export function MayStructuredCard({
     };
 
     return (
-      <div
-        className="surface-card space-y-3 border-warning/40"
+      <motion.div
+        animate={{ opacity: 1, y: 0 }}
+        className={cn(
+          "surface-card space-y-3 transition-colors duration-200",
+          isPending && "border-warning/50 shadow-sm",
+          card.status === "approved" && "border-success/35",
+          card.status === "denied" && "border-destructive/35"
+        )}
         data-approval-id={card.approvalId}
+        initial={{ opacity: 0, y: 6 }}
+        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -426,7 +444,7 @@ export function MayStructuredCard({
           </div>
           <span
             className={cn(
-              "rounded-full px-2 py-0.5 text-[11px] font-medium",
+              "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors",
               card.status === "approved"
                 ? "bg-success/10 text-success"
                 : card.status === "denied"
@@ -436,6 +454,9 @@ export function MayStructuredCard({
                     : "bg-warning/15 text-warning"
             )}
           >
+            {isPending ? (
+              <span className="inline-block size-1.5 animate-pulse rounded-full bg-warning" />
+            ) : null}
             {card.status === "approved"
               ? "Approuvée"
               : card.status === "denied"
@@ -494,7 +515,7 @@ export function MayStructuredCard({
         <p className="text-[11px] text-muted-foreground">
           Une réaction emoji sur cette carte ne vaut jamais approbation.
         </p>
-      </div>
+      </motion.div>
     );
   }
 

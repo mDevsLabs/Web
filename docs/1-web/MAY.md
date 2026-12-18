@@ -19,8 +19,9 @@ Ce guide résume l'architecture, les garde-fous et l'exploitation de May sur la 
 - `realtime.ts` : SSE `/api/may/events` adossé à Redis Pub/Sub + repli polling SWR.
 - `computer/*` : ordinateur cloud de May sur VM Instabox unique de 20 Go (voir `docs/1-web/MAY_COMPUTER.md`).
 
-## Activation dogfooding et lancement 1.0.0
+## Activation et exploitation 1.0.0
 
-- **Dogfooding initial** : renseigner `MAY_ALLOWED_EMAILS` / `MAY_ALLOWED_USER_IDS` ou utiliser `pnpm exec tsx scripts/admin.ts` → section `may-flags` (`POST /api/admin/may-flags`).
-- **Ouverture 1.0.0 Plus/Pro/Max** : activer les flags `scope: "tier"` pour `plus`, `pro`, `max` (ou `MAY_PUBLIC_TIERS="plus,pro,max"`).
+- **Ouverture par défaut Plus/Pro/Max** : en `1.0.0`, May est activée par défaut pour tous les forfaits payants (`plus`, `pro`, `max`) tant que `MAY_ENABLED` ne vaut pas `false` et qu'aucun flag DB (`scope: "global"` ou `"tier"`) ne la désactive.
+- **Restriction ou coupure ciblée** : définir `MAY_PUBLIC_TIERS="pro,max"` (ou `MAY_ENABLED="false"`) ou utiliser `pnpm exec tsx scripts/admin.ts` → section `may-flags` (`PUT /api/admin/may-flags`).
+- **Dogfooding / dérogations par compte** : `MAY_ALLOWED_EMAILS` / `MAY_ALLOWED_USER_IDS` ou surcharge DB `scope: "user"`.
 - Aucun contenu de fil May n'est jamais accessible dans l'interface ou les routes admin.

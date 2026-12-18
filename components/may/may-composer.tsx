@@ -9,6 +9,7 @@ import {
   WifiOffIcon,
   XIcon,
 } from "@mdevs/icons";
+import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ export type MayAttachment = {
  * Compositeur minimaliste de May.
  *
  * Règles produit strictes :
- * - Texte multiligne, pièces jointes images/fichiers, dictée vocale, envoi/arrêt.
+ * - Texte multiligne auto-extensible, pièces jointes images/fichiers, dictée vocale, envoi/arrêt.
  * - AUCUN sélecteur de modèle, AUCUN sélecteur d'outils, AUCUN bouton nouvelle conversation.
  * - Gestion hors-ligne propre et désactivation explicite en état quota épuisé / gelé.
  */
@@ -52,6 +53,7 @@ export function MayComposer({
   const [isListening, setIsListening] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
@@ -66,6 +68,18 @@ export function MayComposer({
       window.removeEventListener("offline", onOffline);
     };
   }, []);
+
+  // Ajustement automatique fluide de la hauteur du champ de saisie (max ~176 px)
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    if (!text) {
+      el.style.height = "";
+      return;
+    }
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 176)}px`;
+  }, [text]);
 
   const handleUploadFiles = useCallback(async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -197,45 +211,82 @@ export function MayComposer({
     }
   };
 
+  const canSend =
+    !disabled && !uploading && (Boolean(text.trim()) || attachments.length > 0);
+
   return (
     <div className="sticky bottom-0 z-20 mx-auto w-full max-w-3xl bg-background/95 px-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-2 backdrop-blur-md md:px-4">
-      {isOffline ? (
-        <div className="mb-2 flex items-center gap-2 rounded-xl border border-warning/40 bg-warning/10 px-3 py-1.5 text-xs text-warning">
-          <WifiOffIcon className="size-3.5 shrink-0" />
-          <span>Connexion interrompue. Vos messages ne seront pas perdus.</span>
-        </div>
-      ) : null}
+      <AnimatePresence initial={false}>
+        {isOffline ? (
+          <motion.div
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-2 flex items-center gap-2 rounded-xl border border-warning/40 bg-warning/10 px-3 py-1.5 text-xs text-warning"
+            exit={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.2 }}
+          >
+            <WifiOffIcon className="size-3.5 shrink-0" />
+            <span>
+              Connexion interrompue. Vos messages ne seront pas perdus.
+            </span>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       {disabled && disabledReason ? (
         <div className="surface-muted text-center text-xs text-muted-foreground">
           {disabledReason}
         </div>
       ) : (
-        <div className="rounded-2xl border border-border/60 bg-card/80 p-2 shadow-sm focus-within:border-foreground/40 focus-within:ring-2 focus-within:ring-ring/20">
-          {attachments.length > 0 ? (
-            <div className="mb-2 flex flex-wrap gap-1.5 px-1">
-              {attachments.map((att) => (
-                <span
-                  className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 text-xs text-foreground"
-                  key={att.url}
-                >
-                  <span className="max-w-[160px] truncate">{att.name}</span>
-                  <button
-                    aria-label={`Retirer ${att.name}`}
-                    className="cursor-pointer text-muted-foreground hover:text-destructive"
-                    onClick={() =>
-                      setAttachments((prev) =>
-                        prev.filter((item) => item.url !== att.url)
-                      )
-                    }
-                    type="button"
+        <div
+          className={cn(
+            "rounded-2xl border border-border/65 bg-card/85 p-2 shadow-[var(--shadow-composer)] backdrop-blur-md transition-all duration-200 focus-within:border-foreground/35 focus-within:shadow-[var(--shadow-composer-focus)] focus-within:ring-2 focus-within:ring-ring/15",
+            isListening && "border-destructive/45 ring-2 ring-destructive/15"
+          )}
+        >
+          <AnimatePresence initial={false}>
+            {attachments.length > 0 || uploading ? (
+              <motion.div
+                animate={{ opacity: 1, height: "auto" }}
+                className="mb-2 flex flex-wrap items-center gap-1.5 px-1"
+                exit={{ opacity: 0, height: 0 }}
+                initial={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.18 }}
+              >
+                {attachments.map((att) => (
+                  <motion.span
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 text-xs text-foreground"
+                    exit={{ opacity: 0, scale: 0.85 }}
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    key={att.url}
+                    layout
+                    transition={{ damping: 24, stiffness: 420, type: "spring" }}
                   >
-                    <XIcon className="size-3" />
-                  </button>
-                </span>
-              ))}
-            </div>
-          ) : null}
+                    <span className="max-w-[160px] truncate">{att.name}</span>
+                    <button
+                      aria-label={`Retirer ${att.name}`}
+                      className="cursor-pointer text-muted-foreground transition-colors hover:text-destructive"
+                      onClick={() =>
+                        setAttachments((prev) =>
+                          prev.filter((item) => item.url !== att.url)
+                        )
+                      }
+                      type="button"
+                    >
+                      <XIcon className="size-3" />
+                    </button>
+                  </motion.span>
+                ))}
+                {uploading ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-muted/30 px-2.5 py-0.5 text-[11px] text-muted-foreground">
+                    <span className="size-1.5 animate-pulse rounded-full bg-info" />
+                    Envoi du fichier…
+                  </span>
+                ) : null}
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
 
           <textarea
             aria-label="Écrire un message à May"
@@ -249,6 +300,7 @@ export function MayComposer({
               }
             }}
             placeholder="Écrire à May…"
+            ref={textareaRef}
             rows={1}
             value={text}
           />
@@ -264,7 +316,7 @@ export function MayComposer({
               />
               <Button
                 aria-label="Joindre une image ou un fichier"
-                className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                className="h-8 w-8 text-muted-foreground transition-transform hover:text-foreground active:scale-90"
                 disabled={disabled || uploading}
                 onClick={() => fileInputRef.current?.click()}
                 size="icon-sm"
@@ -279,9 +331,9 @@ export function MayComposer({
                   isListening ? "Arrêter la dictée vocale" : "Dictée vocale"
                 }
                 className={cn(
-                  "h-8 w-8",
+                  "relative h-8 w-8 transition-transform active:scale-90",
                   isListening
-                    ? "text-destructive"
+                    ? "bg-destructive/10 text-destructive"
                     : "text-muted-foreground hover:text-foreground"
                 )}
                 disabled={disabled}
@@ -292,39 +344,77 @@ export function MayComposer({
                 variant="ghost"
               >
                 {isListening ? (
-                  <MicOffIcon className="size-4" />
+                  <>
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 animate-ping rounded-md bg-destructive/20"
+                    />
+                    <MicOffIcon className="relative size-4" />
+                  </>
                 ) : (
                   <MicIcon className="size-4" />
                 )}
               </Button>
+              <AnimatePresence>
+                {isListening ? (
+                  <motion.span
+                    animate={{ opacity: 1, x: 0 }}
+                    className="ml-1 inline-flex items-center gap-1.5 text-[11px] font-medium text-destructive"
+                    exit={{ opacity: 0, x: -4 }}
+                    initial={{ opacity: 0, x: -4 }}
+                  >
+                    <span className="size-1.5 animate-pulse rounded-full bg-destructive" />
+                    Écoute en cours…
+                  </motion.span>
+                ) : null}
+              </AnimatePresence>
             </div>
 
-            {isStreaming || computerBusy ? (
-              <Button
-                aria-label="Arrêter la tâche ou la réponse de May"
-                onClick={onStop}
-                size="sm"
-                type="button"
-                variant="outline"
-              >
-                <SquareIcon className="mr-1.5 size-3.5" />
-                Arrêter
-              </Button>
-            ) : (
-              <Button
-                aria-label="Envoyer le message à May"
-                disabled={
-                  disabled ||
-                  uploading ||
-                  (!text.trim() && attachments.length === 0)
-                }
-                onClick={() => void handleSubmit()}
-                size="icon-sm"
-                type="button"
-              >
-                <ArrowUpIcon className="size-4" />
-              </Button>
-            )}
+            <AnimatePresence initial={false} mode="wait">
+              {isStreaming || computerBusy ? (
+                <motion.div
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.88 }}
+                  initial={{ opacity: 0, scale: 0.88 }}
+                  key="stop"
+                  transition={{ damping: 24, stiffness: 420, type: "spring" }}
+                >
+                  <Button
+                    aria-label="Arrêter la tâche ou la réponse de May"
+                    className="transition-transform active:scale-95"
+                    onClick={onStop}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  >
+                    <SquareIcon className="mr-1.5 size-3.5" />
+                    Arrêter
+                  </Button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.88 }}
+                  initial={{ opacity: 0, scale: 0.88 }}
+                  key="send"
+                  transition={{ damping: 24, stiffness: 420, type: "spring" }}
+                >
+                  <Button
+                    aria-label="Envoyer le message à May"
+                    className={cn(
+                      "rounded-xl transition-all duration-150 active:scale-90",
+                      canSend && "shadow-xs"
+                    )}
+                    disabled={!canSend}
+                    onClick={() => void handleSubmit()}
+                    size="icon-sm"
+                    type="button"
+                  >
+                    <ArrowUpIcon className="size-4" />
+                  </Button>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       )}

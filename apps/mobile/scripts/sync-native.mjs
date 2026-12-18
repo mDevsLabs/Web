@@ -249,6 +249,7 @@ enum DestinationMAI: String, AppEnum {
         .chat: "Nouveau chat",
         .search: "Rechercher",
         .agents: "Mode Agent",
+        .may: "May",
         .images: "Créer une image",
         .library: "Bibliothèque",
         .projects: "Projets",
@@ -325,8 +326,12 @@ ${shortcuts}
   const helperMAI = `
 // mAI : charge la route d'un lien mai:// dans la WebView Capacitor.
 func maiOuvrirLien(_ url: URL) -> Bool {
-    guard url.scheme == "mai",
-          let route = URL(string: "https://mai-officiel.vercel.app" + url.path)
+    guard url.scheme == "mai" else { return false }
+    let hote = url.host.flatMap { $0.isEmpty ? nil : "/" + $0 } ?? "/"
+    let cheminBrut = url.path.isEmpty ? hote : url.path
+    let chemin = cheminBrut.hasPrefix("/") ? cheminBrut : "/" + cheminBrut
+    let requete = url.query.flatMap { $0.isEmpty ? nil : "?" + $0 } ?? ""
+    guard let route = URL(string: "https://mai-officiel.vercel.app" + chemin + requete)
     else { return false }
     guard let racine = UIApplication.shared.connectedScenes
         .compactMap({ $0 as? UIWindowScene })
@@ -343,6 +348,17 @@ func maiOuvrirLien(_ url: URL) -> Bool {
     return true
 }
 `;
+
+  function insererDansClasseAppDelegate(contenu, methode) {
+    const marqueurHelper = "\n// mAI : charge la route";
+    const idxHelper = contenu.indexOf(marqueurHelper);
+    const finClasse =
+      idxHelper !== -1
+        ? contenu.lastIndexOf("\n}", idxHelper)
+        : contenu.lastIndexOf("\n}");
+    if (finClasse === -1) return contenu;
+    return `${contenu.slice(0, finClasse)}${methode}${contenu.slice(finClasse)}`;
+  }
 
   const delegatePath = join(iosApp, "AppDelegate.swift");
   if (existsSync(delegatePath)) {
@@ -377,8 +393,20 @@ func maiOuvrirLien(_ url: URL) -> Bool {
         return ApplicationDelegateProxy.shared.application(app, open: url, options: options)
     }
 `;
-        delegate = delegate.replace("\n}", `${method}\n}`);
+        delegate = insererDansClasseAppDelegate(delegate, method);
       }
+    }
+    if (!delegate.includes("didRegisterForRemoteNotificationsWithDeviceToken")) {
+      const apnsMethods = `
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+    }
+`;
+      delegate = insererDansClasseAppDelegate(delegate, apnsMethods);
     }
     writeFileSync(delegatePath, delegate);
   }
@@ -398,29 +426,34 @@ func maiOuvrirLien(_ url: URL) -> Bool {
     }
   }
 
+  function insererDansDictRacine(plist, bloc) {
+    // Le dernier `</dict>` ferme toujours le dictionnaire racine de Info.plist
+    // (les sous-dictionnaires comme UIApplicationSceneManifest précèdent).
+    const idx = plist.lastIndexOf("</dict>");
+    if (idx === -1) return plist;
+    return `${plist.slice(0, idx)}${bloc}\n${plist.slice(idx)}`;
+  }
+
   const plistPath = join(iosApp, "Info.plist");
   if (existsSync(plistPath)) {
     let plist = readFileSync(plistPath, "utf8");
     if (!plist.includes("remote-notification")) {
-      plist = plist.replace(
-        "</dict>",
-        `\t<key>UIBackgroundModes</key>
-\t<array><string>remote-notification</string></array>
-</dict>`
+      plist = insererDansDictRacine(
+        plist,
+        `\t<key>UIBackgroundModes</key>\n\t<array><string>remote-notification</string></array>`
       );
       writeFileSync(plistPath, plist);
     }
     if (!plist.includes("mai-raccourcis")) {
-      plist = plist.replace(
-        "</dict>",
+      plist = insererDansDictRacine(
+        plist,
         `\t<key>CFBundleURLTypes</key>
 \t<array>
 \t\t<dict>
 \t\t\t<key>CFBundleURLName</key><string>mai-raccourcis</string>
 \t\t\t<key>CFBundleURLSchemes</key><array><string>mai</string></array>
 \t\t</dict>
-\t</array>
-</dict>`
+\t</array>`
       );
       writeFileSync(plistPath, plist);
     }
