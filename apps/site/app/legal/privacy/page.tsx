@@ -260,6 +260,35 @@ export default function PrivacyPage() {
               </div>
             </div>
           </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">
+              8. Traitement spécifique au mode May
+            </h2>
+            <p className="leading-relaxed font-light text-sm">
+              Le mode May (réservé aux forfaits Plus, Pro et Max) fonctionne
+              exclusivement dans le cloud sur un fil unique privé. La mémoire
+              est partagée entre Chat, Agent, Plan (lecture seule) et May, et
+              reste entièrement consultable, modifiable et supprimable. Les
+              centres d&apos;intérêt déduits indiquent toujours leur message
+              source exact et leur suppression empêche toute redéduction ;
+              aucune donnée sensible (santé, politique, religion, orientation
+              sexuelle, finances personnelles, localisation précise) n&apos;est
+              déduite. Les notifications push May sont limitées aux événements
+              urgents et ne contiennent aucun extrait du fil. Après un retour en
+              Free, May est gelée pendant un délai de grâce de 30 jours (lecture
+              et export maintenus) puis supprimée avec les souvenirs d&apos;origine
+              May. Export complet et réinitialisation indépendante disponibles
+              dans les paramètres May. L&apos;ordinateur de May exécute chaque
+              utilisateur dans un conteneur isolé sur une machine virtuelle
+              partagée de 20 Go exploitée chez le sous-traitant{" "}
+              <strong>Instabox</strong> : l&apos;espace personnel (1 Go
+              maximum, non réservé), les fichiers et le journal d&apos;activité
+              expirent au bout de 7 jours, la navigation reste exclusivement
+              publique (aucun compte tiers ni cookie persistant), et l&apos;espace
+              VM est supprimé immédiatement lors d&apos;un retour au forfait Free.
+            </p>
+          </section>
         </div>
       </motion.div>
     </div>

@@ -29,6 +29,7 @@ import { ApplicationsTab } from "@/components/settings/applications-tab";
 import { ConfigurationSection } from "@/components/settings/configuration-client";
 import { DataTab } from "@/components/settings/data-tab";
 import { FormsTab } from "@/components/settings/forms-tab";
+import { MayTab } from "@/components/settings/may-tab";
 import { MemoryCard } from "@/components/settings/memory-card";
 import { NotificationsTab } from "@/components/settings/notifications-tab";
 import { PreferencesTab } from "@/components/settings/preferences-tab";
@@ -48,6 +49,7 @@ type SettingsTab =
   | "configuration"
   | "data"
   | "forms"
+  | "may"
   | "memory"
   | "notifications"
   | "preferences"
@@ -79,6 +81,7 @@ const SETTINGS_GROUPS: {
     tabs: [
       { icon: SparklesIcon, id: "preferences", label: "Préférences IA" },
       { icon: BotIcon, id: "agent", label: "Agent" },
+      { icon: SparklesIcon, id: "may", label: "May" },
       { icon: BrainIcon, id: "memory", label: "Mémoire" },
     ],
   },
@@ -242,6 +245,19 @@ function SettingsPageInner() {
           { id: "agent-project", label: "Projet par défaut" },
           { id: "agent-availability", label: "Disponibilité" },
           { id: "agent-activity", label: "Activité Agent" },
+        ];
+      case "may":
+        return [
+          { id: "may-profile", label: "Profil May" },
+          { id: "may-interests", label: "Centres d'intérêt" },
+          { id: "may-memory", label: "Mémoire partagée" },
+          { id: "may-permissions", label: "Permissions d'écriture" },
+          { id: "may-approvals", label: "Approbations" },
+          { id: "may-plugins", label: "Revue plugins" },
+          { id: "may-notifications", label: "Notifications & appareils" },
+          { id: "quota", label: "Quota global" },
+          { id: "may-versions", label: "Anciennes versions" },
+          { id: "may-data", label: "Export & réinitialisation" },
         ];
       case "preferences":
         return [
@@ -423,6 +439,8 @@ function SettingsPageInner() {
             <div className="py-6 max-w-4xl">
               <AgentTab />
             </div>
+          ) : activeTab === "may" ? (
+            <MayTab />
           ) : activeTab === "notifications" ? (
             <NotificationsTab />
           ) : activeTab === "memory" ? (

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Diagnostic en lecture seule de la VM Instabox pour l'ordinateur de May.
+# Ne modifie aucun fichier et ne lit aucun contenu d'espace utilisateur.
+set -euo pipefail
+
+echo "=== Diagnostic VM Ordinateur May ($(date -u +%Y-%m-%dT%H:%M:%SZ)) ==="
+
+echo "--- Disque (budget total 20 Go, marge >= 2 Go) ---"
+df -h /
+
+echo "--- Mémoire & CPU ---"
+free -h
+echo "CPU cores: $(nproc 2>/dev/null || echo 1)"
+cat /proc/loadavg 2>/dev/null || true
+
+echo "--- Docker & Image de base ---"
+if command -v docker >/dev/null 2>&1; then
+  docker system df || true
+  echo "Conteneurs May actifs : $(docker ps -q --filter 'name=may-u-' | wc -l)"
+  docker ps --filter 'name=may-u-' --format 'table {{.Names}}\t{{.Status}}\t{{.RunningFor}}' || true
+else
+  echo "Docker non installé ou inaccessible."
+fi
+
+echo "--- Versions outils dans l'image de base ---"
+if command -v docker >/dev/null 2>&1 && docker image inspect mai-may-computer:1.0.0 >/dev/null 2>&1; then
+  docker run --rm --read-only --network=none --user 1000:1000 mai-may-computer:1.0.0 \
+    sh -c 'echo "node=$(node -v 2>/dev/null || echo n/a) python=$(python3 --version 2>/dev/null || echo n/a) chromium=$(chromium --version 2>/dev/null || chromium-browser --version 2>/dev/null || echo n/a)"' || true
+else
+  echo "Image mai-may-computer:1.0.0 absente."
+fi
+
+echo "=== Fin du diagnostic ==="

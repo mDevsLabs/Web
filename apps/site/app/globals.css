@@ -521,6 +521,47 @@ html.dark .bg-slate-950 {
   background-color: #18181b;
 }
 
+html.dark .bg-zinc-50 {
+  background-color: #131316;
+}
+
+html.dark .bg-zinc-50\/50 {
+  background-color: rgba(19, 19, 22, 0.5);
+}
+
+html.dark .bg-zinc-50\/60 {
+  background-color: rgba(19, 19, 22, 0.6);
+}
+
+html.dark .bg-zinc-50\/70 {
+  background-color: rgba(19, 19, 22, 0.7);
+}
+
+html.dark .bg-zinc-100 {
+  background-color: #1f1f24;
+}
+
+html.dark .bg-zinc-100\/60 {
+  background-color: rgba(31, 31, 36, 0.6);
+}
+
+html.dark .bg-zinc-200 {
+  background-color: #27272a;
+}
+
+html.dark .bg-zinc-300 {
+  background-color: #3f3f46;
+}
+
+html.dark .bg-zinc-800,
+html.dark .bg-zinc-900 {
+  background-color: #27272a;
+}
+
+html.dark .bg-zinc-950 {
+  background-color: #18181b;
+}
+
 html.dark .bg-black\/5 {
   background-color: rgba(255, 255, 255, 0.06);
 }
@@ -604,6 +645,38 @@ html.dark .hover\:bg-slate-800:hover {
 }
 
 html.dark .hover\:bg-slate-900:hover {
+  background-color: #303036;
+}
+
+html.dark .hover\:bg-zinc-50:hover {
+  background-color: #18181b;
+}
+
+html.dark .hover\:bg-zinc-50\/30:hover {
+  background-color: rgba(24, 24, 27, 0.3);
+}
+
+html.dark .hover\:bg-zinc-50\/50:hover {
+  background-color: rgba(24, 24, 27, 0.5);
+}
+
+html.dark .hover\:bg-zinc-50\/70:hover {
+  background-color: rgba(24, 24, 27, 0.7);
+}
+
+html.dark .hover\:bg-zinc-100:hover {
+  background-color: #27272a;
+}
+
+html.dark .hover\:bg-zinc-700:hover {
+  background-color: #3f3f46;
+}
+
+html.dark .hover\:bg-zinc-800:hover {
+  background-color: #323238;
+}
+
+html.dark .hover\:bg-zinc-900:hover {
   background-color: #303036;
 }
 

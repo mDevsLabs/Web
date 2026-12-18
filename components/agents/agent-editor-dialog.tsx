@@ -164,7 +164,9 @@ export function AgentEditorDialog({
         {/* `pr-12` réserve l'espace du bouton de fermeture */}
         <DialogHeader className="pr-12">
           <DialogTitle>
-            {editingAgent ? "Modifier le bot" : "Créer un bot"}
+            {editingAgent
+              ? "Modifier le modèle d'agent"
+              : "Créer un modèle d'agent"}
           </DialogTitle>
           <DialogDescription>
             Instructions ≤5000c, icône, paramètres du modèle, skills, MCP et
@@ -295,16 +297,16 @@ export function AgentEditorDialog({
                 />
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
                   Une consigne par ligne, la plus contraignante en premier. Ce
-                  que le bot doit faire ET ce qu'il ne doit jamais faire: les
-                  deux méritent la même place.
+                  que le modèle d&apos;agent doit faire ET ce qu&apos;il ne doit
+                  jamais faire: les deux méritent la même place.
                 </p>
               </div>
 
-              {/* Mémoire du bot */}
+              {/* Mémoire du modèle d'agent */}
               <div className="space-y-2 p-3 rounded-xl border border-border/60 bg-muted/30">
                 <Label className="text-xs font-semibold flex items-center gap-1.5">
                   <BrainIcon className="size-3.5 text-muted-foreground" />
-                  Mémoire du bot
+                  Mémoire du modèle d&apos;agent
                 </Label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <label
@@ -705,7 +707,7 @@ export function AgentEditorDialog({
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-semibold text-sm text-foreground truncate flex items-center gap-1.5">
-                        {formName || "Nom du bot"}{" "}
+                        {formName || "Nom du modèle d'agent"}{" "}
                         {formPinned && (
                           <PinIcon className="size-3 text-muted-foreground shrink-0" />
                         )}
@@ -790,7 +792,7 @@ export function AgentEditorDialog({
                 ? "Enregistrement..."
                 : editingAgent
                   ? "Mettre à jour"
-                  : "Créer le bot"}
+                  : "Créer le modèle d'agent"}
             </Button>
           </DialogFooter>
         </form>

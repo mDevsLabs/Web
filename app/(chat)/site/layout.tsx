@@ -68,7 +68,7 @@ export default async function SiteLayout({
 
   return (
     <div
-      className="site-root md-root min-h-screen flex flex-col relative bg-white text-zinc-950 w-full overflow-x-hidden selection:bg-zinc-900 selection:text-white"
+      className="site-root md-root min-h-screen flex flex-col relative bg-white text-zinc-950 dark:bg-[#0d0d10] dark:text-zinc-100 w-full overflow-x-hidden selection:bg-zinc-900 selection:text-white"
       data-md-theme="light"
     >
       <SiteThemeSync>

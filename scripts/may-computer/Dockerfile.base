@@ -1,0 +1,46 @@
+# Image de base unique partagée pour l'ordinateur cloud de May (mAI 1.0.0)
+# Cible stockage : ~2 Go une fois décompressée sur l'unique VM Instabox (20 Go).
+# Contient uniquement : Node.js, Python 3, Chromium headless, playwright-core et outils POSIX.
+# Aucun sudo, aucun secret, aucun cache persistant, utilisateur non-root (uid 1000).
+
+FROM node:22-bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PIP_NO_CACHE_DIR=1 \
+    NPM_CONFIG_CACHE=/tmp/.npm \
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    chromium \
+    curl \
+    fonts-liberation \
+    jq \
+    python3 \
+    python3-minimal \
+    unzip \
+    zip \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /tmp/* /var/tmp/*
+
+# Supprime tout binaire setuid/sudo résiduel pour renforcer l'isolation
+RUN find / -perm /6000 -type f -exec chmod a-s {} + 2>/dev/null || true
+
+# Outil interne léger pour pilotage Chromium headless en profil vierge
+RUN mkdir -p /opt/may-browser /workspace \
+    && npm install --prefix /opt/may-browser --no-save --omit=dev playwright-core \
+    && npm cache clean --force \
+    && rm -rf /root/.npm /tmp/*
+
+COPY browser-runner.mjs /opt/may-browser/runner.mjs
+
+# Utilisateur non-root dédié (uid 1000, gid 1000)
+RUN groupadd -g 1000 may || true \
+    && useradd -m -u 1000 -g 1000 -s /bin/bash may || true \
+    && chown -R 1000:1000 /workspace /opt/may-browser
+
+USER 1000:1000
+WORKDIR /workspace
+
+CMD ["sleep", "infinity"]

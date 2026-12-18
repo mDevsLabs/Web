@@ -70,7 +70,7 @@ export async function GET(
   }
   const { user, userId } = session;
   const chat = await getChatById({ id });
-  if (!chat) {
+  if (!chat || chat.mode === "may") {
     return new ChatbotError("not_found:database").toResponse();
   }
   if (
@@ -131,7 +131,7 @@ export async function PATCH(
   }
   const { user, userId } = session;
   const chat = await getChatById({ id });
-  if (!chat) {
+  if (!chat || chat.mode === "may") {
     return new ChatbotError("not_found:database").toResponse();
   }
   // Même juge que GET et DELETE : sans email ni username, une conversation
@@ -253,6 +253,9 @@ export async function DELETE(
     if (!chat) {
       // Idempotence : si la conversation a déjà été supprimée, renvoyer 200
       return Response.json({ id, success: true }, { status: 200 });
+    }
+    if (chat.mode === "may") {
+      return new ChatbotError("forbidden:chat").toResponse();
     }
 
     // Aucune clause hors helper : `chatOwnerMatches` porte seul le verrou

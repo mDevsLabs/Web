@@ -87,7 +87,40 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-slate-900">6. Contact</h2>
+            <h2 className="text-lg font-bold text-slate-900">
+              6. Données spécifiques au mode May
+            </h2>
+            <p className="leading-relaxed">
+              Lorsque vous utilisez <strong>May</strong> (forfaits Plus, Pro et
+              Max), votre fil unique reste strictement privé et isolé des
+              conversations Chat, Agent et Plan. La mémoire partagée est
+              visible, modifiable et supprimable dans vos paramètres (le mode
+              Plan reste en lecture seule). Les centres d&apos;intérêt déduits
+              affichent leur message source exact et peuvent être supprimés
+              définitivement sans jamais être redéduits depuis cette source ;
+              aucune catégorie sensible (santé, politique, religion, orientation
+              sexuelle, finances personnelles, localisation précise) n&apos;est
+              déduite. Les notifications push May sont strictement réservées aux
+              alertes urgentes et ne transportent jamais le contenu de vos
+              messages. En cas de retour au forfait Free, May est gelée avec
+              lecture et export disponibles pendant un délai de grâce de 30
+              jours avant suppression complète des données May et des souvenirs
+              d&apos;origine May. Vous pouvez exporter ou réinitialiser May à
+              tout moment indépendamment de votre compte mAI. Concernant
+              l&apos;ordinateur de May, chaque utilisateur dispose d&apos;un
+              environnement de travail isolé au sein d&apos;une machine
+              virtuelle partagée de 20 Go hébergée par notre sous-traitant{" "}
+              <strong>Instabox</strong> : l&apos;espace de travail personnel
+              (plafonné à 1 Go, non réservé), les fichiers temporaires et le
+              journal en lecture seule expirent après 7 jours, la navigation est
+              strictement publique (aucun compte connecté ni cookie persistant),
+              et l&apos;espace VM est supprimé immédiatement en cas de retour au
+              forfait Free.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">7. Contact</h2>
             <p className="leading-relaxed">
               Pour toute question sur cette politique, utilisez la page{" "}
               <Link

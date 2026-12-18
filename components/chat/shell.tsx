@@ -197,6 +197,10 @@ export function ChatShell() {
   });
 
   const handleModeChange = (next: AgentMode) => {
+    if (next === "may") {
+      router.push("/may");
+      return;
+    }
     // Garde d'interface : un clic « Agent » depuis Chat peut être bloqué si le
     // flag est coupé ou si le tier CONNU est free sur le Web. Sur Desktop,
     // Agent et Plan locaux sont ouverts dès Free.
@@ -312,7 +316,8 @@ export function ChatShell() {
                 messages.length === 0 && !isLoading ? (
                   <HomeModeSwitcher
                     mode={
-                      experience.status === "blocked"
+                      experience.status === "blocked" ||
+                      experience.status === "may"
                         ? "chat"
                         : experience.status
                     }

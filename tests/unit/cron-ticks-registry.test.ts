@@ -30,9 +30,10 @@ function ticksDuRegistre(): Tick[] {
 const TICKS = ticksDuRegistre();
 
 describe("Cron — registre des ticks hôte", () => {
-  it("déclare les cinq ticks attendus", () => {
+  it("déclare les six ticks attendus", () => {
     expect(TICKS.map((tick) => tick.nom).sort()).toEqual([
       "agent",
+      "may",
       "notifications",
       "planning",
       "quizzly",

@@ -203,6 +203,26 @@ export const ADMIN_COMMANDS: readonly AdminCommandDef[] = [
     label: "Appliquer une version globale",
     usage: "<x.y.z>",
   },
+  {
+    id: "22",
+    group: "Accès",
+    cmd: "may-flags",
+    flag: "--may-flags",
+    aliases: ["may", "may-flag"],
+    label: "Feature flags May (dogfooding & plans)",
+    description:
+      "Gérer l'accès May par compte ou par forfait sans accès aux fils",
+  },
+  {
+    id: "23",
+    group: "Système",
+    cmd: "may-computer",
+    flag: "--may-computer",
+    aliases: ["may-vm", "computer"],
+    label: "Ordinateur cloud de May (VM Instabox 20 Go)",
+    description:
+      "Superviser la VM partagée, l'occupation disque, la file et les incidents",
+  },
 ];
 
 function normalize(value: string): string {

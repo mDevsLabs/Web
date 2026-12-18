@@ -11,7 +11,7 @@ import "server-only";
  */
 
 export type CronTickName =
-  "agent" | "notifications" | "planning" | "quizzly" | "vibe";
+  "agent" | "may" | "notifications" | "planning" | "quizzly" | "vibe";
 
 type CronHandler = (request: Request) => Promise<Response>;
 
@@ -62,6 +62,13 @@ export const CRON_TICKS: readonly CronTickDefinition[] = [
     load: async () => (await import("@/app/api/cron/quizzly/route")).POST,
     method: "POST",
     name: "quizzly",
+  },
+  {
+    budgetMs: 120_000,
+    intervalMs: 10 * MINUTE,
+    load: async () => (await import("@/app/api/cron/may/route")).POST,
+    method: "POST",
+    name: "may",
   },
 ];
 

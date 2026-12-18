@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createHash, randomBytes } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, ne } from "drizzle-orm";
 import { getDb } from "@/lib/db/queries/connection";
 import {
   maiApp,
@@ -9,6 +9,8 @@ import {
   maiAppInstallation,
   maiAppInstallationSecret,
   maiAppVersion,
+  mcpServer,
+  userPlugin,
 } from "@/lib/db/schema";
 import {
   appAuthorSecretContext,
@@ -17,6 +19,7 @@ import {
   encrypt,
   isEncryptionConfigured,
 } from "@/lib/mcp/encryption";
+import { isLucideIconName } from "@/lib/plugins/core/icon-allowlist";
 import { type AppManifest, appManifestSchema } from "./manifest";
 import {
   type AppPermission,
@@ -48,6 +51,40 @@ function generateShareToken(): string {
   return randomBytes(24).toString("base64url");
 }
 
+function slugifyName(raw: string): string {
+  const cleaned = raw
+    .toLowerCase()
+    .normalize("NFD")
+    .replaceAll(/[\u0300-\u036f]/g, "")
+    .replaceAll(/[^a-z0-9]+/g, "-")
+    .replaceAll(/^-+|-+$/g, "")
+    .slice(0, 52);
+  return cleaned.length >= 3
+    ? cleaned
+    : `plugin-${randomBytes(3).toString("hex")}`;
+}
+
+async function resolveAvailableSlug(
+  baseSlug: string,
+  excludeAppId?: string
+): Promise<string> {
+  const db = getDb();
+  const normalized = slugifyName(baseSlug);
+  const [collision] = await db
+    .select({ id: maiApp.id })
+    .from(maiApp)
+    .where(
+      excludeAppId
+        ? and(eq(maiApp.slug, normalized), ne(maiApp.id, excludeAppId))
+        : eq(maiApp.slug, normalized)
+    )
+    .limit(1);
+  if (!collision) {
+    return normalized;
+  }
+  return `${normalized.slice(0, 48)}-${randomBytes(3).toString("hex")}`;
+}
+
 export async function createCommunityApp(params: {
   authorClientSecret?: string | null;
   changelog?: string;
@@ -59,7 +96,9 @@ export async function createCommunityApp(params: {
   const db = getDb();
   const visibility = params.visibility ?? "private";
   const shareToken = visibility === "unlisted" ? generateShareToken() : null;
-  const reviewStatus = "draft" as const;
+  const reviewStatus =
+    visibility === "public" ? ("pending_review" as const) : ("draft" as const);
+  const uniqueSlug = await resolveAvailableSlug(parsed.slug);
 
   const [createdApp] = await db
     .insert(maiApp)
@@ -73,7 +112,7 @@ export async function createCommunityApp(params: {
       ownerUserId: params.ownerUserId,
       reviewStatus,
       shareToken,
-      slug: parsed.slug,
+      slug: uniqueSlug,
       visibility,
     })
     .returning();
@@ -81,6 +120,7 @@ export async function createCommunityApp(params: {
   const normalizedManifest: AppManifest = {
     ...parsed,
     id: `community:${createdApp.id}`,
+    slug: uniqueSlug,
   };
 
   await db.insert(maiAppVersion).values({
@@ -464,4 +504,333 @@ export async function getCommunityAppWithVersions(params: {
     .orderBy(desc(maiAppVersion.createdAt));
 
   return { app, versions };
+}
+
+export async function getCommunityAppByUserPluginId(params: {
+  ownerUserId: string;
+  userPluginId: string;
+}) {
+  const db = getDb();
+  const [app] = await db
+    .select()
+    .from(maiApp)
+    .where(
+      and(
+        eq(maiApp.legacyUserPluginId, params.userPluginId),
+        eq(maiApp.ownerUserId, params.ownerUserId)
+      )
+    )
+    .limit(1);
+
+  if (!app) {
+    return null;
+  }
+
+  const [latestVersion] = await db
+    .select()
+    .from(maiAppVersion)
+    .where(
+      and(
+        eq(maiAppVersion.appId, app.id),
+        eq(maiAppVersion.version, app.latestVersion)
+      )
+    )
+    .limit(1);
+
+  return {
+    app,
+    manifest: (latestVersion?.manifest as AppManifest | undefined) ?? null,
+  };
+}
+
+function asStringList(value: unknown): string[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value.filter((item): item is string => typeof item === "string");
+}
+
+function buildSafeIconFromString(icon: string): AppManifest["icon"] {
+  if (icon.startsWith("/plugins/") && icon.endsWith(".svg")) {
+    return { src: icon, type: "image" };
+  }
+  return { name: isLucideIconName(icon) ? icon : "Puzzle", type: "lucide" };
+}
+
+export async function syncAndPublishUserPluginToCommunity(params: {
+  category?: string;
+  changelog?: string;
+  ownerUserId: string;
+  permissions?: AppPermission[];
+  slug?: string;
+  supportedModes?: ("chat" | "agent" | "plan")[];
+  tags?: string[];
+  ui?: AppManifest["ui"];
+  userPluginId: string;
+  visibility: "private" | "unlisted" | "public";
+}) {
+  const db = getDb();
+  const [plugin] = await db
+    .select()
+    .from(userPlugin)
+    .where(
+      and(
+        eq(userPlugin.id, params.userPluginId),
+        eq(userPlugin.userId, params.ownerUserId)
+      )
+    )
+    .limit(1);
+
+  if (!plugin) {
+    return null;
+  }
+
+  const serverRow = plugin.mcpServerId
+    ? (
+        await db
+          .select()
+          .from(mcpServer)
+          .where(eq(mcpServer.id, plugin.mcpServerId))
+          .limit(1)
+      )[0]
+    : undefined;
+
+  const cachedTools = Array.isArray(serverRow?.toolsCache)
+    ? serverRow.toolsCache
+    : [];
+  const mappedTools: AppManifest["tools"] = [];
+  for (const item of cachedTools.slice(0, 25)) {
+    if (!item || typeof item !== "object") continue;
+    const rec = item as { description?: unknown; name?: unknown };
+    if (typeof rec.name !== "string" || !rec.name.trim()) continue;
+    const safeId = rec.name
+      .trim()
+      .replaceAll(/[^a-zA-Z0-9_-]/g, "_")
+      .replace(/^[^a-zA-Z]+/, "t_")
+      .slice(0, 80);
+    if (safeId.length < 2) continue;
+    mappedTools.push({
+      description:
+        typeof rec.description === "string" && rec.description.trim()
+          ? rec.description.trim().slice(0, 600)
+          : `Outil MCP ${rec.name.trim()}.`,
+      effects: ["read"],
+      id: safeId,
+      inputSchema: { properties: {}, type: "object" },
+      label: rec.name.trim().slice(0, 100),
+      mcpToolName: rec.name.trim().slice(0, 120),
+      requiredPermissions: ["read", "network"],
+      systemHint: "",
+    });
+  }
+
+  const [existingApp] = await db
+    .select()
+    .from(maiApp)
+    .where(
+      and(
+        eq(maiApp.legacyUserPluginId, plugin.id),
+        eq(maiApp.ownerUserId, params.ownerUserId)
+      )
+    )
+    .limit(1);
+
+  const uniqueSlug = await resolveAvailableSlug(
+    params.slug?.trim() || existingApp?.slug || plugin.name,
+    existingApp?.id
+  );
+
+  const hosts = asStringList(plugin.hosts);
+  const resolvedHosts =
+    hosts.length > 0
+      ? hosts
+      : plugin.url?.startsWith("https://")
+        ? [new URL(plugin.url).host.toLowerCase()]
+        : [];
+
+  const resolvedPermissions = canonicalPermissionList(
+    params.permissions && params.permissions.length > 0
+      ? params.permissions
+      : resolvedHosts.length > 0 || plugin.url || plugin.apiBaseUrl
+        ? ["read", "network"]
+        : ["read"]
+  );
+
+  // Aucun secret personnel (jeton bearer, secret client, en-tête privé) n'est copié
+  // dans le manifeste communautaire : les installateurs fournissent leurs propres identifiants.
+  const authConfig: AppManifest["auth"] =
+    plugin.kind === "oauth"
+      ? {
+          ...(plugin.apiBaseUrl ? { apiBaseUrl: plugin.apiBaseUrl } : {}),
+          ...(plugin.authorizeUrl ? { authorizeUrl: plugin.authorizeUrl } : {}),
+          ...(plugin.clientId ? { clientId: plugin.clientId } : {}),
+          kind: "oauth2_user",
+          scopes: plugin.scopes
+            ? plugin.scopes.split(/\s+/).filter(Boolean).slice(0, 20)
+            : [],
+          ...(plugin.tokenUrl ? { tokenUrl: plugin.tokenUrl } : {}),
+        }
+      : {
+          kind:
+            plugin.authType === "custom_headers"
+              ? "custom_headers"
+              : plugin.authType === "none"
+                ? "none"
+                : "personal_token",
+          scopes: [],
+        };
+
+  const mcpConfig =
+    plugin.kind === "mcp" &&
+    plugin.url?.startsWith("https://") &&
+    (plugin.transport === "http" || plugin.transport === "sse")
+      ? {
+          transport: plugin.transport,
+          url: plugin.url,
+        }
+      : undefined;
+
+  const version = /^\d+\.\d+\.\d+$/.test(plugin.version)
+    ? plugin.version
+    : "1.0.0";
+
+  const candidateManifest = appManifestSchema.parse({
+    auth: authConfig,
+    author: "Communauté mAI",
+    category: params.category?.trim() || existingApp?.category || "outils",
+    description:
+      plugin.description.trim() ||
+      `Plugin ${plugin.kind === "oauth" ? "OAuth" : "MCP"} ${plugin.name}.`,
+    environments: ["cloud", "local"],
+    icon: buildSafeIconFromString(plugin.icon),
+    id: existingApp ? `community:${existingApp.id}` : `community:${uniqueSlug}`,
+    kind: "community",
+    manifestVersion: "1.0.0",
+    ...(mcpConfig ? { mcp: mcpConfig } : {}),
+    minTier: "free",
+    name: plugin.name,
+    network: {
+      hosts: resolvedHosts.slice(0, 5),
+      maxTimeoutMs: Math.min(
+        Math.max(plugin.timeoutMs || 15_000, 1000),
+        30_000
+      ),
+      rateLimitPerMin: Math.min(Math.max(plugin.rateLimitPerMin || 60, 1), 60),
+    },
+    permissions: resolvedPermissions,
+    settingsSchema: [],
+    slug: uniqueSlug,
+    supportedModes:
+      params.supportedModes && params.supportedModes.length > 0
+        ? params.supportedModes
+        : ["chat", "agent", "plan"],
+    tags:
+      params.tags && params.tags.length > 0
+        ? params.tags.slice(0, 12)
+        : [plugin.kind],
+    tools: mappedTools,
+    ui: params.ui ?? { mode: "none" },
+    version,
+  });
+
+  if (!existingApp) {
+    const shareToken =
+      params.visibility === "unlisted" ? generateShareToken() : null;
+    const reviewStatus =
+      params.visibility === "public"
+        ? ("pending_review" as const)
+        : ("draft" as const);
+
+    const [createdApp] = await db
+      .insert(maiApp)
+      .values({
+        category: candidateManifest.category,
+        description: candidateManifest.description,
+        icon: candidateManifest.icon,
+        kind: "community",
+        latestVersion: candidateManifest.version,
+        legacyUserPluginId: plugin.id,
+        name: candidateManifest.name,
+        ownerUserId: params.ownerUserId,
+        reviewStatus,
+        shareToken,
+        slug: uniqueSlug,
+        visibility: params.visibility,
+      })
+      .returning();
+
+    const normalizedManifest: AppManifest = {
+      ...candidateManifest,
+      id: `community:${createdApp.id}`,
+    };
+
+    await db.insert(maiAppVersion).values({
+      appId: createdApp.id,
+      changelog: params.changelog ?? "Publication depuis Mes plugins.",
+      manifest: normalizedManifest as unknown as Record<string, unknown>,
+      permissionsDigest: computePermissionsDigest(
+        normalizedManifest.permissions
+      ),
+      version: normalizedManifest.version,
+    });
+
+    return { app: createdApp, manifest: normalizedManifest };
+  }
+
+  const nextShareToken =
+    params.visibility === "unlisted"
+      ? (existingApp.shareToken ?? generateShareToken())
+      : existingApp.shareToken;
+  const nextReviewStatus =
+    params.visibility === "public"
+      ? existingApp.reviewStatus === "published"
+        ? "published"
+        : "pending_review"
+      : existingApp.reviewStatus;
+
+  const normalizedManifest: AppManifest = {
+    ...candidateManifest,
+    id: `community:${existingApp.id}`,
+  };
+
+  await db
+    .insert(maiAppVersion)
+    .values({
+      appId: existingApp.id,
+      changelog: params.changelog ?? "Mise à jour du plugin.",
+      manifest: normalizedManifest as unknown as Record<string, unknown>,
+      permissionsDigest: computePermissionsDigest(
+        normalizedManifest.permissions
+      ),
+      version: normalizedManifest.version,
+    })
+    .onConflictDoUpdate({
+      set: {
+        changelog: params.changelog ?? "Mise à jour du plugin.",
+        manifest: normalizedManifest as unknown as Record<string, unknown>,
+        permissionsDigest: computePermissionsDigest(
+          normalizedManifest.permissions
+        ),
+      },
+      target: [maiAppVersion.appId, maiAppVersion.version],
+    });
+
+  const [updatedApp] = await db
+    .update(maiApp)
+    .set({
+      category: normalizedManifest.category,
+      description: normalizedManifest.description,
+      icon: normalizedManifest.icon,
+      latestVersion: normalizedManifest.version,
+      name: normalizedManifest.name,
+      reviewStatus: nextReviewStatus,
+      shareToken: nextShareToken,
+      slug: uniqueSlug,
+      updatedAt: new Date(),
+      visibility: params.visibility,
+    })
+    .where(eq(maiApp.id, existingApp.id))
+    .returning();
+
+  return { app: updatedApp, manifest: normalizedManifest };
 }

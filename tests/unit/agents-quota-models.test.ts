@@ -347,16 +347,18 @@ describe("Palette de badges", () => {
   });
 });
 
-describe("Onglet Types de bots", () => {
-  it("expose trois onglets dont un dédié aux types de bots", () => {
+describe("Onglet Types de modèles d'agents", () => {
+  it("expose trois onglets dont un dédié aux types de modèles d'agents", () => {
     const client = source("app/(chat)/agents/agents-client.tsx");
     expect(client).toContain('"agents" | "templates" | "stats"');
     // L'onglet porte le nom de ce qu'il liste. « Modèles » y désignait les
     // modèles d'IA qu'on choisit ailleurs dans l'interface : l'ambiguïté
     // valait deux lectures du même mot dans la même page.
-    expect(client).toContain("Types de bots ({templates.length})");
+    expect(client).toContain(
+      "Types de modèles d&apos;agents ({templates.length})"
+    );
     expect(source("components/agents/agent-template-grid.tsx")).toContain(
-      "Rechercher un type de bot..."
+      "Rechercher un type de modèle d'agent..."
     );
   });
 

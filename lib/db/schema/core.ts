@@ -499,9 +499,9 @@ export const chat = pgTable(
     isArchived: boolean("isArchived").notNull().default(false),
     lastMessageAt: timestamp("lastMessageAt").notNull().defaultNow(),
 
-    // Conversation classique (chat), exécutée par Agent ou en mode Plan
-    // (lecture seule) : le mode est fixe pour toute la durée du fil.
-    mode: varchar("mode", { enum: ["chat", "agent", "plan"] })
+    // Conversation classique (chat), exécutée par Agent, en mode Plan
+    // (lecture seule) ou fil singleton May : le mode est fixe à vie.
+    mode: varchar("mode", { enum: ["chat", "agent", "plan", "may"] })
       .notNull()
       .default("chat"),
     // Filiation Plan → Agent : lorsqu'un plan est exécuté, la nouvelle
@@ -545,6 +545,9 @@ export const chat = pgTable(
       table.createdAt
     ),
     userModeIdx: index("Chat_userId_mode_idx").on(table.userId, table.mode),
+    userMayUniqueIdx: uniqueIndex("Chat_userId_may_key")
+      .on(table.userId)
+      .where(sql`${table.mode} = 'may'`),
     userPinnedIdx: index("Chat_userId_pinned_idx").on(
       table.userId,
       table.pinned
@@ -780,7 +783,7 @@ export const usageEvent = pgTable(
     appId: text("appId"),
     appInstallationId: uuid("appInstallationId"),
     channel: varchar("channel", {
-      enum: ["chat", "agent", "plan"],
+      enum: ["chat", "agent", "plan", "may"],
       length: 16,
     }),
     chatId: uuid("chatId"),
@@ -793,7 +796,7 @@ export const usageEvent = pgTable(
     // de plus en `ON DELETE SET NULL`, donc l'autre source perd l'information
     // dès qu'un projet est supprimé. Volontairement sans clé étrangère :
     // l'écriture est sur le chemin critique du quota.
-    chatMode: varchar("chatMode", { enum: ["chat", "agent", "plan"] }),
+    chatMode: varchar("chatMode", { enum: ["chat", "agent", "plan", "may"] }),
     chatProjectId: uuid("chatProjectId"),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     id: text("id").primaryKey().notNull(),

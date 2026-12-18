@@ -2,18 +2,19 @@
 
 import {
   CheckCircle2Icon,
+  Edit2Icon,
   FlaskConicalIcon,
   PlusIcon,
   SendIcon,
   ShieldCheckIcon,
 } from "@mdevs/icons";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { CommunityAppSandbox } from "@/components/tools/community-app-sandbox";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import type { AppManifest } from "@/lib/tools-platform/manifest";
+import { PluginIcon } from "@/lib/plugins/core/icon";
 import { APP_PERMISSION_META } from "@/lib/tools-platform/permissions";
 import type { CatalogAppEntry } from "@/lib/tools-platform/registry";
 import { fetcher } from "@/lib/utils";
@@ -21,11 +22,13 @@ import { fetcher } from "@/lib/utils";
 type CatalogResponse = { apps: CatalogAppEntry[] };
 
 /**
- * Panneau Community Apps & Bots de mAI Tools :
- * - Découverte des applications communautaires publiées, de vos créations et
- *   de vos bots (`/agents`) projetés au catalogue ;
- * - Éditeur de manifeste + banc de test intégré avant publication (Q24) ;
+ * Panneau Communauté de Tools :
+ * - Découverte des plugins communautaires publiés, de vos créations et
+ *   de vos modèles d'agents (`/agents`) projetés au catalogue ;
+ * - Banc de test intégré et prévisualisation UI ;
  * - Soumission à la revue admin (`draft -> pending_review -> published`).
+ * La création et l'édition passent désormais par le concepteur unifié
+ * `/tools/plugins/custom/new` (aucune conception à part).
  */
 export default function CommunityAppsPanel({
   searchQuery = "",
@@ -36,18 +39,6 @@ export default function CommunityAppsPanel({
     "/api/tools/catalog",
     fetcher
   );
-  const [showBuilder, setShowBuilder] = useState(false);
-  const [name, setName] = useState("");
-  const [slug, setSlug] = useState("");
-  const [description, setDescription] = useState("");
-  const [apiBaseUrl, setApiBaseUrl] = useState("");
-  const [toolId, setToolId] = useState("fetch_status");
-  const [toolPath, setToolPath] = useState("/status");
-  const [uiUrl, setUiUrl] = useState("");
-  const [visibility, setVisibility] = useState<
-    "private" | "unlisted" | "public"
-  >("private");
-  const [saving, setSaving] = useState(false);
   const [testingAppId, setTestingAppId] = useState<string | null>(null);
   const [testOutput, setTestOutput] = useState<string | null>(null);
   const [previewApp, setPreviewApp] = useState<CatalogAppEntry | null>(null);
@@ -67,108 +58,9 @@ export default function CommunityAppsPanel({
     });
   }, [data, searchQuery]);
 
-  async function handleCreateApp(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSaving(true);
-    try {
-      const normalizedSlug = (
-        slug.trim() ||
-        name
-          .toLowerCase()
-          .normalize("NFD")
-          .replaceAll(/[\u0300-\u036f]/g, "")
-          .replaceAll(/[^a-z0-9]+/g, "-")
-          .replaceAll(/^-+|-+$/g, "")
-      ).slice(0, 60);
-
-      let hosts: string[] = [];
-      if (apiBaseUrl.trim()) {
-        hosts = [new URL(apiBaseUrl.trim()).host.toLowerCase()];
-      }
-
-      const manifest: AppManifest = {
-        auth: {
-          ...(apiBaseUrl.trim() ? { apiBaseUrl: apiBaseUrl.trim() } : {}),
-          kind: apiBaseUrl.trim() ? "personal_token" : "none",
-          scopes: [],
-        },
-        author: "Communauté mAI",
-        category: "outils",
-        description: description.trim() || "Application communautaire mAI.",
-        environments: ["cloud", "local"],
-        icon: { name: "Puzzle", type: "lucide" },
-        id: `community:${normalizedSlug}`,
-        kind: "community",
-        manifestVersion: "1.0.0",
-        minTier: "free",
-        name: name.trim(),
-        network: {
-          hosts,
-          maxTimeoutMs: 15_000,
-          rateLimitPerMin: 60,
-        },
-        permissions: hosts.length > 0 ? ["read", "network"] : ["read"],
-        settingsSchema: [],
-        slug: normalizedSlug,
-        supportedModes: ["chat", "agent", "plan"],
-        tags: ["community"],
-        tools: apiBaseUrl.trim()
-          ? [
-              {
-                description: `Action HTTP GET ${toolPath} sur ${name.trim()}.`,
-                effects: ["read"],
-                http: {
-                  method: "GET",
-                  pathTemplate: toolPath.trim() || "/status",
-                },
-                id: toolId.trim() || "fetch_status",
-                inputSchema: { properties: {}, type: "object" },
-                label: "Action principale",
-                requiredPermissions: ["read", "network"],
-                systemHint: "",
-              },
-            ]
-          : [],
-        ui: uiUrl.trim()
-          ? {
-              allowToolCalls: false,
-              entryUrl: uiUrl.trim(),
-              heightPx: 520,
-              mode: "iframe",
-            }
-          : { mode: "none" },
-        version: "1.0.0",
-      };
-
-      const res = await fetch("/api/apps", {
-        body: JSON.stringify({ manifest, visibility }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => null);
-        throw new Error(err?.message ?? "Création impossible.");
-      }
-      toast.success("Application créée dans Tools.");
-      setShowBuilder(false);
-      setName("");
-      setSlug("");
-      setDescription("");
-      setApiBaseUrl("");
-      setUiUrl("");
-      await mutate();
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Erreur lors de la création."
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-
   async function handleRunTest(app: CatalogAppEntry) {
     if (!app.appId || app.manifest.tools.length === 0) {
-      toast.info("Aucun outil HTTP testable déclaré dans cette application.");
+      toast.info("Aucun outil HTTP testable déclaré dans ce plugin.");
       return;
     }
     setTestingAppId(app.appId);
@@ -205,7 +97,7 @@ export default function CommunityAppsPanel({
       toast.error("Soumission impossible.");
       return;
     }
-    toast.success("Application soumise à la revue administrateur.");
+    toast.success("Plugin soumis à la revue administrateur.");
     await mutate();
   }
 
@@ -219,7 +111,7 @@ export default function CommunityAppsPanel({
       toast.error("Installation impossible.");
       return;
     }
-    toast.success("Application installée.");
+    toast.success("Plugin installé.");
     await mutate();
   }
 
@@ -228,103 +120,20 @@ export default function CommunityAppsPanel({
       <div className="surface-muted flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="text-xs leading-relaxed text-muted-foreground">
           <strong className="text-foreground">
-            Applications, Bots et Skills :
+            Plugins communautaires, Modèles d&apos;Agents et Skills :
           </strong>{" "}
-          les <strong>Applications</strong> (natives, communautaires ou
-          connectées) et les <strong>Bots</strong> (créés dans{" "}
-          <code className="font-mono text-foreground">/agents</code>)
-          s&apos;installent ici avec permissions granulaires ; les{" "}
-          <strong>Skills</strong> restent des compétences de prompt
-          réutilisables dans l&apos;onglet dédié.
+          les <strong>Plugins</strong> créés dans votre espace (API HTTP,
+          Serveur MCP ou OAuth) peuvent être publiés ici avec permissions
+          granulaires, aux côtés de vos <strong>Modèles d&apos;Agents</strong> (
+          <code className="font-mono text-foreground">/agents</code>).
         </div>
-        <Button
-          onClick={() => setShowBuilder((prev) => !prev)}
-          size="sm"
-          type="button"
-        >
-          <PlusIcon className="mr-1.5 size-4" />
-          {showBuilder ? "Fermer l'éditeur" : "Créer une Community App"}
+        <Button asChild size="sm">
+          <Link href="/tools/plugins/custom/new">
+            <PlusIcon className="mr-1.5 size-4" />
+            Créer un plugin
+          </Link>
         </Button>
       </div>
-
-      {showBuilder ? (
-        <form
-          className="surface-card flex flex-col gap-4"
-          onSubmit={handleCreateApp}
-        >
-          <h2 className="text-base font-semibold">
-            Nouvelle Community App (manifeste 1.0.0)
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Input
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Nom de l'application"
-              required
-              value={name}
-            />
-            <Input
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder="Slug (ex: mon-service-api)"
-              value={slug}
-            />
-          </div>
-          <Input
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Description courte des capacités exposées"
-            required
-            value={description}
-          />
-          <div className="grid gap-3 sm:grid-cols-3">
-            <Input
-              onChange={(e) => setApiBaseUrl(e.target.value)}
-              placeholder="API HTTPS de base (optionnel)"
-              type="url"
-              value={apiBaseUrl}
-            />
-            <Input
-              onChange={(e) => setToolId(e.target.value)}
-              placeholder="ID d'action (ex: fetch_status)"
-              value={toolId}
-            />
-            <Input
-              onChange={(e) => setToolPath(e.target.value)}
-              placeholder="Chemin GET (ex: /v1/status)"
-              value={toolPath}
-            />
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Input
-              onChange={(e) => setUiUrl(e.target.value)}
-              placeholder="URL HTTPS d'interface isolée iframe (optionnel)"
-              type="url"
-              value={uiUrl}
-            />
-            <select
-              aria-label="Visibilité"
-              className="field-input h-9 text-sm"
-              onChange={(e) =>
-                setVisibility(
-                  e.target.value as "private" | "unlisted" | "public"
-                )
-              }
-              value={visibility}
-            >
-              <option value="private">Privée (personnelle)</option>
-              <option value="unlisted">
-                Non répertoriée (lien de partage)
-              </option>
-              <option value="public">
-                Publique (soumise à validation admin)
-              </option>
-            </select>
-          </div>
-          <div className="flex items-center justify-end gap-2">
-            <Button disabled={saving} size="sm" type="submit">
-              {saving ? "Création…" : "Enregistrer la version 1.0.0"}
-            </Button>
-          </div>
-        </form>
-      ) : null}
 
       {testOutput ? (
         <div className="surface-card flex flex-col gap-2">
@@ -357,91 +166,115 @@ export default function CommunityAppsPanel({
         </div>
       ) : items.length === 0 ? (
         <div className="surface-card text-sm text-muted-foreground">
-          Aucune application communautaire ou bot trouvé. Créez votre première
-          application ci-dessus ou un bot dans <code>/agents</code>.
+          Aucun plugin communautaire ou modèle d&apos;agent trouvé. Créez votre
+          premier plugin via le bouton ci-dessus ou un modèle d&apos;agent dans{" "}
+          <code>/agents</code>.
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((app) => (
-            <div
-              className="surface-card flex flex-col justify-between gap-4"
-              key={app.appKey}
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="truncate text-sm font-semibold text-foreground">
-                    {app.name}
-                  </h3>
-                  <span className="chip text-[11px]">
-                    {app.kind === "bot" ? "Bot" : `v${app.version}`}
-                  </span>
-                </div>
-                <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
-                  {app.description}
-                </p>
-                <div className="flex flex-wrap gap-1 pt-1">
-                  {app.permissions.map((perm) => (
-                    <span
-                      className="rounded-md border border-border/60 bg-muted/40 px-1.5 py-0.5 text-[10px] text-muted-foreground"
-                      key={perm}
-                    >
-                      {APP_PERMISSION_META[perm]?.label ?? perm}
+          {items.map((app) => {
+            const editHref =
+              app.isOwner && app.appId
+                ? app.legacyUserPluginId
+                  ? `/tools/plugins/custom/${app.legacyUserPluginId}`
+                  : `/tools/plugins/custom/app-${app.appId}`
+                : null;
+            return (
+              <div
+                className="surface-card flex flex-col justify-between gap-4"
+                key={app.appKey}
+              >
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-background">
+                        <PluginIcon className="size-4" icon={app.icon} />
+                      </span>
+                      <h3 className="truncate text-sm font-semibold text-foreground">
+                        {app.name}
+                      </h3>
+                    </div>
+                    <span className="chip shrink-0 text-[11px]">
+                      {app.kind === "bot"
+                        ? "Modèle d'agent"
+                        : `v${app.version}`}
                     </span>
-                  ))}
+                  </div>
+                  <p className="line-clamp-3 text-xs leading-relaxed text-muted-foreground">
+                    {app.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1 pt-1">
+                    {app.permissions.map((perm) => (
+                      <span
+                        className="rounded-md border border-border/60 bg-muted/40 px-1.5 py-0.5 text-[10px] text-muted-foreground"
+                        key={perm}
+                      >
+                        {APP_PERMISSION_META[perm]?.label ?? perm}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 pt-2">
+                  {app.appId && !app.installed ? (
+                    <Button
+                      onClick={() => handleInstall(app.appId as string)}
+                      size="sm"
+                      type="button"
+                    >
+                      Installer
+                    </Button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-xs text-success">
+                      <CheckCircle2Icon className="size-3.5" />
+                      Installée
+                    </span>
+                  )}
+                  {editHref ? (
+                    <Button asChild size="sm" variant="outline">
+                      <Link href={editHref}>
+                        <Edit2Icon className="mr-1 size-3.5" />
+                        Éditer
+                      </Link>
+                    </Button>
+                  ) : null}
+                  {app.appId && app.manifest.tools.length > 0 ? (
+                    <Button
+                      disabled={testingAppId === app.appId}
+                      onClick={() => handleRunTest(app)}
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                    >
+                      <FlaskConicalIcon className="mr-1 size-3.5" />
+                      Tester
+                    </Button>
+                  ) : null}
+                  {app.isOwner && app.appId && app.reviewStatus === "draft" ? (
+                    <Button
+                      onClick={() => handleSubmitPublic(app.appId as string)}
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                    >
+                      <SendIcon className="mr-1 size-3.5" />
+                      Soumettre
+                    </Button>
+                  ) : null}
+                  {app.manifest.ui.mode === "none" ? null : (
+                    <Button
+                      onClick={() => setPreviewApp(app)}
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                    >
+                      <ShieldCheckIcon className="mr-1 size-3.5" />
+                      Ouvrir UI
+                    </Button>
+                  )}
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2 pt-2">
-                {app.appId && !app.installed ? (
-                  <Button
-                    onClick={() => handleInstall(app.appId as string)}
-                    size="sm"
-                    type="button"
-                  >
-                    Installer
-                  </Button>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-xs text-success">
-                    <CheckCircle2Icon className="size-3.5" />
-                    Installée
-                  </span>
-                )}
-                {app.appId ? (
-                  <Button
-                    disabled={testingAppId === app.appId}
-                    onClick={() => handleRunTest(app)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    <FlaskConicalIcon className="mr-1 size-3.5" />
-                    Tester
-                  </Button>
-                ) : null}
-                {app.appId && app.reviewStatus === "draft" ? (
-                  <Button
-                    onClick={() => handleSubmitPublic(app.appId as string)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    <SendIcon className="mr-1 size-3.5" />
-                    Soumettre
-                  </Button>
-                ) : null}
-                {app.manifest.ui.mode === "none" ? null : (
-                  <Button
-                    onClick={() => setPreviewApp(app)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    <ShieldCheckIcon className="mr-1 size-3.5" />
-                    Ouvrir UI
-                  </Button>
-                )}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

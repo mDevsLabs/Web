@@ -267,7 +267,12 @@ export function createChatStream(params: ChatStreamParams) {
             // venir d'une conversation pas encore écrite.
             chatMode:
               ctx.chat?.mode ??
-              (ctx.selectedChatMode as "chat" | "agent" | undefined) ??
+              (ctx.selectedChatMode as
+                | "chat"
+                | "agent"
+                | "plan"
+                | "may"
+                | undefined) ??
               "chat",
             chatModel: ctx.chatModel,
             chatProjectId:
@@ -386,7 +391,7 @@ async function handleTokenAccounting(params: {
   dataStream: any;
   usage: any;
   chatId: string;
-  chatMode: "chat" | "agent" | "plan";
+  chatMode: "chat" | "agent" | "plan" | "may";
   chatProjectId: string | null;
   chatModel: string;
   email: string;

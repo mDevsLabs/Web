@@ -21,7 +21,6 @@ import {
   GraduationCapIcon,
   LockIcon,
   MessageCircleIcon,
-  PuzzleIcon,
   TerminalIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
@@ -31,11 +30,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import type { AppKey } from "@/lib/apps/catalog";
-import {
-  APP_CATALOG,
-  APP_MENU_ORDER,
-  MAI_TOOLS_NAV_ENTRY,
-} from "@/lib/apps/catalog";
+import { APP_CATALOG, APP_MENU_ORDER } from "@/lib/apps/catalog";
 import { cn } from "@/lib/utils";
 
 function VibeGlyph({ className }: { className?: string }) {
@@ -145,23 +140,6 @@ export function AppMenuItems({
         );
       })}
       <DropdownMenuSeparator />
-      <DropdownMenuItem
-        asChild
-        className="cursor-pointer rounded-lg"
-        onSelect={() => onSelectApp("mai", MAI_TOOLS_NAV_ENTRY.path)}
-      >
-        <div className="flex items-start gap-2.5 px-2 py-2 rounded-lg">
-          <PuzzleIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="text-[13px] font-semibold text-sidebar-foreground/90">
-              {MAI_TOOLS_NAV_ENTRY.label}
-            </span>
-            <span className="text-[11px] leading-snug text-muted-foreground">
-              {MAI_TOOLS_NAV_ENTRY.description}
-            </span>
-          </div>
-        </div>
-      </DropdownMenuItem>
       <DropdownMenuItem
         asChild
         className="cursor-pointer rounded-lg"

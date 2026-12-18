@@ -36,7 +36,12 @@ export const AGENT_UPGRADE_DESCRIPTION =
   "Agent enchaîne plusieurs étapes, utilise vos outils et vos fichiers pour produire un résultat complet. Il fait partie des forfaits payants.";
 export const AGENT_UPGRADE_CTA = "Améliorer mon forfait";
 
-export const AGENT_MODES = ["chat", "agent", "plan"] as const;
+export const MAY_UPGRADE_TITLE =
+  "May est disponible avec mAI Plus, Pro et Max.";
+export const MAY_UPGRADE_DESCRIPTION =
+  "May est votre assistante personnelle dans un fil unique infini : briefing quotidien, revue de vos plugins, mémoire partagée, tâches de fond et réactions. Les trois forfaits payants offrent toutes ses fonctions ; seul le quota global change.";
+
+export const AGENT_MODES = ["chat", "agent", "plan", "may"] as const;
 export type AgentMode = (typeof AGENT_MODES)[number];
 
 // Garde partagée « identité propriétaire de la conversation ».
@@ -81,6 +86,7 @@ export function chatOwnerMatches(params: {
 export const AGENT_MODE_LABELS: Record<AgentMode, string> = {
   agent: "Agent",
   chat: "Chat",
+  may: "May",
   plan: "Plan",
 };
 

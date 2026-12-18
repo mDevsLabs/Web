@@ -61,7 +61,9 @@ export function AgentModeProvider({
   const pathname = usePathname();
   const chatId = extractChatIdFromPath(pathname);
 
-  const [mode, setModeState] = useState<AgentMode>(initialMode ?? "chat");
+  const [mode, setModeState] = useState<AgentMode>(
+    initialMode && initialMode !== "may" ? initialMode : "chat"
+  );
   const [isForced, setIsForced] = useState(false);
   const [canUseAgent, setCanUseAgent] = useState(false);
   // La préférence a-t-elle déjà été lue ? Avant cela, le localStorage peut
@@ -81,7 +83,7 @@ export function AgentModeProvider({
     }
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (isAgentMode(stored) && stored !== mode) {
+      if (isAgentMode(stored) && stored !== "may" && stored !== mode) {
         setModeState(stored);
         if (typeof document !== "undefined") {
           document.cookie = `${AGENT_MODE_COOKIE_NAME}=${encodeURIComponent(stored)}; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
@@ -110,7 +112,10 @@ export function AgentModeProvider({
     // La base l'emporte sur le cache local, sauf si elle dit « chat » alors
     // que le cache dit « agent » : c'est le cas d'un compte qui perd l'accès,
     // où appliquer « agent » afficherait un écran que le gate refusera.
-    if (isAgentMode(preference.defaultMode)) {
+    if (
+      isAgentMode(preference.defaultMode) &&
+      preference.defaultMode !== "may"
+    ) {
       setModeState(preference.defaultMode);
       if (typeof document !== "undefined") {
         document.cookie = `${AGENT_MODE_COOKIE_NAME}=${encodeURIComponent(preference.defaultMode)}; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
@@ -162,6 +167,11 @@ export function AgentModeProvider({
   }, [chatId, data]);
 
   const setMode = useCallback((next: AgentMode) => {
+    // mAI s'ouvre toujours sur Chat par défaut : May vit sur sa propre route `/may`
+    // et ne remplace jamais le mode d'accueil stocké.
+    if (next === "may") {
+      return;
+    }
     setModeState(next);
     setIsForced(false);
     if (typeof document !== "undefined") {

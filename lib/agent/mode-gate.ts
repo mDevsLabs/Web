@@ -17,12 +17,16 @@ export type ChatExperience =
   | { status: "chat" }
   | { status: "agent" }
   | { status: "plan" }
+  | { status: "may" }
   | { reason: "disabled" | "plan"; status: "blocked" };
 
 export type ChatExperienceInput = {
   agentEnabled: boolean;
-  /** Sur mAI Desktop, Agent et Plan locaux sont ouverts dès le forfait Free (Q7). */
+  /** Sur mAI Desktop, Agent et Plan locaux sont ouverts dès le forfait Free (Q7).
+   *  May ne bénéficie d'AUCUNE exception Desktop Free. */
   isDesktop?: boolean;
+  /** Feature flag May pour le compte courant (null = non encore chargé). */
+  mayEnabled?: boolean | null;
   mode: string;
   /** tier connu uniquement s'il est chargé ; `null` = chargement / échec. */
   tier: string | null;
@@ -39,7 +43,13 @@ export function isTierKnownFree(tier: string | null | undefined): boolean {
 export function resolveChatExperience(
   input: ChatExperienceInput
 ): ChatExperience {
-  const { agentEnabled, isDesktop = false, mode, tier } = input;
+  const {
+    agentEnabled,
+    isDesktop = false,
+    mayEnabled = null,
+    mode,
+    tier,
+  } = input;
 
   // Mode demandé par l'utilisateur, borné aux valeurs connues. Un stockage
   // corrompu retombe sur « chat » sans jamais lever.
@@ -47,6 +57,18 @@ export function resolveChatExperience(
 
   if (requestedMode === "chat") {
     return { status: "chat" };
+  }
+
+  // Mode May : réservé aux forfaits payants Plus/Pro/Max sur toutes les
+  // plateformes (aucune exception Desktop Free) et protégé par feature flag.
+  if (requestedMode === "may") {
+    if (isTierKnownFree(tier)) {
+      return { reason: "plan", status: "blocked" };
+    }
+    if (mayEnabled === false) {
+      return { reason: "disabled", status: "blocked" };
+    }
+    return { status: "may" };
   }
 
   if (!agentEnabled) {

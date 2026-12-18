@@ -138,6 +138,27 @@ const REQUIRED_TABLES = [
   "realtime_events",
   // Migration 0127 : profils de facturation et paiement par code.
   "subscription_billing_profiles",
+  // Migration 0133 : mode May (mAI 1.0.0).
+  "MayFeatureFlag",
+  "MaySettings",
+  "MayInterest",
+  "MayBriefing",
+  "MayPluginReview",
+  "MayPluginFinding",
+  "MayMessagePin",
+  "MayMessageVersion",
+  "MayContextSummary",
+  "MayMessageReaction",
+  "MayDeviceToken",
+  "MayMessageSearch",
+  "MayAuditEvent",
+  // Migration 0134 : ordinateur cloud de May (mAI 1.0.0).
+  "MayComputerWorkspace",
+  "MayComputerFile",
+  "MayComputerSession",
+  "MayComputerQueueEntry",
+  "MayComputerJournalEntry",
+  "MayComputerIncident",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
@@ -291,6 +312,13 @@ const REQUIRED_COLUMNS = [
   { column: "executionLeaseUntil", table: "AgentRun" },
   { column: "isEnabled", table: "UserMemory" },
   { column: "isImportant", table: "UserMemory" },
+  { column: "kind", table: "UserMemory" },
+  { column: "origin", table: "UserMemory" },
+  { column: "sourceMessageId", table: "UserMemory" },
+  { column: "status", table: "UserMemory" },
+  { column: "originChannel", table: "AgentRun" },
+  { column: "mayTaskKind", table: "AgentRun" },
+  { column: "idempotencyKey", table: "AgentRun" },
   { column: "planningTaskCompleted", table: "user_notification_prefs" },
   { column: "pushEnabled", table: "user_notification_prefs" },
   { column: "emailDigestFrequency", table: "user_notification_prefs" },

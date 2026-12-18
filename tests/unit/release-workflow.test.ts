@@ -221,4 +221,19 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
       );
     }
   });
+
+  it("n'invoque pas bun install ni ../../../package.json dans les jobs mAI Code / CLI / Desktop", () => {
+    expect(yaml).not.toContain("bun install --frozen-lockfile");
+    expect(yaml).not.toContain("require('../../../package.json')");
+
+    const cliBuildStart = yaml.indexOf("\n  cli-build:");
+    const cliBuildEnd = yaml.indexOf("\n  code-windows:");
+    const cliBuild = yaml.slice(cliBuildStart, cliBuildEnd);
+    expect(cliBuild).toContain("--cpu=x64 --cpu=arm64");
+
+    const desktopStart = yaml.indexOf("\n  desktop:");
+    const desktopEnd = yaml.indexOf("\n  mobile-android:");
+    const desktop = yaml.slice(desktopStart, desktopEnd);
+    expect(desktop).toContain("--cpu=x64 --cpu=arm64");
+  });
 });

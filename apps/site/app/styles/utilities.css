@@ -35,6 +35,43 @@ html.dark .text-neutral-400 {
   color: #85858e;
 }
 
+/* Échelle zinc (utilisée par les pages monochromes du Site) */
+html.dark .text-zinc-950,
+html.dark .text-zinc-900 {
+  color: #f4f4f5;
+}
+
+html.dark .text-zinc-800 {
+  color: #e4e4e7;
+}
+
+html.dark .text-zinc-700 {
+  color: #d4d4d8;
+}
+
+html.dark .text-zinc-700\/80 {
+  color: rgba(212, 212, 216, 0.8);
+}
+
+html.dark .text-zinc-600 {
+  color: #b4b4bc;
+}
+
+html.dark .text-zinc-500 {
+  color: #a1a1aa;
+}
+
+html.dark .text-zinc-400 {
+  color: #85858e;
+}
+
+/* Conserver le texte foncé sur fond jaune vif (#FFD21E) même en mode sombre */
+html.dark .bg-\[\#FFD21E\],
+html.dark .bg-\[\#FFD21E\] .text-slate-900,
+html.dark .bg-\[\#FFD21E\] .text-zinc-900 {
+  color: #09090b;
+}
+
 /* Accents éclaircis pour rester lisibles sur fond sombre */
 
 html.dark .text-purple-950,
@@ -191,6 +228,23 @@ html.dark .hover\:text-slate-600:hover {
 }
 
 html.dark .hover\:text-neutral-900:hover {
+  color: #f4f4f5;
+}
+
+html.dark .hover\:text-zinc-950:hover,
+html.dark .hover\:text-zinc-900:hover {
+  color: #fafafa;
+}
+
+html.dark .hover\:text-zinc-800:hover {
+  color: #f4f4f5;
+}
+
+html.dark .group-hover\:text-zinc-900:is(:where(.group):hover *) {
+  color: #fafafa;
+}
+
+html.dark .group-hover\:text-zinc-800:is(:where(.group):hover *) {
   color: #f4f4f5;
 }
 
@@ -442,6 +496,58 @@ html.dark .border-rose-200 {
 
 html.dark .border-neutral-300 {
   border-color: #3f3f46;
+}
+
+html.dark .border-zinc-100 {
+  border-color: #232327;
+}
+
+html.dark .border-zinc-200 {
+  border-color: #2a2a30;
+}
+
+html.dark .border-zinc-300 {
+  border-color: #3f3f46;
+}
+
+html.dark .border-zinc-700\/20 {
+  border-color: rgba(161, 161, 170, 0.22);
+}
+
+html.dark .border-zinc-700\/25 {
+  border-color: rgba(161, 161, 170, 0.28);
+}
+
+html.dark .border-zinc-700\/30 {
+  border-color: rgba(161, 161, 170, 0.32);
+}
+
+html.dark .decoration-zinc-300 {
+  text-decoration-color: #52525b;
+}
+
+html.dark .hover\:border-zinc-200:hover {
+  border-color: #3f3f46;
+}
+
+html.dark .hover\:border-zinc-300:hover {
+  border-color: #52525b;
+}
+
+html.dark .hover\:border-zinc-400:hover {
+  border-color: #71717a;
+}
+
+html.dark .focus\:border-zinc-700:focus {
+  border-color: #71717a;
+}
+
+html.dark .ring-zinc-200 {
+  --tw-ring-color: #2a2a30;
+}
+
+html.dark .ring-zinc-900\/20 {
+  --tw-ring-color: rgba(244, 244, 245, 0.2);
 }
 
 html.dark .hover\:border-slate-300:hover {
@@ -731,6 +837,61 @@ html.dark .to-indigo-50\/40 {
 
 html.dark .to-white {
   --tw-gradient-to: #17171a;
+}
+
+html.dark .from-zinc-50 {
+  --tw-gradient-from: #131316;
+}
+
+html.dark .from-zinc-50\/80 {
+  --tw-gradient-from: rgba(19, 19, 22, 0.8);
+}
+
+html.dark .from-zinc-100 {
+  --tw-gradient-from: #18181b;
+}
+
+html.dark .via-zinc-50 {
+  --tw-gradient-via: #131316;
+}
+
+html.dark .to-zinc-50 {
+  --tw-gradient-to: #131316;
+}
+
+html.dark .to-zinc-50\/40 {
+  --tw-gradient-to: rgba(19, 19, 22, 0.4);
+}
+
+html.dark .to-zinc-100 {
+  --tw-gradient-to: #18181b;
+}
+
+/* Titres en dégradé (`bg-clip-text`) : éclaircis pour rester lisibles sur fond sombre */
+html.dark .bg-clip-text.from-zinc-900 {
+  --tw-gradient-from: #fafafa;
+}
+
+html.dark .bg-clip-text.from-zinc-700 {
+  --tw-gradient-from: #e4e4e7;
+}
+
+html.dark .bg-clip-text.via-zinc-900 {
+  --tw-gradient-via: #f4f4f5;
+}
+
+html.dark .bg-clip-text.via-zinc-700,
+html.dark .bg-clip-text.via-zinc-600 {
+  --tw-gradient-via: #d4d4d8;
+}
+
+html.dark .bg-clip-text.to-zinc-900,
+html.dark .bg-clip-text.to-slate-900 {
+  --tw-gradient-to: #e4e4e7;
+}
+
+html.dark .bg-clip-text.to-zinc-700 {
+  --tw-gradient-to: #a1a1aa;
 }
 
 /* --- Contenu rédactionnel (@tailwindcss/typography) ------------------------ */

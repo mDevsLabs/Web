@@ -42,7 +42,7 @@ export async function POST(
   const upToMessageId: string | null = parsed.data.upToMessageId ?? null;
 
   const chat = await getChatById({ id });
-  if (!chat) {
+  if (!chat || chat.mode === "may") {
     return errorResponse("not_found", {
       message: "Discussion introuvable.",
     });

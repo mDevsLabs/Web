@@ -48,7 +48,8 @@ public class MainActivity extends BridgeActivity {
     if (uri == null || !"mai".equals(uri.getScheme())) return;
     String route = uri.getPath();
     if (route == null || route.isEmpty()) route = "/";
-    final String url = "https://mai-officiel.vercel.app" + route;
+    String query = uri.getEncodedQuery();
+    final String url = "https://mai-officiel.vercel.app" + route + (query != null && !query.isEmpty() ? "?" + query : "");
     getBridge().getWebView().post(() -> getBridge().getWebView().loadUrl(url));
   }
   private void publierRaccourcis() {
@@ -157,6 +158,12 @@ public class QuizzlyWidgetProvider extends AppWidgetProvider {
 
   const manifestPath = join(androidMain, "AndroidManifest.xml");
   let manifest = readFileSync(manifestPath, "utf8");
+  if (!manifest.includes("android.permission.POST_NOTIFICATIONS")) {
+    manifest = manifest.replace(
+      "<application",
+      `    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n\n    <application`
+    );
+  }
   if (!manifest.includes("QuizzlyWidgetProvider")) {
     manifest = manifest.replace(
       "        <activity",
@@ -222,6 +229,7 @@ enum DestinationMAI: String, AppEnum {
     case chat = "/"
     case search = "/search"
     case agents = "/agents"
+    case may = "/may"
     case images = "/images"
     case library = "/library"
     case projects = "/projects"
@@ -393,6 +401,15 @@ func maiOuvrirLien(_ url: URL) -> Bool {
   const plistPath = join(iosApp, "Info.plist");
   if (existsSync(plistPath)) {
     let plist = readFileSync(plistPath, "utf8");
+    if (!plist.includes("remote-notification")) {
+      plist = plist.replace(
+        "</dict>",
+        `\t<key>UIBackgroundModes</key>
+\t<array><string>remote-notification</string></array>
+</dict>`
+      );
+      writeFileSync(plistPath, plist);
+    }
     if (!plist.includes("mai-raccourcis")) {
       plist = plist.replace(
         "</dict>",

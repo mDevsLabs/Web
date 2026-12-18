@@ -733,3 +733,11 @@ ou déduplication) : `@auth/core`, `undici`, `ws`, `nodemailer`, `kysely`, les
 fautive. Avant toute suppression : `pnpm why <paquet>`, puis `pnpm typecheck`
 et `pnpm test:unit`. Ne jamais monter une dépendance directe bêta « pour
 nettoyer » : le build casse sans que l'audit y voie un rapport.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

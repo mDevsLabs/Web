@@ -162,8 +162,8 @@ export function SearchDialog() {
         <DialogHeader className="sr-only">
           <DialogTitle>Rechercher dans mon compte</DialogTitle>
           <DialogDescription>
-            Rechercher discussions, messages, projets, fichiers, skills, bots et
-            outils de votre compte.
+            Rechercher discussions, messages, projets, fichiers, skills, modèles
+            d&apos;agents et outils de votre compte.
           </DialogDescription>
         </DialogHeader>
         <Command className="min-h-0" shouldFilter={false}>
@@ -172,7 +172,7 @@ export function SearchDialog() {
               aria-label="Rechercher dans mon compte"
               className="pr-14"
               onValueChange={setQuery}
-              placeholder="Rechercher dans mon compte (discussions, fichiers, skills, bots...)"
+              placeholder="Rechercher dans mon compte (discussions, fichiers, skills, modèles d'agents...)"
               value={query}
             />
             {/* Filtres de catégorie */}

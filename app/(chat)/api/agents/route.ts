@@ -101,7 +101,7 @@ export async function POST(request: Request) {
     }
     logError("Erreur création agent", err);
     return errorResponse("internal_error", {
-      message: "Erreur lors de la création du bot.",
+      message: "Erreur lors de la création du modèle d'agent.",
     });
   }
 }

@@ -41,6 +41,40 @@
   color: #85858e;
 }
 
+/* Échelle zinc (utilisée par les pages monochromes du Site) */
+.site-root.dark .text-zinc-950, .site-root.dark .text-zinc-900 {
+  color: #f4f4f5;
+}
+
+.site-root.dark .text-zinc-800 {
+  color: #e4e4e7;
+}
+
+.site-root.dark .text-zinc-700 {
+  color: #d4d4d8;
+}
+
+.site-root.dark .text-zinc-700\/80 {
+  color: rgba(212, 212, 216, 0.8);
+}
+
+.site-root.dark .text-zinc-600 {
+  color: #b4b4bc;
+}
+
+.site-root.dark .text-zinc-500 {
+  color: #a1a1aa;
+}
+
+.site-root.dark .text-zinc-400 {
+  color: #85858e;
+}
+
+/* Conserver le texte foncé sur fond jaune vif (#FFD21E) même en mode sombre */
+.site-root.dark .bg-\[\#FFD21E\], .site-root.dark .bg-\[\#FFD21E\] .text-slate-900, .site-root.dark .bg-\[\#FFD21E\] .text-zinc-900 {
+  color: #09090b;
+}
+
 /* Accents éclaircis pour rester lisibles sur fond sombre */
 
 .site-root.dark .text-purple-950, .site-root.dark .text-purple-900, .site-root.dark .text-purple-800 {
@@ -178,6 +212,22 @@
 }
 
 .site-root.dark .hover\:text-neutral-900:hover {
+  color: #f4f4f5;
+}
+
+.site-root.dark .hover\:text-zinc-950:hover, .site-root.dark .hover\:text-zinc-900:hover {
+  color: #fafafa;
+}
+
+.site-root.dark .hover\:text-zinc-800:hover {
+  color: #f4f4f5;
+}
+
+.site-root.dark .group-hover\:text-zinc-900:is(:where(.group):hover *) {
+  color: #fafafa;
+}
+
+.site-root.dark .group-hover\:text-zinc-800:is(:where(.group):hover *) {
   color: #f4f4f5;
 }
 
@@ -425,6 +475,58 @@
 
 .site-root.dark .border-neutral-300 {
   border-color: #3f3f46;
+}
+
+.site-root.dark .border-zinc-100 {
+  border-color: #232327;
+}
+
+.site-root.dark .border-zinc-200 {
+  border-color: #2a2a30;
+}
+
+.site-root.dark .border-zinc-300 {
+  border-color: #3f3f46;
+}
+
+.site-root.dark .border-zinc-700\/20 {
+  border-color: rgba(161, 161, 170, 0.22);
+}
+
+.site-root.dark .border-zinc-700\/25 {
+  border-color: rgba(161, 161, 170, 0.28);
+}
+
+.site-root.dark .border-zinc-700\/30 {
+  border-color: rgba(161, 161, 170, 0.32);
+}
+
+.site-root.dark .decoration-zinc-300 {
+  text-decoration-color: #52525b;
+}
+
+.site-root.dark .hover\:border-zinc-200:hover {
+  border-color: #3f3f46;
+}
+
+.site-root.dark .hover\:border-zinc-300:hover {
+  border-color: #52525b;
+}
+
+.site-root.dark .hover\:border-zinc-400:hover {
+  border-color: #71717a;
+}
+
+.site-root.dark .focus\:border-zinc-700:focus {
+  border-color: #71717a;
+}
+
+.site-root.dark .ring-zinc-200 {
+  --tw-ring-color: #2a2a30;
+}
+
+.site-root.dark .ring-zinc-900\/20 {
+  --tw-ring-color: rgba(244, 244, 245, 0.2);
 }
 
 .site-root.dark .hover\:border-slate-300:hover {
@@ -713,6 +815,59 @@
 
 .site-root.dark .to-white {
   --tw-gradient-to: #17171a;
+}
+
+.site-root.dark .from-zinc-50 {
+  --tw-gradient-from: #131316;
+}
+
+.site-root.dark .from-zinc-50\/80 {
+  --tw-gradient-from: rgba(19, 19, 22, 0.8);
+}
+
+.site-root.dark .from-zinc-100 {
+  --tw-gradient-from: #18181b;
+}
+
+.site-root.dark .via-zinc-50 {
+  --tw-gradient-via: #131316;
+}
+
+.site-root.dark .to-zinc-50 {
+  --tw-gradient-to: #131316;
+}
+
+.site-root.dark .to-zinc-50\/40 {
+  --tw-gradient-to: rgba(19, 19, 22, 0.4);
+}
+
+.site-root.dark .to-zinc-100 {
+  --tw-gradient-to: #18181b;
+}
+
+/* Titres en dégradé (`bg-clip-text`) : éclaircis pour rester lisibles sur fond sombre */
+.site-root.dark .bg-clip-text.from-zinc-900 {
+  --tw-gradient-from: #fafafa;
+}
+
+.site-root.dark .bg-clip-text.from-zinc-700 {
+  --tw-gradient-from: #e4e4e7;
+}
+
+.site-root.dark .bg-clip-text.via-zinc-900 {
+  --tw-gradient-via: #f4f4f5;
+}
+
+.site-root.dark .bg-clip-text.via-zinc-700, .site-root.dark .bg-clip-text.via-zinc-600 {
+  --tw-gradient-via: #d4d4d8;
+}
+
+.site-root.dark .bg-clip-text.to-zinc-900, .site-root.dark .bg-clip-text.to-slate-900 {
+  --tw-gradient-to: #e4e4e7;
+}
+
+.site-root.dark .bg-clip-text.to-zinc-700 {
+  --tw-gradient-to: #a1a1aa;
 }
 
 /* --- Contenu rédactionnel (@tailwindcss/typography) ------------------------ */
@@ -1131,6 +1286,46 @@
   background-color: #18181b;
 }
 
+.site-root.dark .bg-zinc-50 {
+  background-color: #131316;
+}
+
+.site-root.dark .bg-zinc-50\/50 {
+  background-color: rgba(19, 19, 22, 0.5);
+}
+
+.site-root.dark .bg-zinc-50\/60 {
+  background-color: rgba(19, 19, 22, 0.6);
+}
+
+.site-root.dark .bg-zinc-50\/70 {
+  background-color: rgba(19, 19, 22, 0.7);
+}
+
+.site-root.dark .bg-zinc-100 {
+  background-color: #1f1f24;
+}
+
+.site-root.dark .bg-zinc-100\/60 {
+  background-color: rgba(31, 31, 36, 0.6);
+}
+
+.site-root.dark .bg-zinc-200 {
+  background-color: #27272a;
+}
+
+.site-root.dark .bg-zinc-300 {
+  background-color: #3f3f46;
+}
+
+.site-root.dark .bg-zinc-800, .site-root.dark .bg-zinc-900 {
+  background-color: #27272a;
+}
+
+.site-root.dark .bg-zinc-950 {
+  background-color: #18181b;
+}
+
 .site-root.dark .bg-black\/5 {
   background-color: rgba(255, 255, 255, 0.06);
 }
@@ -1214,6 +1409,38 @@
 }
 
 .site-root.dark .hover\:bg-slate-900:hover {
+  background-color: #303036;
+}
+
+.site-root.dark .hover\:bg-zinc-50:hover {
+  background-color: #18181b;
+}
+
+.site-root.dark .hover\:bg-zinc-50\/30:hover {
+  background-color: rgba(24, 24, 27, 0.3);
+}
+
+.site-root.dark .hover\:bg-zinc-50\/50:hover {
+  background-color: rgba(24, 24, 27, 0.5);
+}
+
+.site-root.dark .hover\:bg-zinc-50\/70:hover {
+  background-color: rgba(24, 24, 27, 0.7);
+}
+
+.site-root.dark .hover\:bg-zinc-100:hover {
+  background-color: #27272a;
+}
+
+.site-root.dark .hover\:bg-zinc-700:hover {
+  background-color: #3f3f46;
+}
+
+.site-root.dark .hover\:bg-zinc-800:hover {
+  background-color: #323238;
+}
+
+.site-root.dark .hover\:bg-zinc-900:hover {
   background-color: #303036;
 }
 

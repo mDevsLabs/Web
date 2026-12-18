@@ -267,7 +267,8 @@ const MAI_SUITE_APPS = [
     title: "Search",
   },
   {
-    description: "Conversations, fichiers, projets, skills, bots et outils",
+    description:
+      "Conversations, fichiers, projets, skills, modèles d'agents et outils",
     href: "/recherche",
     icon: SearchIcon,
     id: "app-recherche",

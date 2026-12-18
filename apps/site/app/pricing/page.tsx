@@ -35,6 +35,7 @@ interface PlanItem {
   id: string;
   isPopular?: boolean;
   maiTokens: string;
+  mayAccess: string;
   name: string;
   periodLabel: string;
   pluginsMCP?: string;
@@ -53,6 +54,7 @@ const PLANS: PlanItem[] = [
     dailyImages: "5 images / jour",
     id: "free",
     maiTokens: "10 000 000 tokens / semaine",
+    mayAccess: "Indisponible (réservée à Plus, Pro et Max)",
     name: "Free",
     periodLabel: "/ mois",
     pluginsMCP: "Inclus pour tous les forfaits",
@@ -68,6 +70,7 @@ const PLANS: PlanItem[] = [
     dailyImages: "10 images / jour",
     id: "plus",
     maiTokens: "20 000 000 tokens / semaine",
+    mayAccess: "Incluse — avec son ordinateur cloud (quota global Plus)",
     name: "Plus",
     periodLabel: "/ mois",
     priceDisplay: "4,99 €",
@@ -85,6 +88,7 @@ const PLANS: PlanItem[] = [
     id: "pro",
     isPopular: true,
     maiTokens: "30 000 000 tokens / semaine",
+    mayAccess: "Incluse — avec son ordinateur cloud (quota global Pro)",
     name: "Pro",
     periodLabel: "/ mois",
     priceDisplay: "14,99 €",
@@ -100,6 +104,7 @@ const PLANS: PlanItem[] = [
     dailyImages: "35 images / jour",
     id: "max",
     maiTokens: "50 000 000 tokens / semaine",
+    mayAccess: "Incluse — avec son ordinateur cloud (quota global Max)",
     name: "Max",
     periodLabel: "/ mois",
     priceDisplay: "29,99 €",
@@ -344,6 +349,20 @@ function PricingContent() {
                 </div>
 
                 <div className="space-y-3 pt-4 border-t border-zinc-100">
+                  <div className="flex items-start gap-2.5">
+                    <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
+                      <Zap className="w-3.5 h-3.5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-zinc-900">
+                        May (assistante personnelle)
+                      </p>
+                      <p className="text-xs text-zinc-600 font-medium">
+                        {plan.mayAccess}
+                      </p>
+                    </div>
+                  </div>
+
                   <div className="flex items-start gap-2.5">
                     <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
                       <Zap className="w-3.5 h-3.5" />

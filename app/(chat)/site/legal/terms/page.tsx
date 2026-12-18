@@ -102,7 +102,31 @@ export default function TermsPage() {
 
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-slate-900">
-              7. Modifications
+              7. Mode May, proactivité et résiliation d&apos;abonnement
+            </h2>
+            <p className="leading-relaxed">
+              May est réservée aux forfaits payants Plus, Pro et Max (y compris
+              sur mAI Desktop) et consomme le quota hebdomadaire global mAI. Les
+              actions proactives de May respectent vos permissions par catégorie
+              et exigent toujours une approbation explicite pour toute
+              suppression, paiement, envoi externe ou changement de permissions
+              ou de sécurité. En cas de passage au forfait Free, May est gelée
+              immédiatement ; vous disposez de 30 jours pour exporter votre fil
+              ou vous réabonner avant suppression définitive des données May et
+              des souvenirs d&apos;origine May. L&apos;ordinateur de May repose
+              sur une machine virtuelle partagée de 20 Go chez{" "}
+              <strong>Instabox</strong> avec environnements isolés (1 Go
+              temporaire par compte, conservation maximale 7 jours des fichiers
+              et du journal, navigation publique sans compte ni contournement
+              anti-bot, aucune installation logicielle ni fichier exécutable) ;
+              en cas de passage au forfait Free, l&apos;espace VM est supprimé
+              immédiatement.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-slate-900">
+              8. Modifications
             </h2>
             <p className="leading-relaxed">
               Nous pouvons modifier ces conditions pour tenir compte de

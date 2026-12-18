@@ -20,6 +20,7 @@ import {
   generateMaintenanceAccessCode,
   runMaintenanceManager,
 } from "./admin-maintenance.ts";
+import { runMayComputerManager, runMayFlagsManager } from "./admin-may.ts";
 import { createConflictResolver, runModelManager } from "./admin-models.ts";
 import {
   ADMIN_COMMANDS,
@@ -187,6 +188,16 @@ async function executeDirectCommand(
     return;
   }
 
+  if (command.flag === "--may-flags") {
+    await runMayFlagsManager(undefined, params);
+    return;
+  }
+
+  if (command.flag === "--may-computer") {
+    await runMayComputerManager(undefined, params);
+    return;
+  }
+
   if (params.length > 0) {
     console.error(`Arguments inattendus pour ${command.cmd}.`);
     process.exitCode = 1;
@@ -276,6 +287,12 @@ async function dispatchWithRl(
       break;
     case "7":
       await runCustomerAccountManager(rl);
+      break;
+    case "22":
+      await runMayFlagsManager(rl);
+      break;
+    case "23":
+      await runMayComputerManager(rl);
       break;
     case "8":
       await runNewsletterStudio();

@@ -169,10 +169,10 @@ export default function TermsPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
               <Ban className="w-5 h-5 text-red-500" />
-              7. Suspension et Résiliation
+              7. Suspension, Résiliation et Mode May
             </h2>
             <p className="leading-relaxed font-light text-sm">
-              Vous pouvez résilier votre compte mAI à tout moment via les paramètres de votre profil. mDevsLabs se réserve le droit de révoquer immédiatement une clé API ou de suspendre un compte en cas d'abus caractérisé, de non-respect des présentes CGU ou d'activité présentant un risque pour la sécurité de l'infrastructure.
+              Vous pouvez résilier votre compte mAI à tout moment via les paramètres de votre profil. mDevsLabs se réserve le droit de révoquer immédiatement une clé API ou de suspendre un compte en cas d'abus caractérisé, de non-respect des présentes CGU ou d'activité présentant un risque pour la sécurité de l'infrastructure. Concernant le mode <strong>May</strong> (réservé aux forfaits Plus, Pro et Max sans exception Free), un retour au forfait Free entraîne un gel immédiat de May avec conservation en lecture et export pendant 30 jours, suivi de la suppression définitive des données May et des souvenirs d'origine May. L'ordinateur de May utilise un conteneur isolé par utilisateur sur une machine virtuelle partagée de 20 Go hébergée par <strong>Instabox</strong> (espace temporaire de 1 Go, expiration 7 jours des fichiers et du journal, navigation publique sans connexion de compte ni exécutables) et est supprimé immédiatement en cas de retour au forfait Free.
             </p>
           </section>
 

@@ -96,7 +96,9 @@ export async function POST(request: Request) {
       userId: auth.userId,
     });
     if (!ownedAgent) {
-      return errorResponse("not_found", { message: "Bot introuvable." });
+      return errorResponse("not_found", {
+        message: "Modèle d'agent introuvable.",
+      });
     }
   }
   if (intent.projectId) {

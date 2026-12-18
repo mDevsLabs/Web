@@ -454,8 +454,8 @@ export function GlobalSearchClient() {
                 Rechercher dans mon compte
               </h1>
               <p className="text-xs text-muted-foreground">
-                Discussions, messages, projets, fichiers, skills, bots et outils
-                de votre espace mAI
+                Discussions, messages, projets, fichiers, skills, modèles
+                d&apos;agents et outils de votre espace mAI
               </p>
             </div>
           </div>

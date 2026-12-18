@@ -513,7 +513,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
             aria-label="Rechercher dans les mémoires"
             className="pl-8 h-8 text-xs bg-background/50"
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Rechercher par contenu, #tag, bot..."
+            placeholder="Rechercher par contenu, #tag, modèle d'agent..."
             value={searchQuery}
           />
           {searchQuery ? (

@@ -34,7 +34,7 @@ const PUBLIC_PATHS = new Set([
 // Primitives d'authentification du dépôt. En ajouter une ici est un acte
 // explicite : une route qui n'appelle aucune de ces fonctions échoue.
 const AUTH_PATTERN =
-  /\brequireUser\s*\(|\brequireSensitiveUser\s*\(|\brequireAuthenticatedTier\s*\(|\brequirePaidPlan\s*\(|\brequirePageSession\s*\(|\bgetMaiUserStrict\s*\(|\bgetMaiUser\s*\(|\bgetSession\s*\(|\bresolveSessionIdentity\s*\(|\bauth\s*\(\s*\)|\bbuildChatContext\s*\(|\bmintLocalVibeToken\s*\(|\bverifyCronSecret\s*\(|\bverifyApiKey\s*\(|\bCRON_SECRET\b/;
+  /\brequireUser\s*\(|\brequireSensitiveUser\s*\(|\brequireAuthenticatedTier\s*\(|\brequirePaidPlan\s*\(|\brequireMayAccess\s*\(|\brequirePageSession\s*\(|\bgetMaiUserStrict\s*\(|\bgetMaiUser\s*\(|\bgetSession\s*\(|\bresolveSessionIdentity\s*\(|\bauth\s*\(\s*\)|\bbuildChatContext\s*\(|\bmintLocalVibeToken\s*\(|\bverifyCronSecret\s*\(|\bverifyApiKey\s*\(|\bCRON_SECRET\b/;
 
 function collectRouteFiles(directory: string): string[] {
   const files: string[] = [];

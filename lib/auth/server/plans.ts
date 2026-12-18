@@ -5,6 +5,10 @@ import { getTierRank } from "@/lib/auth/plan";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { invalidatePersistedTierAsync } from "@/lib/db/users";
 import type { VerificationBillingSummary } from "@/lib/email/templates";
+import {
+  freezeMayAccountOnDowngrade,
+  unfreezeMayAccountOnUpgrade,
+} from "@/lib/may/quota";
 import { sendVerificationEmail } from "@/lib/site/email";
 import {
   type BillingProfileInput,
@@ -286,6 +290,14 @@ async function finalizeTierChange(params: {
 
   // F-07 : invalider le cache de forfait local et Redis dès la mutation.
   await invalidatePersistedTierAsync(params.user.id);
+
+  // Cycle de vie May : gel immédiat sur retour Free (délai de grâce 30 j),
+  // dégel et reprise propre sur réabonnement Plus/Pro/Max.
+  if (params.tier === "Free") {
+    await freezeMayAccountOnDowngrade(params.user.id).catch(() => {});
+  } else {
+    await unfreezeMayAccountOnUpgrade(params.user.id).catch(() => {});
+  }
 
   if (params.notifyUpgradeEmail && params.user.email) {
     const billingSummary = buildEmailBillingSummary(

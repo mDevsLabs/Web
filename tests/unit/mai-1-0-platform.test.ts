@@ -45,9 +45,10 @@ function makeTool(
 }
 
 describe("mAI 1.0.0 — Navigation, Modes & Runtimes", () => {
-  it("expose les 3 modes canoniques Chat, Agent et Plan", () => {
-    expect(AGENT_MODES).toEqual(["chat", "agent", "plan"]);
+  it("expose les 4 modes canoniques Chat, Agent, Plan et May", () => {
+    expect(AGENT_MODES).toEqual(["chat", "agent", "plan", "may"]);
     expect(isAgentMode("plan")).toBe(true);
+    expect(isAgentMode("may")).toBe(true);
     expect(isAgentMode("unknown")).toBe(false);
   });
 

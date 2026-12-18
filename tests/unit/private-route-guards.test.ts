@@ -26,6 +26,7 @@ const GARDE = new RegExp(
     "requireAuthenticatedTier",
     "requireTier",
     "requirePaidPlan",
+    "requireMayAccess",
     "requirePageSession",
     "checkAgentAccess",
     "getMaiSessionToken",

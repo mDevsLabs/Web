@@ -48,7 +48,9 @@ export type CatalogAppEntry = {
   installed: boolean;
   installationId: string | null;
   installedVersion: string | null;
+  isOwner?: boolean;
   kind: CatalogAppSource;
+  legacyUserPluginId?: string | null;
   manifest: AppManifest;
   name: string;
   ownerUserId: string | null;
@@ -56,6 +58,7 @@ export type CatalogAppEntry = {
   permissions: AppPermission[];
   reviewStatus: "draft" | "pending_review" | "published" | "rejected" | null;
   revokedPermissions: string[];
+  shareToken?: string | null;
   slug: string;
   toolPolicies: Record<string, ToolApprovalPolicy>;
   updateAvailable: boolean;
@@ -113,6 +116,7 @@ function buildVibeReadonlyEntry(): CatalogAppEntry {
     installed: true,
     installationId: null,
     installedVersion: "1.0.0",
+    isOwner: false,
     kind: "space_readonly",
     manifest,
     name: manifest.name,
@@ -222,6 +226,7 @@ export async function listUnifiedCatalogForUser(
       installed,
       installationId: modernInstall?.id ?? legacyInstall?.id ?? null,
       installedVersion,
+      isOwner: false,
       kind: hasConnector ? "connected" : "native",
       manifest,
       name: manifest.name,
@@ -295,7 +300,9 @@ export async function listUnifiedCatalogForUser(
       installed: Boolean(install),
       installationId: install?.id ?? null,
       installedVersion: install?.installedVersion ?? null,
+      isOwner: app.ownerUserId === userId,
       kind: app.kind === "bot" ? "bot" : "community",
+      legacyUserPluginId: app.legacyUserPluginId ?? null,
       manifest,
       name: app.name,
       ownerUserId: app.ownerUserId,
@@ -303,6 +310,7 @@ export async function listUnifiedCatalogForUser(
       permissions: manifest.permissions,
       reviewStatus: app.reviewStatus,
       revokedPermissions: install?.revokedPermissions ?? [],
+      shareToken: app.ownerUserId === userId ? (app.shareToken ?? null) : null,
       slug: app.slug,
       toolPolicies: install?.toolPolicies ?? {},
       updateAvailable: Boolean(
@@ -313,7 +321,7 @@ export async function listUnifiedCatalogForUser(
     });
   }
 
-  // 3. Bots personnalisés (`/agents`) projetés comme fiches installables (Q8)
+  // 3. Modèles d'Agents personnalisés (`/agents`) projetés comme fiches installables (Q8)
   for (const bot of userBots) {
     const appKey = `bot:${bot.id}`;
     const install = installByAppKey.get(appKey);
@@ -323,7 +331,7 @@ export async function listUnifiedCatalogForUser(
       category: "bots",
       description:
         bot.description ||
-        "Bot personnalisé créé dans /agents et activable dans mAI Tools.",
+        "Modèle d'agent personnalisé créé dans /agents et activable dans Tools.",
       environments: ["cloud", "local"],
       icon: { name: "Bot", type: "lucide" },
       id: appKey,
@@ -354,6 +362,7 @@ export async function listUnifiedCatalogForUser(
       installed: true,
       installationId: install?.id ?? null,
       installedVersion: "1.0.0",
+      isOwner: true,
       kind: "bot",
       manifest,
       name: bot.name,
@@ -370,8 +379,16 @@ export async function listUnifiedCatalogForUser(
     });
   }
 
-  // 4. Plugins personnels historiques (`UserPlugin`) non encore migrés en `App`
+  // 4. Plugins personnels historiques (`UserPlugin`) non encore publiés/migrés en `App`
+  const migratedLegacyIds = new Set(
+    communityAppRows
+      .map((row) => row.legacyUserPluginId)
+      .filter((id): id is string => Boolean(id))
+  );
   for (const legacyUp of userPlugins) {
+    if (migratedLegacyIds.has(legacyUp.id)) {
+      continue;
+    }
     const appKey = `userplugin:${legacyUp.id}`;
     const install = installByAppKey.get(appKey);
     const manifest: AppManifest = {
@@ -418,6 +435,7 @@ export async function listUnifiedCatalogForUser(
       installed: true,
       installationId: install?.id ?? null,
       installedVersion: legacyUp.version || "1.0.0",
+      isOwner: true,
       kind: "connected",
       manifest,
       name: legacyUp.name,

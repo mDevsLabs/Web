@@ -66,7 +66,7 @@ export async function POST(
 
   try {
     const chat = await getChatById({ id });
-    if (!chat) {
+    if (!chat || chat.mode === "may") {
       return errorResponse("not_found", {
         message: "Conversation introuvable.",
       });
@@ -189,7 +189,7 @@ export async function DELETE(
 
   try {
     const chat = await getChatById({ id });
-    if (!chat) {
+    if (!chat || chat.mode === "may") {
       return errorResponse("not_found", {
         message: "Conversation introuvable.",
       });

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, inArray, type SQL, sql } from "drizzle-orm";
+import { and, eq, inArray, ne, type SQL, sql } from "drizzle-orm";
 import { legacyIdentityMatchEnabled } from "@/lib/auth/identity-scope";
 import type { VisibilityType } from "@/lib/chat/visibility";
 import { ChatbotError } from "@/lib/errors";
@@ -42,7 +42,7 @@ export async function saveChat({
   agentId?: string | null;
   skillId?: string | null;
   temperatureOverride?: number | null;
-  mode?: "chat" | "agent" | "plan";
+  mode?: "chat" | "agent" | "plan" | "may";
 }) {
   try {
     const db = await dbReady();
@@ -118,7 +118,7 @@ export async function deleteAllChatsByUserId({
       const userChats = await tx
         .select({ id: chat.id })
         .from(chat)
-        .where(ownerFilter);
+        .where(and(ownerFilter, ne(chat.mode, "may")));
 
       if (userChats.length === 0) {
         return { deletedCount: 0 };
@@ -210,7 +210,7 @@ function chatHistoryFilterConditions({
   search,
   tag,
 }: ChatHistoryFilters): SQL<unknown>[] {
-  const conditions: SQL<unknown>[] = [];
+  const conditions: SQL<unknown>[] = [ne(chat.mode, "may")];
   if (isArchived !== undefined && isArchived !== null) {
     conditions.push(eq(chat.isArchived, isArchived));
   } else if (!includeArchived) {
@@ -418,7 +418,13 @@ export async function updateChatProjectById({
     const [updated] = await db
       .update(chat)
       .set({ projectId })
-      .where(and(eq(chat.id, chatId), chatUserFilter(userId, email)))
+      .where(
+        and(
+          eq(chat.id, chatId),
+          ne(chat.mode, "may"),
+          chatUserFilter(userId, email)
+        )
+      )
       .returning();
     return updated;
   } catch (error) {
@@ -444,7 +450,13 @@ export async function updateChatArchivedById({
   return db
     .update(chat)
     .set({ archivedAt: isArchived ? new Date() : null, isArchived })
-    .where(and(eq(chat.id, chatId), chatUserFilter(userId, email)))
+    .where(
+      and(
+        eq(chat.id, chatId),
+        ne(chat.mode, "may"),
+        chatUserFilter(userId, email)
+      )
+    )
     .returning();
 }
 

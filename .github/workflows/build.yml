@@ -379,12 +379,12 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: "1.4.4"
-      - name: Install desktop deps
-        working-directory: apps/desktop
+      - name: Installer les dépendances (workspace pnpm)
+        if: matrix.target != 'mac'
         run: pnpm install --frozen-lockfile
-      - name: Installer les dépendances mAI Code
-        working-directory: apps/code
-        run: bun install --frozen-lockfile
+      - name: Installer les dépendances macOS x64/arm64 (workspace pnpm)
+        if: matrix.target == 'mac'
+        run: pnpm install --frozen-lockfile --cpu=x64 --cpu=arm64
       - name: Préparer mAI Code et mAI CLI pour le paquet bureau (x64)
         working-directory: apps/desktop
         run: pnpm run prepare:code x64
@@ -488,11 +488,35 @@ jobs:
       - name: Générer les raccourcis Android et le widget Quizzly
         working-directory: apps/mobile
         run: node scripts/sync-native.mjs
+      - name: Injecter google-services.json (FCM) si configuré
+        if: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 != '' }}
+        working-directory: apps/mobile
+        env:
+          ANDROID_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 }}
+        run: echo "$ANDROID_GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > android/app/google-services.json
       - name: Build Android – Debug APK (debug keystore, non production)
         working-directory: apps/mobile/android
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" --no-daemon --stacktrace
+      - name: Build Android – Release signé (si secrets présents)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
+        working-directory: apps/mobile/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > /tmp/mai-release.keystore
+          ./gradlew assembleRelease \
+            --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" \
+            --no-daemon \
+            -Pandroid.injected.signing.store.file="/tmp/mai-release.keystore" \
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+          rm -f /tmp/mai-release.keystore
       - name: Upload APK – Debug
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -810,7 +834,11 @@ jobs:
         with:
           bun-version: "1.4.4"
       - name: Installer les dépendances (workspace pnpm)
+        if: matrix.os == 'windows-2022'
         run: pnpm install --frozen-lockfile
+      - name: Installer les dépendances x64/arm64 (workspace pnpm)
+        if: matrix.os != 'windows-2022'
+        run: pnpm install --frozen-lockfile --cpu=x64 --cpu=arm64
       - name: Compiler le binaire mAI CLI (${{ matrix.cli_target }})
         shell: bash
         working-directory: apps/code/packages/cli
@@ -888,13 +916,13 @@ jobs:
           MAI_CODE_TARGET: windows-x64-baseline
         shell: bash
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           MAI_CODE_VERSION="$VERSION" bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep
       - name: Compiler les installateurs mAI Code Windows
         working-directory: apps/code/packages/desktop
         shell: bash
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           export MAI_CODE_VERSION="$VERSION"
           bun run build
           bunx electron-builder --win nsis msi --x64 --publish never --config electron-builder.config.ts
@@ -942,12 +970,12 @@ jobs:
       - name: Compiler le binaire CLI embarqué (darwin-arm64)
         working-directory: apps/code/packages/cli
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           MAI_CODE_VERSION="$VERSION" bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep
       - name: Compiler les paquets mAI Code macOS (non signés)
         working-directory: apps/code/packages/desktop
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           export MAI_CODE_VERSION="$VERSION"
           bun run build
           bunx electron-builder --mac dmg zip --arm64 --publish never --config electron-builder.config.ts -c.mac.identity=null
@@ -1000,12 +1028,12 @@ jobs:
         env:
           MAI_CODE_TARGET: linux-x64-baseline
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           MAI_CODE_VERSION="$VERSION" bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep
       - name: Compiler les paquets mAI Code Linux
         working-directory: apps/code/packages/desktop
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           export MAI_CODE_VERSION="$VERSION"
           bun run build
           bunx electron-builder --linux AppImage deb --x64 --publish never --config electron-builder.config.ts

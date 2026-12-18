@@ -39,12 +39,43 @@ export const userMemory = pgTable(
   "UserMemory",
   {
     agentId: uuid("agentId"),
+    confidence: doublePrecision("confidence").notNull().default(1),
     content: text("content").notNull(),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     isEnabled: boolean("isEnabled").notNull().default(true),
     isImportant: boolean("isImportant").notNull().default(false),
+    kind: varchar("kind", {
+      enum: ["fact", "preference", "interest"],
+      length: 24,
+    })
+      .notNull()
+      .default("fact"),
+    lastConfirmedAt: timestamp("lastConfirmedAt"),
+    origin: varchar("origin", {
+      enum: [
+        "manual",
+        "chat",
+        "agent",
+        "may",
+        "declared",
+        "inferred",
+        "may_declared",
+        "may_inferred",
+      ],
+      length: 24,
+    })
+      .notNull()
+      .default("manual"),
     projectId: uuid("projectId"),
+    sourceExcerpt: text("sourceExcerpt"),
+    sourceMessageId: text("sourceMessageId"),
+    status: varchar("status", {
+      enum: ["active", "deleted"],
+      length: 16,
+    })
+      .notNull()
+      .default("active"),
     tags: json("tags").$type<string[]>().default([]),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     userId: text("userId").notNull(),
@@ -161,8 +192,27 @@ export const agentRun = pgTable(
     feedbackAt: timestamp("feedbackAt"),
     goalReached: boolean("goalReached"),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
+    idempotencyKey: text("idempotencyKey"),
+    mayTaskKind: varchar("mayTaskKind", {
+      enum: [
+        "conversation",
+        "briefing",
+        "plugin_review",
+        "watch",
+        "reminder",
+        "background_task",
+      ],
+      length: 24,
+    }),
+    mayTaskLabel: text("mayTaskLabel"),
     messageId: text("messageId"),
     model: text("model").notNull(),
+    originChannel: varchar("originChannel", {
+      enum: ["agent", "plan", "may"],
+      length: 16,
+    })
+      .notNull()
+      .default("agent"),
     parentRunId: uuid("parentRunId"),
     plan: json("plan").$type<AgentPlan | null>(),
     reasoningLevel: varchar("reasoningLevel", { enum: REASONING_LEVELS })
@@ -211,6 +261,14 @@ export const agentRun = pgTable(
   (table) => ({
     chatIdIdx: index("AgentRun_chatId_idx").on(table.chatId),
     createdAtIdx: index("AgentRun_createdAt_idx").on(table.createdAt),
+    idempotencyUnique: uniqueIndex("AgentRun_idempotencyKey_key")
+      .on(table.idempotencyKey)
+      .where(sql`${table.idempotencyKey} IS NOT NULL`),
+    mayOriginStatusIdx: index("AgentRun_userId_originChannel_status_idx").on(
+      table.userId,
+      table.originChannel,
+      table.status
+    ),
     parentRunFk: foreignKey({
       columns: [table.parentRunId],
       foreignColumns: [table.id],
@@ -307,7 +365,7 @@ export const toolExecution = pgTable(
     appId: text("appId"),
     appInstallationId: uuid("appInstallationId"),
     channel: varchar("channel", {
-      enum: ["chat", "agent", "plan"],
+      enum: ["chat", "agent", "plan", "may"],
       length: 16,
     }),
     chatId: uuid("chatId"),

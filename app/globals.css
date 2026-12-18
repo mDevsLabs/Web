@@ -480,7 +480,14 @@
 /* Synchronisation systématique pour les composants @mdevs/ui sous mode sombre */
 .dark .md-root,
 .dark.md-root,
-html.dark .md-root {
+html.dark .md-root,
+html.dark .md-root[data-md-variant="chatgpt"] {
+  --md-icon-color: currentColor;
+  --md-bg: var(--background);
+  --md-text: var(--foreground);
+  --md-muted: var(--muted-foreground);
+  --md-accent: var(--primary);
+  --md-accent-ink: var(--primary-foreground);
   --md-surface: oklch(0.18 0 0 / 0.82);
   --md-solid: oklch(0.16 0 0);
   --md-border: oklch(0.28 0 0 / 0.65);
@@ -491,6 +498,7 @@ html.dark .md-root {
   --md-success: var(--success);
   --md-danger: var(--destructive);
   --md-warning: var(--warning);
+  color-scheme: dark;
 }
 
 @layer base {

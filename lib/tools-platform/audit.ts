@@ -6,6 +6,7 @@ import {
   maiAppInstallation,
   maiAppInstallationSecret,
   maiAppSessionApproval,
+  mayAuditEvent,
   mcpLog,
   toolExecution,
 } from "@/lib/db/schema";
@@ -28,7 +29,7 @@ export type UnifiedAuditEntry = {
   durationMs: number | null;
   error: string | null;
   id: string;
-  source: "tool_execution" | "mcp_log";
+  source: "tool_execution" | "mcp_log" | "may_audit";
   status: string;
   toolName: string;
 };
@@ -41,7 +42,7 @@ export async function listUnifiedToolAudit(params: {
   const db = getDb();
   const limit = Math.min(Math.max(params.limit ?? 50, 1), 200);
 
-  const [toolRows, mcpRows] = await Promise.all([
+  const [toolRows, mcpRows, mayRows] = await Promise.all([
     db
       .select({
         appId: toolExecution.appId,
@@ -82,6 +83,20 @@ export async function listUnifiedToolAudit(params: {
       .orderBy(desc(mcpLog.createdAt))
       .limit(limit)
       .catch(() => []),
+    params.appId
+      ? Promise.resolve([])
+      : db
+          .select({
+            action: mayAuditEvent.action,
+            createdAt: mayAuditEvent.createdAt,
+            id: mayAuditEvent.id,
+            status: mayAuditEvent.status,
+          })
+          .from(mayAuditEvent)
+          .where(eq(mayAuditEvent.userId, params.userId))
+          .orderBy(desc(mayAuditEvent.createdAt))
+          .limit(limit)
+          .catch(() => []),
   ]);
 
   const combined: UnifiedAuditEntry[] = [
@@ -111,6 +126,18 @@ export async function listUnifiedToolAudit(params: {
         status: row.error ? "failed" : "completed",
         toolName: `${row.serverName}:${row.toolName}`,
       })),
+    ...mayRows.map((row) => ({
+      appId: "may",
+      approvalStatus: row.status === "denied" ? "denied" : "not_required",
+      channel: "may",
+      createdAt: row.createdAt.toISOString(),
+      durationMs: null,
+      error: null,
+      id: row.id,
+      source: "may_audit" as const,
+      status: row.status,
+      toolName: `may:${row.action}`,
+    })),
   ];
 
   combined.sort((a, b) => b.createdAt.localeCompare(a.createdAt));

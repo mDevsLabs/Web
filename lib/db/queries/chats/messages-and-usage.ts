@@ -8,6 +8,7 @@ import {
   gt,
   gte,
   inArray,
+  ne,
   notInArray,
   sql,
 } from "drizzle-orm";
@@ -206,6 +207,9 @@ export async function getMessagesForExportByUserId({
       .where(
         and(
           sql`${chat.userId}::text = ${userId}::text`,
+          // Le fil May possède son propre export dédié et n'apparaît jamais
+          // dans les exports ordinaires de conversations.
+          ne(chat.mode, "may"),
           // Une conversation sécurisée est exclue de l'export global : le
           // fichier ne doit pas contourner un PIN. Son export individuel reste
           // disponible après déverrouillage.
@@ -532,7 +536,7 @@ export async function recordTokenUsage({
   // jointure `Chat` disparaît avec la conversation, et `Chat.projectId` est en
   // `ON DELETE SET NULL`. Un filtre de la page Statistiques appliqué plus tard
   // ne doit donc pas dépendre du fait que la conversation existe encore.
-  chatMode?: "chat" | "agent" | "plan" | null;
+  chatMode?: "chat" | "agent" | "plan" | "may" | null;
   chatProjectId?: string | null;
 }) {
   const actualTotal = resolveBillableTotal({
@@ -596,7 +600,12 @@ export async function recordTokenUsage({
         ? chatProjectId
         : null;
     const safeChatMode =
-      chatMode === "agent" ? "agent" : chatMode === "chat" ? "chat" : null;
+      chatMode === "agent" ||
+      chatMode === "chat" ||
+      chatMode === "plan" ||
+      chatMode === "may"
+        ? chatMode
+        : null;
     // `client` est capturé localement : le garde `if (!_rawClient) return`
     // plus haut ne survit pas à la fermeture.
     const client = _rawClient;

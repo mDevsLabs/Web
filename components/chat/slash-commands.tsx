@@ -80,11 +80,10 @@ export const slashCommands: SlashCommand[] = [
   },
   {
     action: "bots",
-    // `agents`, `agent` et `ia-agents` restent des alias : ils étaient les
-    // déclencheurs de l'ancienne entrée, et les faire disparaître casserait les
-    // habitudes prises sans rien gagner — le menu n'affiche que `name`.
-    aliases: ["bot", "agents", "agent", "ia-agents"],
-    description: "Ouvrir le menu de choix des bots",
+    // `agents`, `agent`, `modeles-agents` et `ia-agents` restent des alias pour
+    // conserver les habitudes prises.
+    aliases: ["bot", "agents", "agent", "ia-agents", "modeles-agents"],
+    description: "Ouvrir le menu de choix des modèles d'agents",
     icon: <BotGlyph className="size-3.5" />,
     name: "bots",
   },

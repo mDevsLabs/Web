@@ -1,5 +1,6 @@
 import { CommunitySection } from "@/components/site/home/community-section";
 import { HeroSection } from "@/components/site/home/hero-section";
+import { MayShowcase } from "@/components/site/home/may-showcase";
 import { ModelsShowcase } from "@/components/site/home/models-showcase";
 import { NewsAndUpdates } from "@/components/site/home/news-and-updates";
 import { getNewsArticles } from "@/lib/site/news";
@@ -14,6 +15,9 @@ export default async function Home() {
 
       {/* 2. Showcase des Modèles Phares (mAI-2 & mAI-1.5) */}
       <ModelsShowcase />
+
+      {/* 2b. Présentation de May (4e mode mAI 1.0.0) */}
+      <MayShowcase />
 
       {/* 3. Activité Récente (3 Derniers Articles de Blog) */}
       <NewsAndUpdates news={news} />

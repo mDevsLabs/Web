@@ -451,7 +451,7 @@ function PureMultimodalInput({
       } else if (payload.type === "agent") {
         setActiveAgent(payload.agent);
         toast.success(
-          `Bot activé : ${payload.agent.name} — modèle ${(payload.agent as any).defaultModelId}`
+          `Modèle d'agent activé : ${payload.agent.name} — modèle ${(payload.agent as any).defaultModelId}`
         );
       } else if (payload.type === "system") {
         if (payload.action === "web") {

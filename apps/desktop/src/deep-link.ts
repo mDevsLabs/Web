@@ -18,6 +18,7 @@ const SEGMENTS_AUTORISES = new Set([
   "chat",
   "images",
   "library",
+  "may",
   "mcp",
   "pages",
   "planning",
