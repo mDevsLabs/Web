@@ -24,6 +24,7 @@ import {
   isDevPreviewToken,
 } from "@/lib/dev/preview";
 import { isDevPreviewRequestAllowed } from "@/lib/dev/preview-request";
+import { rethrowIfPrerenderError } from "@/lib/next/prerender";
 import { vibeSql } from "./db";
 
 export type VibeIdentity = {
@@ -90,6 +91,7 @@ async function resolveVibeIdentityOnce(): Promise<VibeIdentity | null> {
     `;
     return fromRow(rows[0]);
   } catch (err) {
+    rethrowIfPrerenderError(err);
     // Échec de résolution ⇒ pas d'hydratation, la page garde son chemin API.
     console.warn("[vibe-server] résolution d'identité impossible:", err);
     return null;

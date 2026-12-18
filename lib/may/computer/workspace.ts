@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, isNull, lte, sql } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, lte } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
   mayComputerFile,
@@ -219,7 +219,7 @@ export async function processComputerExpirations(options?: {
         isNull(mayComputerFile.deletedAt),
         isNull(mayComputerFile.warningSentAt),
         lte(mayComputerFile.expiresAt, warnCutoff),
-        sql`${mayComputerFile.expiresAt} > ${now}`
+        gt(mayComputerFile.expiresAt, now)
       )
     )
     .limit(100);

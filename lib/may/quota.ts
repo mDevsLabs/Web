@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, inArray, lte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import type { CanonicalTier } from "@/lib/auth/plan";
 import { planifierReveil } from "@/lib/cron/schedule";
 import { getWeeklyAiTokenUsage } from "@/lib/db/queries/chats";
@@ -125,7 +125,7 @@ export async function getMayQuotaStatus(params: {
             and(
               eq(usageEvent.userId, params.userId),
               eq(usageEvent.chatMode, "may"),
-              sql`${usageEvent.createdAt} >= ${new Date(`${weekStart}T00:00:00.000Z`)}`
+              gte(usageEvent.createdAt, new Date(`${weekStart}T00:00:00.000Z`))
             )
           );
         return Number(row?.total ?? 0);
@@ -187,7 +187,7 @@ export async function checkMayQuotaAlertThreshold(params: {
         .values({
           body: `Vous avez utilisé ${status.percentUsed} % de votre quota hebdomadaire mAI. May continuera normalement jusqu'à 100 %.`,
           dedupeKey: `may:quota-warn:${params.userId}:${status.weekStart}`,
-          link: "/settings?tab=may#quota",
+          link: "/settings?tab=usage",
           origin: "mai",
           title: "May — Seuil de quota atteint",
           type: "quota_warning",

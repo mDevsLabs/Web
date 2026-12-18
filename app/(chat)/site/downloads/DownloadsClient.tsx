@@ -115,7 +115,7 @@ export function DownloadsClient({
 
               {open && (
                 <div
-                  className={`absolute left-0 right-0 z-30 mt-2 rounded-2xl border border-white/70 bg-white/95 p-2 shadow-xl backdrop-blur-xl sm:w-72 ${
+                  className={`absolute left-0 right-0 z-30 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-white/70 bg-white/95 p-2 shadow-xl backdrop-blur-xl sm:w-72 ${
                     alignRight ? "sm:left-auto sm:right-0" : ""
                   }`}
                   id={`download-menu-${platform.id}`}

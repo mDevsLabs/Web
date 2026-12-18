@@ -98,14 +98,29 @@ export function getDesktopPlatforms(version: string): DesktopPlatform[] {
           note: "x64 · .AppImage",
         },
         {
+          fileName: `mAI-${version}-linux-arm64.AppImage`,
+          label: "AppImage (ARM64)",
+          note: "arm64 · .AppImage",
+        },
+        {
           fileName: `mAI-${version}-linux-amd64.deb`,
           label: "Debian / Ubuntu",
           note: "x64 · .deb",
         },
         {
+          fileName: `mAI-${version}-linux-arm64.deb`,
+          label: "Debian / Ubuntu (ARM64)",
+          note: "arm64 · .deb",
+        },
+        {
           fileName: `mAI-${version}-linux-x86_64.rpm`,
           label: "Fedora / RPM",
           note: "x64 · .rpm",
+        },
+        {
+          fileName: `mAI-${version}-linux-aarch64.rpm`,
+          label: "Fedora / RPM (ARM64)",
+          note: "arm64 · .rpm",
         },
       ],
       id: "linux",

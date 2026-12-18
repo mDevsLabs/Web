@@ -219,19 +219,51 @@ export function selectAssetForCurrentPlatform(
   }
 
   if (platform === "linux") {
+    const isArmAsset = (name: string) => {
+      const lower = name.toLowerCase();
+      return lower.includes("arm64") || lower.includes("aarch64");
+    };
+    const isX64Asset = (name: string) => {
+      const lower = name.toLowerCase();
+      return (
+        lower.includes("x86_64") ||
+        lower.includes("amd64") ||
+        lower.includes("x64")
+      );
+    };
+    const filterByArch = (list: ReleaseAsset[]) => {
+      const exact = list.filter((a) =>
+        arch === "arm64"
+          ? isArmAsset(a.name)
+          : isX64Asset(a.name)
+      );
+      if (exact.length > 0) return exact;
+      // Repli sur un asset sans architecture explicite (anciennes releases)
+      // sans jamais croiser x64 et arm64.
+      return list.filter(
+        (a) => !isArmAsset(a.name) && !isX64Asset(a.name)
+      );
+    };
+
     // Linux : AppImage en priorité, sinon deb ou rpm
-    const appImages = assets.filter(
-      (a) => a.name.endsWith(".AppImage") && !isOtherAppInstaller(a.name)
+    const appImages = filterByArch(
+      assets.filter(
+        (a) => a.name.endsWith(".AppImage") && !isOtherAppInstaller(a.name)
+      )
     );
     if (appImages.length > 0) return appImages[0];
 
-    const debs = assets.filter(
-      (a) => a.name.endsWith(".deb") && !isOtherAppInstaller(a.name)
+    const debs = filterByArch(
+      assets.filter(
+        (a) => a.name.endsWith(".deb") && !isOtherAppInstaller(a.name)
+      )
     );
     if (debs.length > 0) return debs[0];
 
-    const rpms = assets.filter(
-      (a) => a.name.endsWith(".rpm") && !isOtherAppInstaller(a.name)
+    const rpms = filterByArch(
+      assets.filter(
+        (a) => a.name.endsWith(".rpm") && !isOtherAppInstaller(a.name)
+      )
     );
     return rpms[0] ?? null;
   }

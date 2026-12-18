@@ -95,16 +95,6 @@ type VersionItem = {
   reason: "edit" | "regenerate";
 };
 
-type QuotaData = {
-  alertPercent: number;
-  exhausted: boolean;
-  limitTokens: number;
-  mayUsedTokens: number;
-  percentUsed: number;
-  resetAt: string;
-  usedTokens: number;
-};
-
 const RESET_CONFIRMATION_PHRASE = "RÉINITIALISER MAY";
 
 export function MayTab() {
@@ -123,7 +113,6 @@ export function MayTab() {
   const [reviews, setReviews] = useState<PluginReviewItem[]>([]);
   const [devices, setDevices] = useState<DeviceItem[]>([]);
   const [versions, setVersions] = useState<VersionItem[]>([]);
-  const [quota, setQuota] = useState<QuotaData | null>(null);
   const [computerStatus, setComputerStatus] =
     useState<MayComputerPublicStatusDTO | null>(null);
   const [computerFiles, setComputerFiles] = useState<
@@ -165,7 +154,6 @@ export function MayTab() {
         revRes,
         devRes,
         verRes,
-        quoRes,
         compRes,
         compFilesRes,
         compJournalRes,
@@ -178,7 +166,6 @@ export function MayTab() {
         ),
         fetch("/api/may/devices", { cache: "no-store" }).catch(() => null),
         fetch("/api/may/versions", { cache: "no-store" }).catch(() => null),
-        fetch("/api/may/quota", { cache: "no-store" }).catch(() => null),
         fetch("/api/may/computer", { cache: "no-store" }).catch(() => null),
         fetch("/api/may/computer/files", { cache: "no-store" }).catch(
           () => null
@@ -217,10 +204,6 @@ export function MayTab() {
       if (verRes?.ok) {
         const d = (await verRes.json()) as { versions: VersionItem[] };
         setVersions(d.versions ?? []);
-      }
-      if (quoRes?.ok) {
-        const d = (await quoRes.json()) as { quota: QuotaData };
-        setQuota(d.quota ?? null);
       }
       if (compRes?.ok) {
         const d = (await compRes.json()) as MayComputerPublicStatusDTO;
@@ -963,68 +946,7 @@ export function MayTab() {
         )}
       </section>
 
-      {/* 8. Quota global */}
-      <section className="surface-card space-y-4 scroll-mt-6" id="quota">
-        <div>
-          <h3 className="text-base font-semibold">Quota global mAI</h3>
-          <p className="text-xs text-muted-foreground">
-            Toute activité de May (conversation, briefing, revue plugins,
-            tâches, veilles) consomme votre quota hebdomadaire global mAI.
-          </p>
-        </div>
-
-        {quota && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span>
-                Utilisé : {quota.percentUsed} % (
-                {quota.usedTokens.toLocaleString("fr-FR")} /{" "}
-                {quota.limitTokens.toLocaleString("fr-FR")} jetons)
-              </span>
-              <span className="text-muted-foreground">
-                Dont May : {quota.mayUsedTokens.toLocaleString("fr-FR")} jetons
-              </span>
-            </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-              <div
-                className={`h-full rounded-full ${
-                  quota.exhausted
-                    ? "bg-destructive"
-                    : quota.percentUsed >= quota.alertPercent
-                      ? "bg-warning"
-                      : "bg-foreground"
-                }`}
-                style={{ width: `${Math.min(100, quota.percentUsed)}%` }}
-              />
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Renouvellement prévu le{" "}
-              {new Date(quota.resetAt).toLocaleString("fr-FR")}.
-            </p>
-          </div>
-        )}
-
-        <label className="flex items-center justify-between gap-4 text-xs">
-          <span className="text-muted-foreground">
-            Seuil d&apos;alerte in-app (%)
-          </span>
-          <input
-            className="field-input w-24 text-right"
-            defaultValue={settings.quotaAlertPercent}
-            max={99}
-            min={50}
-            onBlur={(e) => {
-              const val = Number(e.target.value);
-              if (Number.isFinite(val) && val >= 50 && val <= 99) {
-                void patchSettings({ quotaAlertPercent: val });
-              }
-            }}
-            type="number"
-          />
-        </label>
-      </section>
-
-      {/* 9. Anciennes versions */}
+      {/* 8. Anciennes versions */}
       <section className="surface-card space-y-3 scroll-mt-6" id="may-versions">
         <div className="flex items-center gap-2">
           <History className="size-4 text-muted-foreground" />

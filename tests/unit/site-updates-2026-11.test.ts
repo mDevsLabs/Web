@@ -89,8 +89,11 @@ describe("Mises à jour BlackLine et Site (novembre-décembre 2026)", () => {
         ?.assets.map((asset) => asset.fileName)
     ).toEqual([
       "mAI-1.0.0-linux-x86_64.AppImage",
+      "mAI-1.0.0-linux-arm64.AppImage",
       "mAI-1.0.0-linux-amd64.deb",
+      "mAI-1.0.0-linux-arm64.deb",
       "mAI-1.0.0-linux-x86_64.rpm",
+      "mAI-1.0.0-linux-aarch64.rpm",
     ]);
     expect(
       platforms

@@ -176,7 +176,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
       </div>
 
       {/* Conversations List */}
-      <div className="flex-1 overflow-y-auto divide-y divide-zinc-100 vibe-dark:divide-zinc-900">
+      <div className="flex-1 overflow-y-auto divide-y divide-[var(--chat-border-soft)]">
         {isLoading ? (
           <div className="p-8 text-center text-xs text-zinc-500 flex items-center justify-center gap-2">
             <Loader2 className="w-4 h-4 animate-spin text-black vibe-dark:text-white" />
@@ -210,13 +210,13 @@ export const ConversationList: React.FC<ConversationListProps> = ({
                 }}
               >
                 {conv.is_book && BookIcon ? (
-                  <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800">
-                    <BookIcon className="w-5 h-5 text-zinc-500 vibe-dark:text-zinc-400" />
+                  <span className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+                    <BookIcon className="w-5 h-5 text-[var(--text-secondary)]" />
                   </span>
                 ) : (
                   <ProfileAvatar
                     alt={conv.partner_username}
-                    className="border border-zinc-200 vibe-dark:border-zinc-800 shrink-0"
+                    className="border border-[var(--border-subtle)] shrink-0"
                     fallbackName={conv.is_group ? "#" : conv.partner_username}
                     size="md"
                     src={conv.partner_avatar_url}
@@ -226,7 +226,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
                   <div className="flex items-center justify-between">
                     <h4 className="text-xs font-bold text-black vibe-dark:text-white truncate flex items-center gap-1.5">
                       {conv.is_book ? (
-                        <span className="px-1.5 py-0.5 rounded-md bg-zinc-100 vibe-dark:bg-zinc-900 border border-zinc-200 vibe-dark:border-zinc-800 text-[9px] font-bold text-zinc-500 shrink-0 flex items-center gap-1">
+                        <span className="px-1.5 py-0.5 rounded-md bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[9px] font-bold text-[var(--text-secondary)] shrink-0 flex items-center gap-1">
                           <BookOpen className="w-2.5 h-2.5" /> Livre
                         </span>
                       ) : conv.is_group ? (

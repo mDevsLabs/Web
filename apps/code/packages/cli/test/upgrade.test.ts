@@ -84,8 +84,22 @@ describe("commande upgrade / update", () => {
     fs.writeFileSync(path.join(pkgSrcDir, binName), "#!/bin/sh\necho 'mai v0.9.9'\n", "utf8")
 
     const archivePath = path.join(tmp, assetName)
-    const tar = spawnSync("tar", ["-czf", archivePath, "-C", pkgSrcDir, binName], { encoding: "utf8" })
-    expect(tar.status).toBe(0)
+    if (assetName.endsWith(".zip")) {
+      // Sur Windows, l'auto-mise à jour décompresse un .zip réel via Expand-Archive.
+      const archive = spawnSync(
+        "powershell.exe",
+        [
+          "-NoProfile",
+          "-Command",
+          `Compress-Archive -Path '${path.join(pkgSrcDir, binName)}' -DestinationPath '${archivePath}' -Force`,
+        ],
+        { encoding: "utf8" },
+      )
+      expect(archive.status).toBe(0)
+    } else {
+      const tar = spawnSync("tar", ["-czf", archivePath, "-C", pkgSrcDir, binName], { encoding: "utf8" })
+      expect(tar.status).toBe(0)
+    }
 
     const archiveBytes = fs.readFileSync(archivePath)
     const sha256 = crypto.createHash("sha256").update(archiveBytes).digest("hex")

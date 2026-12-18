@@ -380,7 +380,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     useState<MessageBubbleShape>(() =>
       loadStored<MessageBubbleShape>(
         MSG_SHAPE_KEY,
-        ["pill", "modern", "classic"],
+        ["pill", "modern", "classic", "compact"],
         "pill"
       )
     );
@@ -444,12 +444,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
       root.classList.remove("dark");
       root.setAttribute("data-theme", "light");
       root.setAttribute("data-md-theme", "light");
-      root.style.setProperty("--vibe-sent-bubble-bg", "#ffffff");
-      root.style.setProperty("--vibe-sent-bubble-color", "#000000");
-      root.style.setProperty(
-        "--vibe-sent-bubble-border",
-        "1.5px solid #000000"
-      );
+      root.style.setProperty("--vibe-sent-bubble-bg", "#f4f4f5");
+      root.style.setProperty("--vibe-sent-bubble-color", "#09090b");
+      root.style.setProperty("--vibe-sent-bubble-border", "1px solid #e4e4e7");
     }
 
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');

@@ -343,6 +343,9 @@ jobs:
           - os: ubuntu-latest
             arch: x64
             target: linux
+          - os: ubuntu-24.04-arm
+            arch: arm64
+            target: linux
           - os: macos-latest
             arch: x64 et arm64
             target: mac
@@ -390,9 +393,9 @@ jobs:
       - name: Installer les dépendances macOS x64/arm64 (workspace pnpm)
         if: matrix.target == 'mac'
         run: pnpm install --frozen-lockfile --cpu=x64 --cpu=arm64
-      - name: Préparer mAI Code et mAI CLI pour le paquet bureau (x64)
+      - name: Préparer mAI Code et mAI CLI pour le paquet bureau (${{ matrix.target == 'mac' && 'x64' || matrix.arch }})
         working-directory: apps/desktop
-        run: pnpm run prepare:code x64
+        run: pnpm run prepare:code ${{ matrix.target == 'mac' && 'x64' || matrix.arch }}
       - name: Préparer mAI Code et mAI CLI ARM64 sur macOS
         if: matrix.target == 'mac'
         working-directory: apps/desktop
@@ -403,10 +406,10 @@ jobs:
       - name: Build – TypeScript
         working-directory: apps/desktop
         run: pnpm run build
-      - name: Build – Linux
+      - name: Build – Linux (${{ matrix.arch }})
         if: matrix.target == 'linux'
         working-directory: apps/desktop
-        run: pnpm exec electron-builder --linux --x64 --publish never
+        run: pnpm exec electron-builder --linux --${{ matrix.arch }} --publish never
       - name: Build – macOS (non signé)
         if: matrix.target == 'mac'
         working-directory: apps/desktop
@@ -415,11 +418,11 @@ jobs:
         if: matrix.target == 'win'
         working-directory: apps/desktop
         run: pnpm exec electron-builder --win --x64 --publish never
-      - name: Upload artefact – Linux
+      - name: Upload artefact – Linux (${{ matrix.arch }})
         if: matrix.target == 'linux'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-desktop-linux-x64
+          name: mai-desktop-linux-${{ matrix.arch }}
           path: |
             apps/desktop/dist-elec/*.AppImage
             apps/desktop/dist-elec/*.deb
@@ -1027,14 +1030,26 @@ jobs:
           if-no-files-found: error
 
   code-linux:
-    name: mAI Code Linux (AppImage / DEB)
-    runs-on: ubuntu-latest
+    name: mAI Code Linux ${{ matrix.arch }} (AppImage / DEB)
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     needs: [changes]
     if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: x64
+            target: linux-x64
+            cli_target: linux-x64-baseline
+          - os: ubuntu-24.04-arm
+            arch: arm64
+            target: linux-arm64
+            cli_target: linux-arm64
     env:
       MAI_CODE_CHANNEL: prod
-      MAI_CODE_TARGET: linux-x64
+      MAI_CODE_TARGET: ${{ matrix.target }}
     steps:
       - name: Checkout du code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -1059,24 +1074,24 @@ jobs:
           bun-version: "1.4.4"
       - name: Installer les dépendances (workspace pnpm)
         run: pnpm install --frozen-lockfile
-      - name: Compiler le binaire CLI embarqué (linux-x64)
+      - name: Compiler le binaire CLI embarqué (${{ matrix.target }})
         working-directory: apps/code/packages/cli
         env:
-          MAI_CODE_TARGET: linux-x64-baseline
+          MAI_CODE_TARGET: ${{ matrix.cli_target }}
         run: |
           VERSION=$(node -p "require('../../package.json').version")
           MAI_CODE_VERSION="$VERSION" bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep
-      - name: Compiler les paquets mAI Code Linux
+      - name: Compiler les paquets mAI Code Linux (${{ matrix.arch }})
         working-directory: apps/code/packages/desktop
         run: |
           VERSION=$(node -p "require('../../package.json').version")
           export MAI_CODE_VERSION="$VERSION"
           bun run build
-          bunx electron-builder --linux AppImage deb --x64 --publish never --config electron-builder.config.ts
-      - name: Uploader les artefacts mAI Code Linux
+          bunx electron-builder --linux AppImage deb --${{ matrix.arch }} --publish never --config electron-builder.config.ts
+      - name: Uploader les artefacts mAI Code Linux (${{ matrix.arch }})
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: release-mai-code-linux
+          name: release-mai-code-linux-${{ matrix.arch }}
           path: |
             apps/code/packages/desktop/dist/*.AppImage
             apps/code/packages/desktop/dist/*.deb
@@ -1214,9 +1229,9 @@ jobs:
               '',
               '### Applications et Paquets inclus',
               'Vibe et mobile sont compilés à chaque exécution ; les autres applications selon les chemins modifiés. Les fichiers joints correspondent aux builds réussis de cette exécution:',
-              '- **mAI Desktop**: Windows (`.exe`), macOS (`.dmg`, `.zip`), Linux (`.AppImage`, `.deb`, `.rpm`)',
-              '- **mAI Code**: Windows (`.exe`, `.msi`), macOS (`.dmg`, `.zip`), Linux (`.AppImage`, `.deb`)',
-              '- **mAI CLI**: Binaires natifs `mai` (Windows `.zip`, macOS / Linux `.tar.gz`)',
+              '- **mAI Desktop**: Windows (`.exe`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb`, `.rpm` x64/arm64)',
+              '- **mAI Code**: Windows (`.exe`, `.msi`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb` x64/arm64)',
+              '- **mAI CLI**: Binaires natifs `mai` (Windows `.zip`, macOS / Linux `.tar.gz` x64/arm64)',
               '- **mAI Mobile**: Android (`.apk` de développement), iOS (`.ipa` non signé)',
               '- **Vibe**: Android (`.apk` de développement), iOS (`.ipa` non signé)',
               '- **Web**: Déploiement Vercel sur les branches et événements prévus par le workflow',

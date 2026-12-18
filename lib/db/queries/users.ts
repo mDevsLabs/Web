@@ -16,6 +16,7 @@ import {
   normalizeDictationLanguage,
   normalizeTranslationTarget,
 } from "@/lib/i18n/languages";
+import { rethrowIfPrerenderError } from "@/lib/next/prerender";
 import { normalizePageFont } from "@/lib/pages/style";
 import {
   type MaiSearchLanguage,
@@ -109,6 +110,7 @@ export async function getUserPreferences(userId: string) {
       };
     }
   } catch (e) {
+    rethrowIfPrerenderError(e);
     console.error("getUserPreferences query error:", e);
   }
 
@@ -486,6 +488,7 @@ export async function getUserModelPreferences(userId: string): Promise<{
       };
     }
   } catch (error) {
+    rethrowIfPrerenderError(error);
     // Une base ancienne peut ne pas encore connaître user_preferences.
     console.warn("getUserModelPreferences canonical read skipped:", error);
   }

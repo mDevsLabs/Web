@@ -95,6 +95,17 @@ const DARK_THEME_COLOR = "hsl(240deg 10% 3.92%)";
 const THEME_COLOR_SCRIPT = `\
 (function() {
   var html = document.documentElement;
+  try {
+    var stored = localStorage.getItem('theme') || 'system';
+    var resolved = stored === 'system'
+      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : stored;
+    html.classList.remove('light', 'dark');
+    if (resolved === 'light' || resolved === 'dark') {
+      html.classList.add(resolved);
+      html.style.colorScheme = resolved;
+    }
+  } catch (e) {}
   var meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) {
     meta = document.createElement('meta');
@@ -152,6 +163,7 @@ export default function RootLayout({
           defaultTheme="system"
           disableTransitionOnChange
           enableSystem
+          scriptProps={{ type: "application/json" }}
         >
           <TooltipProvider>
             <SWRProvider>

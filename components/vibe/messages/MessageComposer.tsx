@@ -985,8 +985,8 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({
 
             {/* Bulle de saisie : pastille compacte, mise en forme optionnelle */}
             <div
-              className={`vibe-chat-input-pill flex-1 flex items-end px-3 py-1.5 min-w-0 ${
-                focusMode ? "items-start" : ""
+              className={`vibe-chat-input-pill flex-1 flex px-3 min-w-0 ${
+                focusMode ? "items-start py-2" : "items-center py-1"
               }`}
             >
               {!editingMessage && (

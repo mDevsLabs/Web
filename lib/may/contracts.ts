@@ -7,11 +7,19 @@
 
 export const MAY_NAME = "May" as const;
 
-/** Modèle backing interne unique de May — jamais exposé dans l'interface. */
+/** Modèle backing interne principal de May — jamais exposé dans l'interface. */
 export const MAY_INTERNAL_MODEL_ID =
   (typeof process !== "undefined" &&
     process.env?.MAY_INTERNAL_MODEL_ID?.trim()) ||
   "nvidia/nemotron-3.5-super-vl:free";
+
+/**
+ * Modèle interne léger de May utilisé pour les réactions emoji aux messages
+ * de l'utilisateur et les petits messages conversationnels.
+ */
+export const MAY_FAST_MODEL_ID =
+  (typeof process !== "undefined" && process.env?.MAY_FAST_MODEL_ID?.trim()) ||
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free";
 
 /** Constantes produit configurables côté serveur. */
 export const MAY_DEFAULT_MAX_PARALLEL_TASKS = 3;
@@ -350,6 +358,35 @@ export const MAY_EMOJI_FRENCH_LABELS: Record<string, string> = {
 
 export function describeEmojiInFrench(emoji: string): string {
   return MAY_EMOJI_FRENCH_LABELS[emoji] ?? `emoji ${emoji}`;
+}
+
+const EMOJI_PICTOGRAPHIC_RE = /\p{Extended_Pictographic}/u;
+const FORBIDDEN_EMOJI_TEXT_RE = /[a-zA-Z0-9<>:/\\{}[\]]/;
+
+/** Valide qu'une chaîne correspond à exactement un seul graphème emoji Unicode. */
+export function validateSingleUnicodeEmoji(raw: unknown): string | null {
+  if (typeof raw !== "string") {
+    return null;
+  }
+  const trimmed = raw.trim();
+  if (
+    !trimmed ||
+    trimmed.length > 24 ||
+    FORBIDDEN_EMOJI_TEXT_RE.test(trimmed)
+  ) {
+    return null;
+  }
+  if (!EMOJI_PICTOGRAPHIC_RE.test(trimmed)) {
+    return null;
+  }
+  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+    const segmenter = new Intl.Segmenter("fr", { granularity: "grapheme" });
+    const segments = [...segmenter.segment(trimmed)];
+    if (segments.length !== 1) {
+      return null;
+    }
+  }
+  return trimmed;
 }
 
 export function extractSearchTextFromParts(parts: unknown): string {

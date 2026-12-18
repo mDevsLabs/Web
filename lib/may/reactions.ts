@@ -10,6 +10,7 @@ import {
   type MayCardKind,
   type MayReactionsMode,
   type MayReactionView,
+  validateSingleUnicodeEmoji,
 } from "@/lib/may/contracts";
 import { publishMayRealtimeEvent } from "@/lib/may/realtime";
 
@@ -25,29 +26,7 @@ import { publishMayRealtimeEvent } from "@/lib/may/realtime";
  * - Aucune notification n'est jamais envoyée pour une réaction.
  */
 
-const EMOJI_PICTOGRAPHIC_RE = /\p{Extended_Pictographic}/u;
-const FORBIDDEN_TEXT_RE = /[a-zA-Z0-9<>:/\\{}[\]]/;
-
-export function validateSingleUnicodeEmoji(raw: unknown): string | null {
-  if (typeof raw !== "string") {
-    return null;
-  }
-  const trimmed = raw.trim();
-  if (!trimmed || trimmed.length > 24 || FORBIDDEN_TEXT_RE.test(trimmed)) {
-    return null;
-  }
-  if (!EMOJI_PICTOGRAPHIC_RE.test(trimmed)) {
-    return null;
-  }
-  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
-    const segmenter = new Intl.Segmenter("fr", { granularity: "grapheme" });
-    const segments = [...segmenter.segment(trimmed)];
-    if (segments.length !== 1) {
-      return null;
-    }
-  }
-  return trimmed;
-}
+export { validateSingleUnicodeEmoji };
 
 export function isForbiddenCardForAiReaction(parts: unknown): boolean {
   if (!Array.isArray(parts)) {

@@ -37,6 +37,7 @@ import {
   createSharedMemoryFromMay,
   getSharedMemoryContextLines,
 } from "@/lib/may/memory";
+import { selectMayTurnModel } from "@/lib/may/model-routing";
 import { dispatchMayNotification } from "@/lib/may/notifications";
 import {
   createMayApprovalRequest,
@@ -46,6 +47,7 @@ import {
   checkMayQuotaAlertThreshold,
   getMayQuotaStatus,
 } from "@/lib/may/quota";
+import { maybeReactWithFastModel } from "@/lib/may/reaction-model";
 import { addMayAiReaction } from "@/lib/may/reactions";
 import { publishMayRealtimeEvent } from "@/lib/may/realtime";
 import {
@@ -699,6 +701,11 @@ export async function streamMayTurn(params: {
     });
   }
 
+  const turnModelSelection = selectMayTurnModel({
+    attachmentCount: params.attachments?.length ?? 0,
+    text: userText,
+  });
+
   // Crée le run Agent tracé avec originChannel = "may"
   const [runRow] = await db
     .insert(agentRun)
@@ -713,7 +720,7 @@ export async function streamMayTurn(params: {
       chatId: chatRow.id,
       mayTaskKind: "conversation",
       mayTaskLabel: "Conversation May",
-      model: MAY_INTERNAL_MODEL_ID,
+      model: turnModelSelection.modelId,
       originChannel: "may",
       startedAt: new Date(),
       status: "running",
@@ -817,18 +824,44 @@ export async function streamMayTurn(params: {
   const encoder = new TextEncoder();
   const assistantMessageId = params.regenerateMessageId || generateUUID();
 
+  const effectiveTurnSelection = params.regenerateMessageId
+    ? selectMayTurnModel({
+        attachmentCount: params.attachments?.length ?? 0,
+        text: userText,
+      })
+    : turnModelSelection;
+
+  const reactionPromise =
+    !params.regenerateMessageId &&
+    userMessageId &&
+    userText.trim().length > 0 &&
+    settings.mayReactionsMode !== "off"
+      ? maybeReactWithFastModel({
+          chatId: chatRow.id,
+          messageId: userMessageId,
+          reactionsMode: settings.mayReactionsMode,
+          recentEmojis: recentUserReactions.map((r) => r.emoji),
+          runId: runRow.id,
+          sessionToken: params.sessionToken,
+          userId: params.userId,
+          userText,
+        }).catch(() => ({ reacted: false }))
+      : Promise.resolve({ reacted: false });
+
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       let accumulated = "";
       let interrupted = false;
-      try {
+      let activeModelId = effectiveTurnSelection.modelId;
+
+      const streamWithModel = async (modelId: string) => {
         const result = streamText({
           abortSignal: params.abortSignal,
           messages:
             coreMessages.length > 0
               ? coreMessages
               : [{ content: userText || "Bonjour May", role: "user" }],
-          model: getLanguageModel(MAY_INTERNAL_MODEL_ID, {
+          model: getLanguageModel(modelId, {
             sessionToken: params.sessionToken,
             userId: params.userId,
           }),
@@ -853,11 +886,28 @@ export async function streamMayTurn(params: {
           chatId: chatRow.id,
           chatMode: "may",
           inputTokens: usage?.inputTokens ?? 0,
-          model: MAY_INTERNAL_MODEL_ID,
+          model: modelId,
           outputTokens: usage?.outputTokens ?? 0,
           totalTokens: usage?.totalTokens ?? 0,
           userId: params.userId,
         }).catch(() => {});
+      };
+
+      try {
+        try {
+          await streamWithModel(activeModelId);
+        } catch (err) {
+          if (
+            !params.abortSignal?.aborted &&
+            accumulated === "" &&
+            activeModelId !== MAY_INTERNAL_MODEL_ID
+          ) {
+            activeModelId = MAY_INTERNAL_MODEL_ID;
+            await streamWithModel(activeModelId);
+          } else {
+            throw err;
+          }
+        }
       } catch (err) {
         if (params.abortSignal?.aborted) {
           interrupted = true;
@@ -876,6 +926,8 @@ export async function streamMayTurn(params: {
           );
         }
       }
+
+      await reactionPromise;
 
       const finalText = accumulated.trim();
       if (finalText || sentComputerAttachments.length > 0) {

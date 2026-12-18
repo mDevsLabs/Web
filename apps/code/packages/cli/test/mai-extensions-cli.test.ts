@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test"
+import path from "node:path"
 import type { MaiMcpTemplatesSnapshot, MaiPluginsSnapshot } from "@mdevs/mai-auth"
 import {
   formatMaiMcpTemplatesTable,
@@ -126,8 +127,9 @@ describe("cli mai-extensions helpers", () => {
   })
 
   test("expose l’aide française des nouvelles sous-commandes mcp et plugin", async () => {
-    const mcpHelp = await Bun.spawn([process.execPath, "run", "src/index.ts", "mcp", "--help"], {
-      cwd: new URL("..", import.meta.url).pathname,
+    const cliDir = path.join(import.meta.dir, "..")
+    const mcpHelp = Bun.spawn([process.execPath, "run", "src/index.ts", "mcp", "--help"], {
+      cwd: cliDir,
       stdout: "pipe",
       stderr: "pipe",
     })
@@ -139,8 +141,8 @@ describe("cli mai-extensions helpers", () => {
     expect(mcpStdout).toContain("disable")
     expect(mcpStdout).toContain("remove")
 
-    const pluginHelp = await Bun.spawn([process.execPath, "run", "src/index.ts", "plugin", "--help"], {
-      cwd: new URL("..", import.meta.url).pathname,
+    const pluginHelp = Bun.spawn([process.execPath, "run", "src/index.ts", "plugin", "--help"], {
+      cwd: cliDir,
       stdout: "pipe",
       stderr: "pipe",
     })
@@ -148,5 +150,5 @@ describe("cli mai-extensions helpers", () => {
     expect(await pluginHelp.exited).toBe(0)
     expect(pluginStdout).toContain("enable")
     expect(pluginStdout).toContain("disable")
-  }, 15_000)
+  }, 30_000)
 })

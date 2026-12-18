@@ -78,14 +78,15 @@
 .vibe-root .vibe-chat-conv-item {
   background-color: transparent;
   color: var(--text-primary) !important;
-  transition: background-color 0.15s ease;
+  border-left: 2px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .vibe-root .vibe-chat-conv-item:hover {
   background-color: var(--chat-hover) !important;
 }
 .vibe-root .vibe-chat-conv-item.active {
   background-color: var(--chat-active) !important;
-  border-left: 2px solid var(--text-primary) !important;
+  border-left: 2px solid var(--text-muted) !important;
 }
 
 /* Badge de messages non lus */
@@ -120,6 +121,7 @@
 .vibe-root .vibe-msg-bubble-partner {
   background-color: var(--bg-secondary) !important;
   border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
   color: var(--text-primary) !important;
 }
 .vibe-root .vibe-msg-bubble-partner,
@@ -133,6 +135,7 @@
 .vibe-root .vibe-msg-bubble-me-mono {
   background-color: var(--vibe-sent-bubble-bg) !important;
   border: var(--vibe-sent-bubble-border) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   color: var(--vibe-sent-bubble-color) !important;
 }
 .vibe-root .vibe-msg-bubble-me-mono,
@@ -189,6 +192,7 @@
 
 /* Bulle ronde externe de saisie */
 .vibe-root .vibe-chat-input-pill {
+  min-height: 2.5rem;
   background-color: var(--bg-secondary) !important;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 9999px !important;
@@ -730,9 +734,9 @@
     --color-zinc-950: #f8fafc;
 
     /* Sent Bubble Variables for LIGHT THEME */
-    --vibe-sent-bubble-bg: #ffffff;
-    --vibe-sent-bubble-color: #000000;
-    --vibe-sent-bubble-border: 1.5px solid #000000;
+    --vibe-sent-bubble-bg: #f4f4f5;
+    --vibe-sent-bubble-color: #09090b;
+    --vibe-sent-bubble-border: 1px solid #e4e4e7;
   }
 
   /* DARK THEME */
@@ -913,6 +917,21 @@
 .vibe-root.light .hover\:bg-zinc-100:hover,
 .vibe-root[data-theme="light"] .hover\:bg-zinc-100:hover {
   background-color: #f1f5f9 !important;
+}
+
+/* Bordures et séparateurs clairs garantis en thème clair (annule l'inversion zinc-100/200) */
+.vibe-root.light .border-zinc-100,
+.vibe-root[data-theme="light"] .border-zinc-100,
+.vibe-root.light .divide-zinc-100 > *,
+.vibe-root[data-theme="light"] .divide-zinc-100 > * {
+  border-color: #f1f5f9 !important;
+}
+
+.vibe-root.light .border-zinc-200,
+.vibe-root[data-theme="light"] .border-zinc-200,
+.vibe-root.light .divide-zinc-200 > *,
+.vibe-root[data-theme="light"] .divide-zinc-200 > * {
+  border-color: #e2e8f0 !important;
 }
 
 /* Modales, popovers et menus déroulants (vibe-menu) */
@@ -1195,17 +1214,17 @@
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
-.vibe-root.light .vibe-menu button,
-.vibe-root[data-theme="light"] .vibe-menu button {
+.vibe-root.light .vibe-menu button:not(.text-red-500):not(.text-amber-500):not(.text-destructive),
+.vibe-root[data-theme="light"] .vibe-menu button:not(.text-red-500):not(.text-amber-500):not(.text-destructive) {
   color: #000000 !important;
 }
-.vibe-root.light .vibe-menu button:hover,
-.vibe-root[data-theme="light"] .vibe-menu button:hover {
+.vibe-root.light .vibe-menu button:not(.text-red-500):not(.text-amber-500):not(.text-destructive):hover,
+.vibe-root[data-theme="light"] .vibe-menu button:not(.text-red-500):not(.text-amber-500):not(.text-destructive):hover {
   background: rgba(0, 0, 0, 0.06) !important;
   color: #000000 !important;
 }
-.vibe-root.light .vibe-menu svg,
-.vibe-root[data-theme="light"] .vibe-menu svg {
+.vibe-root.light .vibe-menu button:not(.text-red-500):not(.text-amber-500):not(.text-destructive) svg:not(.text-red-500):not(.text-amber-500),
+.vibe-root[data-theme="light"] .vibe-menu button:not(.text-red-500):not(.text-amber-500):not(.text-destructive) svg:not(.text-red-500):not(.text-amber-500) {
   color: #000000 !important;
   stroke: #000000 !important;
 }

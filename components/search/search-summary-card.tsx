@@ -62,7 +62,7 @@ export function AnswerReasoning({
         </button>
       </div>
       {open ? (
-        <div className="mt-2 text-xs leading-relaxed text-muted-foreground">
+        <div className="mt-2 max-h-56 overflow-y-auto text-xs leading-relaxed text-muted-foreground">
           <div className="mb-1.5 flex justify-end">
             <button
               aria-label="Copier la réflexion"
@@ -249,7 +249,7 @@ export function SearchSummaryCard({
   return (
     <motion.section
       animate={{ opacity: 1, y: 0 }}
-      className="surface-card relative overflow-hidden border border-primary/25 bg-gradient-to-b from-primary/[0.04] to-card/60 p-5 sm:p-6 shadow-sm flex flex-col gap-4"
+      className="surface-card relative overflow-hidden border border-primary/25 bg-gradient-to-b from-primary/[0.04] to-card/60 p-4 sm:p-5 shadow-sm flex flex-col gap-4"
       initial={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.3 }}
     >

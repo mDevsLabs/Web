@@ -68,4 +68,55 @@ describe("updater bureau", () => {
   it("sélectionne AppImage en priorité sous Linux", () => {
     expect(selectFor("linux", "x64")?.name).toBe("mAI-0.9.1.AppImage");
   });
+
+  it("sélectionne l'asset Linux arm64 ou x64 sans les croiser", () => {
+    const linuxAssets = [
+      asset("maicli-desktop-linux-arm64.AppImage", 115_000_000),
+      asset("maicli-desktop-linux-x64.AppImage", 115_000_000),
+      asset("mAI-1.0.0-linux-x86_64.AppImage", 115_000_000),
+      asset("mAI-1.0.0-linux-arm64.AppImage", 115_000_000),
+      asset("mAI-1.0.0-linux-amd64.deb", 90_000_000),
+      asset("mAI-1.0.0-linux-arm64.deb", 90_000_000),
+      asset("mAI-1.0.0-linux-x86_64.rpm", 92_000_000),
+      asset("mAI-1.0.0-linux-aarch64.rpm", 92_000_000),
+    ];
+
+    vi.stubGlobal("process", { ...process, arch: "arm64", platform: "linux" });
+    try {
+      expect(selectAssetForCurrentPlatform(linuxAssets)?.name).toBe(
+        "mAI-1.0.0-linux-arm64.AppImage"
+      );
+      expect(
+        selectAssetForCurrentPlatform(
+          linuxAssets.filter((a) => !a.name.endsWith(".AppImage"))
+        )?.name
+      ).toBe("mAI-1.0.0-linux-arm64.deb");
+      expect(
+        selectAssetForCurrentPlatform(
+          linuxAssets.filter((a) => a.name.endsWith(".rpm"))
+        )?.name
+      ).toBe("mAI-1.0.0-linux-aarch64.rpm");
+      expect(
+        selectAssetForCurrentPlatform([
+          asset("mAI-1.0.0-linux-x86_64.AppImage", 115_000_000),
+        ])
+      ).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
+    vi.stubGlobal("process", { ...process, arch: "x64", platform: "linux" });
+    try {
+      expect(selectAssetForCurrentPlatform(linuxAssets)?.name).toBe(
+        "mAI-1.0.0-linux-x86_64.AppImage"
+      );
+      expect(
+        selectAssetForCurrentPlatform([
+          asset("mAI-1.0.0-linux-arm64.AppImage", 115_000_000),
+        ])
+      ).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

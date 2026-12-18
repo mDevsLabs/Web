@@ -768,6 +768,7 @@ export function AgentComposer({
         <textarea
           aria-label="Décrire la tâche à confier à Agent"
           className={composerTextareaClass}
+          data-slot="composer-textarea"
           data-testid="agent-composer-input"
           disabled={isRunning}
           {...textareaProps}

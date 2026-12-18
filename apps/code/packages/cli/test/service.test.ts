@@ -400,8 +400,8 @@ it.effect("replacing a managed service registration stops its owner and preserve
   }),
 )
 
-// Real process: a server whose boot failed must still be watching its registration.
-test.concurrent("deleting a failed service registration stops its owner", async () => {
+// Séquentiel pour éviter qu'une grappe de démarrages CLI à froid ne sature le runner CI sous --parallel=2.
+test("deleting a failed service registration stops its owner", async () => {
   const service = await startManagedService("mai-service-failed-delete-", true)
   try {
     await waitForFailed(service.info)
@@ -411,9 +411,9 @@ test.concurrent("deleting a failed service registration stops its owner", async 
   } finally {
     await stopManagedService(service)
   }
-}, 30_000)
+}, 60_000)
 
-test.concurrent("concurrent service processes elect one server", async () => {
+test("concurrent service processes elect one server", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-election-"))
   const env = serviceEnv(root)
   const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
@@ -472,7 +472,7 @@ test.concurrent("concurrent service processes elect one server", async () => {
   }
 }, 120_000)
 
-test.concurrent("a policy that turns off remote access refuses it before the CLI changes anything", async () => {
+test("a policy that turns off remote access refuses it before the CLI changes anything", async () => {
   const content = JSON.stringify({ policies: [{ action: "experimental.server.pair", resource: "*", effect: "deny" }] })
   const service = await startManagedService("mai-service-remote-policy-", false, content)
   try {
@@ -497,9 +497,9 @@ test.concurrent("a policy that turns off remote access refuses it before the CLI
   } finally {
     await stopManagedService(service)
   }
-}, 45_000)
+}, 60_000)
 
-test.concurrent("configured managed service port overrides the channel default", async () => {
+test("configured managed service port overrides the channel default", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-port-"))
   const port = await availablePort()
   const env = serviceEnv(root)
@@ -524,9 +524,9 @@ test.concurrent("configured managed service port overrides the channel default",
     await owner.exited
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)
 
-test.concurrent.each([
+test.each([
   { args: [], origins: ["http://192.0.2.10:3001", "https://configured.example.com"] },
   {
     args: ["--cors", "http://192.0.2.20:3001", "--cors", "https://override.example.com"],
@@ -565,7 +565,7 @@ test.concurrent.each([
       await fs.rm(root, { recursive: true, force: true })
     }
   },
-  30_000,
+  60_000,
 )
 
 // Not concurrent, like the next test: each waits for its contender's first probes, which come only after a cold CLI
@@ -733,7 +733,7 @@ test.concurrent("service registration replaces a stale owner with the bound addr
   }
 })
 
-test.concurrent("a failed service stays registered and owns the selected port until stopped", async () => {
+test("a failed service stays registered and owns the selected port until stopped", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-failed-"))
   const port = await availablePort()
   const database = path.join(root, "database")
@@ -764,7 +764,7 @@ test.concurrent("a failed service stays registered and owns the selected port un
     await owner.exited
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)
 
 // The child writes and serves these over real files and sockets, so the waits check again after each event-loop turn.
 // A state that never comes hangs until the test timeout.

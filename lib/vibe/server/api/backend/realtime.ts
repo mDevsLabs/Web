@@ -224,7 +224,8 @@ export async function pushRealtimeEvent(
 const openConnections = new Map<string, number>();
 
 const MAX_CONNECTIONS_PER_USER = 6;
-const MAX_STREAM_DURATION_MS = 300_000; // 5 minutes avant fermeture propre
+// Marge sous maxDuration (300s) pour clore le flux SSE avant le timeout Vercel.
+const MAX_STREAM_DURATION_MS = 240_000;
 const REDIS_CONN_TTL_SECONDS = 360;
 const HEARTBEAT_INTERVAL_MS = 15_000;
 const UNREAD_INTERVAL_MS = 30_000;

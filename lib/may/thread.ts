@@ -1,6 +1,18 @@
 import "server-only";
 
-import { and, asc, desc, eq, gt, inArray, lt, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  lt,
+  lte,
+  or,
+  sql,
+} from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
   type Chat,
@@ -54,13 +66,14 @@ export async function getOrCreateMayChat(userId: string): Promise<Chat> {
   }
 
   const db = await dbReady();
-  const now = new Date();
+  const nowIso = new Date().toISOString();
   const newId = generateUUID();
 
   try {
+    // Le driver HTTP Neon rejette les instances Date brutes dans db.execute(sql`...`).
     await db.execute(sql`
       INSERT INTO "Chat" ("id", "userId", "title", "visibility", "mode", "createdAt", "lastMessageAt")
-      VALUES (${newId}::uuid, ${userId}, ${MAY_NAME}, 'private', 'may', ${now}, ${now})
+      VALUES (${newId}::uuid, ${userId}, ${MAY_NAME}, 'private', 'may', ${nowIso}::timestamp, ${nowIso}::timestamp)
       ON CONFLICT ("userId") WHERE "mode" = 'may' DO NOTHING
     `);
   } catch (error) {
@@ -285,13 +298,27 @@ export async function listMayMessagesPaginated(params: {
   const conditions = [eq(message.chatId, params.chatId)];
   if (cursorRow) {
     if (direction === "before") {
-      conditions.push(
-        sql`(${message.createdAt} < ${cursorRow.createdAt} OR (${message.createdAt} = ${cursorRow.createdAt} AND ${message.id} < ${cursorRow.id}))`
+      const beforeCond = or(
+        lt(message.createdAt, cursorRow.createdAt),
+        and(
+          eq(message.createdAt, cursorRow.createdAt),
+          lt(message.id, cursorRow.id)
+        )
       );
+      if (beforeCond) {
+        conditions.push(beforeCond);
+      }
     } else {
-      conditions.push(
-        sql`(${message.createdAt} > ${cursorRow.createdAt} OR (${message.createdAt} = ${cursorRow.createdAt} AND ${message.id} > ${cursorRow.id}))`
+      const afterCond = or(
+        gt(message.createdAt, cursorRow.createdAt),
+        and(
+          eq(message.createdAt, cursorRow.createdAt),
+          gt(message.id, cursorRow.id)
+        )
       );
+      if (afterCond) {
+        conditions.push(afterCond);
+      }
     }
   }
 
@@ -453,7 +480,7 @@ export async function getMayMessagesAround(params: {
       .where(
         and(
           eq(message.chatId, params.chatId),
-          sql`${message.createdAt} >= ${startOfDay}`
+          gte(message.createdAt, startOfDay)
         )
       )
       .orderBy(asc(message.createdAt))
@@ -496,7 +523,13 @@ export async function getMayMessagesAround(params: {
       .where(
         and(
           eq(message.chatId, params.chatId),
-          sql`(${message.createdAt} < ${anchorDate} OR (${message.createdAt} = ${anchorDate} AND ${message.id} <= ${anchorMessageId}))`
+          or(
+            lt(message.createdAt, anchorDate),
+            and(
+              eq(message.createdAt, anchorDate),
+              lte(message.id, anchorMessageId)
+            )
+          )
         )
       )
       .orderBy(desc(message.createdAt), desc(message.id))

@@ -41,6 +41,7 @@ import {
   maiExportSlug,
 } from "@/lib/vibe/algorithms";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
+import { useTheme } from "@/lib/vibe/context/ThemeContext";
 import type { MAITool } from "@/lib/vibe/data/maiTools";
 import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
 import { ApiService } from "@/lib/vibe/services/api";
@@ -60,6 +61,7 @@ import {
 
 export const MAIStudioPage: React.FC = () => {
   const { user, refreshQuotas } = useAuth();
+  const { resolvedTheme } = useTheme();
   const { animationsEnabled } = useMotionPrefs();
   const location = useLocation();
   const isCreatingConvRef = useRef(false);
@@ -806,11 +808,11 @@ export const MAIStudioPage: React.FC = () => {
               <ModelSelectorCompact
                 fallbackModels={chatModels}
                 onModelChange={handleSelectModel}
-                popoverClassName="dark"
+                popoverClassName={resolvedTheme}
                 selectedModelId={selectedModel}
                 side="bottom"
                 source="chat"
-                triggerClassName="h-9 border border-zinc-800 bg-zinc-900/90 text-zinc-200 hover:bg-zinc-800 hover:text-white rounded-xl px-3"
+                triggerClassName="h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:border-zinc-800 vibe-dark:bg-zinc-900/90 vibe-dark:text-zinc-200 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white px-3"
                 variant="compact"
               />
 

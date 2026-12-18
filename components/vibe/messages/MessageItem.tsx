@@ -145,6 +145,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
   onHideMessage,
 }) => {
   const navigate = useNavigate();
+  const [menuOpenDownward, setMenuOpenDownward] = React.useState(false);
 
   const isMe =
     user &&
@@ -368,7 +369,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
               {/* Publication du Livre jointe (carte cliquable) */}
               {(m as DirectMessage).attached_post && (
                 <button
-                  className="w-full mb-2 p-2 rounded-xl text-left bg-black/10 vibe-dark:bg-white/10 hover:bg-black/20 vibe-dark:hover:bg-white/20 transition-colors flex items-start gap-2"
+                  className="w-full mb-2 p-2.5 rounded-2xl text-left bg-black/[0.05] border border-black/10 vibe-dark:bg-white/10 vibe-dark:border-white/10 hover:bg-black/10 vibe-dark:hover:bg-white/15 transition-colors flex items-start gap-2"
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate(`/post/${(m as DirectMessage).attached_post!.id}`);
@@ -486,7 +487,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({
             une fois le menu ouvert.
           */}
           <div
-            className={`shrink-0 flex items-center gap-0.5 transition-opacity ${
+            className={`shrink-0 flex items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/95 p-0.5 shadow-xs transition-opacity ${
               actionMenuFor === String(m.id)
                 ? "opacity-100"
                 : "opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
@@ -507,6 +508,8 @@ export const MessageItem: React.FC<MessageItemProps> = ({
               className="vibe-chat-icon-btn p-1.5 transition-colors"
               onClick={(e) => {
                 e.stopPropagation();
+                const rect = e.currentTarget.getBoundingClientRect();
+                setMenuOpenDownward(rect.top < 360);
                 onToggleActionMenu(String(m.id));
               }}
               title="Options du message"
@@ -517,14 +520,16 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           </div>
         </div>
 
-        {/* Menu d'actions flottant au-dessus du message */}
+        {/* Menu d'actions flottant (ouvre vers le bas en haut du fil pour ne pas être tronqué) */}
         {actionMenuFor === String(m.id) && (
           <>
             <div className="fixed inset-0 z-30" onClick={onCloseActionMenu} />
             <div
-              className={`absolute z-40 bottom-full ${
+              className={`absolute z-40 ${
+                menuOpenDownward ? "top-full mt-2" : "bottom-full mb-2"
+              } ${
                 isMe ? "right-0" : "left-0"
-              } mb-2 p-1.5 rounded-2xl vibe-menu shadow-2xl flex flex-col gap-0.5 animate-fadeIn min-w-[210px]`}
+              } p-1.5 rounded-2xl vibe-menu shadow-2xl flex flex-col gap-0.5 animate-fadeIn min-w-[215px] max-h-72 overflow-y-auto`}
             >
               <div className="flex items-center justify-between px-1.5 py-1">
                 {REACTION_EMOJIS.map((emoji) => (

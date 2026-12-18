@@ -879,7 +879,7 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
         {hasSearched ? (
           <div className="flex flex-col w-full">
             <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b border-border/40 px-4 py-3 sm:px-6">
-              <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-3 w-full">
+              <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-3 w-full">
                 <SearchHistoryPopover
                   {...historyProps}
                   className="self-start md:self-auto"
@@ -973,7 +973,7 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
               />
             </header>
 
-            <main className="max-w-6xl mx-auto w-full p-4 sm:p-6 flex flex-col gap-6">
+            <main className="max-w-7xl mx-auto w-full p-4 sm:p-6 flex flex-col gap-6">
               {isLoading ? (
                 <motion.div
                   animate={{ opacity: 1, scale: 1 }}
@@ -1062,65 +1062,90 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                 activeTab === "wikipedia" ||
                 activeTab === "github" ||
                 activeTab === "arxiv") &&
-              !isLoading ? (
-                <div className="flex flex-col gap-6">
-                  {activeTab === "web" ||
-                  activeTab === "wikipedia" ||
-                  activeSummary.summary ||
-                  activeSummary.isLoading ||
-                  activeSummary.sources.length > 0 ? (
-                    <SearchSummaryCard
-                      hasCopiedSummary={hasCopiedSummary}
-                      isSummaryLoading={activeSummary.isLoading}
-                      onCopySummary={handleCopySummary}
-                      onRefineSummary={handleRefineSummary}
-                      onSendToChat={handleSendToChat}
-                      onVote={handleVote}
-                      summary={activeSummary.summary}
-                      summaryLength={activeSummary.length}
-                      summaryModel={activeSummary.model}
-                      summaryReasoning={activeSummary.reasoning}
-                      summarySources={activeSummary.sources}
-                      summarySubstituted={activeSummary.substituted}
-                      vote={vote}
-                    />
-                  ) : null}
+              !isLoading
+                ? (() => {
+                    const showSummarySidebar =
+                      activeTab === "web" ||
+                      activeTab === "wikipedia" ||
+                      Boolean(activeSummary.summary) ||
+                      activeSummary.isLoading ||
+                      activeSummary.sources.length > 0;
+                    return (
+                      <div
+                        className={
+                          showSummarySidebar
+                            ? "grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_420px]"
+                            : "flex flex-col gap-6"
+                        }
+                      >
+                        <div className="min-w-0 flex flex-col gap-6">
+                          {activeTab === "web" || activeTab === "wikipedia" ? (
+                            <SearchWebResults
+                              activeTab={activeTab}
+                              copiedUrl={copiedUrl}
+                              domainFilter={domainFilter}
+                              durationMs={durationMs}
+                              filteredResults={filteredResults}
+                              onCopyLink={handleCopyLink}
+                              onRequestTargetSummary={
+                                handleRequestTargetSummary
+                              }
+                              requestedCount={requestedCount}
+                              setDomainFilter={setDomainFilter}
+                              submittedQuery={submittedQuery}
+                              truncated={truncated}
+                              wikiFirst={wikiFirst}
+                            />
+                          ) : null}
 
-                  {activeTab === "web" || activeTab === "wikipedia" ? (
-                    <SearchWebResults
-                      activeTab={activeTab}
-                      copiedUrl={copiedUrl}
-                      domainFilter={domainFilter}
-                      durationMs={durationMs}
-                      filteredResults={filteredResults}
-                      onCopyLink={handleCopyLink}
-                      onRequestTargetSummary={handleRequestTargetSummary}
-                      requestedCount={requestedCount}
-                      setDomainFilter={setDomainFilter}
-                      submittedQuery={submittedQuery}
-                      truncated={truncated}
-                      wikiFirst={wikiFirst}
-                    />
-                  ) : null}
+                          <SearchDedicatedTabPanels
+                            activeTab={activeTab}
+                            arxivFilters={arxivFilters}
+                            arxivResults={arxivResults}
+                            copiedUrl={copiedUrl}
+                            dedicatedErrors={dedicatedErrors}
+                            dedicatedLoading={dedicatedLoading}
+                            dedicatedMeta={dedicatedMeta}
+                            githubFilters={githubFilters}
+                            githubResults={githubResults}
+                            handleCopyLink={handleCopyLink}
+                            handleDedicatedFilterChange={
+                              handleDedicatedFilterChange
+                            }
+                            handleRequestTargetSummary={
+                              handleRequestTargetSummary
+                            }
+                            handleSummarizeDedicated={handleSummarizeDedicated}
+                            submittedQuery={submittedQuery}
+                          />
+                        </div>
 
-                  <SearchDedicatedTabPanels
-                    activeTab={activeTab}
-                    arxivFilters={arxivFilters}
-                    arxivResults={arxivResults}
-                    copiedUrl={copiedUrl}
-                    dedicatedErrors={dedicatedErrors}
-                    dedicatedLoading={dedicatedLoading}
-                    dedicatedMeta={dedicatedMeta}
-                    githubFilters={githubFilters}
-                    githubResults={githubResults}
-                    handleCopyLink={handleCopyLink}
-                    handleDedicatedFilterChange={handleDedicatedFilterChange}
-                    handleRequestTargetSummary={handleRequestTargetSummary}
-                    handleSummarizeDedicated={handleSummarizeDedicated}
-                    submittedQuery={submittedQuery}
-                  />
-                </div>
-              ) : null}
+                        {showSummarySidebar ? (
+                          <aside
+                            aria-label="Synthèse mAI"
+                            className="order-first min-w-0 lg:order-last lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8.5rem)] lg:overflow-y-auto"
+                          >
+                            <SearchSummaryCard
+                              hasCopiedSummary={hasCopiedSummary}
+                              isSummaryLoading={activeSummary.isLoading}
+                              onCopySummary={handleCopySummary}
+                              onRefineSummary={handleRefineSummary}
+                              onSendToChat={handleSendToChat}
+                              onVote={handleVote}
+                              summary={activeSummary.summary}
+                              summaryLength={activeSummary.length}
+                              summaryModel={activeSummary.model}
+                              summaryReasoning={activeSummary.reasoning}
+                              summarySources={activeSummary.sources}
+                              summarySubstituted={activeSummary.substituted}
+                              vote={vote}
+                            />
+                          </aside>
+                        ) : null}
+                      </div>
+                    );
+                  })()
+                : null}
 
               <SearchMediaTabPanels
                 activeTab={activeTab}

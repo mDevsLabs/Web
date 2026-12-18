@@ -93,9 +93,21 @@ export const MODEL_CAPABILITY_OVERRIDES: Record<
   string,
   Partial<ModelCapabilities>
 > = {
-  // Modèle interne May : garantit la prise en charge outils, vision et fichiers
+  // Modèles internes May : garantissent la prise en charge outils, vision et fichiers
   // même sur une instance froide sans entrée explicite dans le catalogue public.
   "nvidia/nemotron-3.5-super-vl:free": {
+    contextWindow: 131_072,
+    documents: true,
+    file: true,
+    image: true,
+    images: true,
+    maxFiles: DEFAULT_MAX_FILES,
+    reasoning: true,
+    toolChoice: true,
+    tools: true,
+    vision: true,
+  },
+  "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
     contextWindow: 131_072,
     documents: true,
     file: true,

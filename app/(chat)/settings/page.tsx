@@ -255,7 +255,6 @@ function SettingsPageInner() {
           { id: "may-approvals", label: "Approbations" },
           { id: "may-plugins", label: "Revue plugins" },
           { id: "may-notifications", label: "Notifications & appareils" },
-          { id: "quota", label: "Quota global" },
           { id: "may-versions", label: "Anciennes versions" },
           { id: "may-data", label: "Export & réinitialisation" },
         ];

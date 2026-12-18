@@ -102,7 +102,7 @@ export function SearchCategoryTabs({
   const githubResults = { length: githubCount };
   const arxivResults = { length: arxivCount };
   return (
-    <div className="max-w-6xl mx-auto flex items-center gap-1.5 pt-3 overflow-x-auto w-full no-scrollbar">
+    <div className="max-w-7xl mx-auto flex items-center gap-1.5 pt-3 overflow-x-auto w-full no-scrollbar">
       <button
         className="chip text-xs inline-flex items-center gap-1.5 py-1.5 px-3 cursor-pointer shrink-0"
         data-active={activeTab === "web" ? "true" : undefined}

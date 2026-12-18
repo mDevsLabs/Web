@@ -478,10 +478,10 @@
 }
 
 /* Synchronisation systématique pour les composants @mdevs/ui sous mode sombre */
-.dark .md-root,
-.dark.md-root,
-html.dark .md-root,
-html.dark .md-root[data-md-variant="chatgpt"] {
+.dark .md-root:not(.light),
+.dark.md-root:not(.light),
+html.dark .md-root:not(.light),
+html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
   --md-icon-color: currentColor;
   --md-bg: var(--background);
   --md-text: var(--foreground);
@@ -499,6 +499,44 @@ html.dark .md-root[data-md-variant="chatgpt"] {
   --md-danger: var(--destructive);
   --md-warning: var(--warning);
   color-scheme: dark;
+}
+
+/* Rétablissement explicite du thème clair pour les popovers portés hors .vibe-root */
+.md-popover.light,
+.light.md-root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.12 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0 0);
+  --primary: oklch(0.12 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.38 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.51 0 0);
+  --accent: oklch(0.965 0 0);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.53 0.15 25);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.5 0 0);
+  --success: oklch(0.49 0.13 152);
+  --warning: oklch(0.51 0.11 68);
+  --info: oklch(0.52 0.13 250);
+  --md-text: var(--foreground);
+  --md-bg: var(--background);
+  --md-surface: oklch(1 0 0 / 0.96);
+  --md-solid: oklch(1 0 0);
+  --md-border: oklch(0.9 0 0 / 0.72);
+  --md-highlight: transparent;
+  --md-shadow: 0 8px 24px -6px oklch(0 0 0 / 0.12);
+  --md-focus: var(--ring);
+  --md-success: var(--success);
+  --md-danger: var(--destructive);
+  --md-warning: var(--warning);
+  color-scheme: light;
 }
 
 @layer base {
@@ -580,7 +618,8 @@ textarea:focus-visible {
  * s'affichait autour du champ de recherche (sélecteur de modèle).
  */
 [data-slot="input-group-control"]:focus-visible,
-[data-slot="command-input"]:focus-visible {
+[data-slot="command-input"]:focus-visible,
+[data-slot="composer-textarea"]:focus-visible {
   outline: none;
 }
 
