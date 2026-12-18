@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
+import { parse } from "jsonc-parser"
 import { Host } from "@mdevs/mai-plugin/host"
 import { configurationTarget, legacyGuiWarning, writePluginConfig } from "../src/commands/handlers/plugin/add"
 import { tmpdir } from "./fixture/tmpdir"
@@ -26,6 +27,21 @@ test("changing a plugin version preserves its options and JSONC comments", async
 
   expect(await writePluginConfig(file, "example@2")).toBe(true)
   expect(await Bun.file(file).text()).toBe(text.replace("example@1", "example@2") + "\n")
+})
+
+test("appending a plugin preserves JSONC comments and does not overwrite entries without package", async () => {
+  await using root = await tmpdir()
+  const file = path.join(root.path, "mai.jsonc")
+  const text =
+    '{\n  "plugins": [\n    /* keep comment */\n    { "options": { "enabled": true } },\n    "example@1"\n  ]\n}\n'
+  await Bun.write(file, text)
+
+  expect(await writePluginConfig(file, "other@1")).toBe(true)
+  const updated = await Bun.file(file).text()
+  expect(updated).toContain("/* keep comment */")
+  expect(parse(updated)).toEqual({
+    plugins: [{ options: { enabled: true } }, "example@1", "other@1"],
+  })
 })
 
 const parts = {
@@ -62,7 +78,8 @@ test.each([
   expect(configurationTarget(entrypoints)).toBe(input.target)
   const warning = legacyGuiWarning(name, entrypoints)
   if (input.warns) {
-    expect(warning).toContain("legacy CommonJS")
+    expect(warning).toContain("bundle CommonJS")
+    expect(warning).toContain("obsolète")
     expect(warning).toContain("plugin.toml")
   } else {
     expect(warning).toBeUndefined()

@@ -321,8 +321,10 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
       return yaml.slice(start, end);
     };
 
+    const githubIf = (expr: string) => `if: \${{ ${expr} }}`;
+
     const changes = jobSection("changes", "quality");
-    expect(changes).toContain("if: ${{ !cancelled() }}");
+    expect(changes).toContain(githubIf("!cancelled()"));
     expect(changes).toContain('"pnpm-lock.yaml"');
 
     const codeCheck = jobSection("code-check", "cli-build");
@@ -345,14 +347,14 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
       expect(section).toContain("needs: [changes]");
       expect(section).not.toMatch(/needs:.*code-check/);
       expect(section).toContain(
-        "if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}"
+        githubIf("!cancelled() && needs.changes.outputs.code != 'false'")
       );
     }
 
     const desktop = jobSection("desktop", "mobile-android");
     expect(desktop).not.toContain("code-check");
     expect(desktop).toContain(
-      "if: ${{ !cancelled() && needs.changes.outputs.desktop != 'false' }}"
+      githubIf("!cancelled() && needs.changes.outputs.desktop != 'false'")
     );
   });
 });

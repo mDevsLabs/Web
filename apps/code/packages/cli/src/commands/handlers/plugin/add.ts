@@ -137,7 +137,7 @@ export default Runtime.handler(
     yield* config.update((draft) => {
       const plugins = (draft.plugins ??= [])
       if (plugins.some((entry) => targetOf(entry) === input.package)) return
-      const index = plugins.findIndex((entry) => targetOf(entry) === previous)
+      const index = previous === undefined ? -1 : plugins.findIndex((entry) => targetOf(entry) === previous)
       if (index < 0) {
         plugins.push(input.package)
         return
@@ -173,21 +173,25 @@ export async function writePluginConfig(configPath: string, spec: string) {
   const plugins = "plugins" in config ? config.plugins : undefined
   if (plugins !== undefined && !Array.isArray(plugins))
     throw new Error(`Configuration plugins invalide : ${configPath}`)
-  const previous = await configured(plugins, spec)
-  const list = [...(plugins ?? [])]
+  const list = plugins ?? []
   if (list.some((entry) => targetOf(entry) === spec)) return false
-  const index = list.findIndex((entry) => targetOf(entry) === previous)
-  if (index < 0) {
-    list.push(spec)
-  } else {
+  const previous = await configured(plugins, spec)
+  const index = previous === undefined ? -1 : list.findIndex((entry) => targetOf(entry) === previous)
+  const formattingOptions = { tabSize: 2, insertSpaces: true }
+  // Cibler l'élément modifié dans l'AST JSONC préserve les commentaires et les options existantes.
+  const edits = (() => {
+    if (index < 0) {
+      return plugins === undefined
+        ? modify(text, ["plugins"], [spec], { formattingOptions })
+        : modify(text, ["plugins", -1], spec, { formattingOptions, isArrayInsertion: true })
+    }
     const entry = list[index]
-    list[index] = typeof entry === "string" ? spec : { ...entry, package: spec }
-  }
+    return typeof entry === "string"
+      ? modify(text, ["plugins", index], spec, { formattingOptions })
+      : modify(text, ["plugins", index, "package"], spec, { formattingOptions })
+  })()
 
-  const updated = applyEdits(
-    text,
-    modify(text, ["plugins"], list, { formattingOptions: { tabSize: 2, insertSpaces: true } }),
-  )
+  const updated = applyEdits(text, edits)
   await mkdir(path.dirname(configPath), { recursive: true })
   const temporary = configPath + ".tmp"
   await writeFile(temporary, updated.endsWith("\n") ? updated : updated + "\n", { mode: 0o600 })

@@ -41,6 +41,9 @@
       "!scripts/newsletter_editor.html",
       "!lib/plugins/catalog.generated.ts",
       "!lib/plugins/server.generated.ts",
+      // Manifestes Quizzly générés par scripts/build-quizzly-manifest.ts (> 1 Mio).
+      "!lib/quizzly/curriculum-manifest.generated.json",
+      "!lib/quizzly/syntheses-manifest.generated.json",
       // Feuille de style Vibe : sortie de scripts/build-vibe-css.mjs (source :
       // apps/vibe/src/index.css). Comme les catalogues générés ci-dessus, elle
       // n'est pas écrite à la main — la corriger ici serait perdu à la
