@@ -107,11 +107,11 @@ export const PRIMARY_SPACE_KEYS = [
 
 export type PrimarySpaceKey = (typeof PRIMARY_SPACE_KEYS)[number];
 
-/** Accès dédié au système central d'applications mAI Tools. */
+/** Accès dédié au système central d'applications Tools. */
 export const MAI_TOOLS_NAV_ENTRY = {
   description:
     "Catalogue d'applications natives, communautaires, MCP et Skills",
-  label: "mAI Tools",
+  label: "Tools",
   path: "/tools",
 } as const;
 

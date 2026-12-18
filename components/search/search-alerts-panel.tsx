@@ -148,7 +148,7 @@ export function SearchAlertsPanel({
         <div className="flex items-center gap-2">
           <BellIcon className="size-4 text-foreground" />
           <h2 className="text-sm font-semibold text-foreground">
-            Veilles mAI Search
+            Veilles Search
           </h2>
           {data && (
             <span className="text-xs text-muted-foreground">

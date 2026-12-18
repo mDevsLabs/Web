@@ -20,17 +20,20 @@ import {
   SquarePenIcon as SquarePen,
   XCircleIcon as XCircle,
 } from "@mdevs/icons";
+import { motion } from "framer-motion";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { ArrowUpIcon, StopIcon } from "@/components/chat/icons";
+import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
+import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
-import { ModelDropdown } from "@/components/vibe/common/ModelDropdown";
 import { RichContent } from "@/components/vibe/common/RichContent";
 import { ShareToDMModal } from "@/components/vibe/common/ShareToDMModal";
 import { ToolAutocomplete } from "@/components/vibe/layout/ToolAutocomplete";
 import { MaiReasoning } from "@/components/vibe/mai/MaiReasoning";
 import { MaiToolChips } from "@/components/vibe/mai/MaiToolChips";
-import { MODEL_CATALOG_REFRESH_INTERVAL } from "@/lib/ai/model-catalog";
-import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
+import { chatModels, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
 import {
   buildMAIConversationJSON,
@@ -39,6 +42,7 @@ import {
 } from "@/lib/vibe/algorithms";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
 import type { MAITool } from "@/lib/vibe/data/maiTools";
+import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
 import { ApiService } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
 import { downloadTextFile } from "@/lib/vibe/services/mediaActions";
@@ -51,26 +55,17 @@ import { useLocation } from "../router";
 
 import {
   type ChatMessage,
-  DEFAULT_MODELS,
   MAIStudioConversationList,
 } from "./MAIStudioSidebar";
 
 export const MAIStudioPage: React.FC = () => {
   const { user, refreshQuotas } = useAuth();
+  const { animationsEnabled } = useMotionPrefs();
   const location = useLocation();
   const isCreatingConvRef = useRef(false);
   const lastHandledNewRef = useRef<string | null>(null);
   const [selectedModel, setSelectedModel] =
     useState<string>(DEFAULT_CHAT_MODEL);
-  const [availableModels, setAvailableModels] =
-    useState<
-      Array<{
-        id: string;
-        name: string;
-        description: string;
-        provider?: string;
-      }>
-    >(DEFAULT_MODELS);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [promptInput, setPromptInput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
@@ -109,31 +104,10 @@ export const MAIStudioPage: React.FC = () => {
   const [autocompleteQuery, setAutocompleteQuery] = useState("");
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const loadModels = async () => {
-      try {
-        const res = await ApiService.getModels();
-        if (res.models && res.models.length > 0) {
-          const list = res.models.filter(
-            (m: any) =>
-              m && m.id !== "openrouter/free" && !m.id.startsWith("openrouter/")
-          );
-          const lagunaIdx = list.findIndex(
-            (m: any) => m.id === "poolside/laguna-xs-2.1:free"
-          );
-          if (lagunaIdx > 0) {
-            const [laguna] = list.splice(lagunaIdx, 1);
-            list.unshift(laguna);
-          }
-          if (list.length > 0) {
-            setAvailableModels(list);
-          }
-        }
-      } catch {}
-    };
-
     // Préremplissage depuis un lien externe (?prefill=…) — ex. bouton mAI de la page Statistiques
     try {
       const prefill = new URLSearchParams(window.location.search).get(
@@ -169,30 +143,6 @@ export const MAIStudioPage: React.FC = () => {
         setSelectedModel(String(saved));
       }
     });
-    loadModels();
-  }, []);
-
-  /**
-   * Rafraîchissement automatique de la liste de repli.
-   *
-   * Le `ModelDropdown` recharge déjà `/api/models` à la demande ;
-   * cette liste-ci n'est que le repli affiché avant que le catalogue du
-   * sélecteur ne réponde. Désactivé si `MODEL_CATALOG_REFRESH_INTERVAL <= 0`.
-   */
-  useEffect(() => {
-    if (MODEL_CATALOG_REFRESH_INTERVAL <= 0) return;
-    const timer = setInterval(() => {
-      void ApiService.getModels()
-        .then((res) => {
-          if (res?.models && res.models.length > 0) {
-            setAvailableModels(res.models as typeof DEFAULT_MODELS);
-          }
-        })
-        .catch(() => {});
-    }, MODEL_CATALOG_REFRESH_INTERVAL);
-    return () => {
-      clearInterval(timer);
-    };
   }, []);
 
   useEffect(() => {
@@ -529,7 +479,7 @@ export const MAIStudioPage: React.FC = () => {
     ApiService.updateSettings({ mai_default_model: modelId }).catch(() => {});
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const text = e.target.value;
     setPromptInput(text);
 
@@ -545,6 +495,12 @@ export const MAIStudioPage: React.FC = () => {
       setAutocompleteQuery("");
     }
   };
+
+  const handleStopRequest = useCallback(() => {
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    setIsExecuting(false);
+  }, []);
 
   const handleSelectTool = (tool: MAITool) => {
     const tag =
@@ -578,6 +534,8 @@ export const MAIStudioPage: React.FC = () => {
     setPromptInput("");
     setAutocompleteTrigger(null);
     setIsExecuting(true);
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
     try {
       const res = await ApiService.chatMAI(
@@ -585,7 +543,8 @@ export const MAIStudioPage: React.FC = () => {
         undefined,
         selectedModel,
         undefined,
-        activeConversationId || undefined
+        activeConversationId || undefined,
+        controller.signal
       );
       // Outils utilisés (persistés côté serveur) — repli local pour les anciens formats
       const toolCalls: MaiToolCall[] = res.toolCalls?.length
@@ -641,6 +600,9 @@ export const MAIStudioPage: React.FC = () => {
       loadConversations();
       refreshQuotas();
     } catch (err: any) {
+      if (err?.name === "AbortError") {
+        return;
+      }
       const errorMsg: ChatMessage = {
         content: formatUserFacingAiError(err),
         id: (Date.now() + 1).toString(),
@@ -652,6 +614,7 @@ export const MAIStudioPage: React.FC = () => {
       };
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
+      abortControllerRef.current = null;
       setIsExecuting(false);
     }
   };
@@ -804,7 +767,7 @@ export const MAIStudioPage: React.FC = () => {
   return (
     <>
       <div
-        className="flex-1 h-screen border-r border-zinc-800 bg-black flex select-none"
+        className="dark flex-1 h-screen border-r border-zinc-800 bg-black flex select-none"
         data-app-update-blocked={isExecuting || isRegenerating || isApproving}
         style={{ height: "calc(100dvh - var(--vibe-kb-offset, 0px))" }}
       >
@@ -840,10 +803,15 @@ export const MAIStudioPage: React.FC = () => {
 
             {/* Model Selector Bar */}
             <div className="flex items-center gap-2">
-              <ModelDropdown
-                models={availableModels}
-                onSelectModel={handleSelectModel}
+              <ModelSelectorCompact
+                fallbackModels={chatModels}
+                onModelChange={handleSelectModel}
+                popoverClassName="dark"
                 selectedModelId={selectedModel}
+                side="bottom"
+                source="chat"
+                triggerClassName="h-9 border border-zinc-800 bg-zinc-900/90 text-zinc-200 hover:bg-zinc-800 hover:text-white rounded-xl px-3"
+                variant="compact"
               />
 
               <button
@@ -903,19 +871,26 @@ export const MAIStudioPage: React.FC = () => {
           {/* Chat Messages Log */}
           <div className="flex-1 min-h-0 p-4 space-y-4 overflow-y-auto">
             {messages.length === 0 && (
-              <div className="h-full flex flex-col items-center justify-center text-center p-8 text-zinc-500 space-y-2">
-                <Sparkles className="w-8 h-8 text-zinc-600 animate-pulse" />
-                <p className="text-sm font-medium text-zinc-400">
-                  Comment puis-je vous aider aujourd'hui?
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="h-full flex flex-col items-center justify-center text-center p-8 text-zinc-500 space-y-2"
+                initial={animationsEnabled ? { opacity: 0, y: 10 } : false}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-200 mb-1">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <p className="text-base font-medium text-zinc-200">
+                  Comment puis-je vous aider aujourd&apos;hui ?
                 </p>
-                <p className="text-xs text-zinc-600 max-w-sm">
+                <p className="text-xs text-zinc-400 max-w-sm">
                   Posez une question, ou tapez{" "}
-                  <span className="font-mono text-zinc-400">/image</span> pour
+                  <span className="font-mono text-zinc-300">/image</span> pour
                   créer un visuel,{" "}
-                  <span className="font-mono text-zinc-400">/search</span> pour
+                  <span className="font-mono text-zinc-300">/search</span> pour
                   chercher sur le web.
                 </p>
-              </div>
+              </motion.div>
             )}
             {messages.map((m, idx) => {
               const isMe = m.sender === "user";
@@ -928,7 +903,13 @@ export const MAIStudioPage: React.FC = () => {
 
               return (
                 <div
-                  className={`flex flex-col ${isMe ? "items-end" : "items-start"} group`}
+                  className={`flex flex-col ${isMe ? "items-end" : "items-start"} group ${
+                    animationsEnabled
+                      ? isMe
+                        ? "animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+                        : "message-fade-in"
+                      : ""
+                  }`}
                   key={m.id}
                 >
                   <div
@@ -1103,9 +1084,17 @@ export const MAIStudioPage: React.FC = () => {
             })}
 
             {isExecuting && (
-              <div className="flex items-center gap-2 text-xs text-zinc-400 p-3 bg-zinc-950 border border-zinc-800 rounded-2xl w-fit">
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>mAI analyse votre requête ({selectedModel})...</span>
+              <div className="flex items-center gap-3 p-1">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 shrink-0">
+                  <Sparkles className="w-3.5 h-3.5" />
+                </div>
+                <Shimmer
+                  as="span"
+                  className="text-[13px] font-medium text-zinc-300"
+                  duration={1}
+                >
+                  Réflexion
+                </Shimmer>
               </div>
             )}
 
@@ -1115,7 +1104,7 @@ export const MAIStudioPage: React.FC = () => {
           {/* Floating Prompt Input Form with @ and / autocomplete */}
           <div className="p-3 sm:p-4 border-t border-zinc-800 bg-zinc-950 sticky bottom-0 z-20">
             <form
-              className="relative flex items-center gap-2"
+              className="relative flex flex-col gap-1.5 rounded-[22px] border border-zinc-800 bg-zinc-900/95 px-3.5 py-2.5 shadow-sm transition-[border-color,box-shadow] focus-within:border-zinc-600 focus-within:ring-2 focus-within:ring-zinc-500/20"
               onSubmit={(e) => {
                 e.preventDefault();
                 handleSendPrompt();
@@ -1130,23 +1119,54 @@ export const MAIStudioPage: React.FC = () => {
                 />
               )}
 
-              <input
-                className="flex-1 py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
+              <textarea
+                aria-label="Message à mAI"
+                className="max-h-40 min-h-[44px] w-full resize-none bg-transparent py-1 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
                 onChange={handleInputChange}
+                onKeyDown={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing
+                  ) {
+                    e.preventDefault();
+                    handleSendPrompt();
+                  }
+                }}
                 placeholder="Écrivez un message, ou tapez @ ou / pour un outil (ex: /image, /search, /trends)..."
                 ref={inputRef}
-                type="text"
+                rows={1}
                 value={promptInput}
               />
 
-              <button
-                className="py-3 px-6 rounded-2xl bg-white text-black font-bold text-xs hover:bg-zinc-200 transition-all flex items-center gap-1.5 shadow-lg disabled:opacity-40"
-                disabled={!promptInput.trim() || isExecuting}
-                type="submit"
-              >
-                <Send className="w-4 h-4" />
-                <span className="hidden sm:inline">Envoyer</span>
-              </button>
+              <div className="flex items-center justify-end gap-2">
+                <VoiceRecorderButton
+                  input={promptInput}
+                  setInput={setPromptInput}
+                  textareaRef={inputRef}
+                />
+                {isExecuting ? (
+                  <button
+                    aria-label="Arrêter la génération"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black transition-all hover:opacity-85 active:scale-95 shrink-0"
+                    onClick={handleStopRequest}
+                    title="Arrêter la génération"
+                    type="button"
+                  >
+                    <StopIcon size={14} />
+                  </button>
+                ) : (
+                  <button
+                    aria-label="Envoyer le message"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black hover:bg-zinc-200 disabled:opacity-40 transition-all active:scale-95 shrink-0"
+                    disabled={!promptInput.trim()}
+                    title="Envoyer"
+                    type="submit"
+                  >
+                    <ArrowUpIcon size={16} />
+                  </button>
+                )}
+              </div>
             </form>
           </div>
         </div>

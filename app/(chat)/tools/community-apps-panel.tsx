@@ -149,7 +149,7 @@ export default function CommunityAppsPanel({
         const err = await res.json().catch(() => null);
         throw new Error(err?.message ?? "Création impossible.");
       }
-      toast.success("Application créée dans mAI Tools.");
+      toast.success("Application créée dans Tools.");
       setShowBuilder(false);
       setName("");
       setSlug("");

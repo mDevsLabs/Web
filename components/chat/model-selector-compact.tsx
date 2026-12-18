@@ -118,6 +118,10 @@ type ModelSelectorCompactProps = {
   disabled?: boolean;
   /** Identifiant HTML du déclencheur pour associer un <label htmlFor>. */
   id?: string;
+  /** Classes additionnelles appliquées au bouton déclencheur. */
+  triggerClassName?: string;
+  /** Classes additionnelles appliquées au popover (ex. `dark` dans Vibe). */
+  popoverClassName?: string;
 };
 
 const DEFAULT_EMPTY_LABEL = "Par défaut / Automatique";
@@ -406,6 +410,8 @@ function PureModelSelectorCompact({
   onEmptySelect,
   disabled,
   id,
+  triggerClassName,
+  popoverClassName,
 }: ModelSelectorCompactProps) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -450,7 +456,11 @@ function PureModelSelectorCompact({
     }
   }, []);
 
-  const { data: modelsData } = useSWR(
+  const {
+    data: modelsData,
+    error: modelsError,
+    isLoading: isModelsLoading,
+  } = useSWR(
     modelsProp ? null : modelCatalogKey(ENDPOINTS[source]),
     (url: string) => fetch(url).then((r) => r.json()),
     {
@@ -518,22 +528,36 @@ function PureModelSelectorCompact({
   const matchedModel = isLegacyBatchSelection
     ? undefined
     : models.find((m) => m.id === selectedModelId);
+  const catalogPending =
+    !modelsProp &&
+    !modelsError &&
+    isModelsLoading &&
+    !activeModelsData?.models &&
+    !activeModelsData?.data;
   const isResolvingModel = Boolean(
-    selectedModelId && !isLegacyBatchSelection && !matchedModel
+    selectedModelId &&
+      !isLegacyBatchSelection &&
+      !matchedModel &&
+      catalogPending
   );
 
   const selectedModel =
     matchedModel ??
-    ((!selectedModelId || isLegacyBatchSelection) && fallbackToFirst
+    ((!selectedModelId || isLegacyBatchSelection || !isResolvingModel) &&
+    fallbackToFirst
       ? (models.find((m) => m.id === DEFAULT_CHAT_MODEL) ?? models[0])
       : undefined);
   const provider = selectedModel ? resolveProviderKey(selectedModel) : null;
   const isEmptySelection = allowEmpty && !selectedModelId;
+  const unresolvedFallbackLabel = selectedModelId
+    ? stripModelNameParentheses(selectedModelId.split("/").pop() || placeholder)
+    : placeholder;
   const triggerLabel = isEmptySelection
     ? emptyLabel
     : isResolvingModel
       ? "Chargement..."
-      : selectedModel?.name || placeholder;
+      : selectedModel?.name ||
+        (allowEmpty && !matchedModel ? emptyLabel : unresolvedFallbackLabel);
 
   // Filtrage intelligent insensible aux accents et à la casse
   const filteredModels = useMemo(() => {
@@ -590,7 +614,10 @@ function PureModelSelectorCompact({
       <ModelSelectorTrigger asChild>
         {variant === "compact" ? (
           <Button
-            className="h-11 max-w-[min(220px,calc(100vw-9rem))] justify-between gap-1.5 rounded-lg px-2 text-[12px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer touch-manipulation sm:h-7 sm:max-w-[220px]"
+            className={cn(
+              "h-11 max-w-[min(220px,calc(100vw-9rem))] justify-between gap-1.5 rounded-lg px-2 text-[12px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer touch-manipulation sm:h-7 sm:max-w-[220px]",
+              triggerClassName
+            )}
             data-testid="model-selector"
             disabled={disabled}
             id={id}
@@ -607,7 +634,10 @@ function PureModelSelectorCompact({
           </Button>
         ) : (
           <Button
-            className="h-9 w-full justify-between gap-2 rounded-lg border border-border/60 bg-background px-3 text-[13px] font-normal text-foreground hover:bg-muted/50 cursor-pointer"
+            className={cn(
+              "h-9 w-full justify-between gap-2 rounded-lg border border-border/60 bg-background px-3 text-[13px] font-normal text-foreground hover:bg-muted/50 cursor-pointer",
+              triggerClassName
+            )}
             data-testid="model-selector"
             disabled={disabled}
             id={id}
@@ -628,7 +658,10 @@ function PureModelSelectorCompact({
       </ModelSelectorTrigger>
       <ModelSelectorContent
         align={variant === "compact" ? "end" : "start"}
-        className="model-selector-popover w-auto max-w-[calc(100vw-1rem)] overflow-hidden p-0"
+        className={cn(
+          "model-selector-popover w-auto max-w-[calc(100vw-1rem)] overflow-hidden p-0",
+          popoverClassName
+        )}
         collisionPadding={12}
         commandDefaultValue={selectedModel?.id}
         shouldFilter={false}

@@ -85,7 +85,8 @@ export function NewsClient({ articles }: { articles: NewsListItem[] }) {
 
   const featured = useMemo(() => {
     const marked = articles.filter((article) => article.visibility === 'featured' || article.pinned);
-    return (marked.length > 0 ? marked : articles).slice(0, 3);
+    const pool = marked.length > 0 ? marked : articles;
+    return [...pool].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   }, [articles]);
 
   const featuredSlugs = useMemo(() => new Set(featured.map((article) => article.slug)), [featured]);

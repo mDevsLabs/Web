@@ -60,7 +60,10 @@ export function agentTierFailureResponse(reason: AgentTierFailure): Response {
   });
 }
 
-export function checkAgentAccess(auth: ChatAuth): AgentAccess {
+export function checkAgentAccess(
+  auth: ChatAuth,
+  options?: { mode?: "agent" | "plan" }
+): AgentAccess {
   const flags = getAgentFlags();
 
   if (!flags["agent.enabled"]) {
@@ -72,7 +75,7 @@ export function checkAgentAccess(auth: ChatAuth): AgentAccess {
     };
   }
 
-  if (!isPaidTier(auth.maiUser.tier)) {
+  if (options?.mode !== "plan" && !isPaidTier(auth.maiUser.tier)) {
     return {
       allowed: false,
       response: errorResponse("plan_required", {

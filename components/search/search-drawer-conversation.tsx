@@ -123,7 +123,7 @@ export function SearchDrawerConversation({
                 <div className="flex flex-col min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-xs text-foreground">
-                      mAI Search Assistant
+                      Search Assistant
                     </span>
                     <span className="chip text-[10px] py-0 px-1.5 bg-primary/10 text-primary font-medium">
                       {targetConversation.target.type.toUpperCase()}
@@ -162,10 +162,10 @@ export function SearchDrawerConversation({
 
               <div
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-medium shrink-0 ring-1 ring-primary/20"
-                title="Ce modèle dispose de l'outil Recherche web pour vérifier et compléter les informations en direct."
+                title="Ce modèle dispose de mAI Search pour vérifier et compléter les informations en direct."
               >
                 <GlobeIcon className="size-3" />
-                <span>Recherche web active</span>
+                <span>mAI Search actif</span>
               </div>
             </div>
 

@@ -1035,6 +1035,7 @@ function PureMultimodalInput({
           <PromptInputTools>
             <PlusMenuButton
               fileInputRef={fileInputRef}
+              memoryAtLimit={memoryAtLimit}
               onOpenCloudPicker={() => setCloudPickerOpen(true)}
               selectedModelId={selectedModelId}
               status={status}

@@ -1,4 +1,4 @@
-import { getMaiCodeApiBase } from "./api-base.js"
+import { getMaiCodeApiBase, getMaiCodeApiBaseCandidates } from "./api-base.js"
 import {
   DEFAULT_MAI_SYNC_CACHE_TTL_MS,
   FAST_MAI_STALE_REFRESH_TIMEOUT_MS,
@@ -17,6 +17,7 @@ import {
   MAI_CODE_SKILL_TEMPLATES,
 } from "./catalog.generated.js"
 import type { FetchLike } from "./models.js"
+import { mergeSkillsSnapshotWithLocal } from "./local-skills.js"
 import { readSessionTokenFromHandoff } from "./session-token.js"
 import { MaiAuthClient } from "./store.js"
 
@@ -297,33 +298,13 @@ export type MaiApiResult<T> =
   | { readonly ok: true; readonly status: number; readonly data: T }
   | { readonly ok: false; readonly status: number; readonly requiresRelogin?: boolean; readonly error: string }
 
-/**
- * Exécute une requête JSON authentifiée vers les endpoints `/api/code/*` d'mAI Web.
- */
-async function requestMaiCodeJson<T>(
-  token: string,
+async function requestMaiCodeJsonSingle<T>(
+  base: string,
+  trimmedToken: string,
   path: string,
   init: RequestInit = {},
   options?: MaiSyncRequestOptions,
 ): Promise<MaiApiResult<T>> {
-  const trimmedToken = token.trim()
-  if (!trimmedToken) {
-    return {
-      ok: false,
-      status: 401,
-      requiresRelogin: true,
-      error: "Aucun jeton mAI actif.",
-    }
-  }
-  if (isMaiOffline()) {
-    return {
-      ok: false,
-      status: 503,
-      error: "Mode hors ligne activé (MAI_CODE_OFFLINE).",
-    }
-  }
-
-  const base = (options?.apiBase ?? getMaiCodeApiBase()).replace(/\/+$/, "")
   const fetcher = options?.fetchImpl ?? globalThis.fetch
   const timeoutMs = options?.timeoutMs ?? 12_000
   const controller = new AbortController()
@@ -398,6 +379,59 @@ async function requestMaiCodeJson<T>(
     clearTimeout(timer)
     options?.signal?.removeEventListener("abort", onAbort)
   }
+}
+
+/**
+ * Exécute une requête JSON authentifiée vers les endpoints `/api/code/*` d'mAI Web.
+ * En mode développement local, tente automatiquement le repli entre la base par défaut
+ * et le serveur Next.js local si le premier répond en 5xx, 404 ou erreur réseau.
+ */
+async function requestMaiCodeJson<T>(
+  token: string,
+  path: string,
+  init: RequestInit = {},
+  options?: MaiSyncRequestOptions,
+): Promise<MaiApiResult<T>> {
+  const trimmedToken = token.trim()
+  if (!trimmedToken) {
+    return {
+      ok: false,
+      status: 401,
+      requiresRelogin: true,
+      error: "Aucun jeton mAI actif.",
+    }
+  }
+  const env = options?.env ?? process.env
+  if (isMaiOffline(env)) {
+    return {
+      ok: false,
+      status: 503,
+      error: "Mode hors ligne activé (MAI_CODE_OFFLINE).",
+    }
+  }
+
+  const candidates = getMaiCodeApiBaseCandidates(env, options?.apiBase)
+  let lastResult: MaiApiResult<T> | undefined
+  for (let i = 0; i < candidates.length; i += 1) {
+    const base = candidates[i]
+    if (!base) continue
+    const result = await requestMaiCodeJsonSingle<T>(base, trimmedToken, path, init, {
+      ...options,
+      timeoutMs: options?.timeoutMs ?? (i > 0 ? 3_000 : 12_000),
+    })
+    if (result.ok) return result
+    lastResult = result
+    const canFallback = result.status >= 500 || result.status === 404
+    if (!canFallback) return result
+  }
+
+  return (
+    lastResult ?? {
+      ok: false,
+      status: 503,
+      error: "Serveur mAI injoignable.",
+    }
+  )
 }
 
 const TIER_ORDER: Record<string, number> = {
@@ -594,13 +628,13 @@ export function buildFallbackSkillsSnapshot(params?: {
     }
   })
 
-  return {
+  return mergeSkillsSnapshotWithLocal({
     categories: MAI_CODE_SKILL_CATEGORIES,
     personal: [],
     templates,
     ...(params?.fallback ? { fallback: true } : {}),
     ...(params?.fallbackReason ? { fallbackReason: params.fallbackReason } : {}),
-  }
+  })
 }
 
 export function invalidateMaiSyncCache(token: string, options?: MaiSyncRequestOptions): void {
@@ -808,6 +842,12 @@ export async function fetchMaiSkills(
         syncBundle,
         tier: session?.tier,
       }),
+    }
+  }
+  if (res.ok) {
+    return {
+      ...res,
+      data: mergeSkillsSnapshotWithLocal(res.data, { env: options?.env }),
     }
   }
   return res

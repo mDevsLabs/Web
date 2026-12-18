@@ -64,10 +64,10 @@ export function PageWorkspace({
     fetcher
   );
   const { projects } = useProjects();
-  const { data: preferences } = useSWR<{ pagesDefaultFont?: string }>(
-    "/api/user/preferences",
-    fetcher
-  );
+  const { data: preferences } = useSWR<{
+    defaultChatModel?: string | null;
+    pagesDefaultFont?: string;
+  }>("/api/user/preferences", fetcher);
   const page = data?.page;
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
@@ -563,6 +563,7 @@ export function PageWorkspace({
         {showPanel ? (
           <aside className="fixed inset-0 z-40 flex w-full flex-col border-border/60 bg-background sm:static sm:z-auto sm:w-[420px] sm:shrink-0 sm:border-l">
             <AssistantPanel
+              accountModelId={preferences?.defaultChatModel ?? null}
               key={pageId}
               messages={page.messages}
               modelId={page.modelId}
@@ -576,7 +577,9 @@ export function PageWorkspace({
                 void mutate();
               }}
               onUpdated={applyRemote}
+              pageContent={content}
               pageId={pageId}
+              pageTitle={title}
               pendingProposals={page.pendingProposals}
               prompt={page.customPrompt ?? ""}
               revision={revision}

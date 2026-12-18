@@ -12,7 +12,7 @@ import {
 } from "@/lib/auth/plan-guard";
 import { saveChat, saveMessages } from "@/lib/db/queries";
 import { getDb } from "@/lib/db/queries/connection";
-import { chat, message } from "@/lib/db/schema";
+import { agentRun, chat, message } from "@/lib/db/schema";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { generateUUID } from "@/lib/utils";
 
@@ -94,6 +94,23 @@ export async function POST(
           .map((p) => p.text)
           .join("\n\n")
           .trim();
+      }
+      if (!planMarkdown) {
+        const [latestRun] = await db
+          .select({ plan: agentRun.plan })
+          .from(agentRun)
+          .where(eq(agentRun.chatId, sourceChat.id))
+          .orderBy(desc(agentRun.startedAt))
+          .limit(1);
+        const steps = (
+          latestRun?.plan as { steps?: Array<{ title?: string }> } | null
+        )?.steps;
+        if (Array.isArray(steps) && steps.length > 0) {
+          planMarkdown = steps
+            .map((step, index) => `${index + 1}. ${step.title ?? ""}`.trim())
+            .filter(Boolean)
+            .join("\n");
+        }
       }
     }
 

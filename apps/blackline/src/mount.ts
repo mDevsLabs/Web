@@ -59,6 +59,19 @@ declare global {
 
 if (typeof window !== "undefined") {
   window.blackline = blackline;
+  // En mode intégré mAI, `mount-*.css` est déjà injecté par `components/blackline/blackline.css`
+  // et omis de `public/blackline/assets/`. Empêche `__vitePreload` de faire
+  // échouer les imports dynamiques (ex. BlackWorld) si Vite référence ce CSS.
+  window.addEventListener("vite:preloadError", (event) => {
+    const payload = (event as Event & { payload?: unknown }).payload;
+    const message = payload instanceof Error ? payload.message : String(payload ?? "");
+    if (
+      message.includes("Unable to preload CSS for") &&
+      /mount(?:-[A-Za-z0-9_-]+)?\.css/.test(message)
+    ) {
+      event.preventDefault();
+    }
+  });
 }
 
 /**

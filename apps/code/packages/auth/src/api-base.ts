@@ -5,6 +5,7 @@
  * de la plateforme mAI (aucun appel à l'ancien backend Val Town).
  */
 export const DEFAULT_MAI_CODE_API_BASE = "https://mai-officiel.vercel.app/api/code"
+export const DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE = "http://127.0.0.1:3000/api/code"
 
 function normalizeBase(raw: string): string {
   const trimmed = raw.trim().replace(/\/+$/, "")
@@ -16,10 +17,53 @@ function normalizeBase(raw: string): string {
   return trimmed
 }
 
+export function isMaiCodeLocalDevEnv(env: Record<string, string | undefined> = process.env): boolean {
+  const channel = env.MAI_CODE_CHANNEL?.trim().toLowerCase()
+  return env.MAI_CODE_LOCAL === "1" || channel === "local" || env.NODE_ENV === "development"
+}
+
+export function resolveLocalDevMaiCodeApiBase(env: Record<string, string | undefined> = process.env): string {
+  const explicitWeb = env.MAI_WEB_URL?.trim() || env.NEXT_PUBLIC_APP_URL?.trim()
+  if (explicitWeb && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(explicitWeb)) {
+    return normalizeBase(explicitWeb)
+  }
+  const rawPort = env.MAI_WEB_PORT?.trim() || env.PORT?.trim()
+  const port = rawPort && /^\d+$/.test(rawPort) ? rawPort : "3000"
+  return `http://127.0.0.1:${port}/api/code`
+}
+
 export function getMaiCodeApiBase(env: Record<string, string | undefined> = process.env): string {
   const explicit = env.MAI_CODE_API_BASE || env.MAI_API_BASE || env.MAI_API_URL
   if (!explicit) return DEFAULT_MAI_CODE_API_BASE
   return normalizeBase(explicit)
+}
+
+/**
+ * Retourne les bases API à essayer par ordre de priorité.
+ * En mode développement local (`MAI_CODE_LOCAL=1` / `channel=local`),
+ * inclut le serveur Next.js local en repli (ou en priorité si `MAI_CODE_PREFER_LOCAL=1`).
+ */
+export function getMaiCodeApiBaseCandidates(
+  env: Record<string, string | undefined> = process.env,
+  explicitApiBase?: string,
+): string[] {
+  const explicitEnv = env.MAI_CODE_API_BASE || env.MAI_API_BASE || env.MAI_API_URL
+  if (explicitEnv) {
+    return [normalizeBase(explicitEnv)]
+  }
+  const cleanedExplicit = explicitApiBase?.trim().replace(/\/+$/, "")
+  if (cleanedExplicit && cleanedExplicit !== DEFAULT_MAI_CODE_API_BASE) {
+    return [cleanedExplicit]
+  }
+  const primary = cleanedExplicit || DEFAULT_MAI_CODE_API_BASE
+  if (!isMaiCodeLocalDevEnv(env)) {
+    return [primary]
+  }
+  const localDev = resolveLocalDevMaiCodeApiBase(env)
+  if (localDev === primary) {
+    return [primary]
+  }
+  return env.MAI_CODE_PREFER_LOCAL === "1" ? [localDev, primary] : [primary, localDev]
 }
 
 export function getMaiCodeApiV1Base(env: Record<string, string | undefined> = process.env): string {

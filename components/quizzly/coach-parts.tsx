@@ -7,9 +7,10 @@ import {
   HeartIcon,
   LightbulbIcon,
   MoreHorizontalIcon,
+  SparklesIcon,
 } from "@mdevs/icons";
 import { Badge } from "@mdevs/ui";
-import { Quizzy } from "@/components/quizzly/quizzy";
+import { motion } from "framer-motion";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -110,7 +111,7 @@ export function MenuMessageEleve({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Actions du message"
-        className="self-end rounded-lg p-1 text-muted-foreground hover:bg-q-level/10 hover:text-foreground transition-colors"
+        className="self-end rounded-lg p-1 text-q-on/80 hover:bg-q-on/15 hover:text-q-on transition-colors cursor-pointer"
         type="button"
       >
         <MoreHorizontalIcon className="size-3.5" />
@@ -138,7 +139,7 @@ export function MenuMessageIa({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Actions du message"
-        className="self-start rounded-lg p-1 text-muted-foreground hover:bg-q-level/10 hover:text-foreground transition-colors"
+        className="self-start rounded-lg p-1 text-muted-foreground hover:bg-q-level/10 hover:text-foreground transition-colors cursor-pointer"
         type="button"
       >
         <MoreHorizontalIcon className="size-3.5" />
@@ -170,32 +171,57 @@ export function CoachEmptyState({
   sheetTitle: string | null | undefined;
 }) {
   return (
-    <div className="my-auto flex flex-col items-center justify-center py-6 text-center">
-      {/* Mascotte Quizzy WebP transparente adaptée au thème clair et sombre */}
-      <div className="relative mb-3 flex items-center justify-center">
-        <Quizzy className="size-36 sm:size-40" pose="cheer" taille="score" />
-      </div>
+    <div className="my-auto flex flex-col items-center justify-center px-4 py-6 text-center">
+      <motion.div
+        animate={{ opacity: 1, scale: 1 }}
+        className="mb-4 flex size-14 items-center justify-center rounded-2xl border border-q-level/25 bg-q-level/10 text-q-level shadow-sm"
+        initial={{ opacity: 0, scale: 0.85 }}
+        transition={{ delay: 0.1, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <SparklesIcon className="size-7" />
+      </motion.div>
 
-      <h2 className="text-xl font-semibold text-foreground">
+      <motion.h2
+        animate={{ opacity: 1, y: 0 }}
+        className="text-2xl font-bold tracking-tight text-foreground text-balance"
+        initial={{ opacity: 0, y: 10 }}
+        transition={{ delay: 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
         Écris une question, ou choisis une action.
-      </h2>
-      <p className="mt-1 max-w-sm text-xs text-muted-foreground">
+      </motion.h2>
+      <motion.p
+        animate={{ opacity: 1, y: 0 }}
+        className="mt-2 max-w-md text-sm text-muted-foreground"
+        initial={{ opacity: 0, y: 10 }}
+        transition={{ delay: 0.25, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
         Je connais ta classe, ta ligue, tes fiches et tes derniers quiz pour
         t'aider à progresser chaque jour !
-      </p>
+      </motion.p>
 
       {sheetTitle && (
-        <Badge
-          className="mt-3 inline-flex items-center gap-1.5 border border-q-level/30 bg-q-level/10 px-3 py-1 text-xs font-medium text-q-level"
-          tone="accent"
+        <motion.div
+          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 10 }}
+          transition={{ delay: 0.3, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <GraduationCapIcon className="size-3.5" />
-          <span>Fiche active : {sheetTitle}</span>
-        </Badge>
+          <Badge
+            className="mt-3 inline-flex items-center gap-1.5 border border-q-level/30 bg-q-level/10 px-3 py-1 text-xs font-medium text-q-level"
+            tone="accent"
+          >
+            <GraduationCapIcon className="size-3.5" />
+            <span>Fiche active : {sheetTitle}</span>
+          </Badge>
+        </motion.div>
       )}
 
       {/* Boutons d'actions rapides */}
-      <div className="mt-6 flex max-w-lg flex-wrap justify-center gap-2.5">
+      <motion.div
+        animate={{ opacity: 1, y: 0 }}
+        className="mt-6 flex max-w-lg flex-wrap justify-center gap-2.5"
+        initial={{ opacity: 0, y: 10 }}
+        transition={{ delay: 0.35, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
         <button
           className="flex min-h-11 items-center gap-2 rounded-2xl border border-border bg-card px-4 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-q-level/60 hover:bg-q-level/10 active:scale-95"
           onClick={() => {
@@ -261,7 +287,7 @@ export function CoachEmptyState({
             <span>Réviser cette fiche</span>
           </button>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

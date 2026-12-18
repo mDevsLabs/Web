@@ -132,13 +132,17 @@ const ONE_SHOT_OPTION_KEYS: readonly (keyof AgentRequestOptions)[] = [
 ] as const;
 
 function clearOneShotOptions(
-  options: AgentRequestOptions
+  options: AgentRequestOptions,
+  mode: "agent" | "plan"
 ): AgentRequestOptions {
   const next = { ...options };
   for (const key of ONE_SHOT_OPTION_KEYS) {
     if (typeof next[key] === "boolean") {
       (next as Record<string, unknown>)[key] = false;
     }
+  }
+  if (mode === "plan") {
+    next.tasksEnabled = true;
   }
   next.mcpServerIds = [];
   next.skillId = null;
@@ -222,12 +226,14 @@ function isEmptyAssistantBubble(message: ChatMessage): boolean {
 export function useAgentChat({
   chatId,
   isNewChat,
+  mode = "agent",
   modelId,
   onModelResolved,
   visibility,
 }: {
   chatId: string;
   isNewChat: boolean;
+  mode?: "agent" | "plan";
   modelId: string;
   onModelResolved?: (modelId: string) => void;
   visibility: VisibilityType;
@@ -250,6 +256,8 @@ export function useAgentChat({
   streamStateRef.current = streamState;
 
   const optionsRef = useRef<AgentRequestOptions>(EMPTY_OPTIONS);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
   const modelIdRef = useRef(modelId);
   modelIdRef.current = modelId;
   const visibilityRef = useRef(visibility);
@@ -393,7 +401,11 @@ export function useAgentChat({
               options.mcpServerIds.length > 0
                 ? options.mcpServerIds
                 : undefined,
-            memoryEnabled: options.memoryEnabled || undefined,
+            memoryEnabled:
+              modeRef.current === "plan"
+                ? undefined
+                : options.memoryEnabled || undefined,
+            mode: modeRef.current,
             modelId: modelIdRef.current,
             ...(isContinuation
               ? { messages: request.messages }
@@ -406,7 +418,10 @@ export function useAgentChat({
             reasoningLevel: options.reasoningLevel ?? undefined,
             skillId: options.skillId || undefined,
             skillParams: options.skillParams ?? undefined,
-            tasksEnabled: options.tasksEnabled || undefined,
+            tasksEnabled:
+              modeRef.current === "plan"
+                ? true
+                : options.tasksEnabled || undefined,
             toolMode: options.toolMode,
             visibility: visibilityRef.current,
             ...request.body,
@@ -539,7 +554,10 @@ export function useAgentChat({
       if (options) {
         void Promise.resolve(request)
           .finally(() => {
-            optionsRef.current = clearOneShotOptions(requestOptions);
+            optionsRef.current = clearOneShotOptions(
+              requestOptions,
+              modeRef.current
+            );
           })
           .catch(() => {});
       }

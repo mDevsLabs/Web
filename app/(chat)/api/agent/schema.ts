@@ -66,6 +66,7 @@ export const agentRequestBodySchema = z.object({
   memoryEnabled: z.boolean().optional(),
   message: userMessageSchema.optional(),
   messages: z.array(toolApprovalMessageSchema).optional(),
+  mode: z.enum(["agent", "plan"]).optional().default("agent"),
   modelId: z.string().min(1).max(200),
   projectId: z.string().uuid().nullable().optional(),
   // Les sept niveaux du fournisseur, pas un triplet figé : le corps de requête

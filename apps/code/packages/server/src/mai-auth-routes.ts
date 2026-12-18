@@ -13,15 +13,21 @@ import {
   fetchMaiPlugins,
   fetchMaiSkills,
   fetchMaiSync,
+  installLocalSkillTemplate,
   installMaiMcpTemplate,
   installMaiPlugin,
   installMaiSkillTemplate,
   invalidateMaiSyncCache,
+  isMaiCodeLocalDevEnv,
+  mergeSkillsSnapshotWithLocal,
+  readLocalInstalledSkillTemplates,
   readSessionTokenFromHandoff,
+  removeLocalSkillTemplate,
   sanitizeThirdPartyProviderEnv,
   uninstallMaiMcpTemplate,
   uninstallMaiPlugin,
   uninstallMaiSkillTemplate,
+  updateLocalSkillTemplate,
   updateMaiMcpTemplate,
   updateMaiPersonalSkill,
   updateMaiPlugin,
@@ -283,6 +289,12 @@ export const layer = HttpRouter.use((router) =>
           Effect.flatMap((result) =>
             Effect.gen(function* () {
               if (!result.ok) {
+                if (result.status >= 500) {
+                  yield* Effect.logError("upstream mAI extension error", {
+                    status: result.status,
+                    message: result.error,
+                  })
+                }
                 return HttpServerResponse.jsonUnsafe(
                   {
                     ok: false,
@@ -300,16 +312,18 @@ export const layer = HttpRouter.use((router) =>
               return HttpServerResponse.jsonUnsafe({ ok: true, ...result.data }, { status: result.status })
             }),
           ),
-          Effect.catchCause(() =>
-            Effect.succeed(
-              HttpServerResponse.jsonUnsafe(
-                {
-                  ok: false,
-                  status: 500,
-                  code: "internal_error",
-                  message: "Erreur interne du serveur local mAI lors de la gestion des extensions.",
-                },
-                { status: 500 },
+          Effect.catchCause((cause) =>
+            Effect.logError("mai-auth proxy extension failure", { cause }).pipe(
+              Effect.as(
+                HttpServerResponse.jsonUnsafe(
+                  {
+                    ok: false,
+                    status: 500,
+                    code: "internal_error",
+                    message: "Erreur interne du serveur local mAI lors de la gestion des extensions.",
+                  },
+                  { status: 500 },
+                ),
               ),
             ),
           ),
@@ -322,6 +336,115 @@ export const layer = HttpRouter.use((router) =>
       return decodeURIComponent(raw.replace(/\/+$/, ""))
     }
 
+    const mutateSkillTemplateWithLocalFallback = <T extends object, L extends object = object>(options: {
+      readonly parseBody?: boolean
+      readonly remoteRun: (
+        token: string,
+        reqOpts: MaiSyncRequestOptions,
+        body: Record<string, unknown>,
+        request: HttpServerRequest.HttpServerRequest,
+      ) => Promise<MaiApiResult<T>>
+      readonly localRun: (
+        tier: string | null,
+        body: Record<string, unknown>,
+        request: HttpServerRequest.HttpServerRequest,
+      ) => MaiApiResult<L>
+      readonly syncLocalAfterRemote?: (
+        body: Record<string, unknown>,
+        request: HttpServerRequest.HttpServerRequest,
+      ) => void
+    }) =>
+      Effect.gen(function* () {
+        const denied = yield* checkAuth(auth)
+        if (denied) return denied
+        const request = yield* HttpServerRequest.HttpServerRequest
+        const body = options.parseBody ? yield* parseJsonBody() : {}
+        const client = createClient()
+        const token = activeTokenForClient(client)
+        const sessionTier = computeStatus(client).tier
+
+        if (!token) {
+          if (!isMaiCodeLocalDevEnv()) {
+            return HttpServerResponse.jsonUnsafe(
+              {
+                ok: false,
+                status: 401,
+                code: "unauthenticated",
+                requiresRelogin: true,
+                message: "Connectez-vous à votre compte mAI (/login) pour gérer vos extensions.",
+              },
+              { status: 401 },
+            )
+          }
+          const localRes = options.localRun(sessionTier, body, request)
+          if (!localRes.ok) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, status: localRes.status, code: "local_error", message: localRes.error },
+              { status: localRes.status },
+            )
+          }
+          yield* reloadSyncedCatalog
+          return HttpServerResponse.jsonUnsafe({ ok: true, ...localRes.data }, { status: localRes.status })
+        }
+
+        const reqOpts: MaiSyncRequestOptions = { apiBase: client.baseUrl, fetchImpl: client.fetcher }
+        return yield* Effect.tryPromise(() => options.remoteRun(token, reqOpts, body, request)).pipe(
+          Effect.flatMap((result) =>
+            Effect.gen(function* () {
+              if (result.ok) {
+                options.syncLocalAfterRemote?.(body, request)
+                yield* refreshAndReloadSyncedCatalog(token, reqOpts)
+                const merged = mergeSkillsSnapshotWithLocal(
+                  result.data as unknown as Parameters<typeof mergeSkillsSnapshotWithLocal>[0],
+                )
+                return HttpServerResponse.jsonUnsafe({ ok: true, ...result.data, ...merged }, { status: result.status })
+              }
+              const shouldFallback = result.status >= 500 || result.status === 404
+              if (shouldFallback) {
+                yield* Effect.logWarning("remote skill template call failed, falling back to local disk", {
+                  status: result.status,
+                  error: result.error,
+                })
+                const localRes = options.localRun(sessionTier, body, request)
+                if (localRes.ok) {
+                  yield* reloadSyncedCatalog
+                  return HttpServerResponse.jsonUnsafe({ ok: true, ...localRes.data }, { status: localRes.status })
+                }
+              }
+              return HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  status: result.status,
+                  code: result.requiresRelogin ? "relogin_required" : "api_error",
+                  requiresRelogin: result.requiresRelogin ?? false,
+                  message: result.error,
+                },
+                { status: result.status },
+              )
+            }),
+          ),
+          Effect.catchCause((cause) =>
+            Effect.gen(function* () {
+              yield* Effect.logError("skill-template mutation error, attempting local fallback", { cause })
+              const localRes = options.localRun(sessionTier, body, request)
+              if (localRes.ok) {
+                yield* reloadSyncedCatalog
+                return HttpServerResponse.jsonUnsafe({ ok: true, ...localRes.data }, { status: localRes.status })
+              }
+              return HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  status: 500,
+                  code: "internal_error",
+                  message: "Erreur interne du serveur local mAI lors de la gestion des compétences.",
+                },
+                { status: 500 },
+              )
+            }),
+          ),
+        )
+      })
+
     yield* router.add(
       "GET",
       "/mai-auth/catalog",
@@ -332,7 +455,7 @@ export const layer = HttpRouter.use((router) =>
             ok: true,
             plugins: buildFallbackPluginsSnapshot(),
             mcpTemplates: buildFallbackMcpTemplatesSnapshot({ tier: status.tier }),
-            skills: buildFallbackSkillsSnapshot({ tier: status.tier }),
+            skills: mergeSkillsSnapshotWithLocal(buildFallbackSkillsSnapshot({ tier: status.tier })),
           })
         }),
       ),
@@ -476,22 +599,31 @@ export const layer = HttpRouter.use((router) =>
     yield* router.add(
       "POST",
       "/mai-auth/skill-templates",
-      proxyMaiExtension({
+      mutateSkillTemplateWithLocalFallback({
         parseBody: true,
-        reloadOnSuccess: true,
-        run: (token, reqOpts, body) => installMaiSkillTemplate(token, readString(body, "templateId"), reqOpts),
+        remoteRun: (token, reqOpts, body) => installMaiSkillTemplate(token, readString(body, "templateId"), reqOpts),
+        localRun: (tier, body) => installLocalSkillTemplate(readString(body, "templateId"), { tier }),
       }),
     )
 
     yield* router.add(
       "PATCH",
       "/mai-auth/skill-templates/:id",
-      proxyMaiExtension({
+      mutateSkillTemplateWithLocalFallback({
         parseBody: true,
-        reloadOnSuccess: true,
-        run: (token, reqOpts, body, request) => {
+        remoteRun: (token, reqOpts, body, request) => {
           const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
           return updateMaiSkillTemplate(token, id, { isEnabled: body.isEnabled !== false }, reqOpts)
+        },
+        localRun: (tier, body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
+          return updateLocalSkillTemplate(id, body.isEnabled !== false, { tier })
+        },
+        syncLocalAfterRemote: (body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
+          if (readLocalInstalledSkillTemplates().has(id)) {
+            updateLocalSkillTemplate(id, body.isEnabled !== false)
+          }
         },
       }),
     )
@@ -499,11 +631,20 @@ export const layer = HttpRouter.use((router) =>
     yield* router.add(
       "DELETE",
       "/mai-auth/skill-templates/:id",
-      proxyMaiExtension({
-        reloadOnSuccess: true,
-        run: (token, reqOpts, _body, request) => {
+      mutateSkillTemplateWithLocalFallback({
+        remoteRun: (token, reqOpts, _body, request) => {
           const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
           return uninstallMaiSkillTemplate(token, id, reqOpts)
+        },
+        localRun: (tier, _body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
+          return removeLocalSkillTemplate(id, { tier })
+        },
+        syncLocalAfterRemote: (_body, request) => {
+          const id = decodePathParam(request.url, "/mai-auth/skill-templates/")
+          if (readLocalInstalledSkillTemplates().has(id)) {
+            removeLocalSkillTemplate(id)
+          }
         },
       }),
     )

@@ -46,8 +46,8 @@ export type ChatRequestBodyShape = {
   temperatureOverride?: number | null;
   enabledTools?: string[];
   isGhostMode: boolean;
-  // Mode de la conversation créée : « chat » (défaut) ou « agent ».
-  mode?: "chat" | "agent";
+  // Mode de la conversation créée : « chat » (défaut), « agent » ou « plan ».
+  mode?: "chat" | "agent" | "plan";
   persistIncomingMessage?: boolean;
   // Historique complet de la session en mode Fantôme. Rien n'étant persisté en
   // mode Fantôme, la base reste vide : c'est le client qui renvoie la session

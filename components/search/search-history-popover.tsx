@@ -455,8 +455,8 @@ export async function shareSearchQuery(query: string) {
   if (navigator.share) {
     try {
       await navigator.share({
-        text: `Recherche sur mAI Search : ${query}`,
-        title: `mAI Search — ${query}`,
+        text: `Recherche sur Search : ${query}`,
+        title: `Search — ${query}`,
         url: shareUrl,
       });
       return;

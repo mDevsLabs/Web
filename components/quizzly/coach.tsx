@@ -1,11 +1,11 @@
 "use client";
 
 import {
+  ArrowUpIcon,
   MessageSquareIcon,
   PaperclipIcon,
   PinIcon,
   PlusIcon,
-  SendIcon,
   SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
@@ -22,10 +22,13 @@ import {
 import { toast } from "sonner";
 import useSWR from "swr";
 import { MessageResponse } from "@/components/ai-elements/message";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { StopIcon } from "@/components/chat/icons";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
+import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
-import { Quizzy } from "@/components/quizzly/quizzy";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
+import { chatModels, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import {
   formatUserFacingAiError,
   MAI_SERVER_DIFFICULTIES_MESSAGE,
@@ -116,10 +119,11 @@ export function CoachQuizzly({
   const abandon = useRef<AbortController | null>(null);
   const bas = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const modeleSelectionne = resume.data?.modelId ?? donnees.data?.modelId ?? "";
   const modeleEffectif =
-    modeleSelectionne || donnees.data?.effectiveModelId || "";
+    modeleSelectionne || donnees.data?.effectiveModelId || DEFAULT_CHAT_MODEL;
   const { currentCapabilities, hasStrictCaps } =
     useModelCapabilities(modeleEffectif);
   const supporteImages = Boolean(
@@ -740,14 +744,18 @@ export function CoachQuizzly({
           </div>
           <div className="w-full sm:w-64">
             <ModelSelectorCompact
-              allowEmpty
+              allowEmpty={Boolean(modeleSelectionne)}
               disabled={modeleEnCours}
-              emptyLabel="Modèle du compte"
-              fallbackToFirst={false}
+              emptyLabel="Revenir au modèle du compte"
+              fallbackModels={chatModels}
+              fallbackToFirst
+              onEmptySelect={() => {
+                void choisirModele("");
+              }}
               onModelChange={(modelId) => {
                 void choisirModele(modelId);
               }}
-              selectedModelId={modeleSelectionne}
+              selectedModelId={modeleEffectif}
               variant="block"
             />
           </div>
@@ -788,7 +796,9 @@ export function CoachQuizzly({
               <div
                 className={cn(
                   "flex",
-                  bulle.role === "user" ? "justify-end" : "justify-start"
+                  bulle.role === "user"
+                    ? "justify-end animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+                    : "justify-start message-fade-in"
                 )}
                 key={bulle.id}
               >
@@ -897,17 +907,25 @@ export function CoachQuizzly({
           })}
 
           {courant === null ? null : (
-            <div className="flex justify-start">
+            <div className="flex justify-start message-fade-in">
               <div className="max-w-[85%] rounded-3xl rounded-bl-sm border border-border bg-card p-4 text-sm text-foreground shadow-xs">
                 {courant.trim() ? (
                   <MessageResponse className="text-sm leading-relaxed">
                     {courant}
                   </MessageResponse>
                 ) : (
-                  <span className="flex items-center gap-2.5 text-muted-foreground">
-                    <Quizzy className="size-10" pose="think" taille="compact" />
-                    <span>Le coach réfléchit…</span>
-                  </span>
+                  <div className="flex items-center gap-2.5 text-[13px] leading-[1.65]">
+                    <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-border/50">
+                      <SparklesIcon size={13} />
+                    </div>
+                    <Shimmer
+                      as="span"
+                      className="font-medium whitespace-normal break-words"
+                      duration={1}
+                    >
+                      Réflexion
+                    </Shimmer>
+                  </div>
                 )}
               </div>
             </div>
@@ -1037,40 +1055,9 @@ export function CoachQuizzly({
             </div>
           ) : null}
 
-          <div className="flex items-center gap-2 rounded-2xl border border-border bg-background px-3 py-1.5 focus-within:border-q-level focus-within:ring-2 focus-within:ring-q-level/15">
-            <button
-              aria-label="Joindre une image"
-              className={cn(
-                "shrink-0 min-h-10 min-w-10 flex items-center justify-center rounded-lg p-1.5 transition-colors sm:min-h-8 sm:min-w-8",
-                hasStrictCaps && !supporteImages
-                  ? "text-muted-foreground/50 hover:text-destructive"
-                  : "text-muted-foreground hover:text-q-level"
-              )}
-              disabled={enCours || complet || envoiFichier}
-              onClick={() => {
-                if (hasStrictCaps && !supporteImages) {
-                  setMessage(COACH_IMAGES_NON_SUPPORTEES);
-                  toast.error(COACH_IMAGES_NON_SUPPORTEES);
-                  return;
-                }
-                fileInputRef.current?.click();
-              }}
-              title={
-                hasStrictCaps && !supporteImages
-                  ? COACH_IMAGES_NON_SUPPORTEES
-                  : "Joindre une image"
-              }
-              type="button"
-            >
-              {envoiFichier ? (
-                <Spinner label="Chargement de l'image" />
-              ) : (
-                <PaperclipIcon className="size-4" />
-              )}
-            </button>
-
+          <div className="flex flex-col rounded-[28px] border border-border/60 bg-card/80 backdrop-blur-xl shadow-[inset_0_1px_0_var(--md-highlight),var(--md-shadow)] transition-all duration-200 focus-within:border-border/90 focus-within:shadow-[inset_0_1px_0_var(--md-highlight),0_4px_24px_-4px_oklch(0_0_0/0.14)]">
             <Textarea
-              className="max-h-28 min-h-9 flex-1 resize-none border-0 bg-transparent py-2 text-sm text-foreground shadow-none placeholder:text-muted-foreground focus:ring-0 focus:outline-none"
+              className="max-h-36 min-h-[48px] w-full resize-none border-0 bg-transparent px-4 pt-3 pb-1.5 text-[15px] md:text-[13.5px] leading-relaxed text-foreground shadow-none placeholder:text-muted-foreground/45 focus:ring-0 focus:outline-none focus-visible:outline-none focus-visible:ring-0 no-scrollbar"
               disabled={enCours || complet}
               id="quizzly-coach-saisie"
               maxLength={2000}
@@ -1082,34 +1069,87 @@ export function CoachQuizzly({
                 }
               }}
               onPaste={handlePaste}
-              placeholder="Écris au Coach"
+              placeholder="Poser une question au Coach"
+              ref={textareaRef}
               rows={1}
               value={brouillon}
             />
 
-            <Button
-              className={cn(
-                "flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl px-4 text-xs font-medium sm:min-h-8",
-                (brouillon.trim().length > 0 || piecesJointes.length > 0) &&
-                  !enCours &&
-                  !complet &&
-                  !envoiFichier
-                  ? "cursor-pointer bg-q-level text-q-on hover:opacity-90"
-                  : "cursor-not-allowed bg-muted text-muted-foreground"
+            <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-0">
+              <div className="flex items-center gap-1">
+                <button
+                  aria-label="Joindre une image"
+                  className={cn(
+                    "shrink-0 flex size-8 items-center justify-center rounded-full transition-colors cursor-pointer",
+                    hasStrictCaps && !supporteImages
+                      ? "text-muted-foreground/50 hover:text-destructive"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                  disabled={enCours || complet || envoiFichier}
+                  onClick={() => {
+                    if (hasStrictCaps && !supporteImages) {
+                      setMessage(COACH_IMAGES_NON_SUPPORTEES);
+                      toast.error(COACH_IMAGES_NON_SUPPORTEES);
+                      return;
+                    }
+                    fileInputRef.current?.click();
+                  }}
+                  title={
+                    hasStrictCaps && !supporteImages
+                      ? COACH_IMAGES_NON_SUPPORTEES
+                      : "Joindre une image"
+                  }
+                  type="button"
+                >
+                  {envoiFichier ? (
+                    <Spinner label="Chargement de l'image" />
+                  ) : (
+                    <PaperclipIcon className="size-4" />
+                  )}
+                </button>
+                <VoiceRecorderButton
+                  input={brouillon}
+                  setInput={setBrouillon}
+                  textareaRef={textareaRef}
+                />
+              </div>
+
+              {enCours ? (
+                <Button
+                  aria-label="Arrêter la génération"
+                  className="h-8 w-8 rounded-full bg-foreground p-1 text-background transition-all duration-200 hover:opacity-85 active:scale-95"
+                  onClick={() => abandon.current?.abort()}
+                  title="Arrêter la génération"
+                  type="button"
+                >
+                  <StopIcon size={14} />
+                </Button>
+              ) : (
+                <Button
+                  aria-label="Envoyer le message"
+                  className={cn(
+                    "h-8 w-8 rounded-full p-0 transition-all duration-200",
+                    (brouillon.trim().length > 0 || piecesJointes.length > 0) &&
+                      !complet &&
+                      !envoiFichier
+                      ? "cursor-pointer bg-foreground text-background hover:opacity-85 active:scale-95"
+                      : "cursor-not-allowed bg-muted text-muted-foreground/25"
+                  )}
+                  disabled={
+                    complet ||
+                    envoiFichier ||
+                    (brouillon.trim().length === 0 &&
+                      piecesJointes.length === 0)
+                  }
+                  size="sm"
+                  title="Envoyer le message"
+                  type="submit"
+                  variant="solid"
+                >
+                  <ArrowUpIcon className="size-4" />
+                </Button>
               )}
-              disabled={
-                enCours ||
-                complet ||
-                envoiFichier ||
-                (brouillon.trim().length === 0 && piecesJointes.length === 0)
-              }
-              size="sm"
-              type="submit"
-              variant="solid"
-            >
-              <SendIcon className="size-3.5" />
-              <span>Envoyer</span>
-            </Button>
+            </div>
           </div>
 
           {hasStrictCaps && !supporteImages ? (

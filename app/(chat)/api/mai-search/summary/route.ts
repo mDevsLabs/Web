@@ -246,7 +246,7 @@ export async function POST(request: Request) {
                   ? "la prépublication arXiv"
                   : "le site web";
 
-      systemPrompt = `Tu es mAI Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
+      systemPrompt = `Tu es Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
 Tu accompagnes l'utilisateur au sujet d'une ressource (${typeLabel}) fournie dans le message utilisateur.
 
 ${UNTRUSTED_SYSTEM_NOTICE}
@@ -293,7 +293,7 @@ Consignes de réponse et d'outils :
         })
         .join("\n\n");
 
-      systemPrompt = `Tu es le moteur d'intelligence mAI Search.
+      systemPrompt = `Tu es le moteur d'intelligence Search.
 Ton rôle est de fournir un résumé clair, objectif et sourcé à partir des extraits fournis.
 Langue : Français.
 ${lengthInstruction}

@@ -445,6 +445,38 @@ export async function regenerateSkillShareId({
   return updated ?? null;
 }
 
+async function runSetSkillEnabled(
+  database: Awaited<ReturnType<typeof getDb>> | ReturnType<typeof getHttpDb>,
+  {
+    id,
+    isEnabled,
+    userId,
+  }: {
+    id: string;
+    isEnabled: boolean;
+    userId: string;
+  }
+) {
+  try {
+    const [updated] = await database
+      .update(skill)
+      .set({
+        isEnabled,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(skill.id, id), eq(skill.userId, userId)))
+      .returning();
+    return updated ?? null;
+  } catch (error) {
+    // Repli sur schéma pré-0123 si la colonne `isEnabled` manque encore.
+    if (findSqlState(error) !== "42703") {
+      throw error;
+    }
+    const existing = await getSkillById({ id, userId });
+    return existing ? { ...existing, isEnabled } : null;
+  }
+}
+
 export async function setSkillEnabled({
   id,
   isEnabled,
@@ -454,16 +486,15 @@ export async function setSkillEnabled({
   isEnabled: boolean;
   userId: string;
 }) {
-  const database = await getDb();
-  const [updated] = await database
-    .update(skill)
-    .set({
-      isEnabled,
-      updatedAt: new Date(),
-    })
-    .where(and(eq(skill.id, id), eq(skill.userId, userId)))
-    .returning();
-  return updated ?? null;
+  try {
+    const database = await getDb();
+    return await runSetSkillEnabled(database, { id, isEnabled, userId });
+  } catch (error) {
+    if (findSqlState(error) !== null) {
+      throw error;
+    }
+    return await runSetSkillEnabled(getHttpDb(), { id, isEnabled, userId });
+  }
 }
 
 export async function togglePinSkill({

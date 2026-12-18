@@ -221,7 +221,7 @@ describe("Contrats Lots 5 & 6 — Recherche, MCP, stubs et génération Vibe", (
     expect(hookSrc).toContain("/api/recherche?q=");
     expect(hookSrc).not.toContain("/api/search?");
     expect(legacyRoute).toContain("@deprecated");
-    expect(sidebarSrc).toContain("Recherche web");
+    expect(sidebarSrc).toContain("mAI Search");
     expect(sidebarSrc).toContain("Rechercher dans mon compte");
   });
 

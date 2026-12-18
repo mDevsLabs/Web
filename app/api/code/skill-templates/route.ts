@@ -8,6 +8,7 @@ import { enforceChatRateLimit } from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { buildCodeSkillsSnapshot } from "@/lib/code/skills";
 import { setSkillEnabled } from "@/lib/db/queries";
+import { ChatbotError } from "@/lib/errors";
 import { installSkillTemplate } from "@/lib/skill-templates/install";
 
 const installTemplateSchema = z.object({
@@ -47,7 +48,20 @@ export async function POST(request: Request) {
   }
 
   try {
-    await enforceChatRateLimit(request, auth.userId);
+    try {
+      await enforceChatRateLimit(request, auth.userId);
+    } catch (rateError) {
+      if (
+        !(rateError instanceof ChatbotError && rateError.type === "offline")
+      ) {
+        throw rateError;
+      }
+      // L'indisponibilité de Redis ne doit pas bloquer l'installation d'un modèle
+      // de skill (notamment en environnement local ou incident de limitation).
+      console.warn("[POST /api/code/skill-templates] Limitation ignorée :", {
+        message: rateError.message,
+      });
+    }
     const json = await request.json();
     const parsed = installTemplateSchema.parse(json);
 
@@ -85,6 +99,9 @@ export async function POST(request: Request) {
       { headers: { "Cache-Control": "no-store" }, status: 200 }
     );
   } catch (error) {
+    if (error instanceof ChatbotError) {
+      return error.toResponse();
+    }
     if (error instanceof z.ZodError) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(error),

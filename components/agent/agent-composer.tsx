@@ -100,7 +100,6 @@ const ONE_SHOT_CHIP_META: Partial<
   forceWeb: { icon: GlobeIcon, label: "Recherche Web" },
   imageEnabled: { icon: ImageIcon, label: "Créer une image" },
   memoryEnabled: { icon: BrainIcon, label: "Mémoire" },
-  tasksEnabled: { icon: ListChecksIcon, label: "Tâches" },
 };
 
 export function AgentComposer({
@@ -114,6 +113,7 @@ export function AgentComposer({
   defaultReasoningLevel = DEFAULT_REASONING_LEVEL,
   flags,
   isRunning,
+  mode = "agent",
   modelId,
   modelIsCompatible = true,
   models,
@@ -132,6 +132,7 @@ export function AgentComposer({
   defaultReasoningLevel?: ReasoningLevel;
   flags: AgentFlags;
   isRunning: boolean;
+  mode?: "agent" | "plan";
   modelId: string;
   modelIsCompatible?: boolean;
   models: SharedModel[];
@@ -372,11 +373,10 @@ export function AgentComposer({
           toast.success("Recherche Web activée pour la prochaine tâche.");
           return;
         case "tasks":
-          onOptionsChange({ tasksEnabled: !options.tasksEnabled });
-          toast.success(
-            options.tasksEnabled
-              ? "Option Tâches désactivée."
-              : "Agent concevra d'abord un plan de tâches."
+          toast.info(
+            mode === "plan"
+              ? "Tâches est activé en permanence en mode Plan."
+              : "Le mode Tâches est désormais dédié au mode Plan."
           );
           return;
         default:
@@ -439,14 +439,7 @@ export function AgentComposer({
           );
       }
     },
-    [
-      onOptionsChange,
-      onSlashSideEffect,
-      options.tasksEnabled,
-      resolvedTheme,
-      router,
-      setTheme,
-    ]
+    [mode, onOptionsChange, onSlashSideEffect, resolvedTheme, router, setTheme]
   );
 
   // Triggers @ et / : la logique (détection, navigation clavier, insertion de
@@ -596,6 +589,12 @@ export function AgentComposer({
       // Entrées one-shot : toggle de l'option correspondante, sans panneau.
       switch (id) {
         case "audio":
+          if (mode === "plan") {
+            toast.info(
+              "Création audio indisponible en mode Plan (lecture seule)."
+            );
+            return;
+          }
           onOptionsChange({ audioEnabled: !options.audioEnabled });
           toast.success(
             options.audioEnabled
@@ -604,6 +603,12 @@ export function AgentComposer({
           );
           return;
         case "image":
+          if (mode === "plan") {
+            toast.info(
+              "Création d'image indisponible en mode Plan (lecture seule)."
+            );
+            return;
+          }
           onOptionsChange({ imageEnabled: !options.imageEnabled });
           toast.success(
             options.imageEnabled
@@ -612,19 +617,17 @@ export function AgentComposer({
           );
           return;
         case "memory":
+          if (mode === "plan") {
+            toast.info(
+              "Mémoire en écriture indisponible en mode Plan (lecture seule)."
+            );
+            return;
+          }
           onOptionsChange({ memoryEnabled: !options.memoryEnabled });
           toast.success(
             options.memoryEnabled
               ? "Mémoire désactivée."
               : "Mémoire activée pour la prochaine tâche."
-          );
-          return;
-        case "tasks":
-          onOptionsChange({ tasksEnabled: !options.tasksEnabled });
-          toast.success(
-            options.tasksEnabled
-              ? "Option Tâches désactivée."
-              : "Agent concevra d'abord un plan de tâches."
           );
           return;
         case "web":
@@ -665,12 +668,12 @@ export function AgentComposer({
       attachments.length,
       fileInputRef,
       maxFiles,
+      mode,
       onOptionsChange,
       options.audioEnabled,
       options.forceWeb,
       options.imageEnabled,
       options.memoryEnabled,
-      options.tasksEnabled,
       supportsFiles,
     ]
   );
@@ -779,9 +782,18 @@ export function AgentComposer({
         <ComposerActionsRow className="px-1 pb-1">
           <div className="flex min-w-0 items-center gap-1">
             <AgentPlusMenu
+              activeIds={{
+                audio: options.audioEnabled,
+                image: options.imageEnabled,
+                memory: options.memoryEnabled,
+                project: Boolean(project),
+                tools: options.toolMode !== "auto",
+                web: options.forceWeb,
+              }}
               availability={{
                 capabilities,
                 flags,
+                mode,
               }}
               disabled={isRunning}
               onSelect={handleAction}
@@ -828,8 +840,18 @@ export function AgentComposer({
         </ComposerActionsRow>
       </ComposerShell>
 
-      {activeOneShotChips.length > 0 ? (
+      {mode === "plan" || activeOneShotChips.length > 0 ? (
         <div className="flex flex-wrap items-center gap-1.5 px-1">
+          {mode === "plan" ? (
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-[11px] font-medium text-primary"
+              data-testid="plan-tasks-locked-chip"
+              title="Le mode Tâches est toujours actif et non désactivable en mode Plan."
+            >
+              <ListChecksIcon className="size-3" />
+              Tâches
+            </span>
+          ) : null}
           {activeOneShotChips.map(([key, meta]) => {
             const Icon = meta.icon;
             return (

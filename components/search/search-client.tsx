@@ -796,7 +796,7 @@ export function SearchClient() {
 
   const handleSendToChat = () => {
     if (!submittedQuery || !activeSummary.summary) return;
-    const prefilled = `Bonjour mAI, voici ce que j'ai trouvé sur mAI Search pour ma recherche "${submittedQuery}" :
+    const prefilled = `Bonjour mAI, voici ce que j'ai trouvé sur Search pour ma recherche "${submittedQuery}" :
 
 ${activeSummary.summary}
 

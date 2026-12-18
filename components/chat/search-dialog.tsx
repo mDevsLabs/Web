@@ -498,7 +498,7 @@ export function SearchDialog() {
                 onClick={() => setOpen(false)}
               >
                 <GlobeIcon className="size-3" />
-                Recherche web
+                mAI Search
               </Link>
               <span>↵ ouvrir • esc fermer</span>
             </div>

@@ -15,6 +15,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { ActiveChatProvider } from "@/hooks/use-active-chat";
 import { AgentModeProvider } from "@/hooks/use-agent-mode";
 import { SharedDraftProvider } from "@/hooks/use-shared-draft";
+import { isAgentMode } from "@/lib/agent/channel";
 import { getMaiUser, readMaiSessionCookie } from "@/lib/auth/session";
 import { isDevNoAiEnabled, isDevPreviewEnabled } from "@/lib/dev/preview";
 import { EconomyProvider } from "@/lib/resources/economy";
@@ -77,10 +78,9 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
     ? decodeURIComponent(rawAgentCookie)
     : undefined;
   const rawAgentModeCookie = cookieStore.get("agent-mode")?.value;
-  const initialAgentMode =
-    rawAgentModeCookie === "agent" || rawAgentModeCookie === "chat"
-      ? rawAgentModeCookie
-      : undefined;
+  const initialAgentMode = isAgentMode(rawAgentModeCookie)
+    ? rawAgentModeCookie
+    : undefined;
 
   return (
     <SidebarProvider defaultOpen={!isCollapsed}>
@@ -110,7 +110,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
               */}
               <ChatHost />
               <div className="flex flex-1 flex-col">
-                <div className="flex-1">{children}</div>
+                <div className="flex flex-1 flex-col">{children}</div>
               </div>
               <OnboardingTutorial />
               <NotificationPermissionGate />

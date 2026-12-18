@@ -622,13 +622,13 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 4. Recherche web : mAI Search (moteur de recherche You.com & résumé IA) */}
+                {/* 4. mAI Search (moteur de recherche web & résumé IA) */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     isActive={isSearchActive}
-                    tooltip="Recherche web (mAI Search)"
+                    tooltip="Search"
                   >
                     <Link
                       data-onboarding="nav-search"
@@ -636,7 +636,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <SearchIcon className="size-4" />
-                      <span>Recherche web</span>
+                      <span>Search</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -689,16 +689,16 @@ export function AppSidebar({
                       isToolsActive &&
                         "bg-sidebar-accent font-semibold text-sidebar-foreground"
                     )}
-                    tooltip="Applications (Plugins, MCP & Skills)"
+                    tooltip="Tools (Plugins, MCP & Skills)"
                   >
                     <Link
-                      aria-label="Applications (Plugins, MCP & Skills)"
+                      aria-label="Tools (Plugins, MCP & Skills)"
                       data-onboarding="nav-tools"
                       href="/tools"
                       onClick={handleNavClick}
                     >
                       <PuzzleIcon className="size-4" />
-                      <span>Applications</span>
+                      <span>Tools</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

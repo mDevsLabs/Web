@@ -270,7 +270,7 @@ export function ChatShell() {
             </div>
           </div>
         ) : null}
-        <AgentShell />
+        <AgentShell onBlockedAgentSelect={handleBlockedAgentSelect} />
         <AgentUpgradeDialog
           onOpenChange={setAgentUpgradeOpen}
           open={agentUpgradeOpen}

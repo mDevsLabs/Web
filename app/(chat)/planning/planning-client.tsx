@@ -433,7 +433,7 @@ export function PlanningClient({
             </p>
             <p className="text-muted-foreground mt-0.5">
               Compose chaque matin une Page unique regroupant vos tâches du
-              jour, vos veilles mAI Search, votre mémoire et vos quêtes Quizzly.
+              jour, vos veilles Search, votre mémoire et vos quêtes Quizzly.
             </p>
           </div>
           <div className="flex items-center gap-2">

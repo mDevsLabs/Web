@@ -52,7 +52,7 @@ export async function GET(request: Request) {
   } catch (error) {
     logError("GET /api/tools/catalog", error);
     return errorResponse("internal_error", {
-      message: "Impossible de charger le catalogue mAI Tools.",
+      message: "Impossible de charger le catalogue Tools.",
     });
   }
 }

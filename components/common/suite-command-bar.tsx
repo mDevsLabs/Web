@@ -257,14 +257,14 @@ const MAI_SUITE_APPS = [
     href: "/tools",
     icon: FolderKanbanIcon,
     id: "app-tools",
-    title: "mAI Tools",
+    title: "Tools",
   },
   {
     description: "Moteur de recherche web avec synthèse IA",
     href: "/search",
     icon: GlobeIcon,
     id: "app-search",
-    title: "Recherche web (mAI Search)",
+    title: "Search",
   },
   {
     description: "Conversations, fichiers, projets, skills, bots et outils",
@@ -522,16 +522,16 @@ export function SuiteCommandBar({
               </CommandItem>
               <CommandItem
                 className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
-                keywords={[cleanQuery, "web", "internet", "mAI Search"]}
+                keywords={[cleanQuery, "web", "internet", "Search"]}
                 onSelect={() =>
                   handleSelect(`/search?q=${encodeURIComponent(cleanQuery)}`)
                 }
               >
                 <GlobeIcon className="size-4 text-primary" />
                 <span>
-                  Chercher « <strong>{cleanQuery}</strong> » sur le Web
+                  Chercher « <strong>{cleanQuery}</strong> » avec Search
                 </span>
-                <CommandShortcut>Recherche web</CommandShortcut>
+                <CommandShortcut>Search</CommandShortcut>
               </CommandItem>
             </CommandGroup>
           </>

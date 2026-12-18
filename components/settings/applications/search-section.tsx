@@ -150,7 +150,7 @@ export function SearchSettingsSection({
           </span>
           <div>
             <h3 className="text-base sm:text-lg font-bold text-foreground">
-              Recherche &amp; mAI Search
+              Recherche &amp; Search
             </h3>
             <p className="text-xs text-muted-foreground">
               Langue, modèle de synthèse, volume de résultats, sources
@@ -165,8 +165,8 @@ export function SearchSettingsSection({
 
       <div className="surface-card flex flex-col gap-4 p-5 scroll-mt-24">
         <p className="text-xs text-muted-foreground">
-          Ces réglages s'appliquent à toutes vos recherches mAI Search, depuis
-          la page de recherche comme depuis les outils d'IA. Le serveur les
+          Ces réglages s'appliquent à toutes vos recherches Search, depuis la
+          page de recherche comme depuis les outils d'IA. Le serveur les
           applique: une recherche ne peut pas les contourner.
         </p>
 
@@ -314,8 +314,8 @@ export function SearchSettingsSection({
             source="chat"
           />
           <span className="text-[10px] text-muted-foreground">
-            Utilisé pour générer les synthèses et les suivis dans mAI Search,
-            dans la limite des modèles autorisés par votre forfait.
+            Utilisé pour générer les synthèses et les suivis dans Search, dans
+            la limite des modèles autorisés par votre forfait.
           </span>
         </div>
 

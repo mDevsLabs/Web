@@ -260,7 +260,7 @@ function SettingsPageInner() {
           { id: "vibe-feed", label: "↳ Fil & Modération" },
           { id: "vibe-privacy", label: "↳ Confidentialité" },
           { id: "vibe-circle", label: "↳ Cercle Privé" },
-          { id: "search", label: "Recherche — mAI Search" },
+          { id: "search", label: "Recherche — Search" },
           { id: "blackline", label: "Blackline — Jeu 3D" },
           { id: "blackline-graphics", label: "↳ Image & Énergie" },
           { id: "blackline-gameplay", label: "↳ Caméra, Visée & Jeu" },
