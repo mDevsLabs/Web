@@ -32,6 +32,7 @@ export function installLandscapeGuard(mobile:boolean,app:HTMLElement,getGame:()=
     const blocked = inActiveSession && landscapeBlocked(mobile);
     layer.hidden = !blocked;
     app.inert = blocked;
+    if (blocked && button && typeof button.focus === 'function') button.focus({ preventScroll: true });
     // Après clearRoot(), la racine n'existe plus : ne pas lever depuis une
     // closure d'écouteur qui a survécu au démontage.
     if (isMounted()) toggleRootClass('portrait-blocked', blocked);

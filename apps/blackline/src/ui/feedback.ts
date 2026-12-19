@@ -15,6 +15,7 @@ import type { DistrictId, MatchResult, Vec3 } from '../types.ts';
 import { weaponById } from '../types.ts';
 import { icon } from '../ui/icons.ts';
 import { escape } from './format.ts';
+import { installModalFocusTrap } from './modal-focus.ts';
 import { resultMarkup } from './result-screen.ts';
 
 export { icon } from '../ui/icons.ts';
@@ -73,6 +74,11 @@ export function showPause(this:UI):void{
   this.app.querySelector('#pause-layer')?.remove();
   const isBW=this.game?.config.mode==='blackworld';
   const layer=document.createElement('div');layer.id='pause-layer';layer.className='pause-layer';
+  // BL-86 : attributs ARIA dialog + focus initial sur Reprendre + piège Tab.
+  layer.setAttribute('role','dialog');
+  layer.setAttribute('aria-modal','true');
+  layer.setAttribute('aria-label','Menu Pause');
+  layer.tabIndex=-1;
   const b=this.settings.bindings;
   const moveKeys=`${keyLabel(b?.forward?.[0]??'KeyZ')}${keyLabel(b?.left?.[0]??'KeyQ')}${keyLabel(b?.back?.[0]??'KeyS')}${keyLabel(b?.right?.[0]??'KeyD')}`;
   const sprintKey=keyLabel(b?.sprint?.[0]??'ShiftLeft');
@@ -87,7 +93,9 @@ export function showPause(this:UI):void{
     : `<span><kbd>${escape(moveKeys)} / ${escape(sprintKey)}</kbd> BOUGER / SPRINT</span><span><kbd>${escape(jumpKey)} / ${escape(crouchKeys)}</kbd> SAUTER / ACCROUPIR (GLISSER)</span><span><kbd>${escape(interactKey)}</kbd> INTERAGIR</span><span>${isBW?`<kbd>${escape(missionsKey)} / M</kbd> MISSIONS, QUÊTES &amp; CARTE`:`<kbd>${escape(reloadKey)} / ${escape(grenadeKey)}</kbd> RECHARGER / GRENADE`}</span>`;
   layer.innerHTML=`<div class="pause-card"><div class="eyebrow"><span class="line"></span> ${isBW?'BLACKWORLD · BLACKOWL':'OPÉRATION SUSPENDUE'}</div><h2>PAUSE<span>.</span></h2><p>${isBW?'Votre progression dans Blackowl, vos missions et vos BW sont sauvegardés automatiquement.':'Le terrain vous attend. La reprise fonctionne aussi sans capture de souris.'}</p><button type="button" class="primary-button" id="resume">REPRENDRE ${icon('play')}</button><button type="button" class="secondary-button" id="pause-respawn">RÉAPPARAÎTRE (DÉBLOQUER)</button>${isBW?difficultyPickerMarkup(this.profile.blackworld?.difficulty,true):''}${qualityPickerMarkup(this.settings.quality,this.mobile,this.settings.renderResolution,this.settings.renderHeight??1080,this.settings.gtaoQuality??'half')}${isBW?`<button type="button" class="secondary-button" id="pause-missions">${this.mobile?'MISSIONS & CONTRATS':`MISSIONS & CONTRATS [${escape(missionsKey)}]`}</button><button type="button" class="secondary-button" id="pause-quests">QUÊTES &amp; RÉCOMPENSES</button><button type="button" class="secondary-button" id="pause-map">${this.mobile?'CARTE DE BLACKOWL':'CARTE DE BLACKOWL [M]'}</button>`:''}<button type="button" class="text-button" id="quit">${isBW?'RETOUR AU MENU BLACKWORLD':'QUITTER L’OPÉRATION'} ${icon('arrow')}</button><div class="pause-help">${helpHtml}</div></div>`;
   this.app.appendChild(layer);
-  layer.querySelector<HTMLButtonElement>('#resume')!.onclick=()=>this.game?.resume();
+  const pauseTrap = installModalFocusTrap(layer);
+  layer.querySelector<HTMLButtonElement>('#resume')!.focus({preventScroll:true});
+  layer.querySelector<HTMLButtonElement>('#resume')!.onclick=()=>{pauseTrap.dispose();this.game?.resume();};
   layer.querySelector<HTMLButtonElement>('#pause-respawn')?.addEventListener('click',()=>{
     layer.remove();
     this.game?.respawnPlayer();
