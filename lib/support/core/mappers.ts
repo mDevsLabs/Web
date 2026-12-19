@@ -56,6 +56,11 @@ export type SupportServiceDeps = {
   appUrl: string;
   /** Construit l'URL de téléchargement vérifiée d'une pièce jointe. */
   buildAttachmentUrl: (attachmentId: string) => string;
+  /** Suppression best-effort immédiate d'un objet (doublée par l'outbox durable). */
+  deleteStorageObject?: (params: {
+    fileKey: string;
+    fileUrl?: string;
+  }) => Promise<boolean>;
   sendCreatedEmail?: (params: {
     appUrl: string;
     ticket: SupportTicketEmailPayload;

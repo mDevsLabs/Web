@@ -115,6 +115,29 @@ function shellQuote(arg: string): string {
   return `'${arg.replace(/'/g, `'\\''`)}'`;
 }
 
+/**
+ * Prépare un préambule shell idempotent pour les opérations hôtes sur la VM :
+ * - `$PRIV` vaut `""` si l'utilisateur `exec` est déjà root (`id -u = 0`),
+ *   `"sudo -n"` si `sudo` sans mot de passe est disponible, sinon `""`.
+ * - `$DOCKER` utilise `docker` directement s'il répond, sinon `sudo -n docker`.
+ *
+ * Cela évite les refus de permission lorsque le démon `exec` Instabox ne
+ * tourne pas en root alors que `/data/may-computer/workspaces` est `700 root`.
+ */
+export function buildHostPrivilegePrelude(): string {
+  return [
+    'PRIV=""',
+    'if [ "$(id -u 2>/dev/null || echo 1000)" != "0" ] && command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then PRIV="sudo -n"; fi',
+    'DOCKER="docker"',
+    'if ! docker info >/dev/null 2>&1 && [ -n "$PRIV" ]; then DOCKER="$PRIV docker"; fi',
+  ].join(" ; ");
+}
+
+/** Enveloppe une commande hôte unique avec la détection automatique `root` / `sudo -n`. */
+export function wrapHostCommandWithPrivilege(command: string): string {
+  return `${buildHostPrivilegePrelude()} ; ${command}`;
+}
+
 export async function getActiveOrQueuedSessionForUser(
   userId: string
 ): Promise<typeof mayComputerSession.$inferSelect | null> {
@@ -269,17 +292,22 @@ export async function startIsolatedUserContainer(params: {
   await prevLock;
 
   try {
-    // Prépare le dossier /workspace avec droits 1000:1000 et vérifie le réseau isolé
+    // Prépare le dossier /workspace avec droits 1000:1000 et vérifie le réseau isolé.
+    // Gère aussi les environnements où `exec` tourne en non-root (via `sudo -n`
+    // si disponible) et tolère un `chown` déjà conforme pour éviter les faux
+    // refus de permission.
     const runArgs = buildIsolatedContainerRunArgs({
       containerName,
       hostWorkspaceDir: hostDir,
     });
     const prepCmd = [
-      `mkdir -p ${shellQuote(hostDir)}`,
-      `chown 1000:1000 ${shellQuote(hostDir)}`,
-      `chmod 700 ${shellQuote(hostDir)}`,
-      `if ! docker ps -q --filter ${shellQuote(`name=^/${containerName}$`)} | grep -q .; then docker rm -f ${shellQuote(containerName)} >/dev/null 2>&1 || true; docker ${runArgs.map(shellQuote).join(" ")}; fi`,
-      `docker exec ${shellQuote(containerName)} mkdir -p /tmp/home`,
+      buildHostPrivilegePrelude(),
+      `HOST_DIR=${shellQuote(hostDir)}`,
+      `($PRIV mkdir -p "$HOST_DIR" 2>/dev/null || mkdir -p "$HOST_DIR")`,
+      `($PRIV chown 1000:1000 "$HOST_DIR" 2>/dev/null || [ "$(stat -c %u:%g "$HOST_DIR" 2>/dev/null || echo "")" = "1000:1000" ] || [ "$(id -u 2>/dev/null || echo "")" = "1000" ])`,
+      `($PRIV chmod 700 "$HOST_DIR" 2>/dev/null || chmod 700 "$HOST_DIR" 2>/dev/null || true)`,
+      `if ! $DOCKER ps -q --filter ${shellQuote(`name=^/${containerName}$`)} | grep -q .; then $DOCKER rm -f ${shellQuote(containerName)} >/dev/null 2>&1 || true; $DOCKER ${runArgs.map(shellQuote).join(" ")}; fi`,
+      `$DOCKER exec ${shellQuote(containerName)} mkdir -p /tmp/home`,
     ].join(" && ");
 
     const res = await client.exec(
@@ -288,8 +316,23 @@ export async function startIsolatedUserContainer(params: {
       { timeoutMs: 45_000 }
     );
     if (res.exitCode !== 0) {
+      const detail = res.stderr.trim() || res.stdout.trim();
+      console.warn(
+        `[may-computer] Échec startIsolatedUserContainer (exit=${res.exitCode}): ${detail.slice(0, 300)}`
+      );
+      await recordMayAuditEvent({
+        action: "computer_session_started",
+        detail: {
+          exitCode: res.exitCode,
+          stage: "prep_container",
+          stderr: detail.slice(0, 240),
+        },
+        runId: params.runId ?? null,
+        status: "failed",
+        userId: params.userId,
+      }).catch(() => {});
       throw new Error(
-        res.stderr.trim() || "Impossible de démarrer l'environnement isolé."
+        detail || "Impossible de démarrer l'environnement isolé."
       );
     }
 
@@ -377,7 +420,9 @@ export async function stopUserComputerContainer(params: {
       .exec(
         vmId,
         {
-          cmd: `docker rm -f ${shellQuote(containerName)} >/dev/null 2>&1 || true`,
+          cmd: wrapHostCommandWithPrivilege(
+            `$DOCKER rm -f ${shellQuote(containerName)} >/dev/null 2>&1 || true`
+          ),
         },
         { timeoutMs: 20_000 }
       )
@@ -561,7 +606,9 @@ export async function execInUserContainer(params: {
   const client = params.client ?? createInstaboxVmClient();
   const vmId = await resolveSharedMayVmId(client);
   const containerName = containerNameForUser(params.userId);
-  const wrapped = `docker exec -u 1000:1000 -w /workspace ${shellQuote(containerName)} sh -lc ${shellQuote(params.cmd)}`;
+  const wrapped = wrapHostCommandWithPrivilege(
+    `$DOCKER exec -u 1000:1000 -w /workspace ${shellQuote(containerName)} sh -lc ${shellQuote(params.cmd)}`
+  );
   return client.exec(
     vmId,
     { cmd: wrapped },

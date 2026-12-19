@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomInt } from "node:crypto";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { dbReady, getDb } from "@/lib/db/queries";
 import {
@@ -9,16 +10,21 @@ import {
   quizzlyClassroomMember,
   quizzlyLeagueSeat,
 } from "@/lib/db/schema";
+import { corrigerQuiz } from "@/lib/quizzly/grade";
 import { obtenirQuiz } from "@/lib/quizzly/load";
 import { portraitsPour } from "@/lib/quizzly/portraits";
 import type { SchoolYear } from "@/lib/quizzly/program";
 import { jourParis, semaineIso } from "@/lib/quizzly/rules";
+import type { SubmittedAnswer } from "@/lib/quizzly/schema";
 
-function genererCodeClasse(): string {
+const INVITE_CODE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+export function genererCodeClasse(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let suffix = "";
-  for (let i = 0; i < 6; i += 1) {
-    suffix += chars[Math.floor(Math.random() * chars.length)] ?? "C";
+  // 10 caractères CSPRNG sur alphabet de 32 → 50 bits d'entropie ; tient dans varchar(16).
+  for (let i = 0; i < 10; i += 1) {
+    suffix += chars[randomInt(0, chars.length)] ?? "C";
   }
   return `CLS-${suffix}`;
 }
@@ -117,6 +123,7 @@ export async function listerClasses(userId: string) {
       assignments: devoirs,
       id: c.id,
       inviteCode: c.inviteCode,
+      inviteExpiresAt: c.inviteExpiresAt?.toISOString() ?? null,
       members,
       name: c.name,
       role: myRole,
@@ -133,10 +140,12 @@ export async function creerClasse(params: {
   await dbReady();
   const db = getDb();
   const inviteCode = genererCodeClasse();
+  const inviteExpiresAt = new Date(Date.now() + INVITE_CODE_TTL_MS);
   const [created] = await db
     .insert(quizzlyClassroom)
     .values({
       inviteCode,
+      inviteExpiresAt,
       name: params.name.trim().slice(0, 120),
       schoolYear: params.schoolYear,
       teacherId: params.teacherId,
@@ -156,6 +165,52 @@ export async function creerClasse(params: {
   return created ?? null;
 }
 
+export async function rotationCodeClasse(
+  teacherId: string,
+  classroomId: string
+): Promise<
+  | { inviteCode: string; inviteExpiresAt: string; ok: true }
+  | { message: string; ok: false }
+> {
+  await dbReady();
+  const db = getDb();
+  const [member] = await db
+    .select()
+    .from(quizzlyClassroomMember)
+    .where(
+      and(
+        eq(quizzlyClassroomMember.classroomId, classroomId),
+        eq(quizzlyClassroomMember.userId, teacherId),
+        eq(quizzlyClassroomMember.role, "teacher")
+      )
+    )
+    .limit(1);
+  if (!member) {
+    return {
+      message: "Seul l'enseignant de la classe peut renouveler le code.",
+      ok: false,
+    };
+  }
+  const inviteCode = genererCodeClasse();
+  const inviteExpiresAt = new Date(Date.now() + INVITE_CODE_TTL_MS);
+  const [updated] = await db
+    .update(quizzlyClassroom)
+    .set({ inviteCode, inviteExpiresAt })
+    .where(eq(quizzlyClassroom.id, classroomId))
+    .returning({
+      inviteCode: quizzlyClassroom.inviteCode,
+      inviteExpiresAt: quizzlyClassroom.inviteExpiresAt,
+    });
+  if (!updated) {
+    return { message: "Classe introuvable.", ok: false };
+  }
+  return {
+    inviteCode: updated.inviteCode,
+    inviteExpiresAt: (updated.inviteExpiresAt ?? inviteExpiresAt).toISOString(),
+    ok: true,
+  };
+}
+
 export async function rejoindreClasse(
   userId: string,
   inviteCode: string
@@ -170,6 +225,12 @@ export async function rejoindreClasse(
     .limit(1);
   if (!classe) {
     return { message: "Code de classe introuvable.", ok: false };
+  }
+  if (classe.inviteExpiresAt && classe.inviteExpiresAt.getTime() < Date.now()) {
+    return {
+      message: "Ce code d'invitation de classe a expiré.",
+      ok: false,
+    };
   }
   await db
     .insert(quizzlyClassroomMember)
@@ -230,31 +291,198 @@ export async function creerDevoirClasse(params: {
 }
 
 export async function soumettreDevoirClasse(params: {
+  answers: SubmittedAnswer[];
   assignmentId: string;
-  score: number;
-  totalCount: number;
   userId: string;
-}) {
+}): Promise<
+  | { ok: true; score: number; totalCount: number }
+  | {
+      message: string;
+      ok: false;
+      status: "forbidden" | "invalid" | "not_found";
+    }
+> {
   await dbReady();
   const db = getDb();
-  await db
-    .insert(quizzlyAssignmentSubmission)
-    .values({
-      assignmentId: params.assignmentId,
-      completedAt: new Date(),
-      score: params.score,
-      totalCount: Math.max(1, params.totalCount),
-      userId: params.userId,
-    })
-    .onConflictDoUpdate({
-      set: {
-        completedAt: new Date(),
+  return db.transaction(async (tx) => {
+    const [assignment] = await tx
+      .select()
+      .from(quizzlyAssignment)
+      .where(eq(quizzlyAssignment.id, params.assignmentId))
+      .limit(1);
+    if (!assignment) {
+      return {
+        message: "Devoir introuvable.",
+        ok: false as const,
+        status: "not_found" as const,
+      };
+    }
+
+    const [member] = await tx
+      .select({ userId: quizzlyClassroomMember.userId })
+      .from(quizzlyClassroomMember)
+      .where(
+        and(
+          eq(quizzlyClassroomMember.classroomId, assignment.classroomId),
+          eq(quizzlyClassroomMember.userId, params.userId)
+        )
+      )
+      .limit(1);
+    if (!member) {
+      return {
+        message: "Vous n'appartenez pas à la classe de ce devoir.",
+        ok: false as const,
+        status: "forbidden" as const,
+      };
+    }
+
+    const quiz = await obtenirQuiz(assignment.quizId);
+    if (!quiz || quiz.questions.length === 0) {
+      return {
+        message: "Le quiz associé à ce devoir est introuvable.",
+        ok: false as const,
+        status: "invalid" as const,
+      };
+    }
+
+    const grade = corrigerQuiz(quiz.questions, params.answers);
+    const totalCount = Math.max(1, quiz.questions.length);
+    const score = Math.min(totalCount, Math.max(0, grade.correctCount));
+    const now = new Date();
+
+    await tx
+      .insert(quizzlyAssignmentSubmission)
+      .values({
+        assignmentId: assignment.id,
+        completedAt: now,
+        score,
+        totalCount,
+        userId: params.userId,
+      })
+      .onConflictDoUpdate({
+        set: {
+          completedAt: now,
+          score,
+          totalCount,
+        },
+        target: [
+          quizzlyAssignmentSubmission.assignmentId,
+          quizzlyAssignmentSubmission.userId,
+        ],
+      });
+
+    return { ok: true as const, score, totalCount };
+  });
+}
+
+export async function noterDevoirClasseManuel(params: {
+  assignmentId: string;
+  score: number;
+  studentUserId: string;
+  teacherId: string;
+  totalCount: number;
+}): Promise<
+  | { ok: true; score: number; totalCount: number }
+  | {
+      message: string;
+      ok: false;
+      status: "forbidden" | "invalid" | "not_found";
+    }
+> {
+  if (
+    !Number.isInteger(params.totalCount) ||
+    params.totalCount < 1 ||
+    !Number.isInteger(params.score) ||
+    params.score < 0 ||
+    params.score > params.totalCount
+  ) {
+    return {
+      message: "La note doit être comprise entre 0 et le total.",
+      ok: false,
+      status: "invalid",
+    };
+  }
+
+  await dbReady();
+  const db = getDb();
+  return db.transaction(async (tx) => {
+    const [assignment] = await tx
+      .select()
+      .from(quizzlyAssignment)
+      .where(eq(quizzlyAssignment.id, params.assignmentId))
+      .limit(1);
+    if (!assignment) {
+      return {
+        message: "Devoir introuvable.",
+        ok: false as const,
+        status: "not_found" as const,
+      };
+    }
+
+    const [teacher] = await tx
+      .select({ userId: quizzlyClassroomMember.userId })
+      .from(quizzlyClassroomMember)
+      .where(
+        and(
+          eq(quizzlyClassroomMember.classroomId, assignment.classroomId),
+          eq(quizzlyClassroomMember.userId, params.teacherId),
+          eq(quizzlyClassroomMember.role, "teacher")
+        )
+      )
+      .limit(1);
+    if (!teacher) {
+      return {
+        message:
+          "Seul l'enseignant de la classe peut saisir une note manuelle.",
+        ok: false as const,
+        status: "forbidden" as const,
+      };
+    }
+
+    const [student] = await tx
+      .select({ userId: quizzlyClassroomMember.userId })
+      .from(quizzlyClassroomMember)
+      .where(
+        and(
+          eq(quizzlyClassroomMember.classroomId, assignment.classroomId),
+          eq(quizzlyClassroomMember.userId, params.studentUserId)
+        )
+      )
+      .limit(1);
+    if (!student) {
+      return {
+        message: "L'élève ne fait pas partie de cette classe.",
+        ok: false as const,
+        status: "not_found" as const,
+      };
+    }
+
+    const now = new Date();
+    await tx
+      .insert(quizzlyAssignmentSubmission)
+      .values({
+        assignmentId: assignment.id,
+        completedAt: now,
         score: params.score,
-        totalCount: Math.max(1, params.totalCount),
-      },
-      target: [
-        quizzlyAssignmentSubmission.assignmentId,
-        quizzlyAssignmentSubmission.userId,
-      ],
-    });
+        totalCount: params.totalCount,
+        userId: params.studentUserId,
+      })
+      .onConflictDoUpdate({
+        set: {
+          completedAt: now,
+          score: params.score,
+          totalCount: params.totalCount,
+        },
+        target: [
+          quizzlyAssignmentSubmission.assignmentId,
+          quizzlyAssignmentSubmission.userId,
+        ],
+      });
+
+    return {
+      ok: true as const,
+      score: params.score,
+      totalCount: params.totalCount,
+    };
+  });
 }

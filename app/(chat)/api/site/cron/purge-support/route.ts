@@ -2,6 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { AwsClient } from "aws4fetch";
 import { type NextRequest, NextResponse } from "next/server";
 import { timingSafeCompare } from "@/lib/security/timing";
+import { SUPPORT_ATTACHMENT_LIMITS } from "@/lib/support/types";
 
 function getSql() {
   const url = process.env.DATABASE_URL;
@@ -122,6 +123,7 @@ async function deleteStoredObject(
   fileKey: string,
   fileUrl: string
 ): Promise<boolean> {
+  if (fileKey.startsWith("reserving:")) return true;
   const parsed = findNodeForKey(fileKey, fileUrl);
   if (!parsed) return false;
   try {
@@ -209,7 +211,7 @@ export async function GET(req: NextRequest) {
       const rows: any[] = await sql`
         SELECT id::text AS id, file_key, file_url FROM support_ticket_attachments
         WHERE ticket_id IS NULL
-          AND created_at < NOW() - INTERVAL '24 hours'
+          AND created_at < NOW() - make_interval(hours => ${SUPPORT_ATTACHMENT_LIMITS.PENDING_TTL_HOURS})
       `;
       pendingFiles = rows as Array<{
         file_key: string;
@@ -242,12 +244,44 @@ export async function GET(req: NextRequest) {
     }
     const deletedPendingFiles = purgedPendingFiles;
 
+    // 5. C-16 : Outbox durable des suppressions manuelles de tickets (idempotente).
+    let tombstones: Array<{ file_key: string; file_url: string | null }> = [];
+    try {
+      const rows: any[] = await sql`
+        SELECT file_key, file_url FROM support_storage_tombstones
+        ORDER BY created_at ASC
+        LIMIT 200
+      `;
+      tombstones = rows as Array<{ file_key: string; file_url: string | null }>;
+    } catch (e: any) {
+      if (!String(e?.message || "").includes("does not exist")) {
+        console.error("purge tombstones list error", e);
+      }
+    }
+
+    let purgedTombstones = 0;
+    let failedTombstones = 0;
+    for (const t of tombstones) {
+      if (!(await deleteStoredObject(t.file_key, t.file_url ?? ""))) {
+        failedTombstones++;
+        continue;
+      }
+      try {
+        await sql`DELETE FROM support_storage_tombstones WHERE file_key = ${t.file_key}`;
+        purgedTombstones++;
+      } catch (deleteError) {
+        console.error("purge tombstone delete error", deleteError);
+        failedTombstones++;
+      }
+    }
+
     return NextResponse.json({
       checkedAt: new Date().toISOString(),
       deletedPendingFiles,
       deletedTickets: deletedCount,
-      failedFiles: failedFiles + failedPendingFiles,
-      purgedFiles: purgedFiles + purgedPendingFiles,
+      failedFiles: failedFiles + failedPendingFiles + failedTombstones,
+      purgedFiles: purgedFiles + purgedPendingFiles + purgedTombstones,
+      purgedTombstones,
       success: true,
     });
   } catch (err: any) {

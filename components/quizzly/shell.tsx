@@ -197,7 +197,7 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { data, mutate } = useResumeQuizzly();
   const { isTabHidden } = useEconomy();
-  const [maintenant, setMaintenant] = useState(() => Date.now());
+  const [maintenant, setMaintenant] = useState<number | null>(null);
   const [menuOuvert, setMenuOuvert] = useState(false);
   const [niveauMonte, setNiveauMonte] = useState(false);
   const niveauVu = useRef<number | null>(null);
@@ -248,18 +248,24 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
       "QuizzlyWidget"
     ) as typeof pluginWidgetQuizzly;
     if (!pluginWidgetQuizzly?.updateScore) return;
+    const clampInt = (value: unknown, min: number, max: number) => {
+      const n = Number(value);
+      return Number.isFinite(n)
+        ? Math.min(max, Math.max(min, Math.trunc(n)))
+        : min;
+    };
     void pluginWidgetQuizzly
       .updateScore({
-        niveau: data.niveau,
-        streakCount: data.streakCount,
-        weeklyXp: data.weeklyXp,
-        xp: data.xp,
+        niveau: clampInt(data.niveau, 1, 999),
+        streakCount: clampInt(data.streakCount, 0, 100_000),
+        weeklyXp: clampInt(data.weeklyXp, 0, 10_000_000),
+        xp: clampInt(data.xp, 0, 100_000_000),
       })
       .catch(() => undefined);
   }, [data]);
 
   useEffect(() => {
-    if (!data || data.hearts >= HEARTS_MAX) {
+    if (!data || data.hearts >= HEARTS_MAX || maintenant === null) {
       return;
     }
     if (coeursAffiches(data, maintenant) > data.hearts) {
@@ -280,7 +286,11 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
     }
   }, [data]);
 
-  const coeurs = data ? coeursAffiches(data, maintenant) : 0;
+  const coeurs = data
+    ? maintenant === null
+      ? data.hearts
+      : coeursAffiches(data, maintenant)
+    : 0;
 
   // Petit « battement » du cœur quand un cœur est perdu.
   const coeursVus = useRef<number | null>(null);

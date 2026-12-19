@@ -19,7 +19,11 @@ import {
   type InstaboxVmClient,
   resolveSharedMayVmId,
 } from "@/lib/may/computer/instabox-client";
-import { hostWorkspacePathForUser } from "@/lib/may/computer/sessions";
+import {
+  buildHostPrivilegePrelude,
+  hostWorkspacePathForUser,
+  wrapHostCommandWithPrivilege,
+} from "@/lib/may/computer/sessions";
 import { shellQuote } from "@/lib/may/computer/shell";
 
 /**
@@ -41,11 +45,12 @@ export async function runAggressiveCacheCleanup(params?: {
   const vmId = params?.vmId ?? (await resolveSharedMayVmId(client));
 
   const cleanupCmd = [
-    "docker container prune -f >/dev/null 2>&1 || true",
-    "docker builder prune -af >/dev/null 2>&1 || true",
-    "docker volume prune -f >/dev/null 2>&1 || true",
-    "rm -rf /tmp/may-* /var/tmp/may-* /var/cache/apt/archives/*.deb 2>/dev/null || true",
-    "journalctl --vacuum-size=50M >/dev/null 2>&1 || true",
+    buildHostPrivilegePrelude(),
+    "$DOCKER container prune -f >/dev/null 2>&1 || true",
+    "$DOCKER builder prune -af >/dev/null 2>&1 || true",
+    "$DOCKER volume prune -f >/dev/null 2>&1 || true",
+    "$PRIV rm -rf /tmp/may-* /var/tmp/may-* /var/cache/apt/archives/*.deb 2>/dev/null || rm -rf /tmp/may-* /var/tmp/may-* 2>/dev/null || true",
+    "$PRIV journalctl --vacuum-size=50M >/dev/null 2>&1 || true",
   ].join(" ; ");
 
   await client.exec(vmId, { cmd: cleanupCmd }, { timeoutMs: 30_000 });
@@ -88,7 +93,11 @@ export async function evictOldestInactiveWorkspaces(params: {
     await client
       .exec(
         vmId,
-        { cmd: `rm -rf ${shellQuote(hostDir)}` },
+        {
+          cmd: wrapHostCommandWithPrivilege(
+            `($PRIV rm -rf ${shellQuote(hostDir)} 2>/dev/null || rm -rf ${shellQuote(hostDir)})`
+          ),
+        },
         { timeoutMs: 20_000 }
       )
       .catch(() => {});

@@ -3,7 +3,12 @@
 # Contient uniquement : Node.js, Python 3, Chromium headless, playwright-core et outils POSIX.
 # Aucun sudo, aucun secret, aucun cache persistant, utilisateur non-root (uid 1000).
 
-FROM node:22-bookworm-slim
+# C-12 : références paramétrables pour épinglage par digest / versions exactes.
+# En production, fournir NODE_BASE_IMAGE="node:22-bookworm-slim@sha256:<digest>"
+# et PLAYWRIGHT_CORE_VERSION="<x.y.z>" (aucune résolution flottante implicite).
+ARG NODE_BASE_IMAGE=node:22-bookworm-slim
+ARG PLAYWRIGHT_CORE_VERSION=1.52.0
+FROM ${NODE_BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
@@ -28,8 +33,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN find / -perm /6000 -type f -exec chmod a-s {} + 2>/dev/null || true
 
 # Outil interne léger pour pilotage Chromium headless en profil vierge
+ARG PLAYWRIGHT_CORE_VERSION
 RUN mkdir -p /opt/may-browser /workspace \
-    && npm install --prefix /opt/may-browser --no-save --omit=dev playwright-core \
+    && npm install --prefix /opt/may-browser --no-save --omit=dev --save-exact "playwright-core@${PLAYWRIGHT_CORE_VERSION}" \
     && npm cache clean --force \
     && rm -rf /root/.npm /tmp/*
 

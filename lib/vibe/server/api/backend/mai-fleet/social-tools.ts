@@ -1,5 +1,8 @@
 // @ts-nocheck
-import { isAllowedVibeMediaUrlServer } from "@/lib/vibe/server/media-url";
+import {
+  VIBE_MEDIA_URL_REJECTED_MESSAGE,
+  isAllowedVibeMediaUrlServer,
+} from "@/lib/vibe/server/media-url";
 import {
   getDb,
   getTierDailyImageLimit,
@@ -65,6 +68,15 @@ export async function executeSocialTool(params: {
             );
           }
 
+          const normalizedMediaUrl =
+            typeof media_url === "string" ? media_url.trim() : "";
+          if (
+            normalizedMediaUrl &&
+            !isAllowedVibeMediaUrlServer(normalizedMediaUrl)
+          ) {
+            throw new Error(VIBE_MEDIA_URL_REJECTED_MESSAGE);
+          }
+
           const inserted = await sql`
             INSERT INTO posts (author_id, content, format, created_via, toxicity_score, ai_generated)
             VALUES (${uid}, ${content.trim()}, ${format}, 'mai_agent', ${safety.toxicityScore}, TRUE)
@@ -72,8 +84,8 @@ export async function executeSocialTool(params: {
           `;
           const newPost = inserted[0];
 
-          if (media_url) {
-            const cleanUrl = String(media_url).split("?")[0].split("#")[0];
+          if (normalizedMediaUrl) {
+            const cleanUrl = normalizedMediaUrl.split("?")[0].split("#")[0];
             const ext = cleanUrl.split(".").pop()?.toLowerCase();
             const mediaType =
               ext === "png"
@@ -87,7 +99,7 @@ export async function executeSocialTool(params: {
                       : "image/jpeg";
             await sql`
               INSERT INTO media_assets (owner_id, post_id, url, media_type, file_size_bytes, alt_text)
-              VALUES (${uid}, ${newPost.id}::uuid, ${media_url}, ${mediaType}, 0, '')
+              VALUES (${uid}, ${newPost.id}::uuid, ${normalizedMediaUrl}, ${mediaType}, 0, '')
             `;
           }
 

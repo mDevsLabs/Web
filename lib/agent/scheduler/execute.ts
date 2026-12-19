@@ -38,6 +38,7 @@ import {
 import { toAgentToolId } from "@/lib/ai/tools/ids";
 import { isPaidTier } from "@/lib/auth/plan";
 import { buildMemoryContext } from "@/lib/chat/memory";
+import { intersecterFiltres } from "@/lib/chat/skills";
 import { startOccurrence } from "@/lib/db/agent-foundation-queries";
 import {
   claimAgentRunExecution,
@@ -432,6 +433,20 @@ export async function executeScheduledRun(params: {
   const effectiveMcpServerIds = Array.from(
     new Set([...scheduledMcpServerIds, ...scheduledSkillMcpServerIds])
   );
+  // C-14 : composer les filtres d'outils MCP par intersection stricte
+  // (fail-closed) exactement comme le chat interactif.
+  const rawSkillFilters = scheduledSkills.map((skill) => {
+    const raw = (skill as { mcpToolFilter?: unknown }).mcpToolFilter;
+    if (raw === undefined || raw === null) return null;
+    if (typeof raw !== "object" || Array.isArray(raw)) {
+      return Object.fromEntries(
+        effectiveMcpServerIds.map((id) => [id, null] as const)
+      );
+    }
+    return raw as Record<string, string[] | null>;
+  });
+  const scheduledSkillMcpToolFilter = intersecterFiltres(rawSkillFilters);
+
   const baselineTools: RegisteredAgentTool[] = filterToolsByFlags(
     flags["agent.mcp"]
       ? [
@@ -439,6 +454,7 @@ export async function executeScheduledRun(params: {
           ...(await getMcpServersByUserId({ userId })
             .then((servers) =>
               listMcpAgentTools({
+                mcpToolFilter: scheduledSkillMcpToolFilter,
                 serverIds: effectiveMcpServerIds,
                 servers,
                 userId,

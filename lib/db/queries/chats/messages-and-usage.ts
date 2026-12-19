@@ -512,6 +512,7 @@ export async function recordTokenUsage({
   chatId = null,
   chatMode = null,
   chatProjectId = null,
+  reservedTokens = 0,
 }: {
   userId: string;
   userEmail?: string | null;
@@ -538,6 +539,8 @@ export async function recordTokenUsage({
   // ne doit donc pas dépendre du fait que la conversation existe encore.
   chatMode?: "chat" | "agent" | "plan" | "may" | null;
   chatProjectId?: string | null;
+  /** Jetons déjà réservés atomiquement avant l'appel (C-19) à réconcilier. */
+  reservedTokens?: number;
 }) {
   const actualTotal = resolveBillableTotal({
     inputTokens,
@@ -666,6 +669,8 @@ export async function recordTokenUsage({
       const userIdParam = values.length + 1;
       const weekParam = values.length + 2;
       const totalParam = values.length + 3;
+      const reservedParam = values.length + 4;
+      const safeReservedTokens = Math.max(0, Math.floor(reservedTokens || 0));
       // `debited` n'est pas relue : une CTE modificatrice s'exécute dès lors
       // que l'instruction est présente. Le SELECT final renvoie les lignes
       // réellement insérées, ce qui suffit à savoir si le débit a eu lieu.
@@ -676,11 +681,11 @@ export async function recordTokenUsage({
           RETURNING "id"
         ), debited AS (
           INSERT INTO weekly_usage (user_id, week_start, tokens_used)
-          SELECT $${userIdParam}::int, $${weekParam}::date, $${totalParam}::int
+          SELECT $${userIdParam}::int, $${weekParam}::date, GREATEST(0, $${totalParam}::int - $${reservedParam}::int)
           FROM inserted
           WHERE $${userIdParam}::int IS NOT NULL
           ON CONFLICT (user_id, week_start)
-          DO UPDATE SET tokens_used = weekly_usage.tokens_used + $${totalParam}::int
+          DO UPDATE SET tokens_used = GREATEST(0, weekly_usage.tokens_used + $${totalParam}::int - $${reservedParam}::int)
         )
         SELECT "id" FROM inserted`;
       return client.unsafe(query, [
@@ -688,6 +693,7 @@ export async function recordTokenUsage({
         numericUserId ? Number(numericUserId) : null,
         weekStartStr,
         safeTotalTokens,
+        safeReservedTokens,
       ]);
     };
 
@@ -766,5 +772,145 @@ export async function getWeeklyAiTokenUsage({
     return rows[0] ? Number(rows[0].tokens_used) : 0;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Réserve atomiquement une tranche de jetons dans `weekly_usage` AVANT
+ * l'appel au fournisseur IA (C-19) afin d'empêcher deux requêtes concurrentes
+ * de franchir simultanément le plafond hebdomadaire.
+ */
+export async function reserveWeeklyTokenUsage({
+  limit,
+  reserveTokens,
+  userId,
+}: {
+  limit: number;
+  reserveTokens: number;
+  userId: string;
+}): Promise<
+  | { allowed: true; reservedTokens: number; used: number }
+  | { allowed: false; used: number }
+  | { allowed: null }
+> {
+  const numericUserId = String(userId).match(/^\d+$/)?.[0] ?? null;
+  if (!numericUserId) {
+    const current = await getWeeklyAiTokenUsage({ userId });
+    if (current === null) return { allowed: null };
+    if (limit > 0 && current >= limit) return { allowed: false, used: current };
+    return { allowed: true, reservedTokens: 0, used: current };
+  }
+
+  const safeReserve = Math.max(1, Math.floor(reserveTokens || 1));
+  const safeLimit = Math.max(0, Math.floor(limit || 0));
+  const now = new Date();
+  const day = now.getUTCDay();
+  const diff = now.getUTCDate() - day + (day === 0 ? -6 : 1);
+  const monday = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), diff)
+  );
+  const weekStartStr = monday.toISOString().split("T")[0];
+
+  const query = `
+    INSERT INTO weekly_usage (user_id, week_start, tokens_used)
+    SELECT $1::int, $2::date, $3::int
+    WHERE $4::bigint <= 0 OR $3::bigint <= $4::bigint
+    ON CONFLICT (user_id, week_start)
+    DO UPDATE SET tokens_used = weekly_usage.tokens_used + $3::int
+    WHERE $4::bigint <= 0 OR weekly_usage.tokens_used + $3::bigint <= $4::bigint
+    RETURNING tokens_used::bigint AS tokens_used
+  `;
+
+  try {
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    let rows: { tokens_used: number | string }[];
+    if (hasDbUrl && typeof connection.getHttpSql === "function") {
+      const httpSql = connection.getHttpSql();
+      rows = (await httpSql.query(query, [
+        Number(numericUserId),
+        weekStartStr,
+        safeReserve,
+        safeLimit,
+      ])) as { tokens_used: number | string }[];
+    } else {
+      await dbReady();
+      const client = getRawClient();
+      if (!client) return { allowed: null };
+      rows = await client.unsafe<{ tokens_used: number | string }[]>(query, [
+        Number(numericUserId),
+        weekStartStr,
+        safeReserve,
+        safeLimit,
+      ]);
+    }
+    if (rows.length > 0) {
+      return {
+        allowed: true,
+        reservedTokens: safeReserve,
+        used: Number(rows[0].tokens_used),
+      };
+    }
+    const used = (await getWeeklyAiTokenUsage({ userId })) ?? safeLimit;
+    return { allowed: false, used };
+  } catch {
+    return { allowed: null };
+  }
+}
+
+/**
+ * Libère une réservation préalable de jetons si l'appel fournisseur échoue ou
+ * est annulé avant enregistrement d'usage (C-19).
+ */
+export async function releaseWeeklyTokenUsage({
+  reservedTokens,
+  userId,
+}: {
+  reservedTokens: number;
+  userId: string;
+}): Promise<void> {
+  const numericUserId = String(userId).match(/^\d+$/)?.[0] ?? null;
+  const safeReserve = Math.max(0, Math.floor(reservedTokens || 0));
+  if (!numericUserId || safeReserve <= 0) {
+    return;
+  }
+
+  const now = new Date();
+  const day = now.getUTCDay();
+  const diff = now.getUTCDate() - day + (day === 0 ? -6 : 1);
+  const monday = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), diff)
+  );
+  const weekStartStr = monday.toISOString().split("T")[0];
+
+  const query = `
+    UPDATE weekly_usage
+    SET tokens_used = GREATEST(0, tokens_used - $3::int)
+    WHERE user_id = $1::int AND week_start = $2::date
+  `;
+  try {
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    if (hasDbUrl && typeof connection.getHttpSql === "function") {
+      const httpSql = connection.getHttpSql();
+      await httpSql.query(query, [
+        Number(numericUserId),
+        weekStartStr,
+        safeReserve,
+      ]);
+      return;
+    }
+    await dbReady();
+    const client = getRawClient();
+    if (!client) return;
+    await client.unsafe(query, [
+      Number(numericUserId),
+      weekStartStr,
+      safeReserve,
+    ]);
+  } catch (error) {
+    console.error("Erreur releaseWeeklyTokenUsage:", error);
   }
 }

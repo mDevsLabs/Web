@@ -20,6 +20,7 @@ import {
 } from "./config";
 import { pushRealtimeEvent } from "./realtime";
 import { canRunLazySchemaEnsure } from "./schema-ensure";
+import { visibilityFilter } from "./vibe-posts-core";
 import {
   type DmRecipientDecision,
   decideDmRecipient,
@@ -598,10 +599,11 @@ export async function fetchPinnedMessages(
   }
 }
 
-/** Infos publiques de la publication jointe à un message (carte cliquable). */
+/** Infos publiques de la publication jointe à un message (carte cliquable), filtrées pour le viewer. */
 export async function fetchDMAttachedPost(
   sql: any,
-  postId: string
+  postId: string,
+  viewerId: number | null = null
 ): Promise<{
   id: string;
   username: string;
@@ -616,6 +618,9 @@ export async function fetchDMAttachedPost(
       JOIN users u ON u.id = p.author_id
       LEFT JOIN profiles pr ON pr.user_id = p.author_id
       WHERE p.id = ${postId}::uuid
+        AND COALESCE(p.status, 'published') = 'published'
+        AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+        ${visibilityFilter(viewerId)}
       LIMIT 1
     `;
     if (rows.length === 0) return null;
@@ -635,10 +640,11 @@ export async function fetchDMAttachedPost(
   }
 }
 
-/** Enrichit des messages lus avec leur publication jointe (1 requête batch). */
+/** Enrichit des messages lus avec leur publication jointe (1 requête batch, filtrée pour le viewer). */
 export async function attachDMAttachedPosts(
   sql: any,
-  messages: any[]
+  messages: any[],
+  viewerId: number | null = null
 ): Promise<void> {
   if (!Array.isArray(messages) || messages.length === 0) return;
   const ids = Array.from(
@@ -656,6 +662,9 @@ export async function attachDMAttachedPosts(
       JOIN users u ON u.id = p.author_id
       LEFT JOIN profiles pr ON pr.user_id = p.author_id
       WHERE p.id = ANY(${ids}::uuid[])
+        AND COALESCE(p.status, 'published') = 'published'
+        AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+        ${visibilityFilter(viewerId)}
     `;
     const byId = new Map<string, any>(
       (rows as any[]).map((r) => [

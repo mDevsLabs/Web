@@ -13,7 +13,7 @@ La plateforme mAI propose quatre forfaits (**Free**, **Plus**, **Pro** et **Max*
 
 | Ressource | Free | Plus | Pro *(recommandé)* | Max |
 |---|---|---|---|---|
-| **Tokens IA (Chat & Agent)** | 10 000 000 / semaine | 20 000 000 / semaine | 30 000 000 / semaine | 50 000 000 / semaine |
+| **Tokens IA (Chat & Agent)** | 20 000 000 / semaine | 40 000 000 / semaine | 60 000 000 / semaine | 100 000 000 / semaine |
 | **Requêtes API développeur** | 500 / semaine | 1 500 / semaine | 3 000 / semaine | 7 500 / semaine |
 | **Stockage Cloud** | 10 Go | 20 Go | 40 Go | 60 Go |
 | **Génération d'images** | 5 / jour *(100 req. API)* | 10 / jour *(50 req. API)* | 20 / jour *(25 req. API)* | 35 / jour *(10 req. API)* |

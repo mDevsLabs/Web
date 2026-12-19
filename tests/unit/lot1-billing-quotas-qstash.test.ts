@@ -305,7 +305,7 @@ describe("Lot 1 — C-02 : Titres bornés à 12s, tier validé et usage décompt
       getMaiUser: vi.fn(async () => ({
         email: "free@example.com",
         id: "user-free",
-        limit: 10_000_000,
+        limit: 20_000_000,
         tier: "Free",
         tokensUsed: 0,
         username: "free",

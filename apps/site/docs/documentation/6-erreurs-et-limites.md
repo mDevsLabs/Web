@@ -21,7 +21,7 @@ Les API mAI retournent des codes HTTP standard accompagnés d'un message explici
 
 ## Quotas hebdomadaires et journaliers
 
-- **Jetons hebdomadaires** (`10M / 20M / 30M / 50M`) : réinitialisés chaque semaine.
+- **Jetons hebdomadaires** (`20M / 40M / 60M / 100M`) : réinitialisés chaque semaine.
 - **Requêtes API hebdomadaires** (`500 / 1 500 / 3 000 / 7 500`) : dédiées aux appels effectués avec vos clés développeur (`/account/keys`).
 - **Génération d'images** : soumise à la fois au plafond quotidien (`5 / 10 / 20 / 35` images par jour) et, via l'API, au coût en requêtes (`100 / 50 / 25 / 10` requêtes par image).
 

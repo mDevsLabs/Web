@@ -218,7 +218,10 @@ const getBase = (appId: string): Configuration => {
     win: {
       icon: `resources/icons/icon.ico`,
       target: ["nsis"],
-      verifyUpdateCodeSignature: false,
+      // C-09 : activé automatiquement dès que le certificat Windows est fourni
+      // en CI (`WIN_CSC_LINK` / `CSC_LINK`) ou exigé par `MAI_REQUIRE_CODE_SIGN=true`.
+      verifyUpdateCodeSignature:
+        process.env.MAI_REQUIRE_CODE_SIGN === "true" || Boolean(process.env.WIN_CSC_LINK || process.env.CSC_LINK),
     },
     nsis: {
       include: path.join(packageDir, "resources", "windows", "installer.nsh"),

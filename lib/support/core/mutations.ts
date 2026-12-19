@@ -10,6 +10,7 @@ import {
   mapTicketRow,
   type SupportServiceDeps,
   type SupportTicketEmailPayload,
+  UUID_REGEX,
 } from "./mappers";
 
 export function createSupportTicketActions(deps: SupportServiceDeps) {
@@ -207,24 +208,38 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
         }
       }
 
-      // 3. Vérif quota fichiers : 5 par rôle par ticket
+      // 3. Vérif quota fichiers et validation stricte des identifiants (fail-closed)
+      const validatedAttachmentIds: string[] = [];
       if (hasAttachments) {
-        try {
-          const countRows = await sql`
-            SELECT COUNT(*) as cnt FROM support_ticket_attachments
-            WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${role}
-          `;
-          const existingCount = Number.parseInt(countRows[0]?.cnt || "0", 10);
-          if (
-            existingCount + (attachmentIds?.length || 0) >
-            SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET
-          ) {
+        for (const rawId of attachmentIds || []) {
+          const cleanId = typeof rawId === "string" ? rawId.trim() : "";
+          if (!UUID_REGEX.test(cleanId)) {
             return {
-              error: `Limite atteinte : ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET} fichiers maximum par ${role === "admin" ? "administrateur" : "utilisateur"} pour cette conversation. Vous avez déjà ${existingCount} fichier(s).`,
+              error: "Identifiant de pièce jointe invalide.",
               success: false as const,
             };
           }
-        } catch {}
+          if (!validatedAttachmentIds.includes(cleanId)) {
+            validatedAttachmentIds.push(cleanId);
+          }
+        }
+        const countRows = await sql`
+          WITH _lock AS (
+            SELECT pg_advisory_xact_lock(hashtext(${`support-attach:${ticketId}:${role}`}))
+          )
+          SELECT COUNT(*) as cnt FROM support_ticket_attachments, _lock
+          WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${role}
+        `;
+        const existingCount = Number.parseInt(countRows[0]?.cnt || "0", 10);
+        if (
+          existingCount + validatedAttachmentIds.length >
+          SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET
+        ) {
+          return {
+            error: `Limite atteinte : ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET} fichiers maximum par ${role === "admin" ? "administrateur" : "utilisateur"} pour cette conversation. Vous avez déjà ${existingCount} fichier(s).`,
+            success: false as const,
+          };
+        }
       }
 
       // 4. Insérer le message si présent (ou si attachments seuls, créer message vide avec attachments)
@@ -256,17 +271,27 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
         `;
         newMessageId = inserted[0]?.id || null;
 
-        // Lier attachments au nouveau message
-        if (newMessageId && attachmentIds && attachmentIds.length > 0) {
-          for (const attId of attachmentIds) {
-            try {
-              await sql`
-                UPDATE support_ticket_attachments
-                SET message_id = ${newMessageId}::uuid, ticket_id = ${ticketId}::uuid
-                WHERE id = ${attId}::uuid
-                  AND (uploader_id = ${actor.id} OR uploader_id = ${actor.email} OR uploader_email = ${actor.email})
-              `;
-            } catch {}
+        // Lier attachments au nouveau message (seulement non rattachés ou déjà sur ce ticket)
+        if (newMessageId && validatedAttachmentIds.length > 0) {
+          for (const attId of validatedAttachmentIds) {
+            await sql`
+              WITH _lock AS (
+                SELECT pg_advisory_xact_lock(hashtext(${`support-attach:${ticketId}:${role}`}))
+              ),
+              cnt AS (
+                SELECT COUNT(*)::int AS total FROM support_ticket_attachments, _lock
+                WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${role}
+              )
+              UPDATE support_ticket_attachments
+              SET message_id = ${newMessageId}::uuid, ticket_id = ${ticketId}::uuid
+              WHERE id = ${attId}::uuid
+                AND (ticket_id IS NULL OR ticket_id = ${ticketId}::uuid)
+                AND (uploader_id = ${actor.id} OR uploader_id = ${actor.email} OR uploader_email = ${actor.email})
+                AND (
+                  ticket_id = ${ticketId}::uuid
+                  OR (SELECT total FROM cnt) < ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}
+                )
+            `;
           }
         }
       }
@@ -546,17 +571,50 @@ export function createSupportTicketActions(deps: SupportServiceDeps) {
         };
       }
 
-      // Récupérer les clés Z1 pour éventuelle suppression côté API (le cron s'en chargera sinon)
-      let fileKeys: string[] = [];
-      try {
-        const attRows =
-          await sql`SELECT file_key, file_url FROM support_ticket_attachments WHERE ticket_id = ${ticketId}::uuid`;
-        fileKeys = attRows
-          .map((r: any) => r.file_key || r.file_url)
-          .filter(Boolean);
-      } catch {}
+      // Récupérer les clés Z1 et inscrire une tombstone durable avant suppression
+      // (C-16 : le DELETE CASCADE fait disparaître les lignes de pièces jointes,
+      // l'outbox garantit la suppression idempotente des objets par le cron).
+      const attRows =
+        await sql`SELECT file_key, file_url FROM support_ticket_attachments WHERE ticket_id = ${ticketId}::uuid`;
+      const targets = attRows
+        .map((r: any) => ({
+          fileKey: String(r.file_key || r.file_url || ""),
+          fileUrl: r.file_url ? String(r.file_url) : "",
+        }))
+        .filter((t) => Boolean(t.fileKey));
+      const fileKeys = targets.map((t) => t.fileKey);
+
+      for (const t of targets) {
+        await sql`
+          INSERT INTO support_storage_tombstones (file_key, file_url, source_ticket_id)
+          VALUES (${t.fileKey}, ${t.fileUrl || null}, ${ticketId}::uuid)
+          ON CONFLICT (file_key) DO NOTHING
+        `;
+      }
 
       await sql`DELETE FROM support_tickets WHERE id = ${ticketId}::uuid`;
+
+      if (deps.deleteStorageObject && targets.length > 0) {
+        for (const t of targets) {
+          try {
+            const removed = await deps.deleteStorageObject({
+              fileKey: t.fileKey,
+              fileUrl: t.fileUrl || undefined,
+            });
+            if (removed) {
+              await sql`
+                DELETE FROM support_storage_tombstones
+                WHERE file_key = ${t.fileKey}
+              `;
+            }
+          } catch (deleteError) {
+            console.error(
+              "Suppression immédiate objet support échouée (reprise cron):",
+              deleteError
+            );
+          }
+        }
+      }
 
       return { purgedFileKeys: fileKeys, success: true as const };
     } catch (error: any) {

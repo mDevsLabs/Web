@@ -137,10 +137,10 @@ export function isPaidTier(tier?: string | null): boolean {
 // Limites de tokens mAI hebdomadaires (Input + Output). Miroir de
 // `lib/plans/tier-limits.ts` (source unique de vérité côté hôte).
 export const TIER_LIMITS: Record<Tier, number> = {
-  Free: 10_000_000,
-  Max: 50_000_000,
-  Plus: 20_000_000,
-  Pro: 30_000_000,
+  Free: 20_000_000,
+  Max: 100_000_000,
+  Plus: 40_000_000,
+  Pro: 60_000_000,
 };
 
 /**

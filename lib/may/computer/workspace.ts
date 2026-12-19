@@ -33,6 +33,7 @@ import {
 import {
   cancelUserComputerSession,
   hostWorkspacePathForUser,
+  wrapHostCommandWithPrivilege,
 } from "@/lib/may/computer/sessions";
 import { shellQuote } from "@/lib/may/computer/shell";
 import { getMayChat, insertIdempotentMayMessage } from "@/lib/may/thread";
@@ -133,7 +134,11 @@ export async function eraseUserComputerWorkspace(params: {
     await client
       .exec(
         vmId,
-        { cmd: `rm -rf ${shellQuote(hostDir)}` },
+        {
+          cmd: wrapHostCommandWithPrivilege(
+            `($PRIV rm -rf ${shellQuote(hostDir)} 2>/dev/null || rm -rf ${shellQuote(hostDir)})`
+          ),
+        },
         { timeoutMs: 20_000 }
       )
       .catch(() => {});
@@ -295,7 +300,11 @@ export async function processComputerExpirations(options?: {
         await client
           .exec(
             vmId,
-            { cmd: `rm -f ${shellQuote(remote)}` },
+            {
+              cmd: wrapHostCommandWithPrivilege(
+                `($PRIV rm -f ${shellQuote(remote)} 2>/dev/null || rm -f ${shellQuote(remote)})`
+              ),
+            },
             { timeoutMs: 10_000 }
           )
           .catch(() => {});

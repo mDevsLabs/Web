@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import { uploadUserCloudFile } from "@/lib/db/queries/storage";
@@ -19,8 +20,10 @@ import {
 } from "@/lib/may/computer/instabox-client";
 import { appendComputerJournalEntry } from "@/lib/may/computer/journal";
 import {
+  buildHostPrivilegePrelude,
   ensureWorkspaceRecord,
   hostWorkspacePathForUser,
+  wrapHostCommandWithPrivilege,
 } from "@/lib/may/computer/sessions";
 import { shellQuote } from "@/lib/may/computer/shell";
 import { ensureDiskHeadroomForWrite } from "@/lib/may/computer/storage";
@@ -451,15 +454,50 @@ export async function writeValidatedFileToWorkspace(params: {
   await client.exec(
     vmId,
     {
-      cmd: `mkdir -p ${shellQuote(parentDir)} && chown -R 1000:1000 ${shellQuote(hostDir)}`,
+      cmd: [
+        buildHostPrivilegePrelude(),
+        `($PRIV mkdir -p ${shellQuote(parentDir)} 2>/dev/null || mkdir -p ${shellQuote(parentDir)})`,
+        `($PRIV chown -R 1000:1000 ${shellQuote(hostDir)} 2>/dev/null || [ "$(id -u 2>/dev/null || echo "")" = "1000" ] || true)`,
+      ].join(" && "),
     },
     { timeoutMs: 15_000 }
   );
-  await client.writeFileBytes(vmId, remoteFile, params.bytes);
+  try {
+    await client.writeFileBytes(vmId, remoteFile, params.bytes);
+  } catch (writeErr) {
+    // Repli si l'API fichiers Instabox n'a pas les droits directs sur un
+    // dossier `700` appartenant à 1000:1000 / root : dépôt dans `/tmp` puis
+    // déplacement privilégié.
+    const tmpRemote = `/tmp/may-upload-${randomUUID()}`;
+    await client.writeFileBytes(vmId, tmpRemote, params.bytes).catch(() => {
+      throw writeErr;
+    });
+    const moveRes = await client.exec(
+      vmId,
+      {
+        cmd: wrapHostCommandWithPrivilege(
+          `($PRIV mv ${shellQuote(tmpRemote)} ${shellQuote(remoteFile)} || mv ${shellQuote(tmpRemote)} ${shellQuote(remoteFile)}) && ($PRIV chown 1000:1000 ${shellQuote(remoteFile)} 2>/dev/null || true) && ($PRIV chmod 600 ${shellQuote(remoteFile)} 2>/dev/null || chmod 600 ${shellQuote(remoteFile)} 2>/dev/null || true)`
+        ),
+      },
+      { timeoutMs: 15_000 }
+    );
+    if (moveRes.exitCode !== 0) {
+      await client
+        .exec(
+          vmId,
+          { cmd: `rm -f ${shellQuote(tmpRemote)}` },
+          { timeoutMs: 10_000 }
+        )
+        .catch(() => {});
+      throw writeErr;
+    }
+  }
   await client.exec(
     vmId,
     {
-      cmd: `chown 1000:1000 ${shellQuote(remoteFile)} && chmod 600 ${shellQuote(remoteFile)}`,
+      cmd: wrapHostCommandWithPrivilege(
+        `($PRIV chown 1000:1000 ${shellQuote(remoteFile)} 2>/dev/null || true) && ($PRIV chmod 600 ${shellQuote(remoteFile)} 2>/dev/null || chmod 600 ${shellQuote(remoteFile)} 2>/dev/null || true)`
+      ),
     },
     { timeoutMs: 10_000 }
   );

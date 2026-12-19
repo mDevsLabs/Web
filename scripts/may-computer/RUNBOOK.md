@@ -16,6 +16,10 @@
 ```bash
 sudo mkdir -p /data/may-computer/workspaces /data/docker
 sudo chmod 700 /data/may-computer/workspaces
+# Remarque : si l'utilisateur `exec` Instabox n'est pas root, lui accorder
+# `sudo` sans mot de passe (NOPASSWD) pour mkdir/chown/chmod/rm/docker ou
+# l'ajouter au groupe `docker` + lui donner les droits d'écriture sur
+# `/data/may-computer/workspaces`.
 command -v docker || curl -fsSL https://get.docker.com | sudo sh
 echo '{"data-root":"/data/docker","log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"}}' | sudo tee /etc/docker/daemon.json
 sudo systemctl restart docker

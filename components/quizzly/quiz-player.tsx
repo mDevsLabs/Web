@@ -199,7 +199,10 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
     [index]
   );
 
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
   useEffect(() => {
+    setNowMs(Date.now());
     setSonActif(isSoundEnabled());
   }, []);
 
@@ -361,7 +364,9 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
   // Cœurs RÉGÉNÉRÉS (pas la valeur brute stockée), et jamais sans données :
   // un résumé en erreur ne doit pas afficher « plus de cœurs » à tort.
   const coeursDispo = resume.data
-    ? coeursAffiches(resume.data, Date.now())
+    ? nowMs === null
+      ? resume.data.hearts
+      : coeursAffiches(resume.data, nowMs)
     : null;
   if (
     mode !== "training" &&

@@ -2,6 +2,18 @@
 
 > **Document de référence technique et d'intégration pour Agents IA**  
 > Ce document décrit les spécifications des routes de l'API mAI (`/api` ou `https://mai-officiel.vercel.app/api`), leurs protocoles de communication multi-modèles (formats standards), les quotas, schémas de données et règles de sécurité.
+>
+> > **État réel des handlers dans ce dépôt (audit C-26)** : seules les routes ci-dessous disposent d'un handler `route.ts` vérifié dans ce checkout. Les sections historiques `/v1/audio/*`, `/v1/speech/*`, `/cloud/*`, `/v1/projects` et `/v1/devices` n'ont **aucun handler ni rewrite** dans `next.config.ts` de ce dépôt (un reverse proxy externe éventuel n'est pas vérifié ici).
+> >
+> > | Surface réellement exposée dans ce dépôt | Handler |
+> > | :--- | :--- |
+> > | `POST /api/code/v1/chat/completions` | `app/api/code/v1/chat/completions/route.ts` |
+> > | `GET /api/code/v1/models` | `app/api/code/v1/models/route.ts` |
+> > | `GET /api/site/v1/images/usage` | `app/(chat)/api/site/v1/images/usage/route.ts` |
+> > | `POST /api/v1/chat/completions` (`apps/site`) | `apps/site/app/api/v1/chat/completions/route.ts` |
+> > | `POST /api/v1/images/generations` (`apps/site`) | `apps/site/app/api/v1/images/generations/route.ts` |
+> > | `GET /api/v1/images/usage` (`apps/site`) | `apps/site/app/api/v1/images/usage/route.ts` |
+> > | `GET /api/v1/models` & sous-routes (`apps/site`) | `apps/site/app/api/v1/models/**/route.ts` |
 
 ---
 
@@ -58,7 +70,7 @@ graph TD
 
 | Métrique | Free | Plus | Pro | Max |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tokens Textes / Semaine** | 10 000 000 | 20 000 000 | 30 000 000 | 50 000 000 |
+| **Tokens Textes / Semaine** | 20 000 000 | 40 000 000 | 60 000 000 | 100 000 000 |
 | **Tokens Vocaux (Speech) / Semaine** | 30 000 000 | 75 000 000 | 150 000 000 | 300 000 000 |
 | **Générations d'Images / Jour** | 5 images | 10 images | 20 images | 35 images |
 | **Stockage Cloud** | 10 Gio | 20 Gio | 40 Gio | 60 Gio |

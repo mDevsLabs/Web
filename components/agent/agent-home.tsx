@@ -9,6 +9,7 @@ import type {
   AgentComposerSubmit,
 } from "@/components/agent/agent-composer";
 import { AgentComposer } from "@/components/agent/agent-composer";
+import { AgentHomeSuggestions } from "@/components/agent/agent-home-suggestions";
 import { AgentChannelNotice } from "@/components/agent/alpha-badge";
 import type { SharedModel } from "@/components/chat/model-selector-compact";
 import type { AgentRequestOptions } from "@/hooks/use-agent-chat";
@@ -96,10 +97,11 @@ export function AgentHome({
 
       <motion.div
         animate={{ opacity: 1, y: 0 }}
-        className="w-full"
+        className="flex w-full flex-col gap-3"
         initial={{ opacity: 0, y: 10 }}
         transition={{ delay: 0.08, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
+        <AgentHomeSuggestions mode={mode} />
         <AgentComposer
           capabilities={capabilities}
           flags={flags}

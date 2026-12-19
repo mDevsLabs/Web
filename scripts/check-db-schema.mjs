@@ -107,6 +107,8 @@ const REQUIRED_TABLES = [
   "QuizzlyPrivateLeagueMember",
   "QuizzlyClassroom",
   "QuizzlyClassroomMember",
+  // Migration 0136 : outbox durable des suppressions d'objets Support (C-16).
+  "support_storage_tombstones",
   "QuizzlyAssignment",
   "QuizzlyAssignmentSubmission",
   // Migration 0077 : ligues et amis. Sans ces tables, le classement et
@@ -267,7 +269,9 @@ const REQUIRED_COLUMNS = [
   { column: "itemId", table: "QuizzlyGiftTransaction" },
   { column: "quizId", table: "QuizzlyChallenge" },
   { column: "inviteCode", table: "QuizzlyPrivateLeague" },
+  { column: "inviteExpiresAt", table: "QuizzlyPrivateLeague" },
   { column: "inviteCode", table: "QuizzlyClassroom" },
+  { column: "inviteExpiresAt", table: "QuizzlyClassroom" },
   { column: "quizId", table: "QuizzlyAssignment" },
   { column: "score", table: "QuizzlyAssignmentSubmission" },
   // Migration 0071 : sans ces colonnes, la barre latérale ne peut ni épingler,

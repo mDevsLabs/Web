@@ -328,6 +328,38 @@ export function selectUpdateCandidate(
 
 /** Nom du manifeste d'intégrité publié avec chaque release. */
 export const INSTALLER_MANIFEST_NAME = "installer-manifest.json";
+/** Signature détachée Ed25519 du manifeste (C-09). */
+export const INSTALLER_MANIFEST_SIG_NAME = "installer-manifest.json.sig";
+
+/**
+ * Clé publique Ed25519 épinglée pour vérifier la signature détachée de
+ * `installer-manifest.json` lorsqu'elle est fournie au build/runtime.
+ * Sans clé épinglée configurée, la vérification de signature ne peut pas être
+ * imposée localement et dépend du secret CI `MAI_MANIFEST_PUBLIC_KEY_PEM`.
+ */
+export function resolvePinnedManifestPublicKey(): string | null {
+  const raw = process.env.MAI_MANIFEST_PUBLIC_KEY_PEM?.trim();
+  return raw && raw.includes("BEGIN PUBLIC KEY") ? raw : null;
+}
+
+export function verifyInstallerManifestSignature(
+  manifestText: string,
+  signatureBase64: string,
+  publicKeyPem: string
+): boolean {
+  try {
+    const signature = Buffer.from(signatureBase64.trim(), "base64");
+    if (signature.length !== 64) return false;
+    return crypto.verify(
+      null,
+      Buffer.from(manifestText, "utf8"),
+      publicKeyPem,
+      signature
+    );
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Hôtes autorisés pour un téléchargement d'installateur : les releases GitHub
@@ -514,6 +546,7 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
       };
     }
 
+    let manifestText: string;
     let manifest: Map<string, InstallerManifestEntry>;
     try {
       const manifestResponse = await fetch(manifestAsset.browser_download_url, {
@@ -522,13 +555,62 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
       if (!manifestResponse.ok) {
         throw new Error(`HTTP ${manifestResponse.status}`);
       }
-      manifest = parseInstallerManifest(await manifestResponse.text());
+      manifestText = await manifestResponse.text();
+      manifest = parseInstallerManifest(manifestText);
     } catch {
       return {
         hasUpdate: false,
         currentVersion,
         error: "Release non vérifiable : manifeste d'intégrité illisible.",
       };
+    }
+
+    // C-09 : si une clé publique Ed25519 est épinglée, exiger la signature
+    // détachée du manifeste en fail-closed avant d'accepter tout binaire.
+    const pinnedManifestKey = resolvePinnedManifestPublicKey();
+    if (pinnedManifestKey) {
+      const sigAsset = (release.assets || []).find(
+        (a) => a.name === INSTALLER_MANIFEST_SIG_NAME
+      );
+      if (!sigAsset || !isAllowedInstallerUrl(sigAsset.browser_download_url)) {
+        return {
+          hasUpdate: false,
+          currentVersion,
+          error:
+            "Release non vérifiable : signature du manifeste d'intégrité absente.",
+        };
+      }
+      let sigText: string;
+      try {
+        const sigResponse = await fetch(sigAsset.browser_download_url, {
+          headers: { "User-Agent": "mAI-Desktop" },
+        });
+        if (!sigResponse.ok) {
+          throw new Error(`HTTP ${sigResponse.status}`);
+        }
+        sigText = await sigResponse.text();
+      } catch {
+        return {
+          hasUpdate: false,
+          currentVersion,
+          error:
+            "Release non vérifiable : signature du manifeste d'intégrité illisible.",
+        };
+      }
+      if (
+        !verifyInstallerManifestSignature(
+          manifestText,
+          sigText,
+          pinnedManifestKey
+        )
+      ) {
+        return {
+          hasUpdate: false,
+          currentVersion,
+          error:
+            "Release non vérifiable : signature du manifeste d'intégrité invalide.",
+        };
+      }
     }
 
     const entry = manifest.get(asset.name);
@@ -603,17 +685,34 @@ export async function downloadAndInstallUpdate(
     return { success: false, error: "Manifeste d'intégrité invalide." };
   }
 
-  // Le fichier partiel et le flux restent sous surveillance jusqu'au bout :
-  // une coupure réseau en cours de transfert ne doit laisser ni descripteur
-  // ouvert ni installateur tronqué dans « Téléchargements ».
-  let targetPath: string | null = null;
-  let fileStream: ReturnType<typeof fs.createWriteStream> | null = null;
+  // C-22 : téléchargement dans un répertoire privé dédié (0o700), fichier
+  // temporaire aléatoire ouvert en exclusif/no-follow (O_EXCL | O_NOFOLLOW),
+  // contrôle fstat puis renommage atomique avant ouverture.
+  let tempPath: string | null = null;
+  let finalPath: string | null = null;
+  let fileHandle: fs.promises.FileHandle | null = null;
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
   let keepFile = false;
 
   try {
-    const downloadsDir = app.getPath("downloads");
-    targetPath = path.join(downloadsDir, path.basename(target.fileName));
+    const privateUpdatesDir = path.join(app.getPath("userData"), "updates");
+    await fs.promises.mkdir(privateUpdatesDir, {
+      mode: 0o700,
+      recursive: true,
+    });
+    const dirStat = await fs.promises.lstat(privateUpdatesDir);
+    if (!dirStat.isDirectory() || dirStat.isSymbolicLink()) {
+      return {
+        success: false,
+        error: "Répertoire temporaire de mise à jour invalide.",
+      };
+    }
+    const safeBaseName = path.basename(target.fileName);
+    tempPath = path.join(
+      privateUpdatesDir,
+      `.tmp-${crypto.randomUUID()}-${safeBaseName}`
+    );
+    finalPath = path.join(privateUpdatesDir, safeBaseName);
 
     const response = await fetch(target.url, {
       headers: { "User-Agent": "mAI-Desktop" },
@@ -637,44 +736,30 @@ export async function downloadAndInstallUpdate(
       };
     }
 
-    fileStream = fs.createWriteStream(targetPath);
-    const stream = fileStream;
-    // L'écouteur est posé AVANT le premier octet : une erreur du flux fichier
-    // (disque plein, descripteur invalide) ne devient jamais une exception non
-    // gérée, et `end` n'attend pas un « drain » qui ne viendra jamais.
-    const streamState: { error: Error | null } = { error: null };
-    stream.on("error", (error: Error) => {
-      streamState.error = error;
-    });
+    const openFlags =
+      fs.constants.O_WRONLY |
+      fs.constants.O_CREAT |
+      fs.constants.O_EXCL |
+      (fs.constants.O_NOFOLLOW ?? 0);
+    fileHandle = await fs.promises.open(tempPath, openFlags, 0o600);
+    const activeHandle = fileHandle;
 
     const hasher = crypto.createHash("sha256");
     let received = 0;
     reader = body.getReader();
 
     const writeChunk = async (chunk: Buffer) => {
-      if (streamState.error) {
-        throw streamState.error;
-      }
-      // `write` renvoie false quand le tampon est plein : attendre « drain »
-      // évite de gonfler la mémoire du processus principal sur un gros
-      // installateur.
-      if (!stream.write(chunk)) {
-        await new Promise<void>((resolve, reject) => {
-          const detach = () => {
-            stream.off("drain", onDrain);
-            stream.off("error", onError);
-          };
-          const onDrain = () => {
-            detach();
-            resolve();
-          };
-          const onError = (error: Error) => {
-            detach();
-            reject(error);
-          };
-          stream.on("drain", onDrain);
-          stream.on("error", onError);
-        });
+      let offset = 0;
+      while (offset < chunk.length) {
+        const { bytesWritten } = await activeHandle.write(
+          chunk,
+          offset,
+          chunk.length - offset
+        );
+        if (bytesWritten <= 0) {
+          throw new Error("Écriture incomplète de l'installateur.");
+        }
+        offset += bytesWritten;
       }
     };
 
@@ -685,6 +770,13 @@ export async function downloadAndInstallUpdate(
       if (value) {
         const chunk = Buffer.from(value);
         received += chunk.length;
+        if (received > target.size) {
+          return {
+            success: false,
+            error:
+              "La taille de l'installateur dépasse celle déclarée dans le manifeste.",
+          };
+        }
         hasher.update(chunk);
         await writeChunk(chunk);
         const percent =
@@ -695,32 +787,15 @@ export async function downloadAndInstallUpdate(
       }
     }
 
-    if (streamState.error) {
-      throw streamState.error;
-    }
+    // Contrôle fstat + intégrité AVANT tout renommage ou ouverture.
+    const stat = await activeHandle.stat();
+    await activeHandle.close();
+    fileHandle = null;
 
-    // Attendre « close » (et non « finish ») : le descripteur est alors
-    // libéré, ce qui permet de vérifier puis d'ouvrir le fichier sans
-    // partage conflictuel sous Windows.
-    await new Promise<void>((resolve, reject) => {
-      const onClose = () => {
-        stream.off("error", onError);
-        resolve();
-      };
-      const onError = (error: Error) => {
-        stream.off("close", onClose);
-        reject(error);
-      };
-      stream.once("close", onClose);
-      stream.once("error", onError);
-      stream.end();
-    });
-
-    // Contrôle d'intégrité AVANT toute ouverture : taille et SHA-256 doivent
-    // correspondre au manifeste de la release. Un fichier écarté est supprimé
-    // par le `finally`.
     const digest = hasher.digest("hex");
     if (
+      !stat.isFile() ||
+      stat.size !== target.size ||
       received !== target.size ||
       digest.toLowerCase() !== target.sha256.toLowerCase()
     ) {
@@ -731,19 +806,27 @@ export async function downloadAndInstallUpdate(
       };
     }
 
+    // Retirer tout symlink préexistant à la cible finale avant renommage atomique.
+    const existingFinal = await fs.promises.lstat(finalPath).catch(() => null);
+    if (existingFinal?.isSymbolicLink()) {
+      await fs.promises.unlink(finalPath);
+    }
+    await fs.promises.rename(tempPath, finalPath);
+    tempPath = null;
+
     // Rendre exécutable sur Linux
     if (process.platform === "linux") {
       try {
-        fs.chmodSync(targetPath, 0o755);
+        fs.chmodSync(finalPath, 0o755);
       } catch {}
     }
 
     keepFile = true;
-    managedInstallerPath = targetPath;
+    managedInstallerPath = finalPath;
 
     // Le retour de shell.openPath n'est JAMAIS ignoré : une erreur d'ouverture
     // est un échec, pas un succès silencieux.
-    const openError = await shell.openPath(targetPath);
+    const openError = await shell.openPath(finalPath);
     if (openError) {
       return {
         success: false,
@@ -751,7 +834,7 @@ export async function downloadAndInstallUpdate(
       };
     }
 
-    return { success: true, filePath: targetPath };
+    return { success: true, filePath: finalPath };
   } catch (err) {
     // Couper la lecture réseau : sans cela la réponse continue d'être
     // consommée alors que plus personne ne l'écrit sur disque.
@@ -765,22 +848,14 @@ export async function downloadAndInstallUpdate(
       error: `Erreur pendant le téléchargement : ${String(err)}`,
     };
   } finally {
-    // Fermer le descripteur puis effacer tout fichier partiel : aucun
-    // installateur corrompu ne reste dans « Téléchargements ».
-    if (fileStream && !fileStream.closed) {
-      // Attendre « close » avant d'effacer : sur Windows, supprimer un fichier
-      // dont le descripteur est encore ouvert échoue silencieusement.
-      await new Promise<void>((resolve) => {
-        if (fileStream?.closed) {
-          resolve();
-          return;
-        }
-        fileStream?.once("close", () => resolve());
-        fileStream?.destroy();
-      });
+    if (fileHandle) {
+      await fileHandle.close().catch(() => undefined);
     }
-    if (!keepFile && targetPath) {
-      await fs.promises.rm(targetPath, { force: true }).catch(() => undefined);
+    if (tempPath) {
+      await fs.promises.rm(tempPath, { force: true }).catch(() => undefined);
+    }
+    if (!keepFile && finalPath) {
+      await fs.promises.rm(finalPath, { force: true }).catch(() => undefined);
     }
   }
 }

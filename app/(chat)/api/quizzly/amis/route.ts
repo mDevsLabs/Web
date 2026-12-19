@@ -3,6 +3,7 @@ import { z } from "zod";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { origineConfiance } from "@/lib/quizzly/http";
+import { answerSchema } from "@/lib/quizzly/schema";
 import {
   creerDefi,
   creerLiguePrivee,
@@ -11,7 +12,9 @@ import {
   listerEspaceSocial,
   rejoindreLiguePrivee,
   repondreDemandeAmi,
+  rotationCodeLiguePrivee,
 } from "@/lib/quizzly/social-queries";
+import { checkKeyedRateLimit } from "@/lib/ratelimit";
 
 const postSchema = z.discriminatedUnion("action", [
   z
@@ -37,8 +40,8 @@ const postSchema = z.discriminatedUnion("action", [
   z
     .object({
       action: z.literal("challenge_score"),
+      answers: z.array(answerSchema).max(50),
       challengeId: z.string().uuid(),
-      score: z.number().int().min(0).max(20),
     })
     .strict(),
   z
@@ -51,6 +54,12 @@ const postSchema = z.discriminatedUnion("action", [
     .object({
       action: z.literal("join_league"),
       inviteCode: z.string().trim().min(3).max(16),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal("rotate_league_code"),
+      leagueId: z.string().uuid(),
     })
     .strict(),
 ]);
@@ -125,12 +134,19 @@ export async function POST(request: Request) {
 
   if (data.action === "challenge_score") {
     const res = await enregistrerScoreDefi({
+      answers: data.answers,
       challengeId: data.challengeId,
-      score: data.score,
       userId: session.userId,
     });
-    if (!res) {
-      return errorResponse("not_found", { message: "Défi introuvable." });
+    if (!res.ok) {
+      if (res.status === "conflict") {
+        return NextResponse.json(
+          { error: res.message, message: res.message },
+          { headers: { "Cache-Control": "private, no-store" }, status: 409 }
+        );
+      }
+      const code = res.status === "not_found" ? "not_found" : "invalid_request";
+      return errorResponse(code, { message: res.message });
     }
     return NextResponse.json(res, {
       headers: { "Cache-Control": "private, no-store" },
@@ -145,6 +161,27 @@ export async function POST(request: Request) {
     );
   }
 
+  if (data.action === "rotate_league_code") {
+    const res = await rotationCodeLiguePrivee(session.userId, data.leagueId);
+    if (!res.ok) {
+      return errorResponse("access_denied", { message: res.message });
+    }
+    return NextResponse.json(res, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+
+  const rl = await checkKeyedRateLimit({
+    key: `quizzly:league-join:${session.userId}`,
+    limit: 10,
+    scope: "quizzly-invite",
+    windowSeconds: 300,
+  });
+  if (!rl.allowed) {
+    return errorResponse("rate_limited", {
+      message: "Trop de tentatives de code de ligue. Réessayez plus tard.",
+    });
+  }
   const res = await rejoindreLiguePrivee(session.userId, data.inviteCode);
   if (!res.ok) {
     return errorResponse("not_found", { message: res.message });

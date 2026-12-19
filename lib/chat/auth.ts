@@ -7,7 +7,11 @@ import {
 } from "@/lib/auth/plan";
 import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
-import { getWeeklyAiTokenUsage } from "@/lib/db/queries/chats";
+import {
+  getWeeklyAiTokenUsage,
+  releaseWeeklyTokenUsage,
+  reserveWeeklyTokenUsage,
+} from "@/lib/db/queries/chats";
 import { getPersistedTier } from "@/lib/db/users";
 import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 import { ChatbotError } from "@/lib/errors";
@@ -238,6 +242,114 @@ export async function enforceWeeklyTokenQuota(params: {
   }
 
   return null;
+}
+
+/**
+ * C-19 : Réserve atomiquement les jetons avant l'appel fournisseur et retourne
+ * une fonction de libération idempotente à appeler en cas d'échec ou d'annulation.
+ */
+export async function reserveWeeklyTokenQuota(params: {
+  tier: string;
+  userId: string;
+  reserveTokens: number;
+  tokensUsedHint?: number;
+  resetAt?: string | null;
+  message?: string;
+  upgradeUrl?: string;
+}): Promise<
+  | {
+      release: () => Promise<void>;
+      reservedTokens: number;
+      response: null;
+    }
+  | {
+      release: () => Promise<void>;
+      reservedTokens: 0;
+      response: Response;
+    }
+> {
+  const noop = async () => undefined;
+  const canonicalTier = parseCanonicalTier(params.tier) ?? "free";
+  const limit = getTierChatWeeklyLimit(canonicalTier);
+
+  if (
+    params.tokensUsedHint !== undefined &&
+    limit > 0 &&
+    params.tokensUsedHint >= limit
+  ) {
+    return {
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("quota_exceeded", {
+        details: {
+          limit,
+          ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+          ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+          used: params.tokensUsedHint,
+        },
+        message:
+          params.message ??
+          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+      }),
+    };
+  }
+
+  if (isDevPreviewEnabled() && isDevPreviewUserId(params.userId)) {
+    return { release: noop, reservedTokens: 0, response: null };
+  }
+
+  const reservation = await reserveWeeklyTokenUsage({
+    limit,
+    reserveTokens: params.reserveTokens,
+    userId: params.userId,
+  });
+
+  if (reservation.allowed === null) {
+    return {
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("service_unavailable", {
+        message:
+          "Impossible de vérifier votre quota hebdomadaire pour le moment. Veuillez réessayer.",
+      }),
+    };
+  }
+
+  if (!reservation.allowed) {
+    return {
+      release: noop,
+      reservedTokens: 0,
+      response: errorResponse("quota_exceeded", {
+        details: {
+          limit,
+          ...(params.resetAt ? { resetAt: params.resetAt } : {}),
+          ...(params.upgradeUrl ? { upgradeUrl: params.upgradeUrl } : {}),
+          used: reservation.used,
+        },
+        message:
+          params.message ??
+          "Votre limite hebdomadaire de tokens est atteinte. Consultez la page des forfaits mAI pour continuer.",
+      }),
+    };
+  }
+
+  let released = false;
+  const release = async () => {
+    if (released || reservation.reservedTokens <= 0) {
+      return;
+    }
+    released = true;
+    await releaseWeeklyTokenUsage({
+      reservedTokens: reservation.reservedTokens,
+      userId: params.userId,
+    });
+  };
+
+  return {
+    release,
+    reservedTokens: reservation.reservedTokens,
+    response: null,
+  };
 }
 
 export async function enforceChatRateLimit(

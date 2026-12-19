@@ -3,7 +3,7 @@
 import { GiftIcon, HeartIcon, ShieldIcon, ZapIcon } from "@mdevs/icons";
 import { Badge, Button, Dialog, Input, Spinner } from "@mdevs/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { ConfettisBonneReponse } from "@/components/quizzly/confetti";
@@ -84,6 +84,11 @@ export function BoutiqueQuizzly() {
   const [amiSelectionne, setAmiSelectionne] = useState("");
   const [messageCadeau, setMessageCadeau] = useState("");
   const [envoiCadeau, setEnvoiCadeau] = useState(false);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
   const { data: socialData } = useSWR<{
     friends: Array<{ displayName: string; userId: string; username: string }>;
   }>("/api/quizzly/amis", fetcher);
@@ -186,7 +191,9 @@ export function BoutiqueQuizzly() {
     correspondFiltre(article.kind, filtre)
   );
   const boosterActif =
-    data.xpBoostUntil !== null && Date.parse(data.xpBoostUntil) > Date.now();
+    nowMs !== null &&
+    data.xpBoostUntil !== null &&
+    Date.parse(data.xpBoostUntil) > nowMs;
   const bouclierActif = data.leagueShieldWeek === data.weekKey;
 
   return (

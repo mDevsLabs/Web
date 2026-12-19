@@ -61,17 +61,16 @@ jobs:
     name: Filtrer les chemins modifiés
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Vibe et mobile sont compilés à CHAQUE exécution, sans passer par ce
-    # filtre : un changement partagé (packages/ui, icônes, contrat d'API) casse
-    # ces applications même quand leur dossier n'a pas bougé. Leurs jobs n'ont
-    # donc ni `needs: [changes]` ni condition sur les sorties ci-dessous.
-    # Les autres applications restent filtrées par chemins ; un filtre non
-    # exécuté (tag, workflow_dispatch) retombe sur « true » pour ne jamais
-    # sauter un build par accident.
+    # Vibe, mobile, Desktop, Code et CLI sont compilés à CHAQUE exécution, sans
+    # passer par ce filtre : un changement partagé (packages/ui, icônes, contrat
+    # d'API) peut casser ces applications même quand leur dossier n'a pas bougé,
+    # et `publish` exige le succès de tous ces jobs (un job `skipped` bloquerait
+    # la release). Leurs jobs n'ont donc ni `needs: [changes]` ni condition sur
+    # les sorties ci-dessous.
+    # Seul le déploiement web reste filtré par chemins ; un filtre non exécuté
+    # (tag, workflow_dispatch) retombe sur « true » pour ne jamais sauter un
+    # déploiement par accident.
     outputs:
-      desktop: ${{ steps.filter.outputs.desktop || 'true' }}
-      code: ${{ steps.filter.outputs.code || 'true' }}
-      cli: ${{ steps.filter.outputs.cli || 'true' }}
       blackline: ${{ steps.filter.outputs.blackline || 'true' }}
       web: ${{ steps.web.outputs.web || 'true' }}
     steps:
@@ -87,31 +86,6 @@ jobs:
         with:
           base: ${{ github.event.before }}
           filters: |-
-            desktop:
-              - "apps/desktop/**"
-              - "apps/code/**"
-              - "tools/mai-rename/**"
-              - "packages/ui/**"
-              - "packages/icons/**"
-              - "public/logo.png"
-              - ".github/workflows/build.yml"
-              - "package.json"
-              - "pnpm-lock.yaml"
-            code:
-              - "apps/code/**"
-              - "tools/mai-rename/**"
-              - "packages/ui/**"
-              - "packages/icons/**"
-              - ".github/workflows/build.yml"
-              - "package.json"
-              - "pnpm-lock.yaml"
-            cli:
-              - "apps/code/packages/cli/**"
-              - "apps/code/**"
-              - "tools/mai-rename/**"
-              - ".github/workflows/build.yml"
-              - "package.json"
-              - "pnpm-lock.yaml"
             blackline:
               - "apps/blackline/**"
               - "components/blackline/**"
@@ -447,9 +421,7 @@ jobs:
             apps/desktop/dist-elec/*.exe
             apps/desktop/dist-elec/*.msi
           if-no-files-found: error
-    needs:
-      - changes
-    if: ${{ !cancelled() && needs.changes.outputs.desktop != 'false' }}
+    if: ${{ !cancelled() }}
   mobile-android:
     name: Mobile Android (APK de développement)
     runs-on: ubuntu-latest
@@ -680,7 +652,6 @@ jobs:
         run: pnpm run build
       - name: Ajouter les plateformes Capacitor
         run: |
-          pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/android@8
           if [ ! -d "android" ]; then
             pnpm exec cap add android
           fi
@@ -724,7 +695,6 @@ jobs:
         run: pnpm run build
       - name: Ajouter la plateforme Capacitor iOS
         run: |
-          pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/ios@8
           if [ ! -d "ios" ]; then
             pnpm exec cap add ios
           fi
@@ -766,14 +736,14 @@ jobs:
           path: apps/vibe/vibe-ios-unsigned.ipa
           if-no-files-found: error
 
-  # mAI Code, mAI CLI et Desktop se compilent en parallèle de `code-check`
-  # (même en cas d'échec de `version`, `changes` ou `code-check`) ; seuls
-  # `publish` et `publish-npm` exigent le succès de `code-check`.
+  # mAI Code, mAI CLI et Desktop se compilent à chaque exécution, sans filtre
+  # de chemins, en parallèle de `code-check` (même en cas d'échec de `version`,
+  # `changes` ou `code-check`) ; seuls `publish` et `publish-npm` exigent le
+  # succès de `code-check`.
   code-check:
     name: mAI Code & CLI – Types, build et tests
     runs-on: ubuntu-latest
-    needs: [changes]
-    if: ${{ !cancelled() && (needs.changes.outputs.code != 'false' || needs.changes.outputs.cli != 'false' || needs.changes.outputs.desktop != 'false') }}
+    if: ${{ !cancelled() }}
     timeout-minutes: 45
     steps:
       - name: Checkout du code
@@ -833,8 +803,7 @@ jobs:
     name: mAI CLI (${{ matrix.cli_target }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
-    needs: [changes]
-    if: ${{ !cancelled() && (needs.changes.outputs.cli != 'false' || needs.changes.outputs.code != 'false') }}
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -913,8 +882,7 @@ jobs:
     name: mAI Code Windows (NSIS / MSI)
     runs-on: windows-2022
     timeout-minutes: 60
-    needs: [changes]
-    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    if: ${{ !cancelled() }}
     env:
       MAI_CODE_CHANNEL: prod
       MAI_CODE_TARGET: windows-x64
@@ -980,8 +948,7 @@ jobs:
     name: mAI Code macOS (DMG / ZIP non signé)
     runs-on: macos-latest
     timeout-minutes: 45
-    needs: [changes]
-    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    if: ${{ !cancelled() }}
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
       MAI_CODE_CHANNEL: prod
@@ -1033,8 +1000,7 @@ jobs:
     name: mAI Code Linux ${{ matrix.arch }} (AppImage / DEB)
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
-    needs: [changes]
-    if: ${{ !cancelled() && needs.changes.outputs.code != 'false' }}
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -1228,7 +1194,7 @@ jobs:
               '---',
               '',
               '### Applications et Paquets inclus',
-              'Vibe et mobile sont compilés à chaque exécution ; les autres applications selon les chemins modifiés. Les fichiers joints correspondent aux builds réussis de cette exécution:',
+              'Vibe, mobile, Desktop, Code et CLI sont compilés à chaque exécution ; le déploiement web suit le filtre de chemins. Les fichiers joints correspondent aux builds réussis de cette exécution:',
               '- **mAI Desktop**: Windows (`.exe`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb`, `.rpm` x64/arm64)',
               '- **mAI Code**: Windows (`.exe`, `.msi`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb` x64/arm64)',
               '- **mAI CLI**: Binaires natifs `mai` (Windows `.zip`, macOS / Linux `.tar.gz` x64/arm64)',

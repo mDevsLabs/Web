@@ -58,6 +58,16 @@ export async function POST(request: Request, contexte: Contexte) {
   if (!result) {
     return errorResponse("not_found", { message: "Session introuvable." });
   }
+  if (result.expired) {
+    return NextResponse.json(
+      {
+        ...result,
+        error: "La session d'examen a expiré.",
+        message: "La session d'examen a expiré.",
+      },
+      { headers: { "Cache-Control": "private, no-store" }, status: 410 }
+    );
+  }
   return NextResponse.json(result, {
     headers: { "Cache-Control": "private, no-store" },
   });

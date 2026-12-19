@@ -27,6 +27,8 @@ export {
   getWeeklyAiTokenUsage,
   messageBelongsToChat,
   recordTokenUsage,
+  releaseWeeklyTokenUsage,
+  reserveWeeklyTokenUsage,
   saveMessages,
   updateChatTitleById,
   updateChatVisibilityById,

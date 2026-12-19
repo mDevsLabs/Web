@@ -17,7 +17,7 @@ import {
 } from "@mdevs/icons";
 import { Badge, Button } from "@mdevs/ui";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { ConfettisBonneReponse } from "@/components/quizzly/confetti";
@@ -71,6 +71,11 @@ export function AccueilQuizzly() {
 
   const [recuperationEnCours, setRecuperationEnCours] = useState(false);
   const [feteCadeau, setFeteCadeau] = useState(false);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
 
   // Recherche du prochain quiz à faire
   let prochainQuiz: {
@@ -136,9 +141,10 @@ export function AccueilQuizzly() {
     });
   }
 
-  // Calcul des jours de la semaine courante (Lundi à Dimanche)
+  // Calcul des jours de la semaine courante (Lundi à Dimanche) — déterministe au SSR
   const joursSemaine = ["L", "M", "M", "J", "V", "S", "D"];
-  const aujourdhuiIndex = (new Date().getDay() + 6) % 7; // 0 = Lundi, 6 = Dimanche
+  const aujourdhuiIndex =
+    nowMs === null ? -1 : (new Date(nowMs).getDay() + 6) % 7; // 0 = Lundi, 6 = Dimanche
   const streakCount = data?.streakCount ?? 0;
   const xpSemaine = texteXpSemaineAccueil(data?.weeklyXp ?? 0);
 
@@ -449,15 +455,18 @@ export function AccueilQuizzly() {
               <div className="flex items-center justify-between gap-1.5 rounded-2xl bg-muted/60 p-2.5">
                 {joursSemaine.map((jour, index) => {
                   const estAujourdhui = index === aujourdhuiIndex;
-                  const dateJour = new Date(
-                    Date.now() + (index - aujourdhuiIndex) * 86_400_000
-                  );
-                  const dateJourStr = jourParis(dateJour);
-                  const valide = estJourSerieValide(
-                    dateJourStr,
-                    streakCount,
-                    data?.streakLastDay
-                  );
+                  const valide =
+                    nowMs !== null && aujourdhuiIndex >= 0
+                      ? estJourSerieValide(
+                          jourParis(
+                            new Date(
+                              nowMs + (index - aujourdhuiIndex) * 86_400_000
+                            )
+                          ),
+                          streakCount,
+                          data?.streakLastDay
+                        )
+                      : false;
 
                   return (
                     <div

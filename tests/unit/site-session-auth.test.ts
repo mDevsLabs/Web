@@ -162,7 +162,7 @@ describe("Authentification Site — resolveSessionIdentity et authenticateSessio
     const token = await makeToken("user_cookie_1", "Max");
     const fetchMock = stubUsageResponse({
       id: "user_cookie_1",
-      limit: 50_000_000,
+      limit: 100_000_000,
       tier: "Max",
       tokensUsed: 0,
       username: "cookie",

@@ -176,13 +176,7 @@ export function SiteAssistantWidget() {
         });
 
         if (!response.ok || !response.body) {
-          const payload = (await response.json().catch(() => null)) as {
-            error?: string;
-          } | null;
-          throw new Error(
-            payload?.error ||
-              "mAI Assistant ne peut pas répondre pour le moment."
-          );
+          throw new Error("Nos serveurs sont actuellement surchargés.");
         }
 
         const reader = response.body.getReader();
@@ -246,17 +240,18 @@ export function SiteAssistantWidget() {
                 )
               );
             } else if (event.type === "error") {
-              setErrorMessage(event.message);
+              setErrorMessage("Nos serveurs sont actuellement surchargés.");
+              setMessages((prev) =>
+                prev.filter(
+                  (msg) => !(msg.id === assistantId && !msg.content.trim())
+                )
+              );
             }
           }
         }
       } catch (err) {
         if ((err as { name?: string })?.name !== "AbortError") {
-          setErrorMessage(
-            err instanceof Error
-              ? err.message
-              : "Une erreur réseau est survenue."
-          );
+          setErrorMessage("Nos serveurs sont actuellement surchargés.");
           setMessages((prev) =>
             prev.filter(
               (msg) => !(msg.id === assistantId && !msg.content.trim())

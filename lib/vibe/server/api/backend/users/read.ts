@@ -23,7 +23,7 @@ import { isAllowedVibeMediaUrlServer } from "@/lib/vibe/server/media-url";
 import { selectStorageNode, uploadWithFallback } from "../storage";
 import { decidePublicUpload, extensionForMimeType } from "../upload-policy";
 import { ensureCircleTable } from "../vibe-circle";
-import type { RegisterMultiFn } from "../vibe-common";
+import { type RegisterMultiFn, resolveHiddenUserIds } from "../vibe-common";
 import {
   attachBookRefs,
   attachPollsAndCollabs,
@@ -339,8 +339,19 @@ export function registerVibeUsersReadRoutes(
       const q = (c.req.query("q") || "").trim().toLowerCase();
       if (!q || q.length < 1) return c.json({ users: [] });
 
+      let currentUserId: number | null = null;
+      const token = extractToken(c.req.raw);
+      if (token) {
+        try {
+          const payload = await verifyToken(token);
+          currentUserId = Number(payload.sub || (payload as any).id);
+        } catch {}
+      }
+      const { blockedIds } = await resolveHiddenUserIds(currentUserId);
+      const blockedSet = new Set<number>(blockedIds);
+
       const sql = getDb();
-      const users = await sql`
+      const rawUsers = await sql`
         SELECT
           u.id, u.username, u.tier,
           (COALESCE(u.is_verified, FALSE) OR LOWER(COALESCE(u.tier, '')) IN ('plus', 'pro', 'max')) as is_verified,
@@ -348,9 +359,15 @@ export function registerVibeUsersReadRoutes(
           pr.followers_count, pr.posts_count
         FROM users u
         LEFT JOIN profiles pr ON pr.user_id = u.id
-        WHERE
+        WHERE (
           LOWER(u.username) LIKE ${`%${q}%`}
           OR LOWER(COALESCE(pr.display_name, '')) LIKE ${`%${q}%`}
+        )
+        ${
+          blockedIds.length > 0
+            ? sql`AND NOT (u.id = ANY(${blockedIds}::bigint[]))`
+            : sql``
+        }
         ORDER BY
           CASE WHEN LOWER(u.username) = ${q} THEN 0
                WHEN LOWER(u.username) LIKE ${`${q}%`} THEN 1
@@ -358,6 +375,9 @@ export function registerVibeUsersReadRoutes(
           COALESCE(pr.followers_count, 0) DESC
         LIMIT 10
       `;
+      const users = (rawUsers as any[]).filter(
+        (u) => !blockedSet.has(Number(u.id))
+      );
       return c.json({ users });
     } catch {
       return c.json({ users: [] });

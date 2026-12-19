@@ -192,6 +192,18 @@ export function toSafeComputerErrorMessage(
 ): string {
   if (err instanceof Error) {
     const msg = err.message;
+    // Journalisation serveur (jamais exposée au client ni au modèle) pour
+    // faciliter le diagnostic des erreurs VM/Docker/permissions.
+    if (msg.trim().length > 0) {
+      console.warn(`[may-computer] ${msg.slice(0, 300)}`);
+    }
+    if (
+      /permission denied|operation not permitted|eacces|eperm|unauthorized/i.test(
+        msg
+      )
+    ) {
+      return "Erreur technique côté serveur : les droits système de l'espace de travail sur la machine virtuelle cloud ont été refusés (ce n'est pas une demande d'approbation utilisateur).";
+    }
     // Filtrer tout chemin système ou détail infra accidentel
     if (
       /instabox|169\.254|127\.0\.0\.1|localhost|docker|socket|api[_-]?key|token|ibk_/i.test(

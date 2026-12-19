@@ -495,6 +495,7 @@ export async function POST(request: Request) {
             })
               .then((mcp) =>
                 listMcpAgentTools({
+                  mcpToolFilter: ctx.skillMcpToolFilter,
                   serverIds: selectedMcpServerIds,
                   servers: mcp.userMcpServers,
                   userId: ctx.userId,

@@ -797,6 +797,11 @@ export function registerVibeFeedRoutes(
       const offset = Math.max(0, Number(c.req.query("offset") || 0));
 
       const cleanQ = q.startsWith("#") ? q.slice(1) : q;
+      const { mutedIds: searchMuted, blockedIds: searchBlocked } =
+        await resolveHiddenUserIds(currentUserId);
+      const searchHidden = Array.from(
+        new Set<number>([...searchMuted, ...searchBlocked])
+      );
       const posts = await sql`
         SELECT p.*, pr.display_name, pr.avatar_url, u.username, u.tier,
                (COALESCE(u.is_verified, FALSE) OR LOWER(COALESCE(u.tier, '')) IN ('plus', 'pro', 'max')) as is_verified,
@@ -823,7 +828,14 @@ export function registerVibeFeedRoutes(
         FROM posts p
         JOIN users u ON u.id = p.author_id
         LEFT JOIN profiles pr ON pr.user_id = u.id
-        WHERE p.visibility = 'public' AND COALESCE(p.status, 'published') = 'published'
+        WHERE p.visibility = 'public'
+          AND COALESCE(p.status, 'published') = 'published'
+          AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+          ${
+            searchHidden.length > 0
+              ? sql`AND NOT (p.author_id = ANY(${searchHidden}::bigint[]))`
+              : sql``
+          }
           AND (
             p.content ILIKE ('%' || ${cleanQ} || '%')
             OR u.username ILIKE ('%' || ${cleanQ} || '%')
@@ -838,17 +850,9 @@ export function registerVibeFeedRoutes(
       await attachBookRefs(posts, currentUserId).catch(() => {});
       await attachPollsAndCollabs(posts, currentUserId).catch(() => {});
 
-      // Filtrage mute/block des résultats de recherche
-      const { mutedIds: searchMuted, blockedIds: searchBlocked } =
-        await resolveHiddenUserIds(currentUserId);
-      const searchHidden = new Set<number>([...searchMuted, ...searchBlocked]);
-      const visiblePosts = posts.filter(
-        (p: any) => !searchHidden.has(Number(p.author_id))
-      );
-
       return c.json({
-        count: visiblePosts.length,
-        posts: visiblePosts,
+        count: posts.length,
+        posts,
         query: q,
       });
     } catch (err: any) {
@@ -896,6 +900,12 @@ export function registerVibeFeedRoutes(
         Math.max(1, Number(c.req.query("limit") || 5))
       );
       const cleanQ = q.startsWith("#") ? q.slice(1) : q;
+      const { mutedIds: unifiedMuted, blockedIds: unifiedBlocked } =
+        await resolveHiddenUserIds(currentUserId);
+      const unifiedHiddenPostAuthors = Array.from(
+        new Set<number>([...unifiedMuted, ...unifiedBlocked])
+      );
+      const unifiedBlockedSet = new Set<number>(unifiedBlocked);
 
       const postsPromise = sql`
         SELECT p.*, pr.display_name, pr.avatar_url, u.username, u.tier,
@@ -903,7 +913,14 @@ export function registerVibeFeedRoutes(
         FROM posts p
         JOIN users u ON u.id = p.author_id
         LEFT JOIN profiles pr ON pr.user_id = u.id
-        WHERE p.visibility = 'public' AND COALESCE(p.status, 'published') = 'published'
+        WHERE p.visibility = 'public'
+          AND COALESCE(p.status, 'published') = 'published'
+          AND (p.scheduled_at IS NULL OR p.scheduled_at <= NOW())
+          ${
+            unifiedHiddenPostAuthors.length > 0
+              ? sql`AND NOT (p.author_id = ANY(${unifiedHiddenPostAuthors}::bigint[]))`
+              : sql``
+          }
           AND (
             p.content ILIKE ('%' || ${cleanQ} || '%')
             OR u.username ILIKE ('%' || ${cleanQ} || '%')
@@ -919,8 +936,15 @@ export function registerVibeFeedRoutes(
           pr.display_name, pr.avatar_url, pr.bio, pr.followers_count, pr.posts_count
         FROM users u
         LEFT JOIN profiles pr ON pr.user_id = u.id
-        WHERE LOWER(u.username) LIKE ${`%${q.toLowerCase()}%`}
-           OR LOWER(COALESCE(pr.display_name, '')) LIKE ${`%${q.toLowerCase()}%`}
+        WHERE (
+          LOWER(u.username) LIKE ${`%${q.toLowerCase()}%`}
+          OR LOWER(COALESCE(pr.display_name, '')) LIKE ${`%${q.toLowerCase()}%`}
+        )
+        ${
+          unifiedBlocked.length > 0
+            ? sql`AND NOT (u.id = ANY(${unifiedBlocked}::bigint[]))`
+            : sql``
+        }
         ORDER BY COALESCE(pr.followers_count, 0) DESC
         LIMIT ${limit}
       `.catch(() => []);
@@ -958,12 +982,20 @@ export function registerVibeFeedRoutes(
       `.catch(() => [])
         : Promise.resolve([]);
 
-      const [posts, users, books, messages] = await Promise.all([
+      const [rawPosts, rawUsers, books, messages] = await Promise.all([
         postsPromise,
         usersPromise,
         booksPromise,
         messagesPromise,
       ]);
+      // Défense en profondeur côté JS si la base retourne des lignes inattendues.
+      const hiddenPostAuthorSet = new Set<number>(unifiedHiddenPostAuthors);
+      const posts = (rawPosts as any[]).filter(
+        (p) => !hiddenPostAuthorSet.has(Number(p.author_id))
+      );
+      const users = (rawUsers as any[]).filter(
+        (u) => !unifiedBlockedSet.has(Number(u.id))
+      );
       try {
         await fetchPostMedia(posts);
       } catch {}

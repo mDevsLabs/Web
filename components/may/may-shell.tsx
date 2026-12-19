@@ -136,6 +136,7 @@ export function MayShell() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const dailyOpenTriggeredRef = useRef(false);
+  const initialScrollDoneRef = useRef(false);
 
   useMayNativePush({
     enabled: Boolean(thread?.hasOnboarding),
@@ -238,6 +239,31 @@ export function MayShell() {
     void loadThread();
   }, [loadThread]);
 
+  // À l'ouverture de May, positionne directement la vue sur le message le plus
+  // récent (sauf si l'URL pointe explicitement vers un lien profond).
+  useEffect(() => {
+    if (loading || initialScrollDoneRef.current || messages.length === 0) {
+      return;
+    }
+    initialScrollDoneRef.current = true;
+    if (deepMessageId || deepDate || deepApprovalId) {
+      return;
+    }
+    const raf = window.requestAnimationFrame(() => scrollToBottom(false));
+    const timer = window.setTimeout(() => scrollToBottom(false), 80);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [
+    deepApprovalId,
+    deepDate,
+    deepMessageId,
+    loading,
+    messages.length,
+    scrollToBottom,
+  ]);
+
   // Ouverture quotidienne atomique (POST /api/may/open) une fois l'onboarding terminé
   const triggerDailyOpen = useCallback(async () => {
     if (dailyOpenTriggeredRef.current) return;
@@ -273,6 +299,7 @@ export function MayShell() {
             role: "assistant",
           },
         ]);
+        requestAnimationFrame(() => scrollToBottom(true));
 
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
@@ -322,7 +349,7 @@ export function MayShell() {
     } catch {
       setStreamingMessageId(null);
     }
-  }, [loadThread, markMessageAnimated]);
+  }, [loadThread, markMessageAnimated, scrollToBottom]);
 
   useEffect(() => {
     if (

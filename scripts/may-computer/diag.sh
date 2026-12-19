@@ -5,6 +5,13 @@ set -euo pipefail
 
 echo "=== Diagnostic VM Ordinateur May ($(date -u +%Y-%m-%dT%H:%M:%SZ)) ==="
 
+echo "--- Droits & utilisateur courant ---"
+id
+if [ "$(id -u)" != "0" ] && command -v sudo >/dev/null 2>&1; then
+  sudo -n true 2>/dev/null && echo "sudo NOPASSWD: OK" || echo "sudo NOPASSWD: ABSENT"
+fi
+ls -ld /data /data/may-computer /data/may-computer/workspaces 2>/dev/null || true
+
 DISK_TARGET="/data"
 [ -d "${DISK_TARGET}" ] || DISK_TARGET="/"
 echo "--- Disque (/data 20 Go, marge >= 2 Go) ---"

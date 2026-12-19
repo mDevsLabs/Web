@@ -352,6 +352,74 @@ export async function lireSessionExamen(
   };
 }
 
+function deserialiserReponsesPersistees(
+  stored:
+    | Array<{
+        questionId: string;
+        selectedIndexes: number[];
+        value?: unknown;
+      }>
+    | null
+    | undefined
+): SubmittedAnswer[] {
+  if (!Array.isArray(stored)) {
+    return [];
+  }
+  return stored.map((entry) => {
+    const val =
+      entry.value && typeof entry.value === "object"
+        ? (entry.value as {
+            matchingPairs?: Record<string, string>;
+            textAnswer?: string;
+          })
+        : null;
+    return {
+      questionId: entry.questionId,
+      selectedIndexes: Array.isArray(entry.selectedIndexes)
+        ? [...entry.selectedIndexes]
+        : [],
+      ...(val?.textAnswer ? { textAnswer: val.textAnswer } : {}),
+      ...(val?.matchingPairs ? { matchingPairs: val.matchingPairs } : {}),
+    };
+  });
+}
+
+function resultatExamenCanonique(
+  sessionRow: {
+    answers: Array<{
+      questionId: string;
+      selectedIndexes: number[];
+      value?: unknown;
+    }>;
+    gemsAwarded: number;
+    score: number | null;
+    status: string;
+    totalCount: number;
+    xpAwarded: number;
+  },
+  items: Array<{ raw: QuizQuestion }>
+) {
+  const canonicalGrade = corrigerQuiz(
+    items.map((i) => i.raw),
+    deserialiserReponsesPersistees(sessionRow.answers)
+  );
+  const totalCount = sessionRow.totalCount || items.length;
+  const correctCount = sessionRow.score ?? canonicalGrade.correctCount;
+  const passed = totalCount > 0 ? correctCount / totalCount >= 0.6 : false;
+  return {
+    alreadyCompleted: sessionRow.status === "completed",
+    correctCount,
+    expired: sessionRow.status === "expired",
+    gemsAwarded: sessionRow.gemsAwarded,
+    newAchievements: [] as SuccesDebloque[],
+    passed: sessionRow.status === "expired" ? false : passed,
+    results: canonicalGrade.results,
+    status: sessionRow.status,
+    totalCount,
+    xpAwarded: sessionRow.xpAwarded,
+  };
+}
+
 export async function terminerSessionExamen(params: {
   answers: SubmittedAnswer[];
   sessionId: string;
@@ -380,25 +448,18 @@ export async function terminerSessionExamen(params: {
   }
 
   const items = await resoudreQuestionsExamen(sessionRow.questionRefs);
+
+  // C-08 : résultat strictement idempotent dérivé uniquement des réponses persistées.
+  if (sessionRow.status === "completed" || sessionRow.status === "expired") {
+    return resultatExamenCanonique(sessionRow, items);
+  }
+
   const grade = corrigerQuiz(
     items.map((i) => i.raw),
     params.answers
   );
   const ratio = items.length > 0 ? grade.correctCount / items.length : 0;
   const passed = ratio >= 0.6;
-
-  if (sessionRow.status === "completed") {
-    return {
-      alreadyCompleted: true,
-      correctCount: sessionRow.score ?? grade.correctCount,
-      gemsAwarded: sessionRow.gemsAwarded,
-      newAchievements: [] as SuccesDebloque[],
-      passed,
-      results: grade.results,
-      totalCount: sessionRow.totalCount,
-      xpAwarded: sessionRow.xpAwarded,
-    };
-  }
 
   const baseXp =
     sessionRow.examType === "catchup"
@@ -419,11 +480,40 @@ export async function terminerSessionExamen(params: {
       .for("update")
       .limit(1);
 
-    if (!lockedSession || lockedSession.status === "completed") {
+    if (!lockedSession) {
+      return { kind: "missing" as const };
+    }
+
+    if (
+      lockedSession.status === "completed" ||
+      lockedSession.status === "expired"
+    ) {
       return {
-        alreadyCompleted: true,
-        gemsAwarded: lockedSession?.gemsAwarded ?? 0,
-        xpAwarded: lockedSession?.xpAwarded ?? 0,
+        kind: "canonical" as const,
+        session: lockedSession,
+      };
+    }
+
+    // C-07 : vérification stricte de l'expiration sous verrou transactionnel.
+    if (now.getTime() > lockedSession.expiresAt.getTime()) {
+      const [expiredRow] = await tx
+        .update(quizzlyExamSession)
+        .set({
+          completedAt: now,
+          gemsAwarded: 0,
+          status: "expired",
+          xpAwarded: 0,
+        })
+        .where(eq(quizzlyExamSession.id, lockedSession.id))
+        .returning();
+      return {
+        kind: "canonical" as const,
+        session: expiredRow ?? {
+          ...lockedSession,
+          gemsAwarded: 0,
+          status: "expired",
+          xpAwarded: 0,
+        },
       };
     }
 
@@ -536,11 +626,18 @@ export async function terminerSessionExamen(params: {
     await appliquerMouvementsQuetes(tx, params.userId, mouvements);
 
     return {
-      alreadyCompleted: false,
       gemsAwarded,
+      kind: "completed" as const,
       xpAwarded,
     };
   });
+
+  if (txOutcome.kind === "missing") {
+    return null;
+  }
+  if (txOutcome.kind === "canonical") {
+    return resultatExamenCanonique(txOutcome.session, items);
+  }
 
   const wrongMistakes = grade.results
     .filter((r) => !r.correct)
@@ -594,12 +691,14 @@ export async function terminerSessionExamen(params: {
   }
 
   return {
-    alreadyCompleted: txOutcome.alreadyCompleted,
+    alreadyCompleted: false,
     correctCount: grade.correctCount,
+    expired: false,
     gemsAwarded: txOutcome.gemsAwarded,
     newAchievements,
     passed,
     results: grade.results,
+    status: "completed",
     totalCount: items.length,
     xpAwarded: txOutcome.xpAwarded,
   };

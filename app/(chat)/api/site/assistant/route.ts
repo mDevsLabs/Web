@@ -33,6 +33,9 @@ export const maxDuration = 60;
  *   transitent dans le flux SSE.
  */
 
+const SITE_ASSISTANT_OVERLOAD_ERROR =
+  "Nos serveurs sont actuellement surchargés.";
+
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_PER_IP = 30;
 const ipBuckets = new Map<string, number[]>();
@@ -129,7 +132,7 @@ export async function POST(request: Request) {
   const openrouterApiKey = process.env.OPENROUTER_API_KEY?.trim();
   if (!openrouterApiKey) {
     return Response.json(
-      { error: "mAI Assistant est temporairement indisponible." },
+      { error: SITE_ASSISTANT_OVERLOAD_ERROR },
       { status: 503 }
     );
   }
@@ -300,6 +303,8 @@ export async function POST(request: Request) {
       };
 
       const splitter = createThinkSplitter();
+      let hasText = false;
+      let streamFailed = false;
       try {
         startThinking();
         const result = streamText({
@@ -315,6 +320,10 @@ export async function POST(request: Request) {
         });
 
         for await (const part of result.fullStream) {
+          if (part.type === "error") {
+            streamFailed = true;
+            break;
+          }
           if (part.type === "reasoning-delta") {
             // La réflexion reste strictement masquée : seul le statut est affiché.
             startThinking();
@@ -327,6 +336,7 @@ export async function POST(request: Request) {
               }
               const clean = stripThinkTags(piece.delta);
               if (clean) {
+                hasText = true;
                 closeThinking();
                 send({ delta: clean, type: "text-delta" });
               }
@@ -334,22 +344,32 @@ export async function POST(request: Request) {
           }
         }
 
-        for (const piece of splitter.flush()) {
-          if (piece.kind === "text") {
-            const clean = stripThinkTags(piece.delta);
-            if (clean) {
-              closeThinking();
-              send({ delta: clean, type: "text-delta" });
+        if (!streamFailed) {
+          for (const piece of splitter.flush()) {
+            if (piece.kind === "text") {
+              const clean = stripThinkTags(piece.delta);
+              if (clean) {
+                hasText = true;
+                closeThinking();
+                send({ delta: clean, type: "text-delta" });
+              }
             }
           }
         }
+
         closeThinking();
-        send({ type: "done" });
+        if (streamFailed || !hasText) {
+          send({
+            message: SITE_ASSISTANT_OVERLOAD_ERROR,
+            type: "error",
+          });
+        } else {
+          send({ type: "done" });
+        }
       } catch {
         closeThinking();
         send({
-          message:
-            "Je rencontre une difficulté passagère pour répondre. Réessayez dans un instant.",
+          message: SITE_ASSISTANT_OVERLOAD_ERROR,
           type: "error",
         });
       } finally {

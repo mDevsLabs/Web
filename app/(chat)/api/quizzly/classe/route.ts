@@ -6,11 +6,15 @@ import {
   creerClasse,
   creerDevoirClasse,
   listerClasses,
+  noterDevoirClasseManuel,
   rejoindreClasse,
+  rotationCodeClasse,
   soumettreDevoirClasse,
 } from "@/lib/quizzly/classroom-queries";
 import { origineConfiance } from "@/lib/quizzly/http";
 import { SCHOOL_YEARS } from "@/lib/quizzly/program";
+import { answerSchema } from "@/lib/quizzly/schema";
+import { checkKeyedRateLimit } from "@/lib/ratelimit";
 
 const postSchema = z.discriminatedUnion("action", [
   z
@@ -38,9 +42,27 @@ const postSchema = z.discriminatedUnion("action", [
   z
     .object({
       action: z.literal("submit"),
+      answers: z.array(answerSchema).max(50),
       assignmentId: z.string().uuid(),
-      score: z.number().int().min(0).max(30),
-      totalCount: z.number().int().min(1).max(30),
+    })
+    .strict(),
+  z
+    .object({
+      action: z.literal("manual_grade"),
+      assignmentId: z.string().uuid(),
+      score: z.number().int().min(0).max(100),
+      studentUserId: z.string().trim().min(1).max(120),
+      totalCount: z.number().int().min(1).max(100),
+    })
+    .strict()
+    .refine((d) => d.score <= d.totalCount, {
+      message: "La note ne peut pas dépasser le total.",
+      path: ["score"],
+    }),
+  z
+    .object({
+      action: z.literal("rotate_code"),
+      classroomId: z.string().uuid(),
     })
     .strict(),
 ]);
@@ -88,9 +110,50 @@ export async function POST(request: Request) {
     );
   }
   if (data.action === "join") {
+    const rl = await checkKeyedRateLimit({
+      key: `quizzly:classroom-join:${session.userId}`,
+      limit: 10,
+      scope: "quizzly-invite",
+      windowSeconds: 300,
+    });
+    if (!rl.allowed) {
+      return errorResponse("rate_limited", {
+        message: "Trop de tentatives de code de classe. Réessayez plus tard.",
+      });
+    }
     const res = await rejoindreClasse(session.userId, data.inviteCode);
     if (!res.ok) {
       return errorResponse("not_found", { message: res.message });
+    }
+    return NextResponse.json(res, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+  if (data.action === "rotate_code") {
+    const res = await rotationCodeClasse(session.userId, data.classroomId);
+    if (!res.ok) {
+      return errorResponse("access_denied", { message: res.message });
+    }
+    return NextResponse.json(res, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+  if (data.action === "manual_grade") {
+    const res = await noterDevoirClasseManuel({
+      assignmentId: data.assignmentId,
+      score: data.score,
+      studentUserId: data.studentUserId,
+      teacherId: session.userId,
+      totalCount: data.totalCount,
+    });
+    if (!res.ok) {
+      const code =
+        res.status === "forbidden"
+          ? "access_denied"
+          : res.status === "not_found"
+            ? "not_found"
+            : "invalid_request";
+      return errorResponse(code, { message: res.message });
     }
     return NextResponse.json(res, {
       headers: { "Cache-Control": "private, no-store" },
@@ -112,14 +175,21 @@ export async function POST(request: Request) {
     });
   }
 
-  await soumettreDevoirClasse({
+  const res = await soumettreDevoirClasse({
+    answers: data.answers,
     assignmentId: data.assignmentId,
-    score: data.score,
-    totalCount: data.totalCount,
     userId: session.userId,
   });
-  return NextResponse.json(
-    { ok: true },
-    { headers: { "Cache-Control": "private, no-store" } }
-  );
+  if (!res.ok) {
+    const code =
+      res.status === "forbidden"
+        ? "access_denied"
+        : res.status === "not_found"
+          ? "not_found"
+          : "invalid_request";
+    return errorResponse(code, { message: res.message });
+  }
+  return NextResponse.json(res, {
+    headers: { "Cache-Control": "private, no-store" },
+  });
 }

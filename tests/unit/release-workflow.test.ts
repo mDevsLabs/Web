@@ -312,7 +312,7 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     expect(mobileAndroid).toContain("- name: Upload APK – Debug");
   });
 
-  it("compile mAI Code, mAI CLI et Desktop même en cas d'échec des autres jobs", () => {
+  it("compile toujours mAI Code, mAI CLI et Desktop sans filtre de chemins ni blocage par les autres jobs", () => {
     const jobSection = (jobName: string, nextJobName: string) => {
       const start = yaml.indexOf(`\n  ${jobName}:`);
       const end = yaml.indexOf(`\n  ${nextJobName}:`);
@@ -323,38 +323,25 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
 
     const githubIf = (expr: string) => `if: \${{ ${expr} }}`;
 
+    expect(yaml).not.toMatch(/needs\.changes\.outputs\.(desktop|code|cli)/);
+    expect(yaml).not.toMatch(/^\s+(desktop|code|cli):\s+\$\{\{/m);
+
     const changes = jobSection("changes", "quality");
     expect(changes).toContain(githubIf("!cancelled()"));
     expect(changes).toContain('"pnpm-lock.yaml"');
 
-    const codeCheck = jobSection("code-check", "cli-build");
-    expect(codeCheck).toContain("needs: [changes]");
-    expect(codeCheck).toContain("!cancelled()");
-    expect(codeCheck).toContain("needs.changes.outputs.code != 'false'");
-
-    const cliBuild = jobSection("cli-build", "code-windows");
-    expect(cliBuild).toContain("needs: [changes]");
-    expect(cliBuild).not.toMatch(/needs:.*code-check/);
-    expect(cliBuild).toContain("!cancelled()");
-    expect(cliBuild).toContain("needs.changes.outputs.code != 'false'");
-
     for (const [job, next] of [
+      ["desktop", "mobile-android"],
+      ["code-check", "cli-build"],
+      ["cli-build", "code-windows"],
       ["code-windows", "code-macos"],
       ["code-macos", "code-linux"],
       ["code-linux", "publish"],
     ] as const) {
       const section = jobSection(job, next);
-      expect(section).toContain("needs: [changes]");
-      expect(section).not.toMatch(/needs:.*code-check/);
-      expect(section).toContain(
-        githubIf("!cancelled() && needs.changes.outputs.code != 'false'")
-      );
+      expect(section).not.toMatch(/^\s+needs:/m);
+      expect(section).not.toContain("code-check\n");
+      expect(section).toContain(githubIf("!cancelled()"));
     }
-
-    const desktop = jobSection("desktop", "mobile-android");
-    expect(desktop).not.toContain("code-check");
-    expect(desktop).toContain(
-      githubIf("!cancelled() && needs.changes.outputs.desktop != 'false'")
-    );
   });
 });

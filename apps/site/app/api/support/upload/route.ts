@@ -372,69 +372,88 @@ export async function POST(req: NextRequest) {
     const isAdmin = isAdminUser(uploaderEmail);
     const uploaderRole = isAdmin ? "admin" : "user";
 
-    // Compteur 5 par rôle par ticket (si ticketId fourni)
-    if (ticketId) {
-      try {
-        // Vérifier existence ticket
-        const tRows = await sql`SELECT id, user_id, user_email FROM support_tickets WHERE id = ${ticketId}::uuid LIMIT 1`;
-        if (tRows.length === 0) return NextResponse.json({ success: false, error: "Ticket introuvable." }, { status: 404 });
-        // Vérif accès : admin ou owner
-        const ownerOk = isAdmin || String(tRows[0].user_id) === uploaderId || String(tRows[0].user_email || "").toLowerCase() === uploaderEmail;
-        if (!ownerOk) return NextResponse.json({ success: false, error: "Non autorisé sur ce ticket." }, { status: 403 });
-
-        const cntRows = await sql`SELECT COUNT(*) as cnt FROM support_ticket_attachments WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${uploaderRole}`;
-        const cnt = parseInt(cntRows[0]?.cnt || "0", 10);
-        if (cnt >= SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET) {
-          return NextResponse.json({ success: false, error: `Limite atteinte : ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET} fichiers maximum pour ${uploaderRole === "admin" ? "l'administrateur" : "l'utilisateur"} sur cette conversation (déjà ${cnt}).` }, { status: 413 });
-        }
-      } catch (e: any) {
-        // Table pas encore migrée : toléré. Toute autre erreur DB doit échouer (fail-closed).
-        if (!String(e?.message || "").includes("does not exist")) {
-          console.error("count error", e);
-          throw e;
-        }
-      }
-    } else {
-      // Upload sans ticket : plafond cumulé (24 h) pour éviter l'accumulation
-      // illimitée d'objets dans `support/pending` sans rattachement.
-      try {
-        const pendingRows = await sql`
-          SELECT COUNT(*)::int AS cnt, COALESCE(SUM(file_size), 0)::bigint AS bytes
-          FROM support_ticket_attachments
-          WHERE ticket_id IS NULL
-            AND uploader_id = ${uploaderId}
-            AND created_at > NOW() - INTERVAL '24 hours'
-        `;
-        const pendingCount = Number(pendingRows[0]?.cnt || 0);
-        const pendingBytes = Number(pendingRows[0]?.bytes || 0);
-        if (
-          pendingCount >= SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_FILES_PER_USER ||
-          pendingBytes + file.size > SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_BYTES_PER_USER
-        ) {
-          return NextResponse.json(
-            {
-              success: false,
-              error: "Trop de fichiers en attente de rattachement. Rattachez-les à une conversation ou réessayez plus tard.",
-            },
-            { status: 429 }
-          );
-        }
-      } catch (e: any) {
-        if (!String(e?.message || "").includes("does not exist")) {
-          console.error("pending quota error", e);
-          throw e;
-        }
-      }
-    }
-
     // Nom fichier nettoyage + clé Z1 (extension canonique issue du type détecté)
     const cleanOriginal = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120) || "fichier";
     const safeExt = EXTENSION_BY_CONTENT_TYPE[inspection.contentType] || "bin";
     const uuid = crypto.randomUUID();
     const keyFolder = ticketId ? `support/${ticketId}/${uploaderRole}` : `support/pending/${uploaderRole}`;
     const fileKey = `${keyFolder}/${uuid}.${safeExt}`;
-    const primaryNode = selectStorageNode(`${uploaderId}-${file.name}-${Date.now()}`);
+    const reservationKey = `reserving:${uuid}`;
 
+    // C-03 : Réservation transactionnelle et conditionnelle AVANT l'upload.
+    // Échec fermé si la table/colonne attendue manque (aucun catch silencieux).
+    let reservedId: string;
+    if (ticketId) {
+      const tRows = await sql`SELECT id, user_id, user_email FROM support_tickets WHERE id = ${ticketId}::uuid LIMIT 1`;
+      if (tRows.length === 0) return NextResponse.json({ success: false, error: "Ticket introuvable." }, { status: 404 });
+      const ownerOk = isAdmin || String(tRows[0].user_id) === uploaderId || String(tRows[0].user_email || "").toLowerCase() === uploaderEmail;
+      if (!ownerOk) return NextResponse.json({ success: false, error: "Non autorisé sur ce ticket." }, { status: 403 });
+
+      const lockKey = `support-attach:${ticketId}:${uploaderRole}`;
+      const reserved = await sql`
+        WITH _lock AS (
+          SELECT pg_advisory_xact_lock(hashtext(${lockKey}))
+        ),
+        stats AS (
+          SELECT COUNT(*)::int AS cnt
+          FROM support_ticket_attachments, _lock
+          WHERE ticket_id = ${ticketId}::uuid AND uploader_role = ${uploaderRole}
+        )
+        INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
+        SELECT ${ticketId}::uuid, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, '', ${reservationKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType}
+        FROM stats
+        WHERE stats.cnt < ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET}
+        RETURNING id
+      `;
+      if (reserved.length === 0) {
+        return NextResponse.json(
+          { success: false, error: `Limite atteinte : ${SUPPORT_ATTACHMENT_LIMITS.MAX_FILES_PER_ROLE_PER_TICKET} fichiers maximum pour ${uploaderRole === "admin" ? "l'administrateur" : "l'utilisateur"} sur cette conversation.` },
+          { status: 413 }
+        );
+      }
+      reservedId = String(reserved[0].id);
+    } else {
+      const lockKey = `support-pending:${uploaderId}`;
+      const ttlHours = SUPPORT_ATTACHMENT_LIMITS.PENDING_TTL_HOURS;
+      const reserved = await sql`
+        WITH _lock AS (
+          SELECT pg_advisory_xact_lock(hashtext(${lockKey}))
+        ),
+        stats AS (
+          SELECT COUNT(*)::int AS cnt, COALESCE(SUM(file_size), 0)::bigint AS bytes
+          FROM support_ticket_attachments, _lock
+          WHERE ticket_id IS NULL
+            AND uploader_id = ${uploaderId}
+            AND created_at > NOW() - make_interval(hours => ${ttlHours})
+        )
+        INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
+        SELECT NULL, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, '', ${reservationKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType}
+        FROM stats
+        WHERE stats.cnt < ${SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_FILES_PER_USER}
+          AND stats.bytes + ${file.size} <= ${SUPPORT_ATTACHMENT_LIMITS.MAX_PENDING_BYTES_PER_USER}
+        RETURNING id
+      `;
+      if (reserved.length === 0) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Trop de fichiers en attente de rattachement. Rattachez-les à une conversation ou réessayez plus tard.",
+          },
+          { status: 429 }
+        );
+      }
+      reservedId = String(reserved[0].id);
+    }
+
+    const releaseReservationRow = async () => {
+      try {
+        await sql`DELETE FROM support_ticket_attachments WHERE id = ${reservedId}::uuid AND file_key = ${reservationKey}`;
+      } catch (cleanupErr) {
+        console.error("Failed to release support upload reservation", cleanupErr);
+      }
+    };
+
+    const primaryNode = selectStorageNode(`${uploaderId}-${file.name}-${Date.now()}`);
     const uploadRes = await uploadWithFallback(
       primaryNode,
       fileKey,
@@ -443,6 +462,7 @@ export async function POST(req: NextRequest) {
       inspection.disposition
     );
     if (!uploadRes.success) {
+      await releaseReservationRow();
       console.error("Z1 upload failed", uploadRes.error);
       return NextResponse.json({ success: false, error: "Échec de l'upload vers le stockage. Réessayez plus tard." }, { status: 500 });
     }
@@ -450,23 +470,18 @@ export async function POST(req: NextRequest) {
     const storedKey = `node-${uploadRes.node.id}:${uploadRes.node.bucket}:${fileKey}`;
     const publicUrl = uploadRes.publicUrl;
 
-    // Insertion DB (support_ticket_attachments)
+    // Finalisation de la ligne réservée (compensation complète en cas d'erreur).
     try {
-      let inserted: any[];
-      if (ticketId) {
-        inserted = await sql`
-          INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
-          VALUES (${ticketId}::uuid, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType})
-          RETURNING id, ticket_id, file_url, file_key, file_name, file_size, mime_type, created_at
-        `;
-      } else {
-        inserted = await sql`
-          INSERT INTO support_ticket_attachments (ticket_id, uploader_id, uploader_email, uploader_role, file_url, file_key, file_name, file_size, mime_type)
-          VALUES (NULL, ${uploaderId}, ${uploaderEmail}, ${uploaderRole}, ${publicUrl}, ${storedKey}, ${cleanOriginal}, ${file.size}, ${inspection.contentType})
-          RETURNING id, ticket_id, file_url, file_key, file_name, file_size, mime_type, created_at
-        `;
+      const updated = await sql`
+        UPDATE support_ticket_attachments
+        SET file_url = ${publicUrl}, file_key = ${storedKey}
+        WHERE id = ${reservedId}::uuid
+        RETURNING id, ticket_id, file_url, file_key, file_name, file_size, mime_type, created_at
+      `;
+      const row = updated[0];
+      if (!row) {
+        throw new Error("Réservation d'upload introuvable lors de la finalisation.");
       }
-      const row = inserted[0];
       const downloadUrl = buildSupportDownloadUrl(String(row.id));
       return NextResponse.json({
         success: true,
@@ -483,10 +498,10 @@ export async function POST(req: NextRequest) {
         fileKey: storedKey,
       });
     } catch (dbErr: any) {
-      // Rattachage impossible : supprimer l'objet déjà écrit, sinon il reste
-      // un orphelin privé, invisible et facturé.
-      console.error("DB insert attachment failed", dbErr);
+      // Rattachage impossible : supprimer l'objet déjà écrit ET libérer la réservation.
+      console.error("DB finalize attachment failed", dbErr);
       await deleteUploadedObject(storedKey, publicUrl);
+      await releaseReservationRow();
       return NextResponse.json(
         { success: false, error: "Upload stocké mais rattachement impossible. Réessayez ou contactez le support." },
         { status: 500 }

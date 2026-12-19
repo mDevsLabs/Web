@@ -195,7 +195,6 @@ function PurePlusMenuButton({
           memoryAtLimit,
           mode: "chat",
         }}
-        className="h-9 w-9 border border-border/40 p-1.5 sm:h-8 sm:w-8"
         disabled={status !== "ready" && status !== "error"}
         hasActiveSelection={pendingTools.length > 0 || Boolean(pendingProject)}
         onSelect={handleSelect}

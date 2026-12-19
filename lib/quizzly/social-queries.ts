@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomInt } from "node:crypto";
 import { and, desc, eq, inArray, or } from "drizzle-orm";
 import { dbReady, getDb, getRawClient } from "@/lib/db/queries";
 import {
@@ -12,6 +13,7 @@ import {
   quizzlyPrivateLeagueMember,
   quizzlyProfile,
 } from "@/lib/db/schema";
+import { corrigerQuiz } from "@/lib/quizzly/grade";
 import { obtenirQuiz } from "@/lib/quizzly/load";
 import { notifierCadeauQuizzly } from "@/lib/quizzly/notifications";
 import { portraitsPour } from "@/lib/quizzly/portraits";
@@ -23,17 +25,21 @@ import {
   normaliserCosmetiques,
   semaineIso,
 } from "@/lib/quizzly/rules";
+import type { SubmittedAnswer } from "@/lib/quizzly/schema";
 import { articleBoutique } from "@/lib/quizzly/shop";
 import {
   miroirAbonnements,
   retirerAbonnements,
 } from "@/lib/quizzly/vibe-follows";
 
-function genererCodeInvite(prefix: string): string {
+const LEAGUE_INVITE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+export function genererCodeInvite(prefix: string): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let suffix = "";
-  for (let i = 0; i < 6; i += 1) {
-    suffix += chars[Math.floor(Math.random() * chars.length)] ?? "X";
+  // 10 caractères CSPRNG sur alphabet de 32 → 50 bits d'entropie ; tient dans varchar(16).
+  for (let i = 0; i < 10; i += 1) {
+    suffix += chars[randomInt(0, chars.length)] ?? "X";
   }
   return `${prefix}-${suffix}`;
 }
@@ -566,62 +572,143 @@ export async function creerDefi(params: {
 }
 
 export async function enregistrerScoreDefi(params: {
+  answers: SubmittedAnswer[];
   challengeId: string;
-  score: number;
   userId: string;
-}) {
+}): Promise<
+  | {
+      completed: boolean;
+      ok: true;
+      score: number;
+      totalCount: number;
+      winnerId: string | null;
+    }
+  | {
+      message: string;
+      ok: false;
+      status: "conflict" | "invalid" | "not_found";
+    }
+> {
   await dbReady();
   const db = getDb();
-  const [row] = await db
+  const [meta] = await db
     .select()
     .from(quizzlyChallenge)
     .where(eq(quizzlyChallenge.id, params.challengeId))
     .limit(1);
-  if (!row) return null;
-  if (row.challengerId !== params.userId && row.opponentId !== params.userId) {
-    return null;
+  if (!meta) {
+    return { message: "Défi introuvable.", ok: false, status: "not_found" };
+  }
+  if (
+    meta.challengerId !== params.userId &&
+    meta.opponentId !== params.userId
+  ) {
+    return { message: "Défi introuvable.", ok: false, status: "not_found" };
   }
 
-  const nextChallenger =
-    row.challengerId === params.userId ? params.score : row.challengerScore;
-  const nextOpponent =
-    row.opponentId === params.userId ? params.score : row.opponentScore;
-  const completed =
-    nextChallenger !== null &&
-    nextChallenger !== undefined &&
-    nextOpponent !== null &&
-    nextOpponent !== undefined;
+  const quiz = await obtenirQuiz(meta.quizId);
+  if (!quiz || quiz.questions.length === 0) {
+    return {
+      message: "Le quiz du défi est introuvable.",
+      ok: false,
+      status: "invalid",
+    };
+  }
+  const grade = corrigerQuiz(quiz.questions, params.answers);
+  const totalCount = Math.max(1, quiz.questions.length);
+  const computedScore = Math.min(totalCount, Math.max(0, grade.correctCount));
 
-  const winnerId = completed
-    ? nextChallenger > nextOpponent
-      ? row.challengerId
-      : nextOpponent > nextChallenger
-        ? row.opponentId
-        : null
-    : null;
+  return db.transaction(async (tx) => {
+    const [row] = await tx
+      .select()
+      .from(quizzlyChallenge)
+      .where(eq(quizzlyChallenge.id, params.challengeId))
+      .for("update")
+      .limit(1);
+    if (!row) {
+      return {
+        message: "Défi introuvable.",
+        ok: false as const,
+        status: "not_found" as const,
+      };
+    }
+    if (
+      row.challengerId !== params.userId &&
+      row.opponentId !== params.userId
+    ) {
+      return {
+        message: "Défi introuvable.",
+        ok: false as const,
+        status: "not_found" as const,
+      };
+    }
+    if (row.status === "completed") {
+      return {
+        message: "Ce défi est déjà clôturé et ne peut plus être modifié.",
+        ok: false as const,
+        status: "conflict" as const,
+      };
+    }
 
-  await db
-    .update(quizzlyChallenge)
-    .set({
-      challengerScore: nextChallenger,
-      ...(completed ? { completedAt: new Date() } : {}),
-      opponentScore: nextOpponent,
-      status: completed ? "completed" : "pending",
+    const isChallenger = row.challengerId === params.userId;
+    if (
+      (isChallenger && row.challengerScore !== null) ||
+      (!isChallenger && row.opponentScore !== null)
+    ) {
+      return {
+        message: "Votre score a déjà été enregistré pour ce défi.",
+        ok: false as const,
+        status: "conflict" as const,
+      };
+    }
+
+    const nextChallenger = isChallenger ? computedScore : row.challengerScore;
+    const nextOpponent = isChallenger ? row.opponentScore : computedScore;
+    const completed =
+      nextChallenger !== null &&
+      nextChallenger !== undefined &&
+      nextOpponent !== null &&
+      nextOpponent !== undefined;
+
+    const winnerId = completed
+      ? nextChallenger > nextOpponent
+        ? row.challengerId
+        : nextOpponent > nextChallenger
+          ? row.opponentId
+          : null
+      : null;
+
+    await tx
+      .update(quizzlyChallenge)
+      .set({
+        challengerScore: nextChallenger,
+        ...(completed ? { completedAt: new Date() } : {}),
+        opponentScore: nextOpponent,
+        status: completed ? "completed" : "pending",
+        winnerId,
+      })
+      .where(eq(quizzlyChallenge.id, row.id));
+
+    return {
+      completed,
+      ok: true as const,
+      score: computedScore,
+      totalCount,
       winnerId,
-    })
-    .where(eq(quizzlyChallenge.id, row.id));
-
-  return { completed, winnerId };
+    };
+  });
 }
 
 export async function creerLiguePrivee(ownerId: string, name: string) {
   await dbReady();
   const db = getDb();
   const inviteCode = genererCodeInvite("LGP");
+  const inviteExpiresAt = new Date(Date.now() + LEAGUE_INVITE_TTL_MS);
   const [league] = await db
     .insert(quizzlyPrivateLeague)
     .values({
       inviteCode,
+      inviteExpiresAt,
       name: name.trim().slice(0, 80),
       ownerId,
     })
@@ -633,6 +720,39 @@ export async function creerLiguePrivee(ownerId: string, name: string) {
       .onConflictDoNothing();
   }
   return league ?? null;
+}
+
+export async function rotationCodeLiguePrivee(
+  ownerId: string,
+  leagueId: string
+): Promise<
+  | { inviteCode: string; inviteExpiresAt: string; ok: true }
+  | { message: string; ok: false }
+> {
+  await dbReady();
+  const db = getDb();
+  const [league] = await db
+    .select()
+    .from(quizzlyPrivateLeague)
+    .where(eq(quizzlyPrivateLeague.id, leagueId))
+    .limit(1);
+  if (!league || league.ownerId !== ownerId) {
+    return {
+      message: "Seul le propriétaire peut renouveler le code de la ligue.",
+      ok: false,
+    };
+  }
+  const inviteCode = genererCodeInvite("LGP");
+  const inviteExpiresAt = new Date(Date.now() + LEAGUE_INVITE_TTL_MS);
+  await db
+    .update(quizzlyPrivateLeague)
+    .set({ inviteCode, inviteExpiresAt })
+    .where(eq(quizzlyPrivateLeague.id, leagueId));
+  return {
+    inviteCode,
+    inviteExpiresAt: inviteExpiresAt.toISOString(),
+    ok: true,
+  };
 }
 
 export async function rejoindreLiguePrivee(
@@ -649,6 +769,12 @@ export async function rejoindreLiguePrivee(
     .limit(1);
   if (!league) {
     return { message: "Code de ligue privée introuvable.", ok: false };
+  }
+  if (league.inviteExpiresAt && league.inviteExpiresAt.getTime() < Date.now()) {
+    return {
+      message: "Ce code d'invitation de ligue privée a expiré.",
+      ok: false,
+    };
   }
   await db
     .insert(quizzlyPrivateLeagueMember)

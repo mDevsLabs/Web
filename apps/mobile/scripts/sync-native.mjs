@@ -46,8 +46,17 @@ public class MainActivity extends BridgeActivity {
   private void ouvrirRoute(Intent intent) {
     Uri uri = intent == null ? null : intent.getData();
     if (uri == null || !"mai".equals(uri.getScheme())) return;
-    String route = uri.getPath();
-    if (route == null || route.isEmpty()) route = "/";
+    // C-24 : pour mai://may?approval=abc, « may » est l'autorité (host) et le chemin est vide.
+    String path = uri.getPath();
+    String host = uri.getHost();
+    String route = (path == null || path.isEmpty())
+      ? (host != null && !host.isEmpty() ? "/" + host : "/")
+      : path;
+    if (!route.startsWith("/")) route = "/" + route;
+    // Allowlist stricte : évite toute traversée de chemin ou injection d'origine.
+    if (route.contains("..") || route.contains("//") || route.contains("\\\\") || !route.matches("^/[a-zA-Z0-9/_-]*$")) {
+      route = "/";
+    }
     String query = uri.getEncodedQuery();
     final String url = "https://mai-officiel.vercel.app" + route + (query != null && !query.isEmpty() ? "?" + query : "");
     getBridge().getWebView().post(() -> getBridge().getWebView().loadUrl(url));
@@ -86,8 +95,14 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "QuizzlyWidget")
 public class QuizzlyWidgetPlugin extends Plugin {
   @PluginMethod public void updateScore(PluginCall call) {
+    // C-10 : valider et borner strictement les champs numériques reçus de la WebView.
+    int niveau = Math.max(1, Math.min(999, call.getInt("niveau", 1)));
+    int streakCount = Math.max(0, Math.min(100000, call.getInt("streakCount", 0)));
+    int weeklyXp = Math.max(0, Math.min(10000000, call.getInt("weeklyXp", 0)));
+    int xp = Math.max(0, Math.min(100000000, call.getInt("xp", 0)));
+    String safeJson = "{\\"niveau\\":" + niveau + ",\\"streakCount\\":" + streakCount + ",\\"weeklyXp\\":" + weeklyXp + ",\\"xp\\":" + xp + "}";
     Context context = getContext();
-    context.getSharedPreferences("mai_quizzly", Context.MODE_PRIVATE).edit().putString("score", call.getData().toString()).apply();
+    context.getSharedPreferences("mai_quizzly", Context.MODE_PRIVATE).edit().putString("score", safeJson).apply();
     AppWidgetManager manager = AppWidgetManager.getInstance(context);
     int[] ids = manager.getAppWidgetIds(new ComponentName(context, QuizzlyWidgetProvider.class));
     new QuizzlyWidgetProvider().onUpdate(context, manager, ids);
@@ -329,7 +344,12 @@ func maiOuvrirLien(_ url: URL) -> Bool {
     guard url.scheme == "mai" else { return false }
     let hote = url.host.flatMap { $0.isEmpty ? nil : "/" + $0 } ?? "/"
     let cheminBrut = url.path.isEmpty ? hote : url.path
-    let chemin = cheminBrut.hasPrefix("/") ? cheminBrut : "/" + cheminBrut
+    let cheminNorm = cheminBrut.hasPrefix("/") ? cheminBrut : "/" + cheminBrut
+    let autorise = !cheminNorm.contains("..")
+        && !cheminNorm.contains("//")
+        && !cheminNorm.contains("\\\\")
+        && cheminNorm.range(of: "^/[a-zA-Z0-9/_-]*$", options: .regularExpression) != nil
+    let chemin = autorise ? cheminNorm : "/"
     let requete = url.query.flatMap { $0.isEmpty ? nil : "?" + $0 } ?? ""
     guard let route = URL(string: "https://mai-officiel.vercel.app" + chemin + requete)
     else { return false }

@@ -794,12 +794,12 @@
 
     /* Base Layout Semantic Tokens */
     --bg-primary: #000000;
-    --bg-secondary: #09090b;
-    --bg-card: #121212;
+    --bg-secondary: #0a0a0c;
+    --bg-card: #0e0e11;
     --border-subtle: #27272a;
     --text-primary: #ffffff;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
+    --text-secondary: #d4d4d8;
+    --text-muted: #a1a1aa;
 
     /* Liquid Glass tokens (@mdevs/ui) DARK */
     --md-surface: rgba(24, 24, 28, 0.84);
@@ -997,11 +997,41 @@
   border: 1px solid #27272a !important;
 }
 
-/* Thème sombre garanti : fond noir et texte blanc */
+/* Thème sombre garanti : fond noir pur et écritures blanches partout */
 .vibe-root.dark,
 .vibe-root[data-theme="dark"] {
   color: #ffffff;
   background-color: #000000;
+}
+
+.vibe-root.dark .text-white,
+.vibe-root[data-theme="dark"] .text-white,
+.vibe-root.dark .text-zinc-50,
+.vibe-root[data-theme="dark"] .text-zinc-50,
+.vibe-root.dark .text-zinc-100,
+.vibe-root[data-theme="dark"] .text-zinc-100,
+.vibe-root.dark .text-zinc-200,
+.vibe-root[data-theme="dark"] .text-zinc-200 {
+  color: #ffffff !important;
+}
+
+/* Textes sombres non intentionnels (hors CTA/boutons blancs ou bulles texte sombre) → blanc net */
+.vibe-root.dark :is(.text-black, .text-zinc-950, .text-zinc-900, .text-zinc-800):not(.bg-white):not(.bg-zinc-50):not(.bg-zinc-100):not(.vibe-msg-text-dark):not(.bg-white *):not(button.bg-white *):not(a.bg-white *),
+.vibe-root[data-theme="dark"] :is(.text-black, .text-zinc-950, .text-zinc-900, .text-zinc-800):not(.bg-white):not(.bg-zinc-50):not(.bg-zinc-100):not(.vibe-msg-text-dark):not(.bg-white *):not(button.bg-white *):not(a.bg-white *) {
+  color: #ffffff !important;
+}
+
+/* CTA blancs en mode sombre : fond blanc net, texte et icônes noirs */
+.vibe-root.dark :is(button, a).bg-white,
+.vibe-root[data-theme="dark"] :is(button, a).bg-white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.vibe-root.dark :is(button, a).bg-white svg,
+.vibe-root[data-theme="dark"] :is(button, a).bg-white svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
 }
 
 .vibe-root.dark .bg-black,
@@ -1017,6 +1047,38 @@
 .vibe-root.dark .bg-zinc-900,
 .vibe-root[data-theme="dark"] .bg-zinc-900 {
   background-color: #18181b !important;
+}
+
+.vibe-root.dark :is(.border-zinc-800, .border-zinc-900),
+.vibe-root[data-theme="dark"] :is(.border-zinc-800, .border-zinc-900),
+.vibe-root.dark :is(.divide-zinc-800, .divide-zinc-900) > *,
+.vibe-root[data-theme="dark"] :is(.divide-zinc-800, .divide-zinc-900) > * {
+  border-color: #27272a !important;
+}
+
+.vibe-root.dark input:not([type="checkbox"]):not([type="radio"]),
+.vibe-root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+.vibe-root.dark textarea,
+.vibe-root[data-theme="dark"] textarea,
+.vibe-root.dark select,
+.vibe-root[data-theme="dark"] select,
+.vibe-root.dark [contenteditable="true"],
+.vibe-root[data-theme="dark"] [contenteditable="true"],
+.vibe-root.dark [role="textbox"],
+.vibe-root[data-theme="dark"] [role="textbox"] {
+  color: #ffffff !important;
+}
+
+.vibe-root.dark input::placeholder,
+.vibe-root[data-theme="dark"] input::placeholder,
+.vibe-root.dark textarea::placeholder,
+.vibe-root[data-theme="dark"] textarea::placeholder {
+  color: #71717a !important;
+}
+
+.vibe-root.dark header,
+.vibe-root[data-theme="dark"] header {
+  background-color: rgba(0, 0, 0, 0.85);
 }
 
 /* Boutons en mode clair : surface claire, bordure nette, texte noir */

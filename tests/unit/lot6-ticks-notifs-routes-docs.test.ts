@@ -276,7 +276,7 @@ describe("Lot 6 (I-10, I-08) — Routes API propres et documentation alignée", 
       path.join(ROOT, "docs/1-web/AI_AGENTS_API.md"),
       "utf8"
     );
-    expect(aiAgentsApi).toContain("10 000 000");
+    expect(aiAgentsApi).toContain("20 000 000");
     expect(aiAgentsApi).toContain("30 000 000");
     expect(aiAgentsApi).toContain("5 images");
     expect(aiAgentsApi).toContain("10 Gio");

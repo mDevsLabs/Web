@@ -382,7 +382,15 @@ export class InstaboxVmClient {
         "Instabox exec accepte soit cmd soit argv, jamais les deux."
       );
     }
-    const payload = "cmd" in input ? { cmd: input.cmd } : { argv: input.argv };
+    const requestedTimeoutMs = options?.timeoutMs ?? DEFAULT_EXEC_TIMEOUT_MS;
+    const timeoutSeconds = Math.min(
+      600,
+      Math.max(1, Math.ceil(requestedTimeoutMs / 1000))
+    );
+    const payload =
+      "cmd" in input
+        ? { cmd: input.cmd, timeoutSeconds }
+        : { argv: input.argv, timeoutSeconds };
     const data = await this.requestJson<{
       exitCode?: number;
       exit_code?: number;
@@ -394,7 +402,7 @@ export class InstaboxVmClient {
       path: `/v1/machines/${encodeURIComponent(machineId)}/exec`,
       retryable: false,
       signal: options?.signal,
-      timeoutMs: options?.timeoutMs ?? DEFAULT_EXEC_TIMEOUT_MS,
+      timeoutMs: Math.max(requestedTimeoutMs, timeoutSeconds * 1000 + 5000),
     });
     return {
       exitCode: Number(data.exitCode ?? data.exit_code ?? 0),

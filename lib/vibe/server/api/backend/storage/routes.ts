@@ -543,6 +543,18 @@ export function registerStorageRoutes(app: Hono) {
       // Le type est décidé après lecture (signature des images) et avant
       // l'upload : voir `decidePublicUpload` plus bas.
 
+      // Valider le contenu AVANT toute réservation de quota (C-21 : un type
+      // refusé ne doit jamais consommer ni fuiter le quota utilisateur).
+      const arrayBuffer = await file.arrayBuffer();
+      const decision = decidePublicUpload({
+        bytes: new Uint8Array(arrayBuffer),
+        declaredType: file.type,
+        mode: "any",
+      });
+      if (!decision.ok) {
+        return c.json({ error: decision.error }, 400);
+      }
+
       const userRes =
         await sql`SELECT tier FROM users WHERE id::text = ${userId}::text LIMIT 1`;
       const rawTier = userRes[0]?.tier || "Free";
@@ -622,16 +634,6 @@ export function registerStorageRoutes(app: Hono) {
 
       // Sélectionner un nœud de stockage dans le pool à 10 buckets
       const primaryNode = selectStorageNode(`${userId}-${uniqueId}`);
-      const arrayBuffer = await file.arrayBuffer();
-
-      const decision = decidePublicUpload({
-        bytes: new Uint8Array(arrayBuffer),
-        declaredType: file.type,
-        mode: "any",
-      });
-      if (!decision.ok) {
-        return c.json({ error: decision.error }, 400);
-      }
 
       // Upload avec bascule automatique (fallback) sur les autres buckets du pool Z1 Storage
       // Documents privés : aucune ACL publique (défaut du bucket), lecture

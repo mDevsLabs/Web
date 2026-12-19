@@ -92,6 +92,7 @@ export function estimateTextTokens(text: string): number {
 
 function createSingleUsageRecorder(params: {
   model: string;
+  reservedTokens?: number;
   userEmail: string;
   userId: string;
 }) {
@@ -109,6 +110,7 @@ function createSingleUsageRecorder(params: {
       model: params.model,
       outputTokens: usage.outputTokens,
       reasoningTokens: usage.reasoningTokens,
+      reservedTokens: params.reservedTokens ?? 0,
       totalTokens: usage.totalTokens,
       userEmail: params.userEmail,
       userId: params.userId,
@@ -130,17 +132,28 @@ function sanitizeUpstreamModelMentions(text: string, alias: string): string {
  */
 export async function forwardOpenAiCompatibleResponse(params: {
   model: string;
+  onReleaseReservation?: () => Promise<void>;
   requestBody: Record<string, unknown>;
+  reservedTokens?: number;
   upstream: Response;
   userEmail: string;
   userId: string;
 }): Promise<Response> {
-  const { model, requestBody, upstream, userEmail, userId } = params;
+  const {
+    model,
+    onReleaseReservation,
+    requestBody,
+    reservedTokens,
+    upstream,
+    userEmail,
+    userId,
+  } = params;
   const contentType =
     upstream.headers.get("content-type") || "application/json";
 
   // Une erreur fournisseur (>= 400) ne consomme jamais le quota utilisateur.
   if (!upstream.ok) {
+    await onReleaseReservation?.();
     const errText = await upstream.text().catch(() => "");
     return new Response(sanitizeUpstreamModelMentions(errText, model), {
       headers: { "Content-Type": contentType },
@@ -149,7 +162,12 @@ export async function forwardOpenAiCompatibleResponse(params: {
     });
   }
 
-  const chargeOnce = createSingleUsageRecorder({ model, userEmail, userId });
+  const chargeOnce = createSingleUsageRecorder({
+    model,
+    reservedTokens,
+    userEmail,
+    userId,
+  });
   const inputEstimate = estimateTextTokens(
     JSON.stringify(requestBody.messages ?? requestBody)
   );
@@ -213,6 +231,7 @@ export async function forwardOpenAiCompatibleResponse(params: {
   const normalized = normalizeOpenRouterSseResponse(upstream, model);
   const reader = normalized.body?.getReader();
   if (!reader) {
+    await onReleaseReservation?.();
     return normalized;
   }
 

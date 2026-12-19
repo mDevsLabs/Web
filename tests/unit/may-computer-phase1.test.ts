@@ -150,6 +150,7 @@ describe("Phase 1 — Client InstaboxVmClient", () => {
     expect(calls[1].headers["idempotency-key"]).toBeUndefined();
     expect(JSON.parse(calls[1].body ?? "{}")).toEqual({
       argv: ["echo", "hello"],
+      timeoutSeconds: 320,
     });
 
     expect(calls[2].headers["idempotency-key"]).toBe("idem-suspend-1");

@@ -22,9 +22,12 @@ import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { ensureUsageIncluded } from "@/lib/ai/usage-accounting";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
-import { enforceChatRateLimit, enforceWeeklyTokenQuota } from "@/lib/chat/auth";
+import { enforceChatRateLimit, reserveWeeklyTokenQuota } from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
-import { forwardOpenAiCompatibleResponse } from "@/lib/code/chat-proxy";
+import {
+  estimateTextTokens,
+  forwardOpenAiCompatibleResponse,
+} from "@/lib/code/chat-proxy";
 import { ChatbotError } from "@/lib/errors";
 import { RateLimitUnavailableError } from "@/lib/ratelimit";
 
@@ -191,15 +194,20 @@ export async function POST(request: Request) {
     );
   }
 
-  // Vérification fail-closed du quota hebdomadaire sur Neon (`weekly_usage`).
-  const quotaResponse = await enforceWeeklyTokenQuota({
+  // Réservation atomique fail-closed du quota hebdomadaire sur Neon (`weekly_usage`, C-19).
+  const estimatedReserve = Math.min(
+    4096,
+    Math.max(1, estimateTextTokens(JSON.stringify(body.messages ?? body)))
+  );
+  const quotaReservation = await reserveWeeklyTokenQuota({
+    reserveTokens: estimatedReserve,
     resetAt: auth.user.resetAt,
     tier: auth.user.tier,
     tokensUsedHint: auth.user.tokensUsed,
     userId: auth.userId,
   });
-  if (quotaResponse) {
-    return quotaResponse;
+  if (quotaReservation.response) {
+    return quotaReservation.response;
   }
 
   // Nettoyage strict de toute clé ou en-tête injecté par le client.
@@ -221,6 +229,7 @@ export async function POST(request: Request) {
   try {
     if (isInstaboxOnly) {
       if (!hasInstaboxApiKey()) {
+        await quotaReservation.release();
         return errorResponse("service_unavailable", {
           message:
             "Ce modèle souverain local est temporairement indisponible sur cette instance.",
@@ -250,7 +259,9 @@ export async function POST(request: Request) {
       );
       return await forwardOpenAiCompatibleResponse({
         model: effectiveModelId,
+        onReleaseReservation: quotaReservation.release,
         requestBody: instaboxBody,
+        reservedTokens: quotaReservation.reservedTokens,
         upstream,
         userEmail: auth.user.email,
         userId: auth.userId,
@@ -267,6 +278,7 @@ export async function POST(request: Request) {
         baseUrl: openRouterBaseUrl,
       });
     } catch (keyError) {
+      await quotaReservation.release();
       return errorResponse("service_unavailable", {
         message:
           keyError instanceof Error
@@ -325,12 +337,15 @@ export async function POST(request: Request) {
 
     return await forwardOpenAiCompatibleResponse({
       model: effectiveModelId,
+      onReleaseReservation: quotaReservation.release,
       requestBody: preparedBody,
+      reservedTokens: quotaReservation.reservedTokens,
       upstream,
       userEmail: auth.user.email,
       userId: auth.userId,
     });
   } catch (error) {
+    await quotaReservation.release();
     logError("POST /api/code/v1/chat/completions", error);
     return errorResponse("upstream_error", {
       message:

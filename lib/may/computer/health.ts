@@ -284,11 +284,15 @@ export async function readVmTelemetry(
     "/data/may-computer/workspaces";
   const diskTarget = workspacesRoot.startsWith("/data") ? "/data" : "/";
   const probeCmd = [
+    'PRIV=""',
+    'if [ "$(id -u 2>/dev/null || echo 1000)" != "0" ] && command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then PRIV="sudo -n"; fi',
+    'DOCKER="docker"',
+    'if ! docker info >/dev/null 2>&1 && [ -n "$PRIV" ]; then DOCKER="$PRIV docker"; fi',
     `df -B1 --output=size,used,avail $( [ -d ${diskTarget} ] && echo ${diskTarget} || echo / ) | tail -n 1 | awk '{print "DISK_TOTAL="$1"\\nDISK_USED="$2"\\nDISK_FREE="$3}'`,
     'free -b | awk \'/^Mem:/ {print "RAM_TOTAL="$2"\\nRAM_FREE="$7}\'',
     'echo "CPU_CORES=$(nproc 2>/dev/null || echo 1)"',
     'awk \'{print "LOAD_1M="$1}\' /proc/loadavg 2>/dev/null || echo "LOAD_1M=0"',
-    "echo \"CONTAINERS=$(docker ps -q --filter 'name=may-u-' 2>/dev/null | wc -l)\"",
+    "echo \"CONTAINERS=$($DOCKER ps -q --filter 'name=may-u-' 2>/dev/null | wc -l)\"",
   ].join(" ; ");
 
   const res = await client.exec(
