@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type { Game } from '../game.ts';
 import { clamp, damp } from '../math.ts';
+import { combineCollisionBoxes } from '../spatial.ts';
 import type { Box, Vec3 } from '../types.ts';
 import type { BlackowlCityData } from './city-generator.ts';
 import { BLACKOWL_HALF } from './districts.ts';
@@ -166,6 +167,7 @@ export function stepBusSystemUpdate(
 
     let closestAudible: { u: BusUnit; d: number } | null = null;
     const staticColliders = self.city.map.props;
+    const busColliderBuf: Box[] = [];
 
     for (const u of self.units) {
       const isDriver = u === self.drivingUnit;
@@ -188,8 +190,14 @@ export function stepBusSystemUpdate(
           u.state.parkingBrake = false;
         }
 
-        // Colliders complets : décors statiques + autres bus + véhicules trafic/joueur/tramway
-        const driverColliders: Box[] = [...staticColliders, ...dynamicVehicleBoxes];
+        // BL-48 : requête spatiale bornée (~32 m) au lieu de copier toute la ville à chaque pas.
+        const driverColliders = combineCollisionBoxes(
+          staticColliders,
+          dynamicVehicleBoxes,
+          { x: u.state.x, z: u.state.z },
+          32,
+          busColliderBuf
+        );
         for (const other of self.units) {
           if (other !== u) driverColliders.push(other.box);
         }

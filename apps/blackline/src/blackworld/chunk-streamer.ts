@@ -43,7 +43,7 @@ import {
   type BuildingMaterials,
 } from './buildings.ts';
 import { computeBuildingSignPlacement } from './buildings-data.ts';
-import { chunkCoords, type BlackowlCityData, type ChunkContent } from './city-generator.ts';
+import { chunkCoords, clearCachedBlackowlCity, type BlackowlCityData, type ChunkContent } from './city-generator.ts';
 import { BLACKOWL_SIZE, CHUNK_SIZE, CITY_HALF, CITY_SIZE, districtAt, DISTRICTS, OWL_RADIUS, sampleAtmosphere } from './districts.ts';
 import { getMetroPortalCutouts } from './metro-layout.ts';
 import { getGroundCutouts, terrainHeightAt, waterLevelAt, type GroundCutoutSpec } from './terrain.ts';
@@ -667,5 +667,7 @@ export class BlackowlWorldRenderer {
     disposeVegetationCaches();
     clearEnvironmentTextureCaches();
     clearNoiseTextureCaches();
+    // BL-51 / Q6-A : libère le cache ville au démontage complet de BlackWorld.
+    clearCachedBlackowlCity();
   }
 }

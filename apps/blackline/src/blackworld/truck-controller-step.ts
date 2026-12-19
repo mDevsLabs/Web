@@ -1,7 +1,9 @@
 import * as T from 'three';
 import type { Game } from '../game.ts';
 import { clamp, damp, circleBlocked } from '../math.ts';
+import { combineCollisionBoxes } from '../spatial.ts';
 import { advanceWalkPhase, computeGaitPose } from '../render/character-gait.ts';
+const truckColliderBuf: Box[] = [];
 import { aimSoldierArms } from '../render/soldier-pose.ts';
 import { WEAPONS, type Box, type Vec2, type Vec3 } from '../types.ts';
 import { disposeModel, type SoldierVisual } from '../world.ts';
@@ -484,8 +486,17 @@ export function stepTruckSystemUpdate(
     }
 
     const staticColliders = self.city.map.props;
-    const allColliders: readonly Box[] =
-      dynamicVehicleBoxes.length > 0 ? [...staticColliders, ...dynamicVehicleBoxes] : staticColliders;
+    // BL-48 : requête spatiale bornée (~32 m) au lieu de copier/scanner tous les props de la ville.
+    const refPos = self.drivingUnit
+      ? { x: self.drivingUnit.state.x, z: self.drivingUnit.state.z }
+      : { x: playerPos.x, z: playerPos.z };
+    const allColliders: readonly Box[] = combineCollisionBoxes(
+      staticColliders,
+      dynamicVehicleBoxes,
+      refPos,
+      32,
+      truckColliderBuf
+    );
 
     for (const u of self.units) {
       const isDriver = u === self.drivingUnit;

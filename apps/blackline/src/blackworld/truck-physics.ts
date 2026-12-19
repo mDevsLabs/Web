@@ -190,13 +190,16 @@ export function computeTruckPurePursuitSteer(
 }
 
 function collidesAtSample(x: number, z: number, colliders: readonly Box[]): boolean {
-  for (const b of colliders) {
+  for (let i = 0; i < colliders.length; i++) {
+    const b = colliders[i];
     if (b.h <= 0.38) continue;
     const hw = b.w * 0.5 + 0.14;
     const hd = b.d * 0.5 + 0.14;
     let dx = x - b.x;
     let dz = z - b.z;
-    // Respecte l'orientation du collider (un véhicule/tram à 45° était mal testé).
+    // BL-48 : rejet broadphase avant tout calcul trigonométrique / rotation OBB.
+    const reach = (hw > hd ? hw : hd) * 1.42;
+    if (dx > reach || dx < -reach || dz > reach || dz < -reach) continue;
     const rot = b.rotY ?? 0;
     if (rot !== 0) {
       const c = Math.cos(rot);

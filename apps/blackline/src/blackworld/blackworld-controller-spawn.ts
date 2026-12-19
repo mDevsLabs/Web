@@ -490,6 +490,15 @@ export function onEventOutcome(
   }
 
 
+const sidewalkNodeCache = new WeakMap<readonly { x: number; z: number; tag?: string }[], { x: number; z: number; tag?: string }[]>();
+function getCachedSidewalkNodes<T extends { x: number; z: number; tag?: string }>(navNodes: T[]): T[] {
+  const hit = sidewalkNodeCache.get(navNodes);
+  if (hit) return hit as T[];
+  const filtered = navNodes.filter((n) => n.tag === 'sidewalk' || n.tag === 'plaza');
+  sidewalkNodeCache.set(navNodes, filtered);
+  return filtered;
+}
+
 export function spawnBuildingSecurityGuards(
     self: BlackWorldController,): void {
     const guarded = new Set<string>();
@@ -497,6 +506,8 @@ export function spawnBuildingSecurityGuards(
       if (npc.guardBuildingId && npc.actor.alive) guarded.add(npc.guardBuildingId);
     }
     for (const bId of SECURITY_GUARD_BUILDINGS) {
+      // BL-61 : respecte le plafond global `npcCap` lors du placement des gardes.
+      if (self.npcs.size >= self.npcCap) break;
       if (guarded.has(bId)) continue;
       const b = self.city.buildings.find((item) => item.id === bId);
       if (!b || !b.enterable) continue;
@@ -637,12 +648,14 @@ export function populateAroundPlayer(
     const p = self.game.player;
     const recovering = postShootoutRestore || self.game.time < self.postShootoutRecoveryUntil;
     for (const [id, npc] of [...self.npcs.entries()]) {
-      const tooFar = !npc.recruited && !npc.guardBuildingId && distance(p, npc.actor) > 300;
+      // BL-50 / Q7-A : les vendeurs de bâtiment sont permanents comme les gardes.
+      const tooFar = !npc.recruited && !npc.guardBuildingId && !npc.vendorBuildingId && distance(p, npc.actor) > 300;
       const staleReinforcement =
         recovering &&
         npc.eventReinforcement &&
         !npc.recruited &&
         !npc.guardBuildingId &&
+        !npc.vendorBuildingId &&
         distance(p, npc.actor) > 38;
       const deadDone = !npc.actor.alive && npc.actor.respawnTime <= 0;
       if (tooFar || deadDone || staleReinforcement) {
@@ -668,7 +681,7 @@ export function populateAroundPlayer(
 
     const maxSpawnNow = initial ? 34 : recovering ? 18 : 7;
     let spawned = 0;
-    const sidewalkNodes = self.city.navNodes.filter((n) => n.tag === 'sidewalk' || n.tag === 'plaza');
+    const sidewalkNodes = getCachedSidewalkNodes(self.city.navNodes);
     for (const role of needed) {
       if (self.npcs.size >= self.npcCap || spawned >= maxSpawnNow) break;
       const minR = initial ? (role === 'enemy' ? 80 : 14) : recovering && role === 'citizen' ? 28 : 80;
@@ -705,7 +718,14 @@ export function populateAroundPlayer(
       if (isInHarborWater(sx, sz, 2.0) || waterLevelAt(sx, sz) !== null) continue;
       if (ZOO_ENCLOSURES.some((e) => sx >= e.minX - 1.5 && sx <= e.maxX + 1.5 && sz >= e.minZ - 1.5 && sz <= e.maxZ + 1.5)) continue;
       const sy = terrainHeightAt(sx, sz);
-      if ([...self.npcs.values()].some((other) => distance(other.actor, { x: sx, z: sz }) < 3.0)) continue;
+      let tooCloseToNpc = false;
+      for (const other of self.npcs.values()) {
+        if (distance(other.actor, { x: sx, z: sz }) < 3.0) {
+          tooCloseToNpc = true;
+          break;
+        }
+      }
+      if (tooCloseToNpc) continue;
       if (circleBlocked({ x: sx, z: sz }, 0.65, self.city.map.props, sy, 1.63)) continue;
       if (spawnNpc(self, role, districtAt(sx, sz), { x: sx, z: sz })) {
         spawned++;

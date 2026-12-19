@@ -750,7 +750,7 @@ export function streamAround(
       const tier = chunkTier(dist, previousTier, cfg.lod0, cfg.lod1);
       chunk.tier = tier;
       if (tier === 'detail' && !chunk.hasLod0 && !budgetExhausted()) {
-        populateChunkLod0(self, chunk);
+        // BL-49 : traité plus bas dans le compteur unifié (supprimé ici pour éviter double construction).
       }
       if (chunk.hasLod0 && tier === 'detail') {
         self.signAtlas.touchChunkSigns(chunk.signKeys);
@@ -773,6 +773,11 @@ export function streamAround(
         chunk.shaderWarmup = tier === 'detail' ? 'done' : undefined;
       }
       const useLod0 = chunk.hasLod0 && tier === 'detail' && !deferDetail;
+      if (tier === 'detail' && !chunk.hasLod0 && (!budgeted || (built < effectiveMaxBuilds && !budgetExhausted()))) {
+        populateChunkLod0(self, chunk);
+        // BL-49 : `populateChunkLod0` compte dans le même budget/compteur que `buildChunk`.
+        built++;
+      }
       const useLod1 = !chunk.hasLod0 || deferDetail || tier === 'shell' || tier === 'far';
       showChunkLod(self, chunk, useLod0, useLod1, self.quality !== 'performance' && dist > 12 && !deferDetail);
       const showTrees = (tier === 'detail' || tier === 'shell') && dist <= cfg.treeDist;
@@ -797,18 +802,21 @@ export function streamAround(
           }
         });
       }
-      // Une enseigne collée à la caméra masque tout l'écran : on l'efface
-      // lorsqu'on est sous le porche, et elle n'existe plus au-delà du détail.
-      const insideChunkBuilding = chunk.content.buildings.some(
-        (b) =>
-          b.enterable &&
-          Math.abs(playerPos.x - b.x) < b.w / 2 &&
-          Math.abs(playerPos.z - b.z) < b.d / 2 &&
-          playerPos.y < buildingHeight(b) - 0.1
-      );
-      const nearSign = chunk.signs.some(
-        (s) => Math.hypot(s.x - playerPos.x, s.z - playerPos.z) < 1.5 && Math.abs(s.y - (playerPos.y + 1.6)) < 1.25
-      );
+      // BL-53 : ne scanne bâtiments/enseignes que pour les chunks à proximité immédiate (< 15 m).
+      let insideChunkBuilding = false;
+      let nearSign = false;
+      if (useLod0 && dist < 15) {
+        insideChunkBuilding = chunk.content.buildings.some(
+          (b) =>
+            b.enterable &&
+            Math.abs(playerPos.x - b.x) < b.w / 2 &&
+            Math.abs(playerPos.z - b.z) < b.d / 2 &&
+            playerPos.y < buildingHeight(b) - 0.1
+        );
+        nearSign = chunk.signs.some(
+          (s) => Math.hypot(s.x - playerPos.x, s.z - playerPos.z) < 1.5 && Math.abs(s.y - (playerPos.y + 1.6)) < 1.25
+        );
+      }
       chunk.signGroup.visible = useLod0 && !nearSign && !insideChunkBuilding;
     }
 

@@ -186,6 +186,16 @@ import { closeDialogue, emitSaveTick, stepArcade } from './blackworld-controller
 import { stepNpcs } from './blackworld-controller-npcs.ts';
 import { onEventOutcome, populateAroundPlayer, spawnBusStopNpcsAndEnemies, spawnNpc, spawnTramStopEnemies, stepAmbientSkirmish } from './blackworld-controller-spawn.ts';
 
+const promptThrottleStates = new WeakMap<BlackWorldController, { lastAt: number }>();
+function getPromptThrottleState(self: BlackWorldController): { lastAt: number } {
+  let state = promptThrottleStates.get(self);
+  if (!state) {
+    state = { lastAt: -1 };
+    promptThrottleStates.set(self, state);
+  }
+  return state;
+}
+
 export function step(
     self: BlackWorldController,dt: number): void {
     const p = self.game.player;
@@ -373,38 +383,43 @@ export function step(
       }
     }
 
-    // 2. Détection d'entrée dans l’un des 88 bâtiments visitables (exclut les toits)
-    let inside: BuildingSpec | null = null;
-    for (const b of self.city.buildings) {
-      if (!b.enterable) continue;
-      if (
-        Math.abs(p.x - b.x) < b.w / 2 - 0.25 &&
-        Math.abs(p.z - b.z) < b.d / 2 - 0.25 &&
-        p.y <= buildingHeight(b) - 0.15
-      ) {
-        inside = b;
-        break;
-      }
-    }
-    if (inside?.id !== self.activeBuilding?.id) {
-      self.activeBuilding = inside;
-      if (inside) {
-        const firstVisit = !self.visitedBuildings.has(inside.id);
-        self.visitedBuildings.add(inside.id);
-        self.game.hooks.event('bw-building-enter', {
-          id: inside.id,
-          name: inside.name,
-          archetype: ARCHETYPE_LABELS[inside.archetype],
-          firstVisit,
-        });
-        if (firstVisit) {
-          self.game.hooks.event('bw-quest-progress', { mesure: 'batiments_explores', delta: 1 });
+    // BL-54 : throttle du scan des bâtiments + prompt contextuel à ~12 Hz (au lieu de chaque pas 120 Hz).
+    const promptState = getPromptThrottleState(self);
+    if (now - promptState.lastAt >= 0.08) {
+      promptState.lastAt = now;
+      // 2. Détection d'entrée dans l’un des 88 bâtiments visitables (exclut les toits)
+      let inside: BuildingSpec | null = null;
+      for (const b of self.city.buildings) {
+        if (!b.enterable) continue;
+        if (
+          Math.abs(p.x - b.x) < b.w / 2 - 0.25 &&
+          Math.abs(p.z - b.z) < b.d / 2 - 0.25 &&
+          p.y <= buildingHeight(b) - 0.15
+        ) {
+          inside = b;
+          break;
         }
       }
-    }
+      if (inside?.id !== self.activeBuilding?.id) {
+        self.activeBuilding = inside;
+        if (inside) {
+          const firstVisit = !self.visitedBuildings.has(inside.id);
+          self.visitedBuildings.add(inside.id);
+          self.game.hooks.event('bw-building-enter', {
+            id: inside.id,
+            name: inside.name,
+            archetype: ARCHETYPE_LABELS[inside.archetype],
+            firstVisit,
+          });
+          if (firstVisit) {
+            self.game.hooks.event('bw-quest-progress', { mesure: 'batiments_explores', delta: 1 });
+          }
+        }
+      }
 
-    // 3. Invite contextuelle [E] (comptoirs / terminaux / citoyens)
-    updateContextPrompt(self, );
+      // 3. Invite contextuelle [E] (comptoirs / terminaux / citoyens)
+      updateContextPrompt(self, );
+    }
 
     // 4. Directeur de fusillades, alerte & GPS
     self.alertScore = Math.max(0, self.alertScore - dt * 0.14);

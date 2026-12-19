@@ -182,6 +182,7 @@ export class DestructiblePropSystem {
   private readonly boxGeo = new T.BoxGeometry(1, 1, 1);
   private readonly cylGeo = new T.CylinderGeometry(0.5, 0.5, 1, 8);
   private time = 0;
+  private lastRespawnCheck = 0;
 
   constructor(private readonly city: BlackowlCityData) {
     this.root.name = 'destructible-props';
@@ -681,9 +682,10 @@ export class DestructiblePropSystem {
       }
     }
 
-    // 3. Réparation automatique des décors cassés loin du joueur (garde la ville intacte dans la durée)
-    if (playerPos && this.broken.size > 0) {
-      for (const [prop, rec] of [...this.broken.entries()]) {
+    // 3. BL-60 : réparation automatique vérifiée à 1 Hz sans spread `[...this.broken.entries()]`.
+    if (playerPos && this.broken.size > 0 && this.time - this.lastRespawnCheck >= 1) {
+      this.lastRespawnCheck = this.time;
+      for (const [prop, rec] of this.broken) {
         if (this.time - rec.brokenAt < PROP_RESPAWN_DELAY) continue;
         if (Math.hypot(prop.x - playerPos.x, prop.z - playerPos.z) < PROP_RESPAWN_DIST) continue;
         prop.solid = true;

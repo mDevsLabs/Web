@@ -308,7 +308,8 @@ export function stepNpcs(
         npc.simAccum = (npc.simAccum ?? 0) + dt;
         if (npc.simAccum + 1e-6 < targetStep) continue;
         simDt = Math.min(0.05, npc.simAccum);
-        npc.simAccum = 0;
+        // BL-62 : conserve le reste de l'accumulateur pour éviter le ralenti des PNJ lointains.
+        npc.simAccum = Math.max(0, npc.simAccum - targetStep);
       } else {
         npc.simAccum = 0;
       }

@@ -351,6 +351,12 @@ export class GlassPanelSystem {
   }
 
   dispose(): void {
+    // BL-51 : restaure la collision des vitres cassées/fissurées pour ne pas corrompre la ville cachée.
+    for (const rec of this.panels) {
+      rec.prop.solid = true;
+      rec.prop.passBullets = false;
+      rec.prop.noVault = true;
+    }
     this.root.removeFromParent();
     this.glassInst.dispose();
     this.crackInst.dispose();
