@@ -36,15 +36,23 @@ function calibrationRendererName(game: Game): string {
   }
 }
 
+function calibrationResolutionKey(game: Game): string {
+  const dpr = typeof window !== 'undefined' ? (window.devicePixelRatio || 1) : 1;
+  const w = game.renderer?.domElement?.width ?? 0;
+  const h = game.renderer?.domElement?.height ?? 0;
+  return `${Math.round(w)}x${Math.round(h)}@${Math.round(dpr * 100)}`;
+}
+
 export function readMemoizedCalibration(game: Game): StoredGpuCalibration | null {
   try {
     if (typeof localStorage === 'undefined') return null;
     const raw = localStorage.getItem(CALIBRATION_STORAGE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<StoredGpuCalibration> | null;
+    const parsed = JSON.parse(raw) as Partial<StoredGpuCalibration & { resKey?: string }> | null;
     if (!parsed || parsed.version !== 1) return null;
     if (parsed.renderer !== calibrationRendererName(game)) return null;
     if (parsed.mobile !== game.mobile || parsed.software !== game.software) return null;
+    if (parsed.resKey !== calibrationResolutionKey(game)) return null;
     if (parsed.quality !== 'performance' && parsed.quality !== 'balanced' && parsed.quality !== 'ultra') return null;
     if (typeof parsed.savedAt !== 'number' || Date.now() - parsed.savedAt > CALIBRATION_MAX_AGE_MS) return null;
     if (typeof parsed.displayHz === 'number' && Math.abs(parsed.displayHz - (game.displayHz || 60)) > 24) return null;
@@ -57,11 +65,12 @@ export function readMemoizedCalibration(game: Game): StoredGpuCalibration | null
 function writeMemoizedCalibration(game: Game, quality: Exclude<Quality, 'auto'>, medianMs: number): void {
   try {
     if (typeof localStorage === 'undefined') return;
-    const entry: StoredGpuCalibration = {
+    const entry: StoredGpuCalibration & { resKey: string } = {
       version: 1,
       renderer: calibrationRendererName(game),
       mobile: game.mobile,
       software: game.software,
+      resKey: calibrationResolutionKey(game),
       displayHz: game.displayHz || 60,
       quality,
       medianMs: Math.round(medianMs * 100) / 100,
@@ -312,9 +321,11 @@ export async function warmupDeferred(
     });
   }
 
+  // BL-34 : ne calibrer qu'en état `menu` pour éviter tout readPixels / switch en pleine partie.
   if (
     shouldContinue() &&
     !this.disposed &&
+    this.state === 'menu' &&
     !this.software &&
     this.settings?.quality === 'auto' &&
     !this.settings.batterySaver &&
@@ -327,7 +338,7 @@ export async function warmupDeferred(
       applyCalibratedTier(this, memo.quality);
     } else {
       const tCal = performance.now();
-      await calibrateAutoQuality(this, shouldContinue);
+      await calibrateAutoQuality(this, () => shouldContinue() && this.state === 'menu');
       calibrationMs = performance.now() - tCal;
     }
   }
@@ -336,18 +347,22 @@ export async function warmupDeferred(
 }
 
 /** Rend quelques frames réelles (ombres à demi-cadence comme en jeu) et ajuste le palier Auto. */
-async function calibrateAutoQuality(game: Game, shouldContinue: () => boolean = () => !game.disposed) {
+async function calibrateAutoQuality(game: Game, shouldContinue: () => boolean = () => !game.disposed && game.state === 'menu') {
   try {
     const gl = game.renderer.getContext(),
       pixel = new Uint8Array(4),
       times: number[] = [];
     for (let i = 0; i < 10; i++) {
-      if (!shouldContinue() || game.disposed) return;
+      if (!shouldContinue() || game.disposed || game.state !== 'menu') return;
       if (i % 3 === 0) await nextTask();
-      if (!shouldContinue() || game.disposed) return;
+      if (!shouldContinue() || game.disposed || game.state !== 'menu') return;
       const start = performance.now();
       game.renderer.shadowMap.needsUpdate = i % 2 === 0;
-      game.composer.render();
+      if (game.lowSpec) {
+        game.renderer.render(game.scene, game.camera);
+      } else {
+        game.composer.render();
+      }
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
       if (i >= 2) times.push(performance.now() - start);
     }

@@ -84,9 +84,24 @@ export class GameAudio {
   private later(fn:()=>void,ms:number){const id=setTimeout(()=>{this.timers.delete(id);fn();},ms);this.timers.add(id);}
   init(){if(!this.context){this.context=new AudioContext();this.master=this.context.createGain();this.master.gain.value=this.volume;this.master.connect(this.context.destination);const n=this.context.createBuffer(1,this.context.sampleRate,this.context.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=n;const hasPanner=typeof this.context.createStereoPanner==='function';for(let i=0;i<12;i++){const filter=this.context.createBiquadFilter(),gain=this.context.createGain(),panner=hasPanner?this.context.createStereoPanner():null;filter.type='lowpass';gain.gain.value=0;filter.connect(gain);if(panner){gain.connect(panner);panner.connect(this.master);}else gain.connect(this.master);this.burstPool.push({filter,gain,panner,busyUntil:0});}}if(this.context.state==='suspended')void this.context.resume();}
   setVolume(v:number){this.volume=v;if(this.master)this.master.gain.setTargetAtTime(v,this.context!.currentTime,.05);}
-  tone(freq:number,duration=.1,type:OscillatorType='sine',gain=.15){if(!this.context||!this.master)return;const c=this.context,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(this.master);o.start(t);o.stop(t+duration);}
-  burst(duration:number,lowpass:number,gain:number,pan=0){if(!this.context||!this.master||!this.noise)return;const c=this.context,t=c.currentTime,s=c.createBufferSource();s.buffer=this.noise;let slot:typeof this.burstPool[number]|null=null;for(let i=0;i<this.burstPool.length;i++)if(this.burstPool[i].busyUntil<=t){slot=this.burstPool[i];break;}if(slot){slot.busyUntil=t+duration+.02;slot.filter.frequency.cancelScheduledValues(t);slot.filter.frequency.setValueAtTime(lowpass,t);slot.filter.frequency.exponentialRampToValueAtTime(100,t+duration);slot.gain.gain.cancelScheduledValues(t);slot.gain.gain.setValueAtTime(gain,t);slot.gain.gain.exponentialRampToValueAtTime(.0001,t+duration);if(slot.panner)slot.panner.pan.value=clamp(pan,-1,1);s.connect(slot.filter);s.start(t);s.stop(t+duration);return;}const f=c.createBiquadFilter(),g=c.createGain(),p=typeof c.createStereoPanner==='function'?c.createStereoPanner():null;f.type='lowpass';f.frequency.setValueAtTime(lowpass,t);f.frequency.exponentialRampToValueAtTime(100,t+duration);g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);s.connect(f);f.connect(g);if(p){p.pan.value=clamp(pan,-1,1);g.connect(p);p.connect(this.master);}else g.connect(this.master);s.start(t);s.stop(t+duration);}
+  // BL-46 : plafond de voix simultanées (oscillateurs + burst débordants) et culling distance tirs.
+  private activeToneVoices=0;
+  private readonly maxToneVoices=24;
+  private readonly maxShotDistance=120;
+  tone(freq:number,duration=.1,type:OscillatorType='sine',gain=.15){
+    if(!this.context||!this.master||this.activeToneVoices>=this.maxToneVoices)return;
+    const c=this.context,t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    this.activeToneVoices++;
+    o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    o.connect(g);g.connect(this.master);
+    o.onended=()=>{this.activeToneVoices=Math.max(0,this.activeToneVoices-1);};
+    o.start(t);o.stop(t+duration);
+  }
+  burst(duration:number,lowpass:number,gain:number,pan=0){if(!this.context||!this.master||!this.noise)return;const c=this.context,t=c.currentTime,s=c.createBufferSource();s.buffer=this.noise;let slot:typeof this.burstPool[number]|null=null;let oldest=this.burstPool[0];for(let i=0;i<this.burstPool.length;i++){const cur=this.burstPool[i];if(cur.busyUntil<=t){slot=cur;break;}if(oldest&&cur.busyUntil<oldest.busyUntil)oldest=cur;}// BL-46 : en cas de saturation du pool, vole la voix la plus ancienne au lieu d'allouer sans borne.
+if(!slot)slot=oldest??null;if(slot){slot.busyUntil=t+duration+.02;slot.filter.frequency.cancelScheduledValues(t);slot.filter.frequency.setValueAtTime(lowpass,t);slot.filter.frequency.exponentialRampToValueAtTime(100,t+duration);slot.gain.gain.cancelScheduledValues(t);slot.gain.gain.setValueAtTime(gain,t);slot.gain.gain.exponentialRampToValueAtTime(.0001,t+duration);if(slot.panner)slot.panner.pan.value=clamp(pan,-1,1);s.connect(slot.filter);s.start(t);s.stop(t+duration);}}
   shot(id='ar',distance=0,pan=0,indoor=false){
+    // BL-46 : culling distance des tirs lointains (aucune voix créée).
+    if(distance>this.maxShotDistance)return;
     const atten=1/(1+distance*.07);
     if(id==='knife'){this.burst(.09,3200,.14,pan);this.tone(420,.055,'triangle',.03);return;}
     const heavy=id==='dmr'||id==='marksman'||id==='revolver'||id==='launcher'||id==='shotgun';

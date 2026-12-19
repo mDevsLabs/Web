@@ -94,11 +94,17 @@ export class ClassicDestructibles {
     }
   }
 
+  private updateTick = 0;
+
   update(dt: number, hooks: ClassicBlastHooks): void {
-    // Snapshot des bidons déjà enflammés au début du pas pour que les réactions en chaîne brûlent avant d'exploser.
-    const activeBurning = [...this.barrels.values()].filter((s) => !s.exploded && s.burning);
-    for (const state of activeBurning) {
-      if (state.exploded || !state.burning) continue;
+    // BL-32 : boucle directe sans snapshot allouant ; un drapeau de génération garantit
+    // qu'un bidon enflammé pendant ce pas n'est traité qu'au pas suivant.
+    const tick = ++this.updateTick;
+    for (const state of this.barrels.values()) {
+      if (!state.exploded && state.burning) (state as BarrelState & { burnTick?: number }).burnTick = tick;
+    }
+    for (const state of this.barrels.values()) {
+      if (state.exploded || !state.burning || (state as BarrelState & { burnTick?: number }).burnTick !== tick) continue;
       state.fuse -= dt;
       state.smokeTimer -= dt;
       if (state.smokeTimer <= 0) {

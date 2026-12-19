@@ -21,8 +21,21 @@ export function update(this:World,dt:number){
   if(this.water)this.water.uniforms.time.value=this.time;
   if(this.sky)this.sky.uniforms.time.value=this.time;
   if(this.dust){this.dust.rotation.y=this.time*(this.map.id==='foundry'?.0045:.0025);}
-  for(const flag of [...this.objectives.map(o=>o.flag),...this.sceneryFlags]){const p=flag.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*5+this.time*2.8)*.07*(p.getX(i)+.55));p.needsUpdate=true;}
-  for(const o of this.objectives){o.beam.scale.x=o.beam.scale.z=1+Math.sin(this.time*2)*.06;}
+  // BL-47 : ne reconstruit ni n'uploade les drapeaux d'objectifs invisibles.
+  for(let i=0;i<this.objectives.length;i++){
+    const o=this.objectives[i];
+    if(!o.root.visible)continue;
+    const p=o.flag.geometry.attributes.position;
+    for(let j=0;j<p.count;j++)p.setZ(j,Math.sin(p.getX(j)*5+this.time*2.8)*.07*(p.getX(j)+.55));
+    p.needsUpdate=true;
+    o.beam.scale.x=o.beam.scale.z=1+Math.sin(this.time*2)*.06;
+  }
+  for(let i=0;i<this.sceneryFlags.length;i++){
+    const flag=this.sceneryFlags[i];
+    const p=flag.geometry.attributes.position;
+    for(let j=0;j<p.count;j++)p.setZ(j,Math.sin(p.getX(j)*5+this.time*2.8)*.07*(p.getX(j)+.55));
+    p.needsUpdate=true;
+  }
 }
 export function setObjectivesVisible(this:World,v:boolean,active?:number){for(let i=0;i<this.objectives.length;i++)this.objectives[i].root.visible=v&&(active===undefined||active===i);}
 export function setQuality(this:World,quality:Quality){this.details.visible=quality!=='performance';const shared=(['metal','polymer','fabric','camo'] as const).flatMap(k=>Object.values(surfaceMaps(k))).concat(...(['masonry','asphalt','bark','sand'] as const).map(k=>Object.values(environmentMaps(k))));applyTextureAnisotropy([...this.textures,...shared],quality);if(this.dust)(this.dust.material as T.PointsMaterial).opacity=quality==='performance'?.16:.27;}

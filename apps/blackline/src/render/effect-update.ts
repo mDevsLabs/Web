@@ -31,6 +31,7 @@ export function update(this: Effects, dt: number) {
     this.dummy.updateMatrix();
     this.pool.setMatrixAt(i, this.dummy.matrix);
   }
+  this.pool.visible = anyParticles;
   if (anyParticles || prev.particles) {
     if (!anyParticles && prev.particles) {
       this.dummy.scale.setScalar(0);
@@ -58,6 +59,7 @@ export function update(this: Effects, dt: number) {
     alpha.setX(i, p.life > 0 ? Math.min(1, age * 8) * Math.min(1, p.life / 0.3) * 0.28 : 0);
     tint.setXYZ(i, p.color.r, p.color.g, p.color.b);
   }
+  this.smokeCloud.visible = anySmoke;
   if (anySmoke || prev.smoke) {
     if (!anySmoke && prev.smoke) {
       for (let i = 0; i < this.smoke.length; i++) alpha.setX(i, 0);
@@ -83,6 +85,7 @@ export function update(this: Effects, dt: number) {
     this.dummy.updateMatrix();
     this.shellPool.setMatrixAt(i, this.dummy.matrix);
   }
+  this.shellPool.visible = anyShells;
   if (anyShells || prev.shells) {
     if (!anyShells && prev.shells) {
       this.dummy.scale.setScalar(0);
@@ -138,7 +141,14 @@ export function update(this: Effects, dt: number) {
       if (s.life <= 0) s.mesh.visible = false;
     }
   }
+  // BL-43 : désactive la visibilité de la lumière flash dès que son intensité devient négligeable.
   this.flash.intensity *= Math.exp(-dt * 22);
+  if (this.flash.intensity < 0.05) {
+    this.flash.intensity = 0;
+    this.flash.visible = false;
+  } else if (!this.flash.visible) {
+    this.flash.visible = true;
+  }
 }
 
 export function integrate(this: Effects, p: Particle, dt: number) {

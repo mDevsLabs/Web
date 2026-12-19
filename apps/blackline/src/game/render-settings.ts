@@ -29,6 +29,9 @@ export function applySettings(this:Game,settings:Settings,keepShadowSize=false){
   // l'hémisphère et le soleil restent. Les pools qui réactivent une lumière restent un coût résiduel.
   if(this.software)this.scene.traverse(o=>{if((o as T.PointLight).isPointLight||(o as T.SpotLight).isSpotLight)o.visible=false;});
   this.effects.setQuality(quality);this.world.setQuality(quality);syncAmbientOcclusion(this,quality);
+  // BL-36 : n'attache les DepthTexture du composeur que lorsque BlackWorld ou GTAO en ont besoin.
+  const needsDepth=!this.lowSpec&&((this.config.mode==='blackworld'&&!!this.world.openWorld)||!!this.aoPass?.enabled);
+  syncComposerDepthTextures(this,needsDepth);
   const current=Number.isFinite(this.adaptiveScale)?this.adaptiveScale:1;
   const minScale=this.software?.35:adaptiveFloor(this.mobile,settings.quality==='performance'?'performance':'auto');
   this.adaptiveScale=Math.max(minScale,Math.min(1,current));this.slowTime=0;this.resize();
@@ -37,6 +40,30 @@ export function applySettings(this:Game,settings:Settings,keepShadowSize=false){
   this.world.root.traverse(o=>{if(o instanceof T.DirectionalLight&&o.castShadow){const size=budget.shadows||1024;if(o.shadow.mapSize.x!==size&&(!keepShadowSize||size<o.shadow.mapSize.x)){o.shadow.mapSize.set(size,size);o.shadow.map?.dispose();o.shadow.map=null;o.shadow.needsUpdate=true;}}});
 }
 const DRAWING_BUFFER_SIZE = new T.Vector2();
+
+function syncComposerDepthTextures(game:Game,needed:boolean):void{
+  const rt1=game.composer?.renderTarget1;
+  const rt2=game.composer?.renderTarget2;
+  if(!rt1||!rt2)return;
+  if(needed){
+    const w=Math.max(1,rt1.width||1),h=Math.max(1,rt1.height||1);
+    if(!rt1.depthTexture){
+      const dt=new T.DepthTexture(w,h);
+      dt.format=T.DepthFormat;
+      dt.type=T.UnsignedIntType;
+      rt1.depthTexture=dt;
+    }
+    if(!rt2.depthTexture){
+      const dt=new T.DepthTexture(w,h);
+      dt.format=T.DepthFormat;
+      dt.type=T.UnsignedIntType;
+      rt2.depthTexture=dt;
+    }
+  }else{
+    if(rt1.depthTexture){rt1.depthTexture.dispose();rt1.depthTexture=null;}
+    if(rt2.depthTexture){rt2.depthTexture.dispose();rt2.depthTexture=null;}
+  }
+}
 
 export function resize(this:Game){
   // BL-22 : mesure le conteneur du jeu (repli fenêtre en autonome plein écran).

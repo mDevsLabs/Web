@@ -352,9 +352,13 @@ export function updateVisuals(this:Game,dt:number):void{
       aimSoldierArms(v,v.weapon.visible,posture,this.time,a.id,speed,gait,aimBlend,Boolean(v.carryingParcel));
     }
     if(this.enemyMarkers){
+      // BL-43 : cache le mesh et évite tout upload lorsque 0 marqueur est actif.
       this.enemyMarkers.count=markerCount;
-      this.enemyMarkers.instanceMatrix.needsUpdate=true;
-      if(this.enemyMarkers.instanceColor)this.enemyMarkers.instanceColor.needsUpdate=true;
+      this.enemyMarkers.visible=markerCount>0;
+      if(markerCount>0){
+        this.enemyMarkers.instanceMatrix.needsUpdate=true;
+        if(this.enemyMarkers.instanceColor)this.enemyMarkers.instanceColor.needsUpdate=true;
+      }
     }
   }
 export function updateSupplies(this:Game):void{

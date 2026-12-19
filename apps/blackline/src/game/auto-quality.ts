@@ -60,7 +60,17 @@ export class AutoQualityGovernor{
     // sur un appareil peu puissant, mieux vaut perdre un palier que traîner.
     if(fps<limit*.75&&resolutionAtMin){this.fast=0;if(++this.slow>=3&&qualityRank(this.tier)>0){this.slow=0;this.drops++;this.tier=lowerQuality(this.tier);return this.tier;}return null;}
     this.slow=0;
-    if(fps>limit*.97&&resolutionAtMax&&qualityRank(this.tier)<qualityRank(this.ceiling)){if(++this.fast>=this.raiseDelay){this.fast=0;this.tier=raiseQuality(this.tier,this.ceiling);return this.tier;}return null;}
+    // BL-34 : autorise une remontée lente au-delà du plafond calibré après longue fluidité (4× délai normal).
+    if(fps>limit*.97&&resolutionAtMax&&qualityRank(this.tier)<ORDER.length-1){
+      const needed=qualityRank(this.tier)<qualityRank(this.ceiling)?this.raiseDelay:this.raiseDelay*4;
+      if(++this.fast>=needed){
+        this.fast=0;
+        this.tier=raiseQuality(this.tier,'ultra');
+        if(qualityRank(this.tier)>qualityRank(this.ceiling))this.ceiling=this.tier;
+        return this.tier;
+      }
+      return null;
+    }
     this.fast=0;return null;
   }
 }

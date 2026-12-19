@@ -274,8 +274,8 @@ export function createSoldier(
   root.traverse((o) => {
     if (o instanceof T.Mesh && o.material instanceof T.MeshStandardMaterial) {
       const color = o.material.color.getHex();
-      if (color === uniform) finishMaterial(o.material, 'camo');
-      else if (color === armor) finishMaterial(o.material, 'fabric');
+      if (color === uniform) o.material = finishMaterial(o.material, 'camo');
+      else if (color === armor) o.material = finishMaterial(o.material, 'fabric');
     }
   });
   root.userData.outfit = outfit;

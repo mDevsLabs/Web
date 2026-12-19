@@ -90,7 +90,8 @@ export class Effects {
       this.root.add(mesh);
       this.villaShards.push({mesh,active:false});
     }
-    this.flash=new T.PointLight(0xffb753,0,9,2);this.root.add(this.flash);scene.add(this.root);
+    // BL-43 : désactive la lumière flash tant que son intensité est nulle (évite l'évaluation par fragment).
+    this.flash=new T.PointLight(0xffb753,0,9,2);this.flash.visible=false;this.root.add(this.flash);scene.add(this.root);
   }
   setQuality(quality:Quality){this.quality=quality;}
   setResolution(height:number){this.smokeCloud.material.uniforms.pointScale.value=height*.72;}
@@ -180,7 +181,7 @@ export class Effects {
     const wave=this.waves[this.waveCursor++%this.waves.length];wave.age=0;wave.speed=12;wave.peak=.34;wave.mesh.position.set(pos.x,Math.max(.065,pos.y-.25),pos.z);wave.mesh.material.color.setHex(0xe0b778);wave.mesh.scale.setScalar(.2);wave.mesh.material.opacity=.34;wave.mesh.visible=true;
     const dust=this.waves[this.waveCursor++%this.waves.length];dust.age=0;dust.speed=5.2;dust.peak=.2;dust.mesh.position.set(pos.x,Math.max(.04,pos.y-.42),pos.z);dust.mesh.material.color.setHex(0x9c9078);dust.mesh.scale.setScalar(.2);dust.mesh.material.opacity=.2;dust.mesh.visible=true;
     this.scorch(pos);
-    this.flash.position.set(pos.x,pos.y+.4,pos.z);this.flash.intensity=26;
+    this.flash.position.set(pos.x,pos.y+.4,pos.z);this.flash.intensity=26;this.flash.visible=true;
   }
   /** Trace de brûlure persistante sur le sol, effacée progressivement. */
   scorch(pos:Vec3){
@@ -201,7 +202,7 @@ export class Effects {
     wave.age=0;wave.mesh.position.set(pos.x,Math.max(.08,pos.y-.2),pos.z);
     wave.mesh.material.color.setHex(0xff9c42);wave.mesh.scale.setScalar(.35);
     wave.mesh.material.opacity=.46;wave.mesh.visible=true;
-    this.flash.position.set(pos.x,pos.y+1.0,pos.z);this.flash.intensity=34;
+    this.flash.position.set(pos.x,pos.y+1.0,pos.z);this.flash.intensity=34;this.flash.visible=true;
   }
   /** Explosion aérienne grand format (avions / hélicoptères), lisible à > 200 m d'altitude. */
   aircraftExplosion(pos:Vec3){
@@ -214,7 +215,7 @@ export class Effects {
     wave.age=0;wave.mesh.position.set(pos.x,pos.y,pos.z);
     wave.mesh.material.color.setHex(0xffb55a);wave.mesh.scale.setScalar(2.2);
     wave.mesh.material.opacity=.52;wave.mesh.visible=true;
-    this.flash.position.set(pos.x,pos.y,pos.z);this.flash.intensity=48;
+    this.flash.position.set(pos.x,pos.y,pos.z);this.flash.intensity=48;this.flash.visible=true;
   }
   /** Traînée continue de fumée noire + flammes lors du piqué d'un appareil abattu. */
   aircraftTrail(pos:Vec3,burning=true){
@@ -264,16 +265,16 @@ export class Effects {
   }
   elimination(pos:Vec3,style?:string){const wave=this.waves[this.waveCursor++%this.waves.length];wave.age=0;wave.mesh.position.set(pos.x,pos.y+.03,pos.z);wave.mesh.scale.setScalar(.2);const c=style==='cryo'?0x9eeeff:0x9de2d1;wave.mesh.material.color.setHex(c);wave.mesh.material.opacity=.36;wave.mesh.visible=true;this.emit(pos,16,c,style==='cryo'?3.8:2,3,.032,.5);}
   smokeCloudBurst(pos:Vec3){this.puff({x:pos.x,y:pos.y+.6,z:pos.z},24,2.8,10.5,0xc7d1cc);}
-  flashBurst(pos:Vec3){this.emit(pos,30,0xffffff,9,4,.04,.35);this.flash.position.set(pos.x,pos.y+.4,pos.z);this.flash.intensity=26;}
+  flashBurst(pos:Vec3){this.emit(pos,30,0xffffff,9,4,.04,.35);this.flash.position.set(pos.x,pos.y+.4,pos.z);this.flash.intensity=26;this.flash.visible=true;}
   shot(from:Vec3,to:Vec3,player=false,weapon='ar',style?:string){
     const tracer=this.tracers[this.tracerCursor++%this.tracers.length];tracer.from={...from};tracer.to={...to};tracer.age=0;tracer.fresh=true;tracer.mesh.visible=true;(tracer.mesh.material as T.MeshBasicMaterial).color.setHex(effectColor(style));this.placeTracer(tracer,from,to);tracer.width=weapon==='dmr'?1.2:weapon==='pistol'?.7:weapon==='shotgun'?.65:1;tracer.mesh.scale.x=tracer.mesh.scale.z=tracer.width;
     if(!player){const flash=this.muzzles[this.muzzleCursor++%this.muzzles.length];flash.root.position.set(from.x,from.y,from.z);flash.root.quaternion.setFromUnitVectors(new T.Vector3(0,0,-1),this.direction.set(to.x-from.x,to.y-from.y,to.z-from.z).normalize());flash.root.scale.setScalar(.7+Math.random()*.5);flash.root.visible=true;setMuzzleColor(flash.root,effectColor(style));flash.life=.055;}
-    this.puff(from,player?(weapon==='dmr'?4:weapon==='pistol'?1:2):1,weapon==='dmr'?.24:.16,.4);if(player){this.flash.position.set(from.x,from.y,from.z);this.flash.intensity=3;}
+    this.puff(from,player?(weapon==='dmr'?4:weapon==='pistol'?1:2):1,weapon==='dmr'?.24:.16,.4);if(player){this.flash.position.set(from.x,from.y,from.z);this.flash.intensity=3;this.flash.visible=true;}
   }
   update(...args:Parameters<typeof effect_update.update>):ReturnType<typeof effect_update.update>{return effect_update.update.apply(this,args);}
   placeTracer(...args:Parameters<typeof effect_update.placeTracer>):ReturnType<typeof effect_update.placeTracer>{return effect_update.placeTracer.apply(this,args);}
   integrate(...args:Parameters<typeof effect_update.integrate>):ReturnType<typeof effect_update.integrate>{return effect_update.integrate.apply(this,args);}
-  clear(){for(const p of [...this.particles,...this.smoke,...this.shells])p.life=0;for(const t of this.tracers){t.mesh.visible=false;t.age=1;}for(const m of this.marks){m.life=0;m.mesh.visible=false;}for(const m of this.muzzles){m.life=0;m.root.visible=false;}for(const w of this.waves){w.age=1;w.mesh.visible=false;}for(const s of this.scorches){s.life=0;s.mesh.visible=false;}this.clearVillaShards();this.flash.intensity=0;this.update(0);}
+  clear(){for(const p of [...this.particles,...this.smoke,...this.shells])p.life=0;for(const t of this.tracers){t.mesh.visible=false;t.age=1;}for(const m of this.marks){m.life=0;m.mesh.visible=false;}for(const m of this.muzzles){m.life=0;m.root.visible=false;}for(const w of this.waves){w.age=1;w.mesh.visible=false;}for(const s of this.scorches){s.life=0;s.mesh.visible=false;}this.clearVillaShards();this.flash.intensity=0;this.flash.visible=false;this.update(0);}
   /**
    * Libère les géométries et les matériaux du pool.
    *

@@ -5,7 +5,8 @@ export const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 export const damp=(a:number,b:number,speed:number,dt:number)=>lerp(a,b,1-Math.exp(-speed*dt));
 export function dampAngle(from:number,to:number,lambda:number,dt:number):number{let d=(to-from)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return from+d*(1-Math.exp(-lambda*dt));}
 export const distance=(a:Vec2,b:Vec2)=>Math.hypot(a.x-b.x,a.z-b.z);
-export const angleDiff=(a:number,b:number)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+/** BL-30 : repliement scalaire dans [-π, π] sans `atan2(sin, cos)`. */
+export function angleDiff(a:number,b:number):number{let d=(a-b)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;else if(d<-Math.PI)d+=Math.PI*2;return d;}
 export function seeded(seed:number) { let s=seed>>>0;return ()=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^(s>>>15),1|s);t^=t+Math.imul(t^(t>>>7),61|t);return ((t^(t>>>14))>>>0)/4294967296;}; }
 export function pointInBoxXZ(p:Vec2,r:number,b:Box):boolean {
   if(b.obb&&b.rotY){
@@ -29,6 +30,7 @@ export function moveCircle(p:Vec2,dx:number,dz:number,r:number,boxes:Box[],width
   }
   return {x,z};
 }
+/** BL-30 : slab test déroulé en variables locales scalaires (zéro allocation de tableau). */
 export function rayBox(origin:Vec3,dir:Vec3,box:Box,maxDistance=Infinity):number|null {
   if(box.solid===false)return null;
   let ox=origin.x,oy=origin.y,oz=origin.z,dx=dir.x,dy=dir.y,dz=dir.z;
@@ -40,12 +42,16 @@ export function rayBox(origin:Vec3,dir:Vec3,box:Box,maxDistance=Infinity):number
     minX=-box.w/2;maxX=box.w/2;minZ=-box.d/2;maxZ=box.d/2;
   }
   let lo=0,hi=maxDistance;
+  // Axe X
+  if(dx>-1e-8&&dx<1e-8){if(ox<minX||ox>maxX)return null;}
+  else{let a=(minX-ox)/dx,b=(maxX-ox)/dx;if(a>b){const t=a;a=b;b=t;}if(a>lo)lo=a;if(b<hi)hi=b;if(lo>hi)return null;}
+  // Axe Y
   const minY=box.y??0,maxY=minY+box.h;
-  const axes:[number,number,number,number][]=[[ox,dx,minX,maxX],[oy,dy,minY,maxY],[oz,dz,minZ,maxZ]];
-  for(const [o,d,mn,mx] of axes){
-    if(Math.abs(d)<1e-8){if(o<mn||o>mx)return null;}
-    else {let a=(mn-o)/d,b=(mx-o)/d;if(a>b)[a,b]=[b,a];lo=Math.max(lo,a);hi=Math.min(hi,b);if(lo>hi)return null;}
-  }
+  if(dy>-1e-8&&dy<1e-8){if(oy<minY||oy>maxY)return null;}
+  else{let a=(minY-oy)/dy,b=(maxY-oy)/dy;if(a>b){const t=a;a=b;b=t;}if(a>lo)lo=a;if(b<hi)hi=b;if(lo>hi)return null;}
+  // Axe Z
+  if(dz>-1e-8&&dz<1e-8){if(oz<minZ||oz>maxZ)return null;}
+  else{let a=(minZ-oz)/dz,b=(maxZ-oz)/dz;if(a>b){const t=a;a=b;b=t;}if(a>lo)lo=a;if(b<hi)hi=b;if(lo>hi)return null;}
   return lo;
 }
 export function raySphere(origin:Vec3,dir:Vec3,center:Vec3,r:number):number|null {

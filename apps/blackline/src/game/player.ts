@@ -213,9 +213,12 @@ export function updatePlayer(this:Game,dt:number):void{
       const pose=throwPose(this.grenadeThrow);this.grenadeHand.visible=pose.handVisible;
       this.grenadeHand.position.set(pose.x,pose.y,pose.z);this.grenadeHand.rotation.set(pose.rx,pose.ry,pose.rz);
       const held=this.grenadeHand.userData.grenade as {visible:boolean}|undefined;if(held)held.visible=pose.grenadeVisible;
-      const pin=this.grenadeHand.getObjectByName('grenade-pin');if(pin)pin.visible=pose.pin<.86;
+      const pin=(this.grenadeHand.userData.pin as {visible:boolean}|undefined)??(this.grenadeHand.userData.pin=this.grenadeHand.getObjectByName('grenade-pin')??undefined);
+      if(pin)pin.visible=pose.pin<.86;
     }else if(this.grenadeHand)this.grenadeHand.visible=false;
-    this.gunCamera.fov=64-this.aimAmount*10;this.gunCamera.updateProjectionMatrix();this.mouseX*=.8;this.mouseY*=.8;
+    const targetGunFov=64-this.aimAmount*10;
+    if(Math.abs(this.gunCamera.fov-targetGunFov)>0.01){this.gunCamera.fov=targetGunFov;this.gunCamera.updateProjectionMatrix();}
+    this.mouseX*=.8;this.mouseY*=.8;
     const auto=this.mobile&&this.settings.mobileAutoFire!==false&&!this.activeLadder&&!this.climbExit&&!!crosshairEnemy.call(this);
     if((this.mouseDown&&isAutoMode)||this.touch.firing||this.fireBuffer>0||auto)this.firePlayer(false);
     if(a.hp<100&&this.time-a.lastDamaged>5.2)a.hp=Math.min(100,a.hp+dt*16);

@@ -40,8 +40,8 @@ function convert(src: T.Material): T.Material {
     emissive: src.emissive,
     emissiveMap: src.emissiveMap,
     emissiveIntensity: src.emissiveIntensity,
-    normalMap: src.normalMap,
-    normalScale: src.normalScale,
+    // BL-29 / Q11 : en rendu logiciel (CPU), retire normalMap/normalScale pour éviter
+    // un échantillonnage et un calcul TBN par fragment sur chaque pixel.
     alphaMap: src.alphaMap,
     transparent: src.transparent,
     opacity: src.opacity,
