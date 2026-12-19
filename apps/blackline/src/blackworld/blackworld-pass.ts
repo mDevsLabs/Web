@@ -18,6 +18,7 @@ import {
   SHOP_ITEMS,
   wallet,
 } from '../../lib/game/shop-catalog.js';
+import { saveProfile, saveRemoteShopCache } from '../storage.ts';
 import type { BlackWorldSave, Profile } from '../types.ts';
 import { activeBoostBonus, getActiveBoosts, type ActivePassBoost } from './blackworld-boosts.ts';
 export { activeBoostBonus, getActiveBoosts, type ActivePassBoost } from './blackworld-boosts.ts';
@@ -358,22 +359,115 @@ function normaliserBoostsServeur(valeur: unknown): ActivePassBoost[] {
   });
 }
 
+export interface PassSyncResult {
+  ok: boolean;
+  offline: boolean;
+  shopSynced: boolean;
+  passSynced: boolean;
+  error?: string;
+}
+
+function applyTierNonMonetaryReward(profile: Profile, tier: PassTierDef): number {
+  let armorBonus = 0;
+  if (tier.rewardKind === 'xp') {
+    profile.xp = integer(profile.xp) + integer(Number(tier.rewardTarget));
+  } else if (
+    tier.rewardKind === 'skin' ||
+    tier.rewardKind === 'outfit' ||
+    tier.rewardKind === 'vehicle' ||
+    tier.rewardKind === 'weapon'
+  ) {
+    const matching = SHOP_ITEMS.find((s) => s.kind === tier.rewardKind && s.target === tier.rewardTarget);
+    if (matching) grantCollectionItem(profile, matching.id);
+  } else if (tier.rewardKind === 'gear') {
+    armorBonus = 30;
+  }
+  if (tier.boostKind === 'armor') {
+    armorBonus = Math.max(armorBonus, tier.boostValue);
+  }
+  return armorBonus;
+}
+
+function lookupTierDef(monthKey: string, tierNum: number, providedTiers?: unknown): PassTierDef | undefined {
+  if (Array.isArray(providedTiers)) {
+    const found = (providedTiers as PassTierDef[]).find((t) => t && t.tier === tierNum);
+    if (found) return found;
+  }
+  const catalog = buildMonthlyPassTiers(monthKey);
+  return catalog.find((t) => t.tier === tierNum);
+}
+
 /**
  * Applique un état de Pass renvoyé par le serveur au profil local.
- * Le serveur fait foi : les paliers revendiqués ne sont plus fusionnés avec
- * l'ancien état local, sinon un autre appareil garderait des paliers fantômes.
+ * BL-02 : le serveur fait foi pour les paliers ET la monnaie (`balanceBw`,
+ * `passSpent`, `bwBonus`, XP et récompenses de collection des paliers
+ * nouvellement découverts). Un état serveur plus ancien sans `balanceBw`
+ * restaure l'argent des paliers retirés pour éviter tout déséquilibre.
  */
-export function applyPassStateFromServer(profile: Profile, state: PassClaimServerState): void {
+export function applyPassStateFromServer(
+  profile: Profile,
+  state: PassClaimServerState & { tiers?: unknown },
+): void {
   const bw = ensureBwSave(profile);
-  if (typeof state.monthKey === 'string' && bw.passMonth !== state.monthKey) {
-    bw.passMonth = state.monthKey;
+  const monthChanged = typeof state.monthKey === 'string' && bw.passMonth !== state.monthKey;
+  const monthKey = typeof state.monthKey === 'string' ? state.monthKey : (bw.passMonth ?? currentPassMonthKey());
+  const prevClaimed = monthChanged ? [] : [...(bw.passClaimedTiers ?? [])];
+  const prevSet = new Set(prevClaimed);
+
+  if (monthChanged) {
+    bw.passMonth = monthKey;
     bw.passClaimedTiers = [];
   }
+
+  let nextClaimed = prevClaimed;
   if (Array.isArray(state.claimedTiers)) {
-    bw.passClaimedTiers = normaliserPaliersServeur(state.claimedTiers);
+    nextClaimed = normaliserPaliersServeur(state.claimedTiers);
+    bw.passClaimedTiers = nextClaimed;
   }
   if (Array.isArray(state.activeBoosts)) {
     bw.activeBoosts = normaliserBoostsServeur(state.activeBoosts);
+  }
+
+  const nextSet = new Set(nextClaimed);
+  const newlyClaimed = nextClaimed.filter((t) => !prevSet.has(t));
+  const reverted = prevClaimed.filter((t) => !nextSet.has(t));
+
+  // Récompenses non monétaires des paliers nouvellement synchronisés depuis un autre appareil.
+  for (const tierNum of newlyClaimed) {
+    const def = (state.tier?.tier === tierNum ? state.tier : undefined) ?? lookupTierDef(monthKey, tierNum, state.tiers);
+    if (!def) continue;
+    applyTierNonMonetaryReward(profile, def);
+  }
+
+  const hasServerBalance = typeof state.balanceBw === 'number' && Number.isFinite(state.balanceBw);
+  if (hasServerBalance) {
+    // Aligne strictement `wallet(profile)` sur `state.balanceBw` sans perdre les achats boutique.
+    const targetBalance = Math.max(0, Math.floor(state.balanceBw!));
+    const currentLocal = wallet(profile);
+    const diff = targetBalance - currentLocal;
+    if (diff > 0) {
+      profile.bwBonus = integer(profile.bwBonus) + diff;
+    } else if (diff < 0) {
+      bw.passSpent = integer(bw.passSpent) + (-diff);
+    }
+  } else {
+    // Sans `balanceBw`, on réconcilie les deltas BW des paliers ajoutés ou retirés.
+    for (const tierNum of newlyClaimed) {
+      const def = (state.tier?.tier === tierNum ? state.tier : undefined) ?? lookupTierDef(monthKey, tierNum, state.tiers);
+      if (!def) continue;
+      const cost = Math.max(0, integer(Number(def.costBw ?? PASS_TIER_COST_BW)));
+      bw.passSpent = integer(bw.passSpent) + cost;
+      const rewardBw = def.rewardKind === 'bw' ? Math.max(0, integer(Number(def.rewardTarget))) : 0;
+      if (rewardBw > 0) profile.bwBonus = integer(profile.bwBonus) + rewardBw;
+    }
+    for (const tierNum of reverted) {
+      const def = lookupTierDef(monthKey, tierNum, state.tiers);
+      if (!def) continue;
+      const cost = Math.max(0, integer(Number(def.costBw ?? PASS_TIER_COST_BW)));
+      bw.passSpent = Math.max(0, integer(bw.passSpent) - cost);
+      const rewardBw = def.rewardKind === 'bw' ? Math.max(0, integer(Number(def.rewardTarget))) : 0;
+      if (rewardBw > 0) profile.bwBonus = Math.max(0, integer(profile.bwBonus) - rewardBw);
+    }
   }
 }
 
@@ -390,29 +484,32 @@ export function applyPassClaimToProfile(
   state: PassClaimServerState,
 ): { armorBonus: number; message: string } {
   const tier = state.tier;
+  const prevClaimed = new Set(profile.blackworld?.passClaimedTiers ?? []);
   applyPassStateFromServer(profile, state);
   if (!tier || state.alreadyClaimed) {
     return { armorBonus: 0, message: 'Ce palier est déjà débloqué sur ce compte.' };
   }
 
-  const bw = ensureBwSave(profile);
-  const cost = Math.max(0, integer(Number(state.costBw ?? tier.costBw ?? PASS_TIER_COST_BW)));
-  bw.passSpent = integer(bw.passSpent) + cost;
-
   let armorBonus = 0;
-  const rewardBw = Math.max(0, integer(Number(state.rewardBw ?? 0)));
-  if (rewardBw > 0) {
-    profile.bwBonus = integer(profile.bwBonus) + rewardBw;
-  } else if (tier.rewardKind === 'xp') {
-    profile.xp = integer(profile.xp) + integer(Number(tier.rewardTarget));
-  } else if (tier.rewardKind === 'skin' || tier.rewardKind === 'outfit' || tier.rewardKind === 'vehicle' || tier.rewardKind === 'weapon') {
-    const matching = SHOP_ITEMS.find((s) => s.kind === tier.rewardKind && s.target === tier.rewardTarget);
-    if (matching) grantCollectionItem(profile, matching.id);
-  } else if (tier.rewardKind === 'gear') {
-    armorBonus = 30;
+  // Si le palier n'était pas déjà connu localement, `applyPassStateFromServer` a
+  // déjà crédité la collection/XP ; on calcule ici le bonus d'armure immédiat.
+  if (prevClaimed.has(tier.tier)) {
+    armorBonus = tier.rewardKind === 'gear' ? 30 : 0;
+  } else {
+    if (tier.rewardKind === 'gear') armorBonus = 30;
   }
   if (tier.boostKind === 'armor') {
     armorBonus = Math.max(armorBonus, tier.boostValue);
+  }
+
+  // Fallback si l'appelant n'a fourni ni `balanceBw` ni `claimedTiers`.
+  if (!Array.isArray(state.claimedTiers) && typeof state.balanceBw !== 'number') {
+    const bw = ensureBwSave(profile);
+    const cost = Math.max(0, integer(Number(state.costBw ?? tier.costBw ?? PASS_TIER_COST_BW)));
+    bw.passSpent = integer(bw.passSpent) + cost;
+    const rewardBw = Math.max(0, integer(Number(state.rewardBw ?? 0)));
+    if (rewardBw > 0) profile.bwBonus = integer(profile.bwBonus) + rewardBw;
+    else armorBonus = Math.max(armorBonus, applyTierNonMonetaryReward(profile, tier));
   }
 
   return {
@@ -451,31 +548,60 @@ export async function claimPassTierOnServer(
 }
 
 /** Synchronise le catalogue boutique + le BlackWorld Pass avec le serveur Neon. */
-export async function syncBlackworldShopAndPassFromServer(profile: Profile): Promise<void> {
-  if (typeof fetch !== 'function') return;
+export async function syncBlackworldShopAndPassFromServer(profile: Profile): Promise<PassSyncResult> {
+  if (typeof fetch !== 'function') {
+    return { ok: false, offline: true, shopSynced: false, passSynced: false, error: 'Mode hors ligne : données locales utilisées.' };
+  }
+  let shopSynced = false;
+  let passSynced = false;
+  let lastError: string | undefined;
   try {
     const [shopRes, passRes] = await Promise.all([
-      fetch('/api/blackline/shop', { credentials: 'same-origin' }).catch(() => null),
-      fetch('/api/blackline/pass', { credentials: 'same-origin' }).catch(() => null),
+      fetch('/api/blackline/shop', { credentials: 'same-origin' }).catch((err) => {
+        lastError = err instanceof Error ? err.message : 'Erreur réseau boutique';
+        return null;
+      }),
+      fetch('/api/blackline/pass', { credentials: 'same-origin' }).catch((err) => {
+        lastError = err instanceof Error ? err.message : 'Erreur réseau Pass';
+        return null;
+      }),
     ]);
     if (shopRes?.ok) {
       const data = await shopRes.json().catch(() => null);
       if (data && Array.isArray(data.items)) {
         mergeRemoteShopItems(data.items);
+        saveRemoteShopCache(data.items);
+        shopSynced = true;
       }
+    } else if (shopRes) {
+      lastError = `Boutique HTTP ${shopRes.status}`;
     }
     if (passRes?.ok) {
       const data = await passRes.json().catch(() => null) as PassClaimServerState & { tiers?: unknown } | null;
       if (data && typeof data.monthKey === 'string' && Array.isArray(data.tiers)) {
         remotePassMonth = data.monthKey;
         remotePassTiers = data.tiers as PassTierDef[];
-        // Le serveur fait foi : on REMPLACE les paliers locaux, on ne les
-        // fusionne plus (une fusion gardait « reçu » sur un appareil alors
-        // qu'un autre avait déjà consommé le palier).
         applyPassStateFromServer(profile, data);
+        saveProfile(profile);
+        passSynced = true;
       }
+    } else if (passRes) {
+      lastError = `Pass HTTP ${passRes.status}`;
     }
-  } catch {
-    // Repli localStorage transparent hors ligne
+    return {
+      ok: shopSynced && passSynced,
+      offline: !shopSynced && !passSynced,
+      shopSynced,
+      passSynced,
+      ...(lastError ? { error: lastError } : {}),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      offline: true,
+      shopSynced,
+      passSynced,
+      error: err instanceof Error ? err.message : 'Hors ligne : données locales utilisées.',
+    };
   }
 }

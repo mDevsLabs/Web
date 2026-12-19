@@ -44,8 +44,12 @@ export class World {
   private openWorldPromise: Promise<BlackowlWorldRenderer> | null = null;
   private disposed = false;
   private sharedGeometrySet = new Set<T.BufferGeometry>();
+  private prevFog: T.FogBase | null = null;
+  private prevBackground: T.Color | T.Texture | T.CubeTexture | null = null;
 
   constructor(readonly scene: T.Scene, readonly map: MapData, readonly mobile = false, readonly software = false) {
+    this.prevFog = scene.fog;
+    this.prevBackground = scene.background;
     if (map.id === 'blackowl') {
       this.buildMenuBackdrop();
       scene.add(this.root);
@@ -202,10 +206,26 @@ export class World {
     this.relief?.dispose();
     this.relief = null;
     this.facadeTexture = null;
+    // BL-20 : libère les textures non partagées créées pour le monde classique et l'atlas d'enseignes.
+    this.signAtlas?.dispose();
+    this.signAtlas = null;
+    for (const tex of this.textures) {
+      try {
+        tex.dispose();
+      } catch {
+        // Ignore une texture déjà libérée.
+      }
+    }
     this.textures = [];
     for (const m of this.owned) m.dispose();
+    this.owned = [];
+    for (const g of this.ownedGeometries) g.dispose();
+    this.ownedGeometries = [];
     for (const p of this.collision) (p as T.Mesh).material instanceof T.Material && ((p as T.Mesh).material as T.Material).dispose();
     this.collision = [];
     this.barrelMeshes.clear();
+    // Restaure fog / background précédents.
+    this.scene.fog = this.prevFog;
+    this.scene.background = this.prevBackground;
   }
 }

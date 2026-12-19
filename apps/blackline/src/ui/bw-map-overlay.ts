@@ -1,4 +1,5 @@
 import './bw-session-style.ts';
+import { registerOverlayDisposer } from './phone-lifecycle.ts';
 import { equipLoadoutWeapon, normalizeCareer } from '../../lib/game/career.js';
 import { assignGarageSlot, equipItem, normalizeCollection, ownsVehicle, purchase, setPersonalVehicleChoice, SHOP_ITEMS, wallet } from '../../lib/game/shop-catalog.js';
 import { scaleShopPrice } from '../blackworld/difficulty.ts';
@@ -126,6 +127,7 @@ export function toggleBlackowlMap(ui: UI): void {
     </div>
   </div>`;
   ui.app.appendChild(layer);
+  registerOverlayDisposer(() => closeBwOverlay(ui, false));
 
   // Clic sur le fond sombre = fermeture fluide
   layer.addEventListener('click', (ev) => {

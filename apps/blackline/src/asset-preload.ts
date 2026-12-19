@@ -29,7 +29,7 @@ const DEFERRED_ENV_SURFACES: readonly EnvironmentSurface[] = [
 
 function buildAssetJobs(profile: Profile): AssetJob[] {
   const equippedWeapon = profile.weapon || (profile.career?.loadout?.[0] ?? 'ar');
-  const equippedSkin = allowedSkin(profile.weaponProgress?.[equippedWeapon]?.skin);
+  const equippedSkin = allowedSkin(profile.weaponProgress?.[equippedWeapon]?.skin, 20, profile.collection);
   const jobs: AssetJob[] = [
     ...(['concrete', 'metal', 'sand'] as const).map((kind, i) => ({
       label: 'TEXTURE ' + kind.toUpperCase(),
@@ -68,7 +68,7 @@ function buildAssetJobs(profile: Profile): AssetJob[] {
       },
     })),
   ];
-  const skins = new Set((profile.career?.loadout ?? ['ar']).map((id) => allowedSkin(profile.weaponProgress?.[id]?.skin)));
+  const skins = new Set((profile.career?.loadout ?? ['ar']).map((id) => allowedSkin(profile.weaponProgress?.[id]?.skin, 20, profile.collection)));
   for (const skin of skins) {
     if (skin === equippedSkin) continue;
     jobs.push({

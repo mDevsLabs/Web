@@ -36,8 +36,16 @@ export function applySettings(this:Game,settings:Settings,keepShadowSize=false){
   // libère toujours la mémoire (sinon une carte 4096² reste allouée en Équilibré/Performance).
   this.world.root.traverse(o=>{if(o instanceof T.DirectionalLight&&o.castShadow){const size=budget.shadows||1024;if(o.shadow.mapSize.x!==size&&(!keepShadowSize||size<o.shadow.mapSize.x)){o.shadow.mapSize.set(size,size);o.shadow.map?.dispose();o.shadow.map=null;o.shadow.needsUpdate=true;}}});
 }
+const DRAWING_BUFFER_SIZE = new T.Vector2();
+
 export function resize(this:Game){
-  const viewport=window.visualViewport,w=Math.max(1,Math.round(viewport?.width??innerWidth)),h=Math.max(1,Math.round(viewport?.height??innerHeight));
+  // BL-22 : mesure le conteneur du jeu (repli fenêtre en autonome plein écran).
+  const host=this.container??this.renderer?.domElement?.parentElement;
+  const hostW=host&&typeof host.clientWidth==='number'?host.clientWidth:0;
+  const hostH=host&&typeof host.clientHeight==='number'?host.clientHeight:0;
+  const viewport=typeof window!=='undefined'?window.visualViewport:undefined;
+  const w=Math.max(1,Math.round(hostW>0?hostW:(viewport?.width??innerWidth)));
+  const h=Math.max(1,Math.round(hostH>0?hostH:(viewport?.height??innerHeight)));
   const quality=this.software?'performance':effectiveQuality(this.settings,this.autoQuality?.tier);
   const budget=renderBudget(quality,this.mobile);
   const minScale=this.software?.35:adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
@@ -55,7 +63,7 @@ export function resize(this:Game){
     resizeAmbientOcclusion(this);
   }
   this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.gunCamera.aspect=w/h;this.gunCamera.updateProjectionMatrix();
-  const size=this.renderer.getDrawingBufferSize(new T.Vector2());
+  const size=this.renderer.getDrawingBufferSize(DRAWING_BUFFER_SIZE);
   this.fxaa.uniforms.resolution.value.set(1/size.x,1/size.y);this.film.uniforms.texel.value.set(1/size.x,1/size.y);
   this.effects.setResolution(size.y);this.smokeVolume?.setResolution(size.y);this.resolution=`${size.x} × ${size.y}${target.limited?' · limite GPU':''}`;
 }

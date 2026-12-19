@@ -30,9 +30,6 @@ export function isSkinUnlocked(id:string,level=1,collection?:Collection):boolean
 export function allowedSkin(value:unknown,level=20,collection?:Collection):SkinId{
   const spec=SKINS.find(s=>s.id===value);
   if(!spec)return 'factory';
-  if(spec.shopItemId){
-    if(!collection)return spec.id;
-    return ownsSkin(collection,spec.id,level)?spec.id:'factory';
-  }
+  if(spec.shopItemId)return ownsSkin(collection,spec.id,level)?spec.id:'factory';
   return spec.level<=level?spec.id:'factory';
 }

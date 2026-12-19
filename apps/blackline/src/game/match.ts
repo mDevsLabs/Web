@@ -29,13 +29,16 @@ import { animateWeaponParts } from '../viewmodel.ts';
 import { fallPose } from './death-fall.ts';
 import { publishBootMetric } from './perf-telemetry.ts';
 import { World,createSoldier,disposeModel } from '../world.ts';
+import { simplifyMaterials } from '../render/material-simplify.ts';
 
 import type { Game } from '../game.ts';
 const NAMES=['GHOST','NOVA','REAPER','ECHO','VIPER','ATLAS','BISHOP','ROOK','HAVOC','SPECTRE','FROST','RAVEN','HUNTER','JAEGER','ORION','COBRA','ONYX','TALON','VENOM','WOLF'];
 export function setMap(this:Game,id:MatchConfig['map']):void{
   if(this.world.map.id===id)return;
   this.world.dispose();
-  this.world=new World(this.scene,createMap(id),this.mobile);
+  // BL-20 : préserve le flag `software` lors d'un changement de carte.
+  this.world=new World(this.scene,createMap(id),this.mobile,this.software);
+  if(this.software)simplifyMaterials(this.world.root);
   this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);
   this.camera.far=id==='blackowl'?(this.mobile?420:620):600;
   this.camera.updateProjectionMatrix();
@@ -100,7 +103,7 @@ export function start(this:Game,config:MatchConfig,bwSaved?:BlackWorldSave,Black
       void this.startBlackWorld({weapon:config.weapon,collection:this.collection,weaponProgress:this.progress,career:this.career,xp:0,kills:0,bestStreak:0,wins:0,matches:0,blackworld:bwSaved} as Parameters<Game['startBlackWorld']>[0],bwSaved);
       return;
     }
-    try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}this.touch.reset();this.clearActors();this.weaponXP={};this.collection=normalizeCollection(this.collection,10_000_000,10_000_000);this.career=normalizeCareer(this.career,this.collection);this.config={...normalizeMatchConfig(config),weapon:this.career.loadout.includes(config.weapon)&&ownsWeapon(this.collection,config.weapon)?config.weapon:this.career.loadout.find(id=>WEAPONS.some(w=>w.id===id))!};config=this.config;this.setMap(config.map);this.stats=freshMatchStats();this.time=0;this.matchTime=0;this.score=[0,0];this.wave=1;this.waveNext=0;this.streak=0;this.bestStreak=0;this.shots=0;this.hits=0;this.playerScore=0;this.scoreTick=0;this.respawns=0;this.noises=[];this.intel=[new Map(),new Map()];this.stamina=100;this.adaptiveScale=1;this.resize();
+    try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}this.touch.reset();this.clearActors();this.weaponXP={};this.collection=normalizeCollection(this.collection,10_000_000,10_000_000);this.career=normalizeCareer(this.career,this.collection);this.config={...normalizeMatchConfig(config),weapon:this.career.loadout.includes(config.weapon)&&ownsWeapon(this.collection,config.weapon)?config.weapon:this.career.loadout.find(id=>WEAPONS.some(w=>w.id===id))!};config=this.config;this.setMap(config.map);this.stats=freshMatchStats();this.time=0;this.matchTime=0;this.score=[0,0];this.wave=1;this.waveNext=0;this.streak=0;this.bestStreak=0;this.shots=0;this.hits=0;this.playerScore=0;this.scoreTick=0;this.respawns=0;this.noises=[];this.intel=[new Map(),new Map()];this.stamina=100;this.adaptiveScale=this.software?Math.min(this.adaptiveScale,.5):1;this.resize();
     this.player=createActor(0,this.settings.callsign||'OPÉRATEUR',0,weaponById(config.weapon),true);this.actors=[this.player];this.inventory.clear();for(const w of WEAPONS.filter(w=>this.career.loadout.includes(w.id)))this.inventory.set(w.id,{ammo:w.mag,reserve:w.reserve});this.spawn(this.player);this.switchWeapon(config.weapon);const self=createSoldier(0,this.player.weapon,this.career.appearance.self,this.progress?.[this.player.weapon.id]?.skin??'factory');this.visuals.set(0,self);this.scene.add(self.root);this.grenadeCount=this.career.loadout.includes('grenade')?2:0;this.smokeCount=this.career.loadout.includes('smoke')?2:0;this.flashCount=this.career.loadout.includes('flash')?2:0;this.armorCount=this.career.loadout.includes('armor')?2:0;this.medkitCount=this.career.loadout.includes('medkit')?1:0;this.uavUntil=0;this.overchargeUntil=0;this.flashBlind=0;this.inspectTime=0;this.meleeTime=0;this.playerOrder='assault';this.velocityY=0;this.grounded=true;this.isSwimming=false;this.swimStrokeTime=0;this.eyeHeight=1.63;this.keys.clear();this.mouseDown=false;this.aimDown=false;this.hitTime=0;this.damageFlash=0;this.waveNext=0;
     if(config.mode==='blackworld'&&BlackWorldCtor){
       this.objectives=[];this.supplies=[];this.pointIndex=-1;this.holdTime=0;this.nextSquad=0;this.orders=new Map();

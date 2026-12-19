@@ -80,9 +80,9 @@ export function PhoneAppShell({
   const applySettingsPatch = (patch: Partial<Settings>) => {
     const merged = normalizeSettings({ ...ui.settings, ...patch }, ui.mobile);
     Object.assign(ui.settings, merged);
+    // BL-06 : `saveSettings` émet déjà `blackline:settings-updated` (point unique).
     saveSettings(ui.settings);
     ui.game?.applySettings(ui.settings);
-    emitHostSettingsUpdate(ui.settings);
     refresh();
   };
 

@@ -12,6 +12,7 @@ import { pageMarkup } from './ui/page-loader.ts';
 import * as feedback from './ui/feedback.ts';
 import * as hud_controller from './ui/hud-controller.ts';
 import * as menu_controller from './ui/menu-controller.ts';
+import { disposeActiveOverlay, disposeActivePhone } from './ui/phone-lifecycle.ts';
 import { weaponGraphic } from './ui/weapon-graphic.ts';
 
 export { icon } from './ui/icons.ts';
@@ -55,6 +56,13 @@ export class UI {
     window.clearTimeout(this.damageTimer);this.damageTimer=0;
     this.bindingCapture?.abort();this.bindingCapture=null;
     this.touchControls?.dispose();this.touchControls=null;
+    // BL-17 : libère la racine React du téléphone, son intervalle 1 s, le listener
+    // clavier capture et les overlays restants avant que le DOM ne soit détaché.
+    disposeActivePhone();
+    disposeActiveOverlay();
+    this.app?.querySelector('#bw-phone-layer')?.remove();
+    this.app?.querySelector('#bw-overlay-layer')?.remove();
+    this.app?.querySelector('#pause-layer')?.remove();
   }
 }
 function visibleForRadar(a:{x:number;y?:number;z:number},player:{x:number;y?:number;z:number},data:HUDData){return visible({x:player.x,y:(player.y??0)+1.6,z:player.z},{x:a.x,y:(a.y??0)+1.6,z:a.z},data.map.props);}

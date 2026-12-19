@@ -7,8 +7,8 @@ import { toggleUpgrade,weaponLevel } from '../progression.ts';
 import { evaluateAchievements } from '../quests/achievements.ts';
 import { reclamerQuete } from '../quests/quest-types.ts';
 import { allowedSkin,isSkinUnlocked } from '../skin-catalog.ts';
-import { saveProfile,saveSettings } from '../storage.ts';
-import type { MatchConfig } from '../types.ts';
+import { exportSave,importSave,resetProfileSave,saveProfile,saveSettings } from '../storage.ts';
+import { DEFAULT_PROFILE, type MatchConfig } from '../types.ts';
 import type { UI } from '../ui.ts';
 import { icon } from '../ui/icons.ts';
 import { preloadPage } from './page-loader.ts';
@@ -74,7 +74,7 @@ export function bindMenu(this:UI){
         this.killRows=[];
         this.game.stamina=100;
         this.game.bwBalance=wallet(this.profile);
-        this.game.collection=normalizeCollection(this.profile.collection,this.profile.xp,this.profile.bwBonus??0);
+        this.game.collection=normalizeCollection(this.profile.collection,this.profile.xp,this.profile.bwBonus??0,this.profile.blackworld?.passSpent??0);
         this.game.career=normalizeCareer(this.profile.career,this.game.collection);
         const classicCfg:MatchConfig={
           ...this.config,
@@ -174,7 +174,7 @@ export function bindMenu(this:UI){
       }
     });
     this.app.querySelectorAll<HTMLButtonElement>('[data-shop-filter]').forEach(b=>b.onclick=()=>{this.shopFilter=b.dataset.shopFilter!;this.menu(true);});
-    this.app.querySelector('[data-reset-effects]')?.addEventListener('click',()=>{this.profile.collection=normalizeCollection(this.profile.collection,this.profile.xp,this.profile.bwBonus??0);this.profile.collection.shot='standard';this.profile.collection.kill='none';this.game?.syncEquipment(this.profile);saveProfile(this.profile);this.menu(true);this.notice('Effets classiques rétablis.');});
+    this.app.querySelector('[data-reset-effects]')?.addEventListener('click',()=>{this.profile.collection=normalizeCollection(this.profile.collection,this.profile.xp,this.profile.bwBonus??0,this.profile.blackworld?.passSpent??0);this.profile.collection.shot='standard';this.profile.collection.kill='none';this.game?.syncEquipment(this.profile);saveProfile(this.profile);this.menu(true);this.notice('Effets classiques rétablis.');});
 
     // Réclamation de quête (200 quotidiennes / 200 hebdomadaires)
     this.app.querySelectorAll<HTMLButtonElement>('[data-claim-quest]').forEach(b=>b.onclick=async()=>{
@@ -210,5 +210,53 @@ export function bindMenu(this:UI){
     this.app.querySelectorAll<HTMLButtonElement>('[data-claim]').forEach(b=>b.onclick=()=>{if(claimReward(this.profile,b.dataset.claim!)){saveProfile(this.profile);this.menu();this.notice('Ravitaillement reçu. Vos pièces sont disponibles dans l’arsenal.');}});
     this.app.querySelectorAll<HTMLButtonElement>('[data-buy-power]').forEach(b=>b.onclick=()=>{if(buyPower(this.profile,b.dataset.buyPower!)){saveProfile(this.profile);this.menu();}});
     this.app.querySelectorAll<HTMLButtonElement>('[data-loadout]').forEach(b=>b.onclick=()=>{const c=this.profile.career=normalizeCareer(this.profile.career,this.profile.collection),id=b.dataset.loadout!,next=c.loadout.includes(id)?c.loadout.filter(i=>i!==id):[...c.loadout,id];if(next.length>5)return;if(!next.some(i=>i!=='medkit'&&i!=='grenade')){this.notice('Gardez au moins une arme équipée.');return;}c.loadout=normalizeLoadout(next,this.profile.collection);if(!c.loadout.includes(this.config.weapon)){this.profile.weapon=this.config.weapon=c.loadout.find(i=>i!=='medkit'&&i!=='grenade')!;}saveProfile(this.profile);this.menu();});
+    // BL-11 : Export / Import / Reset de la sauvegarde locale.
+    this.app.querySelector<HTMLButtonElement>('[data-save-export]')?.addEventListener('click',()=>{
+      try{
+        const json=exportSave(this.profile,this.settings);
+        const blob=new Blob([json],{type:'application/json'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;
+        a.download=`blackline-sauvegarde-${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+        this.notice('Sauvegarde JSON exportée.');
+      }catch{
+        this.notice('Impossible d’exporter la sauvegarde.');
+      }
+    });
+    this.app.querySelector<HTMLInputElement>('[data-save-import]')?.addEventListener('change',async(ev)=>{
+      const input=ev.currentTarget as HTMLInputElement;
+      const file=input.files?.[0];
+      input.value='';
+      if(!file)return;
+      if(typeof window.confirm==='function'&&!window.confirm('Remplacer la progression locale par ce fichier JSON ? Une copie de secours sera conservée avant l’import.'))return;
+      try{
+        const text=await file.text();
+        const imported=importSave(text,this.mobile);
+        Object.assign(this.profile,imported.profile);
+        Object.assign(this.settings,imported.settings);
+        saveProfile(this.profile);
+        saveSettings(this.settings);
+        this.game?.applySettings(this.settings);
+        this.game?.syncEquipment(this.profile);
+        this.menu(true);
+        this.notice('Sauvegarde importée avec succès.');
+      }catch(err){
+        this.notice(err instanceof Error?err.message:'Fichier de sauvegarde invalide.');
+      }
+    });
+    this.app.querySelector<HTMLButtonElement>('[data-save-reset]')?.addEventListener('click',()=>{
+      if(typeof window.confirm==='function'&&!window.confirm('Réinitialiser toute votre progression locale ? Une copie pré-réinitialisation sera conservée dans le navigateur.'))return;
+      const fresh=structuredClone(DEFAULT_PROFILE);
+      Object.keys(this.profile).forEach((k)=>{delete (this.profile as unknown as Record<string,unknown>)[k];});
+      Object.assign(this.profile,fresh);
+      resetProfileSave(this.profile);
+      this.game?.syncEquipment(this.profile);
+      this.menu(true);
+      this.notice('Progression locale réinitialisée.');
+    });
+
     this.app.querySelectorAll<HTMLSelectElement>('[data-outfit]').forEach(e=>e.onchange=()=>{const c=this.profile.career=normalizeCareer(this.profile.career,this.profile.collection);c.appearance[e.dataset.outfit as 'self'|'ally'|'enemy']=e.value;saveProfile(this.profile);});
   }

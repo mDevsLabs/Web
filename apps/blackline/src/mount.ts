@@ -46,7 +46,16 @@ export type { MountOptions } from './entry.ts';
  * forme fiable pour un point d'entrée consommé par une application
  * EXTÉRIEURE, dont le code ne peut pas être coordonné avec le build.
  */
-export const blackline = { mount: mountBlackline, unmount: unmountBlackline };
+let preloadErrorListenerInstalled = false;
+let nativeEventsCleanup: (() => void) | null = null;
+
+function unmountWithNativeCleanup(): void {
+  nativeEventsCleanup?.();
+  nativeEventsCleanup = null;
+  unmountBlackline();
+}
+
+export const blackline = { mount: mountBlackline, unmount: unmountWithNativeCleanup };
 
 declare global {
   interface Window {
@@ -59,19 +68,23 @@ declare global {
 
 if (typeof window !== "undefined") {
   window.blackline = blackline;
-  // En mode intégré mAI, `mount-*.css` est déjà injecté par `components/blackline/blackline.css`
-  // et omis de `public/blackline/assets/`. Empêche `__vitePreload` de faire
-  // échouer les imports dynamiques (ex. BlackWorld) si Vite référence ce CSS.
-  window.addEventListener("vite:preloadError", (event) => {
-    const payload = (event as Event & { payload?: unknown }).payload;
-    const message = payload instanceof Error ? payload.message : String(payload ?? "");
-    if (
-      message.includes("Unable to preload CSS for") &&
-      /mount(?:-[A-Za-z0-9_-]+)?\.css/.test(message)
-    ) {
-      event.preventDefault();
-    }
-  });
+  // BL-27 : garde anti-doublon si le bundle est réinjecté dans la page hôte.
+  if (!preloadErrorListenerInstalled) {
+    preloadErrorListenerInstalled = true;
+    // En mode intégré mAI, `mount-*.css` est déjà injecté par `components/blackline/blackline.css`
+    // et omis de `public/blackline/assets/`. Empêche `__vitePreload` de faire
+    // échouer les imports dynamiques (ex. BlackWorld) si Vite référence ce CSS.
+    window.addEventListener("vite:preloadError", (event) => {
+      const payload = (event as Event & { payload?: unknown }).payload;
+      const message = payload instanceof Error ? payload.message : String(payload ?? "");
+      if (
+        message.includes("Unable to preload CSS for") &&
+        /mount(?:-[A-Za-z0-9_-]+)?\.css/.test(message)
+      ) {
+        event.preventDefault();
+      }
+    });
+  }
 }
 
 /**
@@ -96,7 +109,8 @@ function monterAutonome(): void {
       root: document.documentElement,
     });
     if (ui) {
-      bindNativeEvents(ui);
+      nativeEventsCleanup?.();
+      nativeEventsCleanup = bindNativeEvents(ui);
     }
   })();
 }

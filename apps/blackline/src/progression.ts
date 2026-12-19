@@ -15,7 +15,9 @@ const integer=(v:unknown)=>Math.min(10_000_000,Math.max(0,Math.floor(Number.isFi
 export function normalizeProgress(value:unknown,collection?:Collection):ProgressBook {return normalizeWeaponProgress(value,collection);}
 export function awardWeaponXP(book:ProgressBook,id:string,xp:number,kill=false,head=false){
   const state=book[id]??={xp:0,kills:0,headshots:0,equipped:[],progressVersion:2,power:0},oldLevel=weaponLevel(state.xp);
-  state.xp=integer(state.xp+Math.max(0,xp));if(kill)state.kills=integer(state.kills+1);if(kill&&head)state.headshots=integer(state.headshots+1);
+  if(Number.isFinite(xp)&&xp>0)state.xp=integer(state.xp+xp);
+  if(kill)state.kills=integer(state.kills+1);
+  if(kill&&head)state.headshots=integer(state.headshots+1);
   return {state,level:weaponLevel(state.xp),leveled:weaponLevel(state.xp)>oldLevel};
 }
 export function toggleUpgrade(book:ProgressBook,id:string,upgrade:UpgradeId){

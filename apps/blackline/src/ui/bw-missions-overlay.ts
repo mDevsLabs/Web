@@ -1,4 +1,5 @@
 import './bw-session-style.ts';
+import { registerOverlayDisposer } from './phone-lifecycle.ts';
 import { equipLoadoutWeapon, normalizeCareer } from '../../lib/game/career.js';
 import { assignGarageSlot, equipItem, normalizeCollection, ownsVehicle, purchase, setPersonalVehicleChoice, SHOP_ITEMS, wallet } from '../../lib/game/shop-catalog.js';
 import { scaleShopPrice } from '../blackworld/difficulty.ts';
@@ -223,6 +224,7 @@ export async function openBuildingOverlay(
     </div>`;
 
     ui.app.appendChild(layer);
+    registerOverlayDisposer(() => closeBwOverlay(ui, false));
     const bodyEl = layer.querySelector<HTMLElement>('.bw-modal-body');
     if (preserveScroll && bodyEl && savedScroll > 0) {
       bodyEl.scrollTop = savedScroll;
@@ -352,6 +354,7 @@ export function toggleMissionsOverlay(ui: UI, initialTab: MissionsTab = 'campaig
   layer.id = 'bw-overlay-layer';
   layer.className = 'bw-overlay-layer';
   ui.app.appendChild(layer);
+  registerOverlayDisposer(() => closeBwOverlay(ui, false));
   layer.addEventListener('click', (ev) => {
     if (ev.target === layer) closeBwOverlay(ui, true);
   });

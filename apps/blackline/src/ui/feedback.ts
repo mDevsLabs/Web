@@ -9,7 +9,8 @@ import { bindQualityPicker,qualityPickerMarkup } from './quality-picker.ts';
 import { visible } from '../math.ts';
 import { evaluateAchievements } from '../quests/achievements.ts';
 import { enregistrerProgresQuete, type MesureQueteBW } from '../quests/quest-types.ts';
-import { normalizeBlackWorldSave, queueProfileSave, recordMatch, saveProfile, saveSettings } from '../storage.ts';
+import { normalizeBlackWorldSave, queueProfileSave, recordMatch, saveProfile } from '../storage.ts';
+import type { CatalogQuetesBW } from '../quests/quest-types.ts';
 import type { DistrictId, MatchResult, Vec3 } from '../types.ts';
 import { weaponById } from '../types.ts';
 import { icon } from '../ui/icons.ts';
@@ -21,24 +22,49 @@ export { icon } from '../ui/icons.ts';
 import type { UI } from '../ui.ts';
 function visibleForRadar(a:HUDData['actors'][number],p:HUDData['player'],d:HUDData){return visible({x:p.x,y:p.y+1.6,z:p.z},{x:a.x,y:a.y+1.6,z:a.z},d.map.props);}
 
+let cachedQuestCatalog: CatalogQuetesBW | null = null;
+let questCatalogPromise: Promise<CatalogQuetesBW | null> | null = null;
+let questCatalogErrorNotified = false;
+
+function applyQuestBump(ui: UI, catalog: CatalogQuetesBW, mesure: MesureQueteBW, delta: number): void {
+  const done = enregistrerProgresQuete(catalog, ui.profile, mesure, delta);
+  for (const q of done) {
+    ui.notice(`Quête terminée : ${q.titre} (+${q.recompenseBw} BW à réclamer dans Quêtes !)`);
+  }
+  const newlyUnlocked = evaluateAchievements(ui.profile);
+  for (const ach of newlyUnlocked) {
+    ui.banner(`SUCCÈS DÉBLOQUÉ · ${ach.titre.toUpperCase()} (+${ach.recompenseBw} BW)`, 3600);
+  }
+  if (ui.game) ui.game.bwBalance = wallet(ui.profile);
+  queueProfileSave(ui.profile);
+}
+
+/** BL-13 : applique la progression de façon synchrone dès que le catalogue est en cache. */
 function bumpQuestsAndAchievements(ui: UI, mesure: MesureQueteBW, delta = 1): void {
-  void import('../quests/quest-catalog.ts')
-    .then(({ loadQuestCatalog }) => loadQuestCatalog())
-    .then((catalog) => {
-      const done = enregistrerProgresQuete(catalog, ui.profile, mesure, delta);
-      for (const q of done) {
-        ui.notice(`Quête terminée : ${q.titre} (+${q.recompenseBw} BW à réclamer dans Quêtes !)`);
-      }
-      const newlyUnlocked = evaluateAchievements(ui.profile);
-      for (const ach of newlyUnlocked) {
-        ui.banner(`SUCCÈS DÉBLOQUÉ · ${ach.titre.toUpperCase()} (+${ach.recompenseBw} BW)`, 3600);
-      }
-      if (ui.game) ui.game.bwBalance = wallet(ui.profile);
-      queueProfileSave(ui.profile);
-    })
-    .catch(() => {
-      /* Chargement paresseux best-effort */
-    });
+  if (cachedQuestCatalog) {
+    applyQuestBump(ui, cachedQuestCatalog, mesure, delta);
+    return;
+  }
+  if (!questCatalogPromise) {
+    questCatalogPromise = import('../quests/quest-catalog.ts')
+      .then(({ loadQuestCatalog }) => loadQuestCatalog())
+      .then((catalog) => {
+        cachedQuestCatalog = catalog;
+        return catalog;
+      })
+      .catch((error) => {
+        questCatalogPromise = null;
+        console.warn('[BLACKLINE] Échec de chargement du catalogue de quêtes', error);
+        if (!questCatalogErrorNotified) {
+          questCatalogErrorNotified = true;
+          ui.notice('Catalogue de quêtes indisponible : les récompenses associées seront réessayées.');
+        }
+        return null;
+      });
+  }
+  void questCatalogPromise.then((catalog) => {
+    if (catalog) applyQuestBump(ui, catalog, mesure, delta);
+  });
 }
 
 export function showPause(this:UI):void{

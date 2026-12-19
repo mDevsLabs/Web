@@ -9,6 +9,7 @@
  * Retour arrière et Échap).
  */
 
+import { registerPhoneDisposer } from './phone-lifecycle.ts';
 import { loadQuestCatalog } from '../quests/quest-catalog.ts';
 import type { UI } from '../ui.ts';
 import type { PhoneAppDef, PhoneAppHandle, PhoneAppId } from './bw-phone-app.tsx';
@@ -163,6 +164,7 @@ function applyPhoneFocusVisual(layer: HTMLElement, targetKey: string | null, scr
 }
 
 export function closeSmartphone(ui: UI, resume = true): void {
+  registerPhoneDisposer(null);
   stopPhoneKeyboard();
   unmountPhoneApp();
   focusedNavKey = null;
@@ -200,6 +202,7 @@ export async function openSmartphone(ui: UI, initialApp: string = 'home', filter
   layer.setAttribute('aria-modal', 'true');
   layer.setAttribute('aria-label', 'Téléphone BlackWorld');
   ui.app.appendChild(layer);
+  registerPhoneDisposer(() => closeSmartphone(ui, false));
 
   const isCurrent = () => ui.game === game && game.state === 'paused' && ui.app.contains(layer);
   const close = (resume = true) => {
@@ -231,7 +234,20 @@ export async function openSmartphone(ui: UI, initialApp: string = 'home', filter
   const startApp: PhoneAppId = PHONE_APPS.some((a) => a.id === initialApp) ? (initialApp as PhoneAppId) : 'home';
   void import('../blackworld/blackworld-pass.ts')
     .then((m) => m.syncBlackworldShopAndPassFromServer(ui.profile))
-    .catch(() => undefined);
+    .then((sync) => {
+      if (sync?.offline && isCurrent()) {
+        layer.dataset.syncStatus = 'offline';
+        ui.notice('Mode hors ligne : boutique et Pass affichés depuis les données locales.');
+      } else if (sync && isCurrent()) {
+        layer.dataset.syncStatus = sync.ok ? 'online' : 'partial';
+      }
+    })
+    .catch(() => {
+      if (isCurrent()) {
+        layer.dataset.syncStatus = 'offline';
+        ui.notice('Mode hors ligne : boutique et Pass affichés depuis les données locales.');
+      }
+    });
   try {
     const [questCatalog, phoneModule] = await Promise.all([
       loadQuestCatalog().catch(() => null),

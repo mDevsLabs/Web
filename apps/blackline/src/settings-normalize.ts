@@ -8,7 +8,8 @@ export function normalizeSettings(value:unknown,mobile=false):Settings {
   const fresh=v.quality===undefined&&v.graphicsVersion===undefined;
   const motion=['full','reduced','off'].includes(v.motionLevel)?v.motionLevel:v.reduceMotion?'off':v.cameraShake===false?'reduced':'full';
   const hit=['both','visual','audio','none'].includes(v.hitFeedback)?v.hitFeedback:v.hitmarkerSound===false?'visual':'both';
-  const avatar=typeof v.avatarUrl==='string'&&/^(https?:\/\/|\/|data:image\/(?!svg))/i.test(v.avatarUrl.trim())?v.avatarUrl.trim():undefined;
+  const rawAvatar=typeof v.avatarUrl==='string'?v.avatarUrl.trim():'';
+  const avatar=rawAvatar.length>0&&rawAvatar.length<=2048&&/^(https?:\/\/|\/(?!\/)|data:image\/(?!svg))/i.test(rawAvatar)?rawAvatar:undefined;
   const rawRes=['auto','native','custom','1080p','1440p','4k','8k'].includes(v.renderResolution)?v.renderResolution:'auto';
   const renderResolution=mobile&&(rawRes==='4k'||rawRes==='8k')?'1080p':rawRes;
   const maxCustomHeight=mobile?1080:2160;

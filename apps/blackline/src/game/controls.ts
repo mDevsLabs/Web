@@ -161,10 +161,50 @@ export function bindInput(this:Game,canvas:HTMLCanvasElement):void{
     }) as EventListener);
     this.listen(window,'blur',()=>{if(this.state==='playing'||this.state==='dead')this.pause();});
     this.listen(document,'visibilitychange',()=>{if(document.hidden){if(this.state==='playing'||this.state==='dead')this.pause();this.audio.suspend?.();suspendFrame.call(this);}else {this.lastFrame=performance.now();this.fpsTime=0;this.frames=0;this.invalidate();}});
-    this.listen(window,'resize',()=>this.resize());
-    if(window.visualViewport)this.listen(window.visualViewport,'resize',()=>this.resize());
-    this.listen(window,'orientationchange',()=>{this.touch.reset();this.resize();if(this.state==='playing'||this.state==='dead')this.pause();});
-    this.listen(canvas,'webglcontextlost',ev=>{ev.preventDefault();this.pause();this.hooks.event('notice',{text:'Le contexte graphique a été perdu. Rechargez le Site pour reprendre.'});});
+    // BL-41 : coalesce les événements resize dans la frame suivante (évite les réallocations répétées).
+    let resizeRaf:number|undefined;
+    const scheduleResize=()=>{
+      if(resizeRaf!==undefined||this.disposed)return;
+      if(typeof requestAnimationFrame==='function'){
+        resizeRaf=requestAnimationFrame(()=>{resizeRaf=undefined;if(!this.disposed)this.resize();});
+      }else{
+        this.resize();
+      }
+    };
+    this.listen(window,'resize',scheduleResize);
+    if(window.visualViewport)this.listen(window.visualViewport,'resize',scheduleResize);
+    this.listen(window,'orientationchange',()=>{this.touch.reset();scheduleResize();if(this.state==='playing'||this.state==='dead')this.pause();});
+    // BL-22 : observe le conteneur directement pour suivre les redimensionnements de layout hôte.
+    const observedContainer=this.container??canvas.parentElement;
+    if(observedContainer&&typeof ResizeObserver!=='undefined'){
+      const ro=new ResizeObserver(scheduleResize);
+      ro.observe(observedContainer);
+      this.callbacks.push(()=>{ro.disconnect();if(resizeRaf!==undefined&&typeof cancelAnimationFrame==='function'){cancelAnimationFrame(resizeRaf);resizeRaf=undefined;}});
+    }else{
+      this.callbacks.push(()=>{if(resizeRaf!==undefined&&typeof cancelAnimationFrame==='function'){cancelAnimationFrame(resizeRaf);resizeRaf=undefined;}});
+    }
+    // BL-25 : bloque la reprise tant que le contexte WebGL est perdu ; gère `webglcontextrestored`.
+    this.listen(canvas,'webglcontextlost',ev=>{
+      ev.preventDefault();
+      this.contextLost=true;
+      const inMatch=this.state==='playing'||this.state==='dead';
+      if(inMatch)this.pause();
+      if(inMatch){
+        this.hooks.event('notice',{text:'Le contexte graphique a été perdu. Restauration en cours ou rechargez la page.'});
+      }
+    });
+    this.listen(canvas,'webglcontextrestored',()=>{
+      this.contextLost=false;
+      try{
+        this.resize();
+        this.applySettings(this.settings);
+        this.renderer.shadowMap.needsUpdate=true;
+        this.invalidate();
+        this.hooks.event('notice',{text:'Contexte graphique restauré.'});
+      }catch{
+        this.hooks.event('notice',{text:'Restauration graphique incomplète. Quittez puis relancez le jeu.'});
+      }
+    });
   }
 export function lookMouse(this:Game,dx:number,dy:number):void{if(this.blackworld?.trams.isPlayerInTram){this.blackworld.trams.applyLook(dx,dy);return;}if(this.blackworld?.metro.isPlayerInMetro){this.blackworld.metro.applyLook(dx,dy);return;}if(this.blackworld?.buses.isPlayerInBus){this.blackworld.buses.applyLook(dx,dy);return;}if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.applyLook(dx,dy);return;}const scale=aimSensitivity(this.camera.fov,this.settings.fov)*(this.aimDown?(this.settings.adsSensitivity??1):1);this.mouseX=dx;this.mouseY=dy;this.player.yaw-=dx*.002*this.settings.sensitivity*scale;this.player.pitch=clamp(this.player.pitch-dy*.002*this.settings.sensitivity*scale*(this.settings.invertY?-1:1),-1.48,1.48);}
 export function pointerLockChanged(this:Game,locked:boolean):void{
@@ -189,7 +229,8 @@ export function pointerLockChanged(this:Game,locked:boolean):void{
 export function enableFallback(this:Game):void{
     if(this.mobile||this.locked||!(this.state==='playing'||this.state==='dead'))return;
     this.desktopFallback=true;
-    if(!this.fallbackNotified){this.fallbackNotified=true;this.hooks.event('notice',{text:'La partie continue sans capture de souris. Maintenez le clic droit et glissez pour regarder et viser ; clic gauche pour tirer.'});}
+    // BL-25 : message aligné sur le comportement réel (tous boutons ≤ 2 pour tourner, clic gauche tire aussi en glissant).
+    if(!this.fallbackNotified){this.fallbackNotified=true;this.hooks.event('notice',{text:'La partie continue sans capture de souris. Glissez avec un bouton souris pour regarder (le clic gauche tire aussi en glissant).'});}
   }
 export function lockMouse(this:Game):void{
     if(this.mobile)return;if(this.locked)return;this.desktopFallback=true;
@@ -197,7 +238,7 @@ export function lockMouse(this:Game):void{
     catch{this.enableFallback();}
   }
 export function pause(this:Game,unlock=true,silent=false):void{if(this.state==='menu'||this.state==='ending')return;this.silentPause=silent;this.keys.clear();this.crouchHoldStart=null;this.sprintToggle=false;this.isSprinting=false;this.mouseDown=false;this.aimDown=false;this.jumpBuffer=0;this.fireBuffer=0;this.fallbackPointer=null;this.audio.suspend?.();this.setState('paused');if(unlock&&this.locked)document.exitPointerLock();}
-export function resume(this:Game):void{if(this.state!=='paused'||landscapeBlocked(this.mobile))return;this.silentPause=false;this.touch.reset();this.lastFrame=performance.now();this.setState(this.player.alive?'playing':'dead');try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}if(!this.mobile)this.lockMouse();}
+export function resume(this:Game):void{if(this.contextLost||this.state!=='paused'||landscapeBlocked(this.mobile))return;this.silentPause=false;this.touch.reset();this.lastFrame=performance.now();this.setState(this.player.alive?'playing':'dead');try{this.audio.init();}catch{this.hooks.event('notice',{text:'Audio indisponible : la partie continue sans son.'});}if(!this.mobile)this.lockMouse();}
 export function menu(this:Game):void{this.silentPause=false;this.audio.suspend?.();this.setState('menu');if(this.locked)document.exitPointerLock();this.clearActors();this.world.setObjectivesVisible(false);this.keys.clear();this.mouseDown=false;this.aimDown=false;this.camera.fov=this.settings.fov;this.camera.updateProjectionMatrix();}
 export function fullscreen(this:Game):void{if(document.fullscreenElement)void document.exitFullscreen();else if(typeof root().requestFullscreen==='function')void root().requestFullscreen().catch(()=>this.hooks.event('notice',{text:'Le plein écran est indisponible dans cet affichage.'}));else this.hooks.event('notice',{text:'Le plein écran n’est pas disponible dans ce navigateur. Le jeu reste accessible en paysage.'});}
 export function lookTouch(this:Game,dx:number,dy:number):void{if(this.state!=='playing')return;if(this.blackworld?.trams.isPlayerInTram){this.blackworld.trams.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.metro.isPlayerInMetro){this.blackworld.metro.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.buses.isPlayerInBus){this.blackworld.buses.applyLook(dx*1.4,dy*1.4);return;}if(this.blackworld?.trucks.isPlayerInTruck){this.blackworld.trucks.applyLook(dx*1.4,dy*1.4);return;}const assist=this.settings.mobileAimAssist!==false&&crosshairEnemy.call(this,.15)? .6:1;const aim=aimSensitivity(this.camera.fov,this.settings.fov)*assist*(this.aimDown?(this.settings.adsSensitivity??1):1),angles=lookAngles(this.player.yaw,this.player.pitch,dx,dy,this.settings.touchSensitivity,this.settings.invertY,aim);this.player.yaw=angles.yaw;this.player.pitch=angles.pitch;this.mouseX=dx;this.mouseY=dy;}

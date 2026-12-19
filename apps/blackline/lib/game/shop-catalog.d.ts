@@ -1,6 +1,6 @@
 export const STARTING_BW: number;
 export const XP_PER_BW: number;
-export interface Collection {purchases:string[];shot:'standard'|'ion'|'violet'|'thermite';kill:'none'|'pulse'|'cryo';paid?:Record<string,number>;}
+export interface Collection {purchases:string[];shot:'standard'|'ion'|'violet'|'thermite';kill:'none'|'pulse'|'cryo';paid?:Record<string,number>;granted?:string[];}
 export interface ShopItem {id:string;kind:'weapon'|'shot'|'kill'|'skin'|'outfit'|'vehicle'|'boost';target:string;name:string;subtitle:string;price:number;rarity:string;color:string;description:string;}
 export interface VehicleProfileLike {xp:number;bwBonus?:number;collection?:Collection;blackworld?:{personalVehicle?:string;garageSlots?:[string|null,string|null];passSpent?:number};}
 export const SHOP_ITEMS:ShopItem[];

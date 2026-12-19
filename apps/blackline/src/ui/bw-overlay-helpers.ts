@@ -45,6 +45,7 @@ import type { UI } from '../ui.ts';
 import { keyLabel } from '../keybindings.ts';
 import { escape } from './format.ts';
 import { garageManagementMarkup, resolveVehicleColorHex, vehiclePreviewHtml } from './vehicle-card.ts';
+import { registerOverlayDisposer } from './phone-lifecycle.ts';
 import { weaponGraphic } from './weapon-graphic.ts';
 
 export function inlinePreview(item: (typeof SHOP_ITEMS)[number], ui: UI): string {
@@ -108,6 +109,7 @@ export function mapColorForArchetype(archetype: BuildingArchetype, enterable: bo
 }
 
 export function closeBwOverlay(ui: UI, resume = true): void {
+  registerOverlayDisposer(null);
   const existing = ui.app.querySelector('#bw-overlay-layer');
   if (existing) existing.remove();
   if (ui.game && !ui.app.querySelector('#bw-phone-layer')) {

@@ -22,7 +22,7 @@ test('un cosmétique est débité une seule fois et reste équipé après rechar
   assert.equal(equipItem(profile, item.id), true);
   const saved = JSON.parse(JSON.stringify(profile));
   assert.deepEqual(normalizeCollection(saved.collection, saved.xp), {
-    purchases: [item.id], shot: item.target, kill: 'none',
+    purchases: [item.id], shot: item.target, kill: 'none', paid: { [item.id]: item.price },
   });
 });
 
