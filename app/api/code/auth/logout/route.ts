@@ -1,5 +1,6 @@
 import { decodeJwt } from "jose";
 import { NextResponse } from "next/server";
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import {
   invalidateMaiUserCache,
   markMaiSessionRevoked,
@@ -40,6 +41,7 @@ export async function POST(request: Request) {
   }
 
   invalidateMaiUserCache(token);
+  invalidateSettingsCache(token);
   markMaiSessionRevoked(token, ttlSeconds * 1000);
 
   await Promise.allSettled([

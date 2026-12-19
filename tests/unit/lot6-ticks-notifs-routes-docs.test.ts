@@ -276,11 +276,12 @@ describe("Lot 6 (I-10, I-08) — Routes API propres et documentation alignée", 
       path.join(ROOT, "docs/1-web/AI_AGENTS_API.md"),
       "utf8"
     );
-    expect(aiAgentsApi).toContain("20 000 000");
-    expect(aiAgentsApi).toContain("30 000 000");
-    expect(aiAgentsApi).toContain("5 images");
-    expect(aiAgentsApi).toContain("10 Gio");
-    expect(aiAgentsApi).toContain("21474836480");
+    expect(aiAgentsApi).toContain("lib/plans/tier-limits.ts");
+    expect(aiAgentsApi).toContain("app/api/code/v1/chat/completions/route.ts");
+    expect(aiAgentsApi).toContain("app/api/code/v1/models/route.ts");
+    expect(aiAgentsApi).toContain(
+      "app/(chat)/api/site/v1/images/usage/route.ts"
+    );
     expect(aiAgentsApi).not.toContain(".web.val.run");
 
     const webReadme = readFileSync(

@@ -4,8 +4,8 @@ import { execFileSync } from "node:child_process"
 import { fileURLToPath } from "node:url"
 
 /**
- * Synchronise le logo officiel (`public/logo.png`) vers les paquets `ui`, `app` et `desktop`
- * de mAI Code afin d'éviter toute divergence entre le site Web, l'application Web et Electron.
+ * Synchronise le logo officiel (`public/logo.png`) vers les paquets `ui` et `app`
+ * de mAI Code et les applications annexes (site, desktop, coder).
  */
 const here = dirname(fileURLToPath(import.meta.url))
 const repoRoot = resolve(here, "../../../../..")
@@ -17,18 +17,14 @@ const uiImagesDir = resolve(repoRoot, "apps/code/packages/ui/src/assets/images")
 const appPublicLogo = resolve(repoRoot, "apps/code/packages/app/public/logo.png")
 const appCustomProviderSvg = resolve(repoRoot, "apps/code/packages/app/src/providers/custom-managed-provider.svg")
 const appManifestPath = resolve(repoRoot, "apps/code/packages/app/manifest.json")
-const desktopIconsRoot = resolve(repoRoot, "apps/code/packages/desktop/icons")
-const desktopResourcesIcons = resolve(repoRoot, "apps/code/packages/desktop/resources/icons")
 const extraAppLogos = [
   resolve(repoRoot, "public/coder/logo.png"),
   resolve(repoRoot, "public/site/logo.png"),
-  resolve(repoRoot, "apps/site/public/logo.png"),
   resolve(repoRoot, "apps/desktop/src/about/logo.png"),
   resolve(repoRoot, "apps/desktop/build/icon.png"),
 ]
 const extraAppFavicons = [
   resolve(repoRoot, "public/site/favicon.ico"),
-  resolve(repoRoot, "apps/site/public/favicon.ico"),
   resolve(repoRoot, "apps/desktop/build/icon.ico"),
 ]
 
@@ -182,77 +178,6 @@ function writeSocialShare(dest: string, subtitle: string) {
 writeSocialShare(resolve(uiImagesDir, "social-share.png"), "L'agent de développement IA souverain")
 writeSocialShare(resolve(uiImagesDir, "social-share-black.png"), "mAICLI")
 writeSocialShare(resolve(uiImagesDir, "social-share-zen.png"), "Modèles mAI optimisés pour le code")
-
-// Icônes Electron par canal (prod, beta, dev)
-const SQUARE_ICONS: Array<[string, number]> = [
-  ["icon.png", 512],
-  ["dock.png", 256],
-  ["128x128@2x.png", 256],
-  ["128x128.png", 128],
-  ["64x64.png", 64],
-  ["32x32.png", 32],
-  ["Square30x30Logo.png", 30],
-  ["Square44x44Logo.png", 44],
-  ["StoreLogo.png", 50],
-  ["Square71x71Logo.png", 71],
-  ["Square89x89Logo.png", 89],
-  ["Square107x107Logo.png", 107],
-  ["Square142x142Logo.png", 142],
-  ["Square150x150Logo.png", 150],
-  ["Square284x284Logo.png", 284],
-  ["Square310x310Logo.png", 310],
-  ["ios/AppIcon-20x20@1x.png", 20],
-  ["ios/AppIcon-20x20@2x-1.png", 40],
-  ["ios/AppIcon-20x20@2x.png", 40],
-  ["ios/AppIcon-20x20@3x.png", 60],
-  ["ios/AppIcon-29x29@1x.png", 29],
-  ["ios/AppIcon-29x29@2x-1.png", 58],
-  ["ios/AppIcon-29x29@2x.png", 58],
-  ["ios/AppIcon-29x29@3x.png", 87],
-  ["ios/AppIcon-40x40@1x.png", 40],
-  ["ios/AppIcon-40x40@2x-1.png", 80],
-  ["ios/AppIcon-40x40@2x.png", 80],
-  ["ios/AppIcon-40x40@3x.png", 120],
-  ["ios/AppIcon-512@2x.png", 1024],
-  ["ios/AppIcon-60x60@2x.png", 120],
-  ["ios/AppIcon-60x60@3x.png", 180],
-  ["ios/AppIcon-76x76@1x.png", 76],
-  ["ios/AppIcon-76x76@2x.png", 152],
-  ["ios/AppIcon-83.5x83.5@2x.png", 167],
-  ["android/mipmap-mdpi/ic_launcher.png", 48],
-  ["android/mipmap-mdpi/ic_launcher_foreground.png", 108],
-  ["android/mipmap-mdpi/ic_launcher_round.png", 48],
-  ["android/mipmap-hdpi/ic_launcher.png", 72],
-  ["android/mipmap-hdpi/ic_launcher_foreground.png", 162],
-  ["android/mipmap-hdpi/ic_launcher_round.png", 72],
-  ["android/mipmap-xhdpi/ic_launcher.png", 96],
-  ["android/mipmap-xhdpi/ic_launcher_foreground.png", 216],
-  ["android/mipmap-xhdpi/ic_launcher_round.png", 96],
-  ["android/mipmap-xxhdpi/ic_launcher.png", 144],
-  ["android/mipmap-xxhdpi/ic_launcher_foreground.png", 324],
-  ["android/mipmap-xxhdpi/ic_launcher_round.png", 144],
-  ["android/mipmap-xxxhdpi/ic_launcher.png", 192],
-  ["android/mipmap-xxxhdpi/ic_launcher_foreground.png", 432],
-  ["android/mipmap-xxxhdpi/ic_launcher_round.png", 192],
-]
-
-for (const channel of ["prod", "beta", "dev"] as const) {
-  const dir = resolve(desktopIconsRoot, channel)
-  for (const [rel, size] of SQUARE_ICONS) {
-    writeResizedPng(resolve(dir, rel), size)
-  }
-  mkdirSync(resolve(dir, "icon.icon/Assets"), { recursive: true })
-  copyFileSync(sourceLogo, resolve(dir, "icon.icon/Assets/icon.png"))
-  writeIco(resolve(dir, "icon.ico"))
-}
-
-// Garde resources/icons synchronisé avec prod
-for (const [rel, size] of SQUARE_ICONS) {
-  writeResizedPng(resolve(desktopResourcesIcons, rel), size)
-}
-mkdirSync(resolve(desktopResourcesIcons, "icon.icon/Assets"), { recursive: true })
-copyFileSync(sourceLogo, resolve(desktopResourcesIcons, "icon.icon/Assets/icon.png"))
-writeIco(resolve(desktopResourcesIcons, "icon.ico"))
 
 // Synchronise public/logo.png vers les applications annexes (site, desktop, coder)
 for (const dest of extraAppLogos) {

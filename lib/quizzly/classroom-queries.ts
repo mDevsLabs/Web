@@ -22,8 +22,8 @@ const INVITE_CODE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export function genererCodeClasse(): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let suffix = "";
-  // 10 caractères CSPRNG sur alphabet de 32 → 50 bits d'entropie ; tient dans varchar(16).
-  for (let i = 0; i < 10; i += 1) {
+  // 20 caractères CSPRNG sur alphabet de 32 → 100 bits d'entropie ; tient dans varchar(32).
+  for (let i = 0; i < 20; i += 1) {
     suffix += chars[randomInt(0, chars.length)] ?? "C";
   }
   return `CLS-${suffix}`;
@@ -223,12 +223,12 @@ export async function rejoindreClasse(
     .from(quizzlyClassroom)
     .where(eq(quizzlyClassroom.inviteCode, code))
     .limit(1);
-  if (!classe) {
-    return { message: "Code de classe introuvable.", ok: false };
-  }
-  if (classe.inviteExpiresAt && classe.inviteExpiresAt.getTime() < Date.now()) {
+  if (
+    !classe?.inviteExpiresAt ||
+    classe.inviteExpiresAt.getTime() <= Date.now()
+  ) {
     return {
-      message: "Ce code d'invitation de classe a expiré.",
+      message: "Code d'invitation de classe invalide ou expiré.",
       ok: false,
     };
   }

@@ -187,7 +187,18 @@ export function ComputerTab() {
                 ? "Session active"
                 : status.queue?.status === "waiting"
                   ? `En file d'attente (position ${status.queue.position})`
-                  : "En veille (démarrage à la demande)"}
+                  : status.vmStatus === "running"
+                    ? "Allumée (prête)"
+                    : status.vmStatus === "starting"
+                      ? "Démarrage en cours…"
+                      : status.vmStatus === "stopping"
+                        ? "Arrêt en cours…"
+                        : status.vmStatus === "suspended" ||
+                            status.vmStatus === "stopped"
+                          ? "En veille (démarrage à la demande)"
+                          : status.available
+                            ? "Disponible"
+                            : "Hors ligne"}
             </span>
           </div>
         ) : null}

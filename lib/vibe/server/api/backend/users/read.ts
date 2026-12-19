@@ -379,8 +379,12 @@ export function registerVibeUsersReadRoutes(
         (u) => !blockedSet.has(Number(u.id))
       );
       return c.json({ users });
-    } catch {
-      return c.json({ users: [] });
+    } catch (err) {
+      console.error("[Search Users Error]:", err);
+      return c.json(
+        { error: "Recherche utilisateurs temporairement indisponible." },
+        503
+      );
     }
   };
 

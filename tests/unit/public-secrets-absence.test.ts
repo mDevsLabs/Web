@@ -12,15 +12,7 @@ import { describe, expect, it } from "vitest";
  */
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
-const DIRS = [
-  "app",
-  "components",
-  "hooks",
-  "lib",
-  "scripts",
-  "apps/site/components",
-  "apps/site/lib",
-] as const;
+const DIRS = ["app", "components", "hooks", "lib", "scripts"] as const;
 
 function walk(dir: string): string[] {
   if (!existsSync(dir)) {
@@ -82,7 +74,7 @@ describe("Aucun jeton public dans le code exécutable", () => {
       "github-repo-stats.tsx",
     ]) {
       const source = readFileSync(
-        path.join(ROOT, "apps/site/components", nom),
+        path.join(ROOT, "components/site", nom),
         "utf8"
       );
       expect(source, nom).not.toContain("NEXT_PUBLIC_GITHUB_TOKEN");

@@ -19,7 +19,7 @@ import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   enforceChatRateLimit,
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
@@ -224,15 +224,17 @@ export async function POST(request: Request) {
   if (!tierResult.ok) {
     return tierResult.response;
   }
-  const quotaResponse = await enforceWeeklyTokenQuota({
+  const quotaReservation = await reserveWeeklyTokenQuota({
+    reserveTokens: 1024,
     resetAt: session.user.resetAt,
     tier: tierResult.tier,
     tokensUsedHint: session.user.tokensUsed,
     userId: session.userId,
   });
-  if (quotaResponse) {
-    return quotaResponse;
+  if (quotaReservation.response) {
+    return quotaReservation.response;
   }
+  let quotaHandedOff = false;
   try {
     await enforceChatRateLimit(request, session.userId);
     const body = await request.json().catch(() => null);
@@ -392,6 +394,9 @@ export async function POST(request: Request) {
         try {
           await enregistrerUsageCoach({
             model: modelId,
+            onReleaseReservation: quotaReservation.release,
+            onReservationSettled: quotaReservation.markCommitted,
+            reservedTokens: quotaReservation.reservedTokens,
             sessionToken,
             usage: totalUsage,
             usageEventKey,
@@ -412,10 +417,12 @@ export async function POST(request: Request) {
         }
       },
       onError: ({ error }) => {
+        void quotaReservation.release();
         console.error("[quizzly][coach] erreur streamText", error);
       },
       ...(providerOptions ? { providerOptions } : {}),
     });
+    quotaHandedOff = true;
     return createTextStreamResponse({
       headers: {
         "Cache-Control": "private, no-store",
@@ -424,6 +431,9 @@ export async function POST(request: Request) {
       stream: toTextStream({ stream: result.stream }),
     });
   } catch (error) {
+    if (!quotaHandedOff) {
+      await quotaReservation.release();
+    }
     if (
       error instanceof ChatbotError &&
       error.surface !== "database" &&
@@ -435,5 +445,9 @@ export async function POST(request: Request) {
     return errorResponse("upstream_error", {
       message: MAI_SERVER_DIFFICULTIES_MESSAGE,
     });
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation.release();
+    }
   }
 }

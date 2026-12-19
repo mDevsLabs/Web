@@ -193,10 +193,15 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
               if (server !== undefined) return server
             }
             const owner = port === undefined ? undefined : yield* PortOwner.describe(port, hostname)
+            const range =
+              port === undefined || owner !== undefined ? undefined : yield* PortOwner.reserved(port, hostname)
             return yield* Effect.fail(
               new Error(
-                `Managed service port ${port} on ${hostname} is already in use by ${owner ?? "another process"}. ` +
-                  "Configure another port with `mai service set port <port>` and start the service again.",
+                range === undefined
+                  ? `Le port ${port} du service géré sur ${hostname} est déjà utilisé par ${owner ?? "un autre processus"}. ` +
+                      PortOwner.remedy(owner)
+                  : `Le port ${port} du service géré sur ${hostname} fait partie d’une plage réservée par Windows (${range}). ` +
+                      "Configurez un autre port avec `mai service set port <port>` puis redémarrez le service.",
                 { cause: error },
               ),
             )

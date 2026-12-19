@@ -17,6 +17,7 @@ import {
   isPaidTier,
   rateLimit,
   verifyToken,
+  withTransaction,
 } from "../config";
 import { pushRealtimeEvent } from "../realtime";
 import {
@@ -168,22 +169,8 @@ export function registerPostCrudCoreRoutes(registerMulti: RegisterMultiFn) {
         quotedId = quoted_post_id;
       }
 
-      const inserted = await sql`
-        INSERT INTO posts (author_id, content, format, visibility, toxicity_score, created_via, ai_generated, quoted_post_id, status, scheduled_at)
-        VALUES (${userId}, ${content.trim()}, ${format}, ${visibility}, ${safety.toxicityScore}, 'web', ${aiGeneratedFlag}, ${quotedId}, ${postStatus}, ${scheduledAt})
-        RETURNING *
-      `;
-
-      const newPost = inserted[0];
-
-      // Références de Livres (@livre / attachement) : extraites du HTML et persistées
-      const bookRefIds = extractBookRefIds(String(content));
-      if (bookRefIds.length > 0) {
-        await ensureBooksTables(sql).catch(() => {});
-        await syncPostBookRefs(sql, String(newPost.id), bookRefIds);
-      }
-
-      // Inférence du type MIME à partir de l'extension du fichier
+      // N-01 : normaliser et valider TOUTES les URLs média AVANT toute écriture
+      // en base (post, références de livres, médias, compteurs).
       const inferMediaType = (url: string, fallback = "image/jpeg"): string => {
         try {
           const cleanUrl = url.split("?")[0].split("#")[0];
@@ -220,7 +207,6 @@ export function registerPostCrudCoreRoutes(registerMulti: RegisterMultiFn) {
         }
       };
 
-      // Normalisation des médias (support de media_url et de la liste media_assets)
       const normalizedMedia: Array<{
         url: string;
         media_type: string;
@@ -280,33 +266,55 @@ export function registerPostCrudCoreRoutes(registerMulti: RegisterMultiFn) {
         return c.json({ error: VIBE_MEDIA_URL_REJECTED_MESSAGE }, 400);
       }
 
-      const insertedMediaList: any[] = [];
+      const bookRefIds = extractBookRefIds(String(content));
+      if (bookRefIds.length > 0) {
+        await ensureBooksTables(sql).catch(() => {});
+      }
+
       // Position explicite du client (drag & drop) sinon ordre d'affichage
       const mediaPositions = Array.isArray(body.media_positions)
         ? body.media_positions.map((v: any) => Number(v) || 0)
         : [];
-      let posIdx = 0;
-      for (const media of normalizedMedia) {
-        const position = Number.isFinite(mediaPositions[posIdx])
-          ? mediaPositions[posIdx]
-          : posIdx;
-        posIdx += 1;
-        const res = await sql`
-          INSERT INTO media_assets (owner_id, post_id, url, media_type, file_size_bytes, alt_text, position)
-          VALUES (${userId}, ${newPost.id}::uuid, ${media.url}, ${media.media_type}, ${media.file_size_bytes}, ${media.alt_text}, ${position})
-          RETURNING id, url, media_type, file_size_bytes, alt_text
-        `.catch(
-          async () =>
-            await sql`
-          INSERT INTO media_assets (owner_id, post_id, url, media_type, file_size_bytes, alt_text)
-          VALUES (${userId}, ${newPost.id}::uuid, ${media.url}, ${media.media_type}, ${media.file_size_bytes}, ${media.alt_text})
-          RETURNING id, url, media_type, file_size_bytes, alt_text
-        `
-        );
-        if (res?.[0]) {
-          insertedMediaList.push(res[0]);
+
+      // N-01 : création du post, références de livres, médias et compteur dans
+      // une transaction atomique (rollback complet si une écriture échoue).
+      const { newPost, insertedMediaList } = await withTransaction(
+        async (tx) => {
+          const inserted = await tx`
+            INSERT INTO posts (author_id, content, format, visibility, toxicity_score, created_via, ai_generated, quoted_post_id, status, scheduled_at)
+            VALUES (${userId}, ${content.trim()}, ${format}, ${visibility}, ${safety.toxicityScore}, 'web', ${aiGeneratedFlag}, ${quotedId}, ${postStatus}, ${scheduledAt})
+            RETURNING *
+          `;
+          const created = inserted[0];
+
+          if (bookRefIds.length > 0) {
+            await syncPostBookRefs(tx, String(created.id), bookRefIds);
+          }
+
+          const mediaList: any[] = [];
+          let posIdx = 0;
+          for (const media of normalizedMedia) {
+            const position = Number.isFinite(mediaPositions[posIdx])
+              ? mediaPositions[posIdx]
+              : posIdx;
+            posIdx += 1;
+            const res = await tx`
+              INSERT INTO media_assets (owner_id, post_id, url, media_type, file_size_bytes, alt_text, position)
+              VALUES (${userId}, ${created.id}::uuid, ${media.url}, ${media.media_type}, ${media.file_size_bytes}, ${media.alt_text}, ${position})
+              RETURNING id, url, media_type, file_size_bytes, alt_text
+            `;
+            if (res?.[0]) {
+              mediaList.push(res[0]);
+            }
+          }
+
+          if (postStatus !== "scheduled") {
+            await tx`UPDATE profiles SET posts_count = posts_count + 1 WHERE user_id = ${userId}`;
+          }
+
+          return { insertedMediaList: mediaList, newPost: created };
         }
-      }
+      );
 
       // Sondage intégré : { options: string[2..4], duration_hours: 1h..7j, question? }
       let createdPoll: any = null;
@@ -455,7 +463,7 @@ export function registerPostCrudCoreRoutes(registerMulti: RegisterMultiFn) {
         return c.json({ post: createdPost, success: true }, 201);
       }
 
-      await sql`UPDATE profiles SET posts_count = posts_count + 1 WHERE user_id = ${userId}`;
+      // Le compteur posts_count a déjà été incrémenté atomiquement dans la transaction ci-dessus.
 
       // Détection et notification des mentions @username dans les publications
       // (les ancres de Livres @livre sont retirées du scan pour éviter de faux utilisateurs)

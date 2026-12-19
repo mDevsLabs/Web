@@ -134,6 +134,7 @@ export function MayShell() {
   );
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const dailyOpenTriggeredRef = useRef(false);
   const initialScrollDoneRef = useRef(false);
@@ -145,10 +146,16 @@ export function MayShell() {
 
   const scrollToBottom = useCallback((smooth = true) => {
     const el = scrollContainerRef.current;
-    if (!el) return;
-    el.scrollTo({
+    if (el) {
+      if (smooth) {
+        el.scrollTo({ behavior: "smooth", top: el.scrollHeight });
+      } else {
+        el.scrollTop = el.scrollHeight;
+      }
+    }
+    messagesEndRef.current?.scrollIntoView({
       behavior: smooth ? "smooth" : "auto",
-      top: el.scrollHeight,
+      block: "end",
     });
   }, []);
 
@@ -1332,9 +1339,9 @@ export function MayShell() {
 
       {/* Corps principal : zone messages + panneau latéral optionnel */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <div className="relative flex min-w-0 flex-1 flex-col">
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
           <div
-            className="flex-1 overflow-x-hidden overflow-y-auto px-3 py-4 md:px-6"
+            className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-3 py-4 pb-6 md:px-6"
             onScroll={handleScroll}
             ref={scrollContainerRef}
           >
@@ -1456,6 +1463,11 @@ export function MayShell() {
                   });
                 })()
               )}
+              <div
+                aria-hidden="true"
+                className="h-2 shrink-0"
+                ref={messagesEndRef}
+              />
             </div>
           </div>
 

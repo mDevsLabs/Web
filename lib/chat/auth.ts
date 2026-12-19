@@ -248,6 +248,20 @@ export async function enforceWeeklyTokenQuota(params: {
  * C-19 : Réserve atomiquement les jetons avant l'appel fournisseur et retourne
  * une fonction de libération idempotente à appeler en cas d'échec ou d'annulation.
  */
+export type WeeklyTokenQuotaReservation =
+  | {
+      markCommitted: () => void;
+      release: () => Promise<void>;
+      reservedTokens: number;
+      response: null;
+    }
+  | {
+      markCommitted: () => void;
+      release: () => Promise<void>;
+      reservedTokens: 0;
+      response: Response;
+    };
+
 export async function reserveWeeklyTokenQuota(params: {
   tier: string;
   userId: string;
@@ -256,19 +270,9 @@ export async function reserveWeeklyTokenQuota(params: {
   resetAt?: string | null;
   message?: string;
   upgradeUrl?: string;
-}): Promise<
-  | {
-      release: () => Promise<void>;
-      reservedTokens: number;
-      response: null;
-    }
-  | {
-      release: () => Promise<void>;
-      reservedTokens: 0;
-      response: Response;
-    }
-> {
+}): Promise<WeeklyTokenQuotaReservation> {
   const noop = async () => undefined;
+  const noopCommit = () => undefined;
   const canonicalTier = parseCanonicalTier(params.tier) ?? "free";
   const limit = getTierChatWeeklyLimit(canonicalTier);
 
@@ -278,6 +282,7 @@ export async function reserveWeeklyTokenQuota(params: {
     params.tokensUsedHint >= limit
   ) {
     return {
+      markCommitted: noopCommit,
       release: noop,
       reservedTokens: 0,
       response: errorResponse("quota_exceeded", {
@@ -295,7 +300,12 @@ export async function reserveWeeklyTokenQuota(params: {
   }
 
   if (isDevPreviewEnabled() && isDevPreviewUserId(params.userId)) {
-    return { release: noop, reservedTokens: 0, response: null };
+    return {
+      markCommitted: noopCommit,
+      release: noop,
+      reservedTokens: 0,
+      response: null,
+    };
   }
 
   const reservation = await reserveWeeklyTokenUsage({
@@ -306,6 +316,7 @@ export async function reserveWeeklyTokenQuota(params: {
 
   if (reservation.allowed === null) {
     return {
+      markCommitted: noopCommit,
       release: noop,
       reservedTokens: 0,
       response: errorResponse("service_unavailable", {
@@ -317,6 +328,7 @@ export async function reserveWeeklyTokenQuota(params: {
 
   if (!reservation.allowed) {
     return {
+      markCommitted: noopCommit,
       release: noop,
       reservedTokens: 0,
       response: errorResponse("quota_exceeded", {
@@ -333,12 +345,15 @@ export async function reserveWeeklyTokenQuota(params: {
     };
   }
 
-  let released = false;
+  let settled = false;
+  const markCommitted = () => {
+    settled = true;
+  };
   const release = async () => {
-    if (released || reservation.reservedTokens <= 0) {
+    if (settled || reservation.reservedTokens <= 0) {
       return;
     }
-    released = true;
+    settled = true;
     await releaseWeeklyTokenUsage({
       reservedTokens: reservation.reservedTokens,
       userId: params.userId,
@@ -346,6 +361,7 @@ export async function reserveWeeklyTokenQuota(params: {
   };
 
   return {
+    markCommitted,
     release,
     reservedTokens: reservation.reservedTokens,
     response: null,

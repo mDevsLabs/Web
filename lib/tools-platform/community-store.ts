@@ -179,13 +179,21 @@ export async function publishNewCommunityAppVersion(params: {
     return null;
   }
 
+  // Base de comparaison des permissions : pour une app publique déjà publiée,
+  // on compare toujours à `publishedVersion` afin qu'une seconde mise à jour ne
+  // puisse pas faire passer en silence un élargissement resté en attente.
+  const baselineVersion =
+    existing.visibility === "public" && existing.publishedVersion
+      ? existing.publishedVersion
+      : existing.latestVersion;
+
   const [prevVersionRow] = await db
     .select()
     .from(maiAppVersion)
     .where(
       and(
         eq(maiAppVersion.appId, existing.id),
-        eq(maiAppVersion.version, existing.latestVersion)
+        eq(maiAppVersion.version, baselineVersion)
       )
     )
     .limit(1);
@@ -211,6 +219,35 @@ export async function publishNewCommunityAppVersion(params: {
     version: normalizedManifest.version,
   });
 
+  const isAlreadyPublishedPublic =
+    existing.visibility === "public" && Boolean(existing.publishedVersion);
+  const needsReview = existing.visibility === "public" && diff.expanded;
+
+  // Cycle de publication cohérent (F7) :
+  // - app publique déjà publiée, sans élargissement : la nouvelle version est
+  //   promue immédiatement (`publishedVersion = next`, `pendingVersion = null`)
+  //   afin que le catalogue et `installedVersion` restent alignés ;
+  // - app publique déjà publiée, avec élargissement : `publishedVersion` et
+  //   `reviewStatus: "published"` restent en ligne pour les installateurs
+  //   existants pendant que la mise à jour attend la modération dans `pendingVersion`.
+  const versionUpdateFields = isAlreadyPublishedPublic
+    ? diff.expanded
+      ? {
+          pendingVersion: normalizedManifest.version,
+          reviewStatus: "published" as const,
+        }
+      : {
+          pendingVersion: null,
+          publishedVersion: normalizedManifest.version,
+          reviewStatus: "published" as const,
+        }
+    : needsReview
+      ? {
+          pendingVersion: normalizedManifest.version,
+          reviewStatus: "pending_review" as const,
+        }
+      : {};
+
   const [updatedApp] = await db
     .update(maiApp)
     .set({
@@ -219,19 +256,15 @@ export async function publishNewCommunityAppVersion(params: {
       icon: normalizedManifest.icon,
       latestVersion: normalizedManifest.version,
       name: normalizedManifest.name,
-      // Si l'app était publique, une nouvelle version élargissant les
-      // permissions repasse en revue admin avant publication publique.
-      ...(existing.visibility === "public" && diff.expanded
-        ? { reviewStatus: "pending_review" as const }
-        : {}),
+      ...versionUpdateFields,
       updatedAt: new Date(),
     })
     .where(eq(maiApp.id, existing.id))
     .returning();
 
   // Politique de mise à jour des installations existantes (Q23) :
-  // - sans élargissement : mise à jour automatique ;
-  // - avec élargissement : mise en attente de confirmation (`pendingUpdateVersion`).
+  // - sans élargissement : mise à jour automatique vers la version servie ;
+  // - avec élargissement : mise en attente (`pendingUpdateVersion`).
   const appKey = `community:${existing.id}`;
   if (diff.expanded) {
     await db
@@ -282,11 +315,20 @@ export async function submitCommunityAppForPublication(params: {
       : existing.shareToken;
 
   const nextReviewStatus =
-    params.visibility === "public" ? "pending_review" : existing.reviewStatus;
+    params.visibility === "public"
+      ? existing.publishedVersion
+        ? "published"
+        : "pending_review"
+      : existing.reviewStatus;
+  const nextPendingVersion =
+    params.visibility === "public" && !existing.publishedVersion
+      ? existing.latestVersion
+      : existing.pendingVersion;
 
   const [updated] = await db
     .update(maiApp)
     .set({
+      pendingVersion: nextPendingVersion,
       reviewStatus: nextReviewStatus,
       shareToken: nextShareToken,
       updatedAt: new Date(),
@@ -315,20 +357,47 @@ export async function reviewCommunityApp(params: {
     return null;
   }
 
+  const versionToPublish = existing.pendingVersion ?? existing.latestVersion;
+  const keepPreviouslyPublished =
+    params.decision === "rejected" && Boolean(existing.publishedVersion);
+
   const [updated] = await db
     .update(maiApp)
     .set({
       ...(params.decision === "published"
-        ? { publishedVersion: existing.latestVersion }
-        : {}),
+        ? {
+            pendingVersion: null,
+            publishedVersion: versionToPublish,
+            reviewStatus: "published" as const,
+          }
+        : {
+            pendingVersion: null,
+            reviewStatus: keepPreviouslyPublished
+              ? ("published" as const)
+              : ("rejected" as const),
+          }),
       reviewNote: params.reviewNote ?? null,
-      reviewStatus: params.decision,
       reviewedAt: new Date(),
       reviewedBy: params.reviewerUserId,
       updatedAt: new Date(),
     })
     .where(eq(maiApp.id, existing.id))
     .returning();
+
+  if (params.decision === "rejected" && existing.pendingVersion) {
+    await db
+      .update(maiAppInstallation)
+      .set({
+        pendingUpdateVersion: null,
+        updatedAt: new Date(),
+      })
+      .where(
+        and(
+          eq(maiAppInstallation.appKey, `community:${existing.id}`),
+          eq(maiAppInstallation.pendingUpdateVersion, existing.pendingVersion)
+        )
+      );
+  }
 
   return updated;
 }
@@ -781,9 +850,13 @@ export async function syncAndPublishUserPluginToCommunity(params: {
     params.visibility === "unlisted"
       ? (existingApp.shareToken ?? generateShareToken())
       : existingApp.shareToken;
+  const isPublishedPublic =
+    params.visibility === "public" &&
+    Boolean(existingApp.publishedVersion) &&
+    existingApp.reviewStatus === "published";
   const nextReviewStatus =
     params.visibility === "public"
-      ? existingApp.reviewStatus === "published"
+      ? existingApp.publishedVersion || existingApp.reviewStatus === "published"
         ? "published"
         : "pending_review"
       : existingApp.reviewStatus;
@@ -815,6 +888,39 @@ export async function syncAndPublishUserPluginToCommunity(params: {
       target: [maiAppVersion.appId, maiAppVersion.version],
     });
 
+  let nextPendingVersion = existingApp.pendingVersion ?? null;
+  let nextPublishedVersion = existingApp.publishedVersion ?? null;
+  if (isPublishedPublic) {
+    const [publishedRow] = await db
+      .select()
+      .from(maiAppVersion)
+      .where(
+        and(
+          eq(maiAppVersion.appId, existingApp.id),
+          eq(maiAppVersion.version, existingApp.publishedVersion as string)
+        )
+      )
+      .limit(1);
+    const prevPerms = ((
+      publishedRow?.manifest as { permissions?: AppPermission[] } | undefined
+    )?.permissions ?? []) as AppPermission[];
+    const diff = diffPermissions({
+      next: normalizedManifest.permissions,
+      previous: prevPerms,
+    });
+    if (diff.expanded) {
+      nextPendingVersion = normalizedManifest.version;
+    } else {
+      nextPendingVersion = null;
+      nextPublishedVersion = normalizedManifest.version;
+    }
+  } else if (
+    params.visibility === "public" &&
+    nextReviewStatus === "pending_review"
+  ) {
+    nextPendingVersion = normalizedManifest.version;
+  }
+
   const [updatedApp] = await db
     .update(maiApp)
     .set({
@@ -823,6 +929,8 @@ export async function syncAndPublishUserPluginToCommunity(params: {
       icon: normalizedManifest.icon,
       latestVersion: normalizedManifest.version,
       name: normalizedManifest.name,
+      pendingVersion: nextPendingVersion,
+      publishedVersion: nextPublishedVersion,
       reviewStatus: nextReviewStatus,
       shareToken: nextShareToken,
       slug: uniqueSlug,

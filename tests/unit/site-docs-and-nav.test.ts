@@ -6,8 +6,11 @@ import { getAllDocs } from "@/lib/site/docs";
 import { getSearchIndex } from "@/lib/site/search-index";
 
 describe("Documentation du site, menu Plus et index de recherche", () => {
-  it("contient les guides essentiels (forfaits, installation, modèles, support, mAI Code) dans apps/site/docs/documentation", () => {
-    const docsDir = path.resolve(process.cwd(), "apps/site/docs/documentation");
+  it("contient les guides essentiels (forfaits, installation, modèles, support, mAI Code) dans content/site-docs/documentation", () => {
+    const docsDir = path.resolve(
+      process.cwd(),
+      "content/site-docs/documentation"
+    );
     expect(fs.existsSync(docsDir)).toBe(true);
 
     const expectedSlugs = [

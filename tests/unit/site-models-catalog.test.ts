@@ -52,10 +52,10 @@ describe("catalogue des modèles mAI-2.5", () => {
     }
   });
 
-  it("dispose des fichiers README.md complets dans apps/site/docs/", () => {
+  it("dispose des fichiers README.md complets dans content/site-docs/", () => {
     const root = process.cwd();
     for (const id of modelIds) {
-      const readmePath = join(root, "apps", "site", "docs", id, "README.md");
+      const readmePath = join(root, "content", "site-docs", id, "README.md");
       expect(existsSync(readmePath)).toBe(true);
       const content = readFileSync(readmePath, "utf8");
       expect(content).toContain("# mAI-2.5");
@@ -72,7 +72,7 @@ describe("catalogue des modèles mAI-2.5", () => {
   it("charge les fiches README.md et benchmarks mAI-2.5 sans colonnes GPT associées via getModelById", () => {
     const root = process.cwd();
     expect(
-      existsSync(join(root, "apps", "site", "docs", "documentation"))
+      existsSync(join(root, "content", "site-docs", "documentation"))
     ).toBe(true);
 
     const opal = getModelById("mai-2.5-opal")?.readmeContent ?? "";
@@ -100,22 +100,20 @@ describe("catalogue des modèles mAI-2.5", () => {
     }
   });
 
-  it("dispose de l'article d'annonce dans apps/site/docs/news/introducing-mai-2.5", () => {
+  it("dispose de l'article d'annonce dans content/site-docs/news/introducing-mai-2.5", () => {
     const root = process.cwd();
     const jsonPath = join(
       root,
-      "apps",
-      "site",
-      "docs",
+      "content",
+      "site-docs",
       "news",
       "introducing-mai-2.5",
       "index.json"
     );
     const mdPath = join(
       root,
-      "apps",
-      "site",
-      "docs",
+      "content",
+      "site-docs",
       "news",
       "introducing-mai-2.5",
       "index.md"
@@ -168,7 +166,7 @@ describe("catalogue des modèles mAI-2 (mai-2, mai-2-mini)", () => {
   it("dispose des fichiers README.md avec licence Propriétaire et sans mention MIT", () => {
     const root = process.cwd();
     for (const id of modelIds) {
-      const readmePath = join(root, "apps", "site", "docs", id, "README.md");
+      const readmePath = join(root, "content", "site-docs", id, "README.md");
       expect(existsSync(readmePath)).toBe(true);
       const content = readFileSync(readmePath, "utf8");
       expect(content).toContain("# mAI-2");

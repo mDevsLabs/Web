@@ -251,6 +251,82 @@ it.live("renames without a feature check and hides unknown terminals", () =>
   }),
 )
 
+const configuredShell = process.platform === "win32" ? undefined : Bun.which("bash")
+const fallbackShell = process.platform === "win32" ? undefined : (Bun.which("sh") ?? "/bin/sh")
+;(configuredShell && fallbackShell ? it.live : it.live.skip)(
+  "reads the shell from the session Location and falls back to the request Location when the session is missing",
+  () =>
+    Effect.gen(function* () {
+      const fixture = yield* testDirectory()
+      const daemon = yield* fakeDaemon()
+      const server = yield* ServerProcess.start<never, never>({
+        hostname: "127.0.0.1",
+        port: 0,
+        password: "secret",
+        app: { version: "test-version" },
+        database: { path: fixture.database },
+        pty: daemon.options,
+        fs: { filewatcher: false },
+        models: { fetch: false },
+      })
+      const base = HttpServer.formatAddress(server.address)
+      const sessionDirectory = path.join(fixture.root, "session")
+      const cwdDirectory = path.join(fixture.root, "cwd")
+      const fallbackDirectory = path.join(fixture.root, "fallback")
+      yield* Effect.promise(() =>
+        Promise.all([
+          fs.mkdir(sessionDirectory, { recursive: true }),
+          fs.mkdir(cwdDirectory, { recursive: true }),
+          fs.mkdir(fallbackDirectory, { recursive: true }),
+        ]),
+      )
+      yield* Effect.promise(() =>
+        Promise.all([
+          fs.writeFile(path.join(sessionDirectory, "mai.json"), JSON.stringify({ shell: configuredShell })),
+          fs.writeFile(path.join(cwdDirectory, "mai.json"), JSON.stringify({ shell: fallbackShell })),
+          fs.writeFile(path.join(fallbackDirectory, "mai.json"), JSON.stringify({ shell: fallbackShell })),
+        ]),
+      )
+      const created = yield* request(base, "POST", "/api/session", { location: { directory: sessionDirectory } })
+      if (!isRecord(created.data) || typeof created.data.id !== "string")
+        throw new Error("Session creation response was invalid")
+      const createPath = `/api/experimental/session/${created.data.id}/terminal`
+      yield* request(base, "POST", createPath, {
+        args: [],
+        cwd: cwdDirectory,
+        title: "configured",
+        env: {},
+      })
+      const configured = daemon.requests.find((item) => item.op === "create_pty")
+      expect(configured?.program).toBe(configuredShell)
+
+      yield* request(
+        base,
+        "POST",
+        "/api/experimental/session/ses_missing_shell/terminal",
+        {
+          args: [],
+          cwd: sessionDirectory,
+          title: "fallback",
+          env: {},
+        },
+        { "x-mai-directory": fallbackDirectory },
+      )
+      const fallback = daemon.requests.filter((item) => item.op === "create_pty").at(-1)
+      expect(fallback?.program).toBe(fallbackShell)
+
+      yield* request(base, "POST", createPath, {
+        command: "/bin/sh",
+        args: ["-c", "exit 0"],
+        cwd: fixture.root,
+        title: "explicit",
+        env: {},
+      })
+      const explicit = daemon.requests.filter((item) => item.op === "create_pty").at(-1)
+      expect(explicit?.program).toBe("/bin/sh")
+    }),
+)
+
 async function waitForTitle(client: ReturnType<typeof MaiCode.make>, ptyID: string, title: string) {
   while (true) {
     if ((await client.experimental.persistentPty.get({ ptyID })).title === title) return

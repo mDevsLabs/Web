@@ -7,7 +7,8 @@ import type { OpenRouterAudioInputFormat } from "@/lib/audio/transcription-pure"
  * Client serveur de transcription audio via OpenRouter
  * (`POST https://openrouter.ai/api/v1/audio/transcriptions`).
  *
- * Respecte strictement la priorité BYOK puis clé d'instance (`resolveOpenRouterApiKey`).
+ * Résout la clé via `resolveOpenRouterApiKey` (clé d'instance
+ * `OPENROUTER_API_KEY`, ou clé `sk-or-…` fournie explicitement).
  */
 
 const OPENROUTER_STT_URL = "https://openrouter.ai/api/v1/audio/transcriptions";

@@ -8,7 +8,7 @@ import { app, BrowserWindow, ipcMain, shell } from "electron";
 import type { Event as ElectronEvent, IpcMainEvent, IpcMainInvokeEvent } from "electron";
 import type { IPty } from "node-pty";
 import type { CliState } from "./cli-protocol";
-import { resolveCodeApiBase, sanitizeCodeChildEnv } from "./code-launcher";
+import { resolveCodeApiBase, sanitizeCodeChildEnv } from "./cli-env";
 
 type PtyModule = typeof import("node-pty");
 let ptyModule: Promise<PtyModule> | null = null;

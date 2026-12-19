@@ -4,12 +4,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { openCliWindow, registerCliSessionTokenProvider } from "./cli-window";
-import {
-  codeVersionError,
-  launchCode,
-  readEmbeddedCodeVersion,
-  resolveCodeExecutable,
-} from "./code-launcher";
 import { openAboutWindow } from "./about-window";
 import {
   type AppUrlValidationOptions,
@@ -22,7 +16,7 @@ import {
   readAndSanitizeStoredAppUrl,
   resolveDefaultAppUrl,
 } from "./app-url";
-import { pickSessionToken, sessionTokenError } from "./session-token";
+import { pickSessionToken } from "./session-token";
 import { parseDeepLink } from "./deep-link";
 import { notifierBureau } from "./notifications";
 import { LocalRuntimeViewController } from "./local-runtime-view";
@@ -534,37 +528,10 @@ async function lireJetonSessionBureau(): Promise<string | null> {
   }
 }
 
-async function ouvrirCodeDepuisBureau(opts?: { workspacePath?: string }): Promise<void> {
-  showMainWindow();
-  const sessionToken = await lireJetonSessionBureau();
-  if (!sessionToken) {
-    notifierBureau({
-      body: "Connectez-vous à mAI dans la fenêtre principale avant d’ouvrir mAICLI.",
-      iconPath: getIconPath(),
-      onClick: showMainWindow,
-      title: "mAICLI",
-    });
-    return;
-  }
-  const resultat = await launchCode({ ...(opts ?? {}), sessionToken });
-  if (!resultat.success) {
-    notifierBureau({
-      body: resultat.error ?? "Impossible d’ouvrir mAICLI.",
-      iconPath: getIconPath(),
-      onClick: showMainWindow,
-      title: "mAICLI",
-    });
-  }
-}
-
 async function handleDeepLink(raw: string): Promise<void> {
   const lien = parseDeepLink(raw);
   if (!lien) return;
-  if (lien.kind === "code") {
-    await ouvrirCodeDepuisBureau();
-    return;
-  }
-  if (lien.kind === "cli") {
+  if (lien.kind === "code" || lien.kind === "cli") {
     showMainWindow();
     const res = await openCliWindow();
     if (!res.success) {
@@ -784,12 +751,6 @@ function createMenu(): void {
     {
       label: "Applications",
       submenu: [
-        {
-          label: "Ouvrir mAICLI",
-          click: () => {
-            void ouvrirCodeDepuisBureau();
-          },
-        },
         {
           label: "Ouvrir mAI CLI (Terminal)",
           click: () => {
@@ -1024,52 +985,24 @@ ipcMain.handle("desktop:open-cli", async (event) => {
   return openCliWindow();
 });
 
-async function handleLaunchCodeIpc(
-  event: Electron.IpcMainInvokeEvent,
-  opts?: { workspacePath?: string }
-) {
+async function handleLaunchCodeIpc(event: Electron.IpcMainInvokeEvent) {
   if (!trustedSender(event)) {
-    return { success: false, error: "Ouverture de mAICLI refusée depuis cette fenêtre." };
+    return { success: false, error: "Ouverture refusée depuis cette fenêtre." };
   }
-  // Le cookie de session mAI est httpOnly : seul le Main peut le lire. Il est
-  // transmis à mAICLI via l environnement et un fichier 0600, jamais par CLI argv ou renderer.
-  const trustedOrigin = getTrustedOrigin(
-    event.senderFrame?.url,
-    getUrlValidationOptions()
-  );
-  if (!trustedOrigin) {
-    return { success: false, error: "Ouverture de mAICLI refusée depuis cette origine." };
-  }
-  let sessionToken: string | null = null;
-  try {
-    const originCookies = await event.sender.session.cookies.get({
-      url: trustedOrigin,
-    });
-    sessionToken = pickSessionToken(originCookies);
-  } catch (error) {
-    console.warn("[mAI] lecture du cookie de session impossible :", error);
-  }
-  if (!sessionToken) {
-    return { success: false, error: sessionTokenError() };
-  }
-  return launchCode({ ...(opts ?? {}), sessionToken });
+  // L'application de bureau mAI Code a été retirée : on redirige vers le terminal mAI CLI embarqué.
+  return openCliWindow();
 }
 
-function handleGetCodeStatusIpc(event: Electron.IpcMainInvokeEvent) {
-  if (!trustedSender(event)) return { installed: false };
-  const embedded = readEmbeddedCodeVersion();
-  const error = codeVersionError();
+function handleGetCodeStatusIpc(_event: Electron.IpcMainInvokeEvent) {
   return {
-    error: error ?? undefined,
-    installed: Boolean(resolveCodeExecutable()) && !error,
-    version: embedded?.version,
+    installed: false,
   };
 }
 
 const localRuntimeView = new LocalRuntimeViewController();
 
-ipcMain.handle("desktop:launch-mai-code", (event, opts) => handleLaunchCodeIpc(event, opts));
-ipcMain.handle("desktop:open-code", (event, opts) => handleLaunchCodeIpc(event, opts));
+ipcMain.handle("desktop:launch-mai-code", (event) => handleLaunchCodeIpc(event));
+ipcMain.handle("desktop:open-code", (event) => handleLaunchCodeIpc(event));
 ipcMain.handle("desktop:get-code-status", (event) => handleGetCodeStatusIpc(event));
 ipcMain.handle("desktop:list-local-sessions", async (event) => {
   if (!trustedSender(event)) return [];

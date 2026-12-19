@@ -78,7 +78,7 @@ if (isTrustedWebOrigin) {
     openCli: () => ipcRenderer.invoke("desktop:open-cli"),
     quit: () => ipcRenderer.send("desktop:quit"),
     retryConnection: () => ipcRenderer.invoke("desktop:retry-connection"),
-    hasCode: true,
+    hasCode: false,
     // Permet au site de détecter qu'il tourne dans Electron
     isElectron: true,
     // Gestion d'événements IPC autorisés

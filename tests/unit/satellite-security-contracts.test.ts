@@ -4,8 +4,6 @@ import { describe, expect, it } from "vitest";
 
 const BEARER_AUTH_RE = /Bearer\s+\$\{/;
 const GET_TOKEN_FN_RE = /\bgetToken\b/;
-const HOSTNAME_RE = /hostname:\s*"([^"]+)"/g;
-const PATHNAME_RE = /pathname:\s*"([^"]+)"/g;
 const SET_ITEM_JWT_RE = /setItem\([^)]*vibe_jwt_token/;
 const SET_TOKEN_FN_RE = /\bsetToken\b/;
 
@@ -13,31 +11,7 @@ function readRepoFile(relPath: string): string {
   return fs.readFileSync(path.join(process.cwd(), relPath), "utf8");
 }
 
-describe("F-24 — durcissement des arbres satellites apps/site et apps/vibe", () => {
-  it("apps/site/next.config.ts déclare une Content-Security-Policy et borne tous les remotePatterns", () => {
-    const cfg = readRepoFile("apps/site/next.config.ts");
-
-    expect(cfg).toContain('"Content-Security-Policy"');
-    expect(cfg).toContain("default-src 'self'");
-    expect(cfg).toContain("object-src 'none'");
-    expect(cfg).toContain("frame-ancestors 'none'");
-    expect(cfg).toContain("base-uri 'self'");
-
-    // Aucun hôte non-image dans remotePatterns.
-    expect(cfg).not.toContain('"files.bpcontent.cloud"');
-    expect(cfg).not.toContain('"mai.instatus.com"');
-    expect(cfg).not.toContain('"openrouter.ai"');
-
-    // Chaque entrée `remotePatterns` doit déclarer un `pathname` explicite.
-    const rpStart = cfg.indexOf("remotePatterns:");
-    const rpEnd = cfg.indexOf("],", rpStart);
-    const rpBlock = cfg.slice(rpStart, rpEnd);
-    const hostnames = [...rpBlock.matchAll(HOSTNAME_RE)];
-    const pathnames = [...rpBlock.matchAll(PATHNAME_RE)];
-    expect(hostnames.length).toBeGreaterThanOrEqual(4);
-    expect(pathnames).toHaveLength(hostnames.length);
-  });
-
+describe("F-24 — durcissement de l'arbre satellite apps/vibe", () => {
   it("apps/vibe ne stocke aucun JWT en localStorage, n'envoie pas Bearer ni ?token= et utilise credentials: 'include'", () => {
     const apiSrc = [
       readRepoFile("apps/vibe/src/services/api.ts"),

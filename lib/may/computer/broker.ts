@@ -198,6 +198,13 @@ export function toSafeComputerErrorMessage(
       console.warn(`[may-computer] ${msg.slice(0, 300)}`);
     }
     if (
+      /MAY_IMAGE_MISSING|Unable to find image|pull access denied|no such image/i.test(
+        msg
+      )
+    ) {
+      return "Erreur technique côté serveur : l'image logicielle de la machine virtuelle cloud n'est pas encore construite sur la VM (ce n'est pas un refus d'approbation utilisateur).";
+    }
+    if (
       /permission denied|operation not permitted|eacces|eperm|unauthorized/i.test(
         msg
       )

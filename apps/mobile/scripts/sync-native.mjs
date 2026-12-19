@@ -58,7 +58,19 @@ public class MainActivity extends BridgeActivity {
       route = "/";
     }
     String query = uri.getEncodedQuery();
-    final String url = "https://mai-officiel.vercel.app" + route + (query != null && !query.isEmpty() ? "?" + query : "");
+    String safeQuery = "";
+    // C-10 : filtrer strictement la query string et revérifier l'origine finale.
+    if (query != null && !query.isEmpty() && query.length() <= 512 && query.matches("^[a-zA-Z0-9._~=&%-]*$")) {
+      safeQuery = "?" + query;
+    }
+    final String url = "https://mai-officiel.vercel.app" + route + safeQuery;
+    Uri parsed = Uri.parse(url);
+    if (!"https".equals(parsed.getScheme())
+        || !"mai-officiel.vercel.app".equals(parsed.getHost())
+        || parsed.getUserInfo() != null
+        || (parsed.getPort() != -1 && parsed.getPort() != 443)) {
+      return;
+    }
     getBridge().getWebView().post(() -> getBridge().getWebView().loadUrl(url));
   }
   private void publierRaccourcis() {
@@ -87,26 +99,79 @@ ${routes}
 import android.appwidget.AppWidgetManager;
 import android.content.ComponentName;
 import android.content.Context;
+import android.net.Uri;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
 @CapacitorPlugin(name = "QuizzlyWidget")
 public class QuizzlyWidgetPlugin extends Plugin {
+  private static final String ALLOWED_ORIGIN_HOST = "mai-officiel.vercel.app";
+  private static final Set<String> ALLOWED_KEYS = new HashSet<>(
+    Arrays.asList("niveau", "streakCount", "weeklyXp", "xp")
+  );
+
+  private static boolean isTrustedOrigin(String rawUrl) {
+    if (rawUrl == null || rawUrl.isEmpty()) return false;
+    Uri parsed = Uri.parse(rawUrl);
+    return "https".equals(parsed.getScheme())
+      && ALLOWED_ORIGIN_HOST.equals(parsed.getHost())
+      && parsed.getUserInfo() == null
+      && (parsed.getPort() == -1 || parsed.getPort() == 443);
+  }
+
+  private static Integer readStrictInt(JSObject data, String key, int min, int max) {
+    Object raw = data.opt(key);
+    if (!(raw instanceof Number)) return null;
+    double d = ((Number) raw).doubleValue();
+    if (!Double.isFinite(d) || d != Math.rint(d)) return null;
+    if (d < min || d > max) return null;
+    return (int) d;
+  }
+
   @PluginMethod public void updateScore(PluginCall call) {
-    // C-10 : valider et borner strictement les champs numériques reçus de la WebView.
-    int niveau = Math.max(1, Math.min(999, call.getInt("niveau", 1)));
-    int streakCount = Math.max(0, Math.min(100000, call.getInt("streakCount", 0)));
-    int weeklyXp = Math.max(0, Math.min(10000000, call.getInt("weeklyXp", 0)));
-    int xp = Math.max(0, Math.min(100000000, call.getInt("xp", 0)));
-    String safeJson = "{\\"niveau\\":" + niveau + ",\\"streakCount\\":" + streakCount + ",\\"weeklyXp\\":" + weeklyXp + ",\\"xp\\":" + xp + "}";
-    Context context = getContext();
-    context.getSharedPreferences("mai_quizzly", Context.MODE_PRIVATE).edit().putString("score", safeJson).apply();
-    AppWidgetManager manager = AppWidgetManager.getInstance(context);
-    int[] ids = manager.getAppWidgetIds(new ComponentName(context, QuizzlyWidgetProvider.class));
-    new QuizzlyWidgetProvider().onUpdate(context, manager, ids);
-    call.resolve();
+    // C-10 : n'accepter que les appels issus de l'origine autorisée et rejeter
+    // toute clé inconnue ou valeur hors contrat au lieu de corriger en silence.
+    getBridge().getActivity().runOnUiThread(() -> {
+      String currentUrl = getBridge().getWebView() != null ? getBridge().getWebView().getUrl() : null;
+      if (!isTrustedOrigin(currentUrl)) {
+        call.reject("Origine WebView non autorisée.");
+        return;
+      }
+      JSObject data = call.getData();
+      if (data == null) {
+        call.reject("Paramètres invalides.");
+        return;
+      }
+      Iterator<String> keys = data.keys();
+      while (keys.hasNext()) {
+        if (!ALLOWED_KEYS.contains(keys.next())) {
+          call.reject("Clé non autorisée.");
+          return;
+        }
+      }
+      Integer niveau = readStrictInt(data, "niveau", 1, 999);
+      Integer streakCount = readStrictInt(data, "streakCount", 0, 100000);
+      Integer weeklyXp = readStrictInt(data, "weeklyXp", 0, 10000000);
+      Integer xp = readStrictInt(data, "xp", 0, 100000000);
+      if (niveau == null || streakCount == null || weeklyXp == null || xp == null) {
+        call.reject("Paramètres numériques invalides ou hors bornes.");
+        return;
+      }
+      String safeJson = "{\\"niveau\\":" + niveau + ",\\"streakCount\\":" + streakCount + ",\\"weeklyXp\\":" + weeklyXp + ",\\"xp\\":" + xp + "}";
+      Context context = getContext();
+      context.getSharedPreferences("mai_quizzly", Context.MODE_PRIVATE).edit().putString("score", safeJson).apply();
+      AppWidgetManager manager = AppWidgetManager.getInstance(context);
+      int[] ids = manager.getAppWidgetIds(new ComponentName(context, QuizzlyWidgetProvider.class));
+      new QuizzlyWidgetProvider().onUpdate(context, manager, ids);
+      call.resolve();
+    });
   }
 }
 `
@@ -350,8 +415,19 @@ func maiOuvrirLien(_ url: URL) -> Bool {
         && !cheminNorm.contains("\\\\")
         && cheminNorm.range(of: "^/[a-zA-Z0-9/_-]*$", options: .regularExpression) != nil
     let chemin = autorise ? cheminNorm : "/"
-    let requete = url.query.flatMap { $0.isEmpty ? nil : "?" + $0 } ?? ""
-    guard let route = URL(string: "https://mai-officiel.vercel.app" + chemin + requete)
+    let requete: String = {
+        guard let brute = url.query, !brute.isEmpty, brute.count <= 512,
+              brute.range(of: "^[a-zA-Z0-9._~=&%-]*$", options: .regularExpression) != nil
+        else { return "" }
+        return "?" + brute
+    }()
+    guard let route = URL(string: "https://mai-officiel.vercel.app" + chemin + requete),
+          let composants = URLComponents(url: route, resolvingAgainstBaseURL: false),
+          composants.scheme == "https",
+          composants.host == "mai-officiel.vercel.app",
+          composants.user == nil,
+          composants.password == nil,
+          composants.port == nil || composants.port == 443
     else { return false }
     guard let racine = UIApplication.shared.connectedScenes
         .compactMap({ $0 as? UIWindowScene })

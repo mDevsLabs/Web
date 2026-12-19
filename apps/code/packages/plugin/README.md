@@ -26,10 +26,10 @@ In `plugin.toml`, point `#:schema` at the bundled JSON schema for editor complet
 id = "my-plugin"
 name = "My Plugin"
 version = "0.1.0"
-contract = "1.19"
+contract = "1.22"
 ```
 
-> Note: `@mdevs/mai-plugin/gui-experimental/*` currently ships editor declarations, `tsconfig.json`, and `plugin.schema.json` for authoring (copied from `packages/desktop/plugins/` during `build` and `pack` so the monorepo keeps a single generated source of truth). Package-level `./gui-experimental` `plugin.toml` runtime discovery and loading in mAI Code Desktop are pending runtime support.
+> Note: `@mdevs/mai-plugin/gui-experimental/*` ships editor declarations, `tsconfig.json`, and `plugin.schema.json` (copied from `packages/desktop/plugins/` during `build` and `pack` so the monorepo keeps a single generated source of truth). Export `./gui-experimental` pointing directly at `plugin.toml` on mAI Code Desktop (no dual export).
 
 ## Packaging And Runtime `effect`
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
-import { isAdminUser } from "@/lib/auth/admin-policy";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { requireUser } from "@/lib/auth/require-user";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import {
@@ -157,7 +157,12 @@ export async function POST(request: Request) {
 
   if (broadcast) {
     // Broadcast réservé aux admins (politique unifiée dans lib/auth/admin-policy.ts).
-    if (!isAdminUser({ email: user.email, userId: session.userId })) {
+    if (
+      !(await isResolvedAdminUser({
+        email: user.email,
+        userId: session.userId,
+      }))
+    ) {
       return errorResponse("access_denied");
     }
     const result = await broadcastNewsNotification({

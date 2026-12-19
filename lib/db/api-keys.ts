@@ -10,14 +10,13 @@ import "server-only";
 //   3. une clé qui fuit ne sert plus seulement à authentifier : elle expose
 //      toutes les autres clés du compte via `GET /api-keys`.
 //
-// Depuis la migration 0106, la colonne `api_key` ne contient plus qu'une
-// empreinte SHA-256 pour les nouvelles clés : le secret n'est plus
-// reconstructible, donc plus lisible. Les appels internes qui ont besoin d'une
-// identité utilisent `userId` (déjà transmis aux fournisseurs) ; la clé API
-// reste un identifiant d'API pour les clients externes, pas un jeton interne.
+// Depuis la migration 0106, la colonne `mprojects_api_keys.api_key` ne contient
+// plus qu'une empreinte SHA-256 des clés API mAI (`mai-…`) : aucun secret n'est
+// reconstructible, et aucun stockage BYOK OpenRouter (`sk-or-…`) n'est actif.
+// Toutes les requêtes plateforme passent donc par `OPENROUTER_API_KEY`.
 //
 // La fonction est conservée pour les appelants existants, mais ne lit plus
-// aucune colonne sensible.
+// aucune colonne sensible et renvoie systématiquement `null`.
 export async function getUserApiKey(_userId: string): Promise<string | null> {
   return null;
 }

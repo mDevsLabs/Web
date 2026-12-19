@@ -239,6 +239,7 @@ export function QuizzlyShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (
       !data ||
+      window.location.origin !== "https://mai-officiel.vercel.app" ||
       window.Capacitor?.getPlatform?.() !== "android" ||
       !window.Capacitor.registerPlugin
     ) {

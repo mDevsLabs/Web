@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { isAdminUser } from "@/app/(chat)/site/actions/support-utils";
 import { logError } from "@/lib/api/error-response";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import {
   readIdentityCandidates,
   resolveReadIdentityVariants,
@@ -163,13 +163,13 @@ async function findSupportAttachment(
   }
 }
 
-function canReadSupportAttachment(params: {
+async function canReadSupportAttachment(params: {
   attachment: SupportAttachmentRow;
   email: string | null;
   userId: string;
-}): boolean {
+}): Promise<boolean> {
   const { attachment, email, userId } = params;
-  if (isAdminUser(email)) {
+  if (await isResolvedAdminUser({ email, userId })) {
     return true;
   }
   const candidates = readIdentityCandidates({ email, userId }).map(normalize);
@@ -316,11 +316,11 @@ export async function GET(req: NextRequest) {
       );
     }
     if (
-      !canReadSupportAttachment({
+      !(await canReadSupportAttachment({
         attachment,
         email: auth.user.email,
         userId: auth.userId,
-      })
+      }))
     ) {
       return NextResponse.json(
         { error: "Accès à cette pièce jointe refusé." },

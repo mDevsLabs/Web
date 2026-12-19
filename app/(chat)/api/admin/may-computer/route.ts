@@ -1,7 +1,7 @@
 import { desc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
-import { isAdminUser } from "@/lib/auth/admin-policy";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
@@ -37,10 +37,10 @@ async function requireAdminSession() {
     return { response: unauthorizedResponse(), session: null };
   }
   if (
-    !isAdminUser({
+    !(await isResolvedAdminUser({
       email: session.user.email,
       userId: session.userId,
-    })
+    }))
   ) {
     return {
       response: errorResponse("access_denied", {

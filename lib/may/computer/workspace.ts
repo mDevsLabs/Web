@@ -20,7 +20,10 @@ import {
   mayIdempotencyKeyForExpiryWarning,
 } from "@/lib/may/computer/constants";
 import { listUserWorkspaceFiles } from "@/lib/may/computer/files";
-import { getOpenComputerIncident } from "@/lib/may/computer/health";
+import {
+  checkComputerVmHealth,
+  getOpenComputerIncident,
+} from "@/lib/may/computer/health";
 import {
   createInstaboxVmClient,
   type InstaboxVmClient,
@@ -47,43 +50,46 @@ export async function getComputerWorkspaceOverview(
   userId: string
 ): Promise<MayComputerPublicStatusDTO> {
   const db = await dbReady();
-  const [ws, files, sessionRows, queueRows, incident] = await Promise.all([
-    db
-      .select()
-      .from(mayComputerWorkspace)
-      .where(eq(mayComputerWorkspace.userId, userId))
-      .limit(1)
-      .then((r) => r[0] ?? null),
-    listUserWorkspaceFiles(userId),
-    db
-      .select()
-      .from(mayComputerSession)
-      .where(eq(mayComputerSession.userId, userId))
-      .orderBy(desc(mayComputerSession.createdAt))
-      .limit(1)
-      .then((r) => r[0] ?? null),
-    db
-      .select()
-      .from(mayComputerQueueEntry)
-      .where(
-        and(
-          eq(mayComputerQueueEntry.userId, userId),
-          eq(mayComputerQueueEntry.status, "waiting")
+  const [ws, files, sessionRows, queueRows, incident, health] =
+    await Promise.all([
+      db
+        .select()
+        .from(mayComputerWorkspace)
+        .where(eq(mayComputerWorkspace.userId, userId))
+        .limit(1)
+        .then((r) => r[0] ?? null),
+      listUserWorkspaceFiles(userId),
+      db
+        .select()
+        .from(mayComputerSession)
+        .where(eq(mayComputerSession.userId, userId))
+        .orderBy(desc(mayComputerSession.createdAt))
+        .limit(1)
+        .then((r) => r[0] ?? null),
+      db
+        .select()
+        .from(mayComputerQueueEntry)
+        .where(
+          and(
+            eq(mayComputerQueueEntry.userId, userId),
+            eq(mayComputerQueueEntry.status, "waiting")
+          )
         )
-      )
-      .orderBy(desc(mayComputerQueueEntry.createdAt))
-      .limit(1)
-      .then((r) => r[0] ?? null),
-    getOpenComputerIncident(),
-  ]);
+        .orderBy(desc(mayComputerQueueEntry.createdAt))
+        .limit(1)
+        .then((r) => r[0] ?? null),
+      getOpenComputerIncident(),
+      checkComputerVmHealth({ probeTelemetry: false }).catch(() => null),
+    ]);
 
   const unavailable =
-    incident &&
-    (incident.kind === "vm_unreachable" || incident.kind === "vm_deleted");
+    (incident &&
+      (incident.kind === "vm_unreachable" || incident.kind === "vm_deleted")) ||
+    (health !== null && !health.available);
 
   return {
     available: !unavailable,
-    incidentMessage: incident?.publicMessage ?? null,
+    incidentMessage: incident?.publicMessage ?? health?.incidentMessage ?? null,
     queue: queueRows
       ? {
           estimatedWaitSeconds: queueRows.estimatedWaitSeconds,
@@ -97,6 +103,7 @@ export async function getComputerWorkspaceOverview(
           status: sessionRows.status as MayComputerSessionStatus,
         }
       : null,
+    vmStatus: health?.machineStatus ?? null,
     workspace: {
       fileCount: files.length,
       lastActivityAt: ws?.lastActivityAt?.toISOString() ?? null,

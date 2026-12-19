@@ -13,7 +13,7 @@
     "ai",
     "developer-tools"
   ],
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=24",
     "bun": "^1.4.4"
@@ -21,7 +21,6 @@
   "scripts": {
     "dev": "pnpm --filter @mdevs/cli run dev",
     "dev:vite": "bun run --cwd packages/cli --conditions=browser dev/vite.ts",
-    "dev:desktop": "pnpm --filter @mdevs/mai-desktop run dev",
     "dev:web": "pnpm --filter @mdevs/mai-app run dev",
     "check": "biome check .",
     "fix": "biome check --write .",

@@ -113,19 +113,18 @@ bun dev serve --port 4096                    # depuis apps/code
 
 Tests, **dans le paquet** :
 
-| Paquet                                                 | Commande                                                                  |
-| ------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `core`                                                 | `bun run test` (`script/test.ts`)                                         |
-| `server`                                               | `bun run test` (délègue à `core/script/test.ts`)                          |
-| `cli`, `tui`                                           | `bun run test`                                                            |
-| `app`                                                  | `bun run test:unit`, `test:browser`, `test:e2e` (voir la note ci-dessous) |
-| `desktop`, `plugin`, `ui`, `session-ui`, `gui-plugins` | `bun run test` / `bun test <fichier>`                                     |
+| Paquet                                      | Commande                                                                  |
+| ------------------------------------------- | ------------------------------------------------------------------------- |
+| `core`                                      | `bun run test` (`script/test.ts`)                                         |
+| `server`                                    | `bun run test` (délègue à `core/script/test.ts`)                          |
+| `cli`, `tui`                                | `bun run test`                                                            |
+| `app`                                       | `bun run test:unit`, `test:browser`, `test:e2e` (voir la note ci-dessous) |
+| `plugin`, `ui`, `session-ui`, `gui-plugins` | `bun run test` / `bun test <fichier>`                                     |
 
 Livraison :
 
 ```bash
 (cd packages/cli && bun run build)                 # binaire natif `mai`
-(cd packages/desktop && bun run build && bun run pack)
 ```
 
 Génération (voir `../AGENTS.md` §10) : `bun run generate` dans `packages/client`,
@@ -135,7 +134,7 @@ Génération (voir `../AGENTS.md` §10) : `bun run generate` dans `packages/clie
 
 ## 4. Les paquets
 
-Vingt-neuf paquets : 28 `@mdevs/mai-*` et `@mdevs/cli`. Chaque paquet a sa fiche dans
+Vingt-huit paquets : 27 `@mdevs/mai-*` et `@mdevs/cli` (le paquet `desktop` a été retiré ; seule l'application `apps/desktop` est maintenue). Chaque paquet a sa fiche dans
 [`packages/`](packages/README.md) (rôle, structure de `src/`, commandes,
 pièges) ; la carte structurelle est dans [`ARBORESCENCE.md`](ARBORESCENCE.md).
 Les liens ci-dessous ne sont qu'un index par famille.
@@ -147,7 +146,7 @@ Les liens ci-dessous ne sont qu'un index par famille.
 
 **Interfaces** : [`app`](packages/app.md), [`session-ui`](packages/session-ui.md),
 [`ui`](packages/ui.md), [`tui`](packages/tui.md), [`cli`](packages/cli.md),
-[`desktop`](packages/desktop.md), [`plugin`](packages/plugin.md),
+[`plugin`](packages/plugin.md),
 [`gui-plugins`](packages/gui-plugins.md), [`plugin-browser`](packages/plugin-browser.md).
 
 **Rendu** : [`latex`](packages/latex.md), [`merman`](packages/merman.md),

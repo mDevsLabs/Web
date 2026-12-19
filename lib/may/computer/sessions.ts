@@ -306,6 +306,7 @@ export async function startIsolatedUserContainer(params: {
       `($PRIV mkdir -p "$HOST_DIR" 2>/dev/null || mkdir -p "$HOST_DIR")`,
       `($PRIV chown 1000:1000 "$HOST_DIR" 2>/dev/null || [ "$(stat -c %u:%g "$HOST_DIR" 2>/dev/null || echo "")" = "1000:1000" ] || [ "$(id -u 2>/dev/null || echo "")" = "1000" ])`,
       `($PRIV chmod 700 "$HOST_DIR" 2>/dev/null || chmod 700 "$HOST_DIR" 2>/dev/null || true)`,
+      `if ! $DOCKER image inspect ${shellQuote(MAY_COMPUTER_BASE_IMAGE)} >/dev/null 2>&1; then echo "MAY_IMAGE_MISSING:${MAY_COMPUTER_BASE_IMAGE}" >&2; exit 125; fi`,
       `if ! $DOCKER ps -q --filter ${shellQuote(`name=^/${containerName}$`)} | grep -q .; then $DOCKER rm -f ${shellQuote(containerName)} >/dev/null 2>&1 || true; $DOCKER ${runArgs.map(shellQuote).join(" ")}; fi`,
       `$DOCKER exec ${shellQuote(containerName)} mkdir -p /tmp/home`,
     ].join(" && ");

@@ -9,6 +9,7 @@
     "packages/data/**",
     "packages/plugins/**",
     "packages/process-daemon/**",
+    "packages/desktop/**",
     "packages/effect-drizzle-sqlite/**",
     "packages/identity/**",
     "salesforce/**",
@@ -59,7 +60,9 @@
   "stage2_purge": [
     "patches/@ai-sdk%2Fgoogle@3.0.73.patch",
     "patches/@ai-sdk%2Fmistral@3.0.51.patch",
+    "patches/@brendonovich%2Fvite-plugin-opencode@0.1.3.patch",
     "patches/@standard-community%2Fstandard-openapi@0.2.9.patch",
+    "patches/app-builder-lib@26.15.7.patch",
     "packages/ai/README.md",
     "packages/ai/example/**",
     "packages/ai/examples/**",

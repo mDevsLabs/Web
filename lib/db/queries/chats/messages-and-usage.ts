@@ -554,6 +554,12 @@ export async function recordTokenUsage({
     (!inputTokens || inputTokens <= 0) &&
     (!outputTokens || outputTokens <= 0)
   ) {
+    if (reservedTokens && reservedTokens > 0 && (userId || userEmail)) {
+      await releaseWeeklyTokenUsage({
+        reservedTokens,
+        userId: userId || userEmail || "",
+      });
+    }
     return;
   }
 
@@ -719,13 +725,14 @@ export async function recordTokenUsage({
       }
 
       // Repli ultime : aucune colonne d'attribution n'est disponible. Le quota
-      // hebdomadaire reste débité, comme avant la migration 0026.
+      // hebdomadaire reste débité (en réconciliant la réservation préalable).
       if (numericUserId) {
+        const safeReservedTokens = Math.max(0, Math.floor(reservedTokens || 0));
         await client`
           INSERT INTO weekly_usage (user_id, week_start, tokens_used)
-          VALUES (${Number(numericUserId)}, ${weekStartStr}::date, ${safeTotalTokens})
+          VALUES (${Number(numericUserId)}, ${weekStartStr}::date, GREATEST(0, ${safeTotalTokens} - ${safeReservedTokens}))
           ON CONFLICT (user_id, week_start)
-          DO UPDATE SET tokens_used = weekly_usage.tokens_used + ${safeTotalTokens}
+          DO UPDATE SET tokens_used = GREATEST(0, weekly_usage.tokens_used + ${safeTotalTokens} - ${safeReservedTokens})
         `;
       }
       console.warn(
@@ -795,10 +802,10 @@ export async function reserveWeeklyTokenUsage({
 > {
   const numericUserId = String(userId).match(/^\d+$/)?.[0] ?? null;
   if (!numericUserId) {
-    const current = await getWeeklyAiTokenUsage({ userId });
-    if (current === null) return { allowed: null };
-    if (limit > 0 && current >= limit) return { allowed: false, used: current };
-    return { allowed: true, reservedTokens: 0, used: current };
+    // C-19 : échec fermé — un identifiant non numérique (UUID/email) ne peut
+    // pas être réservé atomiquement dans weekly_usage.user_id (INTEGER) et ne
+    // doit jamais contourner la réservation par une simple lecture.
+    return { allowed: null };
   }
 
   const safeReserve = Math.max(1, Math.floor(reserveTokens || 1));

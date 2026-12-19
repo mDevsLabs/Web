@@ -6,9 +6,9 @@ import { type ModelInfo, modelsData } from "./models-data";
 export type { ModelInfo };
 export { modelsData };
 
-// À la racine Next.js, les fiches modèles vivent dans `apps/site/docs/`.
+// À la racine Next.js, les fiches modèles vivent dans `content/site-docs/`.
 // Le repli relatif au module évite au traceur Next d'embarquer `./docs/` racine.
-const docsDirectory = path.join(process.cwd(), "apps", "site", "docs");
+const docsDirectory = path.join(process.cwd(), "content", "site-docs");
 
 function readReadme(modelId: string): string {
   const readmePath = path.join(docsDirectory, modelId, "README.md");

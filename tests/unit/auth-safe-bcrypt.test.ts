@@ -52,10 +52,7 @@ describe("safeBcryptCompare — hash absent (CWE-476)", () => {
 });
 
 describe("hachage administrateur — BUG-L10", () => {
-  const files = [
-    "app/(chat)/site/actions/admin-users.ts",
-    "apps/site/app/actions/admin-users.ts",
-  ];
+  const files = ["app/(chat)/site/actions/admin-users.ts"];
 
   it.each(files)("%s n'utilise plus de repli PBKDF2", (file) => {
     const source = readFileSync(path.resolve(process.cwd(), file), "utf8");
@@ -67,8 +64,7 @@ describe("hachage administrateur — BUG-L10", () => {
 
   it.each(files)("%s hache en bcrypt avec le coût partagé", (file) => {
     const source = readFileSync(path.resolve(process.cwd(), file), "utf8");
-    // L'hôte utilise `BCRYPT_ROUNDS` (12) ; la copie `apps/site` conserve son
-    // propre coût. Les deux restent des bcrypt vérifiables.
+    // L'hôte utilise `BCRYPT_ROUNDS` (12).
     expect(source).toMatch(/bcrypt\.hash\(plainText,\s*(BCRYPT_ROUNDS|10)\)/);
   });
 

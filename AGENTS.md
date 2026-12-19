@@ -81,9 +81,12 @@ app/
 └── layout.tsx polices, ThemeProvider, Toaster
 components/
 ├── agent/ agents/ ai-elements/ chat/ common/ onboarding/ planning/ settings/ tools/
+├── site/ Site officiel intégré (site.css généré depuis globals.source.css) + router.tsx
 ├── vibe/ Vibe portée (vibe.css généré) + router.tsx
 │ └── stories/ rail, anneau, lecteur et compositeur de stories
 └── ui/ primitives Radix (exclus du lint)
+content/
+└── site-docs/ documentation, news, changelogs et fiches modèles du Site (lus à l'exécution)
 lib/
 ├── agent/ ai/ auth/ chat/ commands/ db/ editor/ integrations/ mcp/ plans/ plugins/
 ├── projects/ prompts/ security/ skill-templates/ notifications/
@@ -223,19 +226,23 @@ Conséquence d'une rotation: les jetons déjà chiffrés deviennent **illisibles
 Les lignes `IntegrationConnection` survivent (l'interface affiche encore
 « Connecté»), mais le porteur est muet — l'utilisateur doit reconnecter.
 
-### 5.4 Priorité des clés IA : BYOK puis instance
+### 5.4 Clés IA : clé d'instance OpenRouter (BYOK persistant désactivé)
 
-`resolveOpenRouterApiKey` (`lib/ai/providers.ts`) applique un ordre unique :
+Depuis la migration `0106`, `mprojects_api_keys.api_key` ne stocke plus qu'une
+empreinte SHA-256 des clés API **mAI** (`mai-…`) et `getUserApiKey`
+(`lib/db/api-keys.ts`) retourne toujours `null`. Aucun stockage persistant de
+clé OpenRouter personnelle (`sk-or-…`) n'est actif : toutes les requêtes de la
+plateforme utilisent `OPENROUTER_API_KEY` de l'instance.
 
-1. la clé OpenRouter de l'**utilisateur** (`sk-or-…`, BYOK) ;
-2. `OPENROUTER_API_KEY` de l'**instance**, uniquement en l'absence de BYOK.
+`resolveOpenRouterApiKey` (`lib/ai/providers.ts`) conserve toutefois la règle de
+priorité suivante si un appelant interne lui fournit explicitement une clé
+`sk-or-…` :
 
-L'ordre inverse facturait le compte de l'opérateur à la place de l'utilisateur
-qui avait fourni sa clé, et faisait de la clé d'instance un repli silencieux.
+1. la clé OpenRouter explicitement passée en paramètre (`sk-or-…`) ;
+2. `OPENROUTER_API_KEY` de l'instance.
+
 Fournir une clé ne donne **aucun** droit de modèle supplémentaire : le `modelId`
-reste validé contre le catalogue et le forfait du compte en amont. Un compte
-sans droit au modèle est refusé, jamais basculé en silence sur la clé d'instance
-payante.
+reste validé contre le catalogue et le forfait du compte en amont.
 
 ## 6. Base de données
 
@@ -502,14 +509,20 @@ porté contient deux overrides documentés dans `biome.jsonc`.
 
 ## 8.3 Intégration Site Officiel (`/site`)
 
-Le site officiel mAI (`apps/site`) est **porté** au sein de l'application hôte
-sous `/site`. Guide complet: `docs/5-site/INTEGRATION.md`; règles dédiées:
-`docs/5-site/AGENTS.md`.
+Le site officiel mAI vit **directement et uniquement** dans l'application hôte
+sous `/site` (l'ancien arbre autonome `apps/site/` et le doublon
+`apps/site/public/` ont été supprimés). Guide complet: `docs/5-site/INTEGRATION.md`;
+règles dédiées: `docs/5-site/AGENTS.md`.
 
-Cinq règles à ne pas contourner:
+Six règles à ne pas contourner:
 
-- **`components/site/site.css` est généré** (`scripts/build-site-css.mjs`). Ne
-  jamais modifier ce fichier directement.
+- **`components/site/site.css` est généré** (`scripts/build-site-css.mjs`,
+  source: `components/site/globals.source.css` + `components/site/styles/utilities.css`).
+  Ne jamais modifier `site.css` directement.
+- **Contenu & assets uniques**: le Markdown/JSON (docs, news, changelogs, fiches
+  modèles) vit dans `content/site-docs/` (tracé via `outputFileTracingIncludes`
+  dans `next.config.ts`, hors `./docs/**` exclu), et les médias statiques dans
+  `public/site/`.
 - **Tout le site vit sous `.site-root`**, préservant le thème sombre et le
   design achromatique du chat mAI principal.
 - **Les liens et la navigation passent par `components/site/router.tsx`**:
@@ -517,6 +530,15 @@ Cinq règles à ne pas contourner:
 - **SSO transparent**: l'utilisateur authentifié sur mAI est automatiquement
   authentifié sur `/site` via `AuthProvider` (`initialToken`, `initialUser`).
 - **E-mails du Site**: importer `@/lib/site/email`.
+
+> **Applications de bureau & Releases CI**: **mAI Desktop (`apps/desktop`)** est
+> l'unique application de bureau (le paquet autonome `apps/code/packages/desktop`
+> et les jobs `code-windows`/`code-macos`/`code-linux` ont été retirés). mAI
+> Desktop n'embarque que le binaire CLI `mai` (`Resources/cli`) et conserve
+> `local-runtime-view.ts`. La page `/site/downloads` ne référence que mAI
+> Desktop. Dans `.github/workflows/build.yml`, le job `publish` publie les
+> releases stables sur `main` (et tags `v*` sans `-`) et les pré-releases
+> **bêta** sur `canary` (et tags `v*-*`).
 
 ## 8.4 Intégration Blackline (`/blackline`)
 

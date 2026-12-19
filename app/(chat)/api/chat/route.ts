@@ -16,7 +16,7 @@ import { getMaiUser } from "@/lib/auth/session";
 import {
   authenticateChatRequest,
   enforceChatRateLimit,
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
 } from "@/lib/chat/auth";
 import { buildChatContext } from "@/lib/chat/context";
 import { loadMcpContext } from "@/lib/chat/mcp";
@@ -78,6 +78,10 @@ export async function POST(request: Request) {
     return new ChatbotError("bad_request:api").toResponse();
   }
 
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOffToStream = false;
   try {
     const body = requestBody as PostRequestBody & {
       projectId?: string | null;
@@ -101,15 +105,16 @@ export async function POST(request: Request) {
       return new ChatbotError("unauthorized:chat").toResponse();
     }
 
-    // 1. Vérification du quota hebdomadaire sur weekly_usage (S-01)
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    // 1. Réservation atomique du quota hebdomadaire sur weekly_usage (C-19)
+    quotaReservation = await reserveWeeklyTokenQuota({
+      reserveTokens: 1024,
       resetAt: auth.maiUser.resetAt,
       tier: auth.maiUser.tier,
       tokensUsedHint: auth.maiUser.tokensUsed,
       userId: auth.userId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    if (quotaReservation.response) {
+      return quotaReservation.response;
     }
 
     await enforceChatRateLimit(request, auth.userId);
@@ -396,10 +401,12 @@ export async function POST(request: Request) {
           toolsSupported: true,
         };
       },
+      quotaReservation,
       reasoningEffort: resolvedReasoning.effort,
       reasoningSink,
       reasoningSupported,
     });
+    quotaHandedOffToStream = true;
 
     return createChatStreamResponse({
       chatId: ctx.id,
@@ -407,6 +414,9 @@ export async function POST(request: Request) {
       stream,
     });
   } catch (error) {
+    if (!quotaHandedOffToStream) {
+      await quotaReservation?.release();
+    }
     // ChatbotError est historiquement renvoyée sans aucun log : un échec DB
     // (bad_request:database) produisait donc un 400 muet impossible à
     // diagnostiquer. Tracer le code + message sans donnée sensible.
@@ -430,6 +440,10 @@ export async function POST(request: Request) {
       apiCode: "upstream_error",
       messageOverride: MAI_SERVER_DIFFICULTIES_MESSAGE,
     }).toResponse();
+  } finally {
+    if (!quotaHandedOffToStream) {
+      await quotaReservation?.release();
+    }
   }
 }
 

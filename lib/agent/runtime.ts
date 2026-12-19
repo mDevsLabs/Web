@@ -109,6 +109,12 @@ export type AgentStreamParams = {
   modelId: string;
   plan: AgentPlan | null;
   projectId: string | null;
+  /** Réservation atomique du quota hebdomadaire (C-19). */
+  quotaReservation?: {
+    markCommitted: () => void;
+    release: () => Promise<void>;
+    reservedTokens: number;
+  };
   // Niveau réellement transmis au fournisseur. `null` quand le sélecteur est
   // coupé ou que le modèle n'expose aucun niveau contrôlable : dans ce cas on
   // n'envoie rien et le fournisseur applique son propre défaut. À ne pas
@@ -457,6 +463,7 @@ export function createAgentStream(params: AgentStreamParams) {
         },
         onError: async ({ error }) => {
           reasoningWriter?.finish();
+          await params.quotaReservation?.release().catch(() => undefined);
           console.error("Erreur du modèle en mode Agent :", error);
           const userError = formatStreamProviderError(error);
           failure = userError;
@@ -468,7 +475,10 @@ export function createAgentStream(params: AgentStreamParams) {
             chatId: params.chatId,
             idempotencyKey: `agent:${params.runId}:${params.revision ?? 0}`,
             model: params.modelId,
+            onReleaseReservation: params.quotaReservation?.release,
+            onReservationSettled: params.quotaReservation?.markCommitted,
             projectId: params.projectId,
+            reservedTokens: params.quotaReservation?.reservedTokens,
             sessionToken: params.sessionToken,
             usage: usage as {
               inputTokens?: number;

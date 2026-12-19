@@ -30,7 +30,7 @@
     "build:node": "bun run script/build-node.ts",
     "pack": "bun run script/pack.ts",
     "pack:npm": "node ./script/pack-npm.mjs --pack --dry-run",
-    "publish:npm": "node ./script/pack-npm.mjs --publish",
+    "publish": "node ./script/pack-npm.mjs --publish",
     "pack:docker": "chmod +x dist/cli-linux-*-musl/bin/mai && mkdir -p ../../dist/docker && docker buildx build --platform linux/amd64,linux/arm64 --output type=oci,dest=../../dist/docker/mai-image.tar .",
     "dev": "bun run src/index.ts",
     "test": "bun test --timeout 30000 --only-failures --parallel=2 --no-isolate",

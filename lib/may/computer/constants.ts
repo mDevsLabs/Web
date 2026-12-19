@@ -125,6 +125,8 @@ export type MayComputerPublicStatusDTO = {
     startedAt: string | null;
     status: MayComputerSessionStatus;
   } | null;
+  /** État réel de la VM cloud (ex. `running`, `suspended`, `stopped`). */
+  vmStatus?: string | null;
   workspace: {
     fileCount: number;
     lastActivityAt: string | null;

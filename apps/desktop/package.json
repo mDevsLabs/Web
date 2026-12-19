@@ -7,7 +7,7 @@
   "main": "dist/main.js",
   "desktopName": "mai.desktop",
   "homepage": "https://mai-officiel.vercel.app",
-  "packageManager": "pnpm@10.32.1",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=24"
   },
@@ -141,13 +141,6 @@
     "publish": null,
     "forceCodeSigning": false,
     "extraResources": [
-      {
-        "from": "build/code-${arch}",
-        "to": "code",
-        "filter": [
-          "**/*"
-        ]
-      },
       {
         "from": "build/cli-${arch}",
         "to": "cli",

@@ -46,19 +46,6 @@ describe("Page Tarifs (/site/pricing)", () => {
     );
     const paidSection = plansBlock.slice(plansBlock.indexOf("plus: {"));
     expect(paidSection).not.toContain("pluginsMCP");
-
-    const publicPricingSource = readRepoFile("apps/site/app/pricing/page.tsx");
-    expect(publicPricingSource).toContain(
-      'pluginsMCP: "Inclus pour tous les forfaits"'
-    );
-    const publicPlansBlock = publicPricingSource.slice(
-      publicPricingSource.indexOf("const PLANS"),
-      publicPricingSource.indexOf("function PricingContent")
-    );
-    const publicPaidSection = publicPlansBlock.slice(
-      publicPlansBlock.indexOf('id: "plus"')
-    );
-    expect(publicPaidSection).not.toContain("pluginsMCP");
   });
 
   it("renvoie un visiteur vers la connexion de l'hôte avec le retour sur Tarifs", () => {

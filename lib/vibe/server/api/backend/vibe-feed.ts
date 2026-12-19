@@ -762,7 +762,10 @@ export function registerVibeFeedRoutes(
       return c.json({ posts: visible, success: true });
     } catch (err: any) {
       console.error("[Top Posts Error]:", err);
-      return c.json({ posts: [], success: true });
+      return c.json(
+        { error: "Publications populaires temporairement indisponibles." },
+        503
+      );
     }
   };
 

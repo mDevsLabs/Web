@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-const newsRoot = path.join(process.cwd(), "apps", "site", "docs", "news");
+const newsRoot = path.join(process.cwd(), "content", "site-docs", "news");
 
 describe("Actualités du Site — index.json valides", () => {
   const slugs = fs

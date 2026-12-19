@@ -19,6 +19,7 @@ import {
   PRIORITY_LABELS,
   parseCount,
   type SupportServiceDeps,
+  supportOwnerLegacyAllowed,
   UUID_REGEX,
 } from "./mappers";
 
@@ -27,6 +28,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
 
   async function getSupportDashboardData(): Promise<SupportDashboardResult> {
     try {
+      const allowLegacy = supportOwnerLegacyAllowed(actor);
       const [stats, activeRows, historyRows] = await Promise.all([
         computeTicketAggregations(sql, actor),
         actor.isAdmin
@@ -47,7 +49,13 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
                 title, category, project, priority, status, is_archived,
                 created_at, updated_at, resolved_at, archived_at
               FROM support_tickets
-              WHERE (user_id = ${actor.id} OR user_id = ${actor.email} OR user_email = ${actor.email})
+              WHERE (
+                user_id = ${actor.id}
+                OR (
+                  ${allowLegacy}::boolean
+                  AND (user_id = ${actor.email} OR user_email = ${actor.email})
+                )
+              )
                 AND is_archived = FALSE
                 AND status IN ('open', 'in_progress', 'waiting_user', 'reopened')
               ORDER BY updated_at DESC
@@ -71,7 +79,13 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
                 title, category, project, priority, status, is_archived,
                 created_at, updated_at, resolved_at, archived_at
               FROM support_tickets
-              WHERE (user_id = ${actor.id} OR user_id = ${actor.email} OR user_email = ${actor.email})
+              WHERE (
+                user_id = ${actor.id}
+                OR (
+                  ${allowLegacy}::boolean
+                  AND (user_id = ${actor.email} OR user_email = ${actor.email})
+                )
+              )
                 AND is_archived = FALSE
                 AND status NOT IN ('open', 'in_progress', 'waiting_user', 'reopened')
               ORDER BY updated_at DESC
@@ -132,6 +146,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
       const hasSearch = trimmedSearch.length > 0;
       const searchLike = `%${trimmedSearch}%`;
 
+      const allowLegacy = supportOwnerLegacyAllowed(actor);
       const rows = isAdmin
         ? await sql`
             SELECT
@@ -166,7 +181,13 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
               FROM support_ticket_messages m
               WHERE m.ticket_id = t.id
             ) mc ON TRUE
-            WHERE (t.user_id = ${actor.id} OR t.user_id = ${actor.email} OR t.user_email = ${actor.email})
+            WHERE (
+              t.user_id = ${actor.id}
+              OR (
+                ${allowLegacy}::boolean
+                AND (t.user_id = ${actor.email} OR t.user_email = ${actor.email})
+              )
+            )
               AND t.is_archived = ${isArchived}
               AND (${!hasStatus}::boolean OR t.status = ${statusValue})
               AND (${!hasProject}::boolean OR t.project = ${projectValue})
@@ -278,6 +299,7 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
     try {
       const isAdmin = actor.isAdmin;
 
+      const allowLegacy = supportOwnerLegacyAllowed(actor);
       const [agg, breakdownRows, timelineRows] = await Promise.all([
         computeTicketAggregations(sql, actor),
         isAdmin
@@ -304,7 +326,13 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
                 category,
                 COUNT(*)::int AS count
               FROM support_tickets
-              WHERE (user_id = ${actor.id} OR user_id = ${actor.email} OR user_email = ${actor.email})
+              WHERE (
+                user_id = ${actor.id}
+                OR (
+                  ${allowLegacy}::boolean
+                  AND (user_id = ${actor.email} OR user_email = ${actor.email})
+                )
+              )
                 AND is_archived = FALSE
               GROUP BY GROUPING SETS ((project), (priority), (category))
             `,
@@ -325,7 +353,13 @@ export function createSupportReadActions(deps: SupportServiceDeps) {
                 COUNT(*)::int AS total_created,
                 COUNT(*) FILTER (WHERE status IN ('resolved', 'closed'))::int AS total_resolved
               FROM support_tickets
-              WHERE (user_id = ${actor.id} OR user_id = ${actor.email} OR user_email = ${actor.email})
+              WHERE (
+                user_id = ${actor.id}
+                OR (
+                  ${allowLegacy}::boolean
+                  AND (user_id = ${actor.email} OR user_email = ${actor.email})
+                )
+              )
                 AND created_at >= NOW() - INTERVAL '14 days'
               GROUP BY DATE(created_at), TO_CHAR(DATE(created_at), 'DD/MM')
               ORDER BY DATE(created_at) ASC

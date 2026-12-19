@@ -234,6 +234,10 @@ export async function GET(request: Request) {
     {
       executions: executions.flat().map((execution) => ({
         ...execution,
+        error:
+          execution.error === null
+            ? execution.error
+            : String(sanitizeToolPayload(execution.error)),
         input: sanitizeToolPayload(execution.input),
         operationKey: undefined,
         output: sanitizeToolPayload(execution.output),

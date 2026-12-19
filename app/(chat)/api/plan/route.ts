@@ -2,6 +2,7 @@ import { streamText } from "ai";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { resolveBillableTotal } from "@/lib/agent/usage";
+import { fetchUserModels } from "@/lib/ai/models.server";
 import {
   getLanguageModel,
   resolveTierCompatibleModelId,
@@ -17,12 +18,13 @@ import {
   requireAuthenticatedTier,
 } from "@/lib/auth/plan-guard";
 import { getMaiSessionToken } from "@/lib/auth/session";
-import { enforceChatRateLimit, enforceWeeklyTokenQuota } from "@/lib/chat/auth";
+import { enforceChatRateLimit, reserveWeeklyTokenQuota } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
 import { recordTokenUsage, saveChat, saveMessages } from "@/lib/db/queries";
 import { getDb } from "@/lib/db/queries/connection";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { chat } from "@/lib/db/schema";
+import { getProjectAccess } from "@/lib/projects/access";
 import { buildPlanSystemPrompt } from "@/lib/prompts/plan";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { resolveAuthorizedAppTools } from "@/lib/tools-platform/registry";
@@ -61,6 +63,10 @@ export async function POST(request: Request) {
   const tier = guard.tier;
   const sessionToken = (await getMaiSessionToken()) ?? "";
 
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOff = false;
   try {
     const json = await request.json();
     const parsed = planRequestSchema.safeParse(json);
@@ -71,15 +77,56 @@ export async function POST(request: Request) {
     }
 
     await enforceChatRateLimit(request, userId);
-    await enforceWeeklyTokenQuota({ tier, userId });
+    // C-19 : la réponse de quota était auparavant ignorée ! Désormais
+    // réservation atomique fail-closed et retour immédiat si refusé.
+    quotaReservation = await reserveWeeklyTokenQuota({
+      reserveTokens: 1024,
+      tier,
+      userId,
+    });
+    if (quotaReservation.response) {
+      return quotaReservation.response;
+    }
 
     const requestedModel =
       parsed.data.modelId ?? resolveTierCompatibleModelId("mai-2-mini", tier);
-    if (!isModelAllowedForTier(requestedModel, tier)) {
+    // Vérification stricte contre le catalogue réel du compte (comme en Chat) :
+    // un identifiant inconnu ne doit jamais être routé en silence vers OpenRouter.
+    const userModels = await fetchUserModels(user);
+    const requestedCatalogModel = userModels.find(
+      (candidate) =>
+        candidate.id === requestedModel ||
+        candidate.id.toLowerCase() === requestedModel.toLowerCase()
+    );
+    if (
+      !requestedCatalogModel ||
+      !isModelAllowedForTier(requestedCatalogModel.id, tier, {
+        fournisseur: requestedCatalogModel.fournisseur,
+        isFree: requestedCatalogModel.isFree,
+      })
+    ) {
       return errorResponse("model_access_denied", {
         message: "Ce modèle n'est pas accessible avec votre forfait actuel.",
         status: 403,
       });
+    }
+    const effectiveModelId = requestedCatalogModel.id;
+
+    // Vérifier l'appartenance au projet avant de rattacher la conversation ou de
+    // lire le contexte mémoire associé.
+    const requestedProjectId = parsed.data.projectId ?? null;
+    if (requestedProjectId) {
+      const projectAccess = await getProjectAccess({
+        projectId: requestedProjectId,
+        userEmail: user.email,
+        userId,
+      });
+      if (!projectAccess) {
+        return errorResponse("access_denied", {
+          message: "Projet introuvable ou accès refusé.",
+          status: 403,
+        });
+      }
     }
 
     const db = getDb();
@@ -107,7 +154,7 @@ export async function POST(request: Request) {
       await saveChat({
         id: chatId,
         mode: "plan",
-        projectId: parsed.data.projectId ?? null,
+        projectId: requestedProjectId,
         title: parsed.data.prompt.slice(0, 72),
         userId,
         visibility: "private",
@@ -166,7 +213,8 @@ export async function POST(request: Request) {
             .join(", ")}.`
         : null;
 
-    const model = getLanguageModel(requestedModel, {
+    const model = getLanguageModel(effectiveModelId, {
+      fournisseur: requestedCatalogModel.fournisseur,
       sessionToken,
       userId,
     });
@@ -212,11 +260,15 @@ export async function POST(request: Request) {
             chatId,
             chatMode: "plan",
             inputTokens: usage.inputTokens ?? 0,
-            model: requestedModel,
+            model: effectiveModelId,
             outputTokens: usage.outputTokens ?? 0,
+            reservedTokens: quotaReservation?.reservedTokens,
             totalTokens: billable,
             userId,
           }).catch(() => {});
+          quotaReservation?.markCommitted();
+        } else {
+          await quotaReservation?.release();
         }
       },
       prompt: parsed.data.prompt,
@@ -226,13 +278,21 @@ export async function POST(request: Request) {
       }),
     });
 
+    quotaHandedOff = true;
     const response = result.toTextStreamResponse();
     response.headers.set("X-Mai-Plan-Chat-Id", chatId);
     return response;
   } catch (error) {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
     logError("POST /api/plan", error);
     return errorResponse("internal_error", {
       message: "Impossible d'exécuter le mode Plan pour le moment.",
     });
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
   }
 }

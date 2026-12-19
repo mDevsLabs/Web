@@ -15,19 +15,6 @@ const {
   appUrlModulePath
 )) as typeof import("../../apps/desktop/src/app-url");
 
-function createJwt(): string {
-  const encode = (obj: unknown) =>
-    Buffer.from(JSON.stringify(obj), "utf8")
-      .toString("base64")
-      .replace(/\+/g, "-")
-      .replace(/\//g, "_")
-      .replace(/[=]+$/, "");
-  return `${encode({ alg: "HS256", typ: "JWT" })}.${encode({
-    email: "user@mai.fr",
-    exp: Math.floor(Date.now() / 1000) + 3600,
-  })}.sig`;
-}
-
 let tempDir: string | null = null;
 
 afterEach(() => {
@@ -285,37 +272,15 @@ describe("IPC desktop:launch-mai-code et séparation de trustedSender", () => {
     expect(evilAttempt.success).toBe(false);
     expect(cookiesGet).not.toHaveBeenCalled();
 
-    // 3. Sur origine de confiance sans cookie local, n'effectue jamais de repli cookies.get({}).
+    // 3. Sur origine de confiance, redirige vers mAI CLI embarqué sans jamais appeler cookies.get({}).
     mainWin.webContents.mainFrame.url = OFFICIAL_APP_ORIGIN;
-    const missingCookie = await launchMaiCodeHandler({
+    const trustedAttempt = await launchMaiCodeHandler({
       sender: mainWin.webContents,
       senderFrame: mainWin.webContents.mainFrame,
     });
-    expect(missingCookie.success).toBe(false);
-    expect(cookiesGet).toHaveBeenCalledTimes(1);
-    expect(cookiesGet).toHaveBeenCalledWith({ url: OFFICIAL_APP_ORIGIN });
+    expect(trustedAttempt.success).toBe(true);
+    expect(cookiesGet).not.toHaveBeenCalled();
     expect(cookiesGet).not.toHaveBeenCalledWith({});
-
-    // 4. Avec cookie valide sur l'origine de confiance, transmet le jeton à mAI Code sans cookies.get({}).
-    cookiesGet.mockClear();
-    const jwt = createJwt();
-    cookiesGet.mockResolvedValueOnce([
-      { name: "mai_session_token", value: jwt },
-    ]);
-    const okAttempt = await launchMaiCodeHandler(
-      {
-        sender: mainWin.webContents,
-        senderFrame: mainWin.webContents.mainFrame,
-      },
-      { workspacePath: "/tmp/ws" }
-    );
-    expect(okAttempt).toEqual({ success: true });
-    expect(cookiesGet).toHaveBeenCalledTimes(1);
-    expect(cookiesGet).toHaveBeenCalledWith({ url: OFFICIAL_APP_ORIGIN });
-    expect(cookiesGet).not.toHaveBeenCalledWith({});
-    expect(launchCode).toHaveBeenCalledWith({
-      sessionToken: jwt,
-      workspacePath: "/tmp/ws",
-    });
+    expect(launchCode).not.toHaveBeenCalled();
   });
 });

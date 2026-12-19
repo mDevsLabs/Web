@@ -23,6 +23,9 @@ export async function enregistrerUsageCoach(params: {
   usageEventKey: string;
   userEmail?: string | null;
   userId: string;
+  reservedTokens?: number;
+  onReleaseReservation?: () => Promise<void>;
+  onReservationSettled?: () => void;
 }) {
   const inputTokens =
     params.usage.inputTokens ?? params.usage.promptTokens ?? 0;
@@ -36,6 +39,9 @@ export async function enregistrerUsageCoach(params: {
     totalTokens: params.usage.totalTokens ?? 0,
   });
   if (totalTokens <= 0) {
+    if (params.onReleaseReservation) {
+      await params.onReleaseReservation().catch(() => undefined);
+    }
     return;
   }
   await recordTokenUsage({
@@ -47,8 +53,10 @@ export async function enregistrerUsageCoach(params: {
     model: params.model,
     outputTokens,
     reasoningTokens,
+    reservedTokens: params.reservedTokens,
     totalTokens,
     userEmail: params.userEmail,
     userId: params.userId,
   });
+  params.onReservationSettled?.();
 }

@@ -1,13 +1,13 @@
 # Architecture & Guide d'Intégration — Site Officiel (`5-site`)
 
-Ce document décrit en détail l'intégration technique de l'application vitrine `apps/site` dans l'application unifiée mAI Web.
+Ce document décrit l'intégration technique du Site officiel mAI au sein de l'application unifiée mAI Web (l'ancien arbre autonome `apps/site/` a été supprimé).
 
 ---
 
 ## 1. Vue d'Ensemble & Objectifs
 
 L'application `apps/site` était initialement une application Next.js autonome.
-Elle a été portée au sein de la racine mAI Web selon les principes établis pour **Vibe** (`docs/2-vibe/`):
+Elle est désormais intégrée en source unique dans la racine mAI Web selon les principes établis pour **Vibe** (`docs/2-vibe/`):
 1. **Zéro régression sur l'hôte**: L'accès à la racine `/` reste strictly dédié au chat principal mAI.
 2. **Accessibilité fluide**: Une entrée dédiée « Site officiel» figure dans la barre latérale [`AppSidebar`](file:///C:/Users/maria/Desktop/MATHIAS/Dossiers%20Mathias/mCompany/mAI%20Web/components/chat/app-sidebar.tsx).
 3. **Isolation visuelle**: Styles scopés sous `.site-root` via PostCSS dans [`components/site/site.css`](file:///C:/Users/maria/Desktop/MATHIAS/Dossiers%20Mathias/mCompany/mAI%20Web/components/site/site.css).
@@ -37,8 +37,11 @@ app/(chat)/
 │ └── support/ # Assistance et contact (/site/support)
 └── api/site/ # 26 routes API dédiées (clés, modèles, newsletter...)
 components/site/ # Composants UI, Navigation, CommandMenu, Header, Footer
+├── globals.source.css # Feuille CSS source (compilée vers site.css)
+└── styles/utilities.css # Utilitaires importés par globals.source.css
+content/site-docs/ # Documentation, actualités, changelogs et fiches modèles
 lib/site/ # Logique métier, données de catalogue, adaptateur email
-public/site/ # Assets statiques optimisés (logos, icônes, illustrations)
+public/site/ # Assets statiques uniques (logos, icônes, illustrations, PDF)
 scripts/
 └── build-site-css.mjs # Script de compilation PostCSS ré-ancrant sous.site-root
 ```
@@ -47,7 +50,7 @@ scripts/
 
 ## 3. Pipeline de Compilation CSS
 
-Le script [`scripts/build-site-css.mjs`](file:///C:/Users/maria/Desktop/MATHIAS/Dossiers%20Mathias/mCompany/mAI%20Web/scripts/build-site-css.mjs) prend en entrée `apps/site/app/globals.css` et génère [`components/site/site.css`](file:///C:/Users/maria/Desktop/MATHIAS/Dossiers%20Mathias/mCompany/mAI%20Web/components/site/site.css):
+Le script [`scripts/build-site-css.mjs`](../../scripts/build-site-css.mjs) prend en entrée `components/site/globals.source.css` (et `components/site/styles/utilities.css`) et génère [`components/site/site.css`](../../components/site/site.css):
 - Les règles `@layer`, variables de thème et classes utilitaires sont encapsulées sous `.site-root`.
 - Les sélecteurs globaux (`body`, `html`) sont réécrits en `.site-root`.
 - Les `@keyframes` sont préservées pour les animations de l'interface.
@@ -84,9 +87,8 @@ Le dépôt ne possède qu'**un** workflow, [`.github/workflows/build.yml`](file:
 
 Le Site est néanmoins construit et vérifié, par deux chemins:
 
-- **La feuille de style** est régénérée par `node scripts/build-site-css.mjs`, appelée au début du script `build` de la racine. Le job `deploy-vercel` exécute `pnpm run build`: une modification de `apps/site/app/globals.css` se répercute donc dans l'artefact déployé.
-- **Le code porté** (`components/site/`, `lib/site/`, `app/(chat)/site/`, `app/(chat)/api/site/`) est compilé, typechecké et testé comme le reste de l'application: `tsconfig.json` l'inclut, `biome.jsonc` le lint, et le collecteur de Vitest (`lib/**/*.test.ts`, `app/**/*.test.ts`, `tests/unit/**/*.test.ts`) atteint `tests/unit/site-*.test.ts`.
-
-Seul le **code source** de `apps/site/` est hors du typecheck et du lint racine: `tsconfig.json` exclut `apps`, et `biome.jsonc` exclut `!apps`. Une erreur dans `apps/site/` ne lève donc aucun signal tant qu'elle n'atteint pas une source lue par l'hôte (`app/globals.css`, `docs/news/`, `docs/documentation/`, `docs/*/changelog/`).
+- **La feuille de style** est régénérée par `node scripts/build-site-css.mjs`, appelée au début du script `build` de la racine. Le job `deploy-vercel` exécute `pnpm run build`: une modification de `components/site/globals.source.css` se répercute donc dans l'artefact déployé.
+- **Le code intégré** (`components/site/`, `lib/site/`, `app/(chat)/site/`, `app/(chat)/api/site/`) est compilé, typechecké et testé comme le reste de l'application: `tsconfig.json` l'inclut, `biome.jsonc` le lint (sauf les fichiers CSS source/générés exclus), et le collecteur de Vitest (`lib/**/*.test.ts`, `app/**/*.test.ts`, `tests/unit/**/*.test.ts`) atteint `tests/unit/site-*.test.ts`.
+- **Les données éditoriales** (`content/site-docs/`) sont validées avant build par `node scripts/validate-site-news.mjs` et tracées par `outputFileTracingIncludes` dans `next.config.ts`.
 
 > Le filtre `blackline:` du même workflow est, lui, déclaré mais **consommé par aucun job**: la sortie `changes.outputs.blackline` n'est lue nulle part. Le jeu est bien construit, mais comme effet de bord de `pnpm run build`.

@@ -1,6 +1,7 @@
 import { jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { unstable_rethrow } from "next/navigation";
+import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import {
   evaluateSessionAuthority,
   invalidateAccountState,
@@ -341,6 +342,7 @@ export async function removeMaiSessionToken() {
   const token = readMaiSessionCookie(cookieStore);
   if (token) {
     userCache.delete(token);
+    invalidateSettingsCache(token);
     markMaiSessionRevoked(token);
     await revokeSessionInRedis(token);
   }
@@ -354,6 +356,7 @@ export async function removeMaiSessionToken() {
 // mémoire est jetée pour que la prochaine requête relise l'amont.
 export function invalidateMaiUserCache(token: string): void {
   userCache.delete(token);
+  invalidateSettingsCache(token);
 }
 
 /**
@@ -373,6 +376,7 @@ export async function invalidateMaiUserSessions(
     if (entry.userId === userId) {
       userCache.delete(token);
       if (token !== options?.keepToken) {
+        invalidateSettingsCache(token);
         markMaiSessionRevoked(token);
       }
     }

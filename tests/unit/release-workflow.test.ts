@@ -23,9 +23,6 @@ const REQUIRED_PUBLISH_NEEDS = [
   "build-ios",
   "code-check",
   "cli-build",
-  "code-windows",
-  "code-macos",
-  "code-linux",
 ] as const;
 
 type JobResult = "success" | "failure" | "cancelled" | "skipped";
@@ -39,7 +36,9 @@ type SimulatedPublishContext = {
 
 function evaluatePublishCondition(ctx: SimulatedPublishContext): boolean {
   const refApproved =
-    ctx.ref === "refs/heads/main" || ctx.ref.startsWith("refs/tags/v");
+    ctx.ref === "refs/heads/main" ||
+    ctx.ref === "refs/heads/canary" ||
+    ctx.ref.startsWith("refs/tags/v");
   const triggerApproved =
     (ctx.eventName === "push" && refApproved) ||
     (ctx.eventName === "workflow_dispatch" &&
@@ -142,7 +141,16 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
         needs: allSuccessNeeds(),
         ref: "refs/heads/canary",
       })
-    ).toBe(false);
+    ).toBe(true);
+
+    expect(
+      evaluatePublishCondition({
+        eventName: "workflow_dispatch",
+        needs: allSuccessNeeds(),
+        publishReleaseInput: true,
+        ref: "refs/heads/canary",
+      })
+    ).toBe(true);
 
     expect(
       evaluatePublishCondition({
@@ -228,7 +236,7 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     expect(yaml).not.toContain("require('../../../package.json')");
 
     const cliBuildStart = yaml.indexOf("\n  cli-build:");
-    const cliBuildEnd = yaml.indexOf("\n  code-windows:");
+    const cliBuildEnd = yaml.indexOf("\n  publish:");
     const cliBuild = yaml.slice(cliBuildStart, cliBuildEnd);
     expect(cliBuild).toContain("--cpu=x64 --cpu=arm64");
 
@@ -312,7 +320,7 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     expect(mobileAndroid).toContain("- name: Upload APK – Debug");
   });
 
-  it("compile toujours mAI Code, mAI CLI et Desktop sans filtre de chemins ni blocage par les autres jobs", () => {
+  it("compile toujours mAI CLI et Desktop sans filtre de chemins ni blocage par les autres jobs", () => {
     const jobSection = (jobName: string, nextJobName: string) => {
       const start = yaml.indexOf(`\n  ${jobName}:`);
       const end = yaml.indexOf(`\n  ${nextJobName}:`);
@@ -333,10 +341,7 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
     for (const [job, next] of [
       ["desktop", "mobile-android"],
       ["code-check", "cli-build"],
-      ["cli-build", "code-windows"],
-      ["code-windows", "code-macos"],
-      ["code-macos", "code-linux"],
-      ["code-linux", "publish"],
+      ["cli-build", "publish"],
     ] as const) {
       const section = jobSection(job, next);
       expect(section).not.toMatch(/^\s+needs:/m);

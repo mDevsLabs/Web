@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
 import { errorResponse } from "@/lib/api/error-response";
-import { isAdminUser } from "@/lib/auth/admin-policy";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { getMaiUserStrict } from "@/lib/auth/session";
 import { verifyCronAuth } from "@/lib/security/timing";
 
@@ -32,7 +32,7 @@ async function isAuthorized(request: Request): Promise<boolean> {
   if (!user) return false;
   // Même identité canonique que `requireUser` : l'ID, à défaut l'adresse.
   const userId = user.id || user.email;
-  return isAdminUser({ email: user.email, userId });
+  return isResolvedAdminUser({ email: user.email, userId });
 }
 
 export async function POST(request: Request) {

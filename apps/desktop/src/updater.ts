@@ -332,15 +332,27 @@ export const INSTALLER_MANIFEST_NAME = "installer-manifest.json";
 export const INSTALLER_MANIFEST_SIG_NAME = "installer-manifest.json.sig";
 
 /**
- * Clé publique Ed25519 épinglée pour vérifier la signature détachée de
- * `installer-manifest.json` lorsqu'elle est fournie au build/runtime.
- * Sans clé épinglée configurée, la vérification de signature ne peut pas être
- * imposée localement et dépend du secret CI `MAI_MANIFEST_PUBLIC_KEY_PEM`.
+ * Clé publique Ed25519 épinglée (format PEM SPKI) obligatoire pour vérifier la
+ * signature détachée de `installer-manifest.json` (C-09).
+ * Rejette toute clé absente, malformée ou d'un algorithme autre qu'Ed25519.
  */
 export function resolvePinnedManifestPublicKey(): string | null {
   const raw = process.env.MAI_MANIFEST_PUBLIC_KEY_PEM?.trim();
-  return raw && raw.includes("BEGIN PUBLIC KEY") ? raw : null;
+  if (!raw || !raw.includes("BEGIN PUBLIC KEY")) return null;
+  try {
+    const keyObject = crypto.createPublicKey({
+      format: "pem",
+      key: raw,
+      type: "spki",
+    });
+    if (keyObject.asymmetricKeyType !== "ed25519") return null;
+    return raw;
+  } catch {
+    return null;
+  }
 }
+
+const ED25519_SIGNATURE_B64_RE = /^[A-Za-z0-9+/]{86}==$/;
 
 export function verifyInstallerManifestSignature(
   manifestText: string,
@@ -348,12 +360,20 @@ export function verifyInstallerManifestSignature(
   publicKeyPem: string
 ): boolean {
   try {
-    const signature = Buffer.from(signatureBase64.trim(), "base64");
+    const normalizedSig = signatureBase64.replace(/\s+/g, "");
+    if (!ED25519_SIGNATURE_B64_RE.test(normalizedSig)) return false;
+    const signature = Buffer.from(normalizedSig, "base64");
     if (signature.length !== 64) return false;
+    const keyObject = crypto.createPublicKey({
+      format: "pem",
+      key: publicKeyPem.trim(),
+      type: "spki",
+    });
+    if (keyObject.asymmetricKeyType !== "ed25519") return false;
     return crypto.verify(
       null,
       Buffer.from(manifestText, "utf8"),
-      publicKeyPem,
+      keyObject,
       signature
     );
   } catch {
@@ -565,52 +585,58 @@ export async function checkForUpdates(): Promise<UpdateCheckResult> {
       };
     }
 
-    // C-09 : si une clé publique Ed25519 est épinglée, exiger la signature
-    // détachée du manifeste en fail-closed avant d'accepter tout binaire.
+    // C-09 : exiger systématiquement une clé publique Ed25519 valide ET la
+    // signature détachée du manifeste (échec fermé si la clé ou le .sig manque).
     const pinnedManifestKey = resolvePinnedManifestPublicKey();
-    if (pinnedManifestKey) {
-      const sigAsset = (release.assets || []).find(
-        (a) => a.name === INSTALLER_MANIFEST_SIG_NAME
-      );
-      if (!sigAsset || !isAllowedInstallerUrl(sigAsset.browser_download_url)) {
-        return {
-          hasUpdate: false,
-          currentVersion,
-          error:
-            "Release non vérifiable : signature du manifeste d'intégrité absente.",
-        };
+    if (!pinnedManifestKey) {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : clé publique de signature du manifeste absente ou invalide.",
+      };
+    }
+    const sigAsset = (release.assets || []).find(
+      (a) => a.name === INSTALLER_MANIFEST_SIG_NAME
+    );
+    if (!sigAsset || !isAllowedInstallerUrl(sigAsset.browser_download_url)) {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : signature du manifeste d'intégrité absente.",
+      };
+    }
+    let sigText: string;
+    try {
+      const sigResponse = await fetch(sigAsset.browser_download_url, {
+        headers: { "User-Agent": "mAI-Desktop" },
+      });
+      if (!sigResponse.ok) {
+        throw new Error(`HTTP ${sigResponse.status}`);
       }
-      let sigText: string;
-      try {
-        const sigResponse = await fetch(sigAsset.browser_download_url, {
-          headers: { "User-Agent": "mAI-Desktop" },
-        });
-        if (!sigResponse.ok) {
-          throw new Error(`HTTP ${sigResponse.status}`);
-        }
-        sigText = await sigResponse.text();
-      } catch {
-        return {
-          hasUpdate: false,
-          currentVersion,
-          error:
-            "Release non vérifiable : signature du manifeste d'intégrité illisible.",
-        };
-      }
-      if (
-        !verifyInstallerManifestSignature(
-          manifestText,
-          sigText,
-          pinnedManifestKey
-        )
-      ) {
-        return {
-          hasUpdate: false,
-          currentVersion,
-          error:
-            "Release non vérifiable : signature du manifeste d'intégrité invalide.",
-        };
-      }
+      sigText = await sigResponse.text();
+    } catch {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : signature du manifeste d'intégrité illisible.",
+      };
+    }
+    if (
+      !verifyInstallerManifestSignature(
+        manifestText,
+        sigText,
+        pinnedManifestKey
+      )
+    ) {
+      return {
+        hasUpdate: false,
+        currentVersion,
+        error:
+          "Release non vérifiable : signature du manifeste d'intégrité invalide.",
+      };
     }
 
     const entry = manifest.get(asset.name);

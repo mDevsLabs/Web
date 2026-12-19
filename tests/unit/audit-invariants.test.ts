@@ -13,16 +13,6 @@ function read(relative: string): string {
  * Les comportements purs sont testés dans les fichiers dédiés.
  */
 describe("Invariants d'audit — chemins serveur", () => {
-  it("la gestion des clés API stocke une empreinte sans exposer le secret", () => {
-    const manager = read("apps/site/lib/api-key-manager.ts");
-    // La clé créée est stockée sous forme d'empreinte, avec sa référence
-    // publique — jamais le secret.
-    expect(manager).toMatch(
-      /VALUES \(\$\{userId\}, \$\{hash\}, \$\{prefix\}, \$\{last4\}/
-    );
-    expect(manager).not.toMatch(/OR k\.api_key = \$\{cleanedKey\}/);
-  });
-
   it("le contournement de maintenance est fail-closed et comparé à temps constant", () => {
     const bypass = read("lib/maintenance/maintenance-bypass.ts");
     expect(bypass).not.toContain("mai-maintenance-internal-hmac-key");

@@ -4,7 +4,7 @@
  * CONSTRUCTION DE LA FEUILLE DE STYLE SITE POUR L'HÔTE mAI
  * ============================================================================
  *
- * Scoping strict de apps/site/app/globals.css sous `.site-root`:
+ * Scoping strict de components/site/globals.source.css sous `.site-root`:
  * 1. Retire `@import "tailwindcss"` et `@plugin` (l'hôte fournit Tailwind v4).
  * 2. Extrait `@theme` et `@utility` vers des classes et variables CSS sous `.site-root`.
  * 3. Re-ancre tous les sélecteurs de règles sous `.site-root` (:root, html, body ->.site-root).
@@ -26,7 +26,7 @@ function inlineLocalCssImports(filePath, seen = new Set()) {
 }
 
 const RACINE = resolve(import.meta.dirname, "..");
-const SOURCE = resolve(RACINE, "apps/site/app/globals.css");
+const SOURCE = resolve(RACINE, "components/site/globals.source.css");
 const SORTIE = resolve(RACINE, "components/site/site.css");
 const PORTEUR = ".site-root";
 
@@ -346,7 +346,7 @@ async function compiler() {
 
   // En-tête explicite
   const entete =
-    "/**\n * FEUILLE DE STYLE SITE PORTÉE — GÉNÉRÉE AUTOMATIQUEMENT\n * Source: apps/site/app/globals.css\n * Script: scripts/build-site-css.mjs\n * NE PAS ÉDITER À LA MAIN — relancer le script après toute modification.\n */\n\n";
+    "/**\n * FEUILLE DE STYLE SITE PORTÉE — GÉNÉRÉE AUTOMATIQUEMENT\n * Source: components/site/globals.source.css\n * Script: scripts/build-site-css.mjs\n * NE PAS ÉDITER À LA MAIN — relancer le script après toute modification.\n */\n\n";
 
   writeFileSync(SORTIE, entete + resultat.css, "utf8");
   console.log(` Feuille de style Site générée avec succès: ${SORTIE}`);

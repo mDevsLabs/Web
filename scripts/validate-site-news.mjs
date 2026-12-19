@@ -11,7 +11,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const newsDir = path.join(root, "apps", "site", "docs", "news");
+const newsDir = path.join(root, "content", "site-docs", "news");
 
 function fail(message) {
   console.error(`[site-news] ${message}`);

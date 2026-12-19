@@ -660,9 +660,15 @@ export async function completeToolExecution({
       .set({
         ...(approvalStatus === undefined ? {} : { approvalStatus }),
         ...(durationMs === undefined ? {} : { durationMs }),
-        ...(error === undefined ? {} : { error }),
+        ...(error === undefined
+          ? {}
+          : {
+              error: error === null ? null : String(sanitizeToolPayload(error)),
+            }),
         ...(errorCategory === undefined ? {} : { errorCategory }),
-        ...(output === undefined ? {} : { output: output as never }),
+        ...(output === undefined
+          ? {}
+          : { output: sanitizeToolPayload(output) as never }),
         ...(retryable === undefined ? {} : { retryable }),
         completedAt: new Date(),
         status,

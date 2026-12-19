@@ -309,6 +309,8 @@ const REQUIRED_COLUMNS = [
   { column: "questions", table: "UserForm" },
   { column: "isActive", table: "UserForm" },
   { column: "agentApprovalRequired", table: "user_notification_prefs" },
+  // Migration 0138 : version en attente de revue admin sur App (séparée de publishedVersion).
+  { column: "pendingVersion", table: "App" },
   // Migration 0063 : notifications unifiées. Sans `origin`, la réplication
   // ne sait pas de quelle application vient un événement.
   { column: "origin", table: "Notification" },

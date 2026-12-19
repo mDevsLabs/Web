@@ -16,7 +16,7 @@ import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
@@ -75,6 +75,10 @@ export type SummaryMessage = {
 };
 
 export async function POST(request: Request) {
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOff = false;
   try {
     // S-03 : toute synthèse (et outil webSearch sous-jacent) exige une session
     // vérifiée et un contrôle de quota/débit avant tout appel modèle ou outil.
@@ -106,14 +110,16 @@ export async function POST(request: Request) {
     }
     const effectiveTier = tierResult.tier;
 
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    const quotaCheck = await reserveWeeklyTokenQuota({
+      reserveTokens: 1024,
       resetAt: session.user.resetAt,
       tier: effectiveTier,
       tokensUsedHint: session.user.tokensUsed,
       userId: session.userId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    quotaReservation = quotaCheck;
+    if (quotaCheck.response) {
+      return quotaCheck.response;
     }
 
     const body = await request.json().catch(() => ({}));
@@ -328,16 +334,20 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
               model: modelId,
               outputTokens,
               reasoningTokens,
+              reservedTokens: quotaReservation?.reservedTokens,
               totalTokens,
               userEmail: session.user?.email,
               userId: session.userId,
             });
+            quotaReservation?.markCommitted();
           } catch (dbErr) {
             console.warn(
               "[mAI-Search-Summary] Erreur d'enregistrement local du token usage:",
               dbErr
             );
           }
+        } else {
+          await quotaReservation?.release();
         }
 
         // La synthèse et la réflexion sont écrites après la lecture du flux :
@@ -449,6 +459,7 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
           send({ sources: finalSources, type: "sources" });
           send({ type: "done" });
         } catch (streamError) {
+          await quotaReservation?.release();
           const requestId = randomUUID();
           console.error(
             `[mAI-Search-Summary] requestId=${requestId} Erreur de flux:`,
@@ -459,11 +470,13 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
             type: "error",
           });
         } finally {
+          await quotaReservation?.release();
           controller.close();
         }
       },
     });
 
+    quotaHandedOff = true;
     return new Response(stream, {
       headers: {
         "Cache-Control": "no-cache, no-transform",
@@ -472,6 +485,9 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
       },
     });
   } catch (error: unknown) {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
     const requestId = randomUUID();
     console.error(
       `[mAI-Search-Summary] requestId=${requestId} Erreur:`,
@@ -484,5 +500,9 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
       },
       { status: 500 }
     );
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
   }
 }

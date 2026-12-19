@@ -124,18 +124,82 @@ export async function getSkillById({
   return result ?? null;
 }
 
+/**
+ * Projection publique d'un Skill partagé : liste blanche stricte.
+ *
+ * Exclut volontairement `userId` (qui peut contenir un e-mail historique),
+ * `mcpServerIds`, `mcpToolFilter`, `templateId`, `pinned`, `isEnabled`,
+ * `usageCount` et `lastUsedAt`.
+ */
+export type PublicSkillDto = {
+  color: string | null;
+  createdAt: Date;
+  description: string | null;
+  icon: string | null;
+  id: string;
+  instructions: string;
+  isPublic: boolean;
+  name: string;
+  parameters: Skill["parameters"];
+  shareId: string | null;
+  tags: Skill["tags"];
+  tools: Skill["tools"];
+  updatedAt: Date;
+  version: string | null;
+};
+
+export function toPublicSkillDto(
+  row: Partial<Skill> &
+    Pick<
+      Skill,
+      "id" | "name" | "instructions" | "isPublic" | "createdAt" | "updatedAt"
+    >
+): PublicSkillDto {
+  return {
+    color: row.color ?? null,
+    createdAt: row.createdAt,
+    description: row.description ?? null,
+    icon: row.icon ?? null,
+    id: row.id,
+    instructions: row.instructions,
+    isPublic: row.isPublic,
+    name: row.name,
+    parameters: row.parameters ?? [],
+    shareId: row.shareId ?? null,
+    tags: row.tags ?? [],
+    tools: row.tools ?? [],
+    updatedAt: row.updatedAt,
+    version: row.version ?? null,
+  };
+}
+
 export async function getPublicSkillByShareId({
   shareId,
 }: {
   shareId: string;
-}): Promise<Skill | null> {
+}): Promise<PublicSkillDto | null> {
   // Lecture HTTP isolée sans pool TCP persistant.
   const database = getHttpDb();
   const [result] = await database
-    .select()
+    .select({
+      color: skill.color,
+      createdAt: skill.createdAt,
+      description: skill.description,
+      icon: skill.icon,
+      id: skill.id,
+      instructions: skill.instructions,
+      isPublic: skill.isPublic,
+      name: skill.name,
+      parameters: skill.parameters,
+      shareId: skill.shareId,
+      tags: skill.tags,
+      tools: skill.tools,
+      updatedAt: skill.updatedAt,
+      version: skill.version,
+    })
     .from(skill)
     .where(and(eq(skill.shareId, shareId), eq(skill.isPublic, true)));
-  return result ?? null;
+  return result ? toPublicSkillDto(result) : null;
 }
 
 type CreateSkillInput = {

@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { getClientIp } from "@/lib/net/client-ip";
 import {
   creerClasse,
   creerDevoirClasse,
@@ -14,7 +16,10 @@ import {
 import { origineConfiance } from "@/lib/quizzly/http";
 import { SCHOOL_YEARS } from "@/lib/quizzly/program";
 import { answerSchema } from "@/lib/quizzly/schema";
-import { checkKeyedRateLimit } from "@/lib/ratelimit";
+import {
+  checkKeyedRateLimit,
+  RateLimitUnavailableError,
+} from "@/lib/ratelimit";
 
 const postSchema = z.discriminatedUnion("action", [
   z
@@ -27,7 +32,7 @@ const postSchema = z.discriminatedUnion("action", [
   z
     .object({
       action: z.literal("join"),
-      inviteCode: z.string().trim().min(3).max(16),
+      inviteCode: z.string().trim().min(3).max(32),
     })
     .strict(),
   z
@@ -110,16 +115,51 @@ export async function POST(request: Request) {
     );
   }
   if (data.action === "join") {
-    const rl = await checkKeyedRateLimit({
-      key: `quizzly:classroom-join:${session.userId}`,
-      limit: 10,
-      scope: "quizzly-invite",
-      windowSeconds: 300,
-    });
-    if (!rl.allowed) {
-      return errorResponse("rate_limited", {
-        message: "Trop de tentatives de code de classe. Réessayez plus tard.",
-      });
+    const ip = getClientIp(request.headers) ?? "unknown";
+    const codeHash = createHash("sha256")
+      .update(data.inviteCode.trim().toUpperCase())
+      .digest("hex")
+      .slice(0, 32);
+    try {
+      const checks = await Promise.all([
+        checkKeyedRateLimit({
+          critical: true,
+          key: `quizzly:classroom-join:user:${session.userId}`,
+          limit: 10,
+          scope: "quizzly-invite",
+          windowSeconds: 300,
+        }),
+        checkKeyedRateLimit({
+          critical: true,
+          key: `quizzly:classroom-join:ip:${ip}`,
+          limit: 20,
+          scope: "quizzly-invite",
+          windowSeconds: 300,
+        }),
+        checkKeyedRateLimit({
+          critical: true,
+          key: `quizzly:classroom-join:code:${codeHash}`,
+          limit: 30,
+          scope: "quizzly-invite",
+          windowSeconds: 300,
+        }),
+      ]);
+      const denied = checks.find((rl) => !rl.allowed);
+      if (denied && !denied.allowed) {
+        const res = errorResponse("rate_limited", {
+          message: "Trop de tentatives de code de classe. Réessayez plus tard.",
+        });
+        res.headers.set("Retry-After", String(denied.retryAfterSeconds));
+        return res;
+      }
+    } catch (err) {
+      if (err instanceof RateLimitUnavailableError) {
+        return errorResponse("service_unavailable", {
+          message:
+            "Vérification anti-abus indisponible. Réessayez dans quelques minutes.",
+        });
+      }
+      throw err;
     }
     const res = await rejoindreClasse(session.userId, data.inviteCode);
     if (!res.ok) {

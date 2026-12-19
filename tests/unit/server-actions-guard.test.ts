@@ -10,7 +10,7 @@
  * listées : une nouvelle action doit être gardée ou ajoutée ici en connaissance
  * de cause.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -22,11 +22,6 @@ const SERVER_ACTION_FILES = [
   "app/(chat)/site/actions/admin-users.ts",
   "app/(chat)/site/actions/image-usage.ts",
   "app/(chat)/site/actions/support.ts",
-  "apps/site/app/actions/admin-users.ts",
-  "apps/site/app/actions/api-keys.ts",
-  "apps/site/app/actions/api-stats.ts",
-  "apps/site/app/actions/image-usage.ts",
-  "apps/site/app/actions/support.ts",
 ];
 
 // Actions sans donnée de compte à protéger, ou parcours d'authentification
@@ -64,10 +59,7 @@ function exportedActions(file: string): ActionExport[] {
 
 describe("BUG-H03 — inventaire des Server Actions", () => {
   it("purgeInactiveTickets n'est plus exportée par les fichiers use server", () => {
-    for (const file of [
-      "app/(chat)/site/actions/support.ts",
-      "apps/site/app/actions/support.ts",
-    ]) {
+    for (const file of ["app/(chat)/site/actions/support.ts"]) {
       const source = readFileSync(path.join(ROOT, file), "utf8");
       expect(source, file).not.toContain(
         "export async function purgeInactiveTickets"
@@ -99,9 +91,6 @@ describe("BUG-H03 — inventaire des Server Actions", () => {
   });
 
   it("les fichiers inventoriés commencent bien par use server", () => {
-    expect(existsSync(path.join(ROOT, "apps/site/app/actions/resets.ts"))).toBe(
-      false
-    );
     for (const file of SERVER_ACTION_FILES) {
       const source = readFileSync(path.join(ROOT, file), "utf8");
       expect(source.trimStart().startsWith('"use server";'), file).toBe(true);

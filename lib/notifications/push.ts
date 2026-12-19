@@ -11,7 +11,8 @@ import {
   redactPushEndpoint,
   type ValidatedPushSubscription,
 } from "@/lib/notifications/push-crypto";
-import { safeExternalUrl } from "@/lib/web/ssrf";
+import { safeFetchText } from "@/lib/web/safe-fetch";
+import { validateAndResolveUrl } from "@/lib/web/ssrf";
 
 /**
  * Transport Web Push serveur (RFC 8291/8292).
@@ -24,6 +25,7 @@ import { safeExternalUrl } from "@/lib/web/ssrf";
  */
 
 const PUSH_TIMEOUT_MS = 5000;
+const PUSH_MAX_RESPONSE_BYTES = 4096;
 
 function pushSubscriptionContext(userId: string): string {
   return `push-sub:${userId}`;
@@ -124,6 +126,7 @@ export async function sendWebPushToUser(params: {
   fetchImpl?: typeof fetch;
   isGhostMode?: boolean;
   link?: string | null;
+  resolver?: (hostname: string) => Promise<string[]>;
   title: string;
   userId: string;
 }): Promise<{ disabled: number; failed: number; sent: number }> {
@@ -159,7 +162,6 @@ export async function sendWebPushToUser(params: {
     title: params.title.slice(0, 100),
   });
 
-  const doFetch = params.fetchImpl ?? fetch;
   let sent = 0;
   let disabled = 0;
   let failed = 0;
@@ -167,11 +169,6 @@ export async function sendWebPushToUser(params: {
   await Promise.all(
     subs.map(async (sub) => {
       try {
-        const checked = safeExternalUrl(sub.endpoint);
-        if (checked.url?.protocol !== "https:") {
-          failed += 1;
-          return;
-        }
         const rawKeys = decrypt(
           sub.keysEncrypted,
           pushSubscriptionContext(params.userId)
@@ -193,41 +190,88 @@ export async function sendWebPushToUser(params: {
           subject: vapid.subject,
         });
 
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), PUSH_TIMEOUT_MS);
-        try {
-          const response = await doFetch(sub.endpoint, {
+        const requestHeaders: Record<string, string> = {
+          Authorization: authHeader,
+          "Content-Encoding": "aes128gcm",
+          "Content-Type": "application/octet-stream",
+          TTL: "3600",
+        };
+
+        let status: number | undefined;
+        let ok = false;
+
+        if (params.fetchImpl) {
+          // Même avec un transport injecté (tests), on valide la résolution DNS
+          // avant tout appel sortant pour empêcher les régressions SSRF.
+          const resolved = await validateAndResolveUrl(sub.endpoint, {
+            resolver: params.resolver,
+          });
+          if (
+            resolved.error !== undefined ||
+            resolved.host.url.protocol !== "https:"
+          ) {
+            failed += 1;
+            return;
+          }
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), PUSH_TIMEOUT_MS);
+          try {
+            const response = await params.fetchImpl(
+              resolved.host.url.toString(),
+              {
+                body: new Uint8Array(bodyBuf),
+                headers: requestHeaders,
+                method: "POST",
+                redirect: "manual",
+                signal: controller.signal,
+              }
+            );
+            status = response.status;
+            ok = response.ok;
+          } finally {
+            clearTimeout(timer);
+          }
+        } else {
+          // Transport de production durci : DNS résolu et épinglé, HTTPS seul,
+          // zéro redirection, corps de réponse borné et délai strict.
+          const endpointOrigin = new URL(sub.endpoint).origin;
+          const result = await safeFetchText(sub.endpoint, {
+            allowedProtocols: ["https:"],
             body: new Uint8Array(bodyBuf),
-            headers: {
-              Authorization: authHeader,
-              "Content-Encoding": "aes128gcm",
-              "Content-Type": "application/octet-stream",
-              TTL: "3600",
-            },
+            headers: requestHeaders,
+            maxBytes: PUSH_MAX_RESPONSE_BYTES,
+            maxRedirects: 0,
             method: "POST",
-            redirect: "manual",
-            signal: controller.signal,
+            resolver: params.resolver,
+            timeoutMs: PUSH_TIMEOUT_MS,
+            tokenOriginAllowlist: [endpointOrigin],
           });
-          if (response.status === 404 || response.status === 410) {
-            await db
-              .update(pushSubscription)
-              .set({ disabledAt: new Date() })
-              .where(eq(pushSubscription.id, sub.id));
-            disabled += 1;
-            return;
+          if (result.ok) {
+            status = result.status;
+            ok = true;
+          } else {
+            status = result.status;
+            ok = false;
           }
-          if (response.ok) {
-            sent += 1;
-            return;
-          }
-          failed += 1;
-          console.warn("[push] Échec envoi Web Push", {
-            endpoint: redactPushEndpoint(sub.endpoint),
-            status: response.status,
-          });
-        } finally {
-          clearTimeout(timer);
         }
+
+        if (status === 404 || status === 410) {
+          await db
+            .update(pushSubscription)
+            .set({ disabledAt: new Date() })
+            .where(eq(pushSubscription.id, sub.id));
+          disabled += 1;
+          return;
+        }
+        if (ok) {
+          sent += 1;
+          return;
+        }
+        failed += 1;
+        console.warn("[push] Échec envoi Web Push", {
+          endpoint: redactPushEndpoint(sub.endpoint),
+          status,
+        });
       } catch (error) {
         failed += 1;
         console.warn("[push] Erreur envoi Web Push", {

@@ -8,14 +8,13 @@ export type { DocMetadata };
 // Cache mémoire pour éviter la relecture synchrone systématique du disque sur chaque appel.
 let cachedDocs: DocMetadata[] | null = null;
 
-// Chemin statiquement ancré sur `apps/site/docs/documentation` pour que
+// Chemin statiquement ancré sur `content/site-docs/documentation` pour que
 // Turbopack trace uniquement ce sous-dossier et évite `import.meta.dirname`
 // (indéfini en contexte bundlé).
 const docsDirectory = path.join(
   process.cwd(),
-  "apps",
-  "site",
-  "docs",
+  "content",
+  "site-docs",
   "documentation"
 );
 
@@ -29,7 +28,7 @@ const CATEGORY_ORDER_MAP: Record<string, number> = {
 
 /**
  * Récupère la liste de tous les documents triés par catégorie, puis par ordre/titre.
- * Source partagée depuis `apps/site/docs/documentation` pour éviter la duplication.
+ * Source unique dans `content/site-docs/documentation`.
  */
 export function getAllDocs(): DocMetadata[] {
   if (cachedDocs) {

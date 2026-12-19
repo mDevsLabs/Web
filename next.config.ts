@@ -296,18 +296,18 @@ const nextConfig: NextConfig = {
   // Sans ces entrées, un build tracé (standalone) les oublierait et les
   // pages seraient vides. Les clés sont triées : Biome l'exige.
   outputFileTracingIncludes: {
-    "/api/site/search": ["./apps/site/docs/**/*"],
+    "/api/site/search": ["./content/site-docs/**/*"],
     "/changelog": ["./CHANGELOG.md"],
-    "/site": ["./apps/site/docs/news/**"],
-    "/site/changelog": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/mai": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    "/site/changelog/msearch": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
-    "/site/docs": ["./apps/site/docs/documentation/**/*"],
+    "/site": ["./content/site-docs/news/**"],
+    "/site/changelog": ["./content/site-docs/*/changelog/CHANGELOG.md"],
+    "/site/changelog/mai": ["./content/site-docs/*/changelog/CHANGELOG.md"],
+    "/site/changelog/msearch": ["./content/site-docs/*/changelog/CHANGELOG.md"],
+    "/site/docs": ["./content/site-docs/documentation/**/*"],
     // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
-    "/site/models": ["./apps/site/docs/*/README.md"],
-    "/site/models/[id]": ["./apps/site/docs/*/README.md"],
-    "/site/news": ["./apps/site/docs/news/**"],
-    "/site/news/[slug]": ["./apps/site/docs/news/**"],
+    "/site/models": ["./content/site-docs/*/README.md"],
+    "/site/models/[id]": ["./content/site-docs/*/README.md"],
+    "/site/news": ["./content/site-docs/news/**"],
+    "/site/news/[slug]": ["./content/site-docs/news/**"],
   },
   partialPrefetching: true,
   poweredByHeader: false,

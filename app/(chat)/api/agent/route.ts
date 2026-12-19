@@ -14,7 +14,7 @@ import {
   agentTierFailureResponse,
   checkAgentAccess,
   checkAgentModelAccess,
-  checkAgentWeeklyQuota,
+  reserveAgentWeeklyQuota,
   resolveAgentReasoning,
 } from "@/lib/agent/gate";
 import { buildAgentOneShotInstructions } from "@/lib/agent/instructions";
@@ -119,6 +119,10 @@ export async function POST(request: Request) {
     });
   }
 
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveAgentWeeklyQuota>
+  > | null = null;
+  let quotaHandedOff = false;
   try {
     // Les notifications Agent (attente de réponse, approbation, fin de run)
     // sont branchées ici, une seule fois, avant tout run.
@@ -199,9 +203,10 @@ export async function POST(request: Request) {
     if (!access.allowed) {
       return access.response;
     }
-    const agentQuotaResponse = await checkAgentWeeklyQuota(auth);
-    if (agentQuotaResponse) {
-      return agentQuotaResponse;
+    const quotaCheck = await reserveAgentWeeklyQuota(auth);
+    quotaReservation = quotaCheck;
+    if (quotaCheck.response) {
+      return quotaCheck.response;
     }
     const { flags, tier } = access;
 
@@ -885,6 +890,7 @@ export async function POST(request: Request) {
       modelId: resolvedModel,
       plan,
       projectId: ctx.effectiveProjectId ?? null,
+      quotaReservation,
       // Niveau transmis au fournisseur. `null` = on n'envoie rien : le modèle
       // applique son propre défaut, et `reasoningLevel` reste l'intention
       // enregistrée. Les deux diffèrent dès que le modèle expose moins de
@@ -919,8 +925,12 @@ export async function POST(request: Request) {
       userId: ctx.userId,
     });
 
+    quotaHandedOff = true;
     return createAgentStreamResponse({ chatId: ctx.id, stream });
   } catch (error) {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
     if (error instanceof ChatbotError) {
       return error.toResponse();
     }
@@ -928,5 +938,9 @@ export async function POST(request: Request) {
     return errorResponse("internal_error", {
       message: MAI_SERVER_DIFFICULTIES_MESSAGE,
     });
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
   }
 }

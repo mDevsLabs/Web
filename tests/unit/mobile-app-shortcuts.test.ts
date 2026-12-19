@@ -229,7 +229,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
       expect(classBody).toContain(
         "didFailToRegisterForRemoteNotificationsWithError"
       );
-      expect(patchedDelegate).toContain("url.query.flatMap");
+      expect(patchedDelegate).toContain("guard let brute = url.query");
       expect(
         patchedDelegate.match(
           /didRegisterForRemoteNotificationsWithDeviceToken/g

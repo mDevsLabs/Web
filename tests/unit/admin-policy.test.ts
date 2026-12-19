@@ -68,7 +68,6 @@ describe("aucune adresse administrative personnelle dans le code", () => {
     "app/(chat)/site/actions/support.ts",
     "app/(chat)/site/actions/admin-users.ts",
     "app/api/admin/cache/revalidate/route.ts",
-    "apps/site/app/actions/support-utils.ts",
   ];
 
   it.each(files)(

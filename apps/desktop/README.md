@@ -4,14 +4,13 @@ Client Electron qui ouvre **`https://mai-officiel.vercel.app`** dans une fenêtr
 de bureau : l'interface et les fonctions IA viennent du site distant. Ce n'est pas
 une coquille vide — la fenêtre principale héberge aussi un **terminal natif**
 (`node-pty` + xterm.js) lançant le binaire embarqué `mai` (**mAI CLI**), une fenêtre
-« À propos », l'interface locale **mAI Code** intégrée pour Agent et Plan
-(`WebContentsView` reliée au serveur local `mai serve`, `apps/code`) et un
-mécanisme de recharge à la nouvelle version Web. Le lien profond `mai://code`
-ouvre le mode Agent local ; `mai://cli` ouvre mAI CLI.
+une fenêtre « À propos », un contrôleur `WebContentsView` (`local-runtime-view.ts`)
+relié au serveur local `mai serve` et un mécanisme de recharge à la nouvelle
+version Web. Le lien profond `mai://cli` (et `mai://code`) ouvre mAI CLI.
 
-Les payloads **mAI Code** et **mAI CLI** (`mai`) sont embarqués dans
-l'installateur : aucun téléchargement externe ni installation globale npm
-supplémentaire n'est nécessaire au démarrage.
+Le payload **mAI CLI** (`mai`) est embarqué dans l'installateur : aucun
+téléchargement externe ni installation globale npm supplémentaire n'est
+nécessaire au démarrage.
 
 ## Démarrer
 
@@ -37,10 +36,8 @@ pnpm run dist      # installateur de la plateforme hôte
 `dist:win`, `dist:mac` et `dist:linux` produisent les paquets sur leur plateforme
 respectivement. `dev`, `pack` et `dist` exécutent d'abord `prepare:code` : ils
 compilent le binaire `mai` (`apps/code/packages/cli` → `apps/code/packages/cli/dist/bin/mai` et
-`build/cli-<architecture>`) ainsi que le **runtime Electron complet de mAI Code**
-(`apps/code/packages/desktop` → `build/code-<architecture>`), que `extraResources`
-place dans `Resources/code` et `Resources/cli`.
-La garde `scripts/check-code.mjs` refuse un paquet sans les binaires attendus.
+`build/cli-<architecture>`), que `extraResources` place dans `Resources/cli`.
+La garde `scripts/check-code.mjs` refuse un paquet sans le binaire attendu.
 
 Compiler les dépendances natives demande Python et les outils C++ de Visual Studio
 sur Windows, les outils Xcode sur macOS, Python, make et un compilateur C++ sur
@@ -51,11 +48,11 @@ Linux. **Aucune signature** n'est configurée : `identity: null`,
 
 | Commande | Action |
 | --- | --- |
-| `pnpm run dev` | Prepare mAI Code & mAI CLI, puis Electron en développement |
+| `pnpm run dev` | Prépare mAI CLI, puis Electron en développement |
 | `pnpm run build` | Vérifie l'alignement de version, compile, bundle le terminal |
 | `pnpm run pack` / `dist` | Paquet local / installateurs |
 | `pnpm run generate:icons` | Régénère `build/` du PNG de la racine (`public/logo.png`) |
-| `pnpm run prepare:code` | Compilation et copie des payloads mAI Code et mAI CLI seuls |
+| `pnpm run prepare:code` | Compilation et copie du payload mAI CLI seul |
 
 ## Deux règles à tenir
 

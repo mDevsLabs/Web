@@ -9,7 +9,7 @@ import {
   getLanguageModel,
   resolveTierCompatibleModelId,
 } from "@/lib/ai/providers";
-import { enforceWeeklyTokenQuota } from "@/lib/chat/auth";
+import { reserveWeeklyTokenQuota } from "@/lib/chat/auth";
 import { recordTokenUsage } from "@/lib/db/queries";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
@@ -134,16 +134,19 @@ export async function generateUserCourseQuiz(params: {
     return { message: textCheck.message, ok: false, status: 400 };
   }
 
-  const quotaBlocked = await enforceWeeklyTokenQuota({
+  const quotaReservation = await reserveWeeklyTokenQuota({
+    reserveTokens: 2048,
     tier: params.tier,
     userId: params.userId,
   });
-  if (quotaBlocked) {
+  if (quotaReservation.response) {
     return {
       message:
-        "Votre quota hebdomadaire de tokens est atteint : aucun quiz n'a été généré.",
+        quotaReservation.response.status === 503
+          ? "Impossible de vérifier votre quota hebdomadaire pour le moment."
+          : "Votre quota hebdomadaire de tokens est atteint : aucun quiz n'a été généré.",
       ok: false,
-      status: 429,
+      status: quotaReservation.response.status,
     };
   }
 
@@ -159,13 +162,19 @@ export async function generateUserCourseQuiz(params: {
     "Règles strictes : 10 questions (exactement 4 options distinctes chacune, 1 à 2 questions multiple_choice avec 2 réponses correctes), tout fidèle au cours fourni.",
   ].join("\n");
 
-  const result = await generateText({
-    maxOutputTokens: 3200,
-    model: getLanguageModel(effectiveModelId),
-    prompt: `Cours à transformer en quiz + synthèse :\n\n${textCheck.text.slice(0, 24_000)}`,
-    system: systemPrompt,
-    temperature: 0.3,
-  });
+  let result: Awaited<ReturnType<typeof generateText>>;
+  try {
+    result = await generateText({
+      maxOutputTokens: 3200,
+      model: getLanguageModel(effectiveModelId),
+      prompt: `Cours à transformer en quiz + synthèse :\n\n${textCheck.text.slice(0, 24_000)}`,
+      system: systemPrompt,
+      temperature: 0.3,
+    });
+  } catch (err) {
+    await quotaReservation.release();
+    throw err;
+  }
 
   const billable = resolveBillableTotal({
     inputTokens: result.usage?.inputTokens ?? 0,
@@ -173,15 +182,22 @@ export async function generateUserCourseQuiz(params: {
     reasoningTokens: 0,
     totalTokens: result.usage?.totalTokens ?? 0,
   });
-  await recordTokenUsage({
-    chatMode: "chat",
-    idempotencyKey: `quizzly-course:${params.userId}:${Date.now()}`,
-    inputTokens: result.usage?.inputTokens ?? 0,
-    model: effectiveModelId,
-    outputTokens: result.usage?.outputTokens ?? 0,
-    totalTokens: billable,
-    userId: params.userId,
-  }).catch(() => undefined);
+  if (billable > 0) {
+    await recordTokenUsage({
+      chatMode: "chat",
+      idempotencyKey: `quizzly-course:${params.userId}:${Date.now()}`,
+      inputTokens: result.usage?.inputTokens ?? 0,
+      model: effectiveModelId,
+      outputTokens: result.usage?.outputTokens ?? 0,
+      reservedTokens: quotaReservation.reservedTokens,
+      totalTokens: billable,
+      userId: params.userId,
+    })
+      .then(() => quotaReservation.markCommitted())
+      .catch(() => undefined);
+  } else {
+    await quotaReservation.release();
+  }
 
   // Extraction JSON tolérante aux blocs ```json ... ```
   const raw = result.text

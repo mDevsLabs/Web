@@ -644,7 +644,7 @@ describe("Intégration API Instabox (mAI-1 / mAI-1.2 / mAI-1.5 & découverte dyn
       readFileSync(
         join(
           REPO_ROOT,
-          "apps/site/docs/news/integration-modeles-locaux-cloud/index.json"
+          "content/site-docs/news/integration-modeles-locaux-cloud/index.json"
         ),
         "utf8"
       )
@@ -655,7 +655,7 @@ describe("Intégration API Instabox (mAI-1 / mAI-1.2 / mAI-1.5 & découverte dyn
     const newsMd = readFileSync(
       join(
         REPO_ROOT,
-        "apps/site/docs/news/integration-modeles-locaux-cloud/index.md"
+        "content/site-docs/news/integration-modeles-locaux-cloud/index.md"
       ),
       "utf8"
     );

@@ -11,6 +11,7 @@ import {
 } from "@/lib/notifications/push";
 import { validatePushSubscriptionInput } from "@/lib/notifications/push-crypto";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
+import { validateAndResolveUrl } from "@/lib/web/ssrf";
 
 /**
  * Gestion des souscriptions Web Push de l'utilisateur connecté.
@@ -81,6 +82,22 @@ export async function POST(request: Request) {
   if (!validation.ok) {
     return errorResponse("invalid_request", {
       message: validation.message,
+      status: 400,
+    });
+  }
+
+  // Résolution DNS immédiate à l'enregistrement : refuse tout nom public qui
+  // pointe vers une adresse interne/privée/boucle locale (anti-SSRF).
+  const resolvedEndpoint = await validateAndResolveUrl(
+    validation.subscription.endpoint
+  );
+  if (
+    resolvedEndpoint.error !== undefined ||
+    resolvedEndpoint.host.url.protocol !== "https:"
+  ) {
+    return errorResponse("invalid_request", {
+      message:
+        "Endpoint push refusé : l'hôte ne résout pas vers une adresse HTTPS publique valide.",
       status: 400,
     });
   }

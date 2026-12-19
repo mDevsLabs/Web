@@ -31,6 +31,10 @@ export async function recordAgentUsage(params: {
   // est donc connu sans lecture (migration 0035) ; le projet, lui, vient du
   // contexte d'exécution.
   projectId?: string | null;
+  /** Jetons réservés atomiquement avant le run (C-19) à réconcilier. */
+  reservedTokens?: number;
+  onReleaseReservation?: () => Promise<void>;
+  onReservationSettled?: () => void;
 }): Promise<AgentUsageTotals> {
   const usage = params.usage ?? {};
   const inputTokens =
@@ -50,9 +54,13 @@ export async function recordAgentUsage(params: {
   });
 
   if (totalTokens <= 0) {
+    if (params.onReleaseReservation) {
+      await params.onReleaseReservation().catch(() => undefined);
+    }
     return { inputTokens, outputTokens, reasoningTokens, totalTokens };
   }
 
+  let persisted = false;
   await recordTokenUsage({
     chatId: params.chatId ?? null,
     // Attribution figée à l'écriture (migration 0035) : un run Agent ne peut
@@ -67,18 +75,26 @@ export async function recordAgentUsage(params: {
     model: params.model,
     outputTokens,
     reasoningTokens,
+    reservedTokens: params.reservedTokens,
     totalTokens,
     userEmail: params.userEmail,
     userId: params.userId,
-  }).catch((error: unknown) => {
-    console.warn(
-      JSON.stringify({
-        event: "agent_usage_persist_failed",
-        message: error instanceof Error ? error.message : "unknown",
-        userId: params.userId,
-      })
-    );
-  });
+  })
+    .then(() => {
+      persisted = true;
+    })
+    .catch((error: unknown) => {
+      console.warn(
+        JSON.stringify({
+          event: "agent_usage_persist_failed",
+          message: error instanceof Error ? error.message : "unknown",
+          userId: params.userId,
+        })
+      );
+    });
+  if (persisted) {
+    params.onReservationSettled?.();
+  }
 
   return { inputTokens, outputTokens, reasoningTokens, totalTokens };
 }

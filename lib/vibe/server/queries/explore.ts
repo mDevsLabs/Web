@@ -207,7 +207,7 @@ async function readTopPosts(
     const visible = posts.filter((p: any) => !hidden.has(Number(p.author_id)));
     return { posts: isoDeep(visible), success: true };
   } catch {
-    return { posts: [], success: true };
+    return { posts: [], success: false };
   }
 }
 

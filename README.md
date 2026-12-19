@@ -21,7 +21,7 @@ via [`scripts/admin-versions.ts`](scripts/admin-versions.ts).
 | Ordonnanceur | **Aucun ordonnanceur périodique** ; ticks `app/api/cron/**` gardés par un bail commun (`cron_ticks`) | Déclenchement événementiel via QStash (`CRON_EVENT_DRIVEN=on`) ou manuel (`scripts/cron/run-tick.mjs`) |
 | Fournisseurs IA | OpenRouter, Comet API, Instabox | Appels directs, famille mAI-3 souveraine (identité injectée, modèles sous-jacents masqués) |
 | mAI Tools | Catalogue unifié d'applications, permissions granulaires et audit | `/tools`, `lib/tools-platform/` — voir [docs/1-web/MAI_TOOLS.md](docs/1-web/MAI_TOOLS.md) |
-| Vibe · Site · BlackWorld | Sources autonomes portées dans l'hôte | `apps/vibe/`, `apps/site/`, `apps/blackline/` |
+| Vibe · BlackWorld | Sources autonomes portées dans l'hôte | `apps/vibe/`, `apps/blackline/` |
 | Quizzly | Application de révision | `app/(quizzly)/`, `lib/quizzly/` — dans le build Next |
 | mAI Code & CLI | Moteur local intégré à mAI Desktop (Agent/Plan), CLI (`mai`), TUI et app Desktop | `apps/code/` (29 paquets `@mdevs/*`, dont `@mdevs/cli`) |
 | Desktop · Mobile | Conteneurs ouvrant le site et embarquant mAI Code/CLI | `apps/desktop/` (Electron), `apps/mobile/` (Capacitor) |

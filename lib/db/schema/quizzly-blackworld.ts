@@ -688,7 +688,7 @@ export const quizzlyPrivateLeague = pgTable(
   {
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
-    inviteCode: varchar("inviteCode", { length: 16 }).notNull(),
+    inviteCode: varchar("inviteCode", { length: 32 }).notNull(),
     inviteExpiresAt: timestamp("inviteExpiresAt"),
     name: varchar("name", { length: 80 }).notNull(),
     ownerId: text("ownerId").notNull(),
@@ -717,7 +717,7 @@ export const quizzlyClassroom = pgTable(
   {
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
-    inviteCode: varchar("inviteCode", { length: 16 }).notNull(),
+    inviteCode: varchar("inviteCode", { length: 32 }).notNull(),
     inviteExpiresAt: timestamp("inviteExpiresAt"),
     name: varchar("name", { length: 120 }).notNull(),
     schoolYear: varchar("schoolYear", { length: 12 }).notNull().default("3e"),

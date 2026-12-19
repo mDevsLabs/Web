@@ -8,7 +8,7 @@ import {
 } from "@/lib/api/error-response";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import {
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { recordTokenUsage } from "@/lib/db/queries";
@@ -164,30 +164,43 @@ export async function POST(request: Request) {
     if (!tierResult.ok) {
       return tierResult.response;
     }
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    const quotaReservation = await reserveWeeklyTokenQuota({
+      reserveTokens: 512,
       resetAt: user.resetAt,
       tier: tierResult.tier,
       tokensUsedHint: user.tokensUsed,
       userId: translateUserId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    if (quotaReservation.response) {
+      return quotaReservation.response;
     }
 
-    const model = await getUtilityModel({
-      sessionToken,
-      tier: tierResult.tier,
-      userId: translateUserId,
-    });
+    let quotaSettled = false;
+    let translated: string | undefined;
+    let usage: Awaited<ReturnType<typeof generateText>>["usage"] | undefined;
+    try {
+      const model = await getUtilityModel({
+        sessionToken,
+        tier: tierResult.tier,
+        userId: translateUserId,
+      });
 
-    const { text: translated, usage } = await generateText({
-      model,
-      prompt: text,
-      system: fallbackSystemPrompt(targetLang),
-    });
+      const generated = await generateText({
+        model,
+        prompt: text,
+        system: fallbackSystemPrompt(targetLang),
+      });
+      translated = generated.text;
+      usage = generated.usage;
+    } finally {
+      if (!quotaSettled && translated === undefined) {
+        await quotaReservation.release();
+      }
+    }
 
     const translation = String(translated ?? "").trim();
     if (!translation) {
+      await quotaReservation.release();
       return errorResponse("upstream_error", {
         message: "Traduction vide. Réessayez dans un instant.",
       });
@@ -197,17 +210,25 @@ export async function POST(request: Request) {
     if (totalTokens > 0) {
       // Même comptabilité qu'une conversation : le repli consomme du quota.
       await recordTokenUsage({
-        inputTokens: usage.inputTokens ?? 0,
+        inputTokens: usage?.inputTokens ?? 0,
         model: "translation-fallback",
-        outputTokens: usage.outputTokens ?? 0,
+        outputTokens: usage?.outputTokens ?? 0,
+        reservedTokens: quotaReservation.reservedTokens,
         totalTokens,
         userEmail: user.email,
         userId: user.id || user.email,
-      }).catch((error: unknown) => {
-        // Un échec de comptage ne doit pas faire perdre la traduction : le
-        // quota sera rattrapé par la consommation du message d'origine.
-        logError("Échec d'enregistrement de l'usage (traduction)", error);
-      });
+      })
+        .then(() => {
+          quotaSettled = true;
+          quotaReservation.markCommitted();
+        })
+        .catch((error: unknown) => {
+          // Un échec de comptage ne doit pas faire perdre la traduction : le
+          // quota sera rattrapé par la consommation du message d'origine.
+          logError("Échec d'enregistrement de l'usage (traduction)", error);
+        });
+    } else {
+      await quotaReservation.release();
     }
 
     const result: TranslateResult = {

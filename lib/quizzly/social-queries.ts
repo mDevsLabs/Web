@@ -37,8 +37,8 @@ const LEAGUE_INVITE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export function genererCodeInvite(prefix: string): string {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let suffix = "";
-  // 10 caractères CSPRNG sur alphabet de 32 → 50 bits d'entropie ; tient dans varchar(16).
-  for (let i = 0; i < 10; i += 1) {
+  // 20 caractères CSPRNG sur alphabet de 32 → 100 bits d'entropie ; tient dans varchar(32).
+  for (let i = 0; i < 20; i += 1) {
     suffix += chars[randomInt(0, chars.length)] ?? "X";
   }
   return `${prefix}-${suffix}`;
@@ -767,12 +767,12 @@ export async function rejoindreLiguePrivee(
     .from(quizzlyPrivateLeague)
     .where(eq(quizzlyPrivateLeague.inviteCode, code))
     .limit(1);
-  if (!league) {
-    return { message: "Code de ligue privée introuvable.", ok: false };
-  }
-  if (league.inviteExpiresAt && league.inviteExpiresAt.getTime() < Date.now()) {
+  if (
+    !league?.inviteExpiresAt ||
+    league.inviteExpiresAt.getTime() <= Date.now()
+  ) {
     return {
-      message: "Ce code d'invitation de ligue privée a expiré.",
+      message: "Code d'invitation de ligue privée invalide ou expiré.",
       ok: false,
     };
   }

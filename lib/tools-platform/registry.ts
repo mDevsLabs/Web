@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, or } from "drizzle-orm";
+import { and, desc, eq, isNotNull, or } from "drizzle-orm";
 import type { AgentMode } from "@/lib/agent/channel";
 import { getAgentsByUserId } from "@/lib/db/queries/agents";
 import { getDb } from "@/lib/db/queries/connection";
@@ -167,7 +167,10 @@ export async function listUnifiedCatalogForUser(
           eq(maiApp.ownerUserId, userId),
           and(
             eq(maiApp.visibility, "public"),
-            eq(maiApp.reviewStatus, "published")
+            or(
+              eq(maiApp.reviewStatus, "published"),
+              isNotNull(maiApp.publishedVersion)
+            )
           )
         )
       )

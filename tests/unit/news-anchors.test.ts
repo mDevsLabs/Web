@@ -13,9 +13,8 @@ const NEWS_DIR = path.resolve(
   import.meta.dirname,
   "..",
   "..",
-  "apps",
-  "site",
-  "docs",
+  "content",
+  "site-docs",
   "news"
 );
 

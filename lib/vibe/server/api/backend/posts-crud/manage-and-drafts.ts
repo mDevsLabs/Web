@@ -17,6 +17,7 @@ import {
   isPaidTier,
   rateLimit,
   verifyToken,
+  withTransaction,
 } from "../config";
 import { pushRealtimeEvent } from "../realtime";
 import {
@@ -547,37 +548,43 @@ export function registerPostCrudManageRoutes(registerMulti: RegisterMultiFn) {
         ? body.visibility
         : null;
 
-      const updated = await sql`
-        UPDATE posts
-        SET content = ${String(content).trim()},
-            toxicity_score = ${safety.toxicityScore},
-            visibility = COALESCE(${visibilityUpdate}, visibility),
-            updated_at = NOW(),
-            published_at = CASE WHEN ${scheduledAt}::timestamptz IS NULL AND status = 'scheduled' THEN NOW() ELSE published_at END,
-            status = CASE
-              WHEN ${scheduledAt}::timestamptz IS NOT NULL THEN 'scheduled'
-              ELSE 'published'
-            END,
-            scheduled_at = ${scheduledAt}::timestamptz
-        WHERE id = ${postId}::uuid AND author_id = ${userId}
-        RETURNING *
-      `;
-      if (updated.length === 0) {
-        return c.json({ error: "Publication introuvable." }, 404);
-      }
-
-      // Références de Livres : resynchronisées avec le nouveau contenu
-      const updatedBookRefIds = extractBookRefIds(String(content));
-      if (updatedBookRefIds.length > 0) {
-        await ensureBooksTables(sql).catch(() => {});
-      }
-      await syncPostBookRefs(sql, postId, updatedBookRefIds);
-
-      // Remplacement des médias (légendes incluses) si la liste est fournie
-      const insertedMediaList: any[] = [];
-      if (Array.isArray(media_assets)) {
-        // Validation AVANT le DELETE : refuser une URL ne doit pas laisser le
-        // post sans médias.
+      // N-01 : normaliser et valider TOUS les médias AVANT toute mutation SQL
+      // (texte, statut, audience, références de livres ou media_assets).
+      const shouldReplaceMedia = Array.isArray(media_assets);
+      const inferMediaType = (url: string, fallback = "image/jpeg"): string => {
+        try {
+          const ext = url.split("?")[0].split(".").pop()?.toLowerCase();
+          switch (ext) {
+            case "png":
+              return "image/png";
+            case "webp":
+              return "image/webp";
+            case "gif":
+              return "image/gif";
+            case "jpg":
+            case "jpeg":
+              return "image/jpeg";
+            case "mp4":
+              return "video/mp4";
+            case "webm":
+              return "video/webm";
+            case "mov":
+              return "video/quicktime";
+            default:
+              return fallback;
+          }
+        } catch {
+          return fallback;
+        }
+      };
+      const normalizedMedia: Array<{
+        alt_text: string;
+        file_size_bytes: number;
+        media_type: string;
+        position: number;
+        url: string;
+      }> = [];
+      if (shouldReplaceMedia) {
         if (
           media_assets.some(
             (media: any) =>
@@ -586,36 +593,6 @@ export function registerPostCrudManageRoutes(registerMulti: RegisterMultiFn) {
         ) {
           return c.json({ error: VIBE_MEDIA_URL_REJECTED_MESSAGE }, 400);
         }
-        await sql`DELETE FROM media_assets WHERE post_id = ${postId}::uuid AND comment_id IS NULL`;
-        const inferMediaType = (
-          url: string,
-          fallback = "image/jpeg"
-        ): string => {
-          try {
-            const ext = url.split("?")[0].split(".").pop()?.toLowerCase();
-            switch (ext) {
-              case "png":
-                return "image/png";
-              case "webp":
-                return "image/webp";
-              case "gif":
-                return "image/gif";
-              case "jpg":
-              case "jpeg":
-                return "image/jpeg";
-              case "mp4":
-                return "video/mp4";
-              case "webm":
-                return "video/webm";
-              case "mov":
-                return "video/quicktime";
-              default:
-                return fallback;
-            }
-          } catch {
-            return fallback;
-          }
-        };
         const mediaPositions = Array.isArray(body.media_positions)
           ? body.media_positions
           : [];
@@ -624,44 +601,70 @@ export function registerPostCrudManageRoutes(registerMulti: RegisterMultiFn) {
           if (!media?.url) continue;
           const urlStr = String(media.url).trim();
           if (!urlStr) continue;
-          const position = Number.isFinite(Number(mediaPositions[mi]))
-            ? Number(mediaPositions[mi])
-            : mi;
-          let res: any[] = [];
-          try {
-            res = await sql`
+          normalizedMedia.push({
+            alt_text: media.alt_text || media.alt || "",
+            file_size_bytes: Math.max(
+              0,
+              Math.round(Number(media.file_size_bytes ?? media.size ?? 0) || 0)
+            ),
+            media_type:
+              media.media_type || media.type || inferMediaType(urlStr),
+            position: Number.isFinite(Number(mediaPositions[mi]))
+              ? Number(mediaPositions[mi])
+              : mi,
+            url: urlStr,
+          });
+        }
+      }
+
+      const updatedBookRefIds = extractBookRefIds(String(content));
+      if (updatedBookRefIds.length > 0) {
+        await ensureBooksTables(sql).catch(() => {});
+      }
+
+      // N-01 : mise à jour du post, références de livres et remplacement des
+      // médias dans une transaction atomique (rollback complet en cas d'erreur).
+      const txResult = await withTransaction(async (tx) => {
+        const updatedRows = await tx`
+          UPDATE posts
+          SET content = ${String(content).trim()},
+              toxicity_score = ${safety.toxicityScore},
+              visibility = COALESCE(${visibilityUpdate}, visibility),
+              updated_at = NOW(),
+              published_at = CASE WHEN ${scheduledAt}::timestamptz IS NULL AND status = 'scheduled' THEN NOW() ELSE published_at END,
+              status = CASE
+                WHEN ${scheduledAt}::timestamptz IS NOT NULL THEN 'scheduled'
+                ELSE 'published'
+              END,
+              scheduled_at = ${scheduledAt}::timestamptz
+          WHERE id = ${postId}::uuid AND author_id = ${userId}
+          RETURNING *
+        `;
+        if (updatedRows.length === 0) {
+          return { insertedMediaList: [], updated: [] as any[] };
+        }
+
+        await syncPostBookRefs(tx, postId, updatedBookRefIds);
+
+        const mediaList: any[] = [];
+        if (shouldReplaceMedia) {
+          await tx`DELETE FROM media_assets WHERE post_id = ${postId}::uuid AND comment_id IS NULL`;
+          for (const media of normalizedMedia) {
+            const res = await tx`
               INSERT INTO media_assets (owner_id, post_id, url, media_type, file_size_bytes, alt_text, position)
-              VALUES (${userId}, ${postId}::uuid, ${urlStr}, ${
-                media.media_type || media.type || inferMediaType(urlStr)
-              },
-                      ${Math.max(
-                        0,
-                        Math.round(
-                          Number(media.file_size_bytes ?? media.size ?? 0) || 0
-                        )
-                      )},
-                      ${media.alt_text || media.alt || ""}, ${position})
+              VALUES (${userId}, ${postId}::uuid, ${media.url}, ${media.media_type},
+                      ${media.file_size_bytes}, ${media.alt_text}, ${media.position})
               RETURNING id, url, media_type, file_size_bytes, alt_text, position
             `;
-          } catch {
-            // Colonne position absente (base ancienne) : insertion sans ordre
-            res = await sql`
-              INSERT INTO media_assets (owner_id, post_id, url, media_type, file_size_bytes, alt_text)
-              VALUES (${userId}, ${postId}::uuid, ${urlStr}, ${
-                media.media_type || media.type || inferMediaType(urlStr)
-              },
-                      ${Math.max(
-                        0,
-                        Math.round(
-                          Number(media.file_size_bytes ?? media.size ?? 0) || 0
-                        )
-                      )},
-                      ${media.alt_text || media.alt || ""})
-              RETURNING id, url, media_type, file_size_bytes, alt_text
-            `;
+            if (res?.[0]) mediaList.push(res[0]);
           }
-          if (res?.[0]) insertedMediaList.push(res[0]);
         }
+
+        return { insertedMediaList: mediaList, updated: updatedRows };
+      });
+      const { updated, insertedMediaList } = txResult;
+      if (updated.length === 0) {
+        return c.json({ error: "Publication introuvable." }, 404);
       }
 
       const userRow =

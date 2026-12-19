@@ -100,7 +100,7 @@ La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web`
 
 - **CLI** : `mai upgrade` ou `mai update` (auto-mise à jour atomique SHA-256 pour `curl`, support `npm`/`pnpm`, repli vers mAI Desktop / `install.sh`)
 - **TUI** : dialogue de mise à jour branché sur `Updater.Service`
-- **mAI Code Desktop / Web UI** : commande slash `/update`, `electron-updater` configuré sur `mDevsLabs/Web` et suivi dans **Paramètres → Mises à jour**
+- **mAI Desktop** : vérifie les releases GitHub `mDevsLabs/Web` via `apps/desktop/src/updater.ts` (le paquet autonome `apps/code/packages/desktop` a été retiré)
 
 ---
 
@@ -116,7 +116,7 @@ La commande de mise à jour est unifiée sur les releases GitHub `mDevsLabs/Web`
 
 | Catégorie | Exemples concrets |
 | --- | --- |
-| **Gardé** | Moteur agentique (`packages/core`), serveur local/API (`packages/server`), TUI OpenTUI (`packages/tui`), shell éditeur/diff/terminal/fichiers (`packages/app`), enveloppe Electron (`packages/desktop`), support MCP & LSP, `LICENSE`, `NOTICE.md`. |
+| **Gardé** | Moteur agentique (`packages/core`), serveur local/API (`packages/server`), TUI OpenTUI (`packages/tui`), shell éditeur/diff/terminal/fichiers (`packages/app`), support MCP & LSP, `LICENSE`, `NOTICE.md`. |
 | **Adapté** | Scope `@mdevs/mai-*`, chemins config `~/.config/mai/` & `.mai/`, `mai.json(c)`, `packages/auth` (OTP mAI + `/usage` + `/sync`), `packages/core` (synchro MCP/plugins/skills, modes `Agent`/`Plan`/`Chat`), `packages/ai` (fournisseur unique `mai` + `sanitizeThirdPartyProviderEnv`), policy `provider.use: deny * / allow mai`, icônes `@mdevs/icons/svg/*` & CSS `@mdevs/ui`, affichage `mAI Code`, UI française (`["fr"]`), `/login`, `/update` vers `mDevsLabs/Web`, accès UI hors connexion sans modèle/envoi + `mai run` protégé, version `1.0.0`. |
 | **Supprimé** | `services/**`, `salesforce/**`, `nix/**`, `sdks/**`, `.github/**` upstream, `packages/ai/src/providers/{openai,anthropic,google,openrouter,...}`, `packages/core/src/models-dev/**`, `packages/core/src/plugin/provider/*` tiers, catalogues et prix tiers (`catalog.ts`, `models-snapshot.ts`), écrans `/connect` OAuth tiers, OpenCode Go/Zen, menus Desktop **Pairing** & **Expérimental**, télémétrie/share upstream, 79 SVG fournisseurs tiers & polices `OpenMono`, langues UI autres que le français, tips « Getting Started ». |
 
@@ -179,18 +179,17 @@ En CI, le job manuel `upstream-sync-check` (`.github/workflows/build.yml` via `w
 # Construire la CLI native et vérifier --version / --help / gate auth :
 pnpm run build:cli && (cd apps/code/packages/cli && bun run test)
 
-# Préparer mAI Code + mAI CLI embarqués dans mAI Desktop :
+# Préparer mAI CLI embarqué dans mAI Desktop :
 pnpm --dir apps/desktop run prepare:code
 
-# Contrôles complets d'apps/code (29 paquets) et apps/desktop :
+# Contrôles complets d'apps/code (28 paquets) et apps/desktop :
 (cd apps/code && pnpm run check && pnpm run typecheck && pnpm run typecheck:tsc)
 pnpm --dir apps/desktop run typecheck && pnpm --dir apps/desktop run build
 ```
 
 Dans **mAI Desktop (`apps/desktop`)** :
-- **mAI Code intégré** : l'interface locale SolidJS de mAI Code est embarquée dans la fenêtre principale via `local-runtime-view.ts` (`WebContentsView` reliée au serveur local `mai serve`) pour les modes Agent et Plan locaux ; `mai://code` ouvre `/?mode=agent`. Le menu **Applications** propose « Ouvrir mAICLI » (interface locale intégrée) et « Ouvrir mAI CLI (Terminal) » ; le **Tray** propose « Ouvrir mAI » et « Ouvrir mAI CLI ».
-- **Jeton de session** : `code-launcher.ts` et le runtime local injectent le jeton mAI via `MAI_SESSION_TOKEN` et un fichier temporaire `0600` (`--mai-session-token-file`, supprimé sous 120 s) et suppriment toute clé fournisseur tierce.
-- **Terminal intégré** : `cli-window.ts` lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/cli`).
+- **Application de bureau unique** : le paquet autonome `apps/code/packages/desktop` a été supprimé ; mAI Desktop embarque uniquement le binaire `mai` (`Resources/cli/bin/mai`) tout en conservant `local-runtime-view.ts` (`WebContentsView` reliée au serveur local `mai serve`). Le lien profond `mai://code` (comme `mai://cli`) et les IPC historiques redirigent vers le terminal intégré `mAI CLI`.
+- **Environnement & jeton de session** : `cli-env.ts` supprime toute clé fournisseur tierce ; `cli-window.ts` lance le binaire embarqué `build/cli-<arch>/bin/mai` (`Resources/cli/bin/mai` packagé) avec le jeton de session actif (plus jamais `npm install -g @mdevs/cli`).
 
 ---
 

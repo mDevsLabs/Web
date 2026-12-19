@@ -10,7 +10,6 @@ vi.mock("electron", () => ({
 }));
 
 import { verifyInstallerManifestSignature } from "@/apps/desktop/src/updater";
-import { resolveEffectiveDailyImageLimit } from "@/apps/site/lib/tiers";
 import { sanitizeToolPayload } from "@/lib/agent/sanitize-tool-payload";
 import { intersecterFiltres } from "@/lib/chat/skills";
 import { genererCodeClasse } from "@/lib/quizzly/classroom-queries";
@@ -38,8 +37,8 @@ describe("Audit 2026 — régressions ciblées", () => {
     });
   });
 
-  describe("C-13 : codes d'invitation Quizzly (CSPRNG + entropie)", () => {
-    it("génère des codes CLS- et LGP- de 10 caractères alphanumériques tenant dans varchar(16)", () => {
+  describe("C-13 : codes d'invitation Quizzly (CSPRNG + entropie >= 96 bits)", () => {
+    it("génère des codes CLS- et LGP- de 20 caractères alphanumériques (100 bits) tenant dans varchar(32)", () => {
       const classCodes = new Set(
         Array.from({ length: 50 }, () => genererCodeClasse())
       );
@@ -49,12 +48,12 @@ describe("Audit 2026 — régressions ciblées", () => {
       expect(classCodes.size).toBe(50);
       expect(leagueCodes.size).toBe(50);
       for (const code of classCodes) {
-        expect(code).toMatch(/^CLS-[A-HJ-NP-Z2-9]{10}$/);
-        expect(code.length).toBeLessThanOrEqual(16);
+        expect(code).toMatch(/^CLS-[A-HJ-NP-Z2-9]{20}$/);
+        expect(code.length).toBeLessThanOrEqual(32);
       }
       for (const code of leagueCodes) {
-        expect(code).toMatch(/^LGP-[A-HJ-NP-Z2-9]{10}$/);
-        expect(code.length).toBeLessThanOrEqual(16);
+        expect(code).toMatch(/^LGP-[A-HJ-NP-Z2-9]{20}$/);
+        expect(code.length).toBeLessThanOrEqual(32);
       }
     });
   });
@@ -148,24 +147,9 @@ describe("Audit 2026 — régressions ciblées", () => {
     });
   });
 
-  describe("C-20 : plafond journalier d'images canonique avec boost", () => {
-    it("additionne la limite du forfait et le boost actif", async () => {
-      const sqlStub = async () => [{ total_boost: 7 }];
-      const limit = await resolveEffectiveDailyImageLimit(
-        sqlStub,
-        "42",
-        "Plus"
-      );
-      expect(limit).toBeGreaterThanOrEqual(17);
-    });
-  });
-
   describe("C-04, C-11, C-18, C-22, C-24, C-26 : contrats structurels", () => {
-    it("C-04 : les deux routes cron purge-support purgent ticket_id IS NULL et les tombstones", () => {
-      for (const rel of [
-        "apps/site/app/api/cron/purge-support/route.ts",
-        "app/(chat)/api/site/cron/purge-support/route.ts",
-      ]) {
+    it("C-04 : la route cron purge-support purge ticket_id IS NULL et les tombstones", () => {
+      for (const rel of ["app/(chat)/api/site/cron/purge-support/route.ts"]) {
         const src = readFileSync(path.join(ROOT, rel), "utf8");
         expect(src).toContain("WHERE ticket_id IS NULL");
         expect(src).toContain("support_storage_tombstones");
@@ -220,9 +204,6 @@ describe("Audit 2026 — régressions ciblées", () => {
         "app/api/code/v1/chat/completions/route.ts",
         "app/api/code/v1/models/route.ts",
         "app/(chat)/api/site/v1/images/usage/route.ts",
-        "apps/site/app/api/v1/chat/completions/route.ts",
-        "apps/site/app/api/v1/images/generations/route.ts",
-        "apps/site/app/api/v1/images/usage/route.ts",
       ]) {
         expect(doc).toContain(rel);
         expect(existsSync(path.join(ROOT, rel))).toBe(true);

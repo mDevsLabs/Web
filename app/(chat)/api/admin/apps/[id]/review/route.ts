@@ -4,7 +4,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { isAdminUser } from "@/lib/auth/admin-policy";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { reviewCommunityApp } from "@/lib/tools-platform/community-store";
@@ -31,10 +31,10 @@ export async function POST(
     return unauthorizedResponse();
   }
   if (
-    !isAdminUser({
+    !(await isResolvedAdminUser({
       email: session.user.email,
       userId: session.userId,
-    })
+    }))
   ) {
     return errorResponse("access_denied", {
       message: "Droits administrateur requis pour modérer le catalogue.",

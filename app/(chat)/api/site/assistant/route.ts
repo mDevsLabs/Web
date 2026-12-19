@@ -36,6 +36,79 @@ export const maxDuration = 60;
 const SITE_ASSISTANT_OVERLOAD_ERROR =
   "Nos serveurs sont actuellement surchargés.";
 
+/**
+ * Chaîne de modèles de secours OpenRouter essayée automatiquement si le modèle
+ * principal (`site_assistant`) échoue, expire ou renvoie un flux vide.
+ */
+const SITE_ASSISTANT_FALLBACK_MODELS: readonly string[] = [
+  "google/gemini-2.5-flash",
+  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "nvidia/nemotron-3.5-lightning:free",
+];
+
+const PER_MODEL_TIMEOUT_MS = 20_000;
+
+function buildCandidateModels(primaryModelId: string): string[] {
+  const candidates = [
+    primaryModelId,
+    process.env.SITE_ASSISTANT_FALLBACK_MODEL?.trim() || "",
+    ...SITE_ASSISTANT_FALLBACK_MODELS,
+  ];
+  const seen = new Set<string>();
+  const unique: string[] = [];
+  for (const id of candidates) {
+    const trimmed = id.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    unique.push(trimmed);
+  }
+  return unique;
+}
+
+/**
+ * Repli local déterministe (sans appel LLM) à partir des données officielles
+ * du site `/site`, utilisé uniquement si tous les modèles IA échouent.
+ */
+function buildLocalSiteFallback(question: string): string | null {
+  const q = question
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+  if (/tarif|prix|forfait|plan|quota|token|gratuit|plus|pro|max/.test(q)) {
+    const lines = getSitePricingSummary().map(
+      (p) =>
+        `- **${p.name}** (${p.priceEur} / ${p.priceUsd}) : ${p.chatWeeklyTokens} tokens chat/sem., ${p.dailyImages}, ${p.cloudStorage}`
+    );
+    return `Nos modèles IA sont momentanément très sollicités, mais voici les tarifs officiels actuels :\n\n${lines.join("\n")}\n\nRetrouvez le détail complet sur [Tarifs](/site/pricing).`;
+  }
+
+  if (/telecharg|desktop|windows|macos|linux|installer|version/.test(q)) {
+    const dl = getSiteDownloadsSummary();
+    return `Nos modèles IA sont momentanément très sollicités. La version actuelle de **${dl.app}** est **${dl.version}**.\n\nVous pouvez la télécharger depuis [Téléchargements](/site/downloads).`;
+  }
+
+  if (/modele|ia|llm|vision|contexte/.test(q)) {
+    const models = getSiteModelsSummary();
+    const sample = models.models
+      .slice(0, 5)
+      .map((m) => `- **${m.name}** : ${m.tagline}`)
+      .join("\n");
+    return `Nos modèles IA sont momentanément très sollicités. Voici un aperçu du catalogue (${models.apiModelsCount} modèles API) :\n\n${sample}\n\nConsultez la liste complète sur [Modèles](/site/models).`;
+  }
+
+  const hits = searchSiteEntries(question, 4);
+  if (hits.length > 0) {
+    const links = hits
+      .map((h) => `- [${h.title}](${h.href}) — ${h.description}`)
+      .join("\n");
+    return `Nos modèles IA sont momentanément très sollicités, voici les pages les plus pertinentes du site :\n\n${links}`;
+  }
+
+  return null;
+}
+
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_PER_IP = 30;
 const ipBuckets = new Map<string, number[]>();
@@ -137,7 +210,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const modelId = await getInternalModelId("site_assistant");
+  const primaryModelId = await getInternalModelId("site_assistant");
+  const candidateModels = buildCandidateModels(primaryModelId);
   const openrouter = createOpenAI({
     apiKey: openrouterApiKey,
     baseURL: "https://openrouter.ai/api/v1",
@@ -302,79 +376,108 @@ export async function POST(request: Request) {
         }),
       };
 
-      const splitter = createThinkSplitter();
       let hasText = false;
-      let streamFailed = false;
-      try {
-        startThinking();
-        const result = streamText({
-          abortSignal: request.signal,
-          messages: parsed.messages.map((m) => ({
-            content: m.content,
-            role: m.role,
-          })),
-          model: openrouter.chat(modelId),
-          stopWhen: stepCountIs(5),
-          system: buildSiteAssistantSystemPrompt(parsed.currentPath),
-          tools,
-        });
+      startThinking();
 
-        for await (const part of result.fullStream) {
-          if (part.type === "error") {
-            streamFailed = true;
-            break;
-          }
-          if (part.type === "reasoning-delta") {
-            // La réflexion reste strictement masquée : seul le statut est affiché.
-            startThinking();
-          } else if (part.type === "text-delta" && part.text) {
-            const pieces = splitter.push(part.text);
-            for (const piece of pieces) {
-              if (piece.kind === "reasoning") {
-                startThinking();
-                continue;
-              }
-              const clean = stripThinkTags(piece.delta);
-              if (clean) {
-                hasText = true;
-                closeThinking();
-                send({ delta: clean, type: "text-delta" });
+      for (const candidateModelId of candidateModels) {
+        if (request.signal.aborted) {
+          break;
+        }
+        const splitter = createThinkSplitter();
+        let attemptHasText = false;
+        let attemptFailed = false;
+        const attemptSignal = AbortSignal.any([
+          request.signal,
+          AbortSignal.timeout(PER_MODEL_TIMEOUT_MS),
+        ]);
+
+        try {
+          const result = streamText({
+            abortSignal: attemptSignal,
+            messages: parsed.messages.map((m) => ({
+              content: m.content,
+              role: m.role,
+            })),
+            model: openrouter.chat(candidateModelId),
+            stopWhen: stepCountIs(5),
+            system: buildSiteAssistantSystemPrompt(parsed.currentPath),
+            tools,
+          });
+
+          for await (const part of result.fullStream) {
+            if (part.type === "error") {
+              attemptFailed = true;
+              break;
+            }
+            if (part.type === "reasoning-delta") {
+              // La réflexion reste strictement masquée : seul le statut est affiché.
+              startThinking();
+            } else if (part.type === "text-delta" && part.text) {
+              const pieces = splitter.push(part.text);
+              for (const piece of pieces) {
+                if (piece.kind === "reasoning") {
+                  startThinking();
+                  continue;
+                }
+                const clean = stripThinkTags(piece.delta);
+                if (clean) {
+                  attemptHasText = true;
+                  hasText = true;
+                  closeThinking();
+                  send({ delta: clean, type: "text-delta" });
+                }
               }
             }
           }
-        }
 
-        if (!streamFailed) {
-          for (const piece of splitter.flush()) {
-            if (piece.kind === "text") {
-              const clean = stripThinkTags(piece.delta);
-              if (clean) {
-                hasText = true;
-                closeThinking();
-                send({ delta: clean, type: "text-delta" });
+          if (!attemptFailed) {
+            for (const piece of splitter.flush()) {
+              if (piece.kind === "text") {
+                const clean = stripThinkTags(piece.delta);
+                if (clean) {
+                  attemptHasText = true;
+                  hasText = true;
+                  closeThinking();
+                  send({ delta: clean, type: "text-delta" });
+                }
               }
             }
           }
+        } catch (err) {
+          attemptFailed = true;
+          console.warn(
+            `[site-assistant] Échec modèle ${candidateModelId} :`,
+            err instanceof Error ? err.message.slice(0, 180) : String(err)
+          );
         }
 
-        closeThinking();
-        if (streamFailed || !hasText) {
+        // Succès dès qu'un texte exploitable a été streamé.
+        if (!attemptFailed && attemptHasText) {
+          break;
+        }
+        // Si une partie du texte a déjà été émise avant coupure, ne pas concaténer
+        // une seconde réponse contradictoire.
+        if (attemptHasText) {
+          break;
+        }
+      }
+
+      closeThinking();
+      if (hasText) {
+        send({ type: "done" });
+      } else {
+        const localFallback = buildLocalSiteFallback(lastMessage.content);
+        if (localFallback) {
+          send({ delta: localFallback, type: "text-delta" });
+          send({ type: "done" });
+        } else {
           send({
             message: SITE_ASSISTANT_OVERLOAD_ERROR,
             type: "error",
           });
-        } else {
-          send({ type: "done" });
         }
-      } catch {
-        closeThinking();
-        send({
-          message: SITE_ASSISTANT_OVERLOAD_ERROR,
-          type: "error",
-        });
-      } finally {
-        controller.close();
       }
+      controller.close();
     },
   });
 

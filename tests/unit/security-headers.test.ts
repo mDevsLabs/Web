@@ -171,27 +171,6 @@ describe("En-têtes d'isolation et de transport (F-44)", () => {
       expect(policy).toContain(open);
     }
   });
-
-  it("aligne apps/site sur l'application hôte", () => {
-    const site = readFileSync(
-      path.resolve(
-        import.meta.dirname,
-        "..",
-        "..",
-        "apps",
-        "site",
-        "next.config.ts"
-      ),
-      "utf8"
-    );
-    expect(site).toMatch(
-      /Cross-Origin-Opener-Policy[^}]*same-origin-allow-popups/
-    );
-    expect(site).toMatch(/Cross-Origin-Resource-Policy[^}]*same-origin/);
-    expect(site).toMatch(/Strict-Transport-Security[^}]*preload/);
-    expect(site).toMatch(/camera=\(self\)/);
-    expect(site).toMatch(/usb=\(\)/);
-  });
 });
 
 function readConfig(): string {

@@ -4,7 +4,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { isAdminUser } from "@/lib/auth/admin-policy";
+import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import {
   deleteMayFeatureFlag,
@@ -53,10 +53,10 @@ async function requireAdminSession() {
     return { response: unauthorizedResponse(), session: null };
   }
   if (
-    !isAdminUser({
+    !(await isResolvedAdminUser({
       email: session.user.email,
       userId: session.userId,
-    })
+    }))
   ) {
     return {
       response: errorResponse("access_denied", {

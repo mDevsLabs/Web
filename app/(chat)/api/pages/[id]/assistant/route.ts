@@ -19,7 +19,7 @@ import { errorResponse } from "@/lib/api/error-response";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
   enforceChatRateLimit,
-  enforceWeeklyTokenQuota,
+  reserveWeeklyTokenQuota,
   resolveEffectiveUserTier,
 } from "@/lib/chat/auth";
 import { replacePageMessages } from "@/lib/db/queries/pages";
@@ -70,6 +70,10 @@ async function resolvePagesRuntime(params: { tier: string; userId: string }) {
 }
 
 export async function POST(request: Request, { params }: Params) {
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOff = false;
   try {
     const auth = await requirePageSession();
     if ("error" in auth) {
@@ -79,14 +83,15 @@ export async function POST(request: Request, { params }: Params) {
     if (!tierResult.ok) {
       return tierResult.response;
     }
-    const quotaResponse = await enforceWeeklyTokenQuota({
+    quotaReservation = await reserveWeeklyTokenQuota({
+      reserveTokens: 1024,
       resetAt: auth.session.user.resetAt,
       tier: tierResult.tier,
       tokensUsedHint: auth.session.user.tokensUsed,
       userId: auth.userId,
     });
-    if (quotaResponse) {
-      return quotaResponse;
+    if (quotaReservation.response) {
+      return quotaReservation.response;
     }
     await enforceChatRateLimit(request, auth.userId);
     const { id } = await params;
@@ -186,7 +191,10 @@ export async function POST(request: Request, { params }: Params) {
             try {
               await recordPageTokenUsage({
                 model: modelId,
+                onReleaseReservation: quotaReservation?.release,
+                onReservationSettled: quotaReservation?.markCommitted,
                 projectId,
+                reservedTokens: quotaReservation?.reservedTokens,
                 sessionToken,
                 usage,
                 usageEventKey,
@@ -198,6 +206,7 @@ export async function POST(request: Request, { params }: Params) {
             }
           },
           onError() {
+            void quotaReservation?.release();
             reasoningWriter.finish();
           },
           stopWhen: stepCountIs(8),
@@ -215,6 +224,7 @@ export async function POST(request: Request, { params }: Params) {
       },
       generateId: () => generateUUID(),
       onEnd: async ({ responseMessage }) => {
+        await quotaReservation?.release();
         const thread = [...incoming];
         if (responseMessage?.id && responseMessage.parts.length > 0) {
           const index = thread.findIndex(
@@ -258,8 +268,16 @@ export async function POST(request: Request, { params }: Params) {
       },
       originalMessages: uiMessages,
     });
+    quotaHandedOff = true;
     return createUIMessageStreamResponse({ stream });
   } catch (error) {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
     return pageErrorResponse(error);
+  } finally {
+    if (!quotaHandedOff) {
+      await quotaReservation?.release();
+    }
   }
 }

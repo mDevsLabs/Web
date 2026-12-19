@@ -78,6 +78,12 @@ export type ChatStreamParams = {
   reasoningEffort?: ReasoningLevel | null;
   /** Collecteur branché sur le flux du provider (voir `lib/ai/providers.ts`). */
   reasoningSink?: ReasoningDetailsSink;
+  /** Réservation atomique du quota hebdomadaire (C-19). */
+  quotaReservation?: {
+    markCommitted: () => void;
+    release: () => Promise<void>;
+    reservedTokens: number;
+  };
 };
 
 /**
@@ -119,6 +125,7 @@ export function createChatStream(params: ChatStreamParams) {
     reasoningEffort,
     reasoningSupported,
     reasoningSink,
+    quotaReservation,
   } = params;
 
   return createUIMessageStream({
@@ -250,6 +257,7 @@ export function createChatStream(params: ChatStreamParams) {
         },
         onError({ error }) {
           reasoningWriter?.finish();
+          void quotaReservation?.release();
           console.error(
             `[chat-stream] streamText error chatId=${ctx.id} model=${ctx.chatModel}:`,
             error
@@ -280,6 +288,7 @@ export function createChatStream(params: ChatStreamParams) {
             dataStream,
             email: ctx.userEmail,
             isGhostMode: ctx.isGhostMode,
+            quotaReservation,
             usage: usage as any,
             usageEventKey,
             userId: ctx.userId,
@@ -375,11 +384,13 @@ export function createChatStream(params: ChatStreamParams) {
     },
     generateId: generateUUID,
     onEnd: async ({ messages: finishedMessages, outcome }) => {
+      await quotaReservation?.release();
       await persistStreamEnd(ctx, finishedMessages as ChatMessage[], {
         outcomeStatus: outcome.status,
       });
     },
     onError: (error) => {
+      void quotaReservation?.release();
       console.error("Erreur Stream AI:", error);
       return formatChatStreamError(error);
     },
@@ -396,6 +407,11 @@ async function handleTokenAccounting(params: {
   chatModel: string;
   email: string;
   isGhostMode: boolean;
+  quotaReservation?: {
+    markCommitted: () => void;
+    release: () => Promise<void>;
+    reservedTokens: number;
+  };
   usageEventKey: string;
   userId: string;
 }): Promise<void> {
@@ -408,6 +424,7 @@ async function handleTokenAccounting(params: {
     chatModel,
     email,
     isGhostMode,
+    quotaReservation,
     usageEventKey,
     userId,
   } = params;
@@ -437,10 +454,12 @@ async function handleTokenAccounting(params: {
       model: chatModel,
       outputTokens,
       reasoningTokens,
+      reservedTokens: quotaReservation?.reservedTokens,
       totalTokens,
       userEmail: email,
       userId,
     });
+    quotaReservation?.markCommitted();
 
     // 3. Diffusion en direct au client via le flux
     try {
@@ -459,6 +478,8 @@ async function handleTokenAccounting(params: {
       // Repli volontaire : flux déjà fermé côté client — tracé pour diagnostic.
       console.warn("Écriture data-usage impossible (flux fermé ?):", streamErr);
     }
+  } else {
+    await quotaReservation?.release();
   }
 }
 

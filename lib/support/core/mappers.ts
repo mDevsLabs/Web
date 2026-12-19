@@ -183,6 +183,16 @@ export function mapDashboardTicketRow(r: Record<string, any>): SupportTicket {
   });
 }
 
+/**
+ * Indique si la correspondance héritée par adresse e-mail est autorisée pour
+ * les requêtes SQL de propriété des tickets support. Par défaut `false` :
+ * seul `actor.id` est accepté tant que `CHAT_OWNER_LEGACY_MATCH` n'est pas
+ * explicitement activé.
+ */
+export function supportOwnerLegacyAllowed(actor: SupportActor): boolean {
+  return legacyIdentityMatchEnabled() && Boolean(actor.email?.trim());
+}
+
 export function isTicketOwner(
   ticket: { user_id?: any; user_email?: any },
   actor: SupportActor
@@ -194,19 +204,24 @@ export function isTicketOwner(
   // Les colonnes historiques contiennent parfois l'e-mail. Cette tolérance
   // n'est active que sous drapeau : sinon une adresse réattribuée ouvrirait
   // les tickets de l'ancien titulaire.
-  if (!legacyIdentityMatchEnabled()) {
+  if (!supportOwnerLegacyAllowed(actor)) {
     return false;
   }
+  const normalizedActorEmail = actor.email.trim().toLowerCase();
   const storedEmail = String(ticket.user_email || "")
     .trim()
     .toLowerCase();
-  return storedId === actor.email || storedEmail === actor.email;
+  return (
+    storedId.trim().toLowerCase() === normalizedActorEmail ||
+    storedEmail === normalizedActorEmail
+  );
 }
 
 export async function computeTicketAggregations(
   sql: SupportSql,
   actor: SupportActor
 ): Promise<SupportDashboardStats> {
+  const allowLegacy = supportOwnerLegacyAllowed(actor);
   const rows = actor.isAdmin
     ? await sql`
         SELECT
@@ -237,7 +252,13 @@ export async function computeTicketAggregations(
           AVG(EXTRACT(EPOCH FROM (resolved_at - created_at)) / 3600)
             FILTER (WHERE resolved_at IS NOT NULL) AS avg_hours
         FROM support_tickets
-        WHERE (user_id = ${actor.id} OR user_id = ${actor.email} OR user_email = ${actor.email})
+        WHERE (
+          user_id = ${actor.id}
+          OR (
+            ${allowLegacy}::boolean
+            AND (user_id = ${actor.email} OR user_email = ${actor.email})
+          )
+        )
       `;
 
   const agg = rows[0] ?? {};

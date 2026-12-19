@@ -57,41 +57,37 @@ export async function getAuthUserId(c: any): Promise<number | null> {
 /**
  * Résout les identifiants d'auteurs à exclure des flux pour un utilisateur :
  * comptes qu'il masque (mute) + comptes bloqués dans les deux sens.
- * Retourne des listes vides en cas d'absence de table (migration 009 non
- * appliquée) ou de visiteur non connecté — le filtrage est alors simplement
- * désactivé côté serveur.
+ * C-05 : échoue fermé en propageant l'erreur DB au lieu de renvoyer des
+ * listes vides qui désactiveraient silencieusement le filtrage des blocages.
  */
 export async function resolveHiddenUserIds(
   currentUserId: number | null
 ): Promise<{ mutedIds: number[]; blockedIds: number[] }> {
   if (!currentUserId) return { blockedIds: [], mutedIds: [] };
-  try {
-    const sql = getDb();
-    const [mutedRows, blockedRows] = await Promise.all([
-      sql`SELECT muted_user_id FROM muted_users WHERE user_id = ${currentUserId}`,
-      sql`
-        SELECT blocked_user_id FROM blocked_users WHERE user_id = ${currentUserId}
-        UNION
-        SELECT user_id FROM blocked_users WHERE blocked_user_id = ${currentUserId}
-      `,
-    ]);
-    return {
-      blockedIds: blockedRows
-        .map((r: any) => Number(r.blocked_user_id))
-        .filter(Boolean),
-      mutedIds: mutedRows
-        .map((r: any) => Number(r.muted_user_id))
-        .filter(Boolean),
-    };
-  } catch {
-    return { blockedIds: [], mutedIds: [] };
-  }
+  const sql = getDb();
+  const [mutedRows, blockedRows] = await Promise.all([
+    sql`SELECT muted_user_id FROM muted_users WHERE user_id = ${currentUserId}`,
+    sql`
+      SELECT blocked_user_id FROM blocked_users WHERE user_id = ${currentUserId}
+      UNION
+      SELECT user_id FROM blocked_users WHERE blocked_user_id = ${currentUserId}
+    `,
+  ]);
+  return {
+    blockedIds: blockedRows
+      .map((r: any) => Number(r.blocked_user_id))
+      .filter(Boolean),
+    mutedIds: mutedRows
+      .map((r: any) => Number(r.muted_user_id))
+      .filter(Boolean),
+  };
 }
 
 /**
  * Blocage croisé : true si l'un des deux comptes a bloqué l'autre.
- * Utilisé pour couper les notifications (mentions, likes, réponses) entre
- * comptes bloqués — le blocage doit être visible et total.
+ * Utilisé pour couper les notifications (mentions, likes, réponses) et
+ * collaborations entre comptes bloqués. En cas d'erreur de lecture, échoue
+ * fermé (`true`) afin de ne jamais lever accidentellement un blocage.
  */
 export async function isBlockEitherWay(
   userA: number,
@@ -107,7 +103,8 @@ export async function isBlockEitherWay(
       LIMIT 1
     `;
     return rows.length > 0;
-  } catch {
-    return false;
+  } catch (err) {
+    console.error("[Vibe Block Check Error]:", err);
+    return true;
   }
 }

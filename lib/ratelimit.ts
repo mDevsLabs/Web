@@ -405,6 +405,7 @@ export function clearKeyedRateLimitsForTests(): void {
 }
 
 export async function checkKeyedRateLimit(params: {
+  critical?: boolean;
   key: string;
   limit: number;
   scope?: string;
@@ -413,7 +414,7 @@ export async function checkKeyedRateLimit(params: {
   return await checkBucket(
     params.key,
     { limit: params.limit, windowSeconds: params.windowSeconds },
-    { scope: params.scope ?? "vibe" }
+    { critical: params.critical, scope: params.scope ?? "vibe" }
   );
 }
 

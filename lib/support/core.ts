@@ -15,6 +15,7 @@ export {
   type SupportServiceDeps,
   type SupportSql,
   type SupportTicketEmailPayload,
+  supportOwnerLegacyAllowed,
 } from "./core/mappers";
 
 export type SupportService = ReturnType<typeof createSupportService>;

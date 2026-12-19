@@ -808,6 +808,7 @@ export const maiApp = pgTable(
     legacyUserPluginId: uuid("legacyUserPluginId"),
     name: varchar("name", { length: 100 }).notNull(),
     ownerUserId: text("ownerUserId").notNull(),
+    pendingVersion: varchar("pendingVersion", { length: 32 }),
     publishedVersion: varchar("publishedVersion", { length: 32 }),
     reviewNote: text("reviewNote"),
     reviewStatus: varchar("reviewStatus", {

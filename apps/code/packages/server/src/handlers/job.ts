@@ -1,7 +1,7 @@
 import { Job } from "@mdevs/mai-core/job"
 import { Session } from "@mdevs/mai-core/session"
 import { SessionBackground } from "@mdevs/mai-core/session/background"
-import type { ListQuery } from "@mdevs/mai-protocol/groups/job"
+import type { CancelQuery, ListQuery } from "@mdevs/mai-protocol/groups/job"
 import { Effect, Option } from "effect"
 import { missingSession } from "./session-error"
 
@@ -22,8 +22,8 @@ export const makeJob = Effect.gen(function* () {
         data: yield* SessionBackground.list(jobs, lookup, query),
       }
     }),
-    cancel: Effect.fn("JobHandler.cancel")(function* (id: string) {
-      yield* jobs.cancel(id)
+    cancel: Effect.fn("JobHandler.cancel")(function* (id: string, query: CancelQuery) {
+      yield* jobs.cancel(id, { quiet: Boolean(query.quiet) })
     }),
   }
 })

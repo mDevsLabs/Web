@@ -1,5 +1,4 @@
-// Prépare la CLI `mai` (`apps/code/packages/cli`) et l'application Electron `mAICLI` (`apps/code`)
-// pour l'embarquement dans mAI Desktop (build/cli-<arch> et build/code-<arch>).
+// Prépare la CLI `mai` (`apps/code/packages/cli`) pour l'embarquement dans mAI Desktop (build/cli-<arch>).
 import { spawnSync } from "node:child_process";
 import {
   chmodSync,
@@ -7,7 +6,6 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
-  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -17,18 +15,15 @@ import { fileURLToPath } from "node:url";
 const desktopRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const repoRoot = path.resolve(desktopRoot, "../..");
 const codeRoot = path.join(repoRoot, "apps/code");
-const codeDesktopDir = path.join(codeRoot, "packages/desktop");
 const codeCliDir = path.join(codeRoot, "packages/cli");
 
 const desktopPkg = JSON.parse(readFileSync(path.join(desktopRoot, "package.json"), "utf8"));
 const codePkg = JSON.parse(readFileSync(path.join(codeRoot, "package.json"), "utf8"));
-const codeDesktopPkg = JSON.parse(readFileSync(path.join(codeDesktopDir, "package.json"), "utf8"));
 const codeCliPkg = JSON.parse(readFileSync(path.join(codeCliDir, "package.json"), "utf8"));
 const upstreamMeta = JSON.parse(readFileSync(path.join(codeRoot, "UPSTREAM.json"), "utf8"));
 
 for (const [name, ver] of [
   ["apps/code", codePkg.version],
-  ["apps/code/packages/desktop", codeDesktopPkg.version],
   ["apps/code/packages/cli", codeCliPkg.version],
 ]) {
   if (ver !== desktopPkg.version) {
@@ -73,15 +68,8 @@ const cliEnv = {
   MAI_CODE_VERSION: desktopPkg.version,
   MAI_CODE_TARGET: arch === "x64" ? `${targetKey}-baseline` : targetKey,
 };
-const desktopEnv = {
-  ...process.env,
-  MAI_CODE_CHANNEL: "prod",
-  MAI_CODE_VERSION: desktopPkg.version,
-  // `packages/desktop/script/utils.ts` indexe `CLI_BINARIES` sans suffixe `-baseline`.
-  MAI_CODE_TARGET: targetKey,
-};
 
-function runBun(args, cwd, label, env = desktopEnv) {
+function runBun(args, cwd, label, env = cliEnv) {
   console.log(`[prepare-code] ${label}...`);
   const res = spawnSync(bunExe, args, { cwd, env, stdio: "inherit" });
   if (res.error) throw res.error;
@@ -139,66 +127,4 @@ writeFileSync(
   "utf8"
 );
 
-// 2. Construire et packager en dossier (--dir) l'application mAICLI Desktop
-runBun(["run", "script/build.ts"], codeDesktopDir, `Build Desktop mAICLI (${osTarget}/${arch})`);
-runBun(
-  [
-    "x",
-    "electron-builder",
-    "--dir",
-    `--${osTarget}`,
-    `--${arch}`,
-    "--publish",
-    "never",
-    "--config",
-    "electron-builder.config.ts",
-    ...(osTarget === "mac" ? ["-c.mac.identity=null"] : []),
-  ],
-  codeDesktopDir,
-  `Packaging unpacked mAICLI (${osTarget}/${arch})`
-);
-
-const codeDistRoot = path.join(codeDesktopDir, "dist");
-let sourceDir;
-if (osTarget === "mac") {
-  const macFolder = arch === "arm64" ? "mac-arm64" : "mac";
-  const parent = path.join(codeDistRoot, macFolder);
-  const appBundle = readdirSync(parent).find((entry) => entry.endsWith(".app"));
-  if (!appBundle) throw new Error(`Paquet .app mAICLI absent dans ${parent}.`);
-  sourceDir = path.join(parent, appBundle);
-} else {
-  const suffix = arch === "arm64" ? "-arm64" : "";
-  sourceDir = path.join(codeDistRoot, `${osTarget}${suffix}-unpacked`);
-}
-if (!existsSync(sourceDir)) {
-  throw new Error(`Payload mAICLI introuvable après packaging : ${sourceDir}`);
-}
-
-const codeDest = path.join(desktopRoot, `build/code-${arch}`);
-if (path.dirname(path.resolve(codeDest)) !== buildRoot) {
-  throw new Error("Destination mAICLI hors du dossier de build.");
-}
-rmSync(codeDest, { recursive: true, force: true });
-mkdirSync(codeDest, { recursive: true });
-cpSync(
-  sourceDir,
-  osTarget === "mac" ? path.join(codeDest, "mAICLI.app") : codeDest,
-  { recursive: true, verbatimSymlinks: true }
-);
-
-writeFileSync(
-  path.join(codeDest, "code-version.json"),
-  JSON.stringify(
-    {
-      builtAt: new Date().toISOString(),
-      upstreamCommit: upstreamMeta.commit,
-      upstreamTag: upstreamMeta.tag,
-      version: desktopPkg.version,
-    },
-    null,
-    2
-  ) + "\n",
-  "utf8"
-);
-
-console.log(`[prepare-code] mAICLI & mAI CLI (${osTarget}/${arch} v${desktopPkg.version}) prêts pour mAI Desktop.`);
+console.log(`[prepare-code] mAI CLI (${osTarget}/${arch} v${desktopPkg.version}) prête pour mAI Desktop.`);
