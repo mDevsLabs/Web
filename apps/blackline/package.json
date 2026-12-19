@@ -5,17 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-bundle.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "export": "node scripts/export-project.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-transform-types --test tests/*.test.ts tests/*.test.mjs",
-    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
     "check:bundle": "node scripts/check-bundle.mjs"
   },
   "dependencies": {
     "@mdevs/ui": "workspace:*",
-    "@neondatabase/serverless": "1.2.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.187.0"

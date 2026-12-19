@@ -11,7 +11,6 @@ import {UltraBloomPass} from '../src/render/ultra-bloom.ts';
 import {ultraOutputShader} from '../src/render/ultra-output.ts';
 import {environmentMaps} from '../src/render/environment-surfaces.ts';
 import {generateSurface} from '../src/render/surface-generator.ts';
-import {normalizeSave} from '../lib/server/validation.js';
 const budget=renderBudget('ultra',false),limits={maxTextureSize:16384,maxRenderbufferSize:16384,maxViewportWidth:16384,maxViewportHeight:16384};
 test('8K suréchantillonne réellement la scène en 7680 × 4320 même sur une fenêtre 1080p',()=>{
  const r=renderDimensions(1920,1080,1,budget,'8k',limits);assert.equal(r.width,7680);assert.equal(r.height,4320);assert.equal(r.ratio,4);assert.equal(r.limited,false);
@@ -37,7 +36,7 @@ test('le mode Auto ne suréchantillonne jamais au-delà de la densité de l’é
  const explicit=renderDimensions(1920,1080,1,budget,'4k',limits);assert.deepEqual([explicit.width,explicit.height],[3840,2160]);
 });
 test('les profils Ultra sont sauvegardables et l’économie ne baisse jamais les matériaux',()=>{
- for(const id of ['smooth','4k','uhd']){const s=normalizeSettings({...DEFAULT_SETTINGS,...graphicsPreset(id)});assert.equal(s.quality,'ultra');assert.equal(s.adaptive,false);assert.equal(targetFPS('playing',s),140);const save=normalizeSave({settings:s});assert.equal(save.settings.renderResolution,s.renderResolution);}
+ for(const id of ['smooth','4k','uhd']){const s=normalizeSettings({...DEFAULT_SETTINGS,...graphicsPreset(id)});assert.equal(s.quality,'ultra');assert.equal(s.adaptive,false);assert.equal(targetFPS('playing',s),140);const reloaded=normalizeSettings(JSON.parse(JSON.stringify(s)));assert.equal(reloaded.renderResolution,s.renderResolution);}
  const s=normalizeSettings({...DEFAULT_SETTINGS,renderResolution:'8k',batterySaver:true});assert.equal(s.renderResolution,'8k');assert.equal(targetFPS('playing',s),30);
  assert.equal(normalizeSettings({...DEFAULT_SETTINGS,renderResolution:'32k',fpsLimit:999}).renderResolution,'auto');assert.equal('fpsLimit' in normalizeSettings({...DEFAULT_SETTINGS,fpsLimit:999}),false);
  assert.equal(normalizeSettings({},true).batterySaver,false);
