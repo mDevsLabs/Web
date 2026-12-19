@@ -24,6 +24,34 @@ import {
 } from "./phone/phone-types.tsx";
 export type { MountPhoneAppOptions, PhoneAppDef, PhoneAppHandle, PhoneAppId };
 
+/** BL-68 : horloge isolée dans un composant feuille pour ne plus re-rendre tout le téléphone chaque seconde. */
+function PhoneClock() {
+  const [tickNow, setTickNow] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setTickNow(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const clk = formatRealWorldClock(tickNow);
+  const phase = worldPhaseLabel(tickNow);
+  return (
+    <>
+      <div className="bw-phone-sb-left">
+        <span id="bw-phone-sb-time">{clk.time}</span>
+        <span id="bw-phone-sb-date">{clk.shortDate}</span>
+      </div>
+      <div className="bw-phone-sb-right">
+        <span className="bw-phone-phase-pill">{phase}</span>
+        <span className="bw-phone-sb-icon">
+          <PhoneIcon name="signal" size={13} /> 5G
+        </span>
+        <span className="bw-phone-bat">
+          <PhoneIcon name="battery" size={14} /> 94%
+        </span>
+      </div>
+    </>
+  );
+}
+
 export function PhoneAppShell({
   ui,
   apps,
@@ -48,17 +76,12 @@ export function PhoneAppShell({
   const [homeQuery, setHomeQuery] = useState('');
   const [settingsTab, setSettingsTab] = useState<'audio' | 'visual' | 'controls'>('audio');
   const [guideTab, setGuideTab] = useState<'house' | 'blackworld' | 'blackline'>('house');
-  const [now, setNow] = useState(() => new Date());
+  const [now] = useState(() => new Date());
   const [claimingTier, setClaimingTier] = useState<number | null>(null);
   const [, setVersion] = useState(0);
   const bodyRef = useRef<HTMLDivElement | null>(null);
 
   const refresh = () => setVersion((v) => v + 1);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const navigateApp = (next: PhoneAppId) => {
     ui.game?.audio.ui();
@@ -133,19 +156,7 @@ export function PhoneAppShell({
       </div>
 
       <header className="bw-phone-statusbar">
-        <div className="bw-phone-sb-left">
-          <span id="bw-phone-sb-time">{clk.time}</span>
-          <span id="bw-phone-sb-date">{clk.shortDate}</span>
-        </div>
-        <div className="bw-phone-sb-right">
-          <span className="bw-phone-phase-pill">{phase}</span>
-          <span className="bw-phone-sb-icon">
-            <PhoneIcon name="signal" size={13} /> 5G
-          </span>
-          <span className="bw-phone-bat">
-            <PhoneIcon name="battery" size={14} /> 94%
-          </span>
-        </div>
+        <PhoneClock />
       </header>
 
       <div className="bw-phone-topbar">

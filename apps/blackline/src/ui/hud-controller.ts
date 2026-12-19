@@ -13,9 +13,9 @@ import * as hud_module from './hud-update.ts';
 import * as drawMinimap_module from './minimap.ts';
 import { disposeActiveOverlay, disposeActivePhone } from './phone-lifecycle.ts';
 
-function preloadPhoneAppLazy(idle: boolean): void {
+function preloadPhoneAppLazy(idle: boolean, batterySaver = false): void {
   void import('./bw-phone.ts')
-    .then((m) => m.preloadPhoneApp(idle))
+    .then((m) => m.preloadPhoneApp(idle, batterySaver))
     .catch(() => undefined);
 }
 
@@ -35,7 +35,7 @@ export function buildHUD(this:UI):void{this.touchControls?.dispose();this.touchC
     this.hudRefs['hint-missions']?.addEventListener('click',()=>{if(this.game?.config.mode==='blackworld')this.event('bw-toggle-missions',{});});
     this.hudRefs['hint-map']?.addEventListener('click',()=>{if(this.game?.config.mode==='blackworld')this.event('bw-toggle-map',{});});
     const phoneBtn=this.app.querySelector<HTMLElement>('[data-touch="bw-phone"]');
-    if(phoneBtn){const warmPhone=()=>preloadPhoneAppLazy(false);phoneBtn.addEventListener('pointerenter',warmPhone,{once:true});phoneBtn.addEventListener('focus',warmPhone,{once:true});phoneBtn.addEventListener('pointerdown',warmPhone,{once:true});}
+    if(phoneBtn){const warmPhone=()=>preloadPhoneAppLazy(false,this.settings.batterySaver);phoneBtn.addEventListener('pointerenter',warmPhone,{once:true});phoneBtn.addEventListener('focus',warmPhone,{once:true});phoneBtn.addEventListener('pointerdown',warmPhone,{once:true});}
     this.hudRefs['traversal-hint']?.addEventListener('click',()=>{if(this.game?.config.mode==='blackworld'&&this.state==='playing')this.game.interactContext();});
     this.hudRefs['bw-tram-console']?.addEventListener('click',(ev)=>{
       const btn=(ev.target as HTMLElement|null)?.closest<HTMLElement>('[data-tram-action]');

@@ -314,10 +314,15 @@ export function mountArsenalViewer(ui: UI): void {
   });
   resizeObserver.observe(container);
 
-  // Animation render loop
+  const reduceMotion =
+    ui.settings.reduceMotion ||
+    (typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Animation render loop (BL-77 : respecte prefers-reduced-motion / visibilité onglet).
   const tick = (now: number) => {
     if (!active) return;
     animId = requestAnimationFrame(tick);
+    if (typeof document !== 'undefined' && document.hidden) return;
 
     if (isDragging) {
       // Rotation handled directly in onPointerMove
@@ -326,7 +331,7 @@ export function mountArsenalViewer(ui: UI): void {
         state.yaw += velocityYaw;
         velocityYaw *= 0.92;
         updateAngleBadge();
-      } else if (now - lastInteractionTime > 1500) {
+      } else if (!reduceMotion && now - lastInteractionTime > 1500) {
         // Subtle idle 360 auto-rotation
         state.yaw += 0.005;
         updateAngleBadge();

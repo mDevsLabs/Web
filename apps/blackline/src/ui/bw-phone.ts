@@ -54,8 +54,8 @@ let phoneKeyCleanup: (() => void) | null = null;
 let phonePreloadPromise: Promise<unknown> | null = null;
 
 /** Précharge paresseusement le module du téléphone et sa feuille `@mdevs/ui` + police sans bloquer le jeu. */
-export function preloadPhoneApp(idle = true): void {
-  if (phonePreloadPromise || typeof window === 'undefined') return;
+export function preloadPhoneApp(idle = true, batterySaver = false): void {
+  if (phonePreloadPromise || typeof window === 'undefined' || batterySaver) return;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') return;
   const trigger = () => {

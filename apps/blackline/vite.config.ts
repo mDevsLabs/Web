@@ -43,6 +43,7 @@ const LAZY_UI_MODULES = [
   '/src/ui/phone/phone-tabs-combat.tsx',
   '/src/ui/phone/phone-tabs-social.tsx',
   '/src/ui/phone-icons.ts',
+  '/src/ui/phone-nav.ts',
   '/src/ui/bw-session-style.ts',
   '/src/ui/minimap-bw.ts',
   '/src/ui/vehicle-card.ts',
@@ -216,8 +217,10 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
-    chunkSizeWarningLimit: 650,
-    esbuild: { keepNames: true },
+    // BL-75 : seuil abaissé sous les gros chunks moteur pour rendre l'alerte utile.
+    chunkSizeWarningLimit: 550,
+    // BL-75 : politique modulePreload explicite — aucun chunk lourd/paresseux préchargé.
+    modulePreload: { polyfill: false },
     rolldownOptions: {
       preserveEntrySignatures: 'allow-extension',
       input: {

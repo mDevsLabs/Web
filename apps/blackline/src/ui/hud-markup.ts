@@ -2,7 +2,7 @@ import type { Settings } from '../types.ts';
 import { icon } from './icons.ts';
 const escape=(v:string)=>v.replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]!));
 export function hudMarkup(settings:Settings,mobile:boolean,touchMarkup:string,isBlackWorld=false){
-  const avatarBadge=settings.avatarUrl?`<img src="${escape(settings.avatarUrl)}" alt="" class="hud-avatar-img" />`:`<span class="hud-avatar-initial">${escape((settings.callsign||'O').trim().charAt(0).toUpperCase()||'O')}</span>`;
+  const avatarBadge=settings.avatarUrl?`<img src="${escape(settings.avatarUrl)}" alt="" class="hud-avatar-img" decoding="async" referrerpolicy="no-referrer" />`:`<span class="hud-avatar-initial">${escape((settings.callsign||'O').trim().charAt(0).toUpperCase()||'O')}</span>`;
   return `<div id="hud" class="hud ${isBlackWorld?'bw-active':'classic-active'}">
     <div class="hud-vignette" id="damage-vignette"></div>
     <div class="flash-overlay" id="flash-overlay"></div>
