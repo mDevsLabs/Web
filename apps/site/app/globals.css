@@ -360,9 +360,9 @@ html.dark .glass-tile {
 }
 
 html.dark .glass-pill {
-  background-color: rgba(168, 85, 247, 0.2);
-  border-color: rgba(216, 180, 254, 0.35);
-  box-shadow: 0 2px 10px -4px rgba(147, 51, 234, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 html.dark .glass-dropdown {
@@ -381,7 +381,7 @@ html.dark .glass-dropdown {
   }
   html.dark .glass-pill {
     background-image: none;
-    background-color: rgba(46, 16, 101, 0.97);
+    background-color: rgba(39, 39, 42, 0.97);
   }
   html.dark .glass-strong,
   html.dark .glass-dropdown {
@@ -398,6 +398,10 @@ html.dark .glass-dropdown {
 
 html.dark .bg-white:not(.site-root) {
   background-color: #17171a;
+}
+
+html.dark .bg-white\/\[0\.97\] {
+  background-color: rgba(23, 23, 26, 0.97);
 }
 
 html.dark .bg-white\/95 {
@@ -430,6 +434,10 @@ html.dark .bg-white\/40 {
 
 html.dark .bg-white\/30 {
   background-color: rgba(255, 255, 255, 0.03);
+}
+
+html.dark .bg-white\/10 {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 html.dark .bg-slate-50 {

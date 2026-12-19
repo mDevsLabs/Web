@@ -8,6 +8,7 @@ import {
   DatabaseIcon,
   GraduationCapIcon,
   LayersIcon,
+  MonitorIcon,
   SettingsIcon,
   SparklesIcon,
   UserIcon,
@@ -26,6 +27,7 @@ import {
 import { PageBackButton } from "@/components/chat/page-back-button";
 import { AgentTab } from "@/components/settings/agent-tab";
 import { ApplicationsTab } from "@/components/settings/applications-tab";
+import { ComputerTab } from "@/components/settings/computer-tab";
 import { ConfigurationSection } from "@/components/settings/configuration-client";
 import { DataTab } from "@/components/settings/data-tab";
 import { FormsTab } from "@/components/settings/forms-tab";
@@ -46,6 +48,7 @@ import { cn } from "@/lib/utils";
 type SettingsTab =
   | "agent"
   | "applications"
+  | "computer"
   | "configuration"
   | "data"
   | "forms"
@@ -82,6 +85,7 @@ const SETTINGS_GROUPS: {
       { icon: SparklesIcon, id: "preferences", label: "Préférences IA" },
       { icon: BotIcon, id: "agent", label: "Agent" },
       { icon: SparklesIcon, id: "may", label: "May" },
+      { icon: MonitorIcon, id: "computer", label: "Machine virtuelle" },
       { icon: BrainIcon, id: "memory", label: "Mémoire" },
     ],
   },
@@ -245,6 +249,13 @@ function SettingsPageInner() {
           { id: "agent-project", label: "Projet par défaut" },
           { id: "agent-availability", label: "Disponibilité" },
           { id: "agent-activity", label: "Activité Agent" },
+        ];
+      case "computer":
+        return [
+          { id: "computer-status", label: "État & espace" },
+          { id: "computer-files", label: "Fichiers temporaires" },
+          { id: "computer-journal", label: "Journal (7 j)" },
+          { id: "computer-erase", label: "Effacer l'espace" },
         ];
       case "may":
         return [
@@ -440,6 +451,8 @@ function SettingsPageInner() {
             </div>
           ) : activeTab === "may" ? (
             <MayTab />
+          ) : activeTab === "computer" ? (
+            <ComputerTab />
           ) : activeTab === "notifications" ? (
             <NotificationsTab />
           ) : activeTab === "memory" ? (

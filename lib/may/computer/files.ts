@@ -22,6 +22,7 @@ import {
   ensureWorkspaceRecord,
   hostWorkspacePathForUser,
 } from "@/lib/may/computer/sessions";
+import { shellQuote } from "@/lib/may/computer/shell";
 import { ensureDiskHeadroomForWrite } from "@/lib/may/computer/storage";
 import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 
@@ -309,10 +310,6 @@ export function inspectFileBytesPolicy(params: {
     ok: true,
     scanStatus: "clean",
   };
-}
-
-function shellQuote(arg: string): string {
-  return `'${arg.replace(/'/g, `'\\''`)}'`;
 }
 
 export async function optionalClamAvScanOnVm(params: {
@@ -768,6 +765,17 @@ export async function syncWorkspaceFilesFromVm(params: {
     }
 
     if (sizeBytes > 0 && sizeBytes <= 2 * 1024 * 1024) {
+      const symlinkCheck = await client
+        .exec(
+          vmId,
+          { cmd: `test ! -L ${shellQuote(`${hostDir}/${relPath}`)}` },
+          { timeoutMs: 5000 }
+        )
+        .catch(() => null);
+      if (symlinkCheck && symlinkCheck.exitCode !== 0) {
+        rejectedPaths.push(relPath);
+        continue;
+      }
       const sample = await client
         .readFileBytes(vmId, `${hostDir}/${relPath}`)
         .catch(() => null);

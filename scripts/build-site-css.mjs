@@ -153,14 +153,47 @@ function ancrerTete(tete) {
   return `${PORTEUR} ${tete}`;
 }
 
+const DARK_EXPLICIT_GUARDS = [
+  [/^\.hover\\:bg-/, ':not([class*="dark:hover:bg-"])'],
+  [/^\.focus\\:bg-/, ':not([class*="dark:focus:bg-"])'],
+  [/^\.bg-/, ':not([class*="dark:bg-"])'],
+  [/^\.hover\\:text-/, ':not([class*="dark:hover:text-"])'],
+  [/^\.text-/, ':not([class*="dark:text-"])'],
+  [/^\.hover\\:border-/, ':not([class*="dark:hover:border-"])'],
+  [/^\.focus\\:border-/, ':not([class*="dark:focus:border-"])'],
+  [/^\.border-/, ':not([class*="dark:border-"])'],
+];
+
+function protegerDarkExplicite(selecteur) {
+  if (!selecteur.startsWith(`${PORTEUR}.dark `)) {
+    return selecteur;
+  }
+  const reste = selecteur.slice(`${PORTEUR}.dark `.length);
+  // N'agit que sur les règles utilitaires directes (pas les descendants composés
+  // ni les sélecteurs multi-segments complexes).
+  if (/[\s>+~]/.test(reste)) {
+    return selecteur;
+  }
+  for (const [pattern, guard] of DARK_EXPLICIT_GUARDS) {
+    if (pattern.test(reste)) {
+      if (/:(hover|focus)$/.test(reste)) {
+        return `${PORTEUR}.dark ${reste.replace(/:(hover|focus)$/, `${guard}:$1`)}`;
+      }
+      return `${PORTEUR}.dark ${reste}${guard}`;
+    }
+  }
+  return selecteur;
+}
+
 function ancrer(selecteur) {
   const s = normaliser(selecteur);
   if (dejaAncre(s)) return s;
 
   const [tete, reste] = decouperTete(s);
   const ancree = ancrerTete(tete);
+  const resultat = !reste || reste === "body" ? ancree : `${ancree} ${reste}`;
 
-  return !reste || reste === "body" ? ancree : `${ancree} ${reste}`;
+  return protegerDarkExplicite(resultat);
 }
 
 const pluginSite = () => {

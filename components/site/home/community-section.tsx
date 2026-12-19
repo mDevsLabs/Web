@@ -110,7 +110,7 @@ export function CommunitySection() {
       </div>
 
       {/* CTA final unique */}
-      <div className="flex flex-col items-center rounded-3xl border border-zinc-900 bg-zinc-950 px-6 py-12 text-center text-white sm:px-10">
+      <div className="flex flex-col items-center rounded-3xl border border-zinc-900 bg-zinc-950 px-6 py-12 text-center text-white sm:px-10 dark:border-zinc-800 dark:bg-zinc-900">
         <h2 className="max-w-xl text-2xl font-bold tracking-tight sm:text-3xl">
           Prêt à découvrir mAI ?
         </h2>
@@ -118,7 +118,7 @@ export function CommunitySection() {
           Créez un compte gratuitement et commencez à discuter dès maintenant.
         </p>
         <HostLink
-          className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
+          className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
           href={SITE_BRAND.ctaPrimaryHref}
         >
           {SITE_BRAND.ctaPrimaryLabel}

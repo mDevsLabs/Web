@@ -7,11 +7,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 IMAGE="mai-may-computer:1.0.0"
 ROLLBACK_IMAGE="mai-may-computer:rollback"
 
+DISK_TARGET="/data"
+[ -d "${DISK_TARGET}" ] || DISK_TARGET="/"
+
 echo "[update-runtime] Début mise à jour à $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-df -h /
+df -h "${DISK_TARGET}"
 
 # Vérifie qu'au moins 3 Go sont libres avant rebuild (marge 2 Go + couche temporaire)
-FREE_KB=$(df --output=avail / | tail -n 1 | tr -d ' ')
+FREE_KB=$(df --output=avail "${DISK_TARGET}" | tail -n 1 | tr -d ' ')
 if [ "${FREE_KB}" -lt 3145728 ]; then
   echo "[update-runtime] Espace insuffisant (< 3 Go), nettoyage préalable des caches..."
   bash "${SCRIPT_DIR}/cleanup-disk.sh"
@@ -37,5 +40,5 @@ fi
 
 echo "[update-runtime] Nettoyage du cache de build Docker..."
 docker builder prune -af || true
-df -h /
+df -h "${DISK_TARGET}"
 echo "[update-runtime] Mise à jour réussie."

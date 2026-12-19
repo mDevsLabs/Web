@@ -34,6 +34,7 @@ export function DownloadsClient({
   version: string;
 }) {
   const [openId, setOpenId] = useState<DesktopPlatform["id"] | null>(null);
+  const [openUpward, setOpenUpward] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,7 +102,22 @@ export function DownloadsClient({
                 aria-controls={`download-menu-${platform.id}`}
                 aria-expanded={open}
                 className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
-                onClick={() => setOpenId(open ? null : platform.id)}
+                onClick={(event) => {
+                  if (open) {
+                    setOpenId(null);
+                    return;
+                  }
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const spaceBelow = window.innerHeight - rect.bottom;
+                  const neededHeight = Math.min(
+                    platform.assets.length * 64 + 24,
+                    340
+                  );
+                  setOpenUpward(
+                    spaceBelow < neededHeight && rect.top > neededHeight
+                  );
+                  setOpenId(platform.id);
+                }}
                 type="button"
               >
                 <Icon className="h-5 w-5 text-zinc-900" />
@@ -115,9 +131,9 @@ export function DownloadsClient({
 
               {open && (
                 <div
-                  className={`absolute left-0 right-0 z-30 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-2 shadow-xl sm:w-72 ${
-                    alignRight ? "sm:left-auto sm:right-0" : ""
-                  }`}
+                  className={`absolute left-0 right-0 z-40 max-h-[70vh] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-2 shadow-xl sm:w-72 dark:border-zinc-800 dark:bg-zinc-950 ${
+                    openUpward ? "bottom-full mb-2" : "mt-2"
+                  } ${alignRight ? "sm:left-auto sm:right-0" : ""}`}
                   id={`download-menu-${platform.id}`}
                   role="menu"
                 >

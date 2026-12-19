@@ -97,7 +97,7 @@ export function Navbar({ changelogs, news }: NavbarProps) {
 
               {/* CTA Télécharger (desktop) */}
               <Link
-                className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 lg:inline-flex"
+                className="hidden min-h-[40px] items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 lg:inline-flex dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                 href="/downloads"
               >
                 <Download aria-hidden="true" className="h-4 w-4" />

@@ -518,7 +518,7 @@ export function SiteAssistantWidget() {
                         {isUser ? (
                           <p className="whitespace-pre-wrap">{msg.content}</p>
                         ) : msg.content ? (
-                          <div className="prose prose-xs max-w-none prose-zinc dark:prose-invert">
+                          <div className="prose prose-xs max-w-none overflow-x-auto prose-zinc dark:prose-invert">
                             <Streamdown>{msg.content}</Streamdown>
                           </div>
                         ) : (

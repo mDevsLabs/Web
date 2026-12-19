@@ -33,8 +33,12 @@ import { publishMayRealtimeEvent } from "@/lib/may/realtime";
  *   limites CPU/RAM/PIDs, aucun socket Docker, aucun montage hôte, aucun secret.
  */
 
-export const MAY_WORKSPACES_ROOT = "/var/lib/may-computer/workspaces";
+export const MAY_WORKSPACES_ROOT =
+  process.env.MAY_COMPUTER_WORKSPACES_ROOT?.trim() ||
+  "/data/may-computer/workspaces";
 export const MAY_PUBLIC_DOCKER_NETWORK = "may-computer-public";
+
+const containerStartLocks = new Map<string, Promise<unknown>>();
 
 export function getMayComputerIdleMinutes(): number {
   const raw = Number(
@@ -255,6 +259,15 @@ export async function startIsolatedUserContainer(params: {
     sessionRow = created;
   }
 
+  const prevLock = containerStartLocks.get(params.userId) ?? Promise.resolve();
+  let releaseLock: () => void = () => {};
+  const nextLock = new Promise<void>((resolve) => {
+    releaseLock = resolve;
+  });
+  const chained = prevLock.then(() => nextLock);
+  containerStartLocks.set(params.userId, chained);
+  await prevLock;
+
   try {
     // Prépare le dossier /workspace avec droits 1000:1000 et vérifie le réseau isolé
     const runArgs = buildIsolatedContainerRunArgs({
@@ -315,6 +328,11 @@ export async function startIsolatedUserContainer(params: {
       .where(eq(mayComputerSession.id, sessionRow.id))
       .catch(() => {});
     throw error;
+  } finally {
+    releaseLock();
+    if (containerStartLocks.get(params.userId) === chained) {
+      containerStartLocks.delete(params.userId);
+    }
   }
 }
 
@@ -535,6 +553,11 @@ export async function execInUserContainer(params: {
   timeoutMs?: number;
   userId: string;
 }) {
+  if (params.signal?.aborted) {
+    const abortErr = new Error("Opération annulée.");
+    abortErr.name = "AbortError";
+    throw abortErr;
+  }
   const client = params.client ?? createInstaboxVmClient();
   const vmId = await resolveSharedMayVmId(client);
   const containerName = containerNameForUser(params.userId);

@@ -67,9 +67,7 @@ describe("Phase 4 — Navigateur invisible et sécurité web publique", () => {
     const mockFetch = vi.fn(async (input: RequestInfo | URL) => {
       if (String(input).endsWith("/v1/machines")) {
         return new Response(
-          JSON.stringify([
-            { id: "vm-shared", name: "mai-may-computer", status: "running" },
-          ]),
+          JSON.stringify([{ id: "vm-shared", name: "may", status: "running" }]),
           { status: 200 }
         );
       }

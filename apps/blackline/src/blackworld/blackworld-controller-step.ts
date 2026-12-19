@@ -9,7 +9,7 @@ import { clampSeatedYaw, findNearestSeat, type SeatSpot } from './seating.ts';
 import { steerCrowd } from '../npc-steering.ts';
 import { combineCollisionBoxes, SpatialActorGrid } from '../spatial.ts';
 import { friendlyInLine } from '../tactics.ts';
-import { supportHeight, verticalStep } from '../traversal.ts';
+import { clampCameraBelowCeiling, supportHeight, verticalStep } from '../traversal.ts';
 import type { BankTransactionEntry, BlackWorldSave, Box, DistrictId, Profile, Quality, Vec2, Vec3 } from '../types.ts';
 import { WEAPONS, weaponById } from '../types.ts';
 import { disposeModel, type SoldierVisual } from '../world.ts';
@@ -641,7 +641,8 @@ export function updateSeatedPlayer(
     g.camera.fov = damp(g.camera.fov, g.settings.fov, 10, dt);
     g.camera.updateProjectionMatrix();
     const breathY = Math.sin(g.time * 1.6) * 0.005;
-    g.camera.position.set(p.x, p.y + g.eyeHeight + breathY, p.z);
+    const seatedCamY = clampCameraBelowCeiling(p, p.y + g.eyeHeight + breathY, self.city.map.props);
+    g.camera.position.set(p.x, seatedCamY, p.z);
     g.camera.rotation.order = 'YXZ';
     g.camera.rotation.set(p.pitch + breathY * 0.3, p.yaw, 0);
     g.gun.visible = false;

@@ -38,11 +38,21 @@ Mutations externes nécessitant approbation, risques identifiés et vérificatio
 ${UNTRUSTED_SYSTEM_NOTICE}`;
 
 export function buildPlanSystemPrompt(params: {
+  computerMode?: "readonly" | "unavailable";
   extraInstructions?: string | null;
   projectInstructions?: string | null;
   userInstructions?: string | null;
 }): string {
   const sections = [PLAN_CLOUD_SYSTEM_PROMPT];
+  if (params.computerMode === "readonly") {
+    sections.push(
+      "MACHINE VIRTUELLE CLOUD (LECTURE SEULE)\nTu as accès uniquement en lecture seule à la machine virtuelle partagée (forfaits Plus/Pro/Max) : `computerfilelist`, `computerfileread` et `computerbrowseropen`. Aucune exécution terminal, écriture ni suppression n'est permise dans Plan."
+    );
+  } else if (params.computerMode === "unavailable") {
+    sections.push(
+      "MACHINE VIRTUELLE CLOUD\nLa machine virtuelle cloud est réservée aux forfaits Plus, Pro et Max : elle n'est pas disponible sur ce compte Free. Ne prétends jamais y avoir accédé."
+    );
+  }
   if (params.projectInstructions?.trim()) {
     sections.push(`CONTEXTE DU PROJET\n${params.projectInstructions.trim()}`);
   }

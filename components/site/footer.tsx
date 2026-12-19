@@ -14,7 +14,7 @@ import {
  */
 export function SiteFooter() {
   return (
-    <footer className="relative z-20 mt-auto w-full border-t border-zinc-200 bg-white">
+    <footer className="relative z-10 mt-auto w-full border-t border-zinc-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:px-8">
         <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
           {/* Marque */}
@@ -32,7 +32,7 @@ export function SiteFooter() {
               Plateforme d&apos;intelligence artificielle conçue par mDevsLabs.
             </p>
             <HostLink
-              className="inline-flex min-h-[44px] items-center rounded-full bg-zinc-950 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-zinc-950 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               href={SITE_BRAND.ctaPrimaryHref}
             >
               {SITE_BRAND.ctaPrimaryLabel}

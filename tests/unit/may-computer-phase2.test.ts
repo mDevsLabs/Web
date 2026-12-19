@@ -18,7 +18,7 @@ describe("Phase 2 — Isolation des conteneurs et image minimale", () => {
     expect(slugA).toMatch(/^[0-9a-f]{16}$/);
     expect(containerNameForUser("user-alpha-123")).toBe(`may-u-${slugA}`);
     expect(hostWorkspacePathForUser("user-alpha-123")).toBe(
-      `/var/lib/may-computer/workspaces/${slugA}`
+      `/data/may-computer/workspaces/${slugA}`
     );
   });
 

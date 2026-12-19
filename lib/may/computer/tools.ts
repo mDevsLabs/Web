@@ -62,6 +62,7 @@ export type MayComputerAttachmentOut = {
 };
 
 export function buildMayComputerTools(params: {
+  abortSignal?: AbortSignal;
   email: string;
   gateWrite: MayGateWriteFn;
   onAttachmentSent?: (att: MayComputerAttachmentOut) => void;
@@ -69,6 +70,24 @@ export function buildMayComputerTools(params: {
   tier: CanonicalTier;
   userId: string;
 }) {
+  const notifyComputerDone = (status: "cancelled" | "completed" | "failed") =>
+    publishMayRealtimeEvent(params.userId, {
+      payload: { status },
+      type: "computer_step",
+    }).catch(() => {});
+
+  const handleComputerError = async (err: unknown) => {
+    const aborted =
+      Boolean(params.abortSignal?.aborted) ||
+      (err instanceof Error && err.name === "AbortError");
+    await notifyComputerDone(aborted ? "cancelled" : "failed");
+    return {
+      message: aborted
+        ? "L'opération sur l'ordinateur a été interrompue."
+        : toSafeComputerErrorMessage(err),
+      ok: false,
+    };
+  };
   const ensureReadySession = async () => {
     const guard = await assertMayComputerOperational({
       email: params.email,
@@ -114,16 +133,19 @@ export function buildMayComputerTools(params: {
         try {
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
-          return await computerBrowserAction({
+          const out = await computerBrowserAction({
             action: "click",
             runId: params.runId,
             selector: input.selector,
             sessionId: ready.session.id,
+            signal: params.abortSignal,
             url: input.url,
             userId: params.userId,
           });
+          await notifyComputerDone("completed");
+          return out;
         } catch (err) {
-          return { message: toSafeComputerErrorMessage(err), ok: false };
+          return handleComputerError(err);
         }
       },
       inputSchema: z.object({
@@ -139,15 +161,18 @@ export function buildMayComputerTools(params: {
         try {
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
-          return await computerBrowserDownload({
+          const out = await computerBrowserDownload({
             runId: params.runId,
             sessionId: ready.session.id,
+            signal: params.abortSignal,
             targetPath: input.targetPath,
             url: input.url,
             userId: params.userId,
           });
+          await notifyComputerDone("completed");
+          return out;
         } catch (err) {
-          return { message: toSafeComputerErrorMessage(err), ok: false };
+          return handleComputerError(err);
         }
       },
       inputSchema: z.object({
@@ -163,15 +188,18 @@ export function buildMayComputerTools(params: {
         try {
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
-          return await computerBrowserAction({
+          const out = await computerBrowserAction({
             action: "open",
             runId: params.runId,
             sessionId: ready.session.id,
+            signal: params.abortSignal,
             url: input.url,
             userId: params.userId,
           });
+          await notifyComputerDone("completed");
+          return out;
         } catch (err) {
-          return { message: toSafeComputerErrorMessage(err), ok: false };
+          return handleComputerError(err);
         }
       },
       inputSchema: z.object({
@@ -214,17 +242,20 @@ export function buildMayComputerTools(params: {
 
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
-          return await computerBrowserAction({
+          const out = await computerBrowserAction({
             action: "submit",
             fields: fieldsMap,
             runId: params.runId,
             selector: input.selector,
             sessionId: ready.session.id,
+            signal: params.abortSignal,
             url: input.url,
             userId: params.userId,
           });
+          await notifyComputerDone("completed");
+          return out;
         } catch (err) {
-          return { message: toSafeComputerErrorMessage(err), ok: false };
+          return handleComputerError(err);
         }
       },
       // Tableau clé/valeur plutôt que z.record : Zod v4 émet `propertyNames`,
@@ -252,17 +283,20 @@ export function buildMayComputerTools(params: {
         try {
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
-          return await computerBrowserAction({
+          const out = await computerBrowserAction({
             action: "type",
             runId: params.runId,
             selector: input.selector,
             sessionId: ready.session.id,
+            signal: params.abortSignal,
             text: input.text,
             url: input.url,
             userId: params.userId,
           });
+          await notifyComputerDone("completed");
+          return out;
         } catch (err) {
-          return { message: toSafeComputerErrorMessage(err), ok: false };
+          return handleComputerError(err);
         }
       },
       inputSchema: z.object({
@@ -480,12 +514,10 @@ export function buildMayComputerTools(params: {
             command: input.command,
             runId: params.runId,
             sessionId: ready.session.id,
+            signal: params.abortSignal,
             userId: params.userId,
           });
-          await publishMayRealtimeEvent(params.userId, {
-            payload: { status: "completed" },
-            type: "computer_step",
-          }).catch(() => {});
+          await notifyComputerDone("completed");
           return res;
         } catch (err) {
           await auditComputerAction({
@@ -494,7 +526,7 @@ export function buildMayComputerTools(params: {
             status: "failed",
             userId: params.userId,
           }).catch(() => {});
-          return { message: toSafeComputerErrorMessage(err), ok: false };
+          return handleComputerError(err);
         }
       },
       inputSchema: z.object({

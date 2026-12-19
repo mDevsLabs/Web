@@ -83,6 +83,13 @@ export async function POST(request: Request) {
     const document = String(
       report["document-uri"] ?? report.documentURI ?? "unknown"
     );
+    const sourceFile = String(report["source-file"] ?? report.sourceFile ?? "");
+    const rawLine = report["line-number"] ?? report.lineNumber;
+    const lineNumber =
+      typeof rawLine === "number" && Number.isFinite(rawLine)
+        ? Math.max(0, Math.trunc(rawLine))
+        : undefined;
+    const sample = String(report["script-sample"] ?? report.sample ?? "");
 
     const key = `${directive}|${blocked}`;
     const known = state.seen.get(key);
@@ -117,6 +124,9 @@ export async function POST(request: Request) {
           document: document.slice(0, 200),
           effectiveDirective: directive,
           event: "csp_violation",
+          ...(lineNumber === undefined ? {} : { lineNumber }),
+          ...(sample ? { sample: sample.slice(0, 200) } : {}),
+          ...(sourceFile ? { sourceFile: sourceFile.slice(0, 200) } : {}),
         })
       );
       logged += 1;

@@ -9,7 +9,6 @@ import {
 import {
   createInstaboxVmClient,
   type InstaboxVmClient,
-  resolveSharedMayVmId,
 } from "@/lib/may/computer/instabox-client";
 import {
   appendComputerJournalEntry,
@@ -19,6 +18,7 @@ import {
   execInUserContainer,
   touchComputerSessionActivity,
 } from "@/lib/may/computer/sessions";
+import { shellQuote } from "@/lib/may/computer/shell";
 import { publishMayRealtimeEvent } from "@/lib/may/realtime";
 import { validateAndResolveUrl } from "@/lib/web/ssrf";
 
@@ -107,14 +107,11 @@ export async function validatePublicBrowserUrl(
   return { ok: true, url: checked.host.url };
 }
 
-function shellQuote(arg: string): string {
-  return `'${arg.replace(/'/g, `'\\''`)}'`;
-}
-
 async function runBrowserActionInContainer(params: {
   client?: InstaboxVmClient;
   payload: Record<string, unknown>;
   sessionId: string;
+  signal?: AbortSignal;
   userId: string;
 }): Promise<Record<string, unknown>> {
   const encoded = Buffer.from(JSON.stringify(params.payload), "utf8").toString(
@@ -124,6 +121,7 @@ async function runBrowserActionInContainer(params: {
   const res = await execInUserContainer({
     client: params.client,
     cmd,
+    signal: params.signal,
     timeoutMs: 60_000,
     userId: params.userId,
   });
@@ -161,6 +159,7 @@ export async function computerBrowserAction(params: {
   runId?: string | null;
   selector?: string;
   sessionId: string;
+  signal?: AbortSignal;
   text?: string;
   url: string;
   userId: string;
@@ -221,6 +220,7 @@ export async function computerBrowserAction(params: {
       url: urlCheck.url.toString(),
     },
     sessionId: params.sessionId,
+    signal: params.signal,
     userId: params.userId,
   });
 
@@ -316,6 +316,7 @@ export async function computerBrowserDownload(params: {
   client?: InstaboxVmClient;
   runId?: string | null;
   sessionId: string;
+  signal?: AbortSignal;
   targetPath?: string;
   url: string;
   userId: string;
@@ -342,40 +343,44 @@ export async function computerBrowserDownload(params: {
   }).catch(() => {});
 
   const client = params.client ?? createInstaboxVmClient();
-  const vmId = await resolveSharedMayVmId(client);
   const maxBytes = getMaxComputerFileBytes();
 
-  // Pré-vérification HTTP HEAD si disponible avant téléchargement complet
+  // Pré-vérification + protocole HTTP(S) strict + plafond redirections + nettoyage garanti
   const tmpHostFile = `/tmp/may-dl-${randomUUID()}.bin`;
-  const dlCmd = `curl -fsSL --max-filesize ${maxBytes} --max-time 25 -o ${shellQuote(tmpHostFile)} ${shellQuote(urlCheck.url.toString())}`;
-  // Exécution via le conteneur (protégé réseau public) puis transfert contrôlé
-  const dlInContainer = await execInUserContainer({
+  const quotedTmp = shellQuote(tmpHostFile);
+  const dlCmd = [
+    `trap 'rm -f ${quotedTmp}' EXIT`,
+    `curl -fsSL --proto '=http,https' --proto-redir '=http,https' --max-redirs 3 --max-filesize ${maxBytes} --max-time 25 -o ${quotedTmp} ${shellQuote(urlCheck.url.toString())}`,
+    `SIZE=$(stat -c%s ${quotedTmp})`,
+    `if [ "$SIZE" -gt ${maxBytes} ]; then exit 41; fi`,
+    `base64 -w 0 ${quotedTmp}`,
+  ].join(" && ");
+
+  const dlRes = await execInUserContainer({
     client,
     cmd: dlCmd,
-    timeoutMs: 30_000,
+    signal: params.signal,
+    timeoutMs: 35_000,
     userId: params.userId,
   });
 
-  if (dlInContainer.exitCode !== 0) {
+  if (dlRes.exitCode !== 0 || !dlRes.stdout.trim()) {
     return {
       message:
-        "Le fichier n'a pas pu être téléchargé ou dépasse la taille autorisée.",
+        dlRes.exitCode === 41
+          ? "Le fichier dépasse la taille maximale autorisée."
+          : "Le fichier n'a pas pu être téléchargé ou dépasse la taille autorisée.",
       ok: false,
     };
   }
 
-  // Lire les octets depuis le conteneur (via stdout base64 borné à maxBytes)
-  const b64Res = await execInUserContainer({
-    client,
-    cmd: `base64 -w 0 ${shellQuote(tmpHostFile)} && rm -f ${shellQuote(tmpHostFile)}`,
-    timeoutMs: 25_000,
-    userId: params.userId,
-  });
-  if (b64Res.exitCode !== 0 || !b64Res.stdout.trim()) {
-    return { message: "Impossible de lire le fichier téléchargé.", ok: false };
+  const bytes = Uint8Array.from(Buffer.from(dlRes.stdout.trim(), "base64"));
+  if (bytes.byteLength > maxBytes) {
+    return {
+      message: "Le fichier dépasse la taille maximale autorisée.",
+      ok: false,
+    };
   }
-
-  const bytes = Uint8Array.from(Buffer.from(b64Res.stdout.trim(), "base64"));
   const urlBasename =
     urlCheck.url.pathname.split("/").filter(Boolean).pop() || "telechargement";
   const destPath = params.targetPath?.trim()
@@ -410,7 +415,6 @@ export async function computerBrowserDownload(params: {
       path: saved.file.path,
       site,
       sizeBytes: saved.file.sizeBytes,
-      vmChecked: Boolean(vmId),
     },
     runId: params.runId ?? null,
     userId: params.userId,

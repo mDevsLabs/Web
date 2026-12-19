@@ -1,9 +1,10 @@
 "use client";
 
 import {
-  Download,
+  DownloadIcon as Download,
   ExternalLink,
   HistoryIcon as History,
+  MonitorIcon,
   Plus,
   RotateCcwIcon as RotateCcw,
   ShieldAlert,
@@ -15,12 +16,6 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { MayAvatar } from "@/components/may/may-avatar";
 import { Button } from "@/components/ui/button";
-import {
-  MAY_COMPUTER_ERASE_CONFIRMATION,
-  type MayComputerPublicFileDTO,
-  type MayComputerPublicJournalEntryDTO,
-  type MayComputerPublicStatusDTO,
-} from "@/lib/may/computer/constants";
 import {
   MAY_WRITE_CATEGORIES,
   MAY_WRITE_CATEGORY_LABELS,
@@ -113,16 +108,6 @@ export function MayTab() {
   const [reviews, setReviews] = useState<PluginReviewItem[]>([]);
   const [devices, setDevices] = useState<DeviceItem[]>([]);
   const [versions, setVersions] = useState<VersionItem[]>([]);
-  const [computerStatus, setComputerStatus] =
-    useState<MayComputerPublicStatusDTO | null>(null);
-  const [computerFiles, setComputerFiles] = useState<
-    MayComputerPublicFileDTO[]
-  >([]);
-  const [computerJournal, setComputerJournal] = useState<
-    MayComputerPublicJournalEntryDTO[]
-  >([]);
-  const [computerErasePhrase, setComputerErasePhrase] = useState("");
-  const [erasingComputer, setErasingComputer] = useState(false);
   const [resetPhrase, setResetPhrase] = useState("");
   const [resetting, setResetting] = useState(false);
 
@@ -147,33 +132,17 @@ export function MayTab() {
       };
       setSettings(settingsData.settings);
 
-      const [
-        intRes,
-        memRes,
-        appRes,
-        revRes,
-        devRes,
-        verRes,
-        compRes,
-        compFilesRes,
-        compJournalRes,
-      ] = await Promise.all([
-        fetch("/api/may/interests", { cache: "no-store" }).catch(() => null),
-        fetch("/api/may/memory", { cache: "no-store" }).catch(() => null),
-        fetch("/api/may/approvals", { cache: "no-store" }).catch(() => null),
-        fetch("/api/may/plugin-reviews", { cache: "no-store" }).catch(
-          () => null
-        ),
-        fetch("/api/may/devices", { cache: "no-store" }).catch(() => null),
-        fetch("/api/may/versions", { cache: "no-store" }).catch(() => null),
-        fetch("/api/may/computer", { cache: "no-store" }).catch(() => null),
-        fetch("/api/may/computer/files", { cache: "no-store" }).catch(
-          () => null
-        ),
-        fetch("/api/may/computer/journal", { cache: "no-store" }).catch(
-          () => null
-        ),
-      ]);
+      const [intRes, memRes, appRes, revRes, devRes, verRes] =
+        await Promise.all([
+          fetch("/api/may/interests", { cache: "no-store" }).catch(() => null),
+          fetch("/api/may/memory", { cache: "no-store" }).catch(() => null),
+          fetch("/api/may/approvals", { cache: "no-store" }).catch(() => null),
+          fetch("/api/may/plugin-reviews", { cache: "no-store" }).catch(
+            () => null
+          ),
+          fetch("/api/may/devices", { cache: "no-store" }).catch(() => null),
+          fetch("/api/may/versions", { cache: "no-store" }).catch(() => null),
+        ]);
 
       if (intRes?.ok) {
         const d = (await intRes.json()) as { interests: InterestItem[] };
@@ -204,22 +173,6 @@ export function MayTab() {
       if (verRes?.ok) {
         const d = (await verRes.json()) as { versions: VersionItem[] };
         setVersions(d.versions ?? []);
-      }
-      if (compRes?.ok) {
-        const d = (await compRes.json()) as MayComputerPublicStatusDTO;
-        setComputerStatus(d);
-      }
-      if (compFilesRes?.ok) {
-        const d = (await compFilesRes.json()) as {
-          files: MayComputerPublicFileDTO[];
-        };
-        setComputerFiles(d.files ?? []);
-      }
-      if (compJournalRes?.ok) {
-        const d = (await compJournalRes.json()) as {
-          entries: MayComputerPublicJournalEntryDTO[];
-        };
-        setComputerJournal(d.entries ?? []);
       }
     } finally {
       setLoading(false);
@@ -336,32 +289,6 @@ export function MayTab() {
     a.click();
     URL.revokeObjectURL(url);
     toast.success("Export May téléchargé.");
-  };
-
-  const handleEraseComputer = async () => {
-    if (computerErasePhrase.trim() !== MAY_COMPUTER_ERASE_CONFIRMATION) {
-      toast.error(
-        `Saisissez exactement « ${MAY_COMPUTER_ERASE_CONFIRMATION} ».`
-      );
-      return;
-    }
-    setErasingComputer(true);
-    try {
-      const res = await fetch("/api/may/computer/erase", {
-        body: JSON.stringify({ confirmation: computerErasePhrase.trim() }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-      });
-      if (!res.ok) {
-        toast.error("Impossible d'effacer l'espace de l'ordinateur.");
-        return;
-      }
-      setComputerErasePhrase("");
-      toast.success("L'espace ordinateur de May a été effacé.");
-      await loadAll();
-    } finally {
-      setErasingComputer(false);
-    }
   };
 
   const handleReset = async () => {
@@ -1007,161 +934,29 @@ export function MayTab() {
         )}
       </section>
 
-      {/* 9b. Ordinateur de May (lecture seule + effacement avec confirmation) */}
-      <section className="surface-card space-y-4 scroll-mt-6" id="may-computer">
-        <div>
-          <h3 className="text-base font-semibold">Ordinateur de May</h3>
-          <p className="text-xs text-muted-foreground">
-            May a son propre ordinateur pour consulter des sites publics,
-            exécuter du code et préparer des documents. Limites : espace de 1 Go
-            par compte, fichiers conservés 7 jours, navigation publique
-            uniquement (aucun compte web connecté).
-          </p>
-        </div>
-
-        {computerStatus?.incidentMessage ? (
-          <div className="surface-muted border-warning/40 bg-warning/10 p-3 text-xs text-warning">
-            {computerStatus.incidentMessage}
-          </div>
-        ) : null}
-
-        {computerStatus ? (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span>
-                Espace utilisé :{" "}
-                {(computerStatus.workspace.usedBytes / (1024 * 1024)).toFixed(
-                  1
-                )}{" "}
-                Mo / 1 Go
-              </span>
-              <span className="text-muted-foreground">
-                {computerStatus.workspace.fileCount} fichier(s)
-              </span>
-            </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-              <div
-                className="h-full rounded-full bg-foreground"
-                style={{
-                  width: `${Math.min(
-                    100,
-                    Math.round(
-                      (computerStatus.workspace.usedBytes /
-                        Math.max(1, computerStatus.workspace.quotaBytes)) *
-                        100
-                    )
-                  )}%`,
-                }}
-              />
-            </div>
-          </div>
-        ) : null}
-
-        <div className="space-y-2">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Fichiers temporaires (lecture seule · conservation 7 jours)
-          </h4>
-          {computerFiles.length === 0 ? (
+      {/* 9b. Redirection vers la section unifiée Machine virtuelle */}
+      <section
+        className="surface-card flex flex-wrap items-center justify-between gap-3 scroll-mt-6"
+        id="may-computer"
+      >
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground">
+            <MonitorIcon className="size-4" />
+          </span>
+          <div>
+            <h3 className="text-sm font-semibold">
+              Machine virtuelle partagée
+            </h3>
             <p className="text-xs text-muted-foreground">
-              Aucun fichier présent dans l&apos;espace de l&apos;ordinateur.
+              L&apos;état, les fichiers temporaires (1 Go / 7 j), le journal et
+              l&apos;effacement sont désormais regroupés pour May, Agent et
+              Plan.
             </p>
-          ) : (
-            <div className="max-h-56 space-y-2 overflow-y-auto">
-              {computerFiles.map((file) => (
-                <div
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border/60 p-2.5 text-xs"
-                  key={file.id}
-                >
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="truncate font-medium text-foreground">
-                      {file.path}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {(file.sizeBytes / 1024).toFixed(1)} Ko · expire le{" "}
-                      {new Date(file.expiresAt).toLocaleDateString("fr-FR")}
-                    </p>
-                  </div>
-                  <Button asChild size="sm" variant="outline">
-                    <a
-                      download
-                      href={`/api/may/computer/files/${encodeURIComponent(file.id)}/download`}
-                    >
-                      <Download className="mr-1 size-3.5" />
-                      Télécharger
-                    </a>
-                  </Button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Journal des 7 derniers jours (lecture seule)
-          </h4>
-          {computerJournal.length === 0 ? (
-            <p className="text-xs text-muted-foreground">
-              Aucune activité récente enregistrée sur les 7 derniers jours.
-            </p>
-          ) : (
-            <div className="max-h-56 space-y-1.5 overflow-y-auto">
-              {computerJournal.slice(0, 40).map((entry) => (
-                <div
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/50 px-3 py-2 text-xs"
-                  key={entry.id}
-                >
-                  <div className="min-w-0">
-                    <p className="text-foreground">{entry.summaryFr}</p>
-                    {entry.visitedSite ? (
-                      <p className="text-[11px] text-info">
-                        Site consulté : {entry.visitedSite}
-                      </p>
-                    ) : null}
-                  </div>
-                  <span className="shrink-0 text-[11px] text-muted-foreground">
-                    {new Date(entry.createdAt).toLocaleString("fr-FR", {
-                      dateStyle: "short",
-                      timeStyle: "short",
-                    })}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3">
-          <p className="text-xs font-semibold text-destructive">
-            Effacer l&apos;espace de l&apos;ordinateur
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Supprime immédiatement tous les fichiers temporaires présents dans
-            l&apos;ordinateur et arrête toute session en cours. Votre fil May et
-            vos fichiers déjà enregistrés dans votre Bibliothèque mAI ne sont
-            pas supprimés.
-          </p>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <input
-              className="field-input flex-1"
-              onChange={(e) => setComputerErasePhrase(e.target.value)}
-              placeholder={`Saisissez « ${MAY_COMPUTER_ERASE_CONFIRMATION} » pour confirmer`}
-              value={computerErasePhrase}
-            />
-            <Button
-              disabled={
-                erasingComputer ||
-                computerErasePhrase.trim() !== MAY_COMPUTER_ERASE_CONFIRMATION
-              }
-              onClick={handleEraseComputer}
-              size="sm"
-              type="button"
-              variant="destructive"
-            >
-              {erasingComputer ? "Effacement…" : "Effacer l'espace"}
-            </Button>
           </div>
         </div>
+        <Button asChild size="sm" variant="outline">
+          <Link href="/settings?tab=computer">Ouvrir Machine virtuelle</Link>
+        </Button>
       </section>
 
       {/* 10. Données May : Export & Réinitialisation */}

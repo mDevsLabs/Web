@@ -5,8 +5,10 @@ set -euo pipefail
 
 echo "=== Diagnostic VM Ordinateur May ($(date -u +%Y-%m-%dT%H:%M:%SZ)) ==="
 
-echo "--- Disque (budget total 20 Go, marge >= 2 Go) ---"
-df -h /
+DISK_TARGET="/data"
+[ -d "${DISK_TARGET}" ] || DISK_TARGET="/"
+echo "--- Disque (/data 20 Go, marge >= 2 Go) ---"
+df -h "${DISK_TARGET}" /
 
 echo "--- Mémoire & CPU ---"
 free -h

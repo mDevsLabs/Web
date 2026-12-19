@@ -611,30 +611,28 @@ html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
   }
 }
 
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-[role="button"]:focus-visible,
-[role="tab"]:focus-visible,
-[tabindex]:not([tabindex="-1"]):focus-visible,
-summary:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--ring));
-  outline-offset: 2px;
-}
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--ring));
+    outline-offset: 2px;
+  }
 
-/*
- * Un champ placé dans un InputGroup porte l'anneau de son groupe, arrondi.
- *
- * `outline-hidden` du composant vit dans `@layer utilities` : il perd contre
- * la règle globale non stratifiée ci-dessus, et un rectangle net décalé
- * s'affichait autour du champ de recherche (sélecteur de modèle).
- */
-[data-slot="input-group-control"]:focus-visible,
-[data-slot="command-input"]:focus-visible,
-[data-slot="composer-textarea"]:focus-visible {
-  outline: none;
+  /*
+   * Un champ placé dans un InputGroup porte l'anneau de son groupe, arrondi.
+   */
+  [data-slot="input-group-control"]:focus-visible,
+  [data-slot="command-input"]:focus-visible,
+  [data-slot="composer-textarea"]:focus-visible {
+    outline: none;
+  }
 }
 
 @utility text-balance {

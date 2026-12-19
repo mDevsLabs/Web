@@ -1,5 +1,70 @@
 import "server-only";
 
+import { createHash } from "node:crypto";
+
+/**
+ * Durée de mise en pause d'un couple `(hash(clé), endpoint)` après une erreur
+ * d'authentification ou de crédit (`401`, `402`, `403`). Évite de marteler
+ * plusieurs endpoints en parallèle et de saturer les logs avant le repli.
+ */
+export const YOU_AUTH_COOLDOWN_MS = 15 * 60_000;
+const YOU_AUTH_COOLDOWN_STATUSES = new Set([401, 402, 403]);
+const youKeyCooldowns = new Map<string, number>();
+
+function hashYouKeyPrefix(key: string): string {
+  return createHash("sha256").update(key).digest("hex").slice(0, 12);
+}
+
+function cooldownKeyFor(key: string, endpoint: string): string {
+  return `${hashYouKeyPrefix(key)}|${endpoint}`;
+}
+
+export function isYouKeyCoolingDown(
+  key: string,
+  endpoint: string,
+  now = Date.now()
+): boolean {
+  const id = cooldownKeyFor(key, endpoint);
+  const until = youKeyCooldowns.get(id);
+  if (until === undefined) {
+    return false;
+  }
+  if (now >= until) {
+    youKeyCooldowns.delete(id);
+    return false;
+  }
+  return true;
+}
+
+export function recordYouHttpError(params: {
+  endpoint: string;
+  key: string;
+  now?: number;
+  status: number;
+}): void {
+  const { endpoint, key, status } = params;
+  if (status === 404) {
+    return;
+  }
+  const now = params.now ?? Date.now();
+  if (YOU_AUTH_COOLDOWN_STATUSES.has(status)) {
+    const id = cooldownKeyFor(key, endpoint);
+    const alreadyCooling = (youKeyCooldowns.get(id) ?? 0) > now;
+    youKeyCooldowns.set(id, now + YOU_AUTH_COOLDOWN_MS);
+    if (!alreadyCooling) {
+      console.warn(
+        `[mAI-Search] You.com ${endpoint} -> HTTP ${status} (clé mise en pause 15 min)`
+      );
+    }
+    return;
+  }
+  console.warn(`[mAI-Search] You.com ${endpoint} -> HTTP ${status}`);
+}
+
+export function resetYouKeyCooldowns(): void {
+  youKeyCooldowns.clear();
+}
+
 /**
  * Récupère les clés You.com disponibles dans l'environnement.
  */

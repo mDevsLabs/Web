@@ -66,6 +66,200 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
       readOnly: false,
     },
   },
+  computerbrowserclick: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Clique sur un élément d'une page web publique dans la machine virtuelle cloud (navigation publique uniquement, aucun compte ni CAPTCHA).",
+    id: "computerbrowserclick",
+    name: "Cliquer sur une page (VM)",
+    permissions: {
+      default: "auto",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  computerbrowserdownload: {
+    availability: {
+      categories: ["internal", "web", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Télécharge un petit fichier depuis une URL publique vers l'espace partagé de la machine virtuelle (1 Go, 7 jours ; exécutables refusés).",
+    id: "computerbrowserdownload",
+    name: "Télécharger un fichier (VM)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  computerbrowseropen: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Ouvre une URL web publique dans le navigateur isolé de la machine virtuelle cloud (lecture seule, profil vierge).",
+    id: "computerbrowseropen",
+    name: "Ouvrir une page web (VM)",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  computerbrowsersubmit: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Envoie un formulaire public depuis la machine virtuelle (hors connexion/paiement). Approbation explicite requise.",
+    id: "computerbrowsersubmit",
+    name: "Envoyer un formulaire (VM)",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  computerbrowsertype: {
+    availability: {
+      categories: ["internal", "web"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "web",
+    description:
+      "Saisit du texte dans un champ d'une page publique dans la machine virtuelle (jamais de mot de passe ni donnée bancaire).",
+    id: "computerbrowsertype",
+    name: "Saisir sur une page (VM)",
+    permissions: {
+      default: "auto",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  computereraseworkspace: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Efface intégralement l'espace de travail partagé de la machine virtuelle cloud. Approbation explicite obligatoire.",
+    id: "computereraseworkspace",
+    name: "Effacer l'espace VM",
+    permissions: {
+      default: "ask",
+      destructive: true,
+      impact: "deletion",
+      readOnly: false,
+    },
+  },
+  computerfiledelete: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Supprime un fichier temporaire de l'espace de travail de la machine virtuelle (jamais de la bibliothèque mAI). Approbation requise.",
+    id: "computerfiledelete",
+    name: "Supprimer un fichier (VM)",
+    permissions: {
+      default: "ask",
+      destructive: true,
+      impact: "deletion",
+      readOnly: false,
+    },
+  },
+  computerfilelist: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Liste les fichiers présents dans l'espace de travail temporaire partagé (1 Go, 7 jours) de la machine virtuelle cloud.",
+    id: "computerfilelist",
+    name: "Lister les fichiers (VM)",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  computerfileread: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Lit le contenu textuel borné d'un fichier de l'espace de travail de la machine virtuelle cloud (lecture seule).",
+    id: "computerfileread",
+    name: "Lire un fichier (VM)",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  computerfilesendtothread: {
+    availability: {
+      categories: ["internal", "files", "library"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Analyse un fichier de la machine virtuelle, l'enregistre dans la Bibliothèque mAI de l'utilisateur et renvoie son lien.",
+    id: "computerfilesendtothread",
+    name: "Importer un fichier depuis la VM",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  computerfilewrite: {
+    availability: {
+      categories: ["internal", "files"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "files",
+    description:
+      "Écrit un fichier non exécutable dans l'espace de travail partagé de la machine virtuelle (1 Go, 7 jours).",
+    id: "computerfilewrite",
+    name: "Écrire un fichier (VM)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
+  computerterminalexec: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: ["plus", "pro", "max"],
+    },
+    category: "internal",
+    description:
+      "Exécute une commande dans le terminal Linux isolé de la machine virtuelle cloud (Python, Node.js, outils POSIX ; 5 min max ; zéro sudo/installation).",
+    id: "computerterminalexec",
+    name: "Exécuter dans le terminal (VM)",
+    permissions: {
+      default: "auto",
+      impact: "local_creation",
+      readOnly: false,
+    },
+  },
   create_artifact: {
     availability: {
       categories: ["artifact"],

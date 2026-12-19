@@ -11,15 +11,69 @@
  * - Interception réseau bloquant toute adresse privée ou locale.
  */
 
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { lookup } from "node:dns/promises";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import net from "node:net";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("/opt/may-browser/node_modules/playwright-core");
 
+function isBlockedIpv4(ip) {
+  const parts = ip.split(".").map((n) => Number(n));
+  if (
+    parts.length !== 4 ||
+    parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)
+  ) {
+    return true;
+  }
+  const [a, b] = parts;
+  return (
+    a === 0 ||
+    a === 10 ||
+    a === 127 ||
+    (a === 100 && b >= 64 && b <= 127) ||
+    (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    a >= 224
+  );
+}
+
+function isBlockedIpAddress(raw) {
+  const ip = String(raw || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^\[|\]$/g, "");
+  if (net.isIPv4(ip)) {
+    return isBlockedIpv4(ip);
+  }
+  if (net.isIPv6(ip)) {
+    if (
+      ip === "::" ||
+      ip === "::1" ||
+      ip.startsWith("fe80:") ||
+      ip.startsWith("fc") ||
+      ip.startsWith("fd")
+    ) {
+      return true;
+    }
+    const mapped = ip.match(/^::ffff:(.+)$/);
+    if (mapped) {
+      return net.isIPv4(mapped[1]) ? isBlockedIpv4(mapped[1]) : true;
+    }
+    return false;
+  }
+  return false;
+}
+
 function isBlockedHostname(hostname) {
-  const lower = String(hostname || "").toLowerCase();
+  const lower = String(hostname || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^\[|\]$/g, "");
+  if (!lower) return true;
   if (
     lower === "localhost" ||
     lower.endsWith(".localhost") ||
@@ -33,21 +87,39 @@ function isBlockedHostname(hostname) {
   ) {
     return true;
   }
-  if (
-    /^127\./.test(lower) ||
-    /^10\./.test(lower) ||
-    /^192\.168\./.test(lower) ||
-    /^169\.254\./.test(lower) ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(lower) ||
-    /^0\./.test(lower) ||
-    lower === "::1" ||
-    lower.startsWith("fe80:") ||
-    lower.startsWith("fc") ||
-    lower.startsWith("fd")
-  ) {
+  // Formes IPv4 obfusquées : entier décimal, hexadécimal, octales ou courtes (127.1).
+  if (/^\d+$/.test(lower) || /^0x[0-9a-f]+$/i.test(lower)) {
     return true;
   }
-  return false;
+  if (/^[0-9.x]+$/i.test(lower)) {
+    const octets = lower.split(".");
+    if (
+      octets.length < 4 ||
+      octets.some((o) => /^0\d+/.test(o) || /^0x/i.test(o))
+    ) {
+      return true;
+    }
+  }
+  return isBlockedIpAddress(lower);
+}
+
+async function isBlockedDestination(hostname) {
+  if (isBlockedHostname(hostname)) {
+    return true;
+  }
+  const bare = String(hostname || "")
+    .trim()
+    .replace(/^\[|\]$/g, "");
+  if (net.isIP(bare)) {
+    return isBlockedIpAddress(bare);
+  }
+  try {
+    const records = await lookup(bare, { all: true, verbatim: false });
+    if (!records.length) return true;
+    return records.some((rec) => isBlockedIpAddress(rec.address));
+  } catch {
+    return true;
+  }
 }
 
 async function readStdin() {
@@ -124,13 +196,13 @@ async function main() {
     });
 
     const page = context.pages()[0] || (await context.newPage());
-    await page.route("**/*", (route) => {
+    await page.route("**/*", async (route) => {
       try {
         const reqUrl = new URL(route.request().url());
-        if (
-          (reqUrl.protocol !== "http:" && reqUrl.protocol !== "https:") ||
-          isBlockedHostname(reqUrl.hostname)
-        ) {
+        if (reqUrl.protocol !== "http:" && reqUrl.protocol !== "https:") {
+          return route.abort("blockedbyclient");
+        }
+        if (await isBlockedDestination(reqUrl.hostname)) {
           return route.abort("blockedbyclient");
         }
       } catch {
@@ -151,9 +223,12 @@ async function main() {
       );
       const targetTmp = path.join(profileDir, suggested);
       await download.saveAs(targetTmp);
-      const fs = await import("node:fs");
-      const bytes = fs.readFileSync(targetTmp);
-      const outPath = String(input.tempOutPath || "/tmp/may-dl.bin");
+      const bytes = readFileSync(targetTmp);
+      const requestedOut = String(input.tempOutPath || "/tmp/may-dl.bin");
+      const outPath = path.resolve(requestedOut);
+      if (!outPath.startsWith("/tmp/")) {
+        throw new Error("Chemin de sortie refusé.");
+      }
       writeFileSync(outPath, bytes);
       console.log(
         JSON.stringify({
@@ -261,10 +336,15 @@ async function main() {
 }
 
 main().catch((err) => {
+  const safeMsg =
+    err instanceof Error
+      ? err.message
+          .replace(/\/(?:opt|tmp|workspace|data|var)\/[^\s]+/g, "[chemin]")
+          .slice(0, 160)
+      : "Erreur navigateur";
   console.log(
     JSON.stringify({
-      error:
-        err instanceof Error ? err.message.slice(0, 200) : "Erreur navigateur",
+      error: safeMsg || "Erreur navigateur",
       ok: false,
     })
   );

@@ -5,6 +5,7 @@ import "@/components/site/site.css";
 import { SiteAssistantWidget } from "@/components/site/assistant/site-assistant-widget";
 import { AuthProvider } from "@/components/site/auth-provider";
 import { BackToTop } from "@/components/site/back-to-top";
+import { DownloadsImagePreload } from "@/components/site/downloads-preload";
 import { SiteFooter } from "@/components/site/footer";
 import { MotionProvider } from "@/components/site/motion-provider";
 import { Navbar } from "@/components/site/navbar";
@@ -67,15 +68,13 @@ export default async function SiteLayout({
     : null;
 
   return (
-    <div
-      className="site-root md-root min-h-screen flex flex-col relative bg-white text-zinc-950 dark:bg-[#0d0d10] dark:text-zinc-100 w-full overflow-x-hidden selection:bg-zinc-900 selection:text-white"
-      data-md-theme="light"
-    >
+    <div className="site-root md-root min-h-screen flex flex-col relative bg-white text-zinc-950 dark:bg-[#0d0d10] dark:text-zinc-100 w-full overflow-x-hidden selection:bg-zinc-900 selection:text-white">
       <SiteThemeSync>
         <MotionProvider>
           <ToastProvider>
             <AuthProvider initialUser={initialUser}>
               <OnboardingProvider>
+                <DownloadsImagePreload />
                 <Navbar changelogs={changelogs} news={news} />
                 <CookieBanner />
 
@@ -95,7 +94,7 @@ export default async function SiteLayout({
                   </div>
                 </div>
 
-                <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pb-16 pt-28 sm:pt-32 z-10">
+                <main className="relative z-20 flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pb-16 pt-28 sm:pt-32">
                   {children}
                 </main>
 

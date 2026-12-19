@@ -32,7 +32,7 @@ import { renderFrame,resetInterpolation } from './game/runtime.ts';
 import { AutoQualityGovernor,hintQuality,isSoftwareRenderer,readDeviceHints,type DeviceHints } from './game/auto-quality.ts';
 import * as snapshot from './game/snapshot.ts';
 import {freshMatchStats} from './match-stats.ts';
-import { TouchInput,isTouchDevice } from './input.ts';
+import { TouchInput,isTouchDevice,renderBudget } from './input.ts';
 import { createMap } from './maps.ts';
 import type { Supply } from './mission.ts';
 import { Navigation } from './navigation.ts';
@@ -48,7 +48,7 @@ import { disposeSkinCaches } from './skins.ts';
 import { disposeSurfaceCaches } from './surfaces.ts';
 import { UltraBloomPass } from './render/ultra-bloom.ts';
 import type { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import type { RenderLimits } from './graphics-policy.ts';
+import { renderDimensions,type RenderLimits } from './graphics-policy.ts';
 import { ultraOutputShader } from './render/ultra-output.ts';
 import type { SquadOrder } from './squad.ts';
 import type { Ladder } from './traversal.ts';
@@ -130,9 +130,15 @@ export class Game {
       const vp=typeof window!=='undefined'?window.visualViewport:undefined;
       const hostW=this.container&&typeof this.container.clientWidth==='number'?this.container.clientWidth:0;
       const hostH=this.container&&typeof this.container.clientHeight==='number'?this.container.clientHeight:0;
-      const initW=Math.max(1,Math.round(hostW>0?hostW:(vp?.width??(typeof innerWidth==='number'?innerWidth:1))));
-      const initH=Math.max(1,Math.round(hostH>0?hostH:(vp?.height??(typeof innerHeight==='number'?innerHeight:1))));
-      const rt=new T.WebGLRenderTarget(initW,initH,{type:T.HalfFloatType});
+      const rawInitW=Math.max(1,Math.round(hostW>0?hostW:(vp?.width??(typeof innerWidth==='number'?innerWidth:1))));
+      const rawInitH=Math.max(1,Math.round(hostH>0?hostH:(vp?.height??(typeof innerHeight==='number'?innerHeight:1))));
+      const constrained=this.software||this.mobile||(this.deviceHints.memory!==undefined&&this.deviceHints.memory>0&&this.deviceHints.memory<=4);
+      const initBudget=renderBudget(this.software?'performance':hinted,this.mobile||constrained);
+      const initTarget=renderDimensions(rawInitW,rawInitH,typeof window!=='undefined'?(window.devicePixelRatio??1):1,initBudget,settings.renderResolution??'auto',this.renderLimits,this.adaptiveScale,.35,settings.renderHeight??0);
+      const hasHalfFloat=this.renderer.capabilities.isWebGL2
+        ?Boolean(gl.getExtension('EXT_color_buffer_half_float')||gl.getExtension('EXT_color_buffer_float'))
+        :Boolean(gl.getExtension('OES_texture_half_float')&&gl.getExtension('EXT_color_buffer_half_float'));
+      const rt=new T.WebGLRenderTarget(initTarget.width,initTarget.height,{type:hasHalfFloat?T.HalfFloatType:T.UnsignedByteType});
       this.composer=new EffectComposer(this.renderer,rt);
       const scenePass = new SceneDepthPass(this.scene,this.camera);
       this.composer.addPass(scenePass);

@@ -34,16 +34,13 @@ import {
   cancelUserComputerSession,
   hostWorkspacePathForUser,
 } from "@/lib/may/computer/sessions";
+import { shellQuote } from "@/lib/may/computer/shell";
 import { getMayChat, insertIdempotentMayMessage } from "@/lib/may/thread";
 
 /**
  * Orchestration de l'espace personnel 1 Go, des avertissements avant
  * expiration (J+7), de l'effacement et de la suppression immédiate au downgrade.
  */
-
-function shellQuote(arg: string): string {
-  return `'${arg.replace(/'/g, `'\\''`)}'`;
-}
 
 export async function getComputerWorkspaceOverview(
   userId: string

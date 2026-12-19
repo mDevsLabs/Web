@@ -3,7 +3,6 @@
 import { MoodHappyIcon } from "@mdevs/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { MayAvatar } from "@/components/may/may-avatar";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -128,7 +127,6 @@ export function MayMessageReactionsBar({
               <span aria-hidden className="text-sm leading-none">
                 {group.emoji}
               </span>
-              {group.hasMay ? <MayAvatar alt="" variant="reaction" /> : null}
               {count > 1 ? (
                 <span className="text-[11px] font-medium tabular-nums">
                   {count}

@@ -367,6 +367,7 @@ export function CoachQuizzly({
           setCourant(accum);
         }
         if (controle.signal.aborted) {
+          setCourant(null);
           return;
         }
         accum += decoder.decode();
@@ -392,10 +393,11 @@ export function CoachQuizzly({
           void liste.mutate();
         }, 400);
       } catch (raison) {
-        if (raison instanceof DOMException && raison.name === "AbortError") {
-          return;
-        }
-        if (controle.signal.aborted) {
+        if (
+          (raison instanceof DOMException && raison.name === "AbortError") ||
+          controle.signal.aborted
+        ) {
+          setCourant(null);
           return;
         }
         setCourant(null);
@@ -1172,11 +1174,15 @@ export function CoachQuizzly({
                 />
               </div>
 
-              {enCours ? (
+              {enCours || courant !== null ? (
                 <Button
                   aria-label="Arrêter la génération"
                   className="h-8 w-8 rounded-full bg-foreground p-1 text-background transition-all duration-200 hover:opacity-85 active:scale-95"
-                  onClick={() => abandon.current?.abort()}
+                  onClick={() => {
+                    abandon.current?.abort();
+                    setCourant(null);
+                    setEnCours(false);
+                  }}
                   title="Arrêter la génération"
                   type="button"
                 >

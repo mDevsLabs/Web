@@ -109,7 +109,7 @@ export function getConfiguredInstaboxVmId(): string | null {
 }
 
 export function getConfiguredInstaboxVmName(): string {
-  return process.env.MAY_COMPUTER_VM_NAME?.trim() || "mai-may-computer";
+  return process.env.MAY_COMPUTER_VM_NAME?.trim() || "may";
 }
 
 function shouldRetryStatus(status: number): boolean {

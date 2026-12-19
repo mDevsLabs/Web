@@ -18,6 +18,7 @@ import {
 } from "@/lib/blackline/queries";
 import { dbReady, getDb } from "@/lib/db/queries";
 import { quizzlyProfile } from "@/lib/db/schema";
+import { rethrowIfPrerenderError } from "@/lib/next/prerender";
 import { normaliserNomAffiche, superposerIndicatif } from "@/lib/quizzly/name";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { resolveVibeIdentity } from "@/lib/vibe/server/identity";
@@ -154,6 +155,7 @@ export async function lireNomAffiche(
       username,
     };
   } catch (erreur) {
+    rethrowIfPrerenderError(erreur);
     console.warn("Quizzly : lecture du nom affiché impossible", erreur);
     return {
       ...secours,

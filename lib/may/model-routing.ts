@@ -16,7 +16,7 @@ export const MAY_SMALL_MESSAGE_MAX_CHARS = 180;
 export const MAY_SMALL_MESSAGE_MAX_WORDS = 30;
 
 const HEAVY_INTENT_RE =
-  /\b(ordinateur|sandbox|navigue|navigateur|site\s+web|url|http|https|pdf|csv|docx|xlsx|fichier|documents?|plugin|plugins|briefing|rattrapage|tâche|tache|planifie|rappel|programme|cron|veille|analyse\s+(?:approfondie|complète|détaillée)|résume\s+le\s+document|écris\s+un\s+(?:code|script|article|rapport)|code|script|débog|refactor)\b/i;
+  /\b(ordinateur|machine\s+virtuelle|virtuel(?:le)?|vm|sandbox|navig(?:ue|uer|ation)|navigateur|chromium|terminal|shell|bash|linux|python|node\.?js|capture|télécharge(?:r)?|exécute(?:r)?|site\s+web|url|http|https|pdf|csv|docx|xlsx|fichier|documents?|plugin|plugins|briefing|rattrapage|tâche|tache|planifie|rappel|programme|cron|veille|analyse\s+(?:approfondie|complète|détaillée)|résume\s+le\s+document|écris\s+un\s+(?:code|script|article|rapport)|code|script|débog|refactor)\b/i;
 
 /**
  * Détermine si un tour utilisateur correspond à un petit message simple qui

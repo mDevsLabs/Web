@@ -20,6 +20,7 @@ import {
   resolveSharedMayVmId,
 } from "@/lib/may/computer/instabox-client";
 import { hostWorkspacePathForUser } from "@/lib/may/computer/sessions";
+import { shellQuote } from "@/lib/may/computer/shell";
 
 /**
  * Gestion du budget disque strict de 20 Go sur l'unique VM Instabox.
@@ -31,10 +32,6 @@ import { hostWorkspacePathForUser } from "@/lib/may/computer/sessions";
  *   inactifs les plus anciens.
  * - Jamais d'écriture autorisée si la marge de 2 Go ne peut pas être garantie.
  */
-
-function shellQuote(arg: string): string {
-  return `'${arg.replace(/'/g, `'\\''`)}'`;
-}
 
 export async function runAggressiveCacheCleanup(params?: {
   client?: InstaboxVmClient;

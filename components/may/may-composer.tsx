@@ -219,10 +219,14 @@ export function MayComposer({
       return;
     }
     const currentAttachments = [...attachments];
+    // Vidage optimiste immédiat : le message part tout de suite dans le fil
+    // et ne reste plus bloqué dans la barre pendant tout le streaming.
+    setText("");
+    setAttachments([]);
     const ok = await onSend({ attachments: currentAttachments, text: clean });
-    if (ok) {
-      setText("");
-      setAttachments([]);
+    if (!ok) {
+      setText((prev) => (prev.trim() ? prev : clean));
+      setAttachments((prev) => (prev.length > 0 ? prev : currentAttachments));
     }
   };
 
@@ -376,14 +380,13 @@ export function MayComposer({
                     >
                       <Button
                         aria-label="Arrêter la tâche ou la réponse de May"
-                        className="size-8 rounded-full transition-transform active:scale-90"
+                        className="size-8 rounded-full bg-foreground text-background transition-transform hover:opacity-85 active:scale-90"
                         onClick={onStop}
                         size="icon-sm"
                         title="Arrêter"
                         type="button"
-                        variant="outline"
                       >
-                        <SquareIcon className="size-3.5" />
+                        <SquareIcon className="size-3 fill-current" />
                       </Button>
                     </motion.div>
                   ) : canSend ? (

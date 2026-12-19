@@ -13,9 +13,11 @@ import {
   recordSessionUsageSeconds,
 } from "@/lib/may/computer/queue";
 import {
+  containerNameForUser,
   execInUserContainer,
   touchComputerSessionActivity,
 } from "@/lib/may/computer/sessions";
+import { shellQuote } from "@/lib/may/computer/shell";
 import { publishMayRealtimeEvent } from "@/lib/may/realtime";
 
 /**
@@ -78,12 +80,12 @@ const BLOCKED_INFRA_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
   },
   {
     pattern:
-      /(169\.254\.169\.254|127\.0\.0\.1|localhost|0\.0\.0\.0|::1|metadata\.google\.internal|\.internal\b|\.local\b|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})/i,
+      /(169\.254\.169\.254|127\.(?:\d{1,3}\.){0,2}\d{1,3}|localhost|0\.0\.0\.0|::1|::ffff:(?:127\.|169\.254\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)|2130706433|2852039166|0x7f[0-9a-f]{6}|0xa9fe[0-9a-f]{4}|metadata\.google\.internal|\.internal\b|\.local\b|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})/i,
     reason: "private_network_target",
   },
   {
     pattern:
-      /\b(INSTABOX_API_KEY|DATABASE_URL|MAI_API_KEY|MAI_JWT_SECRET|MCP_ENCRYPTION_KEY)\b/,
+      /\b(INSTABOX_API_KEY|DATABASE_URL|MAI_API_KEY|MAI_JWT_SECRET|MCP_ENCRYPTION_KEY|printenv)\b|\/proc\/(?:self|\d+)\/environ|\benv\s*(?:\||$)/i,
     reason: "secret_probe",
   },
 ];
@@ -130,15 +132,12 @@ export function truncateTerminalOutput(raw: string): {
   };
 }
 
-function shellQuote(arg: string): string {
-  return `'${arg.replace(/'/g, `'\\''`)}'`;
-}
-
 export type TerminalExecResult = {
   abuseStopped?: boolean;
   exitCode: number;
   message?: string;
   ok: boolean;
+  oomKilled?: boolean;
   rejectedFiles?: string[];
   stderr: string;
   stdout: string;
@@ -212,10 +211,8 @@ export async function runComputerTerminalCommand(params: {
     userId: params.userId,
   });
 
-  const elapsedSeconds = Math.max(
-    1,
-    Math.round((Date.now() - startedAt) / 1000)
-  );
+  const elapsedMs = Date.now() - startedAt;
+  const elapsedSeconds = Math.max(1, Math.round(elapsedMs / 1000));
   await Promise.all([
     touchComputerSessionActivity({
       sessionId: params.sessionId,
@@ -227,7 +224,26 @@ export async function runComputerTerminalCommand(params: {
     }).catch(() => {}),
   ]);
 
-  const timedOut = res.exitCode === 124 || res.exitCode === 137;
+  let oomKilled = false;
+  if (
+    res.exitCode === 137 &&
+    elapsedMs < MAY_COMPUTER_COMMAND_TIMEOUT_MS - 5000
+  ) {
+    const inspect = await execInUserContainer({
+      client: params.client,
+      cmd: "cat /sys/fs/cgroup/memory.events 2>/dev/null | grep -m1 '^oom_kill ' || true",
+      timeoutMs: 5000,
+      userId: params.userId,
+    }).catch(() => null);
+    if (inspect && /oom_kill\s+[1-9]/.test(inspect.stdout)) {
+      oomKilled = true;
+    } else if (elapsedMs < MAY_COMPUTER_COMMAND_TIMEOUT_MS - 10_000) {
+      oomKilled = true;
+    }
+    // Note : `containerNameForUser` utilisé en référence future d'audit uniquement.
+    void containerNameForUser(params.userId);
+  }
+  const timedOut = res.exitCode === 124 || (res.exitCode === 137 && !oomKilled);
   const out = truncateTerminalOutput(res.stdout);
   const err = truncateTerminalOutput(res.stderr);
 
@@ -242,11 +258,13 @@ export async function runComputerTerminalCommand(params: {
   await appendComputerJournalEntry({
     sessionId: params.sessionId,
     stepType: "terminal",
-    summaryFr: timedOut
-      ? "Traitement interrompu après la limite de 5 minutes."
-      : res.exitCode === 0
-        ? "Traitement terminé dans l'espace de travail."
-        : "Traitement terminé avec une erreur dans l'espace de travail.",
+    summaryFr: oomKilled
+      ? "Traitement interrompu : mémoire maximale atteinte (768 Mo)."
+      : timedOut
+        ? "Traitement interrompu après la limite de 5 minutes."
+        : res.exitCode === 0
+          ? "Traitement terminé dans l'espace de travail."
+          : "Traitement terminé avec une erreur dans l'espace de travail.",
     userId: params.userId,
   });
 
@@ -255,6 +273,7 @@ export async function runComputerTerminalCommand(params: {
     detail: {
       durationSeconds: elapsedSeconds,
       exitCode: res.exitCode,
+      oomKilled,
       rejectedExecutables: syncRes.rejectedPaths.length,
       timedOut,
     },
@@ -265,13 +284,19 @@ export async function runComputerTerminalCommand(params: {
 
   return {
     exitCode: res.exitCode,
-    ...(timedOut
+    ...(oomKilled
       ? {
           message:
-            "Le traitement a dépassé la limite de 5 minutes et a été arrêté proprement.",
+            "Le traitement a dépassé la mémoire disponible (768 Mo) et a été arrêté.",
         }
-      : {}),
+      : timedOut
+        ? {
+            message:
+              "Le traitement a dépassé la limite de 5 minutes et a été arrêté proprement.",
+          }
+        : {}),
     ok: res.exitCode === 0,
+    oomKilled,
     rejectedFiles: syncRes.rejectedPaths,
     stderr: err.text,
     stdout: out.text,

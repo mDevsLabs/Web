@@ -249,12 +249,42 @@ export function parseVmTelemetryOutput(
   };
 }
 
+const VM_UNREACHABLE_FAILURE_THRESHOLD = 3;
+let consecutiveUnreachableFailures = 0;
+
+export function resetVmHealthFailureCounter(): void {
+  consecutiveUnreachableFailures = 0;
+}
+
+export async function resolveOpenComputerIncidentsByKind(
+  kind: MayComputerIncidentKind
+): Promise<void> {
+  try {
+    const db = await dbReady();
+    await db
+      .update(mayComputerIncident)
+      .set({ resolvedAt: new Date(), status: "resolved" })
+      .where(
+        and(
+          eq(mayComputerIncident.status, "open"),
+          eq(mayComputerIncident.kind, kind)
+        )
+      );
+  } catch {
+    // Non bloquant
+  }
+}
+
 export async function readVmTelemetry(
   client: InstaboxVmClient,
   machineId: string
 ): Promise<VmTelemetrySnapshot | null> {
+  const workspacesRoot =
+    process.env.MAY_COMPUTER_WORKSPACES_ROOT?.trim() ||
+    "/data/may-computer/workspaces";
+  const diskTarget = workspacesRoot.startsWith("/data") ? "/data" : "/";
   const probeCmd = [
-    'df -B1 --output=size,used,avail / | tail -n 1 | awk \'{print "DISK_TOTAL="$1"\\nDISK_USED="$2"\\nDISK_FREE="$3}\'',
+    `df -B1 --output=size,used,avail $( [ -d ${diskTarget} ] && echo ${diskTarget} || echo / ) | tail -n 1 | awk '{print "DISK_TOTAL="$1"\\nDISK_USED="$2"\\nDISK_FREE="$3}'`,
     'free -b | awk \'/^Mem:/ {print "RAM_TOTAL="$2"\\nRAM_FREE="$7}\'',
     'echo "CPU_CORES=$(nproc 2>/dev/null || echo 1)"',
     'awk \'{print "LOAD_1M="$1}\' /proc/loadavg 2>/dev/null || echo "LOAD_1M=0"',
@@ -302,10 +332,13 @@ export async function checkComputerVmHealth(options?: {
     const machine = await client.getMachine(vmId);
 
     if (machine.status === "error") {
-      await openComputerIncident({
-        adminDetail: { machineStatus: machine.status },
-        kind: "vm_unreachable",
-      });
+      consecutiveUnreachableFailures += 1;
+      if (consecutiveUnreachableFailures >= VM_UNREACHABLE_FAILURE_THRESHOLD) {
+        await openComputerIncident({
+          adminDetail: { machineStatus: machine.status },
+          kind: "vm_unreachable",
+        });
+      }
       return {
         available: false,
         configured: true,
@@ -314,6 +347,8 @@ export async function checkComputerVmHealth(options?: {
         telemetry: null,
       };
     }
+
+    consecutiveUnreachableFailures = 0;
 
     let telemetry: VmTelemetrySnapshot | null = null;
     if (options?.probeTelemetry && machine.status === "running") {
@@ -330,16 +365,24 @@ export async function checkComputerVmHealth(options?: {
       }
     }
 
-    if (
-      openIncident &&
-      (openIncident.kind === "vm_unreachable" ||
-        openIncident.kind === "vm_deleted") &&
-      (machine.status === "running" ||
-        machine.status === "suspended" ||
-        machine.status === "stopped")
-    ) {
-      // Un incident critique reste ouvert jusqu'à résolution manuelle documentée,
-      // mais si un incident non critique existe on garde son message.
+    const healthyStatus =
+      machine.status === "running" ||
+      machine.status === "suspended" ||
+      machine.status === "stopped";
+
+    if (healthyStatus && openIncident?.kind === "vm_unreachable") {
+      await resolveOpenComputerIncidentsByKind("vm_unreachable");
+      return {
+        available: true,
+        configured: true,
+        incidentMessage: null,
+        machineStatus: machine.status,
+        telemetry,
+      };
+    }
+
+    if (openIncident?.kind === "vm_deleted" && healthyStatus) {
+      // Un incident `vm_deleted` reste ouvert jusqu'à vérification manuelle.
       return {
         available: false,
         configured: true,
@@ -374,13 +417,16 @@ export async function checkComputerVmHealth(options?: {
       };
     }
 
-    await openComputerIncident({
-      adminDetail: {
-        errorCode:
-          error instanceof InstaboxClientError ? error.code : "unknown",
-      },
-      kind: "vm_unreachable",
-    });
+    consecutiveUnreachableFailures += 1;
+    if (consecutiveUnreachableFailures >= VM_UNREACHABLE_FAILURE_THRESHOLD) {
+      await openComputerIncident({
+        adminDetail: {
+          errorCode:
+            error instanceof InstaboxClientError ? error.code : "unknown",
+        },
+        kind: "vm_unreachable",
+      });
+    }
     return {
       available: false,
       configured: true,

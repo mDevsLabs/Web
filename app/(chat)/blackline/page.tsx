@@ -12,9 +12,11 @@
 
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { BlacklineHost } from "@/components/blackline/blackline-host";
 import { requireUser } from "@/lib/auth/require-user";
 import { getBlacklineSettings } from "@/lib/blackline/queries";
+import { rethrowIfPrerenderError } from "@/lib/next/prerender";
 import { lireNomAffiche } from "@/lib/quizzly/display-name";
 import { superposerIndicatif } from "@/lib/quizzly/name";
 
@@ -25,6 +27,9 @@ export const metadata: Metadata = {
 };
 
 export default async function BlacklinePage() {
+  // Marque la route dynamique avant toute lecture horodatée / session sous
+  // `cacheComponents: true` (même contrat que les layouts (chat) et site).
+  await connection();
   // L'accès est protégé côté serveur : si le jeton échoue au contrôle complet
   // (signature, révocation, version), on redirige vers la connexion. Les
   // réglages sont lus côté serveur ; un échec DB ponctuel n'empêche pas le jeu
@@ -53,6 +58,7 @@ export default async function BlacklinePage() {
       ...(nom.avatarUrl ? { avatarUrl: nom.avatarUrl } : {}),
     };
   } catch (error) {
+    rethrowIfPrerenderError(error);
     console.error("GET /blackline : réglages illisibles", error);
   }
 

@@ -382,6 +382,7 @@ export function createPageTools(params: {
         return {
           baseHash: hashContent(current.content),
           content: sliced,
+          isEmpty: current.content.trim().length === 0,
           lineCount: totalLines,
           outline: computeOutlineWithLines(current.content).slice(0, 40),
           range: input.startLine || input.endLine ? { end, start } : undefined,

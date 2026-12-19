@@ -13,10 +13,12 @@ import {
   HistoryIcon,
   HomeIcon,
   Loader2Icon,
+  MonitorIcon,
   ShieldCheckIcon,
   SparklesIcon,
   WrenchIcon,
 } from "@mdevs/icons";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { AgentActivityPanel } from "@/components/agent/agent-activity-panel";
 import { AgentScheduleHistoryPanel } from "@/components/agent/agent-schedule-history-panel";
@@ -565,6 +567,18 @@ export function AgentTab() {
           ))}
         </div>
         <AgentChannelNotice className="pt-1" />
+        <div className="surface-muted mt-2 flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
+          <span className="inline-flex items-center gap-2 text-muted-foreground">
+            <MonitorIcon className="size-3.5 text-foreground" />
+            Machine virtuelle partagée (May, Agent et Plan) : 1 Go / 7 jours.
+          </span>
+          <Link
+            className="font-medium text-foreground underline underline-offset-2"
+            href="/settings?tab=computer"
+          >
+            Gérer la machine virtuelle
+          </Link>
+        </div>
       </Section>
 
       {flags["agent.activity"] || flags["agent.scheduleHistory"] ? (

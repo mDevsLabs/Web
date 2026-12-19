@@ -8,7 +8,7 @@ de l'unique VM Instabox (20 Go partagés) utilisée par l'ordinateur de May.
 - **1 VM Instabox unique, 20 Go partagés** (système + outils + image de base + espaces actifs + marge de sécurité ≥ 2 Go libres).
 - **Aucun secret dans ce dossier** : la clé API Instabox (`INSTABOX_API_KEY`, scopes `machines:read` et `machines:write`) reste uniquement côté serveur mAI.
 - **Aucune recréation automatique silencieuse** en cas de panne ou suppression : toute intervention suit la procédure manuelle décrite dans `RUNBOOK.md`.
-- Les scripts ne touchent jamais aux données des espaces utilisateurs (`/var/lib/may-computer/workspaces/*`), hormis le nettoyage explicite des caches et des fichiers expirés.
+- Les scripts ne touchent jamais aux données des espaces utilisateurs (`/data/may-computer/workspaces/*`), hormis le nettoyage explicite des caches et des fichiers expirés.
 
 ## Fichiers
 

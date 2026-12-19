@@ -126,10 +126,15 @@ describe("Phase 7 & 8 — Outils modèle, prompt système et invariants UI", () 
       path.join(ROOT, "components/settings/may-tab.tsx"),
       "utf8"
     );
+    const computerTab = readFileSync(
+      path.join(ROOT, "components/settings/computer-tab.tsx"),
+      "utf8"
+    );
     expect(mayShell.toLowerCase()).not.toContain("instabox");
     expect(mayTab.toLowerCase()).not.toContain("instabox");
-    expect(mayTab).toContain("May a son propre ordinateur");
-    expect(mayTab).toContain("MAY_COMPUTER_ERASE_CONFIRMATION");
+    expect(computerTab.toLowerCase()).not.toContain("instabox");
+    expect(computerTab).toContain("MAY_COMPUTER_ERASE_CONFIRMATION");
     expect(mayTab).not.toContain("Désactiver l'ordinateur");
+    expect(computerTab).not.toContain("Désactiver l'ordinateur");
   });
 });

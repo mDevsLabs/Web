@@ -506,9 +506,15 @@ export async function POST(request: Request) {
       flags
     );
     // En mode Plan, seuls les outils strictement en lecture seule sont exposés.
+    // Défense en profondeur : les outils `computer*` sont également exclus
+    // explicitement pour tout compte `free` (en plus de `availability.tiers`).
+    const paidAccount = tier !== "free";
+    const tierFilteredTools = paidAccount
+      ? rawBaselineTools
+      : rawBaselineTools.filter((tool) => !tool.id.startsWith("computer"));
     const baselineTools = isPlanMode
-      ? rawBaselineTools.filter((tool) => tool.permissions.readOnly === true)
-      : rawBaselineTools;
+      ? tierFilteredTools.filter((tool) => tool.permissions.readOnly === true)
+      : tierFilteredTools;
     const skillAgentToolIds = new Set(
       ctx.skillTools
         .filter((toolId) => toolId !== "mcp")

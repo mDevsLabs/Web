@@ -34,6 +34,7 @@ import { cn, fetcher } from "@/lib/utils";
 
 type AssistantPanelProps = {
   messages: PageMessageView[];
+  onFlushSave?: () => Promise<boolean>;
   onProposal: (proposal: PageProposalView) => void;
   onPromptSaved: (prompt: string) => void;
   onUpdated: (event: PageUpdatedEvent) => void;
@@ -149,6 +150,7 @@ function normalizeQuery(value: string): string {
 
 export function AssistantPanel({
   messages,
+  onFlushSave,
   onProposal,
   onPromptSaved,
   onUpdated,
@@ -300,6 +302,14 @@ export function AssistantPanel({
       if (!trimmed || status === "streaming" || status === "submitted") {
         return;
       }
+      // Force l'enregistrement de tout brouillon local débouncé avant d'appeler
+      // l'assistant : sinon `lire_page` côté serveur lit une base encore vide.
+      if (onFlushSave) {
+        const flushed = await onFlushSave();
+        if (!flushed) {
+          return;
+        }
+      }
       const composed = buildPagePromptWithMentions(trimmed, attachedMentions);
       intentRef.current = intent;
       setDraft("");
@@ -313,7 +323,7 @@ export function AssistantPanel({
       });
       intentRef.current = "propose";
     },
-    [attachedMentions, sendMessage, status]
+    [attachedMentions, onFlushSave, sendMessage, status]
   );
 
   async function resolveProposal(

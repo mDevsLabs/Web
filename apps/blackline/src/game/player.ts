@@ -7,7 +7,7 @@ import { pressed } from '../keybindings.ts';
 import { circleBlocked,clamp,damp,pointInBoxXZ,rayBox } from '../math.ts';
 import { opticY } from '../optics.ts';
 import { nearBoxes } from '../spatial.ts';
-import { COYOTE_TIME,supportHeight,verticalStep } from '../traversal.ts';
+import { COYOTE_TIME,clampCameraBelowCeiling,supportHeight,verticalStep } from '../traversal.ts';
 import { animateWeaponParts } from '../viewmodel.ts';
 import { stepThrow,throwPose } from './grenade-throw.ts';
 import { updateLadder } from './ladder-controller.ts';
@@ -174,7 +174,8 @@ export function updatePlayer(this:Game,dt:number):void{
     const breathAmp=aiming?(this.holdingBreath?.0012:.005):moving?0:.004;
     const breathY=Math.sin(this.time*1.9)*breathAmp,breathX=Math.cos(this.time*.95)*breathAmp*.65;
     const bob=(this.settings.cameraShake&&!this.settings.reduceMotion)&&moving&&this.grounded&&!aiming?Math.sin(this.walkTime)*(sprint?.042:.018):0,kick=(this.settings.cameraShake&&!this.settings.reduceMotion)?this.viewKick*.009:0;
-    const camY=a.y+this.eyeHeight-(this.landingDip??0)+bob+breathY;
+    const rawCamY=a.y+this.eyeHeight-(this.landingDip??0)+bob+breathY;
+    const camY=clampCameraBelowCeiling(a,rawCamY,nearCols);
     let camX=a.x,camZ=a.z;
     for(const b of nearBoxes(nearCols,a,.75)){
       if(b.solid===false||(b as {kind?:string}).kind==='window_glass')continue;

@@ -1,27 +1,35 @@
-# Runbook d'exploitation — Ordinateur cloud de May (VM Instabox 20 Go)
+# Runbook d'exploitation — Machine virtuelle cloud mAI (VM Instabox `may`, `/data` 20 Go)
 
 ## 1. Architecture rappel
 
-- **1 VM Instabox unique**, **20 Go de stockage total** partagés :
-  - Système + Docker + outils hôtes : 6–8 Go cible.
+- **1 VM Instabox unique (`may`)**, volume **`/data` de 20 Go** (`/dev/vdb`) + système **`/` de 16 Go** :
+  - Stockage Docker (`data-root: /data/docker`) : 2–3 Go cible.
   - Image de base unique (`mai-may-computer:1.0.0`) : 2–3 Go cible.
-  - Espaces actifs utilisateurs (`/var/lib/may-computer/workspaces/<hash>`, max 1 Go chacun, non réservés).
+  - Espaces actifs utilisateurs partagés May/Agent/Plan (`/data/may-computer/workspaces/<hash>`, max 1 Go chacun, non réservés).
   - **Marge de sécurité obligatoire : ≥ 2 Go toujours libres.**
 - **Aucune recréation automatique silencieuse** en cas de panne ou de suppression de la VM.
 
 ---
 
-## 2. Provisionnement initial du réseau isolé (une fois sur la VM)
+## 2. Provisionnement initial (une fois sur la VM `may`)
+
+```bash
+sudo mkdir -p /data/may-computer/workspaces /data/docker
+sudo chmod 700 /data/may-computer/workspaces
+command -v docker || curl -fsSL https://get.docker.com | sudo sh
+echo '{"data-root":"/data/docker","log-driver":"json-file","log-opts":{"max-size":"10m","max-file":"3"}}' | sudo tee /etc/docker/daemon.json
+sudo systemctl restart docker
+```
 
 Créer le bridge Docker dédié bloquant l'accès aux adresses privées, locales, métadonnées cloud (`169.254.169.254`) et à l'hôte VM lui-même :
 
 ```bash
-docker network create --driver bridge --subnet 172.30.0.0/16 may-computer-public
-iptables -I DOCKER-USER -s 172.30.0.0/16 -d 10.0.0.0/8 -j DROP
-iptables -I DOCKER-USER -s 172.30.0.0/16 -d 172.16.0.0/12 -j DROP
-iptables -I DOCKER-USER -s 172.30.0.0/16 -d 192.168.0.0/16 -j DROP
-iptables -I DOCKER-USER -s 172.30.0.0/16 -d 169.254.0.0/16 -j DROP
-iptables -I DOCKER-USER -s 172.30.0.0/16 -d 127.0.0.0/8 -j DROP
+sudo docker network inspect may-computer-public >/dev/null 2>&1 || \
+  sudo docker network create --driver bridge --subnet 172.30.0.0/24 may-computer-public
+for cidr in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 127.0.0.0/8 100.64.0.0/10; do
+  sudo iptables -C DOCKER-USER -s 172.30.0.0/24 -d "$cidr" -j DROP 2>/dev/null || \
+    sudo iptables -I DOCKER-USER 1 -s 172.30.0.0/24 -d "$cidr" -j DROP
+done
 ```
 
 ---
@@ -37,7 +45,7 @@ iptables -I DOCKER-USER -s 172.30.0.0/16 -d 127.0.0.0/8 -j DROP
 3. **Si la VM est simplement arrêtée / bloquée** :
    - Redémarrer via la console/API Instabox (`POST /v1/machines/{id}/resume`), vérifier Docker et `diag.sh`.
 4. **Si la VM a été supprimée ou corrompue** :
-   - Créer manuellement une nouvelle VM Instabox (20 Go, nom `mai-may-computer`).
+   - Créer manuellement une nouvelle VM Instabox (`/data` 20 Go, nom `may`).
    - Mettre à jour `INSTABOX_VM_ID` dans les secrets serveur si l'ID a changé.
    - Provisionner Docker, le réseau `may-computer-public` (section 2), puis exécuter `update-runtime.sh` et `smoke-test.sh`.
 5. **Clôture de l'incident** (après vérification manuelle) :
@@ -68,4 +76,4 @@ bash scripts/may-computer/smoke-test.sh
 ```bash
 bash scripts/may-computer/cleanup-disk.sh
 ```
-Ce script ne supprime jamais les `/var/lib/may-computer/workspaces/*` actifs : il purge uniquement les caches Docker/apt/tmp/journaux.
+Ce script ne supprime jamais les `/data/may-computer/workspaces/*` actifs : il purge uniquement les caches Docker/apt/tmp/journaux.

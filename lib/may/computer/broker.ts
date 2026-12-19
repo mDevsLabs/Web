@@ -35,6 +35,67 @@ export type ComputerBrokerGuardResult =
       message: string;
     };
 
+/**
+ * Garde globale de la Machine virtuelle partagée (May, Agent et Plan).
+ * Vérifie uniquement le forfait payant (Plus/Pro/Max, jamais Free) et
+ * l'absence d'incident VM critique bloquant.
+ */
+export async function assertComputerAccess(params: {
+  email: string;
+  tier: CanonicalTier;
+  userId: string;
+}): Promise<ComputerBrokerGuardResult> {
+  if (!isPaidTier(params.tier)) {
+    return {
+      allowed: false,
+      code: "plan_required",
+      message:
+        "La machine virtuelle cloud est incluse dans les forfaits Plus, Pro et Max.",
+    };
+  }
+
+  const incident = await getOpenComputerIncident();
+  if (
+    incident &&
+    (incident.kind === "vm_unreachable" || incident.kind === "vm_deleted")
+  ) {
+    return {
+      allowed: false,
+      code: "vm_unavailable",
+      message: incident.publicMessage,
+    };
+  }
+
+  return {
+    allowed: true,
+    context: params,
+  };
+}
+
+export async function assertComputerOperational(params: {
+  email: string;
+  tier: CanonicalTier;
+  userId: string;
+}): Promise<ComputerBrokerGuardResult> {
+  const access = await assertComputerAccess(params);
+  if (!access.allowed) {
+    return access;
+  }
+
+  const health = await checkComputerVmHealth({ probeTelemetry: false });
+  if (!health.available) {
+    return {
+      allowed: false,
+      code: "vm_unavailable",
+      message:
+        health.incidentMessage ??
+        "La machine virtuelle cloud est momentanément indisponible.",
+    };
+  }
+
+  return access;
+}
+
 export async function assertMayComputerAccess(params: {
   email: string;
   tier: CanonicalTier;
@@ -78,22 +139,7 @@ export async function assertMayComputerAccess(params: {
     };
   }
 
-  const incident = await getOpenComputerIncident();
-  if (
-    incident &&
-    (incident.kind === "vm_unreachable" || incident.kind === "vm_deleted")
-  ) {
-    return {
-      allowed: false,
-      code: "vm_unavailable",
-      message: incident.publicMessage,
-    };
-  }
-
-  return {
-    allowed: true,
-    context: params,
-  };
+  return assertComputerAccess(params);
 }
 
 export async function assertMayComputerOperational(params: {

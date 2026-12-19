@@ -18,6 +18,7 @@ import {
 } from "@/lib/db/schema";
 import { recordMayAuditEvent } from "@/lib/may/audit";
 import { ensureMayCompactionUpToDate } from "@/lib/may/compaction";
+import { checkComputerVmHealth } from "@/lib/may/computer/health";
 import {
   buildMayComputerTools,
   type MayComputerAttachmentOut,
@@ -113,6 +114,7 @@ async function fetchReadableWebPage(url: string): Promise<string> {
 }
 
 function buildMayTools(params: {
+  abortSignal?: AbortSignal;
   chatId: string;
   email: string;
   onComputerAttachmentSent?: (att: MayComputerAttachmentOut) => void;
@@ -593,6 +595,7 @@ function buildMayTools(params: {
       }),
     }),
     ...buildMayComputerTools({
+      abortSignal: params.abortSignal,
       email: params.email,
       gateWrite,
       onAttachmentSent: params.onComputerAttachmentSent,
@@ -746,6 +749,7 @@ export async function streamMayTurn(params: {
     recentMsgs,
     recentUserReactions,
     userPrefs,
+    computerHealth,
   ] = await Promise.all([
     ensureMayCompactionUpToDate({
       chatId: chatRow.id,
@@ -780,6 +784,13 @@ export async function streamMayTurn(params: {
       .orderBy(desc(mayMessageReaction.createdAt))
       .limit(8),
     getUserPreferences(params.userId).catch(() => null),
+    checkComputerVmHealth({ probeTelemetry: false }).catch(() => ({
+      available: false,
+      configured: false,
+      incidentMessage: "La machine virtuelle est momentanément indisponible.",
+      machineStatus: "error" as const,
+      telemetry: null,
+    })),
   ]);
 
   const chronological = [...recentMsgs]
@@ -811,6 +822,8 @@ export async function streamMayTurn(params: {
 
   const systemPrompt = buildMaySystemPrompt({
     compactionSummary,
+    computerAvailable: computerHealth.available,
+    computerStatusNote: computerHealth.incidentMessage,
     customInstructions: userPrefs?.customInstructions ?? null,
     customInstructionsEnabled: Boolean(userPrefs?.enabled),
     interests: interests.map((i) => i.label),
@@ -822,6 +835,7 @@ export async function streamMayTurn(params: {
 
   const sentComputerAttachments: MayComputerAttachmentOut[] = [];
   const tools = buildMayTools({
+    abortSignal: params.abortSignal,
     chatId: chatRow.id,
     email: params.email ?? "",
     onComputerAttachmentSent: (att) => {
@@ -881,7 +895,7 @@ export async function streamMayTurn(params: {
             sessionToken: params.sessionToken,
             userId: params.userId,
           }),
-          stopWhen: stepCountIs(5),
+          stopWhen: stepCountIs(10),
           system: systemPrompt,
           tools,
         });

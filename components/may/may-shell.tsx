@@ -189,14 +189,25 @@ export function MayShell() {
                   position: number;
                   status: string;
                 } | null;
-                session?: { status: string } | null;
+                session?: {
+                  lastActivityAt?: string | null;
+                  status: string;
+                  updatedAt?: string | null;
+                } | null;
               } | null
             ) => {
               if (!c) return;
+              const sessionTs = Date.parse(
+                c.session?.lastActivityAt ?? c.session?.updatedAt ?? ""
+              );
+              const sessionFresh =
+                !Number.isFinite(sessionTs) ||
+                Date.now() - sessionTs < 5 * 60_000;
               const sessActive =
-                c.session?.status === "starting" ||
-                c.session?.status === "active" ||
-                c.session?.status === "queued";
+                sessionFresh &&
+                (c.session?.status === "starting" ||
+                  c.session?.status === "active" ||
+                  c.session?.status === "queued");
               setComputerStatus((prev) => ({
                 ...prev,
                 active: Boolean(sessActive),
@@ -538,7 +549,7 @@ export function MayShell() {
       endpoint: string,
       body: Record<string, unknown>,
       targetMessageId?: string
-    ): Promise<boolean> => {
+    ): Promise<"accepted" | "rejected" | "stream_error"> => {
       const controller = new AbortController();
       abortControllerRef.current = controller;
 
@@ -566,6 +577,7 @@ export function MayShell() {
       }
 
       let accumulated = "";
+      let accepted = false;
       try {
         const res = await fetch(endpoint, {
           body: JSON.stringify(body),
@@ -586,12 +598,13 @@ export function MayShell() {
             setMessages((prev) => prev.filter((m) => m.id !== assistantTempId));
           }
           await loadThread();
-          return false;
+          return "rejected";
         }
 
+        accepted = true;
         if (!res.body) {
           await loadThread();
-          return true;
+          return "accepted";
         }
 
         const reader = res.body.getReader();
@@ -632,7 +645,7 @@ export function MayShell() {
 
         await loadThread();
         requestAnimationFrame(() => scrollToBottom(true));
-        return true;
+        return "accepted";
       } catch (error) {
         if ((error as Error)?.name === "AbortError") {
           setMessages((prev) =>
@@ -651,10 +664,14 @@ export function MayShell() {
                 : m
             )
           );
-          return true;
+          return "accepted";
         }
         toast.error("Une erreur réseau a interrompu la réponse de May.");
-        return false;
+        if (accepted) {
+          await loadThread();
+          return "stream_error";
+        }
+        return "rejected";
       } finally {
         abortControllerRef.current = null;
         setStreamingMessageId(null);
@@ -698,22 +715,31 @@ export function MayShell() {
       ]);
       requestAnimationFrame(() => scrollToBottom(true));
 
-      const ok = await streamMayResponse("/api/may/messages", {
+      const outcome = await streamMayResponse("/api/may/messages", {
         attachments,
         clientMessageId: optimisticId,
         text,
       });
-      if (!ok) {
+      if (outcome === "rejected") {
         setMessages((prev) => prev.filter((m) => m.id !== optimisticId));
+        return false;
       }
-      return ok;
+      return true;
     },
     [markMessageAnimated, scrollToBottom, streamMayResponse]
   );
 
   const handleStop = useCallback(() => {
+    const hadActiveStream =
+      abortControllerRef.current !== null || streamingMessageId !== null;
     abortControllerRef.current?.abort();
-    if (computerStatus.active || computerStatus.queuePosition) {
+    abortControllerRef.current = null;
+    setStreamingMessageId(null);
+    if (
+      hadActiveStream ||
+      computerStatus.active ||
+      computerStatus.queuePosition
+    ) {
       void fetch("/api/may/computer/cancel", { method: "POST" }).catch(
         () => {}
       );
@@ -726,7 +752,7 @@ export function MayShell() {
         stepSummary: null,
       }));
     }
-  }, [computerStatus.active, computerStatus.queuePosition]);
+  }, [computerStatus.active, computerStatus.queuePosition, streamingMessageId]);
 
   const handleToggleReaction = useCallback(
     async (messageId: string, emoji: string, currentlyHasUser: boolean) => {

@@ -34,8 +34,12 @@ export function drawMinimap(this:UI,data:HUDData):void{
   // Mode monde ouvert Blackowl : radar dynamique chargé à la demande hors bundle statique
   if(data.blackworld){
     if(cachedBwDrawer){
-      cachedBwDrawer(ctx,w,h,data);
-      return;
+      try{
+        cachedBwDrawer(ctx,w,h,data);
+        return;
+      }catch(error){
+        console.warn('[minimap] Rendu BlackWorld échoué:',error);
+      }
     }
     void preloadBlackWorldMinimap();
     // Flèche joueur centrée le temps que le chunk minimap BlackWorld arrive

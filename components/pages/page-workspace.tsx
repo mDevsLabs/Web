@@ -85,7 +85,9 @@ export function PageWorkspace({
   const saved = useRef({ content: "", title: "" });
   const latest = useRef({ content: "", title: "" });
   const saving = useRef(false);
+  const savingPromise = useRef<Promise<boolean> | null>(null);
   const queued = useRef(false);
+  const debounceTimer = useRef<number | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -108,84 +110,121 @@ export function PageWorkspace({
     setReady(true);
   }, [page, ready]);
 
-  const save = useCallback(async () => {
+  const save = useCallback(async (): Promise<boolean> => {
     if (!page?.canEdit) {
-      return;
+      return true;
     }
-    if (saving.current) {
+    if (debounceTimer.current !== null) {
+      window.clearTimeout(debounceTimer.current);
+      debounceTimer.current = null;
+    }
+    if (saving.current && savingPromise.current) {
       queued.current = true;
-      return;
+      return savingPromise.current;
     }
-    const payload = latest.current;
+    const payload = { ...latest.current };
     if (
       payload.content === saved.current.content &&
       payload.title === saved.current.title
     ) {
       setStatus("saved");
-      return;
+      return true;
     }
     saving.current = true;
     setStatus("saving");
-    try {
-      const response = await fetch(`/api/pages/${pageId}`, {
-        body: JSON.stringify({
-          content: payload.content,
-          revision: revisionRef.current,
-          title: payload.title,
-        }),
-        headers: { "Content-Type": "application/json" },
-        method: "PATCH",
-      });
-      if (response.status === 409) {
-        setStatus("conflict");
-        toast.message("Cette page a été modifiée ailleurs. Rechargement.");
-        const fresh = await mutate();
-        if (fresh?.page) {
-          setTitle(fresh.page.title);
-          setContent(fresh.page.content);
-          setRevision(fresh.page.revision);
-          revisionRef.current = fresh.page.revision;
-          saved.current = {
-            content: fresh.page.content,
-            title: fresh.page.title,
-          };
-          latest.current = saved.current;
+    const task = (async (): Promise<boolean> => {
+      try {
+        const response = await fetch(`/api/pages/${pageId}`, {
+          body: JSON.stringify({
+            content: payload.content,
+            revision: revisionRef.current,
+            title: payload.title,
+          }),
+          headers: { "Content-Type": "application/json" },
+          method: "PATCH",
+        });
+        if (response.status === 409) {
+          setStatus("conflict");
+          toast.message("Cette page a été modifiée ailleurs. Rechargement.");
+          const fresh = await mutate();
+          if (fresh?.page) {
+            setTitle(fresh.page.title);
+            setContent(fresh.page.content);
+            setRevision(fresh.page.revision);
+            revisionRef.current = fresh.page.revision;
+            saved.current = {
+              content: fresh.page.content,
+              title: fresh.page.title,
+            };
+            latest.current = saved.current;
+          }
+          return false;
         }
-        return;
-      }
-      if (!response.ok) {
+        if (!response.ok) {
+          setStatus("error");
+          toast.error(await readError(response));
+          return false;
+        }
+        const body = await response.json();
+        revisionRef.current = body.page.revision;
+        setRevision(body.page.revision);
+        saved.current = payload;
+        setStatus("saved");
+        await mutate(
+          (current) =>
+            current
+              ? {
+                  page: {
+                    ...current.page,
+                    content: payload.content,
+                    revision: body.page.revision,
+                    title: payload.title,
+                    wordCount: countWords(payload.content),
+                  },
+                }
+              : current,
+          false
+        );
+        return true;
+      } catch {
         setStatus("error");
-        toast.error(await readError(response));
-        return;
+        toast.error("Impossible d'enregistrer la page pour le moment.");
+        return false;
+      } finally {
+        saving.current = false;
+        savingPromise.current = null;
       }
-      const body = await response.json();
-      revisionRef.current = body.page.revision;
-      setRevision(body.page.revision);
-      saved.current = payload;
-      setStatus("saved");
-      await mutate(
-        (current) =>
-          current
-            ? {
-                page: {
-                  ...current.page,
-                  content: payload.content,
-                  revision: body.page.revision,
-                  title: payload.title,
-                  wordCount: countWords(payload.content),
-                },
-              }
-            : current,
-        false
-      );
-    } finally {
-      saving.current = false;
-      if (queued.current) {
-        queued.current = false;
-        void save();
+    })();
+    savingPromise.current = task;
+    const ok = await task;
+    if (queued.current) {
+      queued.current = false;
+      return save();
+    }
+    return ok;
+  }, [mutate, page?.canEdit, pageId]);
+
+  const flushSave = useCallback(async (): Promise<boolean> => {
+    if (!page?.canEdit) {
+      return true;
+    }
+    if (debounceTimer.current !== null) {
+      window.clearTimeout(debounceTimer.current);
+      debounceTimer.current = null;
+    }
+    let ok = true;
+    while (
+      saving.current ||
+      latest.current.content !== saved.current.content ||
+      latest.current.title !== saved.current.title
+    ) {
+      ok = await save();
+      if (!ok) {
+        break;
       }
     }
-  }, [mutate, page?.canEdit, pageId]);
+    return ok;
+  }, [page?.canEdit, save]);
 
   useEffect(() => {
     if (!ready || !page?.canEdit) {
@@ -196,9 +235,16 @@ export function PageWorkspace({
     }
     setStatus("dirty");
     const timer = window.setTimeout(() => {
+      debounceTimer.current = null;
       void save();
     }, 1000);
-    return () => window.clearTimeout(timer);
+    debounceTimer.current = timer;
+    return () => {
+      window.clearTimeout(timer);
+      if (debounceTimer.current === timer) {
+        debounceTimer.current = null;
+      }
+    };
   }, [content, page?.canEdit, ready, save, title]);
 
   useEffect(() => {
@@ -565,6 +611,7 @@ export function PageWorkspace({
             <AssistantPanel
               key={pageId}
               messages={page.messages}
+              onFlushSave={flushSave}
               onPromptSaved={(customPrompt) => {
                 void patchMeta({ customPrompt });
               }}

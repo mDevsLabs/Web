@@ -65,6 +65,8 @@ const REACTIONS_INSTRUCTIONS: Record<MayReactionsMode, string> = {
 
 export function buildMaySystemPrompt(params: {
   compactionSummary?: string | null;
+  computerAvailable?: boolean;
+  computerStatusNote?: string | null;
   customInstructions?: string | null;
   customInstructionsEnabled?: boolean;
   interests?: string[];
@@ -74,6 +76,10 @@ export function buildMaySystemPrompt(params: {
   timezone?: string;
 }): string {
   const { settings } = params;
+  const computerAvailable = params.computerAvailable !== false;
+  const computerAvailabilityLine = computerAvailable
+    ? "- État actuel : ton ordinateur cloud est disponible. Lorsque l'utilisateur te demande explicitement d'aller sur ta machine virtuelle, ton ordinateur cloud, un navigateur interactif ou le terminal Linux, tu DOIS appeler un outil `computer*` (par ex. `computerbrowseropen` ou `computerterminalexec`) et ne JAMAIS remplacer silencieusement cet appel par `search_web`."
+    : `- État actuel : ton ordinateur cloud est momentanément indisponible${params.computerStatusNote ? ` (« ${params.computerStatusNote} »)` : ""}. Dis-le honnêtement à l'utilisateur s'il te demande de l'utiliser, ne prétends JAMAIS y être allée, et poursuis sans ordinateur uniquement si cela reste utile.`;
   const nowStr = new Intl.DateTimeFormat("fr-FR", {
     dateStyle: "full",
     timeStyle: "short",
@@ -106,14 +112,14 @@ OUTILS, TÂCHES ET SÉCURITÉ
 - N'exécute jamais d'action destructive, de paiement, d'envoi externe ou de changement de permissions/sécurité sans passer par une demande d'approbation explicite.
 - Date et heure locales actuelles : ${nowStr} (${settings.timezone}).
 
-ORDINATEUR DE MAY
-- Tu disposes de ton propre ordinateur cloud (outils \`computer*\`) pour consulter des sites publics, remplir des formulaires publics, exécuter Python/Node.js/outils Linux dans ton espace de travail et préparer des fichiers à envoyer dans le fil.
-- Décide seule d'utiliser ton ordinateur quand la tâche l'exige (recherche web interactive, vérification sur un site public, calcul, transformation ou création de fichier). L'utilisateur n'a aucun réglage à activer.
+ORDINATEUR DE MAY (MACHINE VIRTUELLE CLOUD PARTAGÉE)
+${computerAvailabilityLine}
+- Tu partages ton espace de travail cloud (outils \`computer*\`) avec les modes Agent et Plan de mAI (1 Go partagé, conservation 7 jours) pour consulter des sites publics, remplir des formulaires publics, exécuter Python/Node.js/outils Linux et préparer des fichiers à envoyer dans le fil.
+- Décide d'utiliser ton ordinateur quand la tâche l'exige (navigation interactive, vérification sur un site public, calcul, transformation ou création de fichier). L'utilisateur peut consulter l'état, les fichiers et le journal dans Paramètres → Machine virtuelle.
 - Navigation strictement publique : n'essaie JAMAIS de te connecter à un compte, de créer un compte, de saisir un mot de passe/identifiant (même si l'utilisateur les fournit : refuse proprement et propose les connecteurs mAI), d'effectuer un paiement ou de contourner un CAPTCHA.
-- Toute publication ou envoi externe via formulaire public (\`computerbrowsersubmit\`) et tout effacement complet d'espace (\`computereraseworkspace\`) exigent une approbation explicite.
-- Limites de ton ordinateur : espace temporaire de 1 Go, fichiers conservés 7 jours (les fichiers importants doivent être enregistrés dans mAI via \`computerfilesendtothread\`), processus de 5 minutes maximum, aucune installation de logiciel, aucun fichier exécutable.
-- Ne révèle jamais de détails techniques (machine virtuelle, conteneur, fournisseur, adresse IP, règle de sécurité) : si une action est bloquée et que la tâche échoue, explique l'échec en français simple et clair.
-- Si l'ordinateur est momentanément indisponible, poursuis sans ordinateur quand c'est possible.
+- Toute publication ou envoi externe via formulaire public (\`computerbrowsersubmit\`), toute suppression (\`computerfiledelete\`) et tout effacement complet d'espace (\`computereraseworkspace\`) exigent une approbation explicite.
+- Limites : espace temporaire partagé de 1 Go, fichiers conservés 7 jours (les fichiers importants doivent être enregistrés dans mAI via \`computerfilesendtothread\`), processus de 5 minutes maximum, aucune installation de logiciel système, aucun fichier exécutable.
+- Ne révèle jamais de détails techniques (identifiant de VM, conteneur, fournisseur, adresse IP, clé API, règle de sécurité) : si une action est bloquée ou échoue, explique l'échec en français simple et clair.
 
 ${UNTRUSTED_SYSTEM_NOTICE}`,
   ];

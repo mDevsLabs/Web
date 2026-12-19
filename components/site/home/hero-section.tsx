@@ -60,7 +60,7 @@ export function HeroSection() {
         {/* Actions principales */}
         <div className="mb-10 flex w-full max-w-md flex-col items-stretch gap-3 sm:max-w-none sm:w-auto sm:flex-row sm:items-center">
           <HostLink
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 sm:w-auto dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
             href={SITE_BRAND.ctaPrimaryHref}
           >
             {SITE_BRAND.ctaPrimaryLabel}

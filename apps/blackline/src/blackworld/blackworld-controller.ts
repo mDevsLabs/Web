@@ -26,7 +26,7 @@ import { clampSeatedYaw, findNearestSeat, type SeatSpot } from './seating.ts';
 import { steerCrowd } from '../npc-steering.ts';
 import { combineCollisionBoxes, SpatialActorGrid } from '../spatial.ts';
 import { friendlyInLine } from '../tactics.ts';
-import { supportHeight, verticalStep } from '../traversal.ts';
+import { supportHeight, verticalStep, resolveSafeSpawnPosition } from '../traversal.ts';
 import type { BankTransactionEntry, BlackWorldSave, Box, DistrictId, Profile, Quality, Vec2, Vec3 } from '../types.ts';
 import { WEAPONS, weaponById } from '../types.ts';
 import { disposeModel, type SoldierVisual } from '../world.ts';
@@ -543,14 +543,22 @@ export class BlackWorldController {
     if (saved?.reputation) {
       this.reputation = { ...this.reputation, ...saved.reputation };
     }
-    const spawn = saved?.lastPosition ?? { x: 87.5, y: 0.08, z: 95.4 };
-    this.game.player.x = clamp(spawn.x, -BLACKOWL_HALF + 12, BLACKOWL_HALF - 12);
-    this.game.player.z = clamp(spawn.z, -BLACKOWL_HALF + 12, BLACKOWL_HALF - 12);
-    const spawnTerrain = terrainHeightAt(this.game.player.x, this.game.player.z);
-    this.game.player.y = Math.max(
-      spawnTerrain,
-      supportHeight(this.game.player, Math.max(spawnTerrain, spawn.y), this.city.map.props, terrainHeightAt)
+    const defaultSpawn = { x: 87.5, y: 0.08, z: 95.4 };
+    const rawSpawn = saved?.lastPosition ?? defaultSpawn;
+    const clampedSpawn = {
+      x: clamp(rawSpawn.x, -BLACKOWL_HALF + 12, BLACKOWL_HALF - 12),
+      y: rawSpawn.y,
+      z: clamp(rawSpawn.z, -BLACKOWL_HALF + 12, BLACKOWL_HALF - 12),
+    };
+    const safeSpawn = resolveSafeSpawnPosition(
+      clampedSpawn,
+      defaultSpawn,
+      this.city.map.props,
+      terrainHeightAt
     );
+    this.game.player.x = safeSpawn.x;
+    this.game.player.y = safeSpawn.y;
+    this.game.player.z = safeSpawn.z;
     this.currentDistrict = districtAt(this.game.player.x, this.game.player.z);
     this.discoveredDistricts.add(this.currentDistrict);
     this.missions.init(
