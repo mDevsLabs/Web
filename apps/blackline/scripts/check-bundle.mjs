@@ -47,16 +47,17 @@ function findSingleChunk(prefix, ext = '.js') {
 
 function extractStaticImports(source) {
   const imports = new Set();
-  for (const match of source.matchAll(/(?:^|;)\s*import\s*(?:\{[^}]*\}|\*\s*as\s+\w+)?\s*(?:from\s*)?["'](\.[^"']+)["']/gm)) {
+  // BL-90 : couvre aussi les ré-exports `export ... from` en plus des `import ... from`.
+  for (const match of source.matchAll(/(?:^|;)\s*(?:import|export)\s*(?:\{[^}]*\}|\*\s*(?:as\s+\w+)?)?\s*(?:from\s*)?["'](\.[^"']+)["']/gm)) {
     imports.add(match[1]);
   }
   return [...imports];
 }
 
-// Plafonds stricts en octets bruts par chunk nommé.
+// Plafonds stricts en octets bruts par chunk nommé (BL-90 : resserré vers la réalité mesurée).
 const CHUNK_BUDGETS = [
   { prefix: 'blackline.js', maxBytes: 24 * 1024 },
-  { prefix: 'interface-', maxBytes: 260 * 1024 },
+  { prefix: 'interface-', maxBytes: 225 * 1024 },
   { prefix: 'weapon-models-', maxBytes: 64 * 1024 },
   { prefix: 'world-terrain-', maxBytes: 24 * 1024 },
   { prefix: 'world-models-', maxBytes: 160 * 1024 },
@@ -67,6 +68,10 @@ const CHUNK_BUDGETS = [
   { prefix: 'blackworld-transit-', maxBytes: 330 * 1024 },
   { prefix: 'blackworld-world-', maxBytes: 490 * 1024 },
   { prefix: 'bw-phone-app-', maxBytes: 360 * 1024 },
+  { prefix: 'quests-catalog-', maxBytes: 110 * 1024 },
+  { prefix: 'bw-overlay-', maxBytes: 60 * 1024 },
+  { prefix: 'minimap-bw-', maxBytes: 24 * 1024 },
+  { prefix: 'weapon-viewer-impl-', maxBytes: 16 * 1024 },
 ];
 
 const report = {};
@@ -88,8 +93,16 @@ const mountCss = findSingleChunk('mount-', '.css');
 const phoneCss = findSingleChunk('bw-phone-app-', '.css');
 const sessionCss = findSingleChunk('bw-session-style-', '.css');
 const MOUNT_CSS_MAX_BYTES = 140 * 1024;
+const PHONE_CSS_MAX_BYTES = 70 * 1024;
+const SESSION_CSS_MAX_BYTES = 45 * 1024;
 if (mountCss.size > MOUNT_CSS_MAX_BYTES) {
   budgetViolations.push(`${mountCss.name}: ${mountCss.size} B > budget ${MOUNT_CSS_MAX_BYTES} B`);
+}
+if (phoneCss.size > PHONE_CSS_MAX_BYTES) {
+  budgetViolations.push(`${phoneCss.name}: ${phoneCss.size} B > budget ${PHONE_CSS_MAX_BYTES} B`);
+}
+if (sessionCss.size > SESSION_CSS_MAX_BYTES) {
+  budgetViolations.push(`${sessionCss.name}: ${sessionCss.size} B > budget ${SESSION_CSS_MAX_BYTES} B`);
 }
 if (/Inter|\.md-root/.test(mountCss.text)) {
   throw new Error(`Critical CSS (${mountCss.name}) must not include deferred @mdevs/ui / Inter rules`);
@@ -142,8 +155,8 @@ if (!/unmount:/.test(entryChunk.text)) {
   throw new Error('The entry chunk does not expose an unmount() contract');
 }
 
-// Frontières de chargement paresseux.
-const ENGINE_OR_WORLD_CHUNK = /three-core|three-effects|weapon-models|world-models|world-terrain|game-|blackworld-data|blackworld-transit|blackworld-world/;
+// Frontières de chargement paresseux (BL-90 : couvre aussi quêtes, téléphone, pages et overlays).
+const ENGINE_OR_WORLD_CHUNK = /three-core|three-effects|weapon-models|world-models|world-terrain|game-|blackworld-data|blackworld-transit|blackworld-world|quests-catalog|bw-phone-app|page-|bw-overlay|minimap-bw|weapon-viewer-impl/;
 for (const imp of extractStaticImports(entryChunk.text)) {
   if (ENGINE_OR_WORLD_CHUNK.test(imp)) {
     throw new Error(`The host entry chunk statically imports heavy module: ${imp}`);
@@ -173,7 +186,7 @@ const html = readFileSync(join(process.cwd(), 'dist/index.html'), 'utf8');
 const preloads = [...html.matchAll(/rel="modulepreload"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
 if (
   preloads.some((p) =>
-    /three-core|three-effects|weapon-models|world-models|world-terrain|blackworld-data|blackworld-transit|blackworld-world|quests-catalog|game-|page-arsenal|page-shop|page-quests|page-classic|page-guide/.test(
+    /three-core|three-effects|weapon-models|world-models|world-terrain|blackworld-data|blackworld-transit|blackworld-world|quests-catalog|bw-phone-app|bw-overlay|weapon-viewer-impl|minimap-bw|game-|page-arsenal|page-shop|page-quests|page-classic|page-guide/.test(
       p
     )
   )
@@ -185,6 +198,15 @@ const largest = Math.max(...files.map((f) => statSync(join(assets, f)).size));
 const totalJsBytes = files.reduce((sum, f) => sum + statSync(join(assets, f)).size, 0);
 const criticalJsBytes = entryChunk.size + interfaceChunk.size;
 const criticalJsGzipBytes = entryChunk.gzipSize + interfaceChunk.gzipSize;
+// BL-90 : assertions gzip sur le chemin critique.
+const CRITICAL_JS_GZIP_MAX = 90 * 1024;
+const CRITICAL_CSS_GZIP_MAX = 32 * 1024;
+if (criticalJsGzipBytes > CRITICAL_JS_GZIP_MAX) {
+  throw new Error(`Critical JS gzip exceeded: ${criticalJsGzipBytes} B > ${CRITICAL_JS_GZIP_MAX} B`);
+}
+if (mountCss.gzipSize > CRITICAL_CSS_GZIP_MAX) {
+  throw new Error(`Critical CSS gzip exceeded: ${mountCss.gzipSize} B > ${CRITICAL_CSS_GZIP_MAX} B`);
+}
 
 console.log(
   JSON.stringify({

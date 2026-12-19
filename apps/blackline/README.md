@@ -1,13 +1,27 @@
-# Blackline
+# BlackWorld & Blackline
 
-FPS solo en TypeScript et Three.js (WebGL2, géométries et textures procédurales,
-post-traitement à bloom). Quatre modes — match à mort par équipe, domination,
-point à tenir, survie — sur quatre arènes, avec huit familles d'armes, vue
-première ou troisième personne au choix, et progression stockée sur l'appareil.
+Deux expériences, un seul moteur TypeScript + Three.js (WebGL2, géométries et
+textures procédurales, post-traitement HDR / bloom) :
 
-Le jeu est **léger** : aucun service payant, aucun token d'IA, aucun compte
-obligatoire. Les handlers de `api/` répondent tous **410** depuis le retrait de
-la synchronisation en ligne.
+- **BlackWorld** (`src/blackworld/`) : monde ouvert métropolitain de Blackowl
+  (1 700 × 1 700 m, 10 secteurs/biomes, transit tram/métro/bus/camions, PNJ,
+  maison, téléphone OWL-OS, quêtes et Pass mensuel).
+- **Blackline Classique** : FPS solo tactique (4 modes — match à mort,
+  domination, point à tenir, survie — sur 4 arènes, 8 familles d'armes).
+
+## Local vs serveur hôte
+
+| Donnée | Autorité |
+| --- | --- |
+| Progression, inventaire local, quêtes, succès | Stockage local sur l'appareil (`localStorage` + export/import JSON dans le Guide) |
+| Confirmation d'âge PEGI 16 | Stockage local de l'appareil uniquement (jamais sur le compte ni en cookie) |
+| Réglages (`BlacklineSettings`) | Partagés par compte sur l'hôte mAI (`/api/blackline/settings`) |
+| Catalogue boutique / BlackWorld Pass | Synchronisés avec l'hôte mAI (`/api/blackline/shop`, `/api/blackline/pass`) |
+
+Les anciens handlers autonomes `api/*.js` répondent tous **410** depuis le
+retrait de la synchronisation en ligne (`lib/server/retired-service.js`).
+Le code backend mort (`lib/db/`, comptes/sessions/validation serveur, script
+`db:migrate`, dépendance `@neondatabase/serverless`) a été supprimé.
 
 ## Deux formes, un seul moteur
 
@@ -16,62 +30,54 @@ la synchronisation en ligne.
 | Autonome | Build Vite servant `index.html`, dans `dist/` ou sur un hébergement statique |
 | Intégré à mAI | Artefact statique monté par l'hôte sous `/blackline` |
 
-Le point de montage unique est `src/entry.ts` (`mountBlackline`). Il est exposé
-par `src/mount.ts` sous forme d'**objet posé sur `window`** — jamais d'export
-nommé, que Rollup renommerait ou élague :
-
-```ts
-window.blackline.mount({ container, root, settings });
-window.blackline.unmount();
-```
+Le point de montage unique est `src/entry.ts` (`mountBlackline`), exposé sur
+`window.blackline` (`mount`, `unmount`). **Contrat d'instance unique** : une
+seule instance active à la fois ; un second `mount()` démonte proprement la
+précédente. Hors mode autonome (`data-blackline-standalone="true"`), les
+options `container` et `root` sont obligatoires.
 
 Le moteur reste **paresseux** : `import('./game.ts')` est dynamique et
-`scripts/check-bundle.mjs` échoue si le moteur est préchargé avec l'interface.
+`scripts/check-bundle.mjs` échoue si le moteur, React, les quêtes ou les
+données ville sont préchargés avec l'interface.
 
-## Démarrer
+## Démarrer (workspace pnpm racine)
 
-`apps/blackline` n'est pas membre du workspace pnpm racine : il a son propre
-`pnpm-lock.yaml`. Node.js **24** (`.nvmrc` à la racine, `engines: >=24`) et
-pnpm (`packageManager`, via Corepack).
+`apps/blackline` est membre du workspace pnpm racine (`pnpm-workspace.yaml`
+inclut `apps/*`) et dépend de `@mdevs/ui` (`workspace:*`). Il n'y a pas de
+`pnpm-lock.yaml` propre dans `apps/blackline`. Node.js **24** et pnpm
+(via Corepack).
 
 ```sh
-cd apps/blackline
-pnpm install --frozen-lockfile --ignore-workspace
-pnpm dev
+# Depuis la racine du dépôt mDevsLabs/Web
+pnpm install --frozen-lockfile
+pnpm --dir apps/blackline dev
 ```
-
-La CI, elle, installe depuis la racine avec
-`pnpm --dir apps/blackline install --frozen-lockfile --ignore-workspace`.
 
 ## Commandes
 
-| Commande (depuis ce dossier) | Action |
+| Commande (depuis la racine avec `--dir apps/blackline`) | Action |
 | --- | --- |
 | `pnpm dev` / `preview` | Serveur Vite sur `0.0.0.0` |
-| `pnpm build` | Bundle vers `dist/` |
-| `pnpm typecheck` | `tsc --noEmit` (le `tsconfig` n'inclut que `src`) |
-| `pnpm test` | Tests du moteur avec le runner Node, pas Vitest (pas de GPU) |
-| `pnpm check:bundle` | Nombre de chunks, taille maximale, absence de secret, contrat `window.blackline` |
+| `pnpm build` | Build Vite **puis** contrôle `scripts/check-bundle.mjs` |
+| `pnpm typecheck` | `tsc --noEmit` (strict, `src/`) |
+| `pnpm test` | Tests Node (`tests/*.test.ts` et `tests/*.test.mjs`, sans GPU) |
+| `pnpm check:bundle` | Budgets bruts/gzip, frontières de lazy-loading, contrat `window.blackline` |
 | `pnpm export` | Archive ZIP du projet |
 
 ## Intégration dans mAI Web
 
-- **Artéfact non versionné** : `public/blackline/` est ignoré par Git. Avant de
-  tester `/blackline` en local, lancer `pnpm run build:blackline` à la racine
-  (build du jeu **puis** re-ancrage de la feuille).
-- **`.blackline-root`** : le jeu écrivait pour posséder le document (`:root`,
-  `html`, `body`, sélecteurs nus). `scripts/build-blackline-css.mjs` ré-ancre
-  chaque sélecteur, convertit `position: fixed` en `absolute` et préfixe les
-  `@keyframes`. `components/blackline/blackline.css` est **généré**.
+- **Artéfact non versionné** : `public/blackline/` est ignoré par Git. Utiliser
+  `pnpm run build:blackline` à la racine (build + `check-bundle` + ré-ancrage CSS).
+- **`.blackline-root`** : `scripts/build-blackline-css.mjs` ré-ancre la feuille
+  et génère `components/blackline/blackline.css` (ne jamais éditer à la main).
 - **Le jeu ne touche jamais `<html>`** : classes d'état et variables CSS passent
-  par `src/root.ts`. Un `document.documentElement` dans le jeu est une régression.
-- **Démontage obligatoire** : `Game.dispose()` arrête la boucle et lâche le
-  contexte WebGL (`forceContextLoss`). Sans `unmount`, le navigateur refuse
-  d'ouvrir un contexte suivant et le moteur tourne dans le vide.
-- **Âge** : PEGI 16, redemandé à chaque lancement par défaut ; l'opt-out
-  « Ne plus demander » est stocké dans le navigateur, **jamais** sur le compte.
-- **Progression locale**, réglages seuls partagés par compte (`BlacklineSettings`) ;
-  le serveur normalise, l'interface ne recalcule rien.
+  par `src/root.ts`.
+- **Démontage obligatoire** : `window.blackline.unmount()` vide la sauvegarde
+  en attente, démonte la racine React du téléphone et les overlays, arrête la
+  boucle et relâche le contexte WebGL (`forceContextLoss`).
+- **Écouteurs permanents volontaires** : `pagehide`, `visibilitychange` et
+  `storage` dans `src/storage.ts` sont posés une seule fois pour toute la page
+  hôte afin de garantir le vidage de la sauvegarde et la détection multi-onglets.
 
 Contrats et règles détaillés : [`docs/6-blackline/`](../../docs/6-blackline/README.md)
 et les tests hôte `tests/unit/blackline-*.test.ts`.
