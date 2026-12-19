@@ -91,7 +91,7 @@ export function PersonalPlugins({ searchQuery }: { searchQuery: string }) {
         href: `/tools/plugins/custom/app-${app.appId}`,
         icon: app.icon,
         id: `app:${app.appId}`,
-        kindLabel: "API HTTP",
+        kindLabel: "Service web",
         name: app.name,
         statusLabel: communityStatusLabel(app),
         version: app.version,
@@ -116,8 +116,9 @@ export function PersonalPlugins({ searchQuery }: { searchQuery: string }) {
       )}
       {data && items.length === 0 ? (
         <div className="surface-muted text-sm text-muted-foreground">
-          Aucun plugin personnel. Créez un plugin (API HTTP, serveur MCP ou
-          OAuth) et publiez-le dans la communauté si vous le souhaitez.
+          Aucun plugin personnel. Créez un plugin (service web, connecteur
+          externe ou OAuth) et publiez-le dans la communauté si vous le
+          souhaitez.
         </div>
       ) : null}
       {data && items.length > 0 ? (

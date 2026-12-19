@@ -1,7 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SqlClient } from "@/lib/ai/openrouter-models";
+import {
+  isExcludedOpenRouterSyncModelId,
+  type SqlClient,
+} from "@/lib/ai/openrouter-models";
 
 interface UpdateModelsModule {
   fetchCometImageModels: (
@@ -162,6 +165,21 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     );
     expect(models.find((m) => m.id === "openai/dall-e-3")?.provider).toBe(
       "openai"
+    );
+  });
+
+  it("exclut les identifiants OpenRouter débutant par ~, contenant :latest ou débutant par openrouter/", () => {
+    expect(isExcludedOpenRouterSyncModelId("~openai/gpt-5")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("openai/gpt-5:latest")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("meta-llama/llama-4:LATEST")).toBe(
+      true
+    );
+    expect(isExcludedOpenRouterSyncModelId("openrouter/auto")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("OpenRouter/free")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("openai/gpt-5:batch")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("openai/gpt-5")).toBe(false);
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-sonnet-4")).toBe(
+      false
     );
   });
 });

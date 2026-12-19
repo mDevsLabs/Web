@@ -155,8 +155,8 @@ export const QUIZZLY_STATIC_ENTRIES = [
       "Votre tuteur personnel d'intelligence artificielle : posez vos questions et analysez vos erreurs.",
     href: "/quizzly/coach",
     id: "quizzly-coach",
-    meta: "Coach Personnel IA",
-    title: "Quizzly — Coach IA",
+    meta: "Assistant IA",
+    title: "Quizzly — May",
   },
   {
     description:

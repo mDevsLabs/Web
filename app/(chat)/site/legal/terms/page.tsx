@@ -1,5 +1,12 @@
 import { ArrowLeftIcon as ArrowLeft } from "@mdevs/icons";
+import type { Metadata } from "next";
 import Link from "@/components/site/router";
+
+export const metadata: Metadata = {
+  description:
+    "Conditions générales d'utilisation de la plateforme mAI et de ses services.",
+  title: "Conditions d'utilisation",
+};
 
 export default function TermsPage() {
   return (
@@ -114,12 +121,11 @@ export default function TermsPage() {
               immédiatement ; vous disposez de 30 jours pour exporter votre fil
               ou vous réabonner avant suppression définitive des données May et
               des souvenirs d&apos;origine May. L&apos;ordinateur de May repose
-              sur une machine virtuelle partagée de 20 Go chez{" "}
-              <strong>Instabox</strong> avec environnements isolés (1 Go
-              temporaire par compte, conservation maximale 7 jours des fichiers
-              et du journal, navigation publique sans compte ni contournement
-              anti-bot, aucune installation logicielle ni fichier exécutable) ;
-              en cas de passage au forfait Free, l&apos;espace VM est supprimé
+              sur des environnements cloud isolés (1 Go temporaire par compte,
+              conservation maximale 7 jours des fichiers et du journal,
+              navigation publique sans compte ni contournement anti-bot, aucune
+              installation logicielle ni fichier exécutable) ; en cas de passage
+              au forfait Free, l&apos;espace personnel est supprimé
               immédiatement.
             </p>
           </section>

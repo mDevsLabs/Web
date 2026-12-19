@@ -263,11 +263,8 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
       {/* Hero Section */}
       <div className="text-left space-y-2 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
         <div>
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900">
-            Documentation <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-zinc-700 to-zinc-700">
-              {titleSpan || "mAI"}
-            </span>
+          <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl">
+            Documentation {titleSpan || "mAI"}
           </h1>
           <p className="text-slate-500 text-base md:text-lg font-light mt-2 md:mt-4 max-w-2xl">
             Forfaits, installation des applications, modèles, support, mAI Code
@@ -423,8 +420,8 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
                       );
                     },
                     h1: ({ node: _node, ...props }) => (
-                      <h1
-                        className="text-2xl md:text-3xl font-black text-slate-900 mt-8 mb-4 border-b border-black/5 pb-2"
+                      <h2
+                        className="mt-8 mb-4 border-b border-zinc-200 pb-2 text-2xl font-bold text-zinc-950"
                         {...props}
                       />
                     ),

@@ -379,7 +379,7 @@ export function ScheduleDialog({
         savedData.wakeReason !== "disabled"
       ) {
         toast.warning(
-          "Planification enregistrée, mais le réveil automatique QStash n'a pas pu être programmé."
+          "Planification enregistrée, mais le déclenchement automatique n'a pas pu être programmé."
         );
       } else {
         toast.success(

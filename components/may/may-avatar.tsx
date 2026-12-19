@@ -1,22 +1,20 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { useState } from "react";
+import { useEconomy } from "@/lib/resources/economy";
 import { cn } from "@/lib/utils";
 
 /**
  * Avatar fixe de May — étoile arc-en-ciel souriante.
  *
  * Seule touche colorée permanente dans l'interface noir et blanc de mAI 1.0.0.
- * L'utilisateur ne peut modifier ni le nom ni l'avatar. Les variantes utilisent
- * les assets pré-redimensionnés dérivés de `public/may.png`.
- *
- * États animés (respectent automatiquement `MotionConfig` d'EconomyProvider
- * ainsi que `prefers-reduced-motion`) :
- * - `idle` : rendu fixe épuré (léger rebond au survol si `interactive`) ;
- * - `breathing` : flottement doux pour l'accueil, l'onboarding et les cartes ;
- * - `thinking` / `streaming` : halo respirant discret et pulsation vivante ;
- * - `working` : anneau orbital fin indiquant une tâche ou l'ordinateur actif.
+ * Les variantes légères utilisent les WebP pré-redimensionnés (`public/may/avatar-*.webp`).
+ * Lorsqu'une expression (`mood`) est demandée et que l'animation est autorisée
+ * (hors mode économie, hors `prefers-reduced-motion` et hors minuscules pastilles),
+ * le GIF animé correspondant (`public/may/may-<mood>.gif`) est affiché avec
+ * repli automatique vers le WebP statique en cas d'erreur.
  */
 
 export type MayAvatarVariant =
@@ -30,6 +28,8 @@ export type MayAvatarVariant =
 
 export type MayAvatarState =
   "idle" | "breathing" | "thinking" | "streaming" | "working";
+
+export type MayMood = "contente" | "coucou" | "idee" | "pc" | "recherche";
 
 const VARIANT_SPEC: Record<
   MayAvatarVariant,
@@ -76,6 +76,7 @@ export function MayAvatar({
   alt = "May",
   className,
   interactive = false,
+  mood,
   priority = false,
   state = "idle",
   variant = "message",
@@ -83,11 +84,26 @@ export function MayAvatar({
   alt?: string;
   className?: string;
   interactive?: boolean;
+  mood?: MayMood;
   priority?: boolean;
   state?: MayAvatarState;
   variant?: MayAvatarVariant;
 }) {
   const spec = VARIANT_SPEC[variant];
+  const { isEconomy } = useEconomy();
+  const prefersReducedMotion = useReducedMotion();
+  const [failedMood, setFailedMood] = useState<MayMood | null>(null);
+  const gifFailed = Boolean(mood && failedMood === mood);
+
+  const allowAnimatedMood =
+    Boolean(mood) &&
+    !gifFailed &&
+    !isEconomy &&
+    !prefersReducedMotion &&
+    variant !== "reaction" &&
+    variant !== "tab";
+
+  const src = allowAnimatedMood ? `/may/may-${mood}.gif` : spec.src;
   const showHalo =
     state === "thinking" || state === "streaming" || state === "breathing";
   const showOrbit = state === "working";
@@ -96,7 +112,7 @@ export function MayAvatar({
   return (
     <motion.span
       animate={
-        isPulseActive
+        isPulseActive && !allowAnimatedMood
           ? {
               rotate: [0, -3, 3, 0],
               scale: [1, 1.06, 1],
@@ -106,11 +122,11 @@ export function MayAvatar({
       className={cn(
         "relative inline-flex shrink-0 select-none items-center justify-center rounded-full",
         spec.className,
-        state === "breathing" && "may-float",
+        state === "breathing" && !allowAnimatedMood && "may-float",
         className
       )}
       transition={
-        isPulseActive
+        isPulseActive && !allowAnimatedMood
           ? {
               duration: state === "thinking" ? 1.8 : 2.4,
               ease: "easeInOut",
@@ -140,15 +156,28 @@ export function MayAvatar({
       ) : null}
 
       <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full">
-        <Image
-          alt={alt}
-          className="h-full w-full object-contain"
-          height={spec.px}
-          priority={priority}
-          src={spec.src}
-          unoptimized={spec.px <= 64}
-          width={spec.px}
-        />
+        {allowAnimatedMood ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            alt={alt}
+            className="h-full w-full object-contain"
+            decoding="async"
+            height={spec.px}
+            onError={() => setFailedMood(mood ?? null)}
+            src={src}
+            width={spec.px}
+          />
+        ) : (
+          <Image
+            alt={alt}
+            className="h-full w-full object-contain"
+            height={spec.px}
+            priority={priority}
+            src={src}
+            unoptimized={spec.px <= 64}
+            width={spec.px}
+          />
+        )}
       </span>
     </motion.span>
   );

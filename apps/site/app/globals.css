@@ -108,7 +108,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(168, 85, 247, 0.2);
+  background-color: rgba(9, 9, 11, 0.15);
   color: #000;
 }
 
@@ -167,27 +167,27 @@ body {
 --------------------------------------------------------------------------- */
 
 @utility glass {
-  background-color: var(--glass-bg, rgba(255, 255, 255, 0.72));
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12));
-  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
-  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(180%);
-  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.6));
-  box-shadow: var(--glass-shadow, var(--shadow-glass-sm)), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background-color: var(--glass-bg, rgba(255, 255, 255, 0.95));
+  background-image: none;
+  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur, 20px)) saturate(160%);
+  border: 1px solid var(--glass-border, rgba(9, 9, 11, 0.08));
+  box-shadow: var(--glass-shadow, var(--shadow-glass-sm));
 }
 
 /* État "scrolled" : ne change que la teinte et l'ombre (blur identique) */
 @utility glass-elev {
-  --glass-bg: rgba(255, 255, 255, 0.88);
+  --glass-bg: rgba(255, 255, 255, 0.98);
   --glass-shadow: var(--shadow-glass-lg);
 }
 
 @utility glass-strong {
-  background-color: rgba(255, 255, 255, 0.78);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.2));
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
-  backdrop-filter: blur(32px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: var(--shadow-glass-lg), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.97);
+  background-image: none;
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(9, 9, 11, 0.09);
+  box-shadow: var(--shadow-glass-lg);
 }
 
 @utility glass-card {
@@ -265,7 +265,7 @@ body {
     background-color: rgba(255, 255, 255, 0.94);
   }
   .glass-pill {
-    background-color: rgba(243, 232, 255, 0.97);
+    background-color: rgba(244, 244, 245, 0.98);
   }
   .glass-strong,
   .glass-dropdown {
@@ -316,8 +316,8 @@ html.dark {
   --shadow-glass-lg: 0 2px 10px rgba(0, 0, 0, 0.45), 0 18px 44px -18px rgba(0, 0, 0, 0.6);
 
   /* Verre clair → verre sombre : mêmes rôles, valeurs inversées */
-  --glass-bg: rgba(24, 24, 27, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-bg: rgba(24, 24, 27, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.12);
 }
 
 html.dark body {
@@ -326,7 +326,7 @@ html.dark body {
 }
 
 html.dark ::selection {
-  background-color: rgba(168, 85, 247, 0.32);
+  background-color: rgba(244, 244, 245, 0.22);
   color: #fafafa;
 }
 
@@ -337,14 +337,14 @@ html.dark .glass {
 }
 
 html.dark .glass-elev {
-  --glass-bg: rgba(24, 24, 27, 0.88);
+  --glass-bg: rgba(24, 24, 27, 0.98);
   --glass-shadow: var(--shadow-glass-lg);
 }
 
 html.dark .glass-strong {
-  background-color: rgba(24, 24, 27, 0.82);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(24, 24, 27, 0.97);
+  background-image: none;
+  border-color: rgba(255, 255, 255, 0.12);
   box-shadow: var(--shadow-glass-lg), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 

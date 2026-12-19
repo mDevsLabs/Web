@@ -563,13 +563,8 @@ export function PageWorkspace({
         {showPanel ? (
           <aside className="fixed inset-0 z-40 flex w-full flex-col border-border/60 bg-background sm:static sm:z-auto sm:w-[420px] sm:shrink-0 sm:border-l">
             <AssistantPanel
-              accountModelId={preferences?.defaultChatModel ?? null}
               key={pageId}
               messages={page.messages}
-              modelId={page.modelId}
-              onModelChange={(model) => {
-                void patchMeta({ modelId: model });
-              }}
               onPromptSaved={(customPrompt) => {
                 void patchMeta({ customPrompt });
               }}

@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
+import { connection } from "next/server";
 import "@mdevs/ui/styles.css";
 import "@/components/site/site.css";
+import { SiteAssistantWidget } from "@/components/site/assistant/site-assistant-widget";
 import { AuthProvider } from "@/components/site/auth-provider";
 import { BackToTop } from "@/components/site/back-to-top";
 import { SiteFooter } from "@/components/site/footer";
-import { LoginInviteBanner } from "@/components/site/login-invite-banner";
 import { MotionProvider } from "@/components/site/motion-provider";
 import { Navbar } from "@/components/site/navbar";
 import { OnboardingProvider } from "@/components/site/onboarding/onboarding-provider";
-import { StatusWidget } from "@/components/site/status-widget";
 import { SiteThemeSync } from "@/components/site/theme-sync";
 import { CookieBanner, ToastProvider } from "@/components/site/ui/index";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
@@ -20,15 +19,15 @@ export const instant = false;
 
 export const metadata: Metadata = {
   description:
-    "Portail de suivi des versions, support et outils d'intelligence artificielle de mDevsLabs.",
+    "Découvrez mAI, la plateforme d'intelligence artificielle conçue par mDevsLabs : modèles, applications, actualités, tarifs et assistance.",
   icons: {
     apple: "/site/logo.png",
     icon: "/site/favicon.ico",
     shortcut: "/site/favicon.ico",
   },
   title: {
-    default: "mAI - Just build",
-    template: "%s | mAI - Just build",
+    default: "mAI — L'assistant IA simple et complet",
+    template: "%s | mAI",
   },
 };
 
@@ -49,6 +48,7 @@ export default async function SiteLayout({
 }: {
   children: React.ReactNode;
 }) {
+  await connection();
   const token = await getMaiSessionToken();
   const user = token ? await getMaiUser(token) : null;
   const changelogs = getChangelogs();
@@ -95,26 +95,16 @@ export default async function SiteLayout({
                   </div>
                 </div>
 
-                <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pb-12 pt-24 sm:pt-28 z-10">
-                  {/* L’invitation vient après l’espace réservé à la navigation fixe. */}
-                  <Suspense fallback={null}>
-                    <LoginInviteBanner />
-                  </Suspense>
+                <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pb-16 pt-28 sm:pt-32 z-10">
                   {children}
                 </main>
 
                 <SiteFooter />
-
-                {/* Ligne décorative monochrome en bas de page */}
-                <div
-                  aria-hidden="true"
-                  className="fixed bottom-0 left-0 w-full h-1 bg-gradient-to-r from-zinc-900 via-zinc-500 to-zinc-900 dark:from-zinc-100 dark:via-zinc-500 dark:to-zinc-100 z-50 pointer-events-none"
-                />
               </OnboardingProvider>
             </AuthProvider>
           </ToastProvider>
           <BackToTop />
-          <StatusWidget />
+          <SiteAssistantWidget />
         </MotionProvider>
       </SiteThemeSync>
     </div>

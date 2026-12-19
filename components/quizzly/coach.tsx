@@ -6,7 +6,6 @@ import {
   PaperclipIcon,
   PinIcon,
   PlusIcon,
-  SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
 import { Button, Input, Spinner, Textarea } from "@mdevs/ui";
@@ -27,6 +26,14 @@ import { StopIcon } from "@/components/chat/icons";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
+import {
+  computeMessageGroupPosition,
+  formatCenteredTimestamp,
+  MessageBubble,
+  shouldShowCenteredTimestamp,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
+import { MayAvatar } from "@/components/may/may-avatar";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { chatModels, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import {
@@ -177,7 +184,7 @@ export function CoachQuizzly({
       const placesRestantes = COACH_ATTACHMENTS_MAX - piecesJointes.length;
       if (placesRestantes <= 0) {
         toast.error(
-          `Maximum ${COACH_ATTACHMENTS_MAX} images par message pour le Coach.`
+          `Maximum ${COACH_ATTACHMENTS_MAX} images par message pour May.`
         );
         return;
       }
@@ -192,7 +199,7 @@ export function CoachQuizzly({
       );
       if (valides.length < candidats.length) {
         toast.error(
-          "Seules les images PNG, JPEG, WebP et GIF sont acceptées par le Coach."
+          "Seules les images PNG, JPEG, WebP et GIF sont acceptées par May."
         );
       }
       if (valides.length === 0) {
@@ -514,8 +521,13 @@ export function CoachQuizzly({
   if (donnees.isLoading || liste.isLoading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 gap-3 text-muted-foreground">
-        <SparklesIcon className="size-8 text-q-level animate-spin" />
-        <p className="text-sm">Chargement du coach…</p>
+        <MayAvatar
+          alt="May"
+          mood="coucou"
+          state="breathing"
+          variant="onboarding"
+        />
+        <p className="text-sm">Chargement de May…</p>
       </div>
     );
   }
@@ -523,7 +535,7 @@ export function CoachQuizzly({
   if (donnees.error || !donnees.data) {
     return (
       <p className="p-8 text-sm text-destructive text-center">
-        Le coach n'a pas pu être chargé.
+        May n'a pas pu être chargée.
       </p>
     );
   }
@@ -761,10 +773,10 @@ export function CoachQuizzly({
           </div>
         </header>
 
-        {/* Corps des messages ou Écran d'accueil du Coach */}
-        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto bg-background p-4 sm:p-6">
+        {/* Corps des messages ou Écran d'accueil de May */}
+        <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-x-hidden overflow-y-auto bg-background p-4 sm:p-6">
           {epingles.length > 0 ? (
-            <div className="flex flex-col gap-1 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-xs">
+            <div className="mb-3 flex flex-col gap-1 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-xs">
               {epingles.map((entree) => (
                 <p
                   className="truncate font-medium text-foreground"
@@ -788,136 +800,182 @@ export function CoachQuizzly({
           ) : null}
 
           {/* Liste des bulles de messages */}
-          {affiches.map((bulle) => {
-            const edition =
-              renommage?.kind === "message" && renommage.id === bulle.id;
-            const imagesBulle = bulle.attachments ?? [];
-            return (
-              <div
-                className={cn(
-                  "flex",
-                  bulle.role === "user"
-                    ? "justify-end animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
-                    : "justify-start message-fade-in"
-                )}
-                key={bulle.id}
-              >
-                <div
-                  className={cn(
-                    "flex max-w-[85%] flex-col gap-2 rounded-3xl p-4 text-sm shadow-xs",
-                    bulle.role === "user"
-                      ? "rounded-br-sm bg-q-level text-q-on"
-                      : "rounded-bl-sm border border-border bg-card text-foreground"
-                  )}
-                >
-                  {imagesBulle.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                      {imagesBulle.map((piece) => (
-                        <a
-                          className="block overflow-hidden rounded-xl border border-border/40 bg-background/10"
-                          href={piece.url}
-                          key={`${bulle.id}-${piece.url}`}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          <img
-                            alt={piece.name}
-                            className="max-h-48 max-w-56 object-cover"
-                            src={piece.url}
-                          />
-                        </a>
-                      ))}
+          {(() => {
+            const groupable = affiches.map((item) => ({
+              authorKey: item.role,
+              createdAt: item.createdAt || null,
+            }));
+            return affiches.map((bulle, index) => {
+              const isUser = bulle.role === "user";
+              const prevBulle = index > 0 ? affiches[index - 1] : null;
+              const showTimestamp = shouldShowCenteredTimestamp(
+                prevBulle?.createdAt || null,
+                bulle.createdAt || null
+              );
+              const groupPosition = computeMessageGroupPosition(
+                groupable,
+                index
+              );
+              const showTail = shouldShowMessageTail(groupPosition);
+              const showAvatar = !isUser && showTail && courant === null;
+              const edition =
+                renommage?.kind === "message" && renommage.id === bulle.id;
+              const imagesBulle = bulle.attachments ?? [];
+
+              return (
+                <div className={showTail ? "mb-2" : "mb-0.5"} key={bulle.id}>
+                  {showTimestamp ? (
+                    <div className="flex justify-center pt-3 pb-2">
+                      <span className="text-[11px] font-medium text-muted-foreground">
+                        {formatCenteredTimestamp(bulle.createdAt)}
+                      </span>
                     </div>
                   ) : null}
-                  {edition ? (
-                    <form
-                      className="flex flex-col gap-2"
-                      onSubmit={(evenement) => {
-                        evenement.preventDefault();
-                        void patchMessage(bulle.id, { text: renommage.text });
-                      }}
+                  <div
+                    className={cn(
+                      "flex items-end gap-2",
+                      isUser
+                        ? "justify-end animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+                        : "justify-start message-fade-in"
+                    )}
+                  >
+                    {isUser ? null : (
+                      <div className="flex size-7 shrink-0 items-end justify-center pb-0.5">
+                        {showAvatar ? (
+                          <MayAvatar
+                            alt="May"
+                            mood={sheetId || sheetTitle ? "idee" : undefined}
+                            variant="message"
+                          />
+                        ) : null}
+                      </div>
+                    )}
+                    <MessageBubble
+                      className="flex max-w-[82%] flex-col gap-2 px-3.5 py-2.5 text-sm shadow-xs"
+                      direction={isUser ? "outgoing" : "incoming"}
+                      position={groupPosition}
                     >
-                      <textarea
-                        className="field-input min-h-20 bg-background text-xs text-foreground"
-                        maxLength={bulle.role === "user" ? 2000 : 8000}
-                        onChange={(evenement) =>
-                          setRenommage({
-                            id: bulle.id,
-                            kind: "message",
-                            text: evenement.target.value,
-                          })
-                        }
-                        value={renommage.text}
-                      />
-                      <button
-                        className="rounded-xl bg-background px-3 py-1 text-xs font-bold text-foreground"
-                        type="submit"
-                      >
-                        Enregistrer
-                      </button>
-                    </form>
-                  ) : bulle.role === "assistant" ? (
-                    <MessageResponse className="text-sm leading-relaxed">
-                      {bulle.text}
-                    </MessageResponse>
-                  ) : (
-                    <p className="whitespace-pre-wrap leading-relaxed">
-                      {bulle.text}
-                    </p>
-                  )}
-                  {bulle.id === "epilogue" ? null : bulle.role === "user" ? (
-                    <MenuMessageEleve
-                      onCopier={() => {
-                        void copierTexte(bulle.text);
-                      }}
-                      onModifier={() =>
-                        setRenommage({
-                          id: bulle.id,
-                          kind: "message",
-                          text: bulle.text,
-                        })
-                      }
-                    />
-                  ) : (
-                    <MenuMessageIa
-                      onCopier={() => {
-                        void copierTexte(bulle.text);
-                      }}
-                      onExporter={() => {
-                        telechargerMarkdown(
-                          nomFichierCoach("coach"),
-                          markdownMessage(bulle)
-                        );
-                      }}
-                      onModifier={() =>
-                        setRenommage({
-                          id: bulle.id,
-                          kind: "message",
-                          text: bulle.text,
-                        })
-                      }
-                      onPartager={() => {
-                        void partager("Coach", bulle.text);
-                      }}
-                    />
-                  )}
+                      {imagesBulle.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                          {imagesBulle.map((piece) => (
+                            <a
+                              className="block overflow-hidden rounded-xl border border-border/40 bg-background/10"
+                              href={piece.url}
+                              key={`${bulle.id}-${piece.url}`}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              <img
+                                alt={piece.name}
+                                className="max-h-48 max-w-56 object-cover"
+                                src={piece.url}
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
+                      {edition ? (
+                        <form
+                          className="flex flex-col gap-2"
+                          onSubmit={(evenement) => {
+                            evenement.preventDefault();
+                            void patchMessage(bulle.id, {
+                              text: renommage.text,
+                            });
+                          }}
+                        >
+                          <textarea
+                            className="field-input min-h-20 bg-background text-xs text-foreground"
+                            maxLength={isUser ? 2000 : 8000}
+                            onChange={(evenement) =>
+                              setRenommage({
+                                id: bulle.id,
+                                kind: "message",
+                                text: evenement.target.value,
+                              })
+                            }
+                            value={renommage.text}
+                          />
+                          <button
+                            className="rounded-xl bg-background px-3 py-1 text-xs font-bold text-foreground"
+                            type="submit"
+                          >
+                            Enregistrer
+                          </button>
+                        </form>
+                      ) : isUser ? (
+                        <p className="whitespace-pre-wrap leading-relaxed">
+                          {bulle.text}
+                        </p>
+                      ) : (
+                        <MessageResponse className="text-sm leading-relaxed">
+                          {bulle.text}
+                        </MessageResponse>
+                      )}
+                      {bulle.id === "epilogue" ? null : isUser ? (
+                        <MenuMessageEleve
+                          onCopier={() => {
+                            void copierTexte(bulle.text);
+                          }}
+                          onModifier={() =>
+                            setRenommage({
+                              id: bulle.id,
+                              kind: "message",
+                              text: bulle.text,
+                            })
+                          }
+                        />
+                      ) : (
+                        <MenuMessageIa
+                          onCopier={() => {
+                            void copierTexte(bulle.text);
+                          }}
+                          onExporter={() => {
+                            telechargerMarkdown(
+                              nomFichierCoach("may"),
+                              markdownMessage(bulle)
+                            );
+                          }}
+                          onModifier={() =>
+                            setRenommage({
+                              id: bulle.id,
+                              kind: "message",
+                              text: bulle.text,
+                            })
+                          }
+                          onPartager={() => {
+                            void partager("May", bulle.text);
+                          }}
+                        />
+                      )}
+                    </MessageBubble>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            });
+          })()}
 
           {courant === null ? null : (
-            <div className="flex justify-start message-fade-in">
-              <div className="max-w-[85%] rounded-3xl rounded-bl-sm border border-border bg-card p-4 text-sm text-foreground shadow-xs">
+            <div className="mb-2 flex items-end justify-start gap-2 message-fade-in">
+              <div className="flex size-7 shrink-0 items-end justify-center pb-0.5">
+                <MayAvatar
+                  alt="May"
+                  mood="recherche"
+                  state={courant.trim() ? "streaming" : "thinking"}
+                  variant="message"
+                />
+              </div>
+              <MessageBubble
+                className="max-w-[82%] px-3.5 py-2.5 text-sm shadow-xs"
+                direction="incoming"
+                position="single"
+              >
                 {courant.trim() ? (
                   <MessageResponse className="text-sm leading-relaxed">
                     {courant}
                   </MessageResponse>
                 ) : (
-                  <div className="flex items-center gap-2.5 text-[13px] leading-[1.65]">
-                    <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-border/50">
-                      <SparklesIcon size={13} />
-                    </div>
+                  <div className="flex items-center gap-2 text-[13px] leading-[1.65]">
                     <Shimmer
                       as="span"
                       className="font-medium whitespace-normal break-words"
@@ -927,7 +985,7 @@ export function CoachQuizzly({
                     </Shimmer>
                   </div>
                 )}
-              </div>
+              </MessageBubble>
             </div>
           )}
           <div ref={bas} />
@@ -1069,7 +1127,7 @@ export function CoachQuizzly({
                 }
               }}
               onPaste={handlePaste}
-              placeholder="Poser une question au Coach"
+              placeholder="Poser une question à May"
               ref={textareaRef}
               rows={1}
               value={brouillon}

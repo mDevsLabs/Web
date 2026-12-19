@@ -11,12 +11,14 @@ import {
   PuzzleIcon,
   RefreshCwIcon,
   ShieldAlertIcon,
-  SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { MayAvatar } from "@/components/may/may-avatar";
 import { Button } from "@/components/ui/button";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 import type { MayCardPart } from "@/lib/may/contracts";
@@ -26,6 +28,25 @@ import { cn } from "@/lib/utils";
  * Cartes structurées rendues comme messages May spéciaux dans le fil unique.
  * Design achromatique noir et blanc mAI 1.0.0 + 4 accents sémantiques uniquement.
  */
+
+const CARD_MARKDOWN_COMPONENTS = {
+  a: ({ children, href }: { children?: React.ReactNode; href?: string }) => (
+    <a
+      className="max-w-full break-words font-medium text-info underline underline-offset-2 [overflow-wrap:anywhere] hover:opacity-80"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      {children}
+    </a>
+  ),
+  li: ({ children }: { children?: React.ReactNode }) => (
+    <li className="break-words [overflow-wrap:anywhere]">{children}</li>
+  ),
+  p: ({ children }: { children?: React.ReactNode }) => (
+    <p className="break-words [overflow-wrap:anywhere]">{children}</p>
+  ),
+};
 
 export function MayStructuredCard({
   card,
@@ -49,35 +70,43 @@ export function MayStructuredCard({
     return (
       <motion.div
         animate={{ opacity: 1, y: 0 }}
-        className="surface-card space-y-4 transition-shadow duration-200 hover:shadow-md"
+        className="surface-card min-w-0 max-w-full space-y-4 overflow-hidden transition-shadow duration-200 hover:shadow-md"
         initial={{ opacity: 0, y: 6 }}
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="flex size-6 items-center justify-center rounded-lg border border-border/60 bg-muted/40">
-              <SparklesIcon className="size-3.5 text-foreground" />
-            </span>
-            <h3 className="text-sm font-semibold text-foreground">
+          <div className="flex min-w-0 items-center gap-2">
+            <MayAvatar
+              alt=""
+              className="size-7"
+              mood="idee"
+              variant="message"
+            />
+            <h3 className="truncate text-sm font-semibold text-foreground">
               Briefing du {card.dateLabel}
             </h3>
           </div>
-          <span className="rounded-full border border-border/50 bg-muted/30 px-2 py-0.5 text-[11px] text-muted-foreground">
+          <span className="shrink-0 rounded-full border border-border/50 bg-muted/30 px-2 py-0.5 text-[11px] text-muted-foreground">
             Préparé par May
           </span>
         </div>
 
         {card.summary ? (
-          <p className="text-sm leading-relaxed text-foreground/90">
-            {card.summary}
-          </p>
+          <div className="prose prose-sm dark:prose-invert max-w-none break-words text-sm leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">
+            <ReactMarkdown
+              components={CARD_MARKDOWN_COMPONENTS}
+              remarkPlugins={[remarkGfm]}
+            >
+              {card.summary}
+            </ReactMarkdown>
+          </div>
         ) : null}
 
         {card.topics.length > 0 ? (
-          <div className="space-y-2.5">
+          <div className="min-w-0 space-y-2.5">
             {card.topics.map((topic) => (
               <div
-                className="rounded-xl border border-border/50 bg-muted/20 p-3 transition-colors hover:border-border/80 hover:bg-muted/30"
+                className="min-w-0 overflow-hidden rounded-xl border border-border/50 bg-muted/20 p-3 transition-colors hover:border-border/80 hover:bg-muted/30"
                 key={topic.topic}
               >
                 <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -86,24 +115,37 @@ export function MayStructuredCard({
                 <ul className="space-y-2">
                   {topic.items.map((item) => (
                     <li
-                      className="text-sm"
+                      className="min-w-0 break-words text-sm [overflow-wrap:anywhere]"
                       key={`${topic.topic}-${item.title}`}
                     >
                       <div className="font-medium text-foreground">
-                        {item.title}
+                        <ReactMarkdown
+                          components={CARD_MARKDOWN_COMPONENTS}
+                          remarkPlugins={[remarkGfm]}
+                        >
+                          {item.title}
+                        </ReactMarkdown>
                       </div>
-                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                        {item.summary}
-                      </p>
+                      <div className="mt-0.5 text-xs leading-relaxed text-muted-foreground [&_p]:m-0">
+                        <ReactMarkdown
+                          components={CARD_MARKDOWN_COMPONENTS}
+                          remarkPlugins={[remarkGfm]}
+                        >
+                          {item.summary}
+                        </ReactMarkdown>
+                      </div>
                       {item.sourceUrl ? (
                         <a
-                          className="group/src mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-info hover:underline"
+                          className="group/src mt-1 inline-flex max-w-full min-w-0 items-center gap-1 overflow-hidden text-[11px] font-medium text-info hover:underline"
                           href={item.sourceUrl}
                           rel="noopener noreferrer"
                           target="_blank"
+                          title={item.sourceTitle || item.sourceUrl}
                         >
-                          <span>{item.sourceTitle || item.sourceUrl}</span>
-                          <ExternalLinkIcon className="size-3 transition-transform group-hover/src:translate-x-0.5 group-hover/src:-translate-y-0.5" />
+                          <span className="truncate">
+                            {item.sourceTitle || item.sourceUrl}
+                          </span>
+                          <ExternalLinkIcon className="size-3 shrink-0 transition-transform group-hover/src:translate-x-0.5 group-hover/src:-translate-y-0.5" />
                         </a>
                       ) : null}
                     </li>
@@ -115,18 +157,18 @@ export function MayStructuredCard({
         ) : null}
 
         {card.pluginHighlights.length > 0 ? (
-          <div className="rounded-xl border border-border/60 bg-background/80 p-3">
+          <div className="min-w-0 overflow-hidden rounded-xl border border-border/60 bg-background/80 p-3">
             <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-foreground">
-              <PuzzleIcon className="size-3.5" />
+              <PuzzleIcon className="size-3.5 shrink-0" />
               <span>Revue de vos plugins</span>
             </div>
             <ul className="space-y-1.5 text-xs text-muted-foreground">
               {card.pluginHighlights.map((finding) => (
                 <li
-                  className="flex items-start justify-between gap-2"
+                  className="flex min-w-0 items-start justify-between gap-2"
                   key={finding.id}
                 >
-                  <span>
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">
                     <strong className="text-foreground">
                       {finding.pluginName}
                     </strong>{" "}
@@ -200,21 +242,34 @@ export function MayStructuredCard({
 
   if (card.cardKind === "catchup") {
     return (
-      <div className="surface-card space-y-3">
+      <div className="surface-card min-w-0 max-w-full space-y-3 overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-2.5">
-          <h3 className="text-sm font-semibold text-foreground">
-            Rattrapage du {card.periodStart} au {card.periodEnd}
-          </h3>
-          <span className="rounded-full bg-info/10 px-2 py-0.5 text-[11px] font-medium text-info">
+          <div className="flex min-w-0 items-center gap-2">
+            <MayAvatar
+              alt=""
+              className="size-6"
+              mood="idee"
+              variant="message"
+            />
+            <h3 className="truncate text-sm font-semibold text-foreground">
+              Rattrapage du {card.periodStart} au {card.periodEnd}
+            </h3>
+          </div>
+          <span className="shrink-0 rounded-full bg-info/10 px-2 py-0.5 text-[11px] font-medium text-info">
             Résumé d&apos;absence
           </span>
         </div>
-        <p className="text-sm leading-relaxed text-foreground/90">
-          {card.summary}
-        </p>
+        <div className="prose prose-sm dark:prose-invert max-w-none break-words text-sm leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">
+          <ReactMarkdown
+            components={CARD_MARKDOWN_COMPONENTS}
+            remarkPlugins={[remarkGfm]}
+          >
+            {card.summary}
+          </ReactMarkdown>
+        </div>
         {card.topics.map((topic) => (
           <div
-            className="rounded-xl border border-border/50 bg-muted/20 p-3"
+            className="min-w-0 overflow-hidden rounded-xl border border-border/50 bg-muted/20 p-3"
             key={topic.topic}
           >
             <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -222,9 +277,19 @@ export function MayStructuredCard({
             </h4>
             <ul className="space-y-1.5 text-xs text-muted-foreground">
               {topic.items.map((item) => (
-                <li key={item.title}>
+                <li
+                  className="min-w-0 break-words [overflow-wrap:anywhere]"
+                  key={item.title}
+                >
                   <strong className="text-foreground">{item.title}</strong> —{" "}
-                  {item.summary}
+                  <span className="[&_p]:inline">
+                    <ReactMarkdown
+                      components={CARD_MARKDOWN_COMPONENTS}
+                      remarkPlugins={[remarkGfm]}
+                    >
+                      {item.summary}
+                    </ReactMarkdown>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -252,11 +317,16 @@ export function MayStructuredCard({
 
   if (card.cardKind === "plugin_review") {
     return (
-      <div className="surface-card space-y-3">
+      <div className="surface-card min-w-0 max-w-full space-y-3 overflow-hidden">
         <div className="flex items-center justify-between gap-2 border-b border-border/50 pb-2.5">
-          <div className="flex items-center gap-2">
-            <PuzzleIcon className="size-4 text-foreground" />
-            <h3 className="text-sm font-semibold text-foreground">
+          <div className="flex min-w-0 items-center gap-2">
+            <MayAvatar
+              alt=""
+              className="size-6"
+              mood="idee"
+              variant="message"
+            />
+            <h3 className="truncate text-sm font-semibold text-foreground">
               Revue de vos plugins
             </h3>
           </div>
@@ -335,11 +405,21 @@ export function MayStructuredCard({
   if (card.cardKind === "task_result") {
     const failed = card.status === "failed";
     return (
-      <div className="surface-card space-y-2.5">
+      <div className="surface-card min-w-0 max-w-full space-y-2.5 overflow-hidden">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-semibold text-foreground">
-            {card.taskLabel}
-          </h3>
+          <div className="flex min-w-0 items-center gap-2">
+            {!failed && card.status !== "cancelled" ? (
+              <MayAvatar
+                alt=""
+                className="size-6"
+                mood="contente"
+                variant="message"
+              />
+            ) : null}
+            <h3 className="truncate text-sm font-semibold text-foreground">
+              {card.taskLabel}
+            </h3>
+          </div>
           <span
             className={cn(
               "rounded-full px-2 py-0.5 text-[11px] font-medium",
@@ -380,17 +460,18 @@ export function MayStructuredCard({
           </div>
         ) : null}
         {card.links && card.links.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex min-w-0 flex-wrap gap-2">
             {card.links.map((link) => (
               <a
-                className="inline-flex items-center gap-1 text-xs text-info hover:underline"
+                className="inline-flex max-w-full min-w-0 items-center gap-1 overflow-hidden text-xs text-info hover:underline"
                 href={link.url}
                 key={link.url}
                 rel="noopener noreferrer"
                 target="_blank"
+                title={link.title}
               >
-                <span>{link.title}</span>
-                <ExternalLinkIcon className="size-3" />
+                <span className="truncate">{link.title}</span>
+                <ExternalLinkIcon className="size-3 shrink-0" />
               </a>
             ))}
           </div>
@@ -436,9 +517,18 @@ export function MayStructuredCard({
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <ShieldAlertIcon className="size-4 shrink-0 text-warning" />
-            <h3 className="text-sm font-semibold text-foreground">
+          <div className="flex min-w-0 items-center gap-2">
+            {card.status === "approved" ? (
+              <MayAvatar
+                alt=""
+                className="size-6"
+                mood="contente"
+                variant="message"
+              />
+            ) : (
+              <ShieldAlertIcon className="size-4 shrink-0 text-warning" />
+            )}
+            <h3 className="break-words text-sm font-semibold text-foreground [overflow-wrap:anywhere]">
               Approbation requise — {card.title}
             </h3>
           </div>

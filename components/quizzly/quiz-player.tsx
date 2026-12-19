@@ -402,7 +402,7 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                   className="inline-flex min-h-11 items-center rounded-full border border-q-level/30 bg-q-level/10 px-5 py-2.5 text-xs font-medium text-q-level hover:bg-q-level/20 sm:min-h-9"
                   href={`/quizzly/coach?quiz=${encodeURIComponent(quiz.id)}`}
                 >
-                  Débriefer avec le Coach mAI
+                  Débriefer avec May
                 </Link>
               )}
             </div>

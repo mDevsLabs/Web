@@ -79,7 +79,7 @@ export function McpTutorialTab() {
           </div>
           <div className="p-3.5 rounded-xl bg-muted/40 border border-border/40 font-mono">
             <span className="text-muted-foreground block mb-1">
-              # Stdio Postgres (vars chiffrées)
+              # Exemple de connecteur local (secrets protégés)
             </span>
             <span className="text-primary block font-semibold">
               Commande: npx -y @modelcontextprotocol/server-postgres

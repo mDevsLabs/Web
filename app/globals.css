@@ -127,6 +127,13 @@
   --warning: oklch(0.51 0.11 68);
   --info: oklch(0.52 0.13 250);
 
+  /* Tokens des bulles de messagerie (May, Quizzly) */
+  --bubble-incoming: #e9e9eb;
+  --bubble-incoming-foreground: #111113;
+  --bubble-outgoing: #1d8fe8;
+  --bubble-outgoing-foreground: #ffffff;
+  --bubble-link: #146cc4;
+
   /* Tokens neutres (forfaits, CTA création et mode fantôme) */
   --ghost: oklch(0.35 0 0);
   --tier-plus-from: oklch(0.32 0 0);
@@ -210,6 +217,13 @@
   --success: oklch(0.72 0.14 152);
   --warning: oklch(0.75 0.13 75);
   --info: oklch(0.7 0.12 250);
+
+  /* Tokens des bulles de messagerie (May, Quizzly) */
+  --bubble-incoming: #262629;
+  --bubble-incoming-foreground: #f2f2f4;
+  --bubble-outgoing: #1d8fe8;
+  --bubble-outgoing-foreground: #ffffff;
+  --bubble-link: #6ab7ff;
   --ghost: oklch(0.76 0 0);
   --tier-plus-from: oklch(0.84 0 0);
   --tier-plus-to: oklch(0.7 0 0);
@@ -884,6 +898,84 @@ textarea:focus-visible {
   }
 }
 
+/* Bulles de messagerie réalistes avec queue courbée transparente (May, Quizzly) */
+.msg-bubble {
+  position: relative;
+  border-radius: 20px;
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.msg-bubble-incoming {
+  background-color: var(--bubble-incoming);
+  color: var(--bubble-incoming-foreground);
+}
+
+.msg-bubble-incoming a {
+  color: var(--bubble-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.msg-bubble-outgoing {
+  background-color: var(--bubble-outgoing);
+  color: var(--bubble-outgoing-foreground);
+}
+
+.msg-bubble-outgoing a {
+  color: var(--bubble-outgoing-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.msg-bubble-incoming[data-group="first"] {
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble-incoming[data-group="middle"] {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble-incoming[data-group="last"] {
+  border-top-left-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="first"] {
+  border-bottom-right-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="middle"] {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="last"] {
+  border-top-right-radius: 6px;
+}
+
+.msg-bubble-tail {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.msg-bubble-tail-in {
+  left: -6px;
+  color: var(--bubble-incoming);
+  transform: scaleX(-1);
+}
+
+.msg-bubble-tail-out {
+  right: -6px;
+  color: var(--bubble-outgoing);
+}
+
 @utility may-dot-wave {
   @media (prefers-reduced-motion: no-preference) {
     animation: may-dot-wave 1.25s ease-in-out infinite;
@@ -939,7 +1031,7 @@ textarea:focus-visible {
  */
 @utility surface-card {
   box-shadow: var(--md-shadow);
-  @apply rounded-xl border border-border/65 bg-card/90 backdrop-blur-sm;
+  @apply min-w-0 rounded-xl border border-border/65 bg-card/90 backdrop-blur-sm;
   :where(&) {
     padding: 1rem;
   }

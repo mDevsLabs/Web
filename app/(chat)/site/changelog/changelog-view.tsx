@@ -92,7 +92,7 @@ export default function ChangelogView({
   filterProject?: "mai" | "msearch";
 }) {
   const isSearch = filterProject === "msearch";
-  const projectColor = isSearch ? "blue" : "purple";
+  const projectColor = "zinc";
   const projectName = isSearch ? "mSearch" : "mAI";
   const projectRepo = isSearch ? "mDevsLabs/mSearch" : "mDevsLabs/mAI";
 
@@ -100,36 +100,27 @@ export default function ChangelogView({
     <div className="max-w-4xl mx-auto">
       <div className="text-left mb-10 md:mb-16 space-y-2">
         <Link
-          className={`inline-flex items-center gap-2 text-${projectColor}-600 hover:text-${projectColor}-800 transition-colors mb-4`}
-          href="/projects"
+          className="mb-4 inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-zinc-700 transition-colors hover:text-zinc-950"
+          href="/"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Retour aux projets
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          Retour à l&apos;accueil
         </Link>
         <motion.h1
           animate={{ opacity: 1, y: 0 }}
-          className="text-4xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900"
-          initial={{ opacity: 0, y: -20 }}
+          className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl"
+          initial={{ opacity: 1, y: 0 }}
         >
-          Notes de <br className="hidden sm:block" />
-          <span
-            className={`text-transparent bg-clip-text bg-gradient-to-r from-${projectColor}-500 via-zinc-700 to-zinc-700`}
-          >
-            Version
-          </span>
+          Notes de version
         </motion.h1>
 
         <motion.p
           animate={{ opacity: 1 }}
-          className="text-slate-500 text-base md:text-lg font-light mt-2 md:mt-4"
-          initial={{ opacity: 0 }}
-          transition={{ delay: 0.1 }}
+          className="mt-2 max-w-2xl text-base text-zinc-600 md:text-lg"
+          initial={{ opacity: 1 }}
         >
           Suivez l&apos;évolution et les dernières mises à jour de{" "}
-          <span className={`text-${projectColor}-600 font-semibold`}>
-            {projectName}
-          </span>
-          .
+          <span className="font-semibold text-zinc-950">{projectName}</span>.
         </motion.p>
       </div>
 

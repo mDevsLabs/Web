@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { AppSidebar } from "@/components/chat/app-sidebar";
 import { ChatHost } from "@/components/chat/chat-host";
@@ -61,7 +62,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 
 async function SidebarShell({ children }: { children: React.ReactNode }) {
-  const [user, cookieStore] = await Promise.all([getMaiUser(), cookies()]);
+  // Établit la frontière dynamique avant toute lecture d'horloge (Date.now)
+  // dans la résolution de session sous cacheComponents (Next 16).
+  await connection();
+  const cookieStore = await cookies();
+  const user = await getMaiUser();
   const isCollapsed = cookieStore.get("sidebar_state")?.value !== "true";
   // Un cookie de session présent alors qu'aucun utilisateur n'a pu être
   // résolu : la session est morte (expirée, révoquée, ou signée avec une clé

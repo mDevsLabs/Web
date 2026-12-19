@@ -153,6 +153,54 @@
   border: 1px solid var(--border-subtle);
 }
 
+/* Queue courbée et groupement réaliste des bulles Vibe (compatible dégradés & fonds) */
+.vibe-root .vibe-msg-grouped-partner[data-group="first"] {
+  border-bottom-left-radius: 6px !important;
+}
+.vibe-root .vibe-msg-grouped-partner[data-group="middle"] {
+  border-top-left-radius: 6px !important;
+  border-bottom-left-radius: 6px !important;
+}
+.vibe-root .vibe-msg-grouped-partner[data-group="last"] {
+  border-top-left-radius: 6px !important;
+}
+.vibe-root .vibe-msg-grouped-me[data-group="first"] {
+  border-bottom-right-radius: 6px !important;
+}
+.vibe-root .vibe-msg-grouped-me[data-group="middle"] {
+  border-top-right-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+.vibe-root .vibe-msg-grouped-me[data-group="last"] {
+  border-top-right-radius: 6px !important;
+}
+
+.vibe-root .vibe-msg-tail {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.vibe-root .vibe-msg-tail-in {
+  left: -5px;
+  color: var(--bg-secondary) !important;
+  transform: scaleX(-1);
+}
+.vibe-root .vibe-msg-tail-out {
+  right: -5px;
+  color: var(--vibe-bubble-tail-color, var(--vibe-sent-bubble-bg));
+}
+.vibe-root .vibe-msg-bubble-partner > .vibe-msg-tail,
+.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail {
+  color: var(--vibe-bubble-tail-color, var(--bg-secondary)) !important;
+}
+.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail-out {
+  color: var(--vibe-sent-bubble-bg) !important;
+}
+
 /* Citation de message auquel on répond */
 .vibe-root .vibe-msg-quote-partner {
   background-color: var(--chat-surface-muted) !important;

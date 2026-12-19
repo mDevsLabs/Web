@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BellIcon as Bell, BellOffIcon as BellOff, HeartIcon as Heart, RepeatIcon as Repeat, MessageSquareIcon as MessageSquare, SparklesIcon as Sparkles, UserPlusIcon as UserPlus, QuoteIcon, FileTextIcon as FileText, CheckIcon as Check, Loader2Icon as Loader2, AlertCircleIcon as AlertCircle, MailIcon as Mail, Trash2Icon as Trash2, CheckCheckIcon as CheckCheck, RotateCcwIcon as RotateCcw } from "@mdevs/icons";
+import { BellIcon as Bell, BellOffIcon as BellOff, HeartIcon as Heart, RepeatIcon as Repeat, MessageCircleIcon as MessageCircle, MessageSquareIcon as MessageSquare, SparklesIcon as Sparkles, UserPlusIcon as UserPlus, QuoteIcon, FileTextIcon as FileText, CheckIcon as Check, Loader2Icon as Loader2, AlertCircleIcon as AlertCircle, Trash2Icon as Trash2, CheckCheckIcon as CheckCheck, RotateCcwIcon as RotateCcw } from "@mdevs/icons";
 import { NotificationItem } from '../types/vibe';
 import { ApiService } from '../services/api';
 import { NotificationService } from '../services/notificationService';
@@ -241,7 +241,7 @@ export const NotificationsPage: React.FC = () => {
   const getIcon = (type: string) => {
     switch (type) {
       case 'dm':
-        return <Mail className="w-4 h-4 text-white" />;
+        return <MessageCircle className="w-4 h-4 text-white" />;
       case 'like':
       case 'reaction':
         return <Heart className="w-4 h-4 text-rose-500 fill-rose-500" />;
@@ -377,11 +377,11 @@ export const NotificationsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Filter Tabs : Toutes / Messages / Mentions / J'aime / Comptes vérifiés */}
+      {/* Filter Tabs : Toutes / Chat / Mentions / J'aime / Comptes vérifiés */}
       <div className="flex border-b border-zinc-800 bg-zinc-950 mt-4 overflow-x-auto scrollbar-none">
         {[
           { id: 'all', label: 'Toutes' },
-          { id: 'messages', label: messagesCount > 0 ? `Messages (${messagesCount})` : 'Messages' },
+          { id: 'messages', label: messagesCount > 0 ? `Chat (${messagesCount})` : 'Chat' },
           { id: 'mentions', label: 'Mentions' },
           { id: 'likes', label: likesCount > 0 ? `J'aime (${likesCount})` : "J'aime" },
           { id: 'verified', label: 'Vérifiés' },
@@ -503,7 +503,7 @@ export const NotificationsPage: React.FC = () => {
           {filteredNotifications.length === 0 && (
             <div className="p-16 text-center text-zinc-500 text-xs space-y-2">
               {filter === 'messages' ? (
-                <Mail className="w-6 h-6 mx-auto text-zinc-600" />
+                <MessageCircle className="w-6 h-6 mx-auto text-zinc-600" />
               ) : (
                 <Bell className="w-6 h-6 mx-auto text-zinc-600" />
               )}

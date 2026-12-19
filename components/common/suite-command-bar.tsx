@@ -149,7 +149,7 @@ const QUIZZLY_SECTIONS = [
     href: "/quizzly/coach",
     icon: SparklesIcon,
     id: "coach",
-    title: "Coach IA Quizzly",
+    title: "May — Quizzly",
   },
   {
     href: "/quizzly/ligues",

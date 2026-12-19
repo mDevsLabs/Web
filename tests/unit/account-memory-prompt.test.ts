@@ -8,10 +8,18 @@ import {
   SEARCH_FACT_GUARD,
 } from "@/lib/search/summary-personal";
 
-describe("Quizzy", () => {
+describe("May (Quizzly)", () => {
   it("ne demande le GIF que lorsqu'il est animé", () => {
     expect(sourcesQuizzy("think", true)).toEqual([
-      "/quizzly/quizzy-think.webp",
+      "/quizzly/may-think-2.0.gif",
+      QUIZZY_REPOS,
+    ]);
+    expect(sourcesQuizzy("meh", true)).toEqual([
+      "/quizzly/may-meh-2.0.gif",
+      QUIZZY_REPOS,
+    ]);
+    expect(sourcesQuizzy("zero", true)).toEqual([
+      "/quizzly/may-zero-2.0.gif",
       QUIZZY_REPOS,
     ]);
     expect(sourcesQuizzy("think", false)).toEqual([QUIZZY_REPOS]);

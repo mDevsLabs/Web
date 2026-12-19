@@ -20,7 +20,7 @@ import { useSitePortalContainer } from "@/components/site/ui/portal-container";
 import { useSiteSearch } from "@/components/site/ui/search-bar";
 import type { ChangelogsByProject } from "@/lib/site/changelog";
 import type { NewsArticle } from "@/lib/site/news";
-import { SEARCH_TYPE_LABELS } from "@/lib/site/search-types";
+import { SEARCH_TYPE_LABELS, SEARCH_TYPE_ORDER } from "@/lib/site/search-types";
 
 export function CommandMenu({
   open,
@@ -64,70 +64,90 @@ export function CommandMenu({
 
   return (
     <Dialog
-      className="!p-0 !gap-0 !max-w-xl w-full !rounded-3xl overflow-hidden bg-white/75 backdrop-blur-xl"
+      className="!p-0 !gap-0 !max-w-xl w-full !rounded-3xl overflow-hidden !bg-white border border-zinc-200 shadow-2xl"
       closeLabel="Fermer la recherche"
       container={portalContainer}
       onOpenChange={setOpen}
       open={open}
-      title=""
+      title="Recherche"
     >
       <Command
-        className="flex flex-col w-full h-full"
-        label="Menu de commandes"
+        className="flex h-full w-full flex-col bg-white"
+        label="Menu de recherche"
         shouldFilter={false}
       >
-        <div className="flex items-center px-4 border-b border-black/5 bg-white/40 pr-12">
-          <Search className="w-5 h-5 text-slate-400 mr-2 shrink-0" />
+        <div className="flex items-center border-b border-zinc-200 bg-white px-4 pr-12">
+          <Search
+            aria-hidden="true"
+            className="mr-2 h-5 w-5 shrink-0 text-zinc-500"
+          />
           <Command.Input
             autoFocus
-            className="w-full h-14 bg-transparent outline-none text-slate-900 placeholder:text-slate-500"
+            className="h-14 w-full bg-transparent text-zinc-950 outline-none placeholder:text-zinc-500"
             onValueChange={setQuery}
-            placeholder="Rechercher sur tout le site..."
+            placeholder="Rechercher sur tout le site…"
             value={query}
           />
         </div>
-        <Command.List className="max-h-[400px] overflow-y-auto p-2 scroll-py-2">
+        <Command.List className="max-h-[420px] overflow-y-auto bg-white p-2 scroll-py-2">
           {searching ? (
             results.length === 0 ? (
               loading ? (
-                <div className="py-6 flex items-center justify-center gap-2 text-sm text-slate-500">
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                <div className="flex items-center justify-center gap-2 py-6 text-sm text-zinc-600">
+                  <Loader2
+                    aria-hidden="true"
+                    className="h-4 w-4 animate-spin"
+                  />
                   Recherche…
                 </div>
               ) : (
-                <Command.Empty className="py-6 text-center text-sm text-slate-500">
+                <Command.Empty className="py-6 text-center text-sm text-zinc-600">
                   Aucun résultat trouvé.
                 </Command.Empty>
               )
             ) : (
-              <Command.Group
-                className="text-xs font-semibold text-slate-500 px-2 py-2"
-                heading={`Résultats (${results.length})`}
-              >
-                {results.map((result) => (
-                  <Command.Item
-                    className="flex items-start gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors mb-0.5"
-                    key={`${result.type}-${result.href}-${result.title}`}
-                    onSelect={() => runCommand(() => router.push(result.href))}
-                    value={`${result.type}-${result.href}-${result.title}`}
+              SEARCH_TYPE_ORDER.map((groupType) => {
+                const groupItems = results.filter(
+                  (result) => result.type === groupType
+                );
+                if (groupItems.length === 0) return null;
+                return (
+                  <Command.Group
+                    className="px-2 py-2 text-xs font-semibold text-zinc-600"
+                    heading={SEARCH_TYPE_LABELS[groupType]}
+                    key={groupType}
                   >
-                    <FileText className="w-4 h-4 text-zinc-700 shrink-0 mt-0.5" />
-                    <span className="flex flex-col min-w-0 flex-1">
-                      <span className="font-medium truncate">
-                        {result.title}
-                      </span>
-                      {result.description && (
-                        <span className="text-xs text-slate-500 line-clamp-1 mt-0.5">
-                          {result.description}
+                    {groupItems.map((result) => (
+                      <Command.Item
+                        className="mb-0.5 flex cursor-pointer items-start gap-2 rounded-lg px-3 py-2.5 text-sm text-zinc-800 transition-colors aria-selected:bg-zinc-100 aria-selected:text-zinc-950"
+                        key={`${result.type}-${result.href}-${result.title}`}
+                        onSelect={() =>
+                          runCommand(() => router.push(result.href))
+                        }
+                        value={`${result.type}-${result.href}-${result.title}`}
+                      >
+                        <FileText
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600"
+                        />
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="truncate font-medium">
+                            {result.title}
+                          </span>
+                          {result.description && (
+                            <span className="mt-0.5 line-clamp-1 text-xs text-zinc-600">
+                              {result.description}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
-                    <Badge className="ml-2 !text-[10px] uppercase tracking-wider shrink-0 mt-0.5">
-                      {SEARCH_TYPE_LABELS[result.type]}
-                    </Badge>
-                  </Command.Item>
-                ))}
-              </Command.Group>
+                        <Badge className="ml-2 mt-0.5 shrink-0 !text-[10px] uppercase tracking-wider">
+                          {SEARCH_TYPE_LABELS[result.type]}
+                        </Badge>
+                      </Command.Item>
+                    ))}
+                  </Command.Group>
+                );
+              })
             )
           ) : (
             <>
@@ -200,14 +220,17 @@ export function CommandMenu({
                   <span>Mes tickets &amp; Historique</span>
                 </Command.Item>
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-800 rounded-lg cursor-pointer aria-selected:bg-zinc-100 aria-selected:text-zinc-950 transition-colors"
                   onSelect={() =>
                     runCommand(() => router.push("/support/stats"))
                   }
                   value="support-stats"
                 >
-                  <BarChart3 className="w-4 h-4 text-amber-600" />
-                  <span>Statistiques et analyse de l’assistance</span>
+                  <BarChart3
+                    aria-hidden="true"
+                    className="w-4 h-4 text-zinc-700"
+                  />
+                  <span>Statistiques de l’assistance</span>
                 </Command.Item>
               </Command.Group>
 
@@ -277,7 +300,10 @@ export function CommandMenu({
                     value={`news-${article.slug}`}
                   >
                     <div className="flex items-center gap-2 font-medium">
-                      <FileText className="w-4 h-4 text-orange-500" />
+                      <FileText
+                        aria-hidden="true"
+                        className="w-4 h-4 text-zinc-700"
+                      />
                       <span>{article.title}</span>
                     </div>
                     <div className="pl-6 text-xs text-slate-500 line-clamp-1 mt-1">

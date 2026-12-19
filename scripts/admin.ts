@@ -16,6 +16,7 @@ import {
 } from "./admin-customers.ts";
 import { runNewsletterStudio } from "./admin-email.ts";
 import { runFormManager } from "./admin-forms.ts";
+import { runInternalModelsManager } from "./admin-internal-models.ts";
 import {
   generateMaintenanceAccessCode,
   runMaintenanceManager,
@@ -198,6 +199,11 @@ async function executeDirectCommand(
     return;
   }
 
+  if (command.flag === "--internal-models") {
+    await runInternalModelsManager(undefined, params);
+    return;
+  }
+
   if (params.length > 0) {
     console.error(`Arguments inattendus pour ${command.cmd}.`);
     process.exitCode = 1;
@@ -293,6 +299,9 @@ async function dispatchWithRl(
       break;
     case "23":
       await runMayComputerManager(rl);
+      break;
+    case "24":
+      await runInternalModelsManager(rl);
       break;
     case "8":
       await runNewsletterStudio();

@@ -79,7 +79,7 @@ export function RgpdQuizzlySection({ onUpdated }: { onUpdated: () => void }) {
         );
       }
       toast.success(
-        `Sauvegarde restaurée (${recu?.restoredQuizzes ?? 0} cours, ${recu?.restoredSrs ?? 0} cartes SRS, ${recu?.restoredConversations ?? 0} fils Coach).`
+        `Sauvegarde restaurée (${recu?.restoredQuizzes ?? 0} cours, ${recu?.restoredSrs ?? 0} cartes SRS, ${recu?.restoredConversations ?? 0} fils May).`
       );
       onUpdated();
     } catch (error) {
@@ -190,7 +190,7 @@ export function RgpdQuizzlySection({ onUpdated }: { onUpdated: () => void }) {
         <div className="rounded-2xl border border-destructive/40 bg-destructive/10 p-4 space-y-3">
           <p className="text-xs font-medium text-destructive">
             Action irréversible : progression, XP, gemmes, séries, cours
-            importés, cartes SRS, classes et historiques du Coach Quizzly seront
+            importés, cartes SRS, classes et historiques de May seront
             définitivement effacés. Tape{" "}
             <span className="font-semibold">SUPPRIMER QUIZZLY</span> pour
             confirmer.

@@ -16,7 +16,6 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Streamdown } from "streamdown";
 import { SearchSafeImage } from "@/components/search/search-safe-image";
-import { formatModelName } from "@/lib/ai/models";
 import { buildFaviconUrl } from "@/lib/search/favicon";
 import {
   collectCitedSourceIndices,
@@ -26,13 +25,9 @@ import {
 } from "@/lib/search/summary-stream";
 import { cn } from "@/lib/utils";
 
-export function modelLabelFromResponse(response: Response): string | null {
-  const named = response.headers.get("X-Model-Name")?.trim();
-  if (named) {
-    return named;
-  }
-  const id = response.headers.get("X-Model-Id")?.trim();
-  return id ? formatModelName(id).name : null;
+export function modelLabelFromResponse(_response: Response): string | null {
+  // Le modèle de synthèse mAI Search est interne et jamais affiché.
+  return null;
 }
 
 export function AnswerReasoning({
@@ -220,16 +215,14 @@ export interface SearchSummaryCardProps {
   onVote: (choice: "good" | "bad") => Promise<void> | void;
   summary: string;
   summaryLength: "short" | "normal" | "long";
-  summaryModel: string | null;
+  summaryModel?: string | null;
   summaryReasoning: string;
   summarySources: SummarySource[];
-  summarySubstituted: boolean;
+  summarySubstituted?: boolean;
   vote: "good" | "bad" | null;
 }
 
 export function SearchSummaryCard({
-  summaryModel,
-  summarySubstituted,
   isSummaryLoading,
   summaryLength,
   onRefineSummary,
@@ -261,16 +254,6 @@ export function SearchSummaryCard({
           <span className="text-sm font-semibold text-foreground">
             Synthèse mAI
           </span>
-          {summaryModel ? (
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
-              {summaryModel}
-            </span>
-          ) : null}
-          {summarySubstituted ? (
-            <span className="text-[10px] text-muted-foreground">
-              Modèle de repli
-            </span>
-          ) : null}
           {isSummaryLoading ? (
             <span className="text-[11px] text-muted-foreground animate-pulse">
               Génération en cours…

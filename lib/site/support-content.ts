@@ -87,10 +87,10 @@ export const SUPPORT_FAQS = [
   },
   {
     answer:
-      "Oui. Les gammes mAI-2 et mAI-2.5 sont accessibles dans le cloud sur mAI Web, et nos modèles historiques mAI-1, mAI-1.2 et mAI-1.5 fonctionnent à la fois en local (Ollama) et dans le cloud via Instabox (mAI-1-Light, mAI-1.2-Light et mAI-1.5-Light gratuits pour tous ; mAI-1, Apex et Opal réservés aux forfaits Plus, Pro et Max).",
+      "Oui. Les gammes mAI-3, mAI-2.5 et mAI-2 sont accessibles dans le cloud sur mAI Web, et les séries open source (mAI-3-OSS, mAI-1.5, mAI-1.2 et mAI-1) fonctionnent à la fois en local (Ollama) et dans le cloud mAI.",
     category: "models",
     id: "local-or-cloud",
-    keywords: ["local", "cloud", "ollama", "instabox", "modèle", "inférence"],
+    keywords: ["local", "cloud", "ollama", "modèle", "inférence"],
     link: { external: false, href: "/models", label: "Découvrir les modèles" },
     question: "Puis-je utiliser un modèle en local ou dans le cloud ?",
   },
@@ -148,10 +148,10 @@ export const SUPPORT_GUIDES = [
   {
     category: "models",
     description:
-      "Comparer les modèles cloud mAI-2 / mAI-2.5, les modèles Instabox (mAI-1 / 1.2 / 1.5) et l'exécution locale Ollama.",
+      "Comparer les modèles cloud mAI-3 / mAI-2.5 / mAI-2 et les modèles locaux open source.",
     href: "/models",
     id: "models-catalog",
-    keywords: ["modèles", "opal", "apex", "omni", "ollama", "instabox"],
+    keywords: ["modèles", "opal", "apex", "omni", "ollama"],
     readTime: "4 min",
     title: "Catalogue des modèles mAI",
   },
@@ -168,32 +168,12 @@ export const SUPPORT_GUIDES = [
   {
     category: "apps",
     description:
-      "Repérer les fonctions principales et organiser un premier espace de travail.",
-    href: "/projects/vibe",
-    id: "app-vibe",
-    keywords: ["vibe", "application", "projet", "démarrage"],
-    readTime: "6 min",
-    title: "Premiers pas avec Vibe",
-  },
-  {
-    category: "apps",
-    description:
-      "Découvrir les projets de l'écosystème mAI (Web, Pulse, mAI CLI, mAI Code, Vibe).",
-    href: "/projects",
-    id: "apps-ecosystem",
-    keywords: ["web", "pulse", "code", "cli", "écosystème"],
-    readTime: "5 min",
-    title: "Découvrir les projets mAI",
-  },
-  {
-    category: "apps",
-    description:
-      "Télécharger mAI Desktop, mAI Code, mAI CLI (@mdevs/cli) et les modèles locaux.",
+      "Télécharger mAI Desktop pour Windows, macOS, Linux, iOS et Android.",
     href: "/downloads",
     id: "app-downloads",
-    keywords: ["cli", "terminal", "installation", "téléchargement"],
-    readTime: "4 min",
-    title: "Installer nos applications & CLI",
+    keywords: ["desktop", "installation", "téléchargement"],
+    readTime: "2 min",
+    title: "Téléchargements",
   },
   {
     category: "models",

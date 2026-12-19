@@ -3,10 +3,12 @@ import "server-only";
 import { stepCountIs, streamText, tool } from "ai";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import type { CanonicalTier } from "@/lib/auth/plan";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
 import { dbReady } from "@/lib/db/queries/connection";
+import { getUserPreferences } from "@/lib/db/queries/users";
 import {
   agentRun,
   chat,
@@ -23,7 +25,6 @@ import {
 import {
   extractSearchTextFromParts,
   MAY_COMPACTION_KEEP_RECENT,
-  MAY_INTERNAL_MODEL_ID,
   type MaySettingsDTO,
   type MayWriteCategory,
 } from "@/lib/may/contracts";
@@ -701,10 +702,19 @@ export async function streamMayTurn(params: {
     });
   }
 
+  const [mayMainModelId, mayFastModelId] = await Promise.all([
+    getInternalModelId("may_main"),
+    getInternalModelId("may_fast"),
+  ]);
   const turnModelSelection = selectMayTurnModel({
     attachmentCount: params.attachments?.length ?? 0,
     text: userText,
   });
+  const resolveConfiguredTurnModel = (isSmall: boolean) =>
+    isSmall ? mayFastModelId : mayMainModelId;
+  const initialTurnModelId = resolveConfiguredTurnModel(
+    turnModelSelection.isSmallMessage
+  );
 
   // Crée le run Agent tracé avec originChannel = "may"
   const [runRow] = await db
@@ -720,7 +730,7 @@ export async function streamMayTurn(params: {
       chatId: chatRow.id,
       mayTaskKind: "conversation",
       mayTaskLabel: "Conversation May",
-      model: turnModelSelection.modelId,
+      model: initialTurnModelId,
       originChannel: "may",
       startedAt: new Date(),
       status: "running",
@@ -735,6 +745,7 @@ export async function streamMayTurn(params: {
     interests,
     recentMsgs,
     recentUserReactions,
+    userPrefs,
   ] = await Promise.all([
     ensureMayCompactionUpToDate({
       chatId: chatRow.id,
@@ -768,6 +779,7 @@ export async function streamMayTurn(params: {
       )
       .orderBy(desc(mayMessageReaction.createdAt))
       .limit(8),
+    getUserPreferences(params.userId).catch(() => null),
   ]);
 
   const chronological = [...recentMsgs]
@@ -799,6 +811,8 @@ export async function streamMayTurn(params: {
 
   const systemPrompt = buildMaySystemPrompt({
     compactionSummary,
+    customInstructions: userPrefs?.customInstructions ?? null,
+    customInstructionsEnabled: Boolean(userPrefs?.enabled),
     interests: interests.map((i) => i.label),
     memoryLines,
     recentFeedback: recentUserReactions,
@@ -852,7 +866,9 @@ export async function streamMayTurn(params: {
     async start(controller) {
       let accumulated = "";
       let interrupted = false;
-      let activeModelId = effectiveTurnSelection.modelId;
+      let activeModelId = resolveConfiguredTurnModel(
+        effectiveTurnSelection.isSmallMessage
+      );
 
       const streamWithModel = async (modelId: string) => {
         const result = streamText({
@@ -900,9 +916,9 @@ export async function streamMayTurn(params: {
           if (
             !params.abortSignal?.aborted &&
             accumulated === "" &&
-            activeModelId !== MAY_INTERNAL_MODEL_ID
+            activeModelId !== mayMainModelId
           ) {
-            activeModelId = MAY_INTERNAL_MODEL_ID;
+            activeModelId = mayMainModelId;
             await streamWithModel(activeModelId);
           } else {
             throw err;

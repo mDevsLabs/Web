@@ -44,11 +44,11 @@ export function buildReleaseAssetUrl(
 
 export const DESKTOP_APP: DesktopApp = {
   description:
-    "Accédez à la puissance de mAI avec accélération matérielle locale, multi-fenêtres et synchronisation complète de vos sessions.",
+    "Utilisez mAI sur votre ordinateur et vos appareils mobiles avec multi-fenêtres et synchronisation complète de vos conversations.",
   image: "/download.png",
   name: "mAI Desktop",
   tagline:
-    "L'application native pour votre poste de travail et appareils mobiles.",
+    "L'application dédiée pour votre poste de travail et vos appareils mobiles.",
 };
 
 /**
@@ -130,7 +130,7 @@ export function getDesktopPlatforms(version: string): DesktopPlatform[] {
       assets: [
         {
           fileName: "mAI-unsigned.ipa",
-          label: "IPA non signé",
+          label: "Application iOS",
           note: "iOS · .ipa",
         },
       ],
@@ -141,7 +141,7 @@ export function getDesktopPlatforms(version: string): DesktopPlatform[] {
       assets: [
         {
           fileName: "mai-mobile-android-debug-app-debug.apk",
-          label: "APK de développement",
+          label: "Application Android",
           note: "Android · .apk",
         },
       ],

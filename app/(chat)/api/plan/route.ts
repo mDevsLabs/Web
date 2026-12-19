@@ -18,8 +18,10 @@ import {
 } from "@/lib/auth/plan-guard";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import { enforceChatRateLimit, enforceWeeklyTokenQuota } from "@/lib/chat/auth";
+import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
 import { recordTokenUsage, saveChat, saveMessages } from "@/lib/db/queries";
 import { getDb } from "@/lib/db/queries/connection";
+import { getUserPreferences } from "@/lib/db/queries/users";
 import { chat } from "@/lib/db/schema";
 import { buildPlanSystemPrompt } from "@/lib/prompts/plan";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
@@ -127,12 +129,35 @@ export async function POST(request: Request) {
     });
 
     // Résolution des capacités mAI Tools strictement lecture seule côté serveur
-    const authorizedReadTools = await resolveAuthorizedAppTools({
-      mode: "plan",
-      modelSupportsTools: true,
-      runtime: "cloud",
-      userId,
-    }).catch(() => []);
+    // + mémoire partagée et instructions personnalisées du compte.
+    const [authorizedReadTools, userPrefs, memoryContext] = await Promise.all([
+      resolveAuthorizedAppTools({
+        mode: "plan",
+        modelSupportsTools: true,
+        runtime: "cloud",
+        userId,
+      }).catch(() => []),
+      getUserPreferences(userId).catch(() => null),
+      buildMemoryContext({
+        effectiveAgentId: null,
+        effectiveProjectId: parsed.data.projectId ?? null,
+        isGhostMode: false,
+        tier,
+        userId,
+      }),
+    ]);
+
+    const memoryBlock = joinMemoryBlocks(memoryContext);
+    const accountInstructions =
+      userPrefs?.enabled && userPrefs.customInstructions?.trim()
+        ? userPrefs.customInstructions.trim()
+        : null;
+    const combinedUserInstructions = [
+      accountInstructions,
+      memoryBlock ? `MÉMOIRE PARTAGÉE\n${memoryBlock}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
 
     const readCapabilitiesNote =
       authorizedReadTools.length > 0
@@ -197,6 +222,7 @@ export async function POST(request: Request) {
       prompt: parsed.data.prompt,
       system: buildPlanSystemPrompt({
         extraInstructions: readCapabilitiesNote,
+        userInstructions: combinedUserInstructions || null,
       }),
     });
 

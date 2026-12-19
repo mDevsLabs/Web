@@ -2,6 +2,7 @@ import "server-only";
 
 import { generateText } from "ai";
 import { and, desc, eq, sql } from "drizzle-orm";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import type { CanonicalTier } from "@/lib/auth/plan";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
@@ -13,7 +14,6 @@ import {
   userMemory,
 } from "@/lib/db/schema";
 import { recordMayAuditEvent } from "@/lib/may/audit";
-import { MAY_INTERNAL_MODEL_ID } from "@/lib/may/contracts";
 import { createSharedMemoryFromMay } from "@/lib/may/memory";
 
 /**
@@ -294,9 +294,10 @@ export async function inferMayInterestsFromMessage(params: {
   if (!stillExists) return [];
 
   try {
+    const mayMainModelId = await getInternalModelId("may_main");
     const result = await generateText({
       abortSignal: AbortSignal.timeout(10_000),
-      model: getLanguageModel(MAY_INTERNAL_MODEL_ID, {
+      model: getLanguageModel(mayMainModelId, {
         sessionToken: params.sessionToken,
         userId: params.userId,
       }),
@@ -312,7 +313,7 @@ RÈGLES STRICTES :
       chatId: params.chatId,
       chatMode: "may",
       inputTokens: result.usage?.inputTokens ?? 0,
-      model: MAY_INTERNAL_MODEL_ID,
+      model: mayMainModelId,
       outputTokens: result.usage?.outputTokens ?? 0,
       totalTokens: result.usage?.totalTokens ?? 0,
       userId: params.userId,

@@ -1,117 +1,117 @@
 "use client";
 
 import {
-  BellIcon as Bell,
-  MoodHappyIcon,
-  ShieldCheck,
-  Sparkles,
+  BotIcon as Bot,
+  CalendarIcon as Calendar,
+  MessageSquareIcon as MessageSquare,
+  SparklesIcon as Sparkles,
 } from "@mdevs/icons";
 import Image from "next/image";
 import { Link } from "@/components/site/router";
 
+const MODES = [
+  {
+    description:
+      "Posez vos questions, rédigez un texte, résumez un document ou traduisez en quelques secondes.",
+    icon: MessageSquare,
+    meta: "Tous les forfaits",
+    title: "Chat",
+  },
+  {
+    description:
+      "Confiez une tâche en plusieurs étapes : mAI recherche, vérifie et prépare le résultat.",
+    icon: Bot,
+    meta: "Forfaits Plus, Pro et Max",
+    title: "Agent",
+  },
+  {
+    description:
+      "Structurez un projet, découpez vos objectifs et suivez l'avancement point par point.",
+    icon: Calendar,
+    meta: "Tous les forfaits",
+    title: "Plan",
+  },
+  {
+    description:
+      "Votre assistante personnelle continue : briefing quotidien, mémoire partagée et fil unique synchronisé.",
+    icon: Sparkles,
+    meta: "Forfaits Plus, Pro et Max",
+    title: "May",
+  },
+] as const;
+
 /**
- * Section vitrine May sur la landing mAI 1.0.0.
- * L'avatar étoile arc-en-ciel de May reste la seule touche colorée permanente.
+ * Présentation des quatre modes principaux de mAI 1.0.0 en langage grand public.
+ * L'avatar de May reste la seule touche colorée permanente du site.
  */
 export function MayShowcase() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
-      <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-700">
-              <span>Nouveau dans mAI 1.0.0 · Plus, Pro &amp; Max</span>
-            </div>
-            <h2 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
-              Rencontrez May, votre assistante personnelle continue
-            </h2>
-            <p className="text-sm leading-relaxed text-zinc-600 sm:text-base">
-              Quatrième mode de mAI aux côtés de Chat, Agent et Plan, May vit
-              dans un fil unique et infini synchronisé sur Web, Desktop et
-              mobile. À la première ouverture du jour, elle vous prépare un
-              briefing sur mesure et passe vos plugins en revue en silence.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                className="inline-flex items-center justify-center rounded-xl bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
-                href="/pricing"
-              >
-                Découvrir Plus, Pro et Max
-              </Link>
-              <Link
-                className="inline-flex items-center justify-center rounded-xl border border-zinc-200 px-4 py-2.5 text-xs font-semibold text-zinc-900 transition hover:bg-zinc-50"
-                href="/docs?doc=may"
-              >
-                Lire la documentation May
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex flex-col items-center gap-4 lg:col-span-5">
-            <div className="flex size-28 items-center justify-center rounded-3xl border border-zinc-200 bg-zinc-50 p-3 shadow-xs">
-              <Image
-                alt="May"
-                className="size-20 rounded-2xl object-cover"
-                height={80}
-                src="/may/avatar-192.webp"
-                width={80}
-              />
-            </div>
-            <p className="text-center text-xs text-zinc-500">
-              Fil unique · Mémoire partagée · 100 % cloud · Zéro réglage
-              technique
-            </p>
-          </div>
+    <section aria-labelledby="modes-heading" className="w-full space-y-6">
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="space-y-1.5">
+          <h2
+            className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl"
+            id="modes-heading"
+          >
+            Quatre modes pour s&apos;adapter à vos besoins
+          </h2>
+          <p className="max-w-2xl text-sm text-zinc-600 sm:text-base">
+            Une même interface, quatre façons de travailler avec l&apos;IA selon
+            ce que vous avez à faire.
+          </p>
         </div>
 
-        <div className="mt-8 grid gap-4 border-t border-zinc-100 pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-1.5 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-4">
-            <Sparkles className="size-4 text-zinc-900" />
-            <h3 className="text-sm font-semibold text-zinc-900">
-              Briefing &amp; rattrapage
-            </h3>
-            <p className="text-xs leading-relaxed text-zinc-600">
-              Généré en streaming dès la première ouverture après minuit, avec
-              sources cliquables et rattrapage unique après plusieurs jours
-              d&apos;absence.
-            </p>
-          </div>
+        <Link
+          className="inline-flex min-h-[44px] w-fit items-center rounded-full border border-zinc-300 bg-white px-5 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50"
+          href="/pricing"
+        >
+          Voir les forfaits
+        </Link>
+      </div>
 
-          <div className="space-y-1.5 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-4">
-            <ShieldCheck className="size-4 text-zinc-900" />
-            <h3 className="text-sm font-semibold text-zinc-900">
-              Revue intelligente des plugins
-            </h3>
-            <p className="text-xs leading-relaxed text-zinc-600">
-              Silencieuse s&apos;il n&apos;y a rien à signaler ; alerte
-              immédiate en cas de faille ou d&apos;élargissement de permissions,
-              jamais appliqué sans votre accord.
-            </p>
-          </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {MODES.map((mode) => {
+          const Icon = mode.icon;
+          const isMay = mode.title === "May";
 
-          <div className="space-y-1.5 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-4">
-            <MoodHappyIcon className="size-4 text-zinc-900" />
-            <h3 className="text-sm font-semibold text-zinc-900">
-              Fil infini &amp; réactions emoji
-            </h3>
-            <p className="text-xs leading-relaxed text-zinc-600">
-              Recherche plein texte, saut à une date, épingles, favoris et
-              réactions emoji vivantes, par vous et par May elle-même.
-            </p>
-          </div>
+          return (
+            <article
+              className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5"
+              key={mode.title}
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  {isMay ? (
+                    <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 p-1">
+                      <Image
+                        alt="Avatar de May"
+                        className="h-full w-full rounded-lg object-cover"
+                        height={32}
+                        src="/may/avatar-192.webp"
+                        width={32}
+                      />
+                    </div>
+                  ) : (
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                  )}
+                </div>
 
-          <div className="space-y-1.5 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-4">
-            <Bell className="size-4 text-zinc-900" />
-            <h3 className="text-sm font-semibold text-zinc-900">
-              Permissions &amp; push urgent
-            </h3>
-            <p className="text-xs leading-relaxed text-zinc-600">
-              Écritures réglables par catégorie, approbation obligatoire pour
-              toute action sensible et notifications push strictement réservées
-              à l&apos;urgent.
-            </p>
-          </div>
-        </div>
+                <h3 className="text-lg font-bold text-zinc-950">
+                  {mode.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-600">
+                  {mode.description}
+                </p>
+              </div>
+
+              <p className="mt-4 border-t border-zinc-100 pt-3 text-xs font-medium text-zinc-600">
+                {mode.meta}
+              </p>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

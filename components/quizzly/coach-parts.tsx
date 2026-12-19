@@ -7,10 +7,10 @@ import {
   HeartIcon,
   LightbulbIcon,
   MoreHorizontalIcon,
-  SparklesIcon,
 } from "@mdevs/icons";
 import { Badge } from "@mdevs/ui";
 import { motion } from "framer-motion";
+import { MayAvatar } from "@/components/may/may-avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -111,7 +111,7 @@ export function MenuMessageEleve({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Actions du message"
-        className="self-end rounded-lg p-1 text-q-on/80 hover:bg-q-on/15 hover:text-q-on transition-colors cursor-pointer"
+        className="self-end rounded-lg p-1 text-[var(--bubble-outgoing-foreground)]/80 hover:bg-white/15 hover:text-[var(--bubble-outgoing-foreground)] transition-colors cursor-pointer"
         type="button"
       >
         <MoreHorizontalIcon className="size-3.5" />
@@ -174,11 +174,16 @@ export function CoachEmptyState({
     <div className="my-auto flex flex-col items-center justify-center px-4 py-6 text-center">
       <motion.div
         animate={{ opacity: 1, scale: 1 }}
-        className="mb-4 flex size-14 items-center justify-center rounded-2xl border border-q-level/25 bg-q-level/10 text-q-level shadow-sm"
+        className="mb-4 flex items-center justify-center"
         initial={{ opacity: 0, scale: 0.85 }}
         transition={{ delay: 0.1, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
-        <SparklesIcon className="size-7" />
+        <MayAvatar
+          alt="May"
+          mood={sheetId || sheetTitle ? "idee" : "coucou"}
+          state="breathing"
+          variant="onboarding"
+        />
       </motion.div>
 
       <motion.h2

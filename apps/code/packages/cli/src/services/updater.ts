@@ -538,13 +538,28 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
         throw new Error(tarRes.stderr?.trim() || "Échec de décompression tar.gz.")
       }
     } else if (platform === "win32") {
+      // ZipFile::ExtractToDirectory + $ErrorActionPreference='Stop' évite les échecs silencieux
+      // (code de sortie 0) et les problèmes de caractères spéciaux/jokers d'Expand-Archive.
       const psRes = spawnSync(
         "powershell.exe",
-        ["-NoProfile", "-Command", `Expand-Archive -Path '${archiveFile}' -DestinationPath '${extractDir}' -Force`],
-        { encoding: "utf8", timeout: 60_000 },
+        [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:MAI_ZIP_ARCHIVE, $env:MAI_ZIP_DEST)",
+        ],
+        {
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            MAI_ZIP_ARCHIVE: archiveFile,
+            MAI_ZIP_DEST: extractDir,
+          },
+          timeout: 60_000,
+        },
       )
       if (psRes.status !== 0) {
-        throw new Error(psRes.stderr?.trim() || "Échec de décompression zip.")
+        throw new Error(psRes.stderr?.trim() || psRes.stdout?.trim() || "Échec de décompression zip.")
       }
     } else {
       const unzipRes = spawnSync("unzip", ["-oq", archiveFile, "-d", extractDir], { encoding: "utf8", timeout: 60_000 })
@@ -556,7 +571,14 @@ async function applyCurlSelfUpdate(version: string, options?: ApplyUpdateOptions
     const binName = platform === "win32" ? "mai.exe" : "mai"
     const extractedBin = findExtractedBinary(extractDir, binName)
     if (!extractedBin) {
-      throw new Error(`Binaire « ${binName} » introuvable dans l’archive extraite.`)
+      let foundEntries: string[] = []
+      try {
+        foundEntries = fs.readdirSync(extractDir, { recursive: true }).map((entry) => String(entry))
+      } catch {
+        // ignore
+      }
+      const detail = foundEntries.length > 0 ? ` (trouvé : ${foundEntries.slice(0, 10).join(", ")})` : " (dossier vide)"
+      throw new Error(`Binaire « ${binName} » introuvable dans l’archive extraite${detail}.`)
     }
 
     const stagedPath = path.join(targetDir, `.${binName}.upgrade-${process.pid}`)

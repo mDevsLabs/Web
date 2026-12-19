@@ -13,6 +13,7 @@ import { readUrl } from "@/lib/ai/tools/read-url";
 import { webSearch } from "@/lib/ai/tools/web-search";
 import type { CanonicalTier } from "@/lib/auth/plan";
 import { loadMcpContext } from "@/lib/chat/mcp";
+import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
 import { guardNativeChatTools } from "@/lib/chat/native-tool-guard";
 import { planifierReveil } from "@/lib/cron/schedule";
 import { observeWakeScheduleResult } from "@/lib/cron/wake-observer";
@@ -34,6 +35,7 @@ import {
   saveMessages,
   setScheduledMessageStatus,
 } from "@/lib/db/queries";
+import { getUserPreferences } from "@/lib/db/queries/users";
 import { getPersistedTier } from "@/lib/db/users";
 import { createIntegrationSecretResolver } from "@/lib/integrations/tokens";
 import { requireOwnedPlanningChat } from "@/lib/planning/chat-access";
@@ -331,9 +333,19 @@ export async function executeScheduledMessage(
       ],
     });
 
-    // Récupérer la clé API si disponible. Le catalogue part en parallèle :
-    // le tick n'a pas de cookie, et Flint n'est pas dans la liste embarquée.
-    const userApiKey = await getUserApiKey(userId);
+    // Récupérer la clé API si disponible, le catalogue, les préférences et la mémoire.
+    const [userApiKey, userPrefs, memoryContext] = await Promise.all([
+      getUserApiKey(userId),
+      getUserPreferences(userId).catch(() => null),
+      buildMemoryContext({
+        effectiveAgentId: item.agentId ?? null,
+        effectiveProjectId: targetProjectId ?? null,
+        isGhostMode: false,
+        tier: userTier,
+        userId,
+      }),
+    ]);
+    const memoryBlock = joinMemoryBlocks(memoryContext);
     const catalogModelsPromise = fetchModelsForUser({
       apiKey: userApiKey,
       userId,
@@ -445,6 +457,14 @@ export async function executeScheduledMessage(
         body: agentSkillInstructions.join("\n\n") || null,
         label: "COMPÉTENCES DE L'ASSISTANT",
       },
+      {
+        body:
+          userPrefs?.enabled && userPrefs.customInstructions?.trim()
+            ? userPrefs.customInstructions.trim()
+            : null,
+        label: "INSTRUCTIONS DU COMPTE",
+      },
+      { body: memoryBlock, label: "MÉMOIRE" },
       { body: item.customInstructions, label: "INSTRUCTIONS PARTICULIÈRES" },
       {
         body:

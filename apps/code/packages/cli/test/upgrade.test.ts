@@ -85,15 +85,23 @@ describe("commande upgrade / update", () => {
 
     const archivePath = path.join(tmp, assetName)
     if (assetName.endsWith(".zip")) {
-      // Sur Windows, l'auto-mise à jour décompresse un .zip réel via Expand-Archive.
+      // Sur Windows, on crée le .zip via ZipFile (sans interpolation de chemin ni mode silencieux).
       const archive = spawnSync(
         "powershell.exe",
         [
           "-NoProfile",
+          "-NonInteractive",
           "-Command",
-          `Compress-Archive -Path '${path.join(pkgSrcDir, binName)}' -DestinationPath '${archivePath}' -Force`,
+          "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory($env:MAI_ZIP_SRC, $env:MAI_ZIP_DEST)",
         ],
-        { encoding: "utf8" },
+        {
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            MAI_ZIP_SRC: pkgSrcDir,
+            MAI_ZIP_DEST: archivePath,
+          },
+        },
       )
       expect(archive.status).toBe(0)
     } else {

@@ -458,6 +458,18 @@ export function MayTab() {
           </Button>
         </div>
 
+        <p className="surface-muted text-xs text-muted-foreground">
+          May suit également votre mémoire partagée et les consignes définies
+          dans l&apos;onglet{" "}
+          <Link
+            className="font-medium text-foreground underline underline-offset-2"
+            href="/settings?tab=personalization"
+          >
+            Personnalisation
+          </Link>
+          .
+        </p>
+
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="space-y-1 text-xs">
             <span className="font-medium text-muted-foreground">Ton</span>

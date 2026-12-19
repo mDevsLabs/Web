@@ -215,6 +215,7 @@ export function MayOnboarding({
               <div className="flex justify-center">
                 <MayAvatar
                   interactive
+                  mood="coucou"
                   priority
                   state="breathing"
                   variant="onboarding"
@@ -675,7 +676,7 @@ export function MayOnboarding({
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex items-center gap-3">
-                <MayAvatar state="breathing" variant="header" />
+                <MayAvatar mood="contente" state="breathing" variant="header" />
                 <div>
                   <h2 className="text-xl font-semibold">Tout est prêt</h2>
                   <p className="text-sm text-muted-foreground">

@@ -60,9 +60,13 @@ describe("Phase 1 — Schéma DB et migration 0134_may_computer", () => {
         "utf8"
       )
     ) as { entries: Array<{ tag: string; when: number }> };
-    const last = journal.entries.at(-1);
-    expect(last?.tag).toBe("0134_may_computer");
-    expect(last?.when).toBeGreaterThan(journal.entries.at(-2)?.when ?? 0);
+    const idx = journal.entries.findIndex(
+      (entry) => entry.tag === "0134_may_computer"
+    );
+    expect(idx).toBeGreaterThan(0);
+    expect(journal.entries[idx]?.when).toBeGreaterThan(
+      journal.entries[idx - 1]?.when ?? 0
+    );
 
     const migrationSql = readFileSync(
       path.join(ROOT, "lib/db/migrations/0134_may_computer.sql"),

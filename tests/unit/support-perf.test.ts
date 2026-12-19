@@ -98,7 +98,7 @@ describe("Performance support & migration 0090", () => {
 
   it("respecte Suspense / cacheComponents, supprime les faux taux 100%/2.4h et place le footer au premier plan", () => {
     const footer = read("components/site/footer.tsx");
-    expect(footer).toContain("z-40");
+    expect(footer).toContain("z-20");
 
     expect(
       existsSync(

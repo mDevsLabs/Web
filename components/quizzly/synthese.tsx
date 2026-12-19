@@ -378,7 +378,7 @@ export function SyntheseQuizzly() {
                         href={`/quizzly/coach?sheet=${encodeURIComponent(fiche.id)}&subject=${encodeURIComponent(fiche.subjectId)}&title=${encodeURIComponent(fiche.title)}`}
                       >
                         <SparklesIcon className="size-3.5" />
-                        <span>Réviser cette notion avec le Coach mAI</span>
+                        <span>Réviser cette notion avec May</span>
                       </Link>
                       {fiche.chapterFile && (
                         <Link

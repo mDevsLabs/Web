@@ -910,3 +910,20 @@ export const subscriptionBillingProfile = pgTable(
 export type SubscriptionBillingProfile = InferSelectModel<
   typeof subscriptionBillingProfile
 >;
+
+// ─────────────────────────────────────────────
+
+export const internalModelConfig = pgTable("InternalModelConfig", {
+  description: text("description"),
+  key: varchar("key", { length: 48 }).primaryKey().notNull(),
+  label: text("label").notNull(),
+  openrouterModelId: text("openrouterModelId"),
+  updatedAt: timestamp("updatedAt", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedBy: text("updatedBy"),
+});
+
+export type InternalModelConfigRow = InferSelectModel<
+  typeof internalModelConfig
+>;

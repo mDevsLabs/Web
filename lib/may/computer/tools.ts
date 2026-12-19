@@ -184,6 +184,11 @@ export function buildMayComputerTools(params: {
         "Envoie un formulaire public (hors connexion/inscription/paiement). Toute publication ou envoi externe exige une approbation préalable de l'utilisateur.",
       execute: async (input) => {
         try {
+          const fieldsMap = input.fields
+            ? Object.fromEntries(
+                input.fields.map((entry) => [entry.key, entry.value])
+              )
+            : undefined;
           if (input.isExternalPublishOrSend !== false) {
             const gate = await params.gateWrite({
               category: "documents",
@@ -192,7 +197,7 @@ export function buildMayComputerTools(params: {
               effectDescription:
                 "Publication ou envoi externe d'un formulaire public depuis le navigateur",
               paramsPayload: {
-                fieldsKeys: Object.keys(input.fields ?? {}),
+                fieldsKeys: Object.keys(fieldsMap ?? {}),
                 url: input.url,
               },
               title: "Confirmer l'envoi ou la publication sur un site public",
@@ -211,7 +216,7 @@ export function buildMayComputerTools(params: {
           if (!ready.ok) return ready.error;
           return await computerBrowserAction({
             action: "submit",
-            fields: input.fields,
+            fields: fieldsMap,
             runId: params.runId,
             selector: input.selector,
             sessionId: ready.session.id,
@@ -222,8 +227,18 @@ export function buildMayComputerTools(params: {
           return { message: toSafeComputerErrorMessage(err), ok: false };
         }
       },
+      // Tableau clé/valeur plutôt que z.record : Zod v4 émet `propertyNames`,
+      // non supporté par le mode de compatibilité OpenAI Chat.
       inputSchema: z.object({
-        fields: z.record(z.string().max(120), z.string().max(2000)).optional(),
+        fields: z
+          .array(
+            z.object({
+              key: z.string().max(120),
+              value: z.string().max(2000),
+            })
+          )
+          .max(50)
+          .optional(),
         isExternalPublishOrSend: z.boolean().optional(),
         selector: z.string().max(300).optional(),
         url: z.string().url().max(2000),

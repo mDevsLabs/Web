@@ -26,6 +26,7 @@ import { pickSessionToken, sessionTokenError } from "./session-token";
 import { parseDeepLink } from "./deep-link";
 import { notifierBureau } from "./notifications";
 import { LocalRuntimeViewController } from "./local-runtime-view";
+import { applyLinuxGpuFallback } from "./gpu-fallback";
 import { createTray, destroyTray } from "./tray";
 import { checkForUpdates } from "./updater";
 
@@ -59,6 +60,24 @@ if (isPortable) {
 }
 // Neutraliser l'erreur cosmétique du client Crashpad s'il n'a pas de serveur
 app.commandLine.appendSwitch("disable-crashpad");
+// Bascule logicielle GPU sous Linux sans périphérique DRM (/dev/dri absent)
+const gpuFallback = applyLinuxGpuFallback(app);
+if (gpuFallback.disableHardwareAcceleration) {
+  console.warn(`[mAI] Accélération matérielle désactivée (${gpuFallback.reason}).`);
+}
+let gpuCrashCount = 0;
+app.on("child-process-gone", (_event, details) => {
+  if (details.type !== "GPU") return;
+  gpuCrashCount += 1;
+  console.error("[mAI] Processus GPU interrompu :", {
+    gpuCrashCount,
+    reason: details.reason,
+    exitCode: details.exitCode,
+  });
+  if (gpuCrashCount === 1 && details.reason !== "clean-exit" && !process.env.MAI_DISABLE_GPU) {
+    process.env.MAI_DISABLE_GPU = "1";
+  }
+});
 
 let APP_URL = DEFAULT_APP_URL;
 

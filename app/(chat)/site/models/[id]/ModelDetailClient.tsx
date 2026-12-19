@@ -144,11 +144,11 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
       {/* Bouton Retour */}
       <div>
         <Link
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-sm font-medium text-slate-700 hover:text-slate-900 hover:bg-white/60 transition-all duration-300"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-800 transition-colors hover:bg-zinc-50 hover:text-zinc-950"
           href="/models"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Retour au Hub des Modèles
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          Retour aux Modèles
         </Link>
       </div>
 
@@ -175,14 +175,14 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                 )}
                 {model.badge}
               </div>
-              <h1 className="text-4xl md:text-5xl font-black italic tracking-tighter uppercase text-slate-900">
+              <h1 className="text-3xl font-bold tracking-tight text-zinc-950 md:text-4xl">
                 {model.name}
               </h1>
-              <p className="text-slate-600 text-base mt-2 max-w-xl">
+              <p className="text-zinc-600 text-base mt-2 max-w-xl">
                 {model.tagline}
               </p>
               {(isCloud || model.cloudAccess) && (
-                <p className="text-slate-500 text-xs mt-1.5">
+                <p className="text-zinc-600 text-xs mt-1.5">
                   {model.releaseDate.split("/").length === 2
                     ? `Sortie en ${model.releaseDate}`
                     : `Sortie le ${model.releaseDate}`}{" "}
@@ -190,8 +190,8 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                   {isCloud
                     ? "Exécution cloud sur la plateforme mAI"
                     : model.cloudAccess === "free"
-                      ? "Exécution locale (Ollama) et cloud Instabox (Gratuit)"
-                      : "Exécution locale (Ollama) et cloud Instabox (Plus, Pro, Max)"}
+                      ? "Exécution locale (Ollama) et cloud mAI (Gratuit)"
+                      : "Exécution locale (Ollama) et cloud mAI (Plus, Pro, Max)"}
                 </p>
               )}
             </div>
@@ -328,24 +328,24 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
         </div>
       )}
 
-      {/* ─── Modèles locaux : disponibilité cloud Instabox + installation ──── */}
+      {/* ─── Modèles locaux : disponibilité cloud mAI + installation ──── */}
       {!isCloud && (
         <>
           {model.cloudAccess && (
-            <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-zinc-950 text-white rounded-3xl p-6 md:p-8 shadow-xl relative overflow-hidden border border-slate-800">
+            <div className="rounded-3xl border border-zinc-800 bg-zinc-950 p-6 text-white md:p-8">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-zinc-700/20 text-zinc-500 border border-zinc-700/30">
-                    <Cloud className="w-5 h-5" />
+                  <div className="rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-zinc-200">
+                    <Cloud aria-hidden="true" className="h-5 w-5" />
                   </div>
                   <div>
                     <h2 className="text-xl font-bold">
-                      Disponible dans le cloud sur Instabox
+                      Disponible dans le cloud mAI
                     </h2>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-zinc-300">
                       {model.cloudAccess === "free"
-                        ? "Inclus gratuitement pour tous les utilisateurs (label Gratuit) directement dans mAI Web."
-                        : "Réservé aux forfaits Plus, Pro et Max directement dans mAI Web — aucune installation locale requise."}
+                        ? "Inclus gratuitement pour tous les comptes directement dans mAI Web."
+                        : "Disponible avec les forfaits Plus, Pro et Max directement dans mAI Web, sans installation locale."}
                     </p>
                   </div>
                 </div>
@@ -538,8 +538,8 @@ export function ModelDetailClient({ model }: { model: ModelInfo }) {
                   );
                 },
                 h1: ({ node: _node, ...props }) => (
-                  <h1
-                    className="text-3xl font-black text-slate-900 mt-6 mb-4"
+                  <h2
+                    className="mt-8 mb-4 border-b border-zinc-200 pb-2 text-2xl font-bold text-zinc-950"
                     {...props}
                   />
                 ),

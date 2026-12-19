@@ -17,8 +17,6 @@ import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ArrowUpIcon, SparklesIcon, StopIcon } from "@/components/chat/icons";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { MessageReasoning } from "@/components/chat/message-reasoning";
-import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
-import { chatModels, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import {
   buildPagePromptWithMentions,
   extractPageMentionOptions,
@@ -35,10 +33,7 @@ import type {
 import { cn, fetcher } from "@/lib/utils";
 
 type AssistantPanelProps = {
-  accountModelId?: string | null;
   messages: PageMessageView[];
-  modelId: string | null;
-  onModelChange: (modelId: string) => void;
   onProposal: (proposal: PageProposalView) => void;
   onPromptSaved: (prompt: string) => void;
   onUpdated: (event: PageUpdatedEvent) => void;
@@ -153,10 +148,7 @@ function normalizeQuery(value: string): string {
 }
 
 export function AssistantPanel({
-  accountModelId,
   messages,
-  modelId,
-  onModelChange,
   onProposal,
   onPromptSaved,
   onUpdated,
@@ -183,10 +175,8 @@ export function AssistantPanel({
   const [activeAutocompleteIndex, setActiveAutocompleteIndex] = useState(0);
 
   const intentRef = useRef<PageIntent>("propose");
-  const modelRef = useRef(modelId ?? "");
   const selectionRef = useRef(selection);
   const selectionAnchorRef = useRef(selectionAnchor);
-  modelRef.current = modelId ?? "";
   selectionRef.current = selection;
   selectionAnchorRef.current = selectionAnchor;
 
@@ -204,15 +194,6 @@ export function AssistantPanel({
     `/api/pages/${pageId}/prompt`,
     fetcher
   );
-  const { data: preferences } = useSWR<{ defaultChatModel?: string | null }>(
-    accountModelId === undefined ? "/api/user/preferences" : null,
-    fetcher
-  );
-
-  const resolvedAccountModelId =
-    accountModelId ?? preferences?.defaultChatModel ?? null;
-  const effectiveModelId =
-    modelId || resolvedAccountModelId || DEFAULT_CHAT_MODEL;
 
   const mentionOptions = useMemo(
     () =>
@@ -263,7 +244,6 @@ export function AssistantPanel({
           body: {
             intent: intentRef.current,
             messages: all,
-            modelId: modelRef.current || undefined,
             selection: selectionRef.current || undefined,
             selectionAnchor: selectionAnchorRef.current ?? undefined,
           },
@@ -479,16 +459,12 @@ export function AssistantPanel({
   return (
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex items-center justify-between gap-2 border-b border-border/60 px-3 py-2">
-        <ModelSelectorCompact
-          allowEmpty={Boolean(modelId)}
-          emptyLabel="Revenir au modèle du compte"
-          fallbackModels={chatModels}
-          fallbackToFirst
-          onEmptySelect={() => onModelChange("")}
-          onModelChange={onModelChange}
-          selectedModelId={effectiveModelId}
-          source="chat"
-        />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground">
+          <span className="inline-flex text-primary">
+            <SparklesIcon size={14} />
+          </span>
+          Assistant de page
+        </span>
         <button
           aria-expanded={showPromptEditor}
           className={cn(

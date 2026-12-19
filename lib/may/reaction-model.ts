@@ -1,9 +1,10 @@
 import "server-only";
 
 import { generateText } from "ai";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
-import { MAY_FAST_MODEL_ID, type MayReactionsMode } from "@/lib/may/contracts";
+import type { MayReactionsMode } from "@/lib/may/contracts";
 import { parseMayReactionModelOutput } from "@/lib/may/model-routing";
 import { addMayAiReaction } from "@/lib/may/reactions";
 
@@ -45,9 +46,10 @@ export async function maybeReactWithFastModel(params: {
       : "";
 
   try {
+    const fastModelId = await getInternalModelId("may_fast");
     const result = await generateText({
       abortSignal: AbortSignal.timeout(8000),
-      model: getLanguageModel(MAY_FAST_MODEL_ID, {
+      model: getLanguageModel(fastModelId, {
         sessionToken: params.sessionToken,
         userId: params.userId,
       }),
@@ -65,7 +67,7 @@ RÈGLES STRICTES :
       chatId: params.chatId,
       chatMode: "may",
       inputTokens: result.usage?.inputTokens ?? 0,
-      model: MAY_FAST_MODEL_ID,
+      model: fastModelId,
       outputTokens: result.usage?.outputTokens ?? 0,
       totalTokens: result.usage?.totalTokens ?? 0,
       userId: params.userId,

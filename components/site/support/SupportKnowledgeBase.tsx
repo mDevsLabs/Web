@@ -146,7 +146,7 @@ export function SupportKnowledgeBase() {
           </div>
           <p aria-live="polite" className="text-[11px] text-slate-400">
             {filteredFaqs.length} question{filteredFaqs.length > 1 ? "s" : ""} ·{" "}
-            {filteredGuides.length} guide
+            {filteredGuides.length} accès rapide
             {filteredGuides.length > 1 ? "s" : ""}
           </p>
         </div>
@@ -254,44 +254,42 @@ export function SupportKnowledgeBase() {
             )}
           </div>
 
-          <div className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm">
-            <div className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+          <div className="rounded-3xl border border-zinc-200 bg-white p-5">
+            <div className="mb-4 flex items-center gap-2 border-b border-zinc-100 pb-3">
               <BookOpen aria-hidden="true" className="h-4 w-4 text-zinc-900" />
-              <h3 className="text-sm font-extrabold text-slate-900">
-                Guides pratiques
-              </h3>
+              <h3 className="text-sm font-bold text-zinc-950">Accès rapides</h3>
             </div>
             {filteredGuides.length > 0 ? (
               <div className="grid gap-3 sm:grid-cols-2">
                 {filteredGuides.map((guide) => (
                   <Link
-                    className="group flex min-h-[132px] flex-col justify-between rounded-2xl border border-slate-100 bg-slate-50 p-4 transition hover:border-zinc-200 hover:bg-zinc-50/50"
+                    className="group flex min-h-[120px] flex-col justify-between rounded-2xl border border-zinc-200 bg-zinc-50 p-4 transition-colors hover:border-zinc-400 hover:bg-white"
                     href={guide.href}
                     key={guide.id}
                   >
                     <div>
                       <Badge
-                        className="text-[10px] font-bold uppercase tracking-wider text-zinc-900"
-                        tone="accent"
+                        className="text-[10px] font-semibold uppercase tracking-wider text-zinc-800"
+                        tone="neutral"
                       >
                         {SUPPORT_CONTENT_CATEGORY_BY_ID[guide.category].label}
                       </Badge>
-                      <h4 className="mt-1 text-sm font-bold text-slate-800 group-hover:text-zinc-800">
+                      <h4 className="mt-1.5 text-sm font-bold text-zinc-950 group-hover:underline">
                         {guide.title}
                       </h4>
-                      <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-500">
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-600">
                         {guide.description}
                       </p>
                     </div>
-                    <span className="mt-3 text-[10px] font-semibold text-slate-400">
-                      Lire · {guide.readTime}
+                    <span className="mt-3 text-[11px] font-medium text-zinc-600">
+                      Ouvrir la page
                     </span>
                   </Link>
                 ))}
               </div>
             ) : (
-              <p className="py-4 text-xs text-slate-500">
-                Aucun guide dans cette sélection.
+              <p className="py-4 text-xs text-zinc-600">
+                Aucun accès rapide dans cette sélection.
               </p>
             )}
           </div>

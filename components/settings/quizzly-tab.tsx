@@ -249,8 +249,8 @@ export function QuizzlyTab() {
               Quizzly — Paramètres & Préférences
             </h2>
             <p className="text-xs text-muted-foreground">
-              Personnalisez votre classe, vos matières scolaires, le Coach mAI
-              et votre expérience de jeu.
+              Personnalisez votre classe, vos matières scolaires, May et votre
+              expérience de jeu.
             </p>
           </div>
         </div>
@@ -361,22 +361,22 @@ export function QuizzlyTab() {
         </div>
       </section>
 
-      {/* 3. COACH MAI & PÉDAGOGIE */}
+      {/* 3. MAY & PÉDAGOGIE */}
       <section className="flex flex-col gap-4 scroll-mt-24" id="quizzly-coach">
         <div>
           <h3 className="text-sm font-bold text-foreground">
-            3. Coach mAI & Pédagogie
+            3. May & Pédagogie
           </h3>
           <p className="text-xs text-muted-foreground">
             Configurez le modèle d'intelligence artificielle et l'approche
-            pédagogique de votre tuteur.
+            pédagogique de votre assistante.
           </p>
         </div>
 
         <div className="surface-card flex flex-col gap-4 p-5 rounded-3xl">
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold text-foreground">
-              Modèle d'IA dédié au Coach
+              Modèle d'IA dédié à May
             </label>
             <p className="text-[11px] text-muted-foreground">
               Ce modèle répondra à vos questions sur les cours et analysera vos

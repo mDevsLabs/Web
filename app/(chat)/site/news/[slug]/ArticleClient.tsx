@@ -644,8 +644,8 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
           <h4 className="text-lg font-medium text-slate-700 mb-2">
             Soyez le premier à commenter
           </h4>
-          <p className="text-slate-500">
-            Partagez vos thoughts et aidez les autres à découvrir cet article
+          <p className="text-zinc-600">
+            Partagez votre avis et échangez avec les autres lecteurs.
           </p>
         </div>
       )}

@@ -19,6 +19,11 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { toast } from "sonner";
 import { Shimmer } from "@/components/ai-elements/shimmer";
+import {
+  MessageBubble,
+  type MessageGroupPosition,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
 import { MayAvatar, type MayAvatarState } from "@/components/may/may-avatar";
 import { MayStructuredCard } from "@/components/may/may-cards";
 import {
@@ -34,26 +39,29 @@ type MessagePart = Record<string, unknown>;
 
 function MayThinkingIndicator({ isBriefing }: { isBriefing: boolean }) {
   return (
-    <div
-      aria-live="polite"
-      className="inline-flex items-center gap-2.5 rounded-2xl border border-border/50 bg-muted/30 px-3.5 py-2 text-xs text-muted-foreground backdrop-blur-xs"
-      role="status"
-    >
-      <span aria-hidden className="inline-flex items-center gap-1">
-        <span className="size-1.5 rounded-full bg-foreground/70 may-dot-wave [animation-delay:0ms]" />
-        <span className="size-1.5 rounded-full bg-foreground/70 may-dot-wave [animation-delay:160ms]" />
-        <span className="size-1.5 rounded-full bg-foreground/70 may-dot-wave [animation-delay:320ms]" />
-      </span>
-      <Shimmer as="span" className="font-medium" duration={1.4}>
-        {isBriefing ? "Prépare votre briefing…" : "May réfléchit…"}
-      </Shimmer>
-    </div>
+    <MessageBubble direction="incoming" position="single">
+      <div
+        aria-live="polite"
+        className="inline-flex items-center gap-2 text-xs text-muted-foreground"
+        role="status"
+      >
+        <span aria-hidden className="inline-flex items-center gap-1">
+          <span className="size-1.5 rounded-full bg-current/70 may-dot-wave [animation-delay:0ms]" />
+          <span className="size-1.5 rounded-full bg-current/70 may-dot-wave [animation-delay:160ms]" />
+          <span className="size-1.5 rounded-full bg-current/70 may-dot-wave [animation-delay:320ms]" />
+        </span>
+        <Shimmer as="span" className="font-medium" duration={1.4}>
+          {isBriefing ? "Prépare votre briefing…" : "May réfléchit…"}
+        </Shimmer>
+      </div>
+    </MessageBubble>
   );
 }
 
 export function MayMessageItem({
   animateEntrance = false,
   disabled = false,
+  groupPosition = "single",
   highlighted = false,
   isStreaming = false,
   message,
@@ -69,6 +77,7 @@ export function MayMessageItem({
 }: {
   animateEntrance?: boolean;
   disabled?: boolean;
+  groupPosition?: MessageGroupPosition;
   highlighted?: boolean;
   isStreaming?: boolean;
   message: MayThreadMessage;
@@ -199,11 +208,18 @@ export function MayMessageItem({
     minute: "2-digit",
   });
 
+  const showAssistantAvatar =
+    !isUser && (shouldShowMessageTail(groupPosition) || isWaitingFirstToken);
+  const compactTop = groupPosition === "middle" || groupPosition === "last";
+  const compactBottom = groupPosition === "first" || groupPosition === "middle";
+
   return (
     <motion.article
       animate={{ opacity: 1, scale: 1, y: 0 }}
       className={cn(
-        "group relative flex w-full flex-col rounded-2xl px-2 py-2 transition-colors duration-300",
+        "group relative flex w-full min-w-0 flex-col rounded-2xl px-2 transition-colors duration-300",
+        compactTop ? "pt-0.5" : "pt-1.5",
+        compactBottom ? "pb-0.5" : "pb-1.5",
         highlighted && "bg-info/10 ring-1 ring-info/35 shadow-sm",
         isUser ? "items-end" : "items-start"
       )}
@@ -217,29 +233,39 @@ export function MayMessageItem({
     >
       <div
         className={cn(
-          "flex max-w-[92%] sm:max-w-[82%]",
-          isUser ? "flex-col items-end" : "w-full items-start gap-3"
+          "flex min-w-0 max-w-[92%] sm:max-w-[78%]",
+          isUser ? "flex-col items-end" : "w-full items-end gap-2.5",
+          !isUser && cardParts.length > 0 && "sm:max-w-[88%]"
         )}
       >
         {isUser ? null : (
-          <div className="mt-0.5 shrink-0">
-            <MayAvatar
-              interactive={!isStreaming}
-              state={avatarState}
-              variant="message"
-            />
+          <div className="mb-0.5 size-7 shrink-0">
+            {showAssistantAvatar ? (
+              <MayAvatar
+                interactive={!isStreaming}
+                mood={
+                  isWaitingFirstToken || isBriefingStream
+                    ? "recherche"
+                    : undefined
+                }
+                state={avatarState}
+                variant="message"
+              />
+            ) : null}
           </div>
         )}
 
         <div
-          className={cn("min-w-0 flex-1", isUser && "flex flex-col items-end")}
+          className={cn(
+            "min-w-0 flex-1",
+            isUser && "flex flex-col items-end",
+            !isUser && "flex flex-col items-start"
+          )}
         >
-          {!isUser && showAuthorHeader ? (
-            <div className="mb-1 flex items-center gap-2">
-              <span className="text-xs font-semibold text-foreground">May</span>
-              <span className="text-[11px] text-muted-foreground">
-                {timeLabel}
-              </span>
+          {!isUser &&
+          (isStreaming || message.pinned || message.favorited) &&
+          showAuthorHeader ? (
+            <div className="mb-1 flex items-center gap-1.5 px-1">
               {isStreaming ? (
                 <span className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                   <span className="inline-block size-1.5 animate-pulse rounded-full bg-foreground/70" />
@@ -296,45 +322,67 @@ export function MayMessageItem({
                 </div>
               </motion.div>
             ) : (
-              <div key="content">
+              <div
+                className={cn(
+                  "min-w-0 max-w-full",
+                  cardParts.length > 0 && "w-full",
+                  isUser
+                    ? "flex flex-col items-end"
+                    : "flex flex-col items-start"
+                )}
+                key="content"
+              >
                 {isWaitingFirstToken ? (
                   <MayThinkingIndicator isBriefing={isBriefingStream} />
                 ) : null}
 
                 {textContent ? (
-                  <div
-                    className={cn(
-                      "text-sm leading-relaxed",
-                      isUser
-                        ? "rounded-2xl rounded-br-sm bg-foreground px-4 py-2.5 text-background shadow-xs"
-                        : "prose prose-sm dark:prose-invert max-w-none text-foreground"
-                    )}
+                  <MessageBubble
+                    className="w-fit max-w-full"
+                    direction={isUser ? "outgoing" : "incoming"}
+                    position={groupPosition}
                   >
                     {isUser ? (
-                      <p className="whitespace-pre-wrap break-words">
+                      <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                         {textContent}
                       </p>
                     ) : (
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                        {textContent}
-                      </ReactMarkdown>
+                      <div className="prose prose-sm max-w-none text-inherit prose-p:my-1 prose-p:leading-[1.38] prose-p:text-inherit prose-strong:text-inherit prose-headings:text-inherit prose-li:my-0.5 prose-ul:my-1 prose-ol:my-1 prose-code:text-inherit">
+                        <ReactMarkdown
+                          components={{
+                            a: ({ children, href }) => (
+                              <a
+                                className="break-words underline underline-offset-2 [overflow-wrap:anywhere]"
+                                href={href}
+                                rel="noopener noreferrer"
+                                target="_blank"
+                              >
+                                {children}
+                              </a>
+                            ),
+                          }}
+                          remarkPlugins={[remarkGfm]}
+                        >
+                          {textContent}
+                        </ReactMarkdown>
+                      </div>
                     )}
                     {isStreaming && !isUser ? (
                       <span
                         aria-hidden
-                        className="ml-1 inline-block size-1.5 animate-pulse rounded-full bg-foreground align-middle"
+                        className="ml-1 inline-block size-1.5 animate-pulse rounded-full bg-current align-middle"
                       />
                     ) : null}
                     {message.interrupted ? (
-                      <span className="mt-1 inline-block text-[11px] italic text-muted-foreground">
+                      <span className="mt-1 inline-block text-[11px] italic opacity-75">
                         (Réponse interrompue)
                       </span>
                     ) : null}
-                  </div>
+                  </MessageBubble>
                 ) : null}
 
                 {cardParts.length > 0 ? (
-                  <div className="mt-2 space-y-2">
+                  <div className="mt-2 w-full min-w-0 space-y-2">
                     {cardParts.map((card, index) => (
                       <MayStructuredCard
                         card={card}
@@ -419,9 +467,14 @@ export function MayMessageItem({
             )}
           </AnimatePresence>
 
-          {isUser ? (
-            <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground">
-              <span>{timeLabel}</span>
+          {isUser &&
+          (message.pinned ||
+            message.favorited ||
+            shouldShowMessageTail(groupPosition)) ? (
+            <div className="mt-1 flex items-center gap-1.5 px-1 text-[10px] text-muted-foreground">
+              <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                {timeLabel}
+              </span>
               {message.pinned ? (
                 <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium text-warning">
                   Épinglé

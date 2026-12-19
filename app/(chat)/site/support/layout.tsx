@@ -1,16 +1,13 @@
-import {
-  BarChart3Icon as BarChart3,
-  LifeBuoyIcon as LifeBuoy,
-  MessageSquareIcon as MessageSquare,
-  PlusCircleIcon as PlusCircle,
-} from "@mdevs/icons";
+import { PlusCircleIcon as PlusCircle } from "@mdevs/icons";
 import type { Metadata } from "next";
 import Link from "@/components/site/router";
+import { SupportNav } from "@/components/site/support/SupportNav";
+import { SITE_LABELS } from "@/lib/site/site-config";
 
 export const metadata: Metadata = {
   description:
-    "Espace officiel d'assistance technique, signalement d'anomalies et suivi des tickets pour l'écosystème mAI et mDevsLabs.",
-  title: "Centre d’assistance | mAI",
+    "Assistance mAI : questions fréquentes, accès rapides, statut des services, signalement d'anomalies et suivi de vos tickets.",
+  title: SITE_LABELS.support,
 };
 
 export default function SupportLayout({
@@ -19,63 +16,34 @@ export default function SupportLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="w-full min-h-[calc(100vh-140px)] flex flex-col">
-      {/* Header type Requêtes - remplace la grande bannière */}
-      <div className="max-w-7xl mx-auto w-full space-y-6 mb-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2">
-          <div className="text-left space-y-3">
-            <h1 className="text-4xl sm:text-5xl font-black italic tracking-tighter leading-[0.9] uppercase text-slate-900">
-              Centre de <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-900">
-                Support mAI
-              </span>
+    <div className="flex min-h-[calc(100vh-140px)] w-full flex-col">
+      <div className="mx-auto mb-8 w-full max-w-7xl space-y-6">
+        <div className="flex flex-col justify-between gap-6 pb-2 md:flex-row md:items-end">
+          <div className="space-y-3 text-left">
+            <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl">
+              {SITE_LABELS.support}
             </h1>
-            <p className="text-slate-500 text-sm md:text-base font-light max-w-2xl">
-              Une anomalie sur un modèle, un problème de quota ou une question
-              technique ? Créez un ticket, suivez l&apos;avancement en temps
-              réel et échangez directement avec l&apos;équipe{" "}
-              <span className="font-semibold text-slate-700">mAI</span>.
+            <p className="max-w-2xl text-sm text-zinc-600 md:text-base">
+              Une question sur un modèle, un quota ou une anomalie ? Consultez
+              les réponses ci-dessous ou ouvrez un ticket auprès de
+              l&apos;équipe mAI.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-zinc-900 to-zinc-900 hover:from-zinc-700 hover:to-zinc-700 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-zinc-950 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
               href="/support/new"
             >
-              <PlusCircle className="w-4 h-4" />
+              <PlusCircle aria-hidden="true" className="h-4 w-4" />
               Créer un ticket
             </Link>
           </div>
         </div>
 
-        {/* Navigation secondaire compacte (style épuré, pas de bannière sombre) */}
-        <nav className="flex flex-wrap gap-2 text-xs font-semibold">
-          <Link
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-zinc-200 hover:bg-zinc-50 text-slate-700 hover:text-zinc-800 transition-all shadow-2xs"
-            href="/support"
-          >
-            <LifeBuoy className="w-4 h-4 text-zinc-900" />
-            Vue d&apos;ensemble
-          </Link>
-          <Link
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-zinc-200 hover:bg-zinc-50 text-slate-700 hover:text-zinc-800 transition-all shadow-2xs"
-            href="/support/tickets"
-          >
-            <MessageSquare className="w-4 h-4 text-zinc-900" />
-            Mes tickets & Historique
-          </Link>
-          <Link
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-amber-200 hover:bg-amber-50 text-slate-700 hover:text-amber-700 transition-all shadow-2xs"
-            href="/support/stats"
-          >
-            <BarChart3 className="w-4 h-4 text-amber-600" />
-            Statistiques
-          </Link>
-        </nav>
+        <SupportNav />
       </div>
 
-      {/* Contenu principal */}
-      <div className="flex-1 w-full max-w-7xl mx-auto">{children}</div>
+      <div className="mx-auto w-full flex-1 max-w-7xl">{children}</div>
     </div>
   );
 }

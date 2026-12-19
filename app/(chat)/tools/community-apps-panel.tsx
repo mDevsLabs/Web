@@ -122,8 +122,8 @@ export default function CommunityAppsPanel({
           <strong className="text-foreground">
             Plugins communautaires, Modèles d&apos;Agents et Skills :
           </strong>{" "}
-          les <strong>Plugins</strong> créés dans votre espace (API HTTP,
-          Serveur MCP ou OAuth) peuvent être publiés ici avec permissions
+          les <strong>Plugins</strong> créés dans votre espace (Service web,
+          Connecteur MCP ou OAuth) peuvent être publiés ici avec permissions
           granulaires, aux côtés de vos <strong>Modèles d&apos;Agents</strong> (
           <code className="font-mono text-foreground">/agents</code>).
         </div>

@@ -56,6 +56,27 @@ export function isHiddenBackingModelId(id: string | null | undefined): boolean {
   return HIDDEN_BACKING_MODEL_BASES.has(base);
 }
 
+/**
+ * Indique si un identifiant OpenRouter doit être exclu de la synchronisation
+ * publique (`models:update`) : préfixe `~`, suffixe/tag `:latest`,
+ * préfixe `openrouter/`, `:batch` ou backend souverain masqué.
+ */
+export function isExcludedOpenRouterSyncModelId(
+  id: string | null | undefined
+): boolean {
+  if (typeof id !== "string") return false;
+  const trimmed = id.trim();
+  if (!trimmed) return false;
+  const lower = trimmed.toLowerCase();
+  return (
+    trimmed.startsWith("~") ||
+    lower.includes(":latest") ||
+    lower.startsWith("openrouter/") ||
+    lower.includes(":batch") ||
+    isHiddenBackingModelId(trimmed)
+  );
+}
+
 export function isFreeModelId(id: string): boolean {
   return id.endsWith(":free");
 }

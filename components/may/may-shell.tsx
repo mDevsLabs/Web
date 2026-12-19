@@ -3,6 +3,7 @@
 import {
   ArrowDownIcon,
   ArrowLeftIcon,
+  ChevronRightIcon,
   DownloadIcon,
   PinIcon,
   SearchIcon,
@@ -21,7 +22,16 @@ import {
 } from "react";
 import { toast } from "sonner";
 import { Shimmer } from "@/components/ai-elements/shimmer";
-import { MayAvatar, type MayAvatarState } from "@/components/may/may-avatar";
+import {
+  computeMessageGroupPosition,
+  formatCenteredTimestamp,
+  shouldShowCenteredTimestamp,
+} from "@/components/common/message-bubble";
+import {
+  MayAvatar,
+  type MayAvatarState,
+  type MayMood,
+} from "@/components/may/may-avatar";
 import { type MayAttachment, MayComposer } from "@/components/may/may-composer";
 import { MayMessageItem } from "@/components/may/may-message";
 import { MayOnboarding } from "@/components/may/may-onboarding";
@@ -62,31 +72,6 @@ type ThreadPayload = {
   settings: MaySettingsDTO;
   urgentUnreadCount: number;
 };
-
-function formatDateSeparator(iso: string): string {
-  const date = new Date(iso);
-  const today = new Date();
-  const ymd = (d: Date) =>
-    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  if (ymd(date) === ymd(today)) {
-    return "Aujourd'hui";
-  }
-  const yesterday = new Date(today.getTime() - 86_400_000);
-  if (ymd(date) === ymd(yesterday)) {
-    return "Hier";
-  }
-  return date.toLocaleDateString("fr-FR", {
-    day: "numeric",
-    month: "long",
-    weekday: "long",
-    year: date.getFullYear() === today.getFullYear() ? undefined : "numeric",
-  });
-}
-
-function localDayKey(iso: string): string {
-  const d = new Date(iso);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
 
 export function MayShell() {
   const router = useRouter();
@@ -138,6 +123,15 @@ export function MayShell() {
     site: null,
     stepSummary: null,
   });
+  const [headerMoodFlash, setHeaderMoodFlash] = useState<MayMood | null>(null);
+  const moodFlashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (moodFlashTimerRef.current) clearTimeout(moodFlashTimerRef.current);
+    },
+    []
+  );
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -467,6 +461,15 @@ export function MayShell() {
               : m
           )
         );
+        return;
+      }
+      if (event.type === "briefing_ready") {
+        setHeaderMoodFlash("contente");
+        if (moodFlashTimerRef.current) clearTimeout(moodFlashTimerRef.current);
+        moodFlashTimerRef.current = setTimeout(() => {
+          setHeaderMoodFlash(null);
+        }, 6000);
+        void loadThread();
         return;
       }
       void loadThread();
@@ -916,6 +919,7 @@ export function MayShell() {
     avatarState: MayAvatarState;
     dot: string;
     label: string;
+    mood?: MayMood;
   } | null>(() => {
     if (!thread) return null;
     if (
@@ -947,11 +951,13 @@ export function MayShell() {
             avatarState: "streaming",
             dot: "bg-foreground animate-pulse",
             label: "Écrit…",
+            mood: "recherche",
           }
         : {
             avatarState: "thinking",
             dot: "bg-info animate-pulse",
             label: "Réfléchit…",
+            mood: "recherche",
           };
     }
     if (computerStatus.active || computerStatus.queuePosition) {
@@ -959,6 +965,7 @@ export function MayShell() {
         avatarState: "working",
         dot: "bg-info animate-pulse",
         label: computerStatus.queuePosition ? "En file…" : "Ordinateur actif",
+        mood: "pc",
       };
     }
     if (thread.activeBackgroundTasks > 0) {
@@ -966,12 +973,19 @@ export function MayShell() {
         avatarState: "working",
         dot: "bg-info animate-pulse",
         label: "Tâche en cours",
+        mood: "pc",
       };
     }
-    return { avatarState: "idle", dot: "bg-success", label: "Disponible" };
+    return {
+      avatarState: "idle",
+      dot: "bg-success",
+      label: "Disponible",
+      mood: headerMoodFlash ?? undefined,
+    };
   }, [
     computerStatus.active,
     computerStatus.queuePosition,
+    headerMoodFlash,
     messages,
     streamingMessageId,
     thread,
@@ -988,7 +1002,12 @@ export function MayShell() {
           initial={{ opacity: 0, scale: 0.94 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
-          <MayAvatar priority state="breathing" variant="onboarding" />
+          <MayAvatar
+            mood="coucou"
+            priority
+            state="breathing"
+            variant="onboarding"
+          />
           <Shimmer as="p" className="text-xs font-medium" duration={1.4}>
             Ouverture de May…
           </Shimmer>
@@ -1006,7 +1025,12 @@ export function MayShell() {
           initial={{ opacity: 0, y: 10 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
-          <MayAvatar interactive state="breathing" variant="onboarding" />
+          <MayAvatar
+            interactive
+            mood="coucou"
+            state="breathing"
+            variant="onboarding"
+          />
           <h1 className="text-xl font-semibold">
             Connectez-vous pour retrouver May
           </h1>
@@ -1028,7 +1052,13 @@ export function MayShell() {
           transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="flex justify-center">
-            <MayAvatar interactive priority state="breathing" variant="hero" />
+            <MayAvatar
+              interactive
+              mood="coucou"
+              priority
+              state="breathing"
+              variant="hero"
+            />
           </div>
           <div className="space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">
@@ -1120,12 +1150,13 @@ export function MayShell() {
 
   return (
     <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
-      {/* En-tête minimal May */}
-      <header className="flex h-[calc(env(safe-area-inset-top)+3.25rem)] shrink-0 items-center justify-between gap-2 border-b border-border/50 bg-background/95 px-3 pt-[env(safe-area-inset-top)] backdrop-blur-md md:px-5">
-        <div className="flex items-center gap-2.5">
+      {/* En-tête flottant centré (avatar + pilule May) */}
+      <header className="relative z-30 flex min-h-[calc(env(safe-area-inset-top)+4.5rem)] shrink-0 items-center justify-between gap-2 bg-background/85 px-3 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 backdrop-blur-md md:px-5">
+        <div className="flex items-center">
           <Button
             aria-label="Retourner à Chat"
             asChild
+            className="size-9 rounded-full border border-border/50 bg-card/85 shadow-[var(--shadow-composer)] backdrop-blur-md"
             size="icon-sm"
             title="Retour à mAI"
             variant="ghost"
@@ -1134,37 +1165,38 @@ export function MayShell() {
               <ArrowLeftIcon className="size-4" />
             </Link>
           </Button>
+        </div>
+
+        <Link
+          className="group absolute left-1/2 top-[calc(env(safe-area-inset-top)+0.45rem)] flex -translate-x-1/2 flex-col items-center"
+          href="/settings?tab=may"
+          title={
+            statusIndicator?.label
+              ? `May — ${statusIndicator.label}`
+              : "Paramètres May"
+          }
+        >
           <MayAvatar
+            className="size-10 drop-shadow-xs"
             interactive
+            mood={statusIndicator?.mood}
             state={statusIndicator?.avatarState ?? "idle"}
             variant="header"
           />
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold leading-tight text-foreground">
-              May
-            </span>
+          <span className="-mt-1.5 inline-flex items-center gap-1 rounded-full border border-border/60 bg-card/95 px-2.5 py-0.5 text-xs font-semibold leading-none text-foreground shadow-[var(--shadow-composer)] backdrop-blur-md transition-colors group-hover:bg-muted/80">
             {statusIndicator ? (
-              <AnimatePresence initial={false} mode="wait">
-                <motion.span
-                  animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-1.5 text-[11px] text-muted-foreground"
-                  exit={{ opacity: 0, y: -3 }}
-                  initial={{ opacity: 0, y: 3 }}
-                  key={statusIndicator.label}
-                  transition={{ duration: 0.16 }}
-                >
-                  <span
-                    className={cn(
-                      "inline-block size-1.5 rounded-full",
-                      statusIndicator.dot
-                    )}
-                  />
-                  {statusIndicator.label}
-                </motion.span>
-              </AnimatePresence>
+              <span
+                aria-hidden
+                className={cn(
+                  "inline-block size-1.5 shrink-0 rounded-full",
+                  statusIndicator.dot
+                )}
+              />
             ) : null}
-          </div>
-        </div>
+            <span>May</span>
+            <ChevronRightIcon className="size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
 
         <div className="flex items-center gap-1">
           {thread.quota.percent >= thread.quota.alertPercent ? (
@@ -1195,7 +1227,7 @@ export function MayShell() {
           <Button
             aria-label="Rechercher dans le fil May"
             className={cn(
-              "transition-transform active:scale-90",
+              "size-9 rounded-full border border-border/50 bg-card/85 shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform active:scale-90",
               panelMode === "search" && "bg-muted text-foreground"
             )}
             onClick={() =>
@@ -1211,7 +1243,7 @@ export function MayShell() {
           <Button
             aria-label="Afficher les épingles et favoris"
             className={cn(
-              "transition-transform active:scale-90",
+              "size-9 rounded-full border border-border/50 bg-card/85 shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform active:scale-90",
               panelMode === "pins" && "bg-muted text-foreground"
             )}
             onClick={() =>
@@ -1227,7 +1259,7 @@ export function MayShell() {
           <Button
             aria-label="Paramètres de May"
             asChild
-            className="relative transition-transform active:scale-90"
+            className="relative size-9 rounded-full border border-border/50 bg-card/85 shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform active:scale-90"
             size="icon-sm"
             title="Paramètres May"
             variant="ghost"
@@ -1249,11 +1281,11 @@ export function MayShell() {
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         <div className="relative flex min-w-0 flex-1 flex-col">
           <div
-            className="flex-1 overflow-y-auto px-3 py-4 md:px-6"
+            className="flex-1 overflow-x-hidden overflow-y-auto px-3 py-4 md:px-6"
             onScroll={handleScroll}
             ref={scrollContainerRef}
           >
-            <div className="mx-auto flex w-full max-w-3xl flex-col gap-3">
+            <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-0.5">
               {loadingOlder ? (
                 <div className="space-y-2 py-2">
                   <div className="h-10 w-2/3 animate-pulse rounded-2xl bg-muted/40" />
@@ -1281,6 +1313,7 @@ export function MayShell() {
                 >
                   <MayAvatar
                     interactive
+                    mood="coucou"
                     priority
                     state="breathing"
                     variant="onboarding"
@@ -1314,52 +1347,61 @@ export function MayShell() {
                   )}
                 </motion.div>
               ) : (
-                messages.map((msg, index) => {
-                  const prevMsg = index > 0 ? messages[index - 1] : null;
-                  const showDateSep =
-                    !prevMsg ||
-                    localDayKey(prevMsg.createdAt) !==
-                      localDayKey(msg.createdAt);
-                  const showAuthorHeader =
-                    !prevMsg || prevMsg.role !== msg.role || showDateSep;
+                (() => {
+                  const groupItems = messages.map((m) => ({
+                    authorKey: m.role,
+                    createdAt: m.createdAt,
+                  }));
+                  return messages.map((msg, index) => {
+                    const prevMsg = index > 0 ? messages[index - 1] : null;
+                    const showTimeSep = shouldShowCenteredTimestamp(
+                      prevMsg?.createdAt,
+                      msg.createdAt
+                    );
+                    const groupPosition = computeMessageGroupPosition(
+                      groupItems,
+                      index
+                    );
+                    const showAuthorHeader =
+                      groupPosition === "single" || groupPosition === "first";
 
-                  return (
-                    <Fragment key={msg.id}>
-                      {showDateSep ? (
-                        <div className="my-3 flex items-center gap-3">
-                          <div className="h-px flex-1 bg-border/40" />
-                          <button
-                            className="cursor-pointer rounded-full border border-border/50 bg-muted/30 px-3 py-0.5 text-[11px] font-medium text-muted-foreground transition-all hover:border-border hover:bg-muted/50 hover:text-foreground"
-                            onClick={() => setPanelMode("search")}
-                            title="Sauter à une date"
-                            type="button"
-                          >
-                            {formatDateSeparator(msg.createdAt)}
-                          </button>
-                          <div className="h-px flex-1 bg-border/40" />
-                        </div>
-                      ) : null}
-                      <MayMessageItem
-                        animateEntrance={animatedMessageIds.has(msg.id)}
-                        disabled={composerDisabled}
-                        highlighted={highlightedId === msg.id}
-                        isStreaming={streamingMessageId === msg.id}
-                        message={msg}
-                        onApprovalDecision={handleApprovalDecision}
-                        onDelete={handleDelete}
-                        onEdit={handleEdit}
-                        onExportMay={() => void handleExportMay()}
-                        onQuickPrompt={(prompt) => {
-                          void handleSend({ attachments: [], text: prompt });
-                        }}
-                        onRegenerate={handleRegenerate}
-                        onTogglePin={handleTogglePin}
-                        onToggleReaction={handleToggleReaction}
-                        showAuthorHeader={showAuthorHeader}
-                      />
-                    </Fragment>
-                  );
-                })
+                    return (
+                      <Fragment key={msg.id}>
+                        {showTimeSep ? (
+                          <div className="my-2.5 flex justify-center">
+                            <button
+                              className="cursor-pointer rounded-full px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+                              onClick={() => setPanelMode("search")}
+                              title="Sauter à une date"
+                              type="button"
+                            >
+                              {formatCenteredTimestamp(msg.createdAt)}
+                            </button>
+                          </div>
+                        ) : null}
+                        <MayMessageItem
+                          animateEntrance={animatedMessageIds.has(msg.id)}
+                          disabled={composerDisabled}
+                          groupPosition={groupPosition}
+                          highlighted={highlightedId === msg.id}
+                          isStreaming={streamingMessageId === msg.id}
+                          message={msg}
+                          onApprovalDecision={handleApprovalDecision}
+                          onDelete={handleDelete}
+                          onEdit={handleEdit}
+                          onExportMay={() => void handleExportMay()}
+                          onQuickPrompt={(prompt) => {
+                            void handleSend({ attachments: [], text: prompt });
+                          }}
+                          onRegenerate={handleRegenerate}
+                          onTogglePin={handleTogglePin}
+                          onToggleReaction={handleToggleReaction}
+                          showAuthorHeader={showAuthorHeader}
+                        />
+                      </Fragment>
+                    );
+                  });
+                })()
               )}
             </div>
           </div>

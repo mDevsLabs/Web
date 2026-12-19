@@ -6,6 +6,10 @@ import type {
   MaySettingsDTO,
   MayTone,
 } from "@/lib/may/contracts";
+import {
+  composePersonalInstructions,
+  type PersonalBlock,
+} from "@/lib/prompts/personal";
 import { UNTRUSTED_SYSTEM_NOTICE } from "@/lib/security/untrusted-content";
 
 /**
@@ -61,6 +65,8 @@ const REACTIONS_INSTRUCTIONS: Record<MayReactionsMode, string> = {
 
 export function buildMaySystemPrompt(params: {
   compactionSummary?: string | null;
+  customInstructions?: string | null;
+  customInstructionsEnabled?: boolean;
   interests?: string[];
   memoryLines?: string[];
   recentFeedback?: Array<{ emoji: string; messageId: string }>;
@@ -112,15 +118,6 @@ ORDINATEUR DE MAY
 ${UNTRUSTED_SYSTEM_NOTICE}`,
   ];
 
-  if (params.memoryLines && params.memoryLines.length > 0) {
-    sections.push(
-      `MÉMOIRE PARTAGÉE (informations connues sur l'utilisateur — utilise-les naturellement sans les réciter) :\n${params.memoryLines
-        .slice(0, 40)
-        .map((line, i) => `${i + 1}. ${line}`)
-        .join("\n")}`
-    );
-  }
-
   if (params.interests && params.interests.length > 0) {
     sections.push(
       `CENTRES D'INTÉRÊT ACTIFS :\n${params.interests.slice(0, 30).join(", ")}`
@@ -141,6 +138,31 @@ ${UNTRUSTED_SYSTEM_NOTICE}`,
     sections.push(
       `SIGNAL DE FEEDBACK RÉCENT (réactions emoji posées par l'utilisateur sur vos derniers échanges) : ${fb}`
     );
+  }
+
+  const personalBlocks: PersonalBlock[] = [
+    {
+      body:
+        params.customInstructionsEnabled && params.customInstructions?.trim()
+          ? params.customInstructions.trim()
+          : null,
+      label: "INSTRUCTIONS PERSONNALISÉES DU COMPTE (onglet Personnalisation)",
+    },
+    {
+      body:
+        params.memoryLines && params.memoryLines.length > 0
+          ? params.memoryLines
+              .slice(0, 40)
+              .map((line, i) => `${i + 1}. ${line}`)
+              .join("\n")
+          : null,
+      label:
+        "MÉMOIRE PARTAGÉE (informations connues sur l'utilisateur — utilise-les naturellement sans les réciter)",
+    },
+  ];
+  const personal = composePersonalInstructions(personalBlocks);
+  if (personal) {
+    sections.push(personal);
   }
 
   return sections.join("\n\n");

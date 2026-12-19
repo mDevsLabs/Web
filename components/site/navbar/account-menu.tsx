@@ -12,14 +12,14 @@ export function AccountMenu({ account }: { account: NavbarAccount }) {
   if (account.isAuthenticated) {
     return (
       <button
-        className={`${BUTTON_CLASS} border-red-200 bg-red-50 text-red-700 hover:bg-red-100`}
+        className={`${BUTTON_CLASS} min-h-[40px] border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50`}
         onClick={() => {
           account.logout();
           toast.success("Déconnecté avec succès");
         }}
         type="button"
       >
-        <LogOut className="w-4 h-4" />
+        <LogOut aria-hidden="true" className="h-4 w-4" />
         Se déconnecter
       </button>
     );
@@ -27,7 +27,7 @@ export function AccountMenu({ account }: { account: NavbarAccount }) {
 
   return (
     <HostLink
-      className={`${BUTTON_CLASS} border-black/10 bg-black/5 text-slate-700 hover:bg-black/10`}
+      className={`${BUTTON_CLASS} min-h-[40px] border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50`}
       href={account.authHref}
     >
       Connexion

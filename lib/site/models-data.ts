@@ -26,7 +26,7 @@ export type ModelInfo = {
   huggingFaceTag?: string;
   /** Modèle servi dans le cloud via l'API mAI (pas d'exécution locale). */
   cloud?: boolean;
-  /** Disponibilité cloud hybride sur Instabox en complément du local (`free` ou `paid`). */
+  /** Disponibilité cloud en complément du local (`free` ou `paid`). */
   cloudAccess?: "free" | "paid";
   /** Alias d'appel de l'API mAI (ex: "mai-3-omni"). */
   apiAlias?: string;
@@ -50,7 +50,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "01/2027",
     squareImage: "/site/mai-3-opal/icon.png",
     tagline:
-      "Le fleuron de la génération mAI-3 pour les tâches complexes et un raisonnement puissant.",
+      "Modèle principal de la génération mAI-3 pour les tâches complexes et le raisonnement approfondi.",
     vision: true,
   },
   {
@@ -152,7 +152,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "12/2026",
     squareImage: "/site/mai-2.5-opal/icon.png",
     tagline:
-      "Le fleuron de l'intelligence cognitive, du code et du computer use.",
+      "Modèle principal pour le raisonnement approfondi, le code et l'utilisation autonome de l'ordinateur.",
     vision: true,
   },
   {
@@ -229,7 +229,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "28/08/2026",
     squareImage: "/site/mai-1.5-light/mAI-1.5-Light.png",
     tagline:
-      "Assistant IA ultra-rapide et multimodal (local Ollama et cloud gratuit Instabox). Vision intégrée, thinking & tools (4B).",
+      "Assistant IA rapide et multimodal (local Ollama et cloud gratuit mAI). Vision intégrée, raisonnement et outils (4B).",
     vision: true,
   },
   {
@@ -244,7 +244,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "28/08/2026",
     squareImage: "/site/mai-1.5-apex/mAI-1.5-Apex.png",
     tagline:
-      "Le haut de gamme de la famille mAI (local Ollama et cloud Instabox Plus, Pro, Max). Puissance maximale, vision multimodale, thinking & tools (9B).",
+      "Modèle avancé de la série mAI-1.5 (local Ollama et cloud mAI Plus, Pro, Max). Vision multimodale, raisonnement et outils (9B).",
     vision: true,
   },
   {
@@ -259,7 +259,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "28/08/2026",
     squareImage: "/site/mai-1.5-opal/mAI-1.5-Opal.png",
     tagline:
-      "L'équilibre parfait entre vitesse et intelligence élevée (local Ollama et cloud Instabox Plus, Pro, Max). Multimodal 27B avec vision, thinking & tools.",
+      "Bon équilibre entre vitesse et capacité d'analyse (local Ollama et cloud mAI Plus, Pro, Max). Multimodal 27B avec vision, raisonnement et outils.",
     vision: true,
   },
   // ─── Série mAI-1.2 (génération 1.2) ───────────────────────────────────
@@ -275,7 +275,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "22/07/2026",
     squareImage: "/site/mai-1.2-light/mai-1.2-light.png",
     tagline:
-      "Assistant IA ultra-rapide et multimodal (local Ollama et cloud gratuit Instabox). Légèreté maximale et vision intégrée.",
+      "Assistant IA léger et multimodal (local Ollama et cloud gratuit mAI). Rapidité et vision intégrée.",
     vision: true,
   },
   {
@@ -290,7 +290,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "22/07/2026",
     squareImage: "/site/mai-1.2-apex/mai-1.2-apex.png",
     tagline:
-      "Le top tier de la famille mAI (local Ollama et cloud Instabox Plus, Pro, Max). Vision multimodale et raisonnement avancé.",
+      "Modèle avancé de la série mAI-1.2 (local Ollama et cloud mAI Plus, Pro, Max). Vision multimodale et raisonnement approfondi.",
     vision: true,
   },
   {
@@ -305,7 +305,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "22/07/2026",
     squareImage: "/site/mai-1.2-opal/mai-1.2-opal.png",
     tagline:
-      "Le sweet spot parfait entre rapidité et intelligence (local Ollama et cloud Instabox Plus, Pro, Max).",
+      "Modèle équilibré entre rapidité et capacité d'analyse (local Ollama et cloud mAI Plus, Pro, Max).",
     vision: false,
   },
   // ─── Série mAI-1 (première génération) ────────────────────────────────────
@@ -321,7 +321,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "11/07/2026",
     squareImage: "/site/mai-1/mai-1-carre.png",
     tagline:
-      "Assistant IA multimodal puissant de 12B paramètres (local Ollama et cloud Instabox Plus, Pro, Max).",
+      "Assistant IA multimodal de 12B paramètres (local Ollama et cloud mAI Plus, Pro, Max).",
     vision: true,
   },
   {
@@ -336,7 +336,7 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     releaseDate: "11/07/2026",
     squareImage: "/site/mai-1-light/mai-1-light-carre.png",
     tagline:
-      "Assistant IA ultraléger et rapide de 3B paramètres, exécutable en local ou gratuitement dans le cloud sur Instabox.",
+      "Assistant IA léger et rapide de 3B paramètres, exécutable en local ou gratuitement dans le cloud mAI.",
     vision: false,
   },
 ];

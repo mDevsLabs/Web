@@ -119,9 +119,9 @@ export function TicketDetailHeader({
             </div>
           ) : (
             <div className="flex items-start gap-2">
-              <h1 className="flex-1 text-xl font-black tracking-tight text-slate-900 sm:text-2xl">
+              <h2 className="flex-1 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
                 {ticket.title}
-              </h1>
+              </h2>
               <button
                 aria-label="Renommer le ticket"
                 className="shrink-0 cursor-pointer rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"

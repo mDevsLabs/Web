@@ -73,15 +73,15 @@ export function DownloadsClient({
           />
         </div>
 
-        <h1 className="text-4xl font-black uppercase italic leading-[0.9] tracking-tighter text-slate-900 sm:text-5xl md:text-7xl md:leading-[0.85]">
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl">
           Télécharger {app.name}
         </h1>
 
-        <p className="mx-auto max-w-2xl text-base font-light text-slate-500 md:text-lg">
+        <p className="mx-auto max-w-2xl text-base text-zinc-600 md:text-lg">
           {app.description}
         </p>
 
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/40 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 shadow-sm backdrop-blur-md">
+        <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-4 py-1.5 text-xs font-semibold text-zinc-800">
           Version {version}
         </span>
       </div>
@@ -100,7 +100,7 @@ export function DownloadsClient({
               <button
                 aria-controls={`download-menu-${platform.id}`}
                 aria-expanded={open}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/60 bg-white/60 px-4 py-3 text-sm font-bold text-slate-900 shadow-sm backdrop-blur-md transition-all hover:border-zinc-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-700"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
                 onClick={() => setOpenId(open ? null : platform.id)}
                 type="button"
               >
@@ -115,7 +115,7 @@ export function DownloadsClient({
 
               {open && (
                 <div
-                  className={`absolute left-0 right-0 z-30 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-white/70 bg-white/95 p-2 shadow-xl backdrop-blur-xl sm:w-72 ${
+                  className={`absolute left-0 right-0 z-30 mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-zinc-200 bg-white p-2 shadow-xl sm:w-72 ${
                     alignRight ? "sm:left-auto sm:right-0" : ""
                   }`}
                   id={`download-menu-${platform.id}`}

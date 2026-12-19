@@ -62,28 +62,44 @@ export function MobileNavigation({
               key={link.name}
             >
               <div className="flex items-center justify-between w-full">
-                <Link
-                  className={`flex-1 px-4 py-3 text-sm font-semibold transition-colors flex items-center gap-2 rounded-2xl ${
-                    isActive
-                      ? "bg-zinc-50 text-zinc-900"
-                      : "text-slate-700 hover:bg-black/5 hover:text-slate-900"
-                  }`}
-                  href={link.href}
-                  onClick={() => onOpenChange(false)}
-                >
-                  {link.name}
-                </Link>
+                {link.name === "Plus" ? (
+                  <button
+                    aria-expanded={isSubmenuOpen}
+                    className={`flex min-h-[44px] flex-1 items-center gap-2 rounded-2xl px-4 py-3 text-left text-sm font-semibold transition-colors ${
+                      isActive
+                        ? "bg-zinc-100 text-zinc-950"
+                        : "text-zinc-800 hover:bg-zinc-100"
+                    }`}
+                    onClick={() => toggleSubmenu(link.name)}
+                    type="button"
+                  >
+                    {link.name}
+                  </button>
+                ) : (
+                  <Link
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex min-h-[44px] flex-1 items-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? "bg-zinc-100 text-zinc-950"
+                        : "text-zinc-800 hover:bg-zinc-100"
+                    }`}
+                    href={link.href}
+                    onClick={() => onOpenChange(false)}
+                  >
+                    {link.name}
+                  </Link>
+                )}
                 {hasSubitems && (
                   <button
                     aria-expanded={isSubmenuOpen}
                     aria-label={`${isSubmenuOpen ? "Fermer" : "Ouvrir"} le sous-menu ${link.name}`}
-                    className={`p-3 mr-2 rounded-xl hover:bg-black/5 text-slate-500 transition-transform ${
+                    className={`mr-2 flex h-11 w-11 items-center justify-center rounded-xl text-zinc-600 transition-transform hover:bg-zinc-100 ${
                       isSubmenuOpen ? "rotate-180" : ""
                     }`}
                     onClick={() => toggleSubmenu(link.name)}
                     type="button"
                   >
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown aria-hidden="true" className="h-4 w-4" />
                   </button>
                 )}
               </div>

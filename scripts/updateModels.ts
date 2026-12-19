@@ -6,7 +6,7 @@ import {
   detectOpenRouterModelType,
   findModelConflicts,
   invalidateModelCatalog,
-  isHiddenBackingModelId,
+  isExcludedOpenRouterSyncModelId,
   type ModelConflictResolver,
   resolveModelConflicts,
   type SqlClient,
@@ -43,9 +43,7 @@ export function normalizeOpenRouterModels(data: unknown): JsonObject[] {
     .filter((value) => {
       const id = object(value).id;
       if (typeof id !== "string") return true;
-      return (
-        !id.toLowerCase().includes(":batch") && !isHiddenBackingModelId(id)
-      );
+      return !isExcludedOpenRouterSyncModelId(id);
     })
     .map((value) => {
       const m = object(value);

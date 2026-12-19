@@ -159,6 +159,8 @@ const REQUIRED_TABLES = [
   "MayComputerQueueEntry",
   "MayComputerJournalEntry",
   "MayComputerIncident",
+  // Migration 0135 : configuration en base des modèles cachés.
+  "InternalModelConfig",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
@@ -454,6 +456,8 @@ const REQUIRED_COLUMNS = [
   { column: "city", table: "subscription_billing_profiles" },
   { column: "country", table: "subscription_billing_profiles" },
   { column: "payment_method", table: "subscription_billing_profiles" },
+  // Migration 0135 : modèles internes masqués (Search, May, Pages, mAI Assistant).
+  { column: "openrouterModelId", table: "InternalModelConfig" },
 ];
 
 // `mprojects_api_keys` (migrations 0040 et 0106) est créée hors Drizzle par

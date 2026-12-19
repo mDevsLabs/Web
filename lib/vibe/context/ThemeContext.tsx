@@ -52,6 +52,7 @@ export interface BubbleThemeConfig {
   gradient: string;
   id: MessageBubbleTheme;
   label: string;
+  tailColor?: string;
   textColor: "light" | "dark" | "adaptive";
 }
 
@@ -71,48 +72,56 @@ export const MESSAGE_BUBBLE_THEMES: Record<
     gradient: "var(--vibe-sent-bubble-bg)",
     id: "monochrome",
     label: "Noir & Blanc Vibe",
+    tailColor: "var(--vibe-sent-bubble-bg)",
     textColor: "adaptive",
   },
   "gradient-sunset": {
     gradient: "linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)",
     id: "gradient-sunset",
     label: "Dégradé Sunset",
+    tailColor: "#fb923c",
     textColor: "light",
   },
   "gradient-vibe": {
     gradient: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
     id: "gradient-vibe",
     label: "Dégradé Cosmos",
+    tailColor: "#a855f7",
     textColor: "light",
   },
   "gradient-ocean": {
     gradient: "linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)",
     id: "gradient-ocean",
     label: "Dégradé Océan",
+    tailColor: "#06b6d4",
     textColor: "light",
   },
   "gradient-emerald": {
     gradient: "linear-gradient(135deg, #059669 0%, #10b981 100%)",
     id: "gradient-emerald",
     label: "Dégradé Émeraude",
+    tailColor: "#10b981",
     textColor: "light",
   },
   "gradient-fuchsia": {
     gradient: "linear-gradient(135deg, #d946ef 0%, #f43f5e 100%)",
     id: "gradient-fuchsia",
     label: "Dégradé Fuchsia Neon",
+    tailColor: "#f43f5e",
     textColor: "light",
   },
   "gradient-amber": {
     gradient: "linear-gradient(135deg, #d97706 0%, #f59e0b 100%)",
     id: "gradient-amber",
     label: "Dégradé Ambre & Or",
+    tailColor: "#f59e0b",
     textColor: "light",
   },
   "gradient-carbon": {
     gradient: "linear-gradient(135deg, #3f3f46 0%, #18181b 100%)",
     id: "gradient-carbon",
     label: "Dégradé Carbone Titanium",
+    tailColor: "#18181b",
     textColor: "light",
   },
   "gradient-noir": {
@@ -120,12 +129,14 @@ export const MESSAGE_BUBBLE_THEMES: Record<
     gradient: "linear-gradient(135deg, #18181b 0%, #09090b 100%)",
     id: "gradient-noir",
     label: "Noir Luxueux",
+    tailColor: "#09090b",
     textColor: "light",
   },
   "solid-accent": {
     gradient: "var(--vibe-accent, #ffffff)",
     id: "solid-accent",
     label: "Couleur d’accent",
+    tailColor: "var(--vibe-accent, #ffffff)",
     textColor: "dark",
   },
 };

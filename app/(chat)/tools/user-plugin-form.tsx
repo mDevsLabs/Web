@@ -651,14 +651,14 @@ export function UserPluginForm({
           {(
             [
               {
-                desc: "Actions REST/HTTPS + UI",
+                desc: "Actions en ligne + interface",
                 id: "http",
-                label: "API HTTP & Actions",
+                label: "Service web & Actions",
               },
               {
-                desc: "Serveur distant HTTP/SSE",
+                desc: "Connecteur distant sécurisé",
                 id: "mcp",
-                label: "Serveur MCP",
+                label: "Connecteur MCP",
               },
               {
                 desc: "Connexion Authorization Code",
@@ -793,7 +793,7 @@ export function UserPluginForm({
         <>
           <div className="surface-card flex flex-col gap-3">
             <h2 className="text-sm font-semibold text-foreground">
-              Connexion API HTTP
+              Connexion au service web
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <label className="flex flex-col gap-1 text-sm">
@@ -820,7 +820,7 @@ export function UserPluginForm({
                   }
                   value={authType}
                 >
-                  <option value="none">Aucune (API publique)</option>
+                  <option value="none">Aucune (service public)</option>
                   <option value="bearer">Jeton personnel (installateur)</option>
                   <option value="custom_headers">En-tête personnalisé</option>
                 </select>

@@ -604,7 +604,7 @@ export function BookDetailHeader(props: any) {
                 haptics.light();
                 openBookDiscussion();
               }}
-              title="Ouvrir la discussion dans Messages"
+              title="Ouvrir la discussion dans Chat"
             >
               <MessageSquare className="w-4 h-4" />
             </button>

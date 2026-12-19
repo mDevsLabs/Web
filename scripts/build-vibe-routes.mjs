@@ -73,7 +73,7 @@ const ROUTES = [
     adaptateur: "VibeMessagesRoute",
     chemin: "messages",
     cle: "messages",
-    titre: "Messages",
+    titre: "Chat",
   },
   {
     adaptateur: "VibeNotificationsRoute",

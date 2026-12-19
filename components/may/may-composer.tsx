@@ -2,9 +2,8 @@
 
 import {
   ArrowUpIcon,
-  MicIcon,
   MicOffIcon,
-  PaperclipIcon,
+  PlusIcon,
   SquareIcon,
   WifiOffIcon,
   XIcon,
@@ -14,6 +13,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+function VoiceBarsIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth={2}
+      viewBox="0 0 24 24"
+    >
+      <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" />
+    </svg>
+  );
+}
 
 export type MayAttachment = {
   mediaType: string;
@@ -238,183 +253,210 @@ export function MayComposer({
           {disabledReason}
         </div>
       ) : (
-        <div
-          className={cn(
-            "rounded-2xl border border-border/65 bg-card/85 p-2 shadow-[var(--shadow-composer)] backdrop-blur-md transition-all duration-200 focus-within:border-foreground/35 focus-within:shadow-[var(--shadow-composer-focus)] focus-within:ring-2 focus-within:ring-ring/15",
-            isListening && "border-destructive/45 ring-2 ring-destructive/15"
-          )}
-        >
-          <AnimatePresence initial={false}>
-            {attachments.length > 0 || uploading ? (
-              <motion.div
-                animate={{ opacity: 1, height: "auto" }}
-                className="mb-2 flex flex-wrap items-center gap-1.5 px-1"
-                exit={{ opacity: 0, height: 0 }}
-                initial={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.18 }}
-              >
-                {attachments.map((att) => (
-                  <motion.span
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 text-xs text-foreground"
-                    exit={{ opacity: 0, scale: 0.85 }}
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    key={att.url}
-                    layout
-                    transition={{ damping: 24, stiffness: 420, type: "spring" }}
-                  >
-                    <span className="max-w-[160px] truncate">{att.name}</span>
-                    <button
-                      aria-label={`Retirer ${att.name}`}
-                      className="cursor-pointer text-muted-foreground transition-colors hover:text-destructive"
-                      onClick={() =>
-                        setAttachments((prev) =>
-                          prev.filter((item) => item.url !== att.url)
-                        )
-                      }
-                      type="button"
-                    >
-                      <XIcon className="size-3" />
-                    </button>
-                  </motion.span>
-                ))}
-                {uploading ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-muted/30 px-2.5 py-0.5 text-[11px] text-muted-foreground">
-                    <span className="size-1.5 animate-pulse rounded-full bg-info" />
-                    Envoi du fichier…
-                  </span>
-                ) : null}
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
-
-          <textarea
-            aria-label="Écrire un message à May"
-            className="max-h-44 min-h-[44px] w-full resize-none bg-transparent px-2 py-1.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-0"
-            disabled={disabled}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                void handleSubmit();
-              }
-            }}
-            placeholder="Écrire à May…"
-            ref={textareaRef}
-            rows={1}
-            value={text}
+        <div className="flex items-end gap-2">
+          <input
+            className="hidden"
+            multiple
+            onChange={(e) => void handleUploadFiles(e.target.files)}
+            ref={fileInputRef}
+            type="file"
           />
+          <Button
+            aria-label="Joindre une image ou un fichier"
+            className="size-10 shrink-0 rounded-full border border-border/65 bg-card/90 text-foreground shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform hover:bg-muted/60 active:scale-95"
+            disabled={disabled || uploading}
+            onClick={() => fileInputRef.current?.click()}
+            size="icon"
+            title="Joindre un fichier"
+            type="button"
+            variant="ghost"
+          >
+            <PlusIcon className="size-5" />
+          </Button>
 
-          <div className="mt-1 flex items-center justify-between gap-2 px-1">
-            <div className="flex items-center gap-1">
-              <input
-                className="hidden"
-                multiple
-                onChange={(e) => void handleUploadFiles(e.target.files)}
-                ref={fileInputRef}
-                type="file"
-              />
-              <Button
-                aria-label="Joindre une image ou un fichier"
-                className="h-8 w-8 text-muted-foreground transition-transform hover:text-foreground active:scale-90"
-                disabled={disabled || uploading}
-                onClick={() => fileInputRef.current?.click()}
-                size="icon-sm"
-                title="Joindre un fichier"
-                type="button"
-                variant="ghost"
-              >
-                <PaperclipIcon className="size-4" />
-              </Button>
-              <Button
-                aria-label={
-                  isListening ? "Arrêter la dictée vocale" : "Dictée vocale"
-                }
-                className={cn(
-                  "relative h-8 w-8 transition-transform active:scale-90",
-                  isListening
-                    ? "bg-destructive/10 text-destructive"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                disabled={disabled}
-                onClick={toggleDictation}
-                size="icon-sm"
-                title="Dictée vocale"
-                type="button"
-                variant="ghost"
-              >
-                {isListening ? (
-                  <>
-                    <span
-                      aria-hidden
-                      className="absolute inset-0 animate-ping rounded-md bg-destructive/20"
-                    />
-                    <MicOffIcon className="relative size-4" />
-                  </>
-                ) : (
-                  <MicIcon className="size-4" />
-                )}
-              </Button>
-              <AnimatePresence>
-                {isListening ? (
-                  <motion.span
-                    animate={{ opacity: 1, x: 0 }}
-                    className="ml-1 inline-flex items-center gap-1.5 text-[11px] font-medium text-destructive"
-                    exit={{ opacity: 0, x: -4 }}
-                    initial={{ opacity: 0, x: -4 }}
-                  >
-                    <span className="size-1.5 animate-pulse rounded-full bg-destructive" />
-                    Écoute en cours…
-                  </motion.span>
-                ) : null}
-              </AnimatePresence>
-            </div>
-
-            <AnimatePresence initial={false} mode="wait">
-              {isStreaming || computerBusy ? (
+          <div
+            className={cn(
+              "min-w-0 flex-1 rounded-[24px] border border-border/65 bg-card/90 px-3.5 py-1 shadow-[var(--shadow-composer)] backdrop-blur-md transition-all duration-200 focus-within:border-foreground/30 focus-within:shadow-[var(--shadow-composer-focus)]",
+              isListening && "border-destructive/45 ring-2 ring-destructive/15"
+            )}
+          >
+            <AnimatePresence initial={false}>
+              {attachments.length > 0 || uploading ? (
                 <motion.div
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.88 }}
-                  initial={{ opacity: 0, scale: 0.88 }}
-                  key="stop"
-                  transition={{ damping: 24, stiffness: 420, type: "spring" }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  className="mb-1 flex flex-wrap items-center gap-1.5 pt-1"
+                  exit={{ opacity: 0, height: 0 }}
+                  initial={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.18 }}
                 >
-                  <Button
-                    aria-label="Arrêter la tâche ou la réponse de May"
-                    className="transition-transform active:scale-95"
-                    onClick={onStop}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                  >
-                    <SquareIcon className="mr-1.5 size-3.5" />
-                    Arrêter
-                  </Button>
+                  {attachments.map((att) => (
+                    <motion.span
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-2.5 py-0.5 text-xs text-foreground"
+                      exit={{ opacity: 0, scale: 0.85 }}
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      key={att.url}
+                      layout
+                      transition={{
+                        damping: 24,
+                        stiffness: 420,
+                        type: "spring",
+                      }}
+                    >
+                      <span className="max-w-[160px] truncate">{att.name}</span>
+                      <button
+                        aria-label={`Retirer ${att.name}`}
+                        className="cursor-pointer text-muted-foreground transition-colors hover:text-destructive"
+                        onClick={() =>
+                          setAttachments((prev) =>
+                            prev.filter((item) => item.url !== att.url)
+                          )
+                        }
+                        type="button"
+                      >
+                        <XIcon className="size-3" />
+                      </button>
+                    </motion.span>
+                  ))}
+                  {uploading ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-muted/30 px-2.5 py-0.5 text-[11px] text-muted-foreground">
+                      <span className="size-1.5 animate-pulse rounded-full bg-info" />
+                      Envoi du fichier…
+                    </span>
+                  ) : null}
                 </motion.div>
-              ) : (
-                <motion.div
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.88 }}
-                  initial={{ opacity: 0, scale: 0.88 }}
-                  key="send"
-                  transition={{ damping: 24, stiffness: 420, type: "spring" }}
-                >
-                  <Button
-                    aria-label="Envoyer le message à May"
-                    className={cn(
-                      "rounded-xl transition-all duration-150 active:scale-90",
-                      canSend && "shadow-xs"
-                    )}
-                    disabled={!canSend}
-                    onClick={() => void handleSubmit()}
-                    size="icon-sm"
-                    type="button"
-                  >
-                    <ArrowUpIcon className="size-4" />
-                  </Button>
-                </motion.div>
-              )}
+              ) : null}
             </AnimatePresence>
+
+            <div className="flex items-end gap-2">
+              <textarea
+                aria-label="Écrire un message à May"
+                className="max-h-40 min-h-[34px] w-full resize-none bg-transparent py-1.5 text-[15px] leading-snug text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-0"
+                disabled={disabled}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void handleSubmit();
+                  }
+                }}
+                placeholder="Discuter avec May"
+                ref={textareaRef}
+                rows={1}
+                value={text}
+              />
+
+              <div className="mb-0.5 flex shrink-0 items-center gap-1">
+                <AnimatePresence>
+                  {isListening ? (
+                    <motion.span
+                      animate={{ opacity: 1, x: 0 }}
+                      className="hidden items-center gap-1 text-[11px] font-medium text-destructive sm:inline-flex"
+                      exit={{ opacity: 0, x: -4 }}
+                      initial={{ opacity: 0, x: -4 }}
+                    >
+                      <span className="size-1.5 animate-pulse rounded-full bg-destructive" />
+                      Écoute…
+                    </motion.span>
+                  ) : null}
+                </AnimatePresence>
+
+                <AnimatePresence initial={false} mode="wait">
+                  {isStreaming || computerBusy ? (
+                    <motion.div
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.88 }}
+                      initial={{ opacity: 0, scale: 0.88 }}
+                      key="stop"
+                      transition={{
+                        damping: 24,
+                        stiffness: 420,
+                        type: "spring",
+                      }}
+                    >
+                      <Button
+                        aria-label="Arrêter la tâche ou la réponse de May"
+                        className="size-8 rounded-full transition-transform active:scale-90"
+                        onClick={onStop}
+                        size="icon-sm"
+                        title="Arrêter"
+                        type="button"
+                        variant="outline"
+                      >
+                        <SquareIcon className="size-3.5" />
+                      </Button>
+                    </motion.div>
+                  ) : canSend ? (
+                    <motion.div
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.88 }}
+                      initial={{ opacity: 0, scale: 0.88 }}
+                      key="send"
+                      transition={{
+                        damping: 24,
+                        stiffness: 420,
+                        type: "spring",
+                      }}
+                    >
+                      <Button
+                        aria-label="Envoyer le message à May"
+                        className="size-8 rounded-full bg-[var(--bubble-outgoing)] text-[var(--bubble-outgoing-foreground)] shadow-xs transition-transform hover:opacity-90 active:scale-90"
+                        disabled={!canSend}
+                        onClick={() => void handleSubmit()}
+                        size="icon-sm"
+                        type="button"
+                      >
+                        <ArrowUpIcon className="size-4" />
+                      </Button>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.88 }}
+                      initial={{ opacity: 0, scale: 0.88 }}
+                      key="voice"
+                      transition={{
+                        damping: 24,
+                        stiffness: 420,
+                        type: "spring",
+                      }}
+                    >
+                      <Button
+                        aria-label={
+                          isListening
+                            ? "Arrêter la dictée vocale"
+                            : "Dictée vocale"
+                        }
+                        className={cn(
+                          "relative size-8 rounded-full transition-transform active:scale-90",
+                          isListening
+                            ? "bg-destructive/10 text-destructive"
+                            : "text-muted-foreground hover:text-foreground"
+                        )}
+                        disabled={disabled}
+                        onClick={toggleDictation}
+                        size="icon-sm"
+                        title="Dictée vocale"
+                        type="button"
+                        variant="ghost"
+                      >
+                        {isListening ? (
+                          <>
+                            <span
+                              aria-hidden
+                              className="absolute inset-0 animate-ping rounded-full bg-destructive/20"
+                            />
+                            <MicOffIcon className="relative size-4" />
+                          </>
+                        ) : (
+                          <VoiceBarsIcon className="size-4" />
+                        )}
+                      </Button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         </div>
       )}

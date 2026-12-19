@@ -42,7 +42,7 @@ export function MayUpgradeDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader className="items-center text-center sm:items-start sm:text-left">
           <div className="mb-2 flex items-center gap-3">
-            <MayAvatar state="breathing" variant="header" />
+            <MayAvatar mood="coucou" state="breathing" variant="header" />
             <DialogTitle className="text-lg font-semibold">
               {MAY_UPGRADE_TITLE}
             </DialogTitle>

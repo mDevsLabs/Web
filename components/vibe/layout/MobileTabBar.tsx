@@ -251,9 +251,9 @@ export const MobileTabBar: React.FC<MobileTabBarProps> = ({
             )}
           </Link>
 
-          {/* 4. Messages */}
+          {/* 4. Chat */}
           <Link
-            aria-label={`Messages ${unreadMessages > 0 ? `(${unreadMessages} non lus)` : ""}`}
+            aria-label={`Chat ${unreadMessages > 0 ? `(${unreadMessages} non lus)` : ""}`}
             className={`relative flex flex-col items-center justify-center h-full transition-colors touch-manipulation ${
               isMessagesActive
                 ? "text-white"

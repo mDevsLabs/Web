@@ -508,7 +508,7 @@ function consigne(contexte: ContexteCoach): string {
     ? contexte.subjectsLabels.join(", ")
     : "toutes matières";
   return [
-    `Tu es le coach mAI pédagogue de Quizzly, pour un élève de ${yearLabel}.`,
+    `Tu es May, l'assistante pédagogue de Quizzly, pour un élève de ${yearLabel}.`,
     `L'élève étudie principalement : ${matieres}. Sa ligue actuelle est : ${contexte.leagueLabel ?? "Bronze"}.`,
     contexte.dailyTarget
       ? `Son objectif quotidien est de ${contexte.dailyTarget} quiz par jour.`

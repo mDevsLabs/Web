@@ -2,22 +2,24 @@ import "server-only";
 
 import { generateText } from "ai";
 import { and, desc, eq, inArray } from "drizzle-orm";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import type { CanonicalTier } from "@/lib/auth/plan";
 import { planifierReveil } from "@/lib/cron/schedule";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
 import { dbReady } from "@/lib/db/queries/connection";
+import { getUserPreferences } from "@/lib/db/queries/users";
 import { agentRun, agentSchedule } from "@/lib/db/schema";
 import { recordMayAuditEvent } from "@/lib/may/audit";
 import { cancelUserComputerSession } from "@/lib/may/computer/sessions";
 import { buildMayBriefingBrowserTools } from "@/lib/may/computer/tools";
 import {
   MAY_DEFAULT_MAX_PARALLEL_TASKS,
-  MAY_INTERNAL_MODEL_ID,
   type MayCardPart,
   type MayTaskKind,
   mayIdempotencyKey,
 } from "@/lib/may/contracts";
+import { getSharedMemoryContextLines } from "@/lib/may/memory";
 import { dispatchMayNotification } from "@/lib/may/notifications";
 import {
   checkMayQuotaAlertThreshold,
@@ -26,6 +28,7 @@ import {
 import { publishMayRealtimeEvent } from "@/lib/may/realtime";
 import { getMaySettings } from "@/lib/may/settings";
 import { insertIdempotentMayMessage } from "@/lib/may/thread";
+import { composePersonalInstructions } from "@/lib/prompts/personal";
 import { executeMaiSearch } from "@/lib/search/you-client";
 
 /**
@@ -142,6 +145,7 @@ export async function launchMayBackgroundTask(params: {
 
   const db = await dbReady();
   const cleanLabel = params.label.trim().slice(0, 120) || "Tâche May";
+  const mayMainModelId = await getInternalModelId("may_main");
 
   // Si planifiée dans le futur (rappel ou veille)
   if (params.runAt && params.runAt.getTime() > Date.now() + 15_000) {
@@ -157,7 +161,7 @@ export async function launchMayBackgroundTask(params: {
           taskKind: params.kind,
         } as never,
         instructions: params.instructions.slice(0, 4000),
-        modelId: MAY_INTERNAL_MODEL_ID,
+        modelId: mayMainModelId,
         nextDueAt: params.runAt,
         rule: {
           at: params.runAt.toISOString(),
@@ -206,7 +210,7 @@ export async function launchMayBackgroundTask(params: {
       chatId: params.chatId,
       mayTaskKind: params.kind,
       mayTaskLabel: cleanLabel,
-      model: MAY_INTERNAL_MODEL_ID,
+      model: mayMainModelId,
       originChannel: "may",
       startedAt: new Date(),
       status: "running",
@@ -324,15 +328,43 @@ async function executeMayBackgroundTaskRun(params: {
           })
         : undefined;
 
+    const [mayMainModelId, memoryLines, userPrefs] = await Promise.all([
+      getInternalModelId("may_main"),
+      getSharedMemoryContextLines(params.userId).catch(() => []),
+      getUserPreferences(params.userId).catch(() => null),
+    ]);
+    const personalBlock = composePersonalInstructions([
+      {
+        body:
+          userPrefs?.enabled && userPrefs.customInstructions?.trim()
+            ? userPrefs.customInstructions.trim()
+            : null,
+        label:
+          "INSTRUCTIONS PERSONNALISÉES DU COMPTE (onglet Personnalisation)",
+      },
+      {
+        body:
+          memoryLines.length > 0
+            ? memoryLines.map((line, i) => `${i + 1}. ${line}`).join("\n")
+            : null,
+        label: "MÉMOIRE PARTAGÉE",
+      },
+    ]);
+    const taskSystemPrompt = [
+      "Tu es May (féminin, chaleureuse, claire et directe). Produis le résultat concret, structuré et directement exploitable de cette tâche en français. Pour les veilles, tu peux consulter des sites publics en lecture seule sans terminal. Ne révèle aucun identifiant technique ni nom de modèle.",
+      personalBlock,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
     const result = await generateText({
       abortSignal: AbortSignal.timeout(45_000),
-      model: getLanguageModel(MAY_INTERNAL_MODEL_ID, {
+      model: getLanguageModel(mayMainModelId, {
         sessionToken: params.sessionToken,
         userId: params.userId,
       }),
       prompt: `Tâche demandée : ${params.label}\nConsignes : ${params.instructions}${researchContext}`,
-      system:
-        "Tu es May (féminin, chaleureuse, claire et directe). Produis le résultat concret, structuré et directement exploitable de cette tâche en français. Pour les veilles, tu peux consulter des sites publics en lecture seule sans terminal. Ne révèle aucun identifiant technique ni nom de modèle.",
+      system: taskSystemPrompt,
       ...(watchBrowserTools ? { tools: watchBrowserTools } : {}),
     });
 
@@ -340,7 +372,7 @@ async function executeMayBackgroundTaskRun(params: {
       chatId: params.chatId,
       chatMode: "may",
       inputTokens: result.usage?.inputTokens ?? 0,
-      model: MAY_INTERNAL_MODEL_ID,
+      model: mayMainModelId,
       outputTokens: result.usage?.outputTokens ?? 0,
       totalTokens: result.usage?.totalTokens ?? 0,
       userId: params.userId,

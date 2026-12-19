@@ -357,15 +357,15 @@ export function ParcoursQuizzly() {
                     </h1>
                   </div>
 
-                  {/* Mascotte Quizzy décorative en haut à droite */}
+                  {/* Mascotte May décorative en haut à droite */}
                   <div className="q-float relative hidden size-20 shrink-0 sm:block">
                     <Image
-                      alt="Quizzy"
+                      alt="May"
                       className="object-contain"
                       fill
                       priority={chapIndex === 0}
                       sizes="80px"
-                      src="/quizzly/quizzy.webp"
+                      src="/may/avatar-192.webp"
                     />
                   </div>
                 </div>

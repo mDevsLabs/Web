@@ -23,6 +23,11 @@ import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ArrowUpIcon, StopIcon } from "@/components/chat/icons";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
+import {
+  computeMessageGroupPosition,
+  MessageBubbleTail,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
 import { RichContent } from "@/components/vibe/common/RichContent";
 import { makeExcerpt } from "@/components/vibe/common/richTextUtils";
 import { ShareToDMModal } from "@/components/vibe/common/ShareToDMModal";
@@ -712,133 +717,171 @@ export const MAIDrawer: React.FC<MAIDrawerProps> = ({
               </p>
             </motion.div>
           )}
-          {messages.map((msg, msgIdx) => (
-            <div
-              className={`flex flex-col ${msg.sender === "user" ? "items-end" : "items-start"} ${
-                animationsEnabled
-                  ? msg.sender === "assistant"
-                    ? "message-fade-in"
-                    : "animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
-                  : ""
-              }`}
-              key={msg.id}
-            >
-              <div
-                className={`max-w-[85%] rounded-2xl p-3.5 text-sm leading-relaxed ${
-                  msg.sender === "user"
-                    ? "bg-white text-black font-medium"
-                    : "bg-zinc-900 border border-zinc-800 text-zinc-200"
-                }`}
-              >
-                <MaiReasoning
-                  defaultOpen={
-                    msg.sender === "assistant" && msgIdx === messages.length - 1
-                  }
-                  text={msg.reasoning}
-                />
-                {msg.sender === "assistant" ? (
-                  <RichContent
-                    className="leading-relaxed"
-                    content={msg.content}
-                  />
-                ) : (
-                  <div className="whitespace-pre-wrap">{msg.content}</div>
-                )}
+          {(() => {
+            const groupable = messages.map((item) => ({
+              authorKey: item.sender,
+            }));
+            return messages.map((msg, msgIdx) => {
+              const isMe = msg.sender === "user";
+              const groupPosition = computeMessageGroupPosition(
+                groupable,
+                msgIdx
+              );
+              const showTail = shouldShowMessageTail(groupPosition);
+              const groupClass = isMe
+                ? "vibe-msg-grouped-me"
+                : "vibe-msg-grouped-partner";
+              return (
+                <div
+                  className={`flex flex-col ${isMe ? "items-end" : "items-start"} ${
+                    showTail ? "mb-2" : "mb-0.5"
+                  } ${
+                    animationsEnabled
+                      ? msg.sender === "assistant"
+                        ? "message-fade-in"
+                        : "animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+                      : ""
+                  }`}
+                  key={msg.id}
+                >
+                  <div
+                    className={`max-w-[85%] rounded-[20px] px-3.5 py-2.5 text-sm leading-relaxed relative ${groupClass} ${
+                      isMe
+                        ? "bg-[var(--bubble-outgoing)] text-[var(--bubble-outgoing-foreground)] font-medium shadow-sm"
+                        : "bg-zinc-800 text-zinc-100"
+                    }`}
+                    data-group={groupPosition}
+                  >
+                    {showTail && (
+                      <MessageBubbleTail
+                        color={isMe ? "var(--bubble-outgoing)" : "#27272a"}
+                        direction={isMe ? "outgoing" : "incoming"}
+                      />
+                    )}
+                    <div className="relative z-[1]">
+                      <MaiReasoning
+                        defaultOpen={
+                          msg.sender === "assistant" &&
+                          msgIdx === messages.length - 1
+                        }
+                        text={msg.reasoning}
+                      />
+                      {msg.sender === "assistant" ? (
+                        <RichContent
+                          className="leading-relaxed"
+                          content={msg.content}
+                        />
+                      ) : (
+                        <div className="whitespace-pre-wrap">{msg.content}</div>
+                      )}
 
-                {/* Publication mentionnée jointe au message */}
-                {msg.attachment && (
-                  <div className="mt-2.5 p-2 rounded-xl bg-zinc-100 text-zinc-600 border border-zinc-200 flex items-start gap-2">
-                    <FileText className="w-3.5 h-3.5 mt-0.5 shrink-0 text-zinc-500" />
-                    <div className="min-w-0">
-                      <div className="text-[10px] font-bold text-zinc-800 truncate">
-                        Publication de @{msg.attachment.username}
+                      {/* Publication mentionnée jointe au message */}
+                      {msg.attachment && (
+                        <div
+                          className={`mt-2.5 p-2 rounded-xl flex items-start gap-2 ${
+                            isMe
+                              ? "bg-white/15 text-white border border-white/20"
+                              : "bg-zinc-900 text-zinc-200 border border-zinc-700"
+                          }`}
+                        >
+                          <FileText className="w-3.5 h-3.5 mt-0.5 shrink-0 opacity-80" />
+                          <div className="min-w-0">
+                            <div className="text-[10px] font-bold truncate">
+                              Publication de @{msg.attachment.username}
+                            </div>
+                            <p className="text-[10px] leading-snug line-clamp-2">
+                              {msg.attachment.excerpt}…
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Outils utilisés par mAI (chips persistantes, rechargées de l'historique) */}
+                      <MaiToolChips
+                        className="mt-2.5"
+                        toolCalls={
+                          msg.toolCalls?.length
+                            ? msg.toolCalls
+                            : msg.toolResult?.result?.result
+                              ? [
+                                  {
+                                    args: {},
+                                    id: `legacy-${msg.id}`,
+                                    name: msg.toolResult.name || "outil",
+                                    result: msg.toolResult.result,
+                                    status:
+                                      msg.toolResult.result?.success === false
+                                        ? "error"
+                                        : "executed",
+                                  },
+                                ]
+                              : []
+                        }
+                      />
+
+                      {/* Interactive Actions (Copy / Share / Edit / Regenerate) */}
+                      <div
+                        className={`flex items-center gap-2 pt-2 mt-2 border-t text-[10px] font-mono ${isMe ? "border-white/20 text-white/85 justify-end" : "border-zinc-700 text-zinc-400 justify-start"}`}
+                      >
+                        <button
+                          className="hover:underline flex items-center gap-1"
+                          onClick={() =>
+                            navigator.clipboard.writeText(msg.content)
+                          }
+                          type="button"
+                        >
+                          <span>Copier</span>
+                        </button>
+                        <button
+                          className="hover:underline flex items-center gap-1"
+                          onClick={() => setShareMessageText(msg.content)}
+                          type="button"
+                        >
+                          <span>Partager</span>
+                        </button>
+                        {isMe && (
+                          <button
+                            className="hover:underline flex items-center gap-1"
+                            onClick={() => {
+                              setInputValue(msg.content);
+                              inputRef.current?.focus();
+                            }}
+                            type="button"
+                          >
+                            <span>Modifier</span>
+                          </button>
+                        )}
+                        {msg.sender === "assistant" &&
+                          msgIdx === messages.length - 1 &&
+                          !msg.toolResult &&
+                          !(msg.toolCalls && msg.toolCalls.length > 0) && (
+                            <button
+                              className="hover:underline flex items-center gap-1 disabled:opacity-40"
+                              disabled={isRegenerating || isLoading}
+                              onClick={handleRegenerate}
+                              title="Regénérer la réponse"
+                              type="button"
+                            >
+                              {isRegenerating ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <RefreshCw className="w-3 h-3" />
+                              )}
+                              <span>Regénérer</span>
+                            </button>
+                          )}
                       </div>
-                      <p className="text-[10px] leading-snug line-clamp-2">
-                        {msg.attachment.excerpt}…
-                      </p>
                     </div>
                   </div>
-                )}
-
-                {/* Outils utilisés par mAI (chips persistantes, rechargées de l'historique) */}
-                <MaiToolChips
-                  className="mt-2.5"
-                  toolCalls={
-                    msg.toolCalls?.length
-                      ? msg.toolCalls
-                      : msg.toolResult?.result?.result
-                        ? [
-                            {
-                              args: {},
-                              id: `legacy-${msg.id}`,
-                              name: msg.toolResult.name || "outil",
-                              result: msg.toolResult.result,
-                              status:
-                                msg.toolResult.result?.success === false
-                                  ? "error"
-                                  : "executed",
-                            },
-                          ]
-                        : []
-                  }
-                />
-
-                {/* Interactive Actions (Copy / Share / Edit / Regenerate) */}
-                <div
-                  className={`flex items-center gap-2 pt-2 mt-2 border-t text-[10px] font-mono ${msg.sender === "user" ? "border-zinc-200 text-zinc-600 justify-end" : "border-zinc-800 text-zinc-400 justify-start"}`}
-                >
-                  <button
-                    className="hover:underline flex items-center gap-1"
-                    onClick={() => navigator.clipboard.writeText(msg.content)}
-                    type="button"
-                  >
-                    <span>Copier</span>
-                  </button>
-                  <button
-                    className="hover:underline flex items-center gap-1"
-                    onClick={() => setShareMessageText(msg.content)}
-                    type="button"
-                  >
-                    <span>Partager</span>
-                  </button>
-                  {msg.sender === "user" && (
-                    <button
-                      className="hover:underline flex items-center gap-1"
-                      onClick={() => {
-                        setInputValue(msg.content);
-                        inputRef.current?.focus();
-                      }}
-                      type="button"
-                    >
-                      <span>Modifier</span>
-                    </button>
+                  {showTail && (
+                    <span className="text-[10px] text-zinc-500 mt-1 px-1 font-mono">
+                      {msg.timestamp}
+                    </span>
                   )}
-                  {msg.sender === "assistant" &&
-                    msgIdx === messages.length - 1 &&
-                    !msg.toolResult &&
-                    !(msg.toolCalls && msg.toolCalls.length > 0) && (
-                      <button
-                        className="hover:underline flex items-center gap-1 disabled:opacity-40"
-                        disabled={isRegenerating || isLoading}
-                        onClick={handleRegenerate}
-                        title="Regénérer la réponse"
-                        type="button"
-                      >
-                        {isRegenerating ? (
-                          <Loader2 className="w-3 h-3 animate-spin" />
-                        ) : (
-                          <RefreshCw className="w-3 h-3" />
-                        )}
-                        <span>Regénérer</span>
-                      </button>
-                    )}
                 </div>
-              </div>
-              <span className="text-[10px] text-zinc-600 mt-1 px-1 font-mono">
-                {msg.timestamp}
-              </span>
-            </div>
-          ))}
+              );
+            });
+          })()}
 
           {isLoading && (
             <div className="flex items-center gap-3 p-1">

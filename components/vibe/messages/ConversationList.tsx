@@ -10,7 +10,7 @@ import {
   BookOpenIcon as BookOpen,
   Loader2Icon as Loader2,
   LockIcon as Lock,
-  MailIcon as Mail,
+  MessageCircleIcon as MessageCircle,
   SearchIcon as Search,
   UsersIcon as Users,
   XIcon as X,
@@ -76,7 +76,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
       {/* Header */}
       <div className="vibe-chat-sidebar-header p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h1 className="text-base font-bold tracking-tight">Messages</h1>
+          <h1 className="text-base font-bold tracking-tight">Chat</h1>
         </div>
         <div className="flex items-center gap-1.5">
           <button
@@ -184,7 +184,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
           </div>
         ) : conversations.length === 0 ? (
           <div className="p-8 text-center text-zinc-500 space-y-2">
-            <Mail className="w-8 h-8 mx-auto text-zinc-400 vibe-dark:text-zinc-700" />
+            <MessageCircle className="w-8 h-8 mx-auto text-zinc-400 vibe-dark:text-zinc-700" />
             <p className="text-xs">Aucun message direct pour le moment.</p>
             <p className="text-[11px] text-zinc-400 vibe-dark:text-zinc-600">
               Recherchez un utilisateur ci-dessus pour engager la conversation.

@@ -11,23 +11,24 @@ function readRepoFile(relPath: string): string {
 describe("Page Tarifs (/site/pricing)", () => {
   const pricingSource = readRepoFile("app/(chat)/site/pricing/page.tsx");
 
-  it("affiche les quotas hebdomadaires mAI Web, requêtes API et autres quotas attendus", () => {
-    expect(pricingSource).toContain("10 000 000 tokens / semaine");
-    expect(pricingSource).toContain("20 000 000 tokens / semaine");
-    expect(pricingSource).toContain("30 000 000 tokens / semaine");
-    expect(pricingSource).toContain("50 000 000 tokens / semaine");
-    expect(pricingSource).toContain("500 requêtes / semaine");
-
-    // Les autres quotas restent intacts
-    expect(pricingSource).toContain("Stockage Cloud");
-    expect(pricingSource).toContain("Quota Images");
-    expect(pricingSource).toContain("Quota Audio (TTS)");
-    expect(pricingSource).toContain("Plugins &amp; MCP");
-    expect(pricingSource).toContain("Agents");
-    expect(pricingSource).toContain("Vibe");
+  it("affiche les quotas hebdomadaires mAI Web dérivés de TIER_LIMITS et les autres quotas attendus", () => {
+    expect(pricingSource).toContain("TIER_LIMITS");
     expect(pricingSource).toContain(
-      "Accès prioritaire aux nouvelles fonctionnalités"
+      "formatTokenCount(limits.chatWeeklyTokens)"
     );
+    expect(pricingSource).toContain(
+      "formatTokenCount(limits.speechWeeklyTokens)"
+    );
+    expect(pricingSource).toContain("tokens / semaine");
+
+    // Les autres quotas restent présents
+    expect(pricingSource).toContain("Stockage cloud");
+    expect(pricingSource).toContain("Images");
+    expect(pricingSource).toContain("Audio");
+    expect(pricingSource).toContain("Plugins et MCP");
+    expect(pricingSource).toContain("Agents personnalisés");
+    expect(pricingSource).toContain("Vibe");
+    expect(pricingSource).toContain("Accès prioritaire aux nouveautés");
   });
 
   it("intègre le panneau de paiement et la célébration directement dans /site/pricing sans lien #upgrade-code", () => {
@@ -38,14 +39,12 @@ describe("Page Tarifs (/site/pricing)", () => {
   });
 
   it("présente Plugins & MCP comme inclus dans tous les forfaits", () => {
-    expect(pricingSource).toContain(
-      'pluginsMCP: "Inclus pour tous les forfaits"'
-    );
+    expect(pricingSource).toContain('pluginsMCP: "Inclus"');
     const plansBlock = pricingSource.slice(
-      pricingSource.indexOf("const PLANS"),
-      pricingSource.indexOf("function PricingContent")
+      pricingSource.indexOf("const PLAN_META"),
+      pricingSource.indexOf("const PLANS =")
     );
-    const paidSection = plansBlock.slice(plansBlock.indexOf('id: "plus"'));
+    const paidSection = plansBlock.slice(plansBlock.indexOf("plus: {"));
     expect(paidSection).not.toContain("pluginsMCP");
 
     const publicPricingSource = readRepoFile("apps/site/app/pricing/page.tsx");

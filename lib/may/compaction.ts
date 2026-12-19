@@ -2,6 +2,7 @@ import "server-only";
 
 import { generateText } from "ai";
 import { and, asc, eq, gt } from "drizzle-orm";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
 import { dbReady } from "@/lib/db/queries/connection";
@@ -10,7 +11,6 @@ import {
   extractSearchTextFromParts,
   MAY_COMPACTION_KEEP_RECENT,
   MAY_COMPACTION_TRIGGER_MESSAGES,
-  MAY_INTERNAL_MODEL_ID,
 } from "@/lib/may/contracts";
 
 /**
@@ -120,9 +120,10 @@ export async function ensureMayCompactionUpToDate(params: {
       : "";
 
   try {
+    const mayMainModelId = await getInternalModelId("may_main");
     const result = await generateText({
       abortSignal: AbortSignal.timeout(18_000),
-      model: getLanguageModel(MAY_INTERNAL_MODEL_ID, {
+      model: getLanguageModel(mayMainModelId, {
         sessionToken: params.sessionToken,
         userId: params.userId,
       }),
@@ -135,7 +136,7 @@ export async function ensureMayCompactionUpToDate(params: {
       chatId: params.chatId,
       chatMode: "may",
       inputTokens: result.usage?.inputTokens ?? 0,
-      model: MAY_INTERNAL_MODEL_ID,
+      model: mayMainModelId,
       outputTokens: result.usage?.outputTokens ?? 0,
       totalTokens: result.usage?.totalTokens ?? 0,
       userId: params.userId,

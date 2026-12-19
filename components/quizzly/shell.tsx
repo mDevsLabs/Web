@@ -125,7 +125,7 @@ const LIENS: {
   { href: "/quizzly/ligues", icone: TrophyIcon, label: "Ligues" },
   { href: "/quizzly/amis", icone: UsersIcon, label: "Amis" },
   { href: "/quizzly/classe", icone: GraduationCapIcon, label: "Classe" },
-  { href: "/quizzly/coach", icone: SparklesIcon, label: "Coach" },
+  { href: "/quizzly/coach", icone: SparklesIcon, label: "May" },
   { href: "/quizzly/quetes", icone: FlagIcon, label: "Quêtes" },
   { href: "/quizzly/boutique", icone: StoreIcon, label: "Boutique" },
   { href: "/quizzly/profil", icone: UserIcon, label: "Profil" },

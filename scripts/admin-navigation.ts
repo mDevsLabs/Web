@@ -223,6 +223,18 @@ export const ADMIN_COMMANDS: readonly AdminCommandDef[] = [
     description:
       "Superviser la VM partagée, l'occupation disque, la file et les incidents",
   },
+  {
+    id: "24",
+    group: "Modèles",
+    cmd: "modeles internes",
+    flag: "--internal-models",
+    flagAliases: ["--hidden-models"],
+    aliases: ["internes", "modeles-caches", "hidden-models", "internal-models"],
+    label: "Modèles internes masqués (Search / May / Pages / Site)",
+    description:
+      "Configurer les ID OpenRouter stockés en base pour les IA sans sélecteur",
+    usage: "[set <cle> <openrouter_id> | reset <cle>]",
+  },
 ];
 
 function normalize(value: string): string {

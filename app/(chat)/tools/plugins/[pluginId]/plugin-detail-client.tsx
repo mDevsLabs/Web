@@ -477,14 +477,13 @@ export default function PluginDetailClient({
                   <LockIcon className="mt-0.5 size-4 shrink-0 text-warning" />
                   <div className="min-w-0 space-y-1">
                     <p className="font-medium">
-                      Coffre de secrets non configuré sur cette instance
+                      Connexion sécurisée temporairement indisponible
                     </p>
                     <p className="text-muted-foreground leading-6">
-                      Les jetons {connector.label} ne peuvent être ni scellés ni
-                      stockés. L'administrateur doit poser la variable
-                      d'environnement <code>MCP_ENCRYPTION_KEY</code> sur le
-                      serveur, puis redémarrer l'application. Aucune connexion
-                      n'est possible d'ici là.
+                      Les accès {connector.label} ne peuvent pas encore être
+                      enregistrés en toute sécurité. Un administrateur doit
+                      finaliser la configuration de sécurité avant toute
+                      connexion.
                     </p>
                   </div>
                 </div>

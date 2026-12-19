@@ -48,7 +48,8 @@ describe("contrat d'intégration du jeu Blackline", () => {
     // `unmount` est le pendant de `mount`. Sans lui, l'hôte ne peut que
     // retirer la balise <script> : la boucle de rendu continue de tourner
     // et le contexte WebGL n'est jamais relâché.
-    expect(source).toContain("unmount: unmountBlackline");
+    expect(source).toContain("unmount: unmountWithNativeCleanup");
+    expect(source).toContain("unmountBlackline()");
   });
 
   it("l'hôte démonte le jeu en quittant la page", () => {

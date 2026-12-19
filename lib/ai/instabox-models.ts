@@ -29,6 +29,7 @@ import { maiModelsList } from "@/lib/site/mai-models";
  */
 
 export const INSTABOX_CATALOG_TTL_MS = 120_000;
+const INSTABOX_ERROR_COOLDOWN_MS = 60_000;
 const INSTABOX_FETCH_TIMEOUT_MS = 5000;
 
 export type InstaboxRawModel = {
@@ -43,6 +44,7 @@ type CachedList = {
 };
 
 let cachedList: CachedList | null = null;
+let failedUntil = 0;
 let inFlightList: Promise<InstaboxRawModel[] | null> | null = null;
 
 // Index insensible à la casse -> identifiant exact exposé par Instabox.
@@ -81,6 +83,7 @@ export function resolveRegisteredInstaboxModelId(
 
 export function resetInstaboxCatalogCache(): void {
   cachedList = null;
+  failedUntil = 0;
   inFlightList = null;
   registeredInstaboxIds.clear();
 }
@@ -96,6 +99,9 @@ export async function fetchLiveInstaboxModels(options?: {
   const now = Date.now();
   if (!options?.forceRefresh && cachedList && now < cachedList.expiresAt) {
     return cachedList.models;
+  }
+  if (!options?.forceRefresh && failedUntil > now) {
+    return cachedList?.models ?? null;
   }
 
   if (!options?.forceRefresh && inFlightList) {
@@ -131,17 +137,24 @@ export async function fetchLiveInstaboxModels(options?: {
         });
       }
 
+      failedUntil = 0;
       cachedList = {
         expiresAt: Date.now() + INSTABOX_CATALOG_TTL_MS,
         models,
       };
       return models;
     } catch (error) {
-      console.warn(
-        `[instabox] Impossible de lire GET /v1/models : ${
-          error instanceof Error ? error.message : String(error)
-        }`
-      );
+      // Cache négatif court : évite de relancer un timeout de 5 s et de saturer les logs
+      // tant que le tunnel Instabox reste inaccessible.
+      const wasCoolingDown = failedUntil > Date.now();
+      failedUntil = Date.now() + INSTABOX_ERROR_COOLDOWN_MS;
+      if (!wasCoolingDown) {
+        console.warn(
+          `[instabox] Impossible de lire GET /v1/models : ${
+            error instanceof Error ? error.message : String(error)
+          }`
+        );
+      }
       return cachedList?.models ?? null;
     } finally {
       inFlightList = null;

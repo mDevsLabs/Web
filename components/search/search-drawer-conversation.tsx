@@ -23,11 +23,9 @@ import {
   AnswerReasoning,
   SummarySources,
 } from "@/components/search/search-summary-card";
-import { formatModelName } from "@/lib/ai/models";
 import {
   collectCitedSourceIndices,
   formatSummarySourceCitations,
-  MAI_SEARCH_SUMMARY_MODEL_ID,
   type SummarySource,
 } from "@/lib/search/summary-stream";
 
@@ -145,24 +143,11 @@ export function SearchDrawerConversation({
               </button>
             </div>
 
-            {/* Sous-en-tête : Modèle souverain imposé & Indicateur outil unique de recherche web */}
-            <div className="flex items-center justify-between px-3.5 py-2 bg-muted/10 border-b border-border/40 gap-2">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-[11px] font-medium text-muted-foreground shrink-0">
-                  Modèle :
-                </span>
-                <span className="chip text-[11px] py-0.5 px-2 bg-primary/10 text-primary font-medium truncate">
-                  {
-                    formatModelName(
-                      targetConversation.modelId || MAI_SEARCH_SUMMARY_MODEL_ID
-                    ).name
-                  }
-                </span>
-              </div>
-
+            {/* Sous-en-tête : Indicateur outil unique de recherche web */}
+            <div className="flex items-center justify-end px-3.5 py-2 bg-muted/10 border-b border-border/40 gap-2">
               <div
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-medium shrink-0 ring-1 ring-primary/20"
-                title="Ce modèle dispose de mAI Search pour vérifier et compléter les informations en direct."
+                title="Cet assistant dispose de mAI Search pour vérifier et compléter les informations en direct."
               >
                 <GlobeIcon className="size-3" />
                 <span>mAI Search actif</span>

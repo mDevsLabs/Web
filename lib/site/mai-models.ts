@@ -49,7 +49,7 @@ export const maiModelsList: MAIModelDetail[] = [
     cloudAccess: "paid",
     contextWindow: 1_000_000,
     description:
-      "Fleuron cloud de la génération mAI-3 : conçu pour les tâches complexes, le raisonnement approfondi, l'ingénierie logicielle de pointe, la vision et les appels d'outils sur un contexte de 1 million de tokens.",
+      "Modèle cloud principal de la génération mAI-3 : conçu pour les tâches complexes, le raisonnement approfondi, l'ingénierie logicielle, la vision et les appels d'outils sur un contexte de 1 million de tokens.",
     id: "mai-3-opal",
     license: "Propriétaire",
     maxOutputTokens: 256_000,
@@ -488,7 +488,7 @@ export const maiModelsList: MAIModelDetail[] = [
     releaseDate: "2026-07-22",
     status: "active",
     tagline:
-      "Le top tier de la famille mAI-1.2. Performances maximales, vision et raisonnement avancé.",
+      "Modèle avancé de la série mAI-1.2. Vision multimodale et raisonnement approfondi.",
     version: "1.2.0",
     vision: true,
   },
@@ -520,7 +520,7 @@ export const maiModelsList: MAIModelDetail[] = [
     releaseDate: "2026-07-22",
     status: "active",
     tagline:
-      "Le sweet spot parfait entre vitesse et intelligence élevée. Équilibré et fluide.",
+      "Modèle équilibré entre vitesse et capacité d'analyse. Fluide au quotidien.",
     version: "1.2.0",
     vision: false,
   },

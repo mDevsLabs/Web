@@ -197,6 +197,7 @@ describe("IPC desktop:launch-mai-code et séparation de trustedSender", () => {
       const electronMock = {
         app: {
           commandLine: { appendSwitch: vi.fn() },
+          disableHardwareAcceleration: vi.fn(),
           getPath: () => tempDir!,
           getVersion: () => "0.9.8",
           isPackaged: true,

@@ -331,7 +331,7 @@ export async function POST(request: Request) {
     }
     if (!pret.ok) {
       return errorResponse("invalid_request", {
-        message: "Le coach n'a pas pu préparer cette demande.",
+        message: "May n'a pas pu préparer cette demande.",
       });
     }
     const memoryString = memoryContext ? joinMemoryBlocks(memoryContext) : null;

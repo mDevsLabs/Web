@@ -3,7 +3,6 @@
 import { FileTextIcon } from "@mdevs/icons/files/file-text";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import useSWR from "swr";
-import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -23,13 +22,12 @@ import { fetcher } from "@/lib/utils";
 
 type Preferences = {
   pagesDefaultFont?: string | null;
-  pagesDefaultModel?: string | null;
   pagesDefaultPrompt?: string;
 };
 
 /**
- * Défauts des pages. Le modèle et la consigne sont copiés à la création :
- * une page déjà ouverte les garde. La police est un réglage de lecture du
+ * Défauts des pages. La consigne est copiée à la création :
+ * une page déjà ouverte la garde. La police est un réglage de lecture du
  * compte, appliqué au texte sans marque de toutes les pages.
  */
 export function PagesSettingsSection() {
@@ -38,7 +36,6 @@ export function PagesSettingsSection() {
     fetcher,
     { dedupingInterval: 15_000 }
   );
-  const [modelId, setModelId] = useState<string | null>(null);
   const [prompt, setPrompt] = useState("");
   const [font, setFont] = useState<PageFont>("sans");
 
@@ -46,7 +43,6 @@ export function PagesSettingsSection() {
     if (!data) {
       return;
     }
-    setModelId(data.pagesDefaultModel?.trim() || null);
     setPrompt(data.pagesDefaultPrompt ?? "");
     setFont(normalizePageFont(data.pagesDefaultFont));
   }, [data]);
@@ -54,15 +50,13 @@ export function PagesSettingsSection() {
   const values = useMemo(
     () => ({
       pagesDefaultFont: font,
-      pagesDefaultModel: modelId,
       pagesDefaultPrompt: prompt,
     }),
-    [font, modelId, prompt]
+    [font, prompt]
   );
 
   const apply = useCallback((etat: typeof values) => {
     setFont(etat.pagesDefaultFont);
-    setModelId(etat.pagesDefaultModel);
     setPrompt(etat.pagesDefaultPrompt);
   }, []);
 
@@ -76,7 +70,6 @@ export function PagesSettingsSection() {
       const reponse = await fetch("/api/user/preferences", {
         body: JSON.stringify({
           pagesDefaultFont: etat.pagesDefaultFont,
-          pagesDefaultModel: etat.pagesDefaultModel,
           pagesDefaultPrompt: etat.pagesDefaultPrompt,
         }),
         headers: { "Content-Type": "application/json" },
@@ -104,7 +97,7 @@ export function PagesSettingsSection() {
               Pages
             </h3>
             <p className="text-xs text-muted-foreground">
-              Modèle, consigne et police de lecture
+              Consigne et police de lecture
             </p>
           </div>
         </div>
@@ -114,9 +107,9 @@ export function PagesSettingsSection() {
       </div>
       <div className="surface-card flex flex-col gap-4 p-5">
         <p className="text-xs text-muted-foreground">
-          Le modèle et la consigne sont copiés à la création d'une page. Une
-          page déjà écrite les garde. La police s'applique tout de suite au
-          texte qui n'a pas la sienne.
+          La consigne est copiée à la création d'une page. Une page déjà écrite
+          la garde. La police s'applique tout de suite au texte qui n'a pas la
+          sienne.
         </p>
         <div className="flex flex-col gap-1.5">
           <Label
@@ -144,20 +137,6 @@ export function PagesSettingsSection() {
               ))}
             </SelectContent>
           </Select>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-            Modèle
-          </span>
-          <ModelSelectorCompact
-            allowEmpty
-            emptyLabel="Modèle du compte"
-            fallbackToFirst={false}
-            onEmptySelect={() => setModelId(null)}
-            onModelChange={setModelId}
-            selectedModelId={modelId ?? ""}
-            source="chat"
-          />
         </div>
         <label className="flex flex-col gap-1.5" htmlFor="pages-default-prompt">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">

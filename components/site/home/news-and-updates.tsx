@@ -4,114 +4,90 @@ import {
   ArrowRightIcon as ArrowRight,
   CalendarIcon as Calendar,
 } from "@mdevs/icons";
-import { motion } from "motion/react";
 import Link from "@/components/site/router";
 import { NewsMedia } from "@/components/site/ui/media";
 import type { NewsArticle } from "@/lib/site/news";
 
+function formatDateFr(dateStr: string): string {
+  if (!dateStr || dateStr.split("-").length !== 3) return dateStr;
+  const [year, month, day] = dateStr.split("-");
+  return `${day}/${month}/${year}`;
+}
+
 export function NewsAndUpdates({ news }: { news: NewsArticle[] }) {
-  // Get top 3 news articles
   const latestNews = news.slice(0, 3);
 
   return (
-    <section className="w-full py-6 md:py-10">
-      <motion.div
-        className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4"
-        initial={{ opacity: 0, y: 15 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        viewport={{ amount: 0.1, once: true }}
-        whileInView={{ opacity: 1, y: 0 }}
-      >
-        <div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black italic tracking-tighter uppercase text-slate-900">
-            Activité{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 to-zinc-900">
-              Récente
-            </span>
+    <section aria-labelledby="recent-news-heading" className="w-full space-y-6">
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="space-y-1.5">
+          <h2
+            className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl"
+            id="recent-news-heading"
+          >
+            Dernières actualités
           </h2>
-          <p className="text-slate-500 text-sm sm:text-base font-light mt-1 max-w-xl">
-            Découvrez les trois derniers articles et annonces publiés par
-            l&apos;équipe mDevsLabs.
+          <p className="max-w-2xl text-sm text-zinc-600 sm:text-base">
+            Les trois publications les plus récentes de l&apos;équipe mDevsLabs.
           </p>
         </div>
 
         <Link
-          className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/70 backdrop-blur-sm border border-slate-200 hover:border-zinc-300 text-slate-900 text-sm font-bold transition-all shadow-xs w-fit"
+          className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 py-2 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-50"
           href="/news"
         >
-          Tous les articles
-          <ArrowRight className="w-4 h-4 text-zinc-900 group-hover:translate-x-1 transition-transform" />
+          Tout voir
+          <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </Link>
-      </motion.div>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
         {latestNews.length > 0 ? (
-          latestNews.map((article, index) => (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+          latestNews.map((article) => (
+            <Link
+              className="group flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-400"
+              href={`/news/${article.slug}`}
               key={article.slug}
-              transition={{
-                delay: index * 0.08,
-                duration: 0.4,
-                ease: "easeOut",
-              }}
-              viewport={{ amount: 0.1, once: true }}
-              whileHover={{ transition: { duration: 0.2 }, y: -4 }}
-              whileInView={{ opacity: 1, y: 0 }}
             >
-              <Link
-                className="group flex flex-col justify-between h-full bg-white/60 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-6 hover:border-zinc-300 transition-colors duration-200 shadow-xs"
-                href={`/news/${article.slug}`}
-              >
-                <div>
-                  {article.image && (
-                    <div className="relative h-36 sm:h-40 mb-4 rounded-2xl overflow-hidden bg-slate-100">
-                      <NewsMedia
-                        alt={article.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        fill
-                        kind={article.imageType}
-                        src={article.image}
-                      />
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-700/10 text-zinc-800">
-                      {article.category || article.label || "Article"}
-                    </span>
-                    {article.pinned && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-800">
-                        Épinglé
-                      </span>
-                    )}
-                    <span className="text-xs text-slate-400 font-medium flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {article.date}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-black text-slate-900 group-hover:text-zinc-900 transition-colors mb-2 line-clamp-2 leading-snug">
-                    {article.title}
-                  </h3>
-
-                  <p className="text-slate-600 text-xs sm:text-sm line-clamp-3 leading-relaxed font-normal mb-5">
-                    {article.description}
-                  </p>
+              <div>
+                <div className="relative mb-4 h-40 overflow-hidden rounded-xl border border-zinc-100 bg-zinc-100">
+                  <NewsMedia
+                    alt={article.title}
+                    className="h-full w-full object-cover"
+                    fill
+                    kind={article.imageType}
+                    src={article.image || "/site/logo.png"}
+                  />
                 </div>
 
-                <div className="pt-3.5 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-slate-900 group-hover:text-zinc-900 transition-colors">
-                  <span>Lire l&apos;article</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600">
+                  <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-medium text-zinc-800">
+                    {article.category || article.label || "Article"}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
+                    {formatDateFr(article.date)}
+                  </span>
                 </div>
-              </Link>
-            </motion.div>
+
+                <h3 className="mb-2 line-clamp-2 text-lg font-bold leading-snug text-zinc-950">
+                  {article.title}
+                </h3>
+
+                <p className="mb-4 line-clamp-3 text-sm leading-relaxed text-zinc-600">
+                  {article.description}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-zinc-100 pt-3 text-xs font-semibold text-zinc-950">
+                <span>Lire l&apos;article</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </div>
+            </Link>
           ))
         ) : (
-          <div className="col-span-3 bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl p-8 text-center text-slate-500">
-            <p className="text-sm font-medium">
-              Aucun article publié pour le moment.
-            </p>
+          <div className="col-span-full rounded-2xl border border-zinc-200 bg-white p-8 text-center text-sm text-zinc-600">
+            Aucun article publié pour le moment.
           </div>
         )}
       </div>

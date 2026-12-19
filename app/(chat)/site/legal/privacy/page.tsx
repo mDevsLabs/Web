@@ -1,5 +1,12 @@
 import { ArrowLeftIcon as ArrowLeft } from "@mdevs/icons";
+import type { Metadata } from "next";
 import Link from "@/components/site/router";
+
+export const metadata: Metadata = {
+  description:
+    "Politique de confidentialité de mAI : données utilisées, conservation, cookies et droits des utilisateurs.",
+  title: "Confidentialité",
+};
 
 export default function PrivacyPage() {
   return (
@@ -108,14 +115,12 @@ export default function PrivacyPage() {
               d&apos;origine May. Vous pouvez exporter ou réinitialiser May à
               tout moment indépendamment de votre compte mAI. Concernant
               l&apos;ordinateur de May, chaque utilisateur dispose d&apos;un
-              environnement de travail isolé au sein d&apos;une machine
-              virtuelle partagée de 20 Go hébergée par notre sous-traitant{" "}
-              <strong>Instabox</strong> : l&apos;espace de travail personnel
-              (plafonné à 1 Go, non réservé), les fichiers temporaires et le
-              journal en lecture seule expirent après 7 jours, la navigation est
-              strictement publique (aucun compte connecté ni cookie persistant),
-              et l&apos;espace VM est supprimé immédiatement en cas de retour au
-              forfait Free.
+              environnement de travail isolé dans le cloud : l&apos;espace de
+              travail personnel (plafonné à 1 Go, non réservé), les fichiers
+              temporaires et le journal en lecture seule expirent après 7 jours,
+              la navigation est strictement publique (aucun compte connecté ni
+              cookie persistant), et l&apos;espace personnel est supprimé
+              immédiatement en cas de retour au forfait Free.
             </p>
           </section>
 

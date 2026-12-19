@@ -285,7 +285,7 @@ function SettingsPageInner() {
         return [
           { id: "quizzly-classe", label: "Classe & Niveau" },
           { id: "quizzly-matieres", label: "Matières suivies" },
-          { id: "quizzly-coach", label: "Coach mAI" },
+          { id: "quizzly-coach", label: "May" },
           { id: "quizzly-audio", label: "Sons & Rythme" },
           { id: "quizzly-quetes", label: "Série & Rappels" },
         ];

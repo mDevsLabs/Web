@@ -435,7 +435,7 @@ export function MessagesHeaderAndThread(props: any) {
             {/* Messages Thread */}
             <div
               ref={threadRef}
-              className="vibe-chat-thread relative flex-1 p-4 space-y-3 overflow-y-auto"
+              className="vibe-chat-thread relative flex-1 p-4 space-y-0.5 overflow-y-auto"
               style={{
                 background: chatBackgroundTheme === 'default'? undefined: _chatBg?.style,
                 maxHeight: 'calc(100dvh - 140px - var(--vibe-kb-offset, 0px))',
@@ -490,8 +490,26 @@ export function MessagesHeaderAndThread(props: any) {
                   </div>
                 );
               })()}
-              {messages.map((m: any) => {
+              {messages.map((m: any, index: number) => {
                 const isMe = user && (String(m.sender_id) === String(user.id) || m.sender_username === user.username);
+                const authorKey = String(m.sender_id ?? m.sender_username ?? '');
+                const prevM = index > 0 ? messages[index - 1] : null;
+                const nextM = index < messages.length - 1 ? messages[index + 1] : null;
+                const sameAuthorWindow = (other: any) => {
+                  if (!other) return false;
+                  const otherKey = String(other.sender_id ?? other.sender_username ?? '');
+                  if (otherKey !== authorKey) return false;
+                  const t1 = Date.parse(other.created_at);
+                  const t2 = Date.parse(m.created_at);
+                  if (!Number.isFinite(t1) || !Number.isFinite(t2)) return true;
+                  return Math.abs(t2 - t1) <= 5 * 60_000;
+                };
+                const joinsPrev = sameAuthorWindow(prevM);
+                const joinsNext = sameAuthorWindow(nextM);
+                const groupPosition =
+                  joinsPrev && joinsNext ? 'middle' : joinsPrev ? 'last' : joinsNext ? 'first' : 'single';
+                const showTail = groupPosition === 'single' || groupPosition === 'last';
+                const isGroupStart = groupPosition === 'single' || groupPosition === 'first';
                 // Contenu riche (HTML de l'éditeur) ou texte brut historique
                 const richMsg = isRichHtml(m.content);
                 const plainSrc = richMsg? htmlToPlainText(m.content): m.content;
@@ -526,9 +544,9 @@ export function MessagesHeaderAndThread(props: any) {
                         </span>
                       </div>
                     )}
-                    {/* Groupe: nom de l'expéditeur au-dessus des bulles des autres */}
-                    {isGroupConv &&!isMe && (
-                      <span className="text-[10px] font-bold text-zinc-500 px-1 mb-0.5">
+                    {/* Groupe: nom de l'expéditeur au début d'une rafale des autres */}
+                    {isGroupConv &&!isMe && isGroupStart && (
+                      <span className="text-[10px] font-bold text-zinc-500 px-1 mb-0.5 mt-1 block">
                         @{m.sender_username || 'membre'}
                       </span>
                     )}
@@ -548,7 +566,7 @@ export function MessagesHeaderAndThread(props: any) {
                       if (el) messageRefs.current.set(String(m.id), el);
                       else messageRefs.current.delete(String(m.id));
                     }}
-                    className={`flex flex-col ${isMe? 'items-end': 'items-start'} relative my-1 group ${matchesSearch? 'rounded-2xl ring-1 ring-yellow-400/60': ''} ${highlightedMessageId === String(m.id)? 'rounded-2xl ring-2 ring-zinc-400/70 bg-zinc-500/10 px-1': ''} ${animationsEnabled? 'animate-messageIn': ''}`}
+                    className={`flex flex-col ${isMe? 'items-end': 'items-start'} relative ${showTail ? 'mb-1.5' : 'mb-0.5'} group ${matchesSearch? 'rounded-2xl ring-1 ring-yellow-400/60': ''} ${highlightedMessageId === String(m.id)? 'rounded-2xl ring-2 ring-zinc-400/70 bg-zinc-500/10 px-1': ''} ${animationsEnabled? 'animate-messageIn': ''}`}
                   >
                     {/* Ligne de message avec le bouton d'actions parfaitement aligné */}
                     <div className={`flex items-center gap-1.5 max-w-[85%] sm:max-w-[75%] ${isMe? 'flex-row-reverse': 'flex-row'}`}>
@@ -595,17 +613,19 @@ export function MessagesHeaderAndThread(props: any) {
                         </div>
                       ): (
                         <div
+                          data-group={groupPosition}
                           style={
                             isMe && currentThemeConfig.id!== 'monochrome'
 ? {
                                   background: currentThemeConfig.gradient,
                                   border: currentThemeConfig.border,
-                                }
+                                  '--vibe-bubble-tail-color': currentThemeConfig.tailColor,
+                                } as React.CSSProperties
 : undefined
                           }
-                          className={`p-3 text-xs leading-relaxed relative shadow-sm min-w-[70px] ${
+                          className={`px-3.5 py-2.5 text-xs leading-relaxed relative shadow-sm min-w-[48px] ${
                             isMe
-? `${currentShapeConfig.meRadius} ${
+? `vibe-msg-grouped-me ${currentShapeConfig.meRadius} ${
                                   currentThemeConfig.id === 'monochrome'
 ? 'vibe-msg-bubble-me-mono'
 : currentThemeConfig.textColor === 'light'
@@ -614,9 +634,25 @@ export function MessagesHeaderAndThread(props: any) {
 ? 'vibe-msg-text-dark'
 : 'vibe-msg-text-adaptive'
                                 } font-medium`
-: `${currentShapeConfig.partnerRadius} vibe-msg-bubble-partner`
+: `vibe-msg-grouped-partner ${currentShapeConfig.partnerRadius} vibe-msg-bubble-partner`
                           }`}
                         >
+                          {showTail && (
+                            <svg
+                              aria-hidden="true"
+                              className={`vibe-msg-tail ${isMe ? 'vibe-msg-tail-out' : 'vibe-msg-tail-in'}`}
+                              fill="currentColor"
+                              style={
+                                isMe && currentThemeConfig.id !== 'monochrome' && currentThemeConfig.tailColor
+                                  ? { color: currentThemeConfig.tailColor }
+                                  : undefined
+                              }
+                              viewBox="0 0 20 20"
+                            >
+                              <path d="M0 0 H14 V10 C14 14.5 15.8 18.2 19.6 19.6 C14.5 20.1 10.6 18.8 8.2 16.2 C6.2 18.4 3.4 20 0 20 Z" />
+                            </svg>
+                          )}
+                          <div className="relative z-[1]">
                           {/* Attribution d'un message transféré */}
                           {(m as any).forwarded_from?.username && (
                             <p className="text-[10px] font-semibold opacity-70 mb-1.5 flex items-center gap-1">
@@ -721,6 +757,7 @@ export function MessagesHeaderAndThread(props: any) {
                               })}
                             </div>
                           )}
+                          </div>
                         </div>
                       )}
 

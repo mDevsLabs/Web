@@ -24,6 +24,22 @@ const formatDate = (dateStr: string) => {
   return `${day}/${month}/${year}`;
 };
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const article = getNewsArticle(slug);
+  if (!article || article.visibility === "hidden") {
+    return { title: "Article introuvable" };
+  }
+  return {
+    description: article.description,
+    title: article.title,
+  };
+}
+
 export async function generateStaticParams() {
   const articles = getNewsArticles();
   return articles.map((article) => ({
@@ -91,7 +107,7 @@ export default async function ArticlePage({
             </div>
           )}
 
-          <h1 className="mb-5 text-3xl font-black uppercase italic leading-[0.9] tracking-tighter text-slate-900 sm:text-4xl md:text-5xl md:leading-[0.85]">
+          <h1 className="mb-5 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
             {article.title}
           </h1>
 
@@ -174,8 +190,8 @@ export default async function ArticlePage({
                 // sommaire étaient morts (`react-markdown` n'en génère aucun).
                 // `scroll-mt-24` compense la barre de navigation fixe.
                 h1: ({ node: _node, ...props }) => (
-                  <h1
-                    className="mb-4 mt-10 scroll-mt-24 border-b border-black/5 pb-2 text-2xl font-black text-slate-900 md:text-3xl"
+                  <h2
+                    className="mb-4 mt-10 scroll-mt-28 border-b border-zinc-200 pb-2 text-2xl font-bold text-zinc-950"
                     id={headingIdFromChildren(props.children)}
                     {...props}
                   />

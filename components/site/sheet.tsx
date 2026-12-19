@@ -23,7 +23,7 @@ export function Sheet({
 
   return (
     <Drawer
-      className={`!inset-x-0 !bottom-0 !rounded-b-none !rounded-t-sheet !p-0 !gap-0 max-h-[85dvh] md:hidden ${className}`}
+      className={`!inset-x-0 !bottom-0 !rounded-b-none !rounded-t-sheet !p-0 !gap-0 !bg-white !border-t !border-zinc-200 max-h-[85dvh] md:hidden ${className}`}
       closeLabel="Fermer"
       container={portalContainer}
       onOpenChange={onOpenChange}
@@ -31,7 +31,7 @@ export function Sheet({
       side="bottom"
       title={label}
     >
-      <div className="flex-1 overflow-y-auto overscroll-contain pb-safe-sheet pt-2">
+      <div className="flex-1 overflow-y-auto overscroll-contain bg-white pb-safe-sheet pt-2">
         {children}
       </div>
     </Drawer>

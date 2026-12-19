@@ -1,6 +1,5 @@
 "use client";
 
-import { MayAvatar } from "@/components/may/may-avatar";
 import { PillSwitcher } from "@/components/ui/pill-switcher";
 import {
   AGENT_MODE_LABELS,
@@ -37,15 +36,6 @@ export function AgentModeSwitcher({
       className={className}
       items={AGENT_MODES.map((candidate) => ({
         badge: candidate === "may" ? mayUrgentBadge : false,
-        icon:
-          candidate === "may" ? (
-            <MayAvatar
-              alt=""
-              interactive
-              state={mode === "may" ? "breathing" : "idle"}
-              variant="tab"
-            />
-          ) : undefined,
         id: candidate,
         label: AGENT_MODE_LABELS[candidate],
         locked: Boolean(lockedModes?.[candidate]),

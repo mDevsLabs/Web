@@ -27,6 +27,11 @@ import { Shimmer } from "@/components/ai-elements/shimmer";
 import { ArrowUpIcon, StopIcon } from "@/components/chat/icons";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
+import {
+  computeMessageGroupPosition,
+  MessageBubbleTail,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
 import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
 import { RichContent } from "@/components/vibe/common/RichContent";
 import { ShareToDMModal } from "@/components/vibe/common/ShareToDMModal";
@@ -894,196 +899,220 @@ export const MAIStudioPage: React.FC = () => {
                 </p>
               </motion.div>
             )}
-            {messages.map((m, idx) => {
-              const isMe = m.sender === "user";
-              const isCopied = copiedId === m.id;
-              const imageUrl =
-                m.toolCalls?.find((tc) => tc.result?.result?.imageUrl)?.result
-                  ?.result?.imageUrl ||
-                m.toolExecuted?.result?.result?.imageUrl ||
-                null;
+            {(() => {
+              const groupable = messages.map((item) => ({
+                authorKey: item.sender,
+              }));
+              return messages.map((m, idx) => {
+                const isMe = m.sender === "user";
+                const isCopied = copiedId === m.id;
+                const groupPosition = computeMessageGroupPosition(
+                  groupable,
+                  idx
+                );
+                const showTail = shouldShowMessageTail(groupPosition);
+                const imageUrl =
+                  m.toolCalls?.find((tc) => tc.result?.result?.imageUrl)?.result
+                    ?.result?.imageUrl ||
+                  m.toolExecuted?.result?.result?.imageUrl ||
+                  null;
 
-              return (
-                <div
-                  className={`flex flex-col ${isMe ? "items-end" : "items-start"} group ${
-                    animationsEnabled
-                      ? isMe
-                        ? "animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
-                        : "message-fade-in"
-                      : ""
-                  }`}
-                  key={m.id}
-                >
+                return (
                   <div
-                    className={`max-w-[85%] rounded-3xl p-4 text-xs sm:text-sm leading-relaxed relative ${
-                      isMe
-                        ? "bg-white text-black font-medium rounded-tr-sm shadow-lg"
-                        : "bg-zinc-950 border border-zinc-800 text-zinc-100 rounded-tl-sm"
+                    className={`flex flex-col ${isMe ? "items-end" : "items-start"} ${
+                      showTail ? "mb-2" : "mb-0.5"
+                    } group ${
+                      animationsEnabled
+                        ? isMe
+                          ? "animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+                          : "message-fade-in"
+                        : ""
                     }`}
+                    key={m.id}
                   >
-                    {!isMe && (
-                      <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-zinc-900 text-[11px] font-mono text-zinc-400">
-                        <span className="flex items-center gap-1 font-bold text-white">
-                          <Sparkles className="w-3 h-3" />
-                          mAI
-                        </span>
-                        <span>{m.time}</span>
-                      </div>
-                    )}
-
-                    <MaiReasoning
-                      defaultOpen={!isMe && idx === messages.length - 1}
-                      text={m.reasoning}
-                    />
-
-                    <div className="leading-relaxed space-y-2">
-                      <RichContent
-                        className="leading-relaxed"
-                        content={m.content}
-                      />
-                    </div>
-
-                    {/* Outils utilisés par mAI (chips persistantes, rechargées de l'historique) */}
-                    <MaiToolChips className="mt-2.5" toolCalls={m.toolCalls} />
-
-                    {/* Panneau d'approbation utilisateur pour les outils sensibles */}
-                    {m.requiresApproval && pendingTool && (
-                      <div className="mt-3 p-3 rounded-2xl bg-zinc-900 border border-amber-500/40 space-y-2">
-                        <p className="text-[11px] font-mono text-amber-300 uppercase tracking-wide">
-                          Outil sensible: {pendingTool.name}
-                        </p>
-                        <pre className="text-[10px] text-zinc-400 whitespace-pre-wrap break-all max-h-24 overflow-y-auto">
-                          {JSON.stringify(pendingTool.args, null, 2)}
-                        </pre>
-                        <div className="flex items-center gap-2">
-                          <button
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors disabled:opacity-50"
-                            disabled={isApproving}
-                            onClick={() => handleApproveTool(true)}
-                          >
-                            {isApproving ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : (
-                              <Check className="w-3.5 h-3.5" />
-                            )}
-                            Approuver
-                          </button>
-                          <button
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold hover:bg-zinc-700 transition-colors disabled:opacity-50"
-                            disabled={isApproving}
-                            onClick={() => handleApproveTool(false)}
-                          >
-                            <XCircle className="w-3.5 h-3.5" />
-                            Refuser
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Rich Tool Execution Display */}
-                    {imageUrl && (
-                      <div className="mt-3 rounded-2xl overflow-hidden border border-zinc-800">
-                        <img
-                          alt="Génération mAI"
-                          className="w-full max-h-96 object-cover"
-                          src={imageUrl}
-                        />
-                      </div>
-                    )}
-
-                    {/* Interactive Message Actions (Copy / Edit / Share) */}
                     <div
-                      className={`flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-2.5 mt-2 border-t text-[11px] font-mono ${isMe ? "border-zinc-200 text-zinc-600 justify-end" : "border-zinc-900 text-zinc-400 justify-between"}`}
+                      className={`max-w-[85%] rounded-[22px] px-4 py-3 text-xs sm:text-sm leading-relaxed relative ${
+                        isMe
+                          ? "vibe-msg-grouped-me bg-[var(--bubble-outgoing)] text-[var(--bubble-outgoing-foreground)] font-medium shadow-sm"
+                          : "vibe-msg-grouped-partner bg-zinc-800 text-zinc-100"
+                      }`}
+                      data-group={groupPosition}
                     >
-                      <div className="flex items-center gap-2">
-                        <button
-                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
-                          onClick={() => handleCopyText(m.id, m.content)}
-                          title="Copier le texte"
-                          type="button"
-                        >
-                          {isCopied ? (
-                            <Check className="w-3.5 h-3.5 text-green-400" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5" />
-                          )}
-                          <span>{isCopied ? "Copié!" : "Copier"}</span>
-                        </button>
-
-                        <button
-                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
-                          onClick={() => setShareMessageText(m.content)}
-                          title="Partager par message Vibe"
-                          type="button"
-                        >
-                          <Send className="w-3.5 h-3.5" />
-                          <span>Partager</span>
-                        </button>
-
-                        {isMe && (
-                          <button
-                            className="flex items-center gap-1 hover:text-black transition-colors p-1 rounded-md"
-                            onClick={() => handleEditPrompt(m.content)}
-                            title="Modifier le prompt"
-                            type="button"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                            <span>Modifier</span>
-                          </button>
+                      {showTail && (
+                        <MessageBubbleTail
+                          color={isMe ? "var(--bubble-outgoing)" : "#27272a"}
+                          direction={isMe ? "outgoing" : "incoming"}
+                        />
+                      )}
+                      <div className="relative z-[1]">
+                        {!isMe && (
+                          <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-zinc-700/80 text-[11px] font-mono text-zinc-300">
+                            <span className="flex items-center gap-1 font-bold text-white">
+                              <Sparkles className="w-3 h-3" />
+                              mAI
+                            </span>
+                            <span>{m.time}</span>
+                          </div>
                         )}
-                      </div>
 
-                      {!isMe && (
-                        <div className="flex items-center gap-2">
-                          {idx === messages.length - 1 &&
-                            !m.toolExecuted &&
-                            !(m.toolCalls && m.toolCalls.length > 0) && (
+                        <MaiReasoning
+                          defaultOpen={!isMe && idx === messages.length - 1}
+                          text={m.reasoning}
+                        />
+
+                        <div className="leading-relaxed space-y-2">
+                          <RichContent
+                            className="leading-relaxed"
+                            content={m.content}
+                          />
+                        </div>
+
+                        {/* Outils utilisés par mAI (chips persistantes, rechargées de l'historique) */}
+                        <MaiToolChips
+                          className="mt-2.5"
+                          toolCalls={m.toolCalls}
+                        />
+
+                        {/* Panneau d'approbation utilisateur pour les outils sensibles */}
+                        {m.requiresApproval && pendingTool && (
+                          <div className="mt-3 p-3 rounded-2xl bg-zinc-900 border border-amber-500/40 space-y-2">
+                            <p className="text-[11px] font-mono text-amber-300 uppercase tracking-wide">
+                              Outil sensible: {pendingTool.name}
+                            </p>
+                            <pre className="text-[10px] text-zinc-400 whitespace-pre-wrap break-all max-h-24 overflow-y-auto">
+                              {JSON.stringify(pendingTool.args, null, 2)}
+                            </pre>
+                            <div className="flex items-center gap-2">
                               <button
-                                className="flex items-center gap-1 text-zinc-400 hover:text-white transition-colors p-1 disabled:opacity-40"
-                                disabled={
-                                  isRegenerating ||
-                                  isExecuting ||
-                                  Boolean(m.requiresApproval)
-                                }
-                                onClick={handleRegenerate}
-                                title="Regénérer la réponse"
-                                type="button"
+                                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                                disabled={isApproving}
+                                onClick={() => handleApproveTool(true)}
                               >
-                                {isRegenerating ? (
+                                {isApproving ? (
                                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                 ) : (
-                                  <RefreshCw className="w-3.5 h-3.5" />
+                                  <Check className="w-3.5 h-3.5" />
                                 )}
-                                <span>Regénérer</span>
+                                Approuver
+                              </button>
+                              <button
+                                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold hover:bg-zinc-700 transition-colors disabled:opacity-50"
+                                disabled={isApproving}
+                                onClick={() => handleApproveTool(false)}
+                              >
+                                <XCircle className="w-3.5 h-3.5" />
+                                Refuser
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Rich Tool Execution Display */}
+                        {imageUrl && (
+                          <div className="mt-3 rounded-2xl overflow-hidden border border-zinc-700">
+                            <img
+                              alt="Génération mAI"
+                              className="w-full max-h-96 object-cover"
+                              src={imageUrl}
+                            />
+                          </div>
+                        )}
+
+                        {/* Interactive Message Actions (Copy / Edit / Share) */}
+                        <div
+                          className={`flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-2.5 mt-2 border-t text-[11px] font-mono ${isMe ? "border-white/20 text-white/85 justify-end" : "border-zinc-700/80 text-zinc-300 justify-between"}`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <button
+                              className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-white" : "hover:text-white"}`}
+                              onClick={() => handleCopyText(m.id, m.content)}
+                              title="Copier le texte"
+                              type="button"
+                            >
+                              {isCopied ? (
+                                <Check className="w-3.5 h-3.5 text-green-300" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                              <span>{isCopied ? "Copié!" : "Copier"}</span>
+                            </button>
+
+                            <button
+                              className="flex items-center gap-1 transition-colors p-1 rounded-md hover:text-white"
+                              onClick={() => setShareMessageText(m.content)}
+                              title="Partager par message Vibe"
+                              type="button"
+                            >
+                              <Send className="w-3.5 h-3.5" />
+                              <span>Partager</span>
+                            </button>
+
+                            {isMe && (
+                              <button
+                                className="flex items-center gap-1 hover:text-white transition-colors p-1 rounded-md"
+                                onClick={() => handleEditPrompt(m.content)}
+                                title="Modifier le prompt"
+                                type="button"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                                <span>Modifier</span>
                               </button>
                             )}
-                          <button
-                            className="flex items-center gap-1 text-zinc-400 hover:text-white transition-colors p-1"
-                            onClick={() =>
-                              handlePublishAsPost(
-                                m.content,
-                                imageUrl || undefined
-                              )
-                            }
-                            title="Publier sur Vibe"
-                            type="button"
-                          >
-                            <Share2 className="w-3.5 h-3.5" />
-                            <span>Publier sur Vibe</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                          </div>
 
-                  {isMe && (
-                    <span className="text-[10px] text-zinc-500 px-2 mt-1 font-mono">
-                      {m.time}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
+                          {!isMe && (
+                            <div className="flex items-center gap-2">
+                              {idx === messages.length - 1 &&
+                                !m.toolExecuted &&
+                                !(m.toolCalls && m.toolCalls.length > 0) && (
+                                  <button
+                                    className="flex items-center gap-1 text-zinc-300 hover:text-white transition-colors p-1 disabled:opacity-40"
+                                    disabled={
+                                      isRegenerating ||
+                                      isExecuting ||
+                                      Boolean(m.requiresApproval)
+                                    }
+                                    onClick={handleRegenerate}
+                                    title="Regénérer la réponse"
+                                    type="button"
+                                  >
+                                    {isRegenerating ? (
+                                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                    ) : (
+                                      <RefreshCw className="w-3.5 h-3.5" />
+                                    )}
+                                    <span>Regénérer</span>
+                                  </button>
+                                )}
+                              <button
+                                className="flex items-center gap-1 text-zinc-300 hover:text-white transition-colors p-1"
+                                onClick={() =>
+                                  handlePublishAsPost(
+                                    m.content,
+                                    imageUrl || undefined
+                                  )
+                                }
+                                title="Publier sur Vibe"
+                                type="button"
+                              >
+                                <Share2 className="w-3.5 h-3.5" />
+                                <span>Publier sur Vibe</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {isMe && showTail && (
+                      <span className="text-[10px] text-zinc-500 px-2 mt-1 font-mono">
+                        {m.time}
+                      </span>
+                    )}
+                  </div>
+                );
+              });
+            })()}
 
             {isExecuting && (
               <div className="flex items-center gap-3 p-1">

@@ -164,7 +164,7 @@ export function PageSearch({
 
       {showPanel && (
         <div
-          className={`absolute top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-[0_16px_40px_rgba(0,0,0,0.14)] backdrop-blur-xl max-w-[calc(100vw-2rem)] ${
+          className={`absolute top-full z-50 mt-2 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl max-w-[calc(100vw-2rem)] ${
             isNavbar ? "right-0 w-80 sm:w-96" : "left-0 w-full min-w-80"
           }`}
         >

@@ -5,7 +5,6 @@ import {
   BotIcon as Bot,
   CheckCircle2Icon as CheckCircle2,
   CloudIcon as Cloud,
-  GaugeIcon as Gauge,
   ImageIcon,
   KeyRoundIcon as KeyRound,
   SparklesIcon as Sparkles,
@@ -17,7 +16,6 @@ import {
 import { Alert } from "@mdevs/ui/primitives/alert";
 import { Badge } from "@mdevs/ui/primitives/badge";
 import { Button } from "@mdevs/ui/primitives/button";
-import { motion } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useWindowSize } from "react-use";
@@ -25,102 +23,93 @@ import { useAuth } from "@/components/site/auth-provider";
 import { PricingCheckoutPanel } from "@/components/site/pricing/checkout-panel";
 import { DowngradeFreeDialog } from "@/components/site/pricing/downgrade-free-dialog";
 import { UpgradeCelebration } from "@/components/site/pricing/upgrade-celebration";
-import Link from "@/components/site/router";
+import Link, { HostLink } from "@/components/site/router";
 import { getTierRank } from "@/lib/auth/plan";
-import type {
-  BillingProfileInput,
-  PaidPlanSlug,
+import { TIER_KEYS, TIER_LIMITS, type TierKey } from "@/lib/plans/tier-limits";
+import {
+  type BillingProfileInput,
+  type PaidPlanSlug,
+  PLAN_PRICING_SPECS,
 } from "@/lib/site/pricing-checkout";
 
-interface PlanItem {
-  agentsWeb?: string;
-  apiRequests: string;
-  audioTokens: string;
-  badge?: string;
-  cloudStorage: string;
-  dailyImages: string;
-  id: string;
-  isPopular?: boolean;
-  maiTokens: string;
-  mayAccess: string;
-  name: string;
-  periodLabel: string;
-  pluginsMCP?: string;
-  priceDisplay: string;
-  priceSecondary: string;
-  priorityFeatures?: string;
-  subtitle: string;
-  vibe?: string;
+const GIB = 1024 * 1024 * 1024;
+const NUMBER_FR = new Intl.NumberFormat("fr-FR");
+
+function formatTokenCount(tokens: number): string {
+  return `${NUMBER_FR.format(tokens)} tokens / semaine`;
 }
 
-const PLANS: PlanItem[] = [
+function formatStorageGo(bytes: number): string {
+  return `${Math.round(bytes / GIB)} Go`;
+}
+
+function formatAgents(agents: number | null): string {
+  return agents === null ? "Illimités" : `${agents} agents`;
+}
+
+const PLAN_META: Record<
+  TierKey,
   {
-    apiRequests: "500 requêtes / semaine",
-    audioTokens: "30 000 000 tokens / semaine",
-    cloudStorage: "10 GB",
-    dailyImages: "5 images / jour",
-    id: "free",
-    maiTokens: "10 000 000 tokens / semaine",
-    mayAccess: "Indisponible (réservée à Plus, Pro et Max)",
-    name: "Free",
-    periodLabel: "/ mois",
-    pluginsMCP: "Inclus pour tous les forfaits",
-    priceDisplay: "0 €",
-    priceSecondary: "0 $ / mois",
-    subtitle: "Découvrez ce que l'IA peut faire",
+    badge?: string;
+    isRecommended?: boolean;
+    mayAccess: string;
+    pluginsMCP?: string;
+    priorityFeatures?: string;
+    subtitle: string;
+    vibe?: string;
+  }
+> = {
+  free: {
+    mayAccess: "Non incluse (forfaits Plus, Pro et Max)",
+    pluginsMCP: "Inclus",
+    subtitle: "Découvrez mAI sans engagement.",
   },
-  {
-    agentsWeb: "15 Agents dans mAI Web",
-    apiRequests: "1 500 requêtes / semaine",
-    audioTokens: "75 000 000 tokens / semaine",
-    cloudStorage: "20 GB Cloud",
-    dailyImages: "10 images / jour",
-    id: "plus",
-    maiTokens: "20 000 000 tokens / semaine",
-    mayAccess: "Incluse — avec son ordinateur cloud (quota global Plus)",
-    name: "Plus",
-    periodLabel: "/ mois",
-    priceDisplay: "4,99 €",
-    priceSecondary: "5,49 $ / mois",
-    subtitle: "Bénéficiez d'une expérience complète",
-    vibe: "Expérience améliorée dans Vibe",
+  max: {
+    mayAccess: "Incluse, avec son espace cloud (quota Max)",
+    priorityFeatures: "Accès prioritaire aux nouveautés",
+    subtitle: "Pour un usage intensif au quotidien.",
+    vibe: "Expérience étendue dans Vibe",
   },
-  {
-    agentsWeb: "25 Agents dans mAI Web",
-    apiRequests: "3 000 requêtes / semaine",
-    audioTokens: "150 000 000 tokens / semaine",
+  plus: {
+    mayAccess: "Incluse, avec son espace cloud (quota Plus)",
+    subtitle: "Pour un usage régulier et complet.",
+    vibe: "Expérience étendue dans Vibe",
+  },
+  pro: {
     badge: "Recommandé",
-    cloudStorage: "40 GB Cloud",
-    dailyImages: "20 images / jour",
-    id: "pro",
-    isPopular: true,
-    maiTokens: "30 000 000 tokens / semaine",
-    mayAccess: "Incluse — avec son ordinateur cloud (quota global Pro)",
-    name: "Pro",
-    periodLabel: "/ mois",
-    priceDisplay: "14,99 €",
-    priceSecondary: "15,99 $ / mois",
-    subtitle: "Maximisez votre productivité",
-    vibe: "Expérience améliorée dans Vibe",
+    isRecommended: true,
+    mayAccess: "Incluse, avec son espace cloud (quota Pro)",
+    subtitle: "L'équilibre idéal pour travailler chaque jour.",
+    vibe: "Expérience étendue dans Vibe",
   },
-  {
-    agentsWeb: "Agents illimités dans mAI Web",
-    apiRequests: "7 500 requêtes / semaine",
-    audioTokens: "300 000 000 tokens / semaine",
-    cloudStorage: "60 GB Cloud",
-    dailyImages: "35 images / jour",
-    id: "max",
-    maiTokens: "50 000 000 tokens / semaine",
-    mayAccess: "Incluse — avec son ordinateur cloud (quota global Max)",
-    name: "Max",
-    periodLabel: "/ mois",
-    priceDisplay: "29,99 €",
-    priceSecondary: "31,99 $ / mois",
-    priorityFeatures: "Accès prioritaire aux nouvelles fonctionnalités",
-    subtitle: "Puissance et limites maximales",
-    vibe: "Expérience améliorée dans Vibe",
-  },
-];
+};
+
+const PLANS = TIER_KEYS.map((key) => {
+  const pricing = PLAN_PRICING_SPECS[key];
+  const limits = TIER_LIMITS[key];
+  const meta = PLAN_META[key];
+
+  return {
+    agentsLabel: formatAgents(limits.agents),
+    audioTokens: formatTokenCount(limits.speechWeeklyTokens),
+    badge: meta.badge,
+    cloudStorage: formatStorageGo(limits.storageBytes),
+    dailyImages: `${limits.imagesPerDay} images / jour`,
+    id: key,
+    isRecommended: Boolean(meta.isRecommended),
+    maiTokens: formatTokenCount(limits.chatWeeklyTokens),
+    mayAccess: meta.mayAccess,
+    name: pricing.name,
+    periodLabel: `/ ${pricing.periodLabel.replace(/^par\s+/i, "")}`,
+    pluginsMCP: meta.pluginsMCP,
+    priceDisplay: pricing.eurLabel,
+    priceSecondary: `${pricing.usdLabel} / mois`,
+    priorityFeatures: meta.priorityFeatures,
+    searchResults: `${limits.searchResults} résultats / source`,
+    subtitle: meta.subtitle,
+    vibe: meta.vibe,
+  };
+});
 
 function isPaidPlanSlug(value: string): value is PaidPlanSlug {
   return value === "plus" || value === "pro" || value === "max";
@@ -134,7 +123,7 @@ function PricingContent() {
   const selectedPlanParam = (searchParams.get("plan") || "")
     .toLowerCase()
     .trim();
-  const currentTier = (user?.tier || "Free").toLowerCase().trim();
+  const currentTier = (user?.tier || "free").toLowerCase().trim();
   const planRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const [selectedCheckoutPlan, setSelectedCheckoutPlan] =
@@ -206,7 +195,7 @@ function PricingContent() {
   };
 
   return (
-    <main className="min-h-[100dvh] pt-20 pb-14 px-4 md:px-8 max-w-7xl mx-auto space-y-12">
+    <div className="mx-auto max-w-7xl space-y-12 pb-10">
       <UpgradeCelebration
         height={height}
         show={showCelebration}
@@ -214,127 +203,110 @@ function PricingContent() {
       />
 
       {/* En-tête */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-900 text-xs font-bold"
-          initial={{ opacity: 0, y: 12 }}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          Abonnements &amp; Paiement mAI
-        </motion.div>
+      <div className="mx-auto max-w-3xl space-y-4 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-3.5 py-1 text-xs font-semibold text-zinc-900">
+          Abonnements et paiement
+        </div>
 
-        <motion.h1
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-5xl font-black text-zinc-950 tracking-tight"
-          initial={{ opacity: 0, y: 16 }}
-          transition={{ delay: 0.05 }}
-        >
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl">
           Choisissez votre forfait mAI
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          animate={{ opacity: 1, y: 0 }}
-          className="text-zinc-600 text-base md:text-lg"
-          initial={{ opacity: 0, y: 16 }}
-          transition={{ delay: 0.1 }}
-        >
-          Tarifs mensuels clairs en € et $, quotas hebdomadaires généreux et
-          activation immédiate par code après saisie de vos coordonnées de
-          facturation.
-        </motion.p>
+        <p className="text-base leading-relaxed text-zinc-600 md:text-lg">
+          Tarifs mensuels affichés en euros et en dollars, quotas hebdomadaires
+          remis à zéro chaque lundi à 00 h 00 UTC et activation immédiate par
+          code d&apos;accès.
+        </p>
       </div>
 
       {unlockedBannerTier && (
         <Alert live tone="success">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="font-bold">
-              Félicitations ! Votre compte est désormais au forfait{" "}
-              {unlockedBannerTier}.
+            <span className="font-semibold">
+              Votre compte est désormais au forfait {unlockedBannerTier}.
             </span>
-            <Link className="text-xs font-bold underline" href="/site/account">
+            <HostLink
+              className="text-xs font-semibold underline"
+              href="/settings"
+            >
               Voir mes quotas
-            </Link>
+            </HostLink>
           </div>
         </Alert>
       )}
 
       {/* Grille des forfaits */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-        {PLANS.map((plan, index) => {
+      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {PLANS.map((plan) => {
           const isCurrent = currentTier === plan.id;
-          const isSelectedParam = selectedPlanParam === plan.id;
           const currentRank = getTierRank(currentTier);
           const planRank = getTierRank(plan.id);
           const isDowngradeToFree = plan.id === "free" && currentRank > 0;
           const isPaid = isPaidPlanSlug(plan.id);
+          const isHighlighted = plan.isRecommended;
 
           return (
-            <motion.div
-              animate={{ opacity: 1, y: 0 }}
-              className={`relative rounded-3xl p-6 flex flex-col justify-between transition-all ${
-                plan.isPopular
-                  ? "bg-white border-2 border-zinc-950 shadow-[0_20px_50px_rgba(9,9,11,0.12)]"
-                  : "bg-white border border-zinc-200 shadow-sm hover:border-zinc-400"
-              } ${
-                isSelectedParam || (isPaid && selectedCheckoutPlan === plan.id)
-                  ? "ring-2 ring-zinc-900/20"
-                  : ""
+            <div
+              className={`relative flex flex-col justify-between rounded-3xl bg-white p-6 transition-colors ${
+                isHighlighted
+                  ? "border-2 border-zinc-950 shadow-lg"
+                  : "border border-zinc-200 hover:border-zinc-400"
               }`}
-              initial={{ opacity: 0, y: 20 }}
               key={plan.id}
               ref={(el) => {
                 planRefs.current[plan.id] = el;
               }}
-              transition={{ delay: index * 0.08 }}
             >
               {plan.badge && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                  <Badge className="shadow-sm" tone="neutral">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <span className="inline-flex items-center rounded-full bg-zinc-950 px-3 py-1 text-[11px] font-semibold text-white">
                     {plan.badge}
-                  </Badge>
+                  </span>
                 </div>
               )}
 
               <div className="space-y-6">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-xl font-black text-zinc-950">
+                    <h2 className="text-xl font-bold text-zinc-950">
                       {plan.name}
                     </h2>
-                    {isCurrent && <Badge tone="success">Actuel</Badge>}
+                    {isCurrent && <Badge tone="neutral">Actuel</Badge>}
                   </div>
-                  <p className="text-xs text-zinc-500 font-medium mt-1 min-h-8">
+                  <p className="mt-1 min-h-8 text-xs font-medium text-zinc-600">
                     {plan.subtitle}
                   </p>
 
-                  {/* Montant & Période */}
-                  <div className="mt-4 pt-3 border-t border-zinc-100">
+                  {/* Montant et période */}
+                  <div className="mt-4 border-t border-zinc-100 pt-3">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-3xl font-black tracking-tight text-zinc-950">
+                      <span className="text-3xl font-bold tracking-tight text-zinc-950">
                         {plan.priceDisplay}
                       </span>
-                      <span className="text-xs font-semibold text-zinc-500">
+                      <span className="text-xs font-medium text-zinc-600">
                         {plan.periodLabel}
                       </span>
                     </div>
-                    <p className="text-xs text-zinc-500 font-medium mt-0.5">
+                    <p className="mt-0.5 text-xs font-medium text-zinc-600">
                       {plan.priceSecondary}
                     </p>
                   </div>
                 </div>
 
-                {/* Actions */}
+                {/* Action */}
                 <div className="pt-1">
                   {isCurrent ? (
-                    <div className="w-full py-2.5 px-4 rounded-xl bg-zinc-100 text-zinc-700 font-bold text-xs text-center flex items-center justify-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <div className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-100 px-4 py-2.5 text-center text-xs font-semibold text-zinc-800">
+                      <CheckCircle2
+                        aria-hidden="true"
+                        className="h-4 w-4 text-zinc-900"
+                      />
                       Forfait actuel
                     </div>
                   ) : isAuthenticated ? (
                     isDowngradeToFree ? (
                       <Button
-                        className="w-full text-xs font-bold"
+                        className="min-h-[44px] w-full text-xs font-semibold"
                         onClick={() => {
                           setDowngradeError("");
                           setDowngradeOpen(true);
@@ -343,201 +315,346 @@ function PricingContent() {
                         variant="outline"
                       >
                         Revenir à Free
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5"
+                        />
                       </Button>
                     ) : currentRank > planRank ? (
-                      <div className="w-full py-2.5 px-4 rounded-xl bg-zinc-100 text-zinc-500 font-bold text-xs text-center">
+                      <div className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-zinc-100 px-4 py-2.5 text-center text-xs font-semibold text-zinc-600">
                         Inclus dans {user?.tier || "votre forfait"}
                       </div>
                     ) : (
                       <Button
-                        className="w-full text-xs font-bold"
+                        className="min-h-[44px] w-full text-xs font-semibold"
                         onClick={() =>
                           scrollToCheckout(plan.id as PaidPlanSlug)
                         }
                         size="md"
-                        variant={
-                          selectedCheckoutPlan === plan.id ? "solid" : "outline"
-                        }
+                        variant={isHighlighted ? "solid" : "outline"}
                       >
-                        <KeyRound className="w-3.5 h-3.5" />
+                        <KeyRound aria-hidden="true" className="h-3.5 w-3.5" />
                         Choisir {plan.name}
                       </Button>
                     )
                   ) : plan.id === "free" ? (
-                    <Link
-                      className="w-full py-2.5 px-4 rounded-xl bg-zinc-950 text-white font-bold text-xs text-center flex items-center justify-center gap-1.5 hover:opacity-90 transition-opacity"
+                    <HostLink
+                      className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-center text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-50"
                       href="/login?redirectUrl=%2Fsite%2Fpricing"
                     >
                       Commencer gratuitement
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  ) : (
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </HostLink>
+                  ) : isPaid ? (
                     <Button
-                      className="w-full text-xs font-bold"
+                      className="min-h-[44px] w-full text-xs font-semibold"
                       onClick={() => scrollToCheckout(plan.id as PaidPlanSlug)}
                       size="md"
-                      variant="solid"
+                      variant={isHighlighted ? "solid" : "outline"}
                     >
                       Choisir {plan.name}
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                     </Button>
-                  )}
+                  ) : null}
                 </div>
 
                 {/* Caractéristiques */}
-                <div className="space-y-3 pt-4 border-t border-zinc-100">
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                      <Zap className="w-3.5 h-3.5" />
-                    </div>
+                <ul className="space-y-3 border-t border-zinc-100 pt-4 text-xs">
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-zinc-900">
+                      <p className="font-semibold text-zinc-950">
                         May (assistante personnelle)
                       </p>
-                      <p className="text-xs text-zinc-600 font-medium">
-                        {plan.mayAccess}
-                      </p>
+                      <p className="text-zinc-600">{plan.mayAccess}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                      <Zap className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Zap aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-zinc-900">
+                      <p className="font-semibold text-zinc-950">
                         Tokens mAI Web
                       </p>
-                      <p className="text-xs text-zinc-600 font-medium">
-                        {plan.maiTokens}
-                      </p>
+                      <p className="text-zinc-600">{plan.maiTokens}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                      <Gauge className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Cloud aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-zinc-900">
-                        Requêtes API
+                      <p className="font-semibold text-zinc-950">
+                        Stockage cloud
                       </p>
-                      <p className="text-xs text-zinc-600 font-medium">
-                        {plan.apiRequests}
-                      </p>
+                      <p className="text-zinc-600">{plan.cloudStorage}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                      <Cloud className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <ImageIcon aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-zinc-900">
-                        Stockage Cloud
-                      </p>
-                      <p className="text-xs text-zinc-600 font-medium">
-                        {plan.cloudStorage}
-                      </p>
+                      <p className="font-semibold text-zinc-950">Images</p>
+                      <p className="text-zinc-600">{plan.dailyImages}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                      <ImageIcon className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Volume2 aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-zinc-900">
-                        Quota Images
+                      <p className="font-semibold text-zinc-950">
+                        Audio (synthèse vocale)
                       </p>
-                      <p className="text-xs text-zinc-600 font-medium">
-                        {plan.dailyImages}
-                      </p>
+                      <p className="text-zinc-600">{plan.audioTokens}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                      <Volume2 className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Bot aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-zinc-900">
-                        Quota Audio (TTS)
+                      <p className="font-semibold text-zinc-950">
+                        Agents personnalisés
                       </p>
-                      <p className="text-xs text-zinc-600 font-medium">
-                        {plan.audioTokens}
-                      </p>
+                      <p className="text-zinc-600">{plan.agentsLabel}</p>
                     </div>
-                  </div>
+                  </li>
 
                   {plan.pluginsMCP && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                        <Wrench className="w-3.5 h-3.5" />
-                      </div>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                        <Wrench aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
                       <div>
-                        <p className="text-xs font-bold text-zinc-900">
-                          Plugins &amp; MCP
+                        <p className="font-semibold text-zinc-950">
+                          Plugins et MCP
                         </p>
-                        <p className="text-xs text-zinc-600 font-medium">
-                          {plan.pluginsMCP}
-                        </p>
+                        <p className="text-zinc-600">{plan.pluginsMCP}</p>
                       </div>
-                    </div>
-                  )}
-
-                  {plan.agentsWeb && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                        <Bot className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-zinc-900">
-                          Agents
-                        </p>
-                        <p className="text-xs text-zinc-600 font-medium">
-                          {plan.agentsWeb}
-                        </p>
-                      </div>
-                    </div>
+                    </li>
                   )}
 
                   {plan.vibe && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                        <Users className="w-3.5 h-3.5" />
-                      </div>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                        <Users aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
                       <div>
-                        <p className="text-xs font-bold text-zinc-900">Vibe</p>
-                        <p className="text-xs text-zinc-600 font-medium">
-                          {plan.vibe}
-                        </p>
+                        <p className="font-semibold text-zinc-950">Vibe</p>
+                        <p className="text-zinc-600">{plan.vibe}</p>
                       </div>
-                    </div>
+                    </li>
                   )}
 
                   {plan.priorityFeatures && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-zinc-100 text-zinc-900 mt-0.5">
-                        <Sparkles className="w-3.5 h-3.5" />
-                      </div>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                        <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
                       <div>
-                        <p className="text-xs font-bold text-zinc-900">
+                        <p className="font-semibold text-zinc-950">
                           Nouveautés prioritaires
                         </p>
-                        <p className="text-xs text-zinc-600 font-medium">
-                          {plan.priorityFeatures}
-                        </p>
+                        <p className="text-zinc-600">{plan.priorityFeatures}</p>
                       </div>
-                    </div>
+                    </li>
                   )}
-                </div>
+                </ul>
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>
+
+      {/* Tableau comparatif responsive */}
+      <section aria-labelledby="pricing-comparison-title" className="space-y-4">
+        <div className="space-y-1">
+          <h2
+            className="text-2xl font-bold tracking-tight text-zinc-950"
+            id="pricing-comparison-title"
+          >
+            Comparatif détaillé des quotas
+          </h2>
+          <p className="text-sm text-zinc-600">
+            Toutes les limites ci-dessous proviennent directement de la
+            configuration 1.0.0 de la plateforme.
+          </p>
+        </div>
+
+        <div className="overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-zinc-200 bg-zinc-50">
+                <th
+                  className="px-4 py-3 font-semibold text-zinc-950"
+                  scope="col"
+                >
+                  Caractéristique
+                </th>
+                {PLANS.map((plan) => (
+                  <th
+                    className={`px-4 py-3 font-semibold text-zinc-950 ${
+                      plan.isRecommended ? "bg-zinc-100" : ""
+                    }`}
+                    key={plan.id}
+                    scope="col"
+                  >
+                    {plan.name}
+                    {plan.isRecommended ? " (Recommandé)" : ""}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-100 text-xs sm:text-sm">
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Tarif mensuel
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50 font-semibold" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.priceDisplay} (
+                    {plan.priceSecondary.replace(" / mois", "")})
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Tokens mAI Web
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {NUMBER_FR.format(TIER_LIMITS[plan.id].chatWeeklyTokens)} /
+                    sem.
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Audio (synthèse vocale)
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {NUMBER_FR.format(TIER_LIMITS[plan.id].speechWeeklyTokens)}{" "}
+                    / sem.
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Génération d&apos;images
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.dailyImages}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Stockage cloud
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.cloudStorage}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Agents personnalisés
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.agentsLabel}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  mAI Search
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.searchResults}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  May (assistante personnelle)
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.id === "free" ? "Non incluse" : "Incluse"}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-sm text-zinc-600">
+          Une question sur les forfaits ou les quotas ? Consultez la foire aux
+          questions sur la page{" "}
+          <Link
+            className="font-semibold text-zinc-950 underline underline-offset-4 hover:text-zinc-700"
+            href="/support"
+          >
+            Assistance
+          </Link>
+          .
+        </p>
+      </section>
 
       {/* Section Paiement & Facturation (seul moyen de paiement : Code) */}
       <PricingCheckoutPanel
@@ -561,7 +678,7 @@ function PricingContent() {
         open={downgradeOpen}
         submitting={downgrading}
       />
-    </main>
+    </div>
   );
 }
 
@@ -569,9 +686,9 @@ export default function PricingPage() {
   return (
     <Suspense
       fallback={
-        <main className="min-h-[100dvh] pt-20 pb-12 px-4 md:px-8 max-w-7xl mx-auto flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
-        </main>
+        <div className="mx-auto flex min-h-[50vh] max-w-7xl items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-zinc-950 border-t-transparent" />
+        </div>
       }
     >
       <PricingContent />
