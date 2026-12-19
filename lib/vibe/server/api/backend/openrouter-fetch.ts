@@ -1,11 +1,8 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de openrouter-fetch.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
+import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import { getDb } from "./config";
 import {
   ModelAccessError,
@@ -13,6 +10,7 @@ import {
   type SqlClient,
   validateModelRequest,
 } from "./openrouter-models";
+import { _resolveOpenRouterModel } from "./vibe-mai-core";
 
 // Les services internes Vibe utilisent le même état d'activation que l'API publique.
 // Leurs règles de forfait sont déjà appliquées par leurs handlers.
@@ -30,9 +28,22 @@ export async function fetchOpenRouter(
       );
     }
     const body = JSON.parse(init.body);
-    const model = await requireChatModel(sql, body.model, true);
+    const requestedModel = String(body.model || "");
+    const model = await requireChatModel(sql, requestedModel, true);
     validateModelRequest(body, model);
-    return await fetch(url, init);
+    const resolvedModel = _resolveOpenRouterModel(requestedModel);
+    const bodyWithModel =
+      resolvedModel && resolvedModel !== body.model
+        ? { ...body, model: resolvedModel }
+        : body;
+    const prepared = injectMaiIdentityPrompt(
+      bodyWithModel,
+      requestedModel,
+      "openai"
+    );
+    const nextInit =
+      prepared === body ? init : { ...init, body: JSON.stringify(prepared) };
+    return await fetch(url, nextInit);
   } catch (error) {
     if (!(error instanceof ModelAccessError)) throw error;
     return Response.json(

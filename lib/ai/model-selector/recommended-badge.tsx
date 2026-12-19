@@ -12,9 +12,9 @@
  * une validation — le vert (`--success`) est réservé aux permissions
  * accordées.
  *
- * Le Site officiel a sa propre palette (`purple-*`) et ne connaît pas les
- * jetons de l'hôte : la variante `site` porte donc les classes du Site, et
- * `host` celles de l'hôte. Jamais de mélange — les deux mondes n'ont pas les
+ * Le Site officiel adopte un style Noir & Blanc (`zinc-*`) et ne connaît pas
+ * les jetons de l'hôte : la variante `site` porte donc des classes neutres,
+ * et `host` celles de l'hôte. Jamais de mélange — les deux mondes n'ont pas les
  * mêmes variables CSS.
  */
 
@@ -24,7 +24,7 @@ export type RecommendedBadgeProps = {
   className?: string;
   /**
    * `host` : palette de l'application hôte (jetons `--info`).
-   * `site` : palette du Site officiel (`purple-*`).
+   * `site` : style Noir & Blanc du Site officiel.
    */
   variant?: "host" | "site";
 };
@@ -34,7 +34,7 @@ const VARIANT_CLASSES: Record<
   string
 > = {
   host: "border-info/25 bg-info/10 text-info",
-  site: "border-purple-200/70 bg-purple-50 text-purple-700",
+  site: "border-zinc-900/15 bg-zinc-950 text-white dark:border-white/20 dark:bg-white dark:text-zinc-950",
 };
 
 export function RecommendedBadge({

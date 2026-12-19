@@ -8,6 +8,27 @@ export type { DocMetadata };
 // Cache mémoire pour éviter la relecture synchrone systématique du disque sur chaque appel
 let cachedDocs: DocMetadata[] | null = null;
 
+function resolveDocsDirectory(): string {
+  const candidates = [
+    path.join(process.cwd(), 'docs', 'documentation'),
+    path.resolve(import.meta.dirname, '..', 'docs', 'documentation'),
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return candidates[0];
+}
+
+const CATEGORY_ORDER_MAP: Record<string, number> = {
+  API: 1,
+  Applications: 2,
+  "Modèles d'IA": 3,
+  Guides: 4,
+  Architecture: 5,
+};
+
 /**
  * Récupère la liste de tous les documents triés par catégorie, puis par ordre/titre.
  * Utilise un cache mémoire pour la performance.
@@ -17,50 +38,16 @@ export function getAllDocs(): DocMetadata[] {
     return cachedDocs;
   }
 
-  const docsDirectory = path.join(process.cwd(), 'docs/documentation');
-
+  const docsDirectory = resolveDocsDirectory();
   if (!fs.existsSync(docsDirectory)) {
     return [];
   }
 
-  const fileNames = fs.readdirSync(docsDirectory);
-  const docs: DocMetadata[] = [];
-
-  for (const fileName of fileNames) {
-    if (!fileName.endsWith('.md')) continue;
-
-    const slug = fileName.replace(/\.md$/, '');
-    const fullPath = path.join(docsDirectory, fileName);
-
-    try {
-      const fileContents = fs.readFileSync(fullPath, 'utf8');
-      const { data, content } = matter(fileContents);
-
-      docs.push({
-        slug,
-        title: data.title || slug,
-        description: data.description || '',
-        category: data.category || 'Général',
-        order: typeof data.order === 'number' ? data.order : 999,
-        content});
-    } catch (e) {
-      // Un fichier mal formé (front-matter YAML invalide) ne doit pas casser tout l'index
-      console.error(`[docs] Fichier ignoré (lecture/parsing impossible) : ${fileName}`, e);
-    }
-  }
-
-  // Ordre canonique des catégories
-  const categoryOrderMap: Record<string, number> = {
-    'API': 1,
-    'Applications': 2,
-    "Modèles d'IA": 3,
-    'Guides': 4,
-    'Architecture': 5,
-  };
+  const docs = walkDocs(docsDirectory, docsDirectory);
 
   docs.sort((a, b) => {
-    const catOrderA = categoryOrderMap[a.category] ?? 99;
-    const catOrderB = categoryOrderMap[b.category] ?? 99;
+    const catOrderA = CATEGORY_ORDER_MAP[a.category] ?? 99;
+    const catOrderB = CATEGORY_ORDER_MAP[b.category] ?? 99;
 
     if (catOrderA !== catOrderB) {
       return catOrderA - catOrderB;
@@ -98,7 +85,11 @@ export function walkDocs(dir: string, baseDir: string): DocMetadata[] {
           if (dirname === '.') {
             category = 'Général';
           } else {
-            category = dirname.replace(/\\/g, '/').split('/').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' - ');
+            category = dirname
+              .replace(/\\/g, '/')
+              .split('/')
+              .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+              .join(' - ');
           }
         }
 
@@ -108,12 +99,13 @@ export function walkDocs(dir: string, baseDir: string): DocMetadata[] {
           description: data.description || '',
           category,
           order: typeof data.order === 'number' ? data.order : 999,
-          content});
+          content,
+        });
       } catch (e) {
+        // Un fichier mal formé (front-matter YAML invalide) ne doit pas casser tout l'index
         console.error(`[docs] Fichier ignoré (lecture/parsing impossible) : ${fullPath}`, e);
       }
     }
   }
   return docs;
 }
-

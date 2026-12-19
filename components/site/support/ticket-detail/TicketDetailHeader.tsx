@@ -65,7 +65,7 @@ export function TicketDetailHeader({
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-sm font-black text-purple-700">
+            <span className="font-mono text-sm font-black text-zinc-800">
               #TICK-{ticket.ticket_number || ticket.id.slice(0, 6)}
             </span>
             <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-800">
@@ -91,7 +91,7 @@ export function TicketDetailHeader({
               <input
                 aria-label="Nouveau titre du ticket"
                 autoFocus
-                className="min-w-0 flex-1 rounded-xl border border-purple-300 bg-white px-3 py-2 text-base font-bold text-slate-900 outline-none focus:ring-2 focus:ring-purple-500/20"
+                className="min-w-0 flex-1 rounded-xl border border-zinc-300 bg-white px-3 py-2 text-base font-bold text-slate-900 outline-none focus:ring-2 focus:ring-zinc-700/20"
                 maxLength={120}
                 onChange={(event) => onTitleDraftChange(event.target.value)}
                 onKeyDown={(event) => {
@@ -101,7 +101,7 @@ export function TicketDetailHeader({
                 value={titleDraft}
               />
               <button
-                className="cursor-pointer rounded-xl bg-purple-600 px-3 py-2 text-xs font-bold text-white hover:bg-purple-500 disabled:opacity-40"
+                className="cursor-pointer rounded-xl bg-zinc-900 px-3 py-2 text-xs font-bold text-white hover:bg-zinc-700 disabled:opacity-40"
                 disabled={submitting}
                 onClick={onRename}
                 type="button"
@@ -119,9 +119,9 @@ export function TicketDetailHeader({
             </div>
           ) : (
             <div className="flex items-start gap-2">
-              <h1 className="flex-1 text-xl font-black tracking-tight text-slate-900 sm:text-2xl">
+              <h2 className="flex-1 text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
                 {ticket.title}
-              </h1>
+              </h2>
               <button
                 aria-label="Renommer le ticket"
                 className="shrink-0 cursor-pointer rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
@@ -173,25 +173,22 @@ export function TicketDetailHeader({
       </div>
 
       {isAdmin ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-purple-100 bg-purple-50/60 p-4 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-100 bg-zinc-50/60 p-4 text-xs">
           <div className="flex items-center gap-2">
-            <ShieldCheck
-              aria-hidden="true"
-              className="h-4 w-4 text-purple-600"
-            />
+            <ShieldCheck aria-hidden="true" className="h-4 w-4 text-zinc-900" />
             <span className="font-bold text-slate-800">Demandeur :</span>
             <span className="font-medium text-slate-700">
               {ticket.user_name}
             </span>
-            <span className="font-mono text-purple-700">
+            <span className="font-mono text-zinc-800">
               ({ticket.user_email})
             </span>
-            <span className="rounded-full bg-purple-600 px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="rounded-full bg-zinc-900 px-2 py-0.5 text-[10px] font-bold text-white">
               {ticket.user_tier}
             </span>
           </div>
           <a
-            className="inline-flex items-center gap-1 font-bold text-purple-700 hover:underline"
+            className="inline-flex items-center gap-1 font-bold text-zinc-800 hover:underline"
             href={`mailto:${encodeURIComponent(ticket.user_email || "")}?subject=${encodeURIComponent(`Re: [Assistance mAI #TICK-${ticket.ticket_number}] ${ticket.title}`)}`}
           >
             Écrire par e-mail{" "}
@@ -207,11 +204,11 @@ export function TicketDetailHeader({
           <div className="flex min-w-0 items-center gap-2">
             <ExternalLink
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-purple-600"
+              className="h-4 w-4 shrink-0 text-zinc-900"
             />
             <span className="font-bold text-slate-700">Ancien lien :</span>
             <a
-              className="truncate font-mono text-purple-600 hover:underline"
+              className="truncate font-mono text-zinc-900 hover:underline"
               href={attachmentUrl}
               rel="noreferrer"
               target="_blank"

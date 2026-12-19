@@ -54,6 +54,8 @@ export type ComposerSuggestion = {
   label: string
   title?: string
   trigger?: string
+  aliases?: readonly string[]
+  aliasesText?: string
   description?: string
   path?: string
   keybind?: string[]

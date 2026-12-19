@@ -1,6 +1,7 @@
 import { createStore } from "solid-js/store"
 import { createMemo, For, Match, Show, Switch } from "solid-js"
-import { Portal, useRenderer, useTerminalDimensions, type JSX } from "@opentui/solid"
+import { Portal, useRenderer, type JSX } from "@opentui/solid"
+import { useTerminalDimensions } from "../../util/terminal-dimensions"
 import type { TextareaRenderable } from "@opentui/core"
 import { useTheme, useThemes } from "../../context/theme"
 import type { PermissionReply, PermissionRequest } from "@mdevs/mai-client"
@@ -325,7 +326,7 @@ function RejectPrompt(props: {
           <text fg={theme.text.base}>Refuser la permission</text>
         </box>
         <box paddingLeft={1}>
-          <text fg={theme.text.muted}>Indiquez à mAI Code quoi faire différemment</text>
+          <text fg={theme.text.muted}>Indiquez à mAICLI quoi faire différemment</text>
         </box>
       </box>
       <box

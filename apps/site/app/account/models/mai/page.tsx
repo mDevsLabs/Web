@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DownloadIcon as Download, Loader2Icon as Loader2, RefreshCwIcon as RefreshCw, ShieldCheckIcon as ShieldCheck } from "@mdevs/icons";
 import Link from "next/link";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 
 import { useAuth } from "@/components/auth-provider";
 import { ModelNavigation } from "../shared/ModelNavigation";
@@ -59,7 +59,7 @@ export default function ApiMaiModelsPage() {
     return (
       <div className="flex justify-center items-center py-40 min-h-[100dvh]">
         <div className="flex items-center gap-3 text-slate-500 font-medium">
-          <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
+          <Loader2 className="w-6 h-6 animate-spin text-zinc-900" />
           <span>Vérification de la session...</span>
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function ApiMaiModelsPage() {
           <div className="space-y-3">
             <h1 className="text-4xl sm:text-5xl font-black italic tracking-tighter leading-[0.9] uppercase text-slate-900">
               Modèles <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-900">
                 mAI Propriétaires
               </span>
             </h1>
@@ -93,16 +93,16 @@ export default function ApiMaiModelsPage() {
           </button>
         </div>
 
-        <div className="p-5 rounded-3xl bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white shadow-md">
+        <div className="p-5 rounded-3xl bg-gradient-to-r from-zinc-950 via-slate-900 to-zinc-950 text-white shadow-md">
           <div className="flex items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-zinc-700/20 border border-zinc-500/30 flex items-center justify-center text-zinc-300 shrink-0">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-sm font-black tracking-tight flex flex-wrap items-center gap-2">
                   Modèles 100% Locaux, Souverains & Gratuits
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase border border-emerald-400/30">
+                  <span className="px-2 py-0.5 rounded-full bg-zinc-700/20 text-zinc-300 text-[10px] font-bold uppercase border border-zinc-500/30">
                     Open Weights (GGUF / Ollama)
                   </span>
                 </p>
@@ -111,7 +111,7 @@ export default function ApiMaiModelsPage() {
                 </p>
               </div>
             </div>
-            <Link href="/downloads" className="px-4 py-2 rounded-xl bg-white text-slate-950 text-xs font-black hover:bg-purple-50 shrink-0 hidden sm:inline-flex items-center gap-1.5">
+            <Link href="/downloads" className="px-4 py-2 rounded-xl bg-white text-slate-950 text-xs font-black hover:bg-zinc-50 shrink-0 hidden sm:inline-flex items-center gap-1.5">
               <Download className="w-3.5 h-3.5" /> Téléchargements
             </Link>
           </div>

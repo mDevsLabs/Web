@@ -1,9 +1,6 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
-// Schéma de mot de passe PARTAGÉ avec le backend Hono (auth.ts) : les deux
-// parcours appliquent les mêmes bornes et ne peuvent pas diverger.
-import { checkPasswordPolicy } from "@/auth-password-policy";
 import type { ApiErrorCode } from "@/lib/api/error-codes";
 import { DEFAULT_MESSAGES_FR } from "@/lib/api/error-messages";
 import {
@@ -15,6 +12,8 @@ import {
   OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
 } from "@/lib/auth/otp-challenge";
+// Schéma de mot de passe partagé entre l'interface et les actions serveur.
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
 import {
   loginUser,
   registerUser,

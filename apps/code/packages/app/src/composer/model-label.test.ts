@@ -28,7 +28,7 @@ const root = provider("mai", "xyz", { integrationID: "mai", models: [] })
 
 const managed = provider("console-openai", "Foo / Bar", { integrationID: "mai", canonical: "openai" })
 
-test.each([provider("mai", "xyz", { integrationID: "mai" }), provider("mai", "mAI Code")])(
+test.each([provider("mai", "xyz", { integrationID: "mai" }), provider("mai", "mAICLI")])(
   "omits native provider $name",
   (native) => {
     const all = catalog(native)
@@ -40,11 +40,11 @@ test.each([provider("mai", "xyz", { integrationID: "mai" }), provider("mai", "mA
 
 test.each([
   { direct: provider("openai", "Renamed", { models: [] }), connected: [], expected: "Foo / Bar" },
-  { direct: provider("openai", "Renamed", { models: [] }), connected: ["openai"], expected: "mAI Code / Foo / Bar" },
+  { direct: provider("openai", "Renamed", { models: [] }), connected: ["openai"], expected: "mAICLI / Foo / Bar" },
   {
     direct: provider("account", "Owls", { integrationID: "openai", models: [] }),
     connected: ["account"],
-    expected: "mAI Code / Foo / Bar",
+    expected: "mAICLI / Foo / Bar",
   },
   {
     direct: provider("proxy", "Bar", { canonical: "openai", models: [] }),

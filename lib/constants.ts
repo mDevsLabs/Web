@@ -15,20 +15,23 @@ export const isTestEnvironment = Boolean(
 // navigateur : il garantit `Secure`, `Path=/` et l'ABSENCE de `Domain`, donc
 // qu'aucun sous-domaine ne peut le poser ou l'écraser. En dev HTTP, le préfixe
 // est refusé par les navigateurs : on garde l'ancien nom.
-// `MAI_SESSION_COOKIE_LEGACY` reste lu le temps que les sessions émises avant
-// le changement expirent (7 jours au plus).
+// En PRODUCTION, l'ancien nom n'est plus lu du tout : un cookie non préfixé
+// peut être posé par un sous-domaine voisin (attribut `Domain`), donc le lire
+// rouvrirait la fixation de session. En développement HTTP seulement, le nom
+// historique reste accepté car le préfixe `__Host-` y est refusé.
 const MAI_SESSION_COOKIE_BASE = "mai_session_token";
 export const MAI_SESSION_COOKIE_LEGACY = MAI_SESSION_COOKIE_BASE;
 export const MAI_SESSION_COOKIE = isProductionEnvironment
   ? `__Host-${MAI_SESSION_COOKIE_BASE}`
   : MAI_SESSION_COOKIE_BASE;
-// Ordre de lecture : nom courant d'abord, ancien nom ensuite.
-export const MAI_SESSION_COOKIE_NAMES = [
-  MAI_SESSION_COOKIE,
-  MAI_SESSION_COOKIE_LEGACY,
-] as const;
+// Ordre de lecture : nom courant d'abord, ancien nom ensuite — mais
+// uniquement hors production (voir le commentaire ci-dessus).
+export const MAI_SESSION_COOKIE_NAMES = (
+  isProductionEnvironment
+    ? [MAI_SESSION_COOKIE]
+    : [MAI_SESSION_COOKIE, MAI_SESSION_COOKIE_LEGACY]
+) as readonly string[];
 export const MAI_MAINTENANCE_BYPASS_COOKIE = "mai_maintenance_bypass";
-export const MAI_API_URL = process.env.MAI_API_URL || "https://mai.val.run";
 // URL absolue conservée pour les réponses API consommées hors du navigateur.
 export const MAI_UPGRADE_URL = "https://mai-devs.vercel.app/pricing";
 // Navigation dans l'application intégrée au shell Next.js.
@@ -49,33 +52,27 @@ export const MEMORY_CONTENT_MAX_LENGTH = 2000;
 // ─────────────────────────────────────────────
 export { APP_VERSION } from "@/lib/version";
 export const APP_NAME = "mAI";
-// Année de copyright calculée À LA DEMANDE, jamais au chargement du module.
-// Une lecture d'horloge au niveau module (`new Date()`) fait échouer le
-// prérendu Next.js 16 (cacheComponents) de TOUTE route qui importe ce fichier
-// — dont `/site`, via `lib/auth/session` et le layout `(chat)`. La fonction
-// garde la sémantique « année courante » tout en restant hors du shell
-// prérendu : un appelant serveur doit la placer dans un scope `"use cache"`
-// (ou `<Suspense>` + `connection()`), un appelant client peut l'appeler
-// directement.
+export const APP_COPYRIGHT_YEAR = 2027;
+
 export function getAppCopyright(): string {
-  return `© ${new Date().getFullYear()} mAI — Tous droits réservés`;
+  return `© ${APP_COPYRIGHT_YEAR} mAI — Tous droits réservés`;
 }
 export const APP_SUPPORT_URL = "/site/support";
 export const LEGAL_LINKS = [
   { href: "/site/legal", label: "Mentions légales" },
-  { href: "/site/legal/privacy", label: "Confidentialité" },
-  { href: "/site/legal/terms", label: "CGU" },
+  { href: "/site/legal/privacy", label: "Politique de confidentialité" },
+  { href: "/site/legal/terms", label: "Conditions d'utilisation" },
 ] as const;
 export const TERMS_URL = LEGAL_LINKS[2].href;
 
 // Limites quotidiennes de génération d'images par tier.
-// Source unique de vérité : lib/plans/tier-limits.ts (miroir du backend Val Town).
+// Source unique de vérité : lib/plans/tier-limits.ts.
 export function getTierImageDailyLimit(tier?: string | null): number {
   return getTierImageDailyLimitFromPlan(tier);
 }
 
 // Limites hebdomadaires de tokens Speech par tier.
-// Source unique de vérité : lib/plans/tier-limits.ts (miroir du backend Val Town).
+// Source unique de vérité : lib/plans/tier-limits.ts.
 export function getTierSpeechLimit(tier?: string | null): number {
   return getTierSpeechWeeklyLimit(tier);
 }

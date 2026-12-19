@@ -39,8 +39,6 @@ export const WHITELISTED_COLOR_FILES = new Set([
   "components/chat/weather.tsx",
   "components/agents/agent-presets.ts",
   "components/agents/agent-icon.tsx",
-  // Variante `variant="site"` portée exclusivement sur `.site-root` (sans jetons hôte).
-  "lib/ai/model-selector/recommended-badge.tsx",
 ]);
 
 function walkSourceFiles(dirPath, collected = []) {

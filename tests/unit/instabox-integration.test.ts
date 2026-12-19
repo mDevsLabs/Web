@@ -20,6 +20,7 @@ import {
   resolveLiveInstaboxChatModels,
   resolveRegisteredInstaboxModelId,
 } from "@/lib/ai/instabox-models";
+import { resolveMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import {
   groupModelsByProvider,
   isRecommendedModel,
@@ -28,12 +29,11 @@ import {
 } from "@/lib/ai/model-selector/order";
 import { MAI_PROVIDER_KEY } from "@/lib/ai/model-selector/provider";
 import { FALLBACK_MODELS } from "@/lib/ai/models";
+import { ModelAccessError, requireChatModel } from "@/lib/ai/openrouter-models";
 import {
   filterModelsForTier,
   isModelAllowedForTier,
 } from "@/lib/ai/registry/tiers";
-import { resolveMaiIdentityPrompt } from "@/mai-identity";
-import { ModelAccessError, requireChatModel } from "@/openrouter-models";
 
 const REPO_ROOT = process.cwd();
 
@@ -193,8 +193,9 @@ describe("Intégration API Instabox (mAI-1 / mAI-1.2 / mAI-1.5 & découverte dyn
       expect(isRecommendedModel(m!)).toBe(false);
     }
 
-    // Seuls les modèles mAI-2.5 restent marqués Recommandé
-    expect(isRecommendedModelId("mai-2.5-opal")).toBe(true);
+    // Seuls les modèles mAI-3 sont marqués Recommandé
+    expect(isRecommendedModelId("mai-3-opal")).toBe(true);
+    expect(isRecommendedModelId("mai-2.5-opal")).toBe(false);
 
     const freeFiltered = filterModelsForTier(FALLBACK_MODELS, "free");
     expect(freeFiltered.some((m) => m.id === "mAI-1.5-Light")).toBe(true);

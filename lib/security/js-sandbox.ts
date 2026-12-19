@@ -116,6 +116,13 @@ if (__leaked) {
 try {
   const __value = (function (console) {
     "use strict";
+    // Le code utilisateur partage la portée de cette fonction : sans ces
+    // declarations, il pourrait appeler __send (postMessage) ou lire/ecrire
+    // __out. Les masquer par des constantes locales non initialisees coupe
+    // l'acces a la capacite, sans dependre d'un filtrage lexical du source.
+    const __send = undefined;
+    const __out = undefined;
+    const __append = undefined;
 ${code}
   })(__console);
   if (__value !== undefined && __value !== null) {

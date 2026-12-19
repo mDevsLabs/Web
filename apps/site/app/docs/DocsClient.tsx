@@ -1,21 +1,51 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { normalizeText, type DocMetadata } from "@/lib/text-utils";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { SearchIcon as Search, FileTextIcon as FileText, ClockIcon as Clock, LayersIcon as Layers, CopyIcon as Copy, CheckIcon as Check, Share2Icon as Share2, XIcon as X, FileQuestionIcon as FileQuestion, ChevronRightIcon as ChevronRight, MenuIcon as Menu } from "@mdevs/icons";
-import { toast } from "react-hot-toast";
+import {
+  SearchIcon as Search,
+  FileTextIcon as FileText,
+  ClockIcon as Clock,
+  LayersIcon as Layers,
+  CopyIcon as Copy,
+  CheckIcon as Check,
+  Share2Icon as Share2,
+  XIcon as X,
+  FileQuestionIcon as FileQuestion,
+  ChevronRightIcon as ChevronRight,
+  MenuIcon as Menu,
+} from "@mdevs/icons";
+import { Badge } from "@mdevs/ui/primitives/badge";
+import { Button } from "@mdevs/ui/primitives/button";
+import { Drawer } from "@mdevs/ui/primitives/drawer";
+import { EmptyState } from "@mdevs/ui/primitives/empty-state";
+import { Input } from "@mdevs/ui/primitives/input";
+import { useToast } from "@/components/ui/toast-provider";
+import { useSitePortalContainer } from "@/components/ui/portal-container";
 
 interface DocsClientProps {
   initialDocs: DocMetadata[];
   titleSpan?: React.ReactNode;
 }
 
+const DEFAULT_CATEGORIES = [
+  "API",
+  "Applications",
+  "Modèles d'IA",
+  "Guides",
+  "Architecture",
+] as const;
+
 export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const docParam = searchParams.get("doc");
+  const { notify } = useToast();
+  const portalContainer = useSitePortalContainer();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSlug, setSelectedSlug] = useState<string>(
@@ -31,7 +61,6 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-  // Filter docs in real-time based on searchQuery (accent & case-insensitive)
   const filteredDocs = useMemo(() => {
     if (!searchQuery.trim()) {
       return initialDocs;
@@ -60,19 +89,9 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
     });
   }, [initialDocs, searchQuery]);
 
-  // Group filtered docs by category
   const categoriesMap = useMemo(() => {
     const map: Record<string, DocMetadata[]> = {};
-    const defaultCategories = [
-      "API",
-      "Applications",
-      "Modèles d'IA",
-      "Guides",
-      "Architecture",
-    ];
-
-    // Initialize default categories to preserve order
-    defaultCategories.forEach((cat) => {
+    DEFAULT_CATEGORIES.forEach((cat) => {
       map[cat] = [];
     });
 
@@ -83,7 +102,6 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
       map[doc.category].push(doc);
     });
 
-    // Remove empty categories if searching
     if (searchQuery.trim()) {
       Object.keys(map).forEach((cat) => {
         if (map[cat].length === 0) {
@@ -95,37 +113,54 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
     return map;
   }, [filteredDocs, searchQuery]);
 
-  // Active document
   const activeDoc = useMemo(() => {
     const found = filteredDocs.find((doc) => doc.slug === selectedSlug);
     if (found) return found;
     return filteredDocs.length > 0 ? filteredDocs[0] : null;
   }, [filteredDocs, selectedSlug]);
 
+  const selectDoc = (slug: string) => {
+    setSelectedSlug(slug);
+    setIsMobileSidebarOpen(false);
+    router.replace(`/docs?doc=${encodeURIComponent(slug)}`, { scroll: false });
+  };
+
   const handleCopyContent = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey("content");
-      toast.success("Contenu du document copié dans le presse-papier !");
+      notify({
+        title: "Contenu du document copié dans le presse-papier !",
+        tone: "success",
+      });
       setTimeout(() => setCopiedKey(null), 2000);
     } catch {
-      toast.error("Impossible de copier le contenu.");
+      notify({
+        title: "Impossible de copier le contenu.",
+        tone: "danger",
+      });
     }
   };
 
   const handleShareDoc = (doc: DocMetadata) => {
-    // Toujours partager l'URL du document ciblé (pas la page courante)
     const url = `${window.location.origin}/docs?doc=${encodeURIComponent(doc.slug)}`;
     if (navigator.share) {
-      navigator.share({
-        title: doc.title,
-        text: doc.description,
-        url,
-      }).catch(() => {});
+      navigator
+        .share({
+          title: doc.title,
+          text: doc.description,
+          url,
+        })
+        .catch(() => {});
     } else {
-      navigator.clipboard.writeText(url)
-        .then(() => toast.success("Lien du document copié !"))
-        .catch(() => toast.error("Impossible de copier le lien."));
+      navigator.clipboard
+        .writeText(url)
+        .then(() =>
+          notify({ title: "Lien du document copié !", tone: "success" })
+        )
+        .catch(() =>
+          notify({ title: "Impossible de copier le lien.", tone: "danger" })
+        );
     }
   };
 
@@ -135,6 +170,92 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
     return `${Math.max(1, minutes)} min`;
   };
 
+  const sidebarContent = (
+    <>
+      <div className="relative w-full">
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none z-10" />
+        <Input
+          type="text"
+          aria-label="Rechercher dans la documentation"
+          placeholder="Rechercher un document, guide, API..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="w-full !pl-10 !pr-9 !py-3 !rounded-2xl border-white/60 bg-white/40 backdrop-blur-md text-sm text-slate-900 placeholder:text-slate-400 shadow-sm"
+        />
+        {searchQuery && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => setSearchQuery("")}
+            className="!absolute right-1.5 top-1/2 -translate-y-1/2 !min-h-7 !p-1.5 rounded-full"
+            aria-label="Effacer la recherche"
+          >
+            <X className="w-4 h-4" />
+          </Button>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between px-2 text-xs font-semibold text-slate-500 border-b border-black/5 pb-2">
+        <span>{filteredDocs.length} document(s) trouvé(s)</span>
+        {searchQuery && <Badge tone="accent">Recherche active</Badge>}
+      </div>
+
+      <div className="flex flex-col gap-5 max-h-[70vh] overflow-y-auto pr-1 custom-scrollbar">
+        {Object.keys(categoriesMap).length === 0 ? (
+          <div className="text-center py-8 text-slate-500 text-xs">
+            <FileQuestion className="w-8 h-8 mx-auto mb-2 text-slate-400 opacity-60" />
+            Aucune catégorie ne correspond à votre recherche.
+          </div>
+        ) : (
+          Object.entries(categoriesMap).map(([category, docs]) => {
+            if (docs.length === 0) return null;
+            return (
+              <div key={category} className="flex flex-col gap-2">
+                <div className="flex items-center justify-between px-2 text-xs font-bold text-slate-800 uppercase tracking-wider">
+                  <div className="flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-zinc-900" />
+                    {category}
+                  </div>
+                  <Badge>{docs.length}</Badge>
+                </div>
+
+                <div className="flex flex-col gap-1 pl-1">
+                  {docs.map((doc) => {
+                    const isSelected = activeDoc?.slug === doc.slug;
+                    return (
+                      <Button
+                        key={doc.slug}
+                        variant={isSelected ? "solid" : "ghost"}
+                        onClick={() => selectDoc(doc.slug)}
+                        className={`w-full !justify-between !px-3 !py-3 !rounded-2xl !text-xs group ${
+                          isSelected
+                            ? "!bg-zinc-900 !text-white font-semibold shadow-md shadow-zinc-700/20"
+                            : "!text-slate-700 hover:!bg-white/60 hover:!text-slate-900 font-medium"
+                        }`}
+                      >
+                        <span className="truncate pr-2 text-left">
+                          {doc.title}
+                        </span>
+                        <ChevronRight
+                          className={`w-4 h-4 shrink-0 transition-transform ${
+                            isSelected
+                              ? "text-white translate-x-0.5"
+                              : "text-slate-400 group-hover:translate-x-0.5"
+                          }`}
+                        />
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div className="flex flex-col gap-10 md:gap-16 w-full">
       {/* Hero Section */}
@@ -142,130 +263,53 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
         <div>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900">
             Documentation <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-blue-500 to-emerald-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-zinc-700 to-zinc-700">
               {titleSpan || "mAI"}
             </span>
           </h1>
           <p className="text-slate-500 text-base md:text-lg font-light mt-2 md:mt-4 max-w-2xl">
-            Guides techniques, spécifications d&apos;API et références de la suite mDevsLabs.
+            Forfaits, installation des applications, modèles, support, mAI Code et
+            spécifications d&apos;API mDevsLabs.
           </p>
         </div>
 
-        {/* Bouton Mobile Toggle Sidebar */}
-        <button
-          onClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
-          className="lg:hidden flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap self-start w-full sm:w-auto"
+        <Button
+          variant="solid"
+          size="lg"
+          onClick={() => setIsMobileSidebarOpen(true)}
+          className="lg:hidden !rounded-2xl font-bold text-sm self-start w-full sm:w-auto"
         >
           <Menu className="w-4 h-4" />
-          {isMobileSidebarOpen ? "Fermer le menu" : "Parcourir la documentation"}
-        </button>
+          Parcourir la documentation
+        </Button>
+
+        <Drawer
+          open={isMobileSidebarOpen}
+          onOpenChange={setIsMobileSidebarOpen}
+          side="left"
+          title="Documentation mAI"
+          description="Sélectionnez un guide ou filtrez par mot-clé."
+          container={portalContainer}
+          className="gap-4 lg:hidden"
+        >
+          {sidebarContent}
+        </Drawer>
       </div>
 
       {/* Main Grid Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Sidebar Latérale (Column 5 of 12) */}
-        <aside
-          className={`lg:col-span-5 flex flex-col gap-4 bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-5 transition-all lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] ${
-            isMobileSidebarOpen ? "block" : "hidden lg:flex"
-          }`}
-        >
-          {/* Champ de recherche en temps réel */}
-          <div className="relative w-full">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-            <input
-              type="text"
-              placeholder="Rechercher un document, guide, API..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-9 py-3 rounded-2xl border border-white/60 bg-white/40 backdrop-blur-md text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/50 shadow-sm"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-black/5 transition-colors"
-                title="Effacer la recherche"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-
-          {/* Compteur de documents */}
-          <div className="flex items-center justify-between px-2 text-xs font-semibold text-slate-500 border-b border-black/5 pb-2">
-            <span>{filteredDocs.length} document(s) trouvé(s)</span>
-            {searchQuery && (
-              <span className="text-blue-600 font-medium">Recherche active</span>
-            )}
-          </div>
-
-          {/* Liste des catégories & documents */}
-          <div className="flex flex-col gap-5 max-h-[70vh] overflow-y-auto pr-1 custom-scrollbar">
-            {Object.keys(categoriesMap).length === 0 ? (
-              <div className="text-center py-8 text-slate-500 text-xs">
-                <FileQuestion className="w-8 h-8 mx-auto mb-2 text-slate-400 opacity-60" />
-                Aucune catégorie ne correspond à votre recherche.
-              </div>
-            ) : (
-              Object.entries(categoriesMap).map(([category, docs]) => {
-                if (docs.length === 0) return null;
-                return (
-                  <div key={category} className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between px-2 text-xs font-bold text-slate-800 uppercase tracking-wider">
-                      <div className="flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-blue-600" />
-                        {category}
-                      </div>
-                      <span className="px-2 py-0.5 rounded-full bg-slate-900/5 text-[10px] text-slate-600">
-                        {docs.length}
-                      </span>
-                    </div>
-
-                    <div className="flex flex-col gap-1 pl-1">
-                      {docs.map((doc) => {
-                        const isSelected = activeDoc?.slug === doc.slug;
-                        return (
-                          <button
-                            key={doc.slug}
-                            onClick={() => {
-                              setSelectedSlug(doc.slug);
-                              setIsMobileSidebarOpen(false);
-                            }}
-                            className={`w-full text-left px-3 py-3 rounded-2xl text-xs font-medium transition-all flex items-center justify-between group ${
-                              isSelected
-                                ? "bg-blue-600 text-white font-semibold shadow-md shadow-blue-500/20"
-                                : "text-slate-700 hover:bg-white/60 hover:text-slate-900"
-                            }`}
-                          >
-                            <span className="truncate pr-2">{doc.title}</span>
-                            <ChevronRight
-                              className={`w-4 h-4 shrink-0 transition-transform ${
-                                isSelected
-                                  ? "text-white translate-x-0.5"
-                                  : "text-slate-400 group-hover:translate-x-0.5"
-                              }`}
-                            />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
+        <aside className="hidden lg:flex lg:col-span-5 flex-col gap-4 bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-5 transition-all lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)]">
+          {sidebarContent}
         </aside>
 
-        {/* Volet Principal de Lecture (Column 7 of 12) */}
+        {/* Volet Principal de Lecture */}
         <main className="lg:col-span-7 bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-10 min-h-[600px] flex flex-col justify-between">
           {activeDoc ? (
             <div className="flex flex-col gap-6">
-              {/* En-tête du document */}
               <div className="border-b border-black/10 pb-6 flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-700 text-xs font-bold uppercase tracking-wider">
-                      {activeDoc.category}
-                    </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone="accent">{activeDoc.category}</Badge>
                     <span className="inline-flex items-center gap-1 text-slate-500 text-xs font-medium">
                       <Clock className="w-4 h-4 text-slate-400" />
                       {calculateReadingTime(activeDoc.content)}
@@ -276,16 +320,16 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
                     </span>
                   </div>
 
-                  {/* Actions (Copier & Partager) */}
                   <div className="flex items-center gap-2">
-                    <button
+                    <Button
+                      variant="outline"
+                      size="sm"
                       onClick={() => handleCopyContent(activeDoc.content)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/60 border border-white/80 hover:bg-white text-slate-700 text-xs font-semibold transition-all shadow-sm"
                       title="Copier le contenu Markdown"
                     >
                       {copiedKey === "content" ? (
                         <>
-                          <Check className="w-4 h-4 text-emerald-600" />
+                          <Check className="w-4 h-4 text-zinc-900" />
                           Copié
                         </>
                       ) : (
@@ -294,15 +338,16 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
                           Copier MD
                         </>
                       )}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                      variant="solid"
+                      size="sm"
                       onClick={() => handleShareDoc(activeDoc)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold transition-all shadow-sm"
                       title="Partager ce document"
                     >
                       <Share2 className="w-4 h-4" />
                       Partager
-                    </button>
+                    </Button>
                   </div>
                 </div>
 
@@ -314,7 +359,6 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
                 </p>
               </div>
 
-              {/* Corps Markdown Rendu */}
               <div className="prose max-w-none text-slate-800 leading-relaxed font-sans">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
@@ -385,7 +429,7 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
                       const isInline = !className;
                       return isInline ? (
                         <code
-                          className="bg-blue-100/60 text-blue-800 px-1.5 py-0.5 rounded text-xs font-mono font-semibold"
+                          className="bg-zinc-100/60 text-zinc-900 px-1.5 py-0.5 rounded text-xs font-mono font-semibold"
                           {...props}
                         >
                           {children}
@@ -404,21 +448,35 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
                     ),
                     blockquote: ({ node: _node, ...props }) => (
                       <blockquote
-                        className="border-l-4 border-blue-500 bg-blue-50/50 italic p-4 rounded-r-2xl my-6 text-slate-700 shadow-sm"
+                        className="border-l-4 border-zinc-700 bg-zinc-50/50 italic p-4 rounded-r-2xl my-6 text-slate-700 shadow-sm"
                         {...props}
                       />
                     ),
-                    a: ({ node: _node, href, children, ...props }) => (
-                      <a
-                        href={href}
-                        className="text-blue-600 hover:text-blue-800 underline font-medium transition-colors"
-                        target={href?.startsWith("http") ? "_blank" : "_self"}
-                        rel={href?.startsWith("http") ? "noreferrer" : undefined}
-                        {...props}
-                      >
-                        {children}
-                      </a>
-                    ),
+                    a: ({ node: _node, href, children, ...props }) => {
+                      const targetHref = href || "#";
+                      if (targetHref.startsWith("/") && !targetHref.startsWith("//")) {
+                        return (
+                          <Link
+                            href={targetHref}
+                            className="text-zinc-900 hover:text-zinc-900 underline font-medium transition-colors"
+                            {...props}
+                          >
+                            {children}
+                          </Link>
+                        );
+                      }
+                      return (
+                        <a
+                          href={targetHref}
+                          className="text-zinc-900 hover:text-zinc-900 underline font-medium transition-colors"
+                          target={targetHref.startsWith("http") ? "_blank" : "_self"}
+                          rel={targetHref.startsWith("http") ? "noreferrer" : undefined}
+                          {...props}
+                        >
+                          {children}
+                        </a>
+                      );
+                    },
                   }}
                 >
                   {activeDoc.content}
@@ -426,24 +484,16 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
               </div>
             </div>
           ) : (
-            /* Cas où la recherche ne retourne aucun résultat */
-            <div className="flex flex-col items-center justify-center text-center py-16 px-4 my-auto">
-              <div className="w-16 h-16 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-600 flex items-center justify-center mb-4">
-                <FileQuestion className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                Aucun document trouvé
-              </h3>
-              <p className="text-slate-500 text-sm max-w-md mb-6">
-                Aucun document ne correspond à la recherche &quot;{searchQuery}&quot;. Essayez d&apos;autres mots-clés comme &quot;mAI&quot;, &quot;API&quot;, &quot;Docker&quot; ou &quot;Ollama&quot;.
-              </p>
-              <button
-                onClick={() => setSearchQuery("")}
-                className="px-6 py-3 rounded-full bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20"
-              >
-                Réinitialiser la recherche
-              </button>
-            </div>
+            <EmptyState
+              heading="Aucun document trouvé"
+              description={`Aucun document ne correspond à la recherche "${searchQuery}". Essayez "forfaits", "installation", "modèles", "support" ou "CLI".`}
+              className="my-auto"
+              action={
+                <Button variant="solid" onClick={() => setSearchQuery("")}>
+                  Réinitialiser la recherche
+                </Button>
+              }
+            />
           )}
         </main>
       </div>

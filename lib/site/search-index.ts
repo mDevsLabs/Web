@@ -9,8 +9,10 @@
  * depuis un composant client (utiliser `import type` pour les types).
  */
 
+import { getAppVersion } from "./app-version";
 import { getChangelogs } from "./changelog";
-import { OFFICIAL_APPS } from "./downloads-data";
+import { getAllDocs } from "./docs";
+import { DESKTOP_APP, getDesktopPlatforms } from "./downloads-data";
 import { modelsData } from "./models-data";
 import { getNewsArticles } from "./news";
 import { normalizeText } from "./text-utils";
@@ -42,9 +44,15 @@ const STATIC_PAGES: SearchEntry[] = [
   },
   {
     description:
-      "Liens et commandes d'installation des applications et modèles mAI.",
+      "Téléchargement de mAI Desktop pour Windows, macOS, Linux, iOS et Android.",
     href: "/downloads",
     title: "Téléchargements",
+    type: "page",
+  },
+  {
+    description: "Hub de documentation technique de la suite mAI.",
+    href: "/docs",
+    title: "Documentation",
     type: "page",
   },
   {
@@ -64,12 +72,6 @@ const STATIC_PAGES: SearchEntry[] = [
       "Centre d'assistance, signalement de bugs et suivi des tickets.",
     href: "/support",
     title: "Assistance",
-    type: "page",
-  },
-  {
-    description: "Forfait, quotas, stockage cloud et appareils connectés.",
-    href: "/account",
-    title: "Mon compte",
     type: "page",
   },
 ];
@@ -94,6 +96,18 @@ export function getSearchIndex(): SearchEntry[] {
     });
   }
 
+  // Documentation
+  for (const doc of getAllDocs()) {
+    entries.push({
+      content: doc.content,
+      description: doc.description,
+      href: `/docs?doc=${encodeURIComponent(doc.slug)}`,
+      meta: doc.category,
+      title: doc.title,
+      type: "doc",
+    });
+  }
+
   // Modèles
   for (const model of modelsData) {
     entries.push({
@@ -105,16 +119,16 @@ export function getSearchIndex(): SearchEntry[] {
     });
   }
 
-  // Applications téléchargeables
-  for (const app of OFFICIAL_APPS) {
-    entries.push({
-      description: app.tagline,
-      href: "/downloads",
-      meta: app.platforms?.map((platform) => platform.label).join(" · "),
-      title: app.name,
-      type: "download",
-    });
-  }
+  // Application téléchargeable
+  entries.push({
+    description: DESKTOP_APP.tagline,
+    href: "/downloads",
+    meta: getDesktopPlatforms(getAppVersion())
+      .map((platform) => platform.label)
+      .join(" · "),
+    title: DESKTOP_APP.name,
+    type: "download",
+  });
 
   // Notes de version
   try {

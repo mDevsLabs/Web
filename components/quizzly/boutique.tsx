@@ -1,9 +1,9 @@
 "use client";
 
 import { GiftIcon, HeartIcon, ShieldIcon, ZapIcon } from "@mdevs/icons";
-import { Badge, Button, Spinner } from "@mdevs/ui";
+import { Badge, Button, Dialog, Input, Spinner } from "@mdevs/ui";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { ConfettisBonneReponse } from "@/components/quizzly/confetti";
@@ -80,6 +80,47 @@ export function BoutiqueQuizzly() {
   const [fete, setFete] = useState<string | null>(null);
   const [secousse, setSecousse] = useState<string | null>(null);
   const [confettis, setConfettis] = useState(false);
+  const [articleAOffrir, setArticleAOffrir] = useState<ShopItem | null>(null);
+  const [amiSelectionne, setAmiSelectionne] = useState("");
+  const [messageCadeau, setMessageCadeau] = useState("");
+  const [envoiCadeau, setEnvoiCadeau] = useState(false);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
+  const { data: socialData } = useSWR<{
+    friends: Array<{ displayName: string; userId: string; username: string }>;
+  }>("/api/quizzly/amis", fetcher);
+
+  async function offrir() {
+    if (!articleAOffrir || !amiSelectionne) return;
+    setEnvoiCadeau(true);
+    try {
+      const res = await fetch("/api/quizzly/boutique/offrir", {
+        body: JSON.stringify({
+          itemId: articleAOffrir.id,
+          message: messageCadeau.trim() || undefined,
+          toUserId: amiSelectionne,
+        }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
+      const body = (await res.json().catch(() => null)) as {
+        message?: string;
+      } | null;
+      if (!res.ok) {
+        toast.error(body?.message || "Impossible d'envoyer ce cadeau.");
+        return;
+      }
+      toast.success(`${articleAOffrir.label} offert avec succès !`);
+      setArticleAOffrir(null);
+      setMessageCadeau("");
+      await Promise.all([mutate(), resume.mutate()]);
+    } finally {
+      setEnvoiCadeau(false);
+    }
+  }
 
   async function acheter(article: ShopItem) {
     if (article.price > 0 && data && data.gems < article.price) {
@@ -128,7 +169,7 @@ export function BoutiqueQuizzly() {
 
   if (isLoading) {
     return (
-      <div className="flex h-64 items-center justify-center p-8 text-sm text-slate-500">
+      <div className="flex h-64 items-center justify-center p-8 text-sm text-muted-foreground">
         <div className="flex items-center gap-2">
           <Spinner label="Chargement de la boutique" />
           <span>Chargement de la boutique…</span>
@@ -150,21 +191,72 @@ export function BoutiqueQuizzly() {
     correspondFiltre(article.kind, filtre)
   );
   const boosterActif =
-    data.xpBoostUntil !== null && Date.parse(data.xpBoostUntil) > Date.now();
+    nowMs !== null &&
+    data.xpBoostUntil !== null &&
+    Date.parse(data.xpBoostUntil) > nowMs;
   const bouclierActif = data.leagueShieldWeek === data.weekKey;
 
   return (
     <div className="mx-auto flex max-w-7xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
       <ConfettisBonneReponse actif={confettis} />
+      <Dialog
+        closeLabel="Fermer"
+        onOpenChange={(open) => {
+          if (!open) setArticleAOffrir(null);
+        }}
+        open={Boolean(articleAOffrir)}
+        title={
+          articleAOffrir
+            ? `Offrir : ${articleAOffrir.label} (${articleAOffrir.price} gemmes)`
+            : "Offrir un cadeau"
+        }
+      >
+        <div className="flex flex-col gap-3 pt-2">
+          {(socialData?.friends.length ?? 0) === 0 ? (
+            <p className="text-xs text-muted-foreground">
+              Ajoutez d&apos;abord un ami dans l&apos;onglet Amis pour lui
+              offrir des articles.
+            </p>
+          ) : (
+            <>
+              <select
+                className="field-input text-xs"
+                onChange={(e) => setAmiSelectionne(e.target.value)}
+                value={amiSelectionne}
+              >
+                <option value="">Choisir un ami…</option>
+                {socialData?.friends.map((f) => (
+                  <option key={f.userId} value={f.userId}>
+                    {f.displayName} {f.username ? `(@${f.username})` : ""}
+                  </option>
+                ))}
+              </select>
+              <Input
+                onChange={(e) => setMessageCadeau(e.target.value)}
+                placeholder="Petit mot d'encouragement (optionnel)"
+                value={messageCadeau}
+              />
+              <Button
+                disabled={envoiCadeau || !amiSelectionne}
+                onClick={() => void offrir()}
+                type="button"
+              >
+                <GiftIcon className="size-4" />
+                <span>{envoiCadeau ? "Envoi…" : "Confirmer le cadeau"}</span>
+              </Button>
+            </>
+          )}
+        </div>
+      </Dialog>
 
       {/* En-tête avec compteurs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-blue-100 pb-5 dark:border-blue-900/30">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Boutique & Récompenses
           </h1>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+            <span className="text-sm font-semibold text-q-gem">
               {data.gems} gemmes
             </span>
             <span>·</span>
@@ -174,12 +266,12 @@ export function BoutiqueQuizzly() {
             </span>
             <span>·</span>
             <span className="inline-flex items-center gap-1">
-              <HeartIcon className="size-3.5 text-rose-500" />
+              <HeartIcon className="size-3.5 text-q-heart" />
               {data.hearts} / {HEARTS_MAX} cœurs
             </span>
             {boosterActif ? (
               <Badge
-                className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400"
+                className="inline-flex items-center gap-1 text-q-level"
                 tone="accent"
               >
                 <ZapIcon className="size-3" />
@@ -188,7 +280,7 @@ export function BoutiqueQuizzly() {
             ) : null}
             {bouclierActif ? (
               <Badge
-                className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400"
+                className="inline-flex items-center gap-1 text-info"
                 tone="accent"
               >
                 <ShieldIcon className="size-3" />
@@ -197,21 +289,6 @@ export function BoutiqueQuizzly() {
             ) : null}
           </div>
         </div>
-
-        <Button
-          className="min-h-11 rounded-full bg-blue-600 px-5 text-xs font-medium text-white hover:bg-blue-500 sm:min-h-9"
-          onClick={() =>
-            toast.info(
-              "Choisissez un ami dans votre liste d'amis pour lui offrir un cadeau !"
-            )
-          }
-          size="sm"
-          type="button"
-          variant="solid"
-        >
-          <GiftIcon className="size-4" />
-          <span>Offrir un cadeau</span>
-        </Button>
       </div>
 
       {/* Filtres de catégories */}
@@ -246,7 +323,7 @@ export function BoutiqueQuizzly() {
         {message ? (
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-blue-200 bg-blue-50/80 p-3 text-sm font-semibold text-blue-700 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
+            className="rounded-2xl border border-q-level/30 bg-q-level/10 p-3 text-sm font-semibold text-q-level"
             exit={{ opacity: 0 }}
             initial={{ opacity: 0, y: 6 }}
           >
@@ -295,7 +372,7 @@ export function BoutiqueQuizzly() {
                     ? { rotate: [0, -1.5, 1.5, 0], scale: [1, 1.04, 1] }
                     : { scale: 1, x: 0 }
               }
-              className="surface-quizzly-card group flex flex-col justify-between p-6 transition-colors hover:border-blue-300/80 dark:hover:border-blue-800"
+              className="surface-quizzly-card group flex flex-col justify-between p-6 transition-colors hover:border-q-level/40"
               key={article.id}
               transition={{ duration: secousse === article.id ? 0.35 : 0.45 }}
             >
@@ -306,7 +383,7 @@ export function BoutiqueQuizzly() {
                     {fete === article.id && (
                       <motion.span
                         animate={{ opacity: 1, y: -8 }}
-                        className="absolute -top-2 right-0 rounded-full bg-blue-600 px-2.5 py-1 text-xs font-medium text-white shadow-xs"
+                        className="absolute -top-2 right-0 rounded-full bg-q-level px-2.5 py-1 text-xs font-medium text-q-on shadow-xs"
                         exit={{ opacity: 0 }}
                         initial={{ opacity: 0, y: 8 }}
                       >
@@ -318,32 +395,32 @@ export function BoutiqueQuizzly() {
 
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="truncate text-base font-medium text-slate-900 dark:text-white">
+                    <h2 className="truncate text-base font-medium text-foreground">
                       {article.label}
                     </h2>
                     <Badge className="shrink-0 text-[10px]" tone="neutral">
                       {ETIQUETTE_KIND[article.kind]}
                     </Badge>
                   </div>
-                  <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                  <p className="text-sm font-semibold text-q-gem">
                     {article.price === 0
                       ? "Gratuit"
                       : `${article.price} gemmes`}
                   </p>
-                  <p className="mt-1 line-clamp-2 text-xs font-normal text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 line-clamp-2 text-xs font-normal text-muted-foreground">
                     {article.description}
                   </p>
                 </div>
               </div>
 
               {/* Boutons d'action */}
-              <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+              <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
                 <Button
                   className={cn(
                     "min-h-11 flex-1 touch-manipulation rounded-full px-4 text-center text-xs font-medium sm:min-h-9",
                     possede || cadeauPris || bouclierPose
-                      ? "cursor-default bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500"
-                      : "bg-blue-600 text-white hover:bg-blue-500"
+                      ? "cursor-default bg-muted text-muted-foreground"
+                      : "bg-q-level text-q-on hover:opacity-90"
                   )}
                   disabled={
                     possede ||
@@ -360,28 +437,21 @@ export function BoutiqueQuizzly() {
                 >
                   {enCours === article.id ? "Achat…" : libelle}
                 </Button>
-
-                {article.kind !== "daily" && (
-                  <div className="flex flex-col items-end gap-0.5">
-                    <Button
-                      aria-describedby={`gift-unavailable-${article.id}`}
-                      aria-label={`Offrir ${article.label} — envoi de cadeaux entre amis indisponible`}
-                      className="min-h-11 cursor-not-allowed touch-manipulation rounded-full border border-slate-200 bg-slate-100/80 px-4 text-xs font-medium text-slate-500 sm:min-h-9 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400"
-                      disabled
-                      size="sm"
-                      title="L'envoi de cadeaux entre amis est temporairement désactivé."
-                      type="button"
-                      variant="outline"
-                    >
-                      Offrir
-                    </Button>
-                    <span
-                      className="text-[10px] text-slate-500 dark:text-slate-400"
-                      id={`gift-unavailable-${article.id}`}
-                    >
-                      Cadeaux désactivés
-                    </span>
-                  </div>
+                {article.price > 0 && article.kind !== "daily" && (
+                  <Button
+                    aria-label={`Offrir ${article.label} à un ami`}
+                    onClick={() => {
+                      setAmiSelectionne("");
+                      setArticleAOffrir(article);
+                    }}
+                    size="sm"
+                    title="Offrir à un ami"
+                    type="button"
+                    variant="soft"
+                  >
+                    <GiftIcon className="size-4" />
+                    <span className="hidden sm:inline">Offrir</span>
+                  </Button>
                 )}
               </div>
             </motion.div>

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { streamText } from "ai";
-import { formatModelName, resolveModelMaxOutput } from "@/lib/ai/models";
+import { getInternalModelId } from "@/lib/ai/internal-models";
+import { resolveModelMaxOutput } from "@/lib/ai/models";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { createReasoningDetailsSink } from "@/lib/ai/reasoning-details";
@@ -23,10 +24,7 @@ import { recordTokenUsage } from "@/lib/db/queries/chats";
 import { updateSearchQuerySummary } from "@/lib/db/queries/search-history";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { redactMcpError } from "@/lib/mcp/redaction";
-import {
-  extractSummarySearchResults,
-  resolveSummaryModelId,
-} from "@/lib/search/summary-config";
+import { extractSummarySearchResults } from "@/lib/search/summary-config";
 import {
   blocsCompteSynthese,
   promptSyntheseAvecCompte,
@@ -35,7 +33,6 @@ import {
   collectSummarySources,
   createThinkSplitter,
   encodeSummaryEvent,
-  MAI_SEARCH_SUMMARY_MODEL_ID,
   mergeSummarySources,
   type SummarySource,
   selectSummarySources,
@@ -155,13 +152,7 @@ export async function POST(request: Request) {
       fetchUserModels({ tier: effectiveTier }).catch(() => []),
     ]);
 
-    const requestedSummaryModelId =
-      preferences?.searchSummaryModel?.trim() || MAI_SEARCH_SUMMARY_MODEL_ID;
-    const modelId = resolveSummaryModelId({
-      catalogue,
-      preferredModelId: preferences?.searchSummaryModel ?? null,
-      tier: effectiveTier,
-    });
+    const modelId = await getInternalModelId("search_default");
     const matchedCatalogModel = catalogue.find(
       (candidate) =>
         candidate.id === modelId ||
@@ -246,7 +237,7 @@ export async function POST(request: Request) {
                   ? "la prépublication arXiv"
                   : "le site web";
 
-      systemPrompt = `Tu es mAI Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
+      systemPrompt = `Tu es Search Assistant, l'intelligence artificielle conversationnelle d'exploration et d'analyse documentaire.
 Tu accompagnes l'utilisateur au sujet d'une ressource (${typeLabel}) fournie dans le message utilisateur.
 
 ${UNTRUSTED_SYSTEM_NOTICE}
@@ -293,7 +284,7 @@ Consignes de réponse et d'outils :
         })
         .join("\n\n");
 
-      systemPrompt = `Tu es le moteur d'intelligence mAI Search.
+      systemPrompt = `Tu es le moteur d'intelligence Search.
 Ton rôle est de fournir un résumé clair, objectif et sourcé à partir des extraits fournis.
 Langue : Français.
 ${lengthInstruction}
@@ -478,11 +469,6 @@ ${UNTRUSTED_SYSTEM_NOTICE}`;
         "Cache-Control": "no-cache, no-transform",
         Connection: "keep-alive",
         "Content-Type": "text/event-stream; charset=utf-8",
-        "X-Model-Id": modelId,
-        "X-Model-Name": formatModelName(modelId).name,
-        ...(modelId === requestedSummaryModelId
-          ? {}
-          : { "X-Model-Substituted": "1" }),
       },
     });
   } catch (error: unknown) {

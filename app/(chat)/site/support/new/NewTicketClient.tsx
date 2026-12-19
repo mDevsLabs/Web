@@ -8,12 +8,14 @@ import {
   Loader2Icon as Loader2,
   SparklesIcon as Sparkles,
 } from "@mdevs/icons";
-import { useSearchParams } from "next/navigation";
+import { useRouter as useHostRouter, useSearchParams } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import toast from "react-hot-toast";
 import { createSupportTicket } from "@/app/(chat)/site/actions/support";
 import { useAuth } from "@/components/site/auth-provider";
-import Link, { useSiteRouter as useRouter } from "@/components/site/router";
+import Link, {
+  HostLink,
+  useSiteRouter as useRouter,
+} from "@/components/site/router";
 import {
   PRIORITY_OPTIONS,
   type SupportPriority,
@@ -32,12 +34,15 @@ import {
   WIZARD_STEPS,
 } from "@/components/site/support/ticket-form/ticket-form-types";
 import { useTicketAttachmentUpload } from "@/components/site/support/ticket-form/useTicketAttachmentUpload";
+import { toast } from "@/components/site/ui/toast-provider";
 
 export default function NewTicketClient() {
   const router = useRouter();
+  const hostRouter = useHostRouter();
   const searchParams = useSearchParams();
   const initialType = searchParams.get("type");
   const isBug = initialType === "bug";
+  const returnTo = isBug ? "/site/support/new?type=bug" : "/site/support/new";
   const { user, isAuthenticated, loading: authLoading } = useAuth();
 
   const [step, setStep] = useState<TicketStep>(0);
@@ -129,7 +134,7 @@ export default function NewTicketClient() {
   const submitTicket = async () => {
     if (!isAuthenticated || !user) {
       toast.error("Veuillez vous connecter pour soumettre un ticket.");
-      router.push(`/account/login?next=${encodeURIComponent("/support/new")}`);
+      hostRouter.push(`/login?redirectUrl=${encodeURIComponent(returnTo)}`);
       return;
     }
     if (uploading) {
@@ -192,7 +197,7 @@ export default function NewTicketClient() {
       <div className="flex items-center justify-center gap-3 rounded-3xl border border-black/5 bg-white py-32 text-sm font-medium text-slate-500">
         <Loader2
           aria-hidden="true"
-          className="h-5 w-5 animate-spin text-purple-600"
+          className="h-5 w-5 animate-spin text-zinc-900"
         />
         <span>Vérification de la session...</span>
       </div>
@@ -202,7 +207,7 @@ export default function NewTicketClient() {
   if (!isAuthenticated) {
     return (
       <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-black/5 bg-white p-8 text-center sm:p-12">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-purple-600">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-50 text-zinc-900">
           <HelpCircle aria-hidden="true" className="h-7 w-7" />
         </div>
         <h2 className="text-xl font-bold text-slate-900">
@@ -213,18 +218,18 @@ export default function NewTicketClient() {
           connectez-vous.
         </p>
         <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
-          <Link
-            className="rounded-xl bg-purple-600 px-6 py-3 text-xs font-bold text-white hover:bg-purple-500"
-            href="/account/login?next=/support/new"
+          <HostLink
+            className="rounded-xl bg-zinc-900 px-6 py-3 text-xs font-bold text-white hover:bg-zinc-700"
+            href={`/login?redirectUrl=${encodeURIComponent(returnTo)}`}
           >
             Se connecter
-          </Link>
-          <Link
+          </HostLink>
+          <HostLink
             className="rounded-xl bg-slate-100 px-6 py-3 text-xs font-bold text-slate-800 hover:bg-slate-200"
-            href="/account/register?next=/support/new"
+            href={`/register?redirectUrl=${encodeURIComponent(returnTo)}`}
           >
             Créer un compte
-          </Link>
+          </HostLink>
         </div>
       </div>
     );
@@ -254,7 +259,7 @@ export default function NewTicketClient() {
                   <>
                     <Sparkles
                       aria-hidden="true"
-                      className="h-7 w-7 text-purple-600"
+                      className="h-7 w-7 text-zinc-900"
                     />{" "}
                     Créer une nouvelle demande
                   </>

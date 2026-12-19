@@ -3,22 +3,27 @@ export * as ModelResolver from "./model-resolver.js"
 import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
 import {
   ai,
-  DecisionModelCompatibility,
-  LanguageModel,
-  ProviderConfigurationError,
+  type LanguageModel,
   type DecisionModel,
   type ImageModel,
+  type TranscriptionModel,
+  type SpeechModel,
   type VideoModel,
+  AIError,
+  ProviderID,
 } from "@mdevs/mai-ai/effect"
 import { Context, Effect, Layer, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
+import { AISDKNative } from "./aisdk-native.js"
 import { Credential } from "./credential.js"
 import { Identity } from "./identity.js"
 import { Integration } from "./integration.js"
 import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./model.js"
 import type { RuntimeInfo } from "./model.js"
 import { Npm } from "@mdevs/mai-util/npm"
+import { isRecord } from "@mdevs/mai-util/record"
 import { Provider } from "./provider.js"
+import { ProviderPackages } from "./provider-packages.js"
 
 export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailableError>()(
   "SessionRunnerModel.VariantUnavailableError",
@@ -120,6 +125,8 @@ export interface Resolved {
   readonly model: LanguageModel
   /** Selected catalog identity. Durable records and displays must use this, never the API model id. */
   readonly ref: Ref
+  /** The stored credential the route authenticates with. Unset for an environment key or an identity token. */
+  readonly credentialID?: Credential.ID
   /** Catalog capabilities used to shape requests before provider lowering. */
   readonly capabilities: Capabilities
   /** Catalog pricing in dollars per million tokens. */
@@ -134,6 +141,8 @@ export interface Resolved {
   readonly transport?: Provider.Transport
   /** Milliseconds without streamed data before a WebSocket exchange fails; `false` disables the limit. */
   readonly chunkTimeout?: number | false
+  /** An AI SDK provider's own `fetch`, which each request on the model sends through as its `http.fetch`. */
+  readonly fetch?: typeof globalThis.fetch
 }
 
 export type MediaError =
@@ -155,6 +164,10 @@ export interface Interface {
   readonly resolveVideo: (ref: Ref) => Effect.Effect<VideoModel | undefined, MediaError>
   /** An enabled decision model by ref, or undefined when no decision model has that ref. */
   readonly resolveDecision: (ref: Ref) => Effect.Effect<DecisionModel | undefined, MediaError>
+  /** An enabled transcription model by ref, or undefined when no transcription model has that ref. */
+  readonly resolveTranscription: (ref: Ref) => Effect.Effect<TranscriptionModel | undefined, MediaError>
+  /** An enabled speech model by ref, or undefined when no speech model has that ref. */
+  readonly resolveSpeech: (ref: Ref) => Effect.Effect<SpeechModel | undefined, MediaError>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@mdevs/mai-ModelResolver") {}
@@ -254,8 +267,11 @@ const resolveCatalogModel = Effect.fn("ModelResolver.resolveCatalogModel")(funct
       const base = resolved.compatibility
         ? capabilities(built.capabilities, resolved.compatibility)
         : built.capabilities
-      return LanguageModel.update(built, {
-        provider: resolved.canonical ?? resolved.providerID,
+      // An API from `Api.make` reads `native` itself, so its options keep the names they were given.
+      const typed = built.api.nativeKeys
+      return {
+        ...built,
+        provider: ProviderID.make(resolved.canonical ?? resolved.providerID),
         // The catalog's freeform formats decide whether the AI package sends a tool as raw text, and with which grammar.
         capabilities: {
           ...base,
@@ -268,14 +284,18 @@ const resolveCatalogModel = Effect.fn("ModelResolver.resolveCatalogModel")(funct
         // Timeouts and body encoding are transport policy, so they land on the model's options instead of package settings.
         options: {
           ...built.options,
+          native:
+            typed === undefined || built.options?.native === undefined
+              ? built.options?.native
+              : AISDKNative.nativeOptions(built.options.native, typed),
           http: {
             ...built.options?.http,
             timeout: { total: timeouts.timeout, headers: timeouts.headerTimeout, chunk: timeouts.chunkTimeout },
-            encoding: defaultEncoding(configured),
+            encoding: defaultEncoding(resolved, configured, built.api.baseURL),
             tls: Provider.tls(configured),
           },
         },
-      })
+      }
     },
     catch: (cause) => constructionError(resolved, cause),
   })
@@ -287,23 +307,55 @@ const CAPABILITY_KEYS = [
   "streamUsage",
   "supportsEffortUpdates",
   "supportsSystemUpdates",
+  "supportsThinkingBlockBinding",
+  "cacheFormat",
 ] as const
 
-const capabilities = (base: LanguageModel["capabilities"], compatibility: Compatibility) => ({
-  ...base,
-  ...("supportsPromptCacheKey" in compatibility && base?.cache !== false
-    ? { cache: { ...base?.cache, affinity: compatibility.supportsPromptCacheKey } }
-    : {}),
-  ...("streamUsage" in compatibility ? { streamUsage: compatibility.streamUsage } : {}),
-  ...("supportsEffortUpdates" in compatibility
-    ? { reasoning: { ...base?.reasoning, updates: compatibility.supportsEffortUpdates } }
-    : {}),
-  ...("supportsSystemUpdates" in compatibility ? { systemUpdates: compatibility.supportsSystemUpdates } : {}),
-})
+const capabilities = (base: LanguageModel["capabilities"], compatibility: Compatibility) => {
+  // A cache format declares the endpoint takes inline markers: Anthropic's on tools, system and messages, Alibaba's
+  // without tools. It wins over the API's own placement.
+  const explicit =
+    compatibility.cacheFormat === undefined
+      ? {}
+      : { explicit: { targets: compatibility.cacheFormat === "alibaba" ? QWEN_TARGETS : ANTHROPIC_TARGETS } }
+  const affinity =
+    "supportsPromptCacheKey" in compatibility && base?.cache !== false
+      ? { affinity: compatibility.supportsPromptCacheKey }
+      : {}
+  const reasoning = {
+    ...("supportsEffortUpdates" in compatibility ? { updates: compatibility.supportsEffortUpdates } : {}),
+    ...("supportsThinkingBlockBinding" in compatibility
+      ? { blockBinding: compatibility.supportsThinkingBlockBinding }
+      : {}),
+  }
+  return {
+    ...base,
+    ...(compatibility.cacheFormat !== undefined || "affinity" in affinity
+      ? { cache: { ...(base?.cache === false ? {} : base?.cache), ...affinity, ...explicit } }
+      : {}),
+    ...("streamUsage" in compatibility ? { streamUsage: compatibility.streamUsage } : {}),
+    ...(Object.keys(reasoning).length > 0 ? { reasoning: { ...base?.reasoning, ...reasoning } } : {}),
+    ...("supportsSystemUpdates" in compatibility ? { systemUpdates: compatibility.supportsSystemUpdates } : {}),
+  }
+}
+
+const ANTHROPIC_TARGETS = ["tools", "system", "messages"] as const
+const QWEN_TARGETS = ["system", "messages"] as const
 
 // Les endpoints mAI Next.js attendent du JSON UTF-8 non compressé par défaut ;
 // un encodage reste possible uniquement s'il est configuré explicitement.
-const defaultEncoding = (configured: Readonly<Record<string, unknown>>) => Provider.encoding(configured)
+const defaultEncoding = (
+  _resolved: RuntimeInfo,
+  configured: Readonly<Record<string, unknown>>,
+  _baseURL: string | undefined,
+) => Provider.encoding(configured)
+
+const CONNECTION_SETTINGS: Record<string, { package: string; keys: ReadonlyArray<string> }> = {}
+
+const foreignConnectionKeys = (model: RuntimeInfo, specifier: string) => {
+  const connection = CONNECTION_SETTINGS[model.providerID]
+  return connection === undefined || specifier.startsWith(connection.package) ? [] : connection.keys
+}
 
 /** Settings and package loading shared by every model type: credentials, variables, canonical provider, overlays. */
 const loadCatalogPackage = Effect.fn("ModelResolver.loadCatalogPackage")(function* (
@@ -320,20 +372,35 @@ const loadCatalogPackage = Effect.fn("ModelResolver.loadCatalogPackage")(functio
     Effect.mapError((error) => initialization(resolved, "load", error.cause)),
   )
   const settings = {
-    ...(credential ? Struct.omit(mapped, ["accessToken", "apiKey", "authToken"]) : mapped),
+    ...Struct.omit(mapped, [
+      ...AISDKNative.sdkSettings,
+      ...foreignConnectionKeys(resolved, specifier),
+      ...(credential ? ["accessToken", "apiKey", "authToken"] : []),
+    ]),
     ...(resolved.canonical === undefined ? {} : { provider: resolved.canonical }),
     ...nativeCredentialSettings(resolved, specifier, credential),
     headers: resolved.headers,
-    body: resolved.body,
+    // `extraBody` is the AI SDK spelling of `body`; a key in both takes the `body` value.
+    body: isRecord(mapped.extraBody) ? Provider.mergeOverlay(mapped.extraBody, resolved.body) : resolved.body,
   }
-  return { resolved, configured, module, settings }
+  // The AI SDK's `includeUsage: false` turns off `stream_options` for hosts that reject it; `compatibility` wins.
+  const compatibility =
+    configured.includeUsage === false ? { streamUsage: false, ...resolved.compatibility } : resolved.compatibility
+  return { resolved: { ...resolved, compatibility }, configured, module, settings }
 })
 
-type MediaModel = ImageModel | VideoModel | DecisionModel
+type MediaModel = ImageModel | VideoModel | DecisionModel | TranscriptionModel | SpeechModel
+
+// models.dev and Console name a transcription model's wire protocol instead of a provider package. The generic entrypoint
+// serves that protocol on any host at the model's base URL.
+const transcriptionEntrypoints: ReadonlyMap<string, string> = new Map([
+  ["@mdevs/mai-ai/protocols/openai-transcription", "@mdevs/mai-ai/providers/openai-compatible/transcriptions"],
+])
 
 /**
- * Builds an image, video or decision model from its catalog package. The entrypoint (`providers/<P>/images`) exports
- * the same `model(modelID, settings)` as chat; a package that returns another kind of model cannot serve this type.
+ * Builds an image, video, decision, transcription or speech model from its catalog package. The entrypoint
+ * (`providers/<P>/images`) exports the same `model(modelID, settings)` as chat; a package that returns another kind of
+ * model cannot serve this type.
  */
 const fromCatalogMedia = Effect.fn("ModelResolver.fromCatalogMedia")(function* <Runtime extends MediaModel>(
   model: RuntimeInfo,
@@ -351,14 +418,15 @@ const fromCatalogMedia = Effect.fn("ModelResolver.fromCatalogMedia")(function* <
   const mediaInput = resolved.compatibility?.mediaInput
   const adapted =
     runtime.kind === "decision" && mediaInput !== undefined
-      ? { ...runtime, compatibility: DecisionModelCompatibility.make({ ...runtime.compatibility, mediaInput }) }
+      ? { ...runtime, compatibility: { ...runtime.compatibility, mediaInput } }
       : runtime
   if (!is(adapted)) return yield* unsupported(resolved)
   return {
     ...adapted,
-    transport: {
+    options: {
+      ...adapted.options,
       http: {
-        ...adapted.transport?.http,
+        ...adapted.options?.http,
         timeout: { total: timeouts.timeout, headers: timeouts.headerTimeout, chunk: timeouts.chunkTimeout },
         tls: Provider.tls(configured),
       },
@@ -372,7 +440,7 @@ const byKind =
     model.kind === kind
 
 const constructionError = (model: RuntimeInfo, cause: unknown) =>
-  cause instanceof ProviderConfigurationError
+  cause instanceof AIError && cause.reason._tag === "ProviderConfiguration"
     ? new ModelConfigurationError({
         providerID: model.providerID,
         modelID: model.id,
@@ -510,15 +578,16 @@ export const layer = Layer.effect(
       const headers = yield* authorized(identities.headers(selectedVariant.headers))
       const settings = Provider.mergeOverlay(provider?.settings, Provider.modelSettings(selectedVariant.settings))
       const runtimeInfo: RuntimeInfo =
-        token === undefined
+        named === undefined || token === undefined
           ? { ...selectedVariant, headers, settings }
           : {
               ...selectedVariant,
-              // A header that already carries the identity's token replaces the bearer header.
-              headers:
-                named !== undefined && Identity.referenced(selectedVariant.headers).has(named)
-                  ? headers
-                  : Identity.bearer(headers, token),
+              headers: Identity.requestHeaders({
+                identity: named,
+                token,
+                headers: selectedVariant.headers,
+                filled: headers,
+              }),
               // The identity's token replaces any configured key. AI SDK packages require a key, so they get a
               // placeholder that their transport removes before the request leaves; see AISDK.IDENTITY_KEY.
               settings: {
@@ -526,10 +595,15 @@ export const layer = Layer.effect(
                 apiKey: Provider.isAISDK(selectedVariant.package) ? AISDK.IDENTITY_KEY : false,
               },
             }
-      return { provider, credential, runtimeInfo }
+      return {
+        provider,
+        credential,
+        credentialID: connection?.type === "credential" ? connection.id : undefined,
+        runtimeInfo,
+      }
     })
     const load = Effect.fn("ModelResolver.resolveModel")(function* (selected: Info, variant?: VariantID) {
-      const { provider, credential, runtimeInfo } = yield* prepare(selected, variant)
+      const { provider, credential, credentialID, runtimeInfo } = yield* prepare(selected, variant)
       // An enabled provider without a key is a keyless host: the package gets `apiKey: false` and builds no auth. AI SDK
       // packages read their own environment, so they keep their settings.
       const keyless =
@@ -550,6 +624,7 @@ export const layer = Layer.effect(
           providerID: selected.providerID,
           ...(variant === undefined ? {} : { variant }),
         }),
+        credentialID,
         capabilities: selected.capabilities,
         cost: selected.cost,
         limit: selected.limit,
@@ -558,13 +633,18 @@ export const layer = Layer.effect(
         // The WebSocket transport can't present a client certificate, so `tls` keeps the model on HTTP.
         transport: Provider.tls(provider?.settings ?? {}) ? "http" : provider?.settings?.transport,
         chunkTimeout: Provider.timeout(provider?.settings?.chunkTimeout),
+        fetch: Provider.isAISDK(runtimeInfo.package) ? AISDK.requestFetch(runtimeInfo.settings ?? {}) : undefined,
       }
     })
     const loadMedia = Effect.fnUntraced(function* <K extends MediaModel["kind"]>(ref: Ref, kind: K) {
-      const info = (yield* models.available([kind])).find(
+      const found = (yield* models.available([kind])).find(
         (model) => model.providerID === ref.providerID && model.id === ref.id,
       )
-      if (!info) return undefined
+      if (!found) return undefined
+      const entrypoint = kind === "transcription" ? transcriptionEntrypoints.get(found.package ?? "") : undefined
+      const info = entrypoint ? { ...found, package: entrypoint } : found
+      // `@mdevs/mai-ai` exports no protocol modules, so a protocol without an entrypoint can't be loaded.
+      if (info.package?.startsWith("@mdevs/mai-ai/protocols/")) return yield* unsupported(info)
       const { provider, credential, runtimeInfo } = yield* prepare(info, ref.variant)
       // Same no-key rule as chat in `load`.
       const keyless =
@@ -601,6 +681,12 @@ export const layer = Layer.effect(
       resolveDecision: Effect.fn("ModelResolver.resolveDecision")(function* (ref) {
         return yield* loadMedia(ref, "decision")
       }),
+      resolveTranscription: Effect.fn("ModelResolver.resolveTranscription")(function* (ref) {
+        return yield* loadMedia(ref, "transcription")
+      }),
+      resolveSpeech: Effect.fn("ModelResolver.resolveSpeech")(function* (ref) {
+        return yield* loadMedia(ref, "speech")
+      }),
     })
   }),
 )
@@ -614,17 +700,8 @@ function hasConfiguredAuth(model: RuntimeInfo) {
   ].some((value) => typeof value === "string" && value !== "")
 }
 
-const API_KEY_AUTH_PACKAGES: ReadonlySet<string> = new Set([
-  "@ai-sdk/openai-compatible",
-  "@mdevs/mai-ai/providers/mai",
-  "@mdevs/mai-ai/providers/openai-compatible",
-  "@mdevs/mai-ai/providers/openai-compatible/decisions",
-])
-
 function usesAPIKeyAuth(packageName: string | undefined) {
-  const name = Provider.packageName(packageName)
-  if (name === undefined) return false
-  return API_KEY_AUTH_PACKAGES.has(name)
+  return ProviderPackages.usesAPIKeyAuth(packageName)
 }
 
 export const node = makeLocationNode({

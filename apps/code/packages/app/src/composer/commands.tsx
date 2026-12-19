@@ -1,4 +1,4 @@
-import { createMemo } from "solid-js"
+import { createMemo, onMount } from "solid-js"
 import { useCommand, type CommandOption } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { DialogSelectModel } from "@/providers/models/select-dialog"
@@ -17,7 +17,9 @@ import { toaster } from "@mdevs/mai-ui/toast"
 import { createConfigReloadState, transitionConfigReload, type ConfigReloadEvent } from "@/composer/reload-machine"
 import { usePlatform } from "@/runtime/platform/platform"
 import { checkMaiCodeReleaseUpdate } from "@/runtime/update-check"
+import { APP_SLASH_ALIASES } from "./client-slash-command"
 import { resolveCodeAppVersion } from "@/runtime/version"
+import { isMaiAuthSignedIn, useMaiAccountApi } from "@/providers/connect/mai-auth-client"
 import { composerSecrets, secretScopeKey } from "@/secrets/composer-secret-state"
 import { createEnvSecretsEnabled } from "@/secrets/enabled"
 import { parseSecretCommandName } from "@/secrets/name"
@@ -39,6 +41,11 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
   const data = useData()
   const sdk = useServerSDK()
   const platform = usePlatform()
+  const account = useMaiAccountApi()
+
+  onMount(() => {
+    void account.status().catch(() => undefined)
+  })
 
   const envSecrets = createEnvSecretsEnabled(
     () => data,
@@ -143,6 +150,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       description: language.t("command.model.choose.description"),
       keybind: "mod+'",
       slash: "model",
+      slashAliases: APP_SLASH_ALIASES.model,
       onSelect: chooseModel,
     }),
     modelCommand({
@@ -199,6 +207,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       title: language.t("command.usage.view"),
       description: language.t("command.usage.view.description"),
       slash: "usage",
+      slashAliases: APP_SLASH_ALIASES.usage,
       onSelect: () => void viewUsage(),
     }),
     providerCommand({
@@ -206,22 +215,107 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       title: "Compte mAI",
       description: "Se connecter à votre compte mAI ou consulter votre quota hebdomadaire",
       slash: "login",
+      slashAliases: APP_SLASH_ALIASES.login,
+      disabled: isMaiAuthSignedIn(),
       onSelect: connectProvider,
+    }),
+    providerCommand({
+      id: "provider.logout",
+      title: "Se déconnecter de mAI",
+      description: "Fermer votre session mAI active",
+      slash: "logout",
+      slashAliases: APP_SLASH_ALIASES.logout,
+      disabled: !isMaiAuthSignedIn(),
+      onSelect: () => {
+        void account.logout().then((res) => {
+          if (res && res.ok === false) {
+            showToast({
+              variant: "error",
+              title: res.message ?? "Impossible de terminer la déconnexion sur le serveur mAI.",
+            })
+            return
+          }
+          showToast({ variant: "default", title: "Déconnecté de mAI" })
+        })
+      },
     }),
     serverCommand({
       id: "app.update",
       title: "Vérifier les mises à jour",
-      description: "Rechercher les nouvelles versions de mAI Code sur mDevsLabs/Web",
+      description: "Rechercher les nouvelles versions de mAICLI sur mDevsLabs/Web",
       slash: "update",
+      slashAliases: APP_SLASH_ALIASES.update,
       onSelect: () => {
         const currentVersion = platform.version ?? resolveCodeAppVersion()
-        void checkMaiCodeReleaseUpdate(currentVersion, { fetcher: platform.fetch }).then((result) => {
+        void Promise.all([
+          checkMaiCodeReleaseUpdate(currentVersion, { fetcher: platform.fetch }),
+          account.updateCli({ action: "check" }).catch(() => undefined),
+        ]).then(([result, cliInfo]) => {
+          const installCmd = cliInfo?.command ?? "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash"
           if (result.status === "available") {
+            const notesLine = result.notes
+              ?.split(/\r?\n/)
+              .map((line) => line.trim())
+              .find(Boolean)
+            const descriptionParts = [
+              `Version installée : ${result.currentVersion}.`,
+              notesLine ? `Nouveauté : ${notesLine}` : undefined,
+              cliInfo?.canAutoUpdate
+                ? "Cliquez sur « Mettre à jour » pour lancer la mise à jour locale."
+                : "Copiez la commande ou ouvrez GitHub Releases.",
+            ].filter(Boolean)
             showToast({
               variant: "success",
-              title: `mAI Code ${result.latestVersion} est disponible`,
-              description: `Version installée : ${result.currentVersion}. Mettez à jour via mAI Desktop ou GitHub Releases.`,
+              title: `mAICLI ${result.latestVersion} est disponible`,
+              description: descriptionParts.join(" "),
               actions: [
+                ...(cliInfo?.canAutoUpdate
+                  ? [
+                      {
+                        label: "Mettre à jour",
+                        onClick: () => {
+                          const pendingId = showToast({
+                            variant: "loading" as const,
+                            title: `Mise à jour vers mAICLI ${result.latestVersion}…`,
+                            description: "Téléchargement et vérification SHA-256 en cours.",
+                            persistent: true,
+                          })
+                          void account.updateCli({ action: "apply", target: result.latestVersion }).then((applied) => {
+                            toaster.dismiss(pendingId)
+                            if (applied.ok) {
+                              showToast({
+                                variant: "success",
+                                title: `mAICLI ${result.latestVersion} installé`,
+                                description: applied.message ?? "Redémarrez la CLI pour utiliser la nouvelle version.",
+                              })
+                              return
+                            }
+                            showToast({
+                              variant: "error",
+                              title: "Échec de mise à jour automatique",
+                              description: applied.message ?? installCmd,
+                            })
+                          })
+                        },
+                      },
+                    ]
+                  : []),
+                ...(typeof navigator !== "undefined" && navigator.clipboard?.writeText
+                  ? [
+                      {
+                        label: "Copier la commande",
+                        onClick: () => {
+                          void navigator.clipboard.writeText(installCmd).then(() =>
+                            showToast({
+                              variant: "success",
+                              title: "Commande copiée",
+                              description: installCmd,
+                            }),
+                          )
+                        },
+                      },
+                    ]
+                  : []),
                 {
                   label: "Ouvrir la version",
                   onClick: () => platform.openExternal(result.url),
@@ -250,6 +344,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       title: language.t("command.secret.set"),
       description: language.t("command.secret.set.description"),
       slash: "secret",
+      slashAliases: APP_SLASH_ALIASES.secret,
       slashArguments: true,
       disabled: !envSecrets(),
       hidden: !envSecrets(),
@@ -260,6 +355,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       title: language.t("command.config.reload"),
       description: language.t("command.config.reload.description"),
       slash: "reload",
+      slashAliases: APP_SLASH_ALIASES.reload,
       onSelect: () => reloadConfig({ type: "reload.requested" }),
     }),
     agentCommand({
@@ -267,6 +363,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       title: language.t("command.agent.chat"),
       description: language.t("command.agent.chat.description"),
       slash: "chat",
+      slashAliases: APP_SLASH_ALIASES.chat,
       disabled: !local.agent.visible(),
       onSelect: () => local.agent.set("chat"),
     }),
@@ -276,6 +373,7 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       description: language.t("command.agent.cycle.description"),
       keybind: "mod+.",
       slash: "agent",
+      slashAliases: APP_SLASH_ALIASES.agent,
       disabled: !local.agent.visible(),
       onSelect: () => local.agent.move(1),
     }),
@@ -286,6 +384,21 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       keybind: "shift+mod+.",
       disabled: !local.agent.visible(),
       onSelect: () => local.agent.move(-1),
+    }),
+    serverCommand({
+      id: "app.exit",
+      title: "Quitter mAICLI",
+      description: "Fermer la fenêtre mAICLI",
+      slash: "exit",
+      slashAliases: APP_SLASH_ALIASES.exit,
+      onSelect: () => {
+        if (typeof window !== "undefined") window.close()
+        showToast({
+          variant: "default",
+          title: "mAICLI",
+          description: "Session terminée. Vous pouvez fermer cet onglet si le navigateur l’a laissé ouvert.",
+        })
+      },
     }),
   ])
 }

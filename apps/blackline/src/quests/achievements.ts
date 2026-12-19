@@ -302,9 +302,13 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   },
 ];
 
+export const ACHIEVEMENT_IDS: ReadonlySet<string> = new Set(ACHIEVEMENTS.map((a) => a.id));
+
 /**
  * Évalue les succès nouvellement débloqués, crédite automatiquement ou les marque
  * débloqués et retourne les nouveaux succès pour afficher une bannière HUD.
+ * BL-12 : un succès importé avec `claimed: false` dont la condition est remplie
+ * est désormais crédité au lieu d'être ignoré définitivement.
  */
 export function evaluateAchievements(
   profile: Profile,
@@ -313,9 +317,10 @@ export function evaluateAchievements(
   profile.achievements ??= {};
   const unlocked: AchievementDef[] = [];
   for (const def of ACHIEVEMENTS) {
-    if (profile.achievements[def.id]) continue;
+    const existing = profile.achievements[def.id];
+    if (existing?.claimed) continue;
     if (def.check(profile)) {
-      profile.achievements[def.id] = { unlockedAt: now, claimed: true };
+      profile.achievements[def.id] = { unlockedAt: existing?.unlockedAt || now, claimed: true };
       profile.bwBonus = Math.min(10_000_000, (profile.bwBonus ?? 0) + def.recompenseBw);
       profile.xp = Math.min(10_000_000, profile.xp + def.recompenseXp);
       unlocked.push(def);

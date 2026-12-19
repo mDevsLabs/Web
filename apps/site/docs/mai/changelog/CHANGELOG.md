@@ -1,3 +1,19 @@
+## [Version 3.0.0](https://github.com/mDevsLabs/mAI/releases/latest)
+
+<sup>Released on **2026-12-15**</sup>
+
+**Title:** Lancement de la génération mAI-3 & refonte compte site
+**Type:** feature
+**Icon:** Sparkles
+
+#### Modèles mAI-3 (Cloud 1M & Open Source 256K)
+- **Gamme Cloud (1M tokens)** : Sortie de **mAI-3-Opal** (tâches complexes et raisonnement puissant), **mAI-3-Apex** (intelligence au meilleur rapport qualité/prix) et **mAI-3-Omni** (modèle par défaut gratuit pour le quotidien et la réflexion légère), avec prise en charge native des images et des outils.
+- **Gamme Open Source (256K tokens)** : Sortie officielle de **mAI-3-OSS**, **mAI-3-Coder-OSS** et **mAI-3-Omni-OSS** (gratuit), disponibles en local (Ollama / Hugging Face) et en exécution Cloud via l'API mAI.
+- **Identité souveraine & opacité** : Injection systématique de l'identité **mAI-3** et masquage complet des modèles sous-jacents côté API, sélecteur, site officiel et benchmarks.
+
+#### Site & Compte
+- **Mon compte (`/account`)** : Suppression des compteurs de quotas redondants (consultables dans `/settings?tab=usage`) pour recentrer la page sur le profil et la gestion des **appareils connectés**, et suppression définitive du panneau de réinitialisation.
+
 ## [Version 1.0.0](https://github.com/mDevsLabs/mAI/compare/v0.9.0...v1.0.0)
 
 <sup>Released on **2026-06-28**</sup>

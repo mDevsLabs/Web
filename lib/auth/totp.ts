@@ -397,11 +397,13 @@ export async function isUserTotpEnabled(userId: string): Promise<boolean> {
       .limit(1);
     return Boolean(row?.verified);
   } catch (error) {
-    console.warn(
+    // FAIL-CLOSED : une base illisible ne doit jamais faire croire que la 2FA
+    // est désactivée. L'appelant renvoie 503 au lieu d'émettre une session.
+    console.error(
       "[totp] Impossible de vérifier l'état TOTP du compte :",
       error instanceof Error ? error.message : error
     );
-    return false;
+    throw new Error("totp_state_unavailable");
   }
 }
 

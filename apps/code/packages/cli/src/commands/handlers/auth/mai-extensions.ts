@@ -10,6 +10,7 @@ import {
   fetchMaiMcpTemplates,
   fetchMaiPlugins,
   installMaiMcpTemplate,
+  invalidateMaiSyncCache,
   uninstallMaiMcpTemplate,
   updateMaiMcpTemplate,
   updateMaiPlugin,
@@ -22,7 +23,12 @@ import {
   type MaiPluginCatalogItem,
   type MaiPluginsSnapshot,
 } from "@mdevs/mai-auth"
-import { Effect } from "effect"
+import { MaiCode } from "@mdevs/mai-client"
+import { Service, type Endpoint } from "@mdevs/mai-client/effect/service"
+import { Effect, Option, Redacted } from "effect"
+import { Server } from "../../../commands/commands"
+import { Env } from "../../../env"
+import { ServiceConfig } from "../../../services/service-config"
 import { prompt, requireInteractive } from "../../../ui/prompt"
 import {
   createCliAuthClient,
@@ -220,6 +226,39 @@ export const promptCredentialField = Effect.fn("cli.mai-extensions.prompt-field"
   ).pipe(Effect.map((v) => v.trim()))
 })
 
+const reloadRunningMaiServer = Effect.fn("cli.mai-extensions.reload-running-server")(function* () {
+  const serverFlag = yield* Effect.serviceOption(Server).pipe(Effect.map(Option.flatten))
+  const serverUrl = Option.getOrUndefined(serverFlag)
+  let endpoint: Endpoint | undefined
+  if (serverUrl !== undefined) {
+    const password = yield* Env.password
+    endpoint = {
+      url: serverUrl,
+      auth: password ? { type: "basic", username: "mai", password: Redacted.value(password) } : undefined,
+    }
+  } else if ((yield* ServiceConfig.read()).disabled !== true) {
+    const options = yield* ServiceConfig.options({ checkVersion: false })
+    endpoint = yield* Service.discover({ ...options, version: undefined })
+  }
+  if (!endpoint) return
+  const client = MaiCode.make({ baseUrl: endpoint.url, headers: Service.headers(endpoint) })
+  yield* Effect.tryPromise({
+    try: () => client.location.reload({ signal: AbortSignal.timeout(2_500) }),
+    catch: (cause) => cause,
+  })
+})
+
+export function notifyRunningMaiServerReload() {
+  return reloadRunningMaiServer().pipe(Effect.catchCause(() => Effect.void))
+}
+
+export const syncAfterMaiCliMutation = Effect.fn("cli.mai-extensions.sync-after-mutation")(function* (token?: string) {
+  if (token?.trim()) {
+    invalidateMaiSyncCache(token)
+  }
+  yield* notifyRunningMaiServerReload()
+})
+
 export const setMaiPluginEnabledCli = Effect.fn("cli.plugin.set-enabled")(function* (input: {
   readonly query: string
   readonly enabled: boolean
@@ -242,6 +281,7 @@ export const setMaiPluginEnabledCli = Effect.fn("cli.plugin.set-enabled")(functi
     yield* Effect.promise(() =>
       updateMaiPlugin(session.token, builtinMatch.id, { kind: "builtin", isEnabled: input.enabled }),
     ).pipe(Effect.flatMap((res) => unwrapMaiApi(res, session)))
+    yield* syncAfterMaiCliMutation(session.token)
     process.stdout.write(`Plugin mAI Web « ${builtinMatch.name} » ${input.enabled ? "activé" : "désactivé"}.${EOL}`)
     return
   }
@@ -253,6 +293,7 @@ export const setMaiPluginEnabledCli = Effect.fn("cli.plugin.set-enabled")(functi
   yield* Effect.promise(() =>
     updateMaiPlugin(session.token, userMatch.id, { kind: "user", isEnabled: input.enabled }),
   ).pipe(Effect.flatMap((res) => unwrapMaiApi(res, session)))
+  yield* syncAfterMaiCliMutation(session.token)
   process.stdout.write(`Plugin personnel « ${userMatch.name} » ${input.enabled ? "activé" : "désactivé"}.${EOL}`)
 })
 
@@ -275,6 +316,7 @@ export const toggleOrRemoveMaiMcpCli = Effect.fn("cli.mcp.mutate-server")(functi
     yield* Effect.promise(() => uninstallMaiMcpTemplate(session.token, server.id)).pipe(
       Effect.flatMap((res) => unwrapMaiApi(res, session)),
     )
+    yield* syncAfterMaiCliMutation(session.token)
     process.stdout.write(`Serveur MCP mAI Web « ${server.name} » supprimé.${EOL}`)
     return
   }
@@ -283,6 +325,7 @@ export const toggleOrRemoveMaiMcpCli = Effect.fn("cli.mcp.mutate-server")(functi
   yield* Effect.promise(() => updateMaiMcpTemplate(session.token, server.id, { isEnabled })).pipe(
     Effect.flatMap((res) => unwrapMaiApi(res, session)),
   )
+  yield* syncAfterMaiCliMutation(session.token)
   process.stdout.write(`Serveur MCP mAI Web « ${server.name} » ${isEnabled ? "activé" : "désactivé"}.${EOL}`)
 })
 

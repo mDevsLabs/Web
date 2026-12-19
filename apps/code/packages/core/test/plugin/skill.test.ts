@@ -50,9 +50,9 @@ describe("SkillPlugin.Plugin", () => {
       expect(skills).toContainEqual(
         expect.objectContaining({
           id: "mai",
-          name: "mAI Code",
+          name: "mAICLI",
           path: "skill://mai/SKILL.md",
-          description: expect.stringContaining("any question about mAI Code itself"),
+          description: expect.stringContaining("any question about mAICLI itself"),
         }),
       )
       expect(skills).toContainEqual(

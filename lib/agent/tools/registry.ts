@@ -4,6 +4,21 @@ import { AGENT_TOOL_CATALOG } from "@/lib/agent/tools/catalog";
 import { toRegisteredTool } from "@/lib/agent/tools/define-tool";
 import { askUserTool } from "@/lib/agent/tools/internal/ask-user";
 import { attachToProjectTool } from "@/lib/agent/tools/internal/attach-to-project";
+import { codeExecutionTool } from "@/lib/agent/tools/internal/code-execution";
+import {
+  computerBrowserClickTool,
+  computerBrowserDownloadTool,
+  computerBrowserOpenTool,
+  computerBrowserSubmitTool,
+  computerBrowserTypeTool,
+  computerEraseWorkspaceTool,
+  computerFileDeleteTool,
+  computerFileListTool,
+  computerFileReadTool,
+  computerFileSendToThreadTool,
+  computerFileWriteTool,
+  computerTerminalExecTool,
+} from "@/lib/agent/tools/internal/computer";
 import { createArtifactTool } from "@/lib/agent/tools/internal/create-artifact";
 import { exportDeliverableTool } from "@/lib/agent/tools/internal/export-deliverable";
 import { generateAudioTool } from "@/lib/agent/tools/internal/generate-audio";
@@ -41,6 +56,19 @@ export function registerBuiltinAgentTools(): void {
   registerAgentTool(createArtifactTool);
   registerAgentTool(exportDeliverableTool);
   registerAgentTool(attachToProjectTool);
+  registerAgentTool(codeExecutionTool);
+  registerAgentTool(computerBrowserOpenTool);
+  registerAgentTool(computerBrowserClickTool);
+  registerAgentTool(computerBrowserTypeTool);
+  registerAgentTool(computerBrowserSubmitTool);
+  registerAgentTool(computerBrowserDownloadTool);
+  registerAgentTool(computerTerminalExecTool);
+  registerAgentTool(computerFileListTool);
+  registerAgentTool(computerFileReadTool);
+  registerAgentTool(computerFileWriteTool);
+  registerAgentTool(computerFileDeleteTool);
+  registerAgentTool(computerFileSendToThreadTool);
+  registerAgentTool(computerEraseWorkspaceTool);
   registerAgentTool(tasksTool);
   registerAgentTool(generateImageTool);
   registerAgentTool(generateAudioTool);

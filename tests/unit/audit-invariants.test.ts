@@ -13,25 +13,7 @@ function read(relative: string): string {
  * Les comportements purs sont testés dans les fichiers dédiés.
  */
 describe("Invariants d'audit — chemins serveur", () => {
-  it("le middleware débite AVANT le handler et refuse si le quota est indisponible", () => {
-    const source = read("api-middleware.ts");
-    expect(source).toContain("reserveApiQuotaOrRefuse");
-    expect(source).toContain(
-      '"Quota service unavailable. Please retry later."'
-    );
-    expect(source).not.toContain("extractTierFromApiKey");
-    expect(source).toContain("is_active");
-    expect(source).toContain("user_blocked");
-  });
-
-  it("la gestion des clés API exige une session et ne renvoie jamais le secret", () => {
-    const auth = read("auth.ts");
-    const route = auth.slice(auth.indexOf('app.get("/api-keys"'));
-    expect(route).not.toContain("api_key: k.api_key");
-    expect(route).not.toMatch(/WHERE k\.api_key = \$\{token\}/);
-    expect(route).toContain("exige une session utilisateur");
-    expect(route).toContain("key_hint");
-
+  it("la gestion des clés API stocke une empreinte sans exposer le secret", () => {
     const manager = read("apps/site/lib/api-key-manager.ts");
     // La clé créée est stockée sous forme d'empreinte, avec sa référence
     // publique — jamais le secret.
@@ -54,15 +36,8 @@ describe("Invariants d'audit — chemins serveur", () => {
     expect(bypass).toContain("randomBytes(16)");
   });
 
-  it("aucun credential n'est lu dans la query string des routes API", () => {
-    const middleware = read("api-middleware.ts");
-    expect(middleware).not.toContain('c.req.query("api_key")');
-    expect(middleware).not.toContain('c.req.query("key")');
-    expect(middleware).not.toContain('c.req.query("token")');
-  });
-
   it("la révocation backend distingue révoqué, actif et inconnu", () => {
-    const source = read("config.ts");
+    const source = read("lib/vibe/server/api/backend/config.ts");
     expect(source).toContain("evaluateRevocationProbes");
     expect(source).toContain("AuthAuthorityUnavailableError");
     expect(source).toContain("is_blocked");
@@ -77,34 +52,39 @@ describe("Invariants d'audit — chemins serveur", () => {
   });
 
   it("les livres, commentaires et le contexte mAI appliquent visibilityFilter", () => {
-    const books = read("vibe-books.ts");
+    const books = read("lib/vibe/server/api/backend/vibe-books.ts");
     expect(
       (books.match(/visibilityFilter\(userId\)/g) ?? []).length
     ).toBeGreaterThanOrEqual(2);
-    const engage = read("vibe-posts-engage.ts");
-    expect(engage).toContain("visibilityFilter(userId)");
+    const engage = [
+      read("lib/vibe/server/api/backend/posts-engage/interactions.ts"),
+      read("lib/vibe/server/api/backend/posts-engage/comments-and-pins.ts"),
+    ].join("\n");
+    expect(engage).toContain("canInteractWithPost");
+    expect(engage).toContain("canViewPost");
     expect(engage).toContain("WITH inserted");
     expect(engage).toContain("WITH removed");
-    const context = read("vibe-mai-core.ts");
+    const context = read("lib/vibe/server/api/backend/vibe-mai-core.ts");
     expect(context).toContain("visibilityFilter(viewerId)");
     expect(context).toContain("fetchApprovedImage");
-    const core = read("vibe-posts-core.ts");
+    const core = read("lib/vibe/server/api/backend/vibe-posts-core.ts");
+    expect(core).toContain("visibilityFilter(viewerId)");
     expect(core).toContain("blocked_users");
   });
 
   it("les réponses DM vérifient le fil et l'outil send_message le consentement", () => {
-    const dms = read("vibe-dms-conversations.ts");
+    const dms = read("lib/vibe/server/api/backend/vibe-dms-conversations.ts");
     expect(dms).toContain("r.conversation_id = m.conversation_id");
     expect(dms).toContain(
       "Message de réponse introuvable dans cette conversation."
     );
     expect(dms).toContain("assertDmRecipientAllowed");
-    const fleet = read("vibe-mai-fleet.ts");
+    const fleet = read("lib/vibe/server/api/backend/vibe-mai-fleet.ts");
     expect(fleet).toContain("assertDmRecipientAllowed");
   });
 
   it("le chat Vibe valide le modèle et réserve le quota avant le fournisseur", () => {
-    const source = read("vibe-mai-chat.ts");
+    const source = read("lib/vibe/server/api/backend/vibe-mai-chat.ts");
     expect(source).toContain("requireChatModel");
     expect(source).toContain("reserveWeeklyTokens");
     expect(source).toContain("settleWeeklyTokens");
@@ -113,31 +93,18 @@ describe("Invariants d'audit — chemins serveur", () => {
   });
 
   it("les stories appliquent la garde commune aux vues, réactions et votes", () => {
-    const source = read("vibe-stories.ts");
+    const source = [
+      read("lib/vibe/server/api/backend/stories/helpers.ts"),
+      read("lib/vibe/server/api/backend/stories/routes.ts"),
+    ].join("\n");
     expect(
       (source.match(/storyInteractionGuard\(sql, id, userId\)/g) ?? []).length
     ).toBeGreaterThanOrEqual(3);
     expect(source).toContain("decideStoryInteraction");
   });
 
-  it("les générations directes comptent l'usage réel du fournisseur", () => {
-    const models = read("models.ts");
-    expect(models).toContain("forwardProviderResponse");
-    expect(models).toContain("extractUsageFromSseText");
-    expect(models).toContain("parseUsageLogPayload");
-    expect(models).not.toContain("weekly_usage.tokens_used + 1");
-  });
-
-  it("les routes image réservent quota et propriété avant le fournisseur", () => {
-    const images = read("images.ts");
-    expect(images).toContain("reserveDailyImages");
-    expect(images).toContain("classifyMidjourneyPath");
-    expect(images).toContain("ownsImageTask");
-    expect(images).toContain("mprojects_image_tasks");
-  });
-
   it("les suppressions cloud ne confirment qu'après le stockage", () => {
-    const storage = read("storage.ts");
+    const storage = read("lib/vibe/server/api/backend/storage/routes.ts");
     expect(storage).toContain("remoteDeleted");
     expect(storage).toContain("retryable: true");
     expect(storage).toContain("WITH removed AS");

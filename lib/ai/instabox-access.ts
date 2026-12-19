@@ -20,6 +20,9 @@ const KNOWN_INSTABOX_CANONICAL_IDS: Record<string, string> = {
   "mai-1.5-apex": "mAI-1.5-Apex",
   "mai-1.5-light": "mAI-1.5-Light",
   "mai-1.5-opal": "mAI-1.5-Opal",
+  "mai-3-coder-oss": "mAI-3-Coder-OSS",
+  "mai-3-omni-oss": "mAI-3-Omni-OSS",
+  "mai-3-oss": "mAI-3-OSS",
 };
 
 function stripProviderPrefix(modelId: string): string {
@@ -42,7 +45,10 @@ export function isInstaboxFamilyModelId(
     return false;
   }
   const stripped = stripProviderPrefix(modelId).toLowerCase();
-  return /^mai-1(?:\.\d+)?(?:$|-|:)/.test(stripped);
+  return (
+    /^mai-1(?:\.\d+)?(?:$|-|:)/.test(stripped) ||
+    /^mai-3-(?:oss|omni-oss|coder-oss)(?:$|:)/.test(stripped)
+  );
 }
 
 /**
@@ -79,6 +85,12 @@ export function isInstaboxFreeModelId(
   }
   if (normalized.endsWith(":free")) {
     return true;
+  }
+  if (/^mai-3-omni-oss(?:$|:)/.test(normalized)) {
+    return true;
+  }
+  if (/^mai-3-(?:oss|coder-oss)(?:$|:)/.test(normalized)) {
+    return false;
   }
   return (
     /(?:^|-)light(?:$|:|-)/.test(normalized) &&

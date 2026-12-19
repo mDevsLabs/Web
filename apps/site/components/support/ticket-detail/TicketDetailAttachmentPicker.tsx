@@ -33,14 +33,14 @@ export function TicketDetailAttachmentPicker({
         <span className={`text-[11px] font-bold ${canUploadMore ? "text-emerald-600" : "text-red-600"}`}>{canUploadMore ? "Envoi disponible" : "Limite atteinte"}</span>
       </div>
       <div
-        onDragOver={(event) => { event.preventDefault(); event.currentTarget.classList.add("border-purple-400", "bg-purple-50"); }}
-        onDragLeave={(event) => event.currentTarget.classList.remove("border-purple-400", "bg-purple-50")}
-        onDrop={(event) => { event.preventDefault(); event.currentTarget.classList.remove("border-purple-400", "bg-purple-50"); void onFilesSelected(event.dataTransfer.files); }}
-        className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-4 text-xs transition-all hover:border-purple-300 hover:bg-white sm:flex-row"
+        onDragOver={(event) => { event.preventDefault(); event.currentTarget.classList.add("border-zinc-500", "bg-zinc-50"); }}
+        onDragLeave={(event) => event.currentTarget.classList.remove("border-zinc-500", "bg-zinc-50")}
+        onDrop={(event) => { event.preventDefault(); event.currentTarget.classList.remove("border-zinc-500", "bg-zinc-50"); void onFilesSelected(event.dataTransfer.files); }}
+        className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 p-4 text-xs transition-all hover:border-zinc-300 hover:bg-white sm:flex-row"
       >
         <input ref={fileInputRef} type="file" multiple accept="image/*,.txt,.md,text/plain,text/markdown" onChange={(event) => void onFilesSelected(event.target.files)} className="sr-only" aria-label="Sélectionner des pièces jointes" />
-        <button type="button" onClick={() => fileInputRef.current?.click()} disabled={!canUploadMore || uploading} className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-purple-300 disabled:cursor-not-allowed disabled:opacity-40">
-          {uploading ? <Loader2 className="h-4 w-4 animate-spin text-purple-600" aria-hidden="true" /> : <ImageIcon className="h-4 w-4 text-purple-600" aria-hidden="true" />}
+        <button type="button" onClick={() => fileInputRef.current?.click()} disabled={!canUploadMore || uploading} className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:border-zinc-300 disabled:cursor-not-allowed disabled:opacity-40">
+          {uploading ? <Loader2 className="h-4 w-4 animate-spin text-zinc-900" aria-hidden="true" /> : <ImageIcon className="h-4 w-4 text-zinc-900" aria-hidden="true" />}
           {uploading ? "Envoi en cours…" : "Choisir ou déposer des fichiers"}
         </button>
         <span className="text-slate-500">ou glissez-déposez ici • 8 Mo max • images, .txt, .md</span>
@@ -48,9 +48,9 @@ export function TicketDetailAttachmentPicker({
       {attachments.length > 0 ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {attachments.map((attachment) => (
-            <div key={attachment.id} className="flex items-center gap-2 rounded-xl border border-purple-200 bg-purple-50 p-2 text-xs">
+            <div key={attachment.id} className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 p-2 text-xs">
               <div className="min-w-0 flex-1">
-                {attachment.mime_type.startsWith("image/") ? <img src={attachment.file_url} alt="" className="mb-1 h-10 w-10 rounded-lg bg-white object-cover" /> : <FileText className="mb-1 h-5 w-5 shrink-0 text-purple-600" aria-hidden="true" />}
+                {attachment.mime_type.startsWith("image/") ? <img src={attachment.file_url} alt="" className="mb-1 h-10 w-10 rounded-lg bg-white object-cover" /> : <FileText className="mb-1 h-5 w-5 shrink-0 text-zinc-900" aria-hidden="true" />}
                 <p className="truncate font-bold">{attachment.file_name}</p>
                 <p className="text-[11px] text-slate-500">{(attachment.file_size / 1024).toFixed(1)} Ko — prêt à envoyer</p>
               </div>

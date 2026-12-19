@@ -21,7 +21,7 @@ export default function SupportLayout({
           <div className="text-left space-y-3">
             <h1 className="text-4xl sm:text-5xl font-black italic tracking-tighter leading-[0.9] uppercase text-slate-900">
               Centre de <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-900">
                 Support mAI
               </span>
             </h1>
@@ -34,7 +34,7 @@ export default function SupportLayout({
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/support/new"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-zinc-900 to-zinc-900 hover:from-zinc-700 hover:to-zinc-700 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all"
             >
               <PlusCircle className="w-4 h-4" />
               Créer un ticket
@@ -46,16 +46,16 @@ export default function SupportLayout({
         <nav className="flex flex-wrap gap-2 text-xs font-semibold">
           <Link
             href="/support"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-purple-200 hover:bg-purple-50 text-slate-700 hover:text-purple-700 transition-all shadow-2xs"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-zinc-200 hover:bg-zinc-50 text-slate-700 hover:text-zinc-800 transition-all shadow-2xs"
           >
-            <LifeBuoy className="w-4 h-4 text-purple-600" />
+            <LifeBuoy className="w-4 h-4 text-zinc-900" />
             Vue d&apos;ensemble
           </Link>
           <Link
             href="/support/tickets"
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-blue-200 hover:bg-blue-50 text-slate-700 hover:text-blue-700 transition-all shadow-2xs"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-zinc-200 hover:bg-zinc-50 text-slate-700 hover:text-zinc-800 transition-all shadow-2xs"
           >
-            <MessageSquare className="w-4 h-4 text-blue-600" />
+            <MessageSquare className="w-4 h-4 text-zinc-900" />
             Mes tickets & Historique
           </Link>
           <Link

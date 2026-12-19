@@ -4,7 +4,7 @@ export function MaiCodeLogo(props: { class?: string }) {
   return (
     <img
       src={brandLogoUrl}
-      alt="mAI Code"
+      alt="mAICLI"
       draggable={false}
       class={`rounded-[4px] object-contain ${props.class ?? ""}`}
       data-component="mai-logo"

@@ -50,16 +50,23 @@ L'application Next.js gère :
 
 ---
 
-## 2. Décommissionnement de Val Town & Planification GitHub Actions
+## 2. Planification GitHub Actions & CRON
 
-- **Extinction programmée de Val Town** : Aucune dépendance critique ne repose désormais sur le runtime SQLite ou les vals de Val Town.
-- **GitHub Actions (build & audits uniquement)** :
-  - Aucun workflow planifié ne réveille Neon : `cron-master.yml` et les `cron-*.yml` ont été supprimés (offre gratuite Neon : 100 CU-hours/mois). Les ticks `app/api/cron/**` sont déclenchés manuellement via `workflow_dispatch`.
-  - `models-sync.yml` : Synchronisation biquotidienne (toutes les 12h) du catalogue de modèles IA.
+- **Aucun workflow planifié ne réveille Neon** : `cron-master.yml` et les `cron-*.yml` ont été supprimés (offre gratuite Neon : 100 CU-hours/mois). Les ticks `app/api/cron/**` sont déclenchés via Upstash QStash (`CRON_EVENT_DRIVEN=on`) ou manuellement via `workflow_dispatch`.
+- **Maintenance du catalogue** : Exécution manuelle via `pnpm models:update` (`scripts/updateModels.ts`) ou `bun admin` (`scripts/admin.ts`).
 
 ---
 
-## 3. Communication sécurisée et isolation
+## 3. Modes de travail & Runtimes mAI 1.0.0
+
+- **Trois modes de travail unifiés** : **Chat** (`lib/chat/stream.ts`), **Agent** (`lib/agent/runtime.ts`), et **Plan** (`app/(chat)/api/plan/route.ts`, strictement lecture seule côté serveur via `lib/plan/read-only-policy.ts`). Le mode d'une conversation (`Chat.mode`) est fixe ; le bouton « Exécuter ce plan dans Agent » crée une conversation enfant liée (`Chat.parentChatId`) avec le plan Markdown structuré injecté.
+- **Deux runtimes distincts** :
+  - **Web — Cloud Runtime** : exécution sans VM ni conteneur distant, uniquement via APIs externes, outils natifs, MCP distants et apps `mAI Tools` (plus Pyodide navigateur en Chat et Agent Cloud, exclu en Plan). Agent Cloud exige un forfait payant (`Plus+`), Plan Cloud est ouvert dès `Free`.
+  - **Desktop — Local Runtime** : l'enveloppe Electron (`apps/desktop`) embarque l'interface SolidJS `apps/code/packages/app` en `WebContentsView` (`local-runtime-view.ts`) reliée au daemon local `mai serve` (SQLite local, PTY, Git/worktree, LSP). Agent et Plan locaux sont ouverts dès `Free` avec les modèles gratuits et le quota hebdomadaire partagé (`weekly_usage`).
+- **Espaces principaux** : `mAI`, `Vibe`, `BlackWorld` (route `/blackline`), `Quizzly`, plus l'accès dédié **mAI Tools** (`/tools`) et le lien discret vers le **Site** officiel (`/site`). Les anciennes routes `/coder` et `/code` redirigent vers `/?mode=agent&source=code`, `/settings?tab=applications` vers `/tools`.
+
+## 4. Communication sécurisée et isolation
 
 - **Validation des URLs amont (`safe-fetch.ts`)** : Toute requête sortante vers un domaine externe valide l'adresse IP de destination pour bloquer les attaques SSRF (Server-Side Request Forgery) sur les adresses privées (`127.0.0.1`, `169.254.169.254`, `10.0.0.0/8`...).
-- **Secrets MCP et intégrations isolés** : Les clés et configurations des serveurs MCP sont chiffrées à l'aide d'AES-256-GCM (`MCP_ENCRYPTION_KEY`).
+- **Secrets MCP, intégrations et mAI Tools isolés** : Les secrets sont chiffrés en AES-256-GCM sous `MCP_ENCRYPTION_KEY` avec dérivation HKDF par contexte (`mcpSecretContext`, `integrationSecretContext`, `appInstallationSecretContext` pour l'installateur B, `appAuthorSecretContext` pour l'auteur A).
+- **Système central mAI Tools** : Voir [`docs/1-web/MAI_TOOLS.md`](./MAI_TOOLS.md).

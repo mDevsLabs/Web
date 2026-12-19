@@ -3,12 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 /**
- * Copies, ordre d'enregistrement et garde de propriété.
- *
- * Le backend est déployé depuis la racine du dépôt ; `scripts/` porte la copie de
- * travail. La règle (docs/2-vibe/AGENTS.md §4) est l'identité byte à byte : une
- * divergence est silencieuse au déploiement, puisqu'un seul des deux fichiers part
- * sur Val Town. C'est le point dur de ce dépôt, d'où un test dédié.
+ * Sources, ordre d'enregistrement et garde de propriété des routes de stories Vibe.
  */
 
 const RACINE = path.resolve(import.meta.dirname, "..", "..");
@@ -17,22 +12,29 @@ function source(chemin: string): string {
   return readFileSync(path.join(RACINE, chemin), "utf8");
 }
 
-describe("Copies backend du module stories", () => {
-  it.each(["vibe-stories.ts", "config.ts", "storage.ts", "vibe.ts"])(
-    "%s est présent à la racine",
-    (fichier) => {
-      expect(source(fichier).length).toBeGreaterThan(0);
-    }
-  );
+describe("Sources backend du module stories", () => {
+  it.each([
+    "lib/vibe/server/api/backend/vibe-stories.ts",
+    "lib/vibe/server/api/backend/stories/helpers.ts",
+    "lib/vibe/server/api/backend/stories/routes.ts",
+    "lib/vibe/server/api/backend/config.ts",
+    "lib/vibe/server/api/backend/storage.ts",
+    "lib/vibe/server/api/backend/vibe.ts",
+  ])("%s est présent", (fichier) => {
+    expect(source(fichier).length).toBeGreaterThan(0);
+  });
 });
 
 describe("Enregistrement des routes de stories", () => {
-  const stories = source("vibe-stories.ts");
-  const vibe = source("vibe.ts");
+  const stories = [
+    source("lib/vibe/server/api/backend/stories/helpers.ts"),
+    source("lib/vibe/server/api/backend/stories/routes.ts"),
+  ].join("\n");
+  const vibe = source("lib/vibe/server/api/backend/vibe.ts");
 
   it("monte le module dans l'orchestrateur Vibe", () => {
     expect(vibe).toContain(
-      'import { registerVibeStoriesRoutes } from "./vibe-stories.ts"'
+      'import { registerVibeStoriesRoutes } from "./vibe-stories"'
     );
     expect(vibe).toContain("registerVibeStoriesRoutes(app, registerMulti)");
   });

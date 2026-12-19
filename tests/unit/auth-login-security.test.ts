@@ -1,6 +1,6 @@
-// Couverture des décisions de sécurité de connexion partagées par les deux
-// runtimes : politique OTP administrateur, validation d'IP, géolocalisation
-// sûre et décision d'alerte « nouvelle connexion ».
+// Couverture des décisions de sécurité de connexion : politique OTP
+// administrateur, validation d'IP, géolocalisation sûre et décision d'alerte
+// « nouvelle connexion ».
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   classifyClientIp,
@@ -8,11 +8,11 @@ import {
   lookupIpLocation,
   resolveConnectionLocation,
   shouldAlertNewLogin,
-} from "@/auth-login-security";
+} from "@/lib/auth/login-security";
 import {
   readRequireLoginVerification,
   shouldRequireLoginVerification,
-} from "@/auth-login-verification-policy";
+} from "@/lib/auth/login-verification-policy";
 
 describe("politique require_login_verification", () => {
   it("exige le code pour true", () => {

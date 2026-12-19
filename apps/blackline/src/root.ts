@@ -74,8 +74,30 @@ export function setRoot(element: HTMLElement, overlay?: HTMLElement): void {
   overlayHost = overlay ?? element;
 }
 
-/** Libère la racine (démontage). Les classes du jeu restent sur l'élément. */
+const GAME_ROOT_CLASSES = [
+  'touch-device',
+  'reduced-motion',
+  'no-screen-effects',
+  'left-handed',
+  'portrait-blocked',
+];
+
+const GAME_ROOT_VARS = [
+  '--reticle-scale',
+  '--touch-opacity',
+  '--touch-scale',
+];
+
+/** Libère la racine (démontage) et retire les classes/variables CSS posées par le jeu (BL-27). */
 export function clearRoot(): void {
+  if (rootElement) {
+    try {
+      for (const cls of GAME_ROOT_CLASSES) rootElement.classList.remove(cls);
+      for (const prop of GAME_ROOT_VARS) rootElement.style.removeProperty(prop);
+    } catch {
+      // Ne bloque jamais le démontage si l'élément est déjà détaché.
+    }
+  }
   rootElement = null;
   overlayHost = null;
 }

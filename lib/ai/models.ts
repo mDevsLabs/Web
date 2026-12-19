@@ -48,16 +48,223 @@ export type ChatModel = {
 // des réglages, modèles d'agents, agents, planification et résumés de mémoire.
 // Toute évolution doit être répercutée dans la migration 0029 (valeurs
 // existantes + DEFAULT des colonnes) pour rester cohérente avec les données.
-export const DEFAULT_CHAT_MODEL = "mai-2-mini";
+export const DEFAULT_CHAT_MODEL = "mai-3-omni";
 
 export const titleModel = {
-  description: "Modèle équilibré et rapide de la génération mAI-2",
+  description: "Modèle agile de la génération mAI-3",
   id: DEFAULT_CHAT_MODEL,
-  name: "mAI-2-Mini",
+  name: "mAI-3-Omni",
   provider: "mdevslabs",
 };
 
 export const FALLBACK_MODELS: ChatModel[] = [
+  {
+    architecture: {
+      input_modalities: ["text", "image", "file"],
+      modality: "text+image+file->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Fleuron de la génération mAI-3 : tâches complexes, raisonnement puissant, code avancé, vision et outils",
+    id: "mai-3-opal",
+    isFree: false,
+    maxContext: 1_000_000,
+    maxOutput: 256_000,
+    name: "mAI-3-Opal",
+    provider: "mdevslabs",
+    reasoning: {
+      default_effort: "high",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+    supported_parameters: [
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "stream",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image", "file"],
+      modality: "text+image+file->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle cloud haute performance mAI-3 : intelligence à bas coût au meilleur rapport qualité/prix, vision et outils",
+    id: "mai-3-apex",
+    isFree: false,
+    maxContext: 1_000_000,
+    maxOutput: 256_000,
+    name: "mAI-3-Apex",
+    provider: "mdevslabs",
+    reasoning: {
+      default_effort: "high",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high", "xhigh"],
+    },
+    supported_parameters: [
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "stream",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle cloud agile de la famille mAI-3 pour le quotidien et la réflexion légère, avec images et outils",
+    id: DEFAULT_CHAT_MODEL,
+    isFree: true,
+    maxContext: 1_000_000,
+    maxOutput: 128_000,
+    name: "mAI-3-Omni",
+    provider: "mdevslabs",
+    reasoning: {
+      default_effort: "low",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high", "xhigh"],
+    },
+    supported_parameters: [
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "stream",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle open source 4B mAI-3 (local et cloud mAI, 256K) pour la réflexion légère et les tâches moyennes, avec vision et outils",
+    fournisseur: "mai-api",
+    id: "mAI-3-OSS",
+    isFree: false,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-3-OSS",
+    provider: "mdevslabs",
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+    supported_parameters: [
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "stream",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle open source spécialisé code 4B mAI-3 (local et cloud mAI, 256K) pour coder dans de multiples langages, avec vision et outils",
+    fournisseur: "mai-api",
+    id: "mAI-3-Coder-OSS",
+    isFree: false,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-3-Coder-OSS",
+    provider: "mdevslabs",
+    reasoning: {
+      default_effort: "medium",
+      default_enabled: true,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+    supported_parameters: [
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "stream",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "seed",
+    ],
+  },
+  {
+    architecture: {
+      input_modalities: ["text", "image"],
+      modality: "text+image->text",
+      output_modalities: ["text"],
+    },
+    description:
+      "Modèle open source compact 2B mAI-3 (local et cloud gratuit mAI, 256K) pour la vitesse et le quotidien, avec vision et outils",
+    fournisseur: "mai-api",
+    id: "mAI-3-Omni-OSS",
+    isFree: true,
+    maxContext: 262_144,
+    maxOutput: 32_768,
+    name: "mAI-3-Omni-OSS",
+    provider: "mdevslabs",
+    reasoning: {
+      default_effort: "low",
+      default_enabled: false,
+      mandatory: false,
+      supported_efforts: ["low", "medium", "high"],
+    },
+    supported_parameters: [
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "stream",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "seed",
+    ],
+  },
   {
     architecture: {
       input_modalities: ["text", "image", "file"],
@@ -201,7 +408,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
     },
     description:
       "Modèle équilibré de la génération mAI-2, rapide et polyvalent",
-    id: DEFAULT_CHAT_MODEL,
+    id: "mai-2-mini",
     isFree: true,
     maxContext: 1_000_000,
     maxOutput: 128_000,
@@ -688,6 +895,12 @@ function formatTechnicalModelSlug(rawSlug: string): string {
     "mai-2.5-apex": "mAI-2.5 Apex",
     "mai-2.5-omni": "mAI-2.5 Omni",
     "mai-2.5-opal": "mAI-2.5 Opal",
+    "mai-3-apex": "mAI-3-Apex",
+    "mai-3-coder-oss": "mAI-3-Coder-OSS",
+    "mai-3-omni": "mAI-3-Omni",
+    "mai-3-omni-oss": "mAI-3-Omni-OSS",
+    "mai-3-opal": "mAI-3-Opal",
+    "mai-3-oss": "mAI-3-OSS",
     "mistral-large": "Mistral Large",
     "mistral-small": "Mistral Small",
     "mixtral-8x7b-instruct": "Mixtral 8x7B",
@@ -854,6 +1067,7 @@ export function getModelCapabilities(
     lower.includes("vision") ||
     lower.includes("multimodal") ||
     lower.includes("mdevslabs/mai") ||
+    lower.includes("mai-3") ||
     lower.includes("mai-1.5") ||
     lower === "mai-1" ||
     lower === "mai-1.2-light" ||

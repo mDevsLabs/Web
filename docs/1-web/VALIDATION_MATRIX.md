@@ -109,9 +109,8 @@ commit. Ce qu'il faut retenir à la place :
 
 - `pnpm test:unit` est la référence ; le nombre de suites évolue à chaque lot, il
   ne se documente pas.
-- `deno check <module>.ts` est le seul typecheck du backend Val Town : un
-  `pnpm typecheck` ou `pnpm build` réussi ne dit **rien** de `main.ts`,
-  `config.ts`, `vibe-*.ts`… (ils sont hors `tsconfig.json`).
+- `pnpm typecheck` (`tsc --noEmit`) et `pnpm build` vérifient l'ensemble de
+  l'application Next.js.
 - `pnpm check` ne doit **jamais** être remplacé par `pnpm fix` pendant un lot en
   cours : `fix` réécrit tout le dépôt, `*.sql` et `*.md` compris.
 
@@ -121,6 +120,6 @@ commit. Ce qu'il faut retenir à la place :
 `noStaticOnlyClass`, `useConsistentMemberAccessibility`, `noUnusedImports`…). La
 liste des règles éteintes est dans le fichier de configuration, pas ici : une liste
 recopiée dans ce document a déja renvoyé vers des règles qui ne s'appellent plus
-comme ça. Les zones concernées (`lib/db/queries.ts`, le backend à la racine, les
-portages Vibe) portent de la dette de typage `as any` **sans que ce soit
+comme ça. Les zones concernées (`lib/db/queries.ts`, les modules Vibe sous
+`lib/vibe/server/api/backend/`) portent de la dette de typage `as any` **sans que ce soit
 une erreur de lint** : cela ne doit pas être présenté comme un voyant rouge.

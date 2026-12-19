@@ -10,6 +10,12 @@ import {
 
 export const runtime = "nodejs";
 
+const UPSTREAM_ORIGIN = (
+  process.env.MAI_UPSTREAM_ORIGIN ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  "https://mai-officiel.vercel.app"
+).replace(/\/$/, "");
+
 type ExecutorMethod = ApiRouteMethod;
 
 function errorResponse(code: string, message: string, status: number) {
@@ -203,7 +209,7 @@ export async function POST(req: NextRequest) {
 
     const headers: Record<string, string> = { Accept: "application/json, text/plain;q=0.9" };
     if (secret) headers.Authorization = `Bearer ${secret}`;
-    const upstream = await fetch(`https://mai.val.run/${path}`, {
+    const upstream = await fetch(`${UPSTREAM_ORIGIN}/${path}`, {
       method,
       headers,
       body: method === "GET" || method === "DELETE" ? undefined : JSON.stringify(sanitizeClientValue(body.body ?? {})),

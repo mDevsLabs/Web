@@ -1,20 +1,3 @@
-/**
- * ============================================================================
- * MOTEUR DE RENDU BLACKOWL 2.1 — SOLS POLAIRES EXACTS, STREAMING 10×10, 8K · 140 FPS
- * ============================================================================
- *
- * Responsable de :
- *  1. Sol métropolitain SANS Z-fighting : disque central Owl (`r = 175 m`) +
- *     5 secteurs polaires exacts de 72° alignés 1:1 avec `districtAt()` ;
- *  2. Réseau routier complet (boulevards cardinaux + 2 anneaux + 8 avenues secondaires)
- *     avec trottoirs surélevés, passages piétons, marquages et flaques réfléchissantes ;
- *  3. Streaming paresseux des 100 chunks (`100 × 100 m`, 2 chunks/frame) avec LOD 0/1/2 :
- *     ~280 bâtiments colorés vitrés, 76 intérieurs décorés, ~90 voitures garées détaillées,
- *     feux tricolores, fontaines, bancs, kiosques, ~490 arbres & ~180 lampadaires instanciés ;
- *  4. Frustum d'ombres directionnelles centré sur le joueur (texel-snapping) ;
- *  5. Transition atmosphérique temps réel + particules locales + balise 3D d'évènement.
- */
-
 import * as T from 'three';
 import { clamp, damp } from '../math.ts';
 import { nextPaint } from '../preload.ts';
@@ -60,7 +43,7 @@ import {
   type BuildingMaterials,
 } from './buildings.ts';
 import { computeBuildingSignPlacement } from './buildings-data.ts';
-import { chunkCoords, type BlackowlCityData, type ChunkContent } from './city-generator.ts';
+import { chunkCoords, clearCachedBlackowlCity, type BlackowlCityData, type ChunkContent } from './city-generator.ts';
 import { BLACKOWL_SIZE, CHUNK_SIZE, CITY_HALF, CITY_SIZE, districtAt, DISTRICTS, OWL_RADIUS, sampleAtmosphere } from './districts.ts';
 import { getMetroPortalCutouts } from './metro-layout.ts';
 import { getGroundCutouts, terrainHeightAt, waterLevelAt, type GroundCutoutSpec } from './terrain.ts';
@@ -112,66 +95,8 @@ import {
   type StreetMaterials,
 } from './street-props.ts';
 
-interface StreamedChunk {
-  key: string;
-  content: ChunkContent;
-  lod0: T.Group;
-  lod1: T.Group;
-  hasLod0: boolean;
-  trees: T.InstancedMesh[];
-  lamps: T.InstancedMesh[];
-  biomeMeshes: T.Mesh[];
-  grassMesh: T.InstancedMesh | null;
-  signs: { x: number; z: number; y: number }[];
-  signKeys: string[];
-  signGroup: T.Group;
-  tier?: 'detail' | 'shell' | 'far' | 'cull';
-  shadowOn?: boolean;
-  detailWaitUntil?: number;
-  shaderWarmup?: 'queued' | 'running' | 'done';
-  lodFade?: { effect: ReturnType<typeof createLodDither>; time: number };
-  disposed: boolean;
-}
-
-const LOD_SETTINGS: Record<Quality, { lod0: number; lod1: number; treeDist: number; particles: number }> = {
-  ultra: { lod0: 102, lod1: 240, treeDist: 195, particles: 340 },
-  balanced: { lod0: 84, lod1: 198, treeDist: 162, particles: 200 },
-  performance: { lod0: 44, lod1: 112, treeDist: 84, particles: 60 },
-};
-
-const LOD_SETTINGS_MOBILE: Record<Quality, { lod0: number; lod1: number; treeDist: number; particles: number }> = {
-  ultra: { lod0: 76, lod1: 170, treeDist: 135, particles: 150 },
-  balanced: { lod0: 62, lod1: 138, treeDist: 108, particles: 90 },
-  performance: { lod0: 34, lod1: 80, treeDist: 60, particles: 24 },
-};
-
-/** Étalonnage colorimétrique discret propre à chaque quartier (multiplicateur RVB post-traitement). */
-const DISTRICT_GRADE: Record<DistrictId, readonly [number, number, number]> = {
-  owl: [1.02, 1.0, 0.98],
-  sylva: [0.97, 1.04, 0.95],
-  givremur: [0.94, 1.0, 1.07],
-  braise: [1.08, 0.97, 0.9],
-  port_aigue: [0.95, 1.01, 1.05],
-  apex_chantier: [1.04, 1.0, 0.94],
-  foret_est: [0.95, 1.06, 0.93],
-  montagnes_ouest: [0.93, 0.99, 1.08],
-  lac_nord: [0.94, 1.03, 1.07],
-  zoo_sud: [1.03, 1.02, 0.95],
-};
-
-/** Essences complémentaires par quartier (bouleaux givrés, cyprès du centre, saules de Sylva…). */
-const DISTRICT_ESSENCES: Record<DistrictId, readonly TreeEssence[]> = {
-  owl: ['cypress', 'birch'],
-  sylva: ['willow', 'birch'],
-  givremur: ['birch'],
-  braise: ['cypress'],
-  port_aigue: ['willow', 'cypress'],
-  apex_chantier: ['birch'],
-  foret_est: ['oak', 'beech', 'birch', 'willow', 'maple', 'giant_spruce'],
-  montagnes_ouest: ['snow_pine'],
-  lac_nord: ['willow', 'birch'],
-  zoo_sud: ['oak', 'acacia', 'palm'],
-};
+import { DISTRICT_GRADE, LOD_SETTINGS, LOD_SETTINGS_MOBILE, type StreamedChunk, applyRebuildNow, disposeChunk, finishLodFade, lodConfig as lodConfigImpl, rebuildChunkAt as rebuildChunkAtImpl, streamAround as streamAroundImpl, warmChunkAssets as warmChunkAssetsImpl } from './chunk-streamer-chunks.ts';
+import { finalizeRootSetup, initBaseTerrainAndDynamics, initMaterialsAndSky } from './chunk-streamer-terrain.ts';
 
 export class BlackowlWorldRenderer {
   readonly root = new T.Group();
@@ -201,19 +126,19 @@ export class BlackowlWorldRenderer {
   missionRing!: T.Mesh;
   missionBeam!: T.Mesh;
 
-  private readonly chunks = new Map<string, StreamedChunk>();
-  private readonly pendingTextureWarmup = new Map<string, Set<T.Texture>>();
-  private readonly pendingShaderWarmup = new Set<StreamedChunk>();
-  private shaderCompileRunning = false;
-  private readonly warmedTextures = new WeakSet<T.Texture>();
-  private readonly ownedMaterials: T.Material[] = [];
-  private readonly ownedGeometries: T.BufferGeometry[] = [];
-  private readonly ownedTextures: T.Texture[] = [];
-  private signAtlas!: SignAtlas;
-  private lampPoleGeo!: T.CylinderGeometry;
-  private lampHeadGeo!: T.BoxGeometry;
-  private lampPoleMat!: T.MeshStandardMaterial;
-  private lampGlowMat!: T.MeshStandardMaterial;
+  readonly chunks = new Map<string, StreamedChunk>();
+  readonly pendingTextureWarmup = new Map<string, Set<T.Texture>>();
+  readonly pendingShaderWarmup = new Set<StreamedChunk>();
+  shaderCompileRunning = false;
+  readonly warmedTextures = new WeakSet<T.Texture>();
+  readonly ownedMaterials: T.Material[] = [];
+  readonly ownedGeometries: T.BufferGeometry[] = [];
+  readonly ownedTextures: T.Texture[] = [];
+  signAtlas!: SignAtlas;
+  lampPoleGeo!: T.CylinderGeometry;
+  lampHeadGeo!: T.BoxGeometry;
+  lampPoleMat!: T.MeshStandardMaterial;
+  lampGlowMat!: T.MeshStandardMaterial;
   aerialTraffic: AerialTrafficSystem | null = null;
   roadTraffic: RoadTrafficSystem | null = null;
   doors!: BuildingDoorSystem;
@@ -222,15 +147,15 @@ export class BlackowlWorldRenderer {
   ambientDynamics!: AmbientDynamicsSystem;
   readonly vehicleLights = new VehicleNightLightPool();
   readonly streetLights = new StreetLightPool();
-  private lampHaloGeo!: T.PlaneGeometry;
-  private lampHaloMat!: T.MeshBasicMaterial;
-  private readonly damagedParkedCars = new Map<string, VehicleDamageMask>();
-  private readonly brokenLampKeys = new Set<string>();
-  private vehicleHeadlightHook: ((pos: Vec3) => HeadlightSourceSample[]) | null = null;
-  private readonly dynamicColliderCache: Box[] = [];
-  private garageDoorProp: Prop | null = null;
+  lampHaloGeo!: T.PlaneGeometry;
+  lampHaloMat!: T.MeshBasicMaterial;
+  readonly damagedParkedCars = new Map<string, VehicleDamageMask>();
+  readonly brokenLampKeys = new Set<string>();
+  vehicleHeadlightHook: ((pos: Vec3) => HeadlightSourceSample[]) | null = null;
+  readonly dynamicColliderCache: Box[] = [];
+  garageDoorProp: Prop | null = null;
   playerHouseRig!: PlayerHouseDynamicRig;
-  private disposed = false;
+  disposed = false;
   houseVisualState: Omit<PlayerHouseVisualState, 'nightFactor'> = {
     lights: defaultHouseLights(),
     garageDoorOpen: true,
@@ -238,25 +163,25 @@ export class BlackowlWorldRenderer {
     tvOn: true,
     pcOn: true,
   };
-  private houseImpulseHook: ((origin: Vec3, radius: number, force: number) => number) | null = null;
-  private lastWind: WindSample = sampleWind(0, 0, 0, 'owl');
-  private readonly rotatingProps: T.Object3D[] = [];
-  private readonly buoys: { mesh: T.Object3D; baseY: number; phase: number }[] = [];
+  houseImpulseHook: ((origin: Vec3, radius: number, force: number) => number) | null = null;
+  lastWind: WindSample = sampleWind(0, 0, 0, 'owl');
+  readonly rotatingProps: T.Object3D[] = [];
+  readonly buoys: { mesh: T.Object3D; baseY: number; phase: number }[] = [];
 
-  private quality: Quality = 'ultra';
-  private time = 0;
-  private lastAnchorX = Infinity;
-  private previousStreamFocus?: { x: number; z: number };
+  quality: Quality = 'ultra';
+  time = 0;
+  lastAnchorX = Infinity;
+  previousStreamFocus?: { x: number; z: number };
   /** Décalage soleil→cible recalculé chaque frame selon `dayFactor` (soleil mobile + lune la nuit). */
-  private readonly sunOffset = SUN_POSITION.clone();
-  private readonly skySunDir = new T.Vector3();
-  private readonly moonDir = new T.Vector3();
-  private roadMat: T.MeshStandardMaterial | null = null;
+  readonly sunOffset = SUN_POSITION.clone();
+  readonly skySunDir = new T.Vector3();
+  readonly moonDir = new T.Vector3();
+  roadMat: T.MeshStandardMaterial | null = null;
   /** Données lues par le post-traitement (étalonnage par quartier, halo solaire). */
   readonly postFx = { grade: new T.Color(1, 1, 1), sunDir: this.skySunDir, sunVisible: 1 };
-  private lastAnchorZ = Infinity;
-  private currentParticleKind = 'urban';
-  private readonly pendingRebuildKeys = new Set<string>();
+  lastAnchorZ = Infinity;
+  currentParticleKind = 'urban';
+  readonly pendingRebuildKeys = new Set<string>();
 
   constructor(
     readonly scene: T.Scene,
@@ -266,10 +191,10 @@ export class BlackowlWorldRenderer {
     opts?: { deferInit?: boolean }
   ) {
     if (!opts?.deferInit) {
-      this.initMaterialsAndSky();
-      this.initBaseTerrainAndDynamics();
-      this.streamAround({ x: -44, y: 0, z: 42 }, 9);
-      this.finalizeRootSetup();
+      initMaterialsAndSky(this);
+      initBaseTerrainAndDynamics(this);
+      streamAroundImpl(this, { x: -44, y: 0, z: 42 }, 9);
+      finalizeRootSetup(this);
     }
   }
 
@@ -283,14 +208,14 @@ export class BlackowlWorldRenderer {
   ): Promise<BlackowlWorldRenderer> {
     const renderer = new BlackowlWorldRenderer(scene, city, mobile, software, { deferInit: true });
     onProgress?.('Matériaux et ciel Blackowl…', 0.25);
-    renderer.initMaterialsAndSky();
+    initMaterialsAndSky(renderer);
     await nextPaint();
     onProgress?.('Relief et infrastructures…', 0.55);
-    renderer.initBaseTerrainAndDynamics();
+    initBaseTerrainAndDynamics(renderer);
     await nextPaint();
     onProgress?.('Streaming initial du quartier…', 0.85);
-    renderer.streamAround({ x: -44, y: 0, z: 42 }, 9);
-    renderer.finalizeRootSetup();
+    streamAroundImpl(renderer, { x: -44, y: 0, z: 42 }, 9);
+    finalizeRootSetup(renderer);
     return renderer;
   }
 
@@ -309,1299 +234,14 @@ export class BlackowlWorldRenderer {
     }
   }
 
-  private initMaterialsAndSky(): void {
-    this.buildingMats = createBuildingMaterials();
-    this.streetMats = createStreetMaterials();
-    this.landscapeMats = createLandscapeMaterials();
-    this.applyMetroPortalDiscard(this.landscapeMats.gravel);
-    this.applyMetroPortalDiscard(this.landscapeMats.naturalStone);
-    this.applyMetroPortalDiscard(this.landscapeMats.rugBase);
-    this.applyMetroPortalDiscard(this.landscapeMats.rugAccent);
-    this.recreationMats = createRecreationMaterials();
-    for (const groundMat of [
-      this.recreationMats.grassA,
-      this.recreationMats.grassB,
-      this.recreationMats.lawn,
-      this.recreationMats.lineWhite,
-      this.recreationMats.courtBlue,
-      this.recreationMats.courtLightBlue,
-      this.recreationMats.courtClay,
-      this.recreationMats.courtGreen,
-      this.recreationMats.softMat,
-      this.recreationMats.sand,
-      this.recreationMats.concretePad,
-      this.recreationMats.stonePad,
-      this.recreationMats.courtWood,
-    ]) {
-      this.applyMetroPortalDiscard(groundMat);
-    }
-    this.biomeTerrainMat = createBiomeTerrainMaterial();
-    this.applyMetroPortalDiscard(this.biomeTerrainMat);
-    this.biomeWaterMat = createLakeWaterMaterial();
-    this.biomeMats = createBiomeRenderMaterials();
-    this.signAtlas = new SignAtlas(this.mobile);
-    this.ownedTextures.push(this.signAtlas.texture);
-    this.ownedMaterials.push(this.signAtlas.material);
 
-    const cobble = environmentMaps('cobble_plaza');
-    this.plazaMat = new T.MeshStandardMaterial({
-      color: 0xaab0a8,
-      map: cobble.color,
-      normalMap: cobble.normal,
-      normalScale: new T.Vector2(0.55, 0.55),
-      roughness: 0.78,
-      metalness: 0.06,
-    });
-    this.applyMetroPortalDiscard(this.plazaMat);
-    this.ownedMaterials.push(this.plazaMat);
+  rebuildChunkAt(x: number, z: number): void { rebuildChunkAtImpl(this, x, z); }
+  warmChunkAssets(renderer: T.WebGLRenderer, camera: T.Camera, target: T.WebGLRenderTarget): void { warmChunkAssetsImpl(this, renderer, camera, target); }
+  streamAround(playerPos: Vec3, maxBuildsPerFrame = 2, cameraDir?: { x: number; z: number }, lead?: { x: number; z: number }): void { streamAroundImpl(this, playerPos, maxBuildsPerFrame, cameraDir, lead); }
 
-    // 1. Ciel & brouillard atmosphérique (pilotés en continu par sampleAtmosphere)
-    const owl = DISTRICTS.owl;
-    this.scene.fog = new T.FogExp2(owl.fogColor, owl.fogDensity);
-    this.scene.background = new T.Color(owl.fogColor);
-    this.sky = skyMaterial(true);
-    this.sky.uniforms.top.value.setHex(owl.skyTop);
-    this.sky.uniforms.bottom.value.setHex(owl.skyHorizon);
-    this.ownedMaterials.push(this.sky);
-    // Rayon strictement inférieur à camera.far (620 m desktop / 420 m mobile) et recentré
-    // en continu sur la caméra pour éviter tout clipping polygonal au viseur.
-    const skyGeo = new T.SphereGeometry(this.mobile ? 370 : 540, 36, 20);
-    this.ownedGeometries.push(skyGeo);
-    this.skyMesh = new T.Mesh(skyGeo, this.sky);
-    this.skyMesh.position.y = -12;
-    this.skyMesh.frustumCulled = false;
-    this.skyMesh.renderOrder = -1000;
-    this.root.add(this.skyMesh);
 
-    // 2. Éclairage directionnel + frustum d'ombres glissant haute définition
-    this.hemi = new T.HemisphereLight(owl.hemiSky, owl.hemiGround, 1.72);
-    this.root.add(this.hemi);
-    this.sun = new T.DirectionalLight(owl.sunColor, owl.sunIntensity);
-    this.sun.position.copy(SUN_POSITION);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(this.mobile ? 1024 : 4096, this.mobile ? 1024 : 4096);
-    Object.assign(this.sun.shadow.camera, {
-      left: -62,
-      right: 62,
-      top: 62,
-      bottom: -62,
-      near: 1,
-      far: 240,
-    });
-    this.sun.shadow.normalBias = 0.025;
-    this.sun.shadow.bias = -0.0002;
-    this.root.add(this.sunTarget);
-    this.sun.target = this.sunTarget;
-    this.root.add(this.sun);
-
-    // 3. Sol polaire exact des 6 quartiers + routes + trottoirs + eau Fresnel + flaques
-    this.waterMat = new T.ShaderMaterial({
-      uniforms: { time: { value: 0 } },
-      vertexShader: waterVertex,
-      fragmentShader: waterFragment,
-    });
-    this.ownedMaterials.push(this.waterMat);
-  }
-
-  private initBaseTerrainAndDynamics(): void {
-    this.buildBaseTerrainAndSkyline();
-
-    // 4. Géométries partagées pour lampadaires instanciés
-    this.lampPoleGeo = new T.CylinderGeometry(0.09, 0.12, 6.8, 7);
-    this.lampPoleGeo.translate(0, 3.4, 0);
-    this.lampHeadGeo = new T.BoxGeometry(0.95, 0.14, 0.28);
-    this.lampHeadGeo.translate(0.45, 6.75, 0);
-    this.ownedGeometries.push(this.lampPoleGeo, this.lampHeadGeo);
-    this.lampPoleMat = new T.MeshStandardMaterial({ color: 0x2a3335, metalness: 0.45, roughness: 0.56 });
-    this.lampGlowMat = new T.MeshStandardMaterial({ color: 0xffdfad, emissive: 0xffca82, emissiveIntensity: 3.1 });
-    this.ownedMaterials.push(this.lampPoleMat, this.lampGlowMat);
-    const halo = createLampHaloAssets();
-    this.lampHaloGeo = halo.geometry;
-    this.lampHaloMat = halo.material;
-    this.ownedGeometries.push(halo.geometry);
-    this.ownedMaterials.push(halo.material);
-    this.ownedTextures.push(halo.texture);
-    this.streetLights.setBudget(streetLightBudget(this.quality, this.mobile));
-
-    // 5. Particules ambiantes locales (suivent le joueur : neige, braises, pollen, embruns, néon)
-    const maxParticles = 360;
-    this.particlePositions = new Float32Array(maxParticles * 3);
-    this.particleVel = new Float32Array(maxParticles * 3);
-    for (let i = 0; i < maxParticles; i++) {
-      this.particlePositions[i * 3] = (Math.random() - 0.5) * 90;
-      this.particlePositions[i * 3 + 1] = Math.random() * 24 + 0.5;
-      this.particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 90;
-      this.particleVel[i * 3] = (Math.random() - 0.5) * 1.4;
-      this.particleVel[i * 3 + 1] = -0.8 - Math.random() * 1.1;
-      this.particleVel[i * 3 + 2] = (Math.random() - 0.5) * 1.4;
-    }
-    const pGeo = new T.BufferGeometry();
-    pGeo.setAttribute('position', new T.BufferAttribute(this.particlePositions, 3));
-    this.ownedGeometries.push(pGeo);
-    const pCanvas = document.createElement('canvas');
-    pCanvas.width = pCanvas.height = 64;
-    const pCtx = pCanvas.getContext('2d');
-    if (pCtx) {
-      const grad = pCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, '#ffffffdd');
-      grad.addColorStop(1, '#ffffff00');
-      pCtx.fillStyle = grad;
-      pCtx.fillRect(0, 0, 64, 64);
-    }
-    const pTex = new T.CanvasTexture(pCanvas);
-    this.ownedTextures.push(pTex);
-    this.particleMat = new T.PointsMaterial({
-      color: DISTRICTS.owl.particleColor,
-      map: pTex,
-      size: 0.24,
-      transparent: true,
-      opacity: 0.55,
-      depthWrite: false,
-    });
-    this.ownedMaterials.push(this.particleMat);
-    this.particles = new T.Points(pGeo, this.particleMat);
-    this.particles.frustumCulled = false;
-    this.root.add(this.particles);
-
-    // 6. Balise 3D du marqueur GPS personnel (touche [M])
-    const ringGeo = new T.RingGeometry(4.2, 4.8, 40);
-    ringGeo.rotateX(-Math.PI / 2);
-    const beamGeo = new T.CylinderGeometry(0.18, 0.75, 42, 16, 1, true);
-    beamGeo.translate(0, 21, 0);
-    this.ownedGeometries.push(ringGeo, beamGeo);
-
-    const gpsRingMat = new T.MeshBasicMaterial({ color: 0x46e8c8, side: T.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false });
-    const gpsBeamMat = new T.MeshBasicMaterial({ color: 0x46e8c8, side: T.DoubleSide, transparent: true, opacity: 0.24, depthWrite: false });
-    this.ownedMaterials.push(gpsRingMat, gpsBeamMat);
-    this.gpsRing = new T.Mesh(ringGeo, gpsRingMat);
-    this.gpsRing.position.y = 0.09;
-    this.gpsBeam = new T.Mesh(beamGeo, gpsBeamMat);
-    this.gpsBeaconGroup.add(this.gpsRing, this.gpsBeam);
-    this.gpsBeaconGroup.visible = false;
-    this.root.add(this.gpsBeaconGroup);
-
-    // 6b. Balise 3D dorée de la mission active ([J])
-    const msRingMat = new T.MeshBasicMaterial({ color: 0xf2c954, side: T.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false });
-    const msBeamMat = new T.MeshBasicMaterial({ color: 0xf2c954, side: T.DoubleSide, transparent: true, opacity: 0.28, depthWrite: false });
-    this.ownedMaterials.push(msRingMat, msBeamMat);
-    this.missionRing = new T.Mesh(ringGeo, msRingMat);
-    this.missionRing.position.y = 0.11;
-    this.missionBeam = new T.Mesh(beamGeo, msBeamMat);
-    this.missionBeaconGroup.add(this.missionRing, this.missionBeam);
-    this.missionBeaconGroup.visible = false;
-    this.root.add(this.missionBeaconGroup);
-    this.root.add(this.objectiveProps.root);
-
-    // 6c. Portes interactives & sécurité + fontaines/carillons/micro-physique (trafic chargé via attachTransit)
-    this.doors = new BuildingDoorSystem(this.city.buildings);
-    this.destructibles = new DestructiblePropSystem(this.city);
-    this.glassPanels = new GlassPanelSystem(this.city);
-    this.ambientDynamics = new AmbientDynamicsSystem(
-      this.city.landscape.waterFeatures,
-      this.city.landscape.accessories,
-      this.city.landscape.movableProps,
-      this.city.map.props
-    );
-    this.playerHouseRig = new PlayerHouseDynamicRig();
-    this.garageDoorProp =
-      this.city.map.props.find((p) => p.kind === 'garage_door' && p.buildingId === PLAYER_HOUSE_ID) ?? null;
-    this.root.add(
-      this.doors.root,
-      this.destructibles.root,
-      this.glassPanels.root,
-      this.vehicleLights.root,
-      this.streetLights.root
-    );
-    this.root.add(this.ambientDynamics.root, this.playerHouseRig.root);
-  }
-
-  private finalizeRootSetup(): void {
-    this.scene.add(this.root);
-    this.root.updateMatrixWorld(true);
-    // Rendu logiciel : matériaux PBR → Lambert (coût par fragment réduit).
-    if (this.software) simplifyMaterials(this.root);
-  }
-
-  /**
-   * Découpe proprement dans le shader de sol/place/trottoir/route/biome les trémies
-   * rectangulaires des bouches de Métro et les portails de tunnels alpins (vrai « trou noir » ouvert).
-   */
-  private applyMetroPortalDiscard(mat: T.MeshStandardMaterial): void {
-    // S'assure que le réseau métro est initialisé pour remplir les découpes
-    const metroCutouts = getMetroPortalCutouts();
-    const extraCutouts = getGroundCutouts();
-    type CutoutBox = Omit<GroundCutoutSpec, "id"> & {
-      id?: string;
-      maxY?: number;
-      minY?: number;
-      rotY?: number;
-    };
-    const allCutouts: CutoutBox[] = [];
-    const seen = new Set<string>();
-    for (const c of metroCutouts) {
-      const cutout = c as CutoutBox;
-      const k = `${cutout.x.toFixed(1)}:${cutout.z.toFixed(1)}`;
-      if (!seen.has(k)) {
-        seen.add(k);
-        allCutouts.push(cutout);
-      }
-    }
-    for (const c of extraCutouts) {
-      const k = `${c.x.toFixed(1)}:${c.z.toFixed(1)}`;
-      if (!seen.has(k)) {
-        seen.add(k);
-        allCutouts.push(c);
-      }
-    }
-    if (!allCutouts.length) return;
-    // Chaque découpe est exprimée dans SON repère : centrée, tournée sur le
-    // lacet du portail, et — quand les bornes existent — limitée en altitude.
-    // L'ancien test ne regardait que x/z : la colonne entière du flanc était
-    // supprimée, ce qui ouvrait une cheminée dans la montagne.
-    const checks = allCutouts
-      .map((c) => {
-        const hw = (c.w * 0.5).toFixed(2);
-        const hd = (c.d * 0.5).toFixed(2);
-        const rot = (c.rotY ?? 0).toFixed(5);
-        const parts = [
-          `abs(q.x) < ${hw}`,
-          `abs(q.y) < ${hd}`,
-        ];
-        if (c.minY !== undefined) {
-          parts.push(`vMetroCutPos.y > ${c.minY.toFixed(2)}`);
-        }
-        if (c.maxY !== undefined) {
-          parts.push(`vMetroCutPos.y < ${c.maxY.toFixed(2)}`);
-        }
-        return (
-          `((p = vMetroCutPos.xz - vec2(${c.x.toFixed(2)}, ${c.z.toFixed(2)})), ` +
-          `(q = vec2(cos(${rot}) * p.x + sin(${rot}) * p.y, -sin(${rot}) * p.x + cos(${rot}) * p.y)), ` +
-          `(${parts.join(' && ')}))`
-        );
-      })
-      .join(' || ');
-    const prevCompile = mat.onBeforeCompile;
-    mat.onBeforeCompile = (shader, renderer) => {
-      prevCompile?.(shader, renderer);
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
-        .replace(
-          '#include <worldpos_vertex>',
-          '#include <worldpos_vertex>\nvMetroCutPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
-        );
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
-        .replace(
-          '#include <clipping_planes_fragment>',
-          `#include <clipping_planes_fragment>\nvec2 p; vec2 q; if (${checks}) discard;`
-        );
-    };
-    // La clé de cache DOIT dépendre des découpes : deux matériaux identiques
-    // partageant un programme alors que les uniformes diffèrent figeaient la
-    // mauvaise géométrie de trou après un changement de niveau de détail.
-    mat.customProgramCacheKey = () =>
-      `metro-cut-${allCutouts
-        .map((c) => `${c.x.toFixed(1)},${c.z.toFixed(1)},${(c.rotY ?? 0).toFixed(3)},${c.minY ?? ''},${c.maxY ?? ''}`)
-        .join('|')}`;
-  }
-
-  private buildBaseTerrainAndSkyline(): void {
-    const asphalt = environmentMaps('asphalt');
-    const cobble = environmentMaps('cobble_plaza');
-    const ice = environmentMaps('ice');
-    const basalt = environmentMaps('basalt_ember');
-    const moss = environmentMaps('moss_stone');
-    const steel = environmentMaps('steel_deck');
-
-    const sectorMaterial = (
-      surface: ReturnType<typeof environmentMaps>,
-      tint: number,
-      roughness: number,
-      metalness = 0.06,
-      emissive = 0,
-      emissiveIntensity = 0
-    ) => {
-      const m = new T.MeshStandardMaterial({
-        color: tint,
-        map: surface.color,
-        normalMap: surface.normal,
-        normalScale: new T.Vector2(0.55, 0.55),
-        roughnessMap: surface.roughness,
-        roughness,
-        metalness,
-        ...(emissive ? { emissive: new T.Color(emissive), emissiveIntensity } : {}),
-      });
-      this.applyMetroPortalDiscard(m);
-      this.ownedMaterials.push(m);
-      return m;
-    };
-
-    // Socle urbain strictement borné à la métropole centrale [-500, +500]² (évite tout chevauchement sous les lacs et rivières)
-    const baseMat = new T.MeshStandardMaterial({
-      color: 0x4b5456,
-      roughness: 0.9,
-      metalness: 0.05,
-    });
-    this.applyMetroPortalDiscard(baseMat);
-    this.ownedMaterials.push(baseMat);
-    const baseGeo = new T.PlaneGeometry(CITY_SIZE + 2, CITY_SIZE + 2);
-    this.ownedGeometries.push(baseGeo);
-    const baseGround = new T.Mesh(baseGeo, baseMat);
-    baseGround.rotation.x = -Math.PI / 2;
-    baseGround.position.y = -0.055;
-    baseGround.receiveShadow = true;
-    this.root.add(baseGround);
-
-    // ── SOLS POLAIRES EXACTS DES 6 QUARTIERS (ZÉRO Z-FIGHTING, 1:1 avec districtAt()) ──
-    // Note : après rotationX(-PI/2), un point (r cos θ, r sin θ, 0) devient (r cos θ, 0, -r sin θ),
-    // donc atan2(z, x) = -θ → un secteur [deg0, deg1] dans districtAt correspond à θ ∈ [-deg1, -deg0] !
-    // Le tiling UV est porté par la géométrie (0 clonage de textures GPU).
-    const deg = (v: number) => (v * Math.PI) / 180;
-    const addPolarWedge = (deg0: number, deg1: number, mat: T.Material, uvRepeat: number) => {
-      const startTheta = deg(-deg1);
-      const lengthTheta = deg(deg1 - deg0);
-      const geo = new T.RingGeometry(OWL_RADIUS, 710, 28, 1, startTheta, lengthTheta);
-      // Borner les secteurs urbains à l'emprise exacte [-CITY_HALF, +CITY_HALF]² pour laisser libres les 4 biomes
-      const pos = geo.attributes.position;
-      const uv = geo.attributes.uv;
-      for (let i = 0; i < pos.count; i++) {
-        const cx = clamp(pos.getX(i), -CITY_HALF, CITY_HALF);
-        const cy = clamp(pos.getY(i), -CITY_HALF, CITY_HALF);
-        pos.setXY(i, cx, cy);
-        uv.setXY(i, ((cx + CITY_HALF) / CITY_SIZE) * uvRepeat, ((cy + CITY_HALF) / CITY_SIZE) * uvRepeat);
-      }
-      this.ownedGeometries.push(geo);
-      const mesh = new T.Mesh(geo, mat);
-      mesh.rotation.x = -Math.PI / 2;
-      mesh.position.y = -0.025;
-      mesh.receiveShadow = true;
-      mesh.updateMatrix();
-      mesh.matrixAutoUpdate = false;
-      this.root.add(mesh);
-    };
-
-    // 1. Disque central OWL (pavés & béton urbain soigné, rayon exactement OWL_RADIUS)
-    const owlDiskGeo = new T.CircleGeometry(OWL_RADIUS + 0.2, 64);
-    const owlPos = owlDiskGeo.attributes.position;
-    const owlUv = owlDiskGeo.attributes.uv;
-    for (let i = 0; i < owlPos.count; i++) {
-      owlUv.setXY(
-        i,
-        ((owlPos.getX(i) + OWL_RADIUS) / (OWL_RADIUS * 2)) * 28,
-        ((owlPos.getY(i) + OWL_RADIUS) / (OWL_RADIUS * 2)) * 28
-      );
-    }
-    this.ownedGeometries.push(owlDiskGeo);
-    const owlDisk = new T.Mesh(owlDiskGeo, sectorMaterial(cobble, 0x7d847e, 0.84, 0.08));
-    owlDisk.rotation.x = -Math.PI / 2;
-    owlDisk.position.y = -0.018;
-    owlDisk.receiveShadow = true;
-    owlDisk.updateMatrix();
-    owlDisk.matrixAutoUpdate = false;
-    this.root.add(owlDisk);
-
-    // 2. Sylva [-162°, -90°] — pierre & mousse verdoyante
-    addPolarWedge(-162, -90, sectorMaterial(moss, 0x6f8f5f, 0.94), 75);
-    // 3. Givremur [-90°, -18°] — glace & neige PBR haute spécularité clearcoat
-    const iceMat = new T.MeshPhysicalMaterial({
-      color: 0xd9eef7,
-      map: ice.color,
-      normalMap: ice.normal,
-      roughnessMap: ice.roughness,
-      roughness: 0.15,
-      clearcoat: 1,
-      clearcoatRoughness: 0.08,
-      metalness: 0.06,
-    });
-    this.applyMetroPortalDiscard(iceMat);
-    this.ownedMaterials.push(iceMat);
-    addPolarWedge(-90, -18, iceMat, 72);
-    // 4. Apex-Chantier [-18°, +54°] — dalles acier & béton industriel
-    addPolarWedge(-18, 54, sectorMaterial(steel, 0x616c75, 0.62, 0.34), 75);
-    // 5. Port-Aigue [+54°, +126°] — dalles portuaires & quais gris-bleu
-    addPolarWedge(54, 126, sectorMaterial(asphalt, 0x69767d, 0.82, 0.14), 78);
-    // 6. Braise [+126°, +198°] — basalte calciné & veines incandescentes
-    addPolarWedge(126, 198, sectorMaterial(basalt, 0x8f6b5c, 0.88, 0.08, 0xff4c18, 0.28), 74);
-
-    // Fissures de lave lumineuses dans Braise (exclusivement dans les cours d'îlots hors routes/bâtiments)
-    const lavaGlow = new T.MeshStandardMaterial({
-      color: 0xff6b29,
-      emissive: 0xff4512,
-      emissiveIntensity: 2.9,
-      roughness: 0.32,
-    });
-    this.ownedMaterials.push(lavaGlow);
-    for (const [lx, lz, lw, ld, rot] of [
-      [-180, 180, 26, 2.2, 0.35],
-      [-300, 300, 30, 2.4, -0.4],
-      [-420, 180, 28, 2.2, 0.25],
-      [-420, 300, 32, 2.5, -0.3],
-      [-300, 60, 24, 2.0, 0.48],
-    ] as const) {
-      const g = new T.PlaneGeometry(lw, ld);
-      this.ownedGeometries.push(g);
-      const fissure = new T.Mesh(g, lavaGlow);
-      fissure.rotation.x = -Math.PI / 2;
-      fissure.rotation.z = rot;
-      fissure.position.set(lx, 0.005, lz);
-      this.root.add(fissure);
-    }
-
-    // Flaques d'eau réfléchissantes (clearcoat) dans les cours d'îlots & places d'Owl et Port-Aigue
-    const puddleMat = new T.MeshPhysicalMaterial({
-      color: 0x5c757d,
-      metalness: 0.05,
-      roughness: 0.05,
-      clearcoat: 1,
-      clearcoatRoughness: 0.04,
-      ior: 1.33,
-      transparent: true,
-      opacity: 0.56,
-    });
-    this.ownedMaterials.push(puddleMat);
-    const puddleGeo = new T.CircleGeometry(1, 20);
-    this.ownedGeometries.push(puddleGeo);
-    for (const [px, pz, sx, sz] of [
-      [-34, 42, 2.8, 1.6],
-      [-55, 62, 2.4, 1.5],
-      [60, -60, 2.9, 1.6],
-      [-60, -60, 2.6, 1.5],
-      [172, 286, 3.2, 1.8],
-      [60, 300, 2.8, 1.6],
-    ] as const) {
-      const m = new T.Mesh(puddleGeo, puddleMat);
-      m.rotation.x = -Math.PI / 2;
-      m.scale.set(sx, sz, 1);
-      m.position.set(px, 0.052, pz);
-      this.root.add(m);
-    }
-
-    // ── Grand réseau routier orthogonal batché (segments disjoints + trottoirs par îlot) ──
-    const roadBatch = new Batch();
-    const roadMat = new T.MeshStandardMaterial({
-      color: 0x262e32,
-      map: asphalt.color,
-      normalMap: asphalt.normal,
-      normalScale: new T.Vector2(0.42, 0.42),
-      roughnessMap: asphalt.roughness,
-      roughness: 0.76,
-      metalness: 0.14,
-    });
-    const sidewalkMat = new T.MeshStandardMaterial({
-      color: 0x9aa39c,
-      map: cobble.color,
-      normalMap: cobble.normal,
-      roughness: 0.84,
-      metalness: 0.05,
-    });
-    // Marquages à 2 mm au-dessus de la chaussée : sans décalage de profondeur, ils
-    // se battent avec l'asphalte dès ~20 m (scintillement). Clones dédiés : le cache
-    // partagé de `material()` ne doit pas hériter du polygonOffset.
-    const decal = (base: T.MeshStandardMaterial) => {
-      const m = base.clone();
-      m.polygonOffset = true;
-      m.polygonOffsetFactor = -2;
-      m.polygonOffsetUnits = -4;
-      return m;
-    };
-    const paintMat = decal(material(0xe3d28f, 0.05, 0.78));
-    const whitePaint = decal(material(0xdfe6dc, 0.05, 0.8));
-    this.applyMetroPortalDiscard(roadMat);
-    this.applyMetroPortalDiscard(sidewalkMat);
-    this.ownedMaterials.push(roadMat, sidewalkMat, paintMat, whitePaint);
-    this.roadMat = roadMat;
-
-    // 1. Chaussées orthogonales sans aucun chevauchement (niveau uniforme y <= 0.002)
-    for (const r of this.city.roads) {
-      roadBatch.box(r.w, 0.022, r.d, r.x, -0.009, r.z, roadMat, r.rotY, 0, true);
-    }
-
-    // 2. Trottoirs périmétriques strictement contenus autour de chaque îlot (top = 0.044)
-    for (const sw of this.city.sidewalks) {
-      roadBatch.box(sw.w, 0.044, sw.d, sw.x, 0.022, sw.z, sidewalkMat, 0, 0, true);
-    }
-
-    // 3. Marquages centraux, voies spécialisées à côté du tramway et cases de parking en créneau
-    for (const r of this.city.roads) {
-      if (r.kind !== 'main' && r.kind !== 'secondary') continue;
-      const isHoriz = r.w > r.d;
-      const roadW = isHoriz ? r.d : r.w;
-      const halfW = roadW / 2;
-      const span = (isHoriz ? r.w : r.d) - 18;
-      // Ligne axiale discontinue
-      for (let off = -span / 2; off <= span / 2; off += 14) {
-        if (isHoriz) {
-          roadBatch.box(5.0, 0.003, 0.22, r.x + off, 0.0025, r.z, paintMat);
-        } else {
-          roadBatch.box(0.22, 0.003, 5.0, r.x, 0.0025, r.z + off, paintMat);
-        }
-      }
-      // Voies spécialisées latérales sur boulevards élargis (>= 18 m) : séparation couloir tramway / voie véhicules-bus
-      if (roadW >= 17.5 && span > 10) {
-        for (const side of [-1, 1] as const) {
-          const laneSep = side * 4.35;
-          if (isHoriz) {
-            roadBatch.box(span, 0.003, 0.16, r.x, 0.0026, r.z + laneSep, whitePaint);
-          } else {
-            roadBatch.box(0.16, 0.003, span, r.x + laneSep, 0.0026, r.z, whitePaint);
-          }
-        }
-      }
-      // Bandes et cases de parking marquées le long des bordures (toutes rues élargies >= 13.5 m)
-      if (roadW >= 13.5 && span > 16) {
-        const parkLineOff = halfW - 2.35;
-        const parkTickCenter = halfW - 1.2;
-        const parkSpan = span - 10;
-        for (const side of [-1, 1] as const) {
-          if (isHoriz) {
-            roadBatch.box(parkSpan, 0.003, 0.11, r.x, 0.0024, r.z + side * parkLineOff, whitePaint);
-            for (let off = -parkSpan / 2; off <= parkSpan / 2; off += 7.0) {
-              roadBatch.box(0.11, 0.003, 2.25, r.x + off, 0.0024, r.z + side * parkTickCenter, whitePaint);
-            }
-          } else {
-            roadBatch.box(0.11, 0.003, parkSpan, r.x + side * parkLineOff, 0.0024, r.z, whitePaint);
-            for (let off = -parkSpan / 2; off <= parkSpan / 2; off += 7.0) {
-              roadBatch.box(2.25, 0.003, 0.11, r.x + side * parkTickCenter, 0.0024, r.z + off, whitePaint);
-            }
-          }
-        }
-      }
-    }
-
-    // 4. Passages piétons blancs zébrés aux branches de chaque carrefour
-    for (const cw of this.city.crosswalks) {
-      for (let s = -cw.spanHalf; s <= cw.spanHalf + 0.05; s += 1.15) {
-        if (cw.horizontal) {
-          roadBatch.box(0.45, 0.003, 2.3, cw.x + s, 0.0028, cw.z, whitePaint);
-        } else {
-          roadBatch.box(2.3, 0.003, 0.45, cw.x, 0.0028, cw.z + s, whitePaint);
-        }
-      }
-    }
-
-    roadBatch.finish(this.root);
-
-    // LOD 2 permanent : skyline lointaine des gratte-ciels + cimes alpines Ouest + lisière forestière Est
-    const skyline = new Batch();
-    const skySilhouetteMat = material(0x4a555e, 0.25, 0.78);
-    const skyGlassMat = material(0x3a5261, 0.45, 0.35);
-    const skyBeaconMat = this.buildingMats.getAccent(0xff4234, 2.6);
-    const snowPeakMat = material(0xdcecf5, 0.05, 0.7);
-    const granPeakMat = material(0x525b63, 0.1, 0.85);
-    const farForestMat = material(0x28542a, 0.02, 0.88);
-    for (const b of this.city.buildings) {
-      const h = buildingHeight(b);
-      if (b.archetype === 'hq_tower') {
-        skyline.cylinder(0.5, 22, b.x, h + 11, b.z, this.buildingMats.getAccent(0xe6c15c, 1.8));
-      }
-      if (b.archetype === 'skyscraper' || b.floors >= 10) {
-        if (b.shape === 'cylinder_tower') {
-          const rad = Math.min(b.w, b.d) * 0.46;
-          skyline.cylinder(rad, h, b.x, h / 2, b.z, skyGlassMat, 0, 0, 10);
-        } else {
-          skyline.box(b.w * 0.85, h, b.d * 0.85, b.x, h / 2, b.z, skyGlassMat);
-        }
-        skyline.cylinder(0.35, 12, b.x, h + 6, b.z, skySilhouetteMat, 0, 0, 6);
-        skyline.box(0.8, 0.8, 0.8, b.x, h + 12.2, b.z, skyBeaconMat);
-      }
-      if (b.archetype === 'construction' && b.floors >= 3) {
-        skyline.box(1.1, 14, 1.1, b.x - b.w * 0.25, h + 7, b.z - b.d * 0.2, skySilhouetteMat);
-      }
-    }
-    // Silhouettes de sommets enneigés à l'Ouest & couronne de forêt profonde à l'Est
-    for (let i = 0; i < 12; i++) {
-      const pz = -520 + i * 95;
-      const peakH = 74 + (i % 3) * 18;
-      skyline.cone(68 + (i % 2) * 18, peakH, -880, peakH * 0.42, pz, granPeakMat, 7);
-      skyline.cone(38 + (i % 2) * 10, peakH * 0.45, -880, peakH * 0.72, pz, snowPeakMat, 7);
-    }
-    for (let i = 0; i < 16; i++) {
-      const fz = -520 + i * 68;
-      skyline.cylinder(34, 18, 868, 9, fz, farForestMat, 0, 0, 7, 26);
-    }
-    skyline.finish(this.root);
-
-    // ── Landmarks signature & vie urbaine animée dans les quartiers ──
-    // 1. Flèches de grues rotatives dans Apex-Chantier (au-dessus des chantiers pré-disposés)
-    const boomGeo = new T.BoxGeometry(16, 0.75, 0.85);
-    const craneMat = material(0xe3a83e, 0.35, 0.52);
-    this.ownedGeometries.push(boomGeo);
-    for (const [cx, cz, cy] of [[300, 26, 22], [394, 34, 19], [206, 152, 20]] as const) {
-      const pivot = new T.Group();
-      pivot.position.set(cx, cy, cz);
-      const boom = new T.Mesh(boomGeo, craneMat);
-      boom.position.x = 5;
-      pivot.add(boom);
-      this.rotatingProps.push(pivot);
-      this.root.add(pivot);
-    }
-
-    // 2. Cristaux de glace prismatiques à Givremur (dans les parcs/esplanades hors voirie)
-    const crystalGeo = new T.OctahedronGeometry(2.2, 0);
-    const crystalMat = new T.MeshPhysicalMaterial({ color: 0x9ae8ff, emissive: 0x3ba4d4, emissiveIntensity: 0.9, roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.86 });
-    this.ownedGeometries.push(crystalGeo);
-    this.ownedMaterials.push(crystalMat);
-    for (const [gx, gz, sc] of [[167, -294, 1.2], [193, -294, 1.2], [180, -180, 1.4]] as const) {
-      const crystal = new T.Mesh(crystalGeo, crystalMat);
-      crystal.position.set(gx, sc * 2.0, gz);
-      crystal.scale.set(sc * 0.7, sc * 1.4, sc * 0.7);
-      this.root.add(crystal);
-    }
-  }
-
-  private discardBatch(batch: Batch): void {
-    for (const list of batch.entries.values()) {
-      for (let i = 0; i < list.length; i++) list[i].dispose();
-    }
-    batch.entries.clear();
-  }
-
-  private populateChunkLod0(chunk: StreamedChunk): void {
-    if (chunk.hasLod0 || chunk.disposed) return;
-    const { content, lod0, signGroup, signs, signKeys } = chunk;
-    const b0 = new Batch();
-    const b1Discard = new Batch();
-    const keyOut = { key: '' };
-    for (const b of content.buildings) {
-      const cols = content.buildingColliders.get(b.id) ?? [];
-      renderBuildingMeshes(b, cols, b0, b1Discard, this.buildingMats);
-      const sp = computeBuildingSignPlacement(b);
-      if (sp) {
-        const sign = this.signAtlas.sign(
-          b.name,
-          sp.w,
-          sp.h,
-          sp.x,
-          sp.y,
-          sp.z,
-          0,
-          0xf2f7eb,
-          0x152221,
-          keyOut
-        );
-        signGroup.add(sign);
-        signs.push({ x: sp.x, z: sp.z, y: sp.y });
-        if (keyOut.key) signKeys.push(keyOut.key);
-      }
-    }
-    this.signAtlas.batch(signGroup);
-    signGroup.traverse((o) => {
-      if (o instanceof T.Mesh) {
-        o.castShadow = false;
-        o.receiveShadow = false;
-      }
-    });
-    lod0.add(signGroup);
-    renderCars(content.cars, b0, b1Discard, this.streetMats, this.damagedParkedCars);
-    renderTrafficLights(content.trafficLights, b0, this.streetMats);
-    renderRoundabouts(content.roundabouts, b0, b1Discard, this.streetMats);
-    renderUrbanProps(content.staticProps, content.plazas, b0, b1Discard, this.streetMats, this.plazaMat);
-    renderRecreationZones(content.recreationZones, b0, b1Discard, this.streetMats, this.recreationMats);
-    renderLandscapeChunk(content.landscape, b0, b1Discard, this.landscapeMats);
-    renderDistrictFlavor(content, b0);
-    renderBiomePropsChunk(content.biomeProps, b0, b1Discard, this.biomeMats);
-    renderEastQuay(b0, b1Discard, content.centerZ - CHUNK_SIZE / 2, content.centerZ + CHUNK_SIZE / 2);
-    this.discardBatch(b1Discard);
-    b0.finish(lod0);
-    lod0.traverse((o) => {
-      o.updateMatrix();
-      o.matrixAutoUpdate = false;
-    });
-    if (this.software) simplifyMaterials(lod0);
-    const textures = collectTextures([lod0]);
-    for (const tex of textures) if (this.warmedTextures.has(tex)) textures.delete(tex);
-    if (textures.size) {
-      const existing = this.pendingTextureWarmup.get(chunk.key);
-      if (existing) {
-        for (const t of textures) existing.add(t);
-      } else {
-        this.pendingTextureWarmup.set(chunk.key, textures);
-      }
-    }
-    chunk.hasLod0 = true;
-  }
-
-  private buildChunk(content: ChunkContent, includeLod0 = true): StreamedChunk {
-    const lod0 = new T.Group();
-    const lod1 = new T.Group();
-    const b0 = new Batch();
-    const b1 = new Batch();
-
-    const signGroup = new T.Group();
-    const signs: StreamedChunk['signs'] = [];
-    const signKeys: string[] = [];
-    const keyOut = { key: '' };
-    for (const b of content.buildings) {
-      const cols = content.buildingColliders.get(b.id) ?? [];
-      renderBuildingMeshes(b, cols, b0, b1, this.buildingMats);
-      if (includeLod0) {
-        const sp = computeBuildingSignPlacement(b);
-        if (sp) {
-          const sign = this.signAtlas.sign(
-            b.name,
-            sp.w,
-            sp.h,
-            sp.x,
-            sp.y,
-            sp.z,
-            0,
-            0xf2f7eb,
-            0x152221,
-            keyOut
-          );
-          signGroup.add(sign);
-          signs.push({ x: sp.x, z: sp.z, y: sp.y });
-          if (keyOut.key) signKeys.push(keyOut.key);
-        }
-      }
-    }
-    if (includeLod0) {
-      // Une enseigne par bâtiment devient un seul mesh par chunk : un draw call
-      // partagé au lieu d'un par façade, et l'atlas reste stable pendant le streaming.
-      this.signAtlas.batch(signGroup);
-      signGroup.traverse((o) => {
-        if (o instanceof T.Mesh) {
-          o.castShadow = false;
-          o.receiveShadow = false;
-        }
-      });
-      lod0.add(signGroup);
-    }
-
-    // Voitures garées détaillées, feux tricolores, ronds-points, places/fontaines, kiosques, bancs, stades & décors paysagers
-    renderCars(content.cars, b0, b1, this.streetMats, this.damagedParkedCars);
-    if (includeLod0) renderTrafficLights(content.trafficLights, b0, this.streetMats);
-    renderRoundabouts(content.roundabouts, b0, b1, this.streetMats);
-    renderUrbanProps(content.staticProps, content.plazas, b0, b1, this.streetMats, this.plazaMat);
-    renderRecreationZones(content.recreationZones, b0, b1, this.streetMats, this.recreationMats);
-    renderLandscapeChunk(content.landscape, b0, b1, this.landscapeMats);
-    if (includeLod0) renderDistrictFlavor(content, b0);
-    renderBiomePropsChunk(content.biomeProps, b0, b1, this.biomeMats);
-    // Quai pilote de Port-Aigue (tronçon Est) : décor visuel branché par chunk.
-    renderEastQuay(b0, b1, content.centerZ - CHUNK_SIZE / 2, content.centerZ + CHUNK_SIZE / 2);
-
-    const biomeMeshes: T.Mesh[] = [];
-    if (Math.abs(content.centerX) > CITY_HALF || Math.abs(content.centerZ) > CITY_HALF) {
-      const terrainGeo = buildBiomeTerrainChunkGeometry(
-        content.centerX,
-        content.centerZ,
-        CHUNK_SIZE,
-        this.mobile ? 24 : 38
-      );
-      const terrainMesh = new T.Mesh(terrainGeo, this.biomeTerrainMat);
-      terrainMesh.position.set(content.centerX, 0, content.centerZ);
-      terrainMesh.receiveShadow = true;
-      this.root.add(terrainMesh);
-      biomeMeshes.push(terrainMesh);
-
-      const waterGeo = buildChunkWaterGeometry(
-        content.centerX,
-        content.centerZ,
-        CHUNK_SIZE,
-        this.mobile ? 18 : 26
-      );
-      if (waterGeo) {
-        const waterMesh = new T.Mesh(waterGeo, this.biomeWaterMat);
-        waterMesh.position.set(content.centerX, 0, content.centerZ);
-        waterMesh.renderOrder = 2;
-        this.root.add(waterMesh);
-        biomeMeshes.push(waterMesh);
-      }
-    }
-
-    if (includeLod0) {
-      b0.finish(lod0);
-    } else {
-      this.discardBatch(b0);
-      lod0.visible = false;
-    }
-    b1.finish(lod1);
-    // Une enveloppe lointaine ne projette pas d'ombre : seuls les chunks en
-    // détail participent à la shadow map, sur décision de `streamAround`.
-    lod1.traverse((o) => {
-      if (o instanceof T.Mesh) {
-        o.castShadow = false;
-        o.receiveShadow = false;
-      }
-    });
-
-    // Végétation instanciée variée par quartier & essence (2 silhouettes feuillues, conifères, buissons)
-    const trees: T.InstancedMesh[] = [];
-    const byKey = new Map<
-      string,
-      {
-        district: DistrictId;
-        kind: 'deciduous' | 'pine' | 'bush' | TreeEssence;
-        variant: number;
-        list: typeof content.trees;
-      }
-    >();
-    for (let ti = 0; ti < content.trees.length; ti++) {
-      const t = content.trees[ti];
-      const baseKind = t.kind ?? 'deciduous';
-      const essences = DISTRICT_ESSENCES[t.district];
-      const pick = Math.abs(Math.round(t.x * 7.3 + t.z * 13.1)) % 3;
-      const kind =
-        baseKind === 'deciduous' && pick === 0 && essences.length
-          ? essences[Math.abs(Math.round(t.x + t.z * 3)) % essences.length]
-          : baseKind;
-      const variant = kind === 'deciduous' ? Math.abs(Math.round(t.x + t.z)) % 2 : 0;
-      const k = `${t.district}:${kind}:${variant}`;
-      let entry = byKey.get(k);
-      if (!entry) {
-        entry = { district: t.district, kind, variant, list: [] };
-        byKey.set(k, entry);
-      }
-      entry.list.push(t);
-    }
-    const mat4 = new T.Matrix4();
-    const quat = new T.Quaternion();
-    const pos = new T.Vector3();
-    const scale = new T.Vector3();
-    const euler = new T.Euler();
-
-    for (const { district, kind, variant, list } of byKey.values()) {
-      if (!list.length) continue;
-      const proto =
-        kind === 'pine'
-          ? getPinePrototype(district)
-          : kind === 'bush'
-            ? getBushPrototype(district)
-            : kind === 'deciduous'
-              ? getTreePrototype(district, variant)
-              : getEssencePrototype(district, kind);
-      const barkInst = new T.InstancedMesh(proto.barkGeometry, proto.barkMaterial, list.length);
-      const leafInst = new T.InstancedMesh(proto.leavesGeometry, proto.leavesMaterial, list.length);
-      const lowPlant =
-        kind === 'bush' ||
-        kind === 'fern' ||
-        kind === 'reed' ||
-        kind === 'berry_bush' ||
-        kind === 'flowering_bush' ||
-        kind === 'mossy_stump';
-      barkInst.castShadow = !lowPlant;
-      barkInst.receiveShadow = true;
-      leafInst.castShadow = !lowPlant;
-      leafInst.receiveShadow = true;
-      for (let i = 0; i < list.length; i++) {
-        const t = list[i];
-        pos.set(t.x, t.y ?? 0, t.z);
-        euler.set(0, t.rotY, 0);
-        quat.setFromEuler(euler);
-        scale.setScalar(t.scale);
-        mat4.compose(pos, quat, scale);
-        barkInst.setMatrixAt(i, mat4);
-        leafInst.setMatrixAt(i, mat4);
-      }
-      barkInst.instanceMatrix.needsUpdate = true;
-      leafInst.instanceMatrix.needsUpdate = true;
-      barkInst.computeBoundingSphere();
-      leafInst.computeBoundingSphere();
-      this.root.add(barkInst, leafInst);
-      trees.push(barkInst, leafInst);
-    }
-
-    // Touffes d'herbes & fleurs des bois instanciées GPU (1 seul draw call par chunk)
-    let grassMesh: T.InstancedMesh | null = null;
-    if (content.biomeGrass.length > 0) {
-      const grassProto = getGrassTuftPrototype();
-      grassMesh = new T.InstancedMesh(grassProto.geometry, grassProto.material, content.biomeGrass.length);
-      grassMesh.receiveShadow = true;
-      grassMesh.castShadow = false;
-      for (let i = 0; i < content.biomeGrass.length; i++) {
-        const g = content.biomeGrass[i];
-        pos.set(g.x, g.y, g.z);
-        euler.set(0, g.rotY, 0);
-        quat.setFromEuler(euler);
-        scale.setScalar(g.scale);
-        mat4.compose(pos, quat, scale);
-        grassMesh.setMatrixAt(i, mat4);
-      }
-      grassMesh.instanceMatrix.needsUpdate = true;
-      grassMesh.computeBoundingSphere();
-      this.root.add(grassMesh);
-    }
-
-    // Lampadaires instanciés
-    const lamps: T.InstancedMesh[] = [];
-    if (content.lamps.length > 0) {
-      const poles = new T.InstancedMesh(this.lampPoleGeo, this.lampPoleMat, content.lamps.length);
-      const heads = new T.InstancedMesh(this.lampHeadGeo, this.lampGlowMat, content.lamps.length);
-      // Halo lumineux au sol (index 2 de `lamps`, éteint avec la tête si le lampadaire est brisé)
-      const halos = new T.InstancedMesh(this.lampHaloGeo, this.lampHaloMat, content.lamps.length);
-      halos.renderOrder = 2;
-      const zeroHead = new T.Matrix4().makeScale(0, 0, 0);
-      poles.castShadow = true;
-      for (let i = 0; i < content.lamps.length; i++) {
-        const l = content.lamps[i];
-        pos.set(l.x, 0, l.z);
-        euler.set(0, l.rotY, 0);
-        quat.setFromEuler(euler);
-        scale.setScalar(1);
-        mat4.compose(pos, quat, scale);
-        poles.setMatrixAt(i, mat4);
-        const lKey = `${Math.round(l.x * 10)}:${Math.round(l.z * 10)}`;
-        heads.setMatrixAt(i, this.brokenLampKeys.has(lKey) ? zeroHead : mat4);
-        halos.setMatrixAt(i, this.brokenLampKeys.has(lKey) ? zeroHead : mat4);
-      }
-      poles.instanceMatrix.needsUpdate = true;
-      heads.instanceMatrix.needsUpdate = true;
-      poles.computeBoundingSphere();
-      heads.computeBoundingSphere();
-      halos.instanceMatrix.needsUpdate = true;
-      halos.computeBoundingSphere();
-      this.root.add(poles, heads, halos);
-      lamps.push(poles, heads, halos);
-    }
-
-    this.root.add(lod0, lod1);
-    const freezeStaticMatrices = (obj: T.Object3D) => {
-      obj.traverse((o) => {
-        o.updateMatrix();
-        o.matrixAutoUpdate = false;
-      });
-    };
-    if (includeLod0) freezeStaticMatrices(lod0);
-    freezeStaticMatrices(lod1);
-    for (let i = 0; i < trees.length; i++) freezeStaticMatrices(trees[i]);
-    for (let i = 0; i < lamps.length; i++) freezeStaticMatrices(lamps[i]);
-    if (grassMesh) freezeStaticMatrices(grassMesh);
-    for (let i = 0; i < biomeMeshes.length; i++) freezeStaticMatrices(biomeMeshes[i]);
-    const streamed: StreamedChunk = {
-      key: content.key,
-      content,
-      lod0,
-      lod1,
-      hasLod0: includeLod0,
-      trees,
-      lamps,
-      biomeMeshes,
-      grassMesh,
-      signs,
-      signKeys,
-      signGroup,
-      disposed: false,
-    };
-    this.chunks.set(content.key, streamed);
-    const textures = collectTextures([
-      ...(includeLod0 ? [lod0] : []),
-      lod1,
-      ...trees,
-      ...lamps,
-      ...biomeMeshes,
-      ...(grassMesh ? [grassMesh] : []),
-    ]);
-    for (const texture of textures) if (this.warmedTextures.has(texture)) textures.delete(texture);
-    if (textures.size) this.pendingTextureWarmup.set(content.key, textures);
-    // Rendu logiciel : les nouveaux meshes du chunk passent en Lambert.
-    if (this.software) {
-      if (includeLod0) simplifyMaterials(lod0);
-      simplifyMaterials(lod1);
-      for (const t of trees) simplifyMaterials(t);
-      for (const l of lamps) simplifyMaterials(l);
-      if (grassMesh) simplifyMaterials(grassMesh);
-      for (const bm of biomeMeshes) simplifyMaterials(bm);
-    }
-    return streamed;
-  }
-
-  private applyRebuildNow(chunk: StreamedChunk): void {
-    const { tier, shadowOn, detailWaitUntil, shaderWarmup, hasLod0 } = chunk;
-    this.disposeChunk(chunk);
-    const fresh = this.buildChunk(chunk.content, hasLod0 || tier === 'detail');
-    fresh.tier = tier;
-    fresh.detailWaitUntil = detailWaitUntil;
-    fresh.shaderWarmup = shaderWarmup;
-    if (tier) {
-      fresh.lod0.visible = fresh.hasLod0 && tier === 'detail';
-      fresh.lod1.visible = !fresh.hasLod0 || tier === 'shell' || tier === 'far';
-    }
-    if (!shadowOn) {
-      fresh.lod0.traverse((o) => {
-        if (o instanceof T.Mesh) o.castShadow = false;
-      });
-    }
-    fresh.shadowOn = shadowOn;
-  }
-
-  /**
-   * Planifie la reconstruction du chunk contenant (x, z) dans la file budgétée (jamais
-   * en pleine frame de physique) : voiture garée déplacée, vitre ou décor brisé.
-   */
-  rebuildChunkAt(x: number, z: number): void {
-    const key = chunkCoords(x, z).key;
-    if (!this.chunks.has(key)) return;
-    this.pendingRebuildKeys.add(key);
-  }
-
-  /** Prépare au plus une texture par image, puis lance une compilation à la fois. */
-  warmChunkAssets(renderer: T.WebGLRenderer, camera: T.Camera, target: T.WebGLRenderTarget): void {
-    if (!this.shaderCompileRunning) {
-      for (const chunk of this.pendingShaderWarmup) {
-        if (this.pendingTextureWarmup.has(chunk.key)) continue;
-        this.pendingShaderWarmup.delete(chunk);
-        if (!renderer.extensions.has('KHR_parallel_shader_compile')) {
-          chunk.shaderWarmup = 'done';
-          break;
-        }
-        chunk.shaderWarmup = 'running';
-        this.shaderCompileRunning = true;
-        const finish = () => {
-          chunk.shaderWarmup = 'done';
-          this.shaderCompileRunning = false;
-        };
-        const previousTarget = renderer.getRenderTarget();
-        const previousFace = renderer.getActiveCubeFace();
-        const previousLevel = renderer.getActiveMipmapLevel();
-        try {
-          // Compile les variantes du rendu monde (éclairage et cible HDR), pas celles de l’écran.
-          renderer.setRenderTarget(target);
-          void renderer.compileAsync(chunk.lod0, camera, this.scene).then(finish, finish);
-        } catch {
-          finish();
-        } finally {
-          renderer.setRenderTarget(previousTarget, previousFace, previousLevel);
-        }
-        return;
-      }
-    }
-    for (const [key, pending] of this.pendingTextureWarmup) {
-      for (const texture of pending) {
-        pending.delete(texture);
-        if (this.warmedTextures.has(texture)) continue;
-        if (!pending.size) this.pendingTextureWarmup.delete(key);
-        try {
-          renderer.initTexture(texture);
-          this.warmedTextures.add(texture);
-        } catch {
-          // Le préchauffage est facultatif : le rendu conserve son chemin normal.
-        }
-        return;
-      }
-      this.pendingTextureWarmup.delete(key);
-    }
-  }
-
-  private disposeChunk(chunk: StreamedChunk): void {
-    if (chunk.disposed) return;
-    chunk.disposed = true;
-    this.pendingRebuildKeys.delete(chunk.key);
-    this.signAtlas.releaseChunkSigns(chunk.signKeys);
-    this.finishLodFade(chunk);
-    this.pendingTextureWarmup.delete(chunk.key);
-    this.pendingShaderWarmup.delete(chunk);
-    const sharedGeos = new Set(geometries.values());
-    const cleanGroup = (g: T.Group) => {
-      this.root.remove(g);
-      g.traverse((o) => {
-        if (o instanceof T.Mesh && !sharedGeos.has(o.geometry)) {
-          o.geometry.dispose();
-        }
-      });
-    };
-    cleanGroup(chunk.lod0);
-    cleanGroup(chunk.lod1);
-    for (const m of chunk.trees) {
-      this.root.remove(m);
-      m.dispose();
-    }
-    for (const m of chunk.lamps) {
-      this.root.remove(m);
-      m.dispose();
-    }
-    for (const m of chunk.biomeMeshes) {
-      this.root.remove(m);
-      m.geometry.dispose();
-    }
-    if (chunk.grassMesh) {
-      this.root.remove(chunk.grassMesh);
-      chunk.grassMesh.dispose();
-    }
-    this.chunks.delete(chunk.key);
-  }
-
-  private finishLodFade(chunk: StreamedChunk): void {
-    chunk.lodFade?.effect.dispose();
-    chunk.lodFade = undefined;
-  }
-
-  private showChunkLod(chunk: StreamedChunk, detail: boolean, shell: boolean, allowFade: boolean): void {
-    const target = detail ? 1 : 0;
-    if (!allowFade || (!detail && !shell) || !chunk.lod0.children.length || !chunk.lod1.children.length) {
-      this.finishLodFade(chunk);
-    } else {
-      if (!chunk.lodFade && chunk.lod0.visible !== chunk.lod1.visible && chunk.lod0.visible !== detail) {
-        const effect = createLodDither(chunk.lod0, chunk.lod1);
-        effect.mix.value = chunk.lod0.visible ? 1 : 0;
-        chunk.lodFade = { effect, time: this.time };
-      }
-      const fade = chunk.lodFade;
-      if (fade) {
-        const step = Math.max(0, this.time - fade.time) / 0.18;
-        fade.time = this.time;
-        const value = fade.effect.mix.value;
-        fade.effect.mix.value = target === 1 ? Math.min(1, value + step) : Math.max(0, value - step);
-        if (fade.effect.mix.value !== target) {
-          chunk.lod0.visible = true;
-          chunk.lod1.visible = true;
-          return;
-        }
-        this.finishLodFade(chunk);
-      }
-    }
-    chunk.lod0.visible = detail;
-    chunk.lod1.visible = shell;
-  }
-
-  private lodConfig() {
-    return (this.mobile ? LOD_SETTINGS_MOBILE : LOD_SETTINGS)[this.quality];
-  }
-
-  streamAround(playerPos: Vec3, maxBuildsPerFrame = 2, cameraDir?: { x: number; z: number }, lead?: { x: number; z: number }): void {
-    const cfg = this.lodConfig();
-    const { cx: pcx, cz: pcz } = chunkCoords(playerPos.x, playerPos.z);
-    const leadDistance = lead ? Math.hypot(lead.x, lead.z) : 0;
-    const radiusChunks = Math.ceil((cfg.lod1 + 55 + leadDistance) / 100) + 1;
-    let built = 0;
-
-    const missing: { content: ChunkContent; dist: number; score: number }[] = [];
-    for (let dz = -radiusChunks; dz <= radiusChunks; dz++) {
-      for (let dx = -radiusChunks; dx <= radiusChunks; dx++) {
-        const key = `${pcx + dx},${pcz + dz}`;
-        const content = this.city.chunks.get(key);
-        if (!content || this.chunks.has(key)) continue;
-        const dist = chunkEdgeDistance(playerPos.x, playerPos.z, content.centerX, content.centerZ);
-        const ahead = lead && leadDistance > 0
-          ? chunkEdgeDistance(playerPos.x + lead.x, playerPos.z + lead.z, content.centerX, content.centerZ)
-          : dist;
-        if (Math.min(dist, ahead) <= cfg.lod1 + 55) {
-          let score = dist < 85 ? dist : Math.min(dist, ahead);
-          // Priorité aux chunks proches situés dans le champ de vision courant de la caméra
-          if (cameraDir && dist > 1) {
-            const vx = content.centerX - playerPos.x;
-            const vz = content.centerZ - playerPos.z;
-            const vLen = Math.max(1, Math.hypot(vx, vz));
-            const dot = (vx * cameraDir.x + vz * cameraDir.z) / vLen;
-            score *= dot > 0.2 ? 0.58 : dot > -0.25 ? 0.92 : 1.25;
-          }
-          missing.push({ content, dist, score });
-        }
-      }
-    }
-    const budgeted = maxBuildsPerFrame < 9;
-    const budgetStart = typeof performance !== 'undefined' ? performance.now() : 0;
-    const buildBudgetMs = this.quality === 'performance' ? 3 : 4.5;
-    const budgetExhausted = () =>
-      budgeted && typeof performance !== 'undefined' && performance.now() - budgetStart > buildBudgetMs;
-
-    if (this.pendingRebuildKeys.size > 0) {
-      for (const rKey of [...this.pendingRebuildKeys]) {
-        if (budgetExhausted()) break;
-        this.pendingRebuildKeys.delete(rKey);
-        const existing = this.chunks.get(rKey);
-        if (existing) {
-          this.applyRebuildNow(existing);
-          built++;
-        }
-      }
-    }
-
-    missing.sort((a, b) => a.score - b.score);
-    // Accélère le chargement des chunks très proches (< 85 m) devant le joueur sans bloquer la frame
-    const effectiveMaxBuilds = missing.length > 0 && missing[0].dist < 85 ? Math.max(maxBuildsPerFrame, 3) : maxBuildsPerFrame;
-    for (const item of missing) {
-      if (built >= effectiveMaxBuilds) break;
-      // Soumet aussi le 1er chunk au budget temps de 4,5 ms (sauf chargement initial sync).
-      if (budgetExhausted()) break;
-      const includeLod0 = !budgeted || item.dist < cfg.lod0;
-      this.buildChunk(item.content, includeLod0);
-      built++;
-    }
-
-    const evictDist = cfg.lod1 + 125;
-    for (const chunk of this.chunks.values()) {
-      const dist = chunkEdgeDistance(playerPos.x, playerPos.z, chunk.content.centerX, chunk.content.centerZ);
-      if (dist > evictDist) {
-        this.disposeChunk(chunk);
-        continue;
-      }
-      const previousTier = chunk.tier;
-      const tier = chunkTier(dist, previousTier, cfg.lod0, cfg.lod1);
-      chunk.tier = tier;
-      if (tier === 'detail' && !chunk.hasLod0 && !budgetExhausted()) {
-        this.populateChunkLod0(chunk);
-      }
-      if (chunk.hasLod0 && tier === 'detail') {
-        this.signAtlas.touchChunkSigns(chunk.signKeys);
-      }
-      const canDefer = chunk.hasLod0 && tier === 'detail' && dist > 12 && chunk.lod1.children.length > 0 &&
-        !chunk.lodFade && (previousTier !== 'detail' || !chunk.lod0.visible);
-      if (canDefer) {
-        chunk.detailWaitUntil ??= this.time + 0.25;
-        if (chunk.shaderWarmup === undefined && this.time < chunk.detailWaitUntil) {
-          chunk.shaderWarmup = 'queued';
-          this.pendingShaderWarmup.add(chunk);
-        }
-      } else {
-        chunk.detailWaitUntil = undefined;
-      }
-      const deferDetail = canDefer && this.time < (chunk.detailWaitUntil ?? 0) &&
-        (this.pendingTextureWarmup.has(chunk.key) || chunk.shaderWarmup === 'queued' || chunk.shaderWarmup === 'running');
-      if (!deferDetail && chunk.shaderWarmup === 'queued') {
-        this.pendingShaderWarmup.delete(chunk);
-        chunk.shaderWarmup = tier === 'detail' ? 'done' : undefined;
-      }
-      const useLod0 = chunk.hasLod0 && tier === 'detail' && !deferDetail;
-      const useLod1 = !chunk.hasLod0 || deferDetail || tier === 'shell' || tier === 'far';
-      this.showChunkLod(chunk, useLod0, useLod1, this.quality !== 'performance' && dist > 12 && !deferDetail);
-      const showTrees = (tier === 'detail' || tier === 'shell') && dist <= cfg.treeDist;
-      const treeShadows = dist < 110;
-      for (const t of chunk.trees) {
-        t.visible = showTrees;
-        t.castShadow = showTrees && treeShadows;
-      }
-      for (const l of chunk.lamps) l.visible = tier === 'detail';
-      if (chunk.grassMesh) chunk.grassMesh.visible = tier === 'detail';
-      const castShadow = useLod0 && dist < cfg.lod0 * 1.15;
-      if (chunk.shadowOn !== castShadow) {
-        chunk.shadowOn = castShadow;
-        this.shadowRefreshPending = true;
-        chunk.lod0.traverse((o) => {
-          if (o instanceof T.Mesh) o.castShadow = castShadow;
-        });
-        chunk.signGroup.traverse((o) => {
-          if (o instanceof T.Mesh) {
-            o.castShadow = false;
-            o.receiveShadow = false;
-          }
-        });
-      }
-      // Une enseigne collée à la caméra masque tout l'écran : on l'efface
-      // lorsqu'on est sous le porche, et elle n'existe plus au-delà du détail.
-      const insideChunkBuilding = chunk.content.buildings.some(
-        (b) =>
-          b.enterable &&
-          Math.abs(playerPos.x - b.x) < b.w / 2 &&
-          Math.abs(playerPos.z - b.z) < b.d / 2 &&
-          playerPos.y < buildingHeight(b) - 0.1
-      );
-      const nearSign = chunk.signs.some(
-        (s) => Math.hypot(s.x - playerPos.x, s.z - playerPos.z) < 1.5 && Math.abs(s.y - (playerPos.y + 1.6)) < 1.25
-      );
-      chunk.signGroup.visible = useLod0 && !nearSign && !insideChunkBuilding;
-    }
-
-    if (Math.hypot(playerPos.x - this.lastAnchorX, playerPos.z - this.lastAnchorZ) > 3.5) {
-      this.lastAnchorX = playerPos.x;
-      this.lastAnchorZ = playerPos.z;
-      this.placeSun();
-      this.shadowRefreshPending = true;
-    }
-    this.signAtlas.flushUpload();
-  }
-
-  private shadowRefreshPending = false;
-  private lastCelestialSig = -999;
+  shadowRefreshPending = false;
+  lastCelestialSig = -999;
 
   consumeShadowRefresh(): boolean {
     const pending = this.shadowRefreshPending;
@@ -1613,7 +253,7 @@ export class BlackowlWorldRenderer {
    * Place la lumière clé au-dessus de la dernière ancre, alignée sur la grille de
    * texels de sa shadow map : les bords d'ombre ne grésillent plus aux recalages.
    */
-  private placeSun(): void {
+  placeSun(): void {
     const ax = Number.isFinite(this.lastAnchorX) ? this.lastAnchorX : 0;
     const az = Number.isFinite(this.lastAnchorZ) ? this.lastAnchorZ : 0;
     const cam = this.sun.shadow.camera;
@@ -1665,7 +305,7 @@ export class BlackowlWorldRenderer {
    * Course du soleil liée à `dayFactor` : élévation/azimut pour le ciel, lumière clé
    * (ombres) qui bascule en douceur vers la lune quand le soleil passe sous l'horizon.
    */
-  private updateCelestial(day: number): void {
+  updateCelestial(day: number): void {
     const s = clamp((day - 0.58) / 0.42, -1, 1);
     const swing = realTimeSolarSwing();
     const elev = 0.1 + s * 0.92;
@@ -1706,7 +346,7 @@ export class BlackowlWorldRenderer {
   }
 
   /** Lampadaires des chunks actuellement chargés (candidats à l'éclairage dynamique). */
-  private *loadedLamps(): Generator<LampPlacement> {
+  *loadedLamps(): Generator<LampPlacement> {
     for (const chunk of this.chunks.values()) yield* chunk.content.lamps;
   }
 
@@ -1961,7 +601,7 @@ export class BlackowlWorldRenderer {
       }
       const posAttr = this.particles.geometry.attributes.position as T.BufferAttribute;
       const arr = this.particlePositions;
-      const count = this.lodConfig().particles;
+      const count = lodConfigImpl(this).particles;
       const yDir =
         atm.particleKind === 'ember'
           ? 1.8
@@ -1990,7 +630,7 @@ export class BlackowlWorldRenderer {
   dispose(): void {
     this.disposed = true;
     for (const chunk of [...this.chunks.values()]) {
-      this.disposeChunk(chunk);
+      disposeChunk(this, chunk);
     }
     this.scene.remove(this.root);
     const sharedGeos = new Set(geometries.values());
@@ -2027,5 +667,7 @@ export class BlackowlWorldRenderer {
     disposeVegetationCaches();
     clearEnvironmentTextureCaches();
     clearNoiseTextureCaches();
+    // BL-51 / Q6-A : libère le cache ville au démontage complet de BlackWorld.
+    clearCachedBlackowlCity();
   }
 }

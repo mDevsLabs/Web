@@ -1,7 +1,7 @@
 {
   "name": "@mdevs/mai-desktop",
   "private": true,
-  "version": "0.9.8",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "homepage": "https://mai-officiel.vercel.app/coder",
@@ -52,7 +52,7 @@
     "magic-string": "0.30.21",
     "solid-js": "catalog:",
     "typescript": "catalog:",
-    "vite": "8.2.4"
+    "vite": "8.4.2"
   },
   "optionalDependencies": {
     "@lydell/node-pty-darwin-arm64": "1.2.0-beta.18",
@@ -62,7 +62,7 @@
     "@lydell/node-pty-win32-arm64": "1.2.0-beta.18",
     "@lydell/node-pty-win32-x64": "1.2.0-beta.18"
   },
-  "description": "Application de bureau Electron mAI Code",
+  "description": "Application de bureau Electron mAICLI",
   "bugs": {
     "url": "https://github.com/mDevsLabs/Web/issues"
   },

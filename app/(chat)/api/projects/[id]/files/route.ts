@@ -21,8 +21,8 @@ import {
 import { parseProjectUploadResponse } from "@/lib/projects/upload-contract";
 import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 
-// Fichiers d'un Projet partagé : stockage cloud mAI (backend Z1 Storage via
-// MAI_API_URL, même chemin que /api/library) — jamais Vercel Blob ici. Le
+// Fichiers d'un Projet partagé : stockage cloud mAI (Neon / S3, même chemin
+// que /api/library) — jamais Vercel Blob ici. Le
 // texte est extrait à l'upload (pdf-parse/mammoth/Papa déjà présents) pour
 // une injection bornée dans les conversations du projet.
 const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50 Mo

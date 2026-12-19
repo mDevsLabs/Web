@@ -1,6 +1,5 @@
 import { expect } from "bun:test"
 import path from "path"
-import { LanguageModel } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
 import { TestAI, TestLLM } from "@mdevs/mai-ai/testing"
 import { aiClient } from "@mdevs/mai-core/effect/app-node-platform"
@@ -15,11 +14,12 @@ import { Context, Deferred, Effect, Exit, Layer, Schema, Scope } from "effect"
 import { tmpdirScoped } from "../../core/test/fixture/tmpdir"
 import { testEffect } from "../../core/test/lib/effect"
 import { AbsolutePath, Agent, Location, MaiCode } from "../src/effect"
+import { languageModel } from "../../ai/test/lib/model"
 
 const it = testEffect(Layer.empty)
 const metadata = Schema.decodeUnknownSync(Schema.Struct({ threadID: Schema.String }))
 const model = SessionRunnerModel.resolved(
-  LanguageModel.make({
+  languageModel({
     id: "instance-model",
     provider: "test",
     api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
@@ -41,7 +41,7 @@ it.live(
       const secondScope = yield* Scope.fork(scope)
       const started = yield* Deferred.make<void>()
       const release = yield* Deferred.make<void>()
-      const llm = yield* TestLLM.Test.pipe(Effect.provide(TestLLM.testLayer()))
+      const llm = yield* TestLLM.Test.pipe(Effect.provide(TestLLM.layer()))
       const configured: string[] = []
       const closed: number[] = []
       const executed: number[] = []
@@ -158,9 +158,7 @@ it.live(
   () =>
     Effect.gen(function* () {
       const directory = yield* tmpdirScoped()
-      const llm = yield* TestLLM.Test.pipe(
-        Effect.provide(TestLLM.testLayer({ fallback: TestLLM.text("Ready", "answer") })),
-      )
+      const llm = yield* TestLLM.Test.pipe(Effect.provide(TestLLM.layer({ fallback: TestLLM.text("Ready", "answer") })))
       const configured: string[] = []
       const placements: Location.Ref[] = []
       const driver = WorkspaceDriver.make({

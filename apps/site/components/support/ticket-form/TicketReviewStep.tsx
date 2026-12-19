@@ -66,8 +66,8 @@ export function TicketReviewStep({
         </div>
       ) : null}
 
-      <div className="flex items-start gap-2 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-xs leading-relaxed text-blue-900">
-        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
+      <div className="flex items-start gap-2 rounded-2xl border border-zinc-100 bg-zinc-50 p-4 text-xs leading-relaxed text-zinc-900">
+        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-zinc-900" aria-hidden="true" />
         <p>La demande sera enregistrée avec votre compte et les pièces seront rattachées au ticket après l&apos;envoi.</p>
       </div>
     </div>

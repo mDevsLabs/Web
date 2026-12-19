@@ -6,9 +6,9 @@ const channel = arg === "dev" || arg === "beta" || arg === "prod" ? arg : resolv
 
 const appId = channel === "prod" ? "app.mai.officiel.code" : `app.mai.officiel.code.${channel}`
 
-const productName = channel === "prod" ? "mAI Code" : `mAI Code ${channel.charAt(0).toUpperCase() + channel.slice(1)}`
+const productName = channel === "prod" ? "mAICLI" : `mAICLI ${channel.charAt(0).toUpperCase() + channel.slice(1)}`
 
-const summary = `Agent de développement IA mAI Code${channel !== "prod" ? ` (${channel})` : ""}`
+const summary = `Agent de développement IA mAICLI${channel !== "prod" ? ` (${channel})` : ""}`
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
@@ -26,7 +26,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <description>
     <p>
-      mAI Code est l'environnement de développement agentique mAI intégrant les modèles souverains mAI.
+      mAICLI est l'environnement de développement agentique mAI intégrant les modèles souverains mAI.
     </p>
   </description>
 

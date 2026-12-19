@@ -12,7 +12,7 @@ const plan = Agent.ID.make("plan")
 
 const selected = (
   directory: string,
-) => `You are in Plan mode. Discuss the plan with the user directly in the conversation. Do not create or update plan files unless the user explicitly asks you to; when they do, write them only in:
+) => `You are in Plan mode. Share and discuss the plan in the conversation, and use the \`question\` tool when available for decisions or clarifications that need the user's input. Do not create or update plan files unless the user explicitly asks you to; when they do, write them only in:
 ${directory}
 
 Do not modify any other files or ask a subagent to do so.
@@ -34,6 +34,17 @@ export const Plugin = define({
         item.mode = "primary"
         item.instructions = { selected: selected(directory), unselected }
         item.permissions.push({ action: "question", resource: "*", effect: "allow" })
+        // Plan est en LECTURE SEULE : aucune commande, aucune écriture hors du
+        // dossier de plans. `write` et `patch` sont contrôlés par l'action
+        // `edit`, d'où un seul deny couvrant les trois outils.
+        item.permissions.push({ action: "shell", resource: "*", effect: "deny" })
+        // Le dossier de plans vit hors du workspace : accès explicite à ce
+        // seul dossier ; tout le reste reste soumis au défaut `ask`.
+        item.permissions.push({
+          action: "external_directory",
+          resource: path.join(directory, "*"),
+          effect: "allow",
+        })
         item.permissions.push({ action: "edit", resource: "*", effect: "deny" })
         item.permissions.push({ action: "edit", resource: path.join(directory, "*"), effect: "allow" })
       })

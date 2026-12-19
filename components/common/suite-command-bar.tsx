@@ -128,16 +128,46 @@ const QUIZZLY_SECTIONS = [
     title: "Fiches de synthèse & révision",
   },
   {
+    href: "/quizzly/cours",
+    icon: BookOpenIcon,
+    id: "cours",
+    title: "Quiz depuis mes cours (PDF / DOCX)",
+  },
+  {
+    href: "/quizzly/revisions",
+    icon: SparklesIcon,
+    id: "revisions",
+    title: "Révisions espacées (Flashcards SRS)",
+  },
+  {
+    href: "/quizzly/examens",
+    icon: TargetIcon,
+    id: "examens",
+    title: "Brevet / Bac blanc & Rattrapage",
+  },
+  {
     href: "/quizzly/coach",
     icon: SparklesIcon,
     id: "coach",
-    title: "Coach IA Quizzly",
+    title: "May — Quizzly",
   },
   {
     href: "/quizzly/ligues",
     icon: TrophyIcon,
     id: "ligues",
     title: "Ligues & Classements",
+  },
+  {
+    href: "/quizzly/amis",
+    icon: CompassIcon,
+    id: "amis",
+    title: "Amis, Défis 1v1 & Ligues privées",
+  },
+  {
+    href: "/quizzly/classe",
+    icon: BookOpenIcon,
+    id: "classe",
+    title: "Espace Classe & Devoirs",
   },
   {
     href: "/quizzly/quetes",
@@ -150,12 +180,6 @@ const QUIZZLY_SECTIONS = [
     icon: StoreIcon,
     id: "boutique",
     title: "Boutique d'XP & Boosters",
-  },
-  {
-    href: "/quizzly/amis",
-    icon: UsersIcon,
-    id: "amis",
-    title: "Amis & Défis partagés",
   },
   {
     href: "/quizzly/profil",
@@ -200,27 +224,51 @@ const BLACKLINE_ACTIONS = [
     description: "Sensibilité, réticule, audio et qualité graphique WebGL",
     href: "/blackline",
     id: "bl-settings",
-    title: "Options & Commandes Blackline",
+    title: "Options & Commandes BlackWorld",
   },
 ];
 
 const MAI_SUITE_APPS = [
   {
-    description: "Conversations, bots et agents autonomes",
-    href: "/",
+    description: "Assistant conversationnel généraliste et outils compatibles",
+    href: "/?mode=chat",
     icon: MessageSquareIcon,
     id: "app-chat",
-    title: "mAI Chat & Agents",
+    title: "mAI — Mode Chat",
+  },
+  {
+    description:
+      "Agent autonome multi-étapes (Cloud sur Web, Local sur Desktop)",
+    href: "/?mode=agent",
+    icon: Code2Icon,
+    id: "app-agent",
+    title: "mAI — Mode Agent",
+  },
+  {
+    description: "Analyse et planification en lecture seule avant exécution",
+    href: "/?mode=plan",
+    icon: TerminalIcon,
+    id: "app-plan",
+    title: "mAI — Mode Plan",
+  },
+  {
+    description:
+      "Catalogue d'applications natives, communautaires, MCP et Skills",
+    href: "/tools",
+    icon: FolderKanbanIcon,
+    id: "app-tools",
+    title: "Tools",
   },
   {
     description: "Moteur de recherche web avec synthèse IA",
     href: "/search",
     icon: GlobeIcon,
     id: "app-search",
-    title: "Recherche web (mAI Search)",
+    title: "Search",
   },
   {
-    description: "Conversations, fichiers, projets, skills, bots et outils",
+    description:
+      "Conversations, fichiers, projets, skills, modèles d'agents et outils",
     href: "/recherche",
     icon: SearchIcon,
     id: "app-recherche",
@@ -239,20 +287,6 @@ const MAI_SUITE_APPS = [
     icon: CrosshairIcon,
     id: "app-blackline",
     title: "BlackWorld (Jeu 3D)",
-  },
-  {
-    description: "Agent de code autonome, terminaux PTY et LSP/MCP",
-    href: "/coder",
-    icon: Code2Icon,
-    id: "app-code",
-    title: "mAI Code",
-  },
-  {
-    description: "Terminal CLI agentique mAI Code (commande `mai`)",
-    href: "/coder#cli",
-    icon: TerminalIcon,
-    id: "app-cli",
-    title: "mAI CLI",
   },
   {
     description: "Réseau social, créations et vidéos",
@@ -489,16 +523,16 @@ export function SuiteCommandBar({
               </CommandItem>
               <CommandItem
                 className="flex items-center gap-2.5 rounded-xl px-3 py-2 cursor-pointer"
-                keywords={[cleanQuery, "web", "internet", "mAI Search"]}
+                keywords={[cleanQuery, "web", "internet", "Search"]}
                 onSelect={() =>
                   handleSelect(`/search?q=${encodeURIComponent(cleanQuery)}`)
                 }
               >
                 <GlobeIcon className="size-4 text-primary" />
                 <span>
-                  Chercher « <strong>{cleanQuery}</strong> » sur le Web
+                  Chercher « <strong>{cleanQuery}</strong> » avec Search
                 </span>
-                <CommandShortcut>Recherche web</CommandShortcut>
+                <CommandShortcut>Search</CommandShortcut>
               </CommandItem>
             </CommandGroup>
           </>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { DownloadIcon as Download, MenuIcon as Menu, SearchIcon as Search, UserRoundIcon as UserRound, XIcon as X } from "@mdevs/icons";
 import { Button } from "@mdevs/ui/primitives/button";
-import { ThemeProvider } from "@mdevs/ui/primitives/theme-provider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PageSearch } from "@/components/ui/search-bar";
@@ -80,33 +79,31 @@ export function Navbar({ changelogs, news }: NavbarProps) {
             </Link>
 
             {/* Recherche (mobile & tablette) */}
-            <ThemeProvider theme="light" style={{ display: "contents" }}>
-              <Button
-                variant="ghost"
-                className="lg:hidden !h-11 !w-11 !min-h-11 !min-w-11 !justify-center !rounded-full !p-0 text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  setIsCommandOpen(true);
-                }}
-                aria-label="Rechercher"
-              >
-                <Search className="w-5 h-5" />
-              </Button>
-            </ThemeProvider>
+            <Button
+              variant="ghost"
+              className="lg:hidden !h-11 !w-11 !min-h-11 !min-w-11 !justify-center !rounded-full !p-0 text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsCommandOpen(true);
+              }}
+              aria-label="Rechercher"
+            >
+              <Search className="w-5 h-5" />
+            </Button>
 
             {/* Compte (mobile icon) */}
             <Link
               href={account.accountHref}
               className={`md:hidden flex h-11 w-11 items-center justify-center rounded-full border transition-[background-color,transform] duration-150 active:scale-95 ${
                 pathname.startsWith("/account")
-                  ? "border-purple-300 bg-purple-50 text-purple-700"
+                  ? "border-zinc-300 bg-zinc-50 text-zinc-800"
                   : "border-black/10 bg-black/5 text-slate-600 hover:bg-black/10"
               }`}
               aria-label={account.accountLabel}
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {account.accountInitials ? (
-                <span className="w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 text-white text-[9px] font-bold flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-gradient-to-br from-zinc-700 to-zinc-700 text-white text-[9px] font-bold flex items-center justify-center">
                   {account.accountInitials}
                 </span>
               ) : (
@@ -115,9 +112,9 @@ export function Navbar({ changelogs, news }: NavbarProps) {
             </Link>
 
             {/* Mobile Menu Toggle */}
-            <button
-              type="button"
-              className="md:hidden flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
+            <Button
+              variant="ghost"
+              className="md:hidden !h-11 !w-11 !min-h-11 !min-w-11 !justify-center !rounded-full !p-0 text-slate-600 transition-[background-color,transform] duration-150 hover:bg-black/5 active:scale-95"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={
                 isMobileMenuOpen ? "Fermer la navigation" : "Ouvrir la navigation"
@@ -130,7 +127,7 @@ export function Navbar({ changelogs, news }: NavbarProps) {
               ) : (
                 <Menu className="w-5 h-5" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </header>

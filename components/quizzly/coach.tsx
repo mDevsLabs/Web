@@ -1,20 +1,14 @@
 "use client";
 
 import {
-  FileTextIcon,
-  GraduationCapIcon,
-  HeartIcon,
-  LightbulbIcon,
+  ArrowUpIcon,
   MessageSquareIcon,
-  MoreHorizontalIcon,
   PaperclipIcon,
   PinIcon,
   PlusIcon,
-  SendIcon,
-  SparklesIcon,
   XIcon,
 } from "@mdevs/icons";
-import { Badge, Button, Input, Spinner, Textarea } from "@mdevs/ui";
+import { Button, Input, Spinner, Textarea } from "@mdevs/ui";
 import { useRouter } from "next/navigation";
 import {
   type ChangeEvent,
@@ -26,16 +20,22 @@ import {
 } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { MessageResponse } from "@/components/ai-elements/message";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { StopIcon } from "@/components/chat/icons";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
+import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
-import { Quizzy } from "@/components/quizzly/quizzy";
-import { useResumeQuizzly } from "@/components/quizzly/shell";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  computeMessageGroupPosition,
+  formatCenteredTimestamp,
+  MessageBubble,
+  shouldShowCenteredTimestamp,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
+import { MayAvatar } from "@/components/may/may-avatar";
+import { useResumeQuizzly } from "@/components/quizzly/shell";
+import { chatModels, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import {
   formatUserFacingAiError,
   MAI_SERVER_DIFFICULTIES_MESSAGE,
@@ -47,7 +47,6 @@ import {
   COACH_IMAGE_CONTENT_TYPES,
   COACH_IMAGES_NON_SUPPORTEES,
   type CoachAttachment,
-  type CoachIntent,
 } from "@/lib/quizzly/coach";
 import {
   COACH_CONVERSATIONS_URL,
@@ -64,136 +63,19 @@ import {
 import { playClickSound, playCorrectSound } from "@/lib/quizzly/sound-effects";
 import { cn, fetcher } from "@/lib/utils";
 
-type Intention = CoachIntent;
-
-type Erreur = {
-  givenOptions: string[];
-  question: string;
-  questionId: string;
-  quizId: string;
-  quizTitle: string;
-  subjectLabel: string;
-};
-
-type CoachDonnees = {
-  effectiveModelId?: string;
-  misses: Erreur[];
-  modelId: string | null;
-};
-
-type ConversationListe = {
-  id: string;
-  intent: string;
-  pinned: boolean;
-  title: string;
-  updatedAt: string;
-};
-
-type MessageFil = {
-  attachments?: CoachAttachment[];
-  createdAt: string;
-  id: string;
-  pinned: boolean;
-  role: "assistant" | "user";
-  text: string;
-};
-
-const TYPES_IMAGES_ACCEPTES = new Set<string>(COACH_IMAGE_CONTENT_TYPES);
-
-type Fil = {
-  conversation: ConversationListe;
-  messages: MessageFil[];
-};
-
-const MESSAGES_MAX = 80;
-
-function MenuActions({
-  epingle,
-  onEpingler,
-  onExporter,
-  onPartager,
-  onRenommer,
-}: {
-  epingle: boolean;
-  onEpingler: () => void;
-  onExporter: () => void;
-  onPartager: () => void;
-  onRenommer: () => void;
-}) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label="Actions de la conversation"
-        className="rounded-lg p-1 text-muted-foreground hover:bg-q-level/10 hover:text-foreground transition-colors"
-        type="button"
-      >
-        <MoreHorizontalIcon className="size-4" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onSelect={onRenommer}>Renommer</DropdownMenuItem>
-        <DropdownMenuItem onSelect={onEpingler}>
-          {epingle ? "Désépingler" : "Épingler"}
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={onExporter}>Exporter</DropdownMenuItem>
-        <DropdownMenuItem onSelect={onPartager}>Partager</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
-function MenuMessageEleve({
-  onCopier,
-  onModifier,
-}: {
-  onCopier: () => void;
-  onModifier: () => void;
-}) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label="Actions du message"
-        className="self-end rounded-lg p-1 text-muted-foreground hover:bg-q-level/10 hover:text-foreground transition-colors"
-        type="button"
-      >
-        <MoreHorizontalIcon className="size-3.5" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onSelect={onCopier}>Copier</DropdownMenuItem>
-        <DropdownMenuItem onSelect={onModifier}>Modifier</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
-function MenuMessageIa({
-  onCopier,
-  onExporter,
-  onModifier,
-  onPartager,
-}: {
-  onCopier: () => void;
-  onExporter: () => void;
-  onModifier: () => void;
-  onPartager: () => void;
-}) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        aria-label="Actions du message"
-        className="self-start rounded-lg p-1 text-muted-foreground hover:bg-q-level/10 hover:text-foreground transition-colors"
-        type="button"
-      >
-        <MoreHorizontalIcon className="size-3.5" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
-        <DropdownMenuItem onSelect={onCopier}>Copier</DropdownMenuItem>
-        <DropdownMenuItem onSelect={onPartager}>Partager</DropdownMenuItem>
-        <DropdownMenuItem onSelect={onModifier}>Modifier</DropdownMenuItem>
-        <DropdownMenuItem onSelect={onExporter}>Exporter</DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
+import {
+  type CoachDonnees,
+  CoachEmptyState,
+  type ConversationListe,
+  type Fil,
+  type Intention,
+  MESSAGES_MAX,
+  MenuActions,
+  MenuMessageEleve,
+  MenuMessageIa,
+  type MessageFil,
+  TYPES_IMAGES_ACCEPTES,
+} from "./coach-parts";
 
 export function CoachQuizzly({
   conversationId,
@@ -244,10 +126,11 @@ export function CoachQuizzly({
   const abandon = useRef<AbortController | null>(null);
   const bas = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const modeleSelectionne = resume.data?.modelId ?? donnees.data?.modelId ?? "";
   const modeleEffectif =
-    modeleSelectionne || donnees.data?.effectiveModelId || "";
+    modeleSelectionne || donnees.data?.effectiveModelId || DEFAULT_CHAT_MODEL;
   const { currentCapabilities, hasStrictCaps } =
     useModelCapabilities(modeleEffectif);
   const supporteImages = Boolean(
@@ -301,7 +184,7 @@ export function CoachQuizzly({
       const placesRestantes = COACH_ATTACHMENTS_MAX - piecesJointes.length;
       if (placesRestantes <= 0) {
         toast.error(
-          `Maximum ${COACH_ATTACHMENTS_MAX} images par message pour le Coach.`
+          `Maximum ${COACH_ATTACHMENTS_MAX} images par message pour May.`
         );
         return;
       }
@@ -316,7 +199,7 @@ export function CoachQuizzly({
       );
       if (valides.length < candidats.length) {
         toast.error(
-          "Seules les images PNG, JPEG, WebP et GIF sont acceptées par le Coach."
+          "Seules les images PNG, JPEG, WebP et GIF sont acceptées par May."
         );
       }
       if (valides.length === 0) {
@@ -484,6 +367,7 @@ export function CoachQuizzly({
           setCourant(accum);
         }
         if (controle.signal.aborted) {
+          setCourant(null);
           return;
         }
         accum += decoder.decode();
@@ -509,10 +393,11 @@ export function CoachQuizzly({
           void liste.mutate();
         }, 400);
       } catch (raison) {
-        if (raison instanceof DOMException && raison.name === "AbortError") {
-          return;
-        }
-        if (controle.signal.aborted) {
+        if (
+          (raison instanceof DOMException && raison.name === "AbortError") ||
+          controle.signal.aborted
+        ) {
+          setCourant(null);
           return;
         }
         setCourant(null);
@@ -638,8 +523,13 @@ export function CoachQuizzly({
   if (donnees.isLoading || liste.isLoading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 gap-3 text-muted-foreground">
-        <SparklesIcon className="size-8 text-q-level animate-spin" />
-        <p className="text-sm">Chargement du coach…</p>
+        <MayAvatar
+          alt="May"
+          mood="coucou"
+          state="breathing"
+          variant="onboarding"
+        />
+        <p className="text-sm">Chargement de May…</p>
       </div>
     );
   }
@@ -647,7 +537,7 @@ export function CoachQuizzly({
   if (donnees.error || !donnees.data) {
     return (
       <p className="p-8 text-sm text-destructive text-center">
-        Le coach n'a pas pu être chargé.
+        May n'a pas pu être chargée.
       </p>
     );
   }
@@ -688,18 +578,18 @@ export function CoachQuizzly({
     : messages;
 
   return (
-    <section className="flex h-full min-h-0 flex-col bg-white text-slate-900 md:flex-row">
+    <section className="flex h-full min-h-0 flex-col bg-background text-foreground md:flex-row">
       {/* Volet Historique gauche */}
       <aside
         className={cn(
-          "flex max-h-72 shrink-0 flex-col gap-3 overflow-auto border-b border-slate-200 bg-white p-4 md:max-h-none md:w-72 md:border-r md:border-b-0",
+          "flex max-h-72 shrink-0 flex-col gap-3 overflow-auto border-b border-border bg-card p-4 md:max-h-none md:w-72 md:border-r md:border-b-0",
           historiqueOuvert ? "flex" : "hidden md:flex"
         )}
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-medium text-slate-900">Historique</h2>
+          <h2 className="text-base font-medium text-foreground">Historique</h2>
           <Button
-            className="rounded-xl bg-q-level px-3 text-xs font-medium text-white hover:opacity-90"
+            className="rounded-xl bg-q-level px-3 text-xs font-medium text-q-on hover:opacity-90"
             onClick={() => {
               playClickSound();
               setMontrerErreurs(false);
@@ -718,7 +608,7 @@ export function CoachQuizzly({
         </div>
 
         {conversations.length === 0 ? (
-          <p className="py-4 text-center text-xs text-slate-500">
+          <p className="py-4 text-center text-xs text-muted-foreground">
             Les conversations apparaîtront ici.
           </p>
         ) : (
@@ -733,15 +623,15 @@ export function CoachQuizzly({
                   className={cn(
                     "group flex items-center gap-2 rounded-2xl border px-3 py-2 text-sm transition-all",
                     actif
-                      ? "border-q-level/60 bg-q-level/10 font-semibold text-slate-900 shadow-xs"
-                      : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "border-q-level/60 bg-q-level/10 font-semibold text-foreground shadow-xs"
+                      : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground"
                   )}
                   key={conversation.id}
                 >
                   <MessageSquareIcon
                     className={cn(
                       "size-4 shrink-0",
-                      actif ? "text-q-level" : "text-slate-400"
+                      actif ? "text-q-level" : "text-muted-foreground"
                     )}
                   />
                   {edition ? (
@@ -755,7 +645,7 @@ export function CoachQuizzly({
                       }}
                     >
                       <Input
-                        className="h-8 bg-white text-xs text-slate-900"
+                        className="h-8 bg-background text-xs text-foreground"
                         maxLength={80}
                         onChange={(evenement) =>
                           setRenommage({
@@ -767,7 +657,7 @@ export function CoachQuizzly({
                         value={renommage.text}
                       />
                       <Button
-                        className="h-7 rounded-lg bg-q-level px-2 text-xs font-medium text-white"
+                        className="h-7 rounded-lg bg-q-level px-2 text-xs font-medium text-q-on"
                         size="sm"
                         type="submit"
                         variant="solid"
@@ -791,7 +681,7 @@ export function CoachQuizzly({
                       type="button"
                     >
                       {conversation.pinned ? (
-                        <PinIcon className="mr-1 inline size-3 text-amber-500" />
+                        <PinIcon className="mr-1 inline size-3 text-warning" />
                       ) : null}
                       {conversation.title}
                     </button>
@@ -848,13 +738,13 @@ export function CoachQuizzly({
         )}
       </aside>
 
-      {/* Zone de discussion principale — fond blanc pur pour les GIF Quizzy */}
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-white text-slate-900">
+      {/* Zone de discussion principale */}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background text-foreground">
         {/* En-tête */}
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-3">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-5 py-3">
           <div className="flex items-center gap-2">
             <Button
-              className="min-h-10 rounded-xl px-2.5 text-xs font-medium text-slate-700 md:hidden"
+              className="min-h-10 rounded-xl px-2.5 text-xs font-medium text-foreground md:hidden"
               onClick={() => setHistoriqueOuvert((valeur) => !valeur)}
               size="sm"
               type="button"
@@ -862,35 +752,39 @@ export function CoachQuizzly({
             >
               Historique
             </Button>
-            <h1 className="truncate text-base font-medium text-slate-900">
+            <h1 className="truncate text-base font-medium text-foreground">
               {titreActif}
             </h1>
           </div>
           <div className="w-full sm:w-64">
             <ModelSelectorCompact
-              allowEmpty
+              allowEmpty={Boolean(modeleSelectionne)}
               disabled={modeleEnCours}
-              emptyLabel="Modèle du compte"
-              fallbackToFirst={false}
+              emptyLabel="Revenir au modèle du compte"
+              fallbackModels={chatModels}
+              fallbackToFirst
+              onEmptySelect={() => {
+                void choisirModele("");
+              }}
               onModelChange={(modelId) => {
                 void choisirModele(modelId);
               }}
-              selectedModelId={modeleSelectionne}
+              selectedModelId={modeleEffectif}
               variant="block"
             />
           </div>
         </header>
 
-        {/* Corps des messages ou Écran d'accueil du Coach */}
-        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto bg-white p-4 sm:p-6">
+        {/* Corps des messages ou Écran d'accueil de May */}
+        <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-x-hidden overflow-y-auto bg-background p-4 sm:p-6">
           {epingles.length > 0 ? (
-            <div className="flex flex-col gap-1 rounded-2xl border border-amber-500/25 bg-amber-50/70 px-4 py-2.5 text-xs">
+            <div className="mb-3 flex flex-col gap-1 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-xs">
               {epingles.map((entree) => (
                 <p
-                  className="truncate font-medium text-slate-900"
+                  className="truncate font-medium text-foreground"
                   key={entree.id}
                 >
-                  <PinIcon className="mr-1.5 inline size-3 text-amber-500" />
+                  <PinIcon className="mr-1.5 inline size-3 text-warning" />
                   {entree.text}
                 </p>
               ))}
@@ -899,218 +793,201 @@ export function CoachQuizzly({
 
           {/* État d'accueil si conversation vide */}
           {affiches.length === 0 && courant === null ? (
-            <div className="my-auto flex flex-col items-center justify-center bg-white py-6 text-center">
-              {/* Mascotte Quizzy animée sans ombre carrée */}
-              <div className="relative mb-3 flex items-center justify-center bg-white">
-                <Quizzy
-                  className="size-36 sm:size-40"
-                  pose="cheer"
-                  taille="score"
-                />
-              </div>
-
-              <h2 className="text-xl font-semibold text-slate-900">
-                Écris une question, ou choisis une action.
-              </h2>
-              <p className="mt-1 max-w-sm text-xs text-slate-500">
-                Je connais ta classe, ta ligue, tes fiches et tes derniers quiz
-                pour t'aider à progresser chaque jour !
-              </p>
-
-              {sheetTitle && (
-                <Badge
-                  className="mt-3 inline-flex items-center gap-1.5 border border-q-level/30 bg-q-level/10 px-3 py-1 text-xs font-medium text-q-level"
-                  tone="accent"
-                >
-                  <GraduationCapIcon className="size-3.5" />
-                  <span>Fiche active : {sheetTitle}</span>
-                </Badge>
-              )}
-
-              {/* Boutons d'actions rapides */}
-              <div className="mt-6 flex max-w-lg flex-wrap justify-center gap-2.5">
-                <button
-                  className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
-                  onClick={() => {
-                    setMontrerErreurs(true);
-                  }}
-                  type="button"
-                >
-                  <LightbulbIcon className="size-4 text-amber-500" />
-                  <span>Expliquer mon erreur</span>
-                </button>
-
-                <button
-                  className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
-                  onClick={() => {
-                    setMontrerErreurs(false);
-                    void demander({ intent: "summary" });
-                  }}
-                  type="button"
-                >
-                  <FileTextIcon className="size-4 text-q-level" />
-                  <span>Résumer mes apprentissages</span>
-                </button>
-
-                <button
-                  className="flex min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-800 transition-colors hover:border-q-level/60 hover:bg-blue-50/60 active:scale-95"
-                  onClick={() => {
-                    setMontrerErreurs(false);
-                    void demander({ intent: "encourage" });
-                  }}
-                  type="button"
-                >
-                  <HeartIcon className="size-4 fill-rose-500 text-rose-500" />
-                  <span>M'encourager</span>
-                </button>
-
-                {sheetTitle && (
-                  <button
-                    className="flex min-h-11 items-center gap-2 rounded-2xl border border-q-level/40 bg-q-level/10 px-4 py-2.5 text-xs font-medium text-q-level transition-colors hover:bg-q-level/20 active:scale-95"
-                    onClick={() => {
-                      setMontrerErreurs(false);
-                      void demander({
-                        intent: "chat",
-                        sheetId: sheetId ?? undefined,
-                        sheetTitle: sheetTitle ?? undefined,
-                        text: `Peux-tu m'expliquer en détail les points essentiels de la fiche de révision "${sheetTitle}" et me poser 2 questions d'entraînement ?`,
-                      });
-                    }}
-                    type="button"
-                  >
-                    <GraduationCapIcon className="size-4" />
-                    <span>Réviser cette fiche</span>
-                  </button>
-                )}
-              </div>
-            </div>
+            <CoachEmptyState
+              demander={demander}
+              setMontrerErreurs={setMontrerErreurs}
+              sheetId={sheetId}
+              sheetTitle={sheetTitle}
+            />
           ) : null}
 
           {/* Liste des bulles de messages */}
-          {affiches.map((bulle) => {
-            const edition =
-              renommage?.kind === "message" && renommage.id === bulle.id;
-            const imagesBulle = bulle.attachments ?? [];
-            return (
-              <div
-                className={cn(
-                  "flex",
-                  bulle.role === "user" ? "justify-end" : "justify-start"
-                )}
-                key={bulle.id}
-              >
-                <div
-                  className={cn(
-                    "flex max-w-[85%] flex-col gap-2 rounded-3xl p-4 text-sm shadow-xs",
-                    bulle.role === "user"
-                      ? "rounded-br-sm bg-q-level text-white"
-                      : "rounded-bl-sm border border-slate-200 bg-white text-slate-900"
-                  )}
-                >
-                  {imagesBulle.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                      {imagesBulle.map((piece) => (
-                        <a
-                          className="block overflow-hidden rounded-xl border border-white/25 bg-white/10"
-                          href={piece.url}
-                          key={`${bulle.id}-${piece.url}`}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          <img
-                            alt={piece.name}
-                            className="max-h-48 max-w-56 object-cover"
-                            src={piece.url}
-                          />
-                        </a>
-                      ))}
+          {(() => {
+            const groupable = affiches.map((item) => ({
+              authorKey: item.role,
+              createdAt: item.createdAt || null,
+            }));
+            return affiches.map((bulle, index) => {
+              const isUser = bulle.role === "user";
+              const prevBulle = index > 0 ? affiches[index - 1] : null;
+              const showTimestamp = shouldShowCenteredTimestamp(
+                prevBulle?.createdAt || null,
+                bulle.createdAt || null
+              );
+              const groupPosition = computeMessageGroupPosition(
+                groupable,
+                index
+              );
+              const showTail = shouldShowMessageTail(groupPosition);
+              const showAvatar = !isUser && showTail && courant === null;
+              const edition =
+                renommage?.kind === "message" && renommage.id === bulle.id;
+              const imagesBulle = bulle.attachments ?? [];
+
+              return (
+                <div className={showTail ? "mb-2" : "mb-0.5"} key={bulle.id}>
+                  {showTimestamp ? (
+                    <div className="flex justify-center pt-3 pb-2">
+                      <span className="text-[11px] font-medium text-muted-foreground">
+                        {formatCenteredTimestamp(bulle.createdAt)}
+                      </span>
                     </div>
                   ) : null}
-                  {edition ? (
-                    <form
-                      className="flex flex-col gap-2"
-                      onSubmit={(evenement) => {
-                        evenement.preventDefault();
-                        void patchMessage(bulle.id, { text: renommage.text });
-                      }}
+                  <div
+                    className={cn(
+                      "flex items-end gap-2",
+                      isUser
+                        ? "justify-end animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+                        : "justify-start message-fade-in"
+                    )}
+                  >
+                    {isUser ? null : (
+                      <div className="flex size-7 shrink-0 items-end justify-center pb-0.5">
+                        {showAvatar ? (
+                          <MayAvatar
+                            alt="May"
+                            mood={sheetId || sheetTitle ? "idee" : undefined}
+                            variant="message"
+                          />
+                        ) : null}
+                      </div>
+                    )}
+                    <MessageBubble
+                      className="flex max-w-[82%] flex-col gap-2 px-3.5 py-2.5 text-sm shadow-xs"
+                      direction={isUser ? "outgoing" : "incoming"}
+                      position={groupPosition}
                     >
-                      <textarea
-                        className="field-input min-h-20 bg-white text-xs text-slate-900"
-                        maxLength={bulle.role === "user" ? 2000 : 8000}
-                        onChange={(evenement) =>
-                          setRenommage({
-                            id: bulle.id,
-                            kind: "message",
-                            text: evenement.target.value,
-                          })
-                        }
-                        value={renommage.text}
-                      />
-                      <button
-                        className="rounded-xl bg-white px-3 py-1 text-xs font-bold text-slate-900"
-                        type="submit"
-                      >
-                        Enregistrer
-                      </button>
-                    </form>
-                  ) : (
-                    <p className="whitespace-pre-wrap leading-relaxed">
-                      {bulle.text}
-                    </p>
-                  )}
-                  {bulle.id === "epilogue" ? null : bulle.role === "user" ? (
-                    <MenuMessageEleve
-                      onCopier={() => {
-                        void copierTexte(bulle.text);
-                      }}
-                      onModifier={() =>
-                        setRenommage({
-                          id: bulle.id,
-                          kind: "message",
-                          text: bulle.text,
-                        })
-                      }
-                    />
-                  ) : (
-                    <MenuMessageIa
-                      onCopier={() => {
-                        void copierTexte(bulle.text);
-                      }}
-                      onExporter={() => {
-                        telechargerMarkdown(
-                          nomFichierCoach("coach"),
-                          markdownMessage(bulle)
-                        );
-                      }}
-                      onModifier={() =>
-                        setRenommage({
-                          id: bulle.id,
-                          kind: "message",
-                          text: bulle.text,
-                        })
-                      }
-                      onPartager={() => {
-                        void partager("Coach", bulle.text);
-                      }}
-                    />
-                  )}
+                      {imagesBulle.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                          {imagesBulle.map((piece) => (
+                            <a
+                              className="block overflow-hidden rounded-xl border border-border/40 bg-background/10"
+                              href={piece.url}
+                              key={`${bulle.id}-${piece.url}`}
+                              rel="noreferrer"
+                              target="_blank"
+                            >
+                              <img
+                                alt={piece.name}
+                                className="max-h-48 max-w-56 object-cover"
+                                src={piece.url}
+                              />
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
+                      {edition ? (
+                        <form
+                          className="flex flex-col gap-2"
+                          onSubmit={(evenement) => {
+                            evenement.preventDefault();
+                            void patchMessage(bulle.id, {
+                              text: renommage.text,
+                            });
+                          }}
+                        >
+                          <textarea
+                            className="field-input min-h-20 bg-background text-xs text-foreground"
+                            maxLength={isUser ? 2000 : 8000}
+                            onChange={(evenement) =>
+                              setRenommage({
+                                id: bulle.id,
+                                kind: "message",
+                                text: evenement.target.value,
+                              })
+                            }
+                            value={renommage.text}
+                          />
+                          <button
+                            className="rounded-xl bg-background px-3 py-1 text-xs font-bold text-foreground"
+                            type="submit"
+                          >
+                            Enregistrer
+                          </button>
+                        </form>
+                      ) : isUser ? (
+                        <p className="whitespace-pre-wrap leading-relaxed">
+                          {bulle.text}
+                        </p>
+                      ) : (
+                        <MessageResponse className="text-sm leading-relaxed">
+                          {bulle.text}
+                        </MessageResponse>
+                      )}
+                      {bulle.id === "epilogue" ? null : isUser ? (
+                        <MenuMessageEleve
+                          onCopier={() => {
+                            void copierTexte(bulle.text);
+                          }}
+                          onModifier={() =>
+                            setRenommage({
+                              id: bulle.id,
+                              kind: "message",
+                              text: bulle.text,
+                            })
+                          }
+                        />
+                      ) : (
+                        <MenuMessageIa
+                          onCopier={() => {
+                            void copierTexte(bulle.text);
+                          }}
+                          onExporter={() => {
+                            telechargerMarkdown(
+                              nomFichierCoach("may"),
+                              markdownMessage(bulle)
+                            );
+                          }}
+                          onModifier={() =>
+                            setRenommage({
+                              id: bulle.id,
+                              kind: "message",
+                              text: bulle.text,
+                            })
+                          }
+                          onPartager={() => {
+                            void partager("May", bulle.text);
+                          }}
+                        />
+                      )}
+                    </MessageBubble>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            });
+          })()}
 
           {courant === null ? null : (
-            <div className="flex justify-start">
-              <div className="max-w-[85%] whitespace-pre-wrap rounded-3xl rounded-bl-sm border border-slate-200 bg-white p-4 text-sm text-slate-900 shadow-xs">
-                {courant.trim() ? (
-                  courant
-                ) : (
-                  <span className="flex items-center gap-2.5 text-slate-500">
-                    <Quizzy className="size-10" pose="think" taille="compact" />
-                    <span>Le coach réfléchit…</span>
-                  </span>
-                )}
+            <div className="mb-2 flex items-end justify-start gap-2 message-fade-in">
+              <div className="flex size-7 shrink-0 items-end justify-center pb-0.5">
+                <MayAvatar
+                  alt="May"
+                  mood="recherche"
+                  state={courant.trim() ? "streaming" : "thinking"}
+                  variant="message"
+                />
               </div>
+              <MessageBubble
+                className="max-w-[82%] px-3.5 py-2.5 text-sm shadow-xs"
+                direction="incoming"
+                position="single"
+              >
+                {courant.trim() ? (
+                  <MessageResponse className="text-sm leading-relaxed">
+                    {courant}
+                  </MessageResponse>
+                ) : (
+                  <div className="flex items-center gap-2 text-[13px] leading-[1.65]">
+                    <Shimmer
+                      as="span"
+                      className="font-medium whitespace-normal break-words"
+                      duration={1}
+                    >
+                      Réflexion
+                    </Shimmer>
+                  </div>
+                )}
+              </MessageBubble>
             </div>
           )}
           <div ref={bas} />
@@ -1118,13 +995,13 @@ export function CoachQuizzly({
 
         {/* Sélecteur d'erreurs si mode explain activé */}
         {montrerErreurs ? (
-          <div className="border-t border-slate-200 bg-slate-50/70 p-4">
+          <div className="border-t border-border bg-muted/40 p-4">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-900">
+              <span className="text-xs font-bold text-foreground">
                 Choisis une question à analyser :
               </span>
               <button
-                className="text-xs text-slate-500 hover:text-slate-900"
+                className="text-xs text-muted-foreground hover:text-foreground"
                 onClick={() => setMontrerErreurs(false)}
                 type="button"
               >
@@ -1132,7 +1009,7 @@ export function CoachQuizzly({
               </button>
             </div>
             {donnees.data.misses.length === 0 ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted-foreground">
                 Fais un quiz pour que je puisse analyser tes erreurs.
               </p>
             ) : (
@@ -1140,7 +1017,7 @@ export function CoachQuizzly({
                 {donnees.data.misses.map((erreur) => (
                   <li key={`${erreur.quizId}:${erreur.questionId}`}>
                     <button
-                      className="flex w-full flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-2.5 text-left transition-all hover:border-q-level/60 hover:bg-blue-50/50"
+                      className="flex w-full flex-col gap-1 rounded-2xl border border-border bg-card p-2.5 text-left transition-all hover:border-q-level/60 hover:bg-q-level/10"
                       disabled={enCours}
                       onClick={() => {
                         setMontrerErreurs(false);
@@ -1157,7 +1034,7 @@ export function CoachQuizzly({
                           .filter(Boolean)
                           .join(" · ")}
                       </span>
-                      <span className="text-xs font-medium text-slate-900">
+                      <span className="text-xs font-medium text-foreground">
                         {erreur.question}
                       </span>
                     </button>
@@ -1170,7 +1047,7 @@ export function CoachQuizzly({
 
         {/* Barre de saisie inférieure avec support pièces jointes images */}
         <form
-          className="border-t border-slate-200 bg-white p-3 sm:p-4"
+          className="border-t border-border bg-card p-3 sm:p-4"
           onSubmit={(evenement) => {
             evenement.preventDefault();
             const text = brouillon.trim();
@@ -1213,7 +1090,7 @@ export function CoachQuizzly({
             <div className="mb-2 flex flex-wrap gap-2">
               {piecesJointes.map((piece, idx) => (
                 <div
-                  className="group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                  className="group relative overflow-hidden rounded-xl border border-border bg-muted"
                   key={`${piece.url}-${idx}`}
                 >
                   <img
@@ -1223,7 +1100,7 @@ export function CoachQuizzly({
                   />
                   <button
                     aria-label={`Retirer ${piece.name}`}
-                    className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-slate-900/75 text-white transition-opacity hover:bg-slate-900"
+                    className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-foreground/75 text-background transition-opacity hover:bg-foreground"
                     onClick={() =>
                       setPiecesJointes((actuelles) =>
                         actuelles.filter((_, index) => index !== idx)
@@ -1238,40 +1115,9 @@ export function CoachQuizzly({
             </div>
           ) : null}
 
-          <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-1.5 focus-within:border-q-level focus-within:ring-2 focus-within:ring-q-level/15">
-            <button
-              aria-label="Joindre une image"
-              className={cn(
-                "shrink-0 min-h-10 min-w-10 flex items-center justify-center rounded-lg p-1.5 transition-colors sm:min-h-8 sm:min-w-8",
-                hasStrictCaps && !supporteImages
-                  ? "text-slate-300 hover:text-destructive"
-                  : "text-slate-500 hover:text-q-level"
-              )}
-              disabled={enCours || complet || envoiFichier}
-              onClick={() => {
-                if (hasStrictCaps && !supporteImages) {
-                  setMessage(COACH_IMAGES_NON_SUPPORTEES);
-                  toast.error(COACH_IMAGES_NON_SUPPORTEES);
-                  return;
-                }
-                fileInputRef.current?.click();
-              }}
-              title={
-                hasStrictCaps && !supporteImages
-                  ? COACH_IMAGES_NON_SUPPORTEES
-                  : "Joindre une image"
-              }
-              type="button"
-            >
-              {envoiFichier ? (
-                <Spinner label="Chargement de l'image" />
-              ) : (
-                <PaperclipIcon className="size-4" />
-              )}
-            </button>
-
+          <div className="flex flex-col rounded-[28px] border border-border/60 bg-card/80 backdrop-blur-xl shadow-[inset_0_1px_0_var(--md-highlight),var(--md-shadow)] transition-all duration-200 focus-within:border-border/90 focus-within:shadow-[inset_0_1px_0_var(--md-highlight),0_4px_24px_-4px_oklch(0_0_0/0.14)]">
             <Textarea
-              className="max-h-28 min-h-9 flex-1 resize-none border-0 bg-transparent py-2 text-sm text-slate-900 shadow-none placeholder:text-slate-400 focus:ring-0 focus:outline-none"
+              className="max-h-36 min-h-[48px] w-full resize-none border-0 bg-transparent px-4 pt-3 pb-1.5 text-[15px] md:text-[13.5px] leading-relaxed text-foreground shadow-none placeholder:text-muted-foreground/45 focus:ring-0 focus:outline-none focus-visible:outline-none focus-visible:ring-0 no-scrollbar"
               disabled={enCours || complet}
               id="quizzly-coach-saisie"
               maxLength={2000}
@@ -1283,43 +1129,100 @@ export function CoachQuizzly({
                 }
               }}
               onPaste={handlePaste}
-              placeholder="Écris au Coach"
+              placeholder="Poser une question à May"
+              ref={textareaRef}
               rows={1}
               value={brouillon}
             />
 
-            <Button
-              className={cn(
-                "flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl px-4 text-xs font-medium sm:min-h-8",
-                (brouillon.trim().length > 0 || piecesJointes.length > 0) &&
-                  !enCours &&
-                  !complet &&
-                  !envoiFichier
-                  ? "cursor-pointer bg-q-level text-white hover:opacity-90"
-                  : "cursor-not-allowed bg-slate-100 text-slate-400"
+            <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-0">
+              <div className="flex items-center gap-1">
+                <button
+                  aria-label="Joindre une image"
+                  className={cn(
+                    "shrink-0 flex size-8 items-center justify-center rounded-full transition-colors cursor-pointer",
+                    hasStrictCaps && !supporteImages
+                      ? "text-muted-foreground/50 hover:text-destructive"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                  disabled={enCours || complet || envoiFichier}
+                  onClick={() => {
+                    if (hasStrictCaps && !supporteImages) {
+                      setMessage(COACH_IMAGES_NON_SUPPORTEES);
+                      toast.error(COACH_IMAGES_NON_SUPPORTEES);
+                      return;
+                    }
+                    fileInputRef.current?.click();
+                  }}
+                  title={
+                    hasStrictCaps && !supporteImages
+                      ? COACH_IMAGES_NON_SUPPORTEES
+                      : "Joindre une image"
+                  }
+                  type="button"
+                >
+                  {envoiFichier ? (
+                    <Spinner label="Chargement de l'image" />
+                  ) : (
+                    <PaperclipIcon className="size-4" />
+                  )}
+                </button>
+                <VoiceRecorderButton
+                  input={brouillon}
+                  setInput={setBrouillon}
+                  textareaRef={textareaRef}
+                />
+              </div>
+
+              {enCours || courant !== null ? (
+                <Button
+                  aria-label="Arrêter la génération"
+                  className="h-8 w-8 rounded-full bg-foreground p-1 text-background transition-all duration-200 hover:opacity-85 active:scale-95"
+                  onClick={() => {
+                    abandon.current?.abort();
+                    setCourant(null);
+                    setEnCours(false);
+                  }}
+                  title="Arrêter la génération"
+                  type="button"
+                >
+                  <StopIcon size={14} />
+                </Button>
+              ) : (
+                <Button
+                  aria-label="Envoyer le message"
+                  className={cn(
+                    "h-8 w-8 rounded-full p-0 transition-all duration-200",
+                    (brouillon.trim().length > 0 || piecesJointes.length > 0) &&
+                      !complet &&
+                      !envoiFichier
+                      ? "cursor-pointer bg-foreground text-background hover:opacity-85 active:scale-95"
+                      : "cursor-not-allowed bg-muted text-muted-foreground/25"
+                  )}
+                  disabled={
+                    complet ||
+                    envoiFichier ||
+                    (brouillon.trim().length === 0 &&
+                      piecesJointes.length === 0)
+                  }
+                  size="sm"
+                  title="Envoyer le message"
+                  type="submit"
+                  variant="solid"
+                >
+                  <ArrowUpIcon className="size-4" />
+                </Button>
               )}
-              disabled={
-                enCours ||
-                complet ||
-                envoiFichier ||
-                (brouillon.trim().length === 0 && piecesJointes.length === 0)
-              }
-              size="sm"
-              type="submit"
-              variant="solid"
-            >
-              <SendIcon className="size-3.5" />
-              <span>Envoyer</span>
-            </Button>
+            </div>
           </div>
 
           {hasStrictCaps && !supporteImages ? (
-            <p className="mt-1.5 text-center text-[11px] text-slate-500">
+            <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
               {COACH_IMAGES_NON_SUPPORTEES}
             </p>
           ) : null}
           {complet ? (
-            <p className="mt-2 text-center text-xs text-slate-500">
+            <p className="mt-2 text-center text-xs text-muted-foreground">
               Cette conversation est complète. Ouvre-en une nouvelle.
             </p>
           ) : null}

@@ -38,7 +38,7 @@ function NewsCard({ article, large = false }: { article: NewsListItem; large?: b
         )}
 
         {article.pinned && (
-          <span className="absolute top-4 left-4 md:top-5 md:left-5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-200 shadow-sm text-xs font-bold uppercase tracking-wider">
+          <span className="absolute top-4 left-4 md:top-5 md:left-5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-zinc-100 text-zinc-800 border border-zinc-200 shadow-sm text-xs font-bold uppercase tracking-wider">
             <Pin className="w-3 h-3" /> Épinglé
           </span>
         )}
@@ -85,7 +85,8 @@ export function NewsClient({ articles }: { articles: NewsListItem[] }) {
 
   const featured = useMemo(() => {
     const marked = articles.filter((article) => article.visibility === 'featured' || article.pinned);
-    return (marked.length > 0 ? marked : articles).slice(0, 3);
+    const pool = marked.length > 0 ? marked : articles;
+    return [...pool].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   }, [articles]);
 
   const featuredSlugs = useMemo(() => new Set(featured.map((article) => article.slug)), [featured]);
@@ -118,7 +119,7 @@ export function NewsClient({ articles }: { articles: NewsListItem[] }) {
       {showFeatured && featured.length > 0 && (
         <section className="mb-10">
           <div className="mb-4 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-purple-500" />
+            <Sparkles className="w-5 h-5 text-zinc-700" />
             <h2 className="text-xl md:text-2xl font-black tracking-tight text-slate-900">
               Nouveautés
             </h2>

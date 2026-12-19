@@ -32,7 +32,7 @@ import { renderFrame,resetInterpolation } from './game/runtime.ts';
 import { AutoQualityGovernor,hintQuality,isSoftwareRenderer,readDeviceHints,type DeviceHints } from './game/auto-quality.ts';
 import * as snapshot from './game/snapshot.ts';
 import {freshMatchStats} from './match-stats.ts';
-import { TouchInput,isTouchDevice } from './input.ts';
+import { TouchInput,isTouchDevice,renderBudget } from './input.ts';
 import { createMap } from './maps.ts';
 import type { Supply } from './mission.ts';
 import { Navigation } from './navigation.ts';
@@ -40,7 +40,7 @@ import { aimFov } from './optics.ts';
 import type { ProgressBook } from './progression.ts';
 import { awardWeaponXP,normalizeProgress } from './progression.ts';
 import { clearEnvironmentTextureCaches } from './render/environment-surfaces.ts';
-import { disposeSimplifiedMaterials } from './render/material-simplify.ts';
+import { disposeSimplifiedMaterials, simplifyMaterials } from './render/material-simplify.ts';
 import { disposePrimitiveCaches } from './render/primitives.ts';
 import { SmokeVolumeSystem } from './render/smoke-volume.ts';
 import { clearNoiseTextureCaches } from './render/textures.ts';
@@ -48,7 +48,7 @@ import { disposeSkinCaches } from './skins.ts';
 import { disposeSurfaceCaches } from './surfaces.ts';
 import { UltraBloomPass } from './render/ultra-bloom.ts';
 import type { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import type { RenderLimits } from './graphics-policy.ts';
+import { renderDimensions,type RenderLimits } from './graphics-policy.ts';
 import { ultraOutputShader } from './render/ultra-output.ts';
 import type { SquadOrder } from './squad.ts';
 import type { Ladder } from './traversal.ts';
@@ -91,6 +91,8 @@ export class Game {
   intel:[Map<number,{position:{x:number;z:number};time:number}>,Map<number,{position:{x:number;z:number};time:number}>]=[new Map(),new Map()];
   stats=freshMatchStats();shots=0;hits=0;playerScore=0;deathBy='';scoreTick=0;respawns=0;mouseX=0;mouseY=0;disposed=false;
   callbacks:(()=>void)[]=[];
+  container:HTMLElement|null=null;
+  contextLost=false;
   shotPulse=0;viewKick=0;reloadStage=0;
   supplies:Supply[]=[];supplyVisuals:SupplyVisuals|null=null;orders=new Map<number,SquadOrder>();nextSquad=0;pointIndex=-1;holdTime=0;
   collection:Collection=normalizeCollection({});
@@ -99,56 +101,66 @@ export class Game {
   desktopFallback=false;fallbackPointer:number|null=null;fallbackX=0;fallbackY=0;fallbackNotified=false;
   climbExit:Ladder|null=null;climbExitProgress=0;
   ladderDirection:1|-1=1;ladderPaused=false;ladderInputArmed=true;climbEntry:{x:number;z:number;progress:number}|null=null;activeLadder:Ladder|null=null;coyoteTime=COYOTE_TIME;jumpBuffer=0;fireBuffer=0;
-  constructor(canvas:HTMLCanvasElement,settings:Settings,readonly hooks:GameHooks,readonly mobile=isTouchDevice()){
-    this.settings=settings;this.renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false});
-    this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.2;
-    this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.renderer.shadowMap.autoUpdate=false;
-    const gl=this.renderer.getContext(),viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;this.renderLimits={maxTextureSize:this.renderer.capabilities.maxTextureSize,maxRenderbufferSize:gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),maxViewportWidth:viewport[0],maxViewportHeight:viewport[1]};
-    this.deviceHints=readDeviceHints(gl,this.mobile);const hinted=hintQuality(this.deviceHints);this.autoQuality=new AutoQualityGovernor(hinted,hinted);
-    // Rendu logiciel (pas de GPU) : on démarre à mi-résolution, on court-circuite le
-    // post-traitement plein écran (voir render-settings/runtime), on supprime l'IBL
-    // (échantillonnage PMREM par fragment) et le tone-mapping ACES — coûts par pixel
-    // qui pèsent lourd sur un rasteriseur CPU.
-    this.software=isSoftwareRenderer(this.deviceHints);
-    if(this.software){this.adaptiveScale=.5;this.renderer.toneMapping=T.NoToneMapping;}
-    const tPmrem=performance.now();
-    if(!this.software){const env=outdoorEnvironment(this.renderer);this.envTarget=env;this.scene.environment=env.texture;this.scene.environmentIntensity=.85;}
-    publishBootMetric('pmremMs',performance.now()-tPmrem);
-    const tWorld=performance.now();
-    const world=new World(this.scene,createMap('blackowl'),this.mobile,this.software);this.world=world;this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);this.effects=new Effects(this.scene,this.mobile?140:240);this.smokeVolume=new SmokeVolumeSystem(this.scene,this.mobile);this.camera.far=this.mobile?420:620;this.camera.updateProjectionMatrix();
-    publishBootMetric('worldInitMs',performance.now()-tWorld);
-    const tComposer=performance.now();
-    // WebGL2 MSAA (samples = 4) non activé ici : `SceneDepthPass` exploite `DepthTexture`
-    // pour le flou lointain depth-aware (`ultra-output.ts` + `ApplyFXAA`) sans triple VRAM.
-    const vp=typeof window!=='undefined'?window.visualViewport:undefined;
-    const initW=Math.max(1,Math.round(vp?.width??(typeof innerWidth==='number'?innerWidth:1)));
-    const initH=Math.max(1,Math.round(vp?.height??(typeof innerHeight==='number'?innerHeight:1)));
-    const rt=new T.WebGLRenderTarget(initW,initH,{type:T.HalfFloatType});
-    rt.depthTexture=new T.DepthTexture(initW,initH);
-    rt.depthTexture.format=T.DepthFormat;
-    rt.depthTexture.type=T.UnsignedIntType;
-    this.composer=new EffectComposer(this.renderer,rt);
-    if(!this.composer.renderTarget2.depthTexture){
-      const dt2=new T.DepthTexture(initW,initH);
-      dt2.format=T.DepthFormat;
-      dt2.type=T.UnsignedIntType;
-      this.composer.renderTarget2.depthTexture=dt2;
+  constructor(canvas:HTMLCanvasElement,settings:Settings,readonly hooks:GameHooks,readonly mobile=isTouchDevice(),container:HTMLElement|null=null){
+    this.container=container??canvas.parentElement;
+    this.settings=settings;
+    // BL-19 : toute erreur après création du renderer nettoie le contexte WebGL et les écouteurs.
+    let rendererCreated=false;
+    try{
+      this.renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false});
+      rendererCreated=true;
+      this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.2;
+      this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.renderer.shadowMap.autoUpdate=false;
+      const gl=this.renderer.getContext(),viewport=gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;this.renderLimits={maxTextureSize:this.renderer.capabilities.maxTextureSize,maxRenderbufferSize:gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),maxViewportWidth:viewport[0],maxViewportHeight:viewport[1]};
+      this.deviceHints=readDeviceHints(gl,this.mobile);const hinted=hintQuality(this.deviceHints);this.autoQuality=new AutoQualityGovernor(hinted,hinted);
+      // Rendu logiciel (pas de GPU) : on démarre à mi-résolution, on court-circuite le
+      // post-traitement plein écran (voir render-settings/runtime), on supprime l'IBL
+      // (échantillonnage PMREM par fragment) et le tone-mapping ACES — coûts par pixel
+      // qui pèsent lourd sur un rasteriseur CPU.
+      this.software=isSoftwareRenderer(this.deviceHints);
+      if(this.software){this.adaptiveScale=.5;this.renderer.toneMapping=T.NoToneMapping;}
+      const tPmrem=performance.now();
+      if(!this.software){const env=outdoorEnvironment(this.renderer);this.envTarget=env;this.scene.environment=env.texture;this.scene.environmentIntensity=.85;}
+      publishBootMetric('pmremMs',performance.now()-tPmrem);
+      const tWorld=performance.now();
+      const world=new World(this.scene,createMap('blackowl'),this.mobile,this.software);this.world=world;this.nav=new Navigation(this.world.map.width,this.world.map.depth,this.world.map.props);this.effects=new Effects(this.scene,this.mobile?140:240);this.smokeVolume=new SmokeVolumeSystem(this.scene,this.mobile);this.camera.far=this.mobile?420:620;this.camera.updateProjectionMatrix();
+      if(this.software)simplifyMaterials(this.world.root);
+      publishBootMetric('worldInitMs',performance.now()-tWorld);
+      const tComposer=performance.now();
+      const vp=typeof window!=='undefined'?window.visualViewport:undefined;
+      const hostW=this.container&&typeof this.container.clientWidth==='number'?this.container.clientWidth:0;
+      const hostH=this.container&&typeof this.container.clientHeight==='number'?this.container.clientHeight:0;
+      const rawInitW=Math.max(1,Math.round(hostW>0?hostW:(vp?.width??(typeof innerWidth==='number'?innerWidth:1))));
+      const rawInitH=Math.max(1,Math.round(hostH>0?hostH:(vp?.height??(typeof innerHeight==='number'?innerHeight:1))));
+      const constrained=this.software||this.mobile||(this.deviceHints.memory!==undefined&&this.deviceHints.memory>0&&this.deviceHints.memory<=4);
+      const initBudget=renderBudget(this.software?'performance':hinted,this.mobile||constrained);
+      const initTarget=renderDimensions(rawInitW,rawInitH,typeof window!=='undefined'?(window.devicePixelRatio??1):1,initBudget,settings.renderResolution??'auto',this.renderLimits,this.adaptiveScale,.35,settings.renderHeight??0);
+      const hasHalfFloat=this.renderer.capabilities.isWebGL2
+        ?Boolean(gl.getExtension('EXT_color_buffer_half_float')||gl.getExtension('EXT_color_buffer_float'))
+        :Boolean(gl.getExtension('OES_texture_half_float')&&gl.getExtension('EXT_color_buffer_half_float'));
+      const rt=new T.WebGLRenderTarget(initTarget.width,initTarget.height,{type:hasHalfFloat?T.HalfFloatType:T.UnsignedByteType});
+      this.composer=new EffectComposer(this.renderer,rt);
+      const scenePass = new SceneDepthPass(this.scene,this.camera);
+      this.composer.addPass(scenePass);
+      this.bloom=new UltraBloomPass(new T.Vector2(1,1),.16,.62,1.08);this.composer.addPass(this.bloom);this.composer.addPass(new ColorOnlyOutputPass());
+      this.fxaa=new ShaderPass(ultraOutputShader);this.film=this.fxaa;this.composer.addPass(this.fxaa);
+      scenePass.onDepth = (depth) => {
+        const available = !!depth && this.config.mode === 'blackworld' && !!this.world.openWorld;
+        this.film.uniforms.tDepth.value = available ? depth : null;
+        this.film.uniforms.hasDepth.value = available ? 1 : 0;
+      };
+      publishBootMetric('composerMs',performance.now()-tComposer);
+      const tPlayer=performance.now();
+      this.gun=createWeapon(WEAPONS[0],true);if(this.software)simplifyMaterials(this.gun);this.grenadeHand=createGrenadeHand();this.grenadeHand.visible=false;this.gunScene.environment=this.scene.environment;this.gunScene.add(this.gun);this.gunScene.add(this.grenadeHand);this.gunScene.add(new T.HemisphereLight(0xc4d9de,0x5e6e59,2.8));const keyLight=new T.DirectionalLight(0xffdfad,3.5);keyLight.position.set(-2,3,-2);this.gunScene.add(keyLight);const rimLight=new T.DirectionalLight(0x91c9eb,1.4);rimLight.position.set(3,1,2);this.gunScene.add(rimLight);
+      this.player=createActor(0,settings.callsign,0,WEAPONS[0],true);this.bindInput(canvas);this.applySettings(settings);this.world.setObjectivesVisible(false);
+      publishBootMetric('playerSetupMs',performance.now()-tPlayer);
+      this.lastFrame=performance.now();this.invalidate();this.sampleDisplayRefresh();this.bindRefreshListeners();
+    }catch(error){
+      if(rendererCreated){
+        try{this.dispose();}catch{/* best-effort */}
+      }
+      throw error;
     }
-    const scenePass = new SceneDepthPass(this.scene,this.camera);
-    this.composer.addPass(scenePass);
-    this.bloom=new UltraBloomPass(new T.Vector2(1,1),.16,.62,1.08);this.composer.addPass(this.bloom);this.composer.addPass(new ColorOnlyOutputPass());
-    this.fxaa=new ShaderPass(ultraOutputShader);this.film=this.fxaa;this.composer.addPass(this.fxaa);
-    scenePass.onDepth = (depth) => {
-      const available = !!depth && this.config.mode === 'blackworld' && !!this.world.openWorld;
-      this.film.uniforms.tDepth.value = available ? depth : null;
-      this.film.uniforms.hasDepth.value = available ? 1 : 0;
-    };
-    publishBootMetric('composerMs',performance.now()-tComposer);
-    const tPlayer=performance.now();
-    this.gun=createWeapon(WEAPONS[0],true);this.grenadeHand=createGrenadeHand();this.grenadeHand.visible=false;this.gunScene.environment=this.scene.environment;this.gunScene.add(this.gun);this.gunScene.add(this.grenadeHand);this.gunScene.add(new T.HemisphereLight(0xc4d9de,0x5e6e59,2.8));const keyLight=new T.DirectionalLight(0xffdfad,3.5);keyLight.position.set(-2,3,-2);this.gunScene.add(keyLight);const rimLight=new T.DirectionalLight(0x91c9eb,1.4);rimLight.position.set(3,1,2);this.gunScene.add(rimLight);
-    this.player=createActor(0,settings.callsign,0,WEAPONS[0],true);this.bindInput(canvas);this.applySettings(settings);this.world.setObjectivesVisible(false);
-    publishBootMetric('playerSetupMs',performance.now()-tPlayer);
-    this.lastFrame=performance.now();this.invalidate();this.sampleDisplayRefresh();this.bindRefreshListeners();
   }
   private bindRefreshListeners(){
     if(typeof window==='undefined'||typeof document==='undefined')return;
@@ -163,17 +175,22 @@ export class Game {
     window.addEventListener('resize',onResize,{passive:true});
     this.callbacks.push(()=>{window.removeEventListener('resize',onResize);if(resizeTimer!==undefined){clearTimeout(resizeTimer);resizeTimer=undefined;}});
     let dprQuery:MediaQueryList|null=null;
+    let dprHandler:(()=>void)|null=null;
     const watchDpr=()=>{
       if(typeof window.matchMedia!=='function'||this.disposed)return;
       dprQuery=window.matchMedia(`(resolution: ${window.devicePixelRatio||1}dppx)`);
+      const currentQuery=dprQuery;
       const onDprChange=()=>{
-        dprQuery?.removeEventListener('change',onDprChange);
+        currentQuery.removeEventListener('change',onDprChange);
+        if(dprQuery===currentQuery){dprQuery=null;dprHandler=null;}
         if(!this.disposed){this.sampleDisplayRefresh();watchDpr();}
       };
-      dprQuery.addEventListener('change',onDprChange);
+      dprHandler=onDprChange;
+      currentQuery.addEventListener('change',onDprChange);
     };
     watchDpr();
-    this.callbacks.push(()=>{if(dprQuery){/* nettoyé via disposed / gc */dprQuery=null;}});
+    // BL-26 : retrait explicite de l'écouteur change DPR sans attendre un événement.
+    this.callbacks.push(()=>{if(dprQuery&&dprHandler){dprQuery.removeEventListener('change',dprHandler);}dprQuery=null;dprHandler=null;});
   }
   /**
    * Mesure la fréquence réelle de l'écran (démarrage, visibilité, changement d'écran) :
@@ -222,7 +239,7 @@ export class Game {
   }
   async startBlackWorld(profile:Profile,saved?:BlackWorldSave,onProgress?:(label:string,pct:number)=>void):Promise<void>{
     if(this.blackWorldLoadPromise)return this.blackWorldLoadPromise;
-    this.collection=normalizeCollection(profile.collection,profile.xp,profile.bwBonus??0);
+    this.collection=normalizeCollection(profile.collection,profile.xp,profile.bwBonus??0,profile.blackworld?.passSpent??0);
     this.progress=normalizeProgress(profile.weaponProgress,this.collection);
     this.career=normalizeCareer(profile.career,this.collection,profile.weapon);
     this.bwDifficulty=normalizeBlackWorldDifficulty(saved?.difficulty??profile.blackworld?.difficulty);
@@ -252,7 +269,7 @@ export class Game {
     if(this.blackworld){this.blackworld.missions.difficulty=this.bwDifficulty;this.blackworld.director.difficulty=this.bwDifficulty;}
   }
   syncEquipment(profile:Profile){
-    this.collection=normalizeCollection(profile.collection,profile.xp,profile.bwBonus??0);
+    this.collection=normalizeCollection(profile.collection,profile.xp,profile.bwBonus??0,profile.blackworld?.passSpent??0);
     this.progress=normalizeProgress(profile.weaponProgress,this.collection);
     this.career=normalizeCareer(profile.career,this.collection,profile.weapon);
     const activeWeapon=this.career.loadout.includes(profile.weapon)?profile.weapon:this.career.loadout.find(id=>WEAPONS.some(w=>w.id===id))??'ar';
@@ -376,72 +393,56 @@ export class Game {
     this.software=true;this.slowFallbackCount=0;
     this.renderer.toneMapping=T.NoToneMapping;
     this.scene.environment=null;this.envTarget?.dispose?.();this.envTarget=null;
+    // BL-29 : simplifie les matériaux classiques (monde, soldats, arme) en mode logiciel.
+    simplifyMaterials(this.world.root);
+    if(this.gun)simplifyMaterials(this.gun);
+    for(const v of this.visuals.values())simplifyMaterials(v.root);
     this.adaptiveScale=Math.min(this.adaptiveScale,.5);
     this.applySettings(this.settings,true);
     this.hooks.event('notice',{text:'Performance très basse · mode compatible activé (sans post-traitement).'});
   }
-  /**
-   * Libère le moteur.
-   *
-   * SANS CETTE MÉTHODE, le jeu CONTINUE DE TOURNER APRÈS LA SORTIE DE LA
-   * PAGE : la boucle `requestAnimationFrame` se relance elle-même, le
-   * `WebGLRenderer` garde son tampon GPU, et le navigateur refuse d'ouvrir
-   * un nouveau contexte WebGL tant que l'ancien n'a pas été lâché. Sur un
-   * poste où l'on enchaîne les pages, c'est une perte de mémoire et un
-   * plancher de fluidité.
-   *
-   * L'ordre compte : la boucle d'abord (plus rien ne doit être rendu), puis
-   * les écouteurs, puis les ressources GPU, et le contexte WebGL en tout
-   * dernier — tant qu'il vit, les `dispose` de textures ont un effet.
-   */
-  dispose(){if(this.disposed)return;this.disposed=true;
-    // 1. La boucle de rendu s'arrête (y compris l'échantillonneur de fréquence).
-    if(this.refreshRequest!==undefined){if(typeof cancelAnimationFrame==='function')cancelAnimationFrame(this.refreshRequest);this.refreshRequest=undefined;}
-    suspendFrame.call(this);
-    // 2. Les écouteurs (clavier, souris, plein écran, orientation).
-    for(const off of this.callbacks){try{off();}catch{/* un écouteur déjà retiré ne doit pas empêcher les autres */}}
-    this.callbacks=[];
-    // 3. Les entrées tactiles et le son.
-    // `TouchInput` n'a pas de `dispose` : ses écouteurs sont posés par
-    // `listen()`, et donc déjà retirés par le registre `callbacks` ci-dessus.
-    // Il ne reste qu'à vider son état.
-    this.touch?.reset?.();
-    this.audio?.dispose?.();
-    // 4. Les ressources graphiques.
-    this.effects?.dispose?.();
-    this.smokeVolume?.dispose?.();
-    if(this.grenadeHand){this.grenadeHand.removeFromParent();disposeEquipment(this.grenadeHand);}
-    // Arme courante et armes en cache : modèles GPU jamais libérés auparavant.
-    if(this.gun){this.gun.removeFromParent();disposeModel(this.gun);}
-    for(const cached of this.gunCache.values())disposeModel(cached);
-    this.gunCache.clear();
-    if(this.enemyMarkers){this.scene.remove(this.enemyMarkers);this.enemyMarkers.geometry.dispose();(this.enemyMarkers.material as T.Material).dispose();this.enemyMarkers=null;}
-    this.blackworld?.dispose?.();
-    this.blackworld=null;
-    this.world?.dispose?.();
-    // Environnement PMREM : libère la texture ET le render target sous-jacent.
-    this.scene.environment?.dispose?.();
-    this.envTarget?.dispose?.();
-    this.envTarget=null;
-    this.scene.environment=null;
-    // Passes de post-traitement : chacune libère ses matériaux/géométries
-    // (scenePass, bloom, colorOnly, fxaa/film).
-    for(const pass of this.composer?.passes??[])pass.dispose?.();
-    // Textures de profondeur attachées aux render targets du composer.
-    this.composer?.renderTarget1?.depthTexture?.dispose?.();
-    this.composer?.renderTarget2?.depthTexture?.dispose?.();
-    this.composer?.dispose?.();
-    this.aoPass?.dispose();this.aoPass=null;
-    // Purge de tous les caches GPU/WebGL avant perte de contexte (0 VRAM hors session).
-    disposePrimitiveCaches();
-    disposeSurfaceCaches();
-    disposeSkinCaches();
-    clearEnvironmentTextureCaches();
-    clearNoiseTextureCaches();
-    disposeSimplifiedMaterials();
-    this.renderer?.dispose?.();
-    // 5. Le contexte WebGL : c'est lui qui retient le tampon GPU.
-    this.renderer?.forceContextLoss?.();
-    this.actors=[];this.brains=[];this.visuals.clear();
+  dispose(){
+    if(this.disposed)return;
+    this.disposed=true;
+    // BL-18 : chaque étape est protégée individuellement afin que `forceContextLoss()`
+    // et la libération des ressources s'exécutent même si une étape précédente lève.
+    const safe=(fn:()=>void)=>{try{fn();}catch{/* continue le démontage */}};
+    try{
+      // 1. La boucle de rendu s'arrête (y compris l'échantillonneur de fréquence).
+      safe(()=>{if(this.refreshRequest!==undefined){if(typeof cancelAnimationFrame==='function')cancelAnimationFrame(this.refreshRequest);this.refreshRequest=undefined;}});
+      safe(()=>suspendFrame.call(this));
+      // 2. Les écouteurs (clavier, souris, plein écran, orientation, DPR, ResizeObserver).
+      for(const off of this.callbacks){safe(off);}
+      this.callbacks=[];
+      // 3. Les entrées tactiles et le son.
+      safe(()=>this.touch?.reset?.());
+      safe(()=>this.audio?.dispose?.());
+      // 4. Les ressources graphiques.
+      safe(()=>this.effects?.dispose?.());
+      safe(()=>this.smokeVolume?.dispose?.());
+      safe(()=>{if(this.grenadeHand){this.grenadeHand.removeFromParent();disposeEquipment(this.grenadeHand);}});
+      safe(()=>{if(this.gun){this.gun.removeFromParent();disposeModel(this.gun);}});
+      safe(()=>{for(const cached of this.gunCache.values())safe(()=>disposeModel(cached));this.gunCache.clear();});
+      safe(()=>{if(this.enemyMarkers){this.scene.remove(this.enemyMarkers);this.enemyMarkers.geometry.dispose();(this.enemyMarkers.material as T.Material).dispose();this.enemyMarkers=null;}});
+      safe(()=>{this.blackworld?.dispose?.();this.blackworld=null;});
+      safe(()=>this.world?.dispose?.());
+      safe(()=>{this.scene.environment?.dispose?.();this.envTarget?.dispose?.();this.envTarget=null;this.scene.environment=null;});
+      safe(()=>{for(const pass of this.composer?.passes??[])safe(()=>pass.dispose?.());});
+      safe(()=>this.composer?.renderTarget1?.depthTexture?.dispose?.());
+      safe(()=>this.composer?.renderTarget2?.depthTexture?.dispose?.());
+      safe(()=>this.composer?.dispose?.());
+      safe(()=>{this.aoPass?.dispose();this.aoPass=null;});
+      safe(()=>disposePrimitiveCaches());
+      safe(()=>disposeSurfaceCaches());
+      safe(()=>disposeSkinCaches());
+      safe(()=>clearEnvironmentTextureCaches());
+      safe(()=>clearNoiseTextureCaches());
+      safe(()=>disposeSimplifiedMaterials());
+      safe(()=>this.renderer?.dispose?.());
+    }finally{
+      // 5. Le contexte WebGL : garanti même en cas d'exception dans une étape précédente.
+      safe(()=>this.renderer?.forceContextLoss?.());
+      this.actors=[];this.brains=[];this.visuals.clear();
+    }
   }
 }

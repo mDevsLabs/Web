@@ -19,20 +19,20 @@ import type { Form } from "@mdevs/mai-schema/form"
 import type { DateTime } from "effect"
 import type { Skill } from "@mdevs/mai-schema/skill"
 import type { SessionContextUsage } from "@mdevs/mai-schema/session-context-usage"
+import type { SessionAsset } from "@mdevs/mai-schema/session-asset"
 import type { InstructionEntry } from "@mdevs/mai-schema/instruction-entry"
-import type { Schema } from "effect"
 import type { Event } from "@mdevs/mai-schema/event"
-import type { EventLog } from "@mdevs/mai-schema/event-log"
 import type { Workspace } from "@mdevs/mai-schema/workspace"
 import type { Instruction } from "@mdevs/mai-schema/instruction"
-import type { Snapshot } from "@mdevs/mai-schema/snapshot"
 import type { Shell } from "@mdevs/mai-schema/shell"
+import type { Credential } from "@mdevs/mai-schema/credential"
+import type { Snapshot } from "@mdevs/mai-schema/snapshot"
+import type { EventLog } from "@mdevs/mai-schema/event-log"
 import type { Generate } from "@mdevs/mai-schema/generate"
 import type { Provider } from "@mdevs/mai-schema/provider"
 import type { Integration } from "@mdevs/mai-schema/integration"
 import type { Mcp } from "@mdevs/mai-schema/mcp"
 import type { PtyTicket } from "@mdevs/mai-schema/pty-ticket"
-import type { Credential } from "@mdevs/mai-schema/credential"
 import type { PermissionSaved } from "@mdevs/mai-schema/permission-saved"
 import type { FileSystem } from "@mdevs/mai-schema/filesystem"
 import type { Command } from "@mdevs/mai-schema/command"
@@ -50,6 +50,9 @@ import type { Vcs } from "@mdevs/mai-schema/vcs"
 import type { WebSearch } from "@mdevs/mai-schema/websearch"
 import type { UsageLimits } from "@mdevs/mai-schema/usage-limits"
 import type { Config } from "@mdevs/mai-schema/config"
+
+export type JsonValue =
+  null | boolean | number | string | ReadonlyArray<JsonValue> | { readonly [key: string]: JsonValue }
 
 export type ServerInfoOutput = {
   readonly version: string
@@ -219,7 +222,7 @@ export type SessionPromptInput = {
   readonly files?: ReadonlyArray<PromptInput.FileAttachment> | undefined
   readonly agents?: ReadonlyArray<AgentAttachment> | undefined
   readonly skills?: ReadonlyArray<PromptInput.SkillAttachment> | undefined
-  readonly metadata?: { readonly [x: string]: unknown } | undefined
+  readonly metadata?: { readonly [x: string]: any } | undefined
   readonly delivery?: SessionInbox.Delivery | undefined
   readonly resume?: boolean | undefined
 }
@@ -243,7 +246,7 @@ export type SessionSyntheticInput = {
   readonly id?: SessionMessage.ID | undefined
   readonly text: string
   readonly description?: string | undefined
-  readonly metadata?: { readonly [x: string]: unknown } | undefined
+  readonly metadata?: { readonly [x: string]: any } | undefined
   readonly delivery?: SessionInbox.Delivery | undefined
   readonly resume?: boolean | undefined
 }
@@ -325,7 +328,12 @@ export type SessionInboxUpdateOperation<E = never> = (
   input: SessionInboxUpdateInput,
 ) => Effect.Effect<SessionInboxUpdateOutput, E>
 
-export type SessionGenerateInput = { readonly sessionID: Session.ID; readonly prompt: string }
+export type SessionGenerateInput = {
+  readonly sessionID: Session.ID
+  readonly prompt: string
+  readonly files?: ReadonlyArray<PromptInput.FileAttachment> | undefined
+  readonly skills?: ReadonlyArray<PromptInput.SkillAttachment> | undefined
+}
 export type SessionGenerateOutput = {
   readonly text: string
   readonly tokens: {
@@ -610,6 +618,26 @@ export type ExperimentalSessionContextRawOperation<E = never> = (
   input: ExperimentalSessionContextRawInput,
 ) => Effect.Effect<ExperimentalSessionContextRawOutput, E>
 
+export type ExperimentalSessionAssetInput = {
+  readonly sessionID: Session.ID
+  readonly type?: ReadonlyArray<SessionAsset.Type> | undefined
+  readonly order?: SessionAsset.Order | undefined
+  readonly counts?: boolean | undefined
+  readonly source?: SessionAsset.Source | undefined
+  readonly messageID?: SessionMessage.ID | undefined
+  readonly distinct?: boolean | undefined
+  readonly limit?: number | undefined
+  readonly cursor?: SessionAsset.ListCursor | undefined
+}
+export type ExperimentalSessionAssetOutput = {
+  readonly data: ReadonlyArray<SessionAsset.Info>
+  readonly cursor: { readonly next?: SessionAsset.ListCursor | undefined }
+  readonly counts?: SessionAsset.Counts | undefined
+}
+export type ExperimentalSessionAssetOperation<E = never> = (
+  input: ExperimentalSessionAssetInput,
+) => Effect.Effect<ExperimentalSessionAssetOutput, E>
+
 export type ExperimentalSessionInstructionsEntryListInput = { readonly sessionID: Session.ID }
 export type ExperimentalSessionInstructionsEntryListOutput = ReadonlyArray<InstructionEntry.Info>
 export type ExperimentalSessionInstructionsEntryListOperation<E = never> = (
@@ -619,7 +647,7 @@ export type ExperimentalSessionInstructionsEntryListOperation<E = never> = (
 export type ExperimentalSessionInstructionsEntryPutInput = {
   readonly sessionID: Session.ID
   readonly key: InstructionEntry.Key
-  readonly value: Schema.Json
+  readonly value: JsonValue
 }
 export type ExperimentalSessionInstructionsEntryPutOutput = void
 export type ExperimentalSessionInstructionsEntryPutOperation<E = never> = (
@@ -645,7 +673,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.created"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -669,7 +697,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.agent.selected"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -684,7 +712,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.model.selected"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -699,7 +727,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.moved"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -715,7 +743,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.renamed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -726,7 +754,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.metadata.updated"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -737,7 +765,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.permissions"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -748,7 +776,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.viewed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -759,7 +787,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.archived"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -770,7 +798,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.unarchived"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -781,7 +809,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.deleted"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -792,7 +820,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.forked"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -809,7 +837,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.inbox.delivered"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -820,7 +848,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.inbox.enqueued"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -835,7 +863,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.inbox.cancelled"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -846,7 +874,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.inbox.delivery.changed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -861,7 +889,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.execution.started"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -872,7 +900,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.execution.succeeded"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -883,7 +911,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.execution.failed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -903,7 +931,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.execution.interrupted"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -917,7 +945,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.instructions.updated"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -932,7 +960,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.synthetic"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -942,13 +970,13 @@ export type ExperimentalSessionLogOutput =
             readonly sessionID: Session.ID
             readonly text: string
             readonly description?: string | undefined
-            readonly metadata?: { readonly [x: string]: unknown } | undefined
+            readonly metadata?: { readonly [x: string]: any } | undefined
           }
         }
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.skill.activated"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -964,7 +992,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.shell.started"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -975,7 +1003,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.shell.ended"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -995,7 +1023,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.step.started"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1006,6 +1034,7 @@ export type ExperimentalSessionLogOutput =
             readonly assistantMessageID: SessionMessage.ID
             readonly agent: Agent.ID
             readonly model: Model.Ref
+            readonly credentialID?: Credential.ID | undefined
             readonly snapshot?: Snapshot.ID | undefined
             readonly started: number
           }
@@ -1013,7 +1042,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.step.first-token"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1024,7 +1053,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.step.streamed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1035,7 +1064,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.step.ended"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1061,7 +1090,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.step.failed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1096,7 +1125,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.text.started"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1111,7 +1140,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.text.ended"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1128,7 +1157,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.reasoning.started"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1144,7 +1173,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.reasoning.ended"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1161,7 +1190,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.tool.input.started"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1177,7 +1206,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.tool.input.ended"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1193,7 +1222,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.tool.called"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1203,7 +1232,7 @@ export type ExperimentalSessionLogOutput =
             readonly sessionID: Session.ID
             readonly assistantMessageID: SessionMessage.ID
             readonly id: string
-            readonly input: { readonly [x: string]: unknown }
+            readonly input: { readonly [x: string]: any }
             readonly executed: boolean
             readonly native?: SessionMessage.Native | undefined
           }
@@ -1211,7 +1240,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.tool.durable"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1221,13 +1250,13 @@ export type ExperimentalSessionLogOutput =
             readonly sessionID: Session.ID
             readonly assistantMessageID: SessionMessage.ID
             readonly id: string
-            readonly data: Schema.Json
+            readonly data: JsonValue
           }
         }
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.tool.success"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1257,7 +1286,7 @@ export type ExperimentalSessionLogOutput =
                   }
               >,
             ]
-            readonly metadata?: { readonly [x: string]: Schema.Json } | undefined
+            readonly metadata?: { readonly [x: string]: JsonValue } | undefined
             readonly executed: boolean
             readonly native?: SessionMessage.Native | undefined
           }
@@ -1265,7 +1294,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.tool.failed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1304,7 +1333,7 @@ export type ExperimentalSessionLogOutput =
                   >,
                 ]
               | undefined
-            readonly metadata?: { readonly [x: string]: Schema.Json } | undefined
+            readonly metadata?: { readonly [x: string]: JsonValue } | undefined
             readonly executed: boolean
             readonly native?: SessionMessage.Native | undefined
           }
@@ -1312,7 +1341,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.retry.scheduled"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1335,7 +1364,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.compaction.started"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1350,7 +1379,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.compaction.ended"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1360,6 +1389,7 @@ export type ExperimentalSessionLogOutput =
             readonly sessionID: Session.ID
             readonly reason: "auto" | "manual"
             readonly model?: Model.Ref | undefined
+            readonly credentialID?: Credential.ID | undefined
             readonly native?: SessionMessage.Native | undefined
             readonly text: string
             readonly cost?: Money.USD | undefined
@@ -1376,7 +1406,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.compaction.failed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1407,7 +1437,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.revert.staged"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1418,7 +1448,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.revert.cleared"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1429,7 +1459,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.revert.committed"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1440,7 +1470,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.usage.recorded"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1461,7 +1491,7 @@ export type ExperimentalSessionLogOutput =
       | {
           readonly id: Event.ID
           readonly created: number
-          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly metadata?: { readonly [x: string]: any } | undefined
           readonly type: "session.message.content.updated"
           readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
           readonly location?:
@@ -1487,6 +1517,7 @@ export interface ExperimentalSessionApi<E = never> {
   readonly wait: ExperimentalSessionWaitOperation<E>
   readonly contextUsage: ExperimentalSessionContextUsageOperation<E>
   readonly contextRaw: ExperimentalSessionContextRawOperation<E>
+  readonly asset: ExperimentalSessionAssetOperation<E>
   readonly instructions: {
     readonly entry: {
       readonly list: ExperimentalSessionInstructionsEntryListOperation<E>
@@ -1561,6 +1592,32 @@ export type ExperimentalGenerateImageOperation<E = never> = (
   input: ExperimentalGenerateImageInput,
 ) => Effect.Effect<ExperimentalGenerateImageOutput, E>
 
+export type ExperimentalGenerateSpeechInput = {
+  readonly model: Model.Ref
+  readonly text: string
+  readonly voice?: string | undefined
+  readonly format?: string | undefined
+  readonly speed?: number | undefined
+  readonly language?: string | undefined
+  readonly instructions?: string | undefined
+}
+export type ExperimentalGenerateSpeechOutput = globalThis.Uint8Array
+export type ExperimentalGenerateSpeechOperation<E = never> = (
+  input: ExperimentalGenerateSpeechInput,
+) => Effect.Effect<ExperimentalGenerateSpeechOutput, E>
+
+export type ExperimentalGenerateTranscriptionInput = {
+  readonly model: Model.Ref
+  readonly audio: Generate.File
+  readonly language?: string | undefined
+  readonly prompt?: string | undefined
+  readonly timestamps?: "segment" | "word" | undefined
+}
+export type ExperimentalGenerateTranscriptionOutput = Generate.TranscriptionResult
+export type ExperimentalGenerateTranscriptionOperation<E = never> = (
+  input: ExperimentalGenerateTranscriptionInput,
+) => Effect.Effect<ExperimentalGenerateTranscriptionOutput, E>
+
 export type ExperimentalGenerateVideoCreateInput = {
   readonly model: Model.Ref
   readonly prompt: string
@@ -1596,6 +1653,8 @@ export type ExperimentalGenerateDecisionsOperation<E = never> = (
 export interface ExperimentalGenerateApi<E = never> {
   readonly text: ExperimentalGenerateTextOperation<E>
   readonly image: ExperimentalGenerateImageOperation<E>
+  readonly speech: ExperimentalGenerateSpeechOperation<E>
+  readonly transcription: ExperimentalGenerateTranscriptionOperation<E>
   readonly video: {
     readonly create: ExperimentalGenerateVideoCreateOperation<E>
     readonly get: ExperimentalGenerateVideoGetOperation<E>
@@ -1618,7 +1677,7 @@ export type ExperimentalVoiceModelsOperation<E = never> = () => Effect.Effect<Ex
 
 export type ExperimentalVoiceSessionInput = {
   readonly model: string
-  readonly session?: { readonly [x: string]: unknown } | undefined
+  readonly session?: { readonly [x: string]: any } | undefined
   readonly transport:
     | { readonly type: "webrtc"; readonly sdp: string; readonly dcid?: number | undefined }
     | { readonly type: "websocket" }
@@ -1907,7 +1966,7 @@ export type ExperimentalMcpAppCallInput = {
   readonly location?: { readonly directory?: string | undefined } | undefined
   readonly sessionID: Session.ID
   readonly name: string
-  readonly arguments?: { readonly [x: string]: unknown } | undefined
+  readonly arguments?: { readonly [x: string]: any } | undefined
 }
 export type ExperimentalMcpAppCallOutput = { readonly location: Location.PublicRef; readonly data: Mcp.AppCallResult }
 export type ExperimentalMcpAppCallOperation<E = never> = (
@@ -2044,7 +2103,7 @@ export type PermissionCreateInput = {
   readonly action: string
   readonly resources: ReadonlyArray<string>
   readonly save?: ReadonlyArray<string> | undefined
-  readonly metadata?: { readonly [x: string]: unknown } | undefined
+  readonly metadata?: { readonly [x: string]: any } | undefined
   readonly source?: Permission.Source | undefined
   readonly agent?: Agent.ID | undefined
 }
@@ -2155,9 +2214,9 @@ export type RpcCallInput = {
   readonly rpcID: string
   readonly method: string
   readonly location?: { readonly directory?: string | undefined } | undefined
-  readonly input?: unknown | undefined
+  readonly input?: any | undefined
 }
-export type RpcCallOutput = { readonly output?: unknown }
+export type RpcCallOutput = { readonly output?: any }
 export type RpcCallOperation<E = never> = (input: RpcCallInput) => Effect.Effect<RpcCallOutput, E>
 
 export interface RpcApi<E = never> {
@@ -2256,6 +2315,9 @@ export type EventSubscribeInput = {
         | "websearch.updated"
         | "experimental.push.updated"
         | "artifact.updated"
+        | "session.asset.added"
+        | "session.asset.updated"
+        | "session.asset.removed"
         | "env_secret.updated"
         | "session.status"
         | "session.idle"
@@ -2571,6 +2633,8 @@ export type ExperimentalAutomationCreateInput = {
   readonly trigger: Automation.Trigger
   readonly action: Automation.ActionInput
   readonly expires?: string | undefined
+  readonly timeout?: string | undefined
+  readonly state?: JsonValue | undefined
 }
 export type ExperimentalAutomationCreateOutput = Automation.Info
 export type ExperimentalAutomationCreateOperation<E = never> = (
@@ -2591,6 +2655,20 @@ export type ExperimentalAutomationGetOutput = Automation.Info
 export type ExperimentalAutomationGetOperation<E = never> = (
   input: ExperimentalAutomationGetInput,
 ) => Effect.Effect<ExperimentalAutomationGetOutput, E>
+
+export type ExperimentalAutomationUpdateInput = {
+  readonly automationID: Automation.ID
+  readonly name?: string | undefined
+  readonly trigger?: Automation.Trigger | undefined
+  readonly action?: Automation.ActionInput | undefined
+  readonly expires?: string | false | undefined
+  readonly timeout?: string | false | undefined
+  readonly state?: JsonValue | undefined
+}
+export type ExperimentalAutomationUpdateOutput = Automation.Info
+export type ExperimentalAutomationUpdateOperation<E = never> = (
+  input: ExperimentalAutomationUpdateInput,
+) => Effect.Effect<ExperimentalAutomationUpdateOutput, E>
 
 export type ExperimentalAutomationPauseInput = { readonly automationID: Automation.ID }
 export type ExperimentalAutomationPauseOutput = Automation.Info
@@ -2948,6 +3026,9 @@ export type ExperimentalSpaceUnsubscribeOperation<E = never> = (
 export type ExperimentalSpaceResetOutput = void
 export type ExperimentalSpaceResetOperation<E = never> = () => Effect.Effect<ExperimentalSpaceResetOutput, E>
 
+export type ExperimentalLocationScratchOutput = Location.PublicRef
+export type ExperimentalLocationScratchOperation<E = never> = () => Effect.Effect<ExperimentalLocationScratchOutput, E>
+
 export interface ExperimentalApi<E = never> {
   readonly persistentPty: {
     readonly read: ExperimentalPersistentPtyReadOperation<E>
@@ -2974,6 +3055,7 @@ export interface ExperimentalApi<E = never> {
     readonly create: ExperimentalAutomationCreateOperation<E>
     readonly list: ExperimentalAutomationListOperation<E>
     readonly get: ExperimentalAutomationGetOperation<E>
+    readonly update: ExperimentalAutomationUpdateOperation<E>
     readonly pause: ExperimentalAutomationPauseOperation<E>
     readonly resume: ExperimentalAutomationResumeOperation<E>
     readonly run: ExperimentalAutomationRunOperation<E>
@@ -3028,6 +3110,7 @@ export interface ExperimentalApi<E = never> {
     readonly unsubscribe: ExperimentalSpaceUnsubscribeOperation<E>
     readonly reset: ExperimentalSpaceResetOperation<E>
   }
+  readonly location: { readonly scratch: ExperimentalLocationScratchOperation<E> }
 }
 
 export type ShellListInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
@@ -3039,7 +3122,7 @@ export type ShellCreateInput = {
   readonly command: string
   readonly cwd?: string | undefined
   readonly timeout?: number | undefined
-  readonly metadata?: { readonly [x: string]: unknown } | undefined
+  readonly metadata?: { readonly [x: string]: any } | undefined
 }
 export type ShellCreateOutput = { readonly location: Location.PublicRef; readonly data: Shell.Info }
 export type ShellCreateOperation<E = never> = (input: ShellCreateInput) => Effect.Effect<ShellCreateOutput, E>

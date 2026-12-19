@@ -21,7 +21,7 @@ export const MaiCodeContent = maiContent
 export const ReportContent = reportContent
 
 export const MaiCodeDescription =
-  "Use this skill for any question about mAI Code itself, including how mAI Code works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the mAI Code SDK, clients, server, or API, and contributing to the mAI Code codebase. Also use it for mAI Code agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
+  "Use this skill for any question about mAICLI itself, including how mAICLI works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the mAICLI SDK, clients, server, or API, and contributing to the mAICLI codebase. Also use it for mAICLI agents, commands, skills, tools, permissions, MCP servers, providers, models, themes, keybinds, formatters, the CLI, TUI, desktop app, and web app."
 const REPORT_DESCRIPTION =
   "Use when the user wants to report an mai issue or bug. Collect standard diagnostics, add user-specific reproduction context, and publish the issue with GitHub CLI."
 
@@ -38,7 +38,7 @@ export const Plugin = define({
       editor.add(
         Skill.Info.make({
           id: Skill.ID.make("mai"),
-          name: Skill.Name.make("mAI Code"),
+          name: Skill.Name.make("mAICLI"),
           description: MaiCodeDescription,
           path: AbsolutePath.make("skill://mai/SKILL.md"),
           // With mai-code:// fetch, its API section points there instead of the `mai api` command.

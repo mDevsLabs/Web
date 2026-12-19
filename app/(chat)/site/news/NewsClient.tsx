@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  CalendarIcon as Calendar,
-  PinIcon as Pin,
-  SparklesIcon as Sparkles,
-} from "@mdevs/icons";
+import { CalendarIcon as Calendar, PinIcon as Pin } from "@mdevs/icons";
 import { useMemo, useState } from "react";
 import Link from "@/components/site/router";
 import { NewsMedia } from "@/components/site/ui/media";
@@ -23,59 +19,61 @@ const formatDate = (dateStr: string) => {
 
 function NewsCard({
   article,
-  large = false,
+  featured = false,
 }: {
   article: NewsListItem;
-  large?: boolean;
+  featured?: boolean;
 }) {
   return (
     <Link className="group block h-full" href={`/news/${article.slug}`}>
-      <article className="bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-4 md:p-6 flex flex-col relative overflow-hidden h-full hover:shadow-[0_8px_32px_0_rgba(249,115,22,0.2)] transition-all">
-        {article.image && (
-          <div
-            className={`relative mb-4 rounded-2xl overflow-hidden bg-slate-100 ${
-              large ? "h-48 md:h-60" : "h-40 md:h-48"
-            }`}
-          >
-            <NewsMedia
-              alt={article.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              fill
-              kind={article.imageType}
-              src={article.image}
-            />
-          </div>
-        )}
+      <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-400">
+        <div
+          className={`relative mb-4 overflow-hidden rounded-xl border border-zinc-100 bg-zinc-100 ${
+            featured ? "h-44 md:h-52" : "h-40"
+          }`}
+        >
+          <NewsMedia
+            alt={article.title}
+            className="h-full w-full object-cover"
+            fill
+            kind={article.imageType}
+            src={article.image || "/site/logo.png"}
+          />
+        </div>
 
-        {article.pinned && (
-          <span className="absolute top-4 left-4 md:top-5 md:left-5 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-200 shadow-sm text-xs font-bold uppercase tracking-wider">
-            <Pin className="w-3 h-3" /> Épinglé
-          </span>
-        )}
-
-        {(article.category || article.label) && (
-          <span className="absolute top-4 right-4 md:top-5 md:right-5 px-3 py-1 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-sm text-slate-800 text-xs font-bold uppercase tracking-wider">
-            {article.category || article.label}
-          </span>
-        )}
+        <div className="mb-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+          {article.pinned && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-zinc-950 px-2.5 py-0.5 font-semibold text-white">
+              <Pin aria-hidden="true" className="h-3 w-3" /> Épinglé
+            </span>
+          )}
+          {featured && !article.pinned && (
+            <span className="inline-flex items-center rounded-full bg-zinc-950 px-2.5 py-0.5 font-semibold text-white">
+              À la une
+            </span>
+          )}
+          {(article.category || article.label) && (
+            <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-medium text-zinc-800">
+              {article.category || article.label}
+            </span>
+          )}
+        </div>
 
         <h2
           className={`${
-            large ? "text-lg md:text-2xl" : "text-lg md:text-xl"
-          } font-bold text-slate-900 mb-2 group-hover:text-orange-500 transition-colors leading-tight`}
+            featured ? "text-lg md:text-xl" : "text-lg"
+          } mb-2 font-bold leading-snug text-zinc-950 group-hover:underline`}
         >
           {article.title}
         </h2>
 
-        <p className="mb-4 flex-1 text-slate-600 text-sm md:text-base leading-relaxed line-clamp-3">
+        <p className="mb-4 flex-1 line-clamp-3 text-sm leading-relaxed text-zinc-600">
           {article.description}
         </p>
 
-        <div className="flex items-center gap-3 text-xs font-medium text-slate-500">
-          <span className="flex items-center gap-1">
-            <Calendar className="w-3.5 h-3.5" />
-            {formatDate(article.date)}
-          </span>
+        <div className="flex items-center gap-1.5 border-t border-zinc-100 pt-3 text-xs font-medium text-zinc-600">
+          <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
+          <span>{formatDate(article.date)}</span>
         </div>
       </article>
     </Link>
@@ -93,87 +91,110 @@ export function NewsClient({ articles }: { articles: NewsListItem[] }) {
     return [...unique].sort((a, b) => a.localeCompare(b, "fr"));
   }, [articles]);
 
+  const sortedArticles = useMemo(
+    () =>
+      [...articles].sort(
+        (a, b) =>
+          Number(b.pinned) - Number(a.pinned) || b.date.localeCompare(a.date)
+      ),
+    [articles]
+  );
+
   const featured = useMemo(() => {
-    const marked = articles.filter(
+    const marked = sortedArticles.filter(
       (article) => article.visibility === "featured" || article.pinned
     );
-    return (marked.length > 0 ? marked : articles).slice(0, 3);
-  }, [articles]);
+    const pool = marked.length > 0 ? marked : sortedArticles;
+    return pool.slice(0, 3);
+  }, [sortedArticles]);
 
   const featuredSlugs = useMemo(
     () => new Set(featured.map((article) => article.slug)),
     [featured]
   );
   const rest = useMemo(
-    () => articles.filter((article) => !featuredSlugs.has(article.slug)),
-    [articles, featuredSlugs]
+    () => sortedArticles.filter((article) => !featuredSlugs.has(article.slug)),
+    [sortedArticles, featuredSlugs]
   );
 
   const showFeatured = activeCategory === ALL_CATEGORIES;
   const gridArticles = showFeatured
     ? rest
-    : articles.filter((article) => article.category === activeCategory);
+    : sortedArticles.filter((article) => article.category === activeCategory);
 
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="text-left mb-6 md:mb-8 space-y-2">
-        <h1 className="text-4xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900">
+    <div className="mx-auto max-w-6xl space-y-8">
+      <header className="space-y-4">
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl">
           Actualités
         </h1>
 
-        <p className="text-slate-500 text-base md:text-lg font-light mt-2 md:mt-4">
-          Toutes les annonces et nouveautés de mDevsLabs.
+        <p className="max-w-2xl text-base text-zinc-600 md:text-lg">
+          Toutes les annonces, lancements et notes de l&apos;équipe mDevsLabs.
         </p>
 
-        <div className="pt-3">
+        {/* Recherche et filtres avant les articles */}
+        <div className="space-y-3 rounded-2xl border border-zinc-200 bg-white p-4">
           <PageSearch placeholder="Rechercher une actualité…" type="news" />
+
+          <div
+            aria-label="Filtrer par catégorie"
+            className="flex flex-wrap gap-2 border-t border-zinc-100 pt-3"
+          >
+            {[ALL_CATEGORIES, ...categories].map((category) => (
+              <button
+                aria-pressed={activeCategory === category}
+                className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  activeCategory === category
+                    ? "border-zinc-950 bg-zinc-950 text-white"
+                    : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50"
+                }`}
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                type="button"
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      </header>
 
       {showFeatured && featured.length > 0 && (
-        <section className="mb-10">
-          <div className="mb-4 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-purple-500" />
-            <h2 className="text-xl md:text-2xl font-black tracking-tight text-slate-900">
-              Nouveautés
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <section aria-labelledby="news-featured-heading" className="space-y-4">
+          <h2
+            className="text-xl font-bold tracking-tight text-zinc-950 md:text-2xl"
+            id="news-featured-heading"
+          >
+            À la une
+          </h2>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {featured.map((article) => (
-              <NewsCard article={article} key={article.slug} large />
+              <NewsCard article={article} featured key={article.slug} />
             ))}
           </div>
         </section>
       )}
 
-      <div className="mb-8 flex flex-wrap gap-2">
-        {[ALL_CATEGORIES, ...categories].map((category) => (
-          <button
-            className={`px-4 py-1.5 rounded-full text-sm font-semibold border transition-all ${
-              activeCategory === category
-                ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-                : "bg-white/40 backdrop-blur-md border-white/60 text-slate-600 hover:text-slate-900 hover:bg-white/60"
-            }`}
-            key={category}
-            onClick={() => setActiveCategory(category)}
-            type="button"
-          >
-            {category}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {gridArticles.length === 0 ? (
-          <p className="text-slate-500 col-span-full">
-            Aucune actualité dans cette catégorie.
-          </p>
-        ) : (
-          gridArticles.map((article) => (
-            <NewsCard article={article} key={article.slug} />
-          ))
-        )}
-      </div>
+      <section aria-labelledby="news-all-heading" className="space-y-4">
+        <h2
+          className="text-xl font-bold tracking-tight text-zinc-950 md:text-2xl"
+          id="news-all-heading"
+        >
+          {showFeatured ? "Toutes les publications" : activeCategory}
+        </h2>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {gridArticles.length === 0 ? (
+            <p className="col-span-full text-sm text-zinc-600">
+              Aucune actualité dans cette catégorie.
+            </p>
+          ) : (
+            gridArticles.map((article) => (
+              <NewsCard article={article} key={article.slug} />
+            ))
+          )}
+        </div>
+      </section>
     </div>
   );
 }

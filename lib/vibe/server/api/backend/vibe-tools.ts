@@ -1,16 +1,11 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de vibe-tools.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 /**
  * ============================================================================
- * VIBE — CATALOGUE D'OUTILS mAI (vibe-tools.ts — fichier racine de l'API)
- * Miroir embarqué de lib/tools/index.json (catalogue v1.1.0 du 2026-09-12) :
- * l'API Val Town (mai.val.run) est un projet plat, sans sous-dossier lib/.
+ * VIBE — CATALOGUE D'OUTILS mAI (vibe-tools.ts)
+ * Catalogue des outils embarqués du studio IA de Vibe :
  * Expose :
  *  - MAI_TOOLS_CATALOG : entrées typées du catalogue
  *  - getToolDeclarations() : déclarations function-calling filtrées

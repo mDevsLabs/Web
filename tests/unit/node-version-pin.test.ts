@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { resolveExpectedBunVersionRange } from "../../apps/code/packages/script/src/bun-version";
 
 // `.nvmrc` est la source unique de la version Node.js : pnpm, `engines` et
 // GitHub Actions doivent s'y aligner, sinon local et CI divergent sans bruit.
@@ -87,5 +88,15 @@ describe("version Node.js épinglée", () => {
         .filter((line) => /^\s+node-version:\s*(?:22|24)\b/.test(line));
       expect(hardcoded, file).toEqual([]);
     }
+  });
+
+  it("apps/code résout la plage Bun depuis engines.bun malgré packageManager pnpm", () => {
+    const codePkg = JSON.parse(read("apps/code/package.json")) as {
+      packageManager?: string;
+      engines?: { bun?: string };
+    };
+    expect(codePkg.packageManager).toMatch(/^pnpm@/);
+    expect(codePkg.engines?.bun).toBeDefined();
+    expect(resolveExpectedBunVersionRange(codePkg)).toBe("^1.4.4");
   });
 });

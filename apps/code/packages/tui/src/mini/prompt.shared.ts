@@ -10,6 +10,7 @@
 export { mentionTriggerIndex, slashTriggerIndex } from "../prompt/display"
 import { measureEditText, type WidthMethod } from "@opentui/core"
 import type { RunPrompt } from "./types"
+import { EXIT_SLASH_ALIASES, isExitBareWord, isExitSlashInput, SLASH_COMMAND_ALIASES } from "../util/slash-aliases"
 
 const HISTORY_LIMIT = 200
 
@@ -68,19 +69,40 @@ export function promptSame(a: RunPrompt, b: RunPrompt): boolean {
   )
 }
 
-export const EXIT_COMMANDS = ["exit", "quit", "q"]
+export const EXIT_COMMANDS = ["exit", ...EXIT_SLASH_ALIASES]
 
 export function isExitCommand(input: string): boolean {
-  const text = input.trim().toLowerCase()
-  return text === ":q" || EXIT_COMMANDS.some((name) => text === `/${name}`)
+  return isExitSlashInput(input) || isExitBareWord(input)
 }
 
 export function isNewCommand(input: string): boolean {
-  return input.trim().toLowerCase() === "/new"
+  const text = input.trim().toLowerCase()
+  return text === "/new" || (SLASH_COMMAND_ALIASES.new ?? []).some((alias) => text === `/${alias}`)
 }
 
 export function isCompactCommand(input: string): boolean {
-  return input.trim().toLowerCase() === "/compact"
+  const text = input.trim().toLowerCase()
+  return text === "/compact" || text === "/compacter"
+}
+
+export function isSettingsCommand(input: string): boolean {
+  const text = input.trim().toLowerCase()
+  return text === "/settings" || (SLASH_COMMAND_ALIASES.settings ?? []).some((alias) => text === `/${alias}`)
+}
+
+export function isUsageCommand(input: string): boolean {
+  const text = input.trim().toLowerCase()
+  return text === "/usage" || (SLASH_COMMAND_ALIASES.usage ?? []).some((alias) => text === `/${alias}`)
+}
+
+export function isLoginCommand(input: string): boolean {
+  const text = input.trim().toLowerCase()
+  return text === "/login" || (SLASH_COMMAND_ALIASES.login ?? []).some((alias) => text === `/${alias}`)
+}
+
+export function isLogoutCommand(input: string): boolean {
+  const text = input.trim().toLowerCase()
+  return text === "/logout" || (SLASH_COMMAND_ALIASES.logout ?? []).some((alias) => text === `/${alias}`)
 }
 
 export function createPromptHistory(items?: RunPrompt[]): PromptHistoryState {

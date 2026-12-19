@@ -22,9 +22,7 @@ avec son propre paquet et son propre cycle de build, est dans
 | Les API vivent sous `/api/site/**` | Un composant portant `/api/**` de la source fait un 404 |
 | SSO par `AuthProvider` | Une session mAI ouverte l'est aussi sur `/site`, sans reconnexion |
 
-Deux règles qui n'ont l'air de rien et coûtent cher : **ne jamais** importer
-`@/email` (runtime Deno de la racine) dans un module du site — utiliser
-`@/lib/site/email` ; et ne jamais poser `export const runtime = "nodejs"` ni
+Ne jamais poser `export const runtime = "nodejs"` ni
 `dynamic = "force-dynamic"`, que `cacheComponents` refuse.
 
 `apps/site` n'est compilé ni par `pnpm build`, ni par `pnpm typecheck` à la

@@ -60,6 +60,8 @@ export type Info = Integration.Info
 export type OAuthAuthorization = {
   readonly url: string
   readonly instructions: string
+  /** A note shown while the user signs in, such as terms that apply. */
+  readonly notice?: string
   readonly expiresAt?: number
 } & (
   | {
@@ -86,6 +88,8 @@ export interface OAuthImplementation {
     readonly name: string
     /** A problem with a saved sign-in, such as one the identity provider refused, shown on its connection. */
     readonly status?: (credential: Credential.Value) => IntegrationConnection.Status | undefined
+    /** Reported on each integration that offers this sign-in while it has none, before the first and after a sign-out. */
+    readonly required?: IntegrationConnection.Status
   }
   readonly authorize: (answer: Form.Answer) => Effect.Effect<OAuthAuthorization, unknown, Scope.Scope>
   readonly refresh?: (credential: Credential.OAuth) => Effect.Effect<Credential.OAuth, unknown>
@@ -163,6 +167,8 @@ type Entry = {
 
 type Data = {
   integrations: Map<ID, Entry>
+  /** Integrations whose provider sends an identity's token instead of a credential of their own; see offered. */
+  identities: Set<ID>
 }
 
 export type Editor = {
@@ -170,6 +176,8 @@ export type Editor = {
   get: (id: ID) => Types.DeepMutable<Ref> | undefined
   update: (id: ID, update: (integration: Types.DeepMutable<Ref>) => void) => void
   remove: (id: ID) => void
+  /** Marks an integration whose provider sends an identity's token, so it offers only the identity's sign-in, if any. */
+  identity: (id: ID) => void
   method: {
     list: (integrationID: ID) => readonly Method[]
     /** Adds or replaces a method; `first` puts a new one ahead of the integration's other methods. */
@@ -317,7 +325,7 @@ const layer = Layer.effect(
       `${integrationID}:${IntegrationConnection.key(connection)}`
     const state = State.create<Data, Editor>({
       name: "integration",
-      initial: () => ({ integrations: new Map<ID, Entry>() }),
+      initial: () => ({ integrations: new Map<ID, Entry>(), identities: new Set<ID>() }),
       editor: (editor) => {
         const ensure = (id: ID): Entry => {
           const current = editor.integrations.get(id) ?? {
@@ -337,6 +345,7 @@ const layer = Layer.effect(
             current.ref.id = id
           },
           remove: (id) => editor.integrations.delete(id),
+          identity: (id) => editor.identities.add(id),
           method: {
             list: (integrationID) => editor.integrations.get(integrationID)?.methods ?? [],
             update: (implementation, options) => {
@@ -361,9 +370,9 @@ const layer = Layer.effect(
       },
       notify: State.changes(
         (data) =>
-          Array.from(data.integrations.values(), (entry) => project(entry, resolveConnections(entry, [], []))).toSorted(
-            (a, b) => a.name.localeCompare(b.name),
-          ),
+          Array.from(data.integrations.values(), (entry) =>
+            project(data, entry, resolveConnections(entry, [], [])),
+          ).toSorted((a, b) => a.name.localeCompare(b.name)),
         () => bus.publish(Integration.Event.Updated, {}).pipe(Effect.asVoid),
       ),
     })
@@ -447,17 +456,37 @@ const layer = Layer.effect(
       return [...credentials, ...env]
     }
 
-    const project = (entry: Entry, connections: IntegrationConnection.Info[]): Info =>
-      Info.make({
+    const project = (data: Data, entry: Entry, connections: IntegrationConnection.Info[]): Info => {
+      // A shared sign-in's credentials are listed with the identity's name, so none listed means nobody signed in.
+      const required = sharedSignIns(entry).find(
+        (identity) =>
+          identity.required !== undefined &&
+          !connections.some(
+            (connection) => connection.type === "credential" && connection.experimental?.identity === identity.name,
+          ),
+      )?.required
+      return Info.make({
         id: entry.ref.id,
         name: entry.ref.name,
         ...(entry.ref.metadata === undefined ? {} : { metadata: entry.ref.metadata }),
-        methods: entry.methods,
+        methods: offered(data, entry),
         connections: connections.map((connection) => {
           const status = statuses.get(statusKey(entry.ref.id, connection))
           return status ? { ...connection, status } : connection
         }),
+        ...(required ? { experimental: { status: required } } : {}),
       })
+    }
+
+    // An integration whose provider sends an identity's token offers only the identity's shared sign-in, or nothing for
+    // a command identity, which needs none: whatever its other methods saved would go unused. Connections made with
+    // them stay listed, so they can still be removed.
+    const offered = (data: Data, entry: Entry) => {
+      const shared = entry.methods.filter(
+        (method) => method.type === "oauth" && entry.implementations.get(method.id)?.identity,
+      )
+      return shared.length || data.identities.has(entry.ref.id) ? shared : entry.methods
+    }
 
     const authorize = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
       effect.pipe(Effect.mapError((cause) => new AuthorizationError({ cause })))
@@ -679,6 +708,7 @@ const layer = Layer.effect(
         attemptID: id,
         url: authorization.url,
         instructions: authorization.instructions,
+        ...(authorization.notice ? { notice: authorization.notice } : {}),
         mode: authorization.mode,
         ...(authorization.mode === "auto" && authorization.submit ? { paste: true } : {}),
         time,
@@ -760,12 +790,13 @@ const layer = Layer.effect(
         const entry = state.get().integrations.get(id)
         if (!entry) return undefined
         const saved = yield* savedFor(id, entry)
-        return project(entry, resolveConnections(entry, saved.own, saved.shared))
+        return project(state.get(), entry, resolveConnections(entry, saved.own, saved.shared))
       }),
       list: Effect.fn("Integration.list")(function* () {
         const saved = Map.groupBy(yield* credentials.all(), (credential) => credential.integrationID)
         return sortedEntries().map((entry) =>
           project(
+            state.get(),
             entry,
             resolveConnections(
               entry,

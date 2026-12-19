@@ -95,7 +95,7 @@ export function SearchAlertsPanel({
       toast.success(
         json.scheduled
           ? "Veille créée et planifiée."
-          : "Veille enregistrée (non planifiée : ordonnanceur QStash inactif)."
+          : "Veille enregistrée (planification automatique inactive)."
       );
       await mutate();
     } catch {
@@ -148,7 +148,7 @@ export function SearchAlertsPanel({
         <div className="flex items-center gap-2">
           <BellIcon className="size-4 text-foreground" />
           <h2 className="text-sm font-semibold text-foreground">
-            Veilles mAI Search
+            Veilles Search
           </h2>
           {data && (
             <span className="text-xs text-muted-foreground">
@@ -159,7 +159,7 @@ export function SearchAlertsPanel({
 
         {data && !data.qstashConfigured && (
           <span className="inline-flex items-center rounded-full bg-warning/10 px-2.5 py-0.5 text-[11px] font-medium text-warning">
-            Non planifiée (QStash inactif)
+            Planification inactive
           </span>
         )}
       </div>

@@ -58,22 +58,6 @@ export const CHEMINS_API_AUTONOMES = [
 ] as const;
 
 /**
- * Sous-chemins de `/api/site/v1/` qui n'ont rien d'autonome.
- *
- * Le relais des appareils ne rend que la session du porteur : il exige le
- * cookie côté handler (`requireUser()`), et le middleware doit donc l'exiger
- * aussi. Sans cette exception, un appel anonyme atteignait le relais alors
- * qu'aucune donnée publique n'y est servie — une couche de moins devant un
- * chemin sensible. La comparaison est exacte ou suivie d'un `/`, jamais un
- * `startsWith` nu (`devicesevil` ne doit pas hériter de l'exclusion).
- */
-export const PREFIXES_EXCLUS_API_SITE_V1 = ["/api/site/v1/devices"] as const;
-
-function estSousCheminDe(pathname: string, prefixe: string): boolean {
-  return pathname === prefixe || pathname.startsWith(`${prefixe}/`);
-}
-
-/**
  * Le chemin porte-t-il l'un des préfixes autonomes ?
  *
  * Un chemin contenant une traversée (`..`) ou une séquence d'échappement (`%`)
@@ -84,13 +68,6 @@ function estSousCheminDe(pathname: string, prefixe: string): boolean {
  */
 export function estPrefixeApiAutonome(pathname: string): boolean {
   if (pathname.includes("..") || pathname.includes("%")) {
-    return false;
-  }
-  if (
-    PREFIXES_EXCLUS_API_SITE_V1.some((prefixe) =>
-      estSousCheminDe(pathname, prefixe)
-    )
-  ) {
     return false;
   }
   if (CHEMINS_API_AUTONOMES.some((chemin) => pathname === chemin)) {

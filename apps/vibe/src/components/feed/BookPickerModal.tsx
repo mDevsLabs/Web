@@ -159,18 +159,18 @@ export const BookPickerModal: React.FC<BookPickerModalProps> = ({ postId, onClos
                     disabled={busyBookId === book.id}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-colors ${
                       saved
-                        ? 'border-sky-500/50 bg-sky-500/10'
+                        ? 'border-zinc-400/50 bg-zinc-500/10'
                         : 'border-zinc-800 bg-zinc-900/50 hover:bg-zinc-900'
                     }`}
                   >
-                    <span className={`p-1.5 rounded-xl ${saved ? 'text-sky-300' : 'text-zinc-400'}`}>
+                    <span className={`p-1.5 rounded-xl ${saved ? 'text-zinc-200' : 'text-zinc-400'}`}>
                       <IconComponent className="w-4 h-4" />
                     </span>
                     <span className="flex-1 min-w-0">
                       <span className="flex items-center gap-1.5">
                         <span className="block text-xs font-semibold text-white truncate">{book.title}</span>
                         {book.is_owner === false && (
-                          <span className="shrink-0 flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30">
+                          <span className="shrink-0 flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-zinc-500/10 text-zinc-200 border border-zinc-400/30">
                             <Users className="w-2.5 h-2.5" />
                             Partagé
                           </span>
@@ -184,7 +184,7 @@ export const BookPickerModal: React.FC<BookPickerModalProps> = ({ postId, onClos
                     {busyBookId === book.id ? (
                       <Loader2 className="w-4 h-4 animate-spin text-zinc-400" />
                     ) : saved ? (
-                      <Check className="w-4 h-4 text-sky-300" />
+                      <Check className="w-4 h-4 text-zinc-200" />
                     ) : (
                       <Plus className="w-4 h-4 text-zinc-500" />
                     )}
@@ -218,7 +218,7 @@ export const BookPickerModal: React.FC<BookPickerModalProps> = ({ postId, onClos
                         title={opt.name}
                         className={`p-1.5 rounded-lg flex items-center justify-center transition-colors ${
                           newIcon === opt.name
-                            ? 'bg-sky-500/20 text-sky-300 border border-sky-500/50'
+                            ? 'bg-zinc-500/20 text-zinc-200 border border-zinc-400/50'
                             : 'text-zinc-400 hover:text-white hover:bg-zinc-800 border border-transparent'
                         }`}
                       >

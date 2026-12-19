@@ -16,10 +16,17 @@ import { type AgentMode, isAgentMode } from "@/lib/agent/channel";
 export type ChatExperience =
   | { status: "chat" }
   | { status: "agent" }
+  | { status: "plan" }
+  | { status: "may" }
   | { reason: "disabled" | "plan"; status: "blocked" };
 
 export type ChatExperienceInput = {
   agentEnabled: boolean;
+  /** Sur mAI Desktop, Agent et Plan locaux sont ouverts dès le forfait Free (Q7).
+   *  May ne bénéficie d'AUCUNE exception Desktop Free. */
+  isDesktop?: boolean;
+  /** Feature flag May pour le compte courant (null = non encore chargé). */
+  mayEnabled?: boolean | null;
   mode: string;
   /** tier connu uniquement s'il est chargé ; `null` = chargement / échec. */
   tier: string | null;
@@ -36,11 +43,13 @@ export function isTierKnownFree(tier: string | null | undefined): boolean {
 export function resolveChatExperience(
   input: ChatExperienceInput
 ): ChatExperience {
-  const { agentEnabled, mode, tier } = input;
-
-  if (!agentEnabled) {
-    return { reason: "disabled", status: "blocked" };
-  }
+  const {
+    agentEnabled,
+    isDesktop = false,
+    mayEnabled = null,
+    mode,
+    tier,
+  } = input;
 
   // Mode demandé par l'utilisateur, borné aux valeurs connues. Un stockage
   // corrompu retombe sur « chat » sans jamais lever.
@@ -50,10 +59,31 @@ export function resolveChatExperience(
     return { status: "chat" };
   }
 
-  // mode === "agent" : autorisé tant que le tier n'est pas CONNU comme free.
-  // Un tier inconnu (chargement, échec réseau, valeur exotique) laisse passer :
-  // le serveur tranche à la requête.
-  if (isTierKnownFree(tier)) {
+  // Mode May : réservé aux forfaits payants Plus/Pro/Max sur toutes les
+  // plateformes (aucune exception Desktop Free) et protégé par feature flag.
+  if (requestedMode === "may") {
+    if (isTierKnownFree(tier)) {
+      return { reason: "plan", status: "blocked" };
+    }
+    if (mayEnabled === false) {
+      return { reason: "disabled", status: "blocked" };
+    }
+    return { status: "may" };
+  }
+
+  if (!agentEnabled) {
+    return { reason: "disabled", status: "blocked" };
+  }
+
+  // Mode Plan : ouvert dès le forfait Free (Cloud et Desktop Local), strictement
+  // en lecture seule côté serveur.
+  if (requestedMode === "plan") {
+    return { status: "plan" };
+  }
+
+  // mode === "agent" : sur Desktop, le runtime local est ouvert dès Free (avec
+  // modèles gratuits et quota serveur) ; sur Web Cloud, Agent reste payant.
+  if (!isDesktop && isTierKnownFree(tier)) {
     return { reason: "plan", status: "blocked" };
   }
   return { status: "agent" };

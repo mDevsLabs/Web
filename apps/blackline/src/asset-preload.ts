@@ -8,6 +8,7 @@ import { surfaceMaps } from './surfaces.ts';
 import type { Profile } from './types.ts';
 
 interface AssetJob {
+  key: string;
   label: string;
   critical: boolean;
   skipLowEndDeferred?: boolean;
@@ -29,14 +30,16 @@ const DEFERRED_ENV_SURFACES: readonly EnvironmentSurface[] = [
 
 function buildAssetJobs(profile: Profile): AssetJob[] {
   const equippedWeapon = profile.weapon || (profile.career?.loadout?.[0] ?? 'ar');
-  const equippedSkin = allowedSkin(profile.weaponProgress?.[equippedWeapon]?.skin);
+  const equippedSkin = allowedSkin(profile.weaponProgress?.[equippedWeapon]?.skin, 20, profile.collection);
   const jobs: AssetJob[] = [
     ...(['concrete', 'metal', 'sand'] as const).map((kind, i) => ({
+      key: `noise:${kind}`,
       label: 'TEXTURE ' + kind.toUpperCase(),
       critical: true,
       run: () => [noiseTexture(kind, [13, 71, 24][i])],
     })),
     ...(['metal', 'polymer', 'fabric', 'camo'] as const).map((kind) => ({
+      key: `surface:${kind}`,
       label: 'MATÉRIAU ' + kind.toUpperCase(),
       critical: true,
       run: () => {
@@ -45,9 +48,8 @@ function buildAssetJobs(profile: Profile): AssetJob[] {
       },
     })),
     ...(['masonry', 'asphalt', 'bark', 'sand'] as const).map((kind, i) => ({
+      key: `env:${kind}`,
       label: 'SURFACE ' + kind.toUpperCase(),
-      // `masonry` et `asphalt` servent dès les premières scènes/arènes ;
-      // `bark` et `sand` complètent la passe critique sur appareil standard.
       critical: i < 2,
       run: () => {
         const m = environmentMaps(kind);
@@ -55,11 +57,13 @@ function buildAssetJobs(profile: Profile): AssetJob[] {
       },
     })),
     {
+      key: `skin:${equippedSkin}`,
       label: 'FINITION ' + equippedSkin.toUpperCase(),
       critical: true,
       run: () => [skinMap(equippedSkin)],
     },
     ...DEFERRED_ENV_SURFACES.map((kind) => ({
+      key: `env:${kind}`,
       label: 'SURFACE ' + kind.toUpperCase(),
       critical: false,
       run: () => {
@@ -68,10 +72,11 @@ function buildAssetJobs(profile: Profile): AssetJob[] {
       },
     })),
   ];
-  const skins = new Set((profile.career?.loadout ?? ['ar']).map((id) => allowedSkin(profile.weaponProgress?.[id]?.skin)));
+  const skins = new Set((profile.career?.loadout ?? ['ar']).map((id) => allowedSkin(profile.weaponProgress?.[id]?.skin, 20, profile.collection)));
   for (const skin of skins) {
     if (skin === equippedSkin) continue;
     jobs.push({
+      key: `skin:${skin}`,
       label: 'FINITION ' + skin.toUpperCase(),
       critical: false,
       skipLowEndDeferred: true,
@@ -81,13 +86,17 @@ function buildAssetJobs(profile: Profile): AssetJob[] {
   return jobs;
 }
 
+function isJobCritical(job: AssetJob, lowEnd: boolean): boolean {
+  return job.critical || (!lowEnd && (job.key === 'env:bark' || job.key === 'env:sand'));
+}
+
 /** Précharge toutes les textures critiques du démarrage avant l'affichage du menu jouable. */
 export async function preloadCriticalAssets(
   profile: Profile,
   progress: (fraction: number, label: string) => void = () => {},
   lowEnd = false
 ) {
-  const effective = buildAssetJobs(profile).filter((j) => j.critical || (!lowEnd && (j.label === 'SURFACE BARK' || j.label === 'SURFACE SAND')));
+  const effective = buildAssetJobs(profile).filter((j) => isJobCritical(j, lowEnd));
   for (let i = 0; i < effective.length; i++) {
     if (i % 2 === 0) await nextTask();
     effective[i].run();
@@ -102,12 +111,10 @@ export async function preloadDeferredAssets(
   shouldContinue: () => boolean = () => true
 ): Promise<T.Texture[]> {
   const preloaded: T.Texture[] = [];
-  const criticalSet = new Set(
-    buildAssetJobs(profile)
-      .filter((j) => j.critical || (!lowEnd && (j.label === 'SURFACE BARK' || j.label === 'SURFACE SAND')))
-      .map((j) => j.label)
-  );
-  const deferred = buildAssetJobs(profile).filter((j) => !criticalSet.has(j.label) && !(lowEnd && j.skipLowEndDeferred));
+  // BL-76 : construit la liste une seule fois et déduplique par clé structurée `job.key`.
+  const allJobs = buildAssetJobs(profile);
+  const criticalKeys = new Set(allJobs.filter((j) => isJobCritical(j, lowEnd)).map((j) => j.key));
+  const deferred = allJobs.filter((j) => !criticalKeys.has(j.key) && !(lowEnd && j.skipLowEndDeferred));
   for (let i = 0; i < deferred.length; i++) {
     if (!shouldContinue()) return preloaded;
     await nextTask();
@@ -115,30 +122,4 @@ export async function preloadDeferredAssets(
     preloaded.push(...deferred[i].run());
   }
   return preloaded;
-}
-
-/** Génère l'ensemble des textures de démarrage pour l'initialisation GPU synchrone au boot. */
-export function collectCriticalStartupTextures(profile: Profile, lowEnd = false): T.Texture[] {
-  const out: T.Texture[] = [];
-  for (const job of buildAssetJobs(profile)) {
-    if (job.critical || (!lowEnd && (job.label === 'SURFACE BARK' || job.label === 'SURFACE SAND'))) {
-      out.push(...job.run());
-    }
-  }
-  return out;
-}
-
-// Generate the procedural sources in separate idle slices before allocating the WebGL scene.
-export async function preloadAssets(
-  profile: Profile,
-  progress: (fraction: number, label: string) => void = () => {},
-  lowEnd = false
-) {
-  const jobs = buildAssetJobs(profile);
-  const effective = lowEnd ? jobs.filter((j) => !j.skipLowEndDeferred) : jobs;
-  for (let i = 0; i < effective.length; i++) {
-    await nextTask();
-    effective[i].run();
-    progress((i + 1) / effective.length, effective[i].label);
-  }
 }

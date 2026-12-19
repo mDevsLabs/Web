@@ -80,28 +80,47 @@ export function bindQualityPicker(root: ParentNode, ui: UI): void {
   const refreshSize = () => {
     if (size && ui.game) size.textContent = `Rendu actuel : ${ui.game.resolution}`;
   };
-  const apply = (patch: { quality?: QualitySetting; renderResolution?: RenderResolution; renderHeight?: number; gtaoQuality?: 'half' | 'full' }) => {
-    Object.assign(ui.settings, normalizeSettings({ ...ui.settings, ...patch }, ui.mobile));
+  let saveTimer: ReturnType<typeof setTimeout> | undefined;
+  const flushSave = () => {
+    if (saveTimer !== undefined) {
+      clearTimeout(saveTimer);
+      saveTimer = undefined;
+    }
     saveSettings(ui.settings);
+  };
+  const apply = (
+    patch: { quality?: QualitySetting; renderResolution?: RenderResolution; renderHeight?: number; gtaoQuality?: 'half' | 'full' },
+    immediate = false
+  ) => {
+    Object.assign(ui.settings, normalizeSettings({ ...ui.settings, ...patch }, ui.mobile));
+    // BL-09 : regroupe les écritures localStorage pendant le glissement des curseurs.
+    if (immediate) {
+      flushSave();
+    } else {
+      if (saveTimer !== undefined) clearTimeout(saveTimer);
+      saveTimer = setTimeout(flushSave, 220);
+    }
     ui.game?.applySettings(ui.settings);
     ui.game?.audio.ui();
     refreshSize();
   };
   profile?.addEventListener('input', () => {
     const option = QUALITY_OPTIONS[Number(profile.value)] ?? QUALITY_OPTIONS[0];
-    apply({ quality: option.id });
+    apply({ quality: option.id }, false);
     if (hint) hint.textContent = describe(option.id, ui.mobile);
   });
+  profile?.addEventListener('change', flushSave);
   resolution?.addEventListener('input', () => {
-    apply({ renderResolution: 'custom', renderHeight: clampRenderHeight(resolution.value) });
+    apply({ renderResolution: 'custom', renderHeight: clampRenderHeight(resolution.value) }, false);
   });
+  resolution?.addEventListener('change', flushSave);
   auto?.addEventListener('change', () => {
     const on = !!auto.checked;
     if (resolution) resolution.disabled = on;
-    apply(on ? { renderResolution: 'auto' } : { renderResolution: 'custom', renderHeight: clampRenderHeight(resolution?.value) });
+    apply(on ? { renderResolution: 'auto' } : { renderResolution: 'custom', renderHeight: clampRenderHeight(resolution?.value) }, true);
   });
   gtaoFull?.addEventListener('change', () => {
-    apply({ gtaoQuality: gtaoFull.checked ? 'full' : 'half' });
+    apply({ gtaoQuality: gtaoFull.checked ? 'full' : 'half' }, true);
   });
   refreshSize();
 }

@@ -92,7 +92,7 @@ function SettingsWindowShell(props: ParentProps) {
         "--shell-bottom-inset": "8px",
       }}
     >
-      <Title>{`${language.t("sidebar.settings")} · mAI Code`}</Title>
+      <Title>{`${language.t("sidebar.settings")} · mAICLI`}</Title>
       <Show when={customTitlebar()}>
         <header
           data-slot="settings-window-titlebar"

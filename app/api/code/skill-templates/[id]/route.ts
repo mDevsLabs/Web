@@ -11,6 +11,7 @@ import {
   removeCodeSkillTemplate,
   toggleCodeSkillTemplate,
 } from "@/lib/code/skills";
+import { ChatbotError } from "@/lib/errors";
 
 const patchSkillSchema = z.object({
   isEnabled: z.boolean(),
@@ -29,7 +30,15 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    await enforceChatRateLimit(request, auth.userId);
+    try {
+      await enforceChatRateLimit(request, auth.userId);
+    } catch (rateError) {
+      if (
+        !(rateError instanceof ChatbotError && rateError.type === "offline")
+      ) {
+        throw rateError;
+      }
+    }
     const json = await request.json();
     const parsed = patchSkillSchema.parse(json);
 
@@ -58,6 +67,9 @@ export async function PATCH(
       { headers: { "Cache-Control": "no-store" }, status: 200 }
     );
   } catch (error) {
+    if (error instanceof ChatbotError) {
+      return error.toResponse();
+    }
     if (error instanceof z.ZodError) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(error),
@@ -81,7 +93,15 @@ export async function DELETE(
   const { id } = await params;
 
   try {
-    await enforceChatRateLimit(request, auth.userId);
+    try {
+      await enforceChatRateLimit(request, auth.userId);
+    } catch (rateError) {
+      if (
+        !(rateError instanceof ChatbotError && rateError.type === "offline")
+      ) {
+        throw rateError;
+      }
+    }
     const removed = await removeCodeSkillTemplate({ id, userId: auth.userId });
     if (!removed.ok) {
       return errorResponse(removed.code, { message: removed.message });
@@ -96,6 +116,9 @@ export async function DELETE(
       status: 200,
     });
   } catch (error) {
+    if (error instanceof ChatbotError) {
+      return error.toResponse();
+    }
     logError(`DELETE /api/code/skill-templates/${id}`, error);
     return errorResponse("internal_error");
   }

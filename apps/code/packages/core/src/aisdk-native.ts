@@ -145,3 +145,62 @@ export function rewrite<ID extends string>(
     }
   })
 }
+
+type NativeOptions = Readonly<Record<string, unknown>>
+type Mapping = (value: unknown) => NativeOptions
+
+const OPTIONS: Readonly<Record<string, string | Mapping | { readonly wire: Mapping } | null>> = {
+  reasoningEffort: "reasoningEffort",
+  reasoningSummary: "reasoningSummary",
+  textVerbosity: "textVerbosity",
+  parallelToolCalls: "parallelToolCalls",
+  promptCacheKey: "promptCacheKey",
+  promptCacheRetention: "promptCacheRetention",
+  safetyIdentifier: "safetyIdentifier",
+  maxToolCalls: "maxToolCalls",
+  topLogprobs: "topLogprobs",
+  previousResponseId: "previousResponseId",
+  maxCompletionTokens: "maxCompletionTokens",
+  logprobs: { wire: (value) => (typeof value === "number" ? { topLogprobs: value } : {}) },
+  logitBias: null,
+  systemMessageMode: null,
+  forceReasoning: null,
+  extraBody: null,
+  includeUsage: null,
+  name: null,
+  strictJsonSchema: null,
+  structuredOutputs: null,
+  supportsStructuredOutputs: null,
+}
+
+/** AI SDK settings no native package reads, for every model type. */
+export const sdkSettings = Object.keys(OPTIONS).filter((key) => OPTIONS[key] === null)
+
+/**
+ * A native language model's `native` options with AI SDK option names mapped onto the typed options of its API
+ * (`typed`, the API's `nativeKeys`).
+ */
+export function nativeOptions(native: NativeOptions, typed: ReadonlyArray<string>) {
+  const entries = Object.entries(native)
+  const typedOptions = ([key, value]: [string, unknown]) => {
+    const option = OPTIONS[key]
+    if (option === undefined || option === null) return []
+    const mapped =
+      typeof option === "string"
+        ? { [option]: value }
+        : typeof option === "function"
+          ? option(value)
+          : option.wire(value)
+    return Object.entries(mapped).filter(([name]) => typed.includes(name))
+  }
+  const asWritten = entries.filter((entry) => {
+    const option = OPTIONS[entry[0]]
+    return option === undefined || (isRecord(option) && typedOptions(entry).length === 0)
+  })
+  const direct = (entry: [string, unknown]) => typeof OPTIONS[entry[0]] === "string"
+  return Object.fromEntries([
+    ...entries.filter((entry) => !direct(entry)).flatMap(typedOptions),
+    ...entries.filter(direct).flatMap(typedOptions),
+    ...asWritten,
+  ])
+}

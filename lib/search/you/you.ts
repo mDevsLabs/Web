@@ -3,7 +3,13 @@ import "server-only";
 import { buildFaviconUrl } from "../favicon";
 import { MAI_SEARCH_RESULT_COUNT_MAX } from "../sources";
 import { readUpstreamJson } from "./http";
-import { getYouApiKeys, raceFirst, recordYouAttemptFailure } from "./race";
+import {
+  getYouApiKeys,
+  isYouKeyCoolingDown,
+  raceFirst,
+  recordYouAttemptFailure,
+  recordYouHttpError,
+} from "./race";
 import type { SearchImageHit, SearchNewsHit, SearchWebHit } from "./types";
 import { dedupeByUrl, dedupeNews } from "./utils";
 
@@ -170,7 +176,7 @@ async function fetchYouWebOnce(
   endpoint: string,
   raceSignal?: AbortSignal
 ): Promise<YouWebPayload | null> {
-  if (raceSignal?.aborted) {
+  if (raceSignal?.aborted || isYouKeyCoolingDown(key, endpoint)) {
     return null;
   }
   const safeCount = Math.max(1, Math.min(count, YOU_API_COUNT_MAX));
@@ -213,9 +219,7 @@ async function fetchYouWebOnce(
     }
 
     if (!res.ok) {
-      if (res.status !== 404) {
-        console.warn(`[mAI-Search] You.com ${endpoint} -> HTTP ${res.status}`);
-      }
+      recordYouHttpError({ endpoint, key, status: res.status });
       return null;
     }
     const data = await readUpstreamJson<any>(res);
@@ -272,8 +276,14 @@ export async function fetchYouWeb(
   let workingEndpoint: string | null = null;
 
   for (const endpoint of YOU_SEARCH_ENDPOINTS) {
+    const activeKeys = keys.filter(
+      (key) => !isYouKeyCoolingDown(key, endpoint)
+    );
+    if (activeKeys.length === 0) {
+      continue;
+    }
     const resultat = await raceFirst(
-      keys.map(
+      activeKeys.map(
         (key) => async (signal) =>
           fetchYouWebOnce(query, premierTour, key, endpoint, signal)
       )

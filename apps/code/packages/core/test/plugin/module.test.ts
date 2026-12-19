@@ -1,7 +1,21 @@
 import { expect } from "bun:test"
-import { cp, mkdir } from "node:fs/promises"
+import { cp, mkdir, realpath, symlink } from "node:fs/promises"
 import path from "node:path"
-import { Brand, Cause, Deferred, Effect, Exit, Fiber, Layer, Option, Schedule, Schema, Scope, Stream } from "effect"
+import {
+  Brand,
+  Cause,
+  Deferred,
+  Effect,
+  Exit,
+  Fiber,
+  Layer,
+  Logger,
+  Option,
+  Schedule,
+  Schema,
+  Scope,
+  Stream,
+} from "effect"
 import { Agent } from "@mdevs/mai-schema/agent"
 import { Session } from "@mdevs/mai-schema/session"
 import { SessionMessage } from "@mdevs/mai-schema/session-message"
@@ -451,7 +465,7 @@ it.live("blocks a local plugin before module initialization and honors replaceme
 )
 
 it.live(
-  "loads a GUI-only package under its package name without running it, and leaves a TUI-only one to the TUI",
+  "loads a GUI-only Psychoscript package under its package name without running it, and leaves a TUI-only one to the TUI",
   () =>
     Effect.gen(function* () {
       const directory = yield* tmpdirScoped()
@@ -462,12 +476,14 @@ it.live(
         writeFiles(directory.path, {
           "gui/package.json": JSON.stringify({
             name: "mai-acme-gui",
-            exports: { "./gui-experimental": "./dist/gui-experimental.cjs" },
+            exports: { "./gui-experimental": "./gui/plugin.toml" },
           }),
-          "gui/dist/gui-experimental.cjs": evaluated,
+          "gui/gui/plugin.toml": 'id = "acme-gui"\nname = "Acme GUI"\nversion = "0.1.0"\ncontract = "1.19"\n',
+          "gui/gui/init.js": evaluated,
           "acme-tui/tui.tsx": evaluated,
         }),
       )
+      const realGuiDir = yield* Effect.promise(() => realpath(path.join(gui, "gui")))
       const modules = yield* PluginModule.make()
       const plugins = yield* Plugin.Service
 
@@ -475,7 +491,11 @@ it.live(
       expect(loaded).toMatchObject({
         id: "mai-acme-gui",
         features: { gui: true },
-        gui: { options: { region: "eu" } },
+        gui: {
+          directory: realGuiDir,
+          manifest: path.join(realGuiDir, "plugin.toml"),
+          options: { region: "eu" },
+        },
         source: { type: "local", path: gui },
       })
       // The server lists a TUI-only directory as it always has: the TUI loads it from its own config.
@@ -494,6 +514,80 @@ it.live(
         },
       ])
     }),
+)
+
+it.live("warns and drops GUI when ./gui-experimental escapes the package root while keeping the server plugin", () =>
+  Effect.gen(function* () {
+    const directory = yield* tmpdirScoped()
+    const pluginDir = path.join(directory.path, "pkg")
+    const outsideDir = path.join(directory.path, "outside")
+    yield* Effect.promise(async () => {
+      await writeFiles(directory.path, {
+        "pkg/package.json": JSON.stringify({
+          name: "mai-escape-gui",
+          exports: { "./server": "./server.js", "./gui-experimental": "./gui/plugin.toml" },
+        }),
+        "pkg/server.js": 'export default { id: "fixture.escape", setup() {} }\n',
+        "outside/plugin.toml": 'id = "escaped"\n',
+      })
+      await symlink(outsideDir, path.join(pluginDir, "gui"), process.platform === "win32" ? "junction" : "dir")
+    })
+    const warnings: unknown[] = []
+    const modules = yield* PluginModule.make()
+    const loaded = yield* modules.load({ type: "add", target: pluginDir, options: {} }).pipe(
+      Effect.provide(
+        Logger.layer([
+          Logger.make((entry) => {
+            if (entry.logLevel === "Warn") warnings.push(entry.message)
+          }),
+        ]),
+      ),
+    )
+    expect(loaded).toMatchObject({
+      id: "fixture.escape",
+      features: { server: true },
+      gui: undefined,
+    })
+    expect(warnings.some((msg) => JSON.stringify(msg).includes("invalid or escaped"))).toBe(true)
+  }),
+)
+
+it.live("warns and drops GUI on an invalid ./gui-experimental export target while keeping server and TUI parts", () =>
+  Effect.gen(function* () {
+    const directory = yield* tmpdirScoped()
+    const pluginDir = path.join(directory.path, "pkg")
+    yield* Effect.promise(() =>
+      writeFiles(directory.path, {
+        "pkg/package.json": JSON.stringify({
+          name: "mai-invalid-gui",
+          exports: {
+            "./server": "./server.js",
+            "./tui": "./tui.js",
+            "./gui-experimental": "../gui/plugin.toml",
+          },
+        }),
+        "pkg/server.js": 'export default { id: "fixture.invalid-gui", setup() {} }\n',
+        "pkg/tui.js": "export default {}\n",
+      }),
+    )
+    const warnings: unknown[] = []
+    const modules = yield* PluginModule.make()
+    const loaded = yield* modules.load({ type: "add", target: pluginDir, options: {} }).pipe(
+      Effect.provide(
+        Logger.layer([
+          Logger.make((entry) => {
+            if (entry.logLevel === "Warn") warnings.push(entry.message)
+          }),
+        ]),
+      ),
+    )
+    expect(loaded).toMatchObject({
+      id: "fixture.invalid-gui",
+      features: { server: true, tui: true },
+      gui: undefined,
+    })
+    expect(warnings.some((msg) => JSON.stringify(msg).includes("invalid ./gui-experimental export"))).toBe(true)
+  }),
 )
 
 const allowlist = [

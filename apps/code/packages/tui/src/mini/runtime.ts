@@ -924,6 +924,54 @@ async function runInteractiveRuntime(input: RunRuntimeInput, deps: RunRuntimeDep
       onCompact: async () => {
         await state.sdk.session.compact({ sessionID: state.sessionID }, formRequestOptions(state.location))
       },
+      onUsage: async () => {
+        footer.event({ type: "stream.patch", patch: { status: "chargement du quota…" } })
+        try {
+          const result = await state.sdk.experimental.usage.limits(
+            { location: state.location },
+            formRequestOptions(state.location),
+          )
+          const info = result.data
+          if (!info?.mai) {
+            footer.append({
+              kind: "system",
+              text: "Aucun compte mAI connecté. Exécutez « mai login » ou tapez /login.",
+              phase: "final",
+              source: "system",
+            })
+            footer.event({ type: "stream.patch", patch: { status: "" } })
+            return
+          }
+          const mai = info.mai
+          const bar = (percent: number) => {
+            const p = Math.min(100, Math.max(0, Math.round(percent)))
+            const filled = Math.round((p / 100) * 10)
+            return `[${"█".repeat(filled)}${"░".repeat(10 - filled)}] ${p}%`
+          }
+          const lines = [
+            `Quota mAI (${info.workspace.name ?? mai.tier}) :`,
+            `  IA      ${bar(mai.ai.percent)}`,
+            `  Images  ${bar(mai.images?.percent ?? 0)}`,
+            `  Audio   ${bar(mai.speech?.percent ?? 0)}`,
+            `  Cloud   ${bar(mai.storage?.percent ?? 0)}`,
+          ]
+          footer.append({
+            kind: "system",
+            text: lines.join("\n"),
+            phase: "final",
+            source: "system",
+          })
+          footer.event({ type: "stream.patch", patch: { status: "" } })
+        } catch (error) {
+          footer.append({
+            kind: "error",
+            text: `Impossible de charger le quota : ${errorMessage(error)}`,
+            phase: "final",
+            source: "system",
+          })
+          footer.event({ type: "stream.patch", patch: { status: "" } })
+        }
+      },
       settle: async () => {
         const next = await ensureStream()
         await next.handle.waitForIdle()

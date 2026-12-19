@@ -54,7 +54,7 @@ const THIRD_PARTY_PREFIXES = [
 
 /**
  * Retourne une copie de l'environnement débarrassée des clés de fournisseurs tiers
- * afin de garantir que le CLI mAI Code utilise exclusivement l'API souveraine mAI.
+ * afin de garantir que le CLI mAICLI utilise exclusivement l'API souveraine mAI.
  *
  * @param {NodeJS.ProcessEnv} [env]
  * @returns {NodeJS.ProcessEnv}
@@ -214,7 +214,24 @@ function runForeground(command, args, options) {
   return typeof result.status === "number" ? result.status : 0
 }
 
+function cleanupStaleBinaries(scriptDir) {
+  try {
+    for (const entry of fs.readdirSync(scriptDir)) {
+      if (/^\.?mai(?:\.exe)?\.(?:bak-|old)/.test(entry)) {
+        try {
+          fs.rmSync(path.join(scriptDir, entry), { force: true })
+        } catch {
+          // Peut encore être verrouillé sous Windows jusqu'à fermeture complète.
+        }
+      }
+    }
+  } catch {
+    // Dossier inaccessible : ignorer silencieusement.
+  }
+}
+
 function main(argv = process.argv.slice(2)) {
+  cleanupStaleBinaries(__dirname)
   const target = resolveLaunchTarget()
   const childEnv = sanitizeChildEnv(process.env)
 

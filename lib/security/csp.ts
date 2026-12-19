@@ -42,22 +42,7 @@ export function buildContentSecurityPolicy({
   nonce?: string;
   isDev?: boolean;
 } = {}): string {
-  // Origine de l'API mAI, telle que configurée pour le backend. Elle doit être
-  // déclarée explicitement dans connect-src : les navigateurs refusent de la
-  // déduire, et une politique trop étroite coupe le réseau en silence (des
-  // erreurs de console, pas une page d'explication).
-  const apiOrigin = (() => {
-    try {
-      return new URL(
-        process.env.NEXT_PUBLIC_MAI_API_URL || "https://mai.val.run"
-      ).origin;
-    } catch {
-      return "https://mai.val.run";
-    }
-  })();
-
-  // Fichiers cloud et avatars servis directement depuis le stockage S3/R2
-  // (S3_PUBLIC_URL / S3_PUBLIC_URL_* côté backend Val Town).
+  // Fichiers cloud et avatars servis directement depuis le stockage S3/R2.
   const storageHosts = STORAGE_HOSTS.map((host) => `https://${host}`);
 
   const scriptSrc = [
@@ -80,12 +65,6 @@ export function buildContentSecurityPolicy({
       // Pyodide télécharge ses paquets (index, wheel) depuis ce CDN.
       "https://cdn.jsdelivr.net",
       "https://kroki.io",
-      // Le relais BFF de Vibe (`app/(chat)/api/vibe/**`) porte désormais le
-      // trafic Vibe : le fil, les messages et le temps réel de `/vibe` passent
-      // par `'self'`, déjà présent ci-dessus. L'origine de l'API mAI reste
-      // déclarée pour les appels qui lui échappent encore — l'authentification
-      // Vibe et la révocation de session (cf. docs/2-vibe/INTEGRATION.md § 7).
-      apiOrigin,
       ...(isDev ? ["ws:", "wss:", "http://localhost:*"] : []),
     ],
     "default-src": ["'self'"],
@@ -102,6 +81,9 @@ export function buildContentSecurityPolicy({
     "frame-src": [
       "'self'",
       "blob:",
+      // Interfaces isolées de Community Apps mAI Tools (toujours HTTPS +
+      // `<iframe sandbox="allow-scripts allow-forms">` + consentement explicite).
+      "https:",
       "https://*.public.blob.vercel-storage.com",
       // Les vidéos de présentation des modèles et la carte d'actualité mAI-2
       // sont des embeds YouTube : sans ces origines, l'iframe resterait blanche.
@@ -113,7 +95,7 @@ export function buildContentSecurityPolicy({
     // MÊME source que `images.remotePatterns` de `next.config.ts`. Deux listes
     // tenues à la main avaient divergé : un hôte accepté par la CSP mais
     // refusé par l'optimiseur affiche une image cassée, sans erreur.
-    "img-src": ["'self'", "data:", "blob:", ...imageCspSources(apiOrigin)],
+    "img-src": ["'self'", "data:", "blob:", ...imageCspSources()],
     "manifest-src": ["'self'"],
     "media-src": [
       "'self'",
@@ -122,7 +104,6 @@ export function buildContentSecurityPolicy({
       "https://*.public.blob.vercel-storage.com",
       // Même hébergeur pour les éventuelles vidéos d'actualité en lecteur HTML5.
       "https://upload.fs.fr",
-      apiOrigin,
       ...storageHosts,
     ],
     "object-src": ["'none'"],

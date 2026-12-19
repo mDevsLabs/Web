@@ -8,6 +8,7 @@ import { debugBuild, memoryLogInterval } from "@mdevs/mai-gui-plugins/debug/opti
 import { APP_ID, APP_NAME, APP_USER_MODEL_ID, CHANNEL } from "../constants"
 import { debuggingSwitches } from "../diagnostics/options"
 import { applySmoothScrolling } from "../native/smooth-scrolling"
+import { applyLinuxGpuFallback } from "./gpu-fallback"
 
 const testOnboarding = process.env.MAI_CODE_TEST_ONBOARDING === "1"
 
@@ -22,6 +23,10 @@ export function configureApplication() {
   } catch {}
 
   process.env.MAI_CODE_DISABLE_EMBEDDED_WEB_UI = "true"
+
+  // Sans périphérique DRM sous Linux (conteneur/VM sans GPU), Chromium fait planter le
+  // processus GPU et laisse la fenêtre blanche : bascule logicielle avant `app.whenReady()`.
+  applyLinuxGpuFallback(app)
 
   app.setName(APP_NAME)
   app.setAppUserModelId(APP_USER_MODEL_ID)

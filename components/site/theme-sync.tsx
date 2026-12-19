@@ -1,34 +1,47 @@
 "use client";
 
+import { ThemeProvider } from "@mdevs/ui/primitives/theme-provider";
 import { useTheme } from "next-themes";
-import { useEffect } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 /**
- * Le Site suit le thème de l'hôte.
- *
- * Le gabarit rend en clair (SSR, il ne connaît pas la préférence) ; au montage,
- * la racine reçoit `dark` et le `data-md-theme` correspondant dès que le thème
- * est résolu. Deux conséquences voulues :
- *
- *  - les styles propres au Site basculent par `.site-root.dark` (règles tenues
- *    dans `apps/site/app/globals.css`, régénérées dans `site.css`) ;
- *  - les composants `@mdevs/ui`, qui lisent `data-md-theme` sur la racine
- *    `.md-root`, prennent leurs jetons sombres — c'est la même racine.
- *
- * Aucun état parallèle : `html.dark` de next-themes reste l'unique décision,
- * et la préférence de thème partagée du compte l'alimente (voir
- * `components/common/theme-preference-sync.tsx`).
+ * Le Site suit le thème de l'hôte (`next-themes`) et expose le contexte
+ * `@mdevs/ui` afin que tous les portails (`Dialog`, `Drawer`, `Toast`)
+ * héritent automatiquement du mode clair/sombre et des jetons Liquid Glass.
  */
-export function SiteThemeSync() {
+export function SiteThemeSync({ children }: { children?: ReactNode }) {
   const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const currentTheme =
+    mounted && resolvedTheme === "dark"
+      ? ("dark" as const)
+      : ("light" as const);
 
   useEffect(() => {
     const root = document.querySelector(".site-root");
     if (!root) return;
-    const sombre = resolvedTheme === "dark";
+    const sombre = currentTheme === "dark";
     root.classList.toggle("dark", sombre);
-    root.setAttribute("data-md-theme", sombre ? "dark" : "light");
-  }, [resolvedTheme]);
+    root.setAttribute("data-md-theme", currentTheme);
+  }, [currentTheme]);
 
-  return null;
+  if (!children) {
+    return null;
+  }
+
+  return (
+    <ThemeProvider
+      className="contents"
+      glass={false}
+      theme={currentTheme}
+      variant="chatgpt"
+    >
+      {children}
+    </ThemeProvider>
+  );
 }

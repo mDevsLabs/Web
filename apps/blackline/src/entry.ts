@@ -53,70 +53,88 @@ let mounted: { dispose: () => void } | null = null;
  * Identifiant du cycle de montage. `unmountBlackline` l'incrémente : une
  * promesse de montage encore en vol (nextPaint, import dynamique, préchargement
  * GPU) voit alors qu'elle n'est plus courante et libère immédiatement ce
- * qu'elle a créé. Sans ce jeton, `unmountBlackline()` trouvait `mounted=null`,
- * retournait, puis le montage asynchrone créait un Game et le conservait hors
- * de la page.
+ * qu'elle a créé.
  */
 let mountGeneration = 0;
+
+/** Nettoyage du montage en vol (BL-23) : accessible immédiatement par `unmountBlackline`. */
+let inFlightCleanup: (() => void) | null = null;
 
 /**
  * Démonte le jeu monté et libère la mémoire du moteur.
  *
- * Appelée par l'hôte mAI au démontage de la page, et par l'application
- * autonome avant un remontage. Sans elle, la boucle de rendu continue de
- * tourner dans le vide et le contexte WebGL n'est jamais relâché.
+ * Contrat d'instance unique (BL-24) : une seule instance active à la fois.
+ * Un second `mountBlackline()` démonte proprement la précédente avant de
+ * créer le nouveau contexte WebGL.
  */
 export function unmountBlackline(): void {
-  // Invalide tout montage en vol AVANT de libérer l'instance courante.
   mountGeneration += 1;
+  // BL-04 : vide de façon synchrone toute sauvegarde en attente AVANT le démontage.
+  flushProfileSave();
+
+  const pendingCleanup = inFlightCleanup;
+  inFlightCleanup = null;
   const instance = mounted;
   mounted = null;
-  disposeArsenalViewer();
-  if (!instance) {
-    clearRoot();
-    return;
-  }
+
+  // BL-18 : chaque étape est protégée par try/finally pour garantir la libération complète.
   try {
-    instance.dispose();
-  } catch (error) {
-    console.error('BLACKLINE unmount failed', error);
+    try {
+      pendingCleanup?.();
+    } catch (error) {
+      console.error('BLACKLINE pending cleanup failed', error);
+    }
+    try {
+      disposeArsenalViewer();
+    } catch (error) {
+      console.error('BLACKLINE arsenal viewer dispose failed', error);
+    }
+    if (instance) {
+      try {
+        instance.dispose();
+      } catch (error) {
+        console.error('BLACKLINE unmount failed', error);
+      }
+    }
+  } finally {
+    // BL-27 : retire les métriques de boot de `window` et nettoie la racine.
+    if (typeof window !== 'undefined') {
+      delete (window as Window & { __BLACKLINE_BOOT_METRICS__?: BootMetrics }).__BLACKLINE_BOOT_METRICS__;
+    }
+    clearRoot();
   }
-  clearRoot();
 }
 
-/**
- * Options de montage.
- *
- * Les trois rôles sont distincts, et les confondre est un bug silencieux :
- *
- *   - le CONTENEUR reçoit le canvas et l'interface du jeu ;
- *   - la RACINE porte les classes et les variables CSS du jeu ;
- *   - l'OVERLAY reçoit les superpositions transitoires (orientation).
- *
- * `settings` permet à l'hôte de fournir des réglages déjà enregistrés (la
- * base fait foi) : le jeu les fusionne avec sa sauvegarde locale, qui reste le
- * repli hors ligne.
- */
 export type MountOptions = {
-  /** Conteneur du jeu (canvas + interface). Par défaut : `<body>`. */
+  /** Conteneur du jeu (canvas + interface). Obligatoire hors mode autonome. */
   container?: HTMLElement;
   /** Élément recevant les superpositions du jeu. Par défaut : la racine. */
   overlay?: HTMLElement;
-  /** Racine du jeu. Par défaut : `<html>`. */
+  /** Racine du jeu (classes/variables CSS). Obligatoire hors mode autonome. */
   root?: HTMLElement;
   /** Réglages imposés par l'hôte (base de données). Ils PRIMENT sur le local. */
   settings?: Record<string, unknown>;
+  /** Mode économie batterie signalé par l'hôte (remplace l'observation de `<html>`). */
+  batterySaver?: boolean;
+  /** Active les journaux de boot détaillés en console (BL-89). */
+  debug?: boolean;
 };
 
-/**
- * Construit le DOM du jeu dans le conteneur.
- *
- * L'application autonome le fournit dans son `index.html` (le canvas et
- * l'interface y sont les deux enfants de `<body>`) ; l'hôte mAI ne connaît pas
- * la structure interne du jeu et ne doit pas la connaître : le point
- * d'entrée la CONSTRUIT. Un seul endroit décrit ce que le jeu attend de son
- * conteneur.
- */
+function isStandaloneMode(): boolean {
+  return typeof document !== 'undefined' && document.body?.dataset?.blacklineStandalone === 'true';
+}
+
+function isDebugEnabled(options: MountOptions): boolean {
+  if (options.debug === true) return true;
+  if (typeof window === 'undefined') return false;
+  try {
+    if (window.location?.search?.includes('blackline_debug=1')) return true;
+    return localStorage.getItem('blackline-debug') === '1';
+  } catch {
+    return false;
+  }
+}
+
 function preparerConteneur(conteneur: HTMLElement): {
   app: HTMLElement;
   canvas: HTMLCanvasElement;
@@ -125,7 +143,9 @@ function preparerConteneur(conteneur: HTMLElement): {
   if (!canvas) {
     canvas = document.createElement('canvas');
     canvas.id = 'game-canvas';
-    canvas.setAttribute('aria-label', 'Arène 3D BLACKLINE');
+    // BL-88 : rôle img explicite avec description courte sur le canvas 3D.
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Scène 3D interactive BLACKWORLD et BLACKLINE');
     conteneur.appendChild(canvas);
   }
 
@@ -136,10 +156,6 @@ function preparerConteneur(conteneur: HTMLElement): {
     conteneur.appendChild(app);
   }
 
-  // L'écran de chargement : il est retiré à la fin du préchargement. Il est
-  // un ENFANT DU CONTENEUR (un frère de l'interface), comme dans le
-  // `index.html` de l'application autonome : il doit couvrir le jeu entier,
-  // interface comprise.
   if (!conteneur.querySelector('#boot')) {
     const boot = document.createElement('div');
     boot.id = 'boot';
@@ -153,12 +169,6 @@ function preparerConteneur(conteneur: HTMLElement): {
   return { app, canvas };
 }
 
-/**
- * Monte le jeu et renvoie son interface.
- *
- * La promesse se résout quand le moteur est prêt (ou quand l'échec a été
- * signalé) : l'hôte peut alors masquer son propre écran de chargement.
- */
 const CLES_PROTO_INTERDITES = new Set(['__proto__', 'constructor', 'prototype']);
 
 /** Fusionne un patch hôte sur les réglages sans toucher au prototype. */
@@ -172,70 +182,103 @@ function mergeHoteSettings(base: Settings, patch: unknown): Record<string, unkno
       cible[cle] = valeur;
     }
   }
-  // `avatarUrl` re-validée par `normalizeSettings` ; on borne la longueur ici.
   if (typeof cible.avatarUrl === 'string') cible.avatarUrl = cible.avatarUrl.slice(0, 2048);
   if (typeof cible.callsign === 'string') cible.callsign = cible.callsign.slice(0, 18);
   return cible;
 }
 
+function isWebglError(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message : String(error ?? '');
+  return /webgl|context|shader|gpu/i.test(msg);
+}
+
 export async function mountBlackline(
   options: MountOptions = {}
 ): Promise<UI | null> {
+  // BL-21 : hors mode autonome, `container` et `root` sont obligatoires pour ne
+  // jamais polluer `document.body` ou `document.documentElement` de l'hôte.
+  const standalone = isStandaloneMode();
+  if (!standalone && (!options.container || !options.root)) {
+    throw new Error(
+      'BLACKLINE : options.container et options.root sont obligatoires hors mode autonome (ne jamais monter sur document.body / <html>).'
+    );
+  }
+
+  const conteneur = options.container ?? document.body;
+  const rootEl = options.root ?? document.documentElement;
+  if (!conteneur || !rootEl) {
+    throw new Error('BLACKLINE : aucun conteneur ou racine de montage disponible.');
+  }
+
+  // BL-04 / BL-19 / BL-24 : vide les sauvegardes en attente et libère toute instance
+  // précédente AVANT de préparer le nouveau montage (instance unique garantie).
+  flushProfileSave();
+  if (inFlightCleanup) {
+    try { inFlightCleanup(); } catch { /* best-effort */ }
+    inFlightCleanup = null;
+  }
+  if (mounted) {
+    const prev = mounted;
+    mounted = null;
+    try { disposeArsenalViewer(); } catch { /* best-effort */ }
+    try { prev.dispose(); } catch (error) { console.error('BLACKLINE previous instance dispose failed', error); }
+  }
+
   const generation = ++mountGeneration;
   const isCurrent = () => generation === mountGeneration;
-  // DEUX ÉLÉMENTS, DEUX RÔLES
-  //
-  // Le CONTENEUR reçoit le canvas et l'interface du jeu. La RACINE reçoit les
-  // classes et les variables CSS du jeu.
-  //
-  // Dans l'application autonome, ce sont deux éléments différents : le
-  // conteneur est `<body>` (le canvas et l'interface y sont ses enfants) et
-  // la racine est `<html>` (le document est possédé par le jeu, et la feuille
-  // de style d'origine s'y applique). Dans l'hôte mAI, c'est le MÊME
-  // élément : le conteneur `.blackline-root`.
-  const conteneur = options.container ?? document.body;
-  if (!conteneur) {
-    throw new Error("BLACKLINE : aucun conteneur de montage.");
-  }
-  // Les écouteurs de vidage de sauvegarde sont posés au montage (et une seule
-  // fois), plus au chargement du module.
+  const debugBoot = isDebugEnabled(options);
+
   installStorageFlushListeners();
 
   const { app, canvas } = preparerConteneur(conteneur);
-
-  // La racine reçoit les classes du jeu. Dans l'application autonome, c'est
-  // `<html>` (le document est possédé par le jeu) ; dans l'hôte mAI, c'est le
-  // conteneur `.blackline-root`.
-  const root = options.root ?? document.documentElement;
-  setRoot(root, options.overlay);
+  setRoot(rootEl, options.overlay);
 
   const mobile = isTouchDevice();
-  toggleRootClass("touch-device", mobile);
+  toggleRootClass('touch-device', mobile);
 
   const settings = loadSettings(mobile);
-  // Les réglages de l'hôte PRIMENT : la base de données fait foi, le
-  // `localStorage` n'est qu'un cache local. Un réglage absent de la base
-  // conserve sa valeur locale.
   if (options.settings) {
-    // Fusion sûre des réglages de l'hôte (« la base de données fait foi ») :
-    //  • `Object.assign` est interdit : un `__proto__` dans `options.settings`
-    //    polluerait le prototype. On utilise le spread (own-props uniquement)
-    //    PUIS `normalizeSettings`, qui ne retient que des clés connues.
-    //  • `__proto__` / `constructor` / `prototype` sont rejetés.
-    //  • clés `undefined` ignorées (un réglage absent conserve sa valeur locale).
-    //  • `avatarUrl` est re-validée (`https?:`, `/`, `data:image/` non-SVG, pas
-    //    `javascript:`, bornée). `callsign` est re-tronquée à 18.
     const fusionnees = normalizeSettings(mergeHoteSettings(settings, options.settings), mobile);
-    // Copie clé par clé vers l'objet mutable du jeu ; clés inconnues/dangereuses rejetées.
     for (const cle of Object.keys(fusionnees)) {
       if (CLES_PROTO_INTERDITES.has(cle)) continue;
       (settings as unknown as Record<string, unknown>)[cle] = (fusionnees as unknown as Record<string, unknown>)[cle];
     }
   }
+  if (options.batterySaver === true) {
+    settings.batterySaver = true;
+  }
+
+  // BL-04 : `flushProfileSave()` a déjà tourné en tête de montage, le profil relu est frais.
   const profile = loadProfile();
   const ui = new UI(app, settings, profile, mobile);
   ui.engineReady = false;
   ui.menu();
+
+  // BL-08 : bandeau d'erreur de stockage persistant unique dans les deux modes (intégré & autonome).
+  const setStorageBanner = (active: boolean) => {
+    let bannerEl = app.querySelector<HTMLElement>('#storage-error-banner');
+    if (!active) {
+      bannerEl?.remove();
+      return;
+    }
+    if (!bannerEl) {
+      bannerEl = document.createElement('div');
+      bannerEl.id = 'storage-error-banner';
+      bannerEl.className = 'notice visible';
+      bannerEl.setAttribute('role', 'alert');
+      bannerEl.textContent =
+        'Espace de stockage indisponible : votre progression risque de ne pas être enregistrée. Exportez votre sauvegarde JSON depuis le Guide.';
+      app.appendChild(bannerEl);
+    }
+  };
+  const onStorageError = () => {
+    if (isCurrent()) setStorageBanner(true);
+  };
+  const onStorageRecovered = () => {
+    if (isCurrent()) setStorageBanner(false);
+  };
+  window.addEventListener('blackline:storage-error', onStorageError);
+  window.addEventListener('blackline:storage-recovered', onStorageRecovered);
 
   const onProfileUpdated = ((event: CustomEvent<{ avatarUrl?: string | null; callsign?: string }>) => {
     if (!isCurrent()) return;
@@ -248,8 +291,10 @@ export async function mountBlackline(
       }
     }
     if (detail.avatarUrl !== undefined) {
-      if (typeof detail.avatarUrl === 'string' && detail.avatarUrl.trim()) {
-        settings.avatarUrl = detail.avatarUrl.trim();
+      // BL-06 : revalide et borne `avatarUrl` (2048 car., schéma sûr) via `normalizeSettings`.
+      const normalized = normalizeSettings({ ...settings, avatarUrl: detail.avatarUrl ?? '' }, mobile);
+      if (normalized.avatarUrl) {
+        settings.avatarUrl = normalized.avatarUrl;
       } else {
         delete settings.avatarUrl;
       }
@@ -262,6 +307,8 @@ export async function mountBlackline(
   }) as EventListener;
   window.addEventListener('blackline:profile-updated', onProfileUpdated);
 
+  // BL-21 : plus aucun MutationObserver sur `document.documentElement` ; économie batterie
+  // transmise via `options.batterySaver` ou l'événement `blackline:host-economy`.
   const baseBatterySaver = settings.batterySaver;
   const syncHostEconomy = (active: boolean) => {
     if (!isCurrent()) return;
@@ -274,24 +321,39 @@ export async function mountBlackline(
     syncHostEconomy(Boolean(event.detail?.economy));
   }) as EventListener;
   window.addEventListener('blackline:host-economy', onHostEconomy);
-  let domObserver: MutationObserver | null = null;
-  if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
-    domObserver = new MutationObserver(() => {
-      syncHostEconomy(document.documentElement.dataset.batterySaver === 'true');
-    });
-    domObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-battery-saver'],
-    });
-  }
+
+  // BL-07 : rechargement / avertissement en cas d'écriture concurrente par un autre onglet.
+  const onExternalStorageChange = ((event: CustomEvent<{ key?: string }>) => {
+    if (!isCurrent()) return;
+    if (event.detail?.key === 'blackline-profile-v1') {
+      const fresh = loadProfile();
+      Object.assign(ui.profile, fresh);
+      if (ui.game) ui.game.syncEquipment(ui.profile);
+      if (ui.state === 'menu') ui.menu(true);
+      ui.notice('Profil mis à jour depuis un autre onglet.');
+    }
+  }) as EventListener;
+  window.addEventListener('blackline:external-storage-change', onExternalStorageChange);
 
   const updateOrientation = installLandscapeGuard(mobile, app, () => ui.game);
+  let bootRemoveTimer: ReturnType<typeof window.setTimeout> | undefined;
+  let listenersCleaned = false;
   const cleanupListeners = () => {
+    if (listenersCleaned) return;
+    listenersCleaned = true;
+    if (bootRemoveTimer !== undefined) {
+      window.clearTimeout(bootRemoveTimer);
+      bootRemoveTimer = undefined;
+    }
+    window.removeEventListener('blackline:storage-error', onStorageError);
+    window.removeEventListener('blackline:storage-recovered', onStorageRecovered);
     window.removeEventListener('blackline:profile-updated', onProfileUpdated);
     window.removeEventListener('blackline:host-economy', onHostEconomy);
-    domObserver?.disconnect();
+    window.removeEventListener('blackline:external-storage-change', onExternalStorageChange);
     updateOrientation.dispose();
   };
+  inFlightCleanup = cleanupListeners;
+
   const bootStartedAt = performance.now();
   const bootStages: { value: number; label: string; atMs: number }[] = [];
   if (typeof window !== 'undefined') {
@@ -307,8 +369,6 @@ export async function mountBlackline(
   const status = loadingProgress((value, label) => {
     if (!isCurrent()) return;
     bootStages.push({ value, label, atMs: Math.round((performance.now() - bootStartedAt) * 10) / 10 });
-    // L'écran de chargement est un frère de l'interface, pas un enfant :
-    // il est cherché dans le CONTENEUR.
     const boot = conteneur.querySelector<HTMLElement>('#boot');
     if (!boot) return;
     const text = boot.querySelector('#boot-status');
@@ -321,6 +381,7 @@ export async function mountBlackline(
     if (number) number.textContent = value + ' %';
   });
 
+  let localGame: { dispose: () => void } | null = null;
   try {
     status(5, 'CHARGEMENT DU MOTEUR 3D');
     await nextPaint();
@@ -339,7 +400,6 @@ export async function mountBlackline(
       return null;
     }
     status(20, 'PRÉPARATION DES TEXTURES CRITIQUES');
-    // Appareil peu puissant : palier Performance explicite, ou Auto sur mobile.
     const lowEnd = settings.quality === 'performance' || (settings.quality === 'auto' && mobile);
     const tPreload = performance.now();
     await preloadCriticalAssets(profile, (fraction, label) =>
@@ -352,10 +412,6 @@ export async function mountBlackline(
       cleanupListeners();
       return null;
     }
-    // Garantie stricte : toute instance précédente (et son forceContextLoss())
-    // est entièrement libérée AVANT d'ouvrir un nouveau contexte sur le canvas.
-    mounted?.dispose();
-    mounted = null;
     const tConstruct = performance.now();
     const game = new Game(
       canvas,
@@ -367,33 +423,37 @@ export async function mountBlackline(
         performance: (fps, resolution, stats) => ui.performance(fps, resolution, stats),
         state: (s) => ui.stateChanged(s),
       },
-      mobile
+      mobile,
+      conteneur
     );
+    localGame = game;
     recordBootMetric('gameConstructMs', performance.now() - tConstruct);
-    // La page a pu être quittée pendant l'import ou le préchargement : le
-    // moteur tout juste créé doit être libéré, jamais conservé.
-    if (!isCurrent()) {
+
+    const disposeInstance = () => {
       try {
-        game.dispose();
-      } catch {
-        // Libération best-effort.
+        try { disposeArsenalViewer(); } catch { /* best-effort */ }
+        try { game.dispose(); } catch { /* best-effort */ }
+        ui.game = null;
+        try { ui.dispose(); } catch { /* best-effort */ }
+      } finally {
+        cleanupListeners();
       }
-      ui.game = null;
-      cleanupListeners();
+    };
+    // BL-19 : enregistre `mounted` immédiatement après la construction pour qu'un
+    // échec ultérieur ou un démontage concurrent puisse toujours libérer le moteur.
+    mounted = { dispose: disposeInstance };
+    inFlightCleanup = null;
+
+    if (!isCurrent()) {
+      mounted = null;
+      disposeInstance();
       return null;
     }
+
     ui.setGame(game);
     game.applySettings(settings);
     updateOrientation.update();
-    mounted = {
-      dispose: () => {
-        disposeArsenalViewer();
-        game.dispose();
-        ui.game = null;
-        ui.dispose();
-        cleanupListeners();
-      },
-    };
+
     status(55, 'PRÉCHAUFFAGE ARME & OPÉRATEUR');
     const tWarmup = performance.now();
     try {
@@ -412,11 +472,15 @@ export async function mountBlackline(
     status(100, 'PRÊT POUR L’OPÉRATION');
     ui.menu();
     conteneur.querySelector('#boot')?.classList.add('done');
-    window.setTimeout(
-      () => conteneur.querySelector('#boot')?.remove(),
-      400
-    );
-    void preloadMenuPages(() => ui.state === 'menu');
+    // BL-23 : garde le timer de suppression de `#boot` par génération.
+    bootRemoveTimer = window.setTimeout(() => {
+      bootRemoveTimer = undefined;
+      if (isCurrent()) conteneur.querySelector('#boot')?.remove();
+    }, 400);
+
+    // BL-63 : plus de préchargement idle de `quests-catalog` / `blackworld-data` au menu.
+    void preloadMenuPages(() => ui.state === 'menu' && isCurrent(), settings.batterySaver);
+
     const tDeferred = performance.now();
     void (async () => {
       try {
@@ -425,7 +489,7 @@ export async function mountBlackline(
         const { calibrationMs } = await game.warmupDeferred(isCurrent, deferredTextures);
         recordBootMetric('calibrationMs', calibrationMs);
         recordBootMetric('warmupDeferredMs', performance.now() - tDeferred);
-        if (typeof window !== 'undefined') {
+        if (debugBoot && typeof window !== 'undefined') {
           const store = (window as Window & { __BLACKLINE_BOOT_METRICS__?: BootMetrics }).__BLACKLINE_BOOT_METRICS__;
           console.info('[BLACKLINE:boot]', { ...store, stages: bootStages });
         }
@@ -435,13 +499,26 @@ export async function mountBlackline(
     })();
     return ui;
   } catch (error) {
+    if (localGame) {
+      if (mounted) {
+        const inst = mounted;
+        mounted = null;
+        try { inst.dispose(); } catch { /* best-effort */ }
+      } else {
+        try { localGame.dispose(); } catch { /* best-effort */ }
+      }
+      localGame = null;
+    }
+    inFlightCleanup = null;
     cleanupListeners();
     conteneur.querySelector('#boot')?.remove();
     console.error('BLACKLINE initialization failed', error);
     if (isCurrent()) clearRoot();
     ui.engineReady = false;
     ui.notice(
-      'WebGL 2 est nécessaire. Activez l’accélération graphique de votre navigateur puis rechargez le jeu.'
+      isWebglError(error)
+        ? 'WebGL 2 est nécessaire. Activez l’accélération graphique de votre navigateur puis rechargez le jeu.'
+        : 'Impossible de démarrer le moteur 3D. Réessayez ou rechargez la page.'
     );
     canvas.style.background = '#1c2823';
     return null;

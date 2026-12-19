@@ -4,7 +4,8 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { DownloadIcon as Download, ExternalLinkIcon as ExternalLink, CopyIcon as Copy, CheckIcon as Check, MonitorIcon as Monitor, GlobeIcon as Globe, TerminalIcon as Terminal, CpuIcon as Cpu, UsersIcon as Users, Code2Icon as Code2 } from "@mdevs/icons";
 import Image from "next/image";
-import { toast } from "react-hot-toast";
+import Link from "next/link";
+import { toast } from "@/components/ui/toast-provider";
 import { PageSearch } from "@/components/ui/search-bar";
 import { PLATFORM_DEVICE_ICONS } from "@/lib/downloads-data";
 
@@ -44,8 +45,8 @@ const OFFICIAL_APPS: AppDownload[] = [
     description:
       "Réseau social avec IA intégrée : publiez, échangez en messages privés et créez avec mAI nativement. Installez l'application mobile pour rester connecté à vos cercles et à vos collections.",
     icon: Users,
-    iconColor: "text-purple-400",
-    borderHover: "hover:border-purple-500/30",
+    iconColor: "text-zinc-500",
+    borderHover: "hover:border-zinc-700/30",
     releaseUrl: VIBE_RELEASE_URL,
     platforms: [
       { label: "Android", url: VIBE_RELEASE_URL },
@@ -59,8 +60,8 @@ const OFFICIAL_APPS: AppDownload[] = [
     description:
       "Accédez à la puissance de mAI avec accélération matérielle locale, multi-fenêtres et synchronisation complète de vos sessions.",
     icon: Monitor,
-    iconColor: "text-purple-400",
-    borderHover: "hover:border-purple-500/30",
+    iconColor: "text-zinc-500",
+    borderHover: "hover:border-zinc-700/30",
     releaseUrl: "https://github.com/mDevsLabs/Desktop/releases/latest",
     platforms: [
       { label: "Windows", url: "https://github.com/mDevsLabs/Desktop/releases/latest" },
@@ -72,13 +73,13 @@ const OFFICIAL_APPS: AppDownload[] = [
   },
   {
     id: "coder",
-    name: "mAI Code",
+    name: "mAICLI",
     tagline: "L'atelier de code et terminal natif avec installation cURL en 1 ligne.",
     description:
       "Atelier de développement natif combinant agent IA autonome, diff multi-fichiers, terminaux PTY intégrés, gestion Git, plugins mAI Web et support MCP.",
     icon: Code2,
-    iconColor: "text-blue-400",
-    borderHover: "hover:border-blue-500/30",
+    iconColor: "text-zinc-500",
+    borderHover: "hover:border-zinc-700/30",
     releaseUrl: "https://github.com/mDevsLabs/Web/releases/latest",
     platforms: [
       { label: "macOS", subtitle: ".dmg", url: "https://github.com/mDevsLabs/Web/releases/latest" },
@@ -103,8 +104,8 @@ const OFFICIAL_APPS: AppDownload[] = [
     description:
       "Interface web réactive et progressive pour échanger avec vos modèles, générer du code et synchroniser vos projets dans le Cloud.",
     icon: Globe,
-    iconColor: "text-blue-400",
-    borderHover: "hover:border-blue-500/30",
+    iconColor: "text-zinc-500",
+    borderHover: "hover:border-zinc-700/30",
     releaseUrl: "https://github.com/mDevsLabs/Web/releases/latest",
     platforms: [
       { label: "Windows", url: "https://github.com/mDevsLabs/Web/releases/latest" },
@@ -121,8 +122,8 @@ const OFFICIAL_APPS: AppDownload[] = [
     description:
       "Outil CLI professionnel ultra-rapide pour développeurs : analyse de code, gestion MCP/plugins et pipelines CI/CD.",
     icon: Terminal,
-    iconColor: "text-emerald-400",
-    borderHover: "hover:border-emerald-500/30",
+    iconColor: "text-zinc-500",
+    borderHover: "hover:border-zinc-700/30",
     releaseUrl: "https://github.com/mDevsLabs/Web/releases/latest",
     terminalCommand: {
       label: "cURL (recommandé)",
@@ -203,7 +204,7 @@ export default function DownloadPage() {
         <div className="space-y-6">
           <div className="border-b border-slate-200/80 pb-3">
             <h2 className="text-2xl font-black italic tracking-tight uppercase text-slate-900">
-              Applications <span className="text-purple-600">Bureau &amp; Mobile</span>
+              Applications <span className="text-zinc-900">Bureau &amp; Mobile</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Installez les applications officielles mAI sur tous vos appareils.
@@ -264,7 +265,7 @@ export default function DownloadPage() {
                               >
                                 {copiedKey === cmd.key ? (
                                   <>
-                                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                    <Check className="w-3.5 h-3.5 text-zinc-500" />
                                     <span>Copié !</span>
                                   </>
                                 ) : (
@@ -325,23 +326,94 @@ export default function DownloadPage() {
         </div>
 
         {/* ─────────────────────────────────────────────
-            SECTION 2 : MODÈLES IA (mAI 1.5, 1.2, 1)
+            SECTION 2 : MODÈLES IA (mAI 3 OSS, 1.5, 1.2, 1)
         ───────────────────────────────────────────── */}
         <div className="space-y-6 pt-4 border-t border-slate-200/80">
           <div className="border-b border-slate-200/80 pb-3">
             <h2 className="text-2xl font-black italic tracking-tight uppercase text-slate-900">
-              Modèles <span className="text-blue-600">mAI Locaux</span>
+              Modèles <span className="text-zinc-900">mAI Locaux &amp; OSS</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Commandes d&apos;exécution et de téléchargement local via Ollama et Hugging Face CLI.
+              Commandes d&apos;exécution et de téléchargement local via Ollama et Hugging Face CLI (également disponibles dans le Cloud).
             </p>
           </div>
+
+          {[
+            {
+              id: "mai-3-oss",
+              name: "mAI-3-OSS",
+              image: "/mai-3-oss/mAI-3-OSS.png",
+              description: "Réflexion légère et tâches moyennes • 256K • Vision • Tools • Cloud API mAI.",
+              tag: "mDevsLabs/mAI-3-OSS",
+              border: "hover:border-zinc-700/30",
+            },
+            {
+              id: "mai-3-coder-oss",
+              name: "mAI-3-Coder-OSS",
+              image: "/mai-3-oss/mAI-3-OSS-Coder.png",
+              description: "Codage multi-langages avec outils • 256K • Vision • Cloud API mAI.",
+              tag: "mDevsLabs/mAI-3-Coder-OSS",
+              border: "hover:border-zinc-700/30",
+            },
+            {
+              id: "mai-3-omni-oss",
+              name: "mAI-3-Omni-OSS",
+              image: "/mai-3-oss/mAI-3-OSS-Omni.png",
+              description: "Vitesse, efficacité et quotidien (Gratuit Cloud) • 256K • Vision • Tools.",
+              tag: "mDevsLabs/mAI-3-Omni-OSS",
+              border: "hover:border-zinc-700/30",
+            },
+          ].map((ossModel) => (
+            <motion.section
+              key={ossModel.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 ${ossModel.border} transition-all duration-300 relative overflow-hidden`}
+            >
+              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div className="flex items-start md:items-center gap-5">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white/50 backdrop-blur-md border border-white/80 shadow-[0_8px_32px_0_rgba(31,38,135,0.08)] flex items-center justify-center p-1 shrink-0 overflow-hidden">
+                    <Image
+                      src={ossModel.image}
+                      alt={`${ossModel.name} logo`}
+                      width={80}
+                      height={80}
+                      sizes="80px"
+                      className="w-full h-full object-cover rounded-xl"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">{ossModel.name}</h3>
+                    <p className="text-slate-600 text-sm mt-1 max-w-xl">{ossModel.description}</p>
+                    <div className="mt-3 flex flex-col gap-2 max-w-md">
+                      <div className="p-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 shadow-inner flex flex-col gap-1">
+                        <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">Ollama</span>
+                        <code className="text-slate-100 font-semibold select-all">ollama run {ossModel.tag}</code>
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-950 text-slate-100 font-mono text-xs border border-slate-800 shadow-inner flex flex-col gap-1">
+                        <span className="text-slate-500 text-[10px] uppercase font-bold tracking-wider">Hugging Face CLI</span>
+                        <code className="text-slate-100 font-semibold select-all">hf download {ossModel.tag}</code>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                  <Link
+                    href={`/models/${ossModel.id}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 font-bold text-xs transition-all"
+                  >
+                    Fiche modèle
+                  </Link>
+                </div>
+              </div>
+            </motion.section>
+          ))}
 
           {/* Section mAI-1.5-Light */}
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-cyan-500/30 transition-all duration-300 relative overflow-hidden"
+            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-zinc-700/30 transition-all duration-300 relative overflow-hidden"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start md:items-center gap-5">
@@ -379,7 +451,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.5-light-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -389,7 +461,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.5-light-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}
@@ -440,7 +512,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.5-apex-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -450,7 +522,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.5-apex-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}
@@ -463,7 +535,7 @@ export default function DownloadPage() {
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-indigo-500/30 transition-all duration-300 relative overflow-hidden"
+            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-zinc-700/30 transition-all duration-300 relative overflow-hidden"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start md:items-center gap-5">
@@ -501,7 +573,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.5-opal-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -511,7 +583,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.5-opal-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}
@@ -524,7 +596,7 @@ export default function DownloadPage() {
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-emerald-500/30 transition-all duration-300 relative overflow-hidden"
+            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-zinc-700/30 transition-all duration-300 relative overflow-hidden"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start md:items-center gap-5">
@@ -562,7 +634,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.2-light-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -572,7 +644,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.2-light-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}
@@ -623,7 +695,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.2-apex-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -633,7 +705,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.2-apex-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}
@@ -646,7 +718,7 @@ export default function DownloadPage() {
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-violet-500/30 transition-all duration-300 relative overflow-hidden"
+            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-zinc-700/30 transition-all duration-300 relative overflow-hidden"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start md:items-center gap-5">
@@ -684,7 +756,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.2-opal-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -694,7 +766,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1.2-opal-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}
@@ -707,7 +779,7 @@ export default function DownloadPage() {
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-purple-500/30 transition-all duration-300 relative overflow-hidden"
+            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-zinc-700/30 transition-all duration-300 relative overflow-hidden"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start md:items-center gap-5">
@@ -745,7 +817,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -755,7 +827,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}
@@ -768,7 +840,7 @@ export default function DownloadPage() {
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-blue-500/30 transition-all duration-300 relative overflow-hidden"
+            className="group bg-white/40 backdrop-blur-md border border-white/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl p-6 md:p-8 hover:border-zinc-700/30 transition-all duration-300 relative overflow-hidden"
           >
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex items-start md:items-center gap-5">
@@ -806,7 +878,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 text-white font-bold hover:bg-slate-800 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1-light-ollama" ? (
-                    <><Check className="w-4 h-4 text-emerald-400" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-500" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Ollama</>
                   )}
@@ -816,7 +888,7 @@ export default function DownloadPage() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFD21E] text-slate-900 font-bold hover:bg-yellow-400 transition-all shadow-md text-sm whitespace-nowrap cursor-pointer"
                 >
                   {copiedKey === "mai-1-light-hf" ? (
-                    <><Check className="w-4 h-4 text-emerald-700" />Copié !</>
+                    <><Check className="w-4 h-4 text-zinc-800" />Copié !</>
                   ) : (
                     <><Copy className="w-4 h-4" />Hugging Face</>
                   )}

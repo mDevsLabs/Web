@@ -1,6 +1,13 @@
 "use client";
 
-import { AlertTriangleIcon, PanelLeftIcon, RefreshCwIcon } from "@mdevs/icons";
+import {
+  AlertTriangleIcon,
+  ArrowRightIcon,
+  EyeIcon,
+  Loader2Icon,
+  PanelLeftIcon,
+  RefreshCwIcon,
+} from "@mdevs/icons";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -29,9 +36,16 @@ import { useAgentFlags } from "@/hooks/use-agent-flags";
 import { extractChatIdFromPath, useAgentMode } from "@/hooks/use-agent-mode";
 import { useAgentModels } from "@/hooks/use-agent-models";
 import { useAgentSettings } from "@/hooks/use-agent-settings";
+import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { type ProjectLite, useProjects } from "@/hooks/use-projects";
 import { useSharedDraft } from "@/hooks/use-shared-draft";
-import { AGENT_COMPOSER_ARIA_LABEL } from "@/lib/agent/channel";
+import { useTier } from "@/hooks/use-tier";
+import {
+  AGENT_COMPOSER_ARIA_LABEL,
+  PLAN_COMPOSER_ARIA_LABEL,
+  PLAN_HOME_PLACEHOLDER,
+} from "@/lib/agent/channel";
+import { resolveChatExperience } from "@/lib/agent/mode-gate";
 import { shouldShowAgentHome } from "@/lib/agent/timeline-visibility";
 import type {
   AgentRunRecord,
@@ -50,10 +64,19 @@ import { fetcher } from "@/lib/utils";
 // Enveloppe de l'expérience Agent : le provider d'état de flux est monté ici,
 // une seule fois, pour que le hook de conversation et la timeline partagent le
 // même état.
-export function AgentShell() {
+export function AgentShell({
+  mode = "agent",
+  onBlockedAgentSelect,
+}: {
+  mode?: "agent" | "plan";
+  onBlockedAgentSelect?: () => void;
+} = {}) {
   return (
     <AgentStreamProvider>
-      <AgentShellInner />
+      <AgentShellInner
+        mode={mode}
+        onBlockedAgentSelect={onBlockedAgentSelect}
+      />
     </AgentStreamProvider>
   );
 }
@@ -89,12 +112,22 @@ function toToolActivity(execution: ToolExecutionRecord): AgentToolActivity {
   };
 }
 
-function AgentShellInner() {
+function AgentShellInner({
+  mode,
+  onBlockedAgentSelect,
+}: {
+  mode: "agent" | "plan";
+  onBlockedAgentSelect?: () => void;
+}) {
+  const isPlanMode = mode === "plan";
   const pathname = usePathname();
   const router = useRouter();
   const isNewChat = !extractChatIdFromPath(pathname);
   const { setMode } = useAgentMode();
+  const { isDesktop } = useIsDesktopApp();
+  const { isFree: isSettingsFree, loaded: isSettingsTierLoaded } = useTier();
   const { requestPreserveDraft } = useSharedDraft();
+  const [executingPlan, setExecutingPlan] = useState(false);
 
   const {
     activeAgent,
@@ -105,7 +138,7 @@ function AgentShellInner() {
     setCurrentModelId,
     visibilityType,
   } = useActiveChat();
-  const { flags, channelInfo } = useAgentFlags();
+  const { flags, channelInfo, tier: flagsTier } = useAgentFlags();
   // Le mode Agent remplace tout le contenu de ChatShell, en-tête compris : il
   // porte donc son propre accès à la navigation. Le bouton unique est assez
   // grand pour le doigt sur mobile et compact sur desktop.
@@ -164,7 +197,8 @@ function AgentShellInner() {
     reasoningLevel: null,
     skillId: null,
     skillParams: null,
-    tasksEnabled: false,
+    // En mode Plan, Tâches est activé de base et non désactivable.
+    tasksEnabled: isPlanMode,
     toolMode: "auto",
   });
 
@@ -284,6 +318,7 @@ function AgentShellInner() {
   } = useAgentChat({
     chatId,
     isNewChat,
+    mode,
     modelId: currentModelId,
     onModelResolved: setCurrentModelId,
     visibility: visibilityType,
@@ -341,9 +376,9 @@ function AgentShellInner() {
     }
     hydratedRunIdRef.current = lastRun.id;
     const runUsage = (lastRun as { usage?: AgentRunUsage }).usage ?? {};
-    // Après un refresh, l'option « Tâches » est relue depuis AgentRun : sans
-    // elle, un plan resterait invisible même si l'utilisateur l'avait demandée.
-    const tasksEnabled = lastRun.tasksEnabled === true;
+    // Après un refresh, l'option « Tâches » est relue depuis AgentRun : en mode
+    // Plan, elle reste toujours active.
+    const tasksEnabled = isPlanMode || lastRun.tasksEnabled === true;
     reset({
       artifacts: [],
       plan: tasksEnabled ? (lastRun.plan ?? null) : null,
@@ -376,7 +411,7 @@ function AgentShellInner() {
         .filter((execution) => execution.runId === lastRun.id)
         .map(toToolActivity),
     });
-  }, [history, isRunning, reset, state.run]);
+  }, [history, isPlanMode, isRunning, reset, state.run]);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const scrollKey = `${messages.length}:${state.steps.length}`;
@@ -399,18 +434,76 @@ function AgentShellInner() {
   );
 
   const handleOptionsChange = (patch: Partial<AgentRequestOptions>) => {
-    setOptions((current) => ({ ...current, ...patch }));
+    setOptions((current) => ({
+      ...current,
+      ...patch,
+      ...(isPlanMode
+        ? {
+            audioEnabled: false,
+            imageEnabled: false,
+            memoryEnabled: false,
+            tasksEnabled: true,
+          }
+        : {}),
+    }));
   };
 
   const handleSubmit = (payload: AgentComposerSubmit) => {
-    setOptions(payload.options);
+    const nextOptions: AgentRequestOptions = isPlanMode
+      ? {
+          ...payload.options,
+          audioEnabled: false,
+          imageEnabled: false,
+          memoryEnabled: false,
+          tasksEnabled: true,
+        }
+      : payload.options;
+    setOptions(nextOptions);
     sendTask({
       attachments: payload.attachments,
-      options: payload.options,
+      options: nextOptions,
       resumeFromRunId: resumeFromRunId ?? undefined,
       text: payload.text,
     });
     setResumeFromRunId(null);
+  };
+
+  const handleExecutePlanInAgent = async () => {
+    if (!isPlanMode || isNewChat || isRunning || executingPlan) {
+      return;
+    }
+    setExecutingPlan(true);
+    try {
+      const res = await fetch(`/api/chats/${chatId}/execute-plan`, {
+        body: JSON.stringify({
+          runtime: isDesktop ? "local" : "cloud",
+        }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
+      if (!res.ok) {
+        const payload = await res.json().catch(() => null);
+        if (payload?.code === "plan_required" && onBlockedAgentSelect) {
+          onBlockedAgentSelect();
+          return;
+        }
+        throw new Error(
+          payload?.message ?? "Impossible de lancer l'exécution dans Agent."
+        );
+      }
+      const data = (await res.json()) as { agentChatId: string };
+      setMode("agent");
+      toast.success("Conversation Agent créée avec le plan injecté.");
+      router.push(pagePath(`/chat/${data.agentChatId}`));
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Impossible de basculer ce plan vers Agent."
+      );
+    } finally {
+      setExecutingPlan(false);
+    }
   };
 
   const handleRetryLastTurn = () => {
@@ -508,6 +601,7 @@ function AgentShellInner() {
         defaultReasoningLevel={defaultReasoningLevel}
         flags={flags}
         isRunning={isRunning}
+        mode={mode}
         modelId={currentModelId}
         modelIsCompatible={currentModelIsAgentCompatible || !currentEntry}
         models={models}
@@ -540,7 +634,11 @@ function AgentShellInner() {
         onSubmit={handleSubmit}
         options={options}
         placeholder={
-          showHome ? undefined : "Précisez, ajustez ou poursuivez la tâche"
+          showHome
+            ? isPlanMode
+              ? PLAN_HOME_PLACEHOLDER
+              : undefined
+            : "Précisez, ajustez ou poursuivez la tâche"
         }
         project={project}
       />
@@ -572,6 +670,12 @@ function AgentShellInner() {
         </Button>
 
         <div className="flex items-center gap-2">
+          {isPlanMode ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-medium text-info">
+              <EyeIcon className="size-3.5" />
+              Plan · Lecture seule
+            </span>
+          ) : null}
           <AgentChannelBadge channel={channelInfo.channel} />
         </div>
       </header>
@@ -579,7 +683,9 @@ function AgentShellInner() {
       <div className="flex min-h-0 flex-1 flex-col">
         <div
           aria-busy={isRunning}
-          aria-label={AGENT_COMPOSER_ARIA_LABEL}
+          aria-label={
+            isPlanMode ? PLAN_COMPOSER_ARIA_LABEL : AGENT_COMPOSER_ARIA_LABEL
+          }
           className="min-h-0 flex-1 overflow-y-auto"
           ref={scrollRef}
         >
@@ -648,6 +754,31 @@ function AgentShellInner() {
                     runId={state.run?.runId ?? ""}
                   />
                 ) : null}
+                {isPlanMode &&
+                !isNewChat &&
+                !isRunning &&
+                messages.some((message) => message.role === "assistant") ? (
+                  <div className="flex justify-end">
+                    <Button
+                      disabled={executingPlan}
+                      onClick={handleExecutePlanInAgent}
+                      size="sm"
+                      type="button"
+                    >
+                      {executingPlan ? (
+                        <>
+                          <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+                          Création du fil Agent…
+                        </>
+                      ) : (
+                        <>
+                          Exécuter ce plan dans Agent
+                          <ArrowRightIcon className="ml-1.5 size-3.5" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                ) : null}
                 {messages.map((message, index) => (
                   <PreviewMessage
                     addToolApprovalResponse={addToolApprovalResponse}
@@ -711,25 +842,44 @@ function AgentShellInner() {
                 capabilities={capabilities}
                 flags={flags}
                 isRunning={isRunning}
+                mode={mode}
                 modelCompatibilityKnown={Boolean(currentEntry)}
                 modelId={currentModelId}
                 modelIsCompatible={currentModelIsAgentCompatible}
                 models={models}
                 modeSwitcher={
                   <HomeModeSwitcher
-                    mode="agent"
+                    mode={mode}
+                    onBlockedAgentSelect={onBlockedAgentSelect}
                     onModeChange={(next) => {
+                      const knownTier =
+                        flagsTier ??
+                        (isSettingsTierLoaded
+                          ? isSettingsFree
+                            ? "free"
+                            : "paid"
+                          : null);
+                      const probe = resolveChatExperience({
+                        agentEnabled: flags["agent.enabled"],
+                        isDesktop,
+                        mode: next,
+                        tier: knownTier,
+                      });
+                      if (probe.status === "blocked") {
+                        onBlockedAgentSelect?.();
+                        return;
+                      }
                       // Le `router.push("/")` ci-dessous change de `chatId`,
                       // ce qui déclencherait les deux effets de purge du
                       // brouillon. On le déclare à l'avance : ce changement de
                       // `chatId` est une bascule de mode, pas un changement de
                       // conversation, et le prompt saisi doit survivre au
                       // retour en mode Chat. Voir hooks/use-shared-draft.tsx.
-                      if (next === "chat" && !isNewChat) {
+                      if (!isNewChat && next !== mode) {
                         requestPreserveDraft();
                       }
                       setMode(next);
-                      if (next === "chat" && !isNewChat) {
+                      if (!isNewChat && next !== mode) {
                         router.push("/");
                       }
                     }}

@@ -248,17 +248,31 @@ describe("module support partagé — transitions et suppression", () => {
     );
   });
 
-  it("supprime pour le propriétaire et remonte les clés de fichiers", async () => {
-    const service = serviceFor(OWNER, (text) => {
-      if (text.includes("FROM support_tickets WHERE id")) return [ticketRow()];
-      if (text.includes("FROM support_ticket_attachments")) {
-        return [{ file_key: "k1", file_url: "u1" }];
-      }
-      return [];
-    });
+  it("supprime pour le propriétaire, inscrit une tombstone durable et remonte les clés de fichiers", async () => {
+    const calls: string[] = [];
+    const service = serviceFor(
+      OWNER,
+      (text) => {
+        if (text.includes("FROM support_tickets WHERE id"))
+          return [ticketRow()];
+        if (text.includes("FROM support_ticket_attachments")) {
+          return [{ file_key: "k1", file_url: "u1" }];
+        }
+        return [];
+      },
+      calls
+    );
 
     const result = await service.deleteTicket({ ticketId: "t1" });
     expect(result).toMatchObject({ purgedFileKeys: ["k1"], success: true });
+    const tombstoneIdx = calls.findIndex((c) =>
+      c.includes("INSERT INTO support_storage_tombstones")
+    );
+    const deleteTicketIdx = calls.findIndex((c) =>
+      c.includes("DELETE FROM support_tickets")
+    );
+    expect(tombstoneIdx).toBeGreaterThanOrEqual(0);
+    expect(deleteTicketIdx).toBeGreaterThan(tombstoneIdx);
   });
 
   it("refuse l'archivage par un autre utilisateur", async () => {

@@ -5,7 +5,7 @@ import {
   resolveModelConflicts,
   type SqlClient,
   type StoredSyncModel,
-} from "../../scripts/openrouter-models";
+} from "@/lib/ai/openrouter-models";
 
 function storedRow(
   overrides: Record<string, unknown> = {},

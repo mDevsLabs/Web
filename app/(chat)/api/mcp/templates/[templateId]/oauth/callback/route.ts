@@ -8,6 +8,7 @@ import {
   getUserMcpPrefs,
   updateMcpServer,
 } from "@/lib/db/queries";
+import { isUniqueViolationError } from "@/lib/errors";
 import { internalUrl } from "@/lib/integrations/redirect";
 import { mcpServerToConfig } from "@/lib/mcp/chat-tools";
 import { fetchMcpTools } from "@/lib/mcp/client";
@@ -74,15 +75,6 @@ function rejectForbidden(request: NextRequest, message: string): NextResponse {
   );
   clearOAuthCookie(request, response);
   return response;
-}
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: unknown }).code === "23505"
-  );
 }
 
 /**
@@ -272,7 +264,7 @@ export async function GET(
           userId: canonicalUserId,
         });
       } catch (error) {
-        if (isUniqueViolation(error)) {
+        if (isUniqueViolationError(error)) {
           server = await getMcpServerByTemplateId({
             templateId: template.id,
             userId: canonicalUserId,

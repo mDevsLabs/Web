@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractMaiReasoning } from "../../vibe-mai-reasoning";
+import { extractMaiReasoning } from "../../lib/vibe/server/api/backend/vibe-mai-reasoning";
 
 describe("réflexion Vibe", () => {
   it("lit le champ reasoning direct", () => {

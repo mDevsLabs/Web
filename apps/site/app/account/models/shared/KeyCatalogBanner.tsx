@@ -17,14 +17,14 @@ export function KeyCatalogBanner({
 }: KeyCatalogBannerProps) {
   if (availableKeys.length > 0) {
     return (
-      <div className="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-purple-900 font-medium">
+      <div className="p-3.5 rounded-2xl bg-zinc-50/70 border border-zinc-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-zinc-900 font-medium">
         <div className="flex items-center gap-2">
-          <KeyRound className="w-4 h-4 text-purple-600 shrink-0" />
+          <KeyRound className="w-4 h-4 text-zinc-900 shrink-0" />
           <span className="font-bold">Clé pour le catalogue :</span>
           <select
             value={activeKeyRef || ""}
             onChange={(event) => onSelect(event.target.value)}
-            className="rounded-xl border border-purple-200 bg-white px-2.5 py-1.5 font-mono text-[11px] font-bold text-purple-800"
+            className="rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 font-mono text-[11px] font-bold text-zinc-900"
           >
             <option value="">Consultation publique (Free)</option>
             {availableKeys.map((key) => (
@@ -34,7 +34,7 @@ export function KeyCatalogBanner({
             ))}
           </select>
         </div>
-        <Link href="/account/keys" className="text-purple-600 hover:text-purple-700 font-bold hover:underline">
+        <Link href="/account/keys" className="text-zinc-900 hover:text-zinc-800 font-bold hover:underline">
           Gérer les clés →
         </Link>
       </div>

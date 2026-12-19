@@ -11,16 +11,24 @@ const cellKey = (x: number, z: number) => (x + GRID_OFFSET) * GRID_STRIDE + (z +
 
 type GridCacheEntry = {
   len: number;
+  version: number;
   grid: Map<number, Box[]>;
-  marks: Map<Box, number>;
+  marks: WeakMap<Box, number>;
   token: number;
 };
 
 const cache = new WeakMap<Box[], GridCacheEntry>();
+const arrayVersions = new WeakMap<Box[], number>();
+
+/** BL-40 : à appeler après mutation d'une boîte à longueur constante pour invalider la grille. */
+export function invalidateSpatialGrid(boxes: Box[]): void {
+  arrayVersions.set(boxes, (arrayVersions.get(boxes) ?? 0) + 1);
+}
 
 function indexEntry(boxes: Box[]): GridCacheEntry {
+  const version = arrayVersions.get(boxes) ?? 0;
   let entry = cache.get(boxes);
-  if (entry && entry.len === boxes.length) return entry;
+  if (entry && entry.len === boxes.length && entry.version === version) return entry;
   const grid = new Map<number, Box[]>();
   for (let i = 0; i < boxes.length; i++) {
     const b = boxes[i];
@@ -55,7 +63,7 @@ function indexEntry(boxes: Box[]): GridCacheEntry {
       }
     }
   }
-  entry = { len: boxes.length, grid, marks: new Map(), token: 1 };
+  entry = { len: boxes.length, version, grid, marks: new WeakMap(), token: 1 };
   cache.set(boxes, entry);
   return entry;
 }
@@ -149,10 +157,11 @@ export function someRayBox<T extends Box>(
 // Maps are immutable after creation; small transient collider lists remain uncached.
 export function nearBoxes<T extends Box>(boxes: T[], p: Vec2, r = 1, out?: T[]): T[] {
   if (boxes.length < 80) {
-    if (!out) return boxes;
-    out.length = 0;
-    for (let i = 0; i < boxes.length; i++) out.push(boxes[i]);
-    return out;
+    // BL-40 : renvoie toujours une copie/tampon pour empêcher la corruption de l'original.
+    const dst = out ?? ([] as T[]);
+    dst.length = 0;
+    for (let i = 0; i < boxes.length; i++) dst.push(boxes[i]);
+    return dst;
   }
   const entry = indexEntry(boxes);
   const token = ++entry.token;

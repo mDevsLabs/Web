@@ -792,7 +792,7 @@ export function PreferencesTab() {
               className="text-xs font-medium cursor-pointer"
               htmlFor="prefs-custom-instructions-switch"
             >
-              Activé
+              {customEnabled ? "Activé" : "Désactivé"}
             </Label>
           </div>
         </div>

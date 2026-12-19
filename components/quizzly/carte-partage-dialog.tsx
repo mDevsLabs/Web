@@ -37,6 +37,7 @@ export function CartePartageDialog() {
     const records = statistiques.records;
     return {
       avatarUrl: resume.avatarUrl,
+      customShopItems: resume.customShopItems,
       displayName: resume.displayName,
       equippedBadge: resume.equippedBadge ?? null,
       equippedTitle: resume.equippedTitle ?? null,

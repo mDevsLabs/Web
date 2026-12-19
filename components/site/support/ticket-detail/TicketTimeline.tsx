@@ -56,7 +56,7 @@ export function TicketTimeline({
                 <span className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-4 py-1.5 text-xs font-medium text-slate-600">
                   <Sparkles
                     aria-hidden="true"
-                    className="h-3 w-3 text-purple-600"
+                    className="h-3 w-3 text-zinc-900"
                   />
                   {message.message} • {formatDisplayTime(message.created_at)}
                 </span>
@@ -66,13 +66,13 @@ export function TicketTimeline({
           const isCurrentUser = isCurrentUserMessage(message, user);
           return (
             <div
-              className={`rounded-3xl border p-5 sm:p-6 ${isFromAdmin ? "border-purple-200 bg-gradient-to-br from-purple-50/80 to-indigo-50/40 shadow-2xs" : isOriginalPost ? "border-slate-200 bg-white shadow-2xs" : isCurrentUser ? "border-slate-200 bg-slate-50/80" : "border-slate-200 bg-white"}`}
+              className={`rounded-3xl border p-5 sm:p-6 ${isFromAdmin ? "border-zinc-200 bg-gradient-to-br from-zinc-50/80 to-zinc-50/40 shadow-2xs" : isOriginalPost ? "border-slate-200 bg-white shadow-2xs" : isCurrentUser ? "border-slate-200 bg-slate-50/80" : "border-slate-200 bg-white"}`}
               key={message.id || index}
             >
               <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div
-                    className={`flex h-9 w-9 items-center justify-center rounded-2xl text-xs font-bold shadow-2xs ${isFromAdmin ? "bg-gradient-to-br from-purple-600 to-indigo-600 text-white" : "bg-slate-200 text-slate-700"}`}
+                    className={`flex h-9 w-9 items-center justify-center rounded-2xl text-xs font-bold shadow-2xs ${isFromAdmin ? "bg-gradient-to-br from-zinc-900 to-zinc-900 text-white" : "bg-slate-200 text-slate-700"}`}
                   >
                     {isFromAdmin ? (
                       <ShieldCheck aria-hidden="true" className="h-5 w-5" />
@@ -86,7 +86,7 @@ export function TicketTimeline({
                         {isFromAdmin ? "mAI" : message.sender_name}
                       </span>
                       {isFromAdmin ? (
-                        <span className="rounded-md bg-purple-600 px-2 py-0.5 text-[10px] font-black uppercase text-white">
+                        <span className="rounded-md bg-zinc-900 px-2 py-0.5 text-[10px] font-black uppercase text-white">
                           mAI • Assistance
                         </span>
                       ) : null}
@@ -132,7 +132,7 @@ export function TicketTimeline({
                 <div className="ml-12 mt-3 grid grid-cols-2 gap-2">
                   {message.attachments.map((attachment: SupportAttachment) => (
                     <a
-                      className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 text-xs hover:border-purple-200"
+                      className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 text-xs hover:border-zinc-200"
                       href={attachment.file_url}
                       key={attachment.id}
                       rel="noreferrer"
@@ -141,7 +141,7 @@ export function TicketTimeline({
                       {attachment.mime_type.startsWith("image/") ? (
                         <ImageIcon
                           aria-hidden="true"
-                          className="h-4 w-4 text-purple-600"
+                          className="h-4 w-4 text-zinc-900"
                         />
                       ) : (
                         <FileText

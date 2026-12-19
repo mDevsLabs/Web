@@ -25,9 +25,12 @@ import {
 } from "@mdevs/icons";
 import Image from "next/image";
 import type React from "react";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 import type { AppKey } from "@/lib/apps/catalog";
-import { APP_MENU_ORDER } from "@/lib/apps/catalog";
+import { APP_CATALOG, APP_MENU_ORDER } from "@/lib/apps/catalog";
 import { cn } from "@/lib/utils";
 
 function VibeGlyph({ className }: { className?: string }) {
@@ -79,23 +82,12 @@ export type AppMenuItemsProps = {
 
 export function AppMenuItems({
   currentApp,
-  isDesktop,
   isAuthenticated,
   onSelectApp,
 }: AppMenuItemsProps) {
   return (
     <>
-      {APP_MENU_ORDER.filter((item) => {
-        // Hors de l'application de bureau mAI Desktop, mAI Code et mAI CLI ne
-        // sont pas disponibles en fenêtre native / PTY local : on les masque.
-        if (
-          !isDesktop &&
-          (item.entry.key === "code" || item.entry.key === "cli")
-        ) {
-          return false;
-        }
-        return true;
-      }).map((item) => {
+      {APP_MENU_ORDER.map((item) => {
         const entry = item.entry;
         const isCurrent = currentApp === entry.key;
         const AppGlyph = APP_MENU_ICONS[entry.key];
@@ -147,6 +139,17 @@ export function AppMenuItems({
           </DropdownMenuItem>
         );
       })}
+      <DropdownMenuSeparator />
+      <DropdownMenuItem
+        asChild
+        className="cursor-pointer rounded-lg"
+        onSelect={() => onSelectApp("site", APP_CATALOG.site.path)}
+      >
+        <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-muted-foreground">
+          <GlobeIcon className="size-3.5 shrink-0" />
+          <span className="text-xs font-medium">Site officiel mAI</span>
+        </div>
+      </DropdownMenuItem>
     </>
   );
 }

@@ -1,12 +1,9 @@
 /**
  * Coût bcrypt UNIQUE du produit.
  *
- * Pourquoi ce module : `lib/auth/server-auth.ts` hachait à 10 tandis que le
- * backend Deno (`config.ts`) et `lib/vibe/server/api/backend/config.ts`
- * hachaient à 12. Un mot de passe créé côté Next était donc plus faible que
- * celui créé côté backend, sans qu'aucune erreur ne le signale. Toute écriture
- * de mot de passe côté Next doit passer par cette constante ; seul
- * `config.ts` (runtime Deno, hors bundle Next) en garde une copie miroir.
+ * Pourquoi ce module : `lib/auth/server-auth.ts` et
+ * `lib/vibe/server/api/backend/config.ts` doivent hacher au même coût bcrypt.
+ * Toute écriture de mot de passe doit passer par cette constante.
  */
 import { TIMING_EQUALIZER_HASH } from "./safe-bcrypt";
 

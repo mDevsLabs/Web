@@ -23,44 +23,26 @@ describe("Blackline dans le catalogue des applications", () => {
     expect(isAppKey("blackline")).toBe(true);
   });
 
-  it("apparaît dans l'ordre d'affichage après mAI Code et mAI CLI", () => {
+  it("apparaît dans l'ordre canonique des espaces", () => {
     const cles = APP_ORDER.map((entree) => entree.key);
-    expect(cles).toEqual([
-      "mai",
-      "site",
-      "vibe",
-      "code",
-      "cli",
-      "blackline",
-      "quizzly",
-    ]);
+    expect(cles).toEqual(["mai", "vibe", "blackline", "quizzly", "site"]);
   });
 
-  it("est affichée après mAI Code et mAI CLI dans le menu des applications", () => {
+  it("est affichée dans le menu des espaces principaux entre Vibe et Quizzly", () => {
     const ordreMenu = APP_MENU_ORDER.map((entree) => entree.entry.key);
-    expect(ordreMenu).toEqual([
-      "mai",
-      "site",
-      "vibe",
-      "code",
-      "cli",
-      "blackline",
-      "quizzly",
-    ]);
+    expect(ordreMenu).toEqual(["mai", "vibe", "blackline", "quizzly"]);
 
-    const positionCode = ordreMenu.indexOf("code");
-    const positionCli = ordreMenu.indexOf("cli");
+    const positionVibe = ordreMenu.indexOf("vibe");
     const positionBlackline = ordreMenu.indexOf("blackline");
     const positionQuizzly = ordreMenu.indexOf("quizzly");
-    expect(positionCode).toBeGreaterThan(-1);
-    expect(positionCli).toBeGreaterThan(positionCode);
-    expect(positionBlackline).toBeGreaterThan(positionCli);
+    expect(positionVibe).toBeGreaterThan(-1);
+    expect(positionBlackline).toBeGreaterThan(positionVibe);
     expect(positionQuizzly).toBeGreaterThan(positionBlackline);
   });
 
-  it("expose toutes les applications du catalogue dans le menu", () => {
+  it("expose les 4 espaces principaux dans le menu", () => {
     const appsDuMenu = APP_MENU_ORDER.map((entree) => entree.entry.key);
-    for (const key of APP_KEYS) {
+    for (const key of ["mai", "vibe", "blackline", "quizzly"]) {
       expect(appsDuMenu).toContain(key);
     }
   });
@@ -102,7 +84,6 @@ describe("Blackline dans le catalogue des applications", () => {
     // c'est le préfixe le plus long qui gagne, et `/blackline` est court.
     expect(appKeyFromPath("/site")).toBe("site");
     expect(appKeyFromPath("/vibe")).toBe("vibe");
-    expect(appKeyFromPath("/coder")).toBe("code");
     expect(appKeyFromPath("/settings")).toBe("mai");
   });
 });

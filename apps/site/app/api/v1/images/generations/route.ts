@@ -2,7 +2,10 @@ import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { authenticateOpenAIRequest } from "@/lib/openai-auth";
 import { neon } from "@neondatabase/serverless";
-import { getTierDailyImageLimit, getTierImageRequestCost } from "@/lib/tiers";
+import {
+  getTierImageRequestCost,
+  resolveEffectiveDailyImageLimit,
+} from "@/lib/tiers";
 import { getCometApiKey } from "@/lib/comet";
 import { recordApiLog } from "@/lib/api-key-manager";
 
@@ -100,8 +103,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Réservation atomique du quota journalier (Plus: 10/j, Pro: 20/j, Max: 35/j)
-    const dailyLimit = getTierDailyImageLimit(userPlan);
+    // 3. Réservation atomique du quota journalier (base forfait + boosts actifs, C-20)
+    const dailyLimit = await resolveEffectiveDailyImageLimit(sql, userId, userPlan);
     const requestCost = getTierImageRequestCost(userPlan);
 
     const reserved = await sql`

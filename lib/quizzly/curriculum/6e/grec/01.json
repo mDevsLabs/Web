@@ -1,2338 +1,2380 @@
 {
+  "flashcards": [
+    {
+      "answer": "χαῖρε / χαίρετε",
+      "hint": "Χαῖρε et χαίρετε accueillent une ou plusieurs personnes ; ἀντίο sert plutôt à prendre congé.",
+      "id": "6e-grec-01-fc-1",
+      "question": "Quels mots grecs anciens servent à saluer quelqu'un ?"
+    },
+    {
+      "answer": "χαίρετε / χαίρετε et χαῖρε au même groupe",
+      "hint": "Χαίρετε est la forme plurielle ; χαῖρε reste possible mais vise une personne.",
+      "id": "6e-grec-01-fc-2",
+      "question": "Quelles formes conviennent pour saluer plusieurs Grecs ?"
+    },
+    {
+      "answer": "ὄνομά μοι ἐστίν… / ὄνομα avec un nom propre",
+      "hint": "La tournure « mon nom est… » et le mot ὄνομα servent à la présentation.",
+      "id": "6e-grec-01-fc-3",
+      "question": "Quels éléments aident à se présenter en grec ancien ?"
+    },
+    {
+      "answer": "τί ὄνομά σοι ἐστίν ; / τίς εἶ ; (qui es-tu ?)",
+      "hint": "Demander le nom ou « qui es-tu » mène à l'identité.",
+      "id": "6e-grec-01-fc-4",
+      "question": "Quelles questions permettent de demander un nom en grec ?"
+    }
+  ],
   "id": "6e-grec-01",
-  "year": "6e",
-  "subject": "grec",
-  "title": "Découvrir le grec ancien",
   "order": 1,
+  "subject": "grec",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre la lettre rho (ρ = r) avec un p latin, ou upsilon / chi (χ).",
+      "Oublier l'article défini qui précise à lui seul le genre, le nombre et le cas du groupe."
+    ],
+    "formulaOrRule": "Articles nominatifs : ὁ (masc.), ἡ (fém.), τό (neutre) | Pl. οἱ, αἱ, τά",
+    "keyPoints": [
+      "L'alphabet grec compte 24 lettres (de α à ω) indispensables aussi en mathématiques et en sciences.",
+      "Les 3 genres (masculin, féminin, neutre) se déclinent selon 5 cas principaux.",
+      "L'esprit rude (῾) se prononce comme un léger « h » et donne souvent un h- en français (ὁδός, ὕδωρ)."
+    ],
+    "mnemonic": "L'article grec (ὁ, ἡ, τό) est ton meilleur allié pour repérer le cas !",
+    "summary": "Maîtrise de l'alphabet grec ancien, esprits, déclinaison de l'article et racines étymologiques.",
+    "title": "Alphabet, Esprits & Articles en Grec ancien"
+  },
+  "title": "Découvrir le grec ancien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Saluer et se présenter",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Premiers saluts",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots grecs anciens servent à saluer quelqu'un ?",
-              "options": ["χαῖρε", "ἀντίο", "χαίρετε", "βιβλίον"],
               "correctAnswers": [0, 2],
-              "explanation": "Χαῖρε et χαίρετε accueillent une ou plusieurs personnes ; ἀντίο sert plutôt à prendre congé."
+              "explanation": "Χαῖρε et χαίρετε accueillent une ou plusieurs personnes ; ἀντίο sert plutôt à prendre congé.",
+              "id": "q1",
+              "options": ["χαῖρε", "ἀντίο", "χαίρετε", "βιβλίον"],
+              "question": "Quels mots grecs anciens servent à saluer quelqu'un ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Χαῖρε est la forme du singulier pour une personne.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "À combien de personnes s'adresse χαῖρε ?",
               "options": [
                 "Une seule",
                 "Exactement deux",
                 "Trois minimum",
                 "Un groupe anonyme"
               ],
-              "correctAnswers": [0],
-              "explanation": "Χαῖρε est la forme du singulier pour une personne."
+              "question": "À combien de personnes s'adresse χαῖρε ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La racine χαίρ- évoque la joie ; la formule est une salutation amicale.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Que signifie littéralement χαῖρε ?",
               "options": [
                 "Réjouis-toi",
                 "Va-t'en",
                 "Je m'appelle",
                 "Bon appétit"
               ],
-              "correctAnswers": [0],
-              "explanation": "La racine χαίρ- évoque la joie ; la formule est une salutation amicale."
+              "question": "Que signifie littéralement χαῖρε ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le -τε marque le pluriel de l'impératif : χαίρετε.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Comment saluer plusieurs personnes en grec ancien courant ?",
               "options": ["χαίρετε", "χαῖρε", "ἔρρωσο", "γράφω"],
-              "correctAnswers": [0],
-              "explanation": "Le -τε marque le pluriel de l'impératif : χαίρετε."
+              "question": "Comment saluer plusieurs personnes en grec ancien courant ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ces lettres appartiennent à l'alphabet grec.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Quelle langue utilise l'alphabet dont χαῖρε est écrit ?",
               "options": [
                 "Grec ancien",
                 "Latin seul",
                 "Arabe classique",
                 "Chinois mandarin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ces lettres appartiennent à l'alphabet grec."
+              "question": "Quelle langue utilise l'alphabet dont χαῖρε est écrit ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Athènes, Sparte et les cités ioniennes utilisaient le grec.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Dans quelle région antique parlait-on surtout grec ?",
               "options": [
                 "Grèce et côtes de la mer Égée",
                 "Scandinavie",
                 "Amazonie",
                 "Himalaya"
               ],
-              "correctAnswers": [0],
-              "explanation": "Athènes, Sparte et les cités ioniennes utilisaient le grec."
+              "question": "Dans quelle région antique parlait-on surtout grec ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est une formule d'accueil, pas une présentation.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un élève de 6e qui dit χαῖρε à son professeur…",
               "options": [
                 "L'accueille en grec ancien",
                 "Lui demande son nom",
                 "Compte jusqu'à dix",
                 "Décrit l'alphabet"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est une formule d'accueil, pas une présentation."
+              "question": "Un élève de 6e qui dit χαῖρε à son professeur…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le mot commence par chi, noté χ.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle lettre grecque commence le mot χαῖρε ?",
               "options": ["χ (chi)", "ξ (xi)", "ψ (psi)", "ω (omega)"],
-              "correctAnswers": [0],
-              "explanation": "Le mot commence par chi, noté χ."
+              "question": "Quelle lettre grecque commence le mot χαῖρε ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les salutations ouvrent l'échange oral ou écrit.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Saluer en grec ancien, c'est surtout…",
               "options": [
                 "Ouvrir une conversation",
                 "Raconter une bataille",
                 "Mesurer un champ",
                 "Peindre un vase"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les salutations ouvrent l'échange oral ou écrit."
+              "question": "Saluer en grec ancien, c'est surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'épopée et le théâtre athénien sont en grec ancien.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Le grec ancien est la langue de…",
               "options": [
                 "Homère et des tragédies d'Athènes",
                 "Shakespeare",
                 "Cervantes",
                 "Goethe seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'épopée et le théâtre athénien sont en grec ancien."
+              "question": "Le grec ancien est la langue de…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Premiers saluts"
         },
         {
           "id": "q02",
-          "title": "Saluer au pluriel",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "Χαίρετε est la forme plurielle ; χαῖρε reste possible mais vise une personne.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes conviennent pour saluer plusieurs Grecs ?",
               "options": [
                 "χαίρετε",
                 "χαῖρε",
                 "χαίρουσιν seul comme bonjour",
                 "χαίρετε et χαῖρε au même groupe"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Χαίρετε est la forme plurielle ; χαῖρε reste possible mais vise une personne."
+              "question": "Quelles formes conviennent pour saluer plusieurs Grecs ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "-τε s'adresse à plusieurs interlocuteurs.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le suffixe -τε indique…",
               "options": [
                 "Le pluriel de l'impératif",
                 "Le passé",
                 "Le futur",
                 "Le négatif"
               ],
-              "correctAnswers": [0],
-              "explanation": "-τε s'adresse à plusieurs interlocuteurs."
+              "question": "Le suffixe -τε indique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le pluriel χαίρετε couvre le groupe.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Devant trois amis, la formule la plus adaptée est…",
               "options": ["χαίρετε", "χαῖρε", "ἀντίο", "ὄνομα"],
-              "correctAnswers": [0],
-              "explanation": "Le pluriel χαίρετε couvre le groupe."
+              "question": "Devant trois amis, la formule la plus adaptée est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On garde le son kh du chi et le e bref final.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Χαίρετε se prononce approximativement…",
               "options": ["khaí-re-te", "sal-ve", "bon-jour", "a-deu"],
-              "correctAnswers": [0],
-              "explanation": "On garde le son kh du chi et le e bref final."
+              "question": "Χαίρετε se prononce approximativement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Παῖδες signifie « enfants » ; la salutation plurielle est naturelle.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Dans une classe, le professeur peut dire aux élèves…",
               "options": [
                 "χαίρετε, παῖδες",
                 "βιβλίον μόνον",
                 "νίκη πάντων",
                 "θάλαττα μόνη"
               ],
-              "correctAnswers": [0],
-              "explanation": "Παῖδες signifie « enfants » ; la salutation plurielle est naturelle."
+              "question": "Dans une classe, le professeur peut dire aux élèves…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le singulier peut viser un représentant du groupe, mais χαίρετε est plus clair.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Choisir χαῖρε pour dix personnes est…",
               "options": [
                 "Possible mais moins précis que χαίρετε",
                 "Impossible en grec",
                 "Une insulte",
                 "Un adieu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le singulier peut viser un représentant du groupe, mais χαίρετε est plus clair."
+              "question": "Choisir χαῖρε pour dix personnes est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Même racine, marque du nombre différente.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Quelle paire singulier / pluriel est correcte pour saluer ?",
               "options": [
                 "χαῖρε / χαίρετε",
                 "χαίρετε / χαῖρε seul",
                 "ἀντίο / χαῖρε",
                 "γράφω / πίνω"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même racine, marque du nombre différente."
+              "question": "Quelle paire singulier / pluriel est correcte pour saluer ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La politesse orale faisait partie de la vie citadine.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Les Athéniens saluaient souvent en…",
               "options": [
                 "Rencontrant un proche ou un hôte",
                 "Pendant une éclipse seule",
                 "Sans jamais parler",
                 "Uniquement par écrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "La politesse orale faisait partie de la vie citadine."
+              "question": "Les Athéniens saluaient souvent en…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est l'impératif de χαίρω « je me réjouis ».",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le mot χαίρετε est…",
               "options": [
                 "Un verbe à l'impératif pluriel",
                 "Un nom neutre",
                 "Une préposition",
                 "Un nombre cardinal"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est l'impératif de χαίρω « je me réjouis »."
+              "question": "Le mot χαίρετε est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La salutation précède l'échange utile.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Après χαίρετε, on peut…",
               "options": [
                 "Se présenter ou poser une question",
                 "Fermer le livre obligatoirement",
                 "Changer d'alphabet",
                 "Oublier le grec"
               ],
-              "correctAnswers": [0],
-              "explanation": "La salutation précède l'échange utile."
+              "question": "Après χαίρετε, on peut…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Saluer au pluriel"
         },
         {
           "id": "q03",
-          "title": "Se présenter",
           "questions": [
             {
+              "correctAnswers": [0, 3],
+              "explanation": "La tournure « mon nom est… » et le mot ὄνομα servent à la présentation.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments aident à se présenter en grec ancien ?",
               "options": [
                 "ὄνομά μοι ἐστίν…",
                 "ἐγώ",
                 "τὸ τεῖχος seul",
                 "ὄνομα avec un nom propre"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "La tournure « mon nom est… » et le mot ὄνομα servent à la présentation."
+              "question": "Quels éléments aident à se présenter en grec ancien ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ὄνομα désigne le nom d'une personne ou d'une chose.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Que signifie ὄνομα ?",
               "options": ["Nom", "Maison", "Guerre", "Mer"],
-              "correctAnswers": [0],
-              "explanation": "Ὄνομα désigne le nom d'une personne ou d'une chose."
+              "question": "Que signifie ὄνομα ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ἐγώ est le pronom personnel « je ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ἐγώ signifie…",
               "options": ["Je", "Tu", "Nous", "Ils"],
-              "correctAnswers": [0],
-              "explanation": "Ἐγώ est le pronom personnel « je »."
+              "question": "Ἐγώ signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La formule avec ἐστίν introduit le nom propre.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour dire « je m'appelle Socrate », on peut dire…",
               "options": [
                 "ὄνομά μοι ἐστὶν Σωκράτης",
                 "χαῖρε μόνον",
                 "ἀντίο Σωκράτης",
                 "βιβλίον Σωκράτης"
               ],
-              "correctAnswers": [0],
-              "explanation": "La formule avec ἐστίν introduit le nom propre."
+              "question": "Pour dire « je m'appelle Socrate », on peut dire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Socrate est un philosophe athénien.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Σωκράτης est…",
               "options": [
                 "Un nom propre grec célèbre",
                 "Un verbe",
                 "Une préposition",
                 "Un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Socrate est un philosophe athénien."
+              "question": "Σωκράτης est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est le pronom personnel au datif « à moi ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Μοι dans ὄνομά μοι signifie…",
               "options": [
                 "À moi / pour moi",
                 "De toi",
                 "Sans moi",
                 "Contre eux"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est le pronom personnel au datif « à moi »."
+              "question": "Μοι dans ὄνομά μοι signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ἐστίν signifie « il/elle est » ou « c'est ».",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Ἐστίν est…",
               "options": [
                 "La 3e personne du verbe « être »",
                 "Un adjectif couleur",
                 "Un adverbe de temps",
                 "Une conjonction"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ἐστίν signifie « il/elle est » ou « c'est »."
+              "question": "Ἐστίν est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le nom permet de vous reconnaître dans la conversation.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Se présenter, c'est donner surtout…",
               "options": [
                 "Son identité (nom)",
                 "La météo",
                 "Le prix du blé",
                 "La date du siècle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le nom permet de vous reconnaître dans la conversation."
+              "question": "Se présenter, c'est donner surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Saluer puis se nommer est une suite logique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Après χαῖρε, un étranger poli dira…",
               "options": [
                 "ὄνομά μοι ἐστίν…",
                 "ἀντίο aussitôt",
                 "Rien",
                 "Uniquement un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Saluer puis se nommer est une suite logique."
+              "question": "Après χαῖρε, un étranger poli dira…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les désinences -ος ou -ης sont fréquentes au masculin.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Les noms grecs antiques se terminent souvent en…",
               "options": [
                 "-ος, -ης, -ας pour les hommes",
                 "Toujours -tion",
                 "Toujours -ment",
                 "Jamais de voyelle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les désinences -ος ou -ης sont fréquentes au masculin."
+              "question": "Les noms grecs antiques se terminent souvent en…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Se présenter"
         },
         {
           "id": "q04",
-          "title": "Demander le nom",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Demander le nom ou « qui es-tu » mène à l'identité.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions permettent de demander un nom en grec ?",
               "options": [
                 "τί ὄνομά σοι ἐστίν ;",
                 "τίς εἶ ; (qui es-tu ?)",
                 "πόσος ; (combien ?)",
                 "ποῦ εἶ ; (où es-tu ?)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Demander le nom ou « qui es-tu » mène à l'identité."
+              "question": "Quelles questions permettent de demander un nom en grec ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Τί interroge sur la chose ou l'information.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Τί signifie souvent…",
               "options": ["Quoi / que", "Quand", "Pourquoi toujours", "Jamais"],
-              "correctAnswers": [0],
-              "explanation": "Τί interroge sur la chose ou l'information."
+              "question": "Τί signifie souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Datif de σύ « tu » : « à toi ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Σοι dans τί ὄνομά σοι ἐστίν signifie…",
               "options": ["À toi", "À moi", "De lui", "Sans toi"],
-              "correctAnswers": [0],
-              "explanation": "Datif de σύ « tu » : « à toi »."
+              "question": "Σοι dans τί ὄνομά σοι ἐστίν signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Τίς est « qui » ; εἶ est « tu es ».",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Τίς εἶ ; demande…",
               "options": [
                 "Qui es-tu ?",
                 "Où vas-tu ?",
                 "Combien coûte-t-il ?",
                 "Quelle heure est-il ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Τίς est « qui » ; εἶ est « tu es »."
+              "question": "Τίς εἶ ; demande…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On renvoie la même structure avec μοι.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pour répondre à τί ὄνομά σοι ἐστίν ;, on dit…",
               "options": [
                 "ὄνομά μοι ἐστὶν …",
                 "χαῖρε seulement",
                 "οὔ",
                 "ἀντίο"
               ],
-              "correctAnswers": [0],
-              "explanation": "On renvoie la même structure avec μοι."
+              "question": "Pour répondre à τί ὄνομά σοι ἐστίν ;, on dit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Σύ est le pronom « tu ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Σύ signifie…",
               "options": ["Tu", "Je", "Ils", "Nous"],
-              "correctAnswers": [0],
-              "explanation": "Σύ est le pronom « tu »."
+              "question": "Σύ signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On saluait d'ordinaire avant les questions personnelles.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Demander le nom avant de saluer est…",
               "options": [
                 "Moins poli que saluer d'abord",
                 "Interdit en grec",
                 "Réservé aux rois seuls",
                 "Identique à dire au revoir"
               ],
-              "correctAnswers": [0],
-              "explanation": "On saluait d'ordinaire avant les questions personnelles."
+              "question": "Demander le nom avant de saluer est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les voyageurs étaient accueillis et parfois interrogés.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un marchand athénien pouvait demander l'identité d'un…",
               "options": [
                 "Étranger (ξένος)",
                 "Astre",
                 "Nuage",
                 "Nombre abstrait"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les voyageurs étaient accueillis et parfois interrogés."
+              "question": "Un marchand athénien pouvait demander l'identité d'un…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le ; grec marque la fin d'une question.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le point d'interrogation grec ancien (;) ressemble à…",
               "options": [
                 "Un point-virgule haut",
                 "Un point d'exclamation !",
                 "Deux points :",
                 "Une virgule ,"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le ; grec marque la fin d'une question."
+              "question": "Le point d'interrogation grec ancien (;) ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répéter la question est normal à l'oral.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Si tu ne comprends pas le nom, tu peux redemander…",
               "options": [
                 "τί ὄνομά σοι ἐστίν ; encore",
                 "ἀντίο aussitôt",
                 "Sans réponse",
                 "En latin obligatoirement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répéter la question est normal à l'oral."
+              "question": "Si tu ne comprends pas le nom, tu peux redemander…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Demander le nom"
         },
         {
           "id": "q05",
-          "title": "Politesse et bien-être",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Demander des nouvelles et remercier relèvent de la politesse.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions touchent à la politesse ou au bien-être ?",
               "options": [
                 "εὖ ἔχεις ; (vas-tu bien ?)",
                 "εὐχαριστῶ (merci)",
                 "τὸ τεῖχος",
                 "καλῶς"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Demander des nouvelles et remercier relèvent de la politesse."
+              "question": "Quelles expressions touchent à la politesse ou au bien-être ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Εὖ signifie souvent…",
-              "options": ["Bien", "Mal", "Vite", "Lentement"],
               "correctAnswers": [0],
-              "explanation": "Εὖ est l'adverbe « bien »."
+              "explanation": "Εὖ est l'adverbe « bien ».",
+              "id": "q2",
+              "options": ["Bien", "Mal", "Vite", "Lentement"],
+              "question": "Εὖ signifie souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme du verbe ἔχω à la 2e personne du singulier.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ἔχεις est…",
               "options": [
                 "« tu as / tu te portes » (2e sing.)",
                 "« nous avons »",
                 "« ils ont »",
                 "Un nom"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme du verbe ἔχω à la 2e personne du singulier."
+              "question": "Ἔχεις est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ναί confirme ; εὖ ἔχω indique qu'on se porte bien.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour répondre « oui, je vais bien », on peut dire…",
               "options": ["ναί, εὖ ἔχω", "οὔ, κακῶς", "ἀντίο", "βιβλίον"],
-              "correctAnswers": [0],
-              "explanation": "Ναί confirme ; εὖ ἔχω indique qu'on se porte bien."
+              "question": "Pour répondre « oui, je vais bien », on peut dire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mot usuel pour remercier.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Εὐχαριστῶ signifie…",
               "options": ["Je remercie", "Je pars", "Je combats", "Je dors"],
-              "correctAnswers": [0],
-              "explanation": "Mot usuel pour remercier."
+              "question": "Εὐχαριστῶ signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adverbe lié à καλός « beau, bon ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Καλῶς signifie…",
               "options": ["Bien / de façon belle", "Mal", "Hier", "Demain"],
-              "correctAnswers": [0],
-              "explanation": "Adverbe lié à καλός « beau, bon »."
+              "question": "Καλῶς signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La gratitude faisait partie des échanges sociaux.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Remercier après un service est…",
               "options": [
                 "Courtois en cité grecque",
                 "Inconnu",
                 "Réservé aux esclaves seuls",
                 "Interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "La gratitude faisait partie des échanges sociaux."
+              "question": "Remercier après un service est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opposé de εὖ / καλῶς dans le registre négatif.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Κακῶς signifie…",
               "options": ["Mal", "Bien", "Souvent", "Rarement"],
-              "correctAnswers": [0],
-              "explanation": "Opposé de εὖ / καλῶς dans le registre négatif."
+              "question": "Κακῶς signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est l'équivalent de « comment vas-tu ? ».",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Demander εὖ ἔχεις ; revient à…",
               "options": [
                 "Prendre des nouvelles de quelqu'un",
                 "Demander l'heure",
                 "Commander du vin",
                 "Mesurer un champ"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est l'équivalent de « comment vas-tu ? »."
+              "question": "Demander εὖ ἔχεις ; revient à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On accepte le remerciement ou on renouvelle l'accueil.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Après εὐχαριστῶ, l'autre peut répondre…",
               "options": [
                 "παρακαλῶ ou χαῖρε",
                 "Uniquement ἀντίο",
                 "Rien du tout",
                 "Un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "On accepte le remerciement ou on renouvelle l'accueil."
+              "question": "Après εὐχαριστῶ, l'autre peut répondre…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Politesse et bien-être"
         },
         {
           "id": "q06",
-          "title": "Dire au revoir",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Ἔρρωσο et χαíρειν clôturent l'échange ; χαῖρε reste surtout un bonjour.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formules servent à prendre congé en grec ancien ?",
               "options": [
                 "ἔρρωσο",
                 "χαίρειν (infinitif de salut)",
                 "χαῖρε comme adieu unique",
                 "ἀντίο (usage tardif / bilingue)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ἔρρωσο et χαíρειν clôturent l'échange ; χαῖρε reste surtout un bonjour."
+              "question": "Quelles formules servent à prendre congé en grec ancien ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Impératif de bonne santé au moment de partir.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ἔρρωσο signifie approximativement…",
               "options": [
                 "Sois fort / porte-toi bien (adieu)",
                 "Bonjour",
                 "Merci",
                 "Où ?"
               ],
-              "correctAnswers": [0],
-              "explanation": "Impératif de bonne santé au moment de partir."
+              "question": "Ἔρρωσο signifie approximativement…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule épistolaire courante dans le grec post-classique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Χαίρειν à la fin d'une lettre signifie…",
               "options": [
                 "« Salut » / « Adieu »",
                 "« Je m'appelle »",
                 "« Combien ? »",
                 "« Ici »"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule épistolaire courante dans le grec post-classique."
+              "question": "Χαίρειν à la fin d'une lettre signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'adieu marque la fin de la visite.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Avant de partir, on dit d'abord…",
               "options": [
                 "Une formule d'adieu",
                 "Son nom encore",
                 "L'alphabet",
                 "Un poème entier"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'adieu marque la fin de la visite."
+              "question": "Avant de partir, on dit d'abord…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mot familier aujourd'hui ; en classe on privilégie ἔρρωσο / χαίρειν.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Ἀντίο ressemble à…",
               "options": [
                 "Un adieu (grec moderne / influence)",
                 "Un salut matinal antique strict",
                 "Un nombre",
                 "Une couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mot familier aujourd'hui ; en classe on privilégie ἔρρωσο / χαίρειν."
+              "question": "Ἀντίο ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le -θε marque le pluriel de l'impératif.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Au pluriel, on peut dire ἔρρωσθε pour…",
               "options": [
                 "Plusieurs personnes",
                 "Une seule",
                 "Un objet",
                 "Un lieu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le -θε marque le pluriel de l'impératif."
+              "question": "Au pluriel, on peut dire ἔρρωσθε pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les formules encadraient la rencontre publique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Quitter l'agora sans saluer était…",
               "options": [
                 "Mal vu socialement",
                 "Obligatoire",
                 "Réservé aux enfants",
                 "Un honneur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les formules encadraient la rencontre publique."
+              "question": "Quitter l'agora sans saluer était…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On renvoie le vœu de bonne santé.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Après ἔρρωσο, l'autre répond parfois…",
               "options": ["ἔρρωσο aussi", "Ναί seul", "Τί ;", "Ποῦ ;"],
-              "correctAnswers": [0],
-              "explanation": "On renvoie le vœu de bonne santé."
+              "question": "Après ἔρρωσο, l'autre répond parfois…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "C'est la borne finale de l'échange.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un adieu en grec clôt…",
               "options": [
                 "La conversation présente",
                 "Le siècle",
                 "L'alphabet",
                 "La guerre de Troie"
               ],
-              "correctAnswers": [0],
-              "explanation": "C'est la borne finale de l'échange."
+              "question": "Un adieu en grec clôt…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Certaines formules se chevauchent selon le contexte.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Χαῖρε utilisé en quittant un ami est…",
               "options": [
                 "Moins typique qu'ἔρρωσο mais possible",
                 "Impossible",
                 "Une question",
                 "Un verbe au futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Certaines formules se chevauchent selon le contexte."
+              "question": "Χαῖρε utilisé en quittant un ami est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dire au revoir"
         },
         {
           "id": "q07",
-          "title": "Oui et non",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Ναί et οὔ répondent directement ; μή a des emplois plus syntaxiques.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots expriment l'accord ou le refus simple ?",
               "options": [
                 "ναί (oui)",
                 "οὔ (non)",
                 "μή (non dans certaines clauses)",
                 "ὄνομα"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Ναί et οὔ répondent directement ; μή a des emplois plus syntaxiques."
+              "question": "Quels mots expriment l'accord ou le refus simple ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Particule affirmative.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ναί signifie…",
               "options": ["Oui", "Non", "Peut-être demain", "Silence"],
-              "correctAnswers": [0],
-              "explanation": "Particule affirmative."
+              "question": "Ναί signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation directe à une question.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Οὔ signifie…",
               "options": ["Non", "Oui", "Bonjour", "Merci"],
-              "correctAnswers": [0],
-              "explanation": "Négation directe à une question."
+              "question": "Οὔ signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Οὔ nie ; κακῶς précise « mal ».",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Si on te demande εὖ ἔχεις ; et tu vas mal, tu réponds…",
               "options": ["οὔ, κακῶς", "ναί, εὖ", "χαῖρε", "ἔρρωσο"],
-              "correctAnswers": [0],
-              "explanation": "Οὔ nie ; κακῶς précise « mal »."
+              "question": "Si on te demande εὖ ἔχεις ; et tu vas mal, tu réponds…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Μή est la négation du subjonctif / impératif.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Μή sert surtout à…",
               "options": [
                 "Interdire ou nier dans une subordonnée",
                 "Saluer",
                 "Nommer",
                 "Compter"
               ],
-              "correctAnswers": [0],
-              "explanation": "Μή est la négation du subjonctif / impératif."
+              "question": "Μή sert surtout à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord simple.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Répondre ναί à « veux-tu du pain ? » signifie…",
               "options": ["Tu acceptes", "Tu refuses", "Tu pars", "Tu ignores"],
-              "correctAnswers": [0],
-              "explanation": "Accord simple."
+              "question": "Répondre ναί à « veux-tu du pain ? » signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Oui » est français ; le grec dit ναί.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Les Grecs n'utilisaient pas…",
               "options": [
                 "Le mot français « oui »",
                 "Ναί",
                 "Οὔ",
                 "Des questions"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Oui » est français ; le grec dit ναί."
+              "question": "Les Grecs n'utilisaient pas…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On apprend les particules textuelles en 6e.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Head nod « oui » en Grèce moderne…",
               "options": [
                 "N'existe pas en grec ancien écrit",
                 "Remplace tout le grec",
                 "Est une lettre",
                 "Est un verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "On apprend les particules textuelles en 6e."
+              "question": "Head nod « oui » en Grèce moderne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Refus + remerciement reste courtois.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour refuser poliment un plat, on dit…",
               "options": [
                 "οὔ, εὐχαριστῶ",
                 "ναί, πάντως",
                 "χαῖρε",
                 "τί ὄνομα ;"
               ],
-              "correctAnswers": [0],
-              "explanation": "Refus + remerciement reste courtois."
+              "question": "Pour refuser poliment un plat, on dit…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petits mots sans flexion complexe en usage.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Ναί et οὔ sont…",
               "options": [
                 "Des particules",
                 "Des noms de villes",
                 "Des temps de verbe",
                 "Des accents"
               ],
-              "correctAnswers": [0],
-              "explanation": "Petits mots sans flexion complexe en usage."
+              "question": "Ναί et οὔ sont…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Oui et non"
         },
         {
           "id": "q08",
-          "title": "Hôte et étranger",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Ξένος et ξενία encadrent l'hospitalité grecque.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots parlent de l'accueil d'un visiteur ?",
               "options": [
                 "ξένος (étranger, hôte)",
                 "φίλος (ami)",
                 "ξενία (hospitalité)",
                 "θύρα seule"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Ξένος et ξενία encadrent l'hospitalité grecque."
+              "question": "Quels mots parlent de l'accueil d'un visiteur ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le sens dépend du contexte : invité ou personne d'ailleurs.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ξένος peut signifier…",
               "options": [
                 "Étranger ou hôte invité",
                 "Uniquement ennemi",
                 "Uniquement roi",
                 "Un poisson"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le sens dépend du contexte : invité ou personne d'ailleurs."
+              "question": "Ξένος peut signifier…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Φίλος désigne l'ami ou ce qui est cher.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Φίλος signifie…",
               "options": ["Ami", "Ennemi", "Esclave", "Temple"],
-              "correctAnswers": [0],
-              "explanation": "Φίλος désigne l'ami ou ce qui est cher."
+              "question": "Φίλος signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'hospitalité était une valeur sociale forte.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Accueillir un ξένος impliquait souvent…",
               "options": [
                 "Offrir nourriture et protection",
                 "Ignorer la personne",
                 "Expulser sans parler",
                 "Interdire le grec"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'hospitalité était une valeur sociale forte."
+              "question": "Accueillir un ξένος impliquait souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le dieu veillait sur les étrangers accueillis.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Zeus était parfois appelé Zeus ξένιος car…",
               "options": [
                 "Il protégeait les hôtes",
                 "Il était dieu de la mer",
                 "Il inventa l'alphabet",
                 "Il était roi d'Asie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le dieu veillait sur les étrangers accueillis."
+              "question": "Zeus était parfois appelé Zeus ξένιος car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le salut ouvre la relation.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Saluer un ξένος, c'est…",
               "options": [
                 "Commencer l'hospitalité",
                 "Le chasser",
                 "Lui prendre son nom",
                 "Fermer la porte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le salut ouvre la relation."
+              "question": "Saluer un ξένος, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'étranger accueilli entre dans l'oikos.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Οἶκος signifie…",
               "options": ["Maison / foyer", "Mer", "Guerre", "Route"],
-              "correctAnswers": [0],
-              "explanation": "L'étranger accueilli entre dans l'oikos."
+              "question": "Οἶκος signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Salutation puis présentation.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un hôte demandera souvent le nom après…",
               "options": ["χαῖρε", "Un adieu", "Un combat", "Un silence total"],
-              "correctAnswers": [0],
-              "explanation": "Salutation puis présentation."
+              "question": "Un hôte demandera souvent le nom après…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Concept central dans l'Odyssée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Ξενία désigne…",
               "options": [
                 "Le devoir d'hospitalité",
                 "Une bataille navale",
                 "Un type de gâteau moderne",
                 "Une planète"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept central dans l'Odyssée."
+              "question": "Ξενία désigne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'hospitalité minimale incluait boire et manger.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Refuser l'eau à un ξένος était…",
               "options": [
                 "Mal considéré",
                 "Obligatoire",
                 "Un jeu",
                 "Un devoir religieux inverse"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'hospitalité minimale incluait boire et manger."
+              "question": "Refuser l'eau à un ξένος était…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Hôte et étranger"
         },
         {
           "id": "q09",
-          "title": "Dialogues courts",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Double salut et question-réponse sur le nom sont typiques.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels enchaînements sont cohérents pour un dialogue ?",
               "options": [
                 "— Χαῖρε ! — Χαῖρε !",
                 "— Τί ὄνομά σοι ἐστίν ; — Ὄνομά μοι ἐστὶν …",
                 "— Ἀντίο ! — (début)",
                 "— Οὔ ; — Ναί (sans question)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Double salut et question-réponse sur le nom sont typiques."
+              "question": "Quels enchaînements sont cohérents pour un dialogue ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Répétition mutuelle du salut.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Dans « — Χαῖρε ! — Χαῖρε ! », les deux personnes…",
               "options": [
                 "Se saluent",
                 "Se disent au revoir",
                 "Comptent",
                 "Se battent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Répétition mutuelle du salut."
+              "question": "Dans « — Χαῖρε ! — Χαῖρε ! », les deux personnes…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Prise de nouvelles logique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Après les noms échangés, on peut demander…",
               "options": [
                 "εὖ ἔχεις ;",
                 "L'alphabet entier",
                 "La date en latin",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prise de nouvelles logique."
+              "question": "Après les noms échangés, on peut demander…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule de départ.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un dialogue poli se termine par…",
               "options": [
                 "ἔρρωσο ou χαίρειν",
                 "χαῖρε obligatoire",
                 "Un cri",
                 "Un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule de départ."
+              "question": "Un dialogue poli se termine par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "On accueille le remerciement.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "« — Εὐχαριστῶ. — … » peut se compléter par…",
               "options": ["Καλῶς / παρακαλῶ", "Οὔ μόνον", "Βιβλίον", "Ἀγών"],
-              "correctAnswers": [0],
-              "explanation": "On accueille le remerciement."
+              "question": "« — Εὐχαριστῶ. — … » peut se compléter par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il faut au moins un échange entre deux voix.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Combien de personnes minimum pour un dialogue ?",
               "options": ["Deux", "Zéro", "Cent", "Un million"],
-              "correctAnswers": [0],
-              "explanation": "Il faut au moins un échange entre deux voix."
+              "question": "Combien de personnes minimum pour un dialogue ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mise en situation des formules apprises.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Écrire un dialogue en grec en 6e sert à…",
               "options": [
                 "Pratiquer salutations et présentation",
                 "Oublier le français",
                 "Remplacer les maths",
                 "Effacer l'histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mise en situation des formules apprises."
+              "question": "Écrire un dialogue en grec en 6e sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Interrogatif court.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Dans un dialogue, τί ; seul demande…",
               "options": [
                 "Quoi ? / Hein ?",
                 "Ton nom complet",
                 "La fin du monde",
                 "Une couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interrogatif court."
+              "question": "Dans un dialogue, τί ; seul demande…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le salut précède la transaction.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un marchand et un client peuvent échanger…",
               "options": [
                 "χαῖρε puis le prix (autre leçon)",
                 "Uniquement des adieux",
                 "Rien oral",
                 "Que des chiffres romains"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le salut précède la transaction."
+              "question": "Un marchand et un client peuvent échanger…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ordre salut → nom → nouvelles → adieu est pédagogique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Relire un dialogue grec aide à…",
               "options": [
                 "Mémoriser l'ordre des formules",
                 "Supprimer l'alphabet",
                 "Parler latin",
                 "Ignorer la politesse"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ordre salut → nom → nouvelles → adieu est pédagogique."
+              "question": "Relire un dialogue grec aide à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Dialogues courts"
         },
         {
           "id": "q10",
-          "title": "Récapitulatif saluer et se présenter",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Salutations et présentation sont le cœur de l'unité ; adieux aussi mais θάλασσα est « mer ».",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots doivent être retenus de cette unité ?",
               "options": [
                 "χαῖρε / χαίρετε",
                 "ὄνομά μοι ἐστίν",
                 "ἔρρωσο / χαίρειν",
                 "θάλασσα seule"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Salutations et présentation sont le cœur de l'unité ; adieux aussi mais θάλασσα est « mer »."
+              "question": "Quels mots doivent être retenus de cette unité ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Structure classique de la rencontre.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ordre recommandé en rencontrant quelqu'un :",
               "options": [
                 "Saluer → se présenter → parler → adieu",
                 "Adieu → salut → silence",
                 "Nom → adieu → salut",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure classique de la rencontre."
+              "question": "Ordre recommandé en rencontrant quelqu'un :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Impératif pluriel en -τε.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "χαῖρε est au singulier ; le pluriel est…",
               "options": ["χαίρετε", "χαίρειν", "χαίρουσι", "χαῖρε"],
-              "correctAnswers": [0],
-              "explanation": "Impératif pluriel en -τε."
+              "question": "χαῖρε est au singulier ; le pluriel est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule de gratitude.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Pour remercier :",
               "options": ["εὐχαριστῶ", "οὔ μόνον", "ξένος", "γράφω"],
-              "correctAnswers": [0],
-              "explanation": "Formule de gratitude."
+              "question": "Pour remercier :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Négation directe.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Pour dire non :",
               "options": ["οὔ", "ναί", "χαῖρε", "μήτηρ"],
-              "correctAnswers": [0],
-              "explanation": "Négation directe."
+              "question": "Pour dire non :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Question sur l'identité.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Demander le nom :",
               "options": ["τί ὄνομά σοι ἐστίν ;", "πόσος ;", "ποῦ ;", "πῶς ;"],
-              "correctAnswers": [0],
-              "explanation": "Question sur l'identité."
+              "question": "Demander le nom :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'alphabet est l'objet de l'unité 2.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le grec ancien se lit avec…",
               "options": [
                 "L'alphabet grec",
                 "L'alphabet cyrillique seul",
                 "Des hiéroglyphes",
                 "Aucun signe"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'alphabet est l'objet de l'unité 2."
+              "question": "Le grec ancien se lit avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ἐγώ = je ; μοι = à moi.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Ἐγώ … ὄνομά μοι : les pronoms…",
               "options": [
                 "Marquent la personne qui parle",
                 "Remplacent les saluts",
                 "Sont des adieux",
                 "Sont des nombres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ἐγώ = je ; μοι = à moi."
+              "question": "Ἐγώ … ὄνομά μοι : les pronoms…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La mémorisation active compte en langue ancienne.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un bon élève révise…",
               "options": [
                 "Vocabulaire et formules orales",
                 "Uniquement les accents sans mots",
                 "Rien",
                 "Seulement l'anglais"
               ],
-              "correctAnswers": [0],
-              "explanation": "La mémorisation active compte en langue ancienne."
+              "question": "Un bon élève révise…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objectif 6e : bases communicatives simples.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Cette unité prépare surtout à…",
               "options": [
                 "Parler un premier grec en classe",
                 "Lire Homère intégralement",
                 "Traduire le français en latin",
                 "Étudier la physique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif 6e : bases communicatives simples."
+              "question": "Cette unité prépare surtout à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Récapitulatif saluer et se présenter"
         }
-      ]
+      ],
+      "title": "Saluer et se présenter"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Les mots essentiels",
       "quizzes": [
         {
           "id": "q01",
-          "title": "Alpha à delta",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Alpha et bêta ouvrent l'alphabet ; w n'en fait pas partie.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles sont des lettres de l'alphabet grec ?",
               "options": [
                 "α (alpha)",
                 "β (bêta)",
                 "w (latin seul)",
                 "γ (gamma)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Alpha et bêta ouvrent l'alphabet ; w n'en fait pas partie."
+              "question": "Quelles sont des lettres de l'alphabet grec ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "La première lettre grecque est…",
-              "options": ["α alpha", "ω oméga", "χ chi", "ψ psi"],
               "correctAnswers": [0],
-              "explanation": "Alpha est la première lettre."
+              "explanation": "Alpha est la première lettre.",
+              "id": "q2",
+              "options": ["α alpha", "ω oméga", "χ chi", "ψ psi"],
+              "question": "La première lettre grecque est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "En grec ancien, β se rapproche de b ou v selon la prononciation enseignée.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Βêta (β) correspond approximativement au son…",
               "options": [
                 "b / v selon l'époque",
                 "z français",
                 "r roulé seul",
                 "j english"
               ],
-              "correctAnswers": [0],
-              "explanation": "En grec ancien, β se rapproche de b ou v selon la prononciation enseignée."
+              "question": "Βêta (β) correspond approximativement au son…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ordre : α, β, γ…",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Γ gamma est…",
               "options": [
                 "La 3e lettre",
                 "La dernière",
                 "Un accent",
                 "Un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre : α, β, γ…"
+              "question": "Γ gamma est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Δ majuscule est un triangle.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Δ delta ressemble à…",
               "options": [
                 "Un triangle majuscule Δ",
                 "La lettre A seule",
                 "Le chiffre 8",
                 "Rien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Δ majuscule est un triangle."
+              "question": "Δ delta ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Vingt-quatre lettres de α à ω.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Combien de lettres compte l'alphabet grec classique ?",
               "options": ["24", "26", "16", "33"],
-              "correctAnswers": [0],
-              "explanation": "Vingt-quatre lettres de α à ω."
+              "question": "Combien de lettres compte l'alphabet grec classique ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le latin emprunte des formes grecques.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'alphabet grec a inspiré…",
               "options": [
                 "Certaines lettres latines",
                 "Les chiffres arabes seuls",
                 "Le braille",
                 "Le morse uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le latin emprunte des formes grecques."
+              "question": "L'alphabet grec a inspiré…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Tous les textes classiques sont en alphabet grec.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Écrire en grec ancien, c'est…",
               "options": [
                 "Utiliser cet alphabet",
                 "Utiliser le cyrillique",
                 "Ne pas écrire",
                 "Écrire en hieroglyphes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tous les textes classiques sont en alphabet grec."
+              "question": "Écrire en grec ancien, c'est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nom formé des deux premières lettres grecques.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le mot « alphabet » vient de…",
               "options": [
                 "Alpha + bêta",
                 "Omega + chi",
                 "Gamma + delta",
                 "Latin pur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Nom formé des deux premières lettres grecques."
+              "question": "Le mot « alphabet » vient de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les salutations s'écrivent avec ces lettres.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En 6e, apprendre α β γ δ sert à…",
               "options": [
                 "Lire des mots comme χαῖρε",
                 "Oublier le français",
                 "Compter en romain",
                 "Dessiner des cartes"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les salutations s'écrivent avec ces lettres."
+              "question": "En 6e, apprendre α β γ δ sert à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Alpha à delta"
         },
         {
           "id": "q02",
-          "title": "Epsilon à thêta",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles lettres suivent delta dans l'alphabet ?",
-              "options": ["ε (epsilon)", "ζ (dzêta)", "α (alpha)", "η (êta)"],
               "correctAnswers": [0, 1],
-              "explanation": "Après δ viennent ε et ζ ; α est au début."
+              "explanation": "Après δ viennent ε et ζ ; α est au début.",
+              "id": "q1",
+              "options": ["ε (epsilon)", "ζ (dzêta)", "α (alpha)", "η (êta)"],
+              "question": "Quelles lettres suivent delta dans l'alphabet ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Ε epsilon ressemble à…",
-              "options": ["E latin minuscule", "B majuscule", "R", "Q"],
               "correctAnswers": [0],
-              "explanation": "Forme proche du e latine."
+              "explanation": "Forme proche du e latine.",
+              "id": "q2",
+              "options": ["E latin minuscule", "B majuscule", "R", "Q"],
+              "question": "Ε epsilon ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sixième position dans l'alphabet.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ζ dzêta est…",
               "options": [
                 "La 6e lettre",
                 "La 24e",
                 "Un accent aigu",
                 "Un verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sixième position dans l'alphabet."
+              "question": "Ζ dzêta est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Voyelle longue en grec ancien.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Η êta correspond au son…",
               "options": [
                 "ê long ou i selon époque",
                 "k dur",
                 "p",
                 "t chuchoté"
               ],
-              "correctAnswers": [0],
-              "explanation": "Voyelle longue en grec ancien."
+              "question": "Η êta correspond au son…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aspiré t, proche de th.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Θ thêta se prononce…",
               "options": [
                 "Comme th anglais (souvent)",
                 "Comme s",
                 "Comme z",
                 "Comme m"
               ],
-              "correctAnswers": [0],
-              "explanation": "Aspiré t, proche de th."
+              "question": "Θ thêta se prononce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Θ ouvre θεός.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le mot θεός (dieu) commence par…",
               "options": ["θ thêta", "σ sigma", "π pi", "λ lambda"],
-              "correctAnswers": [0],
-              "explanation": "Θ ouvre θεός."
+              "question": "Le mot θεός (dieu) commence par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme typique du thêta majuscule.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Θ majuscule ressemble à…",
               "options": [
                 "Un cercle avec un trait horizontal",
                 "Un carré",
                 "Un X",
                 "Un V"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme typique du thêta majuscule."
+              "question": "Θ majuscule ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sept lettres vocaliques principales.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Les voyelles grecques incluent…",
               "options": [
                 "α, ε, η, ι, ο, υ, ω",
                 "Uniquement des consonnes",
                 "Aucune voyelle",
                 "Seulement ω"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sept lettres vocaliques principales."
+              "question": "Les voyelles grecques incluent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La reconnaissance visuelle est essentielle.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Recopier l'alphabet aide à…",
               "options": [
                 "Reconnaître les lettres dans les mots",
                 "Parler anglais",
                 "Effacer l'histoire",
                 "Remplacer les maths"
               ],
-              "correctAnswers": [0],
-              "explanation": "La reconnaissance visuelle est essentielle."
+              "question": "Recopier l'alphabet aide à…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Entre ε et η dans l'ordre alphabétique se trouve…",
-              "options": ["ζ", "θ", "κ", "π"],
               "correctAnswers": [0],
-              "explanation": "Séquence : ε, ζ, η…"
+              "explanation": "Séquence : ε, ζ, η…",
+              "id": "q10",
+              "options": ["ζ", "θ", "κ", "π"],
+              "question": "Entre ε et η dans l'ordre alphabétique se trouve…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Epsilon à thêta"
         },
         {
           "id": "q03",
-          "title": "Iota à mu",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles lettres sont au milieu de l'alphabet (ι à μ) ?",
-              "options": ["ι (iota)", "κ (kappa)", "ω (oméga)", "λ (lambda)"],
               "correctAnswers": [0, 1],
-              "explanation": "Iota et kappa sont dans ce bloc ; oméga est la fin."
+              "explanation": "Iota et kappa sont dans ce bloc ; oméga est la fin.",
+              "id": "q1",
+              "options": ["ι (iota)", "κ (kappa)", "ω (oméga)", "λ (lambda)"],
+              "question": "Quelles lettres sont au milieu de l'alphabet (ι à μ) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Petite barre verticale.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ι iota ressemble à…",
               "options": ["i minuscule ou I", "B", "D", "G"],
-              "correctAnswers": [0],
-              "explanation": "Petite barre verticale."
+              "question": "Ι iota ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme k de « koala ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Κ kappa correspond au…",
               "options": ["k dur", "s doux", "h muet", "w"],
-              "correctAnswers": [0],
-              "explanation": "Comme k de « koala »."
+              "question": "Κ kappa correspond au…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme triangulaire ou L selon la police.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Λ lambda majuscule ressemble à…",
               "options": ["Un L ou un angle Λ", "Un O", "Un Z", "Un M"],
-              "correctAnswers": [0],
-              "explanation": "Forme triangulaire ou L selon la police."
+              "question": "Λ lambda majuscule ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Majuscule identique au M latin.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Μ mu ressemble à…",
               "options": ["M latin", "N seul", "U", "V"],
-              "correctAnswers": [0],
-              "explanation": "Majuscule identique au M latin."
+              "question": "Μ mu ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Μ ouvre μήτηρ.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le mot μήτηρ (mère) commence par…",
               "options": ["μ mu", "β bêta", "χ chi", "ξ xi"],
-              "correctAnswers": [0],
-              "explanation": "Μ ouvre μήτηρ."
+              "question": "Le mot μήτηρ (mère) commence par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Plus petite voyelle grecque.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Ι iota peut être…",
               "options": [
                 "Une voyelle très brève",
                 "Toujours une consonne",
                 "Un chiffre",
                 "Un accent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plus petite voyelle grecque."
+              "question": "Ι iota peut être…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Καλός = kalos.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Κ kappa commence le mot…",
               "options": ["καλός (beau, bon)", "νίκη seule", "θεός", "ὕδωρ"],
-              "correctAnswers": [0],
-              "explanation": "Καλός = kalos."
+              "question": "Κ kappa commence le mot…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Suite standard.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "L'ordre ι, κ, λ, μ est…",
               "options": [
                 "Correct dans l'alphabet",
                 "Inversé",
                 "Faux",
                 "Latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suite standard."
+              "question": "L'ordre ι, κ, λ, μ est…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Lire μοι dans ὄνομά μοι repère la lettre…",
-              "options": ["μ (mu)", "ω seule", "χ", "ψ"],
               "correctAnswers": [0],
-              "explanation": "Mu apparaît dans μοι."
+              "explanation": "Mu apparaît dans μοι.",
+              "id": "q10",
+              "options": ["μ (mu)", "ω seule", "χ", "ψ"],
+              "question": "Lire μοι dans ὄνομά μοι repère la lettre…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Iota à mu"
         },
         {
           "id": "q04",
-          "title": "Nu à sigma",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles lettres appartiennent au groupe ν à σ ?",
-              "options": ["ν (nu)", "ξ (xi)", "α (alpha)", "ο (omicron)"],
               "correctAnswers": [0, 1],
-              "explanation": "Nu et xi sont dans ce segment ; alpha est au début."
+              "explanation": "Nu et xi sont dans ce segment ; alpha est au début.",
+              "id": "q1",
+              "options": ["ν (nu)", "ξ (xi)", "α (alpha)", "ο (omicron)"],
+              "question": "Quelles lettres appartiennent au groupe ν à σ ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme identique au N.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ν nu ressemble à…",
               "options": ["N latin", "M", "Z", "L"],
-              "correctAnswers": [0],
-              "explanation": "Forme identique au N."
+              "question": "Ν nu ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme x de « boxe ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ξ xi se prononce…",
               "options": ["ks", "z seul", "ch français", "ng"],
-              "correctAnswers": [0],
-              "explanation": "Comme x de « boxe »."
+              "question": "Ξ xi se prononce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "o bref, distinct de ω oméga long.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Ο omicron est…",
               "options": [
                 "Une voyelle courte o",
                 "Une consonne",
                 "Un accent",
                 "Un nombre romain"
               ],
-              "correctAnswers": [0],
-              "explanation": "o bref, distinct de ω oméga long."
+              "question": "Ο omicron est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "π minuscule ressemble à un p avec une jambe.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Π pi ressemble à…",
               "options": ["P majuscule ou π minuscule", "R", "T", "F"],
-              "correctAnswers": [0],
-              "explanation": "π minuscule ressemble à un p avec une jambe."
+              "question": "Π pi ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "R grec.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Ρ rhô correspond au son…",
               "options": ["r", "l", "n", "m"],
-              "correctAnswers": [0],
-              "explanation": "R grec."
+              "question": "Ρ rhô correspond au son…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Forme ς en fin de mot.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Σ sigma minuscule final peut s'écrire…",
               "options": ["ς (sigma final)", "τ", "φ", "ψ"],
-              "correctAnswers": [0],
-              "explanation": "Forme ς en fin de mot."
+              "question": "Σ sigma minuscule final peut s'écrire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ν + α + ι.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le mot ναί (oui) contient…",
               "options": [
                 "ν (nu) et α (alpha)",
                 "Uniquement ω",
                 "Pas de voyelle",
                 "Des chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ν + α + ι."
+              "question": "Le mot ναί (oui) contient…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Πατήρ = pater.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Π pi commence…",
               "options": ["πατήρ (père)", "μήτηρ", "ὕδωρ", "γυνή"],
-              "correctAnswers": [0],
-              "explanation": "Πατήρ = pater."
+              "question": "Π pi commence…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Deux voyelles o de durée différente.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Différence ο / ω :",
               "options": [
                 "Omicron court, oméga long",
                 "Identiques toujours",
                 "Oméga est une consonne",
                 "Omicron n'existe pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deux voyelles o de durée différente."
+              "question": "Différence ο / ω :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nu à sigma"
         },
         {
           "id": "q05",
-          "title": "Tau à oméga",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles lettres closent l'alphabet grec ?",
-              "options": ["χ (chi)", "ψ (psi)", "ω (oméga)", "α (alpha)"],
               "correctAnswers": [1, 2],
-              "explanation": "Psi et oméga sont parmi les dernières ; alpha est la première."
+              "explanation": "Psi et oméga sont parmi les dernières ; alpha est la première.",
+              "id": "q1",
+              "options": ["χ (chi)", "ψ (psi)", "ω (oméga)", "α (alpha)"],
+              "question": "Quelles lettres closent l'alphabet grec ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Τ tau ressemble à…",
-              "options": ["T latin", "S", "P", "K"],
               "correctAnswers": [0],
-              "explanation": "Même forme que T."
+              "explanation": "Même forme que T.",
+              "id": "q2",
+              "options": ["T latin", "S", "P", "K"],
+              "question": "Τ tau ressemble à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Son u ou y selon les mots.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Υ upsilon est…",
               "options": [
                 "Une voyelle u / y",
                 "Toujours w",
                 "Un chiffre",
                 "Un accent grave"
               ],
-              "correctAnswers": [0],
-              "explanation": "Son u ou y selon les mots."
+              "question": "Υ upsilon est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aspiré p : ph.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Φ phi se prononce…",
               "options": ["ph (comme φιλία)", "f seul toujours", "v", "k"],
-              "correctAnswers": [0],
-              "explanation": "Aspiré p : ph."
+              "question": "Φ phi se prononce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme dans χαῖρε enseigné kh.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Χ chi se prononce…",
               "options": ["kh aspiré", "ch français doux", "s", "j"],
-              "correctAnswers": [0],
-              "explanation": "Comme dans χαῖρε enseigné kh."
+              "question": "Χ chi se prononce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Comme ps de « maps ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Ψ psi se prononce…",
               "options": ["ps", "sp", "z", "tch"],
-              "correctAnswers": [0],
-              "explanation": "Comme ps de « maps »."
+              "question": "Ψ psi se prononce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Fin de l'alphabet.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Ω oméga est…",
               "options": [
                 "La dernière lettre",
                 "La première",
                 "Un accent",
                 "Un verbe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fin de l'alphabet."
+              "question": "Ω oméga est…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Φιλία = amitié.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Φιλία (amitié) commence par…",
               "options": ["φ (phi)", "θ (thêta)", "ξ (xi)", "μ (mu)"],
-              "correctAnswers": [0],
-              "explanation": "Φιλία = amitié."
+              "question": "Φιλία (amitié) commence par…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Exercice classique en classe.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Réciter α…ω permet de…",
               "options": [
                 "Vérifier qu'aucune lettre ne manque",
                 "Parler latin",
                 "Compter en binaire",
                 "Effacer les accents"
               ],
-              "correctAnswers": [0],
-              "explanation": "Exercice classique en classe."
+              "question": "Réciter α…ω permet de…",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Le χ de χαῖρε est…",
-              "options": ["Chi", "Psi", "Tau", "Nu"],
               "correctAnswers": [0],
-              "explanation": "Chi = χ."
+              "explanation": "Chi = χ.",
+              "id": "q10",
+              "options": ["Chi", "Psi", "Tau", "Nu"],
+              "question": "Le χ de χαῖρε est…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Tau à oméga"
         },
         {
           "id": "q06",
-          "title": "Accents et lecture",
           "questions": [
             {
+              "correctAnswers": [0, 2],
+              "explanation": "Accents et ponctuation grecque guident la lecture.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels signes aident à lire le grec ancien ?",
               "options": [
                 "L'accent aigu (´)",
                 "Le tréma (¨) parfois",
                 "Le point-virgule grec (;) en fin de question",
                 "Le hashtag #"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Accents et ponctuation grecque guident la lecture."
+              "question": "Quels signes aident à lire le grec ancien ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il marque l'intonation sur une voyelle.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "L'accent aigu indique surtout…",
               "options": [
                 "La syllabe accentuée",
                 "La fin du mot",
                 "Un silence",
                 "Un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il marque l'intonation sur une voyelle."
+              "question": "L'accent aigu indique surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ils aident à lire à voix haute.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "En grec ancien, les accents étaient…",
               "options": [
                 "Importants pour la prononciation",
                 "Absents de tout texte",
                 "Réservés au latin",
                 "Des chiffres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ils aident à lire à voix haute."
+              "question": "En grec ancien, les accents étaient…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Ponctuation interrogative grecque.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le ; final dans τί ; signifie…",
               "options": ["Question", "Exclamation", "Pause courte", "Rien"],
-              "correctAnswers": [0],
-              "explanation": "Ponctuation interrogative grecque."
+              "question": "Le ; final dans τί ; signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Sens de lecture identique au nôtre.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Lire de gauche à droite en grec…",
               "options": [
                 "Comme le français",
                 "Comme l'hébreu ancien seul",
                 "De bas en haut",
                 "Sans ordre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sens de lecture identique au nôtre."
+              "question": "Lire de gauche à droite en grec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les éditions scolaires simplifient parfois.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un mot grec sans accent en manuel scolaire…",
               "options": [
                 "Peut quand même être lu avec l'aide du professeur",
                 "Est illégal",
                 "Est latin",
                 "Est un nombre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les éditions scolaires simplifient parfois."
+              "question": "Un mot grec sans accent en manuel scolaire…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Signe de quantité vocalique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Μακρόν (trait ¯) indique…",
               "options": [
                 "Une voyelle longue",
                 "Une consonne",
                 "Un adieu",
                 "Un salut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signe de quantité vocalique."
+              "question": "Μακρόν (trait ¯) indique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Marques de souffle en début de mot.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Respirations douce (᾿) et dure (῾) concernent…",
               "options": [
                 "Certaines voyelles initiales",
                 "Tous les noms",
                 "Les chiffres",
                 "Les adieux seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marques de souffle en début de mot."
+              "question": "Respirations douce (᾿) et dure (῾) concernent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Progression par étapes.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Pour débuter en 6e, l'essentiel est de…",
               "options": [
                 "Reconnaître lettres et sons de base",
                 "Maîtriser tous les accents rares",
                 "Lire Homère sans aide",
                 "Traduire le sanskrit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Progression par étapes."
+              "question": "Pour débuter en 6e, l'essentiel est de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Déchiffrer puis prononcer.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Lire χαῖρε à voix haute suit…",
               "options": [
                 "Les lettres et l'accent",
                 "Uniquement l'anglais",
                 "Le morse",
                 "Aucune règle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Déchiffrer puis prononcer."
+              "question": "Lire χαῖρε à voix haute suit…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Accents et lecture"
         },
         {
           "id": "q07",
-          "title": "Nombres et mots de base",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots grecs sont des nombres ou quantités simples ?",
-              "options": ["εἷς (un)", "δύο (deux)", "χαῖρε", "τρεῖς (trois)"],
               "correctAnswers": [0, 1],
-              "explanation": "Εἷς et δύο comptent ; χαῖρε est un salut."
+              "explanation": "Εἷς et δύο comptent ; χαῖρε est un salut.",
+              "id": "q1",
+              "options": ["εἷς (un)", "δύο (deux)", "χαῖρε", "τρεῖς (trois)"],
+              "question": "Quels mots grecs sont des nombres ou quantités simples ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nombre 2.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Δύο signifie…",
               "options": ["Deux", "Dix", "Cent", "Zéro"],
-              "correctAnswers": [0],
-              "explanation": "Nombre 2."
+              "question": "Δύο signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nombre 3.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Τρεῖς signifie…",
               "options": ["Trois", "Quatre", "Cinq", "Un"],
-              "correctAnswers": [0],
-              "explanation": "Nombre 3."
+              "question": "Τρεῖς signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nombre 10.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Δέκα signifie…",
               "options": ["Dix", "Deux", "Trois", "Mille"],
-              "correctAnswers": [0],
-              "explanation": "Nombre 10."
+              "question": "Δέκα signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adjectif de quantité.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Πολύς signifie souvent…",
               "options": ["Beaucoup / nombreux", "Peu", "Jamais", "Hier"],
-              "correctAnswers": [0],
-              "explanation": "Adjectif de quantité."
+              "question": "Πολύς signifie souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opposé de « beaucoup ».",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Ὀλίγος signifie…",
               "options": ["Peu / petit nombre", "Énorme", "Rapide", "Lent"],
-              "correctAnswers": [0],
-              "explanation": "Opposé de « beaucoup »."
+              "question": "Ὀλίγος signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les nombres reviennent partout.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Compter en grec aide à…",
               "options": [
                 "Comprendre listes et dates simples",
                 "Parler français mieux",
                 "Effacer l'alphabet",
                 "Oublier les saluts"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les nombres reviennent partout."
+              "question": "Compter en grec aide à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Accord en genre pour « un/une ».",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Εἷς (masculin) devient μία au…",
               "options": [
                 "Féminin pour « une »",
                 "Pluriel toujours",
                 "Adieu",
                 "Salut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accord en genre pour « un/une »."
+              "question": "Εἷς (masculin) devient μία au…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nombre 5.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Πέντε signifie…",
               "options": ["Cinq", "Quatre", "Six", "Huit"],
-              "correctAnswers": [0],
-              "explanation": "Nombre 5."
+              "question": "Πέντε signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Système alphabétique numérique plus tardif.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Les chiffres grecs anciens utilisaient aussi…",
               "options": [
                 "Des lettres comme symboles numériques",
                 "Uniquement 0 arabe",
                 "Rien",
                 "Des emoji"
               ],
-              "correctAnswers": [0],
-              "explanation": "Système alphabétique numérique plus tardif."
+              "question": "Les chiffres grecs anciens utilisaient aussi…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nombres et mots de base"
         },
         {
           "id": "q08",
-          "title": "Verbes être et avoir",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Εἰμί et ἐστίν appartiennent à εἰμί ; ἔχω est « avoir ».",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formes viennent du verbe « être » (εἰμί) ?",
               "options": [
                 "εἰμί (je suis)",
                 "ἐστίν (il/elle est)",
                 "ἔχω (j'ai)",
                 "εἶ (tu es)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Εἰμί et ἐστίν appartiennent à εἰμί ; ἔχω est « avoir »."
+              "question": "Quelles formes viennent du verbe « être » (εἰμί) ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "1re personne du singulier de « être ».",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Εἰμί signifie…",
               "options": ["Je suis", "J'ai", "Je vais", "Je mange"],
-              "correctAnswers": [0],
-              "explanation": "1re personne du singulier de « être »."
+              "question": "Εἰμί signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Verbe « avoir ».",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ἔχω signifie…",
               "options": ["J'ai", "Je suis", "Je vois", "Je dors"],
-              "correctAnswers": [0],
-              "explanation": "Verbe « avoir »."
+              "question": "Ἔχω signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "« Est » = être.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Dans ὄνομά μοι ἐστίν, ἐστίν vient de…",
               "options": ["εἰμί", "ἔχω", "χαίρω", "γράφω"],
-              "correctAnswers": [0],
-              "explanation": "« Est » = être."
+              "question": "Dans ὄνομά μοι ἐστίν, ἐστίν vient de…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "2e personne singulier de εἰμί.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Εἶ signifie…",
               "options": ["Tu es", "Il est", "Nous sommes", "Ils sont"],
-              "correctAnswers": [0],
-              "explanation": "2e personne singulier de εἰμί."
+              "question": "Εἶ signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "3e personne singulier.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Ἐστί signifie…",
               "options": ["Il/elle est", "Tu as", "Je suis", "Nous avons"],
-              "correctAnswers": [0],
-              "explanation": "3e personne singulier."
+              "question": "Ἐστί signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Avoir + nom est une autre tournure possible.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "« J'ai un nom » se dit avec…",
               "options": [
                 "ὄνομα + ἔχω",
                 "ἀντίο + εἰμί",
                 "ναί + οὔ",
                 "θεός seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avoir + nom est une autre tournure possible."
+              "question": "« J'ai un nom » se dit avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Piliers de la phrase simple.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Les verbes εἰμί et ἔχω sont…",
               "options": ["Très fréquents", "Inexistants", "Latin", "Anglais"],
-              "correctAnswers": [0],
-              "explanation": "Piliers de la phrase simple."
+              "question": "Les verbes εἰμί et ἔχω sont…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Pronom + verbe « être ».",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Εἰμί et ἐγώ ensemble expriment…",
               "options": [
                 "« Je suis » (redondance possible)",
                 "« Tu as »",
                 "« Au revoir »",
                 "« Merci »"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pronom + verbe « être »."
+              "question": "Εἰμί et ἐγώ ensemble expriment…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Formule de présentation clé.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "En 6e, retenir ἐστίν sert surtout à…",
               "options": [
                 "Comprendre ὄνομά μοι ἐστίν",
                 "Lire l'Iliade sans dictionnaire",
                 "Parler grec moderne seul",
                 "Écrire en cyrillique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Formule de présentation clé."
+              "question": "En 6e, retenir ἐστίν sert surtout à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Verbes être et avoir"
         },
         {
           "id": "q09",
-          "title": "Mots du quotidien",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Eau et pain sont vitaux ; χαίρειν est une formule, pas l'eau.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots grecs désignent des éléments du quotidien antique ?",
               "options": [
                 "ὕδωρ (eau)",
                 "ἄρτος (pain)",
                 "χαίρειν seul comme eau",
                 "οἶκος (maison)"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Eau et pain sont vitaux ; χαίρειν est une formule, pas l'eau."
+              "question": "Quels mots grecs désignent des éléments du quotidien antique ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Nom de l'eau.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Ὕδωρ signifie…",
               "options": ["Eau", "Feu", "Terre", "Air"],
-              "correctAnswers": [0],
-              "explanation": "Nom de l'eau."
+              "question": "Ὕδωρ signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Aliment de base.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Ἄρτος signifie…",
               "options": ["Pain", "Viande", "Vin", "Sel"],
-              "correctAnswers": [0],
-              "explanation": "Aliment de base."
+              "question": "Ἄρτος signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Habitat.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Οἶκος / οἰκία renvoient à…",
               "options": ["La maison", "La mer", "La guerre", "Le ciel"],
-              "correctAnswers": [0],
-              "explanation": "Habitat."
+              "question": "Οἶκος / οἰκία renvoient à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Place commerciale de la cité.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Ἀγορά est souvent…",
               "options": [
                 "Le marché public",
                 "Une montagne",
                 "Un dieu",
                 "Une couleur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Place commerciale de la cité."
+              "question": "Ἀγορά est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mot religieux courant.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Θεός signifie…",
               "options": ["Dieu / divinité", "Homme", "Enfant", "Route"],
-              "correctAnswers": [0],
-              "explanation": "Mot religieux courant."
+              "question": "Θεός signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'être humain.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Ἄνθρωπος signifie…",
               "options": ["Homme / être humain", "Cheval", "Poisson", "Arbre"],
-              "correctAnswers": [0],
-              "explanation": "L'être humain."
+              "question": "Ἄνθρωπος signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Support de lecture.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Βιβλίον signifie…",
               "options": ["Livre", "Guerre", "Porte", "Soleil"],
-              "correctAnswers": [0],
-              "explanation": "Support de lecture."
+              "question": "Βιβλίον signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Garçon ou enfant selon contexte.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Παῖς signifie souvent…",
               "options": ["Enfant", "Roi", "Navire", "Loi"],
-              "correctAnswers": [0],
-              "explanation": "Garçon ou enfant selon contexte."
+              "question": "Παῖς signifie souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Mots fréquents dans les textes simples.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Apprendre ὕδωρ et ἄρτος en 6e…",
               "options": [
                 "Enrichit le vocabulaire concret",
                 "Remplace l'alphabet",
                 "Supprime les saluts",
                 "Est du latin"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mots fréquents dans les textes simples."
+              "question": "Apprendre ὕδωρ et ἄρτος en 6e…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Mots du quotidien"
         },
         {
           "id": "q10",
-          "title": "Récapitulatif mots essentiels",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Alphabet et vocabulaire de base sont les deux piliers.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels savoirs clôturer l'unité « mots essentiels » ?",
               "options": [
                 "Les 24 lettres de α à ω",
                 "Des mots comme ὕδωρ, καλός, εἰμί",
                 "L'alphabet latin seul",
                 "Oublier les accents"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Alphabet et vocabulaire de base sont les deux piliers."
+              "question": "Quels savoirs clôturer l'unité « mots essentiels » ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adjectif très courant.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Καλός signifie…",
               "options": ["Beau, bon", "Mauvais", "Petit", "Noir"],
-              "correctAnswers": [0],
-              "explanation": "Adjectif très courant."
+              "question": "Καλός signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Opposé de μέγας.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Μικρός signifie…",
               "options": ["Petit", "Grand", "Rapide", "Lourd"],
-              "correctAnswers": [0],
-              "explanation": "Opposé de μέγας."
+              "question": "Μικρός signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Adjectif de taille.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Μέγας signifie…",
               "options": ["Grand", "Petit", "Beau", "Laid"],
-              "correctAnswers": [0],
-              "explanation": "Adjectif de taille."
+              "question": "Μέγας signifie…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cinq lettres grecques.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Relier alphabet et salutations : χαῖρε s'écrit avec…",
               "options": [
                 "χ, α, ι, ρ, ε",
                 "Des chiffres romains",
                 "Du cyrillique",
                 "Du braille"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cinq lettres grecques."
+              "question": "Relier alphabet et salutations : χαῖρε s'écrit avec…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Révision régulière en langue ancienne.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Pour progresser après cette leçon, il faut…",
               "options": [
                 "Réviser lettres et 10–15 mots",
                 "Tout oublier",
                 "Ne lire que l'anglais",
                 "Ignorer la prononciation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Révision régulière en langue ancienne."
+              "question": "Pour progresser après cette leçon, il faut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Continuité culturelle et linguistique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le grec ancien et le grec moderne…",
               "options": [
                 "Partagent le même alphabet (avec évolutions)",
                 "N'ont aucun lien",
                 "Utilisent le latin",
                 "N'ont pas de mots communs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Continuité culturelle et linguistique."
+              "question": "Le grec ancien et le grec moderne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dernière lettre.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Ω oméga apparaît dans…",
               "options": [
                 "La fin de l'alphabet",
                 "Le début seul",
                 "Uniquement les nombres",
                 "Les adieux seuls"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dernière lettre."
+              "question": "Ω oméga apparaît dans…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Niveau découverte.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un lexique de 6e contient surtout…",
               "options": [
                 "Salutations, alphabet et mots fréquents",
                 "Toute l'Iliade",
                 "Lois romaines",
                 "Formules chimiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Niveau découverte."
+              "question": "Un lexique de 6e contient surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Objectif : découverte active du grec ancien en 6e.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Les deux unités de ce chapitre préparent à…",
               "options": [
                 "Lire et dire un premier grec en classe",
                 "Devenir traducteur professionnel aussitôt",
                 "Abandonner le français",
                 "Étudier uniquement les mathématiques"
               ],
-              "correctAnswers": [0],
-              "explanation": "Objectif : découverte active du grec ancien en 6e."
+              "question": "Les deux unités de ce chapitre préparent à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Récapitulatif mots essentiels"
         }
-      ]
+      ],
+      "title": "Les mots essentiels"
     }
-  ]
+  ],
+  "year": "6e"
 }

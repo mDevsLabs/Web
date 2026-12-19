@@ -9,25 +9,25 @@
   align-items: center;
   justify-content: center;
   padding: 0.75rem;
-  background: rgba(7, 13, 12, 0.68);
+  background: rgba(9, 9, 11, 0.72);
   backdrop-filter: blur(10px);
 }
 
 .bw-phone-shell {
-  --ph-bg: linear-gradient(170deg, #101b1b 0%, #091112 100%);
-  --ph-border: #2a3938;
+  --ph-bg: linear-gradient(170deg, #111113 0%, #09090b 100%);
+  --ph-border: #27272a;
   --ph-surface: rgba(255, 255, 255, 0.045);
   --ph-surface-hover: rgba(255, 255, 255, 0.09);
-  --ph-surface-hi: linear-gradient(145deg, rgba(32, 82, 76, 0.45), rgba(14, 27, 27, 0.92));
+  --ph-surface-hi: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(24, 24, 27, 0.94));
   --ph-line: rgba(255, 255, 255, 0.09);
-  --ph-text: #eef5ec;
-  --ph-text-soft: #b8ccc2;
-  --ph-muted: #849d94;
-  --ph-pill-bg: rgba(10, 19, 19, 0.72);
-  --ph-icon-bg: rgba(12, 24, 24, 0.92);
-  --ph-accent: #42e0bc;
+  --ph-text: #fafafa;
+  --ph-text-soft: #d4d4d8;
+  --ph-muted: #a1a1aa;
+  --ph-pill-bg: rgba(24, 24, 27, 0.8);
+  --ph-icon-bg: rgba(24, 24, 27, 0.94);
+  --ph-accent: #ffffff;
   --ph-gold: #f5d87e;
-  --ph-input-bg: #101b1a;
+  --ph-input-bg: #121215;
   width: min(444px, 100%);
   height: min(780px, 95%);
   border-radius: 36px;

@@ -35,13 +35,9 @@ export const API_BASE = apiUrl("/api/vibe");
  * prudence). Le flux temps réel, lui, passe par le relais.
  */
 /**
- * Tous les endpoints relatifs passent par `/api/vibe/**`.
- *
- * Il n'y a plus d'accès direct : `https://mai.val.run` (Val Town) est arrêté,
- * l'API est désormais servie dans le processus de l'hôte, et l'authentification
- * vient du cookie de session mAI. Les anciennes routes d'authentification Vibe
- * (`/login`, `/register`, `/verify-*`) n'ont plus d'émetteur : l'identité est
- * celle de mAI.
+ * Tous les endpoints relatifs passent par `/api/vibe/**`, servis
+ * directement dans le processus de l'hôte, avec authentification par
+ * cookie de session mAI.
  */
 // ─────────────────────────────────────────────
 // TRADUCTION (DeepL) — langues cibles & types
@@ -362,9 +358,7 @@ export class ApiServiceCore {
     const method = (options.method || "GET").toUpperCase();
     const isReadRequest = method === "GET" || method === "HEAD";
 
-    // Plus d'accès direct de secours : `https://mai.val.run` est arrêté, et
-    // un repli localhost ne pourrait que remplacer une erreur claire par un
-    // échec réseau. Le relais `/api/vibe/**` est le seul chemin.
+    // Le relais `/api/vibe/**` est le seul chemin d'accès à l'API Vibe.
     const response = await fetch(url, {
       ...options,
       credentials: "same-origin",

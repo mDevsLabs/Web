@@ -96,7 +96,11 @@ describe("updater", () => {
       currentVersion: "0.9.7",
       fetcher: (async () => Response.json({ tag_name: "v0.9.8" })) as unknown as typeof fetch,
     })
-    expect(newer).toEqual({ type: "available", version: "0.9.8" })
+    expect(newer).toMatchObject({
+      type: "available",
+      version: "0.9.8",
+      htmlUrl: "https://github.com/mDevsLabs/Web/releases",
+    })
 
     const current = await checkMaiUpdateStatus({
       currentVersion: "0.9.7",

@@ -1,11 +1,12 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-const WORKFLOW_PATH = path.resolve(
+const WORKFLOWS_DIR = path.resolve(
   import.meta.dirname,
-  "../../.github/workflows/build.yml"
+  "../../.github/workflows"
 );
+const WORKFLOW_PATH = path.resolve(WORKFLOWS_DIR, "build.yml");
 const GRADLE_MIRROR_SCRIPT_PATH = path.resolve(
   import.meta.dirname,
   "../../.github/gradle/maven-mirror.init.gradle"
@@ -219,6 +220,128 @@ describe("Workflow GitHub Release (.github/workflows/build.yml)", () => {
       expect(section).toMatch(
         /--init-script "\$\{\{ github\.workspace \}\}\/\.github\/gradle\/maven-mirror\.init\.gradle"/
       );
+    }
+  });
+
+  it("n'invoque pas bun install ni ../../../package.json dans les jobs mAI Code / CLI / Desktop", () => {
+    expect(yaml).not.toContain("bun install --frozen-lockfile");
+    expect(yaml).not.toContain("require('../../../package.json')");
+
+    const cliBuildStart = yaml.indexOf("\n  cli-build:");
+    const cliBuildEnd = yaml.indexOf("\n  code-windows:");
+    const cliBuild = yaml.slice(cliBuildStart, cliBuildEnd);
+    expect(cliBuild).toContain("--cpu=x64 --cpu=arm64");
+
+    const desktopStart = yaml.indexOf("\n  desktop:");
+    const desktopEnd = yaml.indexOf("\n  mobile-android:");
+    const desktop = yaml.slice(desktopStart, desktopEnd);
+    expect(desktop).toContain("--cpu=x64 --cpu=arm64");
+  });
+
+  it("n'utilise jamais le contexte secrets dans les conditions if: des workflows", () => {
+    const workflowFiles = readdirSync(WORKFLOWS_DIR).filter((file) =>
+      /\.ya?ml$/i.test(file)
+    );
+    expect(workflowFiles).toContain("build.yml");
+
+    for (const file of workflowFiles) {
+      const content = readFileSync(path.join(WORKFLOWS_DIR, file), "utf8");
+      const lines = content.split(/\r?\n/);
+      let blockIndent: number | null = null;
+      let ifIndent: number | null = null;
+
+      for (const [index, line] of lines.entries()) {
+        if (line.trim() === "" || line.trim().startsWith("#")) {
+          continue;
+        }
+        const indent = line.match(/^ */)?.[0].length ?? 0;
+
+        if (ifIndent !== null) {
+          if (indent > ifIndent) {
+            expect(line, `${file}:${index + 1}`).not.toMatch(/\bsecrets\./);
+            continue;
+          }
+          ifIndent = null;
+        }
+
+        if (blockIndent !== null) {
+          if (indent > blockIndent) {
+            continue;
+          }
+          blockIndent = null;
+        }
+
+        const ifMatch = line.match(/^([ ]*)if:\s*(.*)$/);
+        if (ifMatch) {
+          const expr = ifMatch[2].trim();
+          if (/^[>|][+-]?$/.test(expr)) {
+            ifIndent = ifMatch[1].length;
+          } else {
+            expect(expr, `${file}:${index + 1}`).not.toMatch(/\bsecrets\./);
+          }
+          continue;
+        }
+
+        const blockMatch = line.match(
+          /^([ ]*)(?:-\s+)?[a-zA-Z0-9_-]+:\s*[>|][+-]?\s*$/
+        );
+        if (blockMatch) {
+          blockIndent = blockMatch[1].length;
+        }
+      }
+    }
+  });
+
+  it("gère l'absence de secrets Android sans bloquer les builds sans signature", () => {
+    const start = yaml.indexOf("\n  mobile-android:");
+    const end = yaml.indexOf("\n  mobile-ios:");
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+
+    const mobileAndroid = yaml.slice(start, end);
+    expect(mobileAndroid).toContain("id: android_secrets");
+    expect(mobileAndroid).toContain(
+      "steps.android_secrets.outputs.fcm == 'true'"
+    );
+    expect(mobileAndroid).toContain(
+      "steps.android_secrets.outputs.release_signing == 'true'"
+    );
+    expect(mobileAndroid).toContain(
+      "- name: Build Android – Debug APK (debug keystore, non production)"
+    );
+    expect(mobileAndroid).toContain("- name: Upload APK – Debug");
+  });
+
+  it("compile toujours mAI Code, mAI CLI et Desktop sans filtre de chemins ni blocage par les autres jobs", () => {
+    const jobSection = (jobName: string, nextJobName: string) => {
+      const start = yaml.indexOf(`\n  ${jobName}:`);
+      const end = yaml.indexOf(`\n  ${nextJobName}:`);
+      expect(start).toBeGreaterThan(-1);
+      expect(end).toBeGreaterThan(start);
+      return yaml.slice(start, end);
+    };
+
+    const githubIf = (expr: string) => `if: \${{ ${expr} }}`;
+
+    expect(yaml).not.toMatch(/needs\.changes\.outputs\.(desktop|code|cli)/);
+    expect(yaml).not.toMatch(/^\s+(desktop|code|cli):\s+\$\{\{/m);
+
+    const changes = jobSection("changes", "quality");
+    expect(changes).toContain(githubIf("!cancelled()"));
+    expect(changes).toContain('"pnpm-lock.yaml"');
+
+    for (const [job, next] of [
+      ["desktop", "mobile-android"],
+      ["code-check", "cli-build"],
+      ["cli-build", "code-windows"],
+      ["code-windows", "code-macos"],
+      ["code-macos", "code-linux"],
+      ["code-linux", "publish"],
+    ] as const) {
+      const section = jobSection(job, next);
+      expect(section).not.toMatch(/^\s+needs:/m);
+      expect(section).not.toContain("code-check\n");
+      expect(section).toContain(githubIf("!cancelled()"));
     }
   });
 });

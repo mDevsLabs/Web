@@ -57,20 +57,20 @@ jobs:
             core.setFailed('La release ' + tag + ' existe déjà. Augmentez package.json avant un nouveau build sur main.');
   changes:
     needs: [version]
+    if: ${{ !cancelled() }}
     name: Filtrer les chemins modifiés
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Vibe et mobile sont compilés à CHAQUE exécution, sans passer par ce
-    # filtre : un changement partagé (packages/ui, icônes, contrat d'API) casse
-    # ces applications même quand leur dossier n'a pas bougé. Leurs jobs n'ont
-    # donc ni `needs: [changes]` ni condition sur les sorties ci-dessous.
-    # Les autres applications restent filtrées par chemins ; un filtre non
-    # exécuté (tag, workflow_dispatch) retombe sur « true » pour ne jamais
-    # sauter un build par accident.
+    # Vibe, mobile, Desktop, Code et CLI sont compilés à CHAQUE exécution, sans
+    # passer par ce filtre : un changement partagé (packages/ui, icônes, contrat
+    # d'API) peut casser ces applications même quand leur dossier n'a pas bougé,
+    # et `publish` exige le succès de tous ces jobs (un job `skipped` bloquerait
+    # la release). Leurs jobs n'ont donc ni `needs: [changes]` ni condition sur
+    # les sorties ci-dessous.
+    # Seul le déploiement web reste filtré par chemins ; un filtre non exécuté
+    # (tag, workflow_dispatch) retombe sur « true » pour ne jamais sauter un
+    # déploiement par accident.
     outputs:
-      desktop: ${{ steps.filter.outputs.desktop || 'true' }}
-      code: ${{ steps.filter.outputs.code || 'true' }}
-      cli: ${{ steps.filter.outputs.cli || 'true' }}
       blackline: ${{ steps.filter.outputs.blackline || 'true' }}
       web: ${{ steps.web.outputs.web || 'true' }}
     steps:
@@ -86,28 +86,6 @@ jobs:
         with:
           base: ${{ github.event.before }}
           filters: |-
-            desktop:
-              - "apps/desktop/**"
-              - "apps/code/**"
-              - "tools/mai-rename/**"
-              - "packages/ui/**"
-              - "packages/icons/**"
-              - "public/logo.png"
-              - ".github/workflows/build.yml"
-              - "package.json"
-            code:
-              - "apps/code/**"
-              - "tools/mai-rename/**"
-              - "packages/ui/**"
-              - "packages/icons/**"
-              - ".github/workflows/build.yml"
-              - "package.json"
-            cli:
-              - "apps/code/packages/cli/**"
-              - "apps/code/**"
-              - "tools/mai-rename/**"
-              - ".github/workflows/build.yml"
-              - "package.json"
             blackline:
               - "apps/blackline/**"
               - "components/blackline/**"
@@ -118,6 +96,7 @@ jobs:
               - "scripts/build-blackline-css.mjs"
               - ".github/workflows/build.yml"
               - "package.json"
+              - "pnpm-lock.yaml"
       # Un push qui ne touche QUE la doc ou les apps natives (code, cli, desktop,
       # mobile) ne change rien au bundle web : inutile de redéployer sur Vercel.
       # En cas d'échec (premier push d'une branche, force-push), la sortie reste
@@ -179,10 +158,6 @@ jobs:
         run: pnpm run check
       - name: Typecheck (application Next)
         run: pnpm run typecheck
-      # Issue #17 : `pnpm run typecheck:backend` (tsconfig.backend.json) couvre
-      # les modules racine déployés sur Val Town. Périmètre de l'issue #15 : ce
-      # job n'exige pas encore son exécution — la commande est prête à être
-      # appelée ici en une ligne dès que le lot suivant le décide.
       - name: Tests unitaires (vitest)
         run: pnpm run test:unit
       - name: Vérifier l'idempotence du codemod OpenCode -> mAI Code
@@ -247,6 +222,7 @@ jobs:
     environment:
       name: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || 'preview' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -289,41 +265,17 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: vercel pull --yes --environment="$DEPLOY_TARGET" --token="$VERCEL_TOKEN"
-      # N'exécuter les migrations que si au moins un nouveau fichier `.sql` a été
-      # créé dans `lib/db/migrations/`. Un échec de migration ou de garde de schéma
-      # BLOQUE le build et le déploiement : livrer une application incompatible
-      # avec le schéma de production produirait des 500 et des corruptions.
-      # Ce workflow ne se déclenche jamais sur une pull request : aucune
-      # migration n'est donc appliquée depuis une PR sur une base partagée.
-      - name: Détecter les nouvelles migrations
-        id: migrations
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-        run: |-
-          if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-            NEW_MIGRATIONS=$(git diff --name-only --no-renames --diff-filter=A "$BEFORE_SHA" HEAD -- ':(glob)lib/db/migrations/*.sql' ':(glob)lib/db/migrations/**/*.sql')
-          elif git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
-            NEW_MIGRATIONS=$(git diff --name-only --no-renames --diff-filter=A HEAD^1 HEAD -- ':(glob)lib/db/migrations/*.sql' ':(glob)lib/db/migrations/**/*.sql')
-          else
-            NEW_MIGRATIONS=$(git diff-tree --no-commit-id --name-only --no-renames --diff-filter=A -r --root HEAD -- ':(glob)lib/db/migrations/*.sql' ':(glob)lib/db/migrations/**/*.sql')
-          fi
-
-          if [ -n "$NEW_MIGRATIONS" ]; then
-            echo "Nouvelles migrations détectées :"
-            echo "$NEW_MIGRATIONS"
-            echo "has_new=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Aucune nouvelle migration créée dans le commit : migration ignorée."
-            echo "has_new=false" >> "$GITHUB_OUTPUT"
-          fi
+      # Les migrations sont IDEMPOTENTES : elles s'exécutent à CHAQUE
+      # déploiement, pas seulement quand le commit courant ajoute un `.sql`.
+      # L'ancien filtre `has_new` laissait un push ultérieur déployer sur une
+      # base partiellement migrée (le fichier SQL était dans un commit
+      # antérieur). Un échec de migration ou de garde BLOQUE le déploiement.
       - name: Afficher l'empreinte de la base migrée
-        if: steps.migrations.outputs.has_new == 'true'
         continue-on-error: true
         run: node scripts/print-db-target.mjs
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Migrer la base de données
-        if: steps.migrations.outputs.has_new == 'true'
         run: pnpm exec tsx lib/db/migrate.ts
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -333,7 +285,6 @@ jobs:
           MIGRATIONS_STRICT: "true"
       - name: Garde de schéma après migration
         id: guard
-        if: steps.migrations.outputs.has_new == 'true'
         run: node scripts/check-db-schema.mjs
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -365,6 +316,9 @@ jobs:
         include:
           - os: ubuntu-latest
             arch: x64
+            target: linux
+          - os: ubuntu-24.04-arm
+            arch: arm64
             target: linux
           - os: macos-latest
             arch: x64 et arm64
@@ -407,15 +361,15 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: "1.4.4"
-      - name: Install desktop deps
-        working-directory: apps/desktop
+      - name: Installer les dépendances (workspace pnpm)
+        if: matrix.target != 'mac'
         run: pnpm install --frozen-lockfile
-      - name: Installer les dépendances mAI Code
-        working-directory: apps/code
-        run: bun install --frozen-lockfile
-      - name: Préparer mAI Code et mAI CLI pour le paquet bureau (x64)
+      - name: Installer les dépendances macOS x64/arm64 (workspace pnpm)
+        if: matrix.target == 'mac'
+        run: pnpm install --frozen-lockfile --cpu=x64 --cpu=arm64
+      - name: Préparer mAI Code et mAI CLI pour le paquet bureau (${{ matrix.target == 'mac' && 'x64' || matrix.arch }})
         working-directory: apps/desktop
-        run: pnpm run prepare:code x64
+        run: pnpm run prepare:code ${{ matrix.target == 'mac' && 'x64' || matrix.arch }}
       - name: Préparer mAI Code et mAI CLI ARM64 sur macOS
         if: matrix.target == 'mac'
         working-directory: apps/desktop
@@ -426,10 +380,10 @@ jobs:
       - name: Build – TypeScript
         working-directory: apps/desktop
         run: pnpm run build
-      - name: Build – Linux
+      - name: Build – Linux (${{ matrix.arch }})
         if: matrix.target == 'linux'
         working-directory: apps/desktop
-        run: pnpm exec electron-builder --linux --x64 --publish never
+        run: pnpm exec electron-builder --linux --${{ matrix.arch }} --publish never
       - name: Build – macOS (non signé)
         if: matrix.target == 'mac'
         working-directory: apps/desktop
@@ -438,11 +392,11 @@ jobs:
         if: matrix.target == 'win'
         working-directory: apps/desktop
         run: pnpm exec electron-builder --win --x64 --publish never
-      - name: Upload artefact – Linux
+      - name: Upload artefact – Linux (${{ matrix.arch }})
         if: matrix.target == 'linux'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: mai-desktop-linux-x64
+          name: mai-desktop-linux-${{ matrix.arch }}
           path: |
             apps/desktop/dist-elec/*.AppImage
             apps/desktop/dist-elec/*.deb
@@ -467,10 +421,7 @@ jobs:
             apps/desktop/dist-elec/*.exe
             apps/desktop/dist-elec/*.msi
           if-no-files-found: error
-    needs:
-      - changes
-      - code-check
-    if: needs.changes.outputs.desktop == 'true'
+    if: ${{ !cancelled() }}
   mobile-android:
     name: Mobile Android (APK de développement)
     runs-on: ubuntu-latest
@@ -516,17 +467,71 @@ jobs:
       - name: Générer les raccourcis Android et le widget Quizzly
         working-directory: apps/mobile
         run: node scripts/sync-native.mjs
+      - name: Détecter les secrets Android optionnels
+        id: android_secrets
+        env:
+          ANDROID_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$(printf '%s' "${ANDROID_GOOGLE_SERVICES_JSON_BASE64:-}" | tr -d '[:space:]')" ]; then
+            echo "fcm=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "fcm=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$(printf '%s' "${ANDROID_KEYSTORE_BASE64:-}" | tr -d '[:space:]')" ] \
+            && [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] \
+            && [ -n "${ANDROID_KEY_ALIAS:-}" ] \
+            && [ -n "${ANDROID_KEY_PASSWORD:-}" ]; then
+            echo "release_signing=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_signing=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Injecter google-services.json (FCM) si configuré
+        if: steps.android_secrets.outputs.fcm == 'true'
+        working-directory: apps/mobile
+        env:
+          ANDROID_GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.ANDROID_GOOGLE_SERVICES_JSON_BASE64 }}
+        run: printf '%s' "$ANDROID_GOOGLE_SERVICES_JSON_BASE64" | tr -d '[:space:]' | base64 --decode > android/app/google-services.json
       - name: Build Android – Debug APK (debug keystore, non production)
         working-directory: apps/mobile/android
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" --no-daemon --stacktrace
+      - name: Build Android – Release signé (si secrets présents)
+        if: steps.android_secrets.outputs.release_signing == 'true'
+        working-directory: apps/mobile/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          trap 'rm -f /tmp/mai-release.keystore' EXIT
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > /tmp/mai-release.keystore
+          ./gradlew assembleRelease \
+            --init-script "${{ github.workspace }}/.github/gradle/maven-mirror.init.gradle" \
+            --no-daemon \
+            -Pandroid.injected.signing.store.file="/tmp/mai-release.keystore" \
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
       - name: Upload APK – Debug
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: mai-mobile-android-debug
           path: |
             apps/mobile/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - name: Upload APK – Release signé
+        if: steps.android_secrets.outputs.release_signing == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mai-mobile-android-release
+          path: |
+            apps/mobile/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
   mobile-ios:
     name: Mobile iOS (IPA non signé)
@@ -645,11 +650,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Compiler l'application web
         run: pnpm run build
-        env:
-          VITE_API_BASE: https://mai.val.run
       - name: Ajouter les plateformes Capacitor
         run: |
-          pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/android@8
           if [ ! -d "android" ]; then
             pnpm exec cap add android
           fi
@@ -691,11 +693,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Compiler l'application web
         run: pnpm run build
-        env:
-          VITE_API_BASE: https://mai.val.run
       - name: Ajouter la plateforme Capacitor iOS
         run: |
-          pnpm add --save-dev @capacitor/cli@8 @capacitor/core@8 @capacitor/ios@8
           if [ ! -d "ios" ]; then
             pnpm exec cap add ios
           fi
@@ -737,12 +736,14 @@ jobs:
           path: apps/vibe/vibe-ios-unsigned.ipa
           if-no-files-found: error
 
-  # mAI Code et mAI CLI sont validés avant les installateurs et le paquet Desktop.
+  # mAI Code, mAI CLI et Desktop se compilent à chaque exécution, sans filtre
+  # de chemins, en parallèle de `code-check` (même en cas d'échec de `version`,
+  # `changes` ou `code-check`) ; seuls `publish` et `publish-npm` exigent le
+  # succès de `code-check`.
   code-check:
     name: mAI Code & CLI – Types, build et tests
     runs-on: ubuntu-latest
-    needs: [changes]
-    if: needs.changes.outputs.code == 'true' || needs.changes.outputs.cli == 'true' || needs.changes.outputs.desktop == 'true'
+    if: ${{ !cancelled() }}
     timeout-minutes: 45
     steps:
       - name: Checkout du code
@@ -802,8 +803,7 @@ jobs:
     name: mAI CLI (${{ matrix.cli_target }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
-    needs: [changes, code-check]
-    if: needs.changes.outputs.cli == 'true' || needs.changes.outputs.code == 'true'
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -842,7 +842,11 @@ jobs:
         with:
           bun-version: "1.4.4"
       - name: Installer les dépendances (workspace pnpm)
+        if: matrix.os == 'windows-2022'
         run: pnpm install --frozen-lockfile
+      - name: Installer les dépendances x64/arm64 (workspace pnpm)
+        if: matrix.os != 'windows-2022'
+        run: pnpm install --frozen-lockfile --cpu=x64 --cpu=arm64
       - name: Compiler le binaire mAI CLI (${{ matrix.cli_target }})
         shell: bash
         working-directory: apps/code/packages/cli
@@ -878,8 +882,7 @@ jobs:
     name: mAI Code Windows (NSIS / MSI)
     runs-on: windows-2022
     timeout-minutes: 60
-    needs: [changes, code-check]
-    if: needs.changes.outputs.code == 'true'
+    if: ${{ !cancelled() }}
     env:
       MAI_CODE_CHANNEL: prod
       MAI_CODE_TARGET: windows-x64
@@ -920,13 +923,13 @@ jobs:
           MAI_CODE_TARGET: windows-x64-baseline
         shell: bash
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           MAI_CODE_VERSION="$VERSION" bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep
       - name: Compiler les installateurs mAI Code Windows
         working-directory: apps/code/packages/desktop
         shell: bash
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           export MAI_CODE_VERSION="$VERSION"
           bun run build
           bunx electron-builder --win nsis msi --x64 --publish never --config electron-builder.config.ts
@@ -945,8 +948,7 @@ jobs:
     name: mAI Code macOS (DMG / ZIP non signé)
     runs-on: macos-latest
     timeout-minutes: 45
-    needs: [changes, code-check]
-    if: needs.changes.outputs.code == 'true'
+    if: ${{ !cancelled() }}
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
       MAI_CODE_CHANNEL: prod
@@ -974,12 +976,12 @@ jobs:
       - name: Compiler le binaire CLI embarqué (darwin-arm64)
         working-directory: apps/code/packages/cli
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           MAI_CODE_VERSION="$VERSION" bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep
       - name: Compiler les paquets mAI Code macOS (non signés)
         working-directory: apps/code/packages/desktop
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           export MAI_CODE_VERSION="$VERSION"
           bun run build
           bunx electron-builder --mac dmg zip --arm64 --publish never --config electron-builder.config.ts -c.mac.identity=null
@@ -995,14 +997,25 @@ jobs:
           if-no-files-found: error
 
   code-linux:
-    name: mAI Code Linux (AppImage / DEB)
-    runs-on: ubuntu-latest
+    name: mAI Code Linux ${{ matrix.arch }} (AppImage / DEB)
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
-    needs: [changes, code-check]
-    if: needs.changes.outputs.code == 'true'
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: x64
+            target: linux-x64
+            cli_target: linux-x64-baseline
+          - os: ubuntu-24.04-arm
+            arch: arm64
+            target: linux-arm64
+            cli_target: linux-arm64
     env:
       MAI_CODE_CHANNEL: prod
-      MAI_CODE_TARGET: linux-x64
+      MAI_CODE_TARGET: ${{ matrix.target }}
     steps:
       - name: Checkout du code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -1027,24 +1040,24 @@ jobs:
           bun-version: "1.4.4"
       - name: Installer les dépendances (workspace pnpm)
         run: pnpm install --frozen-lockfile
-      - name: Compiler le binaire CLI embarqué (linux-x64)
+      - name: Compiler le binaire CLI embarqué (${{ matrix.target }})
         working-directory: apps/code/packages/cli
         env:
-          MAI_CODE_TARGET: linux-x64-baseline
+          MAI_CODE_TARGET: ${{ matrix.cli_target }}
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           MAI_CODE_VERSION="$VERSION" bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep
-      - name: Compiler les paquets mAI Code Linux
+      - name: Compiler les paquets mAI Code Linux (${{ matrix.arch }})
         working-directory: apps/code/packages/desktop
         run: |
-          VERSION=$(node -p "require('../../../package.json').version")
+          VERSION=$(node -p "require('../../package.json').version")
           export MAI_CODE_VERSION="$VERSION"
           bun run build
-          bunx electron-builder --linux AppImage deb --x64 --publish never --config electron-builder.config.ts
-      - name: Uploader les artefacts mAI Code Linux
+          bunx electron-builder --linux AppImage deb --${{ matrix.arch }} --publish never --config electron-builder.config.ts
+      - name: Uploader les artefacts mAI Code Linux (${{ matrix.arch }})
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: release-mai-code-linux
+          name: release-mai-code-linux-${{ matrix.arch }}
           path: |
             apps/code/packages/desktop/dist/*.AppImage
             apps/code/packages/desktop/dist/*.deb
@@ -1181,10 +1194,10 @@ jobs:
               '---',
               '',
               '### Applications et Paquets inclus',
-              'Vibe et mobile sont compilés à chaque exécution ; les autres applications selon les chemins modifiés. Les fichiers joints correspondent aux builds réussis de cette exécution:',
-              '- **mAI Desktop**: Windows (`.exe`), macOS (`.dmg`, `.zip`), Linux (`.AppImage`, `.deb`, `.rpm`)',
-              '- **mAI Code**: Windows (`.exe`, `.msi`), macOS (`.dmg`, `.zip`), Linux (`.AppImage`, `.deb`)',
-              '- **mAI CLI**: Binaires natifs `mai` (Windows `.zip`, macOS / Linux `.tar.gz`)',
+              'Vibe, mobile, Desktop, Code et CLI sont compilés à chaque exécution ; le déploiement web suit le filtre de chemins. Les fichiers joints correspondent aux builds réussis de cette exécution:',
+              '- **mAI Desktop**: Windows (`.exe`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb`, `.rpm` x64/arm64)',
+              '- **mAI Code**: Windows (`.exe`, `.msi`), macOS (`.dmg`, `.zip` x64/arm64), Linux (`.AppImage`, `.deb` x64/arm64)',
+              '- **mAI CLI**: Binaires natifs `mai` (Windows `.zip`, macOS / Linux `.tar.gz` x64/arm64)',
               '- **mAI Mobile**: Android (`.apk` de développement), iOS (`.ipa` non signé)',
               '- **Vibe**: Android (`.apk` de développement), iOS (`.ipa` non signé)',
               '- **Web**: Déploiement Vercel sur les branches et événements prévus par le workflow',
@@ -1338,7 +1351,9 @@ jobs:
     name: Publier les packages @mdevs sur NPM
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [version, quality]
+    # Aucun paquet npm ne part avant que la release GitHub (binaires +
+    # manifeste d'intégrité) n'existe et que tous les contrôles soient verts.
+    needs: [version, quality, code-check, cli-build, publish]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: read

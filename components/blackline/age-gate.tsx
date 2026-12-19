@@ -47,6 +47,9 @@ import {
 } from "@mdevs/icons";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   type DevicePowerProfile,
   formatPowerLabel,
@@ -116,7 +119,7 @@ export function BlacklineAgeGate({
     <div
       aria-labelledby="blackline-age-titre"
       aria-modal="true"
-      className="absolute inset-0 z-50 overflow-y-auto bg-[#0f1714]/95 p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+      className="absolute inset-0 z-50 overflow-y-auto bg-zinc-950/95 text-white p-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
       onKeyDown={(event) => {
         // `Échap` ne ferme pas : la question doit recevoir une réponse.
         if (event.key === "Escape") {
@@ -129,42 +132,42 @@ export function BlacklineAgeGate({
         {/* En-tête : le mot-symbole et la classification. */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#c6dd94]/70">
+            <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-zinc-400">
               mAI · Opération Horizon
             </p>
-            <h1 className="mt-1 font-black text-3xl tracking-tight text-[#eef4e4] sm:text-4xl">
+            <h1 className="mt-1 font-black text-3xl tracking-tight text-white sm:text-4xl">
               BLACKLINE
             </h1>
           </div>
-          <span className="flex items-center gap-1.5 rounded-full border border-[#e89473]/40 bg-[#e89473]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#e89473]">
+          <Badge className="gap-1.5 border-warning/40 bg-warning/10 text-warning px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
             <ShieldAlertIcon className="size-3.5" />
             PEGI 16
-          </span>
+          </Badge>
         </header>
 
         {/* Héros : la promesse du jeu en une phrase. */}
         <section className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-          <div className="surface-card flex flex-col gap-3 border-white/10 bg-white/[0.03] p-4 sm:p-5">
-            <p className="text-2xl font-black leading-tight text-[#eef4e4] sm:text-3xl">
-              CHAQUE ANGLE <span className="text-[#c6dd94]">COMPTE.</span>
+          <div className="surface-card flex flex-col gap-3 border-white/10 bg-zinc-900/70 p-4 sm:p-5">
+            <p className="text-2xl font-black leading-tight text-white sm:text-3xl">
+              CHAQUE ANGLE <span className="text-zinc-300">COMPTE.</span>
             </p>
-            <p className="max-w-prose text-sm leading-relaxed text-[#c6dd94]/75">
+            <p className="max-w-prose text-sm leading-relaxed text-zinc-300">
               Explorez librement la métropole de Blackowl dans{" "}
-              <strong className="text-[#eef4e4]">BlackWorld</strong> ou
-              commandez votre escouade dans les 4 modes de{" "}
-              <strong className="text-[#eef4e4]">BlackLine Classique</strong> —
+              <strong className="text-white">BlackWorld</strong> ou commandez
+              votre escouade dans les 4 modes de{" "}
+              <strong className="text-white">BlackLine Classique</strong> —
               directement dans cet onglet.
             </p>
             <dl className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {CHIFFRES.map((chiffre) => (
                 <div
-                  className="rounded-xl border border-white/10 bg-black/20 px-3 py-2"
+                  className="rounded-xl border border-white/10 bg-black/40 px-3 py-2"
                   key={chiffre.label}
                 >
-                  <dt className="font-mono text-[10px] uppercase tracking-wider text-[#c6dd94]/60">
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
                     {chiffre.label}
                   </dt>
-                  <dd className="font-black text-xl text-[#eef4e4]">
+                  <dd className="font-black text-xl text-white">
                     {chiffre.value}
                   </dd>
                 </div>
@@ -173,25 +176,26 @@ export function BlacklineAgeGate({
           </div>
 
           {/* Énergie : ce que le jeu va demander à la machine. */}
-          <div className="surface-card flex flex-col gap-2 border-white/10 bg-white/[0.03] p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#c6dd94]">
+          <div className="surface-card flex flex-col gap-2 border-white/10 bg-zinc-900/70 p-4 sm:p-5">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white">
               <ZapIcon className="size-3.5" />
-              Énergie & ressources
+              Énergie &amp; ressources
             </div>
-            <p className="flex items-center gap-2 text-sm text-[#eef4e4]">
-              <CpuIcon className="size-3.5 text-[#c6dd94]/70" />
+            <p className="flex items-center gap-2 text-sm text-zinc-100">
+              <CpuIcon className="size-3.5 text-zinc-400" />
               {power ? formatPowerLabel(power) : "Alimentation inconnue"}
             </p>
-            <p className="text-xs leading-relaxed text-[#c6dd94]/70">
+            <p className="text-xs leading-relaxed text-zinc-400">
               {derogation?.reason ??
                 "Aucune dérogation : les réglages de votre compte s'appliquent tels quels."}
             </p>
-            <div className="mt-1 flex items-start gap-2 rounded-xl border border-white/10 bg-black/20 p-2.5">
-              <MoonStarIcon className="mt-0.5 size-3.5 shrink-0 text-[#c6dd94]" />
-              <p className="text-[11px] leading-relaxed text-[#c6dd94]/75">
+            <div className="mt-1 flex items-start gap-2 rounded-xl border border-white/10 bg-black/40 p-2.5">
+              <MoonStarIcon className="mt-0.5 size-3.5 shrink-0 text-zinc-200" />
+              <p className="text-[11px] leading-relaxed text-zinc-300">
                 Pendant la partie, <strong>mAI se met en veille</strong> :
                 animations coupées, notifications et rafraîchissements
-                suspendus, temps réel arrêté. C'est ce qui laisse le GPU au jeu.
+                suspendus, temps réel arrêté. C&apos;est ce qui laisse le GPU au
+                jeu.
               </p>
             </div>
           </div>
@@ -201,14 +205,14 @@ export function BlacklineAgeGate({
         <section className="grid gap-2 sm:grid-cols-3">
           {PROMESSES.map((promesse) => (
             <div
-              className="rounded-xl border border-white/10 bg-white/[0.03] p-3"
+              className="rounded-xl border border-white/10 bg-zinc-900/60 p-3"
               key={promesse.title}
             >
-              <p className="flex items-center gap-1.5 text-xs font-bold text-[#eef4e4]">
-                <promesse.icon className="size-3.5 text-[#c6dd94]" />
+              <p className="flex items-center gap-1.5 text-xs font-bold text-white">
+                <promesse.icon className="size-3.5 text-zinc-300" />
                 {promesse.title}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-[#c6dd94]/70">
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
                 {promesse.text}
               </p>
             </div>
@@ -216,7 +220,7 @@ export function BlacklineAgeGate({
         </section>
 
         {/* Confirmation d'âge — la dernière question avant le moteur. */}
-        <section className="surface-card flex flex-col gap-4 border-white/10 bg-white/[0.03] p-4 sm:p-5">
+        <section className="surface-card flex flex-col gap-4 border-white/10 bg-zinc-900/70 p-4 sm:p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
             <Image
               alt="Classification PEGI 16"
@@ -227,49 +231,50 @@ export function BlacklineAgeGate({
             />
             <div className="flex flex-col gap-2">
               <h2
-                className="flex items-center gap-2 text-base font-bold text-[#eef4e4]"
+                className="flex items-center gap-2 text-base font-bold text-white"
                 id="blackline-age-titre"
               >
-                <ShieldAlertIcon className="size-4 text-[#e89473]" />
+                <ShieldAlertIcon className="size-4 text-warning" />
                 Un jeu de combat, classé 16+
               </h2>
-              <p className="text-sm text-[#c6dd94]/75">
+              <p className="text-sm text-zinc-300">
                 Le jeu représente des armes à feu, des affrontements et des
                 éliminations. Il s&apos;adresse aux personnes de{" "}
-                <strong>16 ans ou plus</strong>. Par défaut, cette confirmation
-                vous est redemandée à chaque lancement.
+                <strong className="text-white">16 ans ou plus</strong>. Par
+                défaut, cette confirmation vous est redemandée à chaque
+                lancement.
               </p>
             </div>
           </div>
 
           {refuse ? (
-            <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-black/25 p-3">
-              <p className="text-sm text-[#eef4e4]">
+            <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-black/40 p-3">
+              <p className="text-sm text-zinc-100">
                 Blackline n&apos;est pas accessible aux moins de 16 ans. Vous
                 pouvez continuer à utiliser mAI normalement.
               </p>
-              <a
-                className="inline-flex w-fit items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
-                href="/"
+              <Button
+                asChild
+                className="w-fit border-white/25 bg-white/5 text-white hover:bg-white/15"
+                variant="outline"
               >
-                Retour à mAI
-              </a>
+                <a href="/">Retour à mAI</a>
+              </Button>
             </div>
           ) : (
             <div className="flex flex-col gap-3">
-              <label className="flex w-fit cursor-pointer items-start gap-2.5 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5">
-                <input
+              <label className="flex w-fit cursor-pointer items-start gap-2.5 rounded-xl border border-white/10 bg-black/40 px-3 py-2.5">
+                <Checkbox
                   checked={remember}
-                  className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[#c6dd94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
+                  className="mt-0.5 border-white/40 data-[state=checked]:bg-white data-[state=checked]:text-black"
                   id="blackline-age-remember"
-                  onChange={(event) => setRemember(event.target.checked)}
-                  type="checkbox"
+                  onCheckedChange={(checked) => setRemember(checked === true)}
                 />
                 <span className="flex flex-col gap-0.5">
-                  <span className="text-xs font-semibold text-[#eef4e4]">
+                  <span className="text-xs font-semibold text-white">
                     Ne plus demander sur cet appareil
                   </span>
-                  <span className="text-[11px] leading-relaxed text-[#c6dd94]/70">
+                  <span className="text-[11px] leading-relaxed text-zinc-400">
                     L&apos;accord reste sur ce navigateur, jamais sur votre
                     compte. Il se révoque dans les paramètres de Blackline.
                   </span>
@@ -277,28 +282,29 @@ export function BlacklineAgeGate({
               </label>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <button
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#c6dd94] px-4 py-2 text-sm font-medium text-[#0f1714] transition-colors hover:bg-[#d6e9ac] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94]"
+                <Button
+                  className="gap-2 bg-white text-zinc-950 hover:bg-zinc-200"
                   onClick={() => onDecide({ remember, result: "accepted" })}
                   ref={confirmerRef}
                   type="button"
                 >
                   <CrosshairIcon className="size-4" />
                   J&apos;ai 16 ans ou plus — lancer le jeu
-                </button>
-                <button
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6dd94] sm:ml-auto"
+                </Button>
+                <Button
+                  className="border-white/25 bg-white/5 text-white hover:bg-white/15 sm:ml-auto"
                   onClick={() => setRefuse(true)}
                   type="button"
+                  variant="outline"
                 >
                   J&apos;ai moins de 16 ans
-                </button>
+                </Button>
               </div>
             </div>
           )}
         </section>
 
-        <p className="text-center text-[10px] uppercase tracking-wider text-[#c6dd94]/40">
+        <p className="text-center text-[10px] uppercase tracking-wider text-zinc-500">
           Le jeu ne consomme aucun token IA · Progression stockée sur cet
           appareil
         </p>

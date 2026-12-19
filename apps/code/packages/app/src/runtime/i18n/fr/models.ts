@@ -10,7 +10,7 @@ export const dict = {
   "provider.connect.status.waiting": "En attente d'autorisation",
   "provider.connect.status.failed": "Échec de l'autorisation : {{error}}",
   "provider.connect.apiKey.description":
-    "Entrez votre clé API {{provider}} pour connecter votre compte et utiliser les modèles {{provider}} dans mAI Code.",
+    "Entrez votre clé API {{provider}} pour connecter votre compte et utiliser les modèles {{provider}} dans mAICLI.",
   "provider.connect.apiKey.label": "Clé API {{provider}}",
   "provider.connect.apiKey.placeholder": "Clé API",
   "provider.connect.apiKey.required": "La clé API est requise",
@@ -55,11 +55,11 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Connexion",
   "provider.connect.breadcrumb.label": "Étapes de connexion",
   "provider.connect.methods.description": "Choisissez comment connecter {{provider}}.",
-  "provider.connect.mai.name": "mAI Code",
-  "provider.connect.mai.freeName": "mAI Code",
+  "provider.connect.mai.name": "mAICLI",
+  "provider.connect.mai.freeName": "mAICLI",
   "provider.connect.console.retry": "Réessayer",
   "provider.connect.console.serviceKeyDescription":
-    "Connectez-vous avec une clé API de compte de service d’mAI Code Console.",
+    "Connectez-vous avec une clé API de compte de service de mAICLI Console.",
   "provider.connect.console.instructions":
     "Continuez dans votre navigateur. Vérifiez que le code affiché correspond à celui ci-dessous.",
   "provider.connect.console.deviceCode": "Code de l’appareil",
@@ -84,7 +84,7 @@ export const dict = {
   "provider.connect.models.available": "Modèles disponibles",
   "provider.connect.chatgptWelcome.title": "ChatGPT connecté",
   "provider.connect.chatgptWelcome.description":
-    "Les requêtes éligibles dans mAI Code peuvent utiliser votre forfait ChatGPT.",
+    "Les requêtes éligibles dans mAICLI peuvent utiliser votre forfait ChatGPT.",
   "provider.connect.chatgptWelcome.usage": "Gérer l’utilisation dans les paramètres ChatGPT",
   "provider.connect.chatgptWelcome.confirm": "Compris",
   "provider.connect.models.list": "Modèles disponibles chez {{provider}}",
@@ -95,14 +95,14 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Fermer",
   "provider.connect.console.refreshFailed":
     "Votre compte est connecté, mais impossible de charger vos modèles. Réessayez pour les actualiser.",
-  "provider.connect.console.connected": "mAI Code connecté",
+  "provider.connect.console.connected": "mAICLI connecté",
   "provider.connect.console.noModels":
     "Votre compte est connecté, mais cet espace de travail Console n’a aucun modèle disponible. Vérifiez sa configuration dans Console, puis actualisez.",
   "provider.connect.console.refresh": "Actualiser les modèles",
   "provider.connect.console.openingBrowser": "Ouverture du navigateur",
   "provider.connect.remote.label": "sur {{server}}",
   "provider.connect.remote.description":
-    "Vos identifiants mAI Code seront stockés sur ce serveur. Les modèles seront disponibles via ce serveur.",
+    "Vos identifiants mAICLI seront stockés sur ce serveur. Les modèles seront disponibles via ce serveur.",
   "provider.connect.claudeAgent.description":
     "Utilisez votre forfait Claude ou une autre connexion Claude Code. Installez d’abord Claude Code et connectez-vous.",
   "provider.connect.claudeAgent.install": "Installer Claude Code",
@@ -136,7 +136,7 @@ export const dict = {
     "Impossible d’ouvrir votre navigateur. Sélectionnez Ouvrir le navigateur pour réessayer.",
   "provider.connect.oauth.paste.toggle": "Connexion depuis un autre appareil ?",
   "provider.connect.oauth.paste.description":
-    "Si votre navigateur ne peut pas joindre la machine qui exécute mAI Code, collez l’URL vers laquelle il a été redirigé.",
+    "Si votre navigateur ne peut pas joindre la machine qui exécute mAICLI, collez l’URL vers laquelle il a été redirigé.",
   "provider.connect.oauth.expired": "Autorisation expirée",
   "model.details.input.text": "Texte",
   "model.details.input.image": "Image",
@@ -155,8 +155,8 @@ export const dict = {
   "notification.question.title": "Une question attend une réponse",
   "notification.elicitation.title": "Saisie demandée",
   "usage.title": "Utilisation",
-  "usage.section.go": "mAI Code Go",
-  "usage.section.console": "mAI Code Console",
+  "usage.section.go": "mAICLI Go",
+  "usage.section.console": "mAICLI Console",
   "usage.workspace.fallback": "votre espace de travail",
   "usage.time": "{{date}} à {{time}} ({{zone}})",
   "usage.go.rolling": "Glissant",
@@ -221,9 +221,9 @@ export const dict = {
   "usage.footer.budgetsReset": "Réinitialisation des budgets le {{time}}",
   "usage.footer.creditsOnly": "Les dépenses ne sont limitées que par les crédits de {{workspace}}",
   "usage.footer.details": "Voir les détails",
-  "usage.signedOut.title": "Non connecté à mAI Code Console",
+  "usage.signedOut.title": "Non connecté à mAICLI Console",
   "usage.signedOut.body":
-    "Connectez mAI Code Console pour voir les budgets de votre espace de travail et votre utilisation de Go.",
+    "Connectez mAICLI Console pour voir les budgets de votre espace de travail et votre utilisation de Go.",
   "usage.error": "Impossible de charger les limites d’utilisation.",
   "usage.retry": "Réessayer",
   "automations.title": "Automatisations",
@@ -295,12 +295,12 @@ export const dict = {
   "automations.action": "Action",
   "automations.fixPrompt": "Corrige l’automatisation en échec « {{name}} » ({{id}}).",
   "automations.fixPromptWithError": "Corrige l’automatisation en échec « {{name}} » ({{id}}).\n\nErreur :\n{{error}}",
-  "provider.connect.console.start.title": "Connecter mAI Code",
+  "provider.connect.console.start.title": "Connecter mAICLI",
   "provider.connect.console.start.description":
-    "Utilisez votre abonnement Go, les modèles de votre espace Console ou les modèles gratuits d’mAI Code.",
-  "provider.connect.console.start.signIn": "Se connecter avec mAI Code",
+    "Utilisez votre abonnement Go, les modèles de votre espace Console ou les modèles gratuits de mAICLI.",
+  "provider.connect.console.start.signIn": "Se connecter avec mAICLI",
   "provider.connect.console.start.apiKey": "Utiliser plutôt une clé API",
-  "provider.connect.console.key.label": "Clé API mAI Code",
+  "provider.connect.console.key.label": "Clé API mAICLI",
   "provider.connect.console.key.console": "Ouvrir Console",
   "provider.connect.console.key.signIn": "Se connecter à la place",
   "provider.connect.console.openBrowserAgain": "Rouvrir le navigateur",
@@ -312,12 +312,12 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.requestCopyFailed":
     "Impossible de copier. Envoyez ceci à l’administrateur de votre espace :",
   "provider.connect.chatgptUsageLimit.request":
-    "J’ai atteint la limite d’utilisation de mon forfait ChatGPT dans mAI Code. Pourriez-vous augmenter les limites d’utilisation de notre espace de travail afin que je puisse continuer ?\n\nRendez-vous sur admin.openai.com → Workspace → Usage limits. Merci !",
+    "J’ai atteint la limite d’utilisation de mon forfait ChatGPT dans mAICLI. Pourriez-vous augmenter les limites d’utilisation de notre espace de travail afin que je puisse continuer ?\n\nRendez-vous sur admin.openai.com → Workspace → Usage limits. Merci !",
   "model.presets.label": "Modèles favoris",
   "model.presets.all": "Tous les modèles",
   "model.presets.view": "Afficher",
-  "model.presets.account.console": "mAI Code Console",
-  "model.presets.account.free": "mAI Code",
+  "model.presets.account.console": "mAICLI Console",
+  "model.presets.account.free": "mAICLI",
   "model.presets.count.one": "{{count}} modèle",
   "model.presets.count.many": "{{count}} modèles",
   "model.presets.count.other": "{{count}} modèles",
@@ -375,7 +375,7 @@ export const dict = {
   "usage.go.window.rolling": "5 heures",
   "usage.go.window.weekly": "Hebdomadaire",
   "usage.go.window.monthly": "Mensuelle",
-  "usage.go.meter.label": "Utilisation mAI Code Go : {{status}}",
+  "usage.go.meter.label": "Utilisation mAICLI Go : {{status}}",
   "usage.go.meter.resets": "Réinitialisation {{time}}",
   "usage.go.viewAll": "Voir toute l’utilisation",
 }

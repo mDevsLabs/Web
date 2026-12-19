@@ -1,30 +1,14 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
-import type { Metadata } from "next";
-import { CoderExperienceView } from "@/components/coder/coder-experience-view";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  description:
-    "mAI Code et mAI CLI : agent de code autonome et terminal unifiés sur votre compte mAI unique (OTP/2FA) et votre quota hebdomadaire.",
-  title: "mAI Code & CLI | mAI",
-};
-
-async function readCodeVersion(): Promise<string> {
-  try {
-    const raw = await readFile(
-      path.join(process.cwd(), "apps/code/package.json"),
-      "utf8"
-    );
-    const parsed = JSON.parse(raw) as { version?: unknown };
-    return typeof parsed.version === "string" && parsed.version.trim()
-      ? parsed.version.trim()
-      : "0.0.0";
-  } catch {
-    return "0.0.0";
-  }
-}
-
-export default async function CoderPage() {
-  const codeVersion = await readCodeVersion();
-  return <CoderExperienceView codeVersion={codeVersion} />;
+/**
+ * Route héritée `/coder` (et son alias `/code`).
+ *
+ * Dans mAI 1.0.0, mAI Code n'est plus présenté comme une application
+ * indépendante : ses capacités locales sont intégrées aux modes Agent et Plan
+ * sur mAI Desktop. Toute visite vers `/coder` ou `/code` redirige vers le mode
+ * Agent avec l'indicateur `source=code` afin d'afficher un encart explicatif
+ * sur le Web.
+ */
+export default function CoderRedirectPage() {
+  redirect("/?mode=agent&source=code");
 }

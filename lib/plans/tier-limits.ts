@@ -71,7 +71,7 @@ const GiB = 1024 * 1024 * 1024;
 export const TIER_LIMITS: Record<TierKey, TierLimits> = {
   free: {
     agents: 8,
-    chatWeeklyTokens: 10_000_000,
+    chatWeeklyTokens: 20_000_000,
     customInstructions: 2000,
     imagesPerDay: 5,
     label: "Free",
@@ -87,7 +87,7 @@ export const TIER_LIMITS: Record<TierKey, TierLimits> = {
   max: {
     // Forfait Max : nombre d'agents illimité, instructions sans plafond produit.
     agents: null,
-    chatWeeklyTokens: 50_000_000,
+    chatWeeklyTokens: 100_000_000,
     customInstructions: null,
     imagesPerDay: 35,
     label: "Max",
@@ -102,7 +102,7 @@ export const TIER_LIMITS: Record<TierKey, TierLimits> = {
   },
   plus: {
     agents: 15,
-    chatWeeklyTokens: 20_000_000,
+    chatWeeklyTokens: 40_000_000,
     customInstructions: 3000,
     imagesPerDay: 10,
     label: "Plus",
@@ -117,7 +117,7 @@ export const TIER_LIMITS: Record<TierKey, TierLimits> = {
   },
   pro: {
     agents: 25,
-    chatWeeklyTokens: 30_000_000,
+    chatWeeklyTokens: 60_000_000,
     customInstructions: 5000,
     imagesPerDay: 20,
     label: "Pro",
@@ -245,7 +245,7 @@ export function isAgentQuotaExceeded(
 
 /** Message d'erreur affiché quand la limite est atteinte. */
 export function agentQuotaMessage(limit: number): string {
-  return `Limite de ${limit} bots atteinte. Supprimez un bot avant d'en créer un nouveau.`;
+  return `Limite de ${limit} modèles d'agents atteinte. Supprimez un modèle d'agent avant d'en créer un nouveau.`;
 }
 
 /**

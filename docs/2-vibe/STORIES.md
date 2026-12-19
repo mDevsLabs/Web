@@ -37,10 +37,10 @@ un soft-delete, donc réversible sans toucher au schéma.
 
 | Couche | Emplacement |
 |---|---|
-| DDL (création au chargement) | `vibe-stories.ts` → `ensureStoriesTables()` |
-| DDL (base de l'app mobile) | `apps/vibe/lib/db/migrations/026_vibe_stories.sql` |
-| Routes et logique métier | `vibe-stories.ts` (copie jumelle dans `scripts/`) |
-| Limites par forfait | `TIER_DAILY_STORY_LIMITS` dans `config.ts` |
+| DDL (initialisation) | `lib/vibe/server/api/backend/vibe-stories.ts` → `ensureStoriesTables()` |
+| DDL (migrations historiques) | `apps/vibe/lib/db/migrations/026_vibe_stories.sql` |
+| Routes et logique métier | `lib/vibe/server/api/backend/vibe-stories.ts` |
+| Limites par forfait | `TIER_DAILY_STORY_LIMITS` dans `lib/vibe/server/api/backend/config.ts` |
 | Client (lecteur, rail, anneau, compositeur) | `components/vibe/stories/` |
 | Méthodes API | `ApiService` dans `lib/vibe/services/api.ts` |
 | Miroir d'affichage | `lib/vibe/services/tierLimits.ts` |
@@ -49,15 +49,13 @@ un soft-delete, donc réversible sans toucher au schéma.
 
 ### Deux DDL, un seul contrat
 
-`ensureStoriesTables()` et la migration `026` décrivent **la même structure**. Le
-premier équipe la base au chargement du backend, la seconde équipe celle de l'app
-mobile via `apps/vibe/lib/db/migrator.ts`. Une divergence ne se voit que sur
+`ensureStoriesTables()` et la migration `026` décrivent **la même structure**. Une divergence ne se voit que sur
 l'environnement où un seul des deux a tourné — d'où
 `tests/unit/vibe-stories-schema.test.ts`, qui compare les deux.
 
-> Le migrateur Vibe **vérifie les sommes de contrôle**: une migration déjà
-> appliquée ne doit plus être modifiée. Après déploiement de `026`, un changement
-> de structure passe par une migration `027`, jamais par une retouche de `026`.
+> Une migration SQL déjà appliquée ne doit plus être modifiée. Après
+> déploiement de `026`, un changement de structure passe par une nouvelle
+> migration, jamais par une retouche de `026`.
 
 ---
 
@@ -67,8 +65,8 @@ C'est le point le plus facile à casser. **Ne pas les unifier.**
 
 | Quoi | Valeur | Autorité |
 |---|---|---|
-| Envoi d'un média (`POST /v1/upload-file`) | 50 Mo en Free, **1 Go** en Plus/Pro/Max | `MEDIA_UPLOAD_LIMITS_BYTES` (`config.ts`), appliqué par `handleUploadFile` |
-| Média d'une story | **50 Mo, quel que soit le forfait** | `STORY_MEDIA_MAX_BYTES` (`vibe-stories.ts`) |
+| Envoi d'un média (`POST /v1/upload-file`) | 50 Mo en Free, **1 Go** en Plus/Pro/Max | `MEDIA_UPLOAD_LIMITS_BYTES` (`lib/vibe/server/api/backend/config.ts`), appliqué par `handleUploadFile` |
+| Média d'une story | **50 Mo, quel que soit le forfait** | `STORY_MEDIA_MAX_BYTES` (`lib/vibe/server/api/backend/vibe-stories.ts`) |
 
 Comme l'upload accepte désormais 1 Go pour les payants, **passer par
 `/upload-file` ne garantit plus la borne de la story**. `POST /v1/stories` doit donc
@@ -186,15 +184,11 @@ feed en changerait la forme pour `useInfiniteFeed`.
 
 ## 8. Avant de déployer
 
-1. `deno check vibe-stories.ts config.ts storage.ts` — un `pnpm build` réussi ne
-   dit **rien** du backend, qui est hors `tsconfig.json`.
-2. Vérifier l'identité byte à byte des copies (`vibe-stories.ts`, `config.ts`,
-   `storage.ts`, `vibe.ts` avec leur pendant dans `scripts/`) —
-   `tests/unit/vibe-stories-routes.test.ts` le verrouille.
-3. Les URLs publiques des buckets doivent être dans `img-src` **et** `media-src` de
-   la CSP (`next.config.ts`), sinon les stories se chargent du CDN mais sont
+1. `pnpm check`, `pnpm typecheck` et `pnpm test:unit` vérifient notamment
+   `lib/vibe/server/api/backend/` et `tests/unit/vibe-stories-*.test.ts`.
+2. Les URLs publiques des buckets doivent être dans `img-src` **et** `media-src` de
+   la CSP (`lib/security/csp.ts`), sinon les stories se chargent du CDN mais sont
    bloquées. Déployer d'abord avec `CSP_REPORT_ONLY=1` et lire les rapports.
-4. `node scripts/audit-backend.mjs` régénère l'inventaire des routes.
 
 ## 9. Ce qui reste ouvert
 

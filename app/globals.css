@@ -1,6 +1,7 @@
 @layer theme, base, mdevs, components, utilities;
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
+@import "./styles/editor-and-chrome.css";
 
 @source "../node_modules/streamdown/dist/index.js";
 
@@ -126,17 +127,24 @@
   --warning: oklch(0.51 0.11 68);
   --info: oklch(0.52 0.13 250);
 
-  /* Tokens dédiés : identité payante (forfaits, CTA création) et mode fantôme */
-  --ghost: oklch(0.5 0.18 300);
-  --tier-plus-from: oklch(0.53 0.11 235);
-  --tier-plus-to: oklch(0.48 0.14 255);
-  --tier-pro-from: oklch(0.5 0.2 290);
-  --tier-pro-to: oklch(0.44 0.2 305);
-  --tier-max-from: oklch(0.52 0.11 65);
-  --tier-max-to: oklch(0.49 0.14 42);
-  --studio-cta-from: oklch(0.45 0.2 270);
-  --studio-cta-via: oklch(0.45 0.21 305);
-  --studio-cta-to: oklch(0.47 0.19 345);
+  /* Tokens des bulles de messagerie (May, Quizzly) */
+  --bubble-incoming: #e9e9eb;
+  --bubble-incoming-foreground: #111113;
+  --bubble-outgoing: #1d8fe8;
+  --bubble-outgoing-foreground: #ffffff;
+  --bubble-link: #146cc4;
+
+  /* Tokens neutres (forfaits, CTA création et mode fantôme) */
+  --ghost: oklch(0.35 0 0);
+  --tier-plus-from: oklch(0.32 0 0);
+  --tier-plus-to: oklch(0.2 0 0);
+  --tier-pro-from: oklch(0.25 0 0);
+  --tier-pro-to: oklch(0.14 0 0);
+  --tier-max-from: oklch(0.18 0 0);
+  --tier-max-to: oklch(0.08 0 0);
+  --studio-cta-from: oklch(0.18 0 0);
+  --studio-cta-via: oklch(0.26 0 0);
+  --studio-cta-to: oklch(0.12 0 0);
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -167,6 +175,7 @@
 
   /* Tokens Liquid Glass (@mdevs/ui) harmonisés avec l'achromatisme mAI */
   --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
   --md-text: var(--foreground);
   --md-bg: var(--background);
   --md-surface: oklch(1 0 0 / 0.94);
@@ -208,16 +217,23 @@
   --success: oklch(0.72 0.14 152);
   --warning: oklch(0.75 0.13 75);
   --info: oklch(0.7 0.12 250);
-  --ghost: oklch(0.72 0.16 300);
-  --tier-plus-from: oklch(0.53 0.11 235);
-  --tier-plus-to: oklch(0.48 0.14 255);
-  --tier-pro-from: oklch(0.5 0.2 290);
-  --tier-pro-to: oklch(0.44 0.2 305);
-  --tier-max-from: oklch(0.52 0.11 65);
-  --tier-max-to: oklch(0.49 0.14 42);
-  --studio-cta-from: oklch(0.45 0.2 270);
-  --studio-cta-via: oklch(0.45 0.21 305);
-  --studio-cta-to: oklch(0.47 0.19 345);
+
+  /* Tokens des bulles de messagerie (May, Quizzly) */
+  --bubble-incoming: #262629;
+  --bubble-incoming-foreground: #f2f2f4;
+  --bubble-outgoing: #1d8fe8;
+  --bubble-outgoing-foreground: #ffffff;
+  --bubble-link: #6ab7ff;
+  --ghost: oklch(0.76 0 0);
+  --tier-plus-from: oklch(0.84 0 0);
+  --tier-plus-to: oklch(0.7 0 0);
+  --tier-pro-from: oklch(0.92 0 0);
+  --tier-pro-to: oklch(0.78 0 0);
+  --tier-max-from: oklch(0.98 0 0);
+  --tier-max-to: oklch(0.86 0 0);
+  --studio-cta-from: oklch(0.92 0 0);
+  --studio-cta-via: oklch(0.84 0 0);
+  --studio-cta-to: oklch(0.96 0 0);
 
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -247,6 +263,7 @@
 
   /* Tokens Liquid Glass (@mdevs/ui) harmonisés avec l'achromatisme mAI */
   --md-font: var(--font-sans);
+  --md-font-mono: var(--font-mono);
   --md-text: var(--foreground);
   --md-bg: var(--background);
   --md-surface: oklch(0.18 0 0 / 0.92);
@@ -451,17 +468,17 @@
 }
 
 @utility surface-quizzly-card {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-color: color-mix(in oklab, #2563eb 12%, #e2e8f0);
+  background-color: color-mix(in oklab, var(--card) 96%, transparent);
+  border-color: color-mix(in oklab, var(--q-level) 12%, var(--border));
   border-width: 1px;
   border-radius: 1.25rem;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--shadow-card);
   backdrop-filter: blur(8px);
 }
 
 .dark .quizzly-root .surface-quizzly-card {
-  background-color: rgba(15, 23, 42, 0.92);
-  border-color: color-mix(in oklab, #3b82f6 20%, #1e293b);
+  background-color: color-mix(in oklab, var(--card) 94%, transparent);
+  border-color: color-mix(in oklab, var(--q-level) 18%, var(--border));
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
@@ -475,9 +492,16 @@
 }
 
 /* Synchronisation systématique pour les composants @mdevs/ui sous mode sombre */
-.dark .md-root,
-.dark.md-root,
-html.dark .md-root {
+.dark .md-root:not(.light),
+.dark.md-root:not(.light),
+html.dark .md-root:not(.light),
+html.dark .md-root[data-md-variant="chatgpt"]:not(.light) {
+  --md-icon-color: currentColor;
+  --md-bg: var(--background);
+  --md-text: var(--foreground);
+  --md-muted: var(--muted-foreground);
+  --md-accent: var(--primary);
+  --md-accent-ink: var(--primary-foreground);
   --md-surface: oklch(0.18 0 0 / 0.82);
   --md-solid: oklch(0.16 0 0);
   --md-border: oklch(0.28 0 0 / 0.65);
@@ -488,6 +512,45 @@ html.dark .md-root {
   --md-success: var(--success);
   --md-danger: var(--destructive);
   --md-warning: var(--warning);
+  color-scheme: dark;
+}
+
+/* Rétablissement explicite du thème clair pour les popovers portés hors .vibe-root */
+.md-popover.light,
+.light.md-root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.12 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0 0);
+  --primary: oklch(0.12 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.38 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.51 0 0);
+  --accent: oklch(0.965 0 0);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.53 0.15 25);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --ring: oklch(0.5 0 0);
+  --success: oklch(0.49 0.13 152);
+  --warning: oklch(0.51 0.11 68);
+  --info: oklch(0.52 0.13 250);
+  --md-text: var(--foreground);
+  --md-bg: var(--background);
+  --md-surface: oklch(1 0 0 / 0.96);
+  --md-solid: oklch(1 0 0);
+  --md-border: oklch(0.9 0 0 / 0.72);
+  --md-highlight: transparent;
+  --md-shadow: 0 8px 24px -6px oklch(0 0 0 / 0.12);
+  --md-focus: var(--ring);
+  --md-success: var(--success);
+  --md-danger: var(--destructive);
+  --md-warning: var(--warning);
+  color-scheme: light;
 }
 
 @layer base {
@@ -548,29 +611,28 @@ html.dark .md-root {
   }
 }
 
-a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-[role="button"]:focus-visible,
-[role="tab"]:focus-visible,
-[tabindex]:not([tabindex="-1"]):focus-visible,
-summary:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--focus-ring, var(--ring));
-  outline-offset: 2px;
-}
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--focus-ring, var(--ring));
+    outline-offset: 2px;
+  }
 
-/*
- * Un champ placé dans un InputGroup porte l'anneau de son groupe, arrondi.
- *
- * `outline-hidden` du composant vit dans `@layer utilities` : il perd contre
- * la règle globale non stratifiée ci-dessus, et un rectangle net décalé
- * s'affichait autour du champ de recherche (sélecteur de modèle).
- */
-[data-slot="input-group-control"]:focus-visible,
-[data-slot="command-input"]:focus-visible {
-  outline: none;
+  /*
+   * Un champ placé dans un InputGroup porte l'anneau de son groupe, arrondi.
+   */
+  [data-slot="input-group-control"]:focus-visible,
+  [data-slot="command-input"]:focus-visible,
+  [data-slot="composer-textarea"]:focus-visible {
+    outline: none;
+  }
 }
 
 @utility text-balance {
@@ -785,6 +847,139 @@ textarea:focus-visible {
   }
 }
 
+/* Animations dédiées à May — douces, achromatiques (hors halo subtil de l'étoile)
+   et automatiquement suspendues par `prefers-reduced-motion` ou `data-economy`. */
+@keyframes may-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.018);
+  }
+}
+
+@keyframes may-halo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes may-dot-wave {
+  0%,
+  60%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0) scale(0.88);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+@utility may-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-float 3.8s ease-in-out infinite;
+  }
+}
+
+@utility may-halo {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-halo 2.2s ease-in-out infinite;
+  }
+}
+
+/* Bulles de messagerie réalistes avec queue courbée transparente (May, Quizzly) */
+.msg-bubble {
+  position: relative;
+  border-radius: 20px;
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.msg-bubble-incoming {
+  background-color: var(--bubble-incoming);
+  color: var(--bubble-incoming-foreground);
+}
+
+.msg-bubble-incoming a {
+  color: var(--bubble-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.msg-bubble-outgoing {
+  background-color: var(--bubble-outgoing);
+  color: var(--bubble-outgoing-foreground);
+}
+
+.msg-bubble-outgoing a {
+  color: var(--bubble-outgoing-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.msg-bubble-incoming[data-group="first"] {
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble-incoming[data-group="middle"] {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.msg-bubble-incoming[data-group="last"] {
+  border-top-left-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="first"] {
+  border-bottom-right-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="middle"] {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.msg-bubble-outgoing[data-group="last"] {
+  border-top-right-radius: 6px;
+}
+
+.msg-bubble-tail {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.msg-bubble-tail-in {
+  left: -6px;
+  color: var(--bubble-incoming);
+  transform: scaleX(-1);
+}
+
+.msg-bubble-tail-out {
+  right: -6px;
+  color: var(--bubble-outgoing);
+}
+
+@utility may-dot-wave {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: may-dot-wave 1.25s ease-in-out infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
   .fade-in,
@@ -794,6 +989,9 @@ textarea:focus-visible {
   .thinking-dot,
   .composer-glow,
   .quizzy-pop,
+  .may-float,
+  .may-halo,
+  .may-dot-wave,
   .skeleton *[class^="text-"],
   .skeleton .skeleton-div {
     animation: none !important;
@@ -831,7 +1029,7 @@ textarea:focus-visible {
  */
 @utility surface-card {
   box-shadow: var(--md-shadow);
-  @apply rounded-xl border border-border/65 bg-card/90 backdrop-blur-sm;
+  @apply min-w-0 rounded-xl border border-border/65 bg-card/90 backdrop-blur-sm;
   :where(&) {
     padding: 1rem;
   }
@@ -1069,190 +1267,4 @@ html[data-economy="true"] *::after {
       0 0 0 3px color-mix(in oklab, var(--foreground) 12%, transparent),
       inset 0 1px 0 var(--md-highlight);
   }
-}
-
-.ProseMirror {
-  outline: none;
-}
-
-.cm-editor {
-  font-family:
-    "SF Mono", "Cascadia Code", "Fira Code", "JetBrains Mono", ui-monospace,
-    monospace !important;
-  @apply bg-transparent! outline-hidden! text-[13px]! leading-[1.6]!;
-}
-
-.cm-gutters {
-  @apply bg-transparent! border-r-0! outline-hidden!;
-}
-
-.cm-gutter.cm-lineNumbers {
-  @apply min-w-[3rem] text-muted-foreground/40 text-[11px]!;
-}
-
-.cm-scroller {
-  @apply overflow-auto!;
-}
-
-.ͼo.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground,
-.ͼo.cm-selectionBackground,
-.ͼo.cm-content::selection {
-  background: oklch(0.55 0.12 250 / 0.15) !important;
-}
-
-.dark
-  .ͼo.cm-focused
-  > .cm-scroller
-  > .cm-selectionLayer
-  .cm-selectionBackground,
-.dark .ͼo.cm-selectionBackground,
-.dark .ͼo.cm-content::selection {
-  background: oklch(0.55 0.12 250 / 0.2) !important;
-}
-
-.cm-activeLine {
-  @apply bg-muted/50! rounded-sm!;
-}
-
-.cm-activeLineGutter {
-  @apply bg-transparent!;
-}
-
-.cm-activeLineGutter .cm-gutterElement {
-  color: var(--foreground) !important;
-  opacity: 0.7;
-}
-
-.cm-gutter.cm-lineNumbers .cm-gutterElement {
-  padding-right: 12px !important;
-}
-
-.cm-foldGutter {
-  @apply min-w-3;
-}
-
-.cm-cursor {
-  border-left-color: oklch(0.55 0.12 250) !important;
-  border-left-width: 2px !important;
-}
-
-.cm-matchingBracket {
-  outline: 1px solid oklch(0.55 0.12 250 / 0.3);
-  background: oklch(0.55 0.12 250 / 0.12) !important;
-  border-radius: 2px;
-}
-
-.suggestion-highlight {
-  -webkit-user-select: none;
-  user-select: none;
-  @apply cursor-pointer rounded-sm bg-blue-200 transition-colors hover:bg-blue-300 dark:bg-blue-500/40 dark:text-blue-50 dark:hover:bg-blue-400/50;
-}
-
-@layer base {
-  * {
-    scrollbar-color: oklch(0 0 0 / 0.12) transparent;
-    scrollbar-width: thin;
-  }
-
-  .dark * {
-    scrollbar-color: oklch(1 0 0 / 0.1) transparent;
-  }
-
-  *::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
-  }
-
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background: oklch(0 0 0 / 0.12);
-    border-radius: 9999px;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    background: oklch(0 0 0 / 0.25);
-  }
-
-  .dark *::-webkit-scrollbar-thumb {
-    background: oklch(1 0 0 / 0.1);
-  }
-
-  .dark *::-webkit-scrollbar-thumb:hover {
-    background: oklch(1 0 0 / 0.2);
-  }
-
-  *::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-}
-
-[data-testid="artifact"] {
-  isolation: isolate;
-}
-
-/* Mobile polyvalence — touch targets et safe-area */
-@media (max-width: 768px) {
-  [data-sidebar="menu-button"] {
-    min-height: 44px;
-  }
-  [data-sidebar="menu-sub-button"] {
-    min-height: 40px;
-  }
-  /* Composer : éviter que le clavier iOS masque l'input */
-  @supports (height: 100dvh) {
-    .h-dvh {
-      height: 100dvh;
-    }
-  }
-}
-
-[data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 90%, transparent);
-  border-right: 1px solid var(--sidebar-border);
-  -webkit-backdrop-filter: blur(var(--md-blur));
-  backdrop-filter: blur(var(--md-blur));
-}
-
-/* Thème sombre subtil — améliorations de lisibilité */
-.dark [data-sidebar="sidebar"] {
-  background-color: var(--sidebar);
-}
-.dark .bg-background {
-  background-color: var(--background);
-}
-.dark .border-border\/40 {
-  border-color: oklch(0.28 0 0 / 0.55);
-}
-
-/* Chrome & Navigation Liquid Glass (@mdevs/ui) */
-.dark [data-sidebar="sidebar"] {
-  background-color: color-mix(in oklab, var(--sidebar) 88%, transparent);
-}
-
-[data-sidebar="menu-button"]:hover,
-[data-sidebar="menu-sub-button"]:hover {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-foreground) 5%,
-    transparent
-  );
-}
-
-[data-sidebar="menu-button"][data-active="true"] {
-  background-color: color-mix(
-    in oklab,
-    var(--sidebar-foreground) 8%,
-    transparent
-  );
-}
-
-/* Chat Header Liquid Glass */
-.chat-header-glass {
-  background-color: color-mix(in oklab, var(--background) 88%, transparent);
-  border-bottom: 1px solid var(--border);
-  -webkit-backdrop-filter: blur(var(--md-blur));
-  backdrop-filter: blur(var(--md-blur));
 }

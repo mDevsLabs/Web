@@ -197,13 +197,16 @@ export function computePurePursuitSteer(
 export function stepBusPhysics(
   st: BusPhysicsState,
   input: BusDriverInput,
-  dt: number,
+  rawDt: number,
   options: {
     route?: BusRoute;
     colliders?: readonly Box[];
     isPlayer: boolean;
   }
 ): { collided: boolean; routeS: number } {
+  // BL-62 : clamp dt à 50 ms et aligne la protection anti-tunneling sur camion/voiture.
+  const dt = Number.isFinite(rawDt) ? Math.min(0.05, Math.max(0, rawDt)) : 0;
+  if (dt === 0) return { collided: false, routeS: 0 };
   // 1. Animation des portes louvoyantes et de l'agenouillement pneumatique PMR
   const stepRamp = (cur: number, target: boolean, rate: number) =>
     target ? Math.min(1, cur + rate * dt) : Math.max(0, cur - rate * dt);

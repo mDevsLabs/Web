@@ -83,7 +83,7 @@ export function TicketPriorityStep({
       <div className="flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-slate-50 p-4">
         <input
           checked={includeDiagnostics}
-          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded text-purple-600"
+          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded text-zinc-900"
           id="includeDiagnostics"
           onChange={(event) => onIncludeDiagnosticsChange(event.target.checked)}
           type="checkbox"
@@ -93,10 +93,7 @@ export function TicketPriorityStep({
           htmlFor="includeDiagnostics"
         >
           <span className="flex items-center gap-1.5 font-bold text-slate-800">
-            <Laptop
-              aria-hidden="true"
-              className="h-3.5 w-3.5 text-purple-600"
-            />{" "}
+            <Laptop aria-hidden="true" className="h-3.5 w-3.5 text-zinc-900" />{" "}
             Métadonnées environnementales
           </span>
           Ajoute le navigateur ({envInfo.platform}) et la résolution pour

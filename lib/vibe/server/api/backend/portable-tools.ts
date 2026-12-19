@@ -1,17 +1,12 @@
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de portable-tools.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce module est désormais entièrement vérifié par TypeScript.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 // ─────────────────────────────────────────────
 // Outils portables communs aux surfaces mAI.
 //
-// Chat et Agent utilisent déjà les implémentations Next
-// (`lib/ai/tools/*`) ; ce module est le miroir exécutable du backend Val Town,
-// pour que Vibe propose LES MÊMES outils de base : calcul, date/heure et
-// lecture d'URL. Il ne dépend ni de Deno, ni de Hono, ni de la base : il est
-// importable partout et testable seul.
+// Chat et Agent utilisent les implémentations `lib/ai/tools/*` ; ce module
+// est l'adaptateur exécutable de Vibe pour proposer les mêmes outils de base :
+// calcul, date/heure et lecture d'URL. Il est pur, sans dépendance Hono/DB.
 //
 // `readUrl` passe par le client HTTP sûr partagé : DNS résolu puis épinglé,
 // redirections revalidées, corps plafonné. Un `fetch` nu ici rouvrirait le SSRF

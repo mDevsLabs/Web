@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { internalServerErrorResponse } from "@/api-errors";
+import { internalServerErrorResponse } from "@/lib/api/internal-error";
 import { MAI_MAINTENANCE_BYPASS_COOKIE } from "@/lib/constants";
 import {
   createMaintenanceBypassToken,

@@ -454,8 +454,8 @@ export function GlobalSearchClient() {
                 Rechercher dans mon compte
               </h1>
               <p className="text-xs text-muted-foreground">
-                Discussions, messages, projets, fichiers, skills, bots et outils
-                de votre espace mAI
+                Discussions, messages, projets, fichiers, skills, modèles
+                d&apos;agents et outils de votre espace mAI
               </p>
             </div>
           </div>
@@ -534,7 +534,7 @@ export function GlobalSearchClient() {
                   Aucun résultat interne pour « {query} »
                 </p>
                 <p className="max-w-sm text-xs text-muted-foreground">
-                  Essayez un terme plus court, ou cherchez sur le Web avec mAI
+                  Essayez un terme plus court, ou cherchez sur le Web avec
                   Search.
                 </p>
                 <Link
@@ -542,7 +542,7 @@ export function GlobalSearchClient() {
                   href={`/search?q=${encodeURIComponent(query)}`}
                 >
                   <GlobeIcon className="size-3.5" />
-                  <span>Rechercher sur le Web avec mAI Search</span>
+                  <span>Rechercher sur le Web avec Search</span>
                 </Link>
               </div>
             ) : (

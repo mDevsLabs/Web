@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
+import { mdevsScopeProps, useMdevsTheme } from "@/components/ui/mdevs-island";
 import { cn } from "@/lib/utils";
 
 // Primitive de « curseur à onglets » : un conteneur pill, un indicateur animé
@@ -15,6 +16,8 @@ import { cn } from "@/lib/utils";
 // l'utilisateur choisit un onglet verrouillé (dialogue d'upgrade, toast…).
 
 export type PillSwitcherItem<T extends string> = {
+  badge?: boolean;
+  icon?: ReactNode;
   id: T;
   label: string;
   locked?: boolean;
@@ -42,6 +45,7 @@ export function PillSwitcher<T extends string>({
   size?: "md" | "sm";
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const theme = useMdevsTheme();
 
   const select = (id: T) => {
     if (id === activeId) {
@@ -93,6 +97,7 @@ export function PillSwitcher<T extends string>({
       onKeyDown={handleKeyDown}
       ref={containerRef}
       role="tablist"
+      {...mdevsScopeProps(theme)}
     >
       {items.map((item) => {
         const isActive = item.id === activeId;
@@ -124,7 +129,17 @@ export function PillSwitcher<T extends string>({
               />
             ) : null}
             <span className="relative z-10 flex items-center gap-1.5">
+              {item.icon ? <span className="shrink-0">{item.icon}</span> : null}
               {item.label}
+              {item.badge ? (
+                <span
+                  aria-label="Notification urgente"
+                  className="relative inline-flex size-2 items-center justify-center"
+                >
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-destructive/75" />
+                  <span className="relative inline-block size-1.5 rounded-full bg-destructive" />
+                </span>
+              ) : null}
               {item.locked ? (
                 <span
                   aria-hidden

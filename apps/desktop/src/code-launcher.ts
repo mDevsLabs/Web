@@ -1,4 +1,4 @@
-// Lance mAI Code (apps/code) avec un jeton de session mAI vérifié transmis hors des logs et arguments.
+// Lance mAICLI (apps/code) avec un jeton de session mAI vérifié transmis hors des logs et arguments.
 import { spawn } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -76,15 +76,23 @@ export function resolveCodeExecutableCandidates(
 ): string[] {
   if (platform === "darwin") {
     return [
+      path.join(root, "mAICLI.app", "Contents", "MacOS", "mAICLI"),
+      path.join(root, "mAICLI Dev.app", "Contents", "MacOS", "mAICLI Dev"),
       path.join(root, "mAI Code.app", "Contents", "MacOS", "mAI Code"),
       path.join(root, "mAI Code Dev.app", "Contents", "MacOS", "mAI Code Dev"),
     ];
   }
   if (platform === "win32") {
-    return [path.join(root, "mAI Code.exe"), path.join(root, "mAI Code Dev.exe")];
+    return [
+      path.join(root, "mAICLI.exe"),
+      path.join(root, "mAICLI Dev.exe"),
+      path.join(root, "mAI Code.exe"),
+      path.join(root, "mAI Code Dev.exe"),
+    ];
   }
   return [
     path.join(root, "app.mai.officiel.code"),
+    path.join(root, "maicli"),
     path.join(root, "mai-code"),
     path.join(root, "app.mai.officiel.code.dev"),
   ];
@@ -126,11 +134,11 @@ export function codeVersionError(): string | null {
   const desktopVersion = app.getVersion();
   if (!embedded) {
     return app.isPackaged
-      ? "L'application mAI Code embarquée est incomplète ou non initialisée."
-      : "mAI Code n'est pas encore préparé (exécutez « pnpm --dir apps/desktop run prepare:code »).";
+      ? "L'application mAICLI embarquée est incomplète ou non initialisée."
+      : "mAICLI n'est pas encore préparé (exécutez « pnpm --dir apps/desktop run prepare:code »).";
   }
   if (embedded.version !== desktopVersion) {
-    return `Version de mAI Code incohérente (${embedded.version} vs ${desktopVersion}). Recompilez le paquet bureau.`;
+    return `Version de mAICLI incohérente (${embedded.version} vs ${desktopVersion}). Recompilez le paquet bureau.`;
   }
   return null;
 }
@@ -180,7 +188,7 @@ export async function launchCode(opts: LaunchCodeOptions): Promise<LaunchCodeRes
   if (!opts.sessionToken || !isTokenUsable(opts.sessionToken)) {
     return {
       success: false,
-      error: "Connectez-vous à votre compte mAI avant d'ouvrir mAI Code.",
+      error: "Connectez-vous à votre compte mAI avant d'ouvrir mAICLI.",
     };
   }
 
@@ -193,7 +201,7 @@ export async function launchCode(opts: LaunchCodeOptions): Promise<LaunchCodeRes
   if (!executable) {
     return {
       success: false,
-      error: "Binaire mAI Code introuvable dans cette installation de mAI Desktop.",
+      error: "Binaire mAICLI introuvable dans cette installation de mAI Desktop.",
     };
   }
 
@@ -242,7 +250,7 @@ export async function launchCode(opts: LaunchCodeOptions): Promise<LaunchCodeRes
       error:
         error instanceof Error && error.message
           ? error.message
-          : "Impossible de démarrer mAI Code.",
+          : "Impossible de démarrer mAICLI.",
     };
   }
 }

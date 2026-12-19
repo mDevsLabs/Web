@@ -52,7 +52,7 @@ describe("mai dev commands & upstream status", () => {
       }
       expect(statusPayload.state.branch).toBe("main")
       expect(statusPayload.state.conflicts).toEqual([])
-      expect(statusPayload.prompt).toContain("Synchronisation upstream → mAI Code")
+      expect(statusPayload.prompt).toContain("Synchronisation upstream → mAICLI")
 
       const addRes = await runCli(
         [

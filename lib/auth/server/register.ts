@@ -1,14 +1,14 @@
 import "server-only";
 
 import bcrypt from "bcryptjs";
-import { checkPasswordPolicy } from "@/auth-password-policy";
-import { decideResend, normalizeResendAction } from "@/auth-resend-policy";
 import { syncAccountState } from "@/lib/auth/account-state";
 import {
   createOtpChallengeToken,
   verifyOtpChallengeToken,
 } from "@/lib/auth/otp-challenge";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
+import { checkPasswordPolicy } from "@/lib/auth/password-policy";
+import { decideResend, normalizeResendAction } from "@/lib/auth/resend-policy";
 import {
   generateVerificationCode,
   regenerateVerificationCode,
@@ -16,7 +16,7 @@ import {
 } from "@/lib/auth/verification";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { sendVerificationEmail } from "@/lib/site/email";
-import { recordConnectedDevice, signUserToken } from "./session";
+import { signUserToken } from "./session";
 import type { AuthActionResult } from "./types";
 import { PROFILE_USERNAME_PATTERN } from "./validation";
 
@@ -240,12 +240,6 @@ export async function verifyRegisterUser(params: {
     { tokenVersion: 0 }
   );
 
-  await recordConnectedDevice({
-    ip: params.ip || "Inconnue",
-    token,
-    userAgent: params.userAgent || "",
-    userId: newUserId,
-  });
   await syncAccountState(newUserId, {
     blocked: false,
     tokenVersion: 0,

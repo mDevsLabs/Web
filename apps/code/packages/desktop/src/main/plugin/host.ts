@@ -95,7 +95,7 @@ type Loaded = {
  * activation.
  */
 type ListedPlugin = {
-  readonly bundle: PluginGuiBundle
+  readonly bundle: PluginGuiBundle & { readonly code?: string }
   readonly loaded:
     | { readonly ok: true; readonly value: Awaited<ReturnType<typeof evaluateMain>> }
     | { readonly ok: false; readonly cause: unknown }
@@ -628,12 +628,18 @@ export function createHost(input: {
     // A listing that was cancelled, timed out or outlived the app evaluates nothing more.
     if (signal.aborted || quitting()) return undefined
 
-    const loaded = await evaluateMain(bundle.code).then(
+    const legacyBundle = bundle as PluginGuiBundle & { readonly code?: string }
+    if (!legacyBundle.code) {
+      parts.unreadable.set(id, "Legacy ./gui-experimental code missing from plugin bundle")
+      return void parts.unsupported.add(id)
+    }
+
+    const loaded = await evaluateMain(legacyBundle.code).then(
       (value) => ({ ok: true as const, value }),
       (cause: unknown) => ({ ok: false as const, cause }),
     )
 
-    if (!loaded.ok || runsOn(loaded.value, os)) return [id, { bundle, loaded }] as const
+    if (!loaded.ok || runsOn(loaded.value, os)) return [id, { bundle: legacyBundle, loaded }] as const
     parts.skipped.set(id, bundle.revision)
 
     return void parts.unsupported.add(id)
@@ -685,12 +691,14 @@ export function createHost(input: {
 
   // What every window loads: the plugins main runs, and the ids a built-in claims.
   const pluginGuis = () => ({
-    plugins: [...plugins].map(([id, plugin]) => ({
-      id,
-      revision: plugin.bundle.revision,
-      code: plugin.bundle.code,
-      options: plugin.bundle.options,
-    })),
+    plugins: [...plugins]
+      .filter(([, plugin]) => typeof plugin.bundle.code === "string")
+      .map(([id, plugin]) => ({
+        id,
+        revision: plugin.bundle.revision,
+        code: plugin.bundle.code as string,
+        options: plugin.bundle.options,
+      })),
     reserved: inventory.reserved,
   })
 

@@ -7,7 +7,7 @@ export default function NewTicketPage() {
     <Suspense
       fallback={
         <div className="flex justify-center items-center py-32">
-          <Loader2 className="w-6 h-6 animate-spin text-purple-600" />
+          <Loader2 className="w-6 h-6 animate-spin text-zinc-900" />
         </div>
       }
     >

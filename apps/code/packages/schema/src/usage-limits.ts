@@ -82,6 +82,8 @@ export const AccountUsage = Schema.Struct({
   speech: Schema.Struct({
     tokensUsed: Schema.Finite,
     limit: Schema.Finite,
+    requestsCount: Schema.Finite.pipe(optional),
+    transcriptionDailyMinutesLimit: Schema.Finite.pipe(optional),
     percent: Percent,
     resetsAt: Instant.pipe(optional),
   }).pipe(optional),

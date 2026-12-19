@@ -8,12 +8,12 @@ import * as sessionRevocation from "./session-revocation";
  * Autorité unique de l'état d'un compte pour une session : `is_blocked` et
  * `users.token_version`.
  *
- * Pourquoi un module à part : cinq magasins d'état de session coexistaient
- * (SQLite Val Town, `token_blacklist` Postgres, Redis optionnel, mémoire locale
- * Next, cache de `settings-cache.ts`) et aucun ne portait la décision « ce
- * compte est-il encore autorisé ? ». Résultat : un compte banni ou supprimé
- * continuait à consommer du quota jusqu'à l'expiration de son JWT, et un mot de
- * passe changé ne révoquait rien.
+ * Pourquoi un module à part : plusieurs magasins d'état de session coexistaient
+ * (`token_blacklist` Postgres, Redis, mémoire locale Next, cache de
+ * `settings-cache.ts`) et aucun ne portait la décision « ce compte est-il
+ * encore autorisé ? ». Résultat : un compte banni ou supprimé continuait à
+ * consommer du quota jusqu'à l'expiration de son JWT, et un mot de passe
+ * changé ne révoquait rien.
  *
  * Optimisation CU Neon (I-01) : chaque mutation de compte (`bumpAccountTokenVersion`,
  * blocage, connexion, inscription) publie `{ blocked, tokenVersion }` dans Redis

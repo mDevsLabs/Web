@@ -71,7 +71,7 @@ describe("Hiérarchie d'empilement des modales / overlays (anti-gel gris)", () =
   });
 
   it("deleteAllChatsByUserId couvre aussi userEmail et DELETE /api/history protège contre les exceptions", () => {
-    const chatsQuery = readSource("lib/db/queries/chats.ts");
+    const chatsQuery = readSource("lib/db/queries/chats/management.ts");
     const historyRoute = readSource("app/(chat)/api/history/route.ts");
 
     expect(chatsQuery).toContain("chatUserFilter(userId, userEmail)");

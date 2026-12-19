@@ -233,7 +233,12 @@ function ProjectSessions(props: { target: ProjectBrowserTarget; back: () => void
       >
         {(session, row) => (
           <button type="button" class="command-palette-row" data-size="compact" disabled={unavailable()} {...row}>
-            <SessionTabAvatarView project={project()} directory={session().location.directory} unread={false} />
+            <SessionTabAvatarView
+              project={project()}
+              projectID={session().projectID}
+              directory={session().location.directory}
+              unread={false}
+            />
             <ResultLabel title={sessionLabel(session())} directory={session().location.directory} />
           </button>
         )}

@@ -8,7 +8,7 @@ import {
   type ModelType,
   type SqlClient,
   type StoredModel,
-} from "./openrouter-models.ts";
+} from "../lib/ai/openrouter-models.ts";
 import { updateModels } from "./updateModels.ts";
 
 const fields = [

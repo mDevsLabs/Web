@@ -75,6 +75,7 @@ export const BUILT_IN_SLASH_COMMAND_TRIGGERS: readonly string[] = [
   "agents",
   "agent",
   "ia-agents",
+  "modeles-agents",
   "export",
   "exporter",
   "download",

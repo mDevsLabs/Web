@@ -1,2548 +1,2609 @@
 {
+  "flashcards": [
+    {
+      "answer": "Domani vado al cinema. / Domani vado a scuola.",
+      "hint": "Avec « domani », on utilise le présent de l'indicatif pour parler du futur proche.",
+      "id": "5e-italien-06-fc-1",
+      "question": "Quelles phrases disent correctement ce que tu fais demain ?"
+    },
+    {
+      "answer": "domani / sabato prossimo",
+      "hint": "« Domani » et « sabato prossimo » situent l'action dans le futur.",
+      "id": "5e-italien-06-fc-2",
+      "question": "Quels mots indiquent un moment futur proche en italien ?"
+    },
+    {
+      "answer": "Vado al cinema. / Vado a Milano.",
+      "hint": "« Vado a/in/al » introduit une destination.",
+      "id": "5e-italien-06-fc-3",
+      "question": "Quelles réponses utilisent bien « vado a » + lieu ?"
+    },
+    {
+      "answer": "la settimana prossima / domani",
+      "hint": "« Domani » et « la settimana prossima » orientent vers l'avenir.",
+      "id": "5e-italien-06-fc-4",
+      "question": "Quelles expressions de temps vont avec un projet (pas le passé) ?"
+    }
+  ],
   "id": "5e-italien-06",
-  "year": "5e",
-  "subject": "italien",
-  "title": "L'avenir et les projets en l'italien",
   "order": 6,
+  "subject": "italien",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Dire ce qu'on va faire » et « Invitations »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Dire ce qu'on va faire",
+      "Unité 2 — Invitations",
+      "Avec « domani », on utilise le présent de l'indicatif pour parler du futur proche.",
+      "« Domani » et « sabato prossimo » situent l'action dans le futur.",
+      "« Vado a/in/al » introduit une destination."
+    ],
+    "summary": "Synthèse de Italien (5e) sur « L'avenir et les projets en l'italien » : Dire ce qu'on va faire et Invitations.",
+    "title": "L'avenir et les projets en l'italien"
+  },
+  "title": "L'avenir et les projets en l'italien",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Dire ce qu'on va faire",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases disent correctement ce que tu fais demain ?",
+              "correctAnswers": [0, 2],
               "explanation": "Avec « domani », on utilise le présent de l'indicatif pour parler du futur proche.",
+              "id": "q1",
               "options": [
                 "Domani vado al cinema.",
                 "Domani sono andato al cinema.",
                 "Domani vado a scuola.",
                 "Domani andavo al parco."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases disent correctement ce que tu fais demain ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment dit-on « demain » en italien ?",
+              "correctAnswers": [1],
               "explanation": "« Domani » signifie demain.",
+              "id": "q2",
               "options": ["ieri", "domani", "oggi", "stasera"],
-              "correctAnswers": [1]
+              "question": "Comment dit-on « demain » en italien ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Domani vado a Roma » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Vado a » + lieu = je vais à.",
+              "id": "q3",
               "options": [
                 "Demain je vais à Rome.",
                 "Demain je suis allé à Rome.",
                 "Aujourd'hui je vais à Rome.",
                 "Demain tu vas à Rome."
               ],
-              "correctAnswers": [0]
+              "question": "« Domani vado a Roma » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour dire « je vais au parc », on dit :",
+              "correctAnswers": [0],
               "explanation": "« Al parco » utilise la préposition « a » + le.",
+              "id": "q4",
               "options": [
                 "Vado al parco.",
                 "Vado in parco.",
                 "Vado parco.",
                 "Vado della parco."
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « je vais au parc », on dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Stasera » correspond à :",
+              "correctAnswers": [1],
               "explanation": "« Stasera » = ce soir.",
+              "id": "q5",
               "options": ["ce matin", "ce soir", "demain matin", "hier soir"],
-              "correctAnswers": [1]
+              "question": "« Stasera » correspond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : Domani ___ a scuola.",
+              "correctAnswers": [1],
               "explanation": "« Vado » = je vais (1re personne du singulier).",
+              "id": "q6",
               "options": ["vai", "vado", "va", "andiamo"],
-              "correctAnswers": [1]
+              "question": "Complète : Domani ___ a scuola.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Sabato prossimo » signifie :",
+              "correctAnswers": [1],
               "explanation": "« Prossimo » indique le samedi à venir.",
+              "id": "q7",
               "options": [
                 "samedi dernier",
                 "samedi prochain",
                 "chaque samedi",
                 "vendredi prochain"
               ],
-              "correctAnswers": [1]
+              "question": "« Sabato prossimo » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle phrase parle de samedi prochain ?",
+              "correctAnswers": [1],
               "explanation": "« Sabato prossimo » + présent = projet pour ce samedi.",
+              "id": "q8",
               "options": [
                 "Sabato scorso vado al mare.",
                 "Sabato prossimo andiamo al mare.",
                 "Sabato prossimo sono andato al mare.",
                 "Ieri sabato vado al mare."
               ],
-              "correctAnswers": [1]
+              "question": "Quelle phrase parle de samedi prochain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Andiamo a » avec « noi » veut dire :",
+              "correctAnswers": [2],
               "explanation": "« Andiamo » = nous allons.",
+              "id": "q9",
               "options": [
                 "je vais à",
                 "tu vas à",
                 "nous allons à",
                 "ils vont à"
               ],
-              "correctAnswers": [2]
+              "question": "« Andiamo a » avec « noi » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« La settimana prossima » veut dire :",
+              "correctAnswers": [1],
               "explanation": "Expression fixe pour la semaine à venir.",
+              "id": "q10",
               "options": [
                 "la semaine dernière",
                 "la semaine prochaine",
                 "cette semaine",
                 "le week-end"
               ],
-              "correctAnswers": [1]
+              "question": "« La settimana prossima » veut dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots indiquent un moment futur proche en italien ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Domani » et « sabato prossimo » situent l'action dans le futur.",
+              "id": "q1",
               "options": ["domani", "ieri", "sabato prossimo", "l'anno scorso"],
-              "correctAnswers": [0, 2]
+              "question": "Quels mots indiquent un moment futur proche en italien ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vado a » est suivi le plus souvent de :",
+              "correctAnswers": [0],
               "explanation": "Après « a », on met souvent un nom de lieu ou « a » + infinitif.",
+              "id": "q2",
               "options": [
                 "un infinitif ou un lieu",
                 "seulement un adjectif",
                 "toujours « il »",
                 "rien"
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a » est suivi le plus souvent de :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduis : « Demain je vais chez mes grands-parents. »",
+              "correctAnswers": [0],
               "explanation": "« Dai nonni » = chez les grands-parents.",
+              "id": "q3",
               "options": [
                 "Domani vado dai nonni.",
                 "Domani vado ai nonni.",
                 "Ieri vado dai nonni.",
                 "Domani sono dai nonni."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Demain je vais chez mes grands-parents. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Vai a » s'adresse à :",
+              "correctAnswers": [1],
               "explanation": "« Vai » = tu vas (2e personne singulier).",
+              "id": "q4",
               "options": ["moi", "toi", "lui/elle", "nous"],
-              "correctAnswers": [1]
+              "question": "« Vai a » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour « demain matin » on dit souvent :",
+              "correctAnswers": [0],
               "explanation": "« Domani mattina » précise le moment du jour.",
+              "id": "q5",
               "options": [
                 "domani mattina",
                 "ieri mattina",
                 "stasera mattina",
                 "domani sera"
               ],
-              "correctAnswers": [0]
+              "question": "Pour « demain matin » on dit souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Domani non vado a scuola » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Non » nie le verbe « vado ».",
+              "id": "q6",
               "options": [
                 "Demain je ne vais pas à l'école.",
                 "Demain je vais à l'école.",
                 "Demain tu ne vas pas à l'école.",
                 "Aujourd'hui je ne vais pas à l'école."
               ],
-              "correctAnswers": [0]
+              "question": "« Domani non vado a scuola » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vado in piscina » =",
+              "correctAnswers": [0],
               "explanation": "« In piscina » = à la piscine (lieu en « in »).",
+              "id": "q7",
               "options": [
                 "Je vais à la piscine.",
                 "Je vais au cinéma.",
                 "Je suis à la piscine.",
                 "Tu vas à la piscine."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado in piscina » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle forme va avec « noi » ?",
+              "correctAnswers": [1],
               "explanation": "« Andiamo » = nous allons.",
+              "id": "q8",
               "options": ["vado", "andiamo", "vai", "vanno"],
-              "correctAnswers": [1]
+              "question": "Quelle forme va avec « noi » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Sabato prossimo vado a fare shopping » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« A fare shopping » = pour faire des courses.",
+              "id": "q9",
               "options": [
                 "Samedi prochain je vais faire du shopping.",
                 "Samedi dernier j'ai fait du shopping.",
                 "Demain je fais du shopping.",
                 "Samedi prochain tu fais du shopping."
               ],
-              "correctAnswers": [0]
+              "question": "« Sabato prossimo vado a fare shopping » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Oggi » est l'opposé de :",
+              "correctAnswers": [1],
               "explanation": "« Oggi » = aujourd'hui, « domani » = demain.",
+              "id": "q10",
               "options": ["stasera", "domani", "sabato", "prossimo"],
-              "correctAnswers": [1]
+              "question": "« Oggi » est l'opposé de :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses utilisent bien « vado a » + lieu ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Vado a/in/al » introduit une destination.",
+              "id": "q1",
               "options": [
                 "Vado al cinema.",
                 "Vado a Milano.",
                 "Vado sono casa.",
                 "Vado in biblioteca."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses utilisent bien « vado a » + lieu ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Domani andiamo al museo » : qui part ?",
+              "correctAnswers": [1],
               "explanation": "« Andiamo » = nous (1re personne pluriel).",
+              "id": "q2",
               "options": ["je seul", "nous", "tu", "ils"],
-              "correctAnswers": [1]
+              "question": "« Domani andiamo al museo » : qui part ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Comment dire « ce week-end » (prochain) simplement en 5e ?",
+              "correctAnswers": [0],
               "explanation": "« Questo fine settimana » ou « sabato e domenica prossimi » sont courants.",
+              "id": "q3",
               "options": [
                 "questo fine settimana",
                 "ieri fine settimana",
                 "sempre fine settimana",
                 "mai fine settimana"
               ],
-              "correctAnswers": [0]
+              "question": "Comment dire « ce week-end » (prochain) simplement en 5e ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Va a casa » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Va » = il/elle va ; « a casa » = à la maison.",
+              "id": "q4",
               "options": [
                 "Il/elle va à la maison.",
                 "Je vais à la maison.",
                 "Va à l'école.",
                 "Ils vont à la maison."
               ],
-              "correctAnswers": [0]
+              "question": "« Va a casa » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pour parler d'un plan demain, le temps verbal adapté en italien débutant est :",
+              "correctAnswers": [0],
               "explanation": "Le présent avec un marqueur temporel futur est la forme de base en 5e.",
+              "id": "q5",
               "options": [
                 "le présent (vado, andiamo…)",
                 "le passé composé",
                 "l'imparfait",
                 "le futur simple uniquement"
               ],
-              "correctAnswers": [0]
+              "question": "Pour parler d'un plan demain, le temps verbal adapté en italien débutant est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Domani tu vai al concerto? » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Vai » = tu vas ; question avec intonation ou « ? ».",
+              "id": "q6",
               "options": [
                 "Demain tu vas au concert ?",
                 "Demain je vais au concert.",
                 "Hier tu es allé au concert ?",
                 "Demain il va au concert ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Domani tu vai al concerto? » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« In centro » dans « Domani vado in centro » =",
+              "correctAnswers": [0],
               "explanation": "« In centro » = en centre-ville.",
+              "id": "q7",
               "options": [
                 "en centre-ville",
                 "à la campagne",
                 "à l'aéroport",
                 "à la mer"
               ],
-              "correctAnswers": [0]
+              "question": "« In centro » dans « Domani vado in centro » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Prossimo » devant un jour de la semaine indique :",
+              "correctAnswers": [1],
               "explanation": "« Sabato prossimo » = le prochain samedi.",
+              "id": "q8",
               "options": [
                 "le jour passé",
                 "le jour à venir",
                 "tous les jours",
                 "jamais"
               ],
-              "correctAnswers": [1]
+              "question": "« Prossimo » devant un jour de la semaine indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduis : « Nous allons à la plage samedi prochain. »",
+              "correctAnswers": [0],
               "explanation": "« Andiamo al mare » = nous allons à la mer/plage.",
+              "id": "q9",
               "options": [
                 "Sabato prossimo andiamo al mare.",
                 "Sabato scorso andiamo al mare.",
                 "Domani vado al mare.",
                 "Sabato prossimo vai al mare."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Nous allons à la plage samedi prochain. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Stasera vado a dormire presto » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Stasera » = ce soir ; « a dormire » = (pour) dormir.",
+              "id": "q10",
               "options": [
                 "Ce soir je vais me coucher tôt.",
                 "Demain je me couche tôt.",
                 "Ce soir je me suis couché tôt.",
                 "Ce matin je dors."
               ],
-              "correctAnswers": [0]
+              "question": "« Stasera vado a dormire presto » signifie :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles expressions de temps vont avec un projet (pas le passé) ?",
+              "correctAnswers": [0, 2],
               "explanation": "« Domani » et « la settimana prossima » orientent vers l'avenir.",
+              "id": "q1",
               "options": [
                 "la settimana prossima",
                 "ieri sera",
                 "domani",
                 "l'altro ieri"
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles expressions de temps vont avec un projet (pas le passé) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vado a giocare a calcio » =",
+              "correctAnswers": [0],
               "explanation": "« A giocare a calcio » = pour jouer au football.",
+              "id": "q2",
               "options": [
                 "Je vais jouer au football.",
                 "Je joue au football maintenant.",
                 "J'ai joué au football.",
                 "Tu joues au football."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a giocare a calcio » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "La bonne préposition avec « scuola » pour « je vais à l'école » :",
+              "correctAnswers": [0],
               "explanation": "On dit « a scuola » (sans article) ou « alla scuola » selon les cas ; en 5e « a scuola » est fréquent.",
+              "id": "q3",
               "options": ["a scuola", "di scuola", "su scuola", "per scuola"],
-              "correctAnswers": [0]
+              "question": "La bonne préposition avec « scuola » pour « je vais à l'école » :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Domani vanno al parco » : le sujet est :",
+              "correctAnswers": [3],
               "explanation": "« Vanno » = ils/elles vont.",
+              "id": "q4",
               "options": ["io", "tu", "noi", "loro"],
-              "correctAnswers": [3]
+              "question": "« Domani vanno al parco » : le sujet est :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sabato prossimo » se place en général :",
+              "correctAnswers": [0],
               "explanation": "En italien le marqueur temporel peut être en tête ou après le sujet.",
+              "id": "q5",
               "options": [
                 "au début ou au milieu de la phrase",
                 "uniquement à la fin",
                 "jamais dans la phrase",
                 "seulement avant le verbe conjugué seul"
               ],
-              "correctAnswers": [0]
+              "question": "« Sabato prossimo » se place en général :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Andate a » s'adresse à :",
+              "correctAnswers": [1],
               "explanation": "« Andate » = vous (pluriel) allez.",
+              "id": "q6",
               "options": [
                 "une personne (tu)",
                 "plusieurs personnes (vous)",
                 "je",
                 "il"
               ],
-              "correctAnswers": [1]
+              "question": "« Andate a » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Traduis : « Demain il va chez le médecin. »",
+              "correctAnswers": [0],
               "explanation": "« Dal dottore » = chez le médecin.",
+              "id": "q7",
               "options": [
                 "Domani va dal dottore.",
                 "Domani vado dal dottore.",
                 "Ieri va dal dottore.",
                 "Domani va al dottore casa."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Demain il va chez le médecin. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Non andiamo a scuola domani » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Non andiamo » = nous n'allons pas.",
+              "id": "q8",
               "options": [
                 "Demain nous n'allons pas à l'école.",
                 "Demain nous allons à l'école.",
                 "Aujourd'hui nous n'allons pas.",
                 "Demain tu n'y vas pas."
               ],
-              "correctAnswers": [0]
+              "question": "« Non andiamo a scuola domani » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Vado al supermercato » =",
+              "correctAnswers": [0],
               "explanation": "« Al supermercato » = au supermarché.",
+              "id": "q9",
               "options": [
                 "Je vais au supermarché.",
                 "Je suis au supermarché.",
                 "Tu vas au supermarché.",
                 "Nous allons au supermarché."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado al supermercato » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour demander « Où tu vas demain ? » on dit :",
+              "correctAnswers": [0],
               "explanation": "« Dove vai domani? » = Où vas-tu demain ?",
+              "id": "q10",
               "options": [
                 "Dove vai domani?",
                 "Dove sei domani?",
                 "Dove andavi domani?",
                 "Quando vai ieri?"
               ],
-              "correctAnswers": [0]
+              "question": "Pour demander « Où tu vas demain ? » on dit :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases décrivent un projet pour demain (correctes) ?",
+              "correctAnswers": [0, 2],
               "explanation": "Présent + « domani », pas le passé.",
+              "id": "q1",
               "options": [
                 "Domani studio italiano.",
                 "Domani ho studiato italiano.",
                 "Domani mangio pizza con gli amici.",
                 "Domani mangiavo pizza."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases décrivent un projet pour demain (correctes) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Domani » se prononce avec l'accent sur :",
+              "correctAnswers": [1],
               "explanation": "« domani » — ton sur la dernière syllabe en italien standard.",
+              "id": "q2",
               "options": [
                 "la première syllabe",
                 "la dernière syllabe (mani)",
                 "la syllabe du milieu",
                 "aucune syllabe"
               ],
-              "correctAnswers": [1]
+              "question": "« Domani » se prononce avec l'accent sur :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Vado a vedere un film » =",
+              "correctAnswers": [0],
               "explanation": "« A vedere » = pour voir / aller voir.",
+              "id": "q3",
               "options": [
                 "Je vais voir un film.",
                 "Je vois un film.",
                 "J'ai vu un film.",
                 "Tu vas voir un film."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a vedere un film » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sabato scorso » vs « sabato prossimo » :",
+              "correctAnswers": [0],
               "explanation": "« Scorso » = dernier passé ; « prossimo » = prochain.",
+              "id": "q4",
               "options": [
                 "scorso = passé, prossimo = futur",
                 "les deux = futur",
                 "les deux = passé",
                 "aucune différence"
               ],
-              "correctAnswers": [0]
+              "question": "« Sabato scorso » vs « sabato prossimo » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Complète : Sabato prossimo ___ a Roma. (nous)",
+              "correctAnswers": [0],
               "explanation": "« Andiamo » avec « noi » implicite.",
+              "id": "q5",
               "options": ["andiamo", "vado", "vai", "va"],
-              "correctAnswers": [0]
+              "question": "Complète : Sabato prossimo ___ a Roma. (nous)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Domani piove » dans un plan de sortie implique souvent :",
+              "correctAnswers": [0],
               "explanation": "On adapte le projet ; la phrase décrit la météo de demain.",
+              "id": "q6",
               "options": [
                 "Demain il pleut (météo).",
                 "Demain il a plu.",
                 "Aujourd'hui il pleut.",
                 "Hier il pleuvait."
               ],
-              "correctAnswers": [0]
+              "question": "« Domani piove » dans un plan de sortie implique souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vai in vacanza sabato prossimo? » =",
+              "correctAnswers": [0],
               "explanation": "« In vacanza » = en vacances.",
+              "id": "q7",
               "options": [
                 "Tu pars en vacances samedi prochain ?",
                 "Je pars en vacances.",
                 "Tu es en vacances.",
                 "Samedi dernier tu es parti."
               ],
-              "correctAnswers": [0]
+              "question": "« Vai in vacanza sabato prossimo? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« A casa » dans « Torno a casa domani » (revenir) — ici « vado a casa » :",
+              "correctAnswers": [0],
               "explanation": "« A casa » = à la maison (expression fixe).",
+              "id": "q8",
               "options": [
                 "à la maison",
                 "chez le voisin",
                 "à l'école",
                 "au travail"
               ],
-              "correctAnswers": [0]
+              "question": "« A casa » dans « Torno a casa domani » (revenir) — ici « vado a casa » :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Traduis : « Demain nous allons au cinéma. »",
+              "correctAnswers": [0],
               "explanation": "« Andiamo al cinema ».",
+              "id": "q9",
               "options": [
                 "Domani andiamo al cinema.",
                 "Domani vado al cinema.",
                 "Ieri andiamo al cinema.",
                 "Domani andate al cinema."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Demain nous allons au cinéma. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Fra poco vado a mangiare » suggère :",
+              "correctAnswers": [0],
               "explanation": "« Fra poco » = dans un instant / bientôt.",
+              "id": "q10",
               "options": [
                 "Je vais bientôt aller manger.",
                 "Je mangeais hier.",
                 "Je ne mange jamais.",
                 "Tu manges bientôt."
               ],
-              "correctAnswers": [0]
+              "question": "« Fra poco vado a mangiare » suggère :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels verbes de mouvement conviennent avec « domani » pour un plan ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Vado » et « andiamo » expriment un déplacement futur proche.",
+              "id": "q1",
               "options": ["vado", "andiamo", "andavo", "sono andato"],
-              "correctAnswers": [0, 1]
+              "question": "Quels verbes de mouvement conviennent avec « domani » pour un plan ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Domani devo andare a scuola » contient :",
+              "correctAnswers": [0],
               "explanation": "« Devo andare » = je dois aller.",
+              "id": "q2",
               "options": [
                 "une obligation (devo) + aller",
                 "un souvenir",
                 "une question",
                 "un refus"
               ],
-              "correctAnswers": [0]
+              "question": "« Domani devo andare a scuola » contient :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Vado a lezione » =",
+              "correctAnswers": [0],
               "explanation": "« Lezione » = cours/leçon.",
+              "id": "q3",
               "options": [
                 "Je vais en cours.",
                 "Je suis en cours.",
                 "Tu vas en cours.",
                 "J'étais en cours."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a lezione » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Pour « ils vont » on dit :",
+              "correctAnswers": [0],
               "explanation": "« Vanno » = 3e personne pluriel de « andare ».",
+              "id": "q4",
               "options": ["vanno", "andiamo", "vai", "va"],
-              "correctAnswers": [0]
+              "question": "Pour « ils vont » on dit :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« La domenica prossima » =",
+              "correctAnswers": [0],
               "explanation": "« Domenica prossima » = dimanche prochain.",
+              "id": "q5",
               "options": [
                 "dimanche prochain",
                 "dimanche dernier",
                 "samedi prochain",
                 "chaque dimanche"
               ],
-              "correctAnswers": [0]
+              "question": "« La domenica prossima » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Domani non vado in città » signifie :",
+              "correctAnswers": [0],
               "explanation": "« In città » = en ville.",
+              "id": "q6",
               "options": [
                 "Demain je ne vais pas en ville.",
                 "Demain je vais en ville.",
                 "Demain nous allons en ville.",
                 "Aujourd'hui je ne vais pas."
               ],
-              "correctAnswers": [0]
+              "question": "« Domani non vado in città » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Andiamo a mangiare stasera » =",
+              "correctAnswers": [0],
               "explanation": "« Stasera » = ce soir.",
+              "id": "q7",
               "options": [
                 "Ce soir nous allons manger (sortir manger).",
                 "Demain nous mangeons.",
                 "Hier nous avons mangé.",
                 "Ce soir tu manges seul."
               ],
-              "correctAnswers": [0]
+              "question": "« Andiamo a mangiare stasera » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Quelle question demande les projets de demain ?",
+              "correctAnswers": [0],
               "explanation": "« Cosa fai domani? » = Qu'est-ce que tu fais demain ?",
+              "id": "q8",
               "options": [
                 "Cosa fai domani?",
                 "Cosa facevi ieri?",
                 "Dove sei ora?",
                 "Chi sei?"
               ],
-              "correctAnswers": [0]
+              "question": "Quelle question demande les projets de demain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Vado al mare sabato prossimo » place le temps :",
+              "correctAnswers": [0],
               "explanation": "Le marqueur « sabato prossimo » peut suivre le verbe.",
+              "id": "q9",
               "options": [
                 "souvent en fin de phrase ou au début",
                 "obligatoirement avant « vado » seul",
                 "jamais dans la phrase",
                 "seulement en anglais"
               ],
-              "correctAnswers": [0]
+              "question": "« Vado al mare sabato prossimo » place le temps :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Presto » avec « vado a dormire presto » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Presto » = tôt.",
+              "id": "q10",
               "options": ["tôt", "tard", "demain", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Presto » avec « vado a dormire presto » veut dire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels lieux se disent avec « vado » + préposition correcte (niveau 5e) ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Al cinema », « in piscina » sont des collocations usuelles.",
+              "id": "q1",
               "options": [
                 "vado al cinema",
                 "vado in piscina",
                 "vado di cinema",
                 "vado su Roma"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels lieux se disent avec « vado » + préposition correcte (niveau 5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Domani hai tempo? » sert à :",
+              "correctAnswers": [0],
               "explanation": "On vérifie la disponibilité pour un projet.",
+              "id": "q2",
               "options": [
                 "demander si la personne est libre demain",
                 "parler d'hier",
                 "saluer",
                 "commander au restaurant"
               ],
-              "correctAnswers": [0]
+              "question": "« Domani hai tempo? » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduis : « Samedi prochain je vais chez Anna. »",
+              "correctAnswers": [0],
               "explanation": "« Da Anna » = chez Anna.",
+              "id": "q3",
               "options": [
                 "Sabato prossimo vado da Anna.",
                 "Sabato scorso vado da Anna.",
                 "Domani vai da Anna.",
                 "Sabato prossimo sono da Anna."
               ],
-              "correctAnswers": [0]
+              "question": "Traduis : « Samedi prochain je vais chez Anna. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Vado a comprare il pane » =",
+              "correctAnswers": [0],
               "explanation": "« A comprare » = pour acheter.",
+              "id": "q4",
               "options": [
                 "Je vais acheter du pain.",
                 "J'achète du pain.",
                 "J'ai acheté du pain.",
                 "Tu achètes du pain."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a comprare il pane » =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Noi domani » + verbe : la forme correcte est :",
+              "correctAnswers": [0],
               "explanation": "« Noi domani andiamo… » ou « Domani andiamo… ».",
+              "id": "q5",
               "options": ["andiamo", "vado", "andate", "va"],
-              "correctAnswers": [0]
+              "question": "« Noi domani » + verbe : la forme correcte est :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Stasera esco con gli amici » (sortir) — « esco » veut dire :",
+              "correctAnswers": [0],
               "explanation": "« Uscire » = sortir ; « esco » = je sors.",
+              "id": "q6",
               "options": ["je sors", "je vais", "je reste", "je dors"],
-              "correctAnswers": [0]
+              "question": "« Stasera esco con gli amici » (sortir) — « esco » veut dire :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Domani » répond à la question :",
+              "correctAnswers": [0],
               "explanation": "« Quando? » — demain.",
+              "id": "q7",
               "options": ["Quand? (futur proche)", "Où?", "Qui?", "Pourquoi?"],
-              "correctAnswers": [0]
+              "question": "« Domani » répond à la question :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Vado a ballare sabato prossimo » =",
+              "correctAnswers": [0],
               "explanation": "« A ballare » = danser / aller danser.",
+              "id": "q8",
               "options": [
                 "Samedi prochain je vais danser.",
                 "Samedi dernier j'ai dansé.",
                 "Demain je danse seulement ici.",
                 "Tu danses samedi."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a ballare sabato prossimo » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Non vado » exprime :",
+              "correctAnswers": [0],
               "explanation": "Négation avec « non » avant le verbe.",
+              "id": "q9",
               "options": [
                 "je ne vais pas",
                 "je vais",
                 "tu ne vas pas",
                 "nous allons"
               ],
-              "correctAnswers": [0]
+              "question": "« Non vado » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Alla festa » dans « Vado alla festa domani » =",
+              "correctAnswers": [0],
               "explanation": "« Alla festa » = à la fête.",
+              "id": "q10",
               "options": [
                 "à la fête",
                 "de la fête",
                 "sans fête",
                 "avant la fête"
               ],
-              "correctAnswers": [0]
+              "question": "« Alla festa » dans « Vado alla festa domani » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases utilisent « sabato prossimo » correctement ?",
+              "correctAnswers": [0, 2],
               "explanation": "Présent + sabato prossimo, pas le passé composé.",
+              "id": "q1",
               "options": [
                 "Sabato prossimo gioco a calcio.",
                 "Sabato prossimo ho giocato.",
                 "Sabato prossimo andiamo in montagna.",
                 "Sabato prossimo ero in montagna."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Quelles phrases utilisent « sabato prossimo » correctement ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vado » vient du verbe :",
+              "correctAnswers": [0],
               "explanation": "« Andare » = aller.",
+              "id": "q2",
               "options": ["andare", "avere", "essere", "fare"],
-              "correctAnswers": [0]
+              "question": "« Vado » vient du verbe :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Domani fa bel tempo » parle de :",
+              "correctAnswers": [0],
               "explanation": "« Fare bel tempo » = il fait beau.",
+              "id": "q3",
               "options": [
                 "la météo de demain",
                 "la météo d'hier",
                 "un voyage",
                 "une invitation"
               ],
-              "correctAnswers": [0]
+              "question": "« Domani fa bel tempo » parle de :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Tu vas à la bibliothèque » :",
+              "correctAnswers": [0],
               "explanation": "« Vai in biblioteca » ou « alla biblioteca ».",
+              "id": "q4",
               "options": [
                 "Vai in biblioteca.",
                 "Vado in biblioteca.",
                 "Va biblioteca.",
                 "Andiamo biblioteca."
               ],
-              "correctAnswers": [0]
+              "question": "« Tu vas à la bibliothèque » :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« La settimana prossima vado in vacanza » =",
+              "correctAnswers": [0],
               "explanation": "Projet pour la semaine prochaine.",
+              "id": "q5",
               "options": [
                 "La semaine prochaine je pars en vacances.",
                 "La semaine dernière j'étais en vacances.",
                 "Cette semaine je suis en vacances.",
                 "Demain seulement."
               ],
-              "correctAnswers": [0]
+              "question": "« La settimana prossima vado in vacanza » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Dove andiamo domani? » =",
+              "correctAnswers": [0],
               "explanation": "« Dove » = où ; « andiamo » = nous allons.",
+              "id": "q6",
               "options": [
                 "Où allons-nous demain ?",
                 "Quand allons-nous ?",
                 "Où es-tu ?",
                 "Où allais-tu hier ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Dove andiamo domani? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vado a fare sport » =",
+              "correctAnswers": [0],
               "explanation": "« Fare sport » = faire du sport.",
+              "id": "q7",
               "options": [
                 "Je vais faire du sport.",
                 "Je fais du sport maintenant passé.",
                 "Tu fais du sport.",
                 "Sport est fini."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a fare sport » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Domani mattina vado a scuola alle otto » indique :",
+              "correctAnswers": [0],
               "explanation": "Heure avec « alle otto » = à huit heures.",
+              "id": "q8",
               "options": [
                 "un plan demain matin à 8h",
                 "hier matin",
                 "ce soir",
                 "sans heure"
               ],
-              "correctAnswers": [0]
+              "question": "« Domani mattina vado a scuola alle otto » indique :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Andate domani a Roma » s'adresse à :",
+              "correctAnswers": [0],
               "explanation": "« Andate » = vous (pl.).",
+              "id": "q9",
               "options": [
                 "un groupe (vous)",
                 "une seule personne tu",
                 "je",
                 "il"
               ],
-              "correctAnswers": [0]
+              "question": "« Andate domani a Roma » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Prossimo » sans jour signifie souvent :",
+              "correctAnswers": [0],
               "explanation": "« Il prossimo » = le suivant / prochain selon le contexte.",
+              "id": "q10",
               "options": ["prochain / suivant", "dernier", "premier", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Prossimo » sans jour signifie souvent :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses à « Cosa fai domani? » sont cohérentes (5e) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Activités au présent avec « domani ».",
+              "id": "q1",
               "options": [
                 "Domani vado al parco.",
                 "Domani vado a studiare.",
                 "Domani ero a casa.",
                 "Domani andavo al parco."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses à « Cosa fai domani? » sont cohérentes (5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vado a scuola in autobus » =",
+              "correctAnswers": [0],
               "explanation": "« In autobus » = en bus.",
+              "id": "q2",
               "options": [
                 "Je vais à l'école en bus.",
                 "Je suis à l'école.",
                 "Tu vas en bus.",
                 "Je vais en voiture."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a scuola in autobus » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sabato prossimo » répond à :",
+              "correctAnswers": [0],
               "explanation": "« Quando? » pour un samedi futur.",
+              "id": "q3",
               "options": [
                 "Quand (samedi futur)?",
                 "Où?",
                 "Combien?",
                 "Quel âge?"
               ],
-              "correctAnswers": [0]
+              "question": "« Sabato prossimo » répond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Domani piove, resto a casa » =",
+              "correctAnswers": [0],
               "explanation": "« Resto » = je reste.",
+              "id": "q4",
               "options": [
                 "Demain il pleut, je reste à la maison.",
                 "Demain il faisait beau.",
                 "Je sors demain.",
                 "Hier je suis resté."
               ],
-              "correctAnswers": [0]
+              "question": "« Domani piove, resto a casa » =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Forme pour « vous allez » (voi) :",
+              "correctAnswers": [0],
               "explanation": "« Andate ».",
+              "id": "q5",
               "options": ["andate", "andiamo", "vanno", "vado"],
-              "correctAnswers": [0]
+              "question": "Forme pour « vous allez » (voi) :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [1],
+              "explanation": "« Sera » = soir mais « domani sera » n'est pas la bonne combinaison ici ; on dit « domani sera » pour le futur de « essere » — la bonne phrase projet est « domani vado al concerto » ou « domani sera vado… » non. La question: mélange incohérent — l'élève choisit l'erreur: on ne dit pas « domani sera vado ». Options should have clear wrong. Let me pick: « Vado al concerto domani » correct vs wrong w",
               "id": "q6",
-              "type": "single_choice",
-              "question": "« Vado al concerto domani sera » est incorrect car :",
-              "explanation": "« Sera » = soir mais « domani sera » n'est pas la bonne combinaison ici ; on dit « domani sera » pour le futur de « essere » — la bonne phrase projet est « domani vado al concerto » ou « domani sera vado… » non. La question: mélange incohérent — l'élève choisit l'erreur: on ne dit pas « domani sera vado ». Options should have clear wrong. Let me pick: « Vado al concerto domani » correct vs wrong with passato. Actually q6 asks which is incorrect - I'll reframe in my mind. The option text in file - I'll use question about correct form.",
               "options": [
                 "Domani vado al concerto.",
                 "Domani sono andato al concerto.",
                 "Domani vado al concerto stasera.",
                 "Domani vado al concerto ieri."
               ],
-              "correctAnswers": [1]
+              "question": "« Vado al concerto domani sera » est incorrect car :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "La phrase incorrecte pour parler de demain est :",
+              "correctAnswers": [1],
               "explanation": "Le passé composé « sono andato » ne convient pas avec « domani ».",
+              "id": "q7",
               "options": [
                 "Domani vado al concerto.",
                 "Domani sono andato al concerto.",
                 "Stasera vado al concerto.",
                 "Sabato prossimo vado al concerto."
               ],
-              "correctAnswers": [1]
+              "question": "La phrase incorrecte pour parler de demain est :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« In montagna » dans un projet =",
+              "correctAnswers": [0],
               "explanation": "« Andare in montagna » = aller à la montagne.",
+              "id": "q8",
               "options": [
                 "à la montagne",
                 "en mer",
                 "en ville seulement",
                 "à l'école"
               ],
-              "correctAnswers": [0]
+              "question": "« In montagna » dans un projet =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Noi sabato prossimo andiamo a fare una gita » =",
+              "correctAnswers": [0],
               "explanation": "« Gita » = sortie/excursion.",
+              "id": "q9",
               "options": [
                 "Samedi prochain nous faisons une excursion.",
                 "Samedi dernier excursion.",
                 "Demain tu fais une gita.",
                 "Jamais d'excursion."
               ],
-              "correctAnswers": [0]
+              "question": "« Noi sabato prossimo andiamo a fare una gita » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vado » + « a » + infinitif sert à :",
+              "correctAnswers": [0],
               "explanation": "Exprimer un déplacement pour faire une action.",
+              "id": "q10",
               "options": [
                 "dire qu'on va faire quelque chose",
                 "décrire le passé",
                 "donner un ordre au passé",
                 "saluer"
               ],
-              "correctAnswers": [0]
+              "question": "« Vado » + « a » + infinitif sert à :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels marqueurs temporels préparent une phrase sur les projets ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Domani » et « stasera » orientent vers l'avenir proche.",
+              "id": "q1",
               "options": ["domani", "stasera", "ieri", "l'anno scorso"],
-              "correctAnswers": [0, 1]
+              "question": "Quels marqueurs temporels préparent une phrase sur les projets ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Récap : « Je vais demain au cinéma avec mes amis »",
+              "correctAnswers": [0],
               "explanation": "« Domani vado al cinema con i miei amici ».",
+              "id": "q2",
               "options": [
                 "Domani vado al cinema con i miei amici.",
                 "Ieri vado al cinema con i miei amici.",
                 "Domani sono al cinema ieri.",
                 "Domani vado scuola cinema."
               ],
-              "correctAnswers": [0]
+              "question": "Récap : « Je vais demain au cinéma avec mes amis »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Vado a » + ville : Roma →",
+              "correctAnswers": [0],
               "explanation": "« A Roma » avec les noms de villes en « a ».",
+              "id": "q3",
               "options": [
                 "Vado a Roma.",
                 "Vado in Roma.",
                 "Vado di Roma.",
                 "Vado Roma a."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a » + ville : Roma →",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Sabato prossimo » + « vado a » + activité décrit :",
+              "correctAnswers": [0],
               "explanation": "Un plan pour le samedi à venir.",
+              "id": "q4",
               "options": [
                 "un plan futur un samedi",
                 "un souvenir",
                 "une question sur hier",
                 "une interdiction"
               ],
-              "correctAnswers": [0]
+              "question": "« Sabato prossimo » + « vado a » + activité décrit :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Andiamo » dans « Domani andiamo al mare » =",
+              "correctAnswers": [0],
               "explanation": "Nous allons.",
+              "id": "q5",
               "options": ["nous allons", "je vais", "tu vas", "ils vont"],
-              "correctAnswers": [0]
+              "question": "« Andiamo » dans « Domani andiamo al mare » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Opposé de « domani » pour le passé récent :",
+              "correctAnswers": [0],
               "explanation": "« Ieri » = hier.",
+              "id": "q6",
               "options": ["ieri", "prossimo", "sempre", "domani"],
-              "correctAnswers": [0]
+              "question": "Opposé de « domani » pour le passé récent :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vado a letto presto stasera » =",
+              "correctAnswers": [0],
               "explanation": "« Andare a letto » = se coucher.",
+              "id": "q7",
               "options": [
                 "Ce soir je me couche tôt.",
                 "Demain je me lève tôt.",
                 "Je suis au lit hier.",
                 "Tu te couches."
               ],
-              "correctAnswers": [0]
+              "question": "« Vado a letto presto stasera » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Pour dire « la semaine prochaine nous étudions » (projet) :",
+              "correctAnswers": [0],
               "explanation": "« La settimana prossima studiamo ».",
+              "id": "q8",
               "options": [
                 "La settimana prossima studiamo.",
                 "La settimana scorsa studiamo.",
                 "Domani studiavo.",
                 "Ieri studiamo domani."
               ],
-              "correctAnswers": [0]
+              "question": "Pour dire « la semaine prochaine nous étudions » (projet) :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Dove vai? » — réponse typique avec projet :",
+              "correctAnswers": [0],
               "explanation": "« Vado a… » + lieu.",
+              "id": "q9",
               "options": [
                 "Vado a scuola.",
                 "Sono a scuola ieri.",
                 "Andavo scuola.",
                 "Non vado mai."
               ],
-              "correctAnswers": [0]
+              "question": "« Dove vai? » — réponse typique avec projet :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Thème u1 : l'italien de 5e exprime le futur proche surtout avec :",
+              "correctAnswers": [0],
               "explanation": "Présent + marqueurs comme domani, sabato prossimo.",
+              "id": "q10",
               "options": [
                 "présent + domani / sabato prossimo…",
                 "only passé composé",
                 "subjonctif",
                 "conditionnel passé"
               ],
-              "correctAnswers": [0]
+              "question": "Thème u1 : l'italien de 5e exprime le futur proche surtout avec :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Dire ce qu'on va faire"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Invitations",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases sont des invitations correctes en italien (5e) ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Vuoi venire? » et « Ti va di…? » invitent poliment.",
+              "id": "q1",
               "options": [
                 "Vuoi venire al cinema?",
                 "Ti va di venire stasera?",
                 "Non parlo italiano.",
                 "Ieri sono a casa."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases sont des invitations correctes en italien (5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vuoi venire? » signifie :",
+              "correctAnswers": [0],
               "explanation": "Invitation directe : tu veux venir ?",
+              "id": "q2",
               "options": [
                 "Tu veux venir ?",
                 "Tu es venu ?",
                 "Tu ne viens pas ?",
                 "Veux-tu partir ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire? » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Réponse positive simple à une invitation :",
+              "correctAnswers": [0],
               "explanation": "« Sì, volentieri! » = Oui, volontiers !",
+              "id": "q3",
               "options": [
                 "Sì, volentieri!",
                 "No, grazie mille ieri.",
                 "Forse mai.",
                 "Non sono ieri."
               ],
-              "correctAnswers": [0]
+              "question": "Réponse positive simple à une invitation :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« No, non posso » exprime :",
+              "correctAnswers": [0],
               "explanation": "Refus poli : je ne peux pas.",
+              "id": "q4",
               "options": [
                 "un refus (je ne peux pas)",
                 "une acceptation",
                 "une question",
                 "un remerciement pour hier"
               ],
-              "correctAnswers": [0]
+              "question": "« No, non posso » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« A che ora? » sert à :",
+              "correctAnswers": [0],
               "explanation": "Demander l'heure du rendez-vous.",
+              "id": "q5",
               "options": [
                 "demander l'heure",
                 "demander le lieu",
                 "refuser",
                 "saluer le matin"
               ],
-              "correctAnswers": [0]
+              "question": "« A che ora? » sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Dove ci incontriamo? » =",
+              "correctAnswers": [0],
               "explanation": "« Dove » = où ; « incontriamo » = nous retrouvons.",
+              "id": "q6",
               "options": [
                 "Où nous retrouvons-nous ?",
                 "Quand ?",
                 "Pourquoi ?",
                 "Qui es-tu ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Dove ci incontriamo? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Invitation : « Vuoi venire a casa mia sabato? »",
+              "correctAnswers": [0],
               "explanation": "« A casa mia » = chez moi.",
+              "id": "q7",
               "options": [
                 "Tu veux venir chez moi samedi ?",
                 "Tu es venu chez moi samedi dernier ?",
                 "Tu habites chez moi ?",
                 "Samedi je ne viens pas chez toi."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation : « Vuoi venire a casa mia sabato? »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Venire » signifie :",
+              "correctAnswers": [0],
               "explanation": "« Venire » = venir (mouvement vers le locuteur).",
+              "id": "q8",
               "options": ["venir", "aller", "partir", "rester"],
-              "correctAnswers": [0]
+              "question": "« Venire » signifie :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ti invito alla festa » =",
+              "correctAnswers": [0],
               "explanation": "« Invito » = j'invite.",
+              "id": "q9",
               "options": [
                 "Je t'invite à la fête.",
                 "Tu m'invites.",
                 "La fête est finie.",
                 "Je refuse la fête."
               ],
-              "correctAnswers": [0]
+              "question": "« Ti invito alla festa » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Pour proposer « Tu veux venir avec nous ? » :",
+              "correctAnswers": [0],
               "explanation": "« Con noi » = avec nous.",
+              "id": "q10",
               "options": [
                 "Vuoi venire con noi?",
                 "Vuoi andare ieri con noi?",
                 "Non venire con noi.",
                 "Sei con noi ieri."
               ],
-              "correctAnswers": [0]
+              "question": "Pour proposer « Tu veux venir avec nous ? » :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses acceptent une invitation ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Sì, grazie » et « Certo! » sont des acceptations.",
+              "id": "q1",
               "options": [
                 "Sì, grazie!",
                 "Certo, ci sono!",
                 "No, non posso.",
                 "Non mi piace ieri."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses acceptent une invitation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ti va di andare al parco? » =",
+              "correctAnswers": [0],
               "explanation": "« Ti va di » = ça te dit de / tu as envie de.",
+              "id": "q2",
               "options": [
                 "Ça te dit d'aller au parc ?",
                 "Tu es au parc ?",
                 "Tu es allé au parc ?",
                 "Je vais seul au parc."
               ],
-              "correctAnswers": [0]
+              "question": "« Ti va di andare al parco? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Refus avec excuse :",
+              "correctAnswers": [0],
               "explanation": "« Mi dispiace, non posso » = Désolé, je ne peux pas.",
+              "id": "q3",
               "options": [
                 "Mi dispiace, non posso.",
                 "Sì, volentieri domani ieri.",
                 "Venire sempre.",
                 "Grazie, sono venuto."
               ],
-              "correctAnswers": [0]
+              "question": "Refus avec excuse :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ci vediamo domani! » après une invitation =",
+              "correctAnswers": [0],
               "explanation": "« Ci vediamo » = on se voit / à demain.",
+              "id": "q4",
               "options": [
                 "On se voit demain !",
                 "On ne se voit jamais.",
                 "On s'est vu hier.",
                 "Au revoir pour toujours."
               ],
-              "correctAnswers": [0]
+              "question": "« Ci vediamo domani! » après une invitation =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Vuoi venire stasera? » — « stasera » =",
+              "correctAnswers": [0],
               "explanation": "Ce soir.",
+              "id": "q5",
               "options": ["ce soir", "demain matin", "hier", "samedi prochain"],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire stasera? » — « stasera » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Posso invitare Marco? » demande :",
+              "correctAnswers": [0],
               "explanation": "Permission d'inviter une autre personne.",
+              "id": "q6",
               "options": [
                 "si on peut inviter Marco",
                 "si Marco refuse",
                 "l'heure",
                 "le menu"
               ],
-              "correctAnswers": [0]
+              "question": "« Posso invitare Marco? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Venite alla mia festa! » s'adresse à :",
+              "correctAnswers": [0],
               "explanation": "« Venite » = venez (vous, pluriel).",
+              "id": "q7",
               "options": [
                 "plusieurs personnes (venez)",
                 "une seule personne tu",
                 "moi seul",
                 "personne"
               ],
-              "correctAnswers": [0]
+              "question": "« Venite alla mia festa! » s'adresse à :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« A che ora ci incontriamo? » combine :",
+              "correctAnswers": [0],
               "explanation": "Heure + lieu de rendez-vous.",
+              "id": "q8",
               "options": [
                 "heure + retrouvailles",
                 "seulement lieu",
                 "seulement nourriture",
                 "passé composé"
               ],
-              "correctAnswers": [0]
+              "question": "« A che ora ci incontriamo? » combine :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Grazie per l'invito » =",
+              "correctAnswers": [0],
               "explanation": "Remercier pour l'invitation.",
+              "id": "q9",
               "options": [
                 "Merci pour l'invitation.",
                 "Refus de l'invitation.",
                 "Où est l'invitation ?",
                 "Invitation hier seulement."
               ],
-              "correctAnswers": [0]
+              "question": "« Grazie per l'invito » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vuoi venire con me? » =",
+              "correctAnswers": [0],
               "explanation": "« Con me » = avec moi.",
+              "id": "q10",
               "options": [
                 "Tu veux venir avec moi ?",
                 "Tu viens sans moi.",
                 "Je viens seul.",
                 "Tu es avec lui."
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire con me? » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles questions conviennent pour organiser une sortie ?",
+              "correctAnswers": [0, 1],
               "explanation": "« A che ora? » et « Dove ci incontriamo? » fixent heure et lieu.",
+              "id": "q1",
               "options": [
                 "A che ora?",
                 "Dove ci incontriamo?",
                 "Come ti chiami ieri?",
                 "Quanti anni hai domani passato?"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles questions conviennent pour organiser une sortie ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Forse » en réponse à « Vuoi venire? » =",
+              "correctAnswers": [0],
               "explanation": "« Forse » = peut-être.",
+              "id": "q2",
               "options": ["peut-être", "oui sûr", "non jamais", "merci hier"],
-              "correctAnswers": [0]
+              "question": "« Forse » en réponse à « Vuoi venire? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Vieni anche tu? » =",
+              "correctAnswers": [0],
               "explanation": "« Anche tu » = toi aussi.",
+              "id": "q3",
               "options": [
                 "Tu viens aussi ?",
                 "Tu ne viens pas.",
                 "Tu es parti.",
                 "Viens hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Vieni anche tu? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Invitation au cinéma :",
+              "correctAnswers": [0],
               "explanation": "« Vuoi venire al cinema domani? »",
+              "id": "q4",
               "options": [
                 "Vuoi venire al cinema domani?",
                 "Ieri venire cinema.",
                 "Non cinema mai.",
                 "Cinema sono ieri."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation au cinéma :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Non posso, ho compiti » =",
+              "correctAnswers": [0],
               "explanation": "Refus avec raison (devoirs).",
+              "id": "q5",
               "options": [
                 "Je ne peux pas, j'ai des devoirs.",
                 "Je viens avec les devoirs.",
                 "J'ai des devoirs hier.",
                 "Les devoirs invitent."
               ],
-              "correctAnswers": [0]
+              "question": "« Non posso, ho compiti » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Ti aspetto davanti scuola » =",
+              "correctAnswers": [0],
               "explanation": "« Aspetto » = j'attends ; « davanti scuola » = devant l'école.",
+              "id": "q6",
               "options": [
                 "Je t'attends devant l'école.",
                 "Tu m'attends.",
                 "On se voit à la maison.",
                 "Hier devant l'école."
               ],
-              "correctAnswers": [0]
+              "question": "« Ti aspetto davanti scuola » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vuoi » vient de :",
+              "correctAnswers": [0],
               "explanation": "« Volere » = vouloir.",
+              "id": "q7",
               "options": ["volere", "venire", "andare", "avere"],
-              "correctAnswers": [0]
+              "question": "« Vuoi » vient de :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Accepter et proposer une heure :",
+              "correctAnswers": [0],
               "explanation": "« Sì! A che ora? »",
+              "id": "q8",
               "options": [
                 "Sì! A che ora?",
                 "No a che ora.",
                 "Ieri a che ora.",
                 "Non ora mai."
               ],
-              "correctAnswers": [0]
+              "question": "Accepter et proposer une heure :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ci incontriamo in piazza » fixe :",
+              "correctAnswers": [0],
               "explanation": "« In piazza » = sur la place.",
+              "id": "q9",
               "options": [
                 "le lieu de rendez-vous",
                 "l'heure seule",
                 "le passé",
                 "un refus"
               ],
-              "correctAnswers": [0]
+              "question": "« Ci incontriamo in piazza » fixe :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Venire a una festa » =",
+              "correctAnswers": [0],
               "explanation": "Venir à une fête.",
+              "id": "q10",
               "options": [
                 "venir à une fête",
                 "organiser une fête seule",
                 "refuser une fête",
                 "fête hier"
               ],
-              "correctAnswers": [0]
+              "question": "« Venire a una festa » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases invitent à manger ou sortir (5e) ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Ti va di mangiare » et « Vuoi venire a pranzo? »",
+              "id": "q1",
               "options": [
                 "Ti va di mangiare una pizza?",
                 "Vuoi venire a pranzo da me?",
                 "Studio matematica ieri.",
                 "Non venire mai."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases invitent à manger ou sortir (5e) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Magari! » dans une réponse positive =",
+              "correctAnswers": [0],
               "explanation": "« Magari » = avec plaisir / ce serait bien.",
+              "id": "q2",
               "options": [
                 "volontiers / ce serait bien",
                 "refus",
                 "hier",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Magari! » dans une réponse positive =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Non posso venire » =",
+              "correctAnswers": [0],
               "explanation": "Je ne peux pas venir.",
+              "id": "q3",
               "options": [
                 "Je ne peux pas venir.",
                 "Je viens.",
                 "Tu ne peux pas.",
                 "Viens maintenant passé."
               ],
-              "correctAnswers": [0]
+              "question": "« Non posso venire » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Demander le lieu :",
+              "correctAnswers": [0],
               "explanation": "« Dove? » ou « Dove ci incontriamo? »",
+              "id": "q4",
               "options": [
                 "Dove ci incontriamo?",
                 "A che ora sei nato?",
                 "Come stai ieri?",
                 "Quanti anni?"
               ],
-              "correctAnswers": [0]
+              "question": "Demander le lieu :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Vuoi venire domani pomeriggio? » =",
+              "correctAnswers": [0],
               "explanation": "« Pomeriggio » = après-midi.",
+              "id": "q5",
               "options": [
                 "Tu veux venir demain après-midi ?",
                 "Tu es venu hier après-midi.",
                 "Demain matin seulement.",
                 "Refus demain."
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire domani pomeriggio? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Vieni! » est :",
+              "correctAnswers": [0],
               "explanation": "Impératif informel : viens !",
+              "id": "q6",
               "options": [
                 "une invitation / ordre amical « viens ! »",
                 "un au revoir",
                 "passé composé",
                 "question"
               ],
-              "correctAnswers": [0]
+              "question": "« Vieni! » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Alle sette » répond à :",
+              "correctAnswers": [0],
               "explanation": "« A che ora? » — à sept heures.",
+              "id": "q7",
               "options": ["A che ora?", "Dove?", "Chi?", "Perché ieri?"],
-              "correctAnswers": [0]
+              "question": "« Alle sette » répond à :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ti va di venire alla partita? » parle de :",
+              "correctAnswers": [0],
               "explanation": "« Partita » = match (sport).",
+              "id": "q8",
               "options": ["venir au match", "étudier", "dormir", "hier"],
-              "correctAnswers": [0]
+              "question": "« Ti va di venire alla partita? » parle de :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Politesse après acceptation :",
+              "correctAnswers": [0],
               "explanation": "« Perfetto, grazie! »",
+              "id": "q9",
               "options": [
                 "Perfetto, grazie!",
                 "No grazie non vengo sì.",
                 "Ieri perfetto.",
                 "Non grazie venire."
               ],
-              "correctAnswers": [0]
+              "question": "Politesse après acceptation :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Con chi vieni? » demande :",
+              "correctAnswers": [0],
               "explanation": "Avec qui tu viens.",
+              "id": "q10",
               "options": [
                 "Avec qui tu viens ?",
                 "Où tu viens ?",
                 "Quand tu pars ?",
                 "Pourquoi tu restes ?"
               ],
-              "correctAnswers": [0]
+              "question": "« Con chi vieni? » demande :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels mots apparaissent dans des refus polis ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Mi dispiace » et « non posso » adoucissent le refus.",
+              "id": "q1",
               "options": [
                 "mi dispiace",
                 "non posso",
                 "volentieri sì",
                 "certo ci sono"
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quels mots apparaissent dans des refus polis ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Hai voglia di venire? » ≈",
+              "correctAnswers": [0],
               "explanation": "« Avere voglia di » = avoir envie de.",
+              "id": "q2",
               "options": [
                 "Tu as envie de venir ?",
                 "Tu es venu ?",
                 "Tu n'as pas faim.",
                 "Tu viens hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Hai voglia di venire? » ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sabato prossimo vuoi venire? » lie invitation et :",
+              "correctAnswers": [0],
               "explanation": "Date future : samedi prochain.",
+              "id": "q3",
               "options": [
                 "samedi prochain",
                 "hier",
                 "maintenant passé",
                 "jamais"
               ],
-              "correctAnswers": [0]
+              "question": "« Sabato prossimo vuoi venire? » lie invitation et :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ci vediamo alle otto in piazza » confirme :",
+              "correctAnswers": [0],
               "explanation": "Heure et lieu.",
+              "id": "q4",
               "options": [
                 "heure et lieu du rendez-vous",
                 "refus",
                 "invitation par email seule",
                 "passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Ci vediamo alle otto in piazza » confirme :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Venite domani! » =",
+              "correctAnswers": [0],
               "explanation": "Impératif pluriel : venez demain !",
+              "id": "q5",
               "options": [
                 "Venez demain !",
                 "Tu viens demain.",
                 "Je viens demain.",
                 "Ne venez pas."
               ],
-              "correctAnswers": [0]
+              "question": "« Venite domani! » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Réponse : « Sì, a che ora? » montre :",
+              "correctAnswers": [0],
               "explanation": "Acceptation puis demande d'heure.",
+              "id": "q6",
               "options": [
                 "acceptation + demande d'heure",
                 "refus",
                 "colère",
                 "hier"
               ],
-              "correctAnswers": [0]
+              "question": "Réponse : « Sì, a che ora? » montre :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Non posso, devo studiare » =",
+              "correctAnswers": [0],
               "explanation": "« Devo studiare » = je dois étudier.",
+              "id": "q7",
               "options": [
                 "Je ne peux pas, je dois étudier.",
                 "Je viens étudier chez toi.",
                 "J'étudie hier.",
                 "Tu dois étudier."
               ],
-              "correctAnswers": [0]
+              "question": "« Non posso, devo studiare » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Ti invito » + « a » + activité :",
+              "correctAnswers": [0],
               "explanation": "Structure d'invitation standard.",
+              "id": "q8",
               "options": [
                 "Je t'invite à…",
                 "Tu m'invites.",
                 "Invitation finie.",
                 "Refus."
               ],
-              "correctAnswers": [0]
+              "question": "« Ti invito » + « a » + activité :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Vuoi venire al compleanno di Luca? » =",
+              "correctAnswers": [0],
               "explanation": "« Compleanno » = anniversaire.",
+              "id": "q9",
               "options": [
                 "Tu veux venir à l'anniversaire de Luca ?",
                 "Luca invite hier.",
                 "Tu es Luca.",
                 "Anniversaire refusé toujours."
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire al compleanno di Luca? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Dove? » — « Davanti al cinema. »",
+              "correctAnswers": [0],
               "explanation": "« Davanti al » = devant le.",
+              "id": "q10",
               "options": [
                 "Devant le cinéma.",
                 "Dans le cinéma hier.",
                 "Après le cinéma seulement.",
                 "Sans lieu."
               ],
-              "correctAnswers": [0]
+              "question": "« Dove? » — « Davanti al cinema. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles formules sont des remerciements liés à une invitation ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Grazie per l'invito » et « Grazie, ci vediamo! »",
+              "id": "q1",
               "options": [
                 "Grazie per l'invito!",
                 "Grazie, ci vediamo!",
                 "Non posso ieri.",
                 "Vai via."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles formules sont des remerciements liés à une invitation ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ti va di venire domani? » utilise :",
+              "correctAnswers": [0],
               "explanation": "« Ti va di » + infinitif.",
+              "id": "q2",
               "options": [
                 "ti va di + infinitif",
                 "passé composé",
                 "futur simple obligatoire",
                 "conditionnel"
               ],
-              "correctAnswers": [0]
+              "question": "« Ti va di venire domani? » utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Certo, vengo! » =",
+              "correctAnswers": [0],
               "explanation": "« Vengo » = je viens.",
+              "id": "q3",
               "options": [
                 "Bien sûr, je viens !",
                 "Non je viens.",
                 "Je suis venu.",
                 "Tu viens."
               ],
-              "correctAnswers": [0]
+              "question": "« Certo, vengo! » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Possiamo incontrarci alle sei? » =",
+              "correctAnswers": [0],
               "explanation": "« Possiamo » = nous pouvons ; « incontrarci » = nous retrouver.",
+              "id": "q4",
               "options": [
                 "On peut se retrouver à six heures ?",
                 "Tu es seul à six.",
                 "Hier à six.",
                 "Refus à six."
               ],
-              "correctAnswers": [0]
+              "question": "« Possiamo incontrarci alle sei? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Invitation refusée avec alternative :",
+              "correctAnswers": [0],
               "explanation": "« Non sabato, ma domenica sì » — pas samedi mais dimanche oui.",
+              "id": "q5",
               "options": [
                 "Non sabato, ma domenica sì.",
                 "Sì sabato e domenica no.",
                 "Ieri domenica.",
                 "Mai domenica."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation refusée avec alternative :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Vuoi venire » + « con » + pronoms =",
+              "correctAnswers": [0],
               "explanation": "Proposer de venir avec quelqu'un.",
+              "id": "q6",
               "options": [
                 "inviter à venir accompagné",
                 "interdire",
                 "passé",
                 "question sur l'âge"
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire » + « con » + pronoms =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« A casa tua » dans une invitation =",
+              "correctAnswers": [0],
               "explanation": "Chez toi.",
+              "id": "q7",
               "options": ["chez toi", "chez moi", "à l'école", "hier"],
-              "correctAnswers": [0]
+              "question": "« A casa tua » dans une invitation =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Vieni stasera a giocare? » =",
+              "correctAnswers": [0],
               "explanation": "Proposition de jouer ce soir.",
+              "id": "q8",
               "options": [
                 "Tu viens ce soir jouer ?",
                 "Tu joues hier.",
                 "Je joue seul.",
                 "Refus jouer."
               ],
-              "correctAnswers": [0]
+              "question": "« Vieni stasera a giocare? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Non mi va » exprime :",
+              "correctAnswers": [0],
               "explanation": "« Non mi va » = ça ne me dit pas / je n'ai pas envie.",
+              "id": "q9",
               "options": [
                 "je n'ai pas envie / ça ne me convient pas",
                 "acceptation",
                 "heure exacte",
                 "lieu"
               ],
-              "correctAnswers": [0]
+              "question": "« Non mi va » exprime :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Clôturer après accord : « A domani! » =",
+              "correctAnswers": [0],
               "explanation": "À demain !",
+              "id": "q10",
               "options": [
                 "À demain !",
                 "Hier !",
                 "Au revoir pour toujours.",
                 "Bonne nuit hier."
               ],
-              "correctAnswers": [0]
+              "question": "Clôturer après accord : « A domani! » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles phrases demandent « tu veux venir » avec variante correcte ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Vuoi venire » et « Ti va di venire ».",
+              "id": "q1",
               "options": [
                 "Vuoi venire?",
                 "Ti va di venire?",
                 "Venire ieri no.",
                 "Non vuoi ieri venuto."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles phrases demandent « tu veux venir » avec variante correcte ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Ci incontriamo » utilise :",
+              "correctAnswers": [0],
               "explanation": "« Incontrarsi » = se retrouver (pronominal).",
+              "id": "q2",
               "options": [
                 "un verbe pronominal (on se retrouve)",
                 "passé seul",
                 "futur analytique lycée",
                 "subjonctif"
               ],
-              "correctAnswers": [0]
+              "question": "« Ci incontriamo » utilise :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Porta un amico! » dans une fête =",
+              "correctAnswers": [0],
               "explanation": "« Porta » = apporte / amène.",
+              "id": "q3",
               "options": [
                 "Amène un ami !",
                 "Refuse un ami.",
                 "Un ami hier.",
                 "Sans amis."
               ],
-              "correctAnswers": [0]
+              "question": "« Porta un amico! » dans une fête =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Vuoi venire al museo sabato prossimo? »",
+              "correctAnswers": [0],
               "explanation": "Invitation culturelle samedi prochain.",
+              "id": "q4",
               "options": [
                 "Tu veux venir au musée samedi prochain ?",
                 "Musée hier.",
                 "Tu es le musée.",
                 "Refus musée."
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire al museo sabato prossimo? »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Sì, dove ci vediamo? » après « Vuoi venire? »",
+              "correctAnswers": [0],
               "explanation": "Acceptation puis question sur le lieu.",
+              "id": "q5",
               "options": [
                 "Oui, où on se voit ?",
                 "Non où.",
                 "Hier dove.",
                 "Refus dove."
               ],
-              "correctAnswers": [0]
+              "question": "« Sì, dove ci vediamo? » après « Vuoi venire? »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Alle undici » =",
+              "correctAnswers": [0],
               "explanation": "À onze heures.",
+              "id": "q6",
               "options": ["à onze heures", "à une heure", "hier", "sans heure"],
-              "correctAnswers": [0]
+              "question": "« Alle undici » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Non posso, sono malato » =",
+              "correctAnswers": [0],
               "explanation": "Refus pour raison de santé.",
+              "id": "q7",
               "options": [
                 "Je ne peux pas, je suis malade.",
                 "Je viens malade.",
                 "Tu es malade.",
                 "Malade hier seulement."
               ],
-              "correctAnswers": [0]
+              "question": "« Non posso, sono malato » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Festa » dans « invito alla festa » =",
+              "correctAnswers": [0],
               "explanation": "Fête.",
+              "id": "q8",
               "options": ["fête", "école", "devoirs", "match perdu"],
-              "correctAnswers": [0]
+              "question": "« Festa » dans « invito alla festa » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Venire con noi stasera » propose :",
+              "correctAnswers": [0],
               "explanation": "Venir avec nous ce soir.",
+              "id": "q9",
               "options": [
                 "venir avec nous ce soir",
                 "partir seul",
                 "hier soir",
                 "refus"
               ],
-              "correctAnswers": [0]
+              "question": "« Venire con noi stasera » propose :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ti aspetto! » =",
+              "correctAnswers": [0],
               "explanation": "Je t'attends !",
+              "id": "q10",
               "options": [
                 "Je t'attends !",
                 "Tu m'attends.",
                 "On n'attend pas.",
                 "J'attendais hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Ti aspetto! » =",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles réponses fixent un rendez-vous ?",
+              "correctAnswers": [0, 1],
               "explanation": "« In piazza alle otto » et « Davanti scuola ».",
+              "id": "q1",
               "options": [
                 "In piazza alle otto.",
                 "Davanti a scuola.",
                 "Non venire.",
                 "Ieri in piazza."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles réponses fixent un rendez-vous ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Vuoi venire a fare una passeggiata? » =",
+              "correctAnswers": [0],
               "explanation": "« Passeggiata » = promenade.",
+              "id": "q2",
               "options": [
                 "Tu veux venir te promener ?",
                 "Tu marches hier.",
                 "Pas de promenade.",
                 "Je refuse marcher."
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire a fare una passeggiata? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Mi dispiace, ho altro da fare » =",
+              "correctAnswers": [0],
               "explanation": "Refus : j'ai autre chose à faire.",
+              "id": "q3",
               "options": [
                 "Désolé, j'ai autre chose à faire.",
                 "J'ai rien à faire.",
                 "Tu as autre chose.",
                 "Autre chose hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Mi dispiace, ho altro da fare » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Vieni anche Laura? » — « anche » =",
+              "correctAnswers": [0],
               "explanation": "Aussi.",
+              "id": "q4",
               "options": ["aussi", "jamais", "hier", "sans"],
-              "correctAnswers": [0]
+              "question": "« Vieni anche Laura? » — « anche » =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Invitation : « Domani vuoi venire a nuotare? »",
+              "correctAnswers": [0],
               "explanation": "« Nuotare » = nager.",
+              "id": "q5",
               "options": [
                 "Demain tu veux venir nager ?",
                 "Tu nages hier.",
                 "Refus nager.",
                 "Nuotare ieri."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation : « Domani vuoi venire a nuotare? »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« OK, ci vediamo lì! » — « lì » =",
+              "correctAnswers": [0],
               "explanation": "Là (le lieu dont on parle).",
+              "id": "q6",
               "options": ["là", "ici seulement hier", "nulle part", "toujours"],
-              "correctAnswers": [0]
+              "question": "« OK, ci vediamo lì! » — « lì » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ti va di venire presto? » — « presto » =",
+              "correctAnswers": [0],
               "explanation": "Tôt.",
+              "id": "q7",
               "options": ["tôt", "tard", "hier", "jamais"],
-              "correctAnswers": [0]
+              "question": "« Ti va di venire presto? » — « presto » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Non venire troppo tardi » =",
+              "correctAnswers": [0],
               "explanation": "Ne viens pas trop tard.",
+              "id": "q8",
               "options": [
                 "Ne viens pas trop tard.",
                 "Viens tard.",
                 "Tu es en avance.",
                 "Tardi ieri."
               ],
-              "correctAnswers": [0]
+              "question": "« Non venire troppo tardi » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Grazie, ma non posso » =",
+              "correctAnswers": [0],
               "explanation": "Remerciement + refus poli.",
+              "id": "q9",
               "options": [
                 "Merci, mais je ne peux pas.",
                 "Merci j'accepte.",
                 "Sans merci.",
                 "Refus grossier."
               ],
-              "correctAnswers": [0]
+              "question": "« Grazie, ma non posso » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Vuoi venire » s'utilise avec « tu » car :",
+              "correctAnswers": [0],
               "explanation": "« Vuoi » = 2e personne de « volere ».",
+              "id": "q10",
               "options": [
                 "« vuoi » = tu veux",
                 "« vuoi » = je veux",
                 "« vuoi » = ils",
                 "« vuoi » = passé"
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire » s'utilise avec « tu » car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quelles invitations mentionnent un moment (stasera / domani) ?",
+              "correctAnswers": [0, 1],
               "explanation": "Marqueurs temporels dans l'invitation.",
+              "id": "q1",
               "options": [
                 "Vuoi venire stasera?",
                 "Vuoi venire domani?",
                 "Venire ieri scorso.",
                 "Non domani ieri."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Quelles invitations mentionnent un moment (stasera / domani) ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Andiamo al parco, vuoi venire? » enchaîne :",
+              "correctAnswers": [0],
               "explanation": "Proposition de sortie + invitation.",
+              "id": "q2",
               "options": [
                 "proposition + invitation",
                 "refus",
                 "passé",
                 "devoirs"
               ],
-              "correctAnswers": [0]
+              "question": "« Andiamo al parco, vuoi venire? » enchaîne :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Sì, grazie mille! » =",
+              "correctAnswers": [0],
               "explanation": "Merci beaucoup (acceptation polie).",
+              "id": "q3",
               "options": [
                 "Oui, merci beaucoup !",
                 "Non merci.",
                 "Merci hier.",
                 "Refus."
               ],
-              "correctAnswers": [0]
+              "question": "« Sì, grazie mille! » =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Dove ci incontriamo? » — réponse : « Al parco. »",
+              "correctAnswers": [0],
               "explanation": "« Al parco » = au parc.",
+              "id": "q4",
               "options": [
                 "Au parc.",
                 "À l'heure.",
                 "Hier au parc.",
                 "Sans parc."
               ],
-              "correctAnswers": [0]
+              "question": "« Dove ci incontriamo? » — réponse : « Al parco. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ti va di venire con la mia famiglia? » =",
+              "correctAnswers": [0],
               "explanation": "Venir avec ma famille.",
+              "id": "q5",
               "options": [
                 "Ça te dit de venir avec ma famille ?",
                 "Famille hier.",
                 "Sans famille.",
                 "Tu es ma famille."
               ],
-              "correctAnswers": [0]
+              "question": "« Ti va di venire con la mia famiglia? » =",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Non oggi, ma domani sì » =",
+              "correctAnswers": [0],
               "explanation": "Pas aujourd'hui mais demain oui.",
+              "id": "q6",
               "options": [
                 "Pas aujourd'hui, mais demain oui.",
                 "Aujourd'hui oui.",
                 "Jamais demain.",
                 "Hier oui."
               ],
-              "correctAnswers": [0]
+              "question": "« Non oggi, ma domani sì » =",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Vieni a merenda da me » — « merenda » =",
+              "correctAnswers": [0],
               "explanation": "Goûter.",
+              "id": "q7",
               "options": [
                 "goûter",
                 "dîner tard",
                 "petit-déjeuner hier",
                 "cours"
               ],
-              "correctAnswers": [0]
+              "question": "« Vieni a merenda da me » — « merenda » =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« A che ora finisce la festa? » demande :",
+              "correctAnswers": [0],
               "explanation": "Heure de fin (organiser).",
+              "id": "q8",
               "options": [
                 "À quelle heure finit la fête ?",
                 "Où est la fête ?",
                 "Qui fête ?",
                 "Fête hier."
               ],
-              "correctAnswers": [0]
+              "question": "« A che ora finisce la festa? » demande :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Posso venire? » est :",
+              "correctAnswers": [0],
               "explanation": "Demander la permission de venir.",
+              "id": "q9",
               "options": [
                 "Est-ce que je peux venir ?",
                 "Tu dois venir.",
                 "Je ne viens pas.",
                 "Venir interdit toujours."
               ],
-              "correctAnswers": [0]
+              "question": "« Posso venire? » est :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ci vediamo domani alle cinque » confirme :",
+              "correctAnswers": [0],
               "explanation": "Rendez-vous demain à cinq heures.",
+              "id": "q10",
               "options": [
                 "On se voit demain à cinq heures.",
                 "On s'est vu hier.",
                 "Refus demain.",
                 "Cinq heures hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Ci vediamo domani alle cinque » confirme :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Pour inviter en 5e, quelles structures sont au programme ?",
+              "correctAnswers": [0, 1],
               "explanation": "« Vuoi venire » et « Ti va di ».",
+              "id": "q1",
               "options": [
                 "Vuoi venire…?",
                 "Ti va di…?",
                 "Condizionale passato ieri.",
                 "Trapassato prossimo."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Pour inviter en 5e, quelles structures sont au programme ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Récap : refuser poliment =",
+              "correctAnswers": [0],
               "explanation": "« Mi dispiace, non posso ».",
+              "id": "q2",
               "options": [
                 "Mi dispiace, non posso.",
                 "Sì volentieri non.",
                 "Vieni subito no.",
                 "Grazie ieri non."
               ],
-              "correctAnswers": [0]
+              "question": "Récap : refuser poliment =",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Récap : accepter =",
+              "correctAnswers": [0],
               "explanation": "« Sì, volentieri! » ou « Certo! »",
+              "id": "q3",
               "options": [
                 "Sì, volentieri!",
                 "No, volentieri.",
                 "Non certo.",
                 "Ieri sì."
               ],
-              "correctAnswers": [0]
+              "question": "Récap : accepter =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Organiser : heure + lieu =",
+              "correctAnswers": [0],
               "explanation": "« A che ora? » + « Dove ci incontriamo? »",
+              "id": "q4",
               "options": [
                 "A che ora? / Dove ci incontriamo?",
                 "Come ti chiami?",
                 "Quanti anni?",
                 "Dove nato ieri?"
               ],
-              "correctAnswers": [0]
+              "question": "Organiser : heure + lieu =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Vuoi venire sabato prossimo alla festa? » combine :",
+              "correctAnswers": [0],
               "explanation": "Invitation + date + événement.",
+              "id": "q5",
               "options": [
                 "invitation, samedi prochain, fête",
                 "passé, hier",
                 "refus",
                 "école seule"
               ],
-              "correctAnswers": [0]
+              "question": "« Vuoi venire sabato prossimo alla festa? » combine :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Venire » vs « andare » dans une invitation chez l'autre :",
+              "correctAnswers": [0],
               "explanation": "L'hôte dit « vuoi venire » (vers moi).",
+              "id": "q6",
               "options": [
                 "venire = vers celui qui invite",
                 "andare = toujours invitation",
                 "identiques toujours",
                 "passé seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Venire » vs « andare » dans une invitation chez l'autre :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Ti aspetto davanti al cinema alle sette » donne :",
+              "correctAnswers": [0],
               "explanation": "Lieu devant le cinéma + 7h.",
+              "id": "q7",
               "options": [
                 "lieu et heure précis",
                 "refus",
                 "annulation",
                 "hier seulement"
               ],
-              "correctAnswers": [0]
+              "question": "« Ti aspetto davanti al cinema alle sette » donne :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Forse più tardi » =",
+              "correctAnswers": [0],
               "explanation": "Peut-être plus tard.",
+              "id": "q8",
               "options": [
                 "Peut-être plus tard.",
                 "Tôt demain.",
                 "Jamais.",
                 "Hier plus tard."
               ],
-              "correctAnswers": [0]
+              "question": "« Forse più tardi » =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Grazie, ci vediamo sabato! » =",
+              "correctAnswers": [0],
               "explanation": "Merci, on se voit samedi.",
+              "id": "q9",
               "options": [
                 "Merci, on se voit samedi !",
                 "Refus samedi.",
                 "Samedi hier.",
                 "Sans merci."
               ],
-              "correctAnswers": [0]
+              "question": "« Grazie, ci vediamo sabato! » =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Thème u2 : une invitation se répond souvent par :",
+              "correctAnswers": [0],
               "explanation": "Acceptation ou refus + parfois heure/lieu.",
+              "id": "q10",
               "options": [
                 "sì/non + volentieri o non posso (+ détails)",
                 "only passé composé",
                 "subjonctif",
                 "silence obligatoire"
               ],
-              "correctAnswers": [0]
+              "question": "Thème u2 : une invitation se répond souvent par :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Invitations"
     }
-  ]
+  ],
+  "year": "5e"
 }

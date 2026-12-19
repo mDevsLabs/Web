@@ -129,21 +129,21 @@ export default function SupportDashboardClient() {
   return (
     <div className="space-y-8">
       {isAdmin ? (
-        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-purple-200 bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-blue-500/10 p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-zinc-200 bg-gradient-to-r from-zinc-700/10 via-zinc-700/10 to-zinc-700/10 p-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-purple-600 p-2 text-white shadow-sm">
+            <div className="rounded-xl bg-zinc-900 p-2 text-white shadow-sm">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
               <p className="text-sm font-bold text-slate-900">Mode administrateur de l’assistance actif</p>
               <p className="text-xs text-slate-500">
-                Connecté en tant que <span className="font-semibold text-purple-700">{user?.email}</span> — vue globale.
+                Connecté en tant que <span className="font-semibold text-zinc-800">{user?.email}</span> — vue globale.
               </p>
             </div>
           </div>
           <Link
             href="/support/tickets"
-            className="shrink-0 rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-purple-500"
+            className="shrink-0 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-zinc-700"
           >
             Gérer tous les tickets ({formatCount(stats?.totalWithArchived ?? stats?.total)})
           </Link>
@@ -166,20 +166,20 @@ export default function SupportDashboardClient() {
           </div>
           <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-2xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Résolus</p>
-            <p className="mt-1 text-3xl font-black text-emerald-600">{formatCount(stats.resolved)}</p>
-            <p className="mt-1 text-[11px] font-medium text-emerald-600">Dossiers traités</p>
+            <p className="mt-1 text-3xl font-black text-zinc-900">{formatCount(stats.resolved)}</p>
+            <p className="mt-1 text-[11px] font-medium text-zinc-900">Dossiers traités</p>
           </div>
           <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-2xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Taux de résolution</p>
-            <p className="mt-1 text-3xl font-black text-purple-600">{resolutionRate === null ? "—" : `${resolutionRate}%`}</p>
-            <p className="mt-1 text-[11px] font-medium text-purple-600">
+            <p className="mt-1 text-3xl font-black text-zinc-900">{resolutionRate === null ? "—" : `${resolutionRate}%`}</p>
+            <p className="mt-1 text-[11px] font-medium text-zinc-900">
               {resolutionRate === null ? "Donnée non calculée" : "Efficacité"}
             </p>
           </div>
           <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-2xs">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Temps moyen</p>
-            <p className="mt-1 text-3xl font-black text-blue-600">{formatHours(avgResolutionHours)}</p>
-            <p className="mt-1 text-[11px] font-medium text-blue-600">
+            <p className="mt-1 text-3xl font-black text-zinc-900">{formatHours(avgResolutionHours)}</p>
+            <p className="mt-1 text-[11px] font-medium text-zinc-900">
               {avgResolutionHours === null ? "Donnée non calculée" : "Délai observé"}
             </p>
           </div>
@@ -193,16 +193,16 @@ export default function SupportDashboardClient() {
               <h2 id="active-tickets-title" className="text-lg font-extrabold text-slate-900">
                 {isAdmin ? "Tickets actifs" : "Vos tickets actifs"}
               </h2>
-              <span className="rounded-full bg-purple-50 px-2.5 py-0.5 text-xs font-bold text-purple-700">{activeCount}</span>
+              <span className="rounded-full bg-zinc-50 px-2.5 py-0.5 text-xs font-bold text-zinc-800">{activeCount}</span>
             </div>
-            <Link href="/support/tickets" className="flex items-center gap-1 text-xs font-bold text-purple-600 hover:text-purple-700 hover:underline">
+            <Link href="/support/tickets" className="flex items-center gap-1 text-xs font-bold text-zinc-900 hover:text-zinc-800 hover:underline">
               Voir tous <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
           {loading ? (
             <div className="flex items-center justify-center gap-3 rounded-3xl border border-black/5 bg-white py-12 text-sm font-medium text-slate-500">
-              <Loader2 className="h-5 w-5 animate-spin text-purple-600" aria-hidden="true" />
+              <Loader2 className="h-5 w-5 animate-spin text-zinc-900" aria-hidden="true" />
               <span>Chargement…</span>
             </div>
           ) : !isAuthenticated ? (
@@ -214,14 +214,14 @@ export default function SupportDashboardClient() {
               </p>
               <Link
                 href="/account/login?next=/support"
-                className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-purple-500"
+                className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-zinc-700"
               >
                 Se connecter
               </Link>
             </div>
           ) : tickets.length === 0 ? (
             <div className="space-y-3 rounded-3xl border border-black/5 bg-white p-8 text-center">
-              <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-500/80" aria-hidden="true" />
+              <CheckCircle2 className="mx-auto h-10 w-10 text-zinc-700/80" aria-hidden="true" />
               <h3 className="text-base font-bold text-slate-800">Aucun ticket actif</h3>
               <p className="mx-auto max-w-md text-xs text-slate-500">
                 Tous les dossiers sont résolus ou archivés. Créez une nouvelle demande si besoin.
@@ -243,19 +243,19 @@ export default function SupportDashboardClient() {
                   <Link
                     key={ticket.id}
                     href={`/support/tickets/${ticket.id}`}
-                    className="group block rounded-2xl border border-black/5 bg-white p-4 transition-all hover:border-purple-200 hover:shadow-md sm:p-5"
+                    className="group block rounded-2xl border border-black/5 bg-white p-4 transition-all hover:border-zinc-200 hover:shadow-md sm:p-5"
                   >
                     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                       <div className="min-w-0 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-purple-700">
+                          <span className="font-mono text-xs font-bold text-zinc-800">
                             #TICK-{ticket.ticket_number || ticket.id.slice(0, 6)}
                           </span>
                           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">{ticket.project}</span>
                           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">{ticket.category}</span>
                           <span className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${priorityConfig.bg}`}>{priorityConfig.label}</span>
                         </div>
-                        <h3 className="truncate text-sm font-bold text-slate-900 transition-colors group-hover:text-purple-600 sm:text-base">{ticket.title}</h3>
+                        <h3 className="truncate text-sm font-bold text-slate-900 transition-colors group-hover:text-zinc-900 sm:text-base">{ticket.title}</h3>
                         {isAdmin ? (
                           <p className="text-xs font-medium text-slate-500">
                             Demandeur : <span className="font-semibold text-slate-800">{ticket.user_name}</span> ({ticket.user_email})
@@ -267,7 +267,7 @@ export default function SupportDashboardClient() {
                           <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
                           {statusConfig.label}
                         </span>
-                        <ChevronRight className="h-4 w-4 text-slate-400 transition-all group-hover:translate-x-1 group-hover:text-purple-600" aria-hidden="true" />
+                        <ChevronRight className="h-4 w-4 text-slate-400 transition-all group-hover:translate-x-1 group-hover:text-zinc-900" aria-hidden="true" />
                       </div>
                     </div>
                   </Link>
@@ -291,7 +291,7 @@ export default function SupportDashboardClient() {
           <div className="space-y-3 rounded-3xl border border-black/5 bg-white p-4 shadow-sm">
             {loading ? (
               <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-4 w-4 animate-spin text-purple-600" aria-label="Chargement de l'historique" />
+                <Loader2 className="h-4 w-4 animate-spin text-zinc-900" aria-label="Chargement de l'historique" />
               </div>
             ) : historyTickets.length === 0 ? (
               <div className="space-y-2 py-8 text-center">
@@ -306,25 +306,25 @@ export default function SupportDashboardClient() {
                     <Link
                       key={ticket.id}
                       href={`/support/tickets/${ticket.id}`}
-                      className="group block rounded-2xl border border-slate-100 bg-slate-50 p-3 transition-all hover:border-purple-200 hover:bg-white hover:shadow-2xs"
+                      className="group block rounded-2xl border border-slate-100 bg-slate-50 p-3 transition-all hover:border-zinc-200 hover:bg-white hover:shadow-2xs"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[11px] font-bold text-purple-700">#{ticket.ticket_number || ticket.id.slice(0, 4)}</span>
+                            <span className="font-mono text-[11px] font-bold text-zinc-800">#{ticket.ticket_number || ticket.id.slice(0, 4)}</span>
                             <span className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${statusConfig.bg}`}>{statusConfig.label}</span>
                           </div>
-                          <p className="truncate text-xs font-bold text-slate-800 group-hover:text-purple-700">{ticket.title}</p>
+                          <p className="truncate text-xs font-bold text-slate-800 group-hover:text-zinc-800">{ticket.title}</p>
                           <p className="text-[11px] text-slate-400">
                             {formatDisplayDate(ticket.updated_at, { day: "2-digit", month: "short" })} • {ticket.project}
                           </p>
                         </div>
-                        <ChevronRight className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-purple-600" aria-hidden="true" />
+                        <ChevronRight className="mt-1 h-3.5 w-3.5 shrink-0 text-slate-300 group-hover:text-zinc-900" aria-hidden="true" />
                       </div>
                     </Link>
                   );
                 })}
-                <Link href="/support/tickets" className="block py-2 text-center text-xs font-bold text-purple-600 hover:text-purple-700 hover:underline">
+                <Link href="/support/tickets" className="block py-2 text-center text-xs font-bold text-zinc-900 hover:text-zinc-800 hover:underline">
                   Ouvrir l&apos;historique complet
                 </Link>
               </div>
@@ -333,7 +333,7 @@ export default function SupportDashboardClient() {
 
           <div className="space-y-3 rounded-3xl border border-black/5 bg-slate-50 p-5">
             <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <TrendingUp className="h-4 w-4 text-purple-600" aria-hidden="true" />
+              <TrendingUp className="h-4 w-4 text-zinc-900" aria-hidden="true" />
               Conseils
             </h3>
             <ul className="list-inside list-disc space-y-2 text-xs leading-relaxed text-slate-600">

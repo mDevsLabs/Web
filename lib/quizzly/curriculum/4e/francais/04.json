@@ -1,2343 +1,2404 @@
 {
+  "flashcards": [
+    {
+      "answer": "Des fleurs bleues. / Un manteau gris.",
+      "hint": "L'adjectif s'accorde en genre et en nombre avec le nom.",
+      "id": "4e-francais-04-fc-1",
+      "question": "Adjectif bien accordé ?"
+    },
+    {
+      "answer": "Longues vacances. / Chats noirs.",
+      "hint": "Nom et adjectif marquent le pluriel.",
+      "id": "4e-francais-04-fc-2",
+      "question": "GN pluriel correct ?"
+    },
+    {
+      "answer": "Elle est partie. / Ils sont arrivés.",
+      "hint": "Participe accordé avec le sujet.",
+      "id": "4e-francais-04-fc-3",
+      "question": "PC avec être correct ?"
+    },
+    {
+      "answer": "Ils sont venus. / Elles sont nées.",
+      "hint": "Accord au pluriel avec le sujet.",
+      "id": "4e-francais-04-fc-4",
+      "question": "Participe pluriel avec être :"
+    }
+  ],
   "id": "4e-francais-04",
-  "year": "4e",
-  "subject": "francais",
-  "title": "La langue au service du sens",
   "order": 4,
+  "subject": "francais",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre les notions de « Orthographe et accords » et « Réécrire une phrase »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Orthographe et accords",
+      "Unité 2 — Réécrire une phrase",
+      "L'adjectif s'accorde en genre et en nombre avec le nom.",
+      "Nom et adjectif marquent le pluriel.",
+      "Participe accordé avec le sujet."
+    ],
+    "summary": "Synthèse de Français (4e) sur « La langue au service du sens » : Orthographe et accords et Réécrire une phrase.",
+    "title": "La langue au service du sens"
+  },
+  "title": "La langue au service du sens",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Orthographe et accords",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Adjectif bien accordé ?",
+              "correctAnswers": [0, 1],
               "explanation": "L'adjectif s'accorde en genre et en nombre avec le nom.",
+              "id": "q1",
               "options": [
                 "Des fleurs bleues.",
                 "Un manteau gris.",
                 "Les élève attentif.",
                 "Une pomme vert."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Adjectif bien accordé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Forme correcte :",
+              "correctAnswers": [0],
               "explanation": "Nouvelles idées : féminin pluriel.",
+              "id": "q2",
               "options": [
                 "de nouvelles idées",
                 "de nouvelle idées",
                 "de nouveaux idées",
                 "de nouvel idées"
               ],
-              "correctAnswers": [0]
+              "question": "Forme correcte :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Une robe blanche :",
+              "correctAnswers": [0],
               "explanation": "Accord au féminin singulier.",
+              "id": "q3",
               "options": [
                 "féminin singulier",
                 "masculin pluriel",
                 "adverbe",
                 "verbe"
               ],
-              "correctAnswers": [0]
+              "question": "Une robe blanche :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Les garçons sont ...",
+              "correctAnswers": [0],
               "explanation": "Masculin pluriel : sportifs.",
+              "id": "q4",
               "options": ["sportifs", "sportif", "sportive", "sportives"],
-              "correctAnswers": [0]
+              "question": "Les garçons sont ...",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Les filles heureux →",
+              "correctAnswers": [0],
               "explanation": "Heureuses au féminin pluriel.",
+              "id": "q5",
               "options": ["heureuses", "heureux", "heureuse", "heureusement"],
-              "correctAnswers": [0]
+              "question": "Les filles heureux →",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Mes premiers pas",
+              "correctAnswers": [0],
               "explanation": "Premiers : masculin pluriel.",
+              "id": "q6",
               "options": [
                 "correct",
                 "premier pas",
                 "premières pas",
                 "première pas"
               ],
-              "correctAnswers": [0]
+              "question": "Mes premiers pas",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Chaises cassé →",
+              "correctAnswers": [0],
               "explanation": "Cassées : féminin pluriel.",
+              "id": "q7",
               "options": ["cassées", "cassé", "cassés", "cassée"],
-              "correctAnswers": [0]
+              "question": "Chaises cassé →",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Une petite souris",
+              "correctAnswers": [0],
               "explanation": "Petite accordée avec souris.",
+              "id": "q8",
               "options": [
                 "correcte",
                 "petit souris",
                 "petites souris",
                 "un petite"
               ],
-              "correctAnswers": [0]
+              "question": "Une petite souris",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Grands arbres : grands est",
+              "correctAnswers": [0],
               "explanation": "Adjectif épithète pluriel.",
+              "id": "q9",
               "options": [
                 "adjectif épithète",
                 "déterminant",
                 "verbe",
                 "préposition"
               ],
-              "correctAnswers": [0]
+              "question": "Grands arbres : grands est",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Erreur d'accord :",
+              "correctAnswers": [0],
               "explanation": "Les ciels bleus au pluriel.",
+              "id": "q10",
               "options": [
                 "Les ciels bleu.",
                 "Le ciel bleu.",
                 "Un ciel bleu.",
                 "Des ciels bleus."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur d'accord :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "GN pluriel correct ?",
+              "correctAnswers": [0, 1],
               "explanation": "Nom et adjectif marquent le pluriel.",
+              "id": "q1",
               "options": [
                 "Longues vacances.",
                 "Chats noirs.",
                 "Livres rouge.",
                 "Amis fidèles."
               ],
-              "correctAnswers": [0, 1]
+              "question": "GN pluriel correct ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Chevaux blancs",
+              "correctAnswers": [0],
               "explanation": "Pluriel du nom et de l'adjectif.",
+              "id": "q2",
               "options": [
                 "chevaux blancs",
                 "chevals blancs",
                 "chevaux blanc",
                 "cheval blancs"
               ],
-              "correctAnswers": [0]
+              "question": "Chevaux blancs",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Graves maux",
+              "correctAnswers": [0],
               "explanation": "Maux est pluriel de mal.",
+              "id": "q3",
               "options": ["correct", "grave maux", "graves mal", "grave mal"],
-              "correctAnswers": [0]
+              "question": "Graves maux",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Enfants joyeux",
+              "correctAnswers": [0],
               "explanation": "Pluriel : joyeux.",
+              "id": "q4",
               "options": ["joyeux", "joyeuse", "joyeuses", "joyeusement"],
-              "correctAnswers": [0]
+              "question": "Enfants joyeux",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Yeux bleus : le s indique",
+              "correctAnswers": [0],
               "explanation": "Pluriel du GN.",
+              "id": "q5",
               "options": [
                 "le pluriel",
                 "le féminin",
                 "le passé",
                 "l'infinitif"
               ],
-              "correctAnswers": [0]
+              "question": "Yeux bleus : le s indique",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Belles maisons",
+              "correctAnswers": [0],
               "explanation": "Féminin pluriel.",
+              "id": "q6",
               "options": [
                 "correct",
                 "belle maisons",
                 "beaux maisons",
                 "belles maison"
               ],
-              "correctAnswers": [0]
+              "question": "Belles maisons",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Ces fleurs : ces est",
+              "correctAnswers": [0],
               "explanation": "Déterminant démonstratif pluriel.",
+              "id": "q7",
               "options": [
                 "démonstratif pluriel",
                 "pronom relatif",
                 "adverbe",
                 "conjonction"
               ],
-              "correctAnswers": [0]
+              "question": "Ces fleurs : ces est",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Journaux intéressants",
+              "correctAnswers": [0],
               "explanation": "Pluriel de journal.",
+              "id": "q8",
               "options": [
                 "correct",
                 "journales intéressants",
                 "journal intéressant",
                 "journaux intéressant"
               ],
-              "correctAnswers": [0]
+              "question": "Journaux intéressants",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Devoirs terminés",
+              "correctAnswers": [0],
               "explanation": "Accord au pluriel.",
+              "id": "q9",
               "options": [
                 "correct",
                 "devoir terminé",
                 "devoirs terminé",
                 "devoir terminés"
               ],
-              "correctAnswers": [0]
+              "question": "Devoirs terminés",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "GN fautif :",
+              "correctAnswers": [0],
               "explanation": "Problèmes difficiles au pluriel.",
+              "id": "q10",
               "options": [
                 "problèmes difficile",
                 "problèmes difficiles",
                 "problème difficiles",
                 "problème difficile"
               ],
-              "correctAnswers": [0]
+              "question": "GN fautif :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "PC avec être correct ?",
+              "correctAnswers": [0, 1],
               "explanation": "Participe accordé avec le sujet.",
+              "id": "q1",
               "options": [
                 "Elle est partie.",
                 "Ils sont arrivés.",
                 "Nous sommes allé.",
                 "Il est parti."
               ],
-              "correctAnswers": [0, 1]
+              "question": "PC avec être correct ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Marie est ... (partir)",
+              "correctAnswers": [0],
               "explanation": "Partie : féminin singulier.",
+              "id": "q2",
               "options": ["partie", "parti", "partis", "parties"],
-              "correctAnswers": [0]
+              "question": "Marie est ... (partir)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Filles entrées",
+              "correctAnswers": [0],
               "explanation": "Entrées : féminin pluriel.",
+              "id": "q3",
               "options": ["entrées", "entré", "entrés", "entrer"],
-              "correctAnswers": [0]
+              "question": "Filles entrées",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Il est tombé",
+              "correctAnswers": [0],
               "explanation": "Masculin singulier.",
+              "id": "q4",
               "options": ["correct", "tombée", "tombés", "tombées"],
-              "correctAnswers": [0]
+              "question": "Il est tombé",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Nous sommes allés",
+              "correctAnswers": [0],
               "explanation": "Aller se conjugue avec être.",
+              "id": "q5",
               "options": [
                 "correct",
                 "avons allés",
                 "sommes allé",
                 "avons allé"
               ],
-              "correctAnswers": [0]
+              "question": "Nous sommes allés",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Tu es resté",
+              "correctAnswers": [0],
               "explanation": "Masculin singulier.",
+              "id": "q6",
               "options": ["correct", "restée", "restés", "restées"],
-              "correctAnswers": [0]
+              "question": "Tu es resté",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "Sorties avec elles.",
+              "id": "q7",
               "options": [
                 "Elles sont sortie.",
                 "Elles sont sorties.",
                 "Elles sortent.",
                 "Elles sont sortis."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nous sommes devenus",
+              "correctAnswers": [0],
               "explanation": "Masculin pluriel.",
+              "id": "q8",
               "options": ["devenus", "devenu", "devenues", "devenue"],
-              "correctAnswers": [0]
+              "question": "Nous sommes devenus",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Avec être, accord avec",
+              "correctAnswers": [0],
               "explanation": "Accord avec le sujet.",
+              "id": "q9",
               "options": ["le sujet", "le COD", "l'adverbe", "le déterminant"],
-              "correctAnswers": [0]
+              "question": "Avec être, accord avec",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Elle est retournée",
+              "correctAnswers": [0],
               "explanation": "Féminin singulier.",
+              "id": "q10",
               "options": [
                 "correct",
                 "retourné",
                 "a retournée",
                 "est retourner"
               ],
-              "correctAnswers": [0]
+              "question": "Elle est retournée",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Participe pluriel avec être :",
+              "correctAnswers": [0, 1],
               "explanation": "Accord au pluriel avec le sujet.",
+              "id": "q1",
               "options": [
                 "Ils sont venus.",
                 "Elles sont nées.",
                 "Il est nés.",
                 "Oiseaux envolés."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Participe pluriel avec être :",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Sœurs parties",
+              "correctAnswers": [0],
               "explanation": "Parties : féminin pluriel.",
+              "id": "q2",
               "options": ["parties", "partie", "partis", "parti"],
-              "correctAnswers": [0]
+              "question": "Sœurs parties",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Masculin pluriel.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Vous êtes arrivés",
-              "explanation": "Masculin pluriel.",
               "options": ["arrivés", "arrivé", "arrivées", "arriver"],
-              "correctAnswers": [0]
+              "question": "Vous êtes arrivés",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin pluriel.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Fenêtres ouvertes",
-              "explanation": "Féminin pluriel.",
               "options": ["ouvertes", "ouvert", "ouverts", "ouvrir"],
-              "correctAnswers": [0]
+              "question": "Fenêtres ouvertes",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ils sont montés",
+              "correctAnswers": [0],
               "explanation": "Masculin pluriel.",
+              "id": "q5",
               "options": ["correct", "monté", "montées", "ont montés"],
-              "correctAnswers": [0]
+              "question": "Ils sont montés",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Elles promenées",
+              "correctAnswers": [0],
               "explanation": "Féminin pluriel.",
+              "id": "q6",
               "options": ["promenées", "promené", "promenés", "promener"],
-              "correctAnswers": [0]
+              "question": "Elles promenées",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Fautif :",
+              "correctAnswers": [0],
               "explanation": "Descendus masculin pluriel.",
+              "id": "q7",
               "options": [
                 "Ils sont descendu.",
                 "Ils sont descendus.",
                 "Ils descendent.",
                 "Ils sont descendues."
               ],
-              "correctAnswers": [0]
+              "question": "Fautif :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Nous sommes passés",
+              "correctAnswers": [0],
               "explanation": "Masculin pluriel par défaut.",
+              "id": "q8",
               "options": ["passés", "passé", "passées", "passer"],
-              "correctAnswers": [0]
+              "question": "Nous sommes passés",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Tu es levée",
+              "correctAnswers": [0],
               "explanation": "Féminin singulier.",
+              "id": "q9",
               "options": ["levée", "levé", "levés", "lever"],
-              "correctAnswers": [0]
+              "question": "Tu es levée",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Règle avec être :",
+              "correctAnswers": [0],
               "explanation": "Participe accordé avec le sujet.",
+              "id": "q10",
               "options": [
                 "accord sujet",
                 "jamais d'accord",
                 "accord COD",
                 "accord avec avoir"
               ],
-              "correctAnswers": [0]
+              "question": "Règle avec être :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "a / à correct ?",
+              "correctAnswers": [0, 1],
               "explanation": "A = avoir ; à = préposition.",
+              "id": "q1",
               "options": [
                 "Il a faim.",
                 "Va à l'école.",
                 "Il à faim.",
                 "Va a l'école."
               ],
-              "correctAnswers": [0, 1]
+              "question": "a / à correct ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Il ... treize ans",
+              "correctAnswers": [0],
               "explanation": "Verbe avoir : a.",
+              "id": "q2",
               "options": ["a", "à", "as", "ah"],
-              "correctAnswers": [0]
+              "question": "Il ... treize ans",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pense ... lui",
+              "correctAnswers": [0],
               "explanation": "Préposition à.",
+              "id": "q3",
               "options": ["à", "a", "as", "est"],
-              "correctAnswers": [0]
+              "question": "Pense ... lui",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Elle ... de la chance",
+              "correctAnswers": [0],
               "explanation": "On peut dire avait : verbe a.",
+              "id": "q4",
               "options": ["a", "à", "as", "ah"],
-              "correctAnswers": [0]
+              "question": "Elle ... de la chance",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Rendez-vous ... huit heures",
+              "correctAnswers": [0],
               "explanation": "Préposition de temps.",
+              "id": "q5",
               "options": ["à", "a", "as", "et"],
-              "correctAnswers": [0]
+              "question": "Rendez-vous ... huit heures",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Avait marche pour",
+              "correctAnswers": [0],
               "explanation": "Il a fini → avait.",
+              "id": "q6",
               "options": [
                 "Il a fini.",
                 "Va à Paris.",
                 "Pense à toi.",
                 "À demain."
               ],
-              "correctAnswers": [0]
+              "question": "Avait marche pour",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Fautif :",
+              "correctAnswers": [0],
               "explanation": "À la bibliothèque.",
+              "id": "q7",
               "options": [
                 "Va a la bibliothèque.",
                 "Va à la bibliothèque.",
                 "Il a la bibliothèque.",
                 "Va au parc."
               ],
-              "correctAnswers": [0]
+              "question": "Fautif :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Tu ... raison",
+              "correctAnswers": [0],
               "explanation": "Verbe avoir : as.",
+              "id": "q8",
               "options": ["as", "à", "a", "ah"],
-              "correctAnswers": [0]
+              "question": "Tu ... raison",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "à + le =",
+              "correctAnswers": [0],
               "explanation": "Contraction au.",
+              "id": "q9",
               "options": ["au", "a le", "à le", "as le"],
-              "correctAnswers": [0]
+              "question": "à + le =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Ils ont répondu ... la question",
+              "correctAnswers": [0],
               "explanation": "Verbe ont et préposition à.",
+              "id": "q10",
               "options": ["à", "a", "as", "ah"],
-              "correctAnswers": [0]
+              "question": "Ils ont répondu ... la question",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "et / est correct ?",
+              "correctAnswers": [0, 1],
               "explanation": "Et coordonne ; est = verbe être.",
+              "id": "q1",
               "options": [
                 "Paul et Marie.",
                 "Il est grand.",
                 "Il et grand.",
                 "Paul est Marie."
               ],
-              "correctAnswers": [0, 1]
+              "question": "et / est correct ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Mon frère ... gentil",
+              "correctAnswers": [0],
               "explanation": "Verbe être : est.",
+              "id": "q2",
               "options": ["est", "et", "es", "sont"],
-              "correctAnswers": [0]
+              "question": "Mon frère ... gentil",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Pain ... fromage",
+              "correctAnswers": [0],
               "explanation": "Coordination : et.",
+              "id": "q3",
               "options": ["et", "est", "es", "sont"],
-              "correctAnswers": [0]
+              "question": "Pain ... fromage",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "C'... possible",
+              "correctAnswers": [0],
               "explanation": "Il est possible.",
+              "id": "q4",
               "options": ["est", "et", "es", "sont"],
-              "correctAnswers": [0]
+              "question": "C'... possible",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Fautif :",
+              "correctAnswers": [0],
               "explanation": "Pierre et Jacques.",
+              "id": "q5",
               "options": [
                 "Pierre est Jacques partent.",
                 "Pierre et Jacques partent.",
                 "Pierre est Jacques et partent.",
                 "Pierre et Jacques est partent."
               ],
-              "correctAnswers": [0]
+              "question": "Fautif :",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Verbe est.",
               "id": "q6",
-              "type": "single_choice",
+              "options": ["est", "et", "es", "sont"],
               "question": "La réponse ... claire",
-              "explanation": "Verbe est.",
-              "options": ["est", "et", "es", "sont"],
-              "correctAnswers": [0]
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Lis ... écris",
+              "correctAnswers": [0],
               "explanation": "Coordination et.",
+              "id": "q7",
               "options": ["et", "est", "es", "sont"],
-              "correctAnswers": [0]
+              "question": "Lis ... écris",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Qui ... là ?",
+              "correctAnswers": [0],
               "explanation": "Verbe est.",
+              "id": "q8",
               "options": ["est", "et", "es", "sont"],
-              "correctAnswers": [0]
+              "question": "Qui ... là ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Chanter ... danser",
+              "correctAnswers": [0],
               "explanation": "Deux infinitifs liés par et.",
+              "id": "q9",
               "options": ["et", "est", "es", "sont"],
-              "correctAnswers": [0]
+              "question": "Chanter ... danser",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chat ... noir ... blanc",
+              "correctAnswers": [0],
               "explanation": "Est puis et.",
+              "id": "q10",
               "options": ["est et", "et est", "est est", "et et"],
-              "correctAnswers": [0]
+              "question": "Chat ... noir ... blanc",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "GN corrects ?",
+              "correctAnswers": [0, 1],
               "explanation": "Accords dans le groupe nominal.",
+              "id": "q1",
               "options": [
                 "Grand vent.",
                 "Idées claires.",
                 "Grandes vent.",
                 "Idée claire émergent."
               ],
-              "correctAnswers": [0, 1]
+              "question": "GN corrects ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Amis fidèles",
+              "correctAnswers": [0],
               "explanation": "Pluriel des deux mots.",
+              "id": "q2",
               "options": [
                 "correct",
                 "ami fidèles",
                 "amis fidèle",
                 "ami fidèle"
               ],
-              "correctAnswers": [0]
+              "question": "Amis fidèles",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Belle histoire",
+              "correctAnswers": [0],
               "explanation": "Beau → belle au féminin.",
+              "id": "q3",
               "options": [
                 "correct",
                 "beau histoire",
                 "beaux histoire",
                 "belles histoire"
               ],
-              "correctAnswers": [0]
+              "question": "Belle histoire",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Jeunes filles",
+              "correctAnswers": [0],
               "explanation": "Pluriel.",
+              "id": "q4",
               "options": [
                 "correct",
                 "jeune filles",
                 "jeunes fille",
                 "jeune fille"
               ],
-              "correctAnswers": [0]
+              "question": "Jeunes filles",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "Murs blancs.",
+              "id": "q5",
               "options": [
                 "Des murs blanc.",
                 "Des murs blancs.",
                 "Un mur blanc.",
                 "Des mur blancs."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Tout le monde",
+              "correctAnswers": [0],
               "explanation": "Expression invariable.",
+              "id": "q6",
               "options": [
                 "correct",
                 "Tous le monde",
                 "Toute le monde",
                 "Tout les monde"
               ],
-              "correctAnswers": [0]
+              "question": "Tout le monde",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Garçons sportifs",
+              "correctAnswers": [0],
               "explanation": "Pluriel.",
+              "id": "q7",
               "options": [
                 "correct",
                 "garçon sportifs",
                 "garçons sportif",
                 "garçon sportif"
               ],
-              "correctAnswers": [0]
+              "question": "Garçons sportifs",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La mer est bleu →",
+              "correctAnswers": [0],
               "explanation": "Attribut bleue.",
+              "id": "q8",
               "options": ["bleue", "bleu", "bleus", "bleues"],
-              "correctAnswers": [0]
+              "question": "La mer est bleu →",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Plusieurs élèves motivés",
+              "correctAnswers": [0],
               "explanation": "Pluriel.",
+              "id": "q9",
               "options": [
                 "correct",
                 "élève motivés",
                 "élèves motivé",
                 "élève motivé"
               ],
-              "correctAnswers": [0]
+              "question": "Plusieurs élèves motivés",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Vieux chênes",
+              "correctAnswers": [0],
               "explanation": "Pluriel vieux chênes.",
+              "id": "q10",
               "options": [
                 "correct",
                 "vieil chênes",
                 "vieux chêne",
                 "vieille chênes"
               ],
-              "correctAnswers": [0]
+              "question": "Vieux chênes",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Être + participe correct ?",
+              "correctAnswers": [0, 1],
               "explanation": "Accord avec le sujet.",
+              "id": "q1",
               "options": [
                 "Elle est morte.",
                 "Ils sont nés.",
                 "Elle est mort.",
                 "Ils sont né."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Être + participe correct ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Soleil levé",
+              "correctAnswers": [0],
               "explanation": "Masculin singulier.",
+              "id": "q2",
               "options": ["levé", "levée", "levés", "lever"],
-              "correctAnswers": [0]
+              "question": "Soleil levé",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Porte fermée",
+              "correctAnswers": [0],
               "explanation": "Féminin singulier.",
+              "id": "q3",
               "options": ["fermée", "fermé", "fermés", "fermer"],
-              "correctAnswers": [0]
+              "question": "Porte fermée",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Verbe avec être au PC :",
+              "correctAnswers": [0],
               "explanation": "Partir avec être.",
+              "id": "q4",
               "options": ["partir", "manger", "jouer", "aimer"],
-              "correctAnswers": [0]
+              "question": "Verbe avec être au PC :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Fautif :",
+              "correctAnswers": [0],
               "explanation": "Retournés.",
+              "id": "q5",
               "options": [
                 "Ils sont retourné.",
                 "Ils sont retournés.",
                 "Ils ont retourné.",
                 "Ils retournent."
               ],
-              "correctAnswers": [0]
+              "question": "Fautif :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Elle devenue professeure",
+              "correctAnswers": [0],
               "explanation": "Devenue féminin.",
+              "id": "q6",
               "options": ["devenue", "devenu", "devenus", "devenir"],
-              "correctAnswers": [0]
+              "question": "Elle devenue professeure",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Féminin pluriel.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Nous rentrées",
-              "explanation": "Féminin pluriel.",
               "options": ["rentrées", "rentrés", "rentré", "rentrer"],
-              "correctAnswers": [0]
+              "question": "Nous rentrées",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Il mort",
+              "correctAnswers": [0],
               "explanation": "Masculin singulier mort.",
+              "id": "q8",
               "options": ["mort", "morte", "morts", "mortes"],
-              "correctAnswers": [0]
+              "question": "Il mort",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Feuilles tombées",
+              "correctAnswers": [0],
               "explanation": "Féminin pluriel.",
+              "id": "q9",
               "options": [
                 "correct",
                 "sont tombé",
                 "ont tombées",
                 "feuille sont tombées"
               ],
-              "correctAnswers": [0]
+              "question": "Feuilles tombées",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Incorrect avec être :",
+              "correctAnswers": [0],
               "explanation": "Il est parti, pas il a parti.",
+              "id": "q10",
               "options": [
                 "Il a parti.",
                 "Il est parti.",
                 "Il part.",
                 "Il partira."
               ],
-              "correctAnswers": [0]
+              "question": "Incorrect avec être :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Homophones OK ?",
+              "correctAnswers": [0, 1],
               "explanation": "a/à et et/est distingués.",
+              "id": "q1",
               "options": [
                 "On a peur.",
                 "Va à droite.",
                 "On à peur.",
                 "Va a droite."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Homophones OK ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Il ... tard ... froid",
+              "correctAnswers": [0],
               "explanation": "Est et et.",
+              "id": "q2",
               "options": ["est et", "et est", "est est", "et et"],
-              "correctAnswers": [0]
+              "question": "Il ... tard ... froid",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Elle ... ... répondre",
+              "correctAnswers": [0],
               "explanation": "A à.",
+              "id": "q3",
               "options": ["a à", "à a", "a a", "à à"],
-              "correctAnswers": [0]
+              "question": "Elle ... ... répondre",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Fautif :",
+              "correctAnswers": [0],
               "explanation": "La cloche est sonnée.",
+              "id": "q4",
               "options": [
                 "La cloche et sonnée.",
                 "La cloche est sonnée.",
                 "La cloche a sonné.",
                 "La cloche sonne."
               ],
-              "correctAnswers": [0]
+              "question": "Fautif :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "À la fin ... à la fin",
+              "correctAnswers": [0],
               "explanation": "Deux prépositions à.",
+              "id": "q5",
               "options": ["À et à", "A et a", "À et a", "A et à"],
-              "correctAnswers": [0]
+              "question": "À la fin ... à la fin",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Tu ... ... faire",
+              "correctAnswers": [0],
               "explanation": "As à.",
+              "id": "q6",
               "options": ["as à", "à as", "as a", "a à"],
-              "correctAnswers": [0]
+              "question": "Tu ... ... faire",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Hiver long et froid",
+              "correctAnswers": [0],
               "explanation": "Est + et.",
+              "id": "q7",
               "options": [
                 "correct",
                 "hiver et long",
                 "est long est",
                 "hiver et long et"
               ],
-              "correctAnswers": [0]
+              "question": "Hiver long et froid",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Il ... mal ... la tête",
+              "correctAnswers": [0],
               "explanation": "A à.",
+              "id": "q8",
               "options": ["a à", "à a", "as à", "a a"],
-              "correctAnswers": [0]
+              "question": "Il ... mal ... la tête",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ils ... oublié",
+              "correctAnswers": [0],
               "explanation": "Verbe ont.",
+              "id": "q9",
               "options": ["ont", "à", "as", "a"],
-              "correctAnswers": [0]
+              "question": "Ils ... oublié",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase correcte :",
+              "correctAnswers": [0],
               "explanation": "Accords et homophones OK.",
+              "id": "q10",
               "options": [
                 "Il est allé à Lyon et a mangé.",
                 "Il et allé a Lyon.",
                 "Il est allé a Lyon.",
                 "Il est aller à Lyon."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase correcte :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrases 4e correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "GN et être vérifiés.",
+              "id": "q1",
               "options": [
                 "Routes glissantes.",
                 "Elles parties tôt.",
                 "Routes est glissantes.",
                 "Elles parti tôt."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrases 4e correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Feuilles mortes tombées",
+              "correctAnswers": [0],
               "explanation": "Accords pluriel féminin.",
+              "id": "q2",
               "options": [
                 "correct",
                 "est tombées",
                 "feuille mortes",
                 "morte tombée"
               ],
-              "correctAnswers": [0]
+              "question": "Feuilles mortes tombées",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Il a couru ... pied",
+              "correctAnswers": [0],
               "explanation": "A verbe, à préposition.",
+              "id": "q3",
               "options": ["à", "a", "as", "et"],
-              "correctAnswers": [0]
+              "question": "Il a couru ... pied",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Ciel bleu et calme",
+              "correctAnswers": [0],
               "explanation": "Est + et.",
+              "id": "q4",
               "options": [
                 "correct",
                 "ciel et bleu",
                 "est bleu est",
                 "ciel et bleu et"
               ],
-              "correctAnswers": [0]
+              "question": "Ciel bleu et calme",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "Histoires intéressantes.",
+              "id": "q5",
               "options": [
                 "histoires intéressante",
                 "histoires intéressantes",
                 "histoire intéressante",
                 "ces histoires intéressantes"
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Elles venues",
+              "correctAnswers": [0],
               "explanation": "Féminin pluriel.",
+              "id": "q6",
               "options": ["venues", "venue", "venus", "ont venues"],
-              "correctAnswers": [0]
+              "question": "Elles venues",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Belles filles",
+              "correctAnswers": [0],
               "explanation": "Beau → belles.",
+              "id": "q7",
               "options": [
                 "correct",
                 "beaux filles",
                 "bel filles",
                 "belle filles"
               ],
-              "correctAnswers": [0]
+              "question": "Belles filles",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Devoirs corrigés",
+              "correctAnswers": [0],
               "explanation": "Pluriel.",
+              "id": "q8",
               "options": [
                 "correct",
                 "devoir corrigés",
                 "devoirs corrigé",
                 "devoir corrigé"
               ],
-              "correctAnswers": [0]
+              "question": "Devoirs corrigés",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Nous restés silencieux",
+              "correctAnswers": [0],
               "explanation": "Accord avec nous masculin.",
+              "id": "q9",
               "options": [
                 "correct",
                 "resté silencieux",
                 "avons restés",
                 "restons silencieux"
               ],
-              "correctAnswers": [0]
+              "question": "Nous restés silencieux",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "But orthographe 4e :",
+              "correctAnswers": [0],
               "explanation": "Accorder pour clarifier le sens.",
+              "id": "q10",
               "options": [
                 "sens clair",
                 "ignorer accords",
                 "oral sans corriger",
                 "jamais pluriel"
               ],
-              "correctAnswers": [0]
+              "question": "But orthographe 4e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Orthographe et accords"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Réécrire une phrase",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Relative avec qui OK ?",
+              "correctAnswers": [0, 1],
               "explanation": "Qui est sujet dans la subordonnée.",
+              "id": "q1",
               "options": [
                 "L'élève qui lit.",
                 "Le chien qui aboie.",
                 "L'élève que lit.",
                 "Le chien dont aboie."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Relative avec qui OK ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Le prof ... enseigne",
+              "correctAnswers": [0],
               "explanation": "Sujet : qui.",
+              "id": "q2",
               "options": ["qui", "que", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Le prof ... enseigne",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Qui reprend",
+              "correctAnswers": [0],
               "explanation": "Antécédent sujet.",
+              "id": "q3",
               "options": ["le sujet", "le COD", "le COI", "un adverbe"],
-              "correctAnswers": [0]
+              "question": "Qui reprend",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Équipe ... a gagné",
+              "correctAnswers": [0],
               "explanation": "Qui sujet de a gagné.",
+              "id": "q4",
               "options": ["qui", "que", "dont", "quoi"],
-              "correctAnswers": [0]
+              "question": "Équipe ... a gagné",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "COD → que.",
+              "id": "q5",
               "options": [
                 "Le livre qui je lis.",
                 "Le livre que je lis.",
                 "Le livre dont je parle.",
                 "Le livre que tu prends."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Fille ... parle",
+              "correctAnswers": [0],
               "explanation": "Sujet parle : qui.",
+              "id": "q6",
               "options": ["qui", "que", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Fille ... parle",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Oiseaux ... chantent",
+              "correctAnswers": [0],
               "explanation": "Sujet pluriel : qui.",
+              "id": "q7",
               "options": ["qui", "que", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Oiseaux ... chantent",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Fusion : ami + joue piano",
+              "correctAnswers": [0],
               "explanation": "J'ai un ami qui joue du piano.",
+              "id": "q8",
               "options": [
                 "J'ai un ami qui joue du piano.",
                 "J'ai un ami que joue du piano.",
                 "J'ai un ami dont joue du piano.",
                 "J'ai qui joue du piano un ami."
               ],
-              "correctAnswers": [0]
+              "question": "Fusion : ami + joue piano",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Qui est",
+              "correctAnswers": [0],
               "explanation": "Pronom relatif sujet.",
+              "id": "q9",
               "options": [
                 "sujet relatif",
                 "COD relatif",
                 "préposition",
                 "adverbe"
               ],
-              "correctAnswers": [0]
+              "question": "Qui est",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Chat ... dort",
+              "correctAnswers": [0],
               "explanation": "Sujet dort : qui.",
+              "id": "q10",
               "options": ["qui", "que", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Chat ... dort",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Relative avec que OK ?",
+              "correctAnswers": [0, 1],
               "explanation": "Que reprend un COD.",
+              "id": "q1",
               "options": [
                 "Film que j'adore.",
                 "Chanson que tu chantes.",
                 "Film qui j'adore.",
                 "Chanson qui tu chantes."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Relative avec que OK ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Devoir ... tu rends",
+              "correctAnswers": [0],
               "explanation": "COD : que.",
+              "id": "q2",
               "options": ["que", "qui", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Devoir ... tu rends",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Devant je COD →",
+              "correctAnswers": [0],
               "explanation": "On dit que je.",
+              "id": "q3",
               "options": ["que", "qui", "dont", "lequel"],
-              "correctAnswers": [0]
+              "question": "Devant je COD →",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Lettre ... je lis",
+              "correctAnswers": [0],
               "explanation": "COD de lis : que.",
+              "id": "q4",
               "options": ["que", "qui", "dont", "quoi"],
-              "correctAnswers": [0]
+              "question": "Lettre ... je lis",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pull ... tu recommandes",
+              "correctAnswers": [0],
               "explanation": "Que reprend pull COD.",
+              "id": "q5",
               "options": [
                 "J'achète le pull que tu recommandes.",
                 "J'achète le pull qui tu recommandes.",
                 "J'achète le pull dont tu recommandes.",
                 "J'achète que tu recommandes le pull."
               ],
-              "correctAnswers": [0]
+              "question": "Pull ... tu recommandes",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "Sujet → qui.",
+              "id": "q6",
               "options": [
                 "L'élève que travaille.",
                 "L'élève qui travaille.",
                 "L'élève que je vois.",
                 "L'élève dont je parle."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Exercices ... nous faisons",
+              "correctAnswers": [0],
               "explanation": "COD : que.",
+              "id": "q7",
               "options": ["que", "qui", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Exercices ... nous faisons",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "À l'écrit, que",
+              "correctAnswers": [0],
               "explanation": "On garde que devant autre sujet.",
+              "id": "q8",
               "options": [
                 "s'écrit en général",
                 "disparaît toujours",
                 "devient dont",
                 "devient qui"
               ],
-              "correctAnswers": [0]
+              "question": "À l'écrit, que",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Projet ... j'ai choisi",
+              "correctAnswers": [0],
               "explanation": "COD choisi : que.",
+              "id": "q9",
               "options": ["que", "qui", "dont", "quoi"],
-              "correctAnswers": [0]
+              "question": "Projet ... j'ai choisi",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Histoire ... raconte grand-mère",
+              "correctAnswers": [0],
               "explanation": "Histoire COD de raconte : que.",
+              "id": "q10",
               "options": [
                 "L'histoire que raconte ma grand-mère.",
                 "L'histoire qui raconte ma grand-mère.",
                 "L'histoire dont raconte ma grand-mère.",
                 "L'histoire que ma grand-mère."
               ],
-              "correctAnswers": [0]
+              "question": "Histoire ... raconte grand-mère",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dont correct ?",
+              "correctAnswers": [0, 1],
               "explanation": "Dont = de + antécédent.",
+              "id": "q1",
               "options": [
                 "Livre dont je parle.",
                 "Ville dont il est originaire.",
                 "Livre que je parle.",
                 "Ville qui il est originaire."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Dont correct ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Chanson ... paroles connues",
+              "correctAnswers": [0],
               "explanation": "Paroles de la chanson : dont.",
+              "id": "q2",
               "options": ["dont", "que", "qui", "où"],
-              "correctAnswers": [0]
+              "question": "Chanson ... paroles connues",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Parler ... sujet →",
+              "correctAnswers": [0],
               "explanation": "Parler de → dont.",
+              "id": "q3",
               "options": ["dont", "que", "qui", "quoi"],
-              "correctAnswers": [0]
+              "question": "Parler ... sujet →",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Artiste ... je connais le nom",
+              "correctAnswers": [0],
               "explanation": "Nom de l'artiste : dont.",
+              "id": "q4",
               "options": ["dont", "que", "qui", "quoi"],
-              "correctAnswers": [0]
+              "question": "Artiste ... je connais le nom",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Auteur + rêvent de",
+              "correctAnswers": [0],
               "explanation": "Rêver de → dont.",
+              "id": "q5",
               "options": [
                 "Voici un auteur dont beaucoup rêvent.",
                 "Voici un auteur que beaucoup rêvent.",
                 "Voici un auteur qui beaucoup rêvent.",
                 "Voici dont auteur beaucoup rêvent."
               ],
-              "correctAnswers": [0]
+              "question": "Auteur + rêvent de",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "Avoir besoin de → dont.",
+              "id": "q6",
               "options": [
                 "Problème que j'ai besoin.",
                 "Problème dont j'ai besoin.",
                 "Problème que j'ai.",
                 "Problème qui est grave."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Stylo ... tu te sers",
+              "correctAnswers": [0],
               "explanation": "Se servir de → dont.",
+              "id": "q7",
               "options": ["dont", "que", "qui", "où"],
-              "correctAnswers": [0]
+              "question": "Stylo ... tu te sers",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Dont équivaut à",
+              "correctAnswers": [0],
               "explanation": "De + antécédent.",
+              "id": "q8",
               "options": [
                 "de + antécédent",
                 "à + antécédent",
                 "sans antécédent",
                 "toujours sujet"
               ],
-              "correctAnswers": [0]
+              "question": "Dont équivaut à",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Résultat ... fiers",
+              "correctAnswers": [0],
               "explanation": "Fiers de → dont.",
+              "id": "q9",
               "options": [
                 "dont nous sommes fiers",
                 "que nous sommes fiers",
                 "qui nous sommes fiers",
                 "dont nous sommes fier"
               ],
-              "correctAnswers": [0]
+              "question": "Résultat ... fiers",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Règle ... se souvenir",
+              "correctAnswers": [0],
               "explanation": "Se souvenir de → dont.",
+              "id": "q10",
               "options": ["dont", "que", "qui", "quoi"],
-              "correctAnswers": [0]
+              "question": "Règle ... se souvenir",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Bon pronom ?",
+              "correctAnswers": [0, 1],
               "explanation": "Qui sujet, que COD.",
+              "id": "q1",
               "options": [
                 "Homme qui arrive.",
                 "Pomme que je mange.",
                 "Pomme qui je mange.",
                 "Homme que arrive."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Bon pronom ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Personne ... m'a aidé",
+              "correctAnswers": [0],
               "explanation": "Sujet : qui.",
+              "id": "q2",
               "options": ["qui", "que", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Personne ... m'a aidé",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Cadeau ... j'ai reçu",
+              "correctAnswers": [0],
               "explanation": "COD : que.",
+              "id": "q3",
               "options": ["que", "qui", "dont", "quoi"],
-              "correctAnswers": [0]
+              "question": "Cadeau ... j'ai reçu",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Film ... il rêve",
+              "correctAnswers": [0],
               "explanation": "Rêver de → dont.",
+              "id": "q4",
               "options": ["dont", "que", "qui", "où"],
-              "correctAnswers": [0]
+              "question": "Film ... il rêve",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "COD → que.",
+              "id": "q5",
               "options": [
                 "Message qui tu envoies.",
                 "Message que tu envoies.",
                 "Message dont tu parles.",
                 "Message que j'envoie."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Élèves ... réussissent",
+              "correctAnswers": [0],
               "explanation": "Sujet : qui.",
+              "id": "q6",
               "options": ["qui", "que", "dont", "lesquels"],
-              "correctAnswers": [0]
+              "question": "Élèves ... réussissent",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Document ... j'ai besoin",
+              "correctAnswers": [0],
               "explanation": "Besoin de → dont.",
+              "id": "q7",
               "options": ["dont", "que", "qui", "où"],
-              "correctAnswers": [0]
+              "question": "Document ... j'ai besoin",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Texte ... nous étudions",
+              "correctAnswers": [0],
               "explanation": "COD étudier : que.",
+              "id": "q8",
               "options": ["que", "qui", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Texte ... nous étudions",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Voiture ... le moteur est neuf",
+              "correctAnswers": [0],
               "explanation": "Moteur de la voiture : dont.",
+              "id": "q9",
               "options": ["dont", "que", "qui", "où"],
-              "correctAnswers": [0]
+              "question": "Voiture ... le moteur est neuf",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Choix global : sujet",
+              "correctAnswers": [0],
               "explanation": "Le voisin qui part.",
+              "id": "q10",
               "options": [
                 "Le voisin qui part.",
                 "Le voisin que part.",
                 "Le voisin dont part.",
                 "Le voisin où part."
               ],
-              "correctAnswers": [0]
+              "question": "Choix global : sujet",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Même sens ?",
+              "correctAnswers": [0, 1],
               "explanation": "Synonymes conservent le sens.",
+              "id": "q1",
               "options": [
                 "Il pleut. / Il tombe de la pluie.",
                 "Elle est contente. / Elle est heureuse.",
                 "Il pleut. / Il fait soleil.",
                 "Elle est contente. / Elle est triste."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Même sens ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Reformule : Il fait chaud.",
+              "correctAnswers": [0],
               "explanation": "La chaleur est forte = même idée.",
+              "id": "q2",
               "options": [
                 "La chaleur est forte.",
                 "Il neige.",
                 "Il fait froid.",
                 "Le vent souffle."
               ],
-              "correctAnswers": [0]
+              "question": "Reformule : Il fait chaud.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Très fatigué →",
+              "correctAnswers": [0],
               "explanation": "Épuisé peut remplacer sans changer le sens.",
+              "id": "q3",
               "options": ["épuisé", "joyeux", "rapide", "calme"],
-              "correctAnswers": [0]
+              "question": "Très fatigué →",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Commencer =",
+              "correctAnswers": [0],
               "explanation": "Débuter est synonyme.",
+              "id": "q4",
               "options": ["débuter", "finir", "fermer", "oublier"],
-              "correctAnswers": [0]
+              "question": "Commencer =",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Phrase équivalente :",
+              "correctAnswers": [0],
               "explanation": "Beaucoup de = nombreux.",
+              "id": "q5",
               "options": [
                 "Il y a de nombreux élèves.",
                 "Il y a peu d'élèves.",
                 "Il n'y a pas d'élèves.",
                 "Les élèves partent."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase équivalente :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Reformuler sans changer :",
+              "correctAnswers": [0],
               "explanation": "Même sens, autre tournure.",
+              "id": "q6",
               "options": [
                 "Le match commence à vingt heures.",
                 "Le match est annulé.",
                 "Le match n'existe pas.",
                 "Le match finit à midi."
               ],
-              "correctAnswers": [0]
+              "question": "Reformuler sans changer :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Il marche rapidement. ≈",
+              "correctAnswers": [0],
               "explanation": "Rapidement peut se reformuler par vite sans changer le sens.",
+              "id": "q7",
               "options": [
                 "Il marche vite.",
                 "Il marche lentement.",
                 "Il s'arrête.",
                 "Il court parfois."
               ],
-              "correctAnswers": [0]
+              "question": "Il marche rapidement. ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Il marche lentement. =",
+              "correctAnswers": [0],
               "explanation": "Lentement = doucement (proche).",
+              "id": "q8",
               "options": [
                 "Il avance doucement.",
                 "Il court.",
                 "Il saute.",
                 "Il s'arrête."
               ],
-              "correctAnswers": [0]
+              "question": "Il marche lentement. =",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Objectif reformulation :",
+              "correctAnswers": [0],
               "explanation": "Garder le sens, changer la forme.",
+              "id": "q9",
               "options": [
                 "même sens",
                 "autre sens",
                 "effacer le sens",
                 "interdire les synonymes"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif reformulation :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Correct :",
+              "correctAnswers": [0],
               "explanation": "Maison grande = grande maison (même sens).",
+              "id": "q10",
               "options": [
                 "C'est une grande maison.",
                 "C'est une petite maison.",
                 "Ce n'est pas une maison.",
                 "La maison disparaît."
               ],
-              "correctAnswers": [0]
+              "question": "Correct :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Sens conservé ?",
+              "correctAnswers": [0, 1],
               "explanation": "Négation ou synonymie précise.",
+              "id": "q1",
               "options": [
                 "Il est grand. / Il n'est pas petit.",
                 "Elle travaille. / Elle ne se repose pas (travaille).",
                 "Il est grand. / Il est petit.",
                 "Elle dort. / Elle crie."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Sens conservé ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Il a réussi. ≈",
+              "correctAnswers": [0],
               "explanation": "Il n'a pas échoué = même sens.",
+              "id": "q2",
               "options": [
                 "Il n'a pas échoué.",
                 "Il a échoué.",
                 "Il n'a rien fait.",
                 "Il a oublié."
               ],
-              "correctAnswers": [0]
+              "question": "Il a réussi. ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Tout le monde est là. ≈",
+              "correctAnswers": [0],
               "explanation": "Personne n'est absent.",
+              "id": "q3",
               "options": [
                 "Personne n'est absent.",
                 "Personne n'est présent.",
                 "Tout le monde part.",
                 "Il n'y a personne."
               ],
-              "correctAnswers": [0]
+              "question": "Tout le monde est là. ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Reformule : Le cours est difficile.",
+              "correctAnswers": [0],
               "explanation": "Le cours n'est pas facile.",
+              "id": "q4",
               "options": [
                 "Le cours n'est pas facile.",
                 "Le cours est facile.",
                 "Le cours n'existe pas.",
                 "Le cours est annulé."
               ],
-              "correctAnswers": [0]
+              "question": "Reformule : Le cours est difficile.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Elle est toujours ponctuelle. ≈",
+              "correctAnswers": [0],
               "explanation": "Elle n'est jamais en retard.",
+              "id": "q5",
               "options": [
                 "Elle n'est jamais en retard.",
                 "Elle est toujours en retard.",
                 "Elle n'arrive jamais.",
                 "Elle oublie l'heure."
               ],
-              "correctAnswers": [0]
+              "question": "Elle est toujours ponctuelle. ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Sens changé :",
+              "correctAnswers": [0],
               "explanation": "Aimer ≠ détester.",
+              "id": "q6",
               "options": [
                 "Il aime ce film. → Il déteste ce film.",
                 "Il aime ce film. → Il adore ce film.",
                 "Il aime ce film. → Ce film lui plaît.",
                 "Il aime ce film. → Il apprécie ce film."
               ],
-              "correctAnswers": [0]
+              "question": "Sens changé :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Plus personne ne parle. ≈",
+              "correctAnswers": [0],
               "explanation": "Tout le monde se tait.",
+              "id": "q7",
               "options": [
                 "Tout le monde se tait.",
                 "Tout le monde parle.",
                 "Personne n'écoute seulement.",
                 "On crie."
               ],
-              "correctAnswers": [0]
+              "question": "Plus personne ne parle. ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "C'est interdit. ≈",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas autorisé.",
+              "id": "q8",
               "options": [
                 "Ce n'est pas autorisé.",
                 "C'est autorisé.",
                 "C'est obligatoire.",
                 "C'est gratuit."
               ],
-              "correctAnswers": [0]
+              "question": "C'est interdit. ≈",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Reformuler =",
+              "correctAnswers": [0],
               "explanation": "Autre formulation, sens identique.",
+              "id": "q9",
               "options": [
                 "dire pareil autrement",
                 "changer l'idée",
                 "supprimer le verbe",
                 "mélanger les langues"
               ],
-              "correctAnswers": [0]
+              "question": "Reformuler =",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Je n'ai plus de batterie. ≈",
+              "correctAnswers": [0],
               "explanation": "Ma batterie est vide.",
+              "id": "q10",
               "options": [
                 "Ma batterie est vide.",
                 "Ma batterie est pleine.",
                 "Je n'ai pas de téléphone.",
                 "Je charge encore."
               ],
-              "correctAnswers": [0]
+              "question": "Je n'ai plus de batterie. ≈",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Style plus écrit ?",
+              "correctAnswers": [0, 1],
               "explanation": "Registre soutenu sans changer le sens.",
+              "id": "q1",
               "options": [
                 "Il pleut. → Il tombe de la pluie.",
                 "OK. → D'accord.",
                 "Il pleut. → Y'a de l'eau.",
                 "OK. → Nan."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Style plus écrit ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Y'a →",
+              "correctAnswers": [0],
               "explanation": "Il y a est plus écrit.",
+              "id": "q2",
               "options": ["Il y a", "Y'a", "Ya", "A y"],
-              "correctAnswers": [0]
+              "question": "Y'a →",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Il va pas bien. →",
+              "correctAnswers": [0],
               "explanation": "Il ne se sent pas bien.",
+              "id": "q3",
               "options": [
                 "Il ne se sent pas bien.",
                 "Il va super bien.",
                 "Il court vite.",
                 "Il mange."
               ],
-              "correctAnswers": [0]
+              "question": "Il va pas bien. →",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "On va au ciné. →",
+              "correctAnswers": [0],
               "explanation": "Nous allons au cinéma.",
+              "id": "q4",
               "options": [
                 "Nous allons au cinéma.",
                 "On part à la mer.",
                 "Personne ne bouge.",
                 "Le cinéma brûle."
               ],
-              "correctAnswers": [0]
+              "question": "On va au ciné. →",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "C'est nul. → (même sens poli)",
+              "correctAnswers": [0],
               "explanation": "Ce n'est pas intéressant.",
+              "id": "q5",
               "options": [
                 "Ce n'est pas intéressant.",
                 "C'est génial.",
                 "J'adore.",
                 "C'est parfait."
               ],
-              "correctAnswers": [0]
+              "question": "C'est nul. → (même sens poli)",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Tu veux quoi ? →",
+              "correctAnswers": [0],
               "explanation": "Que souhaites-tu ?",
+              "id": "q6",
               "options": [
                 "Que souhaites-tu ?",
                 "Tu pars ?",
                 "Tu dors ?",
                 "Tu manges ?"
               ],
-              "correctAnswers": [0]
+              "question": "Tu veux quoi ? →",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "J'sais pas. →",
+              "correctAnswers": [0],
               "explanation": "Je ne sais pas.",
+              "id": "q7",
               "options": [
                 "Je ne sais pas.",
                 "Je sais tout.",
                 "Je mens.",
                 "Je pars."
               ],
-              "correctAnswers": [0]
+              "question": "J'sais pas. →",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Réécrire oral → écrit :",
+              "correctAnswers": [0],
               "explanation": "Contractions et argot remplacés.",
+              "id": "q8",
               "options": [
                 "formes complètes",
                 "plus d'argot seulement si sens change",
                 "supprimer le sujet",
                 "ajouter des fautes"
               ],
-              "correctAnswers": [0]
+              "question": "Réécrire oral → écrit :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Ils ont dit oui. →",
+              "correctAnswers": [0],
               "explanation": "Ils ont accepté.",
+              "id": "q9",
               "options": [
                 "Ils ont accepté.",
                 "Ils ont refusé.",
                 "Ils se taisent.",
                 "Ils partent."
               ],
-              "correctAnswers": [0]
+              "question": "Ils ont dit oui. →",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase soignée :",
+              "correctAnswers": [0],
               "explanation": "Nous avons terminé le devoir.",
+              "id": "q10",
               "options": [
                 "Nous avons terminé le devoir.",
                 "On a fini le truc.",
                 "Finis le bail.",
                 "Devoir fini lol."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase soignée :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Fusion correcte ?",
+              "correctAnswers": [0, 1],
               "explanation": "Deux phrases → relative.",
+              "id": "q1",
               "options": [
                 "J'ai un chat. Il dort. → J'ai un chat qui dort.",
                 "Voici la règle. Je m'en souviens. → Voici la règle dont je me souviens.",
                 "J'ai un chat. Il dort. → J'ai un chat que dort.",
                 "Voici la règle. → Voici dont la règle."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Fusion correcte ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Voici le film. Nous l'avons vu.",
+              "correctAnswers": [0],
               "explanation": "Le film que nous avons vu.",
+              "id": "q2",
               "options": [
                 "Voici le film que nous avons vu.",
                 "Voici le film qui nous avons vu.",
                 "Voici le film dont nous avons vu.",
                 "Voici que nous avons vu le film."
               ],
-              "correctAnswers": [0]
+              "question": "Voici le film. Nous l'avons vu.",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "C'est ma sœur. Elle chante.",
+              "correctAnswers": [0],
               "explanation": "Ma sœur qui chante.",
+              "id": "q3",
               "options": [
                 "C'est ma sœur qui chante.",
                 "C'est ma sœur que chante.",
                 "C'est ma sœur dont chante.",
                 "C'est qui chante ma sœur."
               ],
-              "correctAnswers": [0]
+              "question": "C'est ma sœur. Elle chante.",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "J'ai lu un roman. Le roman passionne.",
+              "correctAnswers": [0],
               "explanation": "Roman qui passionne.",
+              "id": "q4",
               "options": [
                 "J'ai lu un roman qui passionne.",
                 "J'ai lu un roman que passionne.",
                 "J'ai lu un roman dont passionne.",
                 "J'ai lu qui passionne un roman."
               ],
-              "correctAnswers": [0]
+              "question": "J'ai lu un roman. Le roman passionne.",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur fusion :",
+              "correctAnswers": [1],
               "explanation": "COD → que.",
+              "id": "q5",
               "options": [
                 "Le gâteau que ma mère prépare est bon.",
                 "Le gâteau qui ma mère prépare est bon.",
-                "Le gâteau que ma mère prépare est bon.",
+                "Le gâteau qu'elle prépare est bon.",
                 "Le gâteau dont ma mère parle est bon."
               ],
-              "correctAnswers": [1]
+              "question": "Erreur fusion :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Voici l'élève. Il a répondu.",
+              "correctAnswers": [0],
               "explanation": "Élève qui a répondu.",
+              "id": "q6",
               "options": [
                 "Voici l'élève qui a répondu.",
                 "Voici l'élève que a répondu.",
                 "Voici l'élève dont a répondu.",
                 "Voici l'élève où a répondu."
               ],
-              "correctAnswers": [0]
+              "question": "Voici l'élève. Il a répondu.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Je cherche le dossier. J'ai besoin du dossier.",
+              "correctAnswers": [0],
               "explanation": "Besoin de → dont.",
+              "id": "q7",
               "options": [
                 "Je cherche le dossier dont j'ai besoin.",
                 "Je cherche le dossier que j'ai besoin.",
                 "Je cherche le dossier qui j'ai besoin.",
                 "Je cherche dont j'ai besoin le dossier."
               ],
-              "correctAnswers": [0]
+              "question": "Je cherche le dossier. J'ai besoin du dossier.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "But fusion :",
+              "correctAnswers": [0],
               "explanation": "Une phrase plus fluide, même sens.",
+              "id": "q8",
               "options": [
                 "enrichir sans changer le sens",
                 "changer l'idée",
                 "effacer l'antécédent",
                 "supprimer le verbe"
               ],
-              "correctAnswers": [0]
+              "question": "But fusion :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Le vélo. Pierre l'utilise.",
+              "correctAnswers": [0],
               "explanation": "Vélo que Pierre utilise.",
+              "id": "q9",
               "options": [
                 "Le vélo que Pierre utilise.",
                 "Le vélo qui Pierre utilise.",
                 "Le vélo dont Pierre utilise.",
                 "Le vélo où Pierre utilise."
               ],
-              "correctAnswers": [0]
+              "question": "Le vélo. Pierre l'utilise.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Bonne relative :",
+              "correctAnswers": [0],
               "explanation": "Professeur qui explique.",
+              "id": "q10",
               "options": [
                 "Le professeur qui explique la leçon.",
                 "Le professeur que explique la leçon.",
                 "Le professeur dont explique la leçon.",
                 "Le professeur quoi explique la leçon."
               ],
-              "correctAnswers": [0]
+              "question": "Bonne relative :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Phrase complexe OK ?",
+              "correctAnswers": [0, 1],
               "explanation": "Relative ajoute une info sans changer le sens.",
+              "id": "q1",
               "options": [
                 "Le livre que tu m'as prêté est super.",
                 "La fille qui sourit est ma cousine.",
                 "Le livre qui tu m'as prêté est super.",
                 "La fille que sourit est ma cousine."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Phrase complexe OK ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Simple → complexe :",
+              "correctAnswers": [0],
               "explanation": "J'ai visité Paris. Paris est magnifique.",
+              "id": "q2",
               "options": [
                 "J'ai visité Paris, qui est magnifique.",
                 "J'ai visité Paris que est magnifique.",
                 "J'ai visité Paris dont est magnifique.",
                 "Paris magnifique j'ai visité."
               ],
-              "correctAnswers": [0]
+              "question": "Simple → complexe :",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Ajoute une relative :",
+              "correctAnswers": [0],
               "explanation": "Le train qui arrive en gare.",
+              "id": "q3",
               "options": [
                 "Le train qui arrive en gare est en retard.",
                 "Le train que arrive en gare est en retard.",
                 "Le train dont arrive en gare est en retard.",
                 "Le train arrive qui en gare."
               ],
-              "correctAnswers": [0]
+              "question": "Ajoute une relative :",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Deux phrases → une :",
+              "correctAnswers": [0],
               "explanation": "Voici la photo. Tu l'as prise.",
+              "id": "q4",
               "options": [
                 "Voici la photo que tu as prise.",
                 "Voici la photo qui tu as prise.",
                 "Voici la photo dont tu as prise.",
                 "Voici que tu as prise la photo."
               ],
-              "correctAnswers": [0]
+              "question": "Deux phrases → une :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Erreur :",
+              "correctAnswers": [0],
               "explanation": "Sujet → qui.",
+              "id": "q5",
               "options": [
                 "L'homme que parle est mon oncle.",
                 "L'homme qui parle est mon oncle.",
                 "L'homme dont je parle est mon oncle.",
                 "L'homme que je vois est mon oncle."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Complète : C'est le jeu ... j'ai gagné",
+              "correctAnswers": [0],
               "explanation": "COD gagné : que.",
+              "id": "q6",
               "options": ["que", "qui", "dont", "où"],
-              "correctAnswers": [0]
+              "question": "Complète : C'est le jeu ... j'ai gagné",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Phrase complexe =",
+              "correctAnswers": [0],
               "explanation": "Proposition principale + relative.",
+              "id": "q7",
               "options": [
                 "principal + relative",
                 "deux sujets sans lien",
                 "liste de mots",
                 "une seule interjection"
               ],
-              "correctAnswers": [0]
+              "question": "Phrase complexe =",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "La recette ... tu te souviens",
+              "correctAnswers": [0],
               "explanation": "Se souvenir de → dont.",
+              "id": "q8",
               "options": ["dont", "que", "qui", "où"],
-              "correctAnswers": [0]
+              "question": "La recette ... tu te souviens",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Même sens après complexification :",
+              "correctAnswers": [0],
               "explanation": "Le sens reste identique.",
+              "id": "q9",
               "options": [
                 "oui, si la relative est bien choisie",
                 "non, le sens change toujours",
                 "on supprime une info",
                 "on interdit les pronoms"
               ],
-              "correctAnswers": [0]
+              "question": "Même sens après complexification :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Modèle 4e :",
+              "correctAnswers": [0],
               "explanation": "Antécédent + qui/que/dont + verbe.",
+              "id": "q10",
               "options": [
                 "Antécédent + pronom relatif + verbe",
                 "Verbe sans sujet",
                 "Deux verbes sans nom",
                 "Relative sans antécédent"
               ],
-              "correctAnswers": [0]
+              "question": "Modèle 4e :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Réécriture 4e correcte ?",
+              "correctAnswers": [0, 1],
               "explanation": "Pronoms relatifs et reformulation.",
+              "id": "q1",
               "options": [
                 "Voici l'ami qui m'aide.",
                 "C'est le secret dont je parle.",
                 "Voici l'ami que m'aide.",
                 "C'est le secret que je parle."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Réécriture 4e correcte ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Synthèse : qui/que/dont",
+              "correctAnswers": [0],
               "explanation": "Qui sujet, que COD, dont + de.",
+              "id": "q2",
               "options": [
                 "qui / que / dont",
                 "que / qui / où",
                 "dont / que / qui",
                 "qui / dont / que seulement"
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse : qui/que/dont",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Reformuler =",
+              "correctAnswers": [0],
               "explanation": "Autre forme, même sens.",
+              "id": "q3",
               "options": [
                 "même sens, autre forme",
                 "sens opposé",
                 "supprimer des mots au hasard",
                 "copier mot pour mot"
               ],
-              "correctAnswers": [0]
+              "question": "Reformuler =",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Erreur globale :",
+              "correctAnswers": [0],
               "explanation": "Que pour COD, pas sujet.",
+              "id": "q4",
               "options": [
                 "La fille que chante.",
                 "La fille qui chante.",
                 "La chanson que j'aime.",
                 "Le garçon dont je parle."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur globale :",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Fusion réussie :",
+              "correctAnswers": [0],
               "explanation": "Maison que nous avons achetée.",
+              "id": "q5",
               "options": [
                 "Voici la maison que nous avons achetée.",
                 "Voici la maison qui nous avons achetée.",
                 "Voici la maison dont nous avons achetée.",
                 "Voici que nous avons achetée la maison."
               ],
-              "correctAnswers": [0]
+              "question": "Fusion réussie :",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Oral → écrit :",
+              "correctAnswers": [0],
               "explanation": "Il y a remplace y'a.",
+              "id": "q6",
               "options": [
                 "Il y a un problème.",
                 "Y'a un problème.",
                 "Ya un problème.",
                 "A y un problème."
               ],
-              "correctAnswers": [0]
+              "question": "Oral → écrit :",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Négation équivalente :",
+              "correctAnswers": [0],
               "explanation": "Personne ne vient exprime la même idée que tout le monde est absent.",
+              "id": "q7",
               "options": [
                 "Personne ne vient. = Tout le monde est absent.",
                 "Personne ne vient. = Tout le monde vient.",
                 "Personne ne vient. = Il pleut.",
                 "Personne ne vient. = On danse."
               ],
-              "correctAnswers": [0]
+              "question": "Négation équivalente :",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Relative dont :",
+              "correctAnswers": [0],
               "explanation": "Histoire dont tu te rappelles.",
+              "id": "q8",
               "options": [
                 "L'histoire dont tu te rappelles.",
                 "L'histoire que tu te rappelles.",
                 "L'histoire qui tu te rappelles.",
                 "L'histoire dont tu te rappelle."
               ],
-              "correctAnswers": [0]
+              "question": "Relative dont :",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Objectif unité u2 :",
+              "correctAnswers": [0],
               "explanation": "Réécrire pour clarifier et enrichir le sens.",
+              "id": "q9",
               "options": [
                 "réécrire sans trahir le sens",
                 "multiplier les fautes",
                 "éviter toute phrase longue",
                 "supprimer les pronoms"
               ],
-              "correctAnswers": [0]
+              "question": "Objectif unité u2 :",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Phrase modèle :",
+              "correctAnswers": [0],
               "explanation": "Qui + que + dont possibles selon fonction.",
+              "id": "q10",
               "options": [
                 "Le guide que j'ai lu explique la ville dont je rêve, qui est loin.",
                 "Le guide qui j'ai lu explique.",
                 "Le guide que j'ai lu explique la ville que je rêve.",
                 "Le guide dont j'ai lu explique qui je rêve."
               ],
-              "correctAnswers": [0]
+              "question": "Phrase modèle :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Réécrire une phrase"
     }
-  ]
+  ],
+  "year": "4e"
 }

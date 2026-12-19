@@ -135,7 +135,7 @@ export function toRequestError(error: Error): RequestError {
         error.safeMessage,
       )
     case "ACPServerUnavailableError":
-      return RequestError.internalError({ errorName: "ServerUnavailable" }, "Le serveur mAI Code est indisponible")
+      return RequestError.internalError({ errorName: "ServerUnavailable" }, "Le serveur mAICLI est indisponible")
   }
   const exhaustive: never = error
   return exhaustive

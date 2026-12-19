@@ -690,7 +690,7 @@ function MentionItem({
         <span className="text-[13px] font-medium text-foreground truncate flex items-center gap-1.5">
           @{item.label}
           <span className="text-[10px] bg-muted px-1.5 py-0.2 rounded font-semibold flex items-center gap-1">
-            <BotGlyph className="size-3" /> Bot
+            <BotGlyph className="size-3" /> Modèle d&apos;agent
           </span>
         </span>
         {(item as any).agent.description && (
@@ -958,21 +958,21 @@ export function MentionMenu({
           })
         )}
 
-        {/* Section Bots */}
+        {/* Section Modèles d'Agents */}
         {agentItems.length > 0 || query.trim().length === 0 ? (
           <>
             <div className="px-4 py-2 mt-1 bg-muted/40 border-t border-b border-border/40 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <BotGlyph className="size-3.5" /> Bots
+              <BotGlyph className="size-3.5" /> Modèles d&apos;Agents
             </div>
             {agentItems.length === 0 ? (
               <div className="px-4 py-2.5 text-[12px] text-muted-foreground/60 flex flex-col gap-1">
-                <span>Aucun bot correspondant</span>
+                <span>Aucun modèle d&apos;agent correspondant</span>
                 <Link
                   className="text-primary hover:underline text-xs"
                   href="/agents"
                   onClick={() => _onClose()}
                 >
-                  Créer un bot →
+                  Créer un modèle d&apos;agent →
                 </Link>
               </div>
             ) : (

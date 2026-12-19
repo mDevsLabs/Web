@@ -9,11 +9,16 @@ import type {
   AgentComposerSubmit,
 } from "@/components/agent/agent-composer";
 import { AgentComposer } from "@/components/agent/agent-composer";
+import { AgentHomeSuggestions } from "@/components/agent/agent-home-suggestions";
 import { AgentChannelNotice } from "@/components/agent/alpha-badge";
 import type { SharedModel } from "@/components/chat/model-selector-compact";
 import type { AgentRequestOptions } from "@/hooks/use-agent-chat";
 import type { ProjectLite } from "@/hooks/use-projects";
-import { AGENT_HOME_TITLE } from "@/lib/agent/channel";
+import {
+  AGENT_HOME_TITLE,
+  PLAN_HOME_PLACEHOLDER,
+  PLAN_HOME_TITLE,
+} from "@/lib/agent/channel";
 import type { AgentFlags } from "@/lib/agent/flags";
 import type { ModelCapabilities } from "@/lib/ai/registry/capabilities";
 
@@ -24,6 +29,7 @@ export function AgentHome({
   capabilities,
   flags,
   isRunning,
+  mode = "agent",
   modeSwitcher,
   modelCompatibilityKnown,
   modelIsCompatible,
@@ -41,8 +47,9 @@ export function AgentHome({
   capabilities: ModelCapabilities;
   flags: AgentFlags;
   isRunning: boolean;
+  mode?: "agent" | "plan";
   /**
-   * Sélecteur Chat | Agent (HomeModeSwitcher), rendu en tête de la pile
+   * Sélecteur Chat | Agent | Plan (HomeModeSwitcher), rendu en tête de la pile
    * centrée : même contrôle et même position que sur l'accueil Chat.
    */
   modeSwitcher?: ReactNode;
@@ -85,19 +92,21 @@ export function AgentHome({
         initial={{ opacity: 0, y: 8 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
-        {AGENT_HOME_TITLE}
+        {mode === "plan" ? PLAN_HOME_TITLE : AGENT_HOME_TITLE}
       </motion.h1>
 
       <motion.div
         animate={{ opacity: 1, y: 0 }}
-        className="w-full"
+        className="flex w-full flex-col gap-3"
         initial={{ opacity: 0, y: 10 }}
         transition={{ delay: 0.08, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
+        <AgentHomeSuggestions mode={mode} />
         <AgentComposer
           capabilities={capabilities}
           flags={flags}
           isRunning={isRunning}
+          mode={mode}
           modelId={modelId}
           modelIsCompatible={modelIsCompatible || !modelCompatibilityKnown}
           models={models}
@@ -108,6 +117,7 @@ export function AgentHome({
           onStop={onStop}
           onSubmit={onSubmit}
           options={options}
+          placeholder={mode === "plan" ? PLAN_HOME_PLACEHOLDER : undefined}
           project={project}
         />
       </motion.div>

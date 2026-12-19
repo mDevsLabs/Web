@@ -53,7 +53,9 @@ export class AppStorage {
       // Stockage local plein ou non disponible
     }
 
-    // Persistance asynchrone pour Capacitor si le plugin Preferences ou le bridge natif est injecté
+    // Persistance asynchrone optionnelle : `@capacitor/preferences` n'est pas
+    // embarqué dans `apps/mobile/package.json` à ce commit ; seul localStorage
+    // est garanti actif tant que le plugin natif n'est pas installé (C-23).
     const cap = (typeof window !== 'undefined' && (window as any).Capacitor);
     if (cap && cap.Plugins && cap.Plugins.Preferences) {
       cap.Plugins.Preferences.set({ key, value }).catch(() => {});

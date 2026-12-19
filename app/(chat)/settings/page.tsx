@@ -8,6 +8,7 @@ import {
   DatabaseIcon,
   GraduationCapIcon,
   LayersIcon,
+  MonitorIcon,
   SettingsIcon,
   SparklesIcon,
   UserIcon,
@@ -26,9 +27,11 @@ import {
 import { PageBackButton } from "@/components/chat/page-back-button";
 import { AgentTab } from "@/components/settings/agent-tab";
 import { ApplicationsTab } from "@/components/settings/applications-tab";
+import { ComputerTab } from "@/components/settings/computer-tab";
 import { ConfigurationSection } from "@/components/settings/configuration-client";
 import { DataTab } from "@/components/settings/data-tab";
 import { FormsTab } from "@/components/settings/forms-tab";
+import { MayTab } from "@/components/settings/may-tab";
 import { MemoryCard } from "@/components/settings/memory-card";
 import { NotificationsTab } from "@/components/settings/notifications-tab";
 import { PreferencesTab } from "@/components/settings/preferences-tab";
@@ -45,9 +48,11 @@ import { cn } from "@/lib/utils";
 type SettingsTab =
   | "agent"
   | "applications"
+  | "computer"
   | "configuration"
   | "data"
   | "forms"
+  | "may"
   | "memory"
   | "notifications"
   | "preferences"
@@ -79,6 +84,8 @@ const SETTINGS_GROUPS: {
     tabs: [
       { icon: SparklesIcon, id: "preferences", label: "Préférences IA" },
       { icon: BotIcon, id: "agent", label: "Agent" },
+      { icon: SparklesIcon, id: "may", label: "May" },
+      { icon: MonitorIcon, id: "computer", label: "Machine virtuelle" },
       { icon: BrainIcon, id: "memory", label: "Mémoire" },
     ],
   },
@@ -183,10 +190,14 @@ function SettingsPageInner() {
 
   useEffect(() => {
     const t = searchParams.get("tab") as SettingsTab | null;
+    if (t === "applications") {
+      router.replace("/tools");
+      return;
+    }
     setActiveTab(
       t && SETTINGS_TABS.some((tab) => tab.id === t) ? t : "profile"
     );
-  }, [searchParams]);
+  }, [router, searchParams]);
 
   useEffect(() => {
     document.getElementById(`settings-tab-${activeTab}`)?.scrollIntoView({
@@ -239,6 +250,25 @@ function SettingsPageInner() {
           { id: "agent-availability", label: "Disponibilité" },
           { id: "agent-activity", label: "Activité Agent" },
         ];
+      case "computer":
+        return [
+          { id: "computer-status", label: "État & espace" },
+          { id: "computer-files", label: "Fichiers temporaires" },
+          { id: "computer-journal", label: "Journal (7 j)" },
+          { id: "computer-erase", label: "Effacer l'espace" },
+        ];
+      case "may":
+        return [
+          { id: "may-profile", label: "Profil May" },
+          { id: "may-interests", label: "Centres d'intérêt" },
+          { id: "may-memory", label: "Mémoire partagée" },
+          { id: "may-permissions", label: "Permissions d'écriture" },
+          { id: "may-approvals", label: "Approbations" },
+          { id: "may-plugins", label: "Revue plugins" },
+          { id: "may-notifications", label: "Notifications & appareils" },
+          { id: "may-versions", label: "Anciennes versions" },
+          { id: "may-data", label: "Export & réinitialisation" },
+        ];
       case "preferences":
         return [
           { id: "prefs-defaults", label: "Modèle & visibilité" },
@@ -256,7 +286,7 @@ function SettingsPageInner() {
           { id: "vibe-feed", label: "↳ Fil & Modération" },
           { id: "vibe-privacy", label: "↳ Confidentialité" },
           { id: "vibe-circle", label: "↳ Cercle Privé" },
-          { id: "search", label: "Recherche — mAI Search" },
+          { id: "search", label: "Recherche — Search" },
           { id: "blackline", label: "Blackline — Jeu 3D" },
           { id: "blackline-graphics", label: "↳ Image & Énergie" },
           { id: "blackline-gameplay", label: "↳ Caméra, Visée & Jeu" },
@@ -266,7 +296,7 @@ function SettingsPageInner() {
         return [
           { id: "quizzly-classe", label: "Classe & Niveau" },
           { id: "quizzly-matieres", label: "Matières suivies" },
-          { id: "quizzly-coach", label: "Coach mAI" },
+          { id: "quizzly-coach", label: "May" },
           { id: "quizzly-audio", label: "Sons & Rythme" },
           { id: "quizzly-quetes", label: "Série & Rappels" },
         ];
@@ -419,6 +449,10 @@ function SettingsPageInner() {
             <div className="py-6 max-w-4xl">
               <AgentTab />
             </div>
+          ) : activeTab === "may" ? (
+            <MayTab />
+          ) : activeTab === "computer" ? (
+            <ComputerTab />
           ) : activeTab === "notifications" ? (
             <NotificationsTab />
           ) : activeTab === "memory" ? (

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangleIcon as AlertTriangle, ArrowLeftIcon as ArrowLeft, BugIcon as Bug, HelpCircleIcon as HelpCircle, Loader2Icon as Loader2, SparklesIcon as Sparkles } from "@mdevs/icons";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import toast from "react-hot-toast";
+import { toast } from "@/components/ui/toast-provider";
 import { useAuth } from "@/components/auth-provider";
 import { createSupportTicket } from "@/app/actions/support";
 import { PRIORITY_OPTIONS, type SupportPriority } from "@/components/support/support-config";
@@ -165,7 +165,7 @@ export default function NewTicketClient() {
   if (authLoading) {
     return (
       <div className="flex items-center justify-center gap-3 rounded-3xl border border-black/5 bg-white py-32 text-sm font-medium text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin text-purple-600" aria-hidden="true" />
+        <Loader2 className="h-5 w-5 animate-spin text-zinc-900" aria-hidden="true" />
         <span>Vérification de la session...</span>
       </div>
     );
@@ -174,13 +174,13 @@ export default function NewTicketClient() {
   if (!isAuthenticated) {
     return (
       <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-black/5 bg-white p-8 text-center sm:p-12">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-50 text-purple-600">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-50 text-zinc-900">
           <HelpCircle className="h-7 w-7" aria-hidden="true" />
         </div>
         <h2 className="text-xl font-bold text-slate-900">Authentification requise</h2>
         <p className="text-sm leading-relaxed text-slate-500">Pour créer un ticket et recevoir un suivi personnalisé, connectez-vous.</p>
         <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
-          <Link href="/account/login?next=/support/new" className="rounded-xl bg-purple-600 px-6 py-3 text-xs font-bold text-white hover:bg-purple-500">Se connecter</Link>
+          <Link href="/account/login?next=/support/new" className="rounded-xl bg-zinc-900 px-6 py-3 text-xs font-bold text-white hover:bg-zinc-700">Se connecter</Link>
           <Link href="/account/register?next=/support/new" className="rounded-xl bg-slate-100 px-6 py-3 text-xs font-bold text-slate-800 hover:bg-slate-200">Créer un compte</Link>
         </div>
       </div>
@@ -198,7 +198,7 @@ export default function NewTicketClient() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="flex items-center gap-3 text-2xl font-black tracking-tight text-slate-900">
-                {isBug ? <><Bug className="h-7 w-7 text-red-500" aria-hidden="true" /> Signaler un incident</> : <><Sparkles className="h-7 w-7 text-purple-600" aria-hidden="true" /> Créer une nouvelle demande</>}
+                {isBug ? <><Bug className="h-7 w-7 text-red-500" aria-hidden="true" /> Signaler un incident</> : <><Sparkles className="h-7 w-7 text-zinc-900" aria-hidden="true" /> Créer une nouvelle demande</>}
               </h2>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm">Un e-mail sera transmis à l&apos;équipe mAI. Vous pourrez suivre la demande et échanger directement avec elle.</p>
             </div>

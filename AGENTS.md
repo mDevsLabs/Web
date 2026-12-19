@@ -16,9 +16,9 @@ Interface et documentation **en français**.
 
 ---
 
-## 1. Architecture : Transition vers Next.js Full-Stack, Neon & GitHub Actions
+## 1. Architecture : Next.js Full-Stack, Neon & GitHub Actions
 
-Le projet est en transition finale pour le décommissionnement complet de Val Town (extinction 2026/2027). L'application Next.js 16 prend en charge directement la persistance, l'authentification et l'intégration des modèles d'IA.
+L'application Next.js 16 prend directement en charge la persistance, l'authentification et l'intégration des modèles d'IA sur PostgreSQL Neon.
 
 | Composant | Rôle & Technologie | Emplacement |
 |---|---|---|
@@ -26,18 +26,15 @@ Le projet est en transition finale pour le décommissionnement complet de Val To
 | Base de données | PostgreSQL Neon & Drizzle ORM | `lib/db/schema.ts`, `lib/db/queries/` |
 | Authentification | Neon natif (codes OTP `verification_codes`, sessions, blacklist) | `lib/auth/verification.ts`, `lib/auth/server-auth.ts` |
 | Ordonnanceur CRON | **Aucun ordonnanceur automatique** (planificateur `cron-master.yml` supprimé) ; ticks déclenchés manuellement | `scripts/cron/`, `lib/cron/` |
-| Modèles d'IA & LLMs | Fournisseurs directs (OpenRouter GPT, Comet API) | `lib/ai/models.ts`, `models.ts` |
+| Modèles d'IA & LLMs | Fournisseurs directs (OpenRouter GPT, Comet API) | `lib/ai/models.ts`, `lib/ai/models.server.ts` |
 | Usage & Quotas | Quotas hebdomadaires en jetons (`weekly_usage.tokens_used`, `TIER_LIMITS.*.chatWeeklyTokens`, `resolveBillableTotal`) ; utilitaire d'affichage en % (`usage-engine.ts`) | `lib/plans/tier-limits.ts`, `lib/plans/usage-engine.ts` |
-| Backend Val Town (legacy) | En décommissionnement — 64 modules racine | Déployé sur `https://mai.val.run` (transition) |
 
 Conséquences pratiques:
 
 - **Persistance directe sur Neon** : Toutes les écritures et lectures critiques (utilisateurs, OTP, messages, fils de discussion, projets) s'exécutent directement sur PostgreSQL Neon via Drizzle avec transactions sécurisées.
-- **Modèles mAI-2.5** : Les alias souverains `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` sont routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `mai-identity.ts`.
-- **Ordonnancement des 5 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique périodique n'est actif**. Le planificateur GitHub Actions `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés. L'ordonnancement de production est **événementiel via Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules`, ou déclenché à la demande via `scripts/cron/run-tick.mjs`. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme. Le val Val Town `cron.ts` doit être **désactivé**.
+- **Modèles mAI-2.5** : Les alias souverains `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` sont routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `lib/ai/mai-identity.ts`.
+- **Ordonnancement des 5 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique périodique n'est actif**. Le planificateur GitHub Actions `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés. L'ordonnancement de production est **événementiel via Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules`, ou déclenché à la demande via `scripts/cron/run-tick.mjs`. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme.
 - **Comptabilisation et enforcement des quotas hebdomadaires** : L'enforcement serveur des quotas (Chat, Agent, Planning, Traduction, Titres) repose exclusivement sur les jetons hebdomadaires (`weekly_usage.tokens_used` comparé à `TIER_LIMITS[tier].chatWeeklyTokens`, incluant les jetons de reasoning via `resolveBillableTotal`). Le module `lib/plans/usage-engine.ts` fournit uniquement un utilitaire d'affichage en pourcentage pour l'interface et n'est pas utilisé comme barrière de quota. Le blocage de quota de requêtes publiques mAI est levé.
-- Le détail du backend est documenté dans **`docs/1-web/BACKEND_API.md`** (les 64
-  fichiers du graphe d'imports transitif de `main.ts`).
 - Le détail de l'Agent est dans **`docs/1-web/AGENT_ENGINE.md`**.
 - Les connexions OAuth aux applications externes (Google, GitHub), leurs
   portées, leurs jetons et l'ajout d'un connecteur sont dans
@@ -154,7 +151,7 @@ forfaits en exigeant la connexion, utiliser `requireAuthenticatedTier()`
 | Vocabulaire, rangs, gardes | `lib/auth/plan.ts` |
 | Quotas et plafonds (Next) | `lib/plans/tier-limits.ts` |
 | Durées de run Agent, timeouts techniques | `lib/plans/tier-capabilities.ts` |
-| Miroir backend | `config.ts` (Val Town) |
+| Miroir backend Vibe | `lib/vibe/server/api/backend/config.ts` |
 | Limites appliquées à Vibe côté client | `lib/vibe/services/tierLimits.ts` |
 
 `lib/plans/tier-limits.ts` est le **point d'entrée** de toute limite produit.
@@ -171,7 +168,7 @@ Deux régimes différents, à ne pas confondre: une **interdiction** (paywall) o
 | **Bots** (`/agents`, `app/(chat)/api/agents/**`) | 8 bots | quota — ouvert à tous les forfaits |
 | **Mode Agent** du chat (`lib/agent/gate.ts`) | refusé | paywall |
 | **Commandes personnalisées** (`app/(chat)/api/commands/**`) | refusé | paywall |
-| **Stories Vibe** (`vibe-stories.ts`) | 1 par jour | quota |
+| **Stories Vibe** (`lib/vibe/server/api/backend/vibe-stories.ts`) | 1 par jour | quota |
 | **Résultats de mAI Search, par source** | 50 | quota — 50 / 100 / 150 / 200 selon le forfait |
 
 La limite de bots est portée par `TIER_LIMITS.free.agents` et appliquée par
@@ -196,8 +193,8 @@ casse l'un des deux contrats:
 
 | Plafond | Valeur | Autorité |
 |---|---|---|
-| Envoi d'un média (`POST /v1/upload-file`, posts, bannières) | 50 Mo en Free, **1 Go** en Plus/Pro/Max | `MEDIA_UPLOAD_LIMITS_BYTES` (`config.ts`), appliqué par `handleUploadFile` |
-| Média d'une **story** (photo ou vidéo) | **50 Mo, tous forfaits** | `STORY_MEDIA_MAX_BYTES` (`vibe-stories.ts`), recontrôlé serveur par un `HEAD` sur l'objet |
+| Envoi d'un média (`POST /v1/upload-file`, posts, bannières) | 50 Mo en Free, **1 Go** en Plus/Pro/Max | `MEDIA_UPLOAD_LIMITS_BYTES` (`lib/vibe/server/api/backend/config.ts`), appliqué par `handleUploadFile` |
+| Média d'une **story** (photo ou vidéo) | **50 Mo, tous forfaits** | `STORY_MEDIA_MAX_BYTES` (`lib/vibe/server/api/backend/vibe-stories.ts`), recontrôlé serveur par un `HEAD` sur l'objet |
 
 Puisque l'upload accepte 1 Go pour les payants, le passage par `upload-file` ne
 garantit plus la borne de la story: `POST /v1/stories` relit donc la taille réelle
@@ -309,9 +306,9 @@ Corollaire: **toute colonne ajoutée à `schema.ts` exige une migration**, sinon
 les requêtes échouent en `42703`. Ajouter une colonne à `lib/db/schema.ts` sans
 migration a déjà laissé `UserMemory` inutilisable sur une base neuve.
 
-Le backend Val Town fait exception: il utilise `ensureDMTables()`,
+Le backend Vibe (`lib/vibe/server/api/backend/`) fait exception: il utilise `ensureDMTables()`,
 `ensureMAIAccount()`, `ensureMAIConversations()` et `ensurePostColumns()` au
-chargement, sur sa base SQLite. Ne pas confondre les deux politiques.
+chargement pour sa compatibilité interne. Ne pas confondre les deux politiques.
 
 ### 6.3 Invariant d'identité canonique
 
@@ -333,8 +330,8 @@ Trois invariants à ne pas rouvrir :
 
 Le module de frontière est `lib/auth/identity-scope.ts`
 (`readIdentityCandidates`, `resolveCanonicalIdentity`,
-`resolveReadIdentityVariants`). Le backend Deno applique la même règle dans
-`config.ts` (`getUserQuotaBoost`, `verifyToken`).
+`resolveReadIdentityVariants`). Le backend Vibe applique la même règle dans
+`lib/vibe/server/api/backend/config.ts` (`getUserQuotaBoost`, `verifyToken`).
 
 Audit et migration :
 
@@ -519,8 +516,7 @@ Cinq règles à ne pas contourner:
   `<Link>`, `toSitePath`, `stripSiteBasePath`, `useSiteRouter`.
 - **SSO transparent**: l'utilisateur authentifié sur mAI est automatiquement
   authentifié sur `/site` via `AuthProvider` (`initialToken`, `initialUser`).
-- **Deux runtimes**: ne jamais importer `@/email` (runtime Deno) dans les
-  modules du site, utiliser `@/lib/site/email`.
+- **E-mails du Site**: importer `@/lib/site/email`.
 
 ## 8.4 Intégration Blackline (`/blackline`)
 
@@ -650,7 +646,7 @@ Chaque requête SQL isolée prolonge la fenêtre d'activité d'au moins 5 minute
    et la purge `DELETE` sont throttlés/déportés. Côté client, tout polling utilise
    `usePageVisible()` + `useIdle(600_000)` (aucun appel quand onglet masqué ou
    utilisateur inactif >= 10 min ; pause complète si `RealtimeService.isConnected`).
-4. **CRON événementiels** : aucun CRON périodique (ni Val Town `cron.ts`, ni lazy ticks).
+4. **CRON événementiels** : aucun CRON périodique (ni workflows GitHub, ni lazy ticks).
    Les tâches planifiées réveillent l'app uniquement à leur échéance exacte via
    QStash (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`).
 5. **Sessions JWT + Redis & caches publics** : `getMaiUser()` / `resolveSessionIdentity()` valident les JWT HS256 localement et vérifient la révocation (`auth:revoked:*`) ainsi que l'état du compte (`auth:account-state:*`, `blocked` + `tokenVersion`) dans Redis avec un **cache mémoire local de 60 s (`ACCOUNT_STATE_TTL_MS = 60_000`)**, sans interroger Neon sur les lectures ordinaires tant que Redis répond (et en maintenant les lectures en ligne lors d'une micro-coupure Neon si l'état est en Redis). Les mutations de compte (`bumpAccountTokenVersion`, connexion, inscription, blocage) publient immédiatement le nouvel état dans Redis. `getMaiUserStrict()` / `requireSensitiveUser()` (et les misses/indisponibilités Redis via `getHttpSql()`) restent stricts et interrogent Neon. Les catalogues publics (`models`, `changelog`, `plugins`) utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via `POST /api/admin/cache/revalidate`.
@@ -737,3 +733,11 @@ ou déduplication) : `@auth/core`, `undici`, `ws`, `nodemailer`, `kysely`, les
 fautive. Avant toute suppression : `pnpm why <paquet>`, puis `pnpm typecheck`
 et `pnpm test:unit`. Ne jamais monter une dépendance directe bêta « pour
 nettoyer » : le build casse sans que l'audit y voie un rapport.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

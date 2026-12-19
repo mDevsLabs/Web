@@ -8,51 +8,43 @@ function readRepoFile(relPath: string): string {
   return readFileSync(resolve(ROOT, relPath), "utf8");
 }
 
-describe("Page Tarifs (/site/pricing) et espace Mon compte (/site/account)", () => {
+describe("Page Tarifs (/site/pricing)", () => {
   const pricingSource = readRepoFile("app/(chat)/site/pricing/page.tsx");
-  const accountSource = readRepoFile("app/(chat)/site/account/page.tsx");
-  const accountNavSource = readRepoFile(
-    "components/site/account/account-navigation.tsx"
-  );
 
-  it("remplace uniquement le Quota mAI par les 4 phrases attendues tout en gardant les autres quotas", () => {
-    expect(pricingSource).toContain("Une limite élevée pour tester");
+  it("affiche les quotas hebdomadaires mAI Web dérivés de TIER_LIMITS et les autres quotas attendus", () => {
+    expect(pricingSource).toContain("TIER_LIMITS");
     expect(pricingSource).toContain(
-      "Des limites importantes pour des petits projets"
+      "formatTokenCount(limits.chatWeeklyTokens)"
     );
-    expect(pricingSource).toContain("Une puissance incroyable");
     expect(pricingSource).toContain(
-      "Les limites les plus élevées pour un travail perfectionné"
+      "formatTokenCount(limits.speechWeeklyTokens)"
     );
+    expect(pricingSource).toContain("tokens / semaine");
 
-    // Les autres quotas restent intacts
-    expect(pricingSource).toContain("Stockage Cloud");
-    expect(pricingSource).toContain("Quota Images");
-    expect(pricingSource).toContain("Quota Audio (TTS)");
-    expect(pricingSource).toContain("Plugins &amp; MCP");
-    expect(pricingSource).toContain("Agents");
+    // Les autres quotas restent présents
+    expect(pricingSource).toContain("Stockage cloud");
+    expect(pricingSource).toContain("Images");
+    expect(pricingSource).toContain("Audio");
+    expect(pricingSource).toContain("Plugins et MCP");
+    expect(pricingSource).toContain("Agents personnalisés");
     expect(pricingSource).toContain("Vibe");
-    expect(pricingSource).toContain(
-      "Accès prioritaire aux nouvelles fonctionnalités"
-    );
+    expect(pricingSource).toContain("Accès prioritaire aux nouveautés");
   });
 
-  it("intègre les dialogues et la célébration directement dans /site/pricing sans lien #upgrade-code", () => {
-    expect(pricingSource).toContain("UpgradeCodeDialog");
+  it("intègre le panneau de paiement et la célébration directement dans /site/pricing sans lien #upgrade-code", () => {
+    expect(pricingSource).toContain("PricingCheckoutPanel");
     expect(pricingSource).toContain("DowngradeFreeDialog");
     expect(pricingSource).toContain("UpgradeCelebration");
     expect(pricingSource).not.toContain("#upgrade-code");
   });
 
   it("présente Plugins & MCP comme inclus dans tous les forfaits", () => {
-    expect(pricingSource).toContain(
-      'pluginsMCP: "Inclus pour tous les forfaits"'
-    );
+    expect(pricingSource).toContain('pluginsMCP: "Inclus"');
     const plansBlock = pricingSource.slice(
-      pricingSource.indexOf("const PLANS"),
-      pricingSource.indexOf("function PricingContent")
+      pricingSource.indexOf("const PLAN_META"),
+      pricingSource.indexOf("const PLANS =")
     );
-    const paidSection = plansBlock.slice(plansBlock.indexOf('id: "plus"'));
+    const paidSection = plansBlock.slice(plansBlock.indexOf("plus: {"));
     expect(paidSection).not.toContain("pluginsMCP");
 
     const publicPricingSource = readRepoFile("apps/site/app/pricing/page.tsx");
@@ -69,12 +61,10 @@ describe("Page Tarifs (/site/pricing) et espace Mon compte (/site/account)", () 
     expect(publicPaidSection).not.toContain("pluginsMCP");
   });
 
-  it("supprime les sections Code d'Upgrade et Réinitialisations de /site/account et de sa navigation", () => {
-    expect(accountSource).not.toContain("UpgradeCodeSection");
-    expect(accountSource).not.toContain("upgrade-code");
-    expect(accountNavSource).not.toContain("upgrade-code");
-    expect(accountSource).not.toContain("QuotaResetsSection");
-    expect(accountNavSource).not.toContain("resets");
-    expect(accountNavSource).not.toContain("Réinitialisations");
+  it("renvoie un visiteur vers la connexion de l'hôte avec le retour sur Tarifs", () => {
+    expect(pricingSource).toContain("/login?redirectUrl=");
+    expect(pricingSource).toContain("/site/pricing");
+    expect(pricingSource).not.toContain("/account/login");
+    expect(pricingSource).not.toContain("/account/register");
   });
 });

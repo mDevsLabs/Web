@@ -18,20 +18,20 @@ export function detectDesktopNativeLocale(_languages: readonly string[]): Deskto
 
 export const DESKTOP_NATIVE_FRENCH = {
   "desktop.microphoneUsage":
-    "mAI Code utilise votre microphone pour les appels vocaux et autorise les sites web que vous acceptez dans le panneau navigateur à l’utiliser.",
+    "mAICLI utilise votre microphone pour les appels vocaux et autorise les sites web que vous acceptez dans le panneau navigateur à l’utiliser.",
   "desktop.cameraUsage":
-    "mAI Code autorise les sites web que vous acceptez dans le panneau navigateur à utiliser votre caméra.",
+    "mAICLI autorise les sites web que vous acceptez dans le panneau navigateur à utiliser votre caméra.",
   "desktop.documentsFolderUsage":
-    "mAI Code utilise les fichiers de votre dossier Documents pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "mAICLI utilise les fichiers de votre dossier Documents pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.desktopFolderUsage":
-    "mAI Code utilise les fichiers de votre Bureau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "mAICLI utilise les fichiers de votre Bureau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.downloadsFolderUsage":
-    "mAI Code utilise les fichiers de votre dossier Téléchargements pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "mAICLI utilise les fichiers de votre dossier Téléchargements pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.networkVolumesUsage":
-    "mAI Code utilise les fichiers des volumes réseau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+    "mAICLI utilise les fichiers des volumes réseau pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
   "desktop.removableVolumesUsage":
-    "mAI Code utilise les fichiers des volumes amovibles pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
-  "desktop.menu.app": "mAI Code",
+    "mAICLI utilise les fichiers des volumes amovibles pour les projets que vous y ouvrez et les commandes que vous y exécutez.",
+  "desktop.menu.app": "mAICLI",
   "desktop.menu.file": "Fichier",
   "desktop.menu.edit": "Édition",
   "desktop.menu.view": "Affichage",
@@ -71,11 +71,11 @@ export const DESKTOP_NATIVE_FRENCH = {
   "desktop.menu.nextProject": "Projet suivant",
   "desktop.menu.minimize": "Réduire",
   "desktop.menu.maximize": "Agrandir",
-  "desktop.menu.documentation": "Documentation mAI Code",
+  "desktop.menu.documentation": "Documentation mAICLI",
   "desktop.menu.supportForum": "Forum d’entraide",
   "desktop.menu.shareFeedback": "Envoyer un avis",
   "desktop.menu.reportBug": "Signaler un bug",
-  "desktop.menu.ariaLabel": "Menu mAI Code",
+  "desktop.menu.ariaLabel": "Menu mAICLI",
 
   "desktop.cli.installed.title": "CLI installée",
   "desktop.cli.installed.message":
@@ -87,9 +87,9 @@ export const DESKTOP_NATIVE_FRENCH = {
   "desktop.recovery.action.exportLogs": "Exporter les journaux",
   "desktop.recovery.action.keepWaiting": "Continuer d’attendre",
   "desktop.recovery.action.quit": "Quitter",
-  "desktop.recovery.loadFailed": "Échec du chargement de mAI Code",
-  "desktop.recovery.terminated": "La fenêtre d’mAI Code s’est fermée de façon inattendue",
-  "desktop.recovery.unresponsive": "mAI Code ne répond plus",
+  "desktop.recovery.loadFailed": "Échec du chargement de mAICLI",
+  "desktop.recovery.terminated": "La fenêtre de mAICLI s’est fermée de façon inattendue",
+  "desktop.recovery.unresponsive": "mAICLI ne répond plus",
   "desktop.recovery.unresponsive.detail":
     "Vous pouvez relancer l’application, ouvrir les journaux ou continuer d’attendre.",
   "desktop.recovery.loadFailed.detail": "Fenêtre : {{window}}\nURL : {{url}}\nErreur : {{code}} {{description}}",
@@ -108,7 +108,7 @@ export const DESKTOP_NATIVE_FRENCH = {
   "desktop.contextMenu.spellcheck": "Vérification orthographique",
   "desktop.contextMenu.spellcheckLanguages": "Langues de vérification orthographique",
 
-  "desktop.backgroundNotice.message": "mAI Code continue de fonctionner en arrière-plan",
+  "desktop.backgroundNotice.message": "mAICLI continue de fonctionner en arrière-plan",
   "desktop.backgroundNotice.detail":
     "Vos sessions, terminaux et serveurs MCP restent actifs après la fermeture. Vous pouvez modifier cela à tout moment dans Paramètres > Général.",
   "desktop.backgroundNotice.quit": "Quitter",

@@ -528,8 +528,11 @@ test("spells GitLab Duo variants for gitlab-ai-provider routes", () => {
 test("spells reasoning variants for every bundled native package", () => {
   const supports: Variant.Support[] = [{ type: "toggle" }, { type: "effort" }, { type: "budget_tokens" }]
   // Image and decision APIs have no reasoning setting, except Gemini's, which has a spelling.
+  // `@mdevs/mai-ai/providers/mai` routes across six language APIs via its bundled catalog; Core's mAI Code models
+  // name each protocol's package directly instead of using a single variant spelling here.
   const missing = Array.from(Provider.builtinPackages).filter(
     (packageName) =>
+      packageName !== "@mdevs/mai-ai/providers/mai" &&
       !/\/(images|videos|decisions|embeddings|speech|transcriptions)$/.test(packageName) &&
       Variant.resolve(model(packageName, "test-model", 32_000), supports).length === 0,
   )

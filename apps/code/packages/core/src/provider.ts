@@ -55,10 +55,6 @@ const builtins = new Map<string, () => Promise<unknown>>([
     "@mdevs/mai-ai/providers/openai-compatible/transcriptions",
     () => import("@mdevs/mai-ai/providers/openai-compatible/transcriptions"),
   ],
-  [
-    "@mdevs/mai-ai/providers/openai-compatible-responses",
-    () => import("@mdevs/mai-ai/providers/openai-compatible-responses"),
-  ],
 ])
 
 /** Native `@mdevs/mai-ai/providers/*` entrypoints bundled with Core and loadable by name from config. */

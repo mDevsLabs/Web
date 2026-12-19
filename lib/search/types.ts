@@ -72,7 +72,7 @@ export function isSearchSourceKey(value: string): value is SearchSourceKey {
 export const SEARCH_SOURCE_LABELS: Record<SearchSourceKey, string> = {
   audio: "Générations audio",
   blackline: "Blackline (Jeu 3D)",
-  bot: "Bots",
+  bot: "Modèles d'Agents",
   chat: "Discussions",
   cli: "mAI CLI & Commandes",
   coder: "mAI Code (Atelier de code)",

@@ -102,7 +102,7 @@ export const TutorialDataSection: React.FC<TutorialDataSectionProps> = ({
       <div className="p-5 sm:p-6 rounded-3xl bg-zinc-950 border border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
         <div className="text-[11px] text-zinc-500">
           <p className="font-mono">Vibe v0.9.0</p>
-          <p>© 2026 mAI Devs — Tous droits réservés</p>
+          <p>© 2027 mAI Devs — Tous droits réservés</p>
         </div>
         <a
           className="py-2.5 px-5 rounded-2xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-200 hover:text-white hover:bg-zinc-800 transition-all flex items-center gap-2"

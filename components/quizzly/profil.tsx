@@ -6,6 +6,7 @@ import { useState } from "react";
 import { CartePartageDialog } from "@/components/quizzly/carte-partage-dialog";
 import { IconeClasse, IconeLigue, nomLigue } from "@/components/quizzly/icones";
 import { BarreNiveau } from "@/components/quizzly/niveau";
+import { RgpdQuizzlySection } from "@/components/quizzly/rgpd-section";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { StatistiquesQuizzly } from "@/components/quizzly/statistiques";
 import { SuccesQuizzly } from "@/components/quizzly/succes";
@@ -148,11 +149,14 @@ export function ProfilQuizzly() {
                 <h1 className="truncate text-lg font-semibold">
                   {data.displayName}
                 </h1>
-                <InsigneQuizzly id={data.equippedBadge} />
+                <InsigneQuizzly
+                  extraItems={data.customShopItems}
+                  id={data.equippedBadge}
+                />
               </div>
               {data.equippedTitle ? (
                 <p className="mt-0.5 inline-flex rounded-full bg-q-level/12 px-2.5 py-0.5 text-xs font-semibold text-q-level">
-                  {libelleArticle(data.equippedTitle)}
+                  {libelleArticle(data.equippedTitle, data.customShopItems)}
                 </p>
               ) : null}
               <p className="text-sm text-muted-foreground">
@@ -250,7 +254,7 @@ export function ProfilQuizzly() {
                   onClick={() => enregistrer({ equippedFrame: cadre })}
                   type="button"
                 >
-                  {libelleArticle(cadre) ?? cadre}
+                  {libelleArticle(cadre, data.customShopItems) ?? cadre}
                 </button>
               ))}
             </div>
@@ -287,7 +291,7 @@ export function ProfilQuizzly() {
                   onClick={() => enregistrer({ equippedTitle: titre })}
                   type="button"
                 >
-                  {libelleArticle(titre) ?? titre}
+                  {libelleArticle(titre, data.customShopItems) ?? titre}
                 </button>
               ))}
             </div>
@@ -326,13 +330,20 @@ export function ProfilQuizzly() {
                   onClick={() => enregistrer({ equippedBadge: insigne })}
                   type="button"
                 >
-                  <InsigneQuizzly className="p-0.5" id={insigne} />
-                  <span>{libelleArticle(insigne) ?? insigne}</span>
+                  <InsigneQuizzly
+                    className="p-0.5"
+                    extraItems={data.customShopItems}
+                    id={insigne}
+                  />
+                  <span>
+                    {libelleArticle(insigne, data.customShopItems) ?? insigne}
+                  </span>
                 </button>
               ))}
             </div>
           </div>
           {message ? <p className="text-sm">{message}</p> : null}
+          <RgpdQuizzlySection onUpdated={() => void mutate()} />
         </>
       )}
     </section>

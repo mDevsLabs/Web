@@ -14,13 +14,16 @@ export function renderDimensions(width:number,height:number,dpr:number,budget:{p
   const effectiveMode:RenderResolution=budget.mobile&&(mode==='4k'||mode==='8k')?'1080p':mode;
   // `custom` vise une hauteur verticale précise (144p→4K) : le ratio en découle,
   // l'aspect est préservé et le plafond matériel du palier s'applique plus bas.
-  let ratio=effectiveMode==='auto'?Math.min(budget.ratio,density,Math.sqrt(budget.pixels/(w*h))):effectiveMode==='native'?Math.max(1,Math.min(4,Number.isFinite(dpr)?dpr:1)):effectiveMode==='custom'?Math.max(.1,(customHeight>0?customHeight:1080)/h):Math.min(RESOLUTIONS[effectiveMode][0]/w,RESOLUTIONS[effectiveMode][1]/h);
+  const rawRatio=effectiveMode==='auto'?Math.min(budget.ratio,density,Math.sqrt(budget.pixels/(w*h))):effectiveMode==='native'?Math.max(1,Math.min(4,density)):effectiveMode==='custom'?Math.max(.1,(customHeight>0?customHeight:1080)/h):Math.min(RESOLUTIONS[effectiveMode][0]/w,RESOLUTIONS[effectiveMode][1]/h);
+  let ratio=Number.isFinite(rawRatio)&&rawRatio>0?rawRatio:1;
   const requestedWidth=Math.max(1,Math.floor(w*ratio)),requestedHeight=Math.max(1,Math.floor(h*ratio));
   const maxW=Math.max(1,Math.min(7680,limits?.maxTextureSize??7680,limits?.maxRenderbufferSize??7680,limits?.maxViewportWidth??7680));
   const maxH=Math.max(1,Math.min(7680,limits?.maxTextureSize??7680,limits?.maxRenderbufferSize??7680,limits?.maxViewportHeight??7680));
-  const pixelCap=Math.min(7680*4320,budget.explicitMaxPixels??7680*4320);
+  const pixelCap=Math.max(1,Math.min(7680*4320,budget.explicitMaxPixels??7680*4320));
   const hardwareScale=Math.min(1,maxW/requestedWidth,maxH/requestedHeight,Math.sqrt(pixelCap/(requestedWidth*requestedHeight)));
-  ratio*=hardwareScale*Math.max(minScale,Math.min(1,adaptiveScale));
+  const safeMinScale=Math.max(.1,Math.min(1,Number.isFinite(minScale)?minScale:.5));
+  const safeAdaptive=Math.max(safeMinScale,Math.min(1,Number.isFinite(adaptiveScale)?adaptiveScale:1));
+  ratio=Math.max(.1,ratio*hardwareScale*safeAdaptive);
   return {ratio,width:Math.max(1,Math.floor(w*ratio)),height:Math.max(1,Math.floor(h*ratio)),limited:hardwareScale<.9999||effectiveMode!==mode,requestedWidth,requestedHeight};
 }
 export function graphicsPreset(id:string):Partial<Settings>{return {quality:'ultra',renderResolution:id==='uhd'?'8k':id==='4k'?'4k':'auto',adaptive:false};}

@@ -1,4 +1,4 @@
-import { getMaiCodeApiBase } from "./api-base.js"
+import { getMaiCodeApiBase, getMaiCodeApiBaseCandidates } from "./api-base.js"
 import {
   DEFAULT_MAI_SYNC_CACHE_TTL_MS,
   FAST_MAI_STALE_REFRESH_TIMEOUT_MS,
@@ -17,6 +17,7 @@ import {
   MAI_CODE_SKILL_TEMPLATES,
 } from "./catalog.generated.js"
 import type { FetchLike } from "./models.js"
+import { mergeSkillsSnapshotWithLocal } from "./local-skills.js"
 import { readSessionTokenFromHandoff } from "./session-token.js"
 import { MaiAuthClient } from "./store.js"
 
@@ -68,11 +69,32 @@ export interface MaiSyncBundle {
   readonly syncedAt: string
 }
 
+export type CodeSyncMode = "agent" | "plan"
+
 export interface MaiSyncRequestOptions {
   readonly apiBase?: string
+  readonly env?: Record<string, string | undefined>
   readonly fetchImpl?: FetchLike
+  readonly mode?: CodeSyncMode
   readonly signal?: AbortSignal
   readonly timeoutMs?: number
+}
+
+let pendingSyncRefresh = false
+
+/**
+ * Signale au prochain démarrage de `MaiSyncPlugin` (notamment après `location.reload`)
+ * qu'il doit rafraîchir le bundle distant au lieu de lire un cache récent,
+ * tout en conservant le repli hors-ligne si l'appel échoue.
+ */
+export function requestMaiSyncRefresh(): void {
+  pendingSyncRefresh = true
+}
+
+export function consumeMaiSyncRefreshRequest(): boolean {
+  const requested = pendingSyncRefresh
+  pendingSyncRefresh = false
+  return requested
 }
 
 export interface MaiPluginCategory {
@@ -276,33 +298,13 @@ export type MaiApiResult<T> =
   | { readonly ok: true; readonly status: number; readonly data: T }
   | { readonly ok: false; readonly status: number; readonly requiresRelogin?: boolean; readonly error: string }
 
-/**
- * Exécute une requête JSON authentifiée vers les endpoints `/api/code/*` d'mAI Web.
- */
-async function requestMaiCodeJson<T>(
-  token: string,
+async function requestMaiCodeJsonSingle<T>(
+  base: string,
+  trimmedToken: string,
   path: string,
   init: RequestInit = {},
   options?: MaiSyncRequestOptions,
 ): Promise<MaiApiResult<T>> {
-  const trimmedToken = token.trim()
-  if (!trimmedToken) {
-    return {
-      ok: false,
-      status: 401,
-      requiresRelogin: true,
-      error: "Aucun jeton mAI actif.",
-    }
-  }
-  if (isMaiOffline()) {
-    return {
-      ok: false,
-      status: 503,
-      error: "Mode hors ligne activé (MAI_CODE_OFFLINE).",
-    }
-  }
-
-  const base = (options?.apiBase ?? getMaiCodeApiBase()).replace(/\/+$/, "")
   const fetcher = options?.fetchImpl ?? globalThis.fetch
   const timeoutMs = options?.timeoutMs ?? 12_000
   const controller = new AbortController()
@@ -379,6 +381,59 @@ async function requestMaiCodeJson<T>(
   }
 }
 
+/**
+ * Exécute une requête JSON authentifiée vers les endpoints `/api/code/*` d'mAI Web.
+ * En mode développement local, tente automatiquement le repli entre la base par défaut
+ * et le serveur Next.js local si le premier répond en 5xx, 404 ou erreur réseau.
+ */
+async function requestMaiCodeJson<T>(
+  token: string,
+  path: string,
+  init: RequestInit = {},
+  options?: MaiSyncRequestOptions,
+): Promise<MaiApiResult<T>> {
+  const trimmedToken = token.trim()
+  if (!trimmedToken) {
+    return {
+      ok: false,
+      status: 401,
+      requiresRelogin: true,
+      error: "Aucun jeton mAI actif.",
+    }
+  }
+  const env = options?.env ?? process.env
+  if (isMaiOffline(env)) {
+    return {
+      ok: false,
+      status: 503,
+      error: "Mode hors ligne activé (MAI_CODE_OFFLINE).",
+    }
+  }
+
+  const candidates = getMaiCodeApiBaseCandidates(env, options?.apiBase)
+  let lastResult: MaiApiResult<T> | undefined
+  for (let i = 0; i < candidates.length; i += 1) {
+    const base = candidates[i]
+    if (!base) continue
+    const result = await requestMaiCodeJsonSingle<T>(base, trimmedToken, path, init, {
+      ...options,
+      timeoutMs: options?.timeoutMs ?? (i > 0 ? 3_000 : 12_000),
+    })
+    if (result.ok) return result
+    lastResult = result
+    const canFallback = result.status >= 500 || result.status === 404
+    if (!canFallback) return result
+  }
+
+  return (
+    lastResult ?? {
+      ok: false,
+      status: 503,
+      error: "Serveur mAI injoignable.",
+    }
+  )
+}
+
 const TIER_ORDER: Record<string, number> = {
   free: 0,
   gratuit: 0,
@@ -392,11 +447,23 @@ function tierRank(tier: string | null | undefined): number {
   return TIER_ORDER[key] ?? 0
 }
 
+function normalizeSyncMode(mode: CodeSyncMode | undefined): CodeSyncMode | undefined {
+  if (mode === "plan") return "plan"
+  if (mode === "agent") return "agent"
+  return undefined
+}
+
+function syncCacheKind(mode: CodeSyncMode | undefined): "sync" | "sync-plan" {
+  return mode === "plan" ? "sync-plan" : "sync"
+}
+
 export function readCachedSyncBundle(token?: string, options?: MaiSyncRequestOptions): MaiSyncBundle | null {
   if (!token?.trim()) return null
   const base = (options?.apiBase ?? getMaiCodeApiBase()).replace(/\/+$/, "")
-  const cacheKey = buildMaiCacheKey(base, token.trim())
-  const entry = readMaiCacheEntry<MaiSyncBundle>("sync", cacheKey, DEFAULT_MAI_SYNC_CACHE_TTL_MS * 12)
+  const mode = normalizeSyncMode(options?.mode)
+  const kind = syncCacheKind(mode)
+  const cacheKey = buildMaiCacheKey(base, token.trim(), mode)
+  const entry = readMaiCacheEntry<MaiSyncBundle>(kind, cacheKey, DEFAULT_MAI_SYNC_CACHE_TTL_MS * 12)
   return entry && isSyncBundle(entry.value) ? entry.value : null
 }
 
@@ -561,21 +628,23 @@ export function buildFallbackSkillsSnapshot(params?: {
     }
   })
 
-  return {
+  return mergeSkillsSnapshotWithLocal({
     categories: MAI_CODE_SKILL_CATEGORIES,
     personal: [],
     templates,
     ...(params?.fallback ? { fallback: true } : {}),
     ...(params?.fallbackReason ? { fallbackReason: params.fallbackReason } : {}),
-  }
+  })
 }
 
 export function invalidateMaiSyncCache(token: string, options?: MaiSyncRequestOptions): void {
   const trimmedToken = token.trim()
   if (!trimmedToken) return
   const base = (options?.apiBase ?? getMaiCodeApiBase()).replace(/\/+$/, "")
-  const cacheKey = buildMaiCacheKey(base, trimmedToken)
-  deleteMaiCacheEntry("sync", cacheKey, { env: process.env })
+  const cacheOptions = { env: options?.env ?? process.env }
+  deleteMaiCacheEntry("sync", buildMaiCacheKey(base, trimmedToken), cacheOptions)
+  deleteMaiCacheEntry("sync", buildMaiCacheKey(base, trimmedToken, "agent"), cacheOptions)
+  deleteMaiCacheEntry("sync-plan", buildMaiCacheKey(base, trimmedToken, "plan"), cacheOptions)
 }
 
 export async function fetchMaiPlugins(
@@ -775,6 +844,12 @@ export async function fetchMaiSkills(
       }),
     }
   }
+  if (res.ok) {
+    return {
+      ...res,
+      data: mergeSkillsSnapshotWithLocal(res.data, { env: options?.env }),
+    }
+  }
   return res
 }
 
@@ -929,6 +1004,7 @@ export async function fetchMaiSync(
   options?: {
     readonly apiBase?: string
     readonly fetchImpl?: FetchLike
+    readonly mode?: CodeSyncMode
     readonly signal?: AbortSignal
     readonly timeoutMs?: number
     readonly env?: Record<string, string | undefined>
@@ -949,6 +1025,8 @@ export async function fetchMaiSync(
 
   const env = options?.env ?? process.env
   const base = (options?.apiBase ?? getMaiCodeApiBase(env)).replace(/\/+$/, "")
+  const mode = normalizeSyncMode(options?.mode)
+  const cacheKind = syncCacheKind(mode)
   const cacheEnabled = Boolean(options?.cache)
   const cacheOpts = typeof options?.cache === "object" ? options.cache : undefined
   const ttlMs = cacheOpts?.ttlMs ?? DEFAULT_MAI_SYNC_CACHE_TTL_MS
@@ -956,8 +1034,8 @@ export async function fetchMaiSync(
     cacheFilePath: cacheOpts?.filePath,
     env,
   }
-  const cacheKey = cacheEnabled ? buildMaiCacheKey(base, trimmedToken) : ""
-  const cachedRaw = cacheEnabled ? readMaiCacheEntry<MaiSyncBundle>("sync", cacheKey, ttlMs, cacheLocation) : null
+  const cacheKey = cacheEnabled ? buildMaiCacheKey(base, trimmedToken, mode) : ""
+  const cachedRaw = cacheEnabled ? readMaiCacheEntry<MaiSyncBundle>(cacheKind, cacheKey, ttlMs, cacheLocation) : null
   const cached = cachedRaw && isSyncBundle(cachedRaw.value) ? cachedRaw : null
 
   const offlineOnly = Boolean(options?.offline) || isMaiOffline(env)
@@ -979,8 +1057,10 @@ export async function fetchMaiSync(
   const onAbort = () => controller.abort()
   options?.signal?.addEventListener("abort", onAbort, { once: true })
 
+  const endpoint = mode ? `${base}/sync?mode=${mode}` : `${base}/sync`
+
   try {
-    const response = await fetcher(`${base}/sync`, {
+    const response = await fetcher(endpoint, {
       method: "GET",
       headers: {
         Accept: "application/json",
@@ -991,7 +1071,7 @@ export async function fetchMaiSync(
 
     if (response.status === 401 || response.status === 403) {
       if (cacheEnabled) {
-        deleteMaiCacheEntry("sync", cacheKey, cacheLocation)
+        deleteMaiCacheEntry(cacheKind, cacheKey, cacheLocation)
       }
       return { ok: false, requiresRelogin: true, error: `HTTP ${response.status}` }
     }
@@ -1011,7 +1091,7 @@ export async function fetchMaiSync(
     }
 
     if (cacheEnabled) {
-      writeMaiCacheEntry("sync", cacheKey, payload, cacheLocation)
+      writeMaiCacheEntry(cacheKind, cacheKey, payload, cacheLocation)
     }
     return { ok: true, bundle: payload }
   } catch (error) {

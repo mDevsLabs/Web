@@ -1,6 +1,5 @@
 import { describe, expect } from "bun:test"
 import { Effect, Layer } from "effect"
-import { LanguageModel } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
 import { TestLLM } from "@mdevs/mai-ai/testing"
 import { Agent } from "@mdevs/mai-core/agent"
@@ -23,8 +22,9 @@ import { offlineModels } from "./fixture/models"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
 import { executeTool, toolIdentity } from "./lib/tool"
+import { languageModel } from "../../ai/test/lib/model"
 
-const llmLayer = TestLLM.testLayer({ fallback: TestLLM.text("Review complete", "review") })
+const llmLayer = TestLLM.layer({ fallback: TestLLM.text("Review complete", "review") })
 const it = testEffect(
   Layer.merge(
     llmLayer,
@@ -39,7 +39,7 @@ const it = testEffect(
           resolve: () =>
             Effect.succeed(
               SessionRunnerModel.resolved(
-                LanguageModel.make({
+                languageModel({
                   id: "review",
                   provider: "test",
                   api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),

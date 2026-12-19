@@ -67,27 +67,6 @@ export function runCacheAnalysis(baseDir = process.cwd()): AnalyzerResult {
         title: "Route de catalogue sans en-tête de cache",
       });
     }
-
-    // Détection d'appel upstream sans revalidation
-    if (
-      content.includes("upstreamJson") &&
-      !content.includes("revalidate") &&
-      !content.includes("cache:")
-    ) {
-      // Info warning
-      issues.push({
-        category: "cache",
-        file: relativePath,
-        id: `upstream-without-cache-opts-${relativePath}`,
-        message:
-          "Un appel upstreamJson est exécuté sans spécifier d'options de cache (revalidate ou cache: 'no-store').",
-        priority: "P2",
-        recommendation:
-          "Spécifier explicitement les options `next: { revalidate: ... }` si les données sont réutilisables.",
-        severity: "info",
-        title: "Appel amont sans politique explicite de cache",
-      });
-    }
   }
 
   return {

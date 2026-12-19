@@ -23,7 +23,7 @@ export function RequestResponsePanel({
     <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
-          <Terminal className="w-5 h-5 text-indigo-600" />
+          <Terminal className="w-5 h-5 text-zinc-900" />
           <h3 className="text-base font-bold text-slate-900">Résultat de la réponse</h3>
         </div>
         {status !== null && (
@@ -62,7 +62,7 @@ export function RequestResponsePanel({
             </button>
             <button
               onClick={onExport}
-              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-lg transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-800 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Exporter (.json)</span>
@@ -73,7 +73,7 @@ export function RequestResponsePanel({
         <div className="py-12 text-center text-slate-400 space-y-2 border-2 border-dashed border-slate-200 rounded-xl">
           <Sparkles className="w-8 h-8 mx-auto text-slate-300" />
           <p className="text-xs font-medium">
-            Cliquez sur &quot;Exécuter la requête sur Val Town&quot; pour afficher les données de réponse en temps réel.
+            Cliquez sur &quot;Exécuter la requête&quot; pour afficher les données de réponse en temps réel.
           </p>
         </div>
       )}

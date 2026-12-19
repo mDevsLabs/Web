@@ -1,2763 +1,2785 @@
 {
+  "flashcards": [
+    {
+      "answer": "Texte bref et unité d'action / Intrigue souvent resserrée",
+      "hint": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
+      "id": "4e-francais-01-fc-1",
+      "question": "Quels éléments caractérisent la nouvelle ?"
+    },
+    {
+      "answer": "Peur ou étonnement / Un mode d'emploi",
+      "hint": "Le genre joue sur l'inquiétude et la surprise.",
+      "id": "4e-francais-01-fc-2",
+      "question": "Le fantastique provoque surtout…"
+    },
+    {
+      "answer": "Dans un cadre quotidien / Dans le colophon",
+      "hint": "Le contraste avec le banal produit l'effet fantastique.",
+      "id": "4e-francais-01-fc-3",
+      "question": "L'étrange apparaît le plus souvent…"
+    },
+    {
+      "answer": "Une hésitation entre explications / Une certitude immédiate",
+      "hint": "Le doute entre réel et surnaturel fonde le fantastique.",
+      "id": "4e-francais-01-fc-4",
+      "question": "Selon Todorov, le fantastique suppose…"
+    }
+  ],
   "id": "4e-francais-01",
-  "year": "4e",
-  "subject": "francais",
-  "title": "La nouvelle",
   "order": 1,
+  "subject": "francais",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Utiliser l'imparfait pour une action soudaine ou brève dans un récit au passé.",
+      "Confondre les terminaisons de l'imparfait (-ait) et du passé simple (-a, -it)."
+    ],
+    "formulaOrRule": "Imparfait = Description / Arrière-plan | Passé Simple = Action soudaine / Premier plan",
+    "keyPoints": [
+      "L'imparfait exprime une action non délimitée dans le temps, une habitude, ou une description de décor.",
+      "Le passé simple exprime une action ponctuelle, achevée, qui fait progresser la chronologie de l'histoire.",
+      "Le plus-que-parfait indique une action antérieure à une autre action passée."
+    ],
+    "mnemonic": "Imparfait = Décor qui dure ; Passé simple = Coup de théâtre !",
+    "summary": "Dans un récit au passé, l'alternance entre l'imparfait et le passé simple structure la dynamique narrative et la mise en relief des événements.",
+    "title": "Temps du récit : Imparfait et Passé Simple"
+  },
+  "title": "La nouvelle",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Le fantastique",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "La nouvelle fantastique",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La nouvelle fantastique"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Todorov et l'hésitation",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Todorov et l'hésitation"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "L'intrusion de l'étrange",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "L'intrusion de l'étrange"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Peur et suggestion",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Peur et suggestion"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Maupassant et Le Horla",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Maupassant et Le Horla"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Atmosphère et cadre",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Atmosphère et cadre"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Narration et point de vue",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Narration et point de vue"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Figures de style",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Le merveilleux diffère du fantastique car…",
               "options": [
                 "Le surnaturel est accepté",
                 "Il n'y a jamais de récit",
                 "Il est une fiche technique",
                 "Il interdit tout personnage"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dans le merveilleux, l'extraordinaire ne surprend plus."
+              "question": "Le merveilleux diffère du fantastique car…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Figures de style"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Contes et merveilleux",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Je subjectivise la perception de l'étrange.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un narrateur à la première personne…",
               "options": [
                 "Rend le témoin proche du lecteur",
                 "Efface les émotions",
                 "Remplace le titre",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Je subjectivise la perception de l'étrange."
+              "question": "Un narrateur à la première personne…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Contes et merveilleux"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Révision : le fantastique",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La fin peut confirmer ou entretenir l'hésitation.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La chute d'une nouvelle fantastique…",
               "options": [
                 "Concentre souvent l'effet final",
                 "Ouvre toujours un tome II",
                 "Supprime le doute",
                 "Est une table des matières"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La fin peut confirmer ou entretenir l'hésitation."
+              "question": "La chute d'une nouvelle fantastique…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'ambiguïté nourrit le fantastique.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un bruit inexpliqué peut…",
               "options": [
                 "Maintenir le doute",
                 "Prouver toujours un dragon",
                 "Remplacer le style",
                 "Être un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'ambiguïté nourrit le fantastique."
+              "question": "Un bruit inexpliqué peut…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le XIXe siècle voit le fantastique…",
               "options": [
                 "Dans des cadres modernes",
                 "Uniquement au Moyen Âge",
                 "Dans les notices",
                 "Sans auteurs"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maupassant ou Mérimée ancrent l'étrange dans leur époque."
+              "question": "Le XIXe siècle voit le fantastique…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Quels éléments caractérisent la nouvelle ?",
               "options": [
                 "Texte bref et unité d'action",
                 "Intrigue souvent resserrée",
                 "Obligation de dix volumes",
                 "Absence de personnages"
               ],
-              "correctAnswers": [0],
-              "explanation": "La nouvelle se distingue par sa concision et une intrigue concentrée."
+              "question": "Quels éléments caractérisent la nouvelle ?",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le genre joue sur l'inquiétude et la surprise.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le fantastique provoque surtout…",
               "options": [
                 "Peur ou étonnement",
                 "Un mode d'emploi",
                 "Une liste de dates",
                 "Un index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le genre joue sur l'inquiétude et la surprise."
+              "question": "Le fantastique provoque surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le contraste avec le banal produit l'effet fantastique.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L'étrange apparaît le plus souvent…",
               "options": [
                 "Dans un cadre quotidien",
                 "Dans le colophon",
                 "Dans la marge commerciale",
                 "Hors du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le contraste avec le banal produit l'effet fantastique."
+              "question": "L'étrange apparaît le plus souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le doute entre réel et surnaturel fonde le fantastique.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Selon Todorov, le fantastique suppose…",
               "options": [
                 "Une hésitation entre explications",
                 "Une certitude immédiate",
                 "L'absence de récit",
                 "Uniquement le rire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le doute entre réel et surnaturel fonde le fantastique."
+              "question": "Selon Todorov, le fantastique suppose…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le Horla met en scène une présence invisible.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Maupassant explore le fantastique notamment dans…",
               "options": [
                 "Le Horla",
                 "Un dictionnaire",
                 "Un atlas",
                 "Un prospectus"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le Horla met en scène une présence invisible."
+              "question": "Maupassant explore le fantastique notamment dans…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Montrer moins pour faire peur davantage.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La suggestion sert à…",
               "options": [
                 "Laisser le lecteur imaginer",
                 "Compter les pages",
                 "Remplacer l'intrigue",
                 "Supprimer le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Montrer moins pour faire peur davantage."
+              "question": "La suggestion sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Cadre et ambiance préparent l'effet fantastique.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Une atmosphère oppressante renforce…",
               "options": [
                 "La tension",
                 "Le prix du livre",
                 "La pagination",
                 "L'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre et ambiance préparent l'effet fantastique."
+              "question": "Une atmosphère oppressante renforce…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Révision : le fantastique"
         }
-      ]
+      ],
+      "title": "Le fantastique"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Le réalisme",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "La nouvelle réaliste",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "La nouvelle réaliste"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Observation et description",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Observation et description"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Flaubert et le style",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Flaubert et le style"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Maupassant conteur",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Maupassant conteur"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Personnages et milieu",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Personnages et milieu"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Ironie et dénonciation",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ironie et dénonciation"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Zola et le naturalisme",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Zola et le naturalisme"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Registres et langue",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Observer un lieu ou un geste rend le récit crédible.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "La description réaliste sert à…",
               "options": [
                 "Ancrer le récit dans le concret",
                 "Remplacer les personnages",
                 "Supprimer le plot",
                 "Lister l'ISBN"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Observer un lieu ou un geste rend le récit crédible."
+              "question": "La description réaliste sert à…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Registres et langue"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Nouvelle et roman",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le niveau de langue renseigne sur le personnage.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Un registre familier dans le dialogue…",
               "options": [
                 "Caractérise le locuteur",
                 "Est toujours une faute",
                 "Remplace l'intrigue",
                 "Est le titre"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le niveau de langue renseigne sur le personnage."
+              "question": "Un registre familier dans le dialogue…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le format court limite les digressions.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Nouvelle et roman"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Fantastique et réalisme",
           "questions": [
             {
+              "correctAnswers": [0, 1],
+              "explanation": "Le format court limite les digressions.",
               "id": "q1",
-              "type": "multiple_choice",
-              "question": "Par rapport au roman, la nouvelle réaliste…",
               "options": [
                 "Condense l'action",
                 "Doit faire mille pages",
                 "Interdit les dialogues",
                 "N'a pas de thème"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Le format court limite les digressions."
+              "question": "Par rapport au roman, la nouvelle réaliste…",
+              "type": "multiple_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les écrivains veulent représenter le monde tel qu'il est.",
               "id": "q2",
-              "type": "single_choice",
-              "question": "Le réalisme au XIXe siècle…",
               "options": [
                 "Répond à une envie de vérité sociale",
                 "Ignore la société",
                 "N'a pas d'auteurs",
                 "Est un sommaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les écrivains veulent représenter le monde tel qu'il est."
+              "question": "Le réalisme au XIXe siècle…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Les deux modes enrichissent le récit court.",
               "id": "q3",
-              "type": "single_choice",
-              "question": "Fantastique et réalisme au XIXe…",
               "options": [
                 "Coexistent dans la nouvelle",
                 "Sont strictement impossibles",
                 "Sont identiques",
                 "Ne touchent pas la littérature"
               ],
-              "correctAnswers": [0],
-              "explanation": "Les deux modes enrichissent le récit court."
+              "question": "Fantastique et réalisme au XIXe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme s'attache au réel social observable.",
               "id": "q4",
-              "type": "single_choice",
-              "question": "La nouvelle réaliste décrit surtout…",
               "options": [
                 "Mœurs et situations concrètes",
                 "Uniquement des créatures",
                 "Des modes d'emploi",
                 "Des catalogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme s'attache au réel social observable."
+              "question": "La nouvelle réaliste décrit surtout…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Il vise une écriture rigoureuse du réel.",
               "id": "q5",
-              "type": "single_choice",
-              "question": "Flaubert recherche un style…",
               "options": [
                 "Précis et travaillé",
                 "Vide de sens",
                 "Sans mots",
                 "Aléatoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il vise une écriture rigoureuse du réel."
+              "question": "Flaubert recherche un style…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "La fin surprend ou ironise souvent.",
               "id": "q6",
-              "type": "single_choice",
-              "question": "Maupassant est célèbre pour…",
               "options": [
                 "Ses chutes de nouvelles",
                 "L'absence d'intrigue",
                 "Les index",
                 "Les couvertures seules"
               ],
-              "correctAnswers": [0],
-              "explanation": "La fin surprend ou ironise souvent."
+              "question": "Maupassant est célèbre pour…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "L'écrivain regarde la société de son temps.",
               "id": "q7",
-              "type": "single_choice",
-              "question": "Le réalisme observe…",
               "options": [
                 "Comportements et milieux",
                 "Uniquement la reliure",
                 "Le grammage",
                 "Le code-barres"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'écrivain regarde la société de son temps."
+              "question": "Le réalisme observe…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Profession et classe influencent le personnage.",
               "id": "q8",
-              "type": "single_choice",
-              "question": "Un personnage réaliste est souvent…",
               "options": [
                 "Marqué par sa condition sociale",
                 "Sans langage",
                 "Sans nom",
                 "Hors récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profession et classe influencent le personnage."
+              "question": "Un personnage réaliste est souvent…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Le réalisme dénonce parfois avec ironie.",
               "id": "q9",
-              "type": "single_choice",
-              "question": "L'ironie permet…",
               "options": [
                 "De critiquer en distanciation",
                 "De compter les mots",
                 "D'effacer le sujet",
                 "De supprimer la lecture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le réalisme dénonce parfois avec ironie."
+              "question": "L'ironie permet…",
+              "type": "single_choice"
             },
             {
+              "correctAnswers": [0],
+              "explanation": "Determinisme et milieu y sont accentués.",
               "id": "q10",
-              "type": "single_choice",
-              "question": "Zola oriente le réalisme vers…",
               "options": [
                 "Le naturalisme",
                 "Le conte merveilleux",
                 "Le dictionnaire",
                 "Le colophon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Determinisme et milieu y sont accentués."
+              "question": "Zola oriente le réalisme vers…",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fantastique et réalisme"
         }
-      ]
+      ],
+      "title": "Le réalisme"
     }
-  ]
+  ],
+  "year": "4e"
 }

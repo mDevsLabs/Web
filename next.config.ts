@@ -263,9 +263,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Aligné sur l'`img-src` de la CSP : les deux listes sont construites par
     // `lib/security/image-hosts.ts`, avec un `pathname` borné pour chaque hôte.
-    remotePatterns: buildImageRemotePatterns(
-      process.env.NEXT_PUBLIC_MAI_API_URL
-    ),
+    remotePatterns: buildImageRemotePatterns(),
   },
   logging: {
     fetches: {
@@ -298,11 +296,13 @@ const nextConfig: NextConfig = {
   // Sans ces entrées, un build tracé (standalone) les oublierait et les
   // pages seraient vides. Les clés sont triées : Biome l'exige.
   outputFileTracingIncludes: {
+    "/api/site/search": ["./apps/site/docs/**/*"],
     "/changelog": ["./CHANGELOG.md"],
     "/site": ["./apps/site/docs/news/**"],
     "/site/changelog": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
     "/site/changelog/mai": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
     "/site/changelog/msearch": ["./apps/site/docs/*/changelog/CHANGELOG.md"],
+    "/site/docs": ["./apps/site/docs/documentation/**/*"],
     // Fiches des modèles (lib/site/models.ts), lues à l'exécution.
     "/site/models": ["./apps/site/docs/*/README.md"],
     "/site/models/[id]": ["./apps/site/docs/*/README.md"],

@@ -24,6 +24,7 @@ import { VideoGeneration } from "@mdevs/mai-core/video-generation"
 import { Worktree } from "@mdevs/mai-core/worktree"
 import { Session } from "@mdevs/mai-core/session"
 import { Instance } from "@mdevs/mai-core/instance/service"
+import { SessionAsset } from "@mdevs/mai-core/session/asset"
 import { SessionTransfer } from "@mdevs/mai-core/session/transfer"
 import { InstructionEntry } from "@mdevs/mai-core/session/instruction-entry"
 import { ShellSelect } from "@mdevs/mai-core/shell/select"
@@ -101,6 +102,7 @@ const applicationServiceNodes = [
   Session.node,
   Instance.node,
   SessionTransfer.node,
+  SessionAsset.node,
   InstructionEntry.node,
   SdkPlugins.node,
   PluginUpdate.node,

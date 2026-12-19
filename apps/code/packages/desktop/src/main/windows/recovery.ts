@@ -139,13 +139,29 @@ export const windowRecovery = Effect.gen(function* () {
     })
     win.once("closed", () => recovery.dispatch({ type: "window.closed" }))
     win.webContents.on("console-message", (event) => {
-      if (event.message.toLowerCase().includes("terminal") || event.sourceId.toLowerCase().includes("terminal")) {
+      const isTerminal =
+        event.message.toLowerCase().includes("terminal") || event.sourceId.toLowerCase().includes("terminal")
+      if (isTerminal) {
         runFork(
           scoped(
             "pty",
             Effect.logInfo("console", {
               window: name,
               level: event.level,
+              message: event.message,
+              line: event.lineNumber,
+              sourceId: event.sourceId,
+            }),
+          ),
+        )
+        return
+      }
+      if (event.level === "error") {
+        runFork(
+          scoped(
+            "window",
+            Effect.logError("renderer console error", {
+              window: name,
               message: event.message,
               line: event.lineNumber,
               sourceId: event.sourceId,

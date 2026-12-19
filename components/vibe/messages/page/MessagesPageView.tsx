@@ -1,4 +1,9 @@
-import { MailIcon as Mail } from "@mdevs/icons";
+import { MessageCircleIcon as MessageCircle } from "@mdevs/icons";
+import {
+  computeMessageGroupPosition,
+  formatCenteredTimestamp,
+  shouldShowCenteredTimestamp,
+} from "@/components/common/message-bubble";
 import { htmlToPlainText } from "@/components/vibe/common/RichContent";
 import {
   ConversationHeader,
@@ -305,7 +310,7 @@ export function MessagesPageView({ page }: { page: MessagesPageState }) {
 
             {/* Fil de messages */}
             <div
-              className="vibe-chat-thread relative flex-1 p-4 space-y-3 overflow-y-auto"
+              className="vibe-chat-thread relative flex-1 p-4 space-y-0.5 overflow-y-auto"
               onScroll={handleThreadScroll}
               ref={threadRef}
               style={{
@@ -382,68 +387,99 @@ export function MessagesPageView({ page }: { page: MessagesPageState }) {
                 </p>
               )}
 
-              {messages.map((m) => (
-                <MessageItem
-                  actionMenuFor={actionMenuFor}
-                  animationsEnabled={animationsEnabled}
-                  convSearchOpen={convSearchOpen}
-                  convSearchQuery={convSearchQuery}
-                  currentTimestamp={currentTimestamp}
-                  currentUser={user}
-                  firstUnreadId={firstUnreadId}
-                  formatTime={formatTime}
-                  highlightedMessageId={highlightedMessageId}
-                  isGroupConv={isGroupConv}
-                  key={m.id}
-                  message={m}
-                  messageBubbleShape={messageBubbleShape}
-                  messageBubbleTheme={messageBubbleTheme}
-                  onCloseActionMenu={() => setActionMenuFor(null)}
-                  onCopyMessage={handleCopyMessage}
-                  onCopyMessageLink={handleCopyMessageLink}
-                  onDeleteMessage={handleDeleteMessage}
-                  onEditMessage={(msg) => {
-                    setEditingMessage(msg);
-                    setActionMenuFor(null);
-                    requestAnimationFrame(() => {
-                      richInputRef.current?.setHTML(msg.content);
-                      richInputRef.current?.focus();
-                    });
-                  }}
-                  onForward={(msg) => {
-                    setForwardingMessage(msg);
-                    setActionMenuFor(null);
-                  }}
-                  onHideMessage={handleHideMessage}
-                  onOpenInfoModal={(msg) => {
-                    setInfoModalMessage(msg);
-                    setActionMenuFor(null);
-                  }}
-                  onReplyTo={(msg) => {
-                    setReplyTo(msg);
-                    setActionMenuFor(null);
-                  }}
-                  onSetRef={(id, el) => {
-                    if (el) messageRefs.current.set(id, el);
-                    else messageRefs.current.delete(id);
-                  }}
-                  onToggleActionMenu={(id) => {
-                    setTranslatePickerFor(null);
-                    setActionMenuFor(actionMenuFor === id ? null : id);
-                  }}
-                  onTogglePin={handleTogglePin}
-                  onToggleReaction={handleToggleReaction}
-                  onToggleTranslatePicker={(id) =>
-                    setTranslatePickerFor(translatePickerFor === id ? null : id)
-                  }
-                  onTranslateMessage={handleTranslateMessage}
-                  pinnedMessages={pinnedMessages}
-                  translateLang={translateLang}
-                  translatePickerFor={translatePickerFor}
-                  translatingIds={translatingIds}
-                  translations={translations}
-                />
-              ))}
+              {(() => {
+                const groupable = messages.map((msg) => ({
+                  authorKey: String(msg.sender_id ?? msg.sender_username ?? ""),
+                  createdAt: msg.created_at,
+                }));
+                return messages.map((m, index) => {
+                  const prevMessage = index > 0 ? messages[index - 1] : null;
+                  const showTimestamp = shouldShowCenteredTimestamp(
+                    prevMessage?.created_at,
+                    m.created_at
+                  );
+                  const groupPosition = computeMessageGroupPosition(
+                    groupable,
+                    index
+                  );
+                  return (
+                    <div key={m.id}>
+                      {showTimestamp && (
+                        <div className="flex justify-center pt-3 pb-2">
+                          <span className="text-[11px] font-medium text-zinc-500">
+                            {formatCenteredTimestamp(
+                              m.created_at,
+                              currentTimestamp
+                            )}
+                          </span>
+                        </div>
+                      )}
+                      <MessageItem
+                        actionMenuFor={actionMenuFor}
+                        animationsEnabled={animationsEnabled}
+                        convSearchOpen={convSearchOpen}
+                        convSearchQuery={convSearchQuery}
+                        currentTimestamp={currentTimestamp}
+                        currentUser={user}
+                        firstUnreadId={firstUnreadId}
+                        formatTime={formatTime}
+                        groupPosition={groupPosition}
+                        highlightedMessageId={highlightedMessageId}
+                        isGroupConv={isGroupConv}
+                        message={m}
+                        messageBubbleShape={messageBubbleShape}
+                        messageBubbleTheme={messageBubbleTheme}
+                        onCloseActionMenu={() => setActionMenuFor(null)}
+                        onCopyMessage={handleCopyMessage}
+                        onCopyMessageLink={handleCopyMessageLink}
+                        onDeleteMessage={handleDeleteMessage}
+                        onEditMessage={(msg) => {
+                          setEditingMessage(msg);
+                          setActionMenuFor(null);
+                          requestAnimationFrame(() => {
+                            richInputRef.current?.setHTML(msg.content);
+                            richInputRef.current?.focus();
+                          });
+                        }}
+                        onForward={(msg) => {
+                          setForwardingMessage(msg);
+                          setActionMenuFor(null);
+                        }}
+                        onHideMessage={handleHideMessage}
+                        onOpenInfoModal={(msg) => {
+                          setInfoModalMessage(msg);
+                          setActionMenuFor(null);
+                        }}
+                        onReplyTo={(msg) => {
+                          setReplyTo(msg);
+                          setActionMenuFor(null);
+                        }}
+                        onSetRef={(id, el) => {
+                          if (el) messageRefs.current.set(id, el);
+                          else messageRefs.current.delete(id);
+                        }}
+                        onToggleActionMenu={(id) => {
+                          setTranslatePickerFor(null);
+                          setActionMenuFor(actionMenuFor === id ? null : id);
+                        }}
+                        onTogglePin={handleTogglePin}
+                        onToggleReaction={handleToggleReaction}
+                        onToggleTranslatePicker={(id) =>
+                          setTranslatePickerFor(
+                            translatePickerFor === id ? null : id
+                          )
+                        }
+                        onTranslateMessage={handleTranslateMessage}
+                        pinnedMessages={pinnedMessages}
+                        translateLang={translateLang}
+                        translatePickerFor={translatePickerFor}
+                        translatingIds={translatingIds}
+                        translations={translations}
+                      />
+                    </div>
+                  );
+                });
+              })()}
               <div ref={messagesEndRef} />
 
               {/* Bouton flottant « ↓ N non lus » */}
@@ -588,7 +624,7 @@ export function MessagesPageView({ page }: { page: MessagesPageState }) {
           </>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-zinc-500 space-y-3">
-            <Mail className="w-12 h-12 text-zinc-300 vibe-dark:text-zinc-800" />
+            <MessageCircle className="w-12 h-12 text-zinc-300 vibe-dark:text-zinc-800" />
             <h3 className="text-sm font-bold text-black vibe-dark:text-white">
               Sélectionnez une conversation
             </h3>

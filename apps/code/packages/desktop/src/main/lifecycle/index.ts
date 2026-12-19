@@ -177,7 +177,17 @@ const runtime = Layer.effect(
 
     const willQuit = () => driver.dispatch({ type: "will.quit" })
 
+    let gpuCrashCount = 0
     const childProcessGone = (_event: Event, details: Electron.Details) => {
+      if (details.type === "GPU") {
+        gpuCrashCount += 1
+        runFork(scoped("window", Effect.logError("GPU child process gone", { gpuCrashCount, details })))
+        if (gpuCrashCount === 1 && details.reason !== "clean-exit" && !process.env.MAI_DISABLE_GPU) {
+          // Persiste le drapeau pour le processus courant et un éventuel relancement logiciel.
+          process.env.MAI_DISABLE_GPU = "1"
+        }
+        return
+      }
       runFork(scoped("utility", Effect.logError("child process gone", { details })))
     }
 

@@ -4,22 +4,22 @@ import betterOfficeNotice from "./betteroffice-notice.txt?raw"
 import { crates, crateTexts } from "./crates"
 
 /**
- * Notices logicielles tiers livrées avec mAI Code conformément aux exigences
+ * Notices logicielles tiers livrées avec mAICLI conformément aux exigences
  * d'attribution des licences open source (MIT, ISC, Apache 2.0).
  */
 export const notices = [
   {
-    name: "mAI Code (cœur applicatif)",
+    name: "mAICLI (cœur applicatif)",
     detail: "Socle applicatif CLI / Desktop / Core sous licence MIT",
     detailKey: undefined,
     url: "https://github.com/mDevsLabs/Web",
     license: "Licence MIT",
-    notice: "© 2026 mDevsLabs (inclut composants initiaux sous licence MIT)",
+    notice: "© 2027 mDevsLabs (inclut composants initiaux sous licence MIT)",
     text: upstreamLicense,
   },
   {
     name: "@mdevs/icons (Lucide & Tabler Icons)",
-    detail: "Icônes SVG de l'interface mAI Code (Lucide sous licence ISC, Tabler sous licence MIT)",
+    detail: "Icônes SVG de l'interface mAICLI (Lucide sous licence ISC, Tabler sous licence MIT)",
     detailKey: undefined,
     url: undefined,
     license: "Licence ISC / Licence MIT",

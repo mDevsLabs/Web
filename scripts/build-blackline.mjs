@@ -106,6 +106,24 @@ rmSync(STAGING, { force: true, recursive: true });
 rmSync(BACKUP, { force: true, recursive: true });
 mkdirSync(resolve(STAGING, DOSSIER_ASSETS), { recursive: true });
 
+const REGEX_MOUNT_CSS_DEP = /(["'])(?:\.\/)?mount(?:-[A-Za-z0-9_-]+)?\.css\1/g;
+const REGEX_VITE_MAP_DEPS =
+  /(m\.f=\[[^\]]*?\])(\)\)\)=>[A-Za-z_$][\w$]*\.map\([A-Za-z_$][\w$]*=>[A-Za-z_$][\w$]*\[[A-Za-z_$][\w$]*\]\))/g;
+
+/**
+ * Retire la référence à `mount*.css` dans `__vite__mapDeps` des chunks JS
+ * copiés vers `public/blackline/assets/`, puisque cette feuille critique est
+ * servie côté Next.js via `components/blackline/blackline.css` et omise du
+ * dossier public (sinon `__vitePreload` provoque un 404 et rejette `import()`).
+ */
+function nettoyerRefsMountCss(contenuJs) {
+  if (!REGEX_MOUNT_CSS_DEP.test(contenuJs)) return contenuJs;
+  REGEX_MOUNT_CSS_DEP.lastIndex = 0;
+  return contenuJs
+    .replace(REGEX_MOUNT_CSS_DEP, '""')
+    .replace(REGEX_VITE_MAP_DEPS, "$1$2.filter(Boolean)");
+}
+
 try {
   const chunksACopier = chunks.filter(
     (nom) => nom !== "main.js" && !nom.startsWith("main-")
@@ -116,10 +134,17 @@ try {
     // (`mount*.css` : déjà servie via components/blackline/blackline.css).
     if (nom === "main.js" || nom.startsWith("main-")) continue;
     if (/^mount(?:-[^.]+)?\.css$/.test(nom)) continue;
-    cpSync(
-      resolve(DIST, DOSSIER_ASSETS, nom),
-      resolve(STAGING, DOSSIER_ASSETS, nom)
-    );
+    const src = resolve(DIST, DOSSIER_ASSETS, nom);
+    const dst = resolve(STAGING, DOSSIER_ASSETS, nom);
+    if (nom.endsWith(".js")) {
+      writeFileSync(
+        dst,
+        nettoyerRefsMountCss(readFileSync(src, "utf8")),
+        "utf8"
+      );
+    } else {
+      cpSync(src, dst);
+    }
   }
 
   const policesPubliques = [];

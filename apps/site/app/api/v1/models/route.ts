@@ -3,11 +3,26 @@ import { OpenAIErrorResponse, OpenAIModelListResponse } from '@/lib/openai-types
 import { authenticateCatalogRequest } from '@/lib/api-key-session';
 import { redactApiSecretJson } from '@/lib/api-key-redaction';
 
+const UPSTREAM_ORIGIN = (
+  process.env.MAI_UPSTREAM_ORIGIN ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  "https://mai-officiel.vercel.app"
+).replace(/\/$/, "");
+
 export const runtime = 'nodejs';
 
 function isPublicModel(model: any): boolean {
   const id = String(model?.id || '').toLowerCase();
+  if (
+    id.startsWith('google/gemini-4-carbon') ||
+    id.startsWith('google/gemini-4-neon') ||
+    id.startsWith('google/gemini-4-hydrogen')
+  ) {
+    return false;
+  }
   return (
+    id === 'mai-3-omni' ||
+    id === 'mai-3-omni-oss' ||
     id === 'mai-2' ||
     id === 'mai-2-mini' ||
     id === 'mai-2.5-omni' ||
@@ -50,7 +65,7 @@ export async function GET(req: NextRequest) {
 
     // L'API distante reçoit seulement la clé Bearer réellement validée, jamais
     // une identité affirmée par le client.
-    const maiResponse = await fetch('https://mai.val.run/v1/models', {
+    const maiResponse = await fetch(`${UPSTREAM_ORIGIN}/api/code/v1/models`, {
       headers,
       ...(isPublic
         ? { next: { revalidate: 300 } }

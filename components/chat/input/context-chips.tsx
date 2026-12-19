@@ -67,13 +67,13 @@ export function AgentChip({
           <AgentIcon icon={activeAgent.icon} size={12} variant="plain" />
         </span>
         <span className="max-w-[180px] truncate">
-          Bot actif : {activeAgent.name}
+          Modèle d&apos;agent actif : {activeAgent.name}
         </span>
         <button
-          aria-label="Retirer le bot"
+          aria-label="Retirer le modèle d'agent"
           className="ml-1 rounded-full p-0.5 hover:bg-muted text-muted-foreground hover:text-foreground"
           onClick={clearActiveAgent}
-          title="Retirer le bot"
+          title="Retirer le modèle d'agent"
           type="button"
         >
           <XIcon className="size-3" />

@@ -3,6 +3,7 @@ export interface Career {version:1;coinsSpent:number;loadout:string[];appearance
 interface CareerProfile {xp:number;career?:Career;collection?:Collection;weaponProgress?:Record<string,{xp:number;power?:number}>;}
 export const DEFAULT_LOADOUT:string[];
 export const OUTFITS:string[];
+export const GADGET_IDS:string[];
 export function normalizeLoadout(value:unknown,collection?:Collection):string[];
 export function normalizeCareer(value:unknown,collection?:Collection,selected?:string):Career;
 export function rewardKeys(now?:number):{day:string;week:string};

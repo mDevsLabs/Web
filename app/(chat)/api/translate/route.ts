@@ -22,9 +22,8 @@ import {
 
 // Traduction d'une réponse de l'IA.
 //
-// Deux moteurs, un seul point d'entrée. DeepL (via le backend Val Town
-// `mai-translate.ts`) est le moteur nominal : rapide, déterministe, et mis en
-// cache par empreinte du texte. Le repli mAI n'existe que pour que l'icône ne
+// Deux moteurs, un seul point d'entrée. DeepL (appel direct via `DEEPL_API_KEY`)
+// est le moteur nominal : rapide, déterministe, et mis en cache côté serveur.
 // devienne pas un bouton mort quand une clé DeepL tombe — il est facturé
 // comme n'importe quel appel de modèle, quota compris.
 //

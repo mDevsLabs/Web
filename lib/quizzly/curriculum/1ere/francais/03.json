@@ -1,2753 +1,2775 @@
 {
+  "flashcards": [
+    {
+      "answer": "Relier construction narrative et sens de l'œuvre / Montrer comment il éclaire le monde social fictif",
+      "hint": "Le personnage est un construit au service du sens et de la société représentée.",
+      "id": "1ere-francais-03-fc-1",
+      "question": "Étudier un personnage en première implique surtout de…"
+    },
+    {
+      "answer": "Concentre souvent l'enjeu dramatique / Oriente majoritairement l'attention du lecteur",
+      "hint": "Protagoniste sans être seul porteur de sens.",
+      "id": "1ere-francais-03-fc-2",
+      "question": "Le personnage principal…"
+    },
+    {
+      "answer": "Présente nuances et capacité d'évolution / Peut surprendre en restant crédible",
+      "hint": "Complexité forsterienne.",
+      "id": "1ere-francais-03-fc-3",
+      "question": "Personnage rond…"
+    },
+    {
+      "answer": "Peut être morale, sociale ou psychologique / Se lit dans actes et prises de conscience",
+      "hint": "Trajectoire observable, sans schéma unique.",
+      "id": "1ere-francais-03-fc-4",
+      "question": "Évolution du personnage…"
+    }
+  ],
   "id": "1ere-francais-03",
-  "year": "1ere",
-  "subject": "francais",
-  "title": "Le roman",
   "order": 3,
+  "subject": "francais",
+  "summarySheet": {
+    "category": "lettres",
+    "commonMistakes": [
+      "Confondre métaphore et comparaison (la métaphore ne contient AUCUN outil de comparaison).",
+      "Prendre une hyperbole pour une simple métaphore."
+    ],
+    "formulaOrRule": "Comparaison = Comparé + Outil ('comme', 'tel') + Comparant | Métaphore = Comparé + Comparant (sans outil)",
+    "keyPoints": [
+      "Figures d'analogie : Comparaison, métaphore, personnification, allégorie.",
+      "Figures d'opposition : Antithèse, oxymore (deux termes contradictoires juxtaposés ex: « obscure clarté »).",
+      "Figures d'insistance : Hyperbole (exagération), anaphore (répétition en début de vers ou de phrase)."
+    ],
+    "mnemonic": "Oxymore = Deux contraires collés l'un contre l'autre.",
+    "summary": "Les figures de style enrichissent l'expression littéraire, suscitent des images et renforcent l'impact émotionnel et persuasif des textes.",
+    "title": "Figures de style indispensables"
+  },
+  "title": "Le roman",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Personnage et société",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Le personnage au cœur du roman",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Étudier un personnage en première implique surtout de…",
+              "correctAnswers": [0, 2],
+              "explanation": "Le personnage est un construit au service du sens et de la société représentée.",
+              "id": "q1",
               "options": [
                 "Relier construction narrative et sens de l'œuvre",
                 "Réduire l'analyse à la biographie de l'auteur",
                 "Montrer comment il éclaire le monde social fictif",
                 "Refuser tout passage du texte"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Le personnage est un construit au service du sens et de la société représentée."
+              "question": "Étudier un personnage en première implique surtout de…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Un personnage de roman est…",
+              "correctAnswers": [0],
+              "explanation": "Même inspiré du réel, il est sélectionné et modelé.",
+              "id": "q2",
               "options": [
                 "Une figure fictionnelle construite par l'écriture",
                 "Une copie obligée d'un contemporain identifié",
                 "Un simple prénom sans fonction",
                 "Un décor"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même inspiré du réel, il est sélectionné et modelé."
+              "question": "Un personnage de roman est…",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Indices de statut social :",
+              "correctAnswers": [0],
+              "explanation": "Le roman encode souvent classe et normes.",
+              "id": "q3",
               "options": [
                 "Lexique, métier, lieu de vie, relations",
                 "Pagination",
                 "Police du livre",
                 "Absence de chapitres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Le roman encode souvent classe et normes."
+              "question": "Indices de statut social :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Personnage et société :",
+              "correctAnswers": [0],
+              "explanation": "Figure et monde social sont liés en analyse.",
+              "id": "q4",
               "options": [
                 "L'individu fictif fait voir normes et conflits collectifs",
                 "Le collectif n'existe pas",
                 "Seul compte l'auteur",
                 "On ignore le contexte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure et monde social sont liés en analyse."
+              "question": "Personnage et société :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Personnage-type :",
+              "correctAnswers": [0],
+              "explanation": "Typage orienté satire ou représentation.",
+              "id": "q5",
               "options": [
                 "Condense une fonction ou idée sociale",
                 "Est toujours le narrateur",
                 "N'apparaît qu'en poésie",
                 "Empêche l'interprétation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Typage orienté satire ou représentation."
+              "question": "Personnage-type :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Cohérence du personnage :",
+              "correctAnswers": [0],
+              "explanation": "Cohérence narrative, pas biographique.",
+              "id": "q6",
               "options": [
                 "Plausibilité des choix dans le récit",
                 "Identité stricte avec l'auteur",
                 "Silence total",
                 "Une seule réplique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cohérence narrative, pas biographique."
+              "question": "Cohérence du personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Personnage secondaire :",
+              "correctAnswers": [0],
+              "explanation": "Économie du casting.",
+              "id": "q7",
               "options": [
                 "Peut faire contraste ou avancer un thème",
                 "N'a jamais de rôle",
                 "Est toujours héros",
                 "Ne parle pas"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie du casting."
+              "question": "Personnage secondaire :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Comparer deux figures :",
+              "correctAnswers": [0],
+              "explanation": "Contraste = outil de commentaire.",
+              "id": "q8",
               "options": [
                 "Met en relief oppositions de valeurs ou trajectoires",
                 "Remplace la citation",
                 "Efface la société",
                 "Résume la couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraste = outil de commentaire."
+              "question": "Comparer deux figures :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Commentaire en première :",
+              "correctAnswers": [0],
+              "explanation": "Argumentation textuelle.",
+              "id": "q9",
               "options": [
                 "Citations + problématique argumentée",
                 "Paraphrase sans exemple",
                 "Jugement sans preuve",
                 "Fiche internet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Argumentation textuelle."
+              "question": "Commentaire en première :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Nom ou surnom :",
+              "correctAnswers": [0],
+              "explanation": "Onomastique narrative.",
+              "id": "q10",
               "options": [
                 "Peut suggérer trait ou position",
                 "Prouve la date",
                 "Remplace l'analyse",
                 "Interdit l'interprétation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Onomastique narrative."
+              "question": "Nom ou surnom :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Le personnage au cœur du roman"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Principal, secondaire, figurant",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Le personnage principal…",
+              "correctAnswers": [0, 2],
+              "explanation": "Protagoniste sans être seul porteur de sens.",
+              "id": "q1",
               "options": [
                 "Concentre souvent l'enjeu dramatique",
                 "Doit être une personne historique",
                 "Oriente majoritairement l'attention du lecteur",
                 "Est toujours moralisateur"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Protagoniste sans être seul porteur de sens."
+              "question": "Le personnage principal…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Second rôle :",
+              "correctAnswers": [0],
+              "explanation": "Fonctions variées.",
+              "id": "q2",
               "options": [
                 "Soutient intrigue ou thème",
                 "Doit mourir au ch.1",
                 "Est toujours narrateur",
                 "Ne dialogue jamais"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fonctions variées."
+              "question": "Second rôle :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Figurant :",
+              "correctAnswers": [0],
+              "explanation": "Effet de foule ou de réel.",
+              "id": "q3",
               "options": [
                 "Ancrage social bref",
                 "Tient tout le récit",
                 "Remplace le héros",
                 "Est le narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet de foule ou de réel."
+              "question": "Figurant :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Antagoniste :",
+              "correctAnswers": [0],
+              "explanation": "Opposition dramatique.",
+              "id": "q4",
               "options": [
                 "S'oppose au projet du héros",
                 "Sans conflit",
                 "Toujours secondaire",
                 "Hors intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition dramatique."
+              "question": "Antagoniste :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Casting du roman :",
+              "correctAnswers": [0],
+              "explanation": "Chaque rôle participe au sens.",
+              "id": "q5",
               "options": [
                 "Ensemble organisé de figures fictionnelles",
                 "Liste d'auteurs",
                 "Plan de ville",
                 "Index seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chaque rôle participe au sens."
+              "question": "Casting du roman :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Personnage collectif :",
+              "correctAnswers": [0],
+              "explanation": "Collectif personnifié possible.",
+              "id": "q6",
               "options": [
                 "Peut incarner foule ou classe",
                 "Impossible en roman",
                 "Toujours narrateur",
                 "Remplace le temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Collectif personnifié possible."
+              "question": "Personnage collectif :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Alternance de héros :",
+              "correctAnswers": [0],
+              "explanation": "Polyphonie ou structure alternée.",
+              "id": "q7",
               "options": [
                 "Modifie points de vue perçus",
                 "Interdit au roman",
                 "Supprime focalisation",
                 "Efface intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Polyphonie ou structure alternée."
+              "question": "Alternance de héros :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Repérer le principal :",
+              "correctAnswers": [0],
+              "explanation": "Critères narratifs.",
+              "id": "q8",
               "options": [
                 "Poids dans l'intrigue et récurrence",
                 "Longueur du prénom",
                 "Couleur des yeux une fois",
                 "Position index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Critères narratifs."
+              "question": "Repérer le principal :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Secondaire et milieu :",
+              "correctAnswers": [0],
+              "explanation": "Même bref, porteur de sens social.",
+              "id": "q9",
               "options": [
                 "Peut représenter une norme ou un groupe",
                 "Sans répliques utiles",
                 "Confondu avec narrateur",
                 "Titre seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même bref, porteur de sens social."
+              "question": "Secondaire et milieu :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Focalisation sur le héros :",
+              "correctAnswers": [0],
+              "explanation": "Centrage narratif.",
+              "id": "q10",
               "options": [
                 "Cadre ce que le lecteur voit et sait",
                 "Supprime les autres",
                 "Interdit société",
                 "Efface conflit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Centrage narratif."
+              "question": "Focalisation sur le héros :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Principal, secondaire, figurant"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Rond et plat",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Personnage rond…",
+              "correctAnswers": [0, 2],
+              "explanation": "Complexité forsterienne.",
+              "id": "q1",
               "options": [
                 "Présente nuances et capacité d'évolution",
                 "Est réduit à une étiquette fixe",
                 "Peut surprendre en restant crédible",
                 "Doit être le narrateur"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Complexité forsterienne."
+              "question": "Personnage rond…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Personnage plat :",
+              "correctAnswers": [0],
+              "explanation": "Typisation.",
+              "id": "q2",
               "options": [
                 "Porte surtout une idée ou trait fixe",
                 "Ne peut exister",
                 "Toujours héros",
                 "Change chaque phrase"
               ],
-              "correctAnswers": [0],
-              "explanation": "Typisation."
+              "question": "Personnage plat :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Rond/plat sert à :",
+              "correctAnswers": [0],
+              "explanation": "Outil descriptif, pas moral.",
+              "id": "q3",
               "options": [
                 "Décrire la construction",
                 "Noter les ventes",
                 "Mesurer pages",
                 "Remplacer temps du récit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Outil descriptif, pas moral."
+              "question": "Rond/plat sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Évolution du rond :",
+              "correctAnswers": [0],
+              "explanation": "Arc psychologique.",
+              "id": "q4",
               "options": [
                 "Modifications de jugement possibles",
                 "Interdite",
                 "Uniquement foule",
                 "Sans parole"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arc psychologique."
+              "question": "Évolution du rond :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Plat utile :",
+              "correctAnswers": [0],
+              "explanation": "Simplicité volontaire.",
+              "id": "q5",
               "options": [
                 "Clarifie une fonction satirique ou idéologique",
                 "Empêche lecture",
                 "Remplace description",
                 "Supprime focalisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Simplicité volontaire."
+              "question": "Plat utile :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Approfondissement tardif :",
+              "correctAnswers": [0],
+              "explanation": "Révélation narrative.",
+              "id": "q6",
               "options": [
                 "Peut transformer la perception d'un plat",
                 "Erreur",
                 "Jamais",
                 "Poésie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Révélation narrative."
+              "question": "Approfondissement tardif :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "À éviter :",
+              "correctAnswers": [0],
+              "explanation": "Choix esthétique possible.",
+              "id": "q7",
               "options": [
                 "Confondre plat et malécrit",
                 "Citer",
                 "Parler société",
                 "Exemplifier"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix esthétique possible."
+              "question": "À éviter :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Rond et société :",
+              "correctAnswers": [0],
+              "explanation": "Croisement psychologie / contexte.",
+              "id": "q8",
               "options": [
                 "Contradictions peuvent refléter tensions sociales",
                 "Hors monde",
                 "Sans norme",
                 "Sans langage"
               ],
-              "correctAnswers": [0],
-              "explanation": "Croisement psychologie / contexte."
+              "question": "Rond et société :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Profondeur :",
+              "correctAnswers": [0],
+              "explanation": "Méthode d'analyse.",
+              "id": "q9",
               "options": [
                 "Modalités de présentation + évolution",
                 "Compter dialogues",
                 "Synopsis",
                 "Ignorer autres"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode d'analyse."
+              "question": "Profondeur :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Deux plats opposés :",
+              "correctAnswers": [0],
+              "explanation": "Roman d'idées.",
+              "id": "q10",
               "options": [
                 "Structurent débat d'idées",
                 "Inutiles",
                 "Interdisent roman",
                 "Remplacent narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Roman d'idées."
+              "question": "Deux plats opposés :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Rond et plat"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Évolution",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Évolution du personnage…",
+              "correctAnswers": [0, 1],
+              "explanation": "Trajectoire observable, sans schéma unique.",
+              "id": "q1",
               "options": [
                 "Peut être morale, sociale ou psychologique",
                 "Se lit dans actes et prises de conscience",
                 "Doit toujours être heureuse",
                 "Est interdite au réalisme"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Trajectoire observable, sans schéma unique."
+              "question": "Évolution du personnage…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Arc narratif :",
+              "correctAnswers": [0],
+              "explanation": "Progression des états.",
+              "id": "q2",
               "options": [
                 "Trajectoire du début à la fin",
                 "Synopsis éditeur",
                 "Table matières",
                 "Plan ville"
               ],
-              "correctAnswers": [0],
-              "explanation": "Progression des états."
+              "question": "Arc narratif :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Révélation intérieure :",
+              "correctAnswers": [0],
+              "explanation": "Bascule de conscience.",
+              "id": "q3",
               "options": [
                 "Peut marquer un tournant",
                 "Supprime temps",
                 "Remplace société",
                 "Théâtre seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bascule de conscience."
+              "question": "Révélation intérieure :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Personnage fixe :",
+              "correctAnswers": [0],
+              "explanation": "Stabilité significative.",
+              "id": "q4",
               "options": [
                 "Peut éclairer autrui par contraste",
                 "Sans intérêt",
                 "Toujours narrateur",
                 "Sans intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stabilité significative."
+              "question": "Personnage fixe :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Déchéance :",
+              "correctAnswers": [0],
+              "explanation": "Trajectoire descendante.",
+              "id": "q5",
               "options": [
                 "Dégradation morale ou sociale",
                 "Hors roman",
                 "Efface focalisation",
                 "Preuve auteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trajectoire descendante."
+              "question": "Déchéance :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Initiation :",
+              "correctAnswers": [0],
+              "explanation": "Apprentissage.",
+              "id": "q6",
               "options": [
                 "Passage vers maturité ou vérité",
                 "Technique peinture",
                 "Type narrateur seul",
                 "Sans intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apprentissage."
+              "question": "Initiation :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Évolution et société :",
+              "correctAnswers": [0],
+              "explanation": "Lecture contextualisée.",
+              "id": "q7",
               "options": [
                 "Pressions du monde influencent choix",
                 "Ignorer contexte",
                 "Fin seule",
                 "Résumé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture contextualisée."
+              "question": "Évolution et société :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Régression morale :",
+              "correctAnswers": [0],
+              "explanation": "Pas toujours ascension.",
+              "id": "q8",
               "options": [
                 "Peut critiquer ambition ou norme",
                 "Indescriptible",
                 "Supprime personnage",
                 "Remplace analepse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pas toujours ascension."
+              "question": "Régression morale :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Indices :",
+              "correctAnswers": [0],
+              "explanation": "Preuves textuelles.",
+              "id": "q9",
               "options": [
                 "Vocabulaire, décisions, relations",
                 "Chapitres pairs",
                 "Couverture",
                 "Parution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Preuves textuelles."
+              "question": "Indices :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Commentaire :",
+              "correctAnswers": [0],
+              "explanation": "Démonstration.",
+              "id": "q10",
               "options": [
                 "Compare début et fin avec citations",
                 "Début seul",
                 "Sans problématique",
                 "Paraphrase"
               ],
-              "correctAnswers": [0],
-              "explanation": "Démonstration."
+              "question": "Commentaire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Évolution"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Motivations et conflits",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Motivations…",
+              "correctAnswers": [0, 1],
+              "explanation": "Désirs multiples = tension.",
+              "id": "q1",
               "options": [
                 "Éclairent les actes du personnage",
                 "Peuvent entrer en contradiction",
                 "Sont toujours déclarées noir sur blanc",
                 "Doivent être celles de l'auteur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Désirs multiples = tension."
+              "question": "Motivations…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Conflit intérieur :",
+              "correctAnswers": [0],
+              "explanation": "Psychologie dramatique.",
+              "id": "q2",
               "options": [
                 "Opposition de valeurs ou désirs",
                 "Guerre hors fiction",
                 "Coquille",
                 "Narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Psychologie dramatique."
+              "question": "Conflit intérieur :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Conflit avec la société :",
+              "correctAnswers": [0],
+              "explanation": "Friction individu/collectif.",
+              "id": "q3",
               "options": [
                 "Normes vs projet du héros",
                 "Absent",
                 "Remplace personnage",
                 "Supprime narration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Friction individu/collectif."
+              "question": "Conflit avec la société :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Objectif :",
+              "correctAnswers": [0],
+              "explanation": "Moteur actions.",
+              "id": "q4",
               "options": [
                 "Ce que le personnage veut atteindre",
                 "Critique",
                 "Plan lecture",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moteur actions."
+              "question": "Objectif :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Obstacle :",
+              "correctAnswers": [0],
+              "explanation": "Social, intérieur ou matériel.",
+              "id": "q5",
               "options": [
                 "Retarde ou menace l'objectif",
                 "Toujours humain",
                 "Efface motivation",
                 "Remplace focalisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Social, intérieur ou matériel."
+              "question": "Obstacle :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Désir transgressif :",
+              "correctAnswers": [0],
+              "explanation": "Lecture sociétale.",
+              "id": "q6",
               "options": [
                 "Met en jeu normes et risques",
                 "Interdit",
                 "Sans conflit",
                 "Efface temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture sociétale."
+              "question": "Désir transgressif :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Motivation implicite :",
+              "correctAnswers": [0],
+              "explanation": "Inférences argumentées.",
+              "id": "q7",
               "options": [
                 "Inférée des actes",
                 "Inventée sans texte",
                 "Remplace intrigue",
                 "Biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inférences argumentées."
+              "question": "Motivation implicite :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Renoncement :",
+              "correctAnswers": [0],
+              "explanation": "Interprétation.",
+              "id": "q8",
               "options": [
                 "Maturité ou échec selon contexte",
                 "Sans sens",
                 "Supprime roman",
                 "Hors analyse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interprétation."
+              "question": "Renoncement :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Grille première :",
+              "correctAnswers": [0],
+              "explanation": "Méthode.",
+              "id": "q9",
               "options": [
                 "Désir, obstacle, contexte social",
                 "Résumé seul",
                 "Jugement",
                 "Ignorer dialogues"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode."
+              "question": "Grille première :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Conflit entre figures :",
+              "correctAnswers": [0],
+              "explanation": "Duel fictionnel.",
+              "id": "q10",
               "options": [
                 "Peut opposer intérêts ou valeurs sociales",
                 "Décoratif seul",
                 "Efface société",
                 "Remplace narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Duel fictionnel."
+              "question": "Conflit entre figures :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Motivations et conflits"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Milieux et codes",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Milieu social se voit dans…",
+              "correctAnswers": [0, 1],
+              "explanation": "Habitus et regard social.",
+              "id": "q1",
               "options": [
                 "Lieux, profession, habitudes",
                 "Jugements des autres personnages",
                 "Nombre de chapitres",
                 "Couleur couverture"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Habitus et regard social."
+              "question": "Milieu social se voit dans…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Code social :",
+              "correctAnswers": [0],
+              "explanation": "Normes de comportement.",
+              "id": "q2",
               "options": [
                 "Règles implicites d'un groupe",
                 "Plan table",
                 "Police",
                 "Pagination"
               ],
-              "correctAnswers": [0],
-              "explanation": "Normes de comportement."
+              "question": "Code social :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Transgression :",
+              "correctAnswers": [0],
+              "explanation": "Conflit valeur/sociale.",
+              "id": "q3",
               "options": [
                 "Rupture avec normes du milieu",
                 "Sans effet",
                 "Hors roman",
                 "Remplace narrateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Conflit valeur/sociale."
+              "question": "Transgression :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Argot ou registre :",
+              "correctAnswers": [0],
+              "explanation": "Sociolinguistique narrative.",
+              "id": "q4",
               "options": [
                 "Marque appartenance ou exclusion",
                 "Erreur",
                 "Sans sens social",
                 "Remplace intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sociolinguistique narrative."
+              "question": "Argot ou registre :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Mobilité sociale :",
+              "correctAnswers": [0],
+              "explanation": "Trajectoire de classe.",
+              "id": "q5",
               "options": [
                 "Ascension ou déclassement dans le récit",
                 "Impossible",
                 "Hors analyse",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trajectoire de classe."
+              "question": "Mobilité sociale :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Institution (école, justice…) :",
+              "correctAnswers": [0],
+              "explanation": "Pouvoir social fictionnel.",
+              "id": "q6",
               "options": [
                 "Cadre les possibles du personnage",
                 "Décor neutre toujours",
                 "Remplace héros",
                 "Efface temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pouvoir social fictionnel."
+              "question": "Institution (école, justice…) :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Mœurs et époque :",
+              "correctAnswers": [0],
+              "explanation": "Historicisation.",
+              "id": "q7",
               "options": [
                 "Conditionnent ce qui est « normal »",
                 "Ignorables",
                 "Identiques à aujourd'hui sans lecture",
                 "Prouvent biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Historicisation."
+              "question": "Mœurs et époque :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Espace privé/public :",
+              "correctAnswers": [0],
+              "explanation": "Géographie sociale.",
+              "id": "q8",
               "options": [
                 "Révèle position sociale et libertés",
                 "Sans lien",
                 "Remplace personnage",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géographie sociale."
+              "question": "Espace privé/public :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Commentaire milieu :",
+              "correctAnswers": [0],
+              "explanation": "Analyse contextualisée.",
+              "id": "q9",
               "options": [
                 "Relier décor, langue et pouvoir",
                 "Décor seul",
                 "Titre",
                 "Synopsis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse contextualisée."
+              "question": "Commentaire milieu :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Personnage marginal :",
+              "correctAnswers": [0],
+              "explanation": "Contestation ou exclusion.",
+              "id": "q10",
               "options": [
                 "Met en lumière bords de la société décrite",
                 "Sans fonction",
                 "Toujours narrateur",
                 "Efface conflit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contestation ou exclusion."
+              "question": "Personnage marginal :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Milieux et codes"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Classes et inégalités",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Roman et inégalités…",
+              "correctAnswers": [0, 2],
+              "explanation": "Fiction comme miroir critique possible.",
+              "id": "q1",
               "options": [
                 "Peuvent les représenter via destins et langages",
                 "Doivent les ignorer",
                 "Montrent écarts de pouvoir entre figures",
                 "Sont seulement autobiographiques"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Fiction comme miroir critique possible."
+              "question": "Roman et inégalités…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Capital culturel :",
+              "correctAnswers": [0],
+              "explanation": "Bourdieu utile en lecture.",
+              "id": "q2",
               "options": [
                 "Ressources symboliques liées à l'éducation",
                 "Argent seul",
                 "Pagination",
                 "Narrateur seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bourdieu utile en lecture."
+              "question": "Capital culturel :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Domination :",
+              "correctAnswers": [0],
+              "explanation": "Lecture des rapports.",
+              "id": "q3",
               "options": [
                 "Rapport de force entre personnages ou groupes",
                 "Absent",
                 "Hors texte",
                 "Remplace temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture des rapports."
+              "question": "Domination :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Servante et maître :",
+              "correctAnswers": [0],
+              "explanation": "Microcosme social.",
+              "id": "q4",
               "options": [
                 "Peut illustrer hiérarchie domestique",
                 "Sans sens",
                 "Interdit",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Microcosme social."
+              "question": "Servante et maître :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Argent dans le roman :",
+              "correctAnswers": [0],
+              "explanation": "Enjeu matériel fréquent.",
+              "id": "q5",
               "options": [
                 "Motivation et marqueur de classe",
                 "Toujours absent",
                 "Remplace psychologie",
                 "Efface narration"
               ],
-              "correctAnswers": [0],
-              "explanation": "Enjeu matériel fréquent."
+              "question": "Argent dans le roman :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Héros pauvre vs riche :",
+              "correctAnswers": [0],
+              "explanation": "Opposition structurante.",
+              "id": "q6",
               "options": [
                 "Contraste de chances et de regards",
                 "Sans analyse",
                 "Même milieu obligé",
                 "Hors société"
               ],
-              "correctAnswers": [0],
-              "explanation": "Opposition structurante."
+              "question": "Héros pauvre vs riche :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Stigmatisation :",
+              "correctAnswers": [0],
+              "explanation": "Regard collectif.",
+              "id": "q7",
               "options": [
                 "Marque sociale négative sur un personnage",
                 "Technique temps",
                 "Focalisation zéro",
                 "Analepse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regard collectif."
+              "question": "Stigmatisation :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Solidarité de classe :",
+              "correctAnswers": [0],
+              "explanation": "Collectif fictionnel.",
+              "id": "q8",
               "options": [
                 "Liens entre personnages d'un même milieu",
                 "Impossible",
                 "Remplace intrigue",
                 "Narrateur seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Collectif fictionnel."
+              "question": "Solidarité de classe :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Critique sociale :",
+              "correctAnswers": [0],
+              "explanation": "Visée idéologique possible.",
+              "id": "q9",
               "options": [
                 "Peut passer par ironie ou déchéance",
                 "Interdite",
                 "Hors roman",
                 "Sans texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Visée idéologique possible."
+              "question": "Critique sociale :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "En première :",
+              "correctAnswers": [0],
+              "explanation": "Précision argumentative.",
+              "id": "q10",
               "options": [
                 "Nommer les écarts avec exemples",
                 "Affirmation vague",
                 "Résumé",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Précision argumentative."
+              "question": "En première :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Classes et inégalités"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Normes et transgression",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Transgresser une norme…",
+              "correctAnswers": [0, 1],
+              "explanation": "Rebelle et tension sociale.",
+              "id": "q1",
               "options": [
                 "Peut définir le personnage rebelle",
                 "Produit conflit avec la société fictive",
                 "Est toujours célébré sans ambiguïté",
                 "Efface le narrateur"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Rebelle et tension sociale."
+              "question": "Transgresser une norme…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Conformisme :",
+              "correctAnswers": [0],
+              "explanation": "Figure du « bien-pensant » possible.",
+              "id": "q2",
               "options": [
                 "Alignement sur règles du groupe",
                 "Hors roman",
                 "Remplace héros",
                 "Temps seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure du « bien-pensant » possible."
+              "question": "Conformisme :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Punition narrative :",
+              "correctAnswers": [0],
+              "explanation": "Justice du récit.",
+              "id": "q3",
               "options": [
                 "Sanction fictive d'un écart",
                 "Erreur typographique",
                 "Focalisation",
                 "Prolepse seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Justice du récit."
+              "question": "Punition narrative :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Double moral :",
+              "correctAnswers": [0],
+              "explanation": "Hypocrisie sociale.",
+              "id": "q4",
               "options": [
                 "Écart entre discours public et actes",
                 "Impossible",
                 "Sans personnage",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hypocrisie sociale."
+              "question": "Double moral :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Genre et rôles :",
+              "correctAnswers": [0],
+              "explanation": "Lecture féministe possible.",
+              "id": "q5",
               "options": [
                 "Normes de genre modelent comportements attendus",
                 "Hors analyse",
                 "Identiques partout",
                 "Remplacent intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture féministe possible."
+              "question": "Genre et rôles :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Honneur / réputation :",
+              "correctAnswers": [0],
+              "explanation": "Valeur collective.",
+              "id": "q6",
               "options": [
                 "Enjeu social majeur dans certains romans",
                 "Absent",
                 "Remplace milieu",
                 "Pagination"
               ],
-              "correctAnswers": [0],
-              "explanation": "Valeur collective."
+              "question": "Honneur / réputation :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Tabou :",
+              "correctAnswers": [0],
+              "explanation": "Transgression dramatique.",
+              "id": "q7",
               "options": [
                 "Interdit dont la rupture fait intrigue",
                 "Toujours explicite",
                 "Hors société",
                 "Narrateur absent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transgression dramatique."
+              "question": "Tabou :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Rédemption :",
+              "correctAnswers": [0],
+              "explanation": "Arc moral.",
+              "id": "q8",
               "options": [
                 "Retour partiel vers normes",
                 "Obligatoire",
                 "Sans sens",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Arc moral."
+              "question": "Rédemption :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Analyser norme :",
+              "correctAnswers": [0],
+              "explanation": "Méthode.",
+              "id": "q9",
               "options": [
                 "Repérer règle + réaction du personnage",
                 "Ignorer texte",
                 "Titre",
                 "Fiche auteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode."
+              "question": "Analyser norme :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Ambiguïté morale :",
+              "correctAnswers": [0],
+              "explanation": "Complexité éthique.",
+              "id": "q10",
               "options": [
                 "Personnage entre plusieurs codes",
                 "Interdit",
                 "Plat seul",
                 "Efface société"
               ],
-              "correctAnswers": [0],
-              "explanation": "Complexité éthique."
+              "question": "Ambiguïté morale :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Normes et transgression"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Regard sur la société",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Roman réaliste ou naturaliste…",
+              "correctAnswers": [0, 2],
+              "explanation": "Visée de représentation et critique.",
+              "id": "q1",
               "options": [
                 "Peut viser une représentation critique du social",
                 "Se limite au merveilleux",
                 "S'appuie sur observation des milieux",
                 "Ignore les personnages"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Visée de représentation et critique."
+              "question": "Roman réaliste ou naturaliste…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Satire sociale :",
+              "correctAnswers": [0],
+              "explanation": "Portrait comique/critique.",
+              "id": "q2",
               "options": [
                 "Ridiculise comportements ou institutions",
                 "Sans cible",
                 "Remplace narration",
                 "Temps seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Portrait comique/critique."
+              "question": "Satire sociale :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Utopie/dystopie :",
+              "correctAnswers": [0],
+              "explanation": "Variante du rapport au collectif.",
+              "id": "q3",
               "options": [
                 "Projette société alternative",
                 "Hors roman",
                 "Sans personnage",
                 "Biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Variante du rapport au collectif."
+              "question": "Utopie/dystopie :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Témoin-personnage :",
+              "correctAnswers": [0],
+              "explanation": "Fonction de regard.",
+              "id": "q4",
               "options": [
                 "Observe et commente son époque fictive",
                 "Toujours omniscient",
                 "Sans société",
                 "Figurant seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fonction de regard."
+              "question": "Témoin-personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Chronique de mœurs :",
+              "correctAnswers": [0],
+              "explanation": "Documentation fictionnelle.",
+              "id": "q5",
               "options": [
                 "Peint habitudes d'une classe ou époque",
                 "Plan leçon",
                 "Pagination",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Documentation fictionnelle."
+              "question": "Chronique de mœurs :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Engagement :",
+              "correctAnswers": [0],
+              "explanation": "Littérature engagée.",
+              "id": "q6",
               "options": [
                 "Roman porte une prise de position",
                 "Interdit",
                 "Efface personnage",
                 "Remplace focalisation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Littérature engagée."
+              "question": "Engagement :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Contre-discours :",
+              "correctAnswers": [0],
+              "explanation": "Polyphonie idéologique.",
+              "id": "q7",
               "options": [
                 "Voix qui conteste l'ordre établi",
                 "Absent",
                 "Narrateur seul",
                 "Analepse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Polyphonie idéologique."
+              "question": "Contre-discours :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Lecture historicisée :",
+              "correctAnswers": [0],
+              "explanation": "Éviter projections naïves.",
+              "id": "q8",
               "options": [
                 "Situe normes dans leur époque",
                 "Anachronisme volontaire sans motif",
                 "Ignore contexte",
                 "Résumé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Éviter projections naïves."
+              "question": "Lecture historicisée :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Problématique société :",
+              "correctAnswers": [0],
+              "explanation": "Angle de commentaire.",
+              "id": "q9",
               "options": [
                 "Question sur rapport individu/collectif",
                 "Synopsis",
                 "Index",
                 "Police"
               ],
-              "correctAnswers": [0],
-              "explanation": "Angle de commentaire."
+              "question": "Problématique société :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Exemple au bac :",
+              "correctAnswers": [0],
+              "explanation": "Demonstration.",
+              "id": "q10",
               "options": [
                 "Lier personnage-type et visée critique",
                 "Paraphrase",
                 "Jugement",
                 "Sans citation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Demonstration."
+              "question": "Exemple au bac :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Regard sur la société"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse personnage-société",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Bonne synthèse première…",
+              "correctAnswers": [0, 2],
+              "explanation": "Commentaire articulé.",
+              "id": "q1",
               "options": [
                 "Croise analyse du personnage et enjeux sociaux",
                 "Oublie le texte",
                 "Mobilise plusieurs extraits",
                 "Se limite au résumé"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Commentaire articulé."
+              "question": "Bonne synthèse première…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Figure emblématique :",
+              "correctAnswers": [0],
+              "explanation": "Portée symbolique.",
+              "id": "q2",
               "options": [
                 "Condense enjeu d'une époque ou classe",
                 "Sans fonction",
                 "Narrateur obligé",
                 "Hors intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Portée symbolique."
+              "question": "Figure emblématique :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Parcours + milieu :",
+              "correctAnswers": [0],
+              "explanation": "Lecture combinée.",
+              "id": "q3",
               "options": [
                 "Destin lié aux contraintes sociales",
                 "Indépendants toujours",
                 "Hors analyse",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecture combinée."
+              "question": "Parcours + milieu :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Opposition de valeurs :",
+              "correctAnswers": [0],
+              "explanation": "Moteur thématique.",
+              "id": "q4",
               "options": [
                 "Structuration fréquente du sens",
                 "Absent",
                 "Remplace temps",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Moteur thématique."
+              "question": "Opposition de valeurs :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Évolution sociale :",
+              "correctAnswers": [0],
+              "explanation": "Mobilité ou prise de conscience.",
+              "id": "q5",
               "options": [
                 "Changement de statut ou conscience",
                 "Impossible",
                 "Sans personnage",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mobilité ou prise de conscience."
+              "question": "Évolution sociale :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Plan de commentaire :",
+              "correctAnswers": [0],
+              "explanation": "Organisation.",
+              "id": "q6",
               "options": [
                 "Intro, axes avec citations, conclusion",
                 "Liste chapitres",
                 "Biographie",
                 "Résumé seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Organisation."
+              "question": "Plan de commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Éviter :",
+              "correctAnswers": [0],
+              "explanation": "Trop interne sans société.",
+              "id": "q7",
               "options": [
                 "Psychologisme sans contexte",
                 "Citations",
                 "Problématique",
                 "Analyse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Trop interne sans société."
+              "question": "Éviter :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Mot-clé première :",
+              "correctAnswers": [0],
+              "explanation": "Ce que le roman montre.",
+              "id": "q8",
               "options": ["Représentation", "Pagination", "ISBN", "Police"],
-              "correctAnswers": [0],
-              "explanation": "Ce que le roman montre."
+              "question": "Mot-clé première :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Contraste héros/monde :",
+              "correctAnswers": [0],
+              "explanation": "Décalage significatif.",
+              "id": "q9",
               "options": [
                 "Révèle inadaptation ou critique",
                 "Sans sens",
                 "Efface conflit",
                 "Narrateur seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Décalage significatif."
+              "question": "Contraste héros/monde :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Conclusion :",
+              "correctAnswers": [0],
+              "explanation": "Bilan argumenté.",
+              "id": "q10",
               "options": [
                 "Répond à la problématique sans paraphrase",
                 "Résumé integral",
                 "Citation seule",
                 "Titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bilan argumenté."
+              "question": "Conclusion :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse personnage-société"
         }
-      ]
+      ],
+      "title": "Personnage et société"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Narration et temps",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Qui raconte ?",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Étudier la narration en première…",
+              "correctAnswers": [0, 2],
+              "explanation": "Narrateur, focalisation, chronologie.",
+              "id": "q1",
               "options": [
                 "Interroge qui parle et sous quel angle",
                 "Ignore le temps du récit",
                 "Distingue récit et histoire",
                 "Se limite au résumé"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Narrateur, focalisation, chronologie."
+              "question": "Étudier la narration en première…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Narrateur :",
+              "correctAnswers": [0],
+              "explanation": "Figure narrative.",
+              "id": "q2",
               "options": [
                 "Instance qui raconte l'histoire",
                 "Toujours l'auteur biographique",
                 "Toujours le héros",
                 "Le lecteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Figure narrative."
+              "question": "Narrateur :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Histoire (fabula) :",
+              "correctAnswers": [0],
+              "explanation": "Contenu chronologique logique.",
+              "id": "q3",
               "options": [
                 "Enchaînement des événements",
                 "Style de l'auteur",
                 "Couverture",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contenu chronologique logique."
+              "question": "Histoire (fabula) :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Récit (sjuzet) :",
+              "correctAnswers": [0],
+              "explanation": "Discours narratif.",
+              "id": "q4",
               "options": [
                 "Façon dont l'histoire est ordonnée et dite",
                 "Identique à histoire toujours",
                 "Biographie",
                 "Pagination"
               ],
-              "correctAnswers": [0],
-              "explanation": "Discours narratif."
+              "question": "Récit (sjuzet) :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Voix narrative :",
+              "correctAnswers": [0],
+              "explanation": "Ton, distance, commentaire.",
+              "id": "q5",
               "options": [
                 "Marque de présence du narrateur",
                 "Couleur papier",
                 "Metre poésie",
                 "Dialogue seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ton, distance, commentaire."
+              "question": "Voix narrative :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Discours rapporté :",
+              "correctAnswers": [0],
+              "explanation": "Direct, indirect, etc.",
+              "id": "q6",
               "options": [
                 "Intègre paroles des personnages",
                 "Hors narration",
                 "Remplace temps",
                 "Efface intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Direct, indirect, etc."
+              "question": "Discours rapporté :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Intrusion du narrateur :",
+              "correctAnswers": [0],
+              "explanation": "Présence explicite.",
+              "id": "q7",
               "options": [
                 "Commentaire ou adresse au lecteur",
                 "Impossible",
                 "Toujours héros",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Présence explicite."
+              "question": "Intrusion du narrateur :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Silence du narrateur :",
+              "correctAnswers": [0],
+              "explanation": "Neutralité feinte.",
+              "id": "q8",
               "options": [
                 "Impartialité ou effet de réel",
                 "Erreur",
                 "Omniscience",
                 "Poésie seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Neutralité feinte."
+              "question": "Silence du narrateur :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Analyser narration :",
+              "correctAnswers": [0],
+              "explanation": "Indices linguistiques.",
+              "id": "q9",
               "options": [
                 "Repérer pronoms, verbes, savoirs",
                 "Ignorer texte",
                 "Titre",
                 "Synopsis"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indices linguistiques."
+              "question": "Analyser narration :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Narration et sens :",
+              "correctAnswers": [0],
+              "explanation": "Forme = fond.",
+              "id": "q10",
               "options": [
                 "Organisation modifie compréhension",
                 "Décoratif",
                 "Sans lien personnage",
                 "Hors première"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme = fond."
+              "question": "Narration et sens :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Qui raconte ?"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Homo et hétérodiégétique",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Narrateur homodiégétique…",
+              "correctAnswers": [0, 1],
+              "explanation": "Participant au monde fictionnel.",
+              "id": "q1",
               "options": [
                 "Est personnage de l'histoire",
                 "Raconte en « je » (souvent)",
                 "Voit tout sans limite",
                 "Est toujours omniscient"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Participant au monde fictionnel."
+              "question": "Narrateur homodiégétique…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Hétérodiégétique :",
+              "correctAnswers": [0],
+              "explanation": "Il/elle raconte.",
+              "id": "q2",
               "options": [
                 "Narrateur extérieur aux personnages",
                 "Toujours « je »",
                 "Le héros obligé",
                 "Lecteur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Il/elle raconte."
+              "question": "Hétérodiégétique :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Autodiégétique :",
+              "correctAnswers": [0],
+              "explanation": "Même personnage principal.",
+              "id": "q3",
               "options": [
                 "Homodiégétique centré sur soi",
                 "Hors roman",
                 "Troisième personne",
                 "Sans intrigue"
               ],
-              "correctAnswers": [0],
-              "explanation": "Même personnage principal."
+              "question": "Autodiégétique :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Allodiégétique :",
+              "correctAnswers": [0],
+              "explanation": "Je témoin.",
+              "id": "q4",
               "options": [
                 "Homodiégétique témoin d'autrui",
                 "Omniscient",
                 "Sans « je »",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Je témoin."
+              "question": "Allodiégétique :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Limite du je :",
+              "correctAnswers": [0],
+              "explanation": "Focalisation liée.",
+              "id": "q5",
               "options": [
                 "Savoir restreint aux perceptions",
                 "Tout savoir",
                 "Hors personnage",
                 "Efface temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Focalisation liée."
+              "question": "Limite du je :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Fiabilité :",
+              "correctAnswers": [0],
+              "explanation": "Narrateur unreliable.",
+              "id": "q6",
               "options": [
                 "Narrateur peut tromper ou se tromper",
                 "Toujours vrai",
                 "Sans enjeu",
                 "Remplace milieu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Narrateur unreliable."
+              "question": "Fiabilité :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Effet du je :",
+              "correctAnswers": [0],
+              "explanation": "Engagement lecteur.",
+              "id": "q7",
               "options": [
                 "Subjectivité et proximité",
                 "Distance maximale",
                 "Supprime émotion",
                 "Efface société"
               ],
-              "correctAnswers": [0],
-              "explanation": "Engagement lecteur."
+              "question": "Effet du je :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Il/elle narrateur :",
+              "correctAnswers": [0],
+              "explanation": "Panorama possible.",
+              "id": "q8",
               "options": [
                 "Permet vue plus large",
                 "Interdit focalisation interne",
                 "Toujours héros",
                 "Biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Panorama possible."
+              "question": "Il/elle narrateur :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Repérage :",
+              "correctAnswers": [0],
+              "explanation": "Marqueurs grammaticaux.",
+              "id": "q9",
               "options": [
                 "Pronoms et position dans action",
                 "Couverture",
                 "Chapitres pairs",
                 "ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marqueurs grammaticaux."
+              "question": "Repérage :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Choix diégèse :",
+              "correctAnswers": [0],
+              "explanation": "Contrat narratif.",
+              "id": "q10",
               "options": [
                 "Influence distance et crédibilité",
                 "Sans conséquence",
                 "Remplace personnage",
                 "Temps seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contrat narratif."
+              "question": "Choix diégèse :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Homo et hétérodiégétique"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Focalisation",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Focalisation interne…",
+              "correctAnswers": [0, 1],
+              "explanation": "Mode de savoir, pas seulement pronom.",
+              "id": "q1",
               "options": [
                 "Limite savoir aux perceptions d'un personnage",
                 "Utilise « je » ou « il » selon narrateur",
                 "Est toujours hétérodiégétique",
                 "Empêche toute émotion"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Mode de savoir, pas seulement pronom."
+              "question": "Focalisation interne…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Focalisation zéro :",
+              "correctAnswers": [0],
+              "explanation": "Savoir total (Genette).",
+              "id": "q2",
               "options": [
                 "Narrateur omniscient",
                 "Vue caméra externe",
                 "Sans narrateur",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Savoir total (Genette)."
+              "question": "Focalisation zéro :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Focalisation externe :",
+              "correctAnswers": [0],
+              "explanation": "Regard limité aux dehors.",
+              "id": "q3",
               "options": [
                 "Caméra : actions visibles sans pensées",
                 "Accès total pensées",
                 "Toujours je",
                 "Hors roman"
               ],
-              "correctAnswers": [0],
-              "explanation": "Regard limité aux dehors."
+              "question": "Focalisation externe :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Changer focalisation :",
+              "correctAnswers": [0],
+              "explanation": "Alternance structurante.",
+              "id": "q4",
               "options": [
                 "Modifie informations disponibles",
                 "Interdit",
                 "Efface intrigue",
                 "Remplace temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Alternance structurante."
+              "question": "Changer focalisation :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Focalisation vs narrateur :",
+              "correctAnswers": [0],
+              "explanation": "Grille Genette.",
+              "id": "q5",
               "options": [
                 "Dimensions distinctes à croiser",
                 "Identiques toujours",
                 "Sans analyse",
                 "Résumé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grille Genette."
+              "question": "Focalisation vs narrateur :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Free indirect :",
+              "correctAnswers": [0],
+              "explanation": "Style indirect libre.",
+              "id": "q6",
               "options": [
                 "Fusion voix narrateur/personnage",
                 "Dialogue seul",
                 "Omniscience",
                 "Analepse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Style indirect libre."
+              "question": "Free indirect :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Mystère :",
+              "correctAnswers": [0],
+              "explanation": "Suspense informationnel.",
+              "id": "q7",
               "options": [
                 "Retarder savoir par focalisation",
                 "Toujours zéro",
                 "Sans effet",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Suspense informationnel."
+              "question": "Mystère :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Subjectivité :",
+              "correctAnswers": [0],
+              "explanation": "Coloration émotionnelle.",
+              "id": "q8",
               "options": [
                 "Forte en interne",
                 "Absente en interne",
                 "Hors texte",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coloration émotionnelle."
+              "question": "Subjectivité :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Indices interne :",
+              "correctAnswers": [0],
+              "explanation": "Lexique subjectif.",
+              "id": "q9",
               "options": [
                 "Verbes perception, pensée",
                 "Pagination",
                 "Titre",
                 "Parution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lexique subjectif."
+              "question": "Indices interne :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Première :",
+              "correctAnswers": [0],
+              "explanation": "Argumentation.",
+              "id": "q10",
               "options": [
                 "Nommer type et effet sur lecteur",
                 "Confondre avec narrateur seul",
                 "Ignorer citations",
                 "Paraphrase"
               ],
-              "correctAnswers": [0],
-              "explanation": "Argumentation."
+              "question": "Première :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Focalisation"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Ordre du récit",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Ordre du récit…",
+              "correctAnswers": [0, 1],
+              "explanation": "Anachronies possibles.",
+              "id": "q1",
               "options": [
                 "Peut différer de l'ordre chronologique",
                 "Organise présentation des événements",
                 "Est toujours linéaire",
                 "Remplace les personnages"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Anachronies possibles."
+              "question": "Ordre du récit…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Analepse :",
+              "correctAnswers": [0],
+              "explanation": "Flash-back.",
+              "id": "q2",
               "options": [
                 "Retour en arrière",
                 "Projection future",
                 "Scène lente",
                 "Résumé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flash-back."
+              "question": "Analepse :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Prolepse :",
+              "correctAnswers": [0],
+              "explanation": "Flash-forward.",
+              "id": "q3",
               "options": [
                 "Anticipation d'événement",
                 "Retour",
                 "Pause",
                 "Ellipse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flash-forward."
+              "question": "Prolepse :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "In medias res :",
+              "correctAnswers": [0],
+              "explanation": "Entrée tardive.",
+              "id": "q4",
               "options": [
                 "Commencer au milieu de l'action",
                 "Fin d'abord toujours",
                 "Sans intrigue",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entrée tardive."
+              "question": "In medias res :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Anachronie :",
+              "correctAnswers": [0],
+              "explanation": "Terme genettien.",
+              "id": "q5",
               "options": [
                 "Décalage récit/histoire",
                 "Erreur typographique",
                 "Focalisation",
                 "Personnage plat"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terme genettien."
+              "question": "Anachronie :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Effet analepse :",
+              "correctAnswers": [0],
+              "explanation": "Causalité.",
+              "id": "q6",
               "options": [
                 "Éclairer passé ou motivation",
                 "Sans sens",
                 "Efface héros",
                 "Remplace milieu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Causalité."
+              "question": "Effet analepse :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Effet prolepse :",
+              "correctAnswers": [0],
+              "explanation": "Lecteur sait avant.",
+              "id": "q7",
               "options": [
                 "Suspense ou ironie",
                 "Toujours confusion",
                 "Hors temps",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lecteur sait avant."
+              "question": "Effet prolepse :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Linéarité :",
+              "correctAnswers": [0],
+              "explanation": "Chronologie simple.",
+              "id": "q8",
               "options": [
                 "Suivre ordre historique",
                 "Toujours absent",
                 "Sans roman",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chronologie simple."
+              "question": "Linéarité :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Analyser ordre :",
+              "correctAnswers": [0],
+              "explanation": "Double plan.",
+              "id": "q9",
               "options": [
                 "Reconstituer chronologie vs récit",
                 "Ignorer",
                 "Titre",
                 "Biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Double plan."
+              "question": "Analyser ordre :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Première :",
+              "correctAnswers": [0],
+              "explanation": "Terminologie narrative.",
+              "id": "q10",
               "options": [
                 "Vocabulaire précis (analepse…)",
                 "Confondre temps grammaticaux seuls",
                 "Sans exemple",
                 "Résumé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Terminologie narrative."
+              "question": "Première :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Ordre du récit"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Analepse et prolepse",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Analepse complète…",
+              "correctAnswers": [0, 1],
+              "explanation": "Retours variés.",
+              "id": "q1",
               "options": [
                 "Raconte un épisode passé",
                 "Peut être brève (analepse partielle)",
                 "Est toujours prolepse",
                 "Remplace focalisation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Retours variés."
+              "question": "Analepse complète…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Analepse externe :",
+              "correctAnswers": [0],
+              "explanation": "Avant le premier événement.",
+              "id": "q2",
               "options": [
                 "Antérieure au début du récit",
                 "Dans chapitre courant seulement",
                 "Future",
                 "Sans histoire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Avant le premier événement."
+              "question": "Analepse externe :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Analepse interne :",
+              "correctAnswers": [0],
+              "explanation": "Entre deux points du récit.",
+              "id": "q3",
               "options": [
                 "Dans plage déjà commencée",
                 "Avant tout",
                 "Prolepse",
                 "Ellipse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Entre deux points du récit."
+              "question": "Analepse interne :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Prolepse explicite :",
+              "correctAnswers": [0],
+              "explanation": "Anticipation.",
+              "id": "q4",
               "options": [
                 "Annonce claire d'un futur",
                 "Retour arrière",
                 "Pause",
                 "Scène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Anticipation."
+              "question": "Prolepse explicite :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Prolepse implicite :",
+              "correctAnswers": [0],
+              "explanation": "Foreshadowing.",
+              "id": "q5",
               "options": [
                 "Indices sans récit complet du futur",
                 "Toujours longue",
                 "Analepse",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Foreshadowing."
+              "question": "Prolepse implicite :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Motif retour :",
+              "correctAnswers": [0],
+              "explanation": "Fonction causale.",
+              "id": "q6",
               "options": [
                 "Expliquer présent du récit",
                 "Décor",
                 "Pagination",
                 "ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Fonction causale."
+              "question": "Motif retour :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Ironie proleptique :",
+              "correctAnswers": [0],
+              "explanation": "Décalage savoirs.",
+              "id": "q7",
               "options": [
                 "Lecteur sait ce que personnage ignore",
                 "Impossible",
                 "Hors temps",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Décalage savoirs."
+              "question": "Ironie proleptique :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Emboîtement :",
+              "correctAnswers": [0],
+              "explanation": "Cadre narratif.",
+              "id": "q8",
               "options": [
                 "Récits dans récit",
                 "Interdit",
                 "Sans narrateur",
                 "Milieu seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cadre narratif."
+              "question": "Emboîtement :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Commentaire :",
+              "correctAnswers": [0],
+              "explanation": "Effet sur sens.",
+              "id": "q9",
               "options": [
                 "Dire pourquoi l'auteur déplace ordre",
                 "Paraphrase",
                 "Titre",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Effet sur sens."
+              "question": "Commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Confusion à éviter :",
+              "correctAnswers": [0],
+              "explanation": "Distinction fine.",
+              "id": "q10",
               "options": [
                 "Analepse vs souvenir focalisé sans récit",
                 "Tout mélanger",
                 "Citer",
                 "Problématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction fine."
+              "question": "Confusion à éviter :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Analepse et prolepse"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Durée",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Durée narrative…",
+              "correctAnswers": [0, 1],
+              "explanation": "Accélération ou lenteur.",
+              "id": "q1",
               "options": [
                 "Rapport temps du récit / temps de l'histoire",
                 "Peut raccourcir ou étirer",
                 "Est toujours égale",
                 "Remplace personnage"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Accélération ou lenteur."
+              "question": "Durée narrative…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Ellipse :",
+              "correctAnswers": [0],
+              "explanation": "Years passent en phrase.",
+              "id": "q2",
               "options": [
                 "Saut sans narration d'intervalle",
                 "Ralentissement",
                 "Pause",
                 "Scène intégrale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Years passent en phrase."
+              "question": "Ellipse :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Scène :",
+              "correctAnswers": [0],
+              "explanation": "Temps « réel » fictionnel.",
+              "id": "q3",
               "options": [
                 "Durée récit ≈ durée histoire",
                 "Résumé",
                 "Pause",
                 "Prolepse seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Temps « réel » fictionnel."
+              "question": "Scène :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Résumé :",
+              "correctAnswers": [0],
+              "explanation": "Narration brève.",
+              "id": "q4",
               "options": [
                 "Compresse longue période",
                 "Étire instant",
                 "Caméra",
                 "Dialogue seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Narration brève."
+              "question": "Résumé :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Pause :",
+              "correctAnswers": [0],
+              "explanation": "Temps récit >> histoire.",
+              "id": "q5",
               "options": [
                 "Arrêt sur description/reflexion",
                 "Action continue",
                 "Prolepse",
                 "Analepse seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Temps récit >> histoire."
+              "question": "Pause :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Ralentissement :",
+              "correctAnswers": [0],
+              "explanation": "Magnification moment.",
+              "id": "q6",
               "options": [
                 "Scène très détaillée",
                 "Ellipse",
                 "Sans verbes",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Magnification moment."
+              "question": "Ralentissement :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Effet ellipse :",
+              "correctAnswers": [0],
+              "explanation": "Économie.",
+              "id": "q7",
               "options": [
                 "Sélectionner essentiel",
                 "Tout montrer",
                 "Efface intrigue",
                 "Hors analyse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Économie."
+              "question": "Effet ellipse :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Effet scène :",
+              "correctAnswers": [0],
+              "explanation": "Théâtralité.",
+              "id": "q8",
               "options": [
                 "Immersion dramatique",
                 "Distance max",
                 "Sans dialogue",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Théâtralité."
+              "question": "Effet scène :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Première :",
+              "correctAnswers": [0],
+              "explanation": "Concept genettien.",
+              "id": "q9",
               "options": [
                 "Nommer relation temps récit/histoire",
                 "Ignorer",
                 "Résumé",
                 "Biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Concept genettien."
+              "question": "Première :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Exemple :",
+              "correctAnswers": [0],
+              "explanation": "Observation textuelle.",
+              "id": "q10",
               "options": [
                 "Chapitre entier = une soirée (scène)",
                 "Toujours résumé",
                 "Sans citation",
                 "Titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Observation textuelle."
+              "question": "Exemple :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Durée"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Fréquence",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Fréquence narrative…",
+              "correctAnswers": [0, 1],
+              "explanation": "Singulatif / répétitif / iteratif.",
+              "id": "q1",
               "options": [
                 "Lie occurrences histoire et mentions récit",
                 "Peut répéter un même événement",
                 "Est hors programme",
                 "Remplace focalisation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Singulatif / répétitif / iteratif."
+              "question": "Fréquence narrative…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Singulatif :",
+              "correctAnswers": [0],
+              "explanation": "Cas normal.",
+              "id": "q2",
               "options": [
                 "1 mention pour 1 occurrence",
                 "Répétition",
                 "Habitude",
                 "Sans événement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cas normal."
+              "question": "Singulatif :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Répétitif :",
+              "correctAnswers": [0],
+              "explanation": "Retours sur même fait.",
+              "id": "q3",
               "options": [
                 "Plusieurs mentions, une occurrence",
                 "Une mention, plusieurs fois",
                 "Ellipse",
                 "Pause"
               ],
-              "correctAnswers": [0],
-              "explanation": "Retours sur même fait."
+              "question": "Répétitif :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Iteratif :",
+              "correctAnswers": [0],
+              "explanation": "« Chaque matin… »",
+              "id": "q4",
               "options": [
                 "Une mention pour habitudes répétées",
                 "Prolepse",
                 "Analepse externe",
                 "Scène"
               ],
-              "correctAnswers": [0],
-              "explanation": "« Chaque matin… »"
+              "question": "Iteratif :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Effet iteratif :",
+              "correctAnswers": [0],
+              "explanation": "Temporalité habituelle.",
+              "id": "q5",
               "options": [
                 "Peindre routine",
                 "Suspense unique",
                 "Ironie seule",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Temporalité habituelle."
+              "question": "Effet iteratif :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Répétition :",
+              "correctAnswers": [0],
+              "explanation": "Emphase.",
+              "id": "q6",
               "options": [
                 "Insister sur moment clé",
                 "Effacer",
                 "Sans sens",
                 "Hors roman"
               ],
-              "correctAnswers": [0],
-              "explanation": "Emphase."
+              "question": "Répétition :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Fréquence et sens :",
+              "correctAnswers": [0],
+              "explanation": "Organisation.",
+              "id": "q7",
               "options": [
                 "Choix oriente importance",
                 "Décoratif",
                 "Remplace milieu",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Organisation."
+              "question": "Fréquence et sens :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Analyser :",
+              "correctAnswers": [0],
+              "explanation": "Méthode rare mais utile.",
+              "id": "q8",
               "options": [
                 "Compter occurrences vs récits",
                 "Ignorer",
                 "Synopsis",
                 "Police"
               ],
-              "correctAnswers": [0],
-              "explanation": "Méthode rare mais utile."
+              "question": "Analyser :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Confondre :",
+              "correctAnswers": [0],
+              "explanation": "Distinctions fines.",
+              "id": "q9",
               "options": [
                 "Iteratif et répétitif genettien",
                 "Tout",
                 "Citer",
                 "Problématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinctions fines."
+              "question": "Confondre :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Première :",
+              "correctAnswers": [0],
+              "explanation": "Vocabulaire.",
+              "id": "q10",
               "options": [
                 "Savoir nommer singulatif/iteratif",
                 "Hors temps",
                 "Sans texte",
                 "Résumé"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vocabulaire."
+              "question": "Première :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fréquence"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Scènes et résumés",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Alternance scène/résumé…",
+              "correctAnswers": [0, 1],
+              "explanation": "Dynamique narrative.",
+              "id": "q1",
               "options": [
                 "Rythme le récit",
                 "Met en valeur moments cruciaux",
                 "Supprime dialogue",
                 "Efface société"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Dynamique narrative."
+              "question": "Alternance scène/résumé…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Scène dialoguée :",
+              "correctAnswers": [0],
+              "explanation": "Vivacité.",
+              "id": "q2",
               "options": [
                 "Temps fort, présentation directe",
                 "Toujours résumé",
                 "Sans personnage",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Vivacité."
+              "question": "Scène dialoguée :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Résumé transition :",
+              "correctAnswers": [0],
+              "explanation": "Liaison.",
+              "id": "q3",
               "options": [
                 "Enchaîne périodes sans détail",
                 "Magnifie instant",
                 "Pause longue",
                 "Prolepse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Liaison."
+              "question": "Résumé transition :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Effet rythme :",
+              "correctAnswers": [0],
+              "explanation": "Musicalité prose.",
+              "id": "q4",
               "options": [
                 "Accélération vs immersion",
                 "Sans lien",
                 "Remplace focalisation",
                 "ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Musicalité prose."
+              "question": "Effet rythme :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Climax en scène :",
+              "correctAnswers": [0],
+              "explanation": "Choix esthétique.",
+              "id": "q5",
               "options": [
                 "Renforce impact émotionnel",
                 "Toujours résumé",
                 "Hors intrigue",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choix esthétique."
+              "question": "Climax en scène :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Description pause :",
+              "correctAnswers": [0],
+              "explanation": "Durée narrative.",
+              "id": "q6",
               "options": [
                 "Peut suspendre action",
                 "Toujours ellipse",
                 "Sans narrateur",
                 "Milieu seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Durée narrative."
+              "question": "Description pause :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Commentaire :",
+              "correctAnswers": [0],
+              "explanation": "Lien forme/fond.",
+              "id": "q7",
               "options": [
                 "Relier forme temporelle et enjeu",
                 "Paraphrase",
                 "Titre",
                 "Biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lien forme/fond."
+              "question": "Commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Realisme :",
+              "correctAnswers": [0],
+              "explanation": "Convention réaliste.",
+              "id": "q8",
               "options": [
                 "Scènes détaillées fréquentes",
                 "Sans scène",
                 "Hors roman",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convention réaliste."
+              "question": "Realisme :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Modernité :",
+              "correctAnswers": [0],
+              "explanation": "Expérimentation.",
+              "id": "q9",
               "options": [
                 "Jeux sur résumé/scène possibles",
                 "Interdit",
                 "Sans temps",
                 "Résumé seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Expérimentation."
+              "question": "Modernité :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Première :",
+              "correctAnswers": [0],
+              "explanation": "Preuve.",
+              "id": "q10",
               "options": [
                 "Citer passage scène ou résumé",
                 "Confondre",
                 "Sans problématique",
                 "Jugement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Preuve."
+              "question": "Première :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Scènes et résumés"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Voix et polyphonie",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Polyphonie…",
+              "correctAnswers": [0, 1],
+              "explanation": "Multivocalité romanesque.",
+              "id": "q1",
               "options": [
                 "Plusieurs voix ou points de vue",
                 "Peut enrichir vision du social",
                 "Supprime narrateur toujours",
                 "Est réservée au théâtre"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Multivocalité romanesque."
+              "question": "Polyphonie…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Letters/epistolary :",
+              "correctAnswers": [0],
+              "explanation": "Forme dialoguée.",
+              "id": "q2",
               "options": [
                 "Voix multiples par correspondance",
                 "Sans narrateur jamais",
                 "Temps seul",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme dialoguée."
+              "question": "Letters/epistolary :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Changement de narrateur :",
+              "correctAnswers": [0],
+              "explanation": "Structure.",
+              "id": "q3",
               "options": [
                 "Alternance de contrats de lecture",
                 "Interdit",
                 "Efface intrigue",
                 "Milieu"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structure."
+              "question": "Changement de narrateur :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Discours direct :",
+              "correctAnswers": [0],
+              "explanation": "Théâtralité.",
+              "id": "q4",
               "options": [
                 "Parole personnage visible",
                 "Toujours indirect",
                 "Sans guillemets possible",
                 "Hors texte"
               ],
-              "correctAnswers": [0],
-              "explanation": "Théâtralité."
+              "question": "Discours direct :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Indirect libre :",
+              "correctAnswers": [0],
+              "explanation": "Style fluide.",
+              "id": "q5",
               "options": [
                 "Pensée fondue dans narration",
                 "Omniscience seule",
                 "Analepse",
                 "Ellipse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Style fluide."
+              "question": "Indirect libre :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Contraste voix :",
+              "correctAnswers": [0],
+              "explanation": "Dialogisme.",
+              "id": "q6",
               "options": [
                 "Opposer idées ou classes",
                 "Sans sens",
                 "Remplace temps",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dialogisme."
+              "question": "Contraste voix :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Narrateur multiple :",
+              "correctAnswers": [0],
+              "explanation": "Prismes.",
+              "id": "q7",
               "options": [
                 "Complète vision du monde fictif",
                 "Toujement unreliable",
                 "Sans effet",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Prismes."
+              "question": "Narrateur multiple :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Analyser voix :",
+              "correctAnswers": [0],
+              "explanation": "Stylistique.",
+              "id": "q8",
               "options": [
                 "Repérer marqueurs de chaque locuteur",
                 "Ignorer",
                 "Synopsis",
                 "Parution"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stylistique."
+              "question": "Analyser voix :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Première :",
+              "correctAnswers": [0],
+              "explanation": "Savoirs partiels.",
+              "id": "q9",
               "options": [
                 "Relier polyphonie et enjeu de vérité",
                 "Résumé",
                 "Sans citation",
                 "Titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Savoirs partiels."
+              "question": "Première :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Piège :",
+              "correctAnswers": [0],
+              "explanation": "Autor implicite.",
+              "id": "q10",
               "options": [
                 "Confondre auteur et voix",
                 "Citer",
                 "Problématique",
                 "Analyser"
               ],
-              "correctAnswers": [0],
-              "explanation": "Autor implicite."
+              "question": "Piège :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Voix et polyphonie"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse narration-temps",
           "questions": [
             {
-              "id": "1",
-              "type": "multiple_choice",
-              "question": "Synthèse narration et temps…",
+              "correctAnswers": [0, 2],
+              "explanation": "Grille complète.",
+              "id": "q1",
               "options": [
                 "Croise narrateur, focalisation, ordre et durée",
                 "Ignore anachronies",
                 "Mobilise vocabulaire genettien",
                 "Se limite au résumé plot"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Grille complète."
+              "question": "Synthèse narration et temps…",
+              "type": "multiple_choice"
             },
             {
-              "id": "2",
-              "type": "single_choice",
-              "question": "Double chronologie :",
+              "correctAnswers": [0],
+              "explanation": "Plan d'analyse.",
+              "id": "q2",
               "options": [
                 "Histoire vs ordre du récit",
                 "Une seule",
                 "Hors roman",
                 "Biographie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plan d'analyse."
+              "question": "Double chronologie :",
+              "type": "single_choice"
             },
             {
-              "id": "3",
-              "type": "single_choice",
-              "question": "Effet global :",
+              "correctAnswers": [0],
+              "explanation": "Forme narrative.",
+              "id": "q3",
               "options": [
                 "Organisation temporelle porte sens",
                 "Sans lien personnage",
                 "Décoratif",
                 "Poésie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forme narrative."
+              "question": "Effet global :",
+              "type": "single_choice"
             },
             {
-              "id": "4",
-              "type": "single_choice",
-              "question": "Suspense :",
+              "correctAnswers": [0],
+              "explanation": "Manipulation info.",
+              "id": "q4",
               "options": [
                 "Joue sur ordre et focalisation",
                 "Toujours prolepse",
                 "Sans retard",
                 "Couverture"
               ],
-              "correctAnswers": [0],
-              "explanation": "Manipulation info."
+              "question": "Suspense :",
+              "type": "single_choice"
             },
             {
-              "id": "5",
-              "type": "single_choice",
-              "question": "Flash-back motivation :",
+              "correctAnswers": [0],
+              "explanation": "Combinaison fréquente.",
+              "id": "q5",
               "options": [
                 "Analepse + focalisation interne",
                 "Ellipse",
                 "Pause seule",
                 "Index"
               ],
-              "correctAnswers": [0],
-              "explanation": "Combinaison fréquente."
+              "question": "Flash-back motivation :",
+              "type": "single_choice"
             },
             {
-              "id": "6",
-              "type": "single_choice",
-              "question": "Plan commentaire :",
+              "correctAnswers": [0],
+              "explanation": "Organisation bac.",
+              "id": "q6",
               "options": [
                 "Axes narration/temps avec citations",
                 "Liste chapitres",
                 "Résumé",
                 "ISBN"
               ],
-              "correctAnswers": [0],
-              "explanation": "Organisation bac."
+              "question": "Plan commentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "7",
-              "type": "single_choice",
-              "question": "Éviter :",
+              "correctAnswers": [0],
+              "explanation": "Distinction essentielle.",
+              "id": "q7",
               "options": [
                 "Confondre temps grammatical et temps du récit",
                 "Termes précis",
                 "Exemples",
                 "Problématique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Distinction essentielle."
+              "question": "Éviter :",
+              "type": "single_choice"
             },
             {
-              "id": "8",
-              "type": "single_choice",
-              "question": "Lien personnage :",
+              "correctAnswers": [0],
+              "explanation": "Subjectivité temporelle.",
+              "id": "q8",
               "options": [
                 "Focalisation lie temps vécu et récit",
                 "Sans personnage",
                 "Milieu seul",
                 "Titre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Subjectivité temporelle."
+              "question": "Lien personnage :",
+              "type": "single_choice"
             },
             {
-              "id": "9",
-              "type": "single_choice",
-              "question": "Conclusion :",
+              "correctAnswers": [0],
+              "explanation": "Bilan.",
+              "id": "q9",
               "options": [
                 "Répond problématique sur articulation forme/sens",
                 "Paraphrase integral",
                 "Citation seule",
                 "Jugement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Bilan."
+              "question": "Conclusion :",
+              "type": "single_choice"
             },
             {
-              "id": "10",
-              "type": "single_choice",
-              "question": "Mot-clé première :",
-              "options": ["Narrativité", "Pagination", "Police", "Couverture"],
               "correctAnswers": [0],
-              "explanation": "Étude du comment raconter."
+              "explanation": "Étude du comment raconter.",
+              "id": "q10",
+              "options": ["Narrativité", "Pagination", "Police", "Couverture"],
+              "question": "Mot-clé première :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse narration-temps"
         }
-      ]
+      ],
+      "title": "Narration et temps"
     }
-  ]
+  ],
+  "year": "1ere"
 }

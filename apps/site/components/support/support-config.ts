@@ -17,15 +17,15 @@ export const PRIORITY_OPTIONS = [
     id: "low",
     name: "Faible",
     desc: "Question générale ou amélioration mineure",
-    badgeColor: "border-blue-200 bg-blue-50 text-blue-700",
-    activeColor: "ring-2 ring-blue-500 bg-blue-50/80 border-blue-500 text-blue-800",
+    badgeColor: "border-zinc-200 bg-zinc-50 text-zinc-800",
+    activeColor: "ring-2 ring-zinc-700 bg-zinc-50/80 border-zinc-700 text-zinc-900",
   },
   {
     id: "medium",
     name: "Normale",
     desc: "Dysfonctionnement partiel ou demande standard",
-    badgeColor: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    activeColor: "ring-2 ring-emerald-500 bg-emerald-50/80 border-emerald-500 text-emerald-800",
+    badgeColor: "border-zinc-200 bg-zinc-50 text-zinc-800",
+    activeColor: "ring-2 ring-zinc-700 bg-zinc-50/80 border-zinc-700 text-zinc-900",
   },
   {
     id: "high",
@@ -50,10 +50,10 @@ export type SupportTicketStatusVisual = {
 };
 
 export const STATUS_CONFIG: Record<SupportTicketStatus, SupportTicketStatusVisual> = {
-  open: { label: "Ouvert", bg: "bg-blue-50 text-blue-700 border-blue-200", icon: Clock },
+  open: { label: "Ouvert", bg: "bg-zinc-50 text-zinc-800 border-zinc-200", icon: Clock },
   in_progress: { label: "En cours", bg: "bg-amber-50 text-amber-700 border-amber-200", icon: Zap },
-  waiting_user: { label: "En attente", bg: "bg-purple-50 text-purple-700 border-purple-200", icon: AlertCircle },
-  resolved: { label: "Résolu", bg: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: CheckCircle2 },
+  waiting_user: { label: "En attente", bg: "bg-zinc-50 text-zinc-800 border-zinc-200", icon: AlertCircle },
+  resolved: { label: "Résolu", bg: "bg-zinc-50 text-zinc-800 border-zinc-200", icon: CheckCircle2 },
   closed: { label: "Fermé", bg: "bg-slate-100 text-slate-700 border-slate-200", icon: CheckCircle2 },
   reopened: { label: "Réouvert", bg: "bg-orange-50 text-orange-700 border-orange-200", icon: RotateCcw },
   archived: { label: "Archivé", bg: "bg-slate-100 text-slate-600 border-slate-200", icon: Archive },
@@ -62,6 +62,6 @@ export const STATUS_CONFIG: Record<SupportTicketStatus, SupportTicketStatusVisua
 export const PRIORITY_BADGES: Record<SupportPriority, { label: string; bg: string }> = {
   urgent: { label: "Critique", bg: "bg-red-100 text-red-700 border-red-200" },
   high: { label: "Haute", bg: "bg-orange-100 text-orange-700 border-orange-200" },
-  medium: { label: "Normale", bg: "bg-emerald-100 text-emerald-700 border-emerald-200" },
-  low: { label: "Faible", bg: "bg-blue-100 text-blue-700 border-blue-200" },
+  medium: { label: "Normale", bg: "bg-zinc-100 text-zinc-800 border-zinc-200" },
+  low: { label: "Faible", bg: "bg-zinc-100 text-zinc-800 border-zinc-200" },
 };

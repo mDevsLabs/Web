@@ -7,7 +7,7 @@ import {
   type UIMessage,
 } from "ai";
 import { z } from "zod";
-import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { createReasoningDetailsSink } from "@/lib/ai/reasoning-details";
@@ -15,7 +15,6 @@ import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
 import { getModelCapabilitiesFor } from "@/lib/ai/registry";
 import { resolveReasoningEffort } from "@/lib/ai/registry/capabilities";
 import { resolveReasoningProviderOptions } from "@/lib/ai/registry/reasoning";
-import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
@@ -61,31 +60,13 @@ const bodySchema = z.object({
     .optional(),
 });
 
-async function resolveModel(params: {
-  requested?: string;
-  tier: string;
-  userId: string;
-}) {
-  const [catalogue, prefs] = await Promise.all([
+async function resolvePagesRuntime(params: { tier: string; userId: string }) {
+  const [catalogue, prefs, modelId] = await Promise.all([
     fetchUserModels({ tier: params.tier }).catch(() => []),
     getUserPreferences(params.userId).catch(() => null),
+    getInternalModelId("pages_default"),
   ]);
-  const preferred = prefs?.defaultChatModel;
-  const fallback =
-    preferred && isModelAllowedForTier(preferred, params.tier)
-      ? preferred
-      : DEFAULT_CHAT_MODEL;
-  const requested = params.requested?.trim();
-  if (!requested) {
-    return { catalogue, modelId: fallback, prefs };
-  }
-  const known = catalogue.some((model) => model.id === requested);
-  const allowed = isModelAllowedForTier(requested, params.tier);
-  return {
-    catalogue,
-    modelId: known && allowed ? requested : fallback,
-    prefs,
-  };
+  return { catalogue, modelId, prefs };
 }
 
 export async function POST(request: Request, { params }: Params) {
@@ -125,9 +106,7 @@ export async function POST(request: Request, { params }: Params) {
         message: "Le dernier message doit venir de vous.",
       });
     }
-    const requestedModel = body.modelId || access.page.modelId || undefined;
-    const { catalogue, modelId, prefs } = await resolveModel({
-      requested: requestedModel,
+    const { catalogue, modelId, prefs } = await resolvePagesRuntime({
       tier: tierResult.tier,
       userId: auth.userId,
     });

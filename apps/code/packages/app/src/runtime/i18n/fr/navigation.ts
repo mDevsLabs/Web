@@ -76,7 +76,7 @@ export const dict = {
   "command.project.copyID": "Copier l'ID du projet",
   "command.session.copyID": "Copier l'ID de la session",
   "command.session.location.cycle": "Changer l’emplacement de la session",
-  "command.provider.connect.description": "Connectez-vous à votre compte mAI Code",
+  "command.provider.connect.description": "Connectez-vous à votre compte mAICLI",
   "command.config.reload": "Recharger la configuration",
   "command.config.reload.description":
     "Recharger les agents, commandes, compétences, serveurs MCP et plugins depuis votre configuration",
@@ -84,7 +84,7 @@ export const dict = {
   "command.config.reload.done": "Configuration rechargée",
   "command.config.reload.failed": "Impossible de recharger la configuration",
   "command.usage.view": "Voir l’utilisation",
-  "command.usage.view.description": "Consultez votre quota mAI Code Go et vos budgets Console",
+  "command.usage.view.description": "Consultez votre quota mAICLI Go et vos budgets Console",
   "command.session.branch.choose": "Choisir la branche de base",
   "command.commands.search": "Rechercher des commandes",
   "command.session.search": "Rechercher des sessions",
@@ -394,7 +394,7 @@ export const dict = {
   "tabs.groups.color.gray": "Zinc",
   "tabs.groups.filter.placeholder": "Filtrer les onglets",
   "deepLink.open.title": "Ouvrir « {{name}} » en tant que projet ?",
-  "deepLink.open.description": "Un lien a demandé à mAI Code d’ouvrir ce dossier.",
+  "deepLink.open.description": "Un lien a demandé à mAICLI d’ouvrir ce dossier.",
   "deepLink.open.folder": "Dossier",
   "deepLink.open.prompt": "Invite",
   "deepLink.open.warning":

@@ -1,0 +1,238 @@
+import { streamText } from "ai";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { resolveBillableTotal } from "@/lib/agent/usage";
+import {
+  getLanguageModel,
+  resolveTierCompatibleModelId,
+} from "@/lib/ai/providers";
+import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
+import {
+  errorResponse,
+  logError,
+  zodIssuesMessage,
+} from "@/lib/api/error-response";
+import {
+  planGuardResponse,
+  requireAuthenticatedTier,
+} from "@/lib/auth/plan-guard";
+import { getMaiSessionToken } from "@/lib/auth/session";
+import { enforceChatRateLimit, enforceWeeklyTokenQuota } from "@/lib/chat/auth";
+import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
+import { recordTokenUsage, saveChat, saveMessages } from "@/lib/db/queries";
+import { getDb } from "@/lib/db/queries/connection";
+import { getUserPreferences } from "@/lib/db/queries/users";
+import { chat } from "@/lib/db/schema";
+import { buildPlanSystemPrompt } from "@/lib/prompts/plan";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
+import { resolveAuthorizedAppTools } from "@/lib/tools-platform/registry";
+import { generateUUID } from "@/lib/utils";
+
+export const maxDuration = 120;
+
+const planRequestSchema = z.object({
+  chatId: z.string().uuid().optional(),
+  modelId: z.string().min(1).max(200).optional(),
+  projectId: z.string().uuid().nullable().optional(),
+  prompt: z.string().trim().min(1).max(20_000),
+});
+
+/**
+ * POST /api/plan — Runtime Cloud du mode Plan (strictement lecture seule).
+ *
+ * - Ouvert dès le forfait Free (modèles gratuits + quota hebdomadaire partagé).
+ * - Mode fixe par conversation : refuse de lancer Plan sur un fil `chat` ou `agent`.
+ * - N'expose côté serveur que des outils strictement `read` (aucune écriture,
+ *   aucun média, aucune exécution de code).
+ */
+export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) {
+    return refused;
+  }
+
+  const guard = await requireAuthenticatedTier();
+  if (!guard.allowed) {
+    return planGuardResponse(guard) as Response;
+  }
+
+  const user = guard.user;
+  const userId = user.id || user.email;
+  const tier = guard.tier;
+  const sessionToken = (await getMaiSessionToken()) ?? "";
+
+  try {
+    const json = await request.json();
+    const parsed = planRequestSchema.safeParse(json);
+    if (!parsed.success) {
+      return errorResponse("invalid_request", {
+        message: zodIssuesMessage(parsed.error),
+      });
+    }
+
+    await enforceChatRateLimit(request, userId);
+    await enforceWeeklyTokenQuota({ tier, userId });
+
+    const requestedModel =
+      parsed.data.modelId ?? resolveTierCompatibleModelId("mai-2-mini", tier);
+    if (!isModelAllowedForTier(requestedModel, tier)) {
+      return errorResponse("model_access_denied", {
+        message: "Ce modèle n'est pas accessible avec votre forfait actuel.",
+        status: 403,
+      });
+    }
+
+    const db = getDb();
+    let chatId = parsed.data.chatId ?? generateUUID();
+    if (parsed.data.chatId) {
+      const [existing] = await db
+        .select({ id: chat.id, mode: chat.mode, userId: chat.userId })
+        .from(chat)
+        .where(eq(chat.id, parsed.data.chatId))
+        .limit(1);
+      if (existing) {
+        if (existing.userId !== userId) {
+          return errorResponse("access_denied", { status: 403 });
+        }
+        if (existing.mode !== "plan") {
+          return errorResponse("invalid_request", {
+            message:
+              "Le mode d'une conversation est fixe : impossible de basculer ce fil en mode Plan.",
+            status: 409,
+          });
+        }
+        chatId = existing.id;
+      }
+    } else {
+      await saveChat({
+        id: chatId,
+        mode: "plan",
+        projectId: parsed.data.projectId ?? null,
+        title: parsed.data.prompt.slice(0, 72),
+        userId,
+        visibility: "private",
+      });
+    }
+
+    const userMsgId = generateUUID();
+    await saveMessages({
+      messages: [
+        {
+          attachments: [],
+          chatId,
+          createdAt: new Date(),
+          id: userMsgId,
+          parts: [{ text: parsed.data.prompt, type: "text" }],
+          role: "user",
+        },
+      ],
+    });
+
+    // Résolution des capacités mAI Tools strictement lecture seule côté serveur
+    // + mémoire partagée et instructions personnalisées du compte.
+    const [authorizedReadTools, userPrefs, memoryContext] = await Promise.all([
+      resolveAuthorizedAppTools({
+        mode: "plan",
+        modelSupportsTools: true,
+        runtime: "cloud",
+        userId,
+      }).catch(() => []),
+      getUserPreferences(userId).catch(() => null),
+      buildMemoryContext({
+        effectiveAgentId: null,
+        effectiveProjectId: parsed.data.projectId ?? null,
+        isGhostMode: false,
+        tier,
+        userId,
+      }),
+    ]);
+
+    const memoryBlock = joinMemoryBlocks(memoryContext);
+    const accountInstructions =
+      userPrefs?.enabled && userPrefs.customInstructions?.trim()
+        ? userPrefs.customInstructions.trim()
+        : null;
+    const combinedUserInstructions = [
+      accountInstructions,
+      memoryBlock ? `MÉMOIRE PARTAGÉE\n${memoryBlock}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+
+    const readCapabilitiesNote =
+      authorizedReadTools.length > 0
+        ? `Applications mAI Tools disponibles en lecture seule : ${authorizedReadTools
+            .map((t) => `${t.appName} (${t.declaration.label})`)
+            .join(", ")}.`
+        : null;
+
+    const model = getLanguageModel(requestedModel, {
+      sessionToken,
+      userId,
+    });
+
+    const result = streamText({
+      model,
+      onFinish: async ({ text, usage }) => {
+        const assistantId = generateUUID();
+        const planText = text.trim();
+        await saveMessages({
+          messages: [
+            {
+              attachments: [],
+              chatId,
+              createdAt: new Date(),
+              id: assistantId,
+              parts: [{ text: planText, type: "text" }],
+              role: "assistant",
+            },
+          ],
+        }).catch(() => {});
+
+        await db
+          .update(chat)
+          .set({
+            lastMessageAt: new Date(),
+            planMeta: {
+              summary: planText.slice(0, 400),
+              title: parsed.data.prompt.slice(0, 100),
+            },
+          })
+          .where(eq(chat.id, chatId))
+          .catch(() => {});
+
+        const billable = resolveBillableTotal({
+          inputTokens: usage.inputTokens ?? 0,
+          outputTokens: usage.outputTokens ?? 0,
+          reasoningTokens: usage.outputTokenDetails?.reasoningTokens ?? 0,
+          totalTokens: usage.totalTokens ?? 0,
+        });
+        if (billable > 0) {
+          await recordTokenUsage({
+            chatId,
+            chatMode: "plan",
+            inputTokens: usage.inputTokens ?? 0,
+            model: requestedModel,
+            outputTokens: usage.outputTokens ?? 0,
+            totalTokens: billable,
+            userId,
+          }).catch(() => {});
+        }
+      },
+      prompt: parsed.data.prompt,
+      system: buildPlanSystemPrompt({
+        extraInstructions: readCapabilitiesNote,
+        userInstructions: combinedUserInstructions || null,
+      }),
+    });
+
+    const response = result.toTextStreamResponse();
+    response.headers.set("X-Mai-Plan-Chat-Id", chatId);
+    return response;
+  } catch (error) {
+    logError("POST /api/plan", error);
+    return errorResponse("internal_error", {
+      message: "Impossible d'exécuter le mode Plan pour le moment.",
+    });
+  }
+}

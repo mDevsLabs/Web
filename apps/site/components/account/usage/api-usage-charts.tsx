@@ -71,8 +71,8 @@ export default function ApiUsageCharts({
         <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
           <defs>
             <linearGradient id="colorRequests" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+              <stop offset="5%" stopColor="#52525b" stopOpacity={0.3} />
+              <stop offset="95%" stopColor="#52525b" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="colorErrors" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3} />
@@ -92,7 +92,7 @@ export default function ApiUsageCharts({
           <Area
             type="monotone"
             dataKey="requests"
-            stroke="#3b82f6"
+            stroke="#52525b"
             strokeWidth={3}
             fillOpacity={1}
             fill="url(#colorRequests)"

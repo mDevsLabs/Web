@@ -13,12 +13,14 @@ import {
   composePersonalInstructions,
   type PersonalBlock,
 } from "@/lib/prompts/personal";
+import type { CoachTone } from "@/lib/quizzly/preferences";
 
 export const COACH_INTENTS = [
   "chat",
   "explain",
   "summary",
   "encourage",
+  "weekly_plan",
 ] as const;
 export type CoachIntent = (typeof COACH_INTENTS)[number];
 
@@ -274,13 +276,19 @@ export function vuesErreurs(
 }
 
 export type ContexteCoach = {
+  coachTone?: CoachTone;
+  dailyTarget?: number;
   leagueLabel?: string;
   niveau?: number;
   passedCount: number;
   sheetContext?: {
+    commonMistakes?: readonly string[];
     formulaOrRule?: string;
     id: string;
+    keyPoints?: readonly string[];
+    mnemonic?: string;
     subjectLabel?: string;
+    summary?: string;
     title: string;
   };
   streakCount: number;
@@ -372,16 +380,34 @@ function decrireFaits(contexte: ContexteCoach): string {
       : null,
     `XP Total : ${contexte.xp}${contexte.weeklyXp ? ` (+${contexte.weeklyXp} cette semaine)` : ""}`,
     `Série en cours : ${contexte.streakCount} jour${contexte.streakCount > 1 ? "s" : ""}`,
+    contexte.dailyTarget
+      ? `Objectif quotidien fixé : ${contexte.dailyTarget} quiz par jour`
+      : null,
     `Quiz validés au total : ${contexte.passedCount}`,
   ].filter(Boolean) as string[];
 
   if (contexte.sheetContext) {
+    const fiche = contexte.sheetContext;
     lignes.push(
-      `Fiche de révision consultée : ${contexte.sheetContext.title}${contexte.sheetContext.subjectLabel ? ` (${contexte.sheetContext.subjectLabel})` : ""}`,
-      contexte.sheetContext.formulaOrRule
-        ? `Formule / Règle : ${contexte.sheetContext.formulaOrRule}`
-        : ""
+      `Fiche de révision consultée : ${fiche.title}${fiche.subjectLabel ? ` (${fiche.subjectLabel})` : ""}`
     );
+    if (fiche.summary) {
+      lignes.push(`Résumé : ${fiche.summary}`);
+    }
+    if (fiche.formulaOrRule) {
+      lignes.push(`Formule / Règle clé : ${fiche.formulaOrRule}`);
+    }
+    if (fiche.keyPoints?.length) {
+      lignes.push(`Points clés :\n- ${fiche.keyPoints.join("\n- ")}`);
+    }
+    if (fiche.commonMistakes?.length) {
+      lignes.push(
+        `Erreurs fréquentes à éviter :\n- ${fiche.commonMistakes.join("\n- ")}`
+      );
+    }
+    if (fiche.mnemonic) {
+      lignes.push(`Astuce / Mnémonique : ${fiche.mnemonic}`);
+    }
   }
 
   if (contexte.tentatives.length === 0) {
@@ -430,9 +456,25 @@ function decrireFaitsCourts(contexte: ContexteCoach): string {
   ].filter(Boolean) as string[];
 
   if (contexte.sheetContext) {
+    const fiche = contexte.sheetContext;
     lignes.push(
-      `Fiche de révision : ${contexte.sheetContext.title}${contexte.sheetContext.formulaOrRule ? ` (${contexte.sheetContext.formulaOrRule})` : ""}`
+      `Fiche de révision : ${fiche.title}${fiche.subjectLabel ? ` (${fiche.subjectLabel})` : ""}`
     );
+    if (fiche.summary) {
+      lignes.push(`Résumé : ${fiche.summary}`);
+    }
+    if (fiche.formulaOrRule) {
+      lignes.push(`Formule / Règle : ${fiche.formulaOrRule}`);
+    }
+    if (fiche.keyPoints?.length) {
+      lignes.push(`Points clés : ${fiche.keyPoints.join(" | ")}`);
+    }
+    if (fiche.commonMistakes?.length) {
+      lignes.push(`Erreurs fréquentes : ${fiche.commonMistakes.join(" | ")}`);
+    }
+    if (fiche.mnemonic) {
+      lignes.push(`Mnémonique : ${fiche.mnemonic}`);
+    }
   }
 
   if (contexte.tentatives.length === 0) {
@@ -449,22 +491,38 @@ function decrireFaitsCourts(contexte: ContexteCoach): string {
   return lignes.join("\n");
 }
 
+function directiveTonCoach(tone: CoachTone | undefined): string {
+  switch (tone) {
+    case "analytique":
+      return "Tu adoptes un ton analytique, structuré et précis : décompose le raisonnement étape par étape et cible exactement les notions à consolider.";
+    case "socratique":
+      return "Tu adoptes la méthode socratique : guide l'élève par de courtes questions progressives et des indices ciblés pour qu'il formule le raisonnement par lui-même avant de valider.";
+    default:
+      return "Tu parles français, avec bienveillance, en phrases claires et pédagogiques.";
+  }
+}
+
 function consigne(contexte: ContexteCoach): string {
   const yearLabel = contexte.yearLabel;
   const matieres = contexte.subjectsLabels?.length
     ? contexte.subjectsLabels.join(", ")
     : "toutes matières";
   return [
-    `Tu es le coach mAI bienveillant et pédagogue de Quizzly, pour un élève de ${yearLabel}.`,
+    `Tu es May, l'assistante pédagogue de Quizzly, pour un élève de ${yearLabel}.`,
     `L'élève étudie principalement : ${matieres}. Sa ligue actuelle est : ${contexte.leagueLabel ?? "Bronze"}.`,
-    "Tu parles français, avec bienveillance, en phrases claires et pédagogiques.",
+    contexte.dailyTarget
+      ? `Son objectif quotidien est de ${contexte.dailyTarget} quiz par jour.`
+      : "",
+    directiveTonCoach(contexte.coachTone),
     "Tu encourages les efforts et tu valorises les progrès. Tu ne te moques jamais.",
     "Tu adaptes ton vocabulaire et ta pédagogie au programme scolaire officiel pour ce niveau.",
     "La note est déjà décidée. Tu ne la changes pas.",
     "L'explication du cours fait foi. Tu ne proposes pas une autre bonne réponse.",
     "Si l'élève pose une question sur une notion ou formule, donne-lui une explication simple, imagée et un exemple concret.",
     "Tu restes sur le sujet de cette demande.",
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 function trouverErreur(params: {
@@ -525,6 +583,25 @@ export function preparerEchangeCoach(params: {
       system,
     };
   }
+  if (params.intent === "weekly_plan") {
+    const faits = decrireFaits(params.contexte);
+    const cible = params.contexte.dailyTarget ?? 3;
+    const suite = [
+      `Construis un plan de révision hebdomadaire sur 7 jours (Lundi à Dimanche) adapté à son objectif quotidien de ${cible} quiz par jour.`,
+      "Appuie-toi prioritairement sur les erreurs récentes et les quiz à reprendre décrits ci-dessus, en alternant révisions de fiches, quiz ciblés et rappels rapides.",
+      "Présente le plan en Markdown clair (tableau ou liste par jour, objectifs concrets et conseils pratiques).",
+    ].join(" ");
+    return {
+      faits: [faits, suite].join("\n\n"),
+      ok: true,
+      ouverture: [
+        "Génère mon plan de révision hebdomadaire.",
+        faits,
+        suite,
+      ].join("\n\n"),
+      system,
+    };
+  }
   if (params.intent === "chat") {
     const faits = decrireFaitsCourts(params.contexte);
     const suite =
@@ -581,6 +658,9 @@ export function messageVisibleCoach(params: {
   }
   if (params.intent === "summary") {
     return { ok: true, text: "Résume mes apprentissages." };
+  }
+  if (params.intent === "weekly_plan") {
+    return { ok: true, text: "Génère mon plan de révision hebdomadaire." };
   }
   if (params.intent === "encourage") {
     return { ok: true, text: "Encourage-moi." };

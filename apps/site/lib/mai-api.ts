@@ -1,18 +1,9 @@
 /**
  * Client HTTP des appels d'authentification et de compte du site.
- *
- * DEPUIS LA CORRECTION DE SESSION : ces appels passent par le relais BFF
- * (`/api/site/backend/**`), qui lit le cookie httpOnly `mai_session_token` et
- * pose lui-même l'en-tête `Authorization`. Le jeton ne transite plus par le
- * renderer : aucune fonction de ce module ne prend ni ne renvoie de jeton.
  */
 
-export const MAI_API_BASE =
-  process.env.NEXT_PUBLIC_MAI_API_URL?.replace(/\/$/, "") ||
-  "https://mai.val.run";
-
-/** Base des appels de compte : même origine, relais serveur. */
-export const SITE_BACKEND_BASE = "/api/site/backend";
+/** Base des appels de compte : même origine. */
+export const SITE_BACKEND_BASE = "/api/site/v1";
 
 export type MaiAuthResponse = {
   success: boolean;
@@ -45,6 +36,10 @@ export type MaiCloudStorageUsage = {
   tier: string;
 };
 
+import type {
+  BillingProfileInput,
+  StoredBillingProfile,
+} from "./pricing-checkout";
 import { CLOUD_STORAGE_LIMITS } from "./tiers";
 // Ré-export depuis la source unique lib/tiers.ts (évite divergence frontend/backend)
 export { CLOUD_STORAGE_LIMITS, STORAGE_LIMITS_BYTES, TIER_REQUEST_LIMITS, TIER_TOKEN_LIMITS, TIER_SPEECH_LIMITS, TIER_LIMITS, TIER_DAILY_IMAGE_LIMITS, TIER_IMAGE_REQUEST_COST, getTierQuotaLimit, getTierSpeechLimit, getTierDailyImageLimit, getTierImageRequestCost, getTierStorageLimit, formatStorageBytes } from "./tiers";
@@ -189,12 +184,37 @@ export async function getCloudStorage(): Promise<MaiCloudStorageUsage> {
   };
 }
 
+export async function getBillingProfile(): Promise<{
+  billingProfile: StoredBillingProfile | null;
+  tier: string;
+}> {
+  return request<{
+    billingProfile: StoredBillingProfile | null;
+    tier: string;
+  }>("/plan", {
+    method: "GET",
+  });
+}
+
 export async function verifyCode(
-  code: string
+  code: string,
+  options?: { billing?: BillingProfileInput; paymentMethod?: "code" }
 ): Promise<MaiVerifyCodeResponse> {
-  return request<MaiVerifyCodeResponse>("/verify-code", {
+  return request<MaiVerifyCodeResponse>("/plan", {
     method: "POST",
-    body: JSON.stringify({ code }),
+    body: JSON.stringify({
+      action: "redeem_code",
+      code,
+      paymentMethod: options?.paymentMethod ?? "code",
+      ...(options?.billing ? { billing: options.billing } : {}),
+    }),
+  });
+}
+
+export async function downgradeToFree(): Promise<MaiVerifyCodeResponse> {
+  return request<MaiVerifyCodeResponse>("/plan", {
+    method: "POST",
+    body: JSON.stringify({ action: "downgrade_free" }),
   });
 }
 

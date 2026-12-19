@@ -22,7 +22,6 @@ import {
   ZapIcon as Zap,
 } from "@mdevs/icons";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import toast from "react-hot-toast";
 import {
   archiveTicket,
   deleteTicket,
@@ -35,11 +34,12 @@ import {
   type SupportTicketsListResult,
 } from "@/app/(chat)/site/actions/support-utils";
 import { useAuth } from "@/components/site/auth-provider";
-import Link from "@/components/site/router";
+import Link, { HostLink } from "@/components/site/router";
 import {
   TicketsListCardsSkeleton,
   TicketsListSkeleton,
 } from "@/components/site/support/SupportSkeletons";
+import { toast } from "@/components/site/ui/toast-provider";
 import { formatDisplayDate } from "@/lib/site/date-format";
 import { confirmInApp } from "@/lib/ui/app-dialog";
 
@@ -87,7 +87,7 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; icon: any }> =
       label: "Résolu",
     },
     waiting_user: {
-      bg: "bg-purple-50 text-purple-700 border-purple-200",
+      bg: "bg-zinc-50 text-zinc-800 border-zinc-200",
       icon: AlertCircle,
       label: "En attente",
     },
@@ -272,7 +272,7 @@ export default function TicketsListClient({
   if (!isAuthenticated) {
     return (
       <div className="p-8 sm:p-12 rounded-3xl bg-white border border-black/5 text-center max-w-xl mx-auto space-y-4">
-        <div className="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-zinc-50 text-zinc-900 flex items-center justify-center mx-auto">
           <FileQuestion className="w-7 h-7" />
         </div>
         <h2 className="text-xl font-bold text-slate-900">
@@ -282,12 +282,12 @@ export default function TicketsListClient({
           Votre historique est rattaché à votre compte mAI.
         </p>
         <div className="pt-2">
-          <Link
-            className="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-sm inline-block"
-            href="/account/login?next=/support/tickets"
+          <HostLink
+            className="px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-bold transition-all shadow-sm inline-block"
+            href={`/login?redirectUrl=${encodeURIComponent("/site/support/tickets")}`}
           >
             Se connecter
-          </Link>
+          </HostLink>
         </div>
       </div>
     );
@@ -303,7 +303,7 @@ export default function TicketsListClient({
               ? "Gestion globale des tickets (Admin)"
               : "Historique de vos demandes"}
             {isAdmin && (
-              <span className="px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 text-xs font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800 text-xs font-bold">
                 Admin
               </span>
             )}
@@ -322,11 +322,11 @@ export default function TicketsListClient({
             title="Rafraîchir"
           >
             <RefreshCw
-              className={`w-4 h-4 ${loading ? "animate-spin text-purple-600" : ""}`}
+              className={`w-4 h-4 ${loading ? "animate-spin text-zinc-900" : ""}`}
             />
           </button>
           <Link
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-700 text-white text-xs font-bold transition-all shadow-sm"
             href="/support/new"
           >
             <PlusCircle className="w-4 h-4" /> Nouveau ticket
@@ -341,7 +341,7 @@ export default function TicketsListClient({
             const isActive = statusFilter === tab.id;
             return (
               <button
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${isActive ? "bg-purple-600 text-white shadow-2xs" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${isActive ? "bg-zinc-900 text-white shadow-2xs" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id)}
               >
@@ -358,7 +358,7 @@ export default function TicketsListClient({
           <div className="sm:col-span-6 relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-purple-500 outline-none"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-zinc-700 outline-none"
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher par titre, #TICK ou mot-clé..."
               type="text"
@@ -367,7 +367,7 @@ export default function TicketsListClient({
           </div>
           <div className="sm:col-span-3">
             <select
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 focus:bg-white focus:border-purple-500 outline-none font-medium cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 focus:bg-white focus:border-zinc-700 outline-none font-medium cursor-pointer"
               onChange={(e) => setProjectFilter(e.target.value)}
               value={projectFilter}
             >
@@ -382,7 +382,7 @@ export default function TicketsListClient({
           </div>
           <div className="sm:col-span-3">
             <select
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 focus:bg-white focus:border-purple-500 outline-none font-medium cursor-pointer"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 focus:bg-white focus:border-zinc-700 outline-none font-medium cursor-pointer"
               onChange={(e) => setPriorityFilter(e.target.value)}
               value={priorityFilter}
             >
@@ -421,7 +421,7 @@ export default function TicketsListClient({
               Réinitialiser
             </button>
             <Link
-              className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold"
+              className="px-4 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold"
               href="/support/new"
             >
               Nouveau ticket
@@ -445,13 +445,13 @@ export default function TicketsListClient({
             const isEditing = editingId === t.id;
             return (
               <div
-                className="relative p-5 rounded-2xl bg-white border border-black/5 hover:border-purple-200 hover:shadow-md transition-all group overflow-visible"
+                className="relative p-5 rounded-2xl bg-white border border-black/5 hover:border-zinc-200 hover:shadow-md transition-all group overflow-visible"
                 key={t.id}
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-2 min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-mono font-black text-purple-700">
+                      <span className="text-xs font-mono font-black text-zinc-800">
                         #TICK-{t.ticket_number || t.id.slice(0, 6)}
                       </span>
                       <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">
@@ -471,7 +471,7 @@ export default function TicketsListClient({
                       <div className="flex items-center gap-2 mt-1">
                         <input
                           autoFocus
-                          className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-purple-300 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-purple-500/20"
+                          className="flex-1 px-3 py-1.5 rounded-xl bg-white border border-zinc-300 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-zinc-700/20"
                           onChange={(e) => setEditingTitle(e.target.value)}
                           onKeyDown={(e) => {
                             if (e.key === "Enter") handleRename(t.id);
@@ -481,7 +481,7 @@ export default function TicketsListClient({
                           value={editingTitle}
                         />
                         <button
-                          className="px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-500 disabled:opacity-40 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-zinc-700 disabled:opacity-40 cursor-pointer"
                           disabled={actionLoading === t.id}
                           onClick={() => handleRename(t.id)}
                         >
@@ -501,7 +501,7 @@ export default function TicketsListClient({
                     ) : (
                       <div>
                         <Link
-                          className="text-base font-bold text-slate-900 group-hover:text-purple-600 transition-colors hover:underline line-clamp-1"
+                          className="text-base font-bold text-slate-900 group-hover:text-zinc-900 transition-colors hover:underline line-clamp-1"
                           href={`/support/tickets/${t.id}`}
                         >
                           {t.title}
@@ -519,11 +519,11 @@ export default function TicketsListClient({
                         <strong className="text-slate-800">
                           {t.user_name}
                         </strong>
-                        <span className="text-purple-600 font-mono">
+                        <span className="text-zinc-900 font-mono">
                           ({t.user_email})
                         </span>
                         {t.user_tier && (
-                          <span className="px-1.5 py-0.2 rounded bg-purple-50 text-purple-700 font-bold text-[10px]">
+                          <span className="px-1.5 py-0.2 rounded bg-zinc-50 text-zinc-800 font-bold text-[10px]">
                             {t.user_tier}
                           </span>
                         )}
@@ -562,7 +562,7 @@ export default function TicketsListClient({
                         <MoreHorizontal className="w-4 h-4" />
                       </button>
                       <Link
-                        className="p-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-600 cursor-pointer hidden sm:flex"
+                        className="p-2 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-zinc-900 cursor-pointer hidden sm:flex"
                         href={`/support/tickets/${t.id}`}
                         title="Ouvrir"
                       >

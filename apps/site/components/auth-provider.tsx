@@ -12,6 +12,7 @@ import {
 import {
   getUsage,
   getCloudStorage,
+  downgradeToFree as apiDowngradeToFree,
   login as apiLogin,
   register as apiRegister,
   verifyCode as apiVerifyCode,
@@ -23,6 +24,7 @@ import {
   type MaiUsage,
   type MaiCloudStorageUsage,
 } from "@/lib/mai-api";
+import type { BillingProfileInput } from "@/lib/pricing-checkout";
 import {
   clearSession,
   getSessionUser,
@@ -65,7 +67,11 @@ type AuthContextValue = {
   logout: () => void;
   refreshUsage: () => Promise<MaiUsage | null>;
   refreshCloudStorage: () => Promise<MaiCloudStorageUsage | null>;
-  verifyUpgradeCode: (code: string) => Promise<string>;
+  switchToFreePlan: () => Promise<string>;
+  verifyUpgradeCode: (
+    code: string,
+    options?: { billing?: BillingProfileInput; paymentMethod?: "code" }
+  ) => Promise<string>;
   updateProfile: (params: {
     username?: string;
     email?: string;
@@ -258,16 +264,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [dropSession]);
 
   const verifyUpgradeCode = useCallback(
-    async (code: string) => {
-      const res = await apiVerifyCode(code);
+    async (
+      code: string,
+      options?: { billing?: BillingProfileInput; paymentMethod?: "code" }
+    ) => {
+      const res = await apiVerifyCode(code, options);
       if (!res.success) {
-        throw new Error("Code d'upgrade invalide.");
+        throw new Error(res.error || "Code d'upgrade invalide.");
       }
       await refreshUsage();
       return res.tier || "Free";
     },
     [refreshUsage]
   );
+
+  const switchToFreePlan = useCallback(async () => {
+    const res = await apiDowngradeToFree();
+    if (!res.success) {
+      throw new Error(res.error || "Impossible de revenir au forfait Free.");
+    }
+    await refreshUsage();
+    return res.tier || "Free";
+  }, [refreshUsage]);
 
   const updateProfile = useCallback(
     async (params: {
@@ -305,6 +323,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refreshCloudStorage,
       refreshUsage,
       register,
+      switchToFreePlan,
       updateProfile,
       uploadAvatar,
       usage,

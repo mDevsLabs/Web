@@ -51,7 +51,7 @@ export const TOUR_STEPS: TourStepDef[] = [
       "Discussions privées, réactions emoji, réponses citées et personnalisation des bulles.",
     route: "/messages",
     selector: "main",
-    title: "Messages",
+    title: "Chat",
   },
   {
     description:

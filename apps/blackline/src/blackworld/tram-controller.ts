@@ -66,173 +66,29 @@ import { waterLevelAt, worldGroundHeightAt } from './terrain.ts';
 import { predictForwardClearance3D } from './vehicle-collision-3d.ts';
 import { animateOnboardPassengers, buildDetailedVehiclePassengerMesh, disposeOccupantGroup } from './vehicle-occupant-mesh.ts';
 
-export type TramCameraMode = 'cab' | 'exterior' | 'interior';
-export type TramConsoleAction =
-  | 'throttle_up'
-  | 'throttle_down'
-  | 'emergency'
-  | 'bell'
-  | 'horn'
-  | 'doors_auto'
-  | 'doors_left'
-  | 'doors_right'
-  | 'reverser'
-  | 'headlights'
-  | 'wipers'
-  | 'announce'
-  | 'toggle_switch'
-  | 'camera'
-  | 'exit';
-
-export interface TramHudSnapshot {
-  mode: 'driver' | 'passenger';
-  lineId: TramLineId;
-  lineColor: string;
-  unitCode: string;
-  destination: string;
-  speedKmh: number;
-  speedLimitKmh: number;
-  nextSpeedLimitKmh: number;
-  distToNextLimit: number;
-  notch: TramNotch;
-  reverser: TramReverser;
-  movingDir: 'forward' | 'reverse' | 'stopped';
-  doorsLeft: boolean;
-  doorsRight: boolean;
-  doorsMoving: boolean;
-  emergencyBrake: boolean;
-  overspeed: boolean;
-  atpIntervening: boolean;
-  headlights: boolean;
-  wipers: boolean;
-  signalAspect: TramSignalAspect;
-  nextStopName: string;
-  distToNextStop: number;
-  alignedAtStop: string | null;
-  passengersOnboard: number;
-  cameraMode: TramCameraMode;
-  onDepotSiding: boolean;
-  stopRequested: boolean;
-  upcomingSwitch: UpcomingSwitchHud | null;
-}
-
-export interface TramMapMarker {
-  id: string;
-  lineId: TramLineId;
-  x: number;
-  z: number;
-  yaw: number;
-  isPlayer: boolean;
-  isDepotParked: boolean;
-}
-
-export interface TramPromptOption {
-  kind: 'tram_drive' | 'tram_passenger' | 'tram_exit';
-  label: string;
-  sublabel: string;
-  unitId: string;
-}
-
-export interface ActiveCrossingBlock {
-  x: number;
-  z: number;
-  tramAxis: 'x' | 'z';
-  halfSpan: number;
-}
-
-interface OnboardPassengerVisual {
-  group: T.Group;
-  slotIndex: number;
-  carIndex: 0 | 1 | 2;
-  baseYaw: number;
-  phase: number;
-}
-
-interface TramUnit {
-  id: string;
-  code: string;
-  lineId: TramLineId;
-  kind: 'ai' | 'depot';
-  direction: TramDirection;
-  track: TramTrack;
-  state: TramPhysicsState;
-  visual: TramVisual;
-  art: TramArticulation;
-  /** Boîtes de collision dynamiques des 3 caisses. */
-  boxes: [Box, Box, Box];
-  /** Arrêt actuellement desservi par l'IA (dwell timer). */
-  aiDwellTimer: number;
-  aiLastStopId: string | null;
-  /** Arrêts déjà récompensés par le joueur sur le trajet courant. */
-  servedStopIds: Set<string>;
-  /** Vrai si le joueur a pris cette rame en main (pilote ou récemment pilotée). */
-  playerOwned: boolean;
-  /** Passagers PNJ rendus à l'intérieur des caisses. */
-  passengers: OnboardPassengerVisual[];
-  lod?: VisualTier;
-  /** Horloge anti-spam pour gong IA / étincelles pantographe. */
-  bellCooldown: number;
-  sparkCooldown: number;
-}
-
-/** Crée une figurine articulée détaillée de passager PNJ embarqué à l'intérieur du tramway. */
-function buildOnboardPassengerMesh(
-  seed: number,
-  seated: boolean,
-  ownedGeos: T.BufferGeometry[],
-  ownedMats: T.Material[]
-): T.Group {
-  return buildDetailedVehiclePassengerMesh(seed, seated, ownedGeos, ownedMats);
-}
-
-/**
- * Expulse latéralement un piéton/PNJ s'il pénètre l'empreinte OBB d'une caisse de tramway
- * (empêche les PNJ de traverser ou s'incruster dans une rame à l'arrêt ou en marche).
- */
-export function pushPointOutOfTramBoxes(
-  pos: { x: number; z: number },
-  radius: number,
-  boxes: readonly Box[]
-): { x: number; z: number; pushed: boolean } {
-  let x = pos.x;
-  let z = pos.z;
-  let pushed = false;
-
-  for (let pass = 0; pass < 2; pass++) {
-    let passMoved = false;
-    for (const b of boxes) {
-      const rot = b.rotY ?? 0;
-      const cos = Math.cos(rot);
-      const sin = Math.sin(rot);
-      const dx = x - b.x;
-      const dz = z - b.z;
-      // Convention pointInBoxXZ (math.ts)
-      const lx = dx * cos - dz * sin;
-      const lz = dx * sin + dz * cos;
-      const hw = b.w * 0.5 + radius + 0.14;
-      const hd = b.d * 0.5 + radius + 0.14;
-      if (Math.abs(lx) < hw && Math.abs(lz) < hd) {
-        const penX = hw - Math.abs(lx);
-        const penZ = hd - Math.abs(lz);
-        let nlx = lx;
-        let nlz = lz;
-        // Privilégie la sortie latérale vers le quai/trottoir sauf si juste devant le nez/arrière
-        if (penX <= penZ + 0.85) {
-          nlx = (lx >= 0 ? 1 : -1) * (hw + 0.22);
-        } else {
-          nlz = (lz >= 0 ? 1 : -1) * (hd + 0.22);
-        }
-        x = b.x + nlx * cos + nlz * sin;
-        z = b.z - nlx * sin + nlz * cos;
-        pushed = true;
-        passMoved = true;
-      }
-    }
-    if (!passMoved) break;
-  }
-
-  return { x, z, pushed };
-}
+import {
+  type ActiveCrossingBlock,
+  type OnboardPassengerVisual,
+  type TramCameraMode,
+  type TramConsoleAction,
+  type TramHudSnapshot,
+  type TramMapMarker,
+  type TramPromptOption,
+  type TramUnit,
+  buildOnboardPassengerMesh,
+  probeFor,
+  pushPointOutOfTramBoxes,
+  stepTramSystem,
+} from './tram-controller-step.ts';
+export {
+  pushPointOutOfTramBoxes,
+  type ActiveCrossingBlock,
+  type TramCameraMode,
+  type TramConsoleAction,
+  type TramHudSnapshot,
+  type TramMapMarker,
+  type TramPromptOption,
+};
 
 export class TramSystem {
   readonly root = new T.Group();
@@ -240,32 +96,32 @@ export class TramSystem {
   readonly infrastructure: TramInfrastructure;
   readonly switches: TramSwitchController;
   readonly diamondInterlock: TramDiamondInterlock;
-  private readonly units: TramUnit[] = [];
-  private readonly ownedGeos: T.BufferGeometry[] = [];
-  private readonly ownedMats: T.Material[] = [];
-  private readonly colliderCache: Box[] = [];
-  private readonly allColliderCache: Box[] = [];
-  private readonly playerUnitColliderCache: Box[] = [];
-  private readonly crossingStates: CrossingSignalState[];
-  private readonly activeCrossingsCache: ActiveCrossingBlock[] = [];
+  readonly units: TramUnit[] = [];
+  readonly ownedGeos: T.BufferGeometry[] = [];
+  readonly ownedMats: T.Material[] = [];
+  readonly colliderCache: Box[] = [];
+  readonly allColliderCache: Box[] = [];
+  readonly playerUnitColliderCache: Box[] = [];
+  readonly crossingStates: CrossingSignalState[];
+  readonly activeCrossingsCache: ActiveCrossingBlock[] = [];
 
   /** Rame actuellement pilotée par le joueur (null sinon). */
-  private drivingUnit: TramUnit | null = null;
+  drivingUnit: TramUnit | null = null;
   /** Rame dans laquelle le joueur voyage en tant que passager (null sinon). */
-  private passengerUnit: TramUnit | null = null;
-  private passengerSlotIndex = 0;
-  private passengerSeated = true;
-  private passengerStopRequested = false;
+  passengerUnit: TramUnit | null = null;
+  passengerSlotIndex = 0;
+  passengerSeated = true;
+  passengerStopRequested = false;
 
-  private cameraMode: TramCameraMode = 'cab';
-  private cabLookYawOffset = 0;
-  private cabLookPitch = -0.04;
-  private exteriorOrbitYaw = 0;
-  private hudDriveHold: 'none' | 'forward' | 'reverse' = 'none';
-  private crossingBellTimer = 0;
-  private passengerSeed = 1;
-  private passengerAnimClock = 0;
-  private lastAnnouncedStop = '';
+  cameraMode: TramCameraMode = 'cab';
+  cabLookYawOffset = 0;
+  cabLookPitch = -0.04;
+  exteriorOrbitYaw = 0;
+  hudDriveHold: 'none' | 'forward' | 'reverse' = 'none';
+  crossingBellTimer = 0;
+  passengerSeed = 1;
+  passengerAnimClock = 0;
+  lastAnnouncedStop = '';
 
   /** Active ou relâche le maintien continu des boutons Avancer / Reculer du pupitre HUD ou mobile. */
   setHudDriveInput(dir: 'none' | 'forward' | 'reverse'): void {
@@ -273,8 +129,8 @@ export class TramSystem {
   }
 
   constructor(
-    private readonly game: Game,
-    private readonly city: BlackowlCityData
+    readonly game: Game,
+    readonly city: BlackowlCityData
   ) {
     this.root.name = 'tramway-system';
     this.network = city.tramNetwork;
@@ -304,7 +160,7 @@ export class TramSystem {
     return this.drivingUnit !== null || this.passengerUnit !== null;
   }
 
-  private spawnFleet(): void {
+  spawnFleet(): void {
     // 1. 6 rames IA régulières Ligne T1 (3 Aller + 3 Retour) cadencées
     const outLen = this.network.outbound.length;
     const inLen = this.network.inbound.length;
@@ -372,7 +228,7 @@ export class TramSystem {
     }
   }
 
-  private createUnit(
+  createUnit(
     id: string,
     code: string,
     lineId: TramLineId,
@@ -442,7 +298,7 @@ export class TramSystem {
   }
 
   /** Ajoute ou retire proprement des passagers PNJ visibles à l'intérieur des 3 caisses. */
-  private syncUnitPassengers(unit: TramUnit, targetCount: number): void {
+  syncUnitPassengers(unit: TramUnit, targetCount: number): void {
     const slots = unit.visual.passengerSlots;
     const clamped = clamp(targetCount, 0, Math.min(14, slots.length));
     while (unit.passengers.length > clamped) {
@@ -553,7 +409,7 @@ export class TramSystem {
   }
 
   /** Trouve l'arrêt de tramway le plus proche d'une rame dans son sens de marche (sur sa propre ligne T1/T2). */
-  private findNextStop(unit: TramUnit): { stop: TramStopSpec; dist: number; aligned: boolean } {
+  findNextStop(unit: TramUnit): { stop: TramStopSpec; dist: number; aligned: boolean } {
     const dir = unit.direction;
     const lineStops = this.network.lines[unit.lineId].stops;
     const isDepot = !!unit.track.mergeInto;
@@ -713,7 +569,7 @@ export class TramSystem {
     return false;
   }
 
-  private boardDriver(unit: TramUnit): void {
+  boardDriver(unit: TramUnit): void {
     const g = this.game;
     this.drivingUnit = unit;
     unit.playerOwned = true;
@@ -732,7 +588,7 @@ export class TramSystem {
     });
   }
 
-  private exitDriver(): boolean {
+  exitDriver(): boolean {
     const unit = this.drivingUnit;
     if (!unit) return false;
     // Arrêt net et descente immédiate sur place (sans blocage de frein ni retour au départ)
@@ -757,7 +613,7 @@ export class TramSystem {
     return true;
   }
 
-  private boardPassenger(unit: TramUnit): void {
+  boardPassenger(unit: TramUnit): void {
     const g = this.game;
     this.passengerUnit = unit;
     this.passengerSeated = true;
@@ -777,7 +633,7 @@ export class TramSystem {
     });
   }
 
-  private exitPassenger(): boolean {
+  exitPassenger(): boolean {
     const unit = this.passengerUnit;
     if (!unit) return false;
     const safe = this.safeExitPoint(unit, unit.art.cars[1]);
@@ -795,7 +651,7 @@ export class TramSystem {
   }
 
   /** Point de descente sûr : quai à l'arrêt, sinon sol ferme à côté de la voie. */
-  private safeExitPoint(
+  safeExitPoint(
     unit: TramUnit,
     car: { x: number; y: number; z: number; yaw: number }
   ): Vec3 | null {
@@ -839,7 +695,7 @@ export class TramSystem {
     return null;
   }
 
-  private placePlayerOutsideCar(safe: Vec3): void {
+  placePlayerOutsideCar(safe: Vec3): void {
     const p = this.game.player;
     p.x = safe.x;
     p.y = safe.y;
@@ -953,7 +809,7 @@ export class TramSystem {
         return true;
       }
       case 'toggle_switch': {
-        const res = this.switches.toggleUpcomingForPlayer(this.probeFor(u));
+        const res = this.switches.toggleUpcomingForPlayer(probeFor(this, u));
         if (!res.ok || !res.state) {
           this.game.audio.tone(240, 0.08, 'sawtooth', 0.05);
           this.game.hooks.event('notice', { text: res.reason ?? 'Aiguillage non manœuvrable ici.' });
@@ -975,7 +831,7 @@ export class TramSystem {
     }
   }
 
-  private toggleDoorSide(u: TramUnit, side: 'left' | 'right'): boolean {
+  toggleDoorSide(u: TramUnit, side: 'left' | 'right'): boolean {
     const curTarget = side === 'left' ? u.state.doorsLeftTarget : u.state.doorsRightTarget;
     const wantOpen = !curTarget;
     if (!setTramDoors(u.state, side, wantOpen)) {
@@ -990,7 +846,7 @@ export class TramSystem {
   }
 
   /** Échange de passagers & bonus de conduite réaliste quand le joueur dessert proprement un arrêt. */
-  private handlePlayerStationBoarding(u: TramUnit): void {
+  handlePlayerStationBoarding(u: TramUnit): void {
     const info = this.findNextStop(u);
     if (!info.aligned) return;
     const prevCount = u.passengers.length;
@@ -1118,432 +974,8 @@ export class TramSystem {
 
   /** Met à jour toute la flotte de tramways, les signaux R24/R17, les passagers, les étincelles et l'audio. */
   step(dt: number, eveningFactor: number, dynamicObstacles: readonly Box[] = []): void {
-    const playerPos = this.game.player;
-    this.passengerAnimClock += dt;
-
-    // 1. Calcul de l'état des 16 croisements routiers (feux R24 clignotants & signaux R17)
-    this.activeCrossingsCache.length = 0;
-    let nearestActiveCrossingDist = Infinity;
-
-    for (let i = 0; i < this.network.allCrossings.length; i++) {
-      const cr = this.network.allCrossings[i];
-      let approaching = false;
-      for (const u of this.units) {
-        if (u.track.mergeInto || u.lineId !== cr.lineId) continue;
-        const cS = u.direction === 'outbound' ? cr.outboundS : cr.inboundS;
-        const delta = cS - u.state.s;
-        if (delta > -22 && delta < 48 && Math.abs(u.state.speed) > 0.4) {
-          approaching = true;
-          break;
-        }
-      }
-      this.crossingStates[i].active = approaching;
-      // R17 : feu rouge (stop) pour la circulation routière à l'approche d'une rame.
-      this.crossingStates[i].outboundAspect = approaching ? 'stop' : 'proceed';
-      this.crossingStates[i].inboundAspect = approaching ? 'stop' : 'proceed';
-      if (approaching) {
-        this.activeCrossingsCache.push({
-          x: cr.x,
-          z: cr.z,
-          tramAxis: cr.tramAxis,
-          halfSpan: cr.tramRoadHalfW + 3.8,
-        });
-        const dP = Math.hypot(cr.x - playerPos.x, cr.z - playerPos.z);
-        if (dP < nearestActiveCrossingDist) nearestActiveCrossingDist = dP;
-      }
-    }
-    this.infrastructure.updateSignals(dt, this.crossingStates, eveningFactor);
-
-    this.crossingBellTimer -= dt;
-    if (nearestActiveCrossingDist < 36 && this.crossingBellTimer <= 0) {
-      this.crossingBellTimer = 0.55;
-      this.game.audio.tramCrossingBell?.(nearestActiveCrossingDist);
-    }
-
-    // 2. Enclenchement intelligent des 4 aiguillages + tronc commun + 3 croisements T1×T2
-    const switchProbes = this.units.map((u) => this.probeFor(u));
-    this.switches.update(dt, switchProbes);
-    this.diamondInterlock.update(switchProbes);
-    this.infrastructure.updateSwitches(this.switches.states);
-
-    // 3. Mise à jour physique, IA, cantonnement inter-lignes, aiguillages et rendu des rames
-    let audioUnit: TramUnit | null = this.drivingUnit ?? this.passengerUnit;
-    let audioUnitDist = audioUnit ? 0 : Infinity;
-    let audioRailJoint = false;
-
-    for (let uIdx = 0; uIdx < this.units.length; uIdx++) {
-      const u = this.units[uIdx];
-      const uProbe = switchProbes[uIdx];
-      const isDriver = u === this.drivingUnit;
-      u.bellCooldown = Math.max(0, u.bellCooldown - dt);
-      u.sparkCooldown = Math.max(0, u.sparkCooldown - dt);
-
-      // Cantonnement intra-ligne + inter-lignes (tronc commun z = 0, croisements T1×T2 et bouclier spatial OBB)
-      let clearAhead = 250;
-      const travelSign: 1 | -1 = u.state.speed < -0.05 ? -1 : u.state.reverser < 0 ? -1 : 1;
-      for (const other of this.units) {
-        if (other === u) continue;
-        if (other.track === u.track) {
-          const ahead = (other.state.s - u.state.s) * travelSign - TRAM_LENGTH;
-          if (ahead > -4 && ahead < clearAhead) {
-            clearAhead = Math.max(0, ahead);
-          }
-          continue;
-        }
-        // Bouclier spatial universel sur trajectoire future : protège croisements/convergences sans bloquer les voies parallèles inverses (3 m)
-        const oMid = other.art.cars[1];
-        const roughDist = Math.hypot(oMid.x - u.art.cars[1].x, oMid.z - u.art.cars[1].z);
-        if (roughDist > 110) continue;
-
-        for (let d = 12; d <= 76; d += 4) {
-          if (d - 14 >= clearAhead) break;
-          const probeS = u.state.s + travelSign * d;
-          if (probeS <= 0 || probeS >= u.track.length) break;
-          const pt = sampleTrack(u.track, probeS);
-          const oTravelSign = other.state.speed < -0.05 ? -1 : other.state.reverser < 0 ? -1 : 1;
-          let hit = false;
-          for (const oc of other.art.cars) {
-            if (Math.abs(oc.y - pt.y) >= 2.2) continue;
-            const ocMotionYaw = oTravelSign < 0 ? oc.yaw + Math.PI : oc.yaw;
-            const dirDot = Math.cos(ocMotionYaw - pt.yaw);
-            const dist = Math.hypot(oc.x - pt.x, oc.z - pt.z);
-            // Deux rames en sens inverse sur double voie parallèle (entraxe 3,0 m, toutes lignes T1/T2/T3) se croisent librement
-            if (dirDot < -0.6 && dist >= 2.48) {
-              continue;
-            }
-            // Voie parallèle de même sens ou rame garée en remisage : gabarit exact (2,55 m) pour éviter les faux arrêts
-            const safeRad = dirDot > 0.6 ? 2.55 : 3.5;
-            if (dist < safeRad) {
-              hit = true;
-              break;
-            }
-          }
-          if (hit) {
-            clearAhead = Math.min(clearAhead, Math.max(0, d - 16));
-            break;
-          }
-        }
-      }
-
-      // Anti-transpercement OBB 3D universel : freine & fait tinter le gong devant tout bus / camion / voiture sur les rails
-      if (dynamicObstacles.length > 0 && Math.abs(u.state.speed) > 0.05) {
-        const frontCar = travelSign > 0 ? u.art.cars[0] : u.art.cars[2];
-        const effYaw = travelSign > 0 ? frontCar.yaw : frontCar.yaw + Math.PI;
-        const noseOrigin = {
-          x: frontCar.x + Math.sin(effYaw) * 3.8,
-          y: frontCar.y,
-          z: frontCar.z + Math.cos(effYaw) * 3.8,
-        };
-        const clr = predictForwardClearance3D(noseOrigin, effYaw, 1.55, 38, dynamicObstacles, 2.5);
-        if (clr.blockingBox) {
-          clearAhead = Math.min(clearAhead, Math.max(0, clr.dist - 2.2));
-          if (!isDriver && u.bellCooldown <= 0 && clr.dist < 24 && Math.abs(u.state.speed) > 1.2) {
-            u.bellCooldown = 2.8;
-            const dP = Math.hypot(frontCar.x - playerPos.x, frontCar.z - playerPos.z);
-            if (dP < 52) this.game.audio.tramBell?.(dP);
-          }
-        }
-      }
-
-      // Sécurité piéton pour rames IA : freine et fait tinter le gong si le joueur traverse devant
-      if (!isDriver && u.kind === 'ai' && !this.isPlayerInTram) {
-        const nose = u.art.cars[0];
-        const fx = Math.sin(nose.yaw);
-        const fz = Math.cos(nose.yaw);
-        const dx = playerPos.x - nose.x;
-        const dz = playerPos.z - nose.z;
-        const fwdDist = dx * fx + dz * fz;
-        const latDist = Math.abs(-dx * fz + dz * fx);
-        if (fwdDist > 2.5 && fwdDist < 22 && latDist < 1.9) {
-          clearAhead = Math.min(clearAhead, Math.max(0, fwdDist - 4.5));
-          if (u.bellCooldown <= 0 && Math.abs(u.state.speed) > 1.0) {
-            u.bellCooldown = 2.6;
-            this.game.audio.tramBell?.(Math.hypot(dx, dz));
-          }
-        }
-      }
-
-      // Conduite IA régulière des 6 rames commerciales
-      if (!isDriver && u.kind === 'ai') {
-        const stopInfo = this.findNextStop(u);
-        const atNewStop = stopInfo.aligned && stopInfo.stop.id !== u.aiLastStopId;
-
-        if (u.aiDwellTimer > 0) {
-          u.aiDwellTimer -= dt;
-          u.state.notch = 0;
-          u.state.speed = 0;
-          if (u.aiDwellTimer <= 1.5 && u.state.doorsRightTarget) {
-            setTramDoors(u.state, 'right', false);
-            const dP = Math.hypot(u.art.cars[1].x - playerPos.x, u.art.cars[1].z - playerPos.z);
-            if (dP < 42) this.game.audio.tramDoor?.(false, dP);
-          }
-          if (u.aiDwellTimer <= 0) {
-            u.aiLastStopId = stopInfo.stop.id;
-            // Si le joueur était passager et avait demandé l'arrêt, notification de départ
-            if (u === this.passengerUnit) this.passengerStopRequested = false;
-            // Retournement automatique au terminus vers la voie inverse (T1 & T2) !
-            const lineStops = this.network.lines[u.lineId].stops;
-            const endOutId = lineStops[lineStops.length - 1].id;
-            const endInId = lineStops[0].id;
-            const isEndTerminus =
-              (u.direction === 'outbound' && stopInfo.stop.id === endOutId) ||
-              (u.direction === 'inbound' && stopInfo.stop.id === endInId);
-            if (isEndTerminus) {
-              this.flipUnitDirection(u);
-            }
-          }
-        } else if (atNewStop && Math.abs(u.state.speed) < 0.7 && stopInfo.dist < 2.4 + Math.abs(u.state.speed) * 1.4) {
-          // Tolérance d'alignement progressive : plus large à vitesse résiduelle élevée
-          // (évite les arrêts manqués), resserrée à l'arrêt (précision quai de 24 m).
-          let aheadTramGap = Infinity;
-          for (const other of this.units) {
-            if (other === u || other.kind !== 'ai' || other.lineId !== u.lineId || other.direction !== u.direction) continue;
-            const diff = other.state.s - u.state.s;
-            if (diff > 0 && diff < aheadTramGap) aheadTramGap = diff;
-          }
-          u.state.speed = 0;
-          u.state.notch = 0;
-          u.aiDwellTimer = aheadTramGap < 260 ? 10.5 : aheadTramGap > 620 ? 5.2 : 7.5;
-          setTramDoors(u.state, 'right', true);
-          const dP = Math.hypot(u.art.cars[1].x - playerPos.x, u.art.cars[1].z - playerPos.z);
-          if (dP < 42) this.game.audio.tramDoor?.(true, dP);
-          if (u === this.passengerUnit) {
-            this.game.audio.tramStationChime?.();
-            this.game.hooks.event('notice', { text: `Station ${stopInfo.stop.name} · Portes ouvertes ([E] pour descendre)` });
-          }
-          // Flux réaliste de montée / descente des passagers PNJ
-          const nextCount = clamp(u.passengers.length + ((this.passengerSeed % 5) - 2), 2, 11);
-          this.syncUnitPassengers(u, nextCount);
-        } else {
-          u.state.notch = computeAiTramNotch(u.state, stopInfo.dist, stopInfo.stop.id !== u.aiLastStopId);
-          if (stopInfo.dist > 35 && u.aiLastStopId === stopInfo.stop.id) {
-            u.aiLastStopId = null;
-          }
-        }
-      }
-
-      // Signal d'aiguillage ferroviaire + enclenchement des 3 croisements perpendiculaires T1×T2
-      const swSig = this.switches.signalForUnit(uProbe);
-      const diamondSig = this.diamondInterlock.signalForUnit(uProbe);
-      let effectiveAspect: TramSignalAspect = swSig.aspect;
-      let effectiveDistToSignal = swSig.distToSignal;
-      if (diamondSig.aspect === 'stop') {
-        effectiveAspect = 'stop';
-        effectiveDistToSignal = Math.min(effectiveDistToSignal, diamondSig.distToStopLine);
-        clearAhead = Math.min(clearAhead, Math.max(0, diamondSig.distToStopLine + 4));
-      } else if (swSig.aspect === 'stop') {
-        clearAhead = Math.min(clearAhead, Math.max(0, swSig.distToSignal + 4));
-      }
-      const prevS = u.state.s;
-
-      // Entrées continues joueur (Z avancer / S freiner-reculer + maintien boutons HUD/tactile)
-      let driverInput: { throttle: number; brake: number } | undefined;
-      if (isDriver) {
-        const binds = this.game.settings.bindings;
-        const fwd =
-          (binds?.forward ?? ['KeyZ', 'KeyW', 'ArrowUp']).some((c) => this.game.keys.has(c)) ||
-          this.game.touch.gas ||
-          this.game.touch.forward > 0.2 ||
-          this.hudDriveHold === 'forward';
-        const bwd =
-          (binds?.back ?? ['KeyS', 'ArrowDown']).some((c) => this.game.keys.has(c)) ||
-          this.game.touch.brake ||
-          this.game.touch.forward < -0.2 ||
-          this.hudDriveHold === 'reverse';
-        driverInput = { throttle: fwd ? 1 : 0, brake: bwd ? 1 : 0 };
-      }
-
-      // Intégration physique pure
-      const res = stepTramPhysics(u.state, {
-        dt,
-        track: u.track,
-        clearAheadDist: clearAhead,
-        signalAspect: effectiveAspect,
-        distToSignal: effectiveDistToSignal,
-        isPlayer: isDriver,
-        driverInput,
-        halfLength: TRAM_LENGTH * 0.5,
-      });
-
-      // Bascule dynamique de branche T1 ↔ T2 lorsqu'une rame pilotée franchit un aiguillage divergent manœuvré
-      if (isDriver) {
-        const transfer = this.switches.checkDynamicBranchTransfer(uProbe, prevS, u.state.s);
-        if (transfer) {
-          const targetLine = this.network.lines[transfer.targetLineId];
-          u.lineId = targetLine.id;
-          u.direction = transfer.targetDirection;
-          u.track = transfer.targetDirection === 'outbound' ? targetLine.outbound : targetLine.inbound;
-          u.state.s = clamp(transfer.targetS, 14, u.track.length - 14);
-          u.visual.setDestinationText(
-            u.direction === 'outbound' ? targetLine.meta.outboundLabel : targetLine.meta.inboundLabel
-          );
-          this.game.audio.burst(0.09, 640, 0.15);
-          this.game.hooks.event('notice', {
-            text: `Bifurcation franchie — Vous circulez désormais sur la Ligne ${targetLine.id} !`,
-          });
-        }
-      }
-
-      // Aiguillage automatique d'insertion sur la ligne principale (T1 ou T2) en sortant d'une voie de dépôt !
-      if (u.track.mergeInto && u.state.s >= u.track.length - 13.0 && u.state.speed > 0.1) {
-        const targetLine = this.network.lines[u.track.mergeInto.lineId];
-        const targetDir = u.track.mergeInto.direction;
-        const mergeMainS = u.track.mergeInto.mainS;
-        const mainTrack = targetDir === 'outbound' ? targetLine.outbound : targetLine.inbound;
-        const targetS = Math.max(18, Math.min(mainTrack.length - 18, mergeMainS));
-        const mergeBlocked = this.units.some(
-          (other) => other !== u && other.track === mainTrack && Math.abs(other.state.s - targetS) < TRAM_LENGTH + 12
-        );
-        if (!mergeBlocked) {
-          u.lineId = targetLine.id;
-          u.direction = targetDir;
-          u.track = mainTrack;
-          // Recale exactement à l'abscisse de raccordement
-          u.state.s = targetS;
-          if (isDriver) {
-            this.game.audio.burst(0.08, 680, 0.14);
-            this.game.hooks.event('notice', { text: `Aiguillage franchi — Vous circulez désormais sur la Ligne ${targetLine.id} !` });
-          }
-        } else {
-          u.state.speed = 0;
-        }
-      }
-
-      // Si le joueur arrive au terminus de la ligne principale, annonce automatique d'inversion possible
-      if (isDriver && res.atTrackEnd && !u.track.mergeInto) {
-        u.servedStopIds.clear();
-        this.game.hooks.event('notice', { text: 'Terminus atteint · Appuyez sur [R] (Inverseur) pour repartir dans l’autre sens !' });
-      }
-
-      // Annonce automatique de prochaine station à 55 m en conduite joueur
-      if (isDriver && Math.abs(u.state.speed) > 2.5) {
-        const nextStop = this.findNextStop(u);
-        if (nextStop.dist < 58 && nextStop.dist > 40 && this.lastAnnouncedStop !== nextStop.stop.id) {
-          this.lastAnnouncedStop = nextStop.stop.id;
-          this.game.audio.tramStationChime?.();
-        }
-      }
-
-      // Cinématique exacte des 4 bogies (sur rails) et 3 caisses articulées
-      u.art = computeTramArticulation(u.track, u.state.s);
-      const mid = u.art.cars[1];
-      const distToPlayer = Math.hypot(mid.x - playerPos.x, mid.z - playerPos.z);
-      const tier = visualTier(distToPlayer, u.lod === 'cull' ? undefined : u.lod, TRAM_LOD);
-      u.lod = tier;
-      u.visual.root.visible = isDriver || u === this.passengerUnit || tier !== 'cull';
-
-      if (u.visual.root.visible) {
-        const activeEnd: 0 | 1 = u.state.reverser < 0 ? 1 : 0;
-        u.visual.updateVisual(
-          u.art,
-          u.state,
-          dt,
-          eveningFactor,
-          isDriver || u === this.passengerUnit || tier === 'full',
-          isDriver,
-          activeEnd
-        );
-        if (isDriver || u === this.passengerUnit || tier === 'full') {
-          animateOnboardPassengers(u.passengers, this.passengerAnimClock, u.state.speed);
-        }
-
-        // Étincelles électriques réalistes au pantographe en courbe serrée ou au freinage d'urgence
-        if (
-          distToPlayer < 95 &&
-          u.sparkCooldown <= 0 &&
-          Math.abs(u.state.speed) > 3.0 &&
-          (u.art.maxCurvature > 0.032 || u.state.emergencyBrake)
-        ) {
-          u.sparkCooldown = u.state.emergencyBrake ? 0.14 : 0.65;
-          const sp = u.visual.pantographTopWorld;
-          this.game.effects.emit({ x: sp.x, y: sp.y, z: sp.z }, 7, 0x8beeff, 3.2, 6, 0.025, 0.35);
-          if (u.state.emergencyBrake) {
-            const b0 = u.art.bogies[0];
-            this.game.effects.emit({ x: b0.x, y: RAIL_TOP_Y + 0.06, z: b0.z }, 8, 0xffc864, 3.6, 8, 0.024, 0.3);
-          }
-        }
-      }
-
-      // Mise à jour des 3 boîtes de collision OBB 3D des caisses
-      for (let c = 0; c < 3; c++) {
-        u.boxes[c].x = u.art.cars[c].x;
-        u.boxes[c].y = u.art.cars[c].y;
-        u.boxes[c].z = u.art.cars[c].z;
-        u.boxes[c].rotY = u.art.cars[c].yaw;
-      }
-
-      // Sélection de la rame la plus proche pour la spatialisation audio ferroviaire
-      if (!this.isPlayerInTram && distToPlayer < audioUnitDist) {
-        audioUnitDist = distToPlayer;
-        audioUnit = u;
-        audioRailJoint = res.railJointHit;
-      } else if (u === audioUnit) {
-        audioRailJoint = res.railJointHit;
-      }
-    }
-
-    // 3. Mise à jour du synthétiseur audio ferroviaire
-    if (audioUnit && audioUnitDist < 75) {
-      this.game.audio.updateTram?.({
-        active: true,
-        speed: audioUnit.state.speed,
-        throttle: audioUnit.state.notch / 5,
-        braking: audioUnit.state.notch < 0 || audioUnit.state.atpIntervening,
-        emergency: audioUnit.state.emergencyBrake,
-        curveIntensity: audioUnit.art.maxCurvature,
-        distance: audioUnitDist,
-        interior: this.isPlayerInTram,
-        railJointHit: audioRailJoint,
-      });
-    } else {
-      this.game.audio.updateTram?.({
-        active: false,
-        speed: 0,
-        throttle: 0,
-        braking: false,
-        emergency: false,
-        curveIntensity: 0,
-        distance: 99,
-        interior: false,
-        railJointHit: false,
-      });
-    }
+    stepTramSystem(this, dt, eveningFactor, dynamicObstacles);
   }
-
-  /** Retourne une rame IA au terminus sur la voie de sens opposé (circulation bidirectionnelle continue T1 & T2). */
-  private flipUnitDirection(u: TramUnit): void {
-    const line = this.network.lines[u.lineId];
-    const nextDir: TramDirection = u.direction === 'outbound' ? 'inbound' : 'outbound';
-    const nextTrack = nextDir === 'outbound' ? line.outbound : line.inbound;
-    const occupied = this.units.some(
-      (other) => other !== u && other.track === nextTrack && Math.abs(other.state.s - 20) < TRAM_LENGTH + 14
-    );
-    if (occupied) {
-      u.aiDwellTimer = 2.0;
-      return;
-    }
-    u.direction = nextDir;
-    u.track = nextTrack;
-    u.state.s = 20;
-    u.state.speed = 0;
-    u.state.notch = 0;
-    u.aiLastStopId = nextDir === 'outbound' ? line.stops[0].id : line.stops[line.stops.length - 1].id;
-    u.visual.setDestinationText(nextDir === 'outbound' ? line.meta.outboundLabel : line.meta.inboundLabel);
-  }
-
-  private probeFor(u: TramUnit): SwitchUnitProbe {
-    return {
-      id: u.id,
-      lineId: u.lineId,
-      direction: u.direction,
-      s: u.state.s,
-      speed: u.state.speed,
-      isDepotSiding: !!u.track.mergeInto,
-      isPlayerDriver: u === this.drivingUnit,
-      reverser: u.state.reverser,
-    };
-  }
-
   /** Instantané pour le HUD Pupitre Conducteur ou Bandeau Passager. */
   hudSnapshot(): TramHudSnapshot | null {
     const u = this.drivingUnit ?? this.passengerUnit;
@@ -1584,7 +1016,7 @@ export class TramSystem {
       cameraMode: this.cameraMode,
       onDepotSiding: !!u.track.mergeInto,
       stopRequested: this.passengerStopRequested,
-      upcomingSwitch: this.drivingUnit ? this.switches.upcomingSwitchForUnit(this.probeFor(this.drivingUnit)) : null,
+      upcomingSwitch: this.drivingUnit ? this.switches.upcomingSwitchForUnit(probeFor(this, this.drivingUnit)) : null,
     };
   }
 

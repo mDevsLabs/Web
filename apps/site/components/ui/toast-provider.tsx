@@ -1,28 +1,90 @@
 "use client";
 
-import { Toaster as SonnerToaster } from "react-hot-toast";
+import {
+  ToastProvider as MdevsToastProvider,
+  type ToastInput,
+  useToast,
+} from "@mdevs/ui/primitives/toast-provider";
+import { type ReactNode, useEffect } from "react";
 
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+type ToastOptions = {
+  duration?: number;
+  description?: string;
+  id?: string;
+};
+
+type ToastApi = ((message: string, options?: ToastOptions) => string) & {
+  dismiss: (id?: string) => void;
+  error: (message: string, options?: ToastOptions) => string;
+  loading: (message: string, options?: ToastOptions) => string;
+  success: (message: string, options?: ToastOptions) => string;
+  warning: (message: string, options?: ToastOptions) => string;
+};
+
+let activeNotify: ((input: ToastInput) => string) | null = null;
+let activeDismiss: ((id: string) => void) | null = null;
+
+function dispatchToast(
+  message: string,
+  tone: ToastInput["tone"],
+  options?: ToastOptions
+): string {
+  if (!activeNotify) {
+    return "";
+  }
+  return activeNotify({
+    description: options?.description,
+    duration: options?.duration,
+    title: message,
+    tone,
+  });
+}
+
+export const toast: ToastApi = Object.assign(
+  (message: string, options?: ToastOptions) =>
+    dispatchToast(message, "info", options),
+  {
+    dismiss: (id?: string) => {
+      if (id && activeDismiss) {
+        activeDismiss(id);
+      }
+    },
+    error: (message: string, options?: ToastOptions) =>
+      dispatchToast(message, "danger", options),
+    loading: (message: string, options?: ToastOptions) =>
+      dispatchToast(message, "info", {
+        duration: options?.duration ?? 4000,
+        ...options,
+      }),
+    success: (message: string, options?: ToastOptions) =>
+      dispatchToast(message, "success", options),
+    warning: (message: string, options?: ToastOptions) =>
+      dispatchToast(message, "warning", options),
+  }
+);
+
+function ToastBridge() {
+  const { dismiss, notify } = useToast();
+
+  useEffect(() => {
+    activeNotify = notify;
+    activeDismiss = dismiss;
+    return () => {
+      if (activeNotify === notify) activeNotify = null;
+      if (activeDismiss === dismiss) activeDismiss = null;
+    };
+  }, [dismiss, notify]);
+
+  return null;
+}
+
+export function ToastProvider({ children }: { children: ReactNode }) {
   return (
-    <>
+    <MdevsToastProvider>
+      <ToastBridge />
       {children}
-      <SonnerToaster
-        position="top-right"
-        toastOptions={{
-          className: "!bg-white/40 !backdrop-blur-md !border !border-white/60 !shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] !rounded-full !text-slate-900 !font-semibold !px-6 !py-3 !text-sm",
-          success: {
-            className: "!border-emerald-500/30 !bg-emerald-500/10 !text-emerald-900 !backdrop-blur-md",
-          },
-          error: {
-            className: "!border-red-500/30 !bg-red-500/10 !text-red-900 !backdrop-blur-md",
-          },
-          loading: {
-            className: "!border-sky-500/30 !bg-sky-500/10 !text-sky-900 !backdrop-blur-md",
-          },
-        }}
-        gutter={8}
-        containerStyle={{ top: '24px', right: '24px' }}
-      />
-    </>
+    </MdevsToastProvider>
   );
 }
+
+export { useToast };

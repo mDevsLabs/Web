@@ -73,6 +73,7 @@ import {
 } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
 import { describeTools } from "@/lib/prompts/capabilities";
+import { PLAN_CLOUD_SYSTEM_PROMPT } from "@/lib/prompts/plan";
 import type { ChatMessage } from "@/lib/types";
 import { getTextFromMessage } from "@/lib/utils";
 import { type AgentRequestBody, agentRequestBodySchema } from "./schema";
@@ -192,8 +193,9 @@ export async function POST(request: Request) {
       }
     }
 
-    // 3. Garde serveur : flag, forfait payant, quota hebdomadaire (S-01 DB).
-    const access = checkAgentAccess(auth);
+    // 3. Garde serveur : flag, forfait payant (sauf Plan ouvert dès Free), quota hebdomadaire (S-01 DB).
+    const requestedMode = body.mode === "plan" ? "plan" : "agent";
+    const access = checkAgentAccess(auth, { mode: requestedMode });
     if (!access.allowed) {
       return access.response;
     }
@@ -267,19 +269,28 @@ export async function POST(request: Request) {
       isGhostMode: false,
       message: (body.message as ChatMessage | undefined) ?? null,
       messages: (body.messages as ChatMessage[] | undefined) ?? null,
-      mode: "agent",
+      mode: requestedMode,
       pendingPrompt: null,
       persistIncomingMessage: false,
       projectId: body.projectId,
       selectedAgentId: body.assistantId ?? null,
-      selectedChatMode: "agent",
+      selectedChatMode: requestedMode,
       selectedChatModel: resolvedModel,
       selectedVisibilityType: body.visibility,
       skillId: body.skillId,
       skillParams: body.skillParams,
-      tags: ["agent"],
+      tags: [requestedMode],
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,
     });
+
+    if (ctx.chat && ctx.chat.mode !== requestedMode) {
+      return errorResponse("invalid_request", {
+        message:
+          "Le mode d'une conversation est fixe : impossible de changer de mode sur ce fil.",
+        status: 409,
+      });
+    }
+    const isPlanMode = requestedMode === "plan";
 
     const memoryContext = await buildMemoryContext({
       effectiveAgentId: ctx.effectiveAgentId,
@@ -468,7 +479,7 @@ export async function POST(request: Request) {
     const selectedMcpServerIds = Array.from(
       new Set([...ctx.agentMcpServerIds, ...ctx.skillMcpServerIds])
     );
-    const baselineTools = filterToolsByFlags(
+    const rawBaselineTools = filterToolsByFlags(
       flags["agent.mcp"]
         ? [
             ...registeredTools,
@@ -484,6 +495,7 @@ export async function POST(request: Request) {
             })
               .then((mcp) =>
                 listMcpAgentTools({
+                  mcpToolFilter: ctx.skillMcpToolFilter,
                   serverIds: selectedMcpServerIds,
                   servers: mcp.userMcpServers,
                   userId: ctx.userId,
@@ -494,6 +506,16 @@ export async function POST(request: Request) {
         : registeredTools,
       flags
     );
+    // En mode Plan, seuls les outils strictement en lecture seule sont exposés.
+    // Défense en profondeur : les outils `computer*` sont également exclus
+    // explicitement pour tout compte `free` (en plus de `availability.tiers`).
+    const paidAccount = tier !== "free";
+    const tierFilteredTools = paidAccount
+      ? rawBaselineTools
+      : rawBaselineTools.filter((tool) => !tool.id.startsWith("computer"));
+    const baselineTools = isPlanMode
+      ? tierFilteredTools.filter((tool) => tool.permissions.readOnly === true)
+      : tierFilteredTools;
     const skillAgentToolIds = new Set(
       ctx.skillTools
         .filter((toolId) => toolId !== "mcp")
@@ -506,15 +528,25 @@ export async function POST(request: Request) {
 
     // Options one-shot du menu « + » (valides uniquement sur un envoi initial,
     // jamais sur une reprise où le plateau d'outils du run doit rester stable).
+    // En mode Plan : Tâches est activé de base et non désactivable, et les
+    // capacités de mutation/création média sont désactivées.
     const oneShotOptions = isContinuation
       ? null
-      : {
-          audio: body.audioEnabled === true,
-          image: body.imageEnabled === true,
-          memory: body.memoryEnabled === true,
-          tasks: body.tasksEnabled === true,
-          web: body.forceWeb === true,
-        };
+      : isPlanMode
+        ? {
+            audio: false,
+            image: false,
+            memory: false,
+            tasks: true,
+            web: body.forceWeb === true,
+          }
+        : {
+            audio: body.audioEnabled === true,
+            image: body.imageEnabled === true,
+            memory: body.memoryEnabled === true,
+            tasks: body.tasksEnabled === true,
+            web: body.forceWeb === true,
+          };
 
     let selectedTools: RegisteredAgentTool[];
     if (continuationSnapshot) {
@@ -645,8 +677,8 @@ export async function POST(request: Request) {
           status: "running",
           // Le plan, lui, existe pour tous les runs (il cadre les tâches
           // longues) ; seule l'option « Tâches » décide s'il est visible.
-          // Une reprise réutilise activeRun et n'enregistre rien de nouveau.
-          tasksEnabled: oneShotOptions?.tasks === true,
+          // En mode Plan, Tâches est toujours actif et non désactivable.
+          tasksEnabled: isPlanMode || oneShotOptions?.tasks === true,
           toolPolicySnapshot: permissions.snapshot,
           userId: ctx.userId,
         });
@@ -770,14 +802,21 @@ export async function POST(request: Request) {
 
     // Les options one-shot et la consigne de plan partagent un contrat unique ;
     // la route ne duplique plus les instructions selon le chemin d'envoi.
-    const oneShotInstructions = buildAgentOneShotInstructions(oneShotOptions);
+    const oneShotInstructions = buildAgentOneShotInstructions(oneShotOptions, {
+      planOnly: isPlanMode,
+    });
 
     const agentContext = await buildAgentContext({
       assistantInstructions: ctx.agentInstructions,
       attachments,
       autonomy,
       chatInstructions:
-        [ctx.chatCustomInstructions, oneShotInstructions, resumeSummary]
+        [
+          isPlanMode ? PLAN_CLOUD_SYSTEM_PROMPT : null,
+          ctx.chatCustomInstructions,
+          oneShotInstructions,
+          resumeSummary,
+        ]
           .filter(Boolean)
           .join("\n\n") || null,
       contextWindow: capabilities.contextWindow,
@@ -869,9 +908,9 @@ export async function POST(request: Request) {
       startToolCallCount: activeRun?.toolCallCount ?? 0,
       supportsToolChoice: resolvedEntry.capabilities.toolChoice,
       task,
-      // Sur une reprise, la valeur vient du run d'origine : l'option a été
-      // décidée à l'envoi initial, pas à chaque question posée en cours de route.
-      tasksEnabled: activeRun?.tasksEnabled ?? oneShotOptions?.tasks === true,
+      // Sur une reprise, la valeur vient du run d'origine (ou toujours true en Plan).
+      tasksEnabled:
+        isPlanMode || activeRun?.tasksEnabled || oneShotOptions?.tasks === true,
       tier,
       tools: enabledTools,
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,

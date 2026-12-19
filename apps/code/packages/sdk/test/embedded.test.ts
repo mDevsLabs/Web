@@ -1,7 +1,6 @@
 import fs from "fs/promises"
 import path from "path"
 import { expect } from "bun:test"
-import { LanguageModel } from "@mdevs/mai-ai/effect"
 import { ChatCompletions } from "@mdevs/mai-ai/apis"
 import { TestAI, TestLLM } from "@mdevs/mai-ai/testing"
 import { aiClient } from "@mdevs/mai-core/effect/app-node-platform"
@@ -18,6 +17,7 @@ import { Deferred, Effect, Fiber, Latch, Layer, Option, Queue, Schedule, Stream 
 import { testEffect } from "../../core/test/lib/effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import type { MaiCodeEvent } from "../src/effect"
+import { languageModel } from "../../ai/test/lib/model"
 
 const it = testEffect(Layer.empty)
 type Sdk = typeof import("../src/effect")
@@ -72,7 +72,7 @@ for (const selection of ["explicit", "default"] as const) {
     withEmbedded("mai-embedded-generate-", (fixture) =>
       Effect.gen(function* () {
         const llm = yield* TestLLM.Test.pipe(
-          Effect.provide(TestLLM.testLayer({ fallback: TestLLM.text("ready", "answer") })),
+          Effect.provide(TestLLM.layer({ fallback: TestLLM.text("ready", "answer") })),
         )
         const mai = yield* EffectSdk.create(
           {
@@ -125,9 +125,7 @@ for (const selection of ["explicit", "default"] as const) {
 pluginTest("seeds host plugins from CreateOptions and loads delayed model plugins without self-deadlock", () =>
   withEmbedded("mai-embedded-seeded-plugin-", (fixture) =>
     Effect.gen(function* () {
-      const llm = yield* TestLLM.Test.pipe(
-        Effect.provide(TestLLM.testLayer({ fallback: TestLLM.text("ready", "answer") })),
-      )
+      const llm = yield* TestLLM.Test.pipe(Effect.provide(TestLLM.layer({ fallback: TestLLM.text("ready", "answer") })))
       const listedDuringSetup: number[] = []
       // The plugin's setup stays pending until the SDK has answered a model read, so that read can't wait on it.
       const answered = yield* Deferred.make<void>()
@@ -526,12 +524,12 @@ const workspaceModelScenario = (fixture: Fixture, policy: "eager" | "lazy") =>
     const createRelease = yield* Deferred.make<void>()
     const modelStarted = yield* Deferred.make<void>()
     yield* Effect.addFinalizer(() => Deferred.succeed(createRelease, undefined).pipe(Effect.asVoid))
-    const model = LanguageModel.make({
+    const model = languageModel({
       id: "workspace-test",
       provider: "test",
       api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
     })
-    const client = TestLLM.testLayer({
+    const client = TestLLM.layer({
       fallback: TestLLM.text("ready", "answer"),
       transformRequest: (request) => {
         Deferred.doneUnsafe(modelStarted, Effect.void)
@@ -629,7 +627,7 @@ it.live(
         const createStarted = yield* Deferred.make<void>()
         const createRelease = yield* Deferred.make<void>()
         yield* Effect.addFinalizer(() => Deferred.succeed(createRelease, undefined).pipe(Effect.asVoid))
-        const model = LanguageModel.make({
+        const model = languageModel({
           id: "workspace-tool-test",
           provider: "test",
           api: ChatCompletions.with({ baseURL: "https://api.openai.com/v1", metadataKey: "openai" }),
@@ -637,7 +635,7 @@ it.live(
         // The first tool-advertising request selects the shell tool; everything else
         // (including title generation, which carries no tools) answers with text.
         let toolIssued = false
-        const llm = yield* TestLLM.Test.pipe(Effect.provide(TestLLM.testLayer()))
+        const llm = yield* TestLLM.Test.pipe(Effect.provide(TestLLM.layer()))
         yield* llm.serve((request) => {
           const wantsTool = !toolIssued && request.tools.some((tool) => tool.name === "shell")
           if (!wantsTool) return TestLLM.text("done", "answer")

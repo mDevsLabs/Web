@@ -1,2733 +1,2755 @@
 {
+  "flashcards": [
+    {
+      "answer": "Elle ordonne les événements du passé / Elle repose sur stratigraphie et datations absolues",
+      "hint": "L'échelle est chronologique et calibrée numériquement ; le Phanérozoïque est court en durée réelle malgré le détail affiché.",
+      "id": "terminale-svt-02-fc-1",
+      "question": "Quelles affirmations décrivent l'échelle des temps géologiques ?"
+    },
+    {
+      "answer": "Superposition en série non renversée / Continuité latérale des dépôts",
+      "hint": "Superposition et continuité sont relatifs ; le 14C est datation absolue sur matière organique.",
+      "id": "terminale-svt-02-fc-2",
+      "question": "Principes de datation relative valides :"
+    },
+    {
+      "answer": "Le haut est généralement plus jeune si non renversé / Une discordance peut masquer du temps",
+      "hint": "Superposition et discordances encadrent le temps ; épaisseur dépend du taux de dépôt/érosion.",
+      "id": "terminale-svt-02-fc-3",
+      "question": "Lecture d'une coupe stratigraphique :"
+    },
+    {
+      "answer": "Espèces à large répartition et courte durée / Formes index à évolution rapide",
+      "hint": "Index fossils : répandus, identifiables, durée brève ; certains faciès sont diachrones.",
+      "id": "terminale-svt-02-fc-4",
+      "question": "Fossiles utiles en biostratigraphie :"
+    }
+  ],
   "id": "terminale-svt-02",
-  "year": "terminale",
-  "subject": "svt",
-  "title": "Le passé géologique",
   "order": 2,
+  "subject": "svt",
+  "summarySheet": {
+    "category": "sciences",
+    "commonMistakes": [
+      "Confondre mitose (division conforme produisant 2 cellules identiques 2n) et méiose (production de 4 gamètes haploïdes n).",
+      "Confondre gène (portion d'ADN) et allèle (version d'un gène)."
+    ],
+    "formulaOrRule": "Cellule somatique = 2n chromosomes (diploïde) | Gamète = n chromosomes (haploïde)",
+    "keyPoints": [
+      "L'ADN est constitué d'une double hélice de nucléotides (Adénine-Thymine, Guanine-Cytosine).",
+      "La mitose assure la reproduction cellulaire à l'identique pour la croissance et le renouvellement tissulaire.",
+      "La méiose et la fécondation brassent les allèles et assurent la diversité génétique des individus."
+    ],
+    "mnemonic": "A avec T, G avec C : les paires de bases sont inséparables !",
+    "summary": "La génétique explique la transmission des caractères héréditaires à travers la réplication de l'ADN, la division cellulaire et les brassages alléliques.",
+    "title": "Génétique, ADN & Divisions cellulaires"
+  },
+  "title": "Le passé géologique",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Le temps en géologie",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Échelle des temps",
           "questions": [
             {
-              "id": "u1-q01-01",
-              "type": "multiple_choice",
-              "question": "Quelles affirmations décrivent l'échelle des temps géologiques ?",
+              "correctAnswers": [0, 1],
+              "explanation": "L'échelle est chronologique et calibrée numériquement ; le Phanérozoïque est court en durée réelle malgré le détail affiché.",
+              "id": "q1",
               "options": [
                 "Elle ordonne les événements du passé",
                 "Elle repose sur stratigraphie et datations absolues",
                 "Les colonnes à largeur égale représentent fidèlement les durées",
                 "Le Phanérozoïque couvre la majorité du temps terrestre en années"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "L'échelle est chronologique et calibrée numériquement ; le Phanérozoïque est court en durée réelle malgré le détail affiché."
+              "question": "Quelles affirmations décrivent l'échelle des temps géologiques ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q01-02",
-              "type": "single_choice",
-              "question": "Plus grande subdivision chronologique officielle :",
-              "options": ["Époque", "Période", "Ère", "Éon"],
               "correctAnswers": [3],
-              "explanation": "L'éon regroupe plusieurs ères sur des milliards d'années."
+              "explanation": "L'éon regroupe plusieurs ères sur des milliards d'années.",
+              "id": "q2",
+              "options": ["Époque", "Période", "Ère", "Éon"],
+              "question": "Plus grande subdivision chronologique officielle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-03",
-              "type": "single_choice",
-              "question": "La base du Cambrien (~540 Ma) marque surtout :",
+              "correctAnswers": [1],
+              "explanation": "Trace et diversité métazoiques augmentent fortement au début du Cambrien.",
+              "id": "q3",
               "options": [
                 "L'oxygénation atmosphérique majeure",
                 "L'essor des métazoaires fossiles",
                 "La formation du noyau",
                 "Le début du Quaternaire"
               ],
-              "correctAnswers": [1],
-              "explanation": "Trace et diversité métazoiques augmentent fortement au début du Cambrien."
+              "question": "La base du Cambrien (~540 Ma) marque surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-04",
-              "type": "single_choice",
-              "question": "200 Ma correspond approximativement à :",
-              "options": ["Jurassique", "Holocène", "Archéen", "Ordovicien"],
               "correctAnswers": [0],
-              "explanation": "Le Jurassique s'étend d'environ 201 à 145 Ma."
+              "explanation": "Le Jurassique s'étend d'environ 201 à 145 Ma.",
+              "id": "q4",
+              "options": ["Jurassique", "Holocène", "Archéen", "Ordovicien"],
+              "question": "200 Ma correspond approximativement à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-05",
-              "type": "single_choice",
-              "question": "Le Précambrien inclut :",
+              "correctAnswers": [1],
+              "explanation": "Trois éons précèdent le Phanérozoïque.",
+              "id": "q5",
               "options": [
                 "Phanérozoïque et Cénozoïque",
                 "Hadéen, Archéen, Protérozoïque",
                 "Uniquement le Quaternaire",
                 "Paléozoïque et Mésozoïque"
               ],
-              "correctAnswers": [1],
-              "explanation": "Trois éons précèdent le Phanérozoïque."
+              "question": "Le Précambrien inclut :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-06",
-              "type": "single_choice",
-              "question": "La limite à ~66 Ma (K-Pg) est associée à :",
+              "correctAnswers": [1],
+              "explanation": "Crise biologique majeure à la fin du Crétacé.",
+              "id": "q6",
               "options": [
                 "Première vie",
                 "Extinction majeure incluant dinosaures non aviens",
                 "Début Varisque",
                 "Stabilisation croûte"
               ],
-              "correctAnswers": [1],
-              "explanation": "Crise biologique majeure à la fin du Crétacé."
+              "question": "La limite à ~66 Ma (K-Pg) est associée à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-07",
-              "type": "single_choice",
-              "question": "Diagramme à périodes de même largeur :",
+              "correctAnswers": [1],
+              "explanation": "Représentation pédagogique non proportionnelle au temps.",
+              "id": "q7",
               "options": [
                 "Montre les durées réelles",
                 "Compresse visuellement le Précambrien",
                 "Omet le Mésozoïque",
                 "Remplace la radiochronologie"
               ],
-              "correctAnswers": [1],
-              "explanation": "Représentation pédagogique non proportionnelle au temps."
+              "question": "Diagramme à périodes de même largeur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-08",
-              "type": "single_choice",
-              "question": "L'Holocène :",
+              "correctAnswers": [1],
+              "explanation": "Interglaciaire actuel du Quaternaire.",
+              "id": "q8",
               "options": [
                 "Dernière glaciation",
                 "Époque actuelle depuis ~11,7 ka",
                 "Début Carbonifère",
                 "Hadéen"
               ],
-              "correctAnswers": [1],
-              "explanation": "Interglaciaire actuel du Quaternaire."
+              "question": "L'Holocène :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-09",
-              "type": "single_choice",
-              "question": "Corréler deux sites distants, c'est :",
+              "correctAnswers": [0],
+              "explanation": "Marqueurs communs permettent l'équivalence temporelle.",
+              "id": "q9",
               "options": [
                 "Aligner des horizons contemporains",
                 "Mesurer la salinité",
                 "Dater chaque quartz",
                 "Calculer la vitesse des plaques aujourd'hui seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marqueurs communs permettent l'équivalence temporelle."
+              "question": "Corréler deux sites distants, c'est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q01-10",
-              "type": "single_choice",
-              "question": "Âge de la Terre ~ :",
-              "options": ["4,6 Ga", "540 Ma", "2,0 Ga", "100 Ma"],
               "correctAnswers": [0],
-              "explanation": "Consensus cosmochimique ~4,56 Ga."
+              "explanation": "Consensus cosmochimique ~4,56 Ga.",
+              "id": "q10",
+              "options": ["4,6 Ga", "540 Ma", "2,0 Ga", "100 Ma"],
+              "question": "Âge de la Terre ~ :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Échelle des temps"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Datation relative",
           "questions": [
             {
-              "id": "u1-q02-01",
-              "type": "multiple_choice",
-              "question": "Principes de datation relative valides :",
+              "correctAnswers": [0, 3],
+              "explanation": "Superposition et continuité sont relatifs ; le 14C est datation absolue sur matière organique.",
+              "id": "q1",
               "options": [
                 "Superposition en série non renversée",
                 "Horizontalité originale des sédiments",
                 "Décroissance du 14C dans tout minéral",
                 "Continuité latérale des dépôts"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Superposition et continuité sont relatifs ; le 14C est datation absolue sur matière organique."
+              "question": "Principes de datation relative valides :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q02-02",
-              "type": "single_choice",
-              "question": "Inclusion de roche A dans B : A est :",
+              "correctAnswers": [1],
+              "explanation": "Principe des inclusions.",
+              "id": "q2",
               "options": [
                 "Plus jeune",
                 "Plus ancienne",
                 "Identique",
                 "Indéterminée sans fossile"
               ],
-              "correctAnswers": [1],
-              "explanation": "Principe des inclusions."
+              "question": "Inclusion de roche A dans B : A est :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-03",
-              "type": "single_choice",
-              "question": "Socle plissé + couverture horizontale = :",
+              "correctAnswers": [0],
+              "explanation": "Rupture angulaire entre deux séries.",
+              "id": "q3",
               "options": [
                 "Discordance angulaire",
                 "Conformité",
                 "Métamorphisme contact seul",
                 "Stromatolithe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rupture angulaire entre deux séries."
+              "question": "Socle plissé + couverture horizontale = :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-04",
-              "type": "single_choice",
-              "question": "Continuité latérale sert à :",
+              "correctAnswers": [0],
+              "explanation": "Extrapolation géographique d'une couche.",
+              "id": "q4",
               "options": [
                 "Prolonger un horizon entre coupes",
                 "Mesurer demi-vie",
                 "Déterminer faciès glaciaire",
                 "Calculer isotopes stables"
               ],
-              "correctAnswers": [0],
-              "explanation": "Extrapolation géographique d'une couche."
+              "question": "Continuité latérale sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-05",
-              "type": "single_choice",
-              "question": "Lacune stratigraphique = :",
+              "correctAnswers": [0],
+              "explanation": "Hiatus par érosion ou non-dépôt.",
+              "id": "q5",
               "options": [
                 "Temps non enregistré localement",
                 "Double dépôt",
                 "Fusion magmatique",
                 "Fossilisation instantanée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hiatus par érosion ou non-dépôt."
+              "question": "Lacune stratigraphique = :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-06",
-              "type": "single_choice",
-              "question": "Dyke recoupant des calcaires : dyke :",
+              "correctAnswers": [1],
+              "explanation": "Principe de recoupement.",
+              "id": "q6",
               "options": [
                 "Plus ancien",
                 "Plus récent",
                 "Même âge",
                 "Sédimentaire"
               ],
-              "correctAnswers": [1],
-              "explanation": "Principe de recoupement."
+              "question": "Dyke recoupant des calcaires : dyke :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-07",
-              "type": "single_choice",
-              "question": "Ordre relatif sans âge numérique :",
+              "correctAnswers": [1],
+              "explanation": "Hiérarchie temporelle sans chiffre.",
+              "id": "q7",
               "options": [
                 "Datation absolue",
                 "Datation relative",
                 "U-Pb sur zircon",
                 "Carottage Vostok"
               ],
-              "correctAnswers": [1],
-              "explanation": "Hiérarchie temporelle sans chiffre."
+              "question": "Ordre relatif sans âge numérique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-08",
-              "type": "single_choice",
-              "question": "Même âge, faciès différents :",
+              "correctAnswers": [1],
+              "explanation": "Faciès ≠ temps ; corrélations via marqueurs.",
+              "id": "q8",
               "options": [
                 "Impossible",
                 "Environnements latéraux différents",
                 "Erreur de superposition",
                 "Preuve de renversement"
               ],
-              "correctAnswers": [1],
-              "explanation": "Faciès ≠ temps ; corrélations via marqueurs."
+              "question": "Même âge, faciès différents :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-09",
-              "type": "single_choice",
-              "question": "Cendres volcaniques intercalées :",
+              "correctAnswers": [0],
+              "explanation": "Tephra datables et corrélables.",
+              "id": "q9",
               "options": [
                 "Horizon de corrélation",
                 "Preuve de vie",
                 "Datation relative seule sans absolue",
                 "Outil uniquement quaternaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tephra datables et corrélables."
+              "question": "Cendres volcaniques intercalées :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q02-10",
-              "type": "single_choice",
-              "question": "Renversement de série prouve :",
+              "correctAnswers": [0],
+              "explanation": "Deformation après sédimentation ; superposition à réinterpréter.",
+              "id": "q10",
               "options": [
                 "Tectonique post-dépôt",
                 "Absence de temps",
                 "Datation absolue nulle",
                 "Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Deformation après sédimentation ; superposition à réinterpréter."
+              "question": "Renversement de série prouve :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Datation relative"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Coupes et séries",
           "questions": [
             {
-              "id": "u1-q03-01",
-              "type": "multiple_choice",
-              "question": "Lecture d'une coupe stratigraphique :",
+              "correctAnswers": [0, 3],
+              "explanation": "Superposition et discordances encadrent le temps ; épaisseur dépend du taux de dépôt/érosion.",
+              "id": "q1",
               "options": [
                 "Le haut est généralement plus jeune si non renversé",
                 "L'épaisseur totale reflète toujours la durée exacte",
                 "Les faciès peuvent changer latéralement à âge constant",
                 "Une discordance peut masquer du temps"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Superposition et discordances encadrent le temps ; épaisseur dépend du taux de dépôt/érosion."
+              "question": "Lecture d'une coupe stratigraphique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q03-02",
-              "type": "single_choice",
-              "question": "Série conforme :",
+              "correctAnswers": [0],
+              "explanation": "Dépôt continu ou quasi continu sans discordance angulaire.",
+              "id": "q2",
               "options": [
                 "Contacts parallèles sans interruption majeure",
                 "Angle fort entre socle et couverture",
                 "Absence de fossiles",
                 "Uniquement métamorphique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépôt continu ou quasi continu sans discordance angulaire."
+              "question": "Série conforme :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-03",
-              "type": "single_choice",
-              "question": "Discordance paraconformité suggère :",
+              "correctAnswers": [0],
+              "explanation": "Hiatus avec surface d'érosion peu marquée.",
+              "id": "q3",
               "options": [
                 "Gap temporel avec peu de relief",
                 "Impact météoritique",
                 "Glaciation obligatoire",
                 "Fusion"
               ],
-              "correctAnswers": [0],
-              "explanation": "Hiatus avec surface d'érosion peu marquée."
+              "question": "Discordance paraconformité suggère :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-04",
-              "type": "single_choice",
-              "question": "Grains plus arrondis vers le haut d'une série fluviale indiquent souvent :",
+              "correctAnswers": [0],
+              "explanation": "Maturation texturale liée au transport sédimentaire.",
+              "id": "q4",
               "options": [
                 "Transport plus long ou réwork",
                 "Cristallisation magmatique",
                 "Métamorphisme profond",
                 "Datation U-Pb directe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maturation texturale liée au transport sédimentaire."
+              "question": "Grains plus arrondis vers le haut d'une série fluviale indiquent souvent :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-05",
-              "type": "single_choice",
-              "question": "Cycle transgression-régression laisse :",
+              "correctAnswers": [0],
+              "explanation": "Migration des faciès côtiers avec niveau marin relatif.",
+              "id": "q5",
               "options": [
                 "Motifs de faciès en mégasequences",
                 "Uniquement du granite",
                 "Aucune variation lithologique",
                 "Isotope stables figés"
               ],
-              "correctAnswers": [0],
-              "explanation": "Migration des faciès côtiers avec niveau marin relatif."
+              "question": "Cycle transgression-régression laisse :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-06",
-              "type": "single_choice",
-              "question": "Pinch-out d'une couche :",
+              "correctAnswers": [0],
+              "explanation": "Corps sédimentaire qui s'amincit jusqu'à disparaître.",
+              "id": "q6",
               "options": [
                 "Épanchement latéral puis terminaison",
                 "Doublement épaisseur",
                 "Inversion magnétique",
                 "Datation C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Corps sédimentaire qui s'amincit jusqu'à disparaître."
+              "question": "Pinch-out d'une couche :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-07",
-              "type": "single_choice",
-              "question": "Un clast de roche metamorphique dans un conglomérat :",
+              "correctAnswers": [0],
+              "explanation": "Témoin de terrains sources plus anciens.",
+              "id": "q7",
               "options": [
                 "Source érodée préalable",
                 "Cristallisation in situ",
                 "Origine interstellaire obligatoire",
                 "Holocène seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Témoin de terrains sources plus anciens."
+              "question": "Un clast de roche metamorphique dans un conglomérat :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-08",
-              "type": "single_choice",
-              "question": "Sismique réflexion en bassin sédimentaire sert à :",
+              "correctAnswers": [0],
+              "explanation": "Continuité stratigraphique en subsurface.",
+              "id": "q8",
               "options": [
                 "Imager séquences avant forage",
                 "Mesurer demi-vie",
                 "Remplacer fossiles",
                 "Dater le zircon par défaut"
               ],
-              "correctAnswers": [0],
-              "explanation": "Continuité stratigraphique en subsurface."
+              "question": "Sismique réflexion en bassin sédimentaire sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-09",
-              "type": "single_choice",
-              "question": "Alternance flysch / molasse évoque :",
+              "correctAnswers": [0],
+              "explanation": "Classique de marge active puis bassin d'avant-pays.",
+              "id": "q9",
               "options": [
                 "Orogenèse puis effondrement avant-pays",
                 "Stabilisation cratonique précoce",
                 "Photosynthèse",
                 "Nébuleuse solaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Classique de marge active puis bassin d'avant-pays."
+              "question": "Alternance flysch / molasse évoque :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q03-10",
-              "type": "single_choice",
-              "question": "Un unconformity-type surface d'érosion sur socle plissé date :",
+              "correctAnswers": [0],
+              "explanation": "Temps d'érosion/relief avant nouvelle sédimentation.",
+              "id": "q10",
               "options": [
                 "Fin déformation puis début dépôt couverture",
                 "Début planète",
                 "Fin Phanérozoïque",
                 "Holocène uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Temps d'érosion/relief avant nouvelle sédimentation."
+              "question": "Un unconformity-type surface d'érosion sur socle plissé date :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Coupes et séries"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Fossiles et corrélations",
           "questions": [
             {
-              "id": "u1-q04-01",
-              "type": "multiple_choice",
-              "question": "Fossiles utiles en biostratigraphie :",
+              "correctAnswers": [0, 3],
+              "explanation": "Index fossils : répandus, identifiables, durée brève ; certains faciès sont diachrones.",
+              "id": "q1",
               "options": [
                 "Espèces à large répartition et courte durée",
                 "Organismes uniquement locaux sans variation",
                 "Traceurs d'environnement parfois diachrones",
                 "Formes index à évolution rapide"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Index fossils : répandus, identifiables, durée brève ; certains faciès sont diachrones."
+              "question": "Fossiles utiles en biostratigraphie :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q04-02",
-              "type": "single_choice",
-              "question": "Loi faunistique de succession :",
+              "correctAnswers": [0],
+              "explanation": "Principe historique de corrélation biostratigraphique.",
+              "id": "q2",
               "options": [
                 "Assemblages se succèdent dans un ordre reproductible",
                 "Tous fossiles même âge",
                 "Fossiles modernes dans tout le Phanérozoïque",
                 "Absence corrélation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Principe historique de corrélation biostratigraphique."
+              "question": "Loi faunistique de succession :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-03",
-              "type": "single_choice",
-              "question": "Ammonite zone du Jurassique illustre :",
+              "correctAnswers": [0],
+              "explanation": "Zonations à fossiles guides très résolutives.",
+              "id": "q3",
               "options": [
                 "Biozones à réticulations fines",
                 "Datation C14",
                 "Glaciation",
                 "Stromatolithe uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Zonations à fossiles guides très résolutives."
+              "question": "Ammonite zone du Jurassique illustre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-04",
-              "type": "single_choice",
-              "question": "Fossile leptohié (longue durée d'espèce) :",
+              "correctAnswers": [0],
+              "explanation": "Longue durée taxonomique = résolution temporelle faible.",
+              "id": "q4",
               "options": [
                 "Moins précis pour intervalle court",
                 "Meilleur index que durée brève",
                 "Inutilisable",
                 "Réservé Quaternaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Longue durée taxonomique = résolution temporelle faible."
+              "question": "Fossile leptohié (longue durée d'espèce) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-05",
-              "type": "single_choice",
-              "question": "Graptolithe ordovicien sert surtout à :",
+              "correctAnswers": [0],
+              "explanation": "Groupes planctoniques à distribution large.",
+              "id": "q5",
               "options": [
                 "Corréler shales de bassin",
                 "Dater granite",
                 "Mesurer CO₂ actuel",
                 "Analyser glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Groupes planctoniques à distribution large."
+              "question": "Graptolithe ordovicien sert surtout à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-06",
-              "type": "single_choice",
-              "question": "Tétrapodes au Dévonien supérieur :",
+              "correctAnswers": [0],
+              "explanation": "Apparition/conquête terrestre datée relativement puis absolument.",
+              "id": "q6",
               "options": [
                 "Marqueur biochronologique connu",
                 "Preuve vie archéenne",
                 "Index quaternaire",
                 "Aucun intérêt stratigraphique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apparition/conquête terrestre datée relativement puis absolument."
+              "question": "Tétrapodes au Dévonien supérieur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-07",
-              "type": "single_choice",
-              "question": "Fossile en faciès profond vs shelf même âge :",
+              "correctAnswers": [0],
+              "explanation": "Biofaciès vs biochronologie.",
+              "id": "q7",
               "options": [
                 "Assemblages différents, corrélation possible",
                 "Impossible même époque",
                 "Preuve renversement",
                 "Datation interdite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biofaciès vs biochronologie."
+              "question": "Fossile en faciès profond vs shelf même âge :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-08",
-              "type": "single_choice",
-              "question": "Extinction masse limite biozones car :",
+              "correctAnswers": [0],
+              "explanation": "Rupture dans les successions fauniques.",
+              "id": "q8",
               "options": [
                 "Disparition/turnover majeur des taxons",
                 "Augmente résolution partout",
                 "Supprime hiatus",
                 "Uniformise faciès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rupture dans les successions fauniques."
+              "question": "Extinction masse limite biozones car :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-09",
-              "type": "single_choice",
-              "question": "Microfossiles planctoniques en forage :",
+              "correctAnswers": [0],
+              "explanation": "Foraminifères, nannofossiles : outils chronométriques fins.",
+              "id": "q9",
               "options": [
                 "Haute résolution temporelle",
                 "Uniquement datation relative grossière",
                 "Absents du Phanérozoïque",
                 "Inutilisables en mer"
               ],
-              "correctAnswers": [0],
-              "explanation": "Foraminifères, nannofossiles : outils chronométriques fins."
+              "question": "Microfossiles planctoniques en forage :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q04-10",
-              "type": "single_choice",
-              "question": "Corrélation bio + chemostratigraphie (δ13C) :",
+              "correctAnswers": [0],
+              "explanation": "Signaux isotopiques globaux complètent la biostratigraphie.",
+              "id": "q10",
               "options": [
                 "Renforce alignement global",
                 "Rend fossiles inutiles",
                 "Interdit datation absolue",
                 "Limite au Cambrien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signaux isotopiques globaux complètent la biostratigraphie."
+              "question": "Corrélation bio + chemostratigraphie (δ13C) :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Fossiles et corrélations"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Radioactivité et temps",
           "questions": [
             {
-              "id": "u1-q05-01",
-              "type": "multiple_choice",
-              "question": "Datation radiométrique repose sur :",
+              "correctAnswers": [0, 2],
+              "explanation": "Loi de décroissance et chronomètre géologique si système fermé ; superposition est relative.",
+              "id": "q1",
               "options": [
                 "Décroissance exponentielle d'isotopes instables",
                 "Mesure du 14C dans zircon",
                 "Ratio fille/parent à fermeture du système",
                 "Superposition des couches"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Loi de décroissance et chronomètre géologique si système fermé ; superposition est relative."
+              "question": "Datation radiométrique repose sur :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q05-02",
-              "type": "single_choice",
-              "question": "Demi-vie :",
+              "correctAnswers": [0],
+              "explanation": "Grandeurs statistiques sur grands nombres.",
+              "id": "q2",
               "options": [
                 "Temps pour moitié des noyaux se désintégrer",
                 "Moitié de l'âge de la Terre",
                 "Durée d'une ère",
                 "Période orbitale"
               ],
-              "correctAnswers": [0],
-              "explanation": "Grandeurs statistiques sur grands nombres."
+              "question": "Demi-vie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-03",
-              "type": "single_choice",
-              "question": "Horloge adaptée à roches très anciennes :",
+              "correctAnswers": [0],
+              "explanation": "U-Pb : demi-vies longues, zircon robuste.",
+              "id": "q3",
               "options": [
                 "U-Pb sur zircon",
                 "14C",
                 "Tritium",
                 "210Pb récent seulement"
               ],
-              "correctAnswers": [0],
-              "explanation": "U-Pb : demi-vies longues, zircon robuste."
+              "question": "Horloge adaptée à roches très anciennes :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-04",
-              "type": "single_choice",
-              "question": "Système ouvert :",
+              "correctAnswers": [0],
+              "explanation": "Reset ou pertes partielles biaisent le chronomètre.",
+              "id": "q4",
               "options": [
                 "Perte/gain isotopique fausse l'âge",
                 "Améliore précision",
                 "Obligatoire pour U-Pb",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reset ou pertes partielles biaisent le chronomètre."
+              "question": "Système ouvert :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-05",
-              "type": "single_choice",
-              "question": "Isotope fille radiogénique initial non nul :",
+              "correctAnswers": [0],
+              "explanation": "Isochrones traitent héritage isotopique.",
+              "id": "q5",
               "options": [
                 "Corriger ou choisir méthode isochrone",
                 "Ignorer",
                 "Utiliser 14C",
                 "Preuve Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Isochrones traitent héritage isotopique."
+              "question": "Isotope fille radiogénique initial non nul :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-06",
-              "type": "single_choice",
-              "question": "K-Ar sur lave récente peut sous-estimer si :",
+              "correctAnswers": [0],
+              "explanation": "Problème classique sur volcanisme récent.",
+              "id": "q6",
               "options": [
                 "Argon hérité ou non dégazé",
                 "Trop de potassium",
                 "Absence potassium",
                 "Zircon absent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Problème classique sur volcanisme récent."
+              "question": "K-Ar sur lave récente peut sous-estimer si :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-07",
-              "type": "single_choice",
-              "question": "Datation absolue calibrée sur :",
+              "correctAnswers": [0],
+              "explanation": "Demi-vies déterminées en laboratoire.",
+              "id": "q7",
               "options": [
                 "Constante de désintégration mesurée",
                 "Largeur des fossiles",
                 "Couleur des shales",
                 "Salinité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Demi-vies déterminées en laboratoire."
+              "question": "Datation absolue calibrée sur :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-08",
-              "type": "single_choice",
-              "question": "Erreur analytique ±1 Ma sur 500 Ma :",
+              "correctAnswers": [0],
+              "explanation": "Incertitudes relatives faibles sur âges élevés.",
+              "id": "q8",
               "options": [
                 "Précision relative ~0,2 %",
                 "100 % incertitude",
                 "Rend date inutile",
                 "Preuve système ouvert"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incertitudes relatives faibles sur âges élevés."
+              "question": "Erreur analytique ±1 Ma sur 500 Ma :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-09",
-              "type": "single_choice",
-              "question": "Reset thermique du chronomètre :",
+              "correctAnswers": [0],
+              "explanation": "Métamorphisme/collision peuvent remettre à zéro.",
+              "id": "q9",
               "options": [
                 "Dégazage ou rééquilibrage à haute T",
                 "Glaciation",
                 "Photosynthèse",
                 "Marée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Métamorphisme/collision peuvent remettre à zéro."
+              "question": "Reset thermique du chronomètre :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q05-10",
-              "type": "single_choice",
-              "question": "Combinaison relative + absolue :",
+              "correctAnswers": [0],
+              "explanation": "Ordre relatif + âges numériques = échelle actuelle.",
+              "id": "q10",
               "options": [
                 "Construit l'échelle géologique calibrée",
                 "Remplace stratigraphie",
                 "Interdit fossiles",
                 "Limite au Cénozoïque"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ordre relatif + âges numériques = échelle actuelle."
+              "question": "Combinaison relative + absolue :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Radioactivité et temps"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "Méthodes U-Pb et K-Ar",
           "questions": [
             {
-              "id": "u1-q06-01",
-              "type": "multiple_choice",
-              "question": "Zircon en U-Pb :",
+              "correctAnswers": [0, 1],
+              "explanation": "Zircon résistant, closure T élevée ; 14C réservé organique récent.",
+              "id": "q1",
               "options": [
                 "Incorpore U, rejette souvent Pb initial",
                 "Convient aux âges > 1 Ma typiquement",
                 "Se datte par 14C",
                 "Fond facilement à basse température"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Zircon résistant, closure T élevée ; 14C réservé organique récent."
+              "question": "Zircon en U-Pb :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q06-02",
-              "type": "single_choice",
-              "question": "Concordia U-Pb :",
+              "correctAnswers": [0],
+              "explanation": "Points concordants donnent âge précis.",
+              "id": "q2",
               "options": [
                 "Diagramme âges 206Pb/238U vs 207Pb/235U",
                 "Courbe 14C",
                 "Isotope glace",
                 "Faciès récifal"
               ],
-              "correctAnswers": [0],
-              "explanation": "Points concordants donnent âge précis."
+              "question": "Concordia U-Pb :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-03",
-              "type": "single_choice",
-              "question": "Discordia indique :",
+              "correctAnswers": [0],
+              "explanation": "Événement ultérieur déplace ratios.",
+              "id": "q3",
               "options": [
                 "Perturbation secondaire du système",
                 "Âge parfait",
                 "Holocène",
                 "Absence uranium"
               ],
-              "correctAnswers": [0],
-              "explanation": "Événement ultérieur déplace ratios."
+              "question": "Discordia indique :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-04",
-              "type": "single_choice",
-              "question": "K-Ar date surtout :",
+              "correctAnswers": [0],
+              "explanation": "Mesure 40Ar issu du 40K.",
+              "id": "q4",
               "options": [
                 "Minéraux K-rich (micas, feldspaths)",
                 "Charbon récent",
                 "Gaz atmosphérique",
                 "Coraux holocènes seulement 14C"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mesure 40Ar issu du 40K."
+              "question": "K-Ar date surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-05",
-              "type": "single_choice",
-              "question": "Ar-Ar avantage :",
+              "correctAnswers": [0],
+              "explanation": "Profil de dégazage par paliers.",
+              "id": "q5",
               "options": [
                 "Étape chauffage contrôlé",
                 "Remplace toute stratigraphie",
                 "Mesure carbone",
                 "Uniquement sédiments"
               ],
-              "correctAnswers": [0],
-              "explanation": "Profil de dégazage par paliers."
+              "question": "Ar-Ar avantage :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-06",
-              "type": "single_choice",
-              "question": "Cristallisation magma : zircon U-Pb donne :",
+              "correctAnswers": [0],
+              "explanation": "Interpréter selon contexte pétrologique.",
+              "id": "q6",
               "options": [
                 "Âge cristallisation/interprétation contexte",
                 "Âge sédimentation",
                 "Âge fossile",
                 "Salinité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Interpréter selon contexte pétrologique."
+              "question": "Cristallisation magma : zircon U-Pb donne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-07",
-              "type": "single_choice",
-              "question": "Dépôt sédimentaire : datation directe par :",
+              "correctAnswers": [0],
+              "explanation": "Populations détritiques contraind le dépôt.",
+              "id": "q7",
               "options": [
                 "Zircon détritique (max/min) + autres",
                 "14C du quartz",
                 "K-Ar du sel",
                 "Tritium"
               ],
-              "correctAnswers": [0],
-              "explanation": "Populations détritiques contraind le dépôt."
+              "question": "Dépôt sédimentaire : datation directe par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-08",
-              "type": "single_choice",
-              "question": "Pb initial commun corrige :",
+              "correctAnswers": [0],
+              "explanation": "Correction géochronologique classique.",
+              "id": "q8",
               "options": [
                 "Héritage non radiogénique",
                 "Trop de uranium",
                 "Glaciation",
                 "Marée"
               ],
-              "correctAnswers": [0],
-              "explanation": "Correction géochronologique classique."
+              "question": "Pb initial commun corrige :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-09",
-              "type": "single_choice",
-              "question": "Lu-Hf sur zircon complète :",
+              "correctAnswers": [0],
+              "explanation": "Couple système source-roche.",
+              "id": "q9",
               "options": [
                 "Histoire source/croûte",
                 "δ18O glace",
                 "Faciès",
                 "Magnétisme instantané"
               ],
-              "correctAnswers": [0],
-              "explanation": "Couple système source-roche."
+              "question": "Lu-Hf sur zircon complète :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q06-10",
-              "type": "single_choice",
-              "question": "Plusieurs grains zircon discordants :",
+              "correctAnswers": [0],
+              "explanation": "Histoire thermique complexe.",
+              "id": "q10",
               "options": [
                 "Révèlent événements multiples",
                 "Un seul âge obligé",
                 "Erreur labo seule",
                 "Preuve 14C"
               ],
-              "correctAnswers": [0],
-              "explanation": "Histoire thermique complexe."
+              "question": "Plusieurs grains zircon discordants :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Méthodes U-Pb et K-Ar"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Carbone 14 et récent",
           "questions": [
             {
-              "id": "u1-q07-01",
-              "type": "multiple_choice",
-              "question": "14C convient pour :",
+              "correctAnswers": [0, 2],
+              "explanation": "Chronomètre court sur carbone ; minéraux anciens : autres systèmes.",
+              "id": "q1",
               "options": [
                 "Matière organique < ~50 ka",
                 "Zircon archéen",
                 "Mesure ratio 14C/12C",
                 "Datation roches magmatiques anciennes"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Chronomètre court sur carbone ; minéraux anciens : autres systèmes."
+              "question": "14C convient pour :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q07-02",
-              "type": "single_choice",
-              "question": "14C formé principalement par :",
+              "correctAnswers": [0],
+              "explanation": "Production cosmogénique puis incorporation biosphère.",
+              "id": "q2",
               "options": [
                 "Cosmique dans haute atmosphère",
                 "Désintégration uranium zircon",
                 "Photosynthèse directe stable",
                 "Fusion noyau Terre"
               ],
-              "correctAnswers": [0],
-              "explanation": "Production cosmogénique puis incorporation biosphère."
+              "question": "14C formé principalement par :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-03",
-              "type": "single_choice",
-              "question": "Demi-vie 14C ~5730 ans sert à :",
+              "correctAnswers": [0],
+              "explanation": "Loi exponentielle sur ~10 demi-vies max pratique.",
+              "id": "q3",
               "options": [
                 "Calculer âge radiocarbone",
                 "Dater Permien",
                 "Mesurer demi-vie uranium",
                 "Corréler Jurassique"
               ],
-              "correctAnswers": [0],
-              "explanation": "Loi exponentielle sur ~10 demi-vies max pratique."
+              "question": "Demi-vie 14C ~5730 ans sert à :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-04",
-              "type": "single_choice",
-              "question": "Calibration cal BP tient compte :",
+              "correctAnswers": [0],
+              "explanation": "Courbes IntCal pour âges calendaires.",
+              "id": "q4",
               "options": [
                 "Variations production 14C passées",
                 "Faciès",
                 "Salinité",
                 "Magnétisme seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courbes IntCal pour âges calendaires."
+              "question": "Calibration cal BP tient compte :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-05",
-              "type": "single_choice",
-              "question": "Contamination moderne :",
+              "correctAnswers": [0],
+              "explanation": "Apport carbone récent augmente 14C.",
+              "id": "q5",
               "options": [
                 "Rajeunit apparent",
                 "Vieillit apparent",
                 "Sans effet",
                 "Dater granite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Apport carbone récent augmente 14C."
+              "question": "Contamination moderne :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-06",
-              "type": "single_choice",
-              "question": "Réservoir effect en mer :",
+              "correctAnswers": [0],
+              "explanation": "Mélange océanique diminut 14C local.",
+              "id": "q6",
               "options": [
                 "Apparent age plus vieux",
                 "Plus jeune",
                 "Identique terre",
                 "Interdit C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mélange océanique diminut 14C local."
+              "question": "Réservoir effect en mer :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-07",
-              "type": "single_choice",
-              "question": "AMS permet :",
+              "correctAnswers": [0],
+              "explanation": "Spectrométrie de masse accélérateurs.",
+              "id": "q7",
               "options": [
                 "Petites masses d'échantillon",
                 "Dater Archéen",
                 "Remplacer U-Pb",
                 "Mesurer seulement fossiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Spectrométrie de masse accélérateurs."
+              "question": "AMS permet :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-08",
-              "type": "single_choice",
-              "question": "Bombe 14C XXe siècle :",
+              "correctAnswers": [0],
+              "explanation": "Pic anthropique à corriger pour matériaux récents.",
+              "id": "q8",
               "options": [
                 "Perturbe datation récente",
                 "Aide Permien",
                 "Calibre zircon",
                 "Mesure δ18O"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pic anthropique à corriger pour matériaux récents."
+              "question": "Bombe 14C XXe siècle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-09",
-              "type": "single_choice",
-              "question": "Os, charbon, coquille :",
+              "correctAnswers": [0],
+              "explanation": "Choisir matériel contemporain de l'événement.",
+              "id": "q9",
               "options": [
                 "Matrices datables C14 si contexte fiable",
                 "Toujours U-Pb",
                 "Jamais datables",
                 "Uniquement glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Choisir matériel contemporain de l'événement."
+              "question": "Os, charbon, coquille :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q07-10",
-              "type": "single_choice",
-              "question": "Limite ~50 ka car :",
+              "correctAnswers": [0],
+              "explanation": "Signal trop faible au-delà.",
+              "id": "q10",
               "options": [
                 "14C résiduel indistinguable bruit",
                 "Loi superposition",
                 "Disparition uranium",
                 "Glaciation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signal trop faible au-delà."
+              "question": "Limite ~50 ka car :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Carbone 14 et récent"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Stratigraphie intégrée",
           "questions": [
             {
-              "id": "u1-q08-01",
-              "type": "multiple_choice",
-              "question": "Stratigraphie moderne combine :",
+              "correctAnswers": [0, 2],
+              "explanation": "Approche multidisciplinaire ; aimantation fossilisée utile.",
+              "id": "q1",
               "options": [
                 "Litho-, bio-, chrono-stratigraphie",
                 "Uniquement couleur roche",
                 "Magnétostratigraphie parfois",
                 "Seulement datation relative"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Approche multidisciplinaire ; aimantation fossilisée utile."
+              "question": "Stratigraphie moderne combine :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q08-02",
-              "type": "single_choice",
-              "question": "Boundary stratotype (GSSP) :",
+              "correctAnswers": [0],
+              "explanation": "Coupe et marqueur définissant une limite.",
+              "id": "q2",
               "options": [
                 "Point référence limite officielle",
                 "Fossile aléatoire",
                 "Mesure CO₂",
                 "Station météo"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coupe et marqueur définissant une limite."
+              "question": "Boundary stratotype (GSSP) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-03",
-              "type": "single_choice",
-              "question": "Chronostratigraphie vs geochronology :",
+              "correctAnswers": [0],
+              "explanation": "Unités de roches vs durées/âges.",
+              "id": "q3",
               "options": [
                 "Rochers vs temps en Ma",
                 "Identiques toujours",
                 "Uniquement fossiles",
                 "Uniquement glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "Unités de roches vs durées/âges."
+              "question": "Chronostratigraphie vs geochronology :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-04",
-              "type": "single_choice",
-              "question": "Chemostratigraphie δ13C globale :",
+              "correctAnswers": [0],
+              "explanation": "Excursions isotopiques synchrones.",
+              "id": "q4",
               "options": [
                 "Corrélations événements",
                 "Remplace U-Pb partout",
                 "Mesure récente seule",
                 "Faciès local uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Excursions isotopiques synchrones."
+              "question": "Chemostratigraphie δ13C globale :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-05",
-              "type": "single_choice",
-              "question": "Magnétostratigraphie :",
+              "correctAnswers": [0],
+              "explanation": "Polarité aimantée des roches.",
+              "id": "q5",
               "options": [
                 "Inversions champ enregistrées",
                 "Datation C14",
                 "Couleur",
                 "Faciès récif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Polarité aimantée des roches."
+              "question": "Magnétostratigraphie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-06",
-              "type": "single_choice",
-              "question": "Cyclostratigraphie :",
+              "correctAnswers": [0],
+              "explanation": "Forcing orbitalaire Milankovitch enregistré.",
+              "id": "q6",
               "options": [
                 "Cycles astronomiques dans sédiments",
                 "Fossiles seuls",
                 "Granite",
                 "Impact seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forcing orbitalaire Milankovitch enregistré."
+              "question": "Cyclostratigraphie :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-07",
-              "type": "single_choice",
-              "question": "Sequence stratigraphy :",
+              "correctAnswers": [0],
+              "explanation": "Architecture des séquences sédimentaires.",
+              "id": "q7",
               "options": [
                 "Motifs dépôt liés variation niveau relatif",
                 "Datation zircon seule",
                 "Biozone seule",
                 "Glace seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Architecture des séquences sédimentaires."
+              "question": "Sequence stratigraphy :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-08",
-              "type": "single_choice",
-              "question": "Tephrochronology :",
+              "correctAnswers": [0],
+              "explanation": "Marqueurs volcaniques verre/cendres.",
+              "id": "q8",
               "options": [
                 "Couches cendres corrélées",
                 "U-Pb obligatoire seul",
                 "Stromatolithe",
                 "Holocène interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marqueurs volcaniques verre/cendres."
+              "question": "Tephrochronology :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-09",
-              "type": "single_choice",
-              "question": "Diachronisme d'une surface :",
+              "correctAnswers": [0],
+              "explanation": "Faciès migrate dans le temps.",
+              "id": "q9",
               "options": [
                 "Même surface lithologique temps différents latéralement",
                 "Impossible",
                 "Preuve impact",
                 "Datation C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Faciès migrate dans le temps."
+              "question": "Diachronisme d'une surface :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q08-10",
-              "type": "single_choice",
-              "question": "Intégration données :",
+              "correctAnswers": [0],
+              "explanation": "Convergence multi-proxy.",
+              "id": "q10",
               "options": [
                 "Réduit incertitude chronologique",
                 "Supprime fossiles",
                 "Interdit absolue",
                 "Limite Quaternaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convergence multi-proxy."
+              "question": "Intégration données :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Stratigraphie intégrée"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Discordances et temps manquant",
           "questions": [
             {
-              "id": "u1-q09-01",
-              "type": "multiple_choice",
-              "question": "Discordance majeure implique :",
+              "correctAnswers": [0, 1],
+              "explanation": "Surface d'arrêt enregistre hiatus ; lithologies peuvent changer.",
+              "id": "q1",
               "options": [
                 "Temps manquant souvent",
                 "Érosion ou non-dépôt",
                 "Toujours même lithologie",
                 "Peut associer déformation"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Surface d'arrêt enregistre hiatus ; lithologies peuvent changer."
+              "question": "Discordance majeure implique :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q09-02",
-              "type": "single_choice",
-              "question": "Discordance angulaire :",
+              "correctAnswers": [0],
+              "explanation": "Tectonique puis sédimentation postérieure.",
+              "id": "q2",
               "options": [
                 "Socle incliné + couverture horizontale",
                 "Parallélisme parfait",
                 "Glace",
                 "Stromatolithe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tectonique puis sédimentation postérieure."
+              "question": "Discordance angulaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-03",
-              "type": "single_choice",
-              "question": "Estimer durée hiatus :",
+              "correctAnswers": [0],
+              "explanation": "Contraints numériques encadrant le gap.",
+              "id": "q3",
               "options": [
                 "Datations absolues part et dessus",
                 "Couleur shale",
                 "Un fossile",
                 "Salinité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Contraints numériques encadrant le gap."
+              "question": "Estimer durée hiatus :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-04",
-              "type": "single_choice",
-              "question": "Ravinement :",
+              "correctAnswers": [0],
+              "explanation": "Sculpture avant nouvelle couche.",
+              "id": "q4",
               "options": [
                 "Érosion surface sédiment",
                 "Métamorphisme",
                 "Impact",
                 "Photosynthèse"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sculpture avant nouvelle couche."
+              "question": "Ravinement :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-05",
-              "type": "single_choice",
-              "question": "Sous-coupe (channel) :",
+              "correctAnswers": [0],
+              "explanation": "Incision puis remplissage.",
+              "id": "q5",
               "options": [
                 "Canal érodant série antérieure",
                 "Dépôt uniforme",
                 "Glaciation seule",
                 "Zircon seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Incision puis remplissage."
+              "question": "Sous-coupe (channel) :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-06",
-              "type": "single_choice",
-              "question": "Phosphatisation surface :",
+              "correctAnswers": [0],
+              "explanation": "Altération surfacique possible.",
+              "id": "q6",
               "options": [
                 "Signe paléosol/arrêt",
                 "Preuve magma",
                 "Holocène seul",
                 "C14 zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Altération surfacique possible."
+              "question": "Phosphatisation surface :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-07",
-              "type": "single_choice",
-              "question": "Glissement normal vs renversement :",
+              "correctAnswers": [0],
+              "explanation": "Structures tectoniques perturbent superposition.",
+              "id": "q7",
               "options": [
                 "Ordre relatif à rétablir",
                 "Inutile",
                 "Absolu seul",
                 "CO₂"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structures tectoniques perturbent superposition."
+              "question": "Glissement normal vs renversement :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-08",
-              "type": "single_choice",
-              "question": "Unconformity surface planée :",
+              "correctAnswers": [0],
+              "explanation": "Pénéplanation aplatit relief.",
+              "id": "q8",
               "options": [
                 "Temps érosion long possible",
                 "Dépôt instantané",
                 "Sans hiatus",
                 "Archéen seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Pénéplanation aplatit relief."
+              "question": "Unconformity surface planée :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-09",
-              "type": "single_choice",
-              "question": "Série continue sans fossiles :",
+              "correctAnswers": [0],
+              "explanation": "Radiochronologie indépendante des fossiles.",
+              "id": "q9",
               "options": [
                 "Peut être datée absolument",
                 "Impossible chronologie",
                 "Holocène",
                 "Sans temps"
               ],
-              "correctAnswers": [0],
-              "explanation": "Radiochronologie indépendante des fossiles."
+              "question": "Série continue sans fossiles :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q09-10",
-              "type": "single_choice",
-              "question": "Hiatus régional vs local :",
+              "correctAnswers": [0],
+              "explanation": "Tectonique/subsidence contrôle lacunes.",
+              "id": "q10",
               "options": [
                 "Échelle variable selon bassin",
                 "Toujours global",
                 "Toujours nul",
                 "Mesure CO₂"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tectonique/subsidence contrôle lacunes."
+              "question": "Hiatus régional vs local :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Discordances et temps manquant"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse temps géologique",
           "questions": [
             {
-              "id": "u1-q10-01",
-              "type": "multiple_choice",
-              "question": "Reconstituer histoire géologique locale :",
+              "correctAnswers": [0, 2],
+              "explanation": "Synthèse multi-preuves ; discordances portent du temps manquant.",
+              "id": "q1",
               "options": [
                 "Superposer coupes, fossiles, datations",
                 "Ignorer discordances",
                 "Croiser proxies indépendants",
                 "Un seul grain zircon suffit toujours"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Synthèse multi-preuves ; discordances portent du temps manquant."
+              "question": "Reconstituer histoire géologique locale :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u1-q10-02",
-              "type": "single_choice",
-              "question": "Terre ~4,56 Ga vs Phanérozoïque ~540 Ma :",
+              "correctAnswers": [0],
+              "explanation": "L'enregistrement détaillé est recent sur l'échelle terrestre.",
+              "id": "q2",
               "options": [
                 "Phanérozoïque << durée totale",
                 "Égaux",
                 "Phanérozoïque majoritaire",
                 "Sans rapport"
               ],
-              "correctAnswers": [0],
-              "explanation": "L'enregistrement détaillé est recent sur l'échelle terrestre."
+              "question": "Terre ~4,56 Ga vs Phanérozoïque ~540 Ma :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-03",
-              "type": "single_choice",
-              "question": "Résolution temporelle :",
+              "correctAnswers": [0],
+              "explanation": "Précision augmente vers le présent.",
+              "id": "q3",
               "options": [
                 "Meilleure récente (sédiments + proxies)",
                 "Identique partout",
                 "Nulle Archéen",
                 "Seulement C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Précision augmente vers le présent."
+              "question": "Résolution temporelle :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-04",
-              "type": "single_choice",
-              "question": "Stromatolites archéennes :",
+              "correctAnswers": [0],
+              "explanation": "Structures biogéniques très anciennes.",
+              "id": "q4",
               "options": [
                 "Témoins vie ancienne",
                 "Index quaternaire",
                 "Datation C14",
                 "Faciès glaciaire"
               ],
-              "correctAnswers": [0],
-              "explanation": "Structures biogéniques très anciennes."
+              "question": "Stromatolites archéennes :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-05",
-              "type": "single_choice",
-              "question": "Orogenèses successives :",
+              "correctAnswers": [0],
+              "explanation": "Cycles Wilson enregistrés.",
+              "id": "q5",
               "options": [
                 "Empilent événements tectoniques",
                 "Un seul événement",
                 "Sans roches",
                 "Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cycles Wilson enregistrés."
+              "question": "Orogenèses successives :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-06",
-              "type": "single_choice",
-              "question": "Bassin sédimentaire :",
+              "correctAnswers": [0],
+              "explanation": "Sédiments = enregistreurs environnement.",
+              "id": "q6",
               "options": [
                 "Archive subsidence et climat",
                 "Ignore temps",
                 "Uniquement magma",
                 "Sans fossiles toujours"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sédiments = enregistreurs environnement."
+              "question": "Bassin sédimentaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-07",
-              "type": "single_choice",
-              "question": "Erreur fréquente élève :",
+              "correctAnswers": [0],
+              "explanation": "Taux sédimentaire variable.",
+              "id": "q7",
               "options": [
                 "Confondre épaisseur et durée",
                 "Utiliser superposition",
                 "Corréler tephra",
                 "Lire coupe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Taux sédimentaire variable."
+              "question": "Erreur fréquente élève :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-08",
-              "type": "single_choice",
-              "question": "Modèle actualisme :",
+              "correctAnswers": [0],
+              "explanation": "Lyell : même causes, intensités variables.",
+              "id": "q8",
               "options": [
                 "Processus passés comparables au présent",
                 "Catastrophisme seul",
                 "Sans lois physiques",
                 "Interdit datation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Lyell : même causes, intensités variables."
+              "question": "Modèle actualisme :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-09",
-              "type": "single_choice",
-              "question": "Impact cratère daté :",
+              "correctAnswers": [0],
+              "explanation": "Marqueur instantané possible.",
+              "id": "q9",
               "options": [
                 "Événement ponctuel dans chronologie",
                 "Durée ère",
                 "Remplace biozones",
                 "Mesure salinité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marqueur instantané possible."
+              "question": "Impact cratère daté :",
+              "type": "single_choice"
             },
             {
-              "id": "u1-q10-10",
-              "type": "single_choice",
-              "question": "Objectif chapitre temps :",
+              "correctAnswers": [0],
+              "explanation": "Chronologie = base histoire Terre/vie.",
+              "id": "q10",
               "options": [
                 "Dater et ordonner événements passés",
                 "Prédire météo demain",
                 "Cartographier lunes",
                 "Ignorer fossiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Chronologie = base histoire Terre/vie."
+              "question": "Objectif chapitre temps :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse temps géologique"
         }
-      ]
+      ],
+      "title": "Le temps en géologie"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Paléoclimats",
       "quizzes": [
         {
           "id": "q01",
-          "order": 1,
-          "title": "Proxies climatiques",
           "questions": [
             {
-              "id": "u2-q01-01",
-              "type": "multiple_choice",
-              "question": "Proxies paléoclimatiques fiables incluent :",
+              "correctAnswers": [0, 3],
+              "explanation": "Isotopes et bio-indicateurs encodent T° et hydrologie ; mesure instrumental récente ne remplace pas le passé lointain.",
+              "id": "q1",
               "options": [
                 "δ18O glace/eau",
                 "Pollens et microfossiles",
                 "Température air mesurée hier seule",
                 "Analyses isotopes dans foraminifères"
               ],
-              "correctAnswers": [0, 3],
-              "explanation": "Isotopes et bio-indicateurs encodent T° et hydrologie ; mesure instrumental récente ne remplace pas le passé lointain."
+              "question": "Proxies paléoclimatiques fiables incluent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q01-02",
-              "type": "single_choice",
-              "question": "δ18O faible dans glace polaire indique généralement :",
+              "correctAnswers": [1],
+              "explanation": "Interprétation liée température et source précipitations (calibration site).",
+              "id": "q2",
               "options": [
                 "Climat plus froid",
                 "Climat plus chaud",
                 "Salinité",
                 "CO₂ nul"
               ],
-              "correctAnswers": [1],
-              "explanation": "Interprétation liée température et source précipitations (calibration site)."
+              "question": "δ18O faible dans glace polaire indique généralement :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-03",
-              "type": "single_choice",
-              "question": "Foraminifères planctoniques :",
+              "correctAnswers": [0],
+              "explanation": "Biochimie coquille ~ conditions eau.",
+              "id": "q3",
               "options": [
                 "Enregistrent T° surface mer via Mg/Ca, δ18O",
                 "Datent uranium zircon",
                 "Mesurent vent actuel seul",
                 "Absents océan"
               ],
-              "correctAnswers": [0],
-              "explanation": "Biochimie coquille ~ conditions eau."
+              "question": "Foraminifères planctoniques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-04",
-              "type": "single_choice",
-              "question": "Pollen en tourbe :",
+              "correctAnswers": [0],
+              "explanation": "Transfer functions pollen-climat.",
+              "id": "q4",
               "options": [
                 "Reconstitue végétation/climat régional",
                 "Mesure gravité",
                 "Datation U-Pb",
                 "Faciès récif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transfer functions pollen-climat."
+              "question": "Pollen en tourbe :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-05",
-              "type": "single_choice",
-              "question": "Carottes sédiments marins :",
+              "correctAnswers": [0],
+              "explanation": "Accumulation laminaire possible.",
+              "id": "q5",
               "options": [
                 "Archive continue haute résolution",
                 "Uniquement granite",
                 "Sans temps",
                 "Holocène interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accumulation laminaire possible."
+              "question": "Carottes sédiments marins :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-06",
-              "type": "single_choice",
-              "question": "Albédo glaciaire élevé :",
+              "correctAnswers": [0],
+              "explanation": "Boucle glace-climat positive/negative selon étendue.",
+              "id": "q6",
               "options": [
                 "Rétroaction refroidissante",
                 "Réchauffe",
                 "Sans effet",
                 "Mesure C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Boucle glace-climat positive/negative selon étendue."
+              "question": "Albédo glaciaire élevé :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-07",
-              "type": "single_choice",
-              "question": "Stalagmites δ18O :",
+              "correctAnswers": [0],
+              "explanation": "Speleothèmes datables U-Th.",
+              "id": "q7",
               "options": [
                 "Signal hydrologie/température régionale",
                 "Mesure CO₂ atmosphère directe ancienne",
                 "Zircon",
                 "Faciès deltaïque seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Speleothèmes datables U-Th."
+              "question": "Stalagmites δ18O :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-08",
-              "type": "single_choice",
-              "question": "Proxy doit être :",
+              "correctAnswers": [0],
+              "explanation": "Validation croisée indispensable.",
+              "id": "q8",
               "options": [
                 "Calibré et daté",
                 "Unique sans contrôle",
                 "Toujours diurne",
                 "Atmosphère seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Validation croisée indispensable."
+              "question": "Proxy doit être :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-09",
-              "type": "single_choice",
-              "question": "Dendrochronologie :",
+              "correctAnswers": [0],
+              "explanation": "Haute résolution sur centuries-millénaires.",
+              "id": "q9",
               "options": [
                 "Anneaux bois et climat récent",
                 "Archéen",
                 "U-Pb",
                 "Océan profond seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Haute résolution sur centuries-millénaires."
+              "question": "Dendrochronologie :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q01-10",
-              "type": "single_choice",
-              "question": "Incertitude proxy :",
+              "correctAnswers": [0],
+              "explanation": "Intervalles de confiance sur climats passés.",
+              "id": "q10",
               "options": [
                 "Propage aux reconstructions",
                 "Nulle",
                 "Supprime science",
                 "Remplace modèles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intervalles de confiance sur climats passés."
+              "question": "Incertitude proxy :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Proxies climatiques"
         },
         {
           "id": "q02",
-          "order": 2,
-          "title": "Glaces et gaz emprisonnés",
           "questions": [
             {
-              "id": "u2-q02-01",
-              "type": "multiple_choice",
-              "question": "Carottes glace (Antarctique/Greenland) :",
+              "correctAnswers": [0, 1],
+              "explanation": "CO₂, CH₄ piégés ; stratigraphie glaciaire longue.",
+              "id": "q1",
               "options": [
                 "Bulles air = composition passée",
                 "Chronologie sur centaines ka",
                 "Mesurent magnétisme soleil direct",
                 "Remplacent toute sédimentologie"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "CO₂, CH₄ piégés ; stratigraphie glaciaire longue."
+              "question": "Carottes glace (Antarctique/Greenland) :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q02-02",
-              "type": "single_choice",
-              "question": "CO₂ glace Vostok/Epica montre :",
+              "correctAnswers": [0],
+              "explanation": "Covariation CO₂-température Quaternaire.",
+              "id": "q2",
               "options": [
                 "Variations corrélées glaces-interglaces",
                 "Constant 0 ppm",
                 "Sans lien température",
                 "Mesure futur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Covariation CO₂-température Quaternaire."
+              "question": "CO₂ glace Vostok/Epica montre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-03",
-              "type": "single_choice",
-              "question": "Déplacement isotopique température glace :",
+              "correctAnswers": [0],
+              "explanation": "Calibration empirique site.",
+              "id": "q3",
               "options": [
                 "δD ou δ18O corrélé T locale",
                 "Salinité",
                 "U-Pb",
                 "Faciès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Calibration empirique site."
+              "question": "Déplacement isotopique température glace :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-04",
-              "type": "single_choice",
-              "question": "Résolution temporelle glace :",
+              "correctAnswers": [0],
+              "explanation": "Compaction réduit résolution en profondeur.",
+              "id": "q4",
               "options": [
                 "Décennies à centuries selon profondeur",
                 "Secondes",
                 "Ga",
                 "Nulle"
               ],
-              "correctAnswers": [0],
-              "explanation": "Compaction réduit résolution en profondeur."
+              "question": "Résolution temporelle glace :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-05",
-              "type": "single_choice",
-              "question": "CH₄ glace :",
+              "correctAnswers": [0],
+              "explanation": "Sources méthane variées, signal global.",
+              "id": "q5",
               "options": [
                 "Lié cycles hydrologie/tourbières",
                 "Mesure granite",
                 "Zircon",
                 "Faciès récif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sources méthane variées, signal global."
+              "question": "CH₄ glace :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-06",
-              "type": "single_choice",
-              "question": "Synchronisation glace-sédiments :",
+              "correctAnswers": [0],
+              "explanation": "Tephra, isotopes, datation.",
+              "id": "q6",
               "options": [
                 "Événements isotopiques communs",
                 "Impossible",
                 "C14 zircon",
                 "Salinité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Tephra, isotopes, datation."
+              "question": "Synchronisation glace-sédiments :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-07",
-              "type": "single_choice",
-              "question": "Fonte glace ancienne risque :",
+              "correctAnswers": [0],
+              "explanation": "Intégrité record en zone basale.",
+              "id": "q7",
               "options": [
                 "Altération record très profond",
                 "Améliore CO₂",
                 "Datation C14",
                 "Mesure vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Intégrité record en zone basale."
+              "question": "Fonte glace ancienne risque :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-08",
-              "type": "single_choice",
-              "question": "Dernier maximum glaciaire ~20 ka :",
+              "correctAnswers": [0],
+              "explanation": "Atmosphère LGM ~180 ppm CO₂.",
+              "id": "q8",
               "options": [
                 "CO₂ plus bas qu'Holocène",
                 "CO₂ actuel industriel",
                 "Sans glace",
                 "Archéen"
               ],
-              "correctAnswers": [0],
-              "explanation": "Atmosphère LGM ~180 ppm CO₂."
+              "question": "Dernier maximum glaciaire ~20 ka :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-09",
-              "type": "single_choice",
-              "question": "Age glace compté par :",
+              "correctAnswers": [0],
+              "explanation": "Comptage puis flow modeling.",
+              "id": "q9",
               "options": [
                 "Couches annuelles puis modèles",
                 "Fossiles seuls",
                 "Granite",
                 "Stromatolithe"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comptage puis flow modeling."
+              "question": "Age glace compté par :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q02-10",
-              "type": "single_choice",
-              "question": "Gaz glace vs direct atmosphère :",
+              "correctAnswers": [0],
+              "explanation": "Age glace vs age air légèrement différents.",
+              "id": "q10",
               "options": [
                 "Décalage fermeture porosité",
                 "Identiques instantané",
                 "Sans science",
                 "U-Pb"
               ],
-              "correctAnswers": [0],
-              "explanation": "Age glace vs age air légèrement différents."
+              "question": "Gaz glace vs direct atmosphère :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Glaces et gaz emprisonnés"
         },
         {
           "id": "q03",
-          "order": 3,
-          "title": "Forcing orbitalaire",
           "questions": [
             {
-              "id": "u2-q03-01",
-              "type": "multiple_choice",
-              "question": "Cycles Milankovitch :",
+              "correctAnswers": [0, 1],
+              "explanation": "Paramètres orbitaux modulent insolation haute latitude.",
+              "id": "q1",
               "options": [
                 "Excentricité, obliquité, précession",
                 "Forcing principal Quaternaire glacial",
                 "Période soleil 11 ans seule",
                 "Sans effet sédiments"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Paramètres orbitaux modulent insolation haute latitude."
+              "question": "Cycles Milankovitch :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q03-02",
-              "type": "single_choice",
-              "question": "Précession modifie surtout :",
+              "correctAnswers": [0],
+              "explanation": "Timing des saisons vs orbite.",
+              "id": "q2",
               "options": [
                 "Saisonnalité insolation",
                 "Masse Terre",
                 "CO₂ volcanique",
                 "U-Pb"
               ],
-              "correctAnswers": [0],
-              "explanation": "Timing des saisons vs orbite."
+              "question": "Précession modifie surtout :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-03",
-              "type": "single_choice",
-              "question": "Obliquité ~41 ka :",
+              "correctAnswers": [0],
+              "explanation": "Inclinaison axe ecliptique.",
+              "id": "q3",
               "options": [
                 "Amplitude saisons globale",
                 "Salinité",
                 "Zircon",
                 "Faciès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inclinaison axe ecliptique."
+              "question": "Obliquité ~41 ka :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-04",
-              "type": "single_choice",
-              "question": "Excentricité ~100 ka modulée :",
+              "correctAnswers": [0],
+              "explanation": "Ellipticité orbite terrestre.",
+              "id": "q4",
               "options": [
                 "Contraste périhélie",
                 "Gravité lune seule",
                 "Photosynthèse",
                 "Granite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ellipticité orbite terrestre."
+              "question": "Excentricité ~100 ka modulée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-05",
-              "type": "single_choice",
-              "question": "Cyclostratigraphie détecte :",
+              "correctAnswers": [0],
+              "explanation": "Analyse spectrale épaisseurs.",
+              "id": "q5",
               "options": [
                 "Fréquences orbitales dans roches",
                 "C14 seul",
                 "Impact seul",
                 "Holocène interdit"
               ],
-              "correctAnswers": [0],
-              "explanation": "Analyse spectrale épaisseurs."
+              "question": "Cyclostratigraphie détecte :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-06",
-              "type": "single_choice",
-              "question": "Insolation seule n'explique pas tout car :",
+              "correctAnswers": [0],
+              "explanation": "Amplification système climatique.",
+              "id": "q6",
               "options": [
                 "Rétroactions CO₂, glace, océan",
                 "Sans physique",
                 "U-Pb",
                 "Faciès"
               ],
-              "correctAnswers": [0],
-              "explanation": "Amplification système climatique."
+              "question": "Insolation seule n'explique pas tout car :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-07",
-              "type": "single_choice",
-              "question": "Terminaison glaciaire :",
+              "correctAnswers": [0],
+              "explanation": "Transitions glace-interglace.",
+              "id": "q7",
               "options": [
                 "Remontée rapide température/CO₂",
                 "Refroidissement",
                 "Archéen",
                 "Sans océan"
               ],
-              "correctAnswers": [0],
-              "explanation": "Transitions glace-interglace."
+              "question": "Terminaison glaciaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-08",
-              "type": "single_choice",
-              "question": "Hémisphère nord driver glace récent car :",
+              "correctAnswers": [0],
+              "explanation": "Calottes nordiques sur continents.",
+              "id": "q8",
               "options": [
                 "Continents hautes latitudes",
                 "Sans continents",
                 "Océan seul",
                 "Equateur"
               ],
-              "correctAnswers": [0],
-              "explanation": "Calottes nordiques sur continents."
+              "question": "Hémisphère nord driver glace récent car :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-09",
-              "type": "single_choice",
-              "question": "Pacifique vs Atlantique insolation :",
+              "correctAnswers": [0],
+              "explanation": "Configuration continent-océan.",
+              "id": "q9",
               "options": [
                 "Réponse climat différente",
                 "Identique toujours",
                 "Mesure C14",
                 "Zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Configuration continent-océan."
+              "question": "Pacifique vs Atlantique insolation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q03-10",
-              "type": "single_choice",
-              "question": "Orbital forcing Phanérozoïque :",
+              "correctAnswers": [0],
+              "explanation": "Signal astronomique fossilisé.",
+              "id": "q10",
               "options": [
                 "Détectable dans cycles sédimentaires",
                 "Absent avant Quaternaire",
                 "Remplace Pangée",
                 "Mesure vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signal astronomique fossilisé."
+              "question": "Orbital forcing Phanérozoïque :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Forcing orbitalaire"
         },
         {
           "id": "q04",
-          "order": 4,
-          "title": "Paléoclimats Phanérozoïque",
           "questions": [
             {
-              "id": "u2-q04-01",
-              "type": "multiple_choice",
-              "question": "Indices climat chaud Crétacé :",
+              "correctAnswers": [0, 1],
+              "explanation": "Greenhouse crétacé ; glaciation permo-carbonifère = autre état.",
+              "id": "q1",
               "options": [
                 "Niveau marin élevé",
                 "Faunes tropicales étendues",
                 "Calotte antarctique actuelle",
                 "Glaciation globale Permo-Carbonifère"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Greenhouse crétacé ; glaciation permo-carbonifère = autre état."
+              "question": "Indices climat chaud Crétacé :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q04-02",
-              "type": "single_choice",
-              "question": "Paléozoïque tardif (Carbonifère-Permien) :",
+              "correctAnswers": [0],
+              "explanation": "Glaciations permo-carbonifères.",
+              "id": "q2",
               "options": [
                 "Glaciation Gondwana",
                 "Absence glace",
                 "Holocène",
                 "Impact K-Pg"
               ],
-              "correctAnswers": [0],
-              "explanation": "Glaciations permo-carbonifères."
+              "question": "Paléozoïque tardif (Carbonifère-Permien) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-03",
-              "type": "single_choice",
-              "question": "Mésozoïque précoce :",
+              "correctAnswers": [0],
+              "explanation": "Greenhouse mesozoïque fréquent.",
+              "id": "q3",
               "options": [
                 "Climat globalement chaud",
                 "Snowball",
                 "Glaciation totale",
                 "CO₂ nul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Greenhouse mesozoïque fréquent."
+              "question": "Mésozoïque précoce :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-04",
-              "type": "single_choice",
-              "question": "Paléogène après K-Pg :",
+              "correctAnswers": [0],
+              "explanation": "PETM puis tendance refroidissement Cénozoïque.",
+              "id": "q4",
               "options": [
                 "Réchauffement then cooling Cénozoïque",
                 "Glaciation immédiate permanente",
                 "Archéen",
                 "Sans vie"
               ],
-              "correctAnswers": [0],
-              "explanation": "PETM puis tendance refroidissement Cénozoïque."
+              "question": "Paléogène après K-Pg :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-05",
-              "type": "single_choice",
-              "question": "Configuration Pangée :",
+              "correctAnswers": [0],
+              "explanation": "Supercontinent modifie circulation.",
+              "id": "q5",
               "options": [
                 "Monsoon continentale intérieur aride",
                 "Identique climat actuel",
                 "Holocène",
                 "Sans sédiments"
               ],
-              "correctAnswers": [0],
-              "explanation": "Supercontinent modifie circulation."
+              "question": "Configuration Pangée :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-06",
-              "type": "single_choice",
-              "question": "Evaporites subtropicales :",
+              "correctAnswers": [0],
+              "explanation": "Faciès sécheresse.",
+              "id": "q6",
               "options": [
                 "Zones arides/saumâtres",
                 "Pôle glacial",
                 "Abyssal",
                 "Impact"
               ],
-              "correctAnswers": [0],
-              "explanation": "Faciès sécheresse."
+              "question": "Evaporites subtropicales :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-07",
-              "type": "single_choice",
-              "question": "Latéralité climat :",
+              "correctAnswers": [0],
+              "explanation": "Gradient insolation.",
+              "id": "q7",
               "options": [
                 "Différences latitudinales marquées",
                 "Uniforme",
                 "Sans saison",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Gradient insolation."
+              "question": "Latéralité climat :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-08",
-              "type": "single_choice",
-              "question": "Ouverture Drake/Tasman :",
+              "correctAnswers": [0],
+              "explanation": "Courant Antarctique circumpolaire.",
+              "id": "q8",
               "options": [
                 "Influence circulation océanique Cénozoïque",
                 "Sans effet",
                 "Archéen",
                 "Zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Courant Antarctique circumpolaire."
+              "question": "Ouverture Drake/Tasman :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-09",
-              "type": "single_choice",
-              "question": "Collisions orogéniques :",
+              "correctAnswers": [0],
+              "explanation": "Forcing géologique long terme.",
+              "id": "q9",
               "options": [
                 "Modifient CO₂ volcanique/altération",
                 "Sans CO₂",
                 "Mesure glace seule",
                 "Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Forcing géologique long terme."
+              "question": "Collisions orogéniques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q04-10",
-              "type": "single_choice",
-              "question": "Reconstruction climat ancien :",
+              "correctAnswers": [0],
+              "explanation": "Convergence données et physique.",
+              "id": "q10",
               "options": [
                 "Multi-proxy + modèles",
                 "Un fossile seul",
                 "Météo hier",
                 "Salinité seule"
               ],
-              "correctAnswers": [0],
-              "explanation": "Convergence données et physique."
+              "question": "Reconstruction climat ancien :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Paléoclimats Phanérozoïque"
         },
         {
           "id": "q05",
-          "order": 5,
-          "title": "Snowball et hothouse",
           "questions": [
             {
-              "id": "u2-q05-01",
-              "type": "multiple_choice",
-              "question": "Hypothèse Snowball Earth :",
+              "correctAnswers": [0, 2],
+              "explanation": "Diamictites tropicales ; sortie via greenhouse.",
+              "id": "q1",
               "options": [
                 "Glaciation quasi globale Néoproterozoïque",
                 "Climat identique Holocène",
                 "Finie par réchauffement CO₂ volcanique",
                 "Sans preuves sédimentaires"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Diamictites tropicales ; sortie via greenhouse."
+              "question": "Hypothèse Snowball Earth :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q05-02",
-              "type": "single_choice",
-              "question": "Diamictite à striations :",
+              "correctAnswers": [0],
+              "explanation": "Indice glaciation paléo.",
+              "id": "q2",
               "options": [
                 "Transport glaciaire possible",
                 "Récif corallien",
                 "Evaporite seule",
                 "Impact seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Indice glaciation paléo."
+              "question": "Diamictite à striations :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-03",
-              "type": "single_choice",
-              "question": "Cap carbonates néoproterozoiques :",
+              "correctAnswers": [0],
+              "explanation": "Marqueurs fin événements glaciaires.",
+              "id": "q3",
               "options": [
                 "Dépôt post-glaciaire rapide",
                 "Granite",
                 "Holocène",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Marqueurs fin événements glaciaires."
+              "question": "Cap carbonates néoproterozoiques :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-04",
-              "type": "single_choice",
-              "question": "Hothouse extrême :",
+              "correctAnswers": [0],
+              "explanation": "Maximum thermique Paléocène-Eocène.",
+              "id": "q4",
               "options": [
                 "PETM Paléocène",
                 "LGM",
                 "Holocène froid",
                 "Archéen froid"
               ],
-              "correctAnswers": [0],
-              "explanation": "Maximum thermique Paléocène-Eocène."
+              "question": "Hothouse extrême :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-05",
-              "type": "single_choice",
-              "question": "PETM δ13C négatif :",
+              "correctAnswers": [0],
+              "explanation": "Excursion isotopique majeure.",
+              "id": "q5",
               "options": [
                 "Injection carbone massif",
                 "Sans carbone",
                 "Zircon",
                 "Salinité"
               ],
-              "correctAnswers": [0],
-              "explanation": "Excursion isotopique majeure."
+              "question": "PETM δ13C négatif :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-06",
-              "type": "single_choice",
-              "question": "Albédo glace Snowball :",
+              "correctAnswers": [0],
+              "explanation": "Rétroaction glace-insolation.",
+              "id": "q6",
               "options": [
                 "Maintient froid extrême",
                 "Réchauffe",
                 "Sans effet",
                 "Mesure vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Rétroaction glace-insolation."
+              "question": "Albédo glace Snowball :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-07",
-              "type": "single_choice",
-              "question": "Sortie Snowball nécessite :",
+              "correctAnswers": [0],
+              "explanation": "Volcanisme sans altération efficace.",
+              "id": "q7",
               "options": ["CO₂ élevé longtemps", "CO₂ nul", "Un jour", "C14"],
-              "correctAnswers": [0],
-              "explanation": "Volcanisme sans altération efficace."
+              "question": "Sortie Snowball nécessite :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-08",
-              "type": "single_choice",
-              "question": "Slushball vs Snowball :",
+              "correctAnswers": [0],
+              "explanation": "Degré couverture glace débattu.",
+              "id": "q8",
               "options": [
                 "Mer partiellement libre",
                 "Océan gelé totalement",
                 "Sans eau",
                 "Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Degré couverture glace débattu."
+              "question": "Slushball vs Snowball :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-09",
-              "type": "single_choice",
-              "question": "Crétacé hothouse :",
+              "correctAnswers": [0],
+              "explanation": "Greenhouse crétacé documenté.",
+              "id": "q9",
               "options": [
                 "Niveau marin haut, chaleur",
                 "Glaciation globale",
                 "CO₂ mesuré glace",
                 "Archéen"
               ],
-              "correctAnswers": [0],
-              "explanation": "Greenhouse crétacé documenté."
+              "question": "Crétacé hothouse :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q05-10",
-              "type": "single_choice",
-              "question": "Leçon Snowball/PETM :",
+              "correctAnswers": [0],
+              "explanation": "Sensibilité climatique système Terre.",
+              "id": "q10",
               "options": [
                 "Climat peut basculer fortement",
                 "Stable toujours",
                 "Sans CO₂",
                 "Ignore géologie"
               ],
-              "correctAnswers": [0],
-              "explanation": "Sensibilité climatique système Terre."
+              "question": "Leçon Snowball/PETM :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Snowball et hothouse"
         },
         {
           "id": "q06",
-          "order": 6,
-          "title": "CO₂ et température",
           "questions": [
             {
-              "id": "u2-q06-01",
-              "type": "multiple_choice",
-              "question": "Lien CO₂-température sur Phanérozoïque :",
+              "correctAnswers": [0, 2],
+              "explanation": "Gaz effet serre ; reconstructions multiples ; délais dynamiques.",
+              "id": "q1",
               "options": [
                 "Covariation long terme souvent",
                 "CO₂ sans effet radiatif",
                 "Proxies géochimie et glace",
                 "Identique toujours sans délai"
               ],
-              "correctAnswers": [0, 2],
-              "explanation": "Gaz effet serre ; reconstructions multiples ; délais dynamiques."
+              "question": "Lien CO₂-température sur Phanérozoïque :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q06-02",
-              "type": "single_choice",
-              "question": "pCO₂ paléo estimée via :",
+              "correctAnswers": [0],
+              "explanation": "Plusieurs proxies géologiques.",
+              "id": "q2",
               "options": [
                 "Stomates fossiles, borates, isotopes",
                 "C14 seul",
                 "Granite",
                 "Vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Plusieurs proxies géologiques."
+              "question": "pCO₂ paléo estimée via :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-03",
-              "type": "single_choice",
-              "question": "Sensibilité climatique :",
+              "correctAnswers": [0],
+              "explanation": "Paramètre clé modèles/paléo.",
+              "id": "q3",
               "options": ["ΔT pour double CO₂", "Salinité", "U-Pb", "Faciès"],
-              "correctAnswers": [0],
-              "explanation": "Paramètre clé modèles/paléo."
+              "question": "Sensibilité climatique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-04",
-              "type": "single_choice",
-              "question": "Délai CO₂-océan atmosphère :",
+              "correctAnswers": [0],
+              "explanation": "Inertie thermique océanique.",
+              "id": "q4",
               "options": [
                 "Échanges sur centuries",
                 "Instantané toujours",
                 "Ga",
                 "Sans océan"
               ],
-              "correctAnswers": [0],
-              "explanation": "Inertie thermique océanique."
+              "question": "Délai CO₂-océan atmosphère :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-05",
-              "type": "single_choice",
-              "question": "LGM vs préindustriel :",
+              "correctAnswers": [0],
+              "explanation": "Glaces montrent différence.",
+              "id": "q5",
               "options": [
                 "CO₂ ~180 vs ~280 ppm",
                 "CO₂ identique",
                 "4000 ppm",
                 "0 ppm"
               ],
-              "correctAnswers": [0],
-              "explanation": "Glaces montrent différence."
+              "question": "LGM vs préindustriel :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-06",
-              "type": "single_choice",
-              "question": "Weathering silicates :",
+              "correctAnswers": [0],
+              "explanation": "Régulation thermostat géologique.",
+              "id": "q6",
               "options": [
                 "Pompe CO₂ long terme",
                 "Émet CO₂",
                 "Sans effet",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Régulation thermostat géologique."
+              "question": "Weathering silicates :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-07",
-              "type": "single_choice",
-              "question": "Volcanisme dégazage :",
+              "correctAnswers": [0],
+              "explanation": "Flux CO₂ endogène.",
+              "id": "q7",
               "options": [
                 "Source CO₂ géologique",
                 "Sink principal",
                 "Holocène seul",
                 "Zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Flux CO₂ endogène."
+              "question": "Volcanisme dégazage :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-08",
-              "type": "single_choice",
-              "question": "Rétroaction vapeur eau :",
+              "correctAnswers": [0],
+              "explanation": "GES majeur feedback.",
+              "id": "q8",
               "options": [
                 "Amplifie réchauffement",
                 "Refroidit seule",
                 "Absente",
                 "Mesure glace"
               ],
-              "correctAnswers": [0],
-              "explanation": "GES majeur feedback."
+              "question": "Rétroaction vapeur eau :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-09",
-              "type": "single_choice",
-              "question": "Hypothèse CO₂ faible Ordovicien glaciation :",
+              "correctAnswers": [0],
+              "explanation": "Débat proxies et configuration.",
+              "id": "q9",
               "options": [
                 "Forcing combiné position continentale",
                 "CO₂ actuel",
                 "Sans preuve",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Débat proxies et configuration."
+              "question": "Hypothèse CO₂ faible Ordovicien glaciation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q06-10",
-              "type": "single_choice",
-              "question": "Anthropique vs paléo CO₂ :",
+              "correctAnswers": [0],
+              "explanation": "Accélération industrielle récente.",
+              "id": "q10",
               "options": [
                 "Taux actuel exceptionnellement rapide",
                 "Identique PETM vitesse",
                 "Nul",
                 "Archéen"
               ],
-              "correctAnswers": [0],
-              "explanation": "Accélération industrielle récente."
+              "question": "Anthropique vs paléo CO₂ :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "CO₂ et température"
         },
         {
           "id": "q07",
-          "order": 7,
-          "title": "Quaternaire",
           "questions": [
             {
-              "id": "u2-q07-01",
-              "type": "multiple_choice",
-              "question": "Quaternaire récent :",
+              "correctAnswers": [0, 1],
+              "explanation": "Cycles ~100 ka ; archives riches.",
+              "id": "q1",
               "options": [
                 "Alternances glace-interglace",
                 "Enregistrement glace + sédiments",
                 "Climat stable 2 Ma",
                 "Sans mammifères"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Cycles ~100 ka ; archives riches."
+              "question": "Quaternaire récent :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q07-02",
-              "type": "single_choice",
-              "question": "Dernier interglaciaire (Eemien) :",
+              "correctAnswers": [0],
+              "explanation": "Référence interglaciaire passé.",
+              "id": "q2",
               "options": [
                 "Chaud, niveau marin plus haut",
                 "Plus froid que LGM",
                 "Archéen",
                 "Sans corrélation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Référence interglaciaire passé."
+              "question": "Dernier interglaciaire (Eemien) :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-03",
-              "type": "single_choice",
-              "question": "Calotte Laurentide :",
+              "correctAnswers": [0],
+              "explanation": "Masque glaciaire nord-américain.",
+              "id": "q3",
               "options": [
                 "Amérique nord LGM",
                 "Antarctique seul",
                 "Holocène",
                 "Permien"
               ],
-              "correctAnswers": [0],
-              "explanation": "Masque glaciaire nord-américain."
+              "question": "Calotte Laurentide :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-04",
-              "type": "single_choice",
-              "question": "Isostasie post-glaciaire :",
+              "correctAnswers": [0],
+              "explanation": "Ajustement lithosphère.",
+              "id": "q4",
               "options": [
                 "Rebond croûte après fonte",
                 "Subduction",
                 "Impact",
                 "C14 zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Ajustement lithosphère."
+              "question": "Isostasie post-glaciaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-05",
-              "type": "single_choice",
-              "question": "Loess quaternaire :",
+              "correctAnswers": [0],
+              "explanation": "Dépôts éoliens péri-glaciaires.",
+              "id": "q5",
               "options": [
                 "Poussières glaciaires",
                 "Evaporite",
                 "Récif",
                 "Granite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Dépôts éoliens péri-glaciaires."
+              "question": "Loess quaternaire :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-06",
-              "type": "single_choice",
-              "question": "Faune mammouths :",
+              "correctAnswers": [0],
+              "explanation": "Mégafaune glaciaire.",
+              "id": "q6",
               "options": [
                 "Adaptée froid steppe",
                 "Tropical uniquement",
                 "Archéenne",
                 "Holocène récent seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Mégafaune glaciaire."
+              "question": "Faune mammouths :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-07",
-              "type": "single_choice",
-              "question": "Holocène stable climat :",
+              "correctAnswers": [0],
+              "explanation": "~11,7 ka à présent.",
+              "id": "q7",
               "options": [
                 "Relativement interglaciaire",
                 "Glaciaire total",
                 "PETM",
                 "Snowball"
               ],
-              "correctAnswers": [0],
-              "explanation": "~11,7 ka à présent."
+              "question": "Holocène stable climat :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-08",
-              "type": "single_choice",
-              "question": "Younger Dryas :",
+              "correctAnswers": [0],
+              "explanation": "Événement rapide Nord Atlantique.",
+              "id": "q8",
               "options": [
                 "Refroidissement abrupt Holocène début",
                 "Chauffage PETM",
                 "Archéen",
                 "K-Pg"
               ],
-              "correctAnswers": [0],
-              "explanation": "Événement rapide Nord Atlantique."
+              "question": "Younger Dryas :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-09",
-              "type": "single_choice",
-              "question": "Niveau marin LGM :",
+              "correctAnswers": [0],
+              "explanation": "Eau stockée calottes.",
+              "id": "q9",
               "options": [
                 "~120 m plus bas",
                 "Identique",
                 "+200 m",
                 "Sans effet"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau stockée calottes."
+              "question": "Niveau marin LGM :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q07-10",
-              "type": "single_choice",
-              "question": "Corrélation terrestre/marine Quaternaire :",
+              "correctAnswers": [0],
+              "explanation": "Stratigraphie intégrée.",
+              "id": "q10",
               "options": [
                 "Isotopes, tephra, datation",
                 "Impossible",
                 "Zircon seul",
                 "Vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stratigraphie intégrée."
+              "question": "Corrélation terrestre/marine Quaternaire :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quaternaire"
         },
         {
           "id": "q08",
-          "order": 8,
-          "title": "Océan et circulation",
           "questions": [
             {
-              "id": "u2-q08-01",
-              "type": "multiple_choice",
-              "question": "Circulation océanique paléo :",
+              "correctAnswers": [0, 1],
+              "explanation": "AMOC et autres cellules régulent chaleur.",
+              "id": "q1",
               "options": [
                 "Modifie transport chaleur",
                 "Thermohaline sensible salinité/température",
                 "Sans lien climat",
                 "Identique toujours"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "AMOC et autres cellules régulent chaleur."
+              "question": "Circulation océanique paléo :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q08-02",
-              "type": "single_choice",
-              "question": "AMOC faible peut :",
+              "correctAnswers": [0],
+              "explanation": "Coupe chaleur polaire.",
+              "id": "q2",
               "options": [
                 "Refroidir nord Atlantique",
                 "Chauffer Europe partout",
                 "Sans effet",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Coupe chaleur polaire."
+              "question": "AMOC faible peut :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-03",
-              "type": "single_choice",
-              "question": "δ13C océan profond :",
+              "correctAnswers": [0],
+              "explanation": "Signature eau profonde.",
+              "id": "q3",
               "options": [
                 "Trace circulation/ productivité",
                 "Température air",
                 "U-Pb",
                 "Faciès récif"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signature eau profonde."
+              "question": "δ13C océan profond :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-04",
-              "type": "single_choice",
-              "question": "Ouverture canal :",
+              "correctAnswers": [0],
+              "explanation": "Géométrie océans.",
+              "id": "q4",
               "options": [
                 "Change échange chaleur",
                 "Statique",
                 "Archéen",
                 "Holocène seul"
               ],
-              "correctAnswers": [0],
-              "explanation": "Géométrie océans."
+              "question": "Ouverture canal :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-05",
-              "type": "single_choice",
-              "question": "Upwelling côtier :",
+              "correctAnswers": [0],
+              "explanation": "Apport nutriments surface.",
+              "id": "q5",
               "options": ["Fertilité et CO₂", "Sans vie", "Granite", "Zircon"],
-              "correctAnswers": [0],
-              "explanation": "Apport nutriments surface."
+              "question": "Upwelling côtier :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-06",
-              "type": "single_choice",
-              "question": "Salinité glace LGM :",
+              "correctAnswers": [0],
+              "explanation": "Eau douce piégée calottes.",
+              "id": "q6",
               "options": [
                 "Océan plus salin si glace isolée",
                 "Dilué",
                 "Sans glace",
                 "Evaporite"
               ],
-              "correctAnswers": [0],
-              "explanation": "Eau douce piégée calottes."
+              "question": "Salinité glace LGM :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-07",
-              "type": "single_choice",
-              "question": "El Niño paléo :",
+              "correctAnswers": [0],
+              "explanation": "ENSO variabilité passée.",
+              "id": "q7",
               "options": [
                 "Reconstruit par coraux/sédiments",
                 "Inventé",
                 "Archéen seul",
                 "U-Pb"
               ],
-              "correctAnswers": [0],
-              "explanation": "ENSO variabilité passée."
+              "question": "El Niño paléo :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-08",
-              "type": "single_choice",
-              "question": "Anoxie bassins :",
+              "correctAnswers": [0],
+              "explanation": "Black shales paléo.",
+              "id": "q8",
               "options": [
                 "Conditions stratification chaud",
                 "Glaciation",
                 "Impact",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Black shales paléo."
+              "question": "Anoxie bassins :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-09",
-              "type": "single_choice",
-              "question": "Drake passage ouvert :",
+              "correctAnswers": [0],
+              "explanation": "Isolation continent austral.",
+              "id": "q9",
               "options": [
                 "Refroidit Antarctique Cénozoïque",
                 "Réchauffe Antarctique",
                 "Sans effet",
                 "Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Isolation continent austral."
+              "question": "Drake passage ouvert :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q08-10",
-              "type": "single_choice",
-              "question": "Modèle océan-atmosphère :",
+              "correctAnswers": [0],
+              "explanation": "Simulation forcings passés.",
+              "id": "q10",
               "options": [
                 "Test hypothèses paléo",
                 "Remplace données",
                 "Sans physique",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Simulation forcings passés."
+              "question": "Modèle océan-atmosphère :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Océan et circulation"
         },
         {
           "id": "q09",
-          "order": 9,
-          "title": "Modèles et données",
           "questions": [
             {
-              "id": "u2-q09-01",
-              "type": "multiple_choice",
-              "question": "Modèles climat paléo :",
+              "correctAnswers": [0, 1],
+              "explanation": "Physique + contraintes observations.",
+              "id": "q1",
               "options": [
                 "Imposent lois physique",
                 "Calibrés sur proxies",
                 "Remplacent mesures",
                 "Sans CO₂ orbital"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Physique + contraintes observations."
+              "question": "Modèles climat paléo :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q09-02",
-              "type": "single_choice",
-              "question": "Forcing orbital en modèle :",
+              "correctAnswers": [0],
+              "explanation": "Paramètres Milankovitch.",
+              "id": "q2",
               "options": [
                 "Calcule insolation passée",
                 "Ignore soleil",
                 "C14",
                 "Zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paramètres Milankovitch."
+              "question": "Forcing orbital en modèle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-03",
-              "type": "single_choice",
-              "question": "Data-model mismatch :",
+              "correctAnswers": [0],
+              "explanation": "Améliore compréhension.",
+              "id": "q3",
               "options": [
                 "Indique processus manquant",
                 "Preuve fraude",
                 "Sans intérêt",
                 "Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Améliore compréhension."
+              "question": "Data-model mismatch :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-04",
-              "type": "single_choice",
-              "question": "Ensemble simulations :",
+              "correctAnswers": [0],
+              "explanation": "Variabilité paramètres.",
+              "id": "q4",
               "options": [
                 "Explore incertitudes",
                 "Une run suffit",
                 "Sans stats",
                 "U-Pb"
               ],
-              "correctAnswers": [0],
-              "explanation": "Variabilité paramètres."
+              "question": "Ensemble simulations :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-05",
-              "type": "single_choice",
-              "question": "Paleoclimate Model Intercomparison :",
+              "correctAnswers": [0],
+              "explanation": "Protocoles PMIP etc.",
+              "id": "q5",
               "options": [
                 "Compare centres recherche",
                 "Secret",
                 "Archéen seul",
                 "Vent"
               ],
-              "correctAnswers": [0],
-              "explanation": "Protocoles PMIP etc."
+              "question": "Paleoclimate Model Intercomparison :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-06",
-              "type": "single_choice",
-              "question": "Topographie ancienne input :",
+              "correctAnswers": [0],
+              "explanation": "Reconstruction paléogéographique.",
+              "id": "q6",
               "options": [
                 "Relief continents passé",
                 "Actuel seulement",
                 "Sans montagnes",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Reconstruction paléogéographique."
+              "question": "Topographie ancienne input :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-07",
-              "type": "single_choice",
-              "question": "Validation proxy-modèle :",
+              "correctAnswers": [0],
+              "explanation": "Scores d'accord spatial/temporel.",
+              "id": "q7",
               "options": [
                 "Quantitative par métriques",
                 "Visuelle seule",
                 "Interdite",
                 "Zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Scores d'accord spatial/temporel."
+              "question": "Validation proxy-modèle :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-08",
-              "type": "single_choice",
-              "question": "Haute CO₂ Crétacé simulation :",
+              "correctAnswers": [0],
+              "explanation": "Greenhouse gases forcing.",
+              "id": "q8",
               "options": [
                 "Reproduit chaleur",
                 "Glaciation globale",
                 "Sans effet",
                 "Holocène"
               ],
-              "correctAnswers": [0],
-              "explanation": "Greenhouse gases forcing."
+              "question": "Haute CO₂ Crétacé simulation :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-09",
-              "type": "single_choice",
-              "question": "Limites modèles :",
+              "correctAnswers": [0],
+              "explanation": "Paramétrisations nécessaires.",
+              "id": "q9",
               "options": [
                 "Résolution nuages/chutes",
                 "Parfaits",
                 "Sans données",
                 "U-Pb"
               ],
-              "correctAnswers": [0],
-              "explanation": "Paramétrisations nécessaires."
+              "question": "Limites modèles :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q09-10",
-              "type": "single_choice",
-              "question": "Leçon paléo pour futur :",
+              "correctAnswers": [0],
+              "explanation": "Passé informe scénarios.",
+              "id": "q10",
               "options": [
                 "Sensibilité et risques bascule",
                 "Sans utilité",
                 "Climat fixe",
                 "Ignore CO₂"
               ],
-              "correctAnswers": [0],
-              "explanation": "Passé informe scénarios."
+              "question": "Leçon paléo pour futur :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Modèles et données"
         },
         {
           "id": "q10",
-          "order": 10,
-          "title": "Synthèse paléoclimats",
           "questions": [
             {
-              "id": "u2-q10-01",
-              "type": "multiple_choice",
-              "question": "Reconstruction paléoclimat robuste :",
+              "correctAnswers": [0, 1],
+              "explanation": "Convergence et chronologie fiables ; un seul site ou l'omission des forcages ne suffit pas.",
+              "id": "q1",
               "options": [
                 "Multi-proxy convergent",
                 "Datation fiable",
                 "Un site suffit toujours",
                 "Ignorer le forcing orbital"
               ],
-              "correctAnswers": [0, 1],
-              "explanation": "Convergence et chronologie fiables ; un seul site ou l'omission des forcages ne suffit pas."
+              "question": "Reconstruction paléoclimat robuste :",
+              "type": "multiple_choice"
             },
             {
-              "id": "u2-q10-02",
-              "type": "single_choice",
-              "question": "Climat Terre :",
+              "correctAnswers": [0],
+              "explanation": "Greenhouse et icehouse alternés.",
+              "id": "q2",
               "options": [
                 "États variés dans le temps",
                 "Toujours identique",
                 "Sans CO₂",
                 "Archéen seul chaud"
               ],
-              "correctAnswers": [0],
-              "explanation": "Greenhouse et icehouse alternés."
+              "question": "Climat Terre :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-03",
-              "type": "single_choice",
-              "question": "Quaternaire enseigne :",
+              "correctAnswers": [0],
+              "explanation": "Cycles documentés précisément.",
+              "id": "q3",
               "options": [
                 "Sensibilité aux orbitales + rétroactions",
                 "Stabilité totale",
                 "Sans glace",
                 "PETM"
               ],
-              "correctAnswers": [0],
-              "explanation": "Cycles documentés précisément."
+              "question": "Quaternaire enseigne :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-04",
-              "type": "single_choice",
-              "question": "Erreur fréquente :",
+              "correctAnswers": [0],
+              "explanation": "Échelles temps différentes.",
+              "id": "q4",
               "options": [
                 "Confondre météo et climat",
                 "Utiliser δ18O",
                 "Lire glace",
                 "Corréler"
               ],
-              "correctAnswers": [0],
-              "explanation": "Échelles temps différentes."
+              "question": "Erreur fréquente :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-05",
-              "type": "single_choice",
-              "question": "Tipping points paléo :",
+              "correctAnswers": [0],
+              "explanation": "Changements parfois rapides.",
+              "id": "q5",
               "options": [
                 "Younger Dryas, terminaisons",
                 "Inexistants",
                 "Holocène seul",
                 "Zircon"
               ],
-              "correctAnswers": [0],
-              "explanation": "Changements parfois rapides."
+              "question": "Tipping points paléo :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-06",
-              "type": "single_choice",
-              "question": "Biodiversité et climat :",
+              "correctAnswers": [0],
+              "explanation": "Stress climatique biotes.",
+              "id": "q6",
               "options": [
                 "Couplés via extinctions/migrations",
                 "Indépendants",
                 "Sans fossiles",
                 "C14"
               ],
-              "correctAnswers": [0],
-              "explanation": "Stress climatique biotes."
+              "question": "Biodiversité et climat :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-07",
-              "type": "single_choice",
-              "question": "Anthropocene debate :",
+              "correctAnswers": [0],
+              "explanation": "Signature humaine stratigraphie.",
+              "id": "q7",
               "options": [
                 "Marqueurs géologiques récents",
                 "Archéen",
                 "Sans impact",
                 "Orbital"
               ],
-              "correctAnswers": [0],
-              "explanation": "Signature humaine stratigraphie."
+              "question": "Anthropocene debate :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-08",
-              "type": "single_choice",
-              "question": "Education terminale SVT :",
+              "correctAnswers": [0],
+              "explanation": "Esprit scientifique argumenté.",
+              "id": "q8",
               "options": [
                 "Lire preuves et incertitudes",
                 "Mémoriser seulement noms ères",
                 "Ignorer modèles",
                 "Rejeter datation"
               ],
-              "correctAnswers": [0],
-              "explanation": "Esprit scientifique argumenté."
+              "question": "Education terminale SVT :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-09",
-              "type": "single_choice",
-              "question": "Lien chapitre passé géologique :",
+              "correctAnswers": [0],
+              "explanation": "Histoire Terre intégrée.",
+              "id": "q9",
               "options": [
                 "Temps + environnements anciens",
                 "Astronomie seule",
                 "Sans géologie",
                 "Holocène uniquement"
               ],
-              "correctAnswers": [0],
-              "explanation": "Histoire Terre intégrée."
+              "question": "Lien chapitre passé géologique :",
+              "type": "single_choice"
             },
             {
-              "id": "u2-q10-10",
-              "type": "single_choice",
-              "question": "Message clé paléoclimats :",
+              "correctAnswers": [0],
+              "explanation": "Comprendre variabilité passée éclaire présent.",
+              "id": "q10",
               "options": [
                 "Forcing multiples, système dynamique",
                 "Climat immutable",
                 "CO₂ inerte",
                 "Proxies inutiles"
               ],
-              "correctAnswers": [0],
-              "explanation": "Comprendre variabilité passée éclaire présent."
+              "question": "Message clé paléoclimats :",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Synthèse paléoclimats"
         }
-      ]
+      ],
+      "title": "Paléoclimats"
     }
-  ]
+  ],
+  "year": "terminale"
 }

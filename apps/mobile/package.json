@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/mobile",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "description": "mAI Mobile – WebView Capacitor pour https://mai-officiel.vercel.app (Android/iOS non signés)",
   "private": true,
   "packageManager": "pnpm@10.32.1",
@@ -23,6 +23,7 @@
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
+    "@capacitor/push-notifications": "^9.0.0",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2"
   },

@@ -12,7 +12,8 @@
 // tool snapshots.
 /** @jsxImportSource @opentui/solid */
 import { TextAttributes, measureEditText, type ScrollBoxRenderable, type TextareaRenderable } from "@opentui/core"
-import { useKeyboard, useRenderer, useTerminalDimensions } from "@opentui/solid"
+import { useKeyboard, useRenderer } from "@opentui/solid"
+import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { For, Match, Show, Switch, createEffect, createMemo, createSignal } from "solid-js"
 import {
   createPermissionBodyState,
@@ -112,7 +113,7 @@ export function RejectField(props: {
       minHeight={1}
       maxHeight={3}
       wrapMode="word"
-      placeholder="Indiquez à mAI Code quoi faire différemment"
+      placeholder="Indiquez à mAICLI quoi faire différemment"
       placeholderColor={props.theme.muted}
       textColor={props.theme.formfieldText}
       focusedTextColor={props.theme.formfieldFocusedText}
@@ -326,7 +327,7 @@ export function RunPermissionBody(props: {
           {title()}
         </text>
         <Show when={!compact() && stage() === "reject"}>
-          <text fg={props.theme.muted}>Indiquez à mAI Code quoi faire différemment</text>
+          <text fg={props.theme.muted}>Indiquez à mAICLI quoi faire différemment</text>
         </Show>
       </box>
 

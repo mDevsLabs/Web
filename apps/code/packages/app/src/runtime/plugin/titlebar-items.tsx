@@ -77,14 +77,7 @@ function TitlebarItemButton(props: { item: TitlebarItem; vertical?: boolean }) {
             when={!props.item.busy}
             fallback={<span ref={syncSpinPhase} data-slot="titlebar-update-loader" aria-hidden="true" />}
           >
-            <Show
-              when={props.item.icon}
-              fallback={
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M7 11V3M3.5 7.63128L7 11L10.5 7.63128" stroke="currentColor" />
-                </svg>
-              }
-            >
+            <Show when={props.item.icon} fallback={<Icon name="arrow-down" size="small" aria-hidden="true" />}>
               {(icon) => <Icon name={icon()} />}
             </Show>
           </Show>

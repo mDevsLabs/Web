@@ -160,9 +160,9 @@ describe("CSP — connect-src couvre les appels navigateur", () => {
   const autorisees = originesAutorisees();
   const appels = appelsExternes();
 
-  it("lit une politique non vide", () => {
+  it("lit une politique non vide et exclut l'ancien hôte mai.val.run", () => {
     expect(autorisees.size).toBeGreaterThan(1);
-    expect(autorisees.has("https://mai.val.run")).toBe(true);
+    expect(autorisees.has("https://mai.val.run")).toBe(false);
   });
 
   it.each(

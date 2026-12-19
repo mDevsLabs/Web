@@ -41,10 +41,10 @@ function TierCompare({
   return (
     <div className="grid grid-cols-2 gap-3 pt-1">
       {[
-        { label: "Tokens / semaine", value: `${formatTokens(tok)}`, sub: prevTok ? `avant ${formatTokens(prevTok)}` : undefined, grad: "from-purple-500 to-blue-500" },
-        { label: "Requêtes / mois", value: `${req.toLocaleString("fr-FR")}`, grad: "from-blue-500 to-indigo-500" },
-        { label: "Images / jour", value: `${img}`, grad: "from-pink-500 to-purple-500" },
-        { label: "Storage Cloud", value: formatStorageBytes(stor), grad: "from-emerald-500 to-teal-500" },
+        { label: "Tokens / semaine", value: `${formatTokens(tok)}`, sub: prevTok ? `avant ${formatTokens(prevTok)}` : undefined, grad: "from-zinc-700 to-zinc-700" },
+        { label: "Requêtes / mois", value: `${req.toLocaleString("fr-FR")}`, grad: "from-zinc-700 to-zinc-700" },
+        { label: "Images / jour", value: `${img}`, grad: "from-zinc-700 to-zinc-700" },
+        { label: "Storage Cloud", value: formatStorageBytes(stor), grad: "from-zinc-700 to-zinc-700" },
       ].map((c) => (
         <div key={c.label} className="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{c.label}</p>
@@ -58,10 +58,10 @@ function TierCompare({
 
 function KeysSystemVisual() {
   const steps = [
-    { n: "1", t: "Génération mp-…", d: "Secret aléatoire 48 hex, préfixe mp-", c: "bg-purple-600" },
+    { n: "1", t: "Génération mp-…", d: "Secret aléatoire 48 hex, préfixe mp-", c: "bg-zinc-900" },
     { n: "2", t: "Affichage unique", d: "Visible une seule fois, à copier aussitôt", c: "bg-amber-500" },
-    { n: "3", t: "Usage confidentiel", d: "Le secret reste côté serveur et n’est renvoyé qu’à la création", c: "bg-blue-600" },
-    { n: "4", t: "Préfixe visible", d: "mp-•••••••• pour identifier, révocable", c: "bg-emerald-600" },
+    { n: "3", t: "Usage confidentiel", d: "Le secret reste côté serveur et n’est renvoyé qu’à la création", c: "bg-zinc-900" },
+    { n: "4", t: "Préfixe visible", d: "mp-•••••••• pour identifier, révocable", c: "bg-zinc-900" },
   ];
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -94,10 +94,10 @@ function ShieldDot() {
 
 function ModelsHubVisual() {
   const items = [
-    { name: "Modèles Texte", href: "/account/models", desc: "Contexte, tools, :free vs premium", col: "from-blue-500 to-purple-600" },
-    { name: "Modèles Images", href: "/account/models/images", desc: "Text-to-Image, Flux, tailles", col: "from-pink-500 to-purple-600" },
-    { name: "Modèles Audio", href: "/account/models/audio", desc: "TTS 6 voix naturelles", col: "from-indigo-500 to-pink-500" },
-    { name: "Modèles mAI", href: "/account/models/mai", desc: "Souverains, Ollama / HF", col: "from-slate-900 to-indigo-900" },
+    { name: "Modèles Texte", href: "/account/models", desc: "Contexte, tools, :free vs premium", col: "from-zinc-700 to-zinc-900" },
+    { name: "Modèles Images", href: "/account/models/images", desc: "Text-to-Image, Flux, tailles", col: "from-zinc-700 to-zinc-900" },
+    { name: "Modèles Audio", href: "/account/models/audio", desc: "TTS 6 voix naturelles", col: "from-zinc-700 to-zinc-700" },
+    { name: "Modèles mAI", href: "/account/models/mai", desc: "Souverains, Ollama / HF", col: "from-slate-900 to-zinc-900" },
   ];
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -105,13 +105,13 @@ function ModelsHubVisual() {
         <Link
           key={it.name}
           href={it.href}
-          className="group rounded-2xl border border-slate-200 bg-white p-3 hover:border-purple-300 hover:shadow-sm transition-all"
+          className="group rounded-2xl border border-slate-200 bg-white p-3 hover:border-zinc-300 hover:shadow-sm transition-all"
         >
           <div className={`inline-flex px-2 py-0.5 rounded-full bg-gradient-to-r ${it.col} text-white text-[10px] font-black uppercase tracking-wider`}>
             {it.name}
           </div>
-          <p className="text-xs font-semibold text-slate-700 mt-1.5 group-hover:text-purple-700">{it.desc}</p>
-          <p className="text-[11px] text-purple-600 font-semibold mt-1 group-hover:underline">Ouvrir →</p>
+          <p className="text-xs font-semibold text-slate-700 mt-1.5 group-hover:text-zinc-800">{it.desc}</p>
+          <p className="text-[11px] text-zinc-900 font-semibold mt-1 group-hover:underline">Ouvrir →</p>
         </Link>
       ))}
     </div>
@@ -125,12 +125,12 @@ function QuotasVisual({ tier }: { tier: string }) {
 function UpgradeVisual({ tier, prevTier }: { tier: string; prevTier?: string | null }) {
   return (
     <div className="space-y-3">
-      <div className="rounded-2xl bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 p-[1px]">
+      <div className="rounded-2xl bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-900 p-[1px]">
         <div className="rounded-2xl bg-white p-3 flex items-center justify-between">
           <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Forfait</span>
           <span className="inline-flex items-center gap-2">
             {prevTier && <span className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold line-through">{prevTier}</span>}
-            <span className="px-3 py-1 rounded-full bg-purple-600 text-white text-xs font-black">{tier}</span>
+            <span className="px-3 py-1 rounded-full bg-zinc-900 text-white text-xs font-black">{tier}</span>
           </span>
         </div>
       </div>
@@ -177,15 +177,15 @@ export function OnboardingCard({
     else if (step.id === "unlock" || step.id === "quotas-up") body = <UpgradeVisual tier={context.tier} prevTier={context.prevTier} />;
     else if (step.id === "welcome" && context.username) {
       body = (
-        <div className="rounded-2xl bg-gradient-to-br from-purple-50 via-blue-50 to-emerald-50 border border-purple-100 p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 text-white font-black flex items-center justify-center shrink-0">
+        <div className="rounded-2xl bg-gradient-to-br from-zinc-50 via-zinc-50 to-zinc-50 border border-zinc-100 p-4 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-900 text-white font-black flex items-center justify-center shrink-0">
             {context.username.slice(0, 2).toUpperCase()}
           </div>
           <div className="min-w-0">
             <p className="text-sm font-bold text-slate-900 truncate">{context.username}</p>
             <p className="text-xs text-slate-600 truncate">{context.email}</p>
           </div>
-          <span className="ml-auto px-2.5 py-1 rounded-full bg-purple-600 text-white text-[11px] font-black uppercase tracking-wider">
+          <span className="ml-auto px-2.5 py-1 rounded-full bg-zinc-900 text-white text-[11px] font-black uppercase tracking-wider">
             {context.tier}
           </span>
         </div>
@@ -204,7 +204,7 @@ export function OnboardingCard({
           </button>
           <button
             onClick={onGoModels}
-            className="rounded-2xl bg-white border border-slate-200 p-4 text-left hover:border-purple-300 hover:bg-purple-50/50 transition-colors"
+            className="rounded-2xl bg-white border border-slate-200 p-4 text-left hover:border-zinc-300 hover:bg-zinc-50/50 transition-colors"
           >
             <p className="text-sm font-black text-slate-900">Explorer les modèles</p>
             <p className="text-xs text-slate-500 mt-1">4 catalogues filtrés par ta clé</p>
@@ -236,18 +236,18 @@ export function OnboardingCard({
       aria-labelledby="onb-title"
     >
       {/* top gradient bar */}
-      <div className="h-1 w-full bg-gradient-to-r from-purple-600 via-blue-500 to-emerald-400" />
+      <div className="h-1 w-full bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-500" />
 
       <div className="p-6 sm:p-7 space-y-5">
         {/* header */}
         <div className="flex items-start justify-between gap-4">
           <div className="flex gap-3 min-w-0 flex-1">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-zinc-900 to-zinc-900 text-white flex items-center justify-center shrink-0 shadow-sm">
               <Icon className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
               <h2 id="onb-title" className="text-lg font-black tracking-tight text-slate-900 leading-tight">
-                {step.title} {step.titleAccent && <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600">{step.titleAccent}</span>}
+                {step.title} {step.titleAccent && <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 to-zinc-900">{step.titleAccent}</span>}
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed mt-1">{step.description}</p>
             </div>
@@ -289,7 +289,7 @@ export function OnboardingCard({
             )}
             <button
               onClick={handlePrimary}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-black shadow-md hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-black shadow-md hover:shadow-lg transition-all"
             >
               {primaryLabel}
               {!isLast ? <ArrowRight className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}

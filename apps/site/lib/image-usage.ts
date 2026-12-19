@@ -1,5 +1,5 @@
 import { neon } from "@neondatabase/serverless";
-import { getTierDailyImageLimit, getUserQuotaBoost } from "@/lib/tiers";
+import { resolveEffectiveDailyImageLimit } from "@/lib/tiers";
 
 export interface UserImageUsageData {
   usedToday: number;
@@ -41,8 +41,7 @@ export async function getUserImageUsageForUser(userId: string): Promise<{
       LIMIT 1
     `;
     const tier = userRows[0]?.tier || "Free";
-    const imageBoost = await getUserQuotaBoost(sql, userId, "images");
-    const dailyLimit = getTierDailyImageLimit(tier) + imageBoost;
+    const dailyLimit = await resolveEffectiveDailyImageLimit(sql, userId, tier);
 
     // 2. Récupérer l'usage du jour
     const usageRows = await sql`

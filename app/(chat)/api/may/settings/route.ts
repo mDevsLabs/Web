@@ -1,0 +1,95 @@
+import { z } from "zod";
+import { errorResponse, logError } from "@/lib/api/error-response";
+import { requireMayAccess } from "@/lib/may/access";
+import { recordMayAuditEvent } from "@/lib/may/audit";
+import {
+  MAY_EMOJI_LEVELS,
+  MAY_PROACTIVITY_LEVELS,
+  MAY_REACTIONS_MODES,
+  MAY_RESPONSE_LENGTHS,
+  MAY_TONES,
+} from "@/lib/may/contracts";
+import { publishMayRealtimeEvent } from "@/lib/may/realtime";
+import {
+  getOrCreateMaySettings,
+  serializeMaySettings,
+  updateMaySettings,
+} from "@/lib/may/settings";
+
+const putSettingsSchema = z.object({
+  emojiLevel: z.enum(MAY_EMOJI_LEVELS).optional(),
+  mayReactionsMode: z.enum(MAY_REACTIONS_MODES).optional(),
+  proactivityLevel: z.enum(MAY_PROACTIVITY_LEVELS).optional(),
+  quotaAlertPercent: z.number().int().min(50).max(99).optional(),
+  responseLength: z.enum(MAY_RESPONSE_LENGTHS).optional(),
+  timezone: z.string().max(64).optional(),
+  tone: z.enum(MAY_TONES).optional(),
+  writeCategories: z
+    .object({
+      documents: z.boolean().optional(),
+      mcp: z.boolean().optional(),
+      memory: z.boolean().optional(),
+      plugins: z.boolean().optional(),
+      reminders: z.boolean().optional(),
+      skills: z.boolean().optional(),
+    })
+    .optional(),
+});
+
+export async function GET() {
+  const access = await requireMayAccess({ allowFrozenRead: true });
+  if (!access.allowed) {
+    return access.response;
+  }
+
+  try {
+    const row = await getOrCreateMaySettings(access.context.userId);
+    return Response.json(
+      { settings: serializeMaySettings(row) },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch (error) {
+    logError("GET /api/may/settings", error);
+    return errorResponse("internal_error", {
+      message: "Impossible de charger les réglages May.",
+    });
+  }
+}
+
+export async function PUT(request: Request) {
+  const access = await requireMayAccess({ allowFrozenRead: false });
+  if (!access.allowed) {
+    return access.response;
+  }
+
+  try {
+    const raw = await request.json().catch(() => null);
+    const parsed = putSettingsSchema.safeParse(raw);
+    if (!parsed.success) {
+      return errorResponse("invalid_request", {
+        message: "Réglages May invalides.",
+      });
+    }
+
+    const updated = await updateMaySettings(access.context.userId, parsed.data);
+    const dto = serializeMaySettings(updated);
+
+    await recordMayAuditEvent({
+      action: "settings_updated",
+      detail: { keys: Object.keys(parsed.data) },
+      userId: access.context.userId,
+    });
+
+    await publishMayRealtimeEvent(access.context.userId, {
+      payload: { updatedAt: new Date().toISOString() },
+      type: "settings_updated",
+    });
+
+    return Response.json({ ok: true, settings: dto });
+  } catch (error) {
+    logError("PUT /api/may/settings", error);
+    return errorResponse("internal_error", {
+      message: "Impossible d'enregistrer les réglages May.",
+    });
+  }
+}

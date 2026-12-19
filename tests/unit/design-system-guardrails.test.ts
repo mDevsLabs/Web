@@ -104,9 +104,11 @@ describe("I-13 — Garde-fou couleurs ad hoc du design system", () => {
     const report = auditDesignColors(REPO_ROOT);
     const whitelistedFiles = report.whitelisted.map((entry) => entry.file);
     expect(whitelistedFiles).toContain("components/chat/weather.tsx");
-    expect(whitelistedFiles).toContain(
+    const badgeSrc = readRepoFile(
       "lib/ai/model-selector/recommended-badge.tsx"
     );
+    expect(badgeSrc).toContain("border-info/25 bg-info/10 text-info");
+    expect(badgeSrc).toContain("bg-zinc-950 text-white");
   });
 });
 
@@ -219,7 +221,7 @@ describe("Contrats Lots 5 & 6 — Recherche, MCP, stubs et génération Vibe", (
     expect(hookSrc).toContain("/api/recherche?q=");
     expect(hookSrc).not.toContain("/api/search?");
     expect(legacyRoute).toContain("@deprecated");
-    expect(sidebarSrc).toContain("Recherche web");
+    expect(sidebarSrc).toContain("mAI Search");
     expect(sidebarSrc).toContain("Rechercher dans mon compte");
   });
 

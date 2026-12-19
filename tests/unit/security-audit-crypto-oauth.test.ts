@@ -52,39 +52,6 @@ describe("Reproduction F-04 — Multipart stream borné (chunked 413)", () => {
     // Max ~9 Mo + 1 Mo => ne doit pas avoir tiré les 15 chunks (15 Mo)
     expect(getPulls()).toBeLessThan(12);
   });
-
-  it("site/backend rejette en 413 un multipart chunked > 16 Mo sans tout allouer", async () => {
-    vi.doMock("@/lib/auth/session", () => ({
-      getMaiSessionToken: vi.fn(async () => "jwt-token"),
-      removeMaiSessionToken: vi.fn(),
-      setMaiSessionToken: vi.fn(),
-    }));
-
-    const { POST } = await import(
-      "@/app/(chat)/api/site/backend/[...path]/route"
-    );
-
-    const { getPulls, stream } = oversizedChunkedStream(2 * 1024 * 1024, 12);
-    const req = new NextRequest(
-      "https://mai.example/api/site/backend/upload-avatar",
-      {
-        body: stream,
-        duplex: "half",
-        headers: {
-          "content-type": "multipart/form-data; boundary=----repro",
-          host: "mai.example",
-          origin: "https://mai.example",
-        },
-        method: "POST",
-      } as unknown as ConstructorParameters<typeof NextRequest>[1]
-    );
-
-    const res = await POST(req, {
-      params: Promise.resolve({ path: ["upload-avatar"] }),
-    });
-    expect(res.status).toBe(413);
-    expect(getPulls()).toBeLessThan(11);
-  });
 });
 
 // ── Reproduction F-12 : OAuth callback session binding + nonce signé ──────────

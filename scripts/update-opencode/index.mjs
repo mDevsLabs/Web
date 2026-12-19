@@ -29,6 +29,7 @@ import {
   listRemoteTags,
   materializeTree,
   pruneWorktrees,
+  resolveRepoRoot,
   runCommand,
 } from "./git.mjs";
 import { listFilesRecursive, mergeThreeWay } from "./merge.mjs";
@@ -71,18 +72,17 @@ function prepareNormalizedUpstreamTree(workDir) {
   return { idempotent: checkRes.ok };
 }
 
-function resolveSourceRepo(opts) {
+function resolveSourceRepo(opts, repoRoot) {
   if (opts.source) return opts.source;
-  return getRemoteUrl({ cwd: REPO_ROOT, remote: opts.remote });
+  return getRemoteUrl({ cwd: repoRoot, remote: opts.remote });
 }
 
-function checkoutBranch({ branchName }) {
-  const exists =
-    git(["rev-parse", "--verify", branchName], REPO_ROOT).status === 0;
+function checkoutBranch({ branchName, cwd }) {
+  const exists = git(["rev-parse", "--verify", branchName], cwd).status === 0;
   const res = runCommand(
     "git",
     exists ? ["checkout", branchName] : ["checkout", "-b", branchName],
-    REPO_ROOT
+    cwd
   );
   if (res.status !== 0) {
     throw new Error(
@@ -194,7 +194,7 @@ function buildStoppedReport({
 export async function runUpstreamSync(rawOpts) {
   const opts = {
     appDir: DEFAULT_APP_DIR,
-    allowDirty: false,
+    allowDirty: true,
     baseSource: "",
     baseTag: "",
     branch: "",
@@ -216,7 +216,9 @@ export async function runUpstreamSync(rawOpts) {
   };
 
   const upstreamMeta = readUpstreamMeta(opts.appDir);
-  const sourceRepo = resolveSourceRepo(opts);
+  const gitRepoRoot = resolveRepoRoot(opts.appDir);
+  const repoRoot = gitRepoRoot ?? REPO_ROOT;
+  const sourceRepo = resolveSourceRepo(opts, repoRoot);
   const interactive = opts.interactive ?? Boolean(process.stdin.isTTY);
   const promptOutput = opts.json ? process.stderr : process.stdout;
   const requestedTarget = String(opts.target ?? "").trim();
@@ -230,7 +232,7 @@ export async function runUpstreamSync(rawOpts) {
     target.toLowerCase() === "stable"
   ) {
     const entries = parseRemoteTags(
-      listRemoteTags({ cwd: REPO_ROOT, url: sourceRepo })
+      listRemoteTags({ cwd: repoRoot, url: sourceRepo })
     );
     const versions = sortVersions(entries);
     const latest = latestStable(versions);
@@ -281,10 +283,13 @@ export async function runUpstreamSync(rawOpts) {
 
   const safeVersionSlug = target.replace(/[^a-zA-Z0-9._-]/g, "-");
   const branchName = opts.branch || `chore/mai-upstream-${safeVersionSlug}`;
-  const currentBranchName = currentBranch(REPO_ROOT);
-  const relativeAppDir = path.relative(REPO_ROOT, opts.appDir);
-  const protectedBranch =
-    currentBranchName === "main" || currentBranchName === "canary";
+  const currentBranchName = gitRepoRoot
+    ? currentBranch(gitRepoRoot)
+    : "unknown";
+  const relativeAppDir = gitRepoRoot
+    ? path.relative(gitRepoRoot, opts.appDir) || "."
+    : opts.appDir;
+  const protectedBranch = currentBranchName === "main";
 
   // Même tag ET même commit : rien à récupérer, rien à fusionner.
   if (targetEntry && isSameImport(targetEntry, upstreamMeta)) {
@@ -299,9 +304,9 @@ export async function runUpstreamSync(rawOpts) {
   }
 
   let dirty = false;
-  if (!opts.dryRun) {
+  if (!opts.dryRun && gitRepoRoot) {
     dirty = !isPathClean({
-      cwd: REPO_ROOT,
+      cwd: gitRepoRoot,
       targetPath: relativeAppDir,
     });
   }
@@ -399,12 +404,16 @@ export async function runUpstreamSync(rawOpts) {
     }
 
     console.error("[update-opencode] Fusion 3-voies...");
+    const preservePrefixes = Array.isArray(upstreamMeta.preservePrefixes)
+      ? upstreamMeta.preservePrefixes
+      : [];
     const mergeResult = mergeThreeWay({
       baseDir: baseTree,
       oursDir: opts.appDir,
       theirsDir: sameUpstreamRef ? baseTree : targetTree,
       stageOutDir: mergedTree,
       targetLabel: opts.target,
+      preservePrefixes,
     });
 
     const choices = opts.choicesFile
@@ -430,9 +439,9 @@ export async function runUpstreamSync(rawOpts) {
       resolution.unresolved.length === 0 &&
       !resolution.quit
     ) {
-      if (dirty) {
+      if (dirty && gitRepoRoot) {
         const backup = createBackupPatch({
-          cwd: REPO_ROOT,
+          cwd: gitRepoRoot,
           targetPath: relativeAppDir,
         });
         backupPatch = backup.patchPath;
@@ -441,8 +450,8 @@ export async function runUpstreamSync(rawOpts) {
         );
       }
 
-      if (!opts.noBranch && !dirty) {
-        branchUsed = checkoutBranch({ branchName });
+      if (!opts.noBranch && !dirty && gitRepoRoot) {
+        branchUsed = checkoutBranch({ branchName, cwd: gitRepoRoot });
       } else if (dirty) {
         warnings.push(
           "Arbre sale : aucune création ni bascule de branche automatique. Les fichiers sont écrits sur la branche courante, sans commit."
@@ -475,11 +484,11 @@ export async function runUpstreamSync(rawOpts) {
         }
       }
 
-      if (opts.stage) {
+      if (opts.stage && gitRepoRoot) {
         const addRes = runCommand(
           "git",
           ["add", "-A", "--", relativeAppDir],
-          REPO_ROOT
+          gitRepoRoot
         );
         if (addRes.status !== 0) {
           warnings.push(

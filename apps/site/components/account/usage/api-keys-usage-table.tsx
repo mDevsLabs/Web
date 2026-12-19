@@ -55,7 +55,7 @@ export function ApiKeysUsageTable({ keys }: { keys: UsageKey[] }) {
                         <code className="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded-md font-mono">
                           {publicRef}
                         </code>
-                        <span className="text-[10px] uppercase font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] uppercase font-bold bg-zinc-100 text-zinc-800 px-2 py-0.5 rounded-full">
                           {key.name || key.plan || "Clé API"}
                         </span>
                       </div>

@@ -86,7 +86,7 @@ const OutputFormatFlag = Flag.Literals("format", ["default", "json"]).pipe(
 )
 
 const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME : "mai", {
-  description: "mAI Code CLI",
+  description: "mAICLI",
   params: {
     ...ServerParams,
     ...PermissionParams,
@@ -108,7 +108,7 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
   },
   commands: [
     Spec.make("upgrade", {
-      description: "Vérifier ou installer les mises à jour de mAI Code",
+      description: "Vérifier ou installer les mises à jour de mAICLI",
       aliases: ["update"],
       params: {
         target: Argument.String("target").pipe(
@@ -120,10 +120,23 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           Flag.withDescription("Méthode d’installation"),
           Flag.optional,
         ),
+        check: Flag.Boolean("check").pipe(
+          Flag.withDescription("Vérifier uniquement si une mise à jour est disponible"),
+          Flag.withDefault(false),
+        ),
+        yes: Flag.Boolean("yes").pipe(
+          Flag.withAlias("y"),
+          Flag.withDescription("Confirmer automatiquement la mise à jour sans invite"),
+          Flag.withDefault(false),
+        ),
+        changelog: Flag.Boolean("changelog").pipe(
+          Flag.withDescription("Afficher les notes de version de la dernière release"),
+          Flag.withDefault(false),
+        ),
       },
     }),
     Spec.make("uninstall", {
-      description: "Désinstaller mAI Code tout en conservant la configuration et les sessions",
+      description: "Désinstaller mAICLI tout en conservant la configuration et les sessions",
       params: {
         dryRun: Flag.Boolean("dry-run").pipe(
           Flag.withDescription("Afficher ce qui serait supprimé sans appliquer de modification"),
@@ -607,7 +620,7 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
       },
     }),
     Spec.make("run", {
-      description: "Exécuter mAI Code avec un message",
+      description: "Exécuter mAICLI avec un message",
       globalFlags: ServerFlags,
       params: {
         message: Argument.String("message").pipe(

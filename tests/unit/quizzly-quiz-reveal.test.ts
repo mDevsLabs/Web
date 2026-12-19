@@ -56,8 +56,15 @@ vi.mock("@/lib/quizzly/load", () => ({
 }));
 
 vi.mock("@/lib/quizzly/queries", () => ({
+  lireSelectionMatiereProfil: async () => ({
+    schoolYear: "1ere",
+    subjects: [],
+  }),
+  ouvrirOuReprendreTentative: async () => ({
+    attemptId: "11111111-1111-4111-8111-111111111111",
+    revealedAnswers: {},
+  }),
   progressionPasse: async () => new Set<string>(),
-  resumeQuizzly: async () => ({ schoolYear: "1ere", subjects: [] }),
   soumettreQuiz: soumettreQuizMock,
   traiterReponseQuestion: traiterReponseQuestionMock,
 }));

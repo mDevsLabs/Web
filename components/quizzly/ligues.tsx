@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import useSWR from "swr";
 import { IconeClasse, IconeLigue, nomLigue } from "@/components/quizzly/icones";
 import { BarreNiveau } from "@/components/quizzly/niveau";
+import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { InsigneQuizzly } from "@/components/quizzly/vignettes";
 import {
   ECHELLE_LIGUES,
@@ -23,7 +24,7 @@ import {
   type SeuilsLigue,
 } from "@/lib/quizzly/leagues";
 import { libelleAnnee, type SchoolYear } from "@/lib/quizzly/program";
-import { classeCadre, libelleArticle } from "@/lib/quizzly/shop";
+import { classeCadre, libelleArticle, type ShopItem } from "@/lib/quizzly/shop";
 import { playClickSound, playFanfareSound } from "@/lib/quizzly/sound-effects";
 import { cn, fetcher } from "@/lib/utils";
 
@@ -42,6 +43,7 @@ type Ligne = {
 
 type Classement = {
   clotureAt: string;
+  customShopItems?: ShopItem[];
   league: LeagueId;
   lignes: Ligne[];
   liguePrecedente: LeagueId;
@@ -53,24 +55,6 @@ type Classement = {
 
 /** Objectif affiché dans la carte de position (« monter » ou « se maintenir »). */
 type ObjectifLigue = "maintenir" | "monter";
-
-function lireObjectifLigue(): ObjectifLigue {
-  try {
-    return localStorage.getItem("quizzly_league_objectif") === "maintenir"
-      ? "maintenir"
-      : "monter";
-  } catch {
-    return "monter";
-  }
-}
-
-function lireZonesAffichees(): boolean {
-  try {
-    return localStorage.getItem("quizzly_league_zones") !== "false";
-  } catch {
-    return true;
-  }
-}
 
 function formaterCloture(iso: string): string {
   try {
@@ -110,10 +94,12 @@ type ProfilPublic = {
 
 function ModalActiviteJoueur({
   container,
+  customShopItems,
   onClose,
   userId,
 }: {
   container: HTMLElement | null;
+  customShopItems?: ShopItem[];
   onClose: () => void;
   userId: string | null;
 }) {
@@ -185,7 +171,10 @@ function ModalActiviteJoueur({
                   <span className="truncate text-base font-semibold text-foreground">
                     {profil.displayName}
                   </span>
-                  <InsigneQuizzly id={profil.equippedBadge} />
+                  <InsigneQuizzly
+                    extraItems={customShopItems}
+                    id={profil.equippedBadge}
+                  />
                   {profil.isMe && (
                     <Badge
                       className="bg-q-level/15 text-[10px] text-q-level"
@@ -200,7 +189,7 @@ function ModalActiviteJoueur({
                     className="mt-1 bg-q-level/12 text-[11px] text-q-level"
                     tone="accent"
                   >
-                    {libelleArticle(profil.equippedTitle)}
+                    {libelleArticle(profil.equippedTitle, customShopItems)}
                   </Badge>
                 ) : null}
                 <p className="truncate text-xs text-muted-foreground">
@@ -235,7 +224,7 @@ function ModalActiviteJoueur({
 
               <div className="rounded-2xl border border-q-border/30 bg-card p-3 flex flex-col gap-1">
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-                  <TrophyIcon className="size-3.5 text-amber-500" /> XP Totale
+                  <TrophyIcon className="size-3.5 text-warning" /> XP Totale
                 </span>
                 <span className="text-base font-semibold text-foreground">
                   {profil.xp.toLocaleString("fr-FR")} XP
@@ -257,8 +246,7 @@ function ModalActiviteJoueur({
 
               <div className="rounded-2xl border border-q-border/30 bg-card p-3 flex flex-col gap-1">
                 <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-                  <CheckIcon className="size-3.5 text-emerald-500" /> Quiz
-                  validés
+                  <CheckIcon className="size-3.5 text-success" /> Quiz validés
                 </span>
                 <span className="text-base font-semibold text-foreground">
                   {profil.quizzesPassedCount}
@@ -280,7 +268,7 @@ function ModalActiviteJoueur({
                 className={cn(
                   "min-h-11 w-full rounded-xl text-sm font-medium",
                   encourage
-                    ? "bg-emerald-600 text-white cursor-default"
+                    ? "bg-success text-q-on cursor-default"
                     : "bg-q-level text-q-on hover:opacity-90"
                 )}
                 disabled={encourage}
@@ -313,9 +301,15 @@ function ModalActiviteJoueur({
   );
 }
 
-function CartePosition({ classement }: { classement: Classement }) {
-  const [objectif] = useState<ObjectifLigue>(lireObjectifLigue);
-  const [zones] = useState(lireZonesAffichees);
+function CartePosition({
+  classement,
+  objectif,
+  zones,
+}: {
+  classement: Classement;
+  objectif: ObjectifLigue;
+  zones: boolean;
+}) {
   const moi = classement.moi;
   if (moi.rang === null || moi.taille === 0) {
     return null;
@@ -415,6 +409,7 @@ function CartePosition({ classement }: { classement: Classement }) {
 
 export function LiguesQuizzly() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const { data: resume } = useResumeQuizzly();
   const { data, error, isLoading } = useSWR<Classement>(
     "/api/quizzly/ligues",
     fetcher
@@ -422,7 +417,8 @@ export function LiguesQuizzly() {
   const [joueurSelectionne, setJoueurSelectionne] = useState<string | null>(
     null
   );
-  const [zonesAffichees] = useState(lireZonesAffichees);
+  const zonesAffichees = resume?.preferences?.leagueZones ?? true;
+  const objectif = resume?.preferences?.leagueGoal ?? "monter";
 
   if (isLoading) {
     return (
@@ -468,7 +464,11 @@ export function LiguesQuizzly() {
       </div>
 
       {/* Carte de position : où en est le lecteur, et quoi viser ? */}
-      <CartePosition classement={data} />
+      <CartePosition
+        classement={data}
+        objectif={objectif}
+        zones={zonesAffichees}
+      />
 
       {/* Échelle des divisions : la ligne d'arrivée et celle de départ */}
       <ol
@@ -508,7 +508,7 @@ export function LiguesQuizzly() {
                 </span>
               )}
               {suivante && !active && (
-                <span className="text-[8px] font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="text-[8px] font-medium text-success">
                   Prochaine ↑
                 </span>
               )}
@@ -544,8 +544,8 @@ export function LiguesQuizzly() {
                 "group surface-quizzly-card relative flex min-h-14 cursor-pointer items-center gap-3.5 rounded-2xl border p-3.5 sm:px-4 transition-colors hover:border-q-level/60 active:scale-[0.99]",
                 ligne.me
                   ? "border-q-level/60 bg-q-level/10 ring-1 ring-q-level/30"
-                  : "border-q-border/30 bg-card hover:bg-q-level/5",
-                estPromotion && !ligne.me && "border-emerald-500/30",
+                  : "border-border bg-card hover:bg-q-level/5",
+                estPromotion && !ligne.me && "border-success/40",
                 estRelegation && !ligne.me && "border-destructive/20 opacity-90"
               )}
               key={ligne.rank}
@@ -570,9 +570,10 @@ export function LiguesQuizzly() {
                   <span
                     className={cn(
                       "flex size-6 items-center justify-center rounded-full text-xs font-medium text-white",
-                      ligne.rank === 1 && "bg-amber-500 ring-2 ring-amber-300",
-                      ligne.rank === 2 && "bg-slate-400 ring-2 ring-slate-300",
-                      ligne.rank === 3 && "bg-amber-700 ring-2 ring-amber-500"
+                      ligne.rank === 1 && "bg-warning ring-2 ring-warning/40",
+                      ligne.rank === 2 &&
+                        "bg-muted-foreground ring-2 ring-muted-foreground/30",
+                      ligne.rank === 3 && "bg-q-streak ring-2 ring-q-streak/40"
                     )}
                   >
                     {ligne.rank}
@@ -614,7 +615,11 @@ export function LiguesQuizzly() {
                   <p className="truncate text-sm font-medium text-foreground">
                     {ligne.displayName}
                   </p>
-                  <InsigneQuizzly className="p-0.5" id={ligne.equippedBadge} />
+                  <InsigneQuizzly
+                    className="p-0.5"
+                    extraItems={data.customShopItems}
+                    id={ligne.equippedBadge}
+                  />
                   {ligne.me && (
                     <span className="rounded-full bg-q-level px-1.5 py-0.2 text-[9px] font-medium text-q-on">
                       Vous
@@ -624,7 +629,7 @@ export function LiguesQuizzly() {
                 <p className="truncate text-xs text-muted-foreground">
                   {ligne.username ? `@${ligne.username}` : "Élève"}
                   {ligne.equippedTitle
-                    ? ` · ${libelleArticle(ligne.equippedTitle)}`
+                    ? ` · ${libelleArticle(ligne.equippedTitle, data.customShopItems)}`
                     : ""}
                 </p>
               </div>
@@ -636,7 +641,7 @@ export function LiguesQuizzly() {
                     {ligne.weeklyXp.toLocaleString("fr-FR")} XP
                   </span>
                   {estPromotion && (
-                    <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="text-[10px] font-medium text-success">
                       Zone de montée ↑
                     </span>
                   )}
@@ -655,6 +660,7 @@ export function LiguesQuizzly() {
       {/* Modale d'activité du joueur */}
       <ModalActiviteJoueur
         container={sectionRef.current}
+        customShopItems={data.customShopItems}
         onClose={() => setJoueurSelectionne(null)}
         userId={joueurSelectionne}
       />

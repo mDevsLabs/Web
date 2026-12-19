@@ -1,6 +1,7 @@
 import { For, Show, createUniqueId } from "solid-js"
 import { Button } from "@mdevs/mai-ui/button"
 import { useDialog } from "@mdevs/mai-ui/context/dialog"
+import { Icon } from "@mdevs/mai-ui/icon"
 import { Menu } from "@mdevs/mai-ui/menu"
 import { Select } from "@mdevs/mai-ui/select"
 import { Switch } from "@mdevs/mai-ui/switch"
@@ -292,9 +293,7 @@ function RowActionsPicker() {
           <span data-slot="select-v2-value-text">{value()}</span>
         </div>
         <span data-slot="select-v2-chevron" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M11 9.5L8 6.5L5 9.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <Icon name="chevron-up" size="normal" aria-hidden="true" />
         </span>
       </Menu.Trigger>
       <Menu.Portal>

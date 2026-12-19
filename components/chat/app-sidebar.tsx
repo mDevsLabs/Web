@@ -432,7 +432,13 @@ export function AppSidebar({
   // Blackline occupe tout l'écran : le jeu possède sa propre barre et son
   // logo ouvre le sélecteur d'applications, donc aucune largeur n'est
   // réservée ici.
-  if (pathname?.startsWith("/site") || pathname?.startsWith("/blackline")) {
+  // Sur /may, aucune barre latérale de conversations : interface messages
+  // uniquement, avec accès recherche, épingles et paramètres dans l'en-tête.
+  if (
+    pathname?.startsWith("/site") ||
+    pathname?.startsWith("/blackline") ||
+    pathname?.startsWith("/may")
+  ) {
     return null;
   }
 
@@ -622,13 +628,13 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 4. Recherche web : mAI Search (moteur de recherche You.com & résumé IA) */}
+                {/* 4. mAI Search (moteur de recherche web & résumé IA) */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     isActive={isSearchActive}
-                    tooltip="Recherche web (mAI Search)"
+                    tooltip="Search"
                   >
                     <Link
                       data-onboarding="nav-search"
@@ -636,7 +642,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <SearchIcon className="size-4" />
-                      <span>Recherche web</span>
+                      <span>Search</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -662,20 +668,17 @@ export function AppSidebar({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
 
-                {/* 5. Bots : ouverts à tous les forfaits, bornés par quota
-                    (8 en Free, `getTierAgentLimit`). L'entrée n'est donc plus
-                    verrouillée : ce qui limite un Free est un nombre de bots,
-                    pas un cadenas. La clé de montée en niveau « agents » reste
-                    technique et n'est plus déclenchée ici. */}
+                {/* 5. Modèles d'Agents : ouverts à tous les forfaits, bornés par quota
+                    (8 en Free, `getTierAgentLimit`). */}
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
-                    tooltip="Bots IA"
+                    tooltip="Modèles d'Agents"
                   >
                     <Link href="/agents" onClick={handleNavClick}>
                       <BotGlyph className="size-4" />
-                      <span>Bots</span>
+                      <span>Modèles d&apos;Agents</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -689,16 +692,16 @@ export function AppSidebar({
                       isToolsActive &&
                         "bg-sidebar-accent font-semibold text-sidebar-foreground"
                     )}
-                    tooltip="Applications (Plugins, MCP & Skills)"
+                    tooltip="Tools (Plugins, MCP & Skills)"
                   >
                     <Link
-                      aria-label="Applications (Plugins, MCP & Skills)"
+                      aria-label="Tools (Plugins, MCP & Skills)"
                       data-onboarding="nav-tools"
                       href="/tools"
                       onClick={handleNavClick}
                     >
                       <PuzzleIcon className="size-4" />
-                      <span>Applications</span>
+                      <span>Tools</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

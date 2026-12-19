@@ -3,26 +3,51 @@ import { fetchUsageBundle } from "@/lib/account/usage";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { getUtcWeekStart } from "@/lib/db/queries/generations";
 
 /**
- * GET /api/site/v1/usage — consommation réelle du compte pour le Site.
+ * GET /api/site/v1/usage — consommation réelle et préférences du compte pour le Site.
  *
- * POURQUOI CETTE ROUTE EXISTE
- *
- * L'écran de compte du Site lisait `/usage` par le relais BFF
- * (`/api/site/backend/usage`), qui interroge encore l'ancien backend
- * (`MAI_API_URL`). Depuis le passage de l'authentification et de la persistance
- * sur Neon, cet appel échoue : la section « Utilisation de l'IA » restait sur
- * « Impossible de charger le quota » et l'audio affichait un faux 0 %.
- *
- * L'usage est désormais agrégé par `fetchUsageBundle` (weekly_usage, images du
- * jour, stockage, speech) et renvoyé en UNE réponse : le % affiché par le Site
- * est celui que le serveur applique, jamais un repli local.
+ * L'usage est agrégé par `fetchUsageBundle` (weekly_usage, images du jour,
+ * stockage cloud, speech) directement depuis Neon PostgreSQL.
  */
 
 function isoWeekStart(): string {
   return getUtcWeekStart().toISOString();
+}
+
+async function readUserNotificationFlags(userId?: string | null): Promise<{
+  newsletter?: boolean;
+  notify_limits?: boolean;
+}> {
+  if (!userId) return {};
+  if (process.env.VITEST && !process.env.TEST_WITH_REAL_DB) return {};
+  try {
+    await dbReady();
+    const sql = getRawClient();
+    if (!sql) return {};
+    const rows = await sql<
+      { newsletter?: boolean | null; notify_limits?: boolean | null }[]
+    >`
+      SELECT newsletter, notify_limits
+      FROM users
+      WHERE id::text = ${userId}::text
+      LIMIT 1
+    `;
+    const row = rows[0];
+    if (!row) return {};
+    return {
+      ...(typeof row.newsletter === "boolean"
+        ? { newsletter: row.newsletter }
+        : {}),
+      ...(typeof row.notify_limits === "boolean"
+        ? { notify_limits: row.notify_limits }
+        : {}),
+    };
+  } catch {
+    return {};
+  }
 }
 
 export async function GET() {
@@ -42,10 +67,13 @@ export async function GET() {
   }
 
   try {
-    const bundle = await fetchUsageBundle({
-      fallbackUser: auth.user,
-      sessionToken: token,
-    });
+    const [bundle, prefs] = await Promise.all([
+      fetchUsageBundle({
+        fallbackUser: auth.user,
+        sessionToken: token,
+      }),
+      readUserNotificationFlags(auth.user.id),
+    ]);
 
     const weekStart = isoWeekStart();
 
@@ -66,10 +94,12 @@ export async function GET() {
             tokensUsed: bundle.speechUsage.tokensUsed,
           }
         : null,
+      storage: bundle.cloudUsage,
       user: {
         avatarUrl: auth.user.avatarUrl ?? null,
         email: auth.user.email,
         id: auth.user.id ?? null,
+        ...prefs,
         phone: auth.user.phone ?? null,
         tier: auth.user.tier,
         username: auth.user.username,

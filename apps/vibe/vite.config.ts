@@ -2,6 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
+const DEV_API_TARGET =
+  process.env.VITE_DEV_PROXY_TARGET || 'http://127.0.0.1:3001';
+
 // https://vite.dev/config/
 export default defineConfig({
   css: {
@@ -27,63 +30,19 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    // Le proxy local doit rester sur le port attendu par l'API_BASE relatif.
+    // Le proxy local pointe vers le serveur Next.js local en développement.
     strictPort: true,
     proxy: {
       '/api': {
-        target: 'https://mai.val.run',
+        target: DEV_API_TARGET,
         changeOrigin: true,
       },
       '/v1': {
-        target: 'https://mai.val.run',
+        target: DEV_API_TARGET,
         changeOrigin: true,
       },
       '/vibe': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/login': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/register': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/verify-login': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/verify-register': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/resend-code': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/models': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/chat': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/speech': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/images': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/upload': {
-        target: 'https://mai.val.run',
-        changeOrigin: true,
-      },
-      '/logout': {
-        target: 'https://mai.val.run',
+        target: DEV_API_TARGET,
         changeOrigin: true,
       },
     },

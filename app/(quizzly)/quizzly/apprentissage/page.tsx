@@ -1,7 +1,5 @@
-import { ParcoursQuizzly } from "@/components/quizzly/parcours";
+import { redirect } from "next/navigation";
 
-export const instant = false;
-
-export default function ApprentissagePage() {
-  return <ParcoursQuizzly />;
+export default function ApprentissageRedirectPage() {
+  redirect("/quizzly/parcours");
 }

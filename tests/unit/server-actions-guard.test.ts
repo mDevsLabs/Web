@@ -10,7 +10,7 @@
  * listées : une nouvelle action doit être gardée ou ajoutée ici en connaissance
  * de cause.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -26,7 +26,6 @@ const SERVER_ACTION_FILES = [
   "apps/site/app/actions/api-keys.ts",
   "apps/site/app/actions/api-stats.ts",
   "apps/site/app/actions/image-usage.ts",
-  "apps/site/app/actions/resets.ts",
   "apps/site/app/actions/support.ts",
 ];
 
@@ -43,11 +42,8 @@ const PUBLIC_ACTIONS = new Set([
   "app/(chat)/actions.ts::generateTitleFromUserMessage",
 ]);
 
-// `resolveTargetUserIds` (apps/site/app/actions/resets.ts) est un helper LOCAL
-// qui appelle `getSessionIdentity` et renvoie `null` sans session : l'action
-// est gardée, même si le mot-clé n'apparaît pas dans son propre corps.
 const GUARD_MARKERS =
-  /\b(requireUser|requireAuthenticatedTier|requireSensitiveUser|getMaiUser|getMaiUserStrict|getRequiredSupportUser|resolveSupportUserFast|getSessionIdentity|getSessionIdentityStrict|isAdminUser|resolveTargetUserIds|CRON_SECRET|AUTH_REQUIRED|requireProjectAccess|requireProjectOwner|unauthorized:chat|unauthorized:api)\b/;
+  /\b(requireUser|requireAuthenticatedTier|requireSensitiveUser|getMaiUser|getMaiUserStrict|getRequiredSupportUser|resolveSupportUserFast|getSessionIdentity|getSessionIdentityStrict|isAdminUser|CRON_SECRET|AUTH_REQUIRED|requireProjectAccess|requireProjectOwner|unauthorized:chat|unauthorized:api)\b/;
 
 type ActionExport = { body: string; name: string };
 
@@ -103,6 +99,9 @@ describe("BUG-H03 — inventaire des Server Actions", () => {
   });
 
   it("les fichiers inventoriés commencent bien par use server", () => {
+    expect(existsSync(path.join(ROOT, "apps/site/app/actions/resets.ts"))).toBe(
+      false
+    );
     for (const file of SERVER_ACTION_FILES) {
       const source = readFileSync(path.join(ROOT, file), "utf8");
       expect(source.trimStart().startsWith('"use server";'), file).toBe(true);

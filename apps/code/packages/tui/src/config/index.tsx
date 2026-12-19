@@ -255,8 +255,11 @@ export const Info = Schema.Struct({
     description: "Experimental features that may change or be removed at any time",
   }),
   animations: Schema.optional(Schema.Boolean).annotate({ description: "Enable interface animations" }),
+  spinner_style: Schema.optional(
+    Schema.Literals(["braille", "pulse", "orbit", "wave", "prism", "sparkle", "bounce", "blocks"]),
+  ).annotate({ description: "Animated spinner style in terminal UI" }),
   highlights: Schema.optional(Schema.Boolean).annotate({
-    description: "Show the release highlights once after mAI Code updates",
+    description: "Show the release highlights once after mAICLI updates",
   }),
   mouse: Schema.optional(Schema.Boolean).annotate({ description: "Enable terminal mouse capture" }),
   cursor: Schema.optional(Cursor),
@@ -425,6 +428,12 @@ export function useNewDesigns() {
 export function useSessionFindExperiment() {
   const config = useConfig()
   return () => config.data.experimental?.["session-find"] === true
+}
+
+/** Reactive accessor for the temporary "compaction_fold" experiment. */
+export function useCompactionFoldExperiment() {
+  const config = useConfig()
+  return () => config.data.experimental?.compaction_fold === true
 }
 
 /** Reactive accessor for the temporary "client-mcp" experiment. */

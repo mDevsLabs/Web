@@ -6,6 +6,7 @@ import {
   getChatPublicShareStatus,
   revokePublicChatShare,
 } from "@/lib/chat/public-share";
+import { getChatById } from "@/lib/db/queries";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const UUID_RE =
@@ -59,6 +60,13 @@ export async function POST(
   }
   const { id } = await context.params;
   if (!UUID_RE.test(id)) {
+    return errorResponse("not_found", {
+      message: "Conversation introuvable.",
+      status: 404,
+    });
+  }
+  const existingChat = await getChatById({ id });
+  if (!existingChat || existingChat.mode === "may") {
     return errorResponse("not_found", {
       message: "Conversation introuvable.",
       status: 404,

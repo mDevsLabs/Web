@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "name": "@mdevs/mai-ai",
   "type": "module",
   "sideEffects": false,
@@ -22,11 +22,10 @@
     "./apis": "./src/apis.ts",
     "./testing": "./src/testing.ts",
     "./experimental": "./src/experimental.ts",
-    "./internal": "./src/internal.ts",
     "./providers": "./src/providers.ts",
     "./providers/mai": "./src/providers/mai.ts",
+    "./providers/mai/speech": "./src/providers/mai/speech.ts",
     "./providers/openai-compatible": "./src/providers/openai-compatible.ts",
-    "./providers/openai-compatible-responses": "./src/providers/openai-compatible-responses.ts",
     "./providers/openai-compatible/decisions": "./src/providers/openai-compatible/decisions.ts",
     "./providers/openai-compatible/embeddings": "./src/providers/openai-compatible/embeddings.ts",
     "./providers/openai-compatible/images": "./src/providers/openai-compatible/images.ts",
@@ -38,6 +37,7 @@
     "@clack/prompts": "1.9.0",
     "@effect/platform-node": "catalog:",
     "@mdevs/mai-http-recorder": "workspace:*",
+    "@standard-schema/spec": "catalog:",
     "@tsconfig/bun": "catalog:",
     "@types/bun": "catalog:",
     "@typescript/native": "catalog:",
@@ -95,10 +95,6 @@
         "types": "./dist/experimental.d.ts",
         "import": "./dist/experimental.js"
       },
-      "./internal": {
-        "types": "./dist/internal.d.ts",
-        "import": "./dist/internal.js"
-      },
       "./providers": {
         "types": "./dist/providers.d.ts",
         "import": "./dist/providers.js"
@@ -110,10 +106,6 @@
       "./providers/openai-compatible": {
         "types": "./dist/providers/openai-compatible.d.ts",
         "import": "./dist/providers/openai-compatible.js"
-      },
-      "./providers/openai-compatible-responses": {
-        "types": "./dist/providers/openai-compatible-responses.d.ts",
-        "import": "./dist/providers/openai-compatible-responses.js"
       },
       "./providers/openai-compatible/decisions": {
         "types": "./dist/providers/openai-compatible/decisions.d.ts",

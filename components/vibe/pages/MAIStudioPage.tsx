@@ -7,16 +7,10 @@
 
 import {
   CheckIcon as Check,
-  ClipboardCopyIcon as ClipboardCopy,
   CopyIcon as Copy,
-  CopyPlusIcon as CopyPlus,
-  DownloadIcon as Download,
   Edit2Icon as Edit2,
-  FileJsonIcon as FileJson,
   Loader2Icon as Loader2,
   MenuIcon as Menu,
-  MessagesSquareIcon as MessagesSquare,
-  MoreVerticalIcon as MoreVertical,
   RefreshCwIcon as RefreshCw,
   SendIcon as Send,
   Share2Icon as Share2,
@@ -24,25 +18,27 @@ import {
   ShieldCheckIcon as ShieldCheck,
   SparklesIcon as Sparkles,
   SquarePenIcon as SquarePen,
-  Trash2Icon as Trash2,
   XCircleIcon as XCircle,
 } from "@mdevs/icons";
+import { motion } from "framer-motion";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
-import { ModelDropdown } from "@/components/vibe/common/ModelDropdown";
-import { RichContent } from "@/components/vibe/common/RichContent";
+import { Shimmer } from "@/components/ai-elements/shimmer";
+import { ArrowUpIcon, StopIcon } from "@/components/chat/icons";
+import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
+import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import {
-  renderInlineRichMarkdown,
-  stripMarkdownText,
-} from "@/components/vibe/common/richMarkdown";
-import { sanitizeRichHtml } from "@/components/vibe/common/richSanitizer";
+  computeMessageGroupPosition,
+  MessageBubbleTail,
+  shouldShowMessageTail,
+} from "@/components/common/message-bubble";
+import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
+import { RichContent } from "@/components/vibe/common/RichContent";
 import { ShareToDMModal } from "@/components/vibe/common/ShareToDMModal";
 import { ToolAutocomplete } from "@/components/vibe/layout/ToolAutocomplete";
 import { MaiReasoning } from "@/components/vibe/mai/MaiReasoning";
 import { MaiToolChips } from "@/components/vibe/mai/MaiToolChips";
-import { MODEL_CATALOG_REFRESH_INTERVAL } from "@/lib/ai/model-catalog";
-import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
+import { chatModels, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { formatUserFacingAiError } from "@/lib/ai/server-error-message";
 import {
   buildMAIConversationJSON,
@@ -50,7 +46,9 @@ import {
   maiExportSlug,
 } from "@/lib/vibe/algorithms";
 import { useAuth } from "@/lib/vibe/context/AuthContext";
+import { useTheme } from "@/lib/vibe/context/ThemeContext";
 import type { MAITool } from "@/lib/vibe/data/maiTools";
+import { useMotionPrefs } from "@/lib/vibe/hooks/useMotionPrefs";
 import { ApiService } from "@/lib/vibe/services/api";
 import { haptics } from "@/lib/vibe/services/haptics";
 import { downloadTextFile } from "@/lib/vibe/services/mediaActions";
@@ -61,124 +59,20 @@ import type {
 } from "@/lib/vibe/types/vibe";
 import { useLocation } from "../router";
 
-/** Formate le Markdown inline dans l'historique mAI (gras, code, etc.) sans astérisques bruts */
-const formatConversationPreview = (
-  preview?: string,
-  messageCount?: number
-): { __html: string } | string => {
-  if (!preview) {
-    const count = messageCount || 0;
-    return `${count} message${count > 1 ? "s" : ""}`;
-  }
-  const cleaned = preview
-    .replace(/```[\s\S]*?```/g, " [code] ")
-    .replace(/^#+\s+/gm, "")
-    .replace(/^>\s+/gm, "")
-    .replace(/^[-*+]\s+/gm, "")
-    .replace(/^\d+\.\s+/gm, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-  const inlineHtml = renderInlineRichMarkdown(cleaned);
-  return { __html: sanitizeRichHtml(inlineHtml) };
-};
-
-interface ChatMessage {
-  content: string;
-  id: string;
-  modelUsed?: string;
-  /** Réflexion persistée du fournisseur. */
-  reasoning?: string;
-  requiresApproval?: boolean;
-  sender: "user" | "mai";
-  /** Id serveur du message persisté (mai_messages.id). */
-  serverId?: string;
-  time: string;
-  /** Outils utilisés par l'IA (chips persistantes). */
-  toolCalls?: MaiToolCall[];
-  toolExecuted?: any;
-}
-
-const formatConvDate = (iso?: string): string => {
-  if (!iso) return "";
-  try {
-    const d = new Date(iso);
-    const sameDay = d.toDateString() === new Date().toDateString();
-    return sameDay
-      ? d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
-      : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-  } catch {
-    return "";
-  }
-};
-
-const DEFAULT_MODELS = [
-  {
-    description: "Modèle par défaut de l'application, rapide et multimodal",
-    id: DEFAULT_CHAT_MODEL,
-    name: "Gemini 3.8 Flash",
-    provider: "Google",
-  },
-  {
-    description: "Modèle IA d'élite mAI — Raisonnement profond & Vision",
-    id: "mai-1.5-apex",
-    name: "mAI 1.5 Apex",
-    provider: "mDevsLabs",
-  },
-  {
-    description: "Modèle agile mAI ultra-rapide",
-    id: "mai-1.5-light",
-    name: "mAI 1.5 Light",
-    provider: "mDevsLabs",
-  },
-  {
-    description: "Vitesse instantanée et compréhension multimodale",
-    id: "google/gemini-2.5-flash",
-    name: "Gemini 2.5 Flash",
-    provider: "Google",
-  },
-  {
-    description: "Raisonnement avancé et synthèse complexe",
-    id: "google/gemini-2.5-pro",
-    name: "Gemini 2.5 Pro",
-    provider: "Google",
-  },
-  {
-    description: "Écriture élégante et codage expert",
-    id: "anthropic/claude-3.7-sonnet",
-    name: "Claude 3.7 Sonnet",
-    provider: "Anthropic",
-  },
-  {
-    description: "Modèle polyvalent haut de gamme",
-    id: "openai/gpt-4o",
-    name: "GPT-4o",
-    provider: "OpenAI",
-  },
-  {
-    description: "Performances logiques et mathématiques",
-    id: "deepseek/deepseek-chat",
-    name: "DeepSeek V3",
-    provider: "DeepSeek",
-  },
-];
+import {
+  type ChatMessage,
+  MAIStudioConversationList,
+} from "./MAIStudioSidebar";
 
 export const MAIStudioPage: React.FC = () => {
   const { user, refreshQuotas } = useAuth();
+  const { resolvedTheme } = useTheme();
+  const { animationsEnabled } = useMotionPrefs();
   const location = useLocation();
   const isCreatingConvRef = useRef(false);
   const lastHandledNewRef = useRef<string | null>(null);
   const [selectedModel, setSelectedModel] =
     useState<string>(DEFAULT_CHAT_MODEL);
-  const [availableModels, setAvailableModels] =
-    useState<
-      Array<{
-        id: string;
-        name: string;
-        description: string;
-        provider?: string;
-      }>
-    >(DEFAULT_MODELS);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [promptInput, setPromptInput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
@@ -217,31 +111,10 @@ export const MAIStudioPage: React.FC = () => {
   const [autocompleteQuery, setAutocompleteQuery] = useState("");
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const loadModels = async () => {
-      try {
-        const res = await ApiService.getModels();
-        if (res.models && res.models.length > 0) {
-          const list = res.models.filter(
-            (m: any) =>
-              m && m.id !== "openrouter/free" && !m.id.startsWith("openrouter/")
-          );
-          const lagunaIdx = list.findIndex(
-            (m: any) => m.id === "poolside/laguna-xs-2.1:free"
-          );
-          if (lagunaIdx > 0) {
-            const [laguna] = list.splice(lagunaIdx, 1);
-            list.unshift(laguna);
-          }
-          if (list.length > 0) {
-            setAvailableModels(list);
-          }
-        }
-      } catch {}
-    };
-
     // Préremplissage depuis un lien externe (?prefill=…) — ex. bouton mAI de la page Statistiques
     try {
       const prefill = new URLSearchParams(window.location.search).get(
@@ -277,30 +150,6 @@ export const MAIStudioPage: React.FC = () => {
         setSelectedModel(String(saved));
       }
     });
-    loadModels();
-  }, []);
-
-  /**
-   * Rafraîchissement automatique de la liste de repli.
-   *
-   * Le `ModelDropdown` recharge déjà `/api/models` à la demande ;
-   * cette liste-ci n'est que le repli affiché avant que le catalogue du
-   * sélecteur ne réponde. Désactivé si `MODEL_CATALOG_REFRESH_INTERVAL <= 0`.
-   */
-  useEffect(() => {
-    if (MODEL_CATALOG_REFRESH_INTERVAL <= 0) return;
-    const timer = setInterval(() => {
-      void ApiService.getModels()
-        .then((res) => {
-          if (res?.models && res.models.length > 0) {
-            setAvailableModels(res.models as typeof DEFAULT_MODELS);
-          }
-        })
-        .catch(() => {});
-    }, MODEL_CATALOG_REFRESH_INTERVAL);
-    return () => {
-      clearInterval(timer);
-    };
   }, []);
 
   useEffect(() => {
@@ -637,7 +486,7 @@ export const MAIStudioPage: React.FC = () => {
     ApiService.updateSettings({ mai_default_model: modelId }).catch(() => {});
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const text = e.target.value;
     setPromptInput(text);
 
@@ -653,6 +502,12 @@ export const MAIStudioPage: React.FC = () => {
       setAutocompleteQuery("");
     }
   };
+
+  const handleStopRequest = useCallback(() => {
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
+    setIsExecuting(false);
+  }, []);
 
   const handleSelectTool = (tool: MAITool) => {
     const tag =
@@ -686,6 +541,8 @@ export const MAIStudioPage: React.FC = () => {
     setPromptInput("");
     setAutocompleteTrigger(null);
     setIsExecuting(true);
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
     try {
       const res = await ApiService.chatMAI(
@@ -693,7 +550,8 @@ export const MAIStudioPage: React.FC = () => {
         undefined,
         selectedModel,
         undefined,
-        activeConversationId || undefined
+        activeConversationId || undefined,
+        controller.signal
       );
       // Outils utilisés (persistés côté serveur) — repli local pour les anciens formats
       const toolCalls: MaiToolCall[] = res.toolCalls?.length
@@ -749,6 +607,9 @@ export const MAIStudioPage: React.FC = () => {
       loadConversations();
       refreshQuotas();
     } catch (err: any) {
+      if (err?.name === "AbortError") {
+        return;
+      }
       const errorMsg: ChatMessage = {
         content: formatUserFacingAiError(err),
         id: (Date.now() + 1).toString(),
@@ -760,6 +621,7 @@ export const MAIStudioPage: React.FC = () => {
       };
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
+      abortControllerRef.current = null;
       setIsExecuting(false);
     }
   };
@@ -887,196 +749,32 @@ export const MAIStudioPage: React.FC = () => {
 
   // Liste des conversations mAI (sidebar desktop + tiroir mobile)
   const conversationList = (
-    <>
-      <div className="p-3 border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
-        <span className="text-xs font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
-          <MessagesSquare className="w-3.5 h-3.5" /> Discussions
-        </span>
-        <button
-          className="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
-          onClick={handleNewConversation}
-          title="Nouvelle discussion mAI"
-        >
-          <SquarePen className="w-4 h-4" />
-        </button>
-      </div>
-      <div className="flex-1 overflow-y-auto p-1.5 space-y-0.5 min-h-0">
-        {conversationsLoading && conversations.length === 0 ? (
-          <div className="p-4 text-center text-[11px] text-zinc-500 flex items-center justify-center gap-2">
-            <Loader2 className="w-3.5 h-3.5 animate-spin" /> Chargement…
-          </div>
-        ) : conversations.length === 0 ? (
-          <p className="p-4 text-center text-[11px] text-zinc-500">
-            Aucune discussion pour l'instant.
-          </p>
-        ) : (
-          conversations.map((c) => {
-            const isActive = c.id === activeConversationId;
-            const isRenaming = renamingId === c.id;
-            return (
-              <div
-                className={`group/item relative rounded-xl transition-colors ${isActive ? "bg-zinc-900" : "hover:bg-zinc-900/60"}`}
-                key={c.id}
-              >
-                {isRenaming ? (
-                  <input
-                    autoFocus
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
-                    maxLength={120}
-                    onBlur={() => {
-                      if (cancelRenameRef.current) {
-                        cancelRenameRef.current = false;
-                        return;
-                      }
-                      handleRenameConversation(c.id, renameDraft);
-                    }}
-                    onChange={(e) => setRenameDraft(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        handleRenameConversation(c.id, renameDraft);
-                      }
-                      if (e.key === "Escape") {
-                        e.preventDefault();
-                        cancelRenameRef.current = true;
-                        setRenamingId(null);
-                        setRenameDraft("");
-                      }
-                    }}
-                    value={renameDraft}
-                  />
-                ) : (
-                  <button
-                    className="w-full text-left px-3 py-2 pr-9"
-                    onClick={() => handleSelectConversation(c.id)}
-                    type="button"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <span className="block text-[11px] font-bold text-white truncate flex-1">
-                        {stripMarkdownText(c.title)}
-                      </span>
-                      <span className="text-[9px] text-zinc-600 font-mono shrink-0">
-                        {formatConvDate(c.updated_at)}
-                      </span>
-                    </span>
-                    {(() => {
-                      const formatted = formatConversationPreview(
-                        c.preview,
-                        c.message_count
-                      );
-                      if (typeof formatted === "string") {
-                        return (
-                          <span className="block text-[10px] text-zinc-600 truncate mt-0.5">
-                            {formatted}
-                          </span>
-                        );
-                      }
-                      return (
-                        <span
-                          className="block text-[10px] text-zinc-500 truncate mt-0.5 [&_strong]:font-semibold [&_strong]:text-zinc-300 [&_b]:font-semibold [&_b]:text-zinc-300 [&_code]:bg-zinc-800 [&_code]:px-1 [&_code]:rounded [&_code]:text-[9px]"
-                          // biome-ignore lint/security/noDangerouslySetInnerHtml: aperçu produit par formatConversationPreview → sanitizeRichHtml (DOMPurify).
-                          dangerouslySetInnerHTML={formatted}
-                        />
-                      );
-                    })()}
-                  </button>
-                )}
-                {!isRenaming && (
-                  <div className="absolute right-1 top-1.5">
-                    <button
-                      className={`p-1 rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 transition-opacity ${convItemMenuId === c.id ? "opacity-100" : "opacity-0 group-hover/item:opacity-100"}`}
-                      onClick={() =>
-                        setConvItemMenuId(convItemMenuId === c.id ? null : c.id)
-                      }
-                      title="Actions de la discussion"
-                      type="button"
-                    >
-                      <MoreVertical className="w-3.5 h-3.5" />
-                    </button>
-                    {convItemMenuId === c.id && (
-                      <>
-                        <div
-                          className="fixed inset-0 z-30"
-                          onClick={() => setConvItemMenuId(null)}
-                        />
-                        <div className="absolute right-0 top-full mt-1 w-48 z-40 p-1 rounded-xl vibe-menu shadow-2xl animate-fadeIn">
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => {
-                              setConvItemMenuId(null);
-                              setRenamingId(c.id);
-                              setRenameDraft(c.title);
-                            }}
-                            type="button"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" /> Renommer
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleDuplicateConversation(c.id)}
-                            type="button"
-                          >
-                            <CopyPlus className="w-3.5 h-3.5" /> Dupliquer
-                          </button>
-                          <div className="border-t border-zinc-800 my-1" />
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleExportConversation(c.id, "md")}
-                            type="button"
-                          >
-                            <Download className="w-3.5 h-3.5" /> Exporter
-                            (Markdown)
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() =>
-                              handleExportConversation(c.id, "json")
-                            }
-                            type="button"
-                          >
-                            <FileJson className="w-3.5 h-3.5" /> Exporter (JSON)
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleCopyConversation(c.id)}
-                            type="button"
-                          >
-                            <ClipboardCopy className="w-3.5 h-3.5" /> Copier
-                            (Markdown)
-                          </button>
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
-                            onClick={() => handleCopyConversationAsJson(c.id)}
-                            type="button"
-                          >
-                            <ClipboardCopy className="w-3.5 h-3.5" /> Copier
-                            (JSON)
-                          </button>
-                          <div className="border-t border-zinc-800 my-1" />
-                          <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-red-400 hover:bg-red-950/40 text-left"
-                            onClick={() => handleDeleteConversation(c.id)}
-                            type="button"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" /> Supprimer
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })
-        )}
-      </div>
-    </>
+    <MAIStudioConversationList
+      activeConversationId={activeConversationId}
+      cancelRenameRef={cancelRenameRef}
+      conversations={conversations}
+      conversationsLoading={conversationsLoading}
+      convItemMenuId={convItemMenuId}
+      handleCopyConversation={handleCopyConversation}
+      handleCopyConversationAsJson={handleCopyConversationAsJson}
+      handleDeleteConversation={handleDeleteConversation}
+      handleDuplicateConversation={handleDuplicateConversation}
+      handleExportConversation={handleExportConversation}
+      handleNewConversation={handleNewConversation}
+      handleRenameConversation={handleRenameConversation}
+      handleSelectConversation={handleSelectConversation}
+      renameDraft={renameDraft}
+      renamingId={renamingId}
+      setConvItemMenuId={setConvItemMenuId}
+      setRenameDraft={setRenameDraft}
+      setRenamingId={setRenamingId}
+    />
   );
 
   return (
     <>
       <div
-        className="flex-1 h-screen border-r border-zinc-800 bg-black flex select-none"
+        className="dark flex-1 h-screen border-r border-zinc-800 bg-black flex select-none"
         data-app-update-blocked={isExecuting || isRegenerating || isApproving}
         style={{ height: "calc(100dvh - var(--vibe-kb-offset, 0px))" }}
       >
@@ -1112,10 +810,15 @@ export const MAIStudioPage: React.FC = () => {
 
             {/* Model Selector Bar */}
             <div className="flex items-center gap-2">
-              <ModelDropdown
-                models={availableModels}
-                onSelectModel={handleSelectModel}
+              <ModelSelectorCompact
+                fallbackModels={chatModels}
+                onModelChange={handleSelectModel}
+                popoverClassName={resolvedTheme}
                 selectedModelId={selectedModel}
+                side="bottom"
+                source="chat"
+                triggerClassName="h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:border-zinc-800 vibe-dark:bg-zinc-900/90 vibe-dark:text-zinc-200 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white px-3"
+                variant="compact"
               />
 
               <button
@@ -1175,209 +878,254 @@ export const MAIStudioPage: React.FC = () => {
           {/* Chat Messages Log */}
           <div className="flex-1 min-h-0 p-4 space-y-4 overflow-y-auto">
             {messages.length === 0 && (
-              <div className="h-full flex flex-col items-center justify-center text-center p-8 text-zinc-500 space-y-2">
-                <Sparkles className="w-8 h-8 text-zinc-600 animate-pulse" />
-                <p className="text-sm font-medium text-zinc-400">
-                  Comment puis-je vous aider aujourd'hui?
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="h-full flex flex-col items-center justify-center text-center p-8 text-zinc-500 space-y-2"
+                initial={animationsEnabled ? { opacity: 0, y: 10 } : false}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-zinc-900 border border-zinc-800 text-zinc-200 mb-1">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <p className="text-base font-medium text-zinc-200">
+                  Comment puis-je vous aider aujourd&apos;hui ?
                 </p>
-                <p className="text-xs text-zinc-600 max-w-sm">
+                <p className="text-xs text-zinc-400 max-w-sm">
                   Posez une question, ou tapez{" "}
-                  <span className="font-mono text-zinc-400">/image</span> pour
+                  <span className="font-mono text-zinc-300">/image</span> pour
                   créer un visuel,{" "}
-                  <span className="font-mono text-zinc-400">/search</span> pour
+                  <span className="font-mono text-zinc-300">/search</span> pour
                   chercher sur le web.
                 </p>
-              </div>
+              </motion.div>
             )}
-            {messages.map((m, idx) => {
-              const isMe = m.sender === "user";
-              const isCopied = copiedId === m.id;
-              const imageUrl =
-                m.toolCalls?.find((tc) => tc.result?.result?.imageUrl)?.result
-                  ?.result?.imageUrl ||
-                m.toolExecuted?.result?.result?.imageUrl ||
-                null;
+            {(() => {
+              const groupable = messages.map((item) => ({
+                authorKey: item.sender,
+              }));
+              return messages.map((m, idx) => {
+                const isMe = m.sender === "user";
+                const isCopied = copiedId === m.id;
+                const groupPosition = computeMessageGroupPosition(
+                  groupable,
+                  idx
+                );
+                const showTail = shouldShowMessageTail(groupPosition);
+                const imageUrl =
+                  m.toolCalls?.find((tc) => tc.result?.result?.imageUrl)?.result
+                    ?.result?.imageUrl ||
+                  m.toolExecuted?.result?.result?.imageUrl ||
+                  null;
 
-              return (
-                <div
-                  className={`flex flex-col ${isMe ? "items-end" : "items-start"} group`}
-                  key={m.id}
-                >
+                return (
                   <div
-                    className={`max-w-[85%] rounded-3xl p-4 text-xs sm:text-sm leading-relaxed relative ${
-                      isMe
-                        ? "bg-white text-black font-medium rounded-tr-sm shadow-lg"
-                        : "bg-zinc-950 border border-zinc-800 text-zinc-100 rounded-tl-sm"
+                    className={`flex flex-col ${isMe ? "items-end" : "items-start"} ${
+                      showTail ? "mb-2" : "mb-0.5"
+                    } group ${
+                      animationsEnabled
+                        ? isMe
+                          ? "animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
+                          : "message-fade-in"
+                        : ""
                     }`}
+                    key={m.id}
                   >
-                    {!isMe && (
-                      <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-zinc-900 text-[11px] font-mono text-zinc-400">
-                        <span className="flex items-center gap-1 font-bold text-white">
-                          <Sparkles className="w-3 h-3" />
-                          mAI
-                        </span>
-                        <span>{m.time}</span>
-                      </div>
-                    )}
-
-                    <MaiReasoning
-                      defaultOpen={!isMe && idx === messages.length - 1}
-                      text={m.reasoning}
-                    />
-
-                    <div className="leading-relaxed space-y-2">
-                      <RichContent
-                        className="leading-relaxed"
-                        content={m.content}
-                      />
-                    </div>
-
-                    {/* Outils utilisés par mAI (chips persistantes, rechargées de l'historique) */}
-                    <MaiToolChips className="mt-2.5" toolCalls={m.toolCalls} />
-
-                    {/* Panneau d'approbation utilisateur pour les outils sensibles */}
-                    {m.requiresApproval && pendingTool && (
-                      <div className="mt-3 p-3 rounded-2xl bg-zinc-900 border border-amber-500/40 space-y-2">
-                        <p className="text-[11px] font-mono text-amber-300 uppercase tracking-wide">
-                          Outil sensible: {pendingTool.name}
-                        </p>
-                        <pre className="text-[10px] text-zinc-400 whitespace-pre-wrap break-all max-h-24 overflow-y-auto">
-                          {JSON.stringify(pendingTool.args, null, 2)}
-                        </pre>
-                        <div className="flex items-center gap-2">
-                          <button
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors disabled:opacity-50"
-                            disabled={isApproving}
-                            onClick={() => handleApproveTool(true)}
-                          >
-                            {isApproving ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                            ) : (
-                              <Check className="w-3.5 h-3.5" />
-                            )}
-                            Approuver
-                          </button>
-                          <button
-                            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold hover:bg-zinc-700 transition-colors disabled:opacity-50"
-                            disabled={isApproving}
-                            onClick={() => handleApproveTool(false)}
-                          >
-                            <XCircle className="w-3.5 h-3.5" />
-                            Refuser
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Rich Tool Execution Display */}
-                    {imageUrl && (
-                      <div className="mt-3 rounded-2xl overflow-hidden border border-zinc-800">
-                        <img
-                          alt="Génération mAI"
-                          className="w-full max-h-96 object-cover"
-                          src={imageUrl}
-                        />
-                      </div>
-                    )}
-
-                    {/* Interactive Message Actions (Copy / Edit / Share) */}
                     <div
-                      className={`flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-2.5 mt-2 border-t text-[11px] font-mono ${isMe ? "border-zinc-200 text-zinc-600 justify-end" : "border-zinc-900 text-zinc-400 justify-between"}`}
+                      className={`max-w-[85%] rounded-[22px] px-4 py-3 text-xs sm:text-sm leading-relaxed relative ${
+                        isMe
+                          ? "vibe-msg-grouped-me bg-[var(--bubble-outgoing)] text-[var(--bubble-outgoing-foreground)] font-medium shadow-sm"
+                          : "vibe-msg-grouped-partner bg-zinc-800 text-zinc-100"
+                      }`}
+                      data-group={groupPosition}
                     >
-                      <div className="flex items-center gap-2">
-                        <button
-                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
-                          onClick={() => handleCopyText(m.id, m.content)}
-                          title="Copier le texte"
-                          type="button"
-                        >
-                          {isCopied ? (
-                            <Check className="w-3.5 h-3.5 text-green-400" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5" />
-                          )}
-                          <span>{isCopied ? "Copié!" : "Copier"}</span>
-                        </button>
-
-                        <button
-                          className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-black" : "hover:text-white"}`}
-                          onClick={() => setShareMessageText(m.content)}
-                          title="Partager par message Vibe"
-                          type="button"
-                        >
-                          <Send className="w-3.5 h-3.5" />
-                          <span>Partager</span>
-                        </button>
-
-                        {isMe && (
-                          <button
-                            className="flex items-center gap-1 hover:text-black transition-colors p-1 rounded-md"
-                            onClick={() => handleEditPrompt(m.content)}
-                            title="Modifier le prompt"
-                            type="button"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                            <span>Modifier</span>
-                          </button>
+                      {showTail && (
+                        <MessageBubbleTail
+                          color={isMe ? "var(--bubble-outgoing)" : "#27272a"}
+                          direction={isMe ? "outgoing" : "incoming"}
+                        />
+                      )}
+                      <div className="relative z-[1]">
+                        {!isMe && (
+                          <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-zinc-700/80 text-[11px] font-mono text-zinc-300">
+                            <span className="flex items-center gap-1 font-bold text-white">
+                              <Sparkles className="w-3 h-3" />
+                              mAI
+                            </span>
+                            <span>{m.time}</span>
+                          </div>
                         )}
-                      </div>
 
-                      {!isMe && (
-                        <div className="flex items-center gap-2">
-                          {idx === messages.length - 1 &&
-                            !m.toolExecuted &&
-                            !(m.toolCalls && m.toolCalls.length > 0) && (
+                        <MaiReasoning
+                          defaultOpen={!isMe && idx === messages.length - 1}
+                          text={m.reasoning}
+                        />
+
+                        <div className="leading-relaxed space-y-2">
+                          <RichContent
+                            className="leading-relaxed"
+                            content={m.content}
+                          />
+                        </div>
+
+                        {/* Outils utilisés par mAI (chips persistantes, rechargées de l'historique) */}
+                        <MaiToolChips
+                          className="mt-2.5"
+                          toolCalls={m.toolCalls}
+                        />
+
+                        {/* Panneau d'approbation utilisateur pour les outils sensibles */}
+                        {m.requiresApproval && pendingTool && (
+                          <div className="mt-3 p-3 rounded-2xl bg-zinc-900 border border-amber-500/40 space-y-2">
+                            <p className="text-[11px] font-mono text-amber-300 uppercase tracking-wide">
+                              Outil sensible: {pendingTool.name}
+                            </p>
+                            <pre className="text-[10px] text-zinc-400 whitespace-pre-wrap break-all max-h-24 overflow-y-auto">
+                              {JSON.stringify(pendingTool.args, null, 2)}
+                            </pre>
+                            <div className="flex items-center gap-2">
                               <button
-                                className="flex items-center gap-1 text-zinc-400 hover:text-white transition-colors p-1 disabled:opacity-40"
-                                disabled={
-                                  isRegenerating ||
-                                  isExecuting ||
-                                  Boolean(m.requiresApproval)
-                                }
-                                onClick={handleRegenerate}
-                                title="Regénérer la réponse"
-                                type="button"
+                                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                                disabled={isApproving}
+                                onClick={() => handleApproveTool(true)}
                               >
-                                {isRegenerating ? (
+                                {isApproving ? (
                                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                 ) : (
-                                  <RefreshCw className="w-3.5 h-3.5" />
+                                  <Check className="w-3.5 h-3.5" />
                                 )}
-                                <span>Regénérer</span>
+                                Approuver
+                              </button>
+                              <button
+                                className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold hover:bg-zinc-700 transition-colors disabled:opacity-50"
+                                disabled={isApproving}
+                                onClick={() => handleApproveTool(false)}
+                              >
+                                <XCircle className="w-3.5 h-3.5" />
+                                Refuser
+                              </button>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Rich Tool Execution Display */}
+                        {imageUrl && (
+                          <div className="mt-3 rounded-2xl overflow-hidden border border-zinc-700">
+                            <img
+                              alt="Génération mAI"
+                              className="w-full max-h-96 object-cover"
+                              src={imageUrl}
+                            />
+                          </div>
+                        )}
+
+                        {/* Interactive Message Actions (Copy / Edit / Share) */}
+                        <div
+                          className={`flex flex-wrap items-center gap-x-2 gap-y-1.5 pt-2.5 mt-2 border-t text-[11px] font-mono ${isMe ? "border-white/20 text-white/85 justify-end" : "border-zinc-700/80 text-zinc-300 justify-between"}`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <button
+                              className={`flex items-center gap-1 transition-colors p-1 rounded-md ${isMe ? "hover:text-white" : "hover:text-white"}`}
+                              onClick={() => handleCopyText(m.id, m.content)}
+                              title="Copier le texte"
+                              type="button"
+                            >
+                              {isCopied ? (
+                                <Check className="w-3.5 h-3.5 text-green-300" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                              <span>{isCopied ? "Copié!" : "Copier"}</span>
+                            </button>
+
+                            <button
+                              className="flex items-center gap-1 transition-colors p-1 rounded-md hover:text-white"
+                              onClick={() => setShareMessageText(m.content)}
+                              title="Partager par message Vibe"
+                              type="button"
+                            >
+                              <Send className="w-3.5 h-3.5" />
+                              <span>Partager</span>
+                            </button>
+
+                            {isMe && (
+                              <button
+                                className="flex items-center gap-1 hover:text-white transition-colors p-1 rounded-md"
+                                onClick={() => handleEditPrompt(m.content)}
+                                title="Modifier le prompt"
+                                type="button"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                                <span>Modifier</span>
                               </button>
                             )}
-                          <button
-                            className="flex items-center gap-1 text-zinc-400 hover:text-white transition-colors p-1"
-                            onClick={() =>
-                              handlePublishAsPost(
-                                m.content,
-                                imageUrl || undefined
-                              )
-                            }
-                            title="Publier sur Vibe"
-                            type="button"
-                          >
-                            <Share2 className="w-3.5 h-3.5" />
-                            <span>Publier sur Vibe</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                          </div>
 
-                  {isMe && (
-                    <span className="text-[10px] text-zinc-500 px-2 mt-1 font-mono">
-                      {m.time}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
+                          {!isMe && (
+                            <div className="flex items-center gap-2">
+                              {idx === messages.length - 1 &&
+                                !m.toolExecuted &&
+                                !(m.toolCalls && m.toolCalls.length > 0) && (
+                                  <button
+                                    className="flex items-center gap-1 text-zinc-300 hover:text-white transition-colors p-1 disabled:opacity-40"
+                                    disabled={
+                                      isRegenerating ||
+                                      isExecuting ||
+                                      Boolean(m.requiresApproval)
+                                    }
+                                    onClick={handleRegenerate}
+                                    title="Regénérer la réponse"
+                                    type="button"
+                                  >
+                                    {isRegenerating ? (
+                                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                    ) : (
+                                      <RefreshCw className="w-3.5 h-3.5" />
+                                    )}
+                                    <span>Regénérer</span>
+                                  </button>
+                                )}
+                              <button
+                                className="flex items-center gap-1 text-zinc-300 hover:text-white transition-colors p-1"
+                                onClick={() =>
+                                  handlePublishAsPost(
+                                    m.content,
+                                    imageUrl || undefined
+                                  )
+                                }
+                                title="Publier sur Vibe"
+                                type="button"
+                              >
+                                <Share2 className="w-3.5 h-3.5" />
+                                <span>Publier sur Vibe</span>
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {isMe && showTail && (
+                      <span className="text-[10px] text-zinc-500 px-2 mt-1 font-mono">
+                        {m.time}
+                      </span>
+                    )}
+                  </div>
+                );
+              });
+            })()}
 
             {isExecuting && (
-              <div className="flex items-center gap-2 text-xs text-zinc-400 p-3 bg-zinc-950 border border-zinc-800 rounded-2xl w-fit">
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>mAI analyse votre requête ({selectedModel})...</span>
+              <div className="flex items-center gap-3 p-1">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 shrink-0">
+                  <Sparkles className="w-3.5 h-3.5" />
+                </div>
+                <Shimmer
+                  as="span"
+                  className="text-[13px] font-medium text-zinc-300"
+                  duration={1}
+                >
+                  Réflexion
+                </Shimmer>
               </div>
             )}
 
@@ -1387,7 +1135,7 @@ export const MAIStudioPage: React.FC = () => {
           {/* Floating Prompt Input Form with @ and / autocomplete */}
           <div className="p-3 sm:p-4 border-t border-zinc-800 bg-zinc-950 sticky bottom-0 z-20">
             <form
-              className="relative flex items-center gap-2"
+              className="relative flex flex-col gap-1.5 rounded-[22px] border border-zinc-800 bg-zinc-900/95 px-3.5 py-2.5 shadow-sm transition-[border-color,box-shadow] focus-within:border-zinc-600 focus-within:ring-2 focus-within:ring-zinc-500/20"
               onSubmit={(e) => {
                 e.preventDefault();
                 handleSendPrompt();
@@ -1402,23 +1150,54 @@ export const MAIStudioPage: React.FC = () => {
                 />
               )}
 
-              <input
-                className="flex-1 py-3 px-4 rounded-2xl bg-zinc-900 border border-zinc-800 text-xs sm:text-sm text-white placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-500"
+              <textarea
+                aria-label="Message à mAI"
+                className="max-h-40 min-h-[44px] w-full resize-none bg-transparent py-1 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
                 onChange={handleInputChange}
+                onKeyDown={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing
+                  ) {
+                    e.preventDefault();
+                    handleSendPrompt();
+                  }
+                }}
                 placeholder="Écrivez un message, ou tapez @ ou / pour un outil (ex: /image, /search, /trends)..."
                 ref={inputRef}
-                type="text"
+                rows={1}
                 value={promptInput}
               />
 
-              <button
-                className="py-3 px-6 rounded-2xl bg-white text-black font-bold text-xs hover:bg-zinc-200 transition-all flex items-center gap-1.5 shadow-lg disabled:opacity-40"
-                disabled={!promptInput.trim() || isExecuting}
-                type="submit"
-              >
-                <Send className="w-4 h-4" />
-                <span className="hidden sm:inline">Envoyer</span>
-              </button>
+              <div className="flex items-center justify-end gap-2">
+                <VoiceRecorderButton
+                  input={promptInput}
+                  setInput={setPromptInput}
+                  textareaRef={inputRef}
+                />
+                {isExecuting ? (
+                  <button
+                    aria-label="Arrêter la génération"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black transition-all hover:opacity-85 active:scale-95 shrink-0"
+                    onClick={handleStopRequest}
+                    title="Arrêter la génération"
+                    type="button"
+                  >
+                    <StopIcon size={14} />
+                  </button>
+                ) : (
+                  <button
+                    aria-label="Envoyer le message"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-black hover:bg-zinc-200 disabled:opacity-40 transition-all active:scale-95 shrink-0"
+                    disabled={!promptInput.trim()}
+                    title="Envoyer"
+                    type="submit"
+                  >
+                    <ArrowUpIcon size={16} />
+                  </button>
+                )}
+              </div>
             </form>
           </div>
         </div>

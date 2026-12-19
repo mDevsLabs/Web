@@ -30,7 +30,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-4xl sm:text-6xl md:text-8xl font-black italic tracking-tighter mb-4 leading-[0.9] md:leading-[0.85] uppercase text-slate-900 select-none"
         >
-          Just <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-blue-600 to-emerald-500">build.</span>
+          Just <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-700">build.</span>
         </motion.h1>
 
         <motion.p
@@ -39,7 +39,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
           className="text-base sm:text-xl md:text-2xl font-semibold text-slate-800 tracking-tight max-w-2xl mb-4"
         >
-          L&apos;écosystème IA et outils développeur conçu par <span className="text-purple-600 font-bold">mDevsLabs</span>.
+          L&apos;écosystème IA et outils développeur conçu par <span className="text-zinc-900 font-bold">mDevsLabs</span>.
         </motion.p>
 
         <motion.p
@@ -64,9 +64,9 @@ export function HeroSection() {
             <motion.button
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-gradient-to-r from-purple-600 via-blue-600 to-slate-900 text-white font-bold flex items-center justify-center gap-2.5 shadow-[0_10px_30px_rgba(147,51,234,0.3)] hover:shadow-[0_15px_35px_rgba(147,51,234,0.4)] transition-all"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-gradient-to-r from-zinc-900 via-zinc-900 to-slate-900 text-white font-bold flex items-center justify-center gap-2.5 shadow-[0_10px_30px_rgba(147,51,234,0.3)] hover:shadow-[0_15px_35px_rgba(147,51,234,0.4)] transition-all"
             >
-              Télécharger mAI Code
+              Télécharger mAICLI
               <ArrowRight className="w-5 h-5" />
             </motion.button>
           </Link>
@@ -75,9 +75,9 @@ export function HeroSection() {
             <motion.button
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-white/60 backdrop-blur-md border border-slate-200 text-slate-900 font-bold flex items-center justify-center gap-2.5 hover:bg-white/90 hover:border-purple-300 transition-all shadow-sm"
+              className="w-full sm:w-auto px-8 py-4 rounded-2xl md:rounded-full bg-white/60 backdrop-blur-md border border-slate-200 text-slate-900 font-bold flex items-center justify-center gap-2.5 hover:bg-white/90 hover:border-zinc-300 transition-all shadow-sm"
             >
-              <Sparkles className="w-5 h-5 text-purple-600" />
+              <Sparkles className="w-5 h-5 text-zinc-900" />
               Découvrir les Modèles
             </motion.button>
           </Link>
@@ -102,9 +102,9 @@ export function HeroSection() {
         >
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-2xl bg-slate-950/95 border border-slate-800 px-3.5 py-2.5 shadow-md text-left">
             <div className="flex items-center gap-2 min-w-0 flex-1 overflow-x-auto">
-              <Terminal className="w-4 h-4 text-purple-400 shrink-0" />
+              <Terminal className="w-4 h-4 text-zinc-500 shrink-0" />
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
-                mAI Code
+                mAICLI
               </span>
               <code className="font-mono text-xs text-slate-100 whitespace-nowrap select-all">
                 {HERO_INSTALL_CMD}
@@ -114,11 +114,11 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={copyInstall}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-slate-950 hover:bg-purple-100 text-xs font-bold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-slate-950 hover:bg-zinc-100 text-xs font-bold transition-colors cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <Check className="w-3.5 h-3.5 text-zinc-900" />
                     <span>Copié</span>
                   </>
                 ) : (
@@ -141,9 +141,9 @@ export function HeroSection() {
         {/* Grille de Statistiques / KPIs */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 w-full max-w-4xl">
           {[
-            { label: "Modèles IA Disponibles", value: "8+", icon: Cpu, color: "text-purple-600" },
-            { label: "Projets", value: "5", icon: Layers, color: "text-blue-600" },
-            { label: "Tokens de Contexte Max", value: "1M", icon: Database, color: "text-emerald-600" },
+            { label: "Modèles IA Disponibles", value: "8+", icon: Cpu, color: "text-zinc-900" },
+            { label: "Projets", value: "5", icon: Layers, color: "text-zinc-900" },
+            { label: "Tokens de Contexte Max", value: "1M", icon: Database, color: "text-zinc-900" },
             { label: "Respect de la Vie Privée", value: "100%", icon: ShieldCheck, color: "text-amber-600" },
           ].map((stat, i) => (
             <motion.div
@@ -152,7 +152,7 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
               transition={{ delay: 0.45 + i * 0.08, duration: 0.5 }}
-              className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-2xl p-4 flex flex-col items-center text-center shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-purple-200 transition-colors"
+              className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-2xl p-4 flex flex-col items-center text-center shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-zinc-200 transition-colors"
             >
               <stat.icon className={`w-5 h-5 ${stat.color} mb-1.5`} />
               <span className="text-2xl md:text-3xl font-black tracking-tight text-slate-900">

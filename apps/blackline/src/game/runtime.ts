@@ -1,6 +1,7 @@
 import type { Object3D } from 'three';
 import { FUSE_BY_KIND } from './grenade-physics.ts';
 import type { AIContext } from '../ai.ts';
+import { advanceCrosshairFrame } from './camera.ts';
 import type { Game } from '../game.ts';
 import { angleDiff,clamp,damp,visible } from '../math.ts';
 import { squadOrders } from '../squad.ts';
@@ -8,9 +9,58 @@ import { scheduleFrame,suspendFrame } from './frame-control.ts';
 import { FramePacer } from './frame-pacer.ts';
 import { updatePostFx } from './post-fx.ts';
 import { publishBootMetric } from './perf-telemetry.ts';
-import { adaptiveEnabled,adaptiveFloor,idleRender,stepAdaptiveResolution,targetFPS } from './performance-policy.ts';
+import { adaptiveEnabled,adaptiveFloor,effectiveQuality,idleRender,stepAdaptiveResolution,targetFPS } from './performance-policy.ts';
+import type { ClassicBlastHooks } from './classic-destructibles.ts';
 import { FixedStepClock,MAX_FRAME_TIME } from './timing.ts';
 import type { Box } from '../types.ts';
+
+const EMPTY_BOXES: Box[] = [];
+interface RuntimePools {
+  hazards: NonNullable<AIContext['hazards']>;
+  ctx: AIContext;
+  blastHooks: ClassicBlastHooks;
+}
+const runtimePoolsMap = new WeakMap<Game, RuntimePools>();
+function getRuntimePools(game: Game): RuntimePools {
+  let pools = runtimePoolsMap.get(game);
+  if (!pools) {
+    const hazards: NonNullable<AIContext['hazards']> = [];
+    const ctx: AIContext = {
+      time: game.time,
+      map: game.world.map,
+      nav: game.nav,
+      actors: game.actors,
+      objectives: game.objectives,
+      mode: game.config.mode,
+      dynamicProps: EMPTY_BOXES,
+      noises: game.noises,
+      intel: game.intel,
+      supplies: game.supplies,
+      orders: game.orders,
+      playerOrder: game.playerOrder,
+      smokeClouds: game.smokeClouds,
+      hazards,
+      grenade: (a, target) => game.throwBotGrenade(a, target, 'frag'),
+      smoke: (a, target) => game.throwBotGrenade(a, target, 'smoke'),
+      shoot: (a, d) => game.shoot(a, d),
+    };
+    const blastHooks: ClassicBlastHooks = {
+      actors: game.actors,
+      props: game.world.map.props,
+      player: game.player,
+      barrelMeshes: game.world.barrelMeshes,
+      onDamage: (t, amt, src) => game.damage(t, amt, src, false, 'grenade'),
+      onShake: (amt) => { game.blastShake = Math.max(game.blastShake ?? 0, amt * (game.settings?.cameraShake ? 1 : 0)); },
+      onExplosionVisual: (pos) => { game.effects.explosion(pos); game.effects.debrisBurst?.(pos, 20, 0x4a3d34, 9.5); },
+      onIgniteSmoke: (pos) => { game.effects.emit(pos, 6, 0xff8e36, 3.2, 2, 0.04, 0.35); game.effects.puff(pos, 2, 0.55, 0.85, 0x363432); },
+      onExplosionAudio: (dist) => game.audio.explosion(dist, game.indoor),
+      onNoise: (pos, r, team) => { game.noises.push({ x: pos.x, y: pos.y, z: pos.z, team, time: game.time, radius: r }); },
+    };
+    pools = { hazards, ctx, blastHooks };
+    runtimePoolsMap.set(game, pools);
+  }
+  return pools;
+}
 
 type Point={x:number;y:number;z:number};
 type TrafficOb={x:number;y:number;z:number;radius?:number};
@@ -121,8 +171,8 @@ function restoreSimulated(game:Game){
 /** À appeler quand la simulation reprend (pause, respawn, changement de carte) pour repartir d'un état propre. */
 export function resetInterpolation(game:Game){const it=states.get(game);if(!it)return;it.clock.reset();it.hasCam=false;it.renderedCam=false;it.prev.clear();it.transports.clear();}
 export function renderFrame(this:Game,now:number):void{
-    this.frameRequest=undefined;if(this.disposed||this.preparing)return;if(document.hidden){suspendFrame.call(this);return;}const idle=idleRender(this.state,this.settings);if(idle&&this.renderDirty===false)return;this.pacer??=new FramePacer();const limit=targetFPS(this.state,this.settings,false,this.displayHz);if(!this.pacer.due(now,limit)){scheduleFrame.call(this,this.pacer.delay(performance.now()));return;}const frameWorkStart=performance.now();this.pacer.rendered(now);const rawDt=(now-this.lastFrame)/1000,dt=Math.min(.1,Math.max(.001,rawDt));this.lastFrame=now;this.frames++;this.fpsTime+=rawDt;
-    if(this.fpsTime>=1){this.fps=Math.round(this.frames/this.fpsTime);this.frames=0;this.fpsTime=0;this.perfStats=this.telemetry?.sample(this.renderer);this.hooks.performance(this.fps,this.resolution,this.perfStats);
+    this.frameRequest=undefined;if(this.disposed||this.preparing)return;if(document.hidden){suspendFrame.call(this);return;}const idle=idleRender(this.state,this.settings);if(idle&&this.renderDirty===false)return;this.pacer??=new FramePacer();const limit=targetFPS(this.state,this.settings,false,this.displayHz);if(!this.pacer.due(now,limit)){scheduleFrame.call(this,this.pacer.delay(performance.now()));return;}const frameWorkStart=performance.now();this.pacer.rendered(now);advanceCrosshairFrame();const info=this.renderer.info;if(info){info.autoReset=false;info.reset();}const rawDt=(now-this.lastFrame)/1000,dt=Math.min(.1,Math.max(.001,rawDt));this.lastFrame=now;this.frames++;this.fpsTime+=rawDt;
+    if(this.fpsTime>=1){this.fps=Math.round(this.frames/this.fpsTime);this.frames=0;this.fpsTime=0;this.hooks.performance(this.fps,this.resolution,this.perfStats);
       if(adaptiveEnabled(this.settings)&&(this.state==='playing'||this.state==='dead')){
         const floor=this.software?.35:adaptiveFloor(this.mobile,this.settings.quality==='performance'?'performance':'auto');
         const next=stepAdaptiveResolution(this.adaptiveScale,this.slowTime,this.fps,limit,floor);
@@ -150,7 +200,9 @@ export function renderFrame(this:Game,now:number):void{
       if(!this.settings.batterySaver){this.world.update(dt);this.effects.update(dt);}
     }
     else if(this.state==='playing'||this.state==='dead'){
-      const it=interpolation(this),steps=it.clock.advance(rawDt,this.software?2:8),frameDt=Number.isFinite(rawDt)?Math.min(MAX_FRAME_TIME,Math.max(0,rawDt)):0;
+      const it = interpolation(this);
+      const runtimePools = getRuntimePools(this);
+      const steps=it.clock.advance(rawDt,this.software?2:8),frameDt=Number.isFinite(rawDt)?Math.min(MAX_FRAME_TIME,Math.max(0,rawDt)):0;
       for(let step=0;step<steps;step++){const dt=it.clock.step;if(this.state!=='playing'&&this.state!=='dead')break;
       capturePrevious(this,it);
       this.time+=dt;this.matchTime+=dt;this.updatePlayer(dt);
@@ -158,21 +210,48 @@ export function renderFrame(this:Game,now:number):void{
         if(this.config.mode==='blackworld'&&this.blackworld){
           this.blackworld.step(dt);
         }else{
-          const ctx:AIContext={time:this.time,map:this.world.map,nav:this.nav,actors:this.actors,objectives:this.objectives,mode:this.config.mode,dynamicProps:this.world.dynamicCollisionBoxes?.()??[],noises:this.noises,intel:this.intel,supplies:this.supplies,orders:this.orders,playerOrder:this.playerOrder,smokeClouds:this.smokeClouds,hazards:this.grenades.map(g=>({position:{x:g.mesh.position.x,y:g.mesh.position.y,z:g.mesh.position.z},remaining:FUSE_BY_KIND[g.kind??'frag']-g.body.age,team:g.owner.team})),grenade:(a,target)=>this.throwBotGrenade(a,target,'frag'),smoke:(a,target)=>this.throwBotGrenade(a,target,'smoke'),shoot:(a,d)=>this.shoot(a,d)};
+          // BL-32 : AIContext, hazards et hooks persistants mutés sur place (zéro closure/tableau neuf par pas).
+          const hazards=runtimePools.hazards;
+          hazards.length=0;
+          if(this.grenades.length>0){
+            for(let gi=0;gi<this.grenades.length;gi++){
+              const g=this.grenades[gi];
+              hazards.push({position:{x:g.mesh.position.x,y:g.mesh.position.y,z:g.mesh.position.z},remaining:FUSE_BY_KIND[g.kind??'frag']-g.body.age,team:g.owner.team});
+            }
+          }
+          const ctx=runtimePools.ctx;
+          ctx.time=this.time;
+          ctx.map=this.world.map;
+          ctx.nav=this.nav;
+          ctx.actors=this.actors;
+          ctx.objectives=this.objectives;
+          ctx.mode=this.config.mode;
+          ctx.dynamicProps=this.world.dynamicCollisionBoxes?.()??EMPTY_BOXES;
+          ctx.noises=this.noises;
+          ctx.intel=this.intel;
+          ctx.supplies=this.supplies;
+          ctx.orders=this.orders;
+          ctx.playerOrder=this.playerOrder;
+          ctx.smokeClouds=this.smokeClouds;
+          ctx.hazards=hazards;
           if(this.time>=this.nextSquad){for(const reports of this.intel)for(const [id,r]of reports)if(this.time-r.time>6)reports.delete(id);this.orders=squadOrders(ctx);ctx.orders=this.orders;this.nextSquad=this.time+.65;}
           for(const b of this.brains){if(!b.actor.alive&&(this.config.mode!=='survival'||b.actor.team===0)){b.actor.respawnTime-=dt;if(b.actor.respawnTime<=0){this.spawn(b.actor);b.reset();}}else if(!b.actor.alive)b.actor.respawnTime-=dt;b.step(dt,ctx);}
-          this.classicDestructibles?.update(dt,{
-            actors:this.actors,props:this.world.map.props,player:this.player,barrelMeshes:this.world.barrelMeshes,
-            onDamage:(t,amt,src)=>this.damage(t,amt,src,false,'grenade'),
-            onShake:(amt)=>{this.blastShake=Math.max(this.blastShake??0,amt*(this.settings?.cameraShake?1:0));},
-            onExplosionVisual:(pos)=>{this.effects.explosion(pos);this.effects.debrisBurst?.(pos,20,0x4a3d34,9.5);},
-            onIgniteSmoke:(pos)=>{this.effects.emit(pos,6,0xff8e36,3.2,2,.04,.35);this.effects.puff(pos,2,.55,.85,0x363432);},
-            onExplosionAudio:(dist)=>this.audio.explosion(dist,this.indoor),
-            onNoise:(pos,r,team)=>{this.noises.push({x:pos.x,y:pos.y,z:pos.z,team,time:this.time,radius:r});},
-          });
+          const blastHooks=runtimePools.blastHooks;
+          blastHooks.actors=this.actors;
+          blastHooks.props=this.world.map.props;
+          blastHooks.player=this.player;
+          blastHooks.barrelMeshes=this.world.barrelMeshes;
+          this.classicDestructibles?.update(dt,blastHooks);
           this.updateSupplies();this.updateModes(dt);
         }
-        this.noises=this.noises.filter(n=>this.time-n.time<3);this.updateGrenades(dt);this.hitTime=Math.max(0,this.hitTime-dt);this.damageFlash=damp(this.damageFlash,0,4,dt);
+        // BL-32 : compaction en place des bruits expirés (sans filter() allouant).
+        let writeIdx=0;
+        for(let ni=0;ni<this.noises.length;ni++){
+          const n=this.noises[ni];
+          if(this.time-n.time<3)this.noises[writeIdx++]=n;
+        }
+        this.noises.length=writeIdx;
+        this.updateGrenades(dt);this.hitTime=Math.max(0,this.hitTime-dt);this.damageFlash=damp(this.damageFlash,0,4,dt);
       }
       this.hudTime+=dt;captureCurrent(this,it);}
       const trafficObstacles=it.trafficObstacles;
@@ -259,7 +338,10 @@ export function renderFrame(this:Game,now:number):void{
       const anchorMoved = this.world.openWorld?.consumeShadowRefresh() ?? false;
       const it = interpolation(this);
       const casterActive = hasShadowCasterMotion(this, it);
-      const minInterval = 1000 / (this.settings.batterySaver ? 20 : 30);
+      const qualityTier=this.software?'performance':effectiveQuality(this.settings,this.autoQuality?.tier);
+      // BL-35 : plafond 18 Hz en Équilibré (20 Hz en batterie éco, 30 Hz en Ultra).
+      const maxShadowHz=this.settings.batterySaver?15:qualityTier==='ultra'?30:18;
+      const minInterval = 1000 / maxShadowHz;
       const elapsed = now - (this.lastShadowFrame ?? 0);
       if (anchorMoved || (casterActive && elapsed >= minInterval) || elapsed >= 1200) {
         shadowMap.needsUpdate = true;
@@ -272,5 +354,7 @@ export function renderFrame(this:Game,now:number):void{
     // Rendu logiciel : on court-circuite le composeur (post-traitement plein écran) et on
     // rend la scène directement. Le rendu de l'arme en surimpression reste inchangé.
     if(this.lowSpec){this.renderer.autoClear=true;this.renderer.render(this.scene,this.camera);}else{this.composer.render();}if(this.state==='playing'||this.state==='paused'){this.renderer.autoClear=false;this.renderer.clearDepth();if(this.gun.visible)this.renderer.render(this.gunScene,this.gunCamera);this.renderer.autoClear=true;}
+    // BL-91 : lit les compteurs cumulés de TOUTES les passes après le rendu complet de la frame.
+    if(this.telemetry)this.perfStats=this.telemetry.sample(this.renderer);
     restoreSimulated(this);this.telemetry?.record(rawDt*1000,performance.now()-frameWorkStart);if(this.state==='playing'&&!this.firstPlayableRecorded){this.firstPlayableRecorded=true;const store=(typeof window!=='undefined'?(window as Window&{__BLACKLINE_BOOT_METRICS__?:{startedAt:number}}).__BLACKLINE_BOOT_METRICS__:undefined);if(store)publishBootMetric('firstPlayableFrameMs',performance.now()-store.startedAt);}this.renderDirty=false;if(!idle)scheduleFrame.call(this,this.pacer.delay(performance.now()));
   }

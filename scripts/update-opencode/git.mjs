@@ -149,6 +149,15 @@ export function materializeTree({ repoDir, url, ref, destDir }) {
   }
 }
 
+export function resolveRepoRoot(appDir) {
+  const probe = fs.existsSync(appDir) ? appDir : path.dirname(appDir);
+  const res = git(["rev-parse", "--show-toplevel"], probe);
+  if (res.status === 0 && res.stdout.trim()) {
+    return res.stdout.trim();
+  }
+  return null;
+}
+
 export function currentBranch(cwd) {
   const res = git(["rev-parse", "--abbrev-ref", "HEAD"], cwd);
   return res.status === 0 ? res.stdout.trim() : "unknown";

@@ -13,3 +13,20 @@
 
 @import './styles/ultra-hd.css';
 @import './styles/blackworld-menu.css';
+
+/* BL-87 : applique le réglage en jeu « réduire les animations » même sans prefers-reduced-motion OS. */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* BL-88 : rehausse les micro-textes grisés pour un meilleur contraste (>= 4,5:1 sur fonds sombres). */
+.map-chip span,
+.side-coordinates,
+.quiet {
+  color: #a8b0ac;
+}

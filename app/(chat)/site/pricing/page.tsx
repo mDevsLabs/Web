@@ -5,129 +5,144 @@ import {
   BotIcon as Bot,
   CheckCircle2Icon as CheckCircle2,
   CloudIcon as Cloud,
-  GaugeIcon as Gauge,
   ImageIcon,
-  PartyPopperIcon as PartyPopper,
-  ShieldCheckIcon as ShieldCheck,
+  KeyRoundIcon as KeyRound,
   SparklesIcon as Sparkles,
   UsersIcon as Users,
   Volume2Icon as Volume2,
   WrenchIcon as Wrench,
   ZapIcon as Zap,
 } from "@mdevs/icons";
-import { motion } from "motion/react";
+import { Alert } from "@mdevs/ui/primitives/alert";
+import { Badge } from "@mdevs/ui/primitives/badge";
+import { Button } from "@mdevs/ui/primitives/button";
 import { useSearchParams } from "next/navigation";
-import { type FormEvent, Suspense, useEffect, useRef, useState } from "react";
-import toast from "react-hot-toast";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useWindowSize } from "react-use";
 import { useAuth } from "@/components/site/auth-provider";
+import { PricingCheckoutPanel } from "@/components/site/pricing/checkout-panel";
 import { DowngradeFreeDialog } from "@/components/site/pricing/downgrade-free-dialog";
 import { UpgradeCelebration } from "@/components/site/pricing/upgrade-celebration";
-import { UpgradeCodeDialog } from "@/components/site/pricing/upgrade-code-dialog";
-import { useSiteRouter as useRouter } from "@/components/site/router";
+import Link, { HostLink } from "@/components/site/router";
 import { getTierRank } from "@/lib/auth/plan";
-import { MaiApiError } from "@/lib/site/mai-api";
+import { TIER_KEYS, TIER_LIMITS, type TierKey } from "@/lib/plans/tier-limits";
+import {
+  type BillingProfileInput,
+  type PaidPlanSlug,
+  PLAN_PRICING_SPECS,
+} from "@/lib/site/pricing-checkout";
 
-interface PlanItem {
-  agentsWeb?: string;
-  audioTokens: string;
-  badge?: string;
-  cloudStorage: string;
-  dailyImages: string;
-  id: "free" | "plus" | "pro" | "max";
-  isPopular?: boolean;
-  maiQuota: string;
-  name: string;
-  pluginsMCP?: string;
-  priorityFeatures?: string;
-  subtitle: string;
-  vibe?: string;
+const GIB = 1024 * 1024 * 1024;
+const NUMBER_FR = new Intl.NumberFormat("fr-FR");
+
+function formatTokenCount(tokens: number): string {
+  return `${NUMBER_FR.format(tokens)} tokens / semaine`;
 }
 
-const PLANS: PlanItem[] = [
+function formatStorageGo(bytes: number): string {
+  return `${Math.round(bytes / GIB)} Go`;
+}
+
+function formatAgents(agents: number | null): string {
+  return agents === null ? "Illimités" : `${agents} agents`;
+}
+
+const PLAN_META: Record<
+  TierKey,
   {
-    audioTokens: "30 000 000 tokens / semaine",
-    cloudStorage: "10 GB",
-    dailyImages: "5 images / jour",
-    id: "free",
-    maiQuota: "Une limite élevée pour tester",
-    name: "Free",
-    pluginsMCP: "Inclus pour tous les forfaits",
-    subtitle: "Découvrez ce que l'IA peut faire",
+    badge?: string;
+    isRecommended?: boolean;
+    mayAccess: string;
+    pluginsMCP?: string;
+    priorityFeatures?: string;
+    subtitle: string;
+    vibe?: string;
+  }
+> = {
+  free: {
+    mayAccess: "Non incluse (forfaits Plus, Pro et Max)",
+    pluginsMCP: "Inclus",
+    subtitle: "Découvrez mAI sans engagement.",
   },
-  {
-    agentsWeb: "15 Agents dans mAI Web",
-    audioTokens: "75 000 000 tokens / semaine",
-    cloudStorage: "20 GB Cloud",
-    dailyImages: "10 images / jour",
-    id: "plus",
-    maiQuota: "Des limites importantes pour des petits projets",
-    name: "Plus",
-    subtitle: "Bénéficiez d'une expérience complète",
-    vibe: "Expérience améliorée dans Vibe",
+  max: {
+    mayAccess: "Incluse, avec son espace cloud (quota Max)",
+    priorityFeatures: "Accès prioritaire aux nouveautés",
+    subtitle: "Pour un usage intensif au quotidien.",
+    vibe: "Expérience étendue dans Vibe",
   },
-  {
-    agentsWeb: "25 Agents dans mAI Web",
-    audioTokens: "150 000 000 tokens / semaine",
+  plus: {
+    mayAccess: "Incluse, avec son espace cloud (quota Plus)",
+    subtitle: "Pour un usage régulier et complet.",
+    vibe: "Expérience étendue dans Vibe",
+  },
+  pro: {
     badge: "Recommandé",
-    cloudStorage: "40 GB Cloud",
-    dailyImages: "20 images / jour",
-    id: "pro",
-    isPopular: true,
-    maiQuota: "Une puissance incroyable",
-    name: "Pro",
-    subtitle: "Maximisez votre productivité",
-    vibe: "Expérience améliorée dans Vibe",
+    isRecommended: true,
+    mayAccess: "Incluse, avec son espace cloud (quota Pro)",
+    subtitle: "L'équilibre idéal pour travailler chaque jour.",
+    vibe: "Expérience étendue dans Vibe",
   },
-  {
-    agentsWeb: "Agents illimités dans mAI Web",
-    audioTokens: "300 000 000 tokens / semaine",
-    cloudStorage: "60 GB Cloud",
-    dailyImages: "35 images / jour",
-    id: "max",
-    maiQuota: "Les limites les plus élevées pour un travail perfectionné",
-    name: "Max",
-    priorityFeatures: "Accès prioritaire aux nouvelles fonctionnalités",
-    subtitle: "Puissance et limites maximales",
-    vibe: "Expérience améliorée dans Vibe",
-  },
-];
+};
+
+const PLANS = TIER_KEYS.map((key) => {
+  const pricing = PLAN_PRICING_SPECS[key];
+  const limits = TIER_LIMITS[key];
+  const meta = PLAN_META[key];
+
+  return {
+    agentsLabel: formatAgents(limits.agents),
+    audioTokens: formatTokenCount(limits.speechWeeklyTokens),
+    badge: meta.badge,
+    cloudStorage: formatStorageGo(limits.storageBytes),
+    dailyImages: `${limits.imagesPerDay} images / jour`,
+    id: key,
+    isRecommended: Boolean(meta.isRecommended),
+    maiTokens: formatTokenCount(limits.chatWeeklyTokens),
+    mayAccess: meta.mayAccess,
+    name: pricing.name,
+    periodLabel: `/ ${pricing.periodLabel.replace(/^par\s+/i, "")}`,
+    pluginsMCP: meta.pluginsMCP,
+    priceDisplay: pricing.eurLabel,
+    priceSecondary: `${pricing.usdLabel} / mois`,
+    priorityFeatures: meta.priorityFeatures,
+    searchResults: `${limits.searchResults} résultats / source`,
+    subtitle: meta.subtitle,
+    vibe: meta.vibe,
+  };
+});
+
+function isPaidPlanSlug(value: string): value is PaidPlanSlug {
+  return value === "plus" || value === "pro" || value === "max";
+}
 
 function PricingContent() {
-  const router = useRouter();
-  const {
-    user,
-    usage,
-    isAuthenticated,
-    loading: authLoading,
-    verifyUpgradeCode,
-    switchToFreePlan,
-  } = useAuth();
+  const { isAuthenticated, switchToFreePlan, user, verifyUpgradeCode } =
+    useAuth();
   const searchParams = useSearchParams();
-  const { width, height } = useWindowSize();
+  const { height, width } = useWindowSize();
   const selectedPlanParam = (searchParams.get("plan") || "")
     .toLowerCase()
     .trim();
-  const currentTier = (user?.tier || "Free").toLowerCase().trim();
+  const currentTier = (user?.tier || "free").toLowerCase().trim();
   const planRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const celebrationTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // États des dialogues
-  const [upgradeDialogOpen, setUpgradeDialogOpen] = useState(false);
-  const [targetPlanId, setTargetPlanId] = useState<string | null>(null);
-  const [code, setCode] = useState("");
-  const [codeError, setCodeError] = useState("");
+  const [selectedCheckoutPlan, setSelectedCheckoutPlan] =
+    useState<PaidPlanSlug>(
+      isPaidPlanSlug(selectedPlanParam) ? selectedPlanParam : "pro"
+    );
   const [upgrading, setUpgrading] = useState(false);
-
-  const [downgradeDialogOpen, setDowngradeDialogOpen] = useState(false);
-  const [downgradeError, setDowngradeError] = useState("");
+  const [downgradeOpen, setDowngradeOpen] = useState(false);
   const [downgrading, setDowngrading] = useState(false);
-
-  // Animation de célébration lors du passage à un forfait supérieur
+  const [downgradeError, setDowngradeError] = useState("");
   const [showCelebration, setShowCelebration] = useState(false);
-  const [celebratedTier, setCelebratedTier] = useState<string | null>(null);
+  const [unlockedBannerTier, setUnlockedBannerTier] = useState<string | null>(
+    null
+  );
 
   useEffect(() => {
+    if (isPaidPlanSlug(selectedPlanParam)) {
+      setSelectedCheckoutPlan(selectedPlanParam);
+    }
     if (selectedPlanParam && planRefs.current[selectedPlanParam]) {
       planRefs.current[selectedPlanParam]?.scrollIntoView({
         behavior: "smooth",
@@ -136,510 +151,534 @@ function PricingContent() {
     }
   }, [selectedPlanParam]);
 
-  useEffect(
-    () => () => {
-      if (celebrationTimeout.current) {
-        clearTimeout(celebrationTimeout.current);
-      }
-    },
-    []
-  );
-
-  const redirectToLogin = (planId?: string) => {
-    const nextTarget = planId ? `/pricing?plan=${planId}` : "/pricing";
-    router.push(`/account/login?next=${encodeURIComponent(nextTarget)}`);
+  const scrollToCheckout = (planId: PaidPlanSlug) => {
+    setSelectedCheckoutPlan(planId);
+    const target = document.getElementById("checkout-payment");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const handleSelectPlan = (plan: PlanItem) => {
-    if (authLoading) return;
-    if (!isAuthenticated) {
-      redirectToLogin(plan.id);
-      return;
-    }
-
-    if (plan.id === "free") {
-      setDowngradeError("");
-      setDowngradeDialogOpen(true);
-      return;
-    }
-
-    setCodeError("");
-    setTargetPlanId(plan.id);
-    setUpgradeDialogOpen(true);
-  };
-
-  const handleOpenGenericUpgrade = () => {
-    if (authLoading) return;
-    if (!isAuthenticated) {
-      redirectToLogin();
-      return;
-    }
-    setCodeError("");
-    setTargetPlanId(null);
-    setUpgradeDialogOpen(true);
-  };
-
-  const triggerUpgradeAnimation = async (
-    nextTier: string,
-    previousTier: string
-  ) => {
-    const normalizedNext = nextTier.toLowerCase().trim();
-    setCelebratedTier(normalizedNext);
-    setShowCelebration(true);
-
-    const audio = new Audio("/site/sounds/plan-update.mp3");
-    audio.play().catch(() => undefined);
-
-    if (planRefs.current[normalizedNext]) {
-      planRefs.current[normalizedNext]?.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
-
-    toast.custom(
-      () => (
-        <motion.div
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-4 rounded-2xl shadow-2xl border border-white/20"
-          exit={{ opacity: 0, scale: 0.96, y: -20 }}
-          initial={{ opacity: 0, scale: 0.94, y: -20 }}
-        >
-          <div className="flex items-center gap-3">
-            <Sparkles className="w-6 h-6 text-yellow-300 shrink-0" />
-            <div>
-              <p className="font-black text-base">
-                Merci d&apos;avoir souscrit au forfait {nextTier} !{" "}
-                <PartyPopper className="inline w-4 h-4 align-middle" />
-              </p>
-              <p className="text-xs text-purple-100 mt-0.5">
-                Vos quotas étendus sont immédiatement disponibles !
-              </p>
-            </div>
-          </div>
-        </motion.div>
-      ),
-      { duration: 6000 }
-    );
-
-    try {
-      const { initUpgradeForTier } = await import(
-        "@/lib/site/onboarding-storage"
-      );
-      initUpgradeForTier(nextTier);
-      window.dispatchEvent(
-        new CustomEvent("mai:onboarding:open", {
-          detail: { flow: "upgrade", prevTier: previousTier, tier: nextTier },
-        })
-      );
-    } catch {}
-
-    if (celebrationTimeout.current) {
-      clearTimeout(celebrationTimeout.current);
-    }
-    celebrationTimeout.current = setTimeout(() => {
-      setShowCelebration(false);
-      setCelebratedTier(null);
-    }, 5500);
-  };
-
-  const handleUpgradeSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    setCodeError("");
-
-    const cleanCode = code.trim();
-    if (!cleanCode) {
-      setCodeError("Saisissez un code.");
-      return;
-    }
-
-    const previousTier = user?.tier || usage?.tier || "Free";
+  const handleCheckoutSubmit = async (payload: {
+    billing: BillingProfileInput;
+    code: string;
+    paymentMethod: "code";
+  }) => {
     setUpgrading(true);
     try {
-      const nextTier = await verifyUpgradeCode(cleanCode);
-      setCode("");
-      setUpgradeDialogOpen(false);
-      setTargetPlanId(null);
-
-      if (getTierRank(nextTier) > getTierRank(previousTier)) {
-        await triggerUpgradeAnimation(nextTier, previousTier);
-      } else {
-        toast.success(`Forfait ${nextTier} activé !`);
-      }
-    } catch (error) {
-      const message =
-        error instanceof MaiApiError
-          ? error.message
-          : error instanceof Error
-            ? error.message
-            : "Code invalide.";
-      setCodeError(message);
-      toast.error(message);
+      const nextTier = await verifyUpgradeCode(payload.code, {
+        billing: payload.billing,
+        paymentMethod: payload.paymentMethod,
+      });
+      setUnlockedBannerTier(nextTier);
+      setShowCelebration(true);
+      window.setTimeout(() => setShowCelebration(false), 6000);
     } finally {
       setUpgrading(false);
     }
   };
 
-  const handleConfirmFreeDowngrade = async () => {
+  const handleConfirmDowngradeFree = async () => {
     setDowngradeError("");
     setDowngrading(true);
     try {
       await switchToFreePlan();
-      if (celebrationTimeout.current) {
-        clearTimeout(celebrationTimeout.current);
-      }
-      setShowCelebration(false);
-      setCelebratedTier(null);
-      setDowngradeDialogOpen(false);
-      toast.success("Vous êtes bien revenu au forfait Free.");
-    } catch (error) {
-      const message =
-        error instanceof MaiApiError
-          ? error.message
-          : error instanceof Error
-            ? error.message
-            : "Impossible de revenir au forfait Free.";
-      setDowngradeError(message);
-      toast.error(message);
+      setDowngradeOpen(false);
+      setUnlockedBannerTier(null);
+    } catch (err) {
+      setDowngradeError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de revenir au forfait Free."
+      );
     } finally {
       setDowngrading(false);
     }
   };
 
-  const targetPlanName =
-    PLANS.find((plan) => plan.id === targetPlanId)?.name ?? null;
-
   return (
-    <main className="min-h-[100dvh] pt-20 pb-12 px-4 md:px-8 max-w-7xl mx-auto space-y-10">
+    <div className="mx-auto max-w-7xl space-y-12 pb-10">
       <UpgradeCelebration
         height={height}
         show={showCelebration}
         width={width}
       />
 
-      {/* Header */}
-      <div className="text-center space-y-4 max-w-2xl mx-auto">
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-700 text-xs font-bold uppercase tracking-wider"
-          initial={{ opacity: 0, y: -10 }}
-        >
-          <Sparkles className="w-4 h-4 text-purple-600" />
-          Offres &amp; Abonnements
-        </motion.div>
+      {/* En-tête */}
+      <div className="mx-auto max-w-3xl space-y-4 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-100 px-3.5 py-1 text-xs font-semibold text-zinc-900">
+          Abonnements et paiement
+        </div>
 
-        <motion.h1
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight"
-          initial={{ opacity: 0, y: -10 }}
-          transition={{ delay: 0.1 }}
-        >
-          Choisissez le forfait adapté à vos besoins
-        </motion.h1>
+        <h1 className="text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl md:text-5xl">
+          Choisissez votre forfait mAI
+        </h1>
 
-        <motion.p
-          animate={{ opacity: 1 }}
-          className="text-slate-600 text-base"
-          initial={{ opacity: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          Débloquez des limites de consommation étendues pour vos assistants et
-          applications mAI.
-        </motion.p>
+        <p className="text-base leading-relaxed text-zinc-600 md:text-lg">
+          Tarifs mensuels affichés en euros et en dollars, quotas hebdomadaires
+          remis à zéro chaque lundi à 00 h 00 UTC et activation immédiate par
+          code d&apos;accès.
+        </p>
       </div>
 
-      {/* Grid des Tarifs / Plans */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-        {PLANS.map((plan, index) => {
-          const isCurrent = isAuthenticated && currentTier === plan.id;
-          const isSelected = selectedPlanParam === plan.id;
-          const isCelebrated = celebratedTier === plan.id;
+      {unlockedBannerTier && (
+        <Alert live tone="success">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <span className="font-semibold">
+              Votre compte est désormais au forfait {unlockedBannerTier}.
+            </span>
+            <HostLink
+              className="text-xs font-semibold underline"
+              href="/settings"
+            >
+              Voir mes quotas
+            </HostLink>
+          </div>
+        </Alert>
+      )}
+
+      {/* Grille des forfaits */}
+      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {PLANS.map((plan) => {
+          const isCurrent = currentTier === plan.id;
+          const currentRank = getTierRank(currentTier);
+          const planRank = getTierRank(plan.id);
+          const isDowngradeToFree = plan.id === "free" && currentRank > 0;
+          const isPaid = isPaidPlanSlug(plan.id);
+          const isHighlighted = plan.isRecommended;
 
           return (
-            <motion.div
-              animate={{
-                opacity: 1,
-                scale: isCelebrated ? [1, 1.045, 1.02] : 1,
-                y: 0,
-              }}
-              className={`relative rounded-3xl p-6 md:p-8 flex flex-col justify-between transition-all duration-300 ${
-                isCelebrated
-                  ? "bg-gradient-to-b from-purple-50/90 to-white border-2 border-purple-600 ring-4 ring-purple-500/40 shadow-2xl z-20"
-                  : isSelected && !isCurrent
-                    ? "bg-gradient-to-b from-purple-50/90 to-white border-2 border-purple-600 ring-4 ring-purple-500/30 shadow-2xl scale-[1.03] z-10"
-                    : plan.isPopular
-                      ? "bg-gradient-to-b from-blue-50/80 to-white border-2 border-blue-500 shadow-xl scale-[1.02]"
-                      : "bg-white/60 backdrop-blur-md border border-slate-200/80 shadow-sm hover:shadow-md"
+            <div
+              className={`relative flex flex-col justify-between rounded-3xl bg-white p-6 transition-colors ${
+                isHighlighted
+                  ? "border-2 border-zinc-950 shadow-lg"
+                  : "border border-zinc-200 hover:border-zinc-400"
               }`}
-              initial={{ opacity: 0, y: 20 }}
               key={plan.id}
               ref={(el) => {
                 planRefs.current[plan.id] = el;
               }}
-              transition={{
-                delay: isCelebrated ? 0 : 0.1 * index,
-                duration: isCelebrated ? 0.65 : 0.35,
-              }}
             >
-              {isCelebrated && (
-                <motion.div
-                  animate={{ x: ["-100%", "120%"] }}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
-                >
-                  <div className="h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-purple-400/20 to-transparent" />
-                </motion.div>
-              )}
-
-              {isCelebrated ? (
-                <motion.span
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-purple-600 text-white text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1"
-                  initial={{ opacity: 0, scale: 0.85, y: 6 }}
-                >
-                  <Sparkles className="w-3 h-3" />
-                  Nouveau forfait actif
-                </motion.span>
-              ) : (
-                isSelected &&
-                !isCurrent && (
-                  <span className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-purple-600 text-white text-[10px] font-black uppercase tracking-wider shadow-sm flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    Sélectionné
-                  </span>
-                )
-              )}
-
               {plan.badge && (
-                <span className="absolute -top-3 right-6 px-3 py-1 rounded-full bg-blue-500 text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
-                  {plan.badge}
-                </span>
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <span className="inline-flex items-center rounded-full bg-zinc-950 px-3 py-1 text-[11px] font-semibold text-white">
+                    {plan.badge}
+                  </span>
+                </div>
               )}
 
               <div className="space-y-6">
                 <div>
-                  <h3 className="text-2xl font-black text-slate-900 tracking-tight">
-                    {plan.name}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-1 min-h-[32px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-xl font-bold text-zinc-950">
+                      {plan.name}
+                    </h2>
+                    {isCurrent && <Badge tone="neutral">Actuel</Badge>}
+                  </div>
+                  <p className="mt-1 min-h-8 text-xs font-medium text-zinc-600">
                     {plan.subtitle}
                   </p>
+
+                  {/* Montant et période */}
+                  <div className="mt-4 border-t border-zinc-100 pt-3">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-3xl font-bold tracking-tight text-zinc-950">
+                        {plan.priceDisplay}
+                      </span>
+                      <span className="text-xs font-medium text-zinc-600">
+                        {plan.periodLabel}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs font-medium text-zinc-600">
+                      {plan.priceSecondary}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Bouton d'action */}
-                <div>
+                {/* Action */}
+                <div className="pt-1">
                   {isCurrent ? (
-                    <motion.div
-                      animate={isCelebrated ? { scale: [0.95, 1.03, 1] } : {}}
-                      className={`w-full py-3 rounded-2xl border font-bold text-xs text-center flex items-center justify-center gap-2 ${
-                        isCelebrated
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-700 shadow-sm"
-                          : "border-slate-200 bg-slate-100 text-slate-600"
-                      }`}
-                      transition={{ duration: 0.45 }}
+                    <div className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-zinc-100 px-4 py-2.5 text-center text-xs font-semibold text-zinc-800">
+                      <CheckCircle2
+                        aria-hidden="true"
+                        className="h-4 w-4 text-zinc-900"
+                      />
+                      Forfait actuel
+                    </div>
+                  ) : isAuthenticated ? (
+                    isDowngradeToFree ? (
+                      <Button
+                        className="min-h-[44px] w-full text-xs font-semibold"
+                        onClick={() => {
+                          setDowngradeError("");
+                          setDowngradeOpen(true);
+                        }}
+                        size="md"
+                        variant="outline"
+                      >
+                        Revenir à Free
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5"
+                        />
+                      </Button>
+                    ) : currentRank > planRank ? (
+                      <div className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-zinc-100 px-4 py-2.5 text-center text-xs font-semibold text-zinc-600">
+                        Inclus dans {user?.tier || "votre forfait"}
+                      </div>
+                    ) : (
+                      <Button
+                        className="min-h-[44px] w-full text-xs font-semibold"
+                        onClick={() =>
+                          scrollToCheckout(plan.id as PaidPlanSlug)
+                        }
+                        size="md"
+                        variant={isHighlighted ? "solid" : "outline"}
+                      >
+                        <KeyRound aria-hidden="true" className="h-3.5 w-3.5" />
+                        Choisir {plan.name}
+                      </Button>
+                    )
+                  ) : plan.id === "free" ? (
+                    <HostLink
+                      className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-center text-xs font-semibold text-zinc-950 transition-colors hover:bg-zinc-50"
+                      href="/login?redirectUrl=%2Fsite%2Fpricing"
                     >
-                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      Votre forfait actuel
-                    </motion.div>
-                  ) : (
-                    <button
-                      className={`w-full py-3 rounded-2xl font-extrabold text-xs text-center transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer ${
-                        isSelected
-                          ? "bg-purple-600 hover:bg-purple-700 text-white shadow-purple-500/30"
-                          : plan.isPopular
-                            ? "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/20"
-                            : "bg-slate-900 hover:bg-slate-800 text-white"
-                      }`}
-                      onClick={() => handleSelectPlan(plan)}
-                      type="button"
+                      Commencer gratuitement
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </HostLink>
+                  ) : isPaid ? (
+                    <Button
+                      className="min-h-[44px] w-full text-xs font-semibold"
+                      onClick={() => scrollToCheckout(plan.id as PaidPlanSlug)}
+                      size="md"
+                      variant={isHighlighted ? "solid" : "outline"}
                     >
-                      Passer à {plan.name}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
+                      Choisir {plan.name}
+                      <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                    </Button>
+                  ) : null}
                 </div>
 
-                {/* Quotas disponibles */}
-                <div className="pt-4 border-t border-slate-100 space-y-3">
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-purple-100 text-purple-600 mt-0.5">
-                      <Gauge className="w-3.5 h-3.5" />
-                    </div>
+                {/* Caractéristiques */}
+                <ul className="space-y-3 border-t border-zinc-100 pt-4 text-xs">
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
-                        Quota mAI
+                      <p className="font-semibold text-zinc-950">
+                        May (assistante personnelle)
                       </p>
-                      <p className="text-xs text-slate-600 font-medium">
-                        {plan.maiQuota}
-                      </p>
+                      <p className="text-zinc-600">{plan.mayAccess}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-cyan-100 text-cyan-600 mt-0.5">
-                      <Cloud className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Zap aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
-                        Stockage Cloud
+                      <p className="font-semibold text-zinc-950">
+                        Tokens mAI Web
                       </p>
-                      <p className="text-xs text-slate-600 font-medium">
-                        {plan.cloudStorage}
-                      </p>
+                      <p className="text-zinc-600">{plan.maiTokens}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-pink-100 text-pink-600 mt-0.5">
-                      <ImageIcon className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Cloud aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
-                        Quota Images
+                      <p className="font-semibold text-zinc-950">
+                        Stockage cloud
                       </p>
-                      <p className="text-xs text-slate-600 font-medium">
-                        {plan.dailyImages}
-                      </p>
+                      <p className="text-zinc-600">{plan.cloudStorage}</p>
                     </div>
-                  </div>
+                  </li>
 
-                  <div className="flex items-start gap-2.5">
-                    <div className="p-1 rounded-lg bg-indigo-100 text-indigo-600 mt-0.5">
-                      <Volume2 className="w-3.5 h-3.5" />
-                    </div>
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <ImageIcon aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
-                        Quota Audio (TTS)
-                      </p>
-                      <p className="text-xs text-slate-600 font-medium">
-                        {plan.audioTokens}
-                      </p>
+                      <p className="font-semibold text-zinc-950">Images</p>
+                      <p className="text-zinc-600">{plan.dailyImages}</p>
                     </div>
-                  </div>
+                  </li>
+
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Volume2 aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-zinc-950">
+                        Audio (synthèse vocale)
+                      </p>
+                      <p className="text-zinc-600">{plan.audioTokens}</p>
+                    </div>
+                  </li>
+
+                  <li className="flex items-start gap-2.5">
+                    <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                      <Bot aria-hidden="true" className="h-3.5 w-3.5" />
+                    </span>
+                    <div>
+                      <p className="font-semibold text-zinc-950">
+                        Agents personnalisés
+                      </p>
+                      <p className="text-zinc-600">{plan.agentsLabel}</p>
+                    </div>
+                  </li>
 
                   {plan.pluginsMCP && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-amber-100 text-amber-600 mt-0.5">
-                        <Wrench className="w-3.5 h-3.5" />
-                      </div>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                        <Wrench aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
                       <div>
-                        <p className="text-xs font-bold text-slate-900">
-                          Plugins &amp; MCP
+                        <p className="font-semibold text-zinc-950">
+                          Plugins et MCP
                         </p>
-                        <p className="text-xs text-slate-600 font-medium">
-                          {plan.pluginsMCP}
-                        </p>
+                        <p className="text-zinc-600">{plan.pluginsMCP}</p>
                       </div>
-                    </div>
-                  )}
-
-                  {plan.agentsWeb && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-rose-100 text-rose-600 mt-0.5">
-                        <Bot className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-slate-900">
-                          Agents
-                        </p>
-                        <p className="text-xs text-slate-600 font-medium">
-                          {plan.agentsWeb}
-                        </p>
-                      </div>
-                    </div>
+                    </li>
                   )}
 
                   {plan.vibe && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-violet-100 text-violet-600 mt-0.5">
-                        <Users className="w-3.5 h-3.5" />
-                      </div>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                        <Users aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
                       <div>
-                        <p className="text-xs font-bold text-slate-900">Vibe</p>
-                        <p className="text-xs text-slate-600 font-medium">
-                          {plan.vibe}
-                        </p>
+                        <p className="font-semibold text-zinc-950">Vibe</p>
+                        <p className="text-zinc-600">{plan.vibe}</p>
                       </div>
-                    </div>
+                    </li>
                   )}
 
                   {plan.priorityFeatures && (
-                    <div className="flex items-start gap-2.5">
-                      <div className="p-1 rounded-lg bg-orange-100 text-orange-600 mt-0.5">
-                        <Sparkles className="w-3.5 h-3.5" />
-                      </div>
+                    <li className="flex items-start gap-2.5">
+                      <span className="mt-0.5 rounded-lg bg-zinc-100 p-1 text-zinc-900">
+                        <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
                       <div>
-                        <p className="text-xs font-bold text-slate-900">
+                        <p className="font-semibold text-zinc-950">
                           Nouveautés prioritaires
                         </p>
-                        <p className="text-xs text-slate-600 font-medium">
-                          {plan.priorityFeatures}
-                        </p>
+                        <p className="text-zinc-600">{plan.priorityFeatures}</p>
                       </div>
-                    </div>
+                    </li>
                   )}
-                </div>
+                </ul>
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>
 
-      {/* Activation via Code */}
-      <motion.div
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-3xl bg-gradient-to-r from-purple-900 to-indigo-950 p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl"
-        initial={{ opacity: 0, y: 20 }}
-        transition={{ delay: 0.5 }}
-      >
-        <div className="space-y-2 text-center md:text-left">
-          <h2 className="text-2xl font-black tracking-tight">
-            Vous possédez un code de forfait ?
+      {/* Tableau comparatif responsive */}
+      <section aria-labelledby="pricing-comparison-title" className="space-y-4">
+        <div className="space-y-1">
+          <h2
+            className="text-2xl font-bold tracking-tight text-zinc-950"
+            id="pricing-comparison-title"
+          >
+            Comparatif détaillé des quotas
           </h2>
-          <p className="text-purple-200 text-sm max-w-xl">
-            Activez votre code directement ici pour débloquer immédiatement vos
-            nouveaux quotas.
+          <p className="text-sm text-zinc-600">
+            Toutes les limites ci-dessous proviennent directement de la
+            configuration 1.0.0 de la plateforme.
           </p>
         </div>
-        <button
-          className="px-6 py-3.5 rounded-2xl bg-white text-purple-950 font-black text-sm hover:bg-purple-50 transition-all flex items-center gap-2 shadow-lg whitespace-nowrap cursor-pointer"
-          onClick={handleOpenGenericUpgrade}
-          type="button"
-        >
-          <Zap className="w-4 h-4 text-purple-600" />
-          Activer mon code
-        </button>
-      </motion.div>
 
-      <UpgradeCodeDialog
-        code={code}
-        error={codeError}
-        onClose={() => {
-          if (!upgrading) {
-            setUpgradeDialogOpen(false);
-            setTargetPlanId(null);
-          }
-        }}
-        onCodeChange={setCode}
-        onSubmit={handleUpgradeSubmit}
-        open={upgradeDialogOpen}
-        targetPlanName={targetPlanName}
-        upgrading={upgrading}
+        <div className="overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-zinc-200 bg-zinc-50">
+                <th
+                  className="px-4 py-3 font-semibold text-zinc-950"
+                  scope="col"
+                >
+                  Caractéristique
+                </th>
+                {PLANS.map((plan) => (
+                  <th
+                    className={`px-4 py-3 font-semibold text-zinc-950 ${
+                      plan.isRecommended ? "bg-zinc-100" : ""
+                    }`}
+                    key={plan.id}
+                    scope="col"
+                  >
+                    {plan.name}
+                    {plan.isRecommended ? " (Recommandé)" : ""}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-100 text-xs sm:text-sm">
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Tarif mensuel
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50 font-semibold" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.priceDisplay} (
+                    {plan.priceSecondary.replace(" / mois", "")})
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Tokens mAI Web
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {NUMBER_FR.format(TIER_LIMITS[plan.id].chatWeeklyTokens)} /
+                    sem.
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Audio (synthèse vocale)
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {NUMBER_FR.format(TIER_LIMITS[plan.id].speechWeeklyTokens)}{" "}
+                    / sem.
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Génération d&apos;images
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.dailyImages}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Stockage cloud
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.cloudStorage}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  Agents personnalisés
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.agentsLabel}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  mAI Search
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.searchResults}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
+                  May (assistante personnelle)
+                </th>
+                {PLANS.map((plan) => (
+                  <td
+                    className={`px-4 py-3 text-zinc-700 ${
+                      plan.isRecommended ? "bg-zinc-50" : ""
+                    }`}
+                    key={plan.id}
+                  >
+                    {plan.id === "free" ? "Non incluse" : "Incluse"}
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p className="text-sm text-zinc-600">
+          Une question sur les forfaits ou les quotas ? Consultez la foire aux
+          questions sur la page{" "}
+          <Link
+            className="font-semibold text-zinc-950 underline underline-offset-4 hover:text-zinc-700"
+            href="/support"
+          >
+            Assistance
+          </Link>
+          .
+        </p>
+      </section>
+
+      {/* Section Paiement & Facturation (seul moyen de paiement : Code) */}
+      <PricingCheckoutPanel
+        currentTier={currentTier}
+        defaultEmail={user?.email || ""}
+        defaultName={user?.username || ""}
+        defaultPhone={user?.phone || ""}
+        isAuthenticated={isAuthenticated}
+        loginHref="/login?redirectUrl=%2Fsite%2Fpricing"
+        onSelectPlan={setSelectedCheckoutPlan}
+        onSubmitCheckout={handleCheckoutSubmit}
+        selectedPlan={selectedCheckoutPlan}
+        submitting={upgrading}
       />
 
       <DowngradeFreeDialog
-        currentTierName={user?.tier || "actuel"}
+        currentTierName={user?.tier || "Payant"}
         error={downgradeError}
-        onClose={() => {
-          if (!downgrading) {
-            setDowngradeDialogOpen(false);
-          }
-        }}
-        onConfirm={handleConfirmFreeDowngrade}
-        open={downgradeDialogOpen}
+        onClose={() => setDowngradeOpen(false)}
+        onConfirm={handleConfirmDowngradeFree}
+        open={downgradeOpen}
         submitting={downgrading}
       />
-    </main>
+    </div>
   );
 }
 
@@ -647,9 +686,9 @@ export default function PricingPage() {
   return (
     <Suspense
       fallback={
-        <main className="min-h-[100dvh] pt-20 pb-12 px-4 md:px-8 max-w-7xl mx-auto flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-purple-600 border-t-transparent rounded-full animate-spin" />
-        </main>
+        <div className="mx-auto flex min-h-[50vh] max-w-7xl items-center justify-center">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-zinc-950 border-t-transparent" />
+        </div>
       }
     >
       <PricingContent />

@@ -50,6 +50,36 @@ describe("@mdevs/cli postinstall", () => {
     ).toBe(sha)
   })
 
+  test("refuse une installation sans empreinte SHA-256 (fail-closed)", async () => {
+    const tmpRoot = await fsp.mkdtemp(path.join(os.tmpdir(), "mai-cli-fail-closed-"))
+    try {
+      await fsp.writeFile(
+        path.join(tmpRoot, "package.json"),
+        JSON.stringify({ name: "@mdevs/cli", version: "0.9.8" }),
+        "utf8",
+      )
+      let fetched = false
+      const neverFetch = (async () => {
+        fetched = true
+        throw new Error("le téléchargement ne doit jamais démarrer")
+      }) as unknown as typeof fetch
+
+      await expect(
+        installBinary({
+          arch: "x64",
+          directDownloadUrl: "https://example.invalid/mai-cli-linux-x64.tar.gz",
+          fetchFn: neverFetch,
+          pkgDir: tmpRoot,
+          platform: "linux",
+          version: "0.9.8",
+        }),
+      ).rejects.toThrow(/SHA-256/i)
+      expect(fetched).toBe(false)
+    } finally {
+      await fsp.rm(tmpRoot, { force: true, recursive: true })
+    }
+  })
+
   test("télécharge, vérifie le SHA-256 et installe le binaire dans bin/.mai", async () => {
     if (process.platform === "win32") {
       // Le binaire factice POSIX /bin/sh n'est pas exécutable nativement sur win32

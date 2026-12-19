@@ -1,8 +1,8 @@
 import "server-only";
 
 import bcrypt from "bcryptjs";
-import { shouldRequireLoginVerification } from "@/auth-login-verification-policy";
 import { syncAccountState } from "@/lib/auth/account-state";
+import { shouldRequireLoginVerification } from "@/lib/auth/login-verification-policy";
 import {
   createOtpChallengeToken,
   createTotpChallengeToken,
@@ -15,7 +15,7 @@ import {
 } from "@/lib/auth/verification";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { sendVerificationEmail } from "@/lib/site/email";
-import { recordConnectedDevice, signUserToken } from "./session";
+import { signUserToken } from "./session";
 import type { AuthActionResult } from "./types";
 
 /**
@@ -106,8 +106,19 @@ export async function loginUser(params: {
 
   if (!requiresOtp) {
     // Si la 2FA TOTP est activée, aucune session complète n'est émise avant
-    // la validation du challenge TOTP de courte durée.
-    if (await isUserTotpEnabled(user.id)) {
+    // la validation du challenge TOTP de courte durée. Un état illisible est
+    // un refus temporaire (503), jamais un contournement de la 2FA.
+    let totpEnabledWithoutOtp = false;
+    try {
+      totpEnabledWithoutOtp = await isUserTotpEnabled(user.id);
+    } catch {
+      return {
+        code: "service_unavailable",
+        error: "Vérification 2FA indisponible. Réessayez dans un instant.",
+        success: false,
+      };
+    }
+    if (totpEnabledWithoutOtp) {
       const totpChallengeToken = await createTotpChallengeToken({
         email: user.email,
         userId: user.id,
@@ -141,14 +152,6 @@ export async function loginUser(params: {
       { tokenVersion: Number(user.token_version || 0) }
     );
 
-    // La session directe est enregistrée exactement comme celle issue de
-    // l'OTP : sans cela elle serait invisible et impossible à révoquer.
-    await recordConnectedDevice({
-      ip: params.ip || "Inconnue",
-      token,
-      userAgent: params.userAgent || "",
-      userId: user.id,
-    });
     await syncAccountState(user.id, {
       blocked: false,
       tokenVersion: Number(user.token_version || 0),
@@ -250,8 +253,18 @@ export async function verifyLoginUser(params: {
   }
 
   // Si la 2FA TOTP est activée, on exige le second facteur avant toute
-  // émission de session complète.
-  if (await isUserTotpEnabled(user.id)) {
+  // émission de session complète. Un état illisible est un refus temporaire.
+  let totpEnabledAfterPassword = false;
+  try {
+    totpEnabledAfterPassword = await isUserTotpEnabled(user.id);
+  } catch {
+    return {
+      code: "service_unavailable",
+      error: "Vérification 2FA indisponible. Réessayez dans un instant.",
+      success: false,
+    };
+  }
+  if (totpEnabledAfterPassword) {
     const totpChallengeToken = await createTotpChallengeToken({
       email: user.email,
       userId: user.id,
@@ -285,12 +298,6 @@ export async function verifyLoginUser(params: {
     { tokenVersion: Number(user.token_version || 0) }
   );
 
-  await recordConnectedDevice({
-    ip: params.ip || "Inconnue",
-    token,
-    userAgent: params.userAgent || "",
-    userId: user.id,
-  });
   await syncAccountState(user.id, {
     blocked: false,
     tokenVersion: Number(user.token_version || 0),
@@ -364,12 +371,6 @@ export async function completeTotpLoginSession(params: {
     { tokenVersion: Number(user.token_version || 0) }
   );
 
-  await recordConnectedDevice({
-    ip: params.ip || "Inconnue",
-    token,
-    userAgent: params.userAgent || "",
-    userId: user.id,
-  });
   await syncAccountState(user.id, {
     blocked: false,
     tokenVersion: Number(user.token_version || 0),

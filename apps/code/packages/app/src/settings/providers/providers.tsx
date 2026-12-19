@@ -110,7 +110,7 @@ export const SettingsProviders: Component<{
           <div class="flex min-w-0 flex-col gap-1">
             <h2 class="settings-tab-title">Compte mAI &amp; Quota</h2>
             <span class="text-11-regular text-v2-text-text-muted">
-              mAI Code utilise uniquement votre compte mAI souverain.
+              mAICLI utilise uniquement votre compte mAI souverain.
             </span>
           </div>
           <div class="settings-tab-header-actions">{props.headerAction}</div>

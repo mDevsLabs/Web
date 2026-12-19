@@ -243,12 +243,13 @@ export function TotpSecurityCard() {
           <AlertTriangleIcon className="size-4 shrink-0 text-warning mt-0.5" />
           <div>
             <p className="font-medium">
-              Le coffre de secrets n&apos;est pas configuré sur cette instance.
+              La protection de sécurité n&apos;est pas encore activée sur ce
+              service.
             </p>
             <p className="text-muted-foreground mt-0.5">
-              La variable <code>MCP_ENCRYPTION_KEY</code> est requise sur le
-              serveur pour chiffrer les secrets TOTP. L&apos;activation est
-              désactivée tant qu&apos;elle n&apos;est pas renseignée.
+              L&apos;activation de la double authentification est temporairement
+              indisponible tant que la configuration de sécurité n&apos;est pas
+              finalisée par un administrateur.
             </p>
           </div>
         </div>

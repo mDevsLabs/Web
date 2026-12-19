@@ -6,13 +6,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // (historique inaccessible, API en 401, aucun moyen de se déconnecter), et un
 // utilisateur non connecté mais détecté le serait.
 //
-// Durcissement S-06 :
+// Durcissement S-06 + autorité Neon exclusive :
 //  1. Si `MAI_JWT_SECRET` est configuré, une signature invalide ou un jeton
-//     expiré est refusé LOCALEMENT sur-le-champ (0 appel sortant `/usage`,
-//     0 insertion dans `revokedTokens`) afin qu'un flood de jetons forgés ne
-//     sature ni la RAM ni l'API distante.
-//  2. En l'absence de secret local, la validation délègue à l'API distante
-//     avec cache négatif borné sur refus explicite.
+//     expiré est refusé LOCALEMENT sur-le-champ (0 insertion dans `revokedTokens`).
+//  2. Sans secret local ou en mode strict (`resolveMaiSessionStrict`), seule la
+//     base Neon PostgreSQL fait foi : aucun repli HTTP externe ni emprunt des
+//     claims non vérifiés.
 
 // 32 octets minimum : le secret est désormais refusé en deçà (M-07).
 const LOCAL_SECRET = "local-secret-for-tests-at-least-32-bytes";
@@ -118,8 +117,6 @@ function errorResponse(status = 401) {
 }
 
 const BASE_ENV = {
-  // `lib/constants.ts` lit l'URL du backend côté serveur dans MAI_API_URL.
-  MAI_API_URL: "https://mai.test",
   MAI_JWT_AUDIENCE: undefined,
   MAI_JWT_ISSUER: undefined,
   MAI_JWT_SECRET: LOCAL_SECRET,
@@ -161,21 +158,17 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("en mode strict (getMaiUserStrict), l'API émettrice reste l'autorité et son forfait prime sur les claims signés", async () => {
-    const { getMaiUserStrict } = await loadSession(BASE_ENV);
+  it("en mode strict (getMaiUserStrict), échoue fermé (unreachable) sans base Neon ni appel réseau externe", async () => {
+    const { getMaiUserStrict, resolveMaiSessionStrict } =
+      await loadSession(BASE_ENV);
     cookieValue.current = signJwt(claims({ tier: "Plus" }), LOCAL_SECRET);
 
-    const user = await getMaiUserStrict();
-
-    expect(user?.email).toBe("user@example.com");
-    // Le jeton prétend « Plus », l'API répond « Free » : la base/API tranche en mode strict.
-    expect(user?.tier).toBe("Free");
-    expect(
-      fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/usage"))
-    ).toHaveLength(1);
+    expect(await resolveMaiSessionStrict()).toEqual({ status: "unreachable" });
+    expect(await getMaiUserStrict()).toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("refuse localement sans appel /usage ni cache quand la clé locale diverge (S-06)", async () => {
+  it("refuse localement sans appel réseau ni cache quand la clé locale diverge (S-06)", async () => {
     const { getMaiUser, getRevokedTokensCacheSize } =
       await loadSession(BASE_ENV);
     cookieValue.current = signJwt(claims({ tier: "Max" }), BACKEND_SECRET);
@@ -188,7 +181,7 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect(getRevokedTokensCacheSize()).toBe(0);
   });
 
-  it("refuse immédiatement un jeton à signature forgée sans appel /usage ni mise en cache (S-06)", async () => {
+  it("refuse immédiatement un jeton à signature forgée sans appel réseau ni mise en cache (S-06)", async () => {
     const { getMaiUser, getRevokedTokensCacheSize } =
       await loadSession(BASE_ENV);
     cookieValue.current = signJwt(
@@ -204,8 +197,8 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect(getRevokedTokensCacheSize()).toBe(0);
   });
 
-  it("délègue à l'API distante quand aucun secret local n'est configuré (sans emprunter les claims du payload)", async () => {
-    const { getMaiUser } = await loadSession({
+  it("échoue fermé (unreachable) sans appel réseau quand aucun secret local n'est configuré (sans emprunter les claims du payload)", async () => {
+    const { getMaiUser, resolveMaiSession } = await loadSession({
       ...BASE_ENV,
       MAI_JWT_SECRET: undefined,
     });
@@ -214,49 +207,9 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
       BACKEND_SECRET
     );
 
-    const user = await getMaiUser();
-
-    expect(user?.id).toBe("u-1");
-    expect(user?.username).toBe("user");
-    expect(user?.tier).toBe("Free");
-    expect(fetchMock).toHaveBeenCalledWith(
-      "https://mai.test/usage",
-      expect.objectContaining({
-        headers: { Authorization: `Bearer ${cookieValue.current}` },
-      })
-    );
-  });
-
-  it("refuse un jeton que le backend refuse, et mémorise le refus (mode sans secret local)", async () => {
-    const { getMaiUser } = await loadSession({
-      ...BASE_ENV,
-      MAI_JWT_SECRET: undefined,
-    });
-    cookieValue.current = signJwt(claims(), BACKEND_SECRET);
-    fetchMock.mockResolvedValue(errorResponse());
-
+    expect(await resolveMaiSession()).toEqual({ status: "unreachable" });
     expect(await getMaiUser()).toBeNull();
-    const callsAfterFirst = fetchMock.mock.calls.length;
-
-    // Cache négatif : le backend n'est pas réinterrogé à chaque requête.
-    expect(await getMaiUser()).toBeNull();
-    expect(fetchMock.mock.calls).toHaveLength(callsAfterFirst);
-  });
-
-  it("ne mémorise PAS une panne réseau comme un refus (mode sans secret local)", async () => {
-    const { getMaiUser } = await loadSession({
-      ...BASE_ENV,
-      MAI_JWT_SECRET: undefined,
-    });
-    cookieValue.current = signJwt(claims(), BACKEND_SECRET);
-    fetchMock.mockRejectedValue(new Error("ECONNREFUSED"));
-    vi.spyOn(console, "error").mockImplementation(() => {});
-
-    expect(await getMaiUser()).toBeNull();
-
-    // Le réseau revient : la session doit être reconnue sans attendre.
-    fetchMock.mockResolvedValue(okResponse(remoteUser()));
-    expect((await getMaiUser())?.email).toBe("user@example.com");
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("refuse localement un jeton expiré quand le secret local est configuré", async () => {
@@ -269,9 +222,7 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     fetchMock.mockResolvedValue(errorResponse());
 
     expect(await getMaiUser()).toBeNull();
-    expect(
-      fetchMock.mock.calls.filter(([url]) => String(url).endsWith("/usage"))
-    ).toHaveLength(0);
+    expect(fetchMock).not.toHaveBeenCalled();
     expect(getRevokedTokensCacheSize()).toBe(0);
   });
 
@@ -281,25 +232,5 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
 
     expect(await getMaiUser()).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
-  });
-
-  it("trace le motif du repli distant en développement (sans secret local)", async () => {
-    const { getMaiUser } = await loadSession({
-      ...BASE_ENV,
-      MAI_JWT_SECRET: undefined,
-    });
-    cookieValue.current = signJwt(claims(), BACKEND_SECRET);
-
-    await getMaiUser();
-
-    const messages = warn.mock.calls.map((call: unknown[]) => String(call[0]));
-    expect(
-      messages.some(
-        (message: string) =>
-          message.includes("[auth]") && message.includes("API distante")
-      )
-    ).toBe(true);
-    // Jamais de jeton complet dans les journaux.
-    expect(messages.join(" ")).not.toContain(cookieValue.current as string);
   });
 });

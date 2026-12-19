@@ -238,7 +238,7 @@ describe("WebSearchTool registration", () => {
           fields: [
             {
               key: "choice",
-              description: "Allow mAI Code to search the web for up-to-date information?",
+              description: "Allow mAICLI to search the web for up-to-date information?",
               type: "string",
               required: true,
               custom: false,
@@ -465,16 +465,32 @@ describe("WebSearchTool registration", () => {
       const fixture = yield* setup
       const registry = fixture.registry
       const tools = yield* registry.snapshot()
-      yield* fixture.websearch.select(WebSearch.ID.make("exa"))
+      yield* fixture.websearch.transform((editor) =>
+        editor.add({
+          id: WebSearch.ID.make("mai"),
+          name: "mAI Code Web Search",
+          execute: () => Effect.fail(fixture.error),
+        }),
+      )
 
       yield* Effect.forEach(
         [
-          { status: 403, message: "Web search request failed (HTTP 403)" },
-          { status: 429, message: "Web search rate limited (HTTP 429)" },
-          { status: 401, message: "Web search authentication failed (HTTP 401)" },
+          { provider: "exa", status: 402, message: "Web search request failed (HTTP 402)" },
+          {
+            provider: "mai",
+            status: 402,
+            message:
+              "mAI Code Web Search requires payment (HTTP 402). Check workspace credits in Console → Settings → Billing or choose another websearch.provider.",
+          },
+          { provider: "exa", status: 403, message: "Web search request failed (HTTP 403)" },
+          { provider: "exa", status: 429, message: "Web search rate limited (HTTP 429)" },
+          { provider: "exa", status: 401, message: "Web search authentication failed (HTTP 401)" },
+          { provider: "mai", status: 401, message: "Web search authentication failed (HTTP 401)" },
+          { provider: "mai", status: 429, message: "Web search rate limited (HTTP 429)" },
         ],
-        ({ status, message }, index) =>
+        ({ provider, status, message }, index) =>
           Effect.gen(function* () {
+            yield* fixture.websearch.select(WebSearch.ID.make(provider))
             fixture.error = TestWebSearch.httpError(status, undefined, "https://mcp.exa.ai/mcp?exaApiKey=secret")
             const progress: Tool.Metadata[] = []
             const error = yield* tools
@@ -494,8 +510,8 @@ describe("WebSearchTool registration", () => {
             const sessionError = toSessionError(error)
             expect(sessionError).toEqual({ type: "tool.execution", message })
             expect(sessionError.message).not.toContain("secret")
-            expect(error.metadata).toEqual({ provider: "exa" })
-            expect(progress).toEqual([{ provider: "exa" }])
+            expect(error.metadata).toEqual({ provider })
+            expect(progress).toEqual([{ provider }])
           }),
         { discard: true },
       )

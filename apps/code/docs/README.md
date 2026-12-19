@@ -4,7 +4,7 @@
 mAI : un moteur d'agent, un serveur local, une CLI et une TUI, une interface Web
 et une application de bureau. Ce dossier contient tout le code de l'outil.
 
-- **Version** : détectée dynamiquement depuis [`apps/code/package.json`](../package.json) (synchronisée sur les 39 `package.json` via [`scripts/admin-versions.ts`](../../../scripts/admin-versions.ts)).
+- **Version** : détectée dynamiquement depuis [`apps/code/package.json`](../package.json) (synchronisée sur les 38 `package.json` du monorepo via [`scripts/admin-versions.ts`](../../../scripts/admin-versions.ts)).
 - **Provenance** : fork interne d'**OpenCode** `v2.5.1`
   (`anomalyco/opencode`, commit épinglé dans [`UPSTREAM.json`](../UPSTREAM.json)),
   licence **MIT** conservée ([`LICENSE`](../LICENSE),
@@ -27,19 +27,23 @@ synchronisation amont, purge) sont décrites dans
 ## 1. Place dans le dépôt mAI
 
 Le dépôt mAI est une application Next.js (`app/`, `lib/`, `components/`) qui
-porte la plateforme. `apps/code` n'est **pas** un membre de son workspace pnpm :
+porte la plateforme. `apps/code` n'est pas un paquet du workspace pnpm, mais ses
+paquets `apps/code/packages/*` en sont membres (`pnpm-workspace.yaml`) :
 
-| Aspect        | Racine mAI                | `apps/code`                                              |
-| ------------- | ------------------------- | -------------------------------------------------------- |
-| Gestionnaire  | pnpm                      | **Bun 1.4.4** (workspaces `packages/*`)                  |
-| Orchestration | Next.js                   | **Turbo** (`turbo.json`)                                 |
-| Lint / format | Biome (`ultracite`)       | **aucun** : `biome.jsonc` exclut `apps`                  |
-| Tests         | vitest + playwright       | `bun test` + playwright, **par paquet**                  |
-| Base          | PostgreSQL Neon (Drizzle) | **SQLite local** (Drizzle, `packages/core/src/database`) |
+| Aspect        | Racine mAI                | `apps/code`                                                                                         |
+| ------------- | ------------------------- | --------------------------------------------------------------------------------------------------- |
+| Gestionnaire  | pnpm                      | **pnpm** (`apps/code/packages/*` dans le workspace racine) + **Bun 1.4.4** (tests et builds natifs) |
+| Orchestration | Next.js                   | **Turbo** (`turbo.json`)                                                                            |
+| Lint / format | Biome (`ultracite`)       | **Biome local** (`apps/code/biome.jsonc`, `pnpm run check`)                                         |
+| Tests         | vitest + playwright       | `bun test` + playwright, **par paquet**                                                             |
+| Base          | PostgreSQL Neon (Drizzle) | **SQLite local** (Drizzle, `packages/core/src/database`)                                            |
 
-Conséquence pratique : `pnpm check`, `pnpm fix` et `pnpm typecheck` à la racine
-ne vérifient rien ici, et `bun run test` à la racine de `apps/code` échoue
-volontairement. Les commandes utiles sont en §3.
+Conséquence pratique : malgré cette appartenance au workspace, `pnpm check`,
+`pnpm fix` et `pnpm typecheck` à la racine ne couvrent pas `apps/code`
+(exclusions Biome et tsconfig) ; `apps/code` a ses propres commandes
+`pnpm run check`, `pnpm run typecheck` et `pnpm run typecheck:tsc` (ou
+`pnpm check:code` / `pnpm typecheck:code` depuis la racine). `bun run test` à la racine de `apps/code`
+échoue volontairement. Les commandes utiles sont en §3.
 
 Les paquets `@mdevs/icons` et `@mdevs/ui` (design system de la plateforme)
 restent à la racine du dépôt et sont référencés en `file:` par `packages/app`
@@ -87,16 +91,17 @@ et `packages/ui`.
 
 ## 3. Commandes
 
-Toutes se lancent depuis `apps/code`.
+Toutes se lancent depuis `apps/code` (les dépendances viennent du `pnpm install`
+à la racine du dépôt).
 
 ```bash
-bun install                    # installation exacte + fix-node-pty
+pnpm run check                 # Biome (apps/code/biome.jsonc)
+pnpm run typecheck             # turbo typecheck, 3 en parallèle
+pnpm run typecheck:tsc         # même périmètre avec tsc
 bun run dev                    # CLI/TUI depuis les sources
 bun run dev:web                # interface Web (Vite)
 bun run dev:desktop            # application Electron
 bun run dev:vite               # hôte Vite de l'interface (conditions navigateur)
-bun run typecheck              # turbo typecheck, 3 en parallèle
-bun run typecheck:tsc          # même périmètre avec tsc
 ```
 
 Interface locale, deux processus :
@@ -130,7 +135,7 @@ Génération (voir `../AGENTS.md` §10) : `bun run generate` dans `packages/clie
 
 ## 4. Les paquets
 
-Vingt-neuf paquets, tous en `@mdevs/mai-*`. Chaque paquet a sa fiche dans
+Vingt-neuf paquets : 28 `@mdevs/mai-*` et `@mdevs/cli`. Chaque paquet a sa fiche dans
 [`packages/`](packages/README.md) (rôle, structure de `src/`, commandes,
 pièges) ; la carte structurelle est dans [`ARBORESCENCE.md`](ARBORESCENCE.md).
 Les liens ci-dessous ne sont qu'un index par famille.
@@ -157,15 +162,15 @@ Les liens ci-dessous ne sont qu'un index par famille.
 
 ## 5. Authentification, modèles et quota
 
-| Élément     | Valeur                                                                                                                                                 |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Base d'API  | `https://mai-officiel.vercel.app/api/code` (surcharge : `MAI_CODE_API_BASE`, `MAI_API_BASE`, `MAI_API_URL`)                                            |
-| Surface v1  | `<base>/v1` : `chat/completions`, `responses`, `models`                                                                                                |
-| Jetons      | OTP email/TOTP, puis JWT de session dans `MAI_SESSION_TOKEN` ou le fichier de passation                                                                |
-| Stockage    | Fichier `0600` (données utilisateur) ; jamais dans la configuration suivie                                                                             |
-| Modèles     | `GET /v1/models` une fois connecté (repli local `mai-2`, `mai-2-mini`, `mai-2.5-omni` si réseau indisponible en session) ; aucun modèle hors connexion |
-| Quota       | Hebdomadaire, compté **serveur** ; le client lit `GET /usage`                                                                                          |
-| Mise à jour | `/update` (interface), `mai upgrade` / `mai update` (CLI), releases `mDevsLabs/Web`                                                                    |
+| Élément     | Valeur                                                                                                                                                                     |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base d'API  | `https://mai-officiel.vercel.app/api/code` (surcharge : `MAI_CODE_API_BASE`, `MAI_API_BASE`, `MAI_API_URL`)                                                                |
+| Surface v1  | `<base>/v1` : `chat/completions`, `models`                                                                                                                                 |
+| Jetons      | OTP email/TOTP, puis JWT de session dans `MAI_SESSION_TOKEN` ou le fichier de passation                                                                                    |
+| Stockage    | Fichier `0600` (données utilisateur) ; jamais dans la configuration suivie                                                                                                 |
+| Modèles     | `GET /v1/models` une fois connecté (repli local mAI-3 `mai-3-omni`, `mai-3-omni-oss` et alias historiques si réseau indisponible en session) ; aucun modèle hors connexion |
+| Quota       | Hebdomadaire, compté **serveur** ; le client lit `GET /usage`                                                                                                              |
+| Mise à jour | `/update` (interface), `mai upgrade` / `mai update` (CLI), releases `mDevsLabs/Web`                                                                                        |
 
 La politique de configuration refuse tout fournisseur autre que `mai`
 (`provider.use : deny *`, `allow mai`) : un greffon qui ajoute un fournisseur

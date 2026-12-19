@@ -14,8 +14,12 @@ export { icon } from '../ui/icons.ts';
 
 import type { UI } from '../ui.ts';
 function visibleForRadar(a:HUDData['actors'][number],p:HUDData['player'],d:HUDData){return visible({x:p.x,y:p.y+1.6,z:p.z},{x:a.x,y:a.y+1.6,z:a.z},d.map.props);}
-export function profileMarkup(this:UI):string{const r=rankFor(this.profile.xp),callsign=this.settings.callsign||'OPÉRATEUR',initial=escape(callsign.trim().charAt(0).toUpperCase()||'O'),avatar=this.settings.avatarUrl?`<img src="${escape(this.settings.avatarUrl)}" alt="" class="profile-avatar-img" />`:`<span class="profile-avatar-initial">${initial}</span>`;return `<div class="profile-mark">${avatar}</div><div><b>${escape(callsign)}</b><span>${r.name} <i>·</i> NIVEAU ${r.level}</span></div><div class="profile-level">${r.level.toString().padStart(2,'0')}</div>`;}
+export function profileMarkup(this:UI):string{const r=rankFor(this.profile.xp),callsign=this.settings.callsign||'OPÉRATEUR',initial=escape(callsign.trim().charAt(0).toUpperCase()||'O'),avatar=this.settings.avatarUrl?`<img src="${escape(this.settings.avatarUrl)}" alt="" class="profile-avatar-img" decoding="async" referrerpolicy="no-referrer" />`:`<span class="profile-avatar-initial">${initial}</span>`;return `<div class="profile-mark">${avatar}</div><div><b>${escape(callsign)}</b><span>${r.name} <i>·</i> NIVEAU ${r.level}</span></div><div class="profile-level">${r.level.toString().padStart(2,'0')}</div>`;}
 export function menu(this:UI,preserveScroll=false):void{
+  // BL-78 : mémorise l'élément focalisé pour restaurer le focus clavier après mise à jour.
+  const activeEl=typeof document!=='undefined'?document.activeElement as HTMLElement|null:null;
+  const prevFocusNav=activeEl&&this.app.contains(activeEl)?activeEl.dataset?.nav:undefined;
+  const prevFocusId=activeEl&&this.app.contains(activeEl)?activeEl.id:undefined;
   const prevScroller=this.app.querySelector<HTMLElement>('#menu-scroll')??this.app;
   const prevScroll=preserveScroll?prevScroller.scrollTop:0;
   this.bindingCapture?.abort();this.bindingCapture=null;this.touchControls?.dispose();this.touchControls=null;this.hudRefs={};this.state='menu';
@@ -49,6 +53,8 @@ export function menu(this:UI,preserveScroll=false):void{
     <div id="notice" class="notice" role="status"></div>`;
   this.bindMenu();
   if(preserveScroll&&prevScroll>0){const nextScroller=this.app.querySelector<HTMLElement>('#menu-scroll')??this.app;nextScroller.scrollTop=prevScroll;}
+  if(prevFocusNav){this.app.querySelector<HTMLElement>(`[data-nav="${prevFocusNav}"]`)?.focus({preventScroll:true});}
+  else if(prevFocusId){this.app.querySelector<HTMLElement>(`#${prevFocusId}`)?.focus({preventScroll:true});}
 }
 export function content(this:UI):string{
   if(this.screen==='shop')return pageMarkup(this,'shop');

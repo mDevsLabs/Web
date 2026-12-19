@@ -65,6 +65,10 @@ export const FREE_VEHICLES = ['citadine'];
 export const FREE_SKINS = [['factory', 1], ['arctic', 1], ['ember', 4], ['night', 8]];
 export const integer = value => Number.isFinite(value) ? Math.min(10000000, Math.max(0, Math.floor(value))) : 0;
 
+const MAX_REMOTE_TEXT = 160;
+const MAX_REMOTE_ID = 64;
+const MAX_REMOTE_PRICE = 1_000_000;
+
 /** Fusionne dans `SHOP_ITEMS` les articles dynamiques reçus de `/api/blackline/shop` (Neon). */
 export function mergeRemoteShopItems(remoteItems) {
   if (!Array.isArray(remoteItems)) return 0;
@@ -72,21 +76,23 @@ export function mergeRemoteShopItems(remoteItems) {
   const validKinds = new Set(['weapon', 'shot', 'kill', 'skin', 'outfit', 'vehicle', 'boost']);
   for (const raw of remoteItems) {
     if (!raw || typeof raw !== 'object') continue;
-    const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+    const id = typeof raw.id === 'string' ? raw.id.trim().slice(0, MAX_REMOTE_ID) : '';
     const kind = typeof raw.kind === 'string' ? raw.kind.trim() : '';
-    const target = typeof raw.target === 'string' ? raw.target.trim() : '';
-    const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+    const target = typeof raw.target === 'string' ? raw.target.trim().slice(0, MAX_REMOTE_ID) : '';
+    const name = typeof raw.name === 'string' ? raw.name.trim().slice(0, MAX_REMOTE_TEXT) : '';
     if (!id || !validKinds.has(kind) || !target || !name) continue;
+    const rawPrice = Number(raw.price);
+    const price = Number.isFinite(rawPrice) ? Math.min(MAX_REMOTE_PRICE, Math.max(0, Math.floor(rawPrice))) : 0;
     const next = {
       id,
       kind,
       target,
       name,
-      subtitle: typeof raw.subtitle === 'string' && raw.subtitle.trim() ? raw.subtitle.trim() : kind.toUpperCase(),
-      price: integer(raw.price),
-      rarity: typeof raw.rarity === 'string' && raw.rarity.trim() ? raw.rarity.trim() : 'STANDARD',
+      subtitle: typeof raw.subtitle === 'string' && raw.subtitle.trim() ? raw.subtitle.trim().slice(0, 64) : kind.toUpperCase(),
+      price,
+      rarity: typeof raw.rarity === 'string' && raw.rarity.trim() ? raw.rarity.trim().slice(0, 32) : 'STANDARD',
       color: typeof raw.color === 'string' && /^#[0-9a-f]{6}$/i.test(raw.color) ? raw.color : '#52e6c8',
-      description: typeof raw.description === 'string' ? raw.description.trim() : '',
+      description: typeof raw.description === 'string' ? raw.description.trim().slice(0, 320) : '',
     };
     const idx = SHOP_ITEMS.findIndex(s => s.id === id);
     if (idx >= 0) {
@@ -108,19 +114,33 @@ export function paidPrice(item, price) {
   return Math.min(max, Math.max(min, Math.round(price)));
 }
 const recordedPaid = input => input.paid && typeof input.paid === 'object' && !Array.isArray(input.paid) ? input.paid : {};
-const grantedIds = input => new Set(Array.isArray(input.granted) ? input.granted.filter(id => SHOP_ITEMS.some(s => s.id === id)) : []);
+const grantedIds = input => new Set(Array.isArray(input.granted) ? input.granted.filter(id => typeof id === 'string' && id.length > 0 && id.length <= MAX_REMOTE_ID) : []);
 
+/**
+ * Normalise une collection persistée sans jamais confisquer :
+ *  - BL-01 : un ID inconnu (article boutique distant non encore synchronisé) reste préservé ;
+ *  - BL-05 : un article déjà acheté reste acquis même après une hausse de prix ultérieure.
+ */
 export function normalizeCollection(value, xp = 0, bwBonus = 0, passSpent = 0) {
   const input = value && typeof value === 'object' ? value : {}, purchases = [], paid = {}, recorded = recordedPaid(input), granted = grantedIds(input);
   let left = Math.max(0, STARTING_BW + Math.floor(integer(xp) / XP_PER_BW) + integer(bwBonus) - integer(passSpent));
   for (const id of Array.isArray(input.purchases) ? input.purchases : []) {
+    if (typeof id !== 'string' || id.length === 0 || id.length > MAX_REMOTE_ID || purchases.includes(id)) continue;
     const item = SHOP_ITEMS.find(s => s.id === id);
-    if (!item || purchases.includes(id)) continue;
-    const cost = granted.has(id) ? 0 : Object.hasOwn(recorded, id) ? paidPrice(item, recorded[id]) : item.price;
-    if (cost > left) continue;
+    if (!item) {
+      // Article distant pas encore chargé dans SHOP_ITEMS : on préserve l'achat et son prix mémorisé.
+      purchases.push(id);
+      if (Object.hasOwn(recorded, id) && Number.isFinite(recorded[id])) {
+        paid[id] = Math.min(MAX_REMOTE_PRICE, Math.max(0, Math.round(recorded[id])));
+      }
+      continue;
+    }
+    const hasRecorded = Object.hasOwn(recorded, id);
+    const cost = granted.has(id) ? 0 : hasRecorded ? paidPrice(item, recorded[id]) : item.price;
     purchases.push(id);
-    left -= cost;
-    if (cost !== item.price) paid[id] = cost;
+    left = Math.max(0, left - cost);
+    if (granted.has(id)) paid[id] = 0;
+    else if (hasRecorded) paid[id] = cost;
   }
   const owns = (kind, target) => SHOP_ITEMS.some(s => s.kind === kind && s.target === target && purchases.includes(s.id));
   const result = { purchases, shot: owns('shot', input.shot) ? input.shot : 'standard', kill: owns('kill', input.kill) ? input.kill : 'none' };
@@ -214,7 +234,7 @@ export function purchase(profile, id, price) {
     return { ok: true, message: `${item.name} activé !`, boostTarget: item.target };
   }
   collection.purchases.push(id);
-  if (cost !== item.price) collection.paid = { ...collection.paid, [id]: cost };
+  collection.paid = { ...collection.paid, [id]: cost };
   profile.collection = collection;
   return { ok: true, message: `${item.name} ajouté à votre collection.` };
 }

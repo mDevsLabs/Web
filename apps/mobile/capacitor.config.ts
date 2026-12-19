@@ -24,6 +24,7 @@ const config: CapacitorConfig = {
   // Charge directement le site – pas de serveur local nécessaire
   // En mode natif, Capacitor utilisera server.url comme WebView source
   server: {
+    allowNavigation: ["mai-officiel.vercel.app"],
     androidScheme: "https",
     cleartext: false,
     iosScheme: "capacitor",

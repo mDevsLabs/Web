@@ -1,5 +1,6 @@
 import { getNewsArticles } from "@/lib/news";
 import { HeroSection } from "@/components/home/hero-section";
+import { MayShowcase } from "@/components/home/may-showcase";
 import { ModelsShowcase } from "@/components/home/models-showcase";
 import { NewsAndUpdates } from "@/components/home/news-and-updates";
 import { CommunitySection } from "@/components/home/community-section";
@@ -14,6 +15,9 @@ export default async function Home() {
 
       {/* 2. Showcase des Modèles Phares (mAI-2 & mAI-1.5) */}
       <ModelsShowcase />
+
+      {/* 2b. Présentation de May */}
+      <MayShowcase />
 
       {/* 3. Activité Récente */}
       <NewsAndUpdates news={news} />

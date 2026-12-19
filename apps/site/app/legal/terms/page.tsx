@@ -21,13 +21,13 @@ export default function TermsPage() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl p-8 md:p-12 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]"
       >
-        <div className="inline-flex items-center justify-center p-4 mb-6 rounded-full bg-purple-100 text-purple-600">
+        <div className="inline-flex items-center justify-center p-4 mb-6 rounded-full bg-zinc-100 text-zinc-900">
           <Scale className="w-8 h-8" />
         </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900 mb-6">
           Conditions Générales <br className="hidden sm:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-blue-500 to-emerald-500">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-zinc-700 to-zinc-700">
             d'Utilisation
           </span>{" "}
           <ScrollText className="inline w-4 h-4 align-middle" />
@@ -39,16 +39,16 @@ export default function TermsPage() {
 
         {/* Bannière récapitulative des piliers */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 text-xs">
-          <div className="p-3.5 bg-purple-50 rounded-2xl border border-purple-200/80 text-purple-950 font-medium flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-purple-600 shrink-0" />
+          <div className="p-3.5 bg-zinc-50 rounded-2xl border border-zinc-200/80 text-zinc-950 font-medium flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-zinc-900 shrink-0" />
             <span>Consentement éclairé et adhésion obligatoire aux CGU</span>
           </div>
-          <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200/80 text-emerald-950 font-medium flex items-center gap-2.5">
-            <Globe className="w-5 h-5 text-emerald-600 shrink-0" />
+          <div className="p-3.5 bg-zinc-50 rounded-2xl border border-zinc-200/80 text-zinc-950 font-medium flex items-center gap-2.5">
+            <Globe className="w-5 h-5 text-zinc-900 shrink-0" />
             <span>Données en UE / Fichiers aux USA</span>
           </div>
-          <div className="p-3.5 bg-blue-50 rounded-2xl border border-blue-200/80 text-blue-950 font-medium flex items-center gap-2.5">
-            <Cpu className="w-5 h-5 text-blue-600 shrink-0" />
+          <div className="p-3.5 bg-zinc-50 rounded-2xl border border-zinc-200/80 text-zinc-950 font-medium flex items-center gap-2.5">
+            <Cpu className="w-5 h-5 text-zinc-900 shrink-0" />
             <span>ZDR Priorisée &amp; Zéro Réentraînement IA</span>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function TermsPage() {
           {/* Section 1 : Acceptation des Conditions */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-purple-500" />
+              <CheckCircle2 className="w-5 h-5 text-zinc-700" />
               1. Acceptation des Conditions &amp; Création de Compte
             </h2>
             <p className="leading-relaxed font-light">
@@ -68,7 +68,7 @@ export default function TermsPage() {
           {/* Section 2 : Stockage et Traitement dans l'Union Européenne et USA */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Globe className="w-5 h-5 text-emerald-600" />
+              <Globe className="w-5 h-5 text-zinc-900" />
               2. Hébergement des Données (UE) &amp; Stockage des Fichiers (USA)
             </h2>
             <p className="leading-relaxed font-light">
@@ -93,11 +93,11 @@ export default function TermsPage() {
           {/* Section 3 : Utilisation des Clés API, Quotas & ZDR */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Key className="w-5 h-5 text-blue-500" />
+              <Key className="w-5 h-5 text-zinc-700" />
               3. Utilisation de l&apos;API mAI, Clés d&apos;Accès &amp; Priorité Zero Data Retention (ZDR)
             </h2>
             <p className="leading-relaxed font-light">
-              <strong>Clés API Sécurisées</strong> : Chaque clé API (format <code className="bg-purple-50 px-1.5 py-0.5 rounded text-purple-700 font-mono text-xs">mp-...</code>) est strictement confidentielle. Vous êtes juridiquement responsable de l&apos;ensemble des requêtes effectuées avec vos identifiants d&apos;API. En cas de compromission, vous devez révoquer votre clé immédiatement depuis votre espace client.
+              <strong>Clés API Sécurisées</strong> : Chaque clé API (format <code className="bg-zinc-50 px-1.5 py-0.5 rounded text-zinc-800 font-mono text-xs">mp-...</code>) est strictement confidentielle. Vous êtes juridiquement responsable de l&apos;ensemble des requêtes effectuées avec vos identifiants d&apos;API. En cas de compromission, vous devez révoquer votre clé immédiatement depuis votre espace client.
             </p>
 
             <div className="space-y-3 pt-2">
@@ -105,17 +105,17 @@ export default function TermsPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 bg-white/70 rounded-2xl border border-slate-200">
                   <span className="font-bold text-slate-900 block">Compte Free (Gratuit)</span>
-                  <span className="text-slate-600 mt-1 block">1 000 requêtes / mois. Les appels à l&apos;API <code className="bg-slate-100 px-1 rounded font-mono text-[11px]">/v1/chat/completions</code> sont autorisés sur les modèles gratuits <code className="text-purple-600 font-bold">:free</code> et les modèles Flux pour les images.</span>
+                  <span className="text-slate-600 mt-1 block">1 000 requêtes / mois. Les appels à l&apos;API <code className="bg-slate-100 px-1 rounded font-mono text-[11px]">/v1/chat/completions</code> sont autorisés sur les modèles gratuits <code className="text-zinc-900 font-bold">:free</code> et les modèles Flux pour les images.</span>
                 </div>
                 <div className="p-3 bg-white/70 rounded-2xl border border-slate-200">
-                  <span className="font-bold text-purple-700 block">Comptes Plus, Pro &amp; Max</span>
+                  <span className="font-bold text-zinc-800 block">Comptes Plus, Pro &amp; Max</span>
                   <span className="text-slate-600 mt-1 block">Accès complet à tous les modèles (locaux mAI et modèles Cloud partenaires) dans la limite des quotas alloués (5 000, 25 000 et 100 000 requêtes/mois). Débits prioritaires et bande passante dédiée.</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-purple-50/60 border border-purple-200 text-slate-700 text-xs space-y-1.5 font-light">
-              <strong className="text-purple-900 block font-bold"><Lock className="inline w-4 h-4 align-middle" /> Priorité Zero Data Retention (ZDR) sur l&apos;IA :</strong>
+            <div className="p-4 rounded-2xl bg-zinc-50/60 border border-zinc-200 text-slate-700 text-xs space-y-1.5 font-light">
+              <strong className="text-zinc-900 block font-bold"><Lock className="inline w-4 h-4 align-middle" /> Priorité Zero Data Retention (ZDR) sur l&apos;IA :</strong>
               <p>
                 mDevsLabs priorise et garantit une politique absolue de <strong>Zero Data Retention (ZDR)</strong> : vos invites (prompts), documents injectés et résultats générés via l&apos;API mAI sont traités en mémoire volatile éphémère et <strong>ne sont jamais stockés de manière persistante ni utilisés pour réentraîner des modèles d&apos;intelligence artificielle</strong>. Vos données restent votre propriété exclusive.
               </p>
@@ -143,7 +143,7 @@ export default function TermsPage() {
           {/* Section 5 : Propriété Intellectuelle */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <FileText className="w-5 h-5 text-blue-500" />
+              <FileText className="w-5 h-5 text-zinc-700" />
               5. Propriété Intellectuelle &amp; Données Générées
             </h2>
             <p className="leading-relaxed font-light text-sm">
@@ -157,7 +157,7 @@ export default function TermsPage() {
           {/* Section 6 : Disponibilité & Garantie */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Zap className="w-5 h-5 text-emerald-500" />
+              <Zap className="w-5 h-5 text-zinc-700" />
               6. Disponibilité des Services &amp; Responsabilité
             </h2>
             <p className="leading-relaxed font-light text-sm">
@@ -169,17 +169,17 @@ export default function TermsPage() {
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
               <Ban className="w-5 h-5 text-red-500" />
-              7. Suspension et Résiliation
+              7. Suspension, Résiliation et Mode May
             </h2>
             <p className="leading-relaxed font-light text-sm">
-              Vous pouvez résilier votre compte mAI à tout moment via les paramètres de votre profil. mDevsLabs se réserve le droit de révoquer immédiatement une clé API ou de suspendre un compte en cas d'abus caractérisé, de non-respect des présentes CGU ou d'activité présentant un risque pour la sécurité de l'infrastructure.
+              Vous pouvez résilier votre compte mAI à tout moment via les paramètres de votre profil. mDevsLabs se réserve le droit de révoquer immédiatement une clé API ou de suspendre un compte en cas d'abus caractérisé, de non-respect des présentes CGU ou d'activité présentant un risque pour la sécurité de l'infrastructure. Concernant le mode <strong>May</strong> (réservé aux forfaits Plus, Pro et Max sans exception Free), un retour au forfait Free entraîne un gel immédiat de May avec conservation en lecture et export pendant 30 jours, suivi de la suppression définitive des données May et des souvenirs d'origine May. L'ordinateur de May utilise un conteneur isolé par utilisateur sur une machine virtuelle partagée de 20 Go hébergée par <strong>Instabox</strong> (espace temporaire de 1 Go, expiration 7 jours des fichiers et du journal, navigation publique sans connexion de compte ni exécutables) et est supprimé immédiatement en cas de retour au forfait Free.
             </p>
           </section>
 
           {/* Section 8 : Droit Applicable & Modifications */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Scale className="w-5 h-5 text-purple-500" />
+              <Scale className="w-5 h-5 text-zinc-700" />
               8. Modification des CGU &amp; Juridiction Compétente
             </h2>
             <p className="leading-relaxed font-light text-sm">

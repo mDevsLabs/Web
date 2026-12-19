@@ -2,8 +2,10 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { expect } from "bun:test"
 import { Voice } from "@mdevs/mai-core/voice"
-import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
+import { makeGlobalNode, makeLocationNode } from "@mdevs/mai-util/effect/app-node"
+import { httpClient } from "@mdevs/mai-util/effect/app-node-platform"
 import { Effect, Layer } from "effect"
+import { HttpClient, HttpClientResponse } from "effect/http"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerFetch } from "../src/fetch"
@@ -167,4 +169,148 @@ it.live("routes experimental voice models and session endpoints", () =>
     expect((yield* post({ model: "invalid", transport: { type: "websocket" } })).status).toBe(400)
     expect((yield* post({ model: "unavailable", transport: { type: "websocket" } })).status).toBe(503)
   }),
+)
+
+const liveModelConfig = JSON.stringify({
+  providers: {
+    mai: {
+      models: {
+        "jeff-live": {
+          name: "Jeff Live",
+          type: "realtime",
+          family: "gpt-live",
+          realtime: { protocol: "openai-live", transports: ["webrtc"] },
+          settings: { baseURL: "https://mai-officiel.vercel.app/inference/openai/v1" },
+          capabilities: { tools: true, input: ["text", "audio"], output: ["text", "audio"] },
+        },
+      },
+    },
+  },
+})
+
+const waitForVoiceModel = (
+  handler: (request: Request) => Promise<Response>,
+  model: string,
+  headers?: Record<string, string>,
+) =>
+  Effect.gen(function* () {
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const res = yield* Effect.promise(() =>
+        handler(new Request("http://mai.local/api/experimental/voice/models", { headers })),
+      )
+      const body = (yield* Effect.promise(() => res.json())) as {
+        data?: {
+          default?: string
+          models?: Array<{
+            model: string
+            name: string
+            available: boolean
+            engine: string
+            provider: string
+            transports: string[]
+          }>
+        }
+      }
+      const match = body.data?.models?.find((item) => item.model === model)
+      if (match?.available) return { default: body.data?.default, match }
+      yield* Effect.sleep("50 millis")
+    }
+    return undefined
+  })
+
+const mockConsoleHttp = (consoleConfig: unknown) =>
+  httpClient.replace(
+    makeGlobalNode({
+      service: HttpClient.HttpClient,
+      layer: Layer.succeed(
+        HttpClient.HttpClient,
+        HttpClient.make((request) =>
+          Effect.succeed(
+            HttpClientResponse.fromWeb(
+              request,
+              new URL(request.url).pathname.endsWith("/api/v2/config")
+                ? Response.json(consoleConfig)
+                : new Response("Not found", { status: 404 }),
+            ),
+          ),
+        ),
+      ),
+      deps: [],
+    }),
+  )
+
+it.live(
+  "discovers private realtime models from Console config with empty user overrides and from project config via directory header",
+  () =>
+    Effect.gen(function* () {
+      const prevMaiCode = process.env.MAI_CODE_API_KEY
+      const prevOpenai = process.env.OPENAI_API_KEY
+      process.env.MAI_CODE_API_KEY = "test-mai-key"
+      process.env.OPENAI_API_KEY = "test-openai-key"
+      yield* Effect.addFinalizer(() =>
+        Effect.sync(() => {
+          if (prevMaiCode === undefined) delete process.env.MAI_CODE_API_KEY
+          else process.env.MAI_CODE_API_KEY = prevMaiCode
+          if (prevOpenai === undefined) delete process.env.OPENAI_API_KEY
+          else process.env.OPENAI_API_KEY = prevOpenai
+        }),
+      )
+
+      // 1. Console /api/v2/config supplies realtime metadata; user global config and project overrides are both empty.
+      const tmpConsole = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("mai-voice-console-")))
+      const emptyGlobalConsole = path.join(tmpConsole.path, "global")
+      yield* Effect.promise(() => fs.mkdir(emptyGlobalConsole, { recursive: true }))
+      const consoleHandler = yield* ServerFetch.make(
+        {
+          database: { path: ":memory:" },
+          config: { directory: emptyGlobalConsole },
+          fs: { filewatcher: false },
+          models: { fetch: false },
+        },
+        { overrides: [mockConsoleHttp(JSON.parse(liveModelConfig))] },
+      )
+      const fromConsole = yield* waitForVoiceModel(consoleHandler, "mai/jeff-live")
+      expect(fromConsole).toEqual({
+        default: "mai/jeff-live",
+        match: {
+          model: "mai/jeff-live",
+          name: "Jeff Live",
+          engine: "openai-live",
+          provider: "mai",
+          transports: ["webrtc"],
+          available: true,
+        },
+      })
+
+      // 2. Console and global config have no realtime models; project .mai/mai.json defines one.
+      const tmpProject = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("mai-voice-project-")))
+      const emptyGlobal = path.join(tmpProject.path, "global")
+      const workspace = path.join(tmpProject.path, "workspace")
+      yield* Effect.promise(() => fs.mkdir(emptyGlobal, { recursive: true }))
+      yield* Effect.promise(() => fs.mkdir(path.join(workspace, ".mai"), { recursive: true }))
+      yield* Effect.promise(() => fs.writeFile(path.join(workspace, ".mai", "mai.json"), liveModelConfig))
+      const projectHandler = yield* ServerFetch.make(
+        {
+          database: { path: ":memory:" },
+          config: { directory: emptyGlobal },
+          fs: { filewatcher: false },
+          models: { fetch: false },
+        },
+        { overrides: [mockConsoleHttp({ providers: {} })] },
+      )
+      const fromProject = yield* waitForVoiceModel(projectHandler, "mai/jeff-live", {
+        "x-mai-directory": encodeURIComponent(workspace),
+      })
+      expect(fromProject).toEqual({
+        default: "mai/jeff-live",
+        match: {
+          model: "mai/jeff-live",
+          name: "Jeff Live",
+          engine: "openai-live",
+          provider: "mai",
+          transports: ["webrtc"],
+          available: true,
+        },
+      })
+    }),
 )

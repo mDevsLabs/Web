@@ -804,7 +804,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 className="flex items-center gap-2 flex-wrap p-2.5 rounded-2xl bg-zinc-950 border border-zinc-800 text-[11px] shrink-0"
                 onClick={(e) => e.stopPropagation()}
               >
-                <FileText className="w-3.5 h-3.5 text-violet-300 shrink-0" />
+                <FileText className="w-3.5 h-3.5 text-zinc-200 shrink-0" />
                 <span className="text-zinc-400 flex-1 min-w-0">
                   Brouillon récupéré{" "}
                   <span className="text-zinc-500">
@@ -876,7 +876,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
                 title="Cliquer ou appuyer sur Tab pour insérer la suite proposée par mAI"
                 type="button"
               >
-                <Wand2 className="w-3 h-3 text-violet-300 shrink-0" />
+                <Wand2 className="w-3 h-3 text-zinc-200 shrink-0" />
                 <span className="text-zinc-400 truncate">
                   Suite suggérée :{" "}
                   <em className="text-zinc-300 not-italic">

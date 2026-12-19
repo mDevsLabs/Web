@@ -1,3 +1,4 @@
+import { access, chmod, copyFile, mkdir } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { Option, Schema } from "effect"
 
@@ -83,7 +84,7 @@ export function nodePtyPackage(target?: string) {
 
 export async function downloadCliToResources(version = CLI_VERSION, dest = windowsify("resources/mai-cli")) {
   throw new Error(
-    `Le téléchargement externe de CLI (@mdevs/cli@${version} -> ${dest}) est désactivé dans mAI Code. Compilez apps/code/packages/cli localement.`,
+    `Le téléchargement externe de CLI (@mdevs/cli@${version} -> ${dest}) est désactivé dans mAICLI. Compilez apps/code/packages/cli localement.`,
   )
 }
 
@@ -94,11 +95,15 @@ export function resolveBuiltCliDir(root: string, cli = getCurrentCli()) {
 }
 
 export async function copyBuiltCliToResources(root: string, dest = windowsify("resources/mai-cli")) {
-  const { exists } = await import("node:fs/promises")
   const candidates = resolveBuiltCliDir(root)
 
   for (const candidate of candidates) {
-    if (await exists(candidate)) {
+    if (
+      await access(candidate).then(
+        () => true,
+        () => false,
+      )
+    ) {
       await copyCliToResources(candidate, dest)
 
       return
@@ -113,6 +118,7 @@ export async function copyBuiltCliToResources(root: string, dest = windowsify("r
 // 200 MB binary on first launch.
 async function copyCliToResources(pkg: string, dest: string) {
   const cli = getCurrentCli()
+  await mkdir(dirname(dest), { recursive: true })
   await copyFile(join(pkg, "bin", cli.os === "win32" ? "mai.exe" : "mai"), dest)
   await prepareCli(dest)
 

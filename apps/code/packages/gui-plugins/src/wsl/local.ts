@@ -13,25 +13,37 @@ export async function buildLocalWslCli(input: { version: string; script: string;
 
   const build = async () => {
     // SAFETY: the repository root package.json always pins packageManager.
-    const packageManager = (
-      JSON.parse(await readFile(join(root, "package.json"), "utf8")) as { packageManager: string }
-    ).packageManager
-
+    const rootPkg = JSON.parse(await readFile(join(root, "package.json"), "utf8")) as { packageManager?: string }
     const target = `linux-${process.arch}`
-    await execFileAsync("bunx", [packageManager, "install", "--os=*", "--cpu=*", "--frozen-lockfile"], {
-      cwd: root,
-      env: process.env,
-      windowsHide: true,
-    })
-    await execFileAsync(
-      "bunx",
-      [packageManager, input.script, "--skip-install", "--skip-web-ui", `--outdir=${directory}`],
-      {
+
+    if (rootPkg.packageManager?.startsWith("bun@")) {
+      await execFileAsync("bunx", [rootPkg.packageManager, "install", "--os=*", "--cpu=*", "--frozen-lockfile"], {
+        cwd: root,
+        env: process.env,
+        windowsHide: true,
+      })
+      await execFileAsync(
+        "bunx",
+        [rootPkg.packageManager, input.script, "--skip-install", "--skip-web-ui", `--outdir=${directory}`],
+        {
+          cwd: root,
+          env: { ...process.env, MAI_CODE_VERSION: input.version, MAI_CODE_TARGET: target },
+          windowsHide: true,
+        },
+      )
+    } else {
+      const workspaceRoot = join(root, "../..")
+      await execFileAsync("pnpm", ["install", "--os=linux", `--cpu=${process.arch}`, "--frozen-lockfile"], {
+        cwd: workspaceRoot,
+        env: process.env,
+        windowsHide: true,
+      })
+      await execFileAsync("bun", ["run", input.script, "--skip-install", "--skip-web-ui", `--outdir=${directory}`], {
         cwd: root,
         env: { ...process.env, MAI_CODE_VERSION: input.version, MAI_CODE_TARGET: target },
         windowsHide: true,
-      },
-    )
+      })
+    }
     await copyFile(join(directory, `cli-${target}`, "bin", "mai"), input.output)
 
     return input.output

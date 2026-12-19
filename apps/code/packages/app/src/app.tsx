@@ -83,7 +83,7 @@ export function AppBaseProviders(
 
   return (
     <MetaProvider>
-      <Title>mAI Code</Title>
+      <Title>mAICLI</Title>
       <Font />
       <ThemeProvider
         onThemeApplied={(mode, scheme) => {

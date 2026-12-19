@@ -3,6 +3,7 @@ import { createEventListener } from "@solid-primitives/event-listener"
 import { useCommand, type CommandOption } from "@/shell/commands/command"
 import { adjacentTabKey } from "@/shell/titlebar/tab-order"
 import { useDialog } from "@mdevs/mai-ui/context/dialog"
+import { APP_SLASH_ALIASES } from "@/composer/client-slash-command"
 import { previewSelectedLines } from "@mdevs/mai-session-ui/pierre/selection-bridge"
 import { useFile, selectionFromLines, type FileSelection } from "@/workspaces/files/model"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -548,6 +549,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       id: "session.new",
       title: language.t("command.session.new"),
       slash: "new",
+      slashAliases: APP_SLASH_ALIASES.new,
       onSelect: (source) => command.trigger("tab.new", source),
     }),
     sessionCommand({
@@ -555,6 +557,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.session.undo"),
       description: language.t("command.session.undo.description"),
       slash: "undo",
+      slashAliases: APP_SLASH_ALIASES.undo,
       disabled: !canUndo(),
       onSelect: undo,
     }),
@@ -563,6 +566,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.session.redo"),
       description: language.t("command.session.redo.description"),
       slash: "redo",
+      slashAliases: APP_SLASH_ALIASES.redo,
       disabled: !canRedo(),
       onSelect: redo,
     }),
@@ -571,6 +575,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.session.compact"),
       description: language.t("command.session.compact.description"),
       slash: "compact",
+      slashAliases: APP_SLASH_ALIASES.compact,
       disabled: !actions.session.identity.params.id || !hasMessages(),
       onSelect: compact,
     }),
@@ -586,6 +591,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.session.fork"),
       description: language.t("command.session.fork.description"),
       slash: "fork",
+      slashAliases: APP_SLASH_ALIASES.fork,
       disabled: !actions.session.identity.params.id || !hasMessages(),
       onSelect: fork,
     }),
@@ -594,6 +600,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       title: language.t("command.session.export"),
       description: language.t("command.session.export.description"),
       slash: "export",
+      slashAliases: APP_SLASH_ALIASES.export,
       disabled:
         !actions.session.identity.params.id ||
         exporter.exporting({ server: server.key, sessionID: actions.session.identity.params.id }),
@@ -633,6 +640,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
         description: language.t("palette.search.placeholder"),
         keybind: "mod+p",
         slash: "open",
+        slashAliases: APP_SLASH_ALIASES.open,
         onSelect: openFile,
       }),
       fileCommand({
@@ -782,6 +790,7 @@ export const useSessionCommands = (actions: SessionCommandContext) => {
       description: language.t("command.mcp.toggle.description"),
       keybind: "mod+;",
       slash: "mcp",
+      slashAliases: APP_SLASH_ALIASES.mcp,
       onSelect: chooseMcp,
     }),
   ]

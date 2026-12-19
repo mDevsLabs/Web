@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { MAI_MODEL_TRAITS, resolveMaiModelTraits } from "@/lib/ai/mai-identity";
 import type { ChatModel } from "@/lib/ai/models";
 import {
   getMemoizedCapabilities,
   resetCapabilitiesCache,
 } from "@/lib/ai/registry/capabilities";
-import { MAI_MODEL_TRAITS, resolveMaiModelTraits } from "@/mai-identity";
 
 describe("traits des alias mAI-2", () => {
   it("déclare les trois efforts du routeur, dans l'ordre du fournisseur", () => {

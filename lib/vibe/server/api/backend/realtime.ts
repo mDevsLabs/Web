@@ -1,8 +1,6 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie adaptée de realtime.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // Optimisations Neon CU-hours : backoff adaptatif, fermeture à 5 min,
 // purge throttlée 1×/min, dm_typing et limite connexions via Redis, zéro DDL.
 // ---------------------------------------------------------------------------
@@ -226,7 +224,8 @@ export async function pushRealtimeEvent(
 const openConnections = new Map<string, number>();
 
 const MAX_CONNECTIONS_PER_USER = 6;
-const MAX_STREAM_DURATION_MS = 300_000; // 5 minutes avant fermeture propre
+// Marge sous maxDuration (300s) pour clore le flux SSE avant le timeout Vercel.
+const MAX_STREAM_DURATION_MS = 240_000;
 const REDIS_CONN_TTL_SECONDS = 360;
 const HEARTBEAT_INTERVAL_MS = 15_000;
 const UNREAD_INTERVAL_MS = 30_000;

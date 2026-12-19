@@ -21,13 +21,13 @@ export default function PrivacyPage() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl p-8 md:p-12 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)]"
       >
-        <div className="inline-flex items-center justify-center p-4 mb-6 rounded-full bg-purple-100 text-purple-600">
+        <div className="inline-flex items-center justify-center p-4 mb-6 rounded-full bg-zinc-100 text-zinc-900">
           <Shield className="w-8 h-8" />
         </div>
 
         <h1 className="text-3xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900 mb-6 break-words">
           Politique de <br className="hidden sm:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-blue-500 to-emerald-500">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-zinc-700 to-zinc-700">
             Confidentialité
           </span>{" "}
           <Shield className="inline w-4 h-4 align-middle" />
@@ -39,30 +39,30 @@ export default function PrivacyPage() {
 
         {/* Badge Résumé de Souveraineté UE & ZDR */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-900">
-            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-emerald-800">
-              <Globe className="w-4 h-4 text-emerald-600" />
+          <div className="p-4 rounded-2xl bg-zinc-700/10 border border-zinc-700/20 text-zinc-900">
+            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-zinc-900">
+              <Globe className="w-4 h-4 text-zinc-900" />
               Données dans l&apos;UE / Fichiers USA
             </div>
-            <p className="text-xs text-emerald-700 leading-relaxed font-light">
+            <p className="text-xs text-zinc-800 leading-relaxed font-light">
               Bases de données, comptes et clés API hébergés dans l&apos;UE (RGPD). Fichiers et stockage d&apos;objets sécurisés aux USA.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-900">
-            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-purple-800">
-              <EyeOff className="w-4 h-4 text-purple-600" />
+          <div className="p-4 rounded-2xl bg-zinc-700/10 border border-zinc-700/20 text-zinc-900">
+            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-zinc-900">
+              <EyeOff className="w-4 h-4 text-zinc-900" />
               Priorité ZDR (Zero Data Retention) <Lock className="inline w-4 h-4 align-middle" />
             </div>
-            <p className="text-xs text-purple-700 leading-relaxed font-light">
+            <p className="text-xs text-zinc-800 leading-relaxed font-light">
               Politique ZDR priorisée: vos prompts et requêtes d&apos;IA ne sont jamais enregistrés ni réutilisés pour l&apos;entraînement.
             </p>
           </div>
-          <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-900">
-            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-blue-800">
-              <Key className="w-4 h-4 text-blue-600" />
+          <div className="p-4 rounded-2xl bg-zinc-700/10 border border-zinc-700/20 text-zinc-900">
+            <div className="flex items-center gap-2 font-bold text-sm mb-1 text-zinc-900">
+              <Key className="w-4 h-4 text-zinc-900" />
               Clés API Sécurisées <Key className="inline w-4 h-4 align-middle" />
             </div>
-            <p className="text-xs text-blue-700 leading-relaxed font-light">
+            <p className="text-xs text-zinc-800 leading-relaxed font-light">
               Génération cryptographique (mp-...), contrôle granulaire des quotas et révocation immédiate.
             </p>
           </div>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           {/* Section 1: Stockage UE & USA */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Globe className="w-5 h-5 text-emerald-600" />
+              <Globe className="w-5 h-5 text-zinc-900" />
               1. Hébergement des Données (Union Européenne) &amp; Stockage Fichiers (États-Unis)
             </h2>
             <p className="leading-relaxed font-light">
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 text-xs">
               <div className="p-4 bg-white/70 rounded-2xl border border-slate-200/90 shadow-sm space-y-1.5">
                 <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <Database className="w-4 h-4 text-emerald-600" />
+                  <Database className="w-4 h-4 text-zinc-900" />
                   Données Structurées &amp; Comptes (Union Européenne)
                 </div>
                 <p className="text-slate-600 leading-relaxed font-light">
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
 
               <div className="p-4 bg-white/70 rounded-2xl border border-slate-200/90 shadow-sm space-y-1.5">
                 <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <HardDrive className="w-4 h-4 text-blue-600" />
+                  <HardDrive className="w-4 h-4 text-zinc-900" />
                   Stockage d&apos;Objets &amp; Fichiers (États-Unis)
                 </div>
                 <p className="text-slate-600 leading-relaxed font-light">
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
 
               <div className="p-4 bg-white/70 rounded-2xl border border-slate-200/90 shadow-sm space-y-1.5">
                 <div className="flex items-center gap-2 font-bold text-slate-900">
-                  <Server className="w-4 h-4 text-purple-600" />
+                  <Server className="w-4 h-4 text-zinc-900" />
                   Passerelles d&apos;API &amp; Routage Sécurisé
                 </div>
                 <p className="text-slate-600 leading-relaxed font-light">
@@ -124,7 +124,7 @@ export default function PrivacyPage() {
           {/* Section 2: Données Collectées & Clés API mAI */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Lock className="w-5 h-5 text-purple-500" />
+              <Lock className="w-5 h-5 text-zinc-700" />
               2. Données Collectées &amp; Clés API mAI
             </h2>
             <p className="leading-relaxed font-light">
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
                 <strong>Données d'Identité &amp; Profil</strong>: Adresse e-mail valide, nom d'utilisateur unique, numéro de téléphone (optionnel), mot de passe sécurisé (haché de manière irréversible) et formule d'abonnement (Free, Plus, Pro, Max).
               </li>
               <li>
-                <strong>Clés API &amp; Authentification</strong>: Les clés secrètes d'API générées (format <code className="bg-purple-50 px-1.5 py-0.5 rounded text-purple-700 font-mono text-xs">mai-...</code> ou <code className="bg-purple-50 px-1.5 py-0.5 rounded text-purple-700 font-mono text-xs">mp-...</code>) sont conservées de façon chiffrée et associées exclusivement à votre identifiant utilisateur. Vous pouvez les révoquer à tout moment.
+                <strong>Clés API &amp; Authentification</strong>: Les clés secrètes d'API générées (format <code className="bg-zinc-50 px-1.5 py-0.5 rounded text-zinc-800 font-mono text-xs">mai-...</code> ou <code className="bg-zinc-50 px-1.5 py-0.5 rounded text-zinc-800 font-mono text-xs">mp-...</code>) sont conservées de façon chiffrée et associées exclusivement à votre identifiant utilisateur. Vous pouvez les révoquer à tout moment.
               </li>
               <li>
                 <strong>Journaux d'Exécution API (<code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-xs">mprojects_api_logs</code>)</strong>: À chaque appel sur nos points de terminaison (<code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-xs">/v1/chat/completions</code>, <code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-xs">/v1/models</code>, <code className="bg-slate-100 px-1 py-0.5 rounded font-mono text-xs">/v1/messages</code>), nous enregistrons uniquement les métadonnées techniques suivantes:
@@ -153,12 +153,12 @@ export default function PrivacyPage() {
           {/* Section 3: Fonctionnement de l'API & Traitement des Requêtes IA (Politique ZDR) */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Cpu className="w-5 h-5 text-blue-500" />
+              <Cpu className="w-5 h-5 text-zinc-700" />
               3. Traitement des Requêtes d&apos;API &amp; Priorité Absolue au ZDR (Zero Data Retention)
             </h2>
-            <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-slate-800 text-sm leading-relaxed space-y-2">
-              <p className="font-bold flex items-center gap-2 text-blue-900">
-                <CheckCircle2 className="w-4 h-4 text-blue-600" />
+            <div className="p-4 rounded-2xl bg-zinc-700/10 border border-zinc-700/20 text-slate-800 text-sm leading-relaxed space-y-2">
+              <p className="font-bold flex items-center gap-2 text-zinc-900">
+                <CheckCircle2 className="w-4 h-4 text-zinc-900" />
                 Politique Prioritaire de Zero Data Retention (ZDR) &amp; Non-Entraînement:
               </p>
               <p className="font-light text-slate-700">
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
           {/* Section 4: Forfaits & Quotas d'Usage API */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Key className="w-5 h-5 text-purple-500" />
+              <Key className="w-5 h-5 text-zinc-700" />
               4. Forfaits, Quotas &amp; Gestion des Débits API
             </h2>
             <p className="leading-relaxed font-light">
@@ -182,18 +182,18 @@ export default function PrivacyPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
               <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
                 <p className="font-bold text-slate-900">Forfait Free (Gratuit)</p>
-                <p className="text-slate-600 mt-1">1 000 requêtes / mois. Accès exclusif aux modèles étiquetés <code className="text-purple-600 font-mono">:free</code>.</p>
+                <p className="text-slate-600 mt-1">1 000 requêtes / mois. Accès exclusif aux modèles étiquetés <code className="text-zinc-900 font-mono">:free</code>.</p>
               </div>
               <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
-                <p className="font-bold text-purple-700">Forfait Plus</p>
+                <p className="font-bold text-zinc-800">Forfait Plus</p>
                 <p className="text-slate-600 mt-1">5 000 requêtes / mois. Accès à tous les modèles Cloud &amp; Locaux mAI.</p>
               </div>
               <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
-                <p className="font-bold text-blue-700">Forfait Pro</p>
+                <p className="font-bold text-zinc-800">Forfait Pro</p>
                 <p className="text-slate-600 mt-1">25 000 requêtes / mois. Priorité de calcul et limites de débit accrues.</p>
               </div>
               <div className="p-3.5 bg-white/70 rounded-2xl border border-slate-200">
-                <p className="font-bold text-emerald-700">Forfait Max</p>
+                <p className="font-bold text-zinc-800">Forfait Max</p>
                 <p className="text-slate-600 mt-1">100 000 requêtes / mois. Quotas ultra-larges et support technique dédié.</p>
               </div>
             </div>
@@ -224,7 +224,7 @@ export default function PrivacyPage() {
           {/* Section 6: Conservation et Sécurité */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <Database className="w-5 h-5 text-emerald-500" />
+              <Database className="w-5 h-5 text-zinc-700" />
               6. Durée de Conservation &amp; Mesures de Sécurité
             </h2>
             <p className="leading-relaxed font-light text-sm">
@@ -235,7 +235,7 @@ export default function PrivacyPage() {
           {/* Section 7: Vos Droits RGPD */}
           <section className="space-y-4">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2.5">
-              <UserCheck className="w-5 h-5 text-purple-500" />
+              <UserCheck className="w-5 h-5 text-zinc-700" />
               7. Vos Droits sous le RGPD
             </h2>
             <p className="leading-relaxed font-light text-sm">
@@ -259,6 +259,35 @@ export default function PrivacyPage() {
                 Pour toute demande relative à vos données, contactez notre équipe via votre espace mAI ou déposez une réclamation auprès de l'autorité compétente (CNIL).
               </div>
             </div>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold text-slate-900">
+              8. Traitement spécifique au mode May
+            </h2>
+            <p className="leading-relaxed font-light text-sm">
+              Le mode May (réservé aux forfaits Plus, Pro et Max) fonctionne
+              exclusivement dans le cloud sur un fil unique privé. La mémoire
+              est partagée entre Chat, Agent, Plan (lecture seule) et May, et
+              reste entièrement consultable, modifiable et supprimable. Les
+              centres d&apos;intérêt déduits indiquent toujours leur message
+              source exact et leur suppression empêche toute redéduction ;
+              aucune donnée sensible (santé, politique, religion, orientation
+              sexuelle, finances personnelles, localisation précise) n&apos;est
+              déduite. Les notifications push May sont limitées aux événements
+              urgents et ne contiennent aucun extrait du fil. Après un retour en
+              Free, May est gelée pendant un délai de grâce de 30 jours (lecture
+              et export maintenus) puis supprimée avec les souvenirs d&apos;origine
+              May. Export complet et réinitialisation indépendante disponibles
+              dans les paramètres May. L&apos;ordinateur de May exécute chaque
+              utilisateur dans un conteneur isolé sur une machine virtuelle
+              partagée de 20 Go exploitée chez le sous-traitant{" "}
+              <strong>Instabox</strong> : l&apos;espace personnel (1 Go
+              maximum, non réservé), les fichiers et le journal d&apos;activité
+              expirent au bout de 7 jours, la navigation reste exclusivement
+              publique (aucun compte tiers ni cookie persistant), et l&apos;espace
+              VM est supprimé immédiatement lors d&apos;un retour au forfait Free.
+            </p>
           </section>
         </div>
       </motion.div>

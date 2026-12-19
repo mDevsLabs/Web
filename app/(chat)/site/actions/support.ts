@@ -14,6 +14,7 @@ import {
   sendSupportTicketUpdateEmail,
 } from "@/lib/site/email";
 import { getSessionIdentityStrict } from "@/lib/site/session-auth";
+import { deleteStorageObject } from "@/lib/storage/private-files";
 import { buildSupportAttachmentDownloadUrl } from "@/lib/storage/private-urls";
 import {
   createSupportService,
@@ -110,6 +111,14 @@ async function getService(): Promise<SupportService | null> {
     adminEmail: getSupportAdminEmail(),
     appUrl: getAppUrl(),
     buildAttachmentUrl: buildSupportAttachmentDownloadUrl,
+    deleteStorageObject: async ({ fileKey, fileUrl }) => {
+      if (fileKey.startsWith("reserving:")) return true;
+      const res = await deleteStorageObject({
+        r2Key: fileKey,
+        url: fileUrl ?? null,
+      });
+      return res.ok;
+    },
     sendCreatedEmail: (params) =>
       sendSupportTicketCreatedEmail({
         appUrl: params.appUrl,

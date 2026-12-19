@@ -29,7 +29,7 @@
   .touch-jump{right:78px;bottom:64px}
   .touch-crouch{right:78px;bottom:4px}
   .touch-weapons{left:12px;bottom:4px;transform:none}
-  .portrait-tip{display:block;position:absolute;top:196px;left:50%;transform:translateX(-50%);width:max-content;font:9px 'Courier New',monospace;color:#dae5c7aa;text-shadow:0 1px 5px #000}
+  .portrait-tip{display:block;position:absolute;top:196px;left:50%;transform:translateX(-50%);width:max-content;font:9px 'Courier New',monospace;color:#dededeaa;text-shadow:0 1px 5px #000}
   .touch-device .scoreboard{top:calc(120px + var(--safe-top));bottom:calc(64px + var(--safe-bottom))}
 }
 @media(max-height:520px) and (orientation:landscape){

@@ -87,12 +87,12 @@ export default function RequestsClient() {
     }
   }, [selectedRoute]);
 
-  const targetValTownUrl = computeRequestTargetUrl(customPath);
+  const targetApiUrl = computeRequestTargetUrl(customPath);
   const generatedCode = buildRequestCode({
     activeCodeTab,
     bodyText,
     customMethod,
-    targetUrl: targetValTownUrl,
+    targetUrl: targetApiUrl,
   });
   // Exécution via l'exécuteur serveur : aucune URL ni clé secrète client.
   const handleExecuteRequest = async () => {
@@ -215,11 +215,11 @@ export default function RequestsClient() {
       <div className="lg:col-span-4 bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm space-y-6">
         <div>
           <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <FolderKanban className="w-5 h-5 text-purple-600" />
+            <FolderKanban className="w-5 h-5 text-zinc-900" />
             Catalogue des Routes API
           </h2>
           <p className="text-xs text-slate-500 mt-1">
-            Sélectionnez une route pour l&apos;exécuter directement sur le serveur Val Town.
+            Sélectionnez une route pour l&apos;exécuter directement sur l&apos;API mAI.
           </p>
         </div>
 
@@ -283,7 +283,7 @@ export default function RequestsClient() {
                           <div className={`text-xs font-bold truncate ${isSelected ? "text-white" : "text-slate-900"}`}>
                             {route.name}
                           </div>
-                          <div className={`text-[11px] font-mono truncate mt-0.5 ${isSelected ? "text-purple-300" : "text-slate-500"}`}>
+                          <div className={`text-[11px] font-mono truncate mt-0.5 ${isSelected ? "text-zinc-300" : "text-slate-500"}`}>
                             {route.path}
                           </div>
                         </div>
@@ -307,7 +307,7 @@ export default function RequestsClient() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black px-2.5 py-1 rounded bg-purple-100 text-purple-800 border border-purple-200">
+                <span className="text-xs font-black px-2.5 py-1 rounded bg-zinc-100 text-zinc-900 border border-zinc-200">
                   {customMethod}
                 </span>
                 <h3 className="text-xl font-bold text-slate-900">{selectedRoute.name}</h3>
@@ -341,16 +341,16 @@ export default function RequestsClient() {
           {/* Endpoint URL Input */}
           <div className="space-y-2">
             <label className="text-xs font-semibold text-slate-700 flex items-center justify-between">
-              <span>Cible de l&apos;appel HTTP (Val Town) :</span>
-              <span className="text-[11px] font-mono text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
-                {targetValTownUrl}
+              <span>Cible de l&apos;appel HTTP :</span>
+              <span className="text-[11px] font-mono text-zinc-900 bg-zinc-50 px-2 py-0.5 rounded">
+                {targetApiUrl}
               </span>
             </label>
             <div className="flex items-center gap-2">
               <select
                 value={customMethod}
                 onChange={(event) => setCustomMethod(event.target.value as ApiRouteMethod)}
-                className="text-xs font-bold bg-slate-100 border border-slate-300 text-slate-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="text-xs font-bold bg-slate-100 border border-slate-300 text-slate-800 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-zinc-700"
               >
                 <option value="GET">GET</option>
                 <option value="POST">POST</option>
@@ -361,7 +361,7 @@ export default function RequestsClient() {
                 type="text"
                 value={customPath}
                 onChange={(e) => setCustomPath(e.target.value)}
-                className="flex-1 font-mono text-xs bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="flex-1 font-mono text-xs bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-zinc-700"
               />
             </div>
           </div>
@@ -377,7 +377,7 @@ export default function RequestsClient() {
                 rows={5}
                 value={bodyText}
                 onChange={(e) => setBodyText(e.target.value)}
-                className="w-full font-mono text-xs bg-slate-900 text-purple-300 border border-slate-800 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full font-mono text-xs bg-slate-900 text-zinc-300 border border-slate-800 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-zinc-700"
                 placeholder='{ "key": "value" }'
               />
             </div>
@@ -388,7 +388,7 @@ export default function RequestsClient() {
             <button
               onClick={handleExecuteRequest}
               disabled={isExecuting}
-              className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 disabled:opacity-50"
+              className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-zinc-900 to-zinc-900 hover:from-zinc-800 hover:to-zinc-800 text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 disabled:opacity-50"
             >
               {isExecuting ? (
                 <>
@@ -398,7 +398,7 @@ export default function RequestsClient() {
               ) : (
                 <>
                   <Play className="w-4 h-4 fill-white" />
-                  <span>Exécuter la requête sur Val Town</span>
+                  <span>Exécuter la requête</span>
                 </>
               )}
             </button>

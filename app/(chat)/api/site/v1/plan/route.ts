@@ -8,6 +8,7 @@ import {
 } from "@/lib/api/error-response";
 import {
   downgradeUserToFree,
+  readBillingProfileForUser,
   redeemUpgradeCodeForUser,
 } from "@/lib/auth/server-auth";
 import {
@@ -18,11 +19,14 @@ import {
 } from "@/lib/auth/session";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkApiRateLimit } from "@/lib/ratelimit";
+import { billingProfileSchema } from "@/lib/site/pricing-checkout";
 
 const planActionSchema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("redeem_code"),
+    billing: billingProfileSchema.optional(),
     code: z.string().trim().min(1, "Saisissez un code.").max(64),
+    paymentMethod: z.literal("code").optional(),
   }),
   z.object({
     action: z.literal("downgrade_free"),
@@ -38,6 +42,38 @@ function isSameOrigin(request: NextRequest): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * GET /api/site/v1/plan : retourne le forfait actuel et le dernier profil de
+ * facturation enregistré sur Neon (pré-remplissage checkout).
+ */
+export async function GET(): Promise<Response> {
+  const token = await getMaiSessionToken();
+  if (!token) {
+    return errorResponse("auth_required", {
+      message: "Connectez-vous pour consulter votre facturation.",
+    });
+  }
+
+  const session = await resolveMaiSessionStrict(token);
+  if (session.status !== "ok") {
+    return errorResponse("auth_required", {
+      message:
+        session.status === "refused"
+          ? "Session invalide ou expirée. Reconnectez-vous."
+          : "Impossible de vérifier votre session pour le moment.",
+      status: session.status === "refused" ? 401 : 503,
+    });
+  }
+
+  const user = session.user;
+  const userId = user.id || user.email;
+  const stored = await readBillingProfileForUser(userId);
+  return NextResponse.json({
+    billingProfile: stored,
+    tier: user.tier || "Free",
+  });
 }
 
 /**
@@ -111,9 +147,9 @@ export async function POST(request: NextRequest): Promise<Response> {
             userId,
           })
         : await redeemUpgradeCodeForUser({
+            billing: body.billing ?? null,
             code: body.code,
             email: user.email,
-            sessionToken: token,
             userId,
           });
 

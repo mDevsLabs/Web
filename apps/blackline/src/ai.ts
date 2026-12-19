@@ -41,8 +41,34 @@ export interface AIContext {
 export function createActor(id:number,name:string,team:Team,weapon:WeaponSpec,player=false):Actor {
   return {id,name,team,weapon,player,x:0,y:0,z:0,vx:0,vz:0,hp:100,armor:0,yaw:0,pitch:0,alive:true,crouch:false,ammo:weapon.mag,reserve:weapon.reserve,reloadTime:0,fireTime:0,respawnTime:0,protectedTime:2.5,shotAge:10,kills:0,deaths:0,assists:0,damageFrom:new Map(),lastDamaged:-99};
 }
+const coverPointsCache = new WeakMap<MapData, Vec2[]>();
+
+function getCoverPoints(map: MapData): Vec2[] {
+  const cached = coverPointsCache.get(map);
+  if (cached) return cached;
+  const points: Vec2[] = [];
+  for (const box of map.props) {
+    if (box.collisionOnly || box.y !== undefined || box.kind === 'barrel') continue;
+    for (const side of [-1, 1]) {
+      const candidates: Vec2[] = [
+        { x: box.x + side * (box.w / 2 + 0.9), z: box.z },
+        { x: box.x, z: box.z + side * (box.d / 2 + 0.9) },
+        { x: box.x + side * (box.w / 2 + 0.85), z: box.z + box.d / 2 + 0.75 },
+        { x: box.x + side * (box.w / 2 + 0.85), z: box.z - box.d / 2 - 0.75 },
+      ];
+      for (const p of candidates) {
+        if (Math.abs(p.x) < map.width / 2 - 0.8 && Math.abs(p.z) < map.depth / 2 - 0.8 && !circleBlocked(p, 0.49, map.props)) {
+          points.push(p);
+        }
+      }
+    }
+  }
+  coverPointsCache.set(map, points);
+  return points;
+}
+
 export class BotBrain {
-  state:BrainState='patrol';path:Vec2[]=[];waypoint=0;goal:Vec2|null=null;target:Actor|null=null;
+  state:BrainState='patrol';path:Vec2[]=[];waypoint=0;goal:Vec2|null=null;private lastPathGoal:Vec2|null=null;target:Actor|null=null;
   lastKnown:Vec2|null=null;memoryUntil=0;nextThink=0;nextPath=0;reaction=0;strafe=1;strafeUntil=0;
   role:TacticalRole;coverPoints:Vec2[]=[];lastNoise=-1;stuckTime=0;searchUntil=0;lastStep=0;visibleThreats=0;
   cover:Vec2|null=null;coverUntil=0;suppression=0;burstLeft=3;burstPause=0;heard=new WeakSet<Noise>();
@@ -52,18 +78,15 @@ export class BotBrain {
     this.role=roleFor(actor.id);this.rand=seeded(0xb1ac+actor.id*179+(difficulty==='veteran'?7:0));
     this.accuracy=difficulty==='recruit'?.095:difficulty==='veteran'?.018:.045;
     this.delay=difficulty==='recruit'?.7:difficulty==='veteran'?.24:.43;this.sight=difficulty==='recruit'?44:difficulty==='veteran'?78:60;this.nextThink=this.rand()*.2;
-    for(const box of map.props.filter(p=>!p.collisionOnly&&p.y===undefined&&p.kind!=='barrel'))for(const side of [-1,1]){
-      const points=[{x:box.x+side*(box.w/2+.9),z:box.z},{x:box.x,z:box.z+side*(box.d/2+.9)},
-        {x:box.x+side*(box.w/2+.85),z:box.z+box.d/2+.75},{x:box.x+side*(box.w/2+.85),z:box.z-box.d/2-.75}];
-      for(const p of points)if(Math.abs(p.x)<map.width/2-.8&&Math.abs(p.z)<map.depth/2-.8&&!circleBlocked(p,.49,map.props))this.coverPoints.push(p);
-    }
+    // BL-37 : cache `coverPoints` par carte (calculé une seule fois quel que soit le nombre de bots/vagues).
+    this.coverPoints=getCoverPoints(map);
   }
-  reset(){this.state='patrol';this.path=[];this.goal=null;this.target=null;this.lastKnown=null;this.memoryUntil=0;this.reaction=0;this.stuckTime=0;this.grenades=1;this.nextGrenade=0;this.smokes=1;this.nextSmoke=0;this.cover=null;this.coverUntil=0;this.suppression=0;this.burstLeft=3;this.burstPause=0;this.heard=new WeakSet();this.nextThink=0;this.nextPath=0;this.searchUntil=0;this.lastStep=0;this.visibleThreats=0;this.engageAt=null;}
+  reset(){this.state='patrol';this.path=[];this.waypoint=0;this.goal=null;this.lastPathGoal=null;this.target=null;this.lastKnown=null;this.memoryUntil=0;this.reaction=0;this.stuckTime=0;this.grenades=1;this.nextGrenade=0;this.smokes=1;this.nextSmoke=0;this.cover=null;this.coverUntil=0;this.suppression=0;this.burstLeft=3;this.burstPause=0;this.heard=new WeakSet();this.nextThink=0;this.nextPath=0;this.searchUntil=0;this.lastStep=0;this.visibleThreats=0;this.engageAt=null;}
   eye(a:Actor):Vec3{return {x:a.x,y:a.y+(a.crouch?1.1:1.6),z:a.z};}
   perceive(ctx:AIContext):void{return npcDecisions.perceive.call(this,ctx);}
   chooseGoal(ctx:AIContext):void{return npcDecisions.chooseGoal.call(this,ctx);}
   setGoal(p:Vec2){if(!this.goal||distance(this.goal,p)>2){this.goal={x:p.x,z:p.z};this.nextPath=0;}}
-  clearGoal(){this.goal=null;this.path=[];this.waypoint=0;}
+  clearGoal(){this.goal=null;this.lastPathGoal=null;this.path=[];this.waypoint=0;}
   step(dt:number,ctx:AIContext){
     const a=this.actor;if(!a.alive)return;a.shotAge+=dt;
     a.fireTime=Math.max(0,a.fireTime-dt);a.protectedTime=Math.max(0,a.protectedTime-dt);this.reaction=Math.max(0,this.reaction-dt);this.burstPause=Math.max(0,this.burstPause-dt);this.suppression=Math.max(0,this.suppression-dt*.25);
@@ -76,8 +99,15 @@ export class BotBrain {
       if(a.reloadTime<=0&&a.ammo<a.weapon.mag*.28&&a.reserve>0&&(!this.target||this.state==='cover'))a.reloadTime=a.weapon.reload;
     }
     a.tacticalState=this.state;
-    // Empty/unreachable paths are retried on a timer, not on every render frame.
-    if(this.goal&&ctx.time>=this.nextPath){this.path=ctx.nav.path(a,this.goal);this.waypoint=0;this.nextPath=ctx.time+1.15+this.rand()*.55;}
+    // BL-31 : ne relance A* que si le but a bougé (> 2 m), si le chemin est épuisé/bloqué ou après longue échéance.
+    const pathExhausted=this.path.length===0||this.waypoint>=this.path.length;
+    const goalMoved=!this.lastPathGoal||!this.goal||distance(this.lastPathGoal,this.goal)>2;
+    if(this.goal&&(pathExhausted||goalMoved||this.stuckTime>.85||ctx.time>=this.nextPath)){
+      this.path=ctx.nav.path(a,this.goal);
+      this.waypoint=0;
+      this.lastPathGoal={x:this.goal.x,z:this.goal.z};
+      this.nextPath=ctx.time+(this.path.length?4.5+this.rand()*1.5:1.6+this.rand()*.6);
+    }
     let mx=0,mz=0;
     if(this.path.length){let next=this.path[this.waypoint];while(next&&distance(a,next)<.6){this.waypoint++;next=this.path[this.waypoint];}if(next){const d=Math.max(.1,distance(a,next));mx=(next.x-a.x)/d;mz=(next.z-a.z)/d;}}
     if(this.target){

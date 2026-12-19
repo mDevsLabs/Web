@@ -1,2683 +1,2744 @@
 {
+  "flashcards": [
+    {
+      "answer": "Il parle d'hier au collège. / Il a fait ses devoirs.",
+      "hint": "Ayer indique le passé ; hacer los deberes et jugar al fútbol sont bien mentionnés.",
+      "id": "5e-espagnol-10-fc-1",
+      "question": "Dialogue : « ¿Qué hiciste ayer en el colegio? — Hice los deberes y jugué al fútbol. » Quelles informations sont vraies ?"
+    },
+    {
+      "answer": "L'examen était hier. / Il a eu une bonne note (8).",
+      "hint": "Ayer situe l'examen au passé ; sacar un ocho indique une bonne note.",
+      "id": "5e-espagnol-10-fc-2",
+      "question": "« Ayer tuvimos un examen de historia y saqué un ocho. » Quelles affirmations sont correctes ?"
+    },
+    {
+      "answer": "Aujourd'hui il a EPS. / Demain il prévoit un travail à deux.",
+      "hint": "Hoy = aujourd'hui EPS ; mañana voy a = projet de travail demain.",
+      "id": "5e-espagnol-10-fc-3",
+      "question": "« Hoy tengo educación física y mañana voy a hacer un trabajo en pareja. » Quelles infos sont exactes ?"
+    },
+    {
+      "answer": "Il parle d'hier. / Il est arrivé en retard au premier cours.",
+      "hint": "Ayer et llegué tarde décrivent une arrivée en retard hier.",
+      "id": "5e-espagnol-10-fc-4",
+      "question": "« — ¿Qué tal el colegio ayer? — Bien, pero llegué tarde al primer curso. » Que peut-on déduire ?"
+    }
+  ],
   "id": "5e-espagnol-10",
-  "year": "5e",
-  "subject": "espagnol",
-  "title": "Vers l'examen en l'espagnol",
   "order": 10,
+  "subject": "espagnol",
+  "summarySheet": {
+    "category": "langues",
+    "commonMistakes": [
+      "Confondre les notions de « Compréhension » et « Expression »."
+    ],
+    "keyPoints": [
+      "Unité 1 — Compréhension",
+      "Unité 2 — Expression",
+      "Ayer indique le passé ; hacer los deberes et jugar al fútbol sont bien mentionnés.",
+      "Ayer situe l'examen au passé ; sacar un ocho indique une bonne note.",
+      "Hoy = aujourd'hui EPS ; mañana voy a = projet de travail demain."
+    ],
+    "summary": "Synthèse de Espagnol (5e) sur « Vers l'examen en l'espagnol » : Compréhension et Expression.",
+    "title": "Vers l'examen en l'espagnol"
+  },
+  "title": "Vers l'examen en l'espagnol",
   "units": [
     {
       "id": "u1",
       "order": 1,
-      "title": "Compréhension",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dialogue : « ¿Qué hiciste ayer en el colegio? — Hice los deberes y jugué al fútbol. » Quelles informations sont vraies ?",
+              "correctAnswers": [0, 2],
               "explanation": "Ayer indique le passé ; hacer los deberes et jugar al fútbol sont bien mentionnés.",
+              "id": "q1",
               "options": [
                 "Il parle d'hier au collège.",
                 "Il dit qu'il ira demain au cinéma.",
                 "Il a fait ses devoirs.",
                 "Il dit qu'il n'aime pas le sport."
               ],
-              "correctAnswers": [0, 2]
+              "question": "Dialogue : « ¿Qué hiciste ayer en el colegio? — Hice los deberes y jugué al fútbol. » Quelles informations sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Mañana voy a estudiar para el examen. » Que veut dire mañana ici ?",
+              "correctAnswers": [0],
               "explanation": "Mañana signifie demain ; voy a + infinitif exprime un projet futur proche.",
+              "id": "q2",
               "options": ["Demain", "Hier", "Ce matin", "Maintenant"],
-              "correctAnswers": [0]
+              "question": "« Mañana voy a estudiar para el examen. » Que veut dire mañana ici ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Me gusta mucho la clase de español. » Quel sentiment exprime-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Me gusta + nom indique une opinion positive.",
+              "id": "q3",
               "options": [
                 "Il adore le cours d'espagnol.",
                 "Il déteste le cours d'espagnol.",
                 "Il est indifférent.",
                 "Il ne comprend rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Me gusta mucho la clase de español. » Quel sentiment exprime-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ayer no fui al instituto porque estaba enfermo. » Pourquoi n'est-il pas allé au collège ?",
+              "correctAnswers": [0],
               "explanation": "Estaba enfermo explique l'absence ; ayer situe l'action au passé.",
+              "id": "q4",
               "options": [
                 "Parce qu'il était malade.",
                 "Parce qu'il va voyager demain.",
                 "Parce qu'il a un examen aujourd'hui.",
                 "Parce qu'il n'aime pas l'école."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer no fui al instituto porque estaba enfermo. » Pourquoi n'est-il pas allé au collège ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ¿Dónde está la biblioteca? — Está al lado de la cafetería. » Où se trouve la bibliothèque ?",
+              "correctAnswers": [0],
               "explanation": "Al lado de signifie à côté de la cafétéria.",
+              "id": "q5",
               "options": [
                 "À côté de la cafétéria.",
                 "Derrière le stade.",
                 "Loin du collège.",
                 "Dans la cour seulement."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Dónde está la biblioteca? — Está al lado de la cafetería. » Où se trouve la bibliothèque ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« El profesor explicó la lección y nosotros tomamos apuntes. » Qu'ont fait les élèves ?",
+              "correctAnswers": [0],
               "explanation": "Tomar apuntes veut dire prendre des notes pendant la leçon.",
+              "id": "q6",
               "options": [
                 "Ils ont pris des notes.",
                 "Ils ont joué au foot.",
                 "Ils sont partis tôt.",
                 "Ils ont oublié le livre."
               ],
-              "correctAnswers": [0]
+              "question": "« El profesor explicó la lección y nosotros tomamos apuntes. » Qu'ont fait les élèves ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Voy a llamar a mi amiga esta tarde. » Quand prévoit-il d'appeler ?",
+              "correctAnswers": [0],
               "explanation": "Esta tarde indique cet après-midi ; voy a + infinitif marque l'intention.",
+              "id": "q7",
               "options": [
                 "Cet après-midi.",
                 "Hier soir.",
                 "La semaine dernière.",
                 "Jamais."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a llamar a mi amiga esta tarde. » Quand prévoit-il d'appeler ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« No me gusta levantarme temprano los lunes. » Quel jour est visé ?",
+              "correctAnswers": [0],
               "explanation": "Los lunes signifie le lundi ; levantarse temprano, se lever tôt.",
+              "id": "q8",
               "options": ["Le lundi", "Le samedi", "Demain", "Hier"],
-              "correctAnswers": [0]
+              "question": "« No me gusta levantarme temprano los lunes. » Quel jour est visé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« ¿Qué asignatura prefieres? — Prefiero las matemáticas. » Quelle matière préfère-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Prefiero + les mathématiques donne la matière favorite.",
+              "id": "q9",
               "options": [
                 "Les mathématiques.",
                 "L'espagnol seulement.",
                 "Le sport.",
                 "Aucune matière."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Qué asignatura prefieres? — Prefiero las matemáticas. » Quelle matière préfère-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ayer comí en la cantina con mis compañeros. » Où a-t-il mangé hier ?",
+              "correctAnswers": [0],
               "explanation": "La cantina est la cantine du collège ; comí est le passé de comer.",
+              "id": "q10",
               "options": [
                 "À la cantine avec ses camarades.",
                 "À la maison seul.",
                 "Au parc demain.",
                 "Dans un avion."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer comí en la cantina con mis compañeros. » Où a-t-il mangé hier ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Ayer tuvimos un examen de historia y saqué un ocho. » Quelles affirmations sont correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer situe l'examen au passé ; sacar un ocho indique une bonne note.",
+              "id": "q1",
               "options": [
                 "L'examen était hier.",
                 "Il a eu une bonne note (8).",
                 "L'examen est demain.",
                 "Il n'a pas participé."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« Ayer tuvimos un examen de historia y saqué un ocho. » Quelles affirmations sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Mañana vamos a visitar el museo con la clase. » Qui participe à la visite ?",
+              "correctAnswers": [0],
               "explanation": "Vamos indique nous ; con la clase précise le groupe scolaire.",
+              "id": "q2",
               "options": [
                 "La classe entière.",
                 "Seulement le prof.",
                 "Personne.",
                 "Ses parents hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana vamos a visitar el museo con la clase. » Qui participe à la visite ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Creo que el recreo es muy corto. » Quelle est son opinion ?",
+              "correctAnswers": [0],
               "explanation": "Creo que introduit un avis ; muy corto = trop court.",
+              "id": "q3",
               "options": [
                 "La récréation est trop courte.",
                 "La récréation est parfaite.",
                 "Il n'aime pas l'école.",
                 "Il veut dormir."
               ],
-              "correctAnswers": [0]
+              "question": "« Creo que el recreo es muy corto. » Quelle est son opinion ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« ¿A qué hora empiezan las clases? — A las ocho y media. » À quelle heure commencent les cours ?",
+              "correctAnswers": [0],
               "explanation": "A las ocho y media correspond à 8 h 30.",
+              "id": "q4",
               "options": ["À 8 h 30.", "À 10 h.", "À midi.", "À 7 h."],
-              "correctAnswers": [0]
+              "question": "« ¿A qué hora empiezan las clases? — A las ocho y media. » À quelle heure commencent les cours ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Mi hermana estudió inglés ayer por la tarde. » Quand a-t-elle étudié ?",
+              "correctAnswers": [0],
               "explanation": "Ayer por la tarde = hier après-midi.",
+              "id": "q5",
               "options": [
                 "Hier après-midi.",
                 "Demain matin.",
                 "Aujourd'hui à 8 h.",
                 "Jamais."
               ],
-              "correctAnswers": [0]
+              "question": "« Mi hermana estudió inglés ayer por la tarde. » Quand a-t-elle étudié ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« No voy a usar el móvil en clase. » Que promet-il ?",
+              "correctAnswers": [0],
               "explanation": "Voy a + infinitif négatif : il n'utilisera pas son téléphone en cours.",
+              "id": "q6",
               "options": [
                 "Ne pas utiliser le portable en cours.",
                 "Appeler tout le monde.",
                 "Jouer demain.",
                 "Oublier ses devoirs."
               ],
-              "correctAnswers": [0]
+              "question": "« No voy a usar el móvil en clase. » Que promet-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« El uniforme es obligatorio en nuestro instituto. » Que dit-on du uniforme ?",
+              "correctAnswers": [0],
               "explanation": "Obligatorio signifie qu'il est obligatoire.",
+              "id": "q7",
               "options": [
                 "Il est obligatoire.",
                 "Il est interdit.",
                 "Il est optionnel.",
                 "Il n'existe pas."
               ],
-              "correctAnswers": [0]
+              "question": "« El uniforme es obligatorio en nuestro instituto. » Que dit-on du uniforme ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Después del colegio, fui al parque con Lucas. » Où est-il allé après les cours ?",
+              "correctAnswers": [0],
               "explanation": "Fui est le passé de ir ; al parque = au parc.",
+              "id": "q8",
               "options": [
                 "Au parc avec Lucas.",
                 "Au cinéma seul.",
                 "À Madrid demain.",
                 "En classe."
               ],
-              "correctAnswers": [0]
+              "question": "« Después del colegio, fui al parque con Lucas. » Où est-il allé après les cours ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Me encanta trabajar en grupo. » Comment se sent-il vis-à-vis du travail en groupe ?",
+              "correctAnswers": [0],
               "explanation": "Me encanta exprime un enthousiasme plus fort que me gusta.",
+              "id": "q9",
               "options": [
                 "Il adore travailler en groupe.",
                 "Il déteste le groupe.",
                 "Il est neutre.",
                 "Il refuse de parler."
               ],
-              "correctAnswers": [0]
+              "question": "« Me encanta trabajar en grupo. » Comment se sent-il vis-à-vis du travail en groupe ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« ¿Entendiste la explicación? — Sí, pero fue un poco difícil. » Comprend-il la leçon ?",
+              "correctAnswers": [0],
               "explanation": "Sí confirme ; un poco difícil nuance la difficulté.",
+              "id": "q10",
               "options": [
                 "Oui, mais c'était un peu difficile.",
                 "Non, rien du tout.",
                 "Il n'était pas là.",
                 "C'était très facile."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Entendiste la explicación? — Sí, pero fue un poco difícil. » Comprend-il la leçon ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Hoy tengo educación física y mañana voy a hacer un trabajo en pareja. » Quelles infos sont exactes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Hoy = aujourd'hui EPS ; mañana voy a = projet de travail demain.",
+              "id": "q1",
               "options": [
                 "Aujourd'hui il a EPS.",
                 "Demain il prévoit un travail à deux.",
                 "Hier il a eu un examen.",
                 "Il déteste le sport."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« Hoy tengo educación física y mañana voy a hacer un trabajo en pareja. » Quelles infos sont exactes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« La profesora es muy simpática y paciente. » Comment décrit-il la prof ?",
+              "correctAnswers": [0],
               "explanation": "Simpática et paciente sont des qualités positives.",
+              "id": "q2",
               "options": [
                 "Sympathique et patiente.",
                 "Méchante et bruyante.",
                 "Triste et absente.",
                 "En colère toujours."
               ],
-              "correctAnswers": [0]
+              "question": "« La profesora es muy simpática y paciente. » Comment décrit-il la prof ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ayer perdí mi estuche en el aula. » Qu'a-t-il perdu ?",
+              "correctAnswers": [0],
               "explanation": "Estuche = trousse ; en el aula = en salle de classe.",
+              "id": "q3",
               "options": [
                 "Sa trousse en classe.",
                 "Son téléphone au parc.",
                 "Son livre demain.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer perdí mi estuche en el aula. » Qu'a-t-il perdu ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Voy a estudiar más para mejorar mis notas. » Quel est son objectif ?",
+              "correctAnswers": [0],
               "explanation": "Estudiar más pour mejorar las notas = améliorer ses notes.",
+              "id": "q4",
               "options": [
                 "Améliorer ses notes.",
                 "Arrêter l'école.",
                 "Dormir en classe.",
                 "Ne plus parler."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a estudiar más para mejorar mis notas. » Quel est son objectif ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ¿Te gusta la asignatura de música? — Sí, me gusta cantar. » Pourquoi aime-t-il la musique ?",
+              "correctAnswers": [0],
               "explanation": "Le plaisir vient de cantar, chanter.",
+              "id": "q5",
               "options": [
                 "Parce qu'il aime chanter.",
                 "Parce qu'il déteste chanter.",
                 "Parce qu'il n'a pas cours.",
                 "Parce qu'il est malade."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Te gusta la asignatura de música? — Sí, me gusta cantar. » Pourquoi aime-t-il la musique ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« El examen fue el martes pasado. » Quand était l'examen ?",
+              "correctAnswers": [0],
               "explanation": "El martes pasado = mardi dernier, donc passé.",
+              "id": "q6",
               "options": [
                 "Mardi dernier.",
                 "Mardi prochain.",
                 "Aujourd'hui.",
                 "Demain."
               ],
-              "correctAnswers": [0]
+              "question": "« El examen fue el martes pasado. » Quand était l'examen ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Tenemos que entregar el proyecto el viernes. » Que faut-il faire ?",
+              "correctAnswers": [0],
               "explanation": "Entregar = rendre ; el viernes fixe la date.",
+              "id": "q7",
               "options": [
                 "Rendre le projet vendredi.",
                 "Jeter le projet.",
                 "Le rendre hier.",
                 "Ne rien faire."
               ],
-              "correctAnswers": [0]
+              "question": "« Tenemos que entregar el proyecto el viernes. » Que faut-il faire ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« En mi opinión, aprender idiomas es importante. » Que partage-t-il ?",
+              "correctAnswers": [0],
               "explanation": "En mi opinión introduit un avis sur l'apprentissage des langues.",
+              "id": "q8",
               "options": [
                 "Un avis : les langues sont importantes.",
                 "Une date d'examen.",
                 "Une heure de cours.",
                 "Une adresse."
               ],
-              "correctAnswers": [0]
+              "question": "« En mi opinión, aprender idiomas es importante. » Que partage-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Ayer hablamos de vacaciones en clase de español. » De quoi ont-ils parlé ?",
+              "correctAnswers": [0],
               "explanation": "Vacaciones = vacances ; ayer en classe.",
+              "id": "q9",
               "options": [
                 "Des vacances.",
                 "Des maths seulement.",
                 "Du foot demain.",
                 "De rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer hablamos de vacaciones en clase de español. » De quoi ont-ils parlé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Mañana no voy a llevar el ordenador. » Qu'apporte-t-il demain ?",
+              "correctAnswers": [0],
               "explanation": "No voy a llevar el ordenador = il n'apportera pas l'ordinateur.",
+              "id": "q10",
               "options": [
                 "Il n'apportera pas l'ordinateur.",
                 "Il apportera deux ordinateurs.",
                 "Il apportera hier.",
                 "Il vendra l'ordi."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana no voy a llevar el ordenador. » Qu'apporte-t-il demain ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« — ¿Qué tal el colegio ayer? — Bien, pero llegué tarde al primer curso. » Que peut-on déduire ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer et llegué tarde décrivent une arrivée en retard hier.",
+              "id": "q1",
               "options": [
                 "Il parle d'hier.",
                 "Il est arrivé en retard au premier cours.",
                 "Demain il voyagera.",
                 "Il n'est jamais allé au collège."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« — ¿Qué tal el colegio ayer? — Bien, pero llegué tarde al primer curso. » Que peut-on déduire ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Piensa que la geografía es interesante. » Quelle matière trouve-t-il intéressante ?",
+              "correctAnswers": [0],
               "explanation": "Piensa que + géographie = avis sur la géo.",
+              "id": "q2",
               "options": [
                 "La géographie.",
                 "Le sport uniquement.",
                 "Les maths demain.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Piensa que la geografía es interesante. » Quelle matière trouve-t-il intéressante ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Voy a preguntar al profesor después de clase. » Quand posera-t-il sa question ?",
+              "correctAnswers": [0],
               "explanation": "Después de clase = après le cours.",
+              "id": "q3",
               "options": [
                 "Après le cours.",
                 "Pendant la nuit.",
                 "Hier matin.",
                 "Jamais."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a preguntar al profesor después de clase. » Quand posera-t-il sa question ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Compramos bocadillos en la cantina ayer. » Où ont-ils acheté à manger ?",
+              "correctAnswers": [0],
               "explanation": "Cantina = cantine ; compramos au passé.",
+              "id": "q4",
               "options": [
                 "À la cantine.",
                 "Au musée.",
                 "À la plage demain.",
                 "En avion."
               ],
-              "correctAnswers": [0]
+              "question": "« Compramos bocadillos en la cantina ayer. » Où ont-ils acheté à manger ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« No me gusta nada levantarme a las seis. » Quelle heure le dérange ?",
+              "correctAnswers": [0],
               "explanation": "A las seis = à six heures ; levantarse, se lever.",
+              "id": "q5",
               "options": [
                 "Se lever à six heures.",
                 "Dormir à midi.",
                 "Manger à minuit.",
                 "Partir à 22 h."
               ],
-              "correctAnswers": [0]
+              "question": "« No me gusta nada levantarme a las seis. » Quelle heure le dérange ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Mañana hay una reunión con los padres. » Qu'y a-t-il demain ?",
+              "correctAnswers": [0],
               "explanation": "Reunión con los padres = réunion parents.",
+              "id": "q6",
               "options": [
                 "Une réunion avec les parents.",
                 "Un match de foot hier.",
                 "Des vacances.",
                 "Rien de prévu."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana hay una reunión con los padres. » Qu'y a-t-il demain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Escribí un correo a mi profe anoche. » Quand a-t-il écrit ?",
+              "correctAnswers": [0],
               "explanation": "Anoche = hier soir ; escribí passé.",
+              "id": "q7",
               "options": [
                 "Hier soir.",
                 "Demain.",
                 "Dans une semaine.",
                 "Jamais."
               ],
-              "correctAnswers": [0]
+              "question": "« Escribí un correo a mi profe anoche. » Quand a-t-il écrit ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« El aula está en el segundo piso. » Où est la salle ?",
+              "correctAnswers": [0],
               "explanation": "Segundo piso = deuxième étage.",
+              "id": "q8",
               "options": [
                 "Au deuxième étage.",
                 "Dans la cour.",
                 "À la maison.",
                 "Sous le stade."
               ],
-              "correctAnswers": [0]
+              "question": "« El aula está en el segundo piso. » Où est la salle ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Prefiero estudiar en silencio en la biblioteca. » Où aime-t-il réviser ?",
+              "correctAnswers": [0],
               "explanation": "Biblioteca et en silencio décrivent le lieu.",
+              "id": "q9",
               "options": [
                 "À la bibliothèque au calme.",
                 "Dans le bus bruyant.",
                 "Au parc demain.",
                 "Nulle part."
               ],
-              "correctAnswers": [0]
+              "question": "« Prefiero estudiar en silencio en la biblioteca. » Où aime-t-il réviser ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ayer no entendí la última pregunta del test. » Qu'est-ce qui a posé problème ?",
+              "correctAnswers": [0],
               "explanation": "La última pregunta du test n'était pas comprise.",
+              "id": "q10",
               "options": [
                 "La dernière question du test.",
                 "Le premier cours.",
                 "Le repas.",
                 "La récréation demain."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer no entendí la última pregunta del test. » Qu'est-ce qui a posé problème ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« — ¿Vas a venir a la excursión? — Sí, voy a traer mi cámara. » Quelles réponses sont justes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Il confirme la sortie et prévoit d'apporter son appareil photo.",
+              "id": "q1",
               "options": [
                 "Il participera à l'excursion.",
                 "Il apportera un appareil photo.",
                 "Il est resté chez lui hier.",
                 "Il refuse de parler espagnol."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« — ¿Vas a venir a la excursión? — Sí, voy a traer mi cámara. » Quelles réponses sont justes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« La clase empezó tarde porque hubo un problema técnico. » Pourquoi le retard ?",
+              "correctAnswers": [0],
               "explanation": "Problema técnico = souci technique.",
+              "id": "q2",
               "options": [
                 "Un problème technique.",
                 "Un match gagné.",
                 "Des vacances.",
                 "Une fête hier."
               ],
-              "correctAnswers": [0]
+              "question": "« La clase empezó tarde porque hubo un problema técnico. » Pourquoi le retard ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Me parece que el horario es complicado. » Que signifie me parece ?",
+              "correctAnswers": [0],
               "explanation": "Me parece que = il me semble que, un avis.",
+              "id": "q3",
               "options": [
                 "Il exprime un avis.",
                 "Il donne l'heure exacte.",
                 "Il parle du passé.",
                 "Il commande un plat."
               ],
-              "correctAnswers": [0]
+              "question": "« Me parece que el horario es complicado. » Que signifie me parece ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Repasamos el vocabulario ayer en grupo. » Qu'ont-ils fait ?",
+              "correctAnswers": [0],
               "explanation": "Repasar = réviser ; vocabulario en groupe.",
+              "id": "q4",
               "options": [
                 "Réviser le vocabulaire en groupe.",
                 "Jouer au basket.",
                 "Dormir en classe.",
                 "Partir en vacances."
               ],
-              "correctAnswers": [0]
+              "question": "« Repasamos el vocabulario ayer en grupo. » Qu'ont-ils fait ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Mañana voy a hablar con la orientadora. » Avec qui parlera-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Orientadora = conseillère d'orientation.",
+              "id": "q5",
               "options": [
                 "La conseillère d'orientation.",
                 "Le cuisinier.",
                 "Un touriste.",
                 "Personne."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana voy a hablar con la orientadora. » Avec qui parlera-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« No fui al club de lectura la semana pasada. » Quand manquait-il ?",
+              "correctAnswers": [0],
               "explanation": "La semana pasada = la semaine dernière.",
+              "id": "q6",
               "options": [
                 "La semaine dernière.",
                 "Demain.",
                 "Ce matin seulement.",
                 "Jamais au club."
               ],
-              "correctAnswers": [0]
+              "question": "« No fui al club de lectura la semana pasada. » Quand manquait-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« ¿Cuántas asignaturas tienes? — Tengo once. » Combien de matières ?",
+              "correctAnswers": [0],
               "explanation": "Once = onze matières.",
+              "id": "q7",
               "options": ["Onze.", "Trois.", "Cent.", "Aucune."],
-              "correctAnswers": [0]
+              "question": "« ¿Cuántas asignaturas tienes? — Tengo once. » Combien de matières ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« El recreo dura veinte minutos. » Quelle durée ?",
+              "correctAnswers": [0],
               "explanation": "Veinte minutos = vingt minutes.",
+              "id": "q8",
               "options": [
                 "Vingt minutes.",
                 "Deux heures.",
                 "Une seconde.",
                 "Toute la journée."
               ],
-              "correctAnswers": [0]
+              "question": "« El recreo dura veinte minutos. » Quelle durée ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Creo que practicar en voz alta ayuda mucho. » Quel conseil donne-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Practicar en voz alta = s'entraîner à voix haute.",
+              "id": "q9",
               "options": [
                 "S'entraîner à voix haute.",
                 "Ne jamais parler.",
                 "Écrire en silence seulement.",
                 "Oublier le cours."
               ],
-              "correctAnswers": [0]
+              "question": "« Creo que practicar en voz alta ayuda mucho. » Quel conseil donne-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Ayer vi un documental sobre el medio ambiente. » Qu'a-t-il regardé ?",
+              "correctAnswers": [0],
               "explanation": "Documental sobre el medio ambiente = doc sur l'environnement.",
+              "id": "q10",
               "options": [
                 "Un documentaire sur l'environnement.",
                 "Un film d'action demain.",
                 "Un match.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer vi un documental sobre el medio ambiente. » Qu'a-t-il regardé ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« — ¿Qué haces después del instituto? — Voy a hacer mis deberes y luego escucho música. » Quelles infos sont vraies ?",
+              "correctAnswers": [0, 1],
               "explanation": "Devoirs prévus avec voy a ; écouter musique ensuite.",
+              "id": "q1",
               "options": [
                 "Il fera ses devoirs après les cours.",
                 "Il écoute de la musique ensuite.",
                 "Hier il a nagé.",
                 "Demain il ne va pas à l'école."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« — ¿Qué haces después del instituto? — Voy a hacer mis deberes y luego escucho música. » Quelles infos sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Me gusta más el invierno que el verano. » Quelle saison préfère-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Más ... que compare l'hiver au été.",
+              "id": "q2",
               "options": ["L'hiver.", "L'été.", "Le printemps.", "Aucune."],
-              "correctAnswers": [0]
+              "question": "« Me gusta más el invierno que el verano. » Quelle saison préfère-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Firmamos un contrato de convivencia en clase. » De quoi parle-t-on ?",
+              "correctAnswers": [0],
               "explanation": "Contrato de convivencia = règles de vie en classe.",
+              "id": "q3",
               "options": [
                 "Des règles de vie en classe.",
                 "D'un voyage demain.",
                 "D'un examen de maths.",
                 "D'un animal."
               ],
-              "correctAnswers": [0]
+              "question": "« Firmamos un contrato de convivencia en clase. » De quoi parle-t-on ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ayer la profesora corrigió nuestros ejercicios. » Que fit la professeure ?",
+              "correctAnswers": [0],
               "explanation": "Corrigió = a corrigé les exercices.",
+              "id": "q4",
               "options": [
                 "Elle a corrigé les exercices.",
                 "Elle a joué au foot.",
                 "Elle part demain.",
                 "Elle a oublié la classe."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer la profesora corrigió nuestros ejercicios. » Que fit la professeure ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Voy a usar el diccionario en el próximo examen. » Qu'emportera-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Diccionario = dictionnaire pour l'examen.",
+              "id": "q5",
               "options": [
                 "Un dictionnaire.",
                 "Un vélo.",
                 "Un gâteau.",
                 "Rien du tout."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a usar el diccionario en el próximo examen. » Qu'emportera-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« No estoy de acuerdo: creo que el test fue fácil. » Quel est son avis sur le test ?",
+              "correctAnswers": [0],
               "explanation": "Estoy de acuerdo négatif ; cree que fue fácil.",
+              "id": "q6",
               "options": [
                 "Il trouve le test facile.",
                 "Il trouve le test impossible.",
                 "Il n'a pas passé le test.",
                 "Il parle de demain."
               ],
-              "correctAnswers": [0]
+              "question": "« No estoy de acuerdo: creo que el test fue fácil. » Quel est son avis sur le test ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Salimos del aula a las doce y media. » À quelle heure sortent-ils ?",
+              "correctAnswers": [0],
               "explanation": "Doce y media = midi et demi.",
+              "id": "q7",
               "options": [
                 "À midi et demi.",
                 "À huit heures.",
                 "À minuit.",
                 "À six heures."
               ],
-              "correctAnswers": [0]
+              "question": "« Salimos del aula a las doce y media. » À quelle heure sortent-ils ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Organizamos una fiesta de fin de curso ayer. » Qu'ont-ils organisé ?",
+              "correctAnswers": [0],
               "explanation": "Fiesta de fin de curso = fête de fin d'année.",
+              "id": "q8",
               "options": [
                 "Une fête de fin d'année.",
                 "Un examen surprise.",
                 "Un cours de nuit.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Organizamos una fiesta de fin de curso ayer. » Qu'ont-ils organisé ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Mañana vamos a practicar la pronunciación. » Quel aspect travailleront-ils ?",
+              "correctAnswers": [0],
               "explanation": "Pronunciación = prononciation.",
+              "id": "q9",
               "options": [
                 "La prononciation.",
                 "La cuisine.",
                 "Les maths seules.",
                 "Le silence total."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana vamos a practicar la pronunciación. » Quel aspect travailleront-ils ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Encontré a mi amigo en el pasillo entre clases. » Où l'a-t-il vu ?",
+              "correctAnswers": [0],
               "explanation": "Pasillo entre clases = couloir entre les cours.",
+              "id": "q10",
               "options": [
                 "Dans le couloir.",
                 "À la plage.",
                 "En avion.",
                 "Chez lui hier soir."
               ],
-              "correctAnswers": [0]
+              "question": "« Encontré a mi amigo en el pasillo entre clases. » Où l'a-t-il vu ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Ayer llovió y no pudimos hacer educación física fuera. » Quelles phrases sont exactes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Llovió = il a plu ; EPS dehors annulée.",
+              "id": "q1",
               "options": [
                 "Il a plu hier.",
                 "Ils n'ont pas fait EPS dehors.",
                 "Demain ils iront à la plage.",
                 "Ils ont gagné un match."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« Ayer llovió y no pudimos hacer educación física fuera. » Quelles phrases sont exactes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Pienso que es importante llegar puntual. » Quelle valeur défend-il ?",
+              "correctAnswers": [0],
               "explanation": "Llegar puntual = arriver à l'heure.",
+              "id": "q2",
               "options": [
                 "La ponctualité.",
                 "Le retard.",
                 "Le bruit.",
                 "La colère."
               ],
-              "correctAnswers": [0]
+              "question": "« Pienso que es importante llegar puntual. » Quelle valeur défend-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Voy a intercambiar ideas con mi compañera. » Que va-t-il faire ?",
+              "correctAnswers": [0],
               "explanation": "Intercambiar ideas = échanger des idées.",
+              "id": "q3",
               "options": [
                 "Échanger des idées.",
                 "Dormir en classe.",
                 "Manger seul.",
                 "Partir sans parler."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a intercambiar ideas con mi compañera. » Que va-t-il faire ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Copié mal la fecha en mi agenda ayer. » Quelle erreur ?",
+              "correctAnswers": [0],
               "explanation": "Copié mal la fecha = mauvaise date notée.",
+              "id": "q4",
               "options": [
                 "Il a mal noté la date.",
                 "Il a perdu sa voix.",
                 "Il a gagné un prix.",
                 "Il a nagé."
               ],
-              "correctAnswers": [0]
+              "question": "« Copié mal la fecha en mi agenda ayer. » Quelle erreur ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« ¿Qué significa recreo? — Es el descanso entre clases. » Que signifie recreo ici ?",
+              "correctAnswers": [0],
               "explanation": "Descanso entre clases = pause entre les cours.",
+              "id": "q5",
               "options": [
                 "La récréation.",
                 "L'examen final.",
                 "Les vacances d'été.",
                 "Le dîner."
               ],
-              "correctAnswers": [0]
+              "question": "« ¿Qué significa recreo? — Es el descanso entre clases. » Que signifie recreo ici ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Mañana entrego el trabajo de ciencias. » Quand rend-il le devoir ?",
+              "correctAnswers": [0],
               "explanation": "Entrego demain le travail de sciences.",
+              "id": "q6",
               "options": ["Demain.", "Hier.", "L'an dernier.", "Jamais."],
-              "correctAnswers": [0]
+              "question": "« Mañana entrego el trabajo de ciencias. » Quand rend-il le devoir ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Me gusta ayudar a los compañeros nuevos. » Comment se comporte-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Ayudar a los compañeros nuevos = aider les nouveaux.",
+              "id": "q7",
               "options": [
                 "Il aide les nouveaux élèves.",
                 "Il les ignore.",
                 "Il les critique.",
                 "Il part tôt."
               ],
-              "correctAnswers": [0]
+              "question": "« Me gusta ayudar a los compañeros nuevos. » Comment se comporte-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« El director habló de respeto en la asamblea ayer. » Quel thème ?",
+              "correctAnswers": [0],
               "explanation": "Respeto en la asamblea = respect en assemblée.",
+              "id": "q8",
               "options": [
                 "Le respect.",
                 "Les maths.",
                 "La météo demain.",
                 "Un film."
               ],
-              "correctAnswers": [0]
+              "question": "« El director habló de respeto en la asamblea ayer. » Quel thème ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« No voy a olvidar mi libro la próxima vez. » Qu'essaie-t-il d'éviter ?",
+              "correctAnswers": [0],
               "explanation": "Olvidar mi libro = oublier son livre.",
+              "id": "q9",
               "options": [
                 "Oublier son livre.",
                 "Lire trop.",
                 "Parler espagnol.",
                 "Venir à l'heure."
               ],
-              "correctAnswers": [0]
+              "question": "« No voy a olvidar mi libro la próxima vez. » Qu'essaie-t-il d'éviter ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Aprendimos palabras nuevas sobre la familia. » Quel thème lexical ?",
+              "correctAnswers": [0],
               "explanation": "Palabras sobre la familia = vocabulaire de la famille.",
+              "id": "q10",
               "options": [
                 "La famille.",
                 "Les transports demain.",
                 "La cuisine seule.",
                 "Le sport hier."
               ],
-              "correctAnswers": [0]
+              "question": "« Aprendimos palabras nuevas sobre la familia. » Quel thème lexical ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« — ¿Preparaste la presentación? — Sí, ayer la terminé y mañana la explico. » Quelles infos sont correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Terminée hier ; exposition prévue demain.",
+              "id": "q1",
               "options": [
                 "Il a fini hier.",
                 "Il présentera demain.",
                 "Il n'a rien fait.",
                 "Il parle d'un voyage lointain."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« — ¿Preparaste la presentación? — Sí, ayer la terminé y mañana la explico. » Quelles infos sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Opino que trabajar en equipo es útil. » Que fait-il ?",
+              "correctAnswers": [0],
               "explanation": "Opino que = j'estime que, avis.",
+              "id": "q2",
               "options": [
                 "Il donne son avis.",
                 "Il lit l'heure.",
                 "Il décrit hier.",
                 "Il compte en chinois."
               ],
-              "correctAnswers": [0]
+              "question": "« Opino que trabajar en equipo es útil. » Que fait-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« El examen oral será el jueves. » Quel type d'épreuve ?",
+              "correctAnswers": [0],
               "explanation": "Examen oral jeudi = oral.",
+              "id": "q3",
               "options": [
                 "Un oral jeudi.",
                 "Un sport samedi.",
                 "Un dessin hier.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« El examen oral será el jueves. » Quel type d'épreuve ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Ayer busqué información en Internet para el trabajo. » Où a-t-il cherché ?",
+              "correctAnswers": [0],
               "explanation": "En Internet pour le travail scolaire.",
+              "id": "q4",
               "options": [
                 "Sur Internet.",
                 "Dans la piscine.",
                 "Au supermarché.",
                 "En classe demain seulement."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer busqué información en Internet para el trabajo. » Où a-t-il cherché ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Voy a repasar los verbos irregulares esta noche. » Quand révisera-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Esta noche = ce soir.",
+              "id": "q5",
               "options": [
                 "Ce soir.",
                 "L'année dernière.",
                 "Dans dix ans.",
                 "Jamais."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a repasar los verbos irregulares esta noche. » Quand révisera-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« La tutoría es a las nueve menos cuarto. » Quelle heure ?",
+              "correctAnswers": [0],
               "explanation": "Nueve menos cuarto = 8 h 45.",
+              "id": "q6",
               "options": ["8 h 45.", "9 h 15.", "10 h 30.", "7 h."],
-              "correctAnswers": [0]
+              "question": "« La tutoría es a las nueve menos cuarto. » Quelle heure ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« No me gusta copiar en los exámenes. » Quel comportement refuse-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Copiar en los exámenes = tricher copier.",
+              "id": "q7",
               "options": [
                 "Copier à l'examen.",
                 "Étudier.",
                 "Poser des questions.",
                 "Arriver tôt."
               ],
-              "correctAnswers": [0]
+              "question": "« No me gusta copiar en los exámenes. » Quel comportement refuse-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Compartimos material en clase ayer. » Qu'ont-ils fait ?",
+              "correctAnswers": [0],
               "explanation": "Compartir material = partager le matériel.",
+              "id": "q8",
               "options": [
                 "Partager le matériel.",
                 "Crier dehors.",
                 "Dormir.",
                 "Partir en vacances."
               ],
-              "correctAnswers": [0]
+              "question": "« Compartimos material en clase ayer. » Qu'ont-ils fait ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Mañana hay un intercambio con un colegio de Madrid. » Qu'événement demain ?",
+              "correctAnswers": [0],
               "explanation": "Intercambio con un colegio = échange scolaire.",
+              "id": "q9",
               "options": [
                 "Un échange avec un collège.",
                 "Un examen secret.",
                 "Une sieste.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana hay un intercambio con un colegio de Madrid. » Qu'événement demain ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Entendí casi todo, pero una palabra era difícil. » Comprend-il globalement ?",
+              "correctAnswers": [0],
               "explanation": "Casi todo = presque tout ; une palabra difficile.",
+              "id": "q10",
               "options": [
                 "Oui, sauf un mot difficile.",
                 "Non, rien.",
                 "Il n'était pas là.",
                 "C'était hier seulement demain."
               ],
-              "correctAnswers": [0]
+              "question": "« Entendí casi todo, pero una palabra era difícil. » Comprend-il globalement ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« Ayer practiqué la entrevista y mañana voy a grabar un vídeo en español. » Quelles phrases sont vraies ?",
+              "correctAnswers": [0, 1],
               "explanation": "Pratique hier ; enregistrement vidéo prévu demain.",
+              "id": "q1",
               "options": [
                 "Il s'est entraîné hier.",
                 "Il va enregistrer une vidéo demain.",
                 "Il part en vacances aujourd'hui.",
                 "Il refuse l'espagnol."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« Ayer practiqué la entrevista y mañana voy a grabar un vídeo en español. » Quelles phrases sont vraies ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Me parece interesante conocer otras culturas. » Quel intérêt ?",
+              "correctAnswers": [0],
               "explanation": "Conocer otras culturas = découvrir d'autres cultures.",
+              "id": "q2",
               "options": [
                 "Les autres cultures.",
                 "Seulement les maths.",
                 "Le silence.",
                 "La pluie."
               ],
-              "correctAnswers": [0]
+              "question": "« Me parece interesante conocer otras culturas. » Quel intérêt ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« El profesor puso un ejemplo claro en la pizarra. » Où l'exemple ?",
+              "correctAnswers": [0],
               "explanation": "Pizarra = tableau.",
+              "id": "q3",
               "options": [
                 "Au tableau.",
                 "Dans la cour.",
                 "À la maison.",
                 "Sur la lune."
               ],
-              "correctAnswers": [0]
+              "question": "« El profesor puso un ejemplo claro en la pizarra. » Où l'exemple ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Voy a pedir ayuda si no entiendo. » Que fera-t-il en cas de doute ?",
+              "correctAnswers": [0],
               "explanation": "Pedir ayuda = demander de l'aide.",
+              "id": "q4",
               "options": [
                 "Demander de l'aide.",
                 "Se taire pour toujours.",
                 "Quitter l'école.",
                 "Copier."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a pedir ayuda si no entiendo. » Que fera-t-il en cas de doute ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« Ayer empezamos un proyecto sobre la ciudad. » Quel sujet de projet ?",
+              "correctAnswers": [0],
               "explanation": "Proyecto sobre la ciudad = la ville.",
+              "id": "q5",
               "options": [
                 "La ville.",
                 "Les dinosaures demain.",
                 "La lune.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer empezamos un proyecto sobre la ciudad. » Quel sujet de projet ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« Creo que escuchar al prof es fundamental. » Quel conseil implicite ?",
+              "correctAnswers": [0],
               "explanation": "Escuchar al prof = écouter le professeur.",
+              "id": "q6",
               "options": [
                 "Écouter le professeur.",
                 "Ignorer le cours.",
                 "Parler sans arrêt.",
                 "Dormir."
               ],
-              "correctAnswers": [0]
+              "question": "« Creo que escuchar al prof es fundamental. » Quel conseil implicite ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« Mañana no hay clase por un día festivo. » Pourquoi pas de cours ?",
+              "correctAnswers": [0],
               "explanation": "Día festivo = jour férié.",
+              "id": "q7",
               "options": [
                 "Jour férié.",
                 "Vacances d'été.",
                 "Examen surprise.",
                 "Grève inconnue."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana no hay clase por un día festivo. » Pourquoi pas de cours ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Guardé mis apuntes en una carpeta azul. » Où sont ses notes ?",
+              "correctAnswers": [0],
               "explanation": "Carpeta azul = chemise bleue.",
+              "id": "q8",
               "options": [
                 "Dans une chemise bleue.",
                 "Dans la poubelle.",
                 "Chez un ami loin.",
                 "Perdues pour toujours."
               ],
-              "correctAnswers": [0]
+              "question": "« Guardé mis apuntes en una carpeta azul. » Où sont ses notes ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Prefiero las clases interactivas. » Quel type de cours ?",
+              "correctAnswers": [0],
               "explanation": "Clases interactivas = cours interactifs.",
+              "id": "q9",
               "options": [
                 "Des cours interactifs.",
                 "Des cours silencieux seuls.",
                 "Aucun cours.",
                 "Des cours de nuit."
               ],
-              "correctAnswers": [0]
+              "question": "« Prefiero las clases interactivas. » Quel type de cours ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Resolví el ejercicio después de pensar un poco. » Comment a-t-il réussi ?",
+              "correctAnswers": [0],
               "explanation": "Después de pensar = après réflexion.",
+              "id": "q10",
               "options": [
                 "Après avoir réfléchi.",
                 "Sans lire.",
                 "En copiant.",
                 "En dormant."
               ],
-              "correctAnswers": [0]
+              "question": "« Resolví el ejercicio después de pensar un poco. » Comment a-t-il réussi ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "« — ¿Listo para el examen? — Más o menos: ayer repasé y mañana voy a hacer simulacros. » Quelles infos sont exactes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Révision hier ; entraînements prévus demain.",
+              "id": "q1",
               "options": [
                 "Il a révisé hier.",
                 "Il fera des entraînements demain.",
                 "Il ne prépare rien.",
                 "L'examen était hier."
               ],
-              "correctAnswers": [0, 1]
+              "question": "« — ¿Listo para el examen? — Más o menos: ayer repasé y mañana voy a hacer simulacros. » Quelles infos sont exactes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "« Me gusta cuando la clase es dinámica. » Qu'apprécie-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Clase dinámica = cours dynamique.",
+              "id": "q2",
               "options": [
                 "Un cours dynamique.",
                 "Un cours vide.",
                 "Pas de prof.",
                 "Le bruit seul."
               ],
-              "correctAnswers": [0]
+              "question": "« Me gusta cuando la clase es dinámica. » Qu'apprécie-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "« Ayer tradujimos un texto corto sobre el colegio. » Qu'ont-ils traduit ?",
+              "correctAnswers": [0],
               "explanation": "Texto corto sobre el colegio.",
+              "id": "q3",
               "options": [
                 "Un court texte sur l'école.",
                 "Un roman entier.",
                 "Un menu de restaurant.",
                 "Rien."
               ],
-              "correctAnswers": [0]
+              "question": "« Ayer tradujimos un texto corto sobre el colegio. » Qu'ont-ils traduit ?",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "« Voy a desayunar antes de salir de casa mañana. » Quand mangera-t-il ?",
+              "correctAnswers": [0],
               "explanation": "Desayunar antes de salir = petit-déjeuner avant de partir.",
+              "id": "q4",
               "options": [
                 "Avant de quitter la maison.",
                 "Pendant le cours.",
                 "Après minuit.",
                 "Jamais."
               ],
-              "correctAnswers": [0]
+              "question": "« Voy a desayunar antes de salir de casa mañana. » Quand mangera-t-il ?",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "« En mi opinión, la práctica diaria funciona. » Quel avis ?",
+              "correctAnswers": [0],
               "explanation": "Práctica diaria = pratique quotidienne.",
+              "id": "q5",
               "options": [
                 "La pratique quotidienne est efficace.",
                 "Il ne faut jamais pratiquer.",
                 "Il parle de hier seulement.",
                 "Il déteste l'espagnol."
               ],
-              "correctAnswers": [0]
+              "question": "« En mi opinión, la práctica diaria funciona. » Quel avis ?",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "« El timbre sonó y entramos en fila. » Comment entrent-ils ?",
+              "correctAnswers": [0],
               "explanation": "En fila = en file.",
+              "id": "q6",
               "options": [
                 "En file.",
                 "En courant partout.",
                 "Seuls à la maison.",
                 "En voiture."
               ],
-              "correctAnswers": [0]
+              "question": "« El timbre sonó y entramos en fila. » Comment entrent-ils ?",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "« No entendí la consigna al principio ayer. » Quel moment ?",
+              "correctAnswers": [0],
               "explanation": "Al principio ayer = au début hier.",
+              "id": "q7",
               "options": [
                 "Au début hier.",
                 "Demain matin.",
                 "Dans un mois.",
                 "Jamais en classe."
               ],
-              "correctAnswers": [0]
+              "question": "« No entendí la consigna al principio ayer. » Quel moment ?",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "« Mañana vamos a evaluar nuestro progreso. » Que feront-ils ?",
+              "correctAnswers": [0],
               "explanation": "Evaluar el progreso = évaluer les progrès.",
+              "id": "q8",
               "options": [
                 "Évaluer leurs progrès.",
                 "Jouer toute la journée.",
                 "Oublier le cours.",
                 "Partir sans rendre."
               ],
-              "correctAnswers": [0]
+              "question": "« Mañana vamos a evaluar nuestro progreso. » Que feront-ils ?",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "« Me siento más confiado cuando participo. » Quand se sent-il mieux ?",
+              "correctAnswers": [0],
               "explanation": "Participo = quand il participe.",
+              "id": "q9",
               "options": [
                 "Quand il participe.",
                 "Quand il se cache.",
                 "Quand il dort.",
                 "Quand il est absent."
               ],
-              "correctAnswers": [0]
+              "question": "« Me siento más confiado cuando participo. » Quand se sent-il mieux ?",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "« Gracias a la ayuda del prof, mejoré mi redacción. » Qu'a-t-il amélioré ?",
+              "correctAnswers": [0],
               "explanation": "Redacción = expression écrite.",
+              "id": "q10",
               "options": [
                 "Sa rédaction.",
                 "Son saut en hauteur.",
                 "Sa cuisine.",
                 "Son sommeil."
               ],
-              "correctAnswers": [0]
+              "question": "« Gracias a la ayuda del prof, mejoré mi redacción. » Qu'a-t-il amélioré ?",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Compréhension"
     },
     {
       "id": "u2",
       "order": 2,
-      "title": "Expression",
       "quizzes": [
         {
           "id": "q01",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Tu veux dire : « Hier j'ai travaillé en groupe au collège. » Quelles propositions conviennent ?",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer exige le pretérito ; trabajé et trabajamos en grupo en el colegio sont corrects.",
+              "id": "q1",
               "options": [
                 "Ayer trabajé en grupo en el colegio.",
                 "Ayer trabajamos en grupo en el colegio.",
                 "Mañana trabajé en grupo.",
                 "Ayer voy a trabajar en grupo."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Tu veux dire : « Hier j'ai travaillé en groupe au collège. » Quelles propositions conviennent ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comment annoncer un projet pour demain : « Demain je vais réviser » ?",
+              "correctAnswers": [0],
               "explanation": "Mañana voy a + infinitif exprime le futur proche.",
+              "id": "q2",
               "options": [
                 "Mañana voy a repasar.",
                 "Ayer voy a repasar.",
                 "Mañana repasé.",
                 "Hoy voy a repasar ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Comment annoncer un projet pour demain : « Demain je vais réviser » ?",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Tu donnes ton avis : « Je pense que le cours est utile. »",
+              "correctAnswers": [0],
               "explanation": "Creo que + adjectif est la formule d'avis simple.",
+              "id": "q3",
               "options": [
                 "Creo que la clase es útil.",
                 "Creo que la clase es útilmente.",
                 "Mañana creo clase.",
                 "Ayer creo que voy."
               ],
-              "correctAnswers": [0]
+              "question": "Tu donnes ton avis : « Je pense que le cours est utile. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Inviter poliment : « Est-ce que tu veux travailler avec moi ? »",
+              "correctAnswers": [0],
               "explanation": "¿Quieres trabajar conmigo? est une invitation directe.",
+              "id": "q4",
               "options": [
                 "¿Quieres trabajar conmigo?",
                 "¿Trabajo contigo ayer?",
                 "Quiero trabajar mañana ayer.",
                 "No trabajar nunca."
               ],
-              "correctAnswers": [0]
+              "question": "Inviter poliment : « Est-ce que tu veux travailler avec moi ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Dire que tu n'aimes pas te lever tôt.",
+              "correctAnswers": [0],
               "explanation": "No me gusta levantarme temprano.",
+              "id": "q5",
               "options": [
                 "No me gusta levantarme temprano.",
                 "Me gusta levantarme temprano mucho.",
                 "Ayer me gusta levantar.",
                 "Voy a gustar temprano."
               ],
-              "correctAnswers": [0]
+              "question": "Dire que tu n'aimes pas te lever tôt.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Expliquer une absence hier : « J'étais malade. »",
+              "correctAnswers": [0],
               "explanation": "Estaba enfermo/a décrit l'état au passé.",
+              "id": "q6",
               "options": [
                 "Estaba enfermo.",
                 "Estoy enfermo ayer.",
                 "Voy a enfermo ayer.",
                 "Mañana estaba enfermo."
               ],
-              "correctAnswers": [0]
+              "question": "Expliquer une absence hier : « J'étais malade. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Demander l'heure du cours : « À quelle heure commence l'espagnol ? »",
+              "correctAnswers": [0],
               "explanation": "¿A qué hora empieza el español?",
+              "id": "q7",
               "options": [
                 "¿A qué hora empieza el español?",
                 "¿Dónde hora empieza español?",
                 "¿A qué hora empecé el español mañana?",
                 "¿Qué hora es ayer español?"
               ],
-              "correctAnswers": [0]
+              "question": "Demander l'heure du cours : « À quelle heure commence l'espagnol ? »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Proposer après les cours : « Je vais faire mes devoirs. »",
+              "correctAnswers": [0],
               "explanation": "Voy a hacer mis deberes.",
+              "id": "q8",
               "options": [
                 "Voy a hacer mis deberes.",
                 "Hice mis deberes mañana.",
                 "Voy a hice deberes.",
                 "Ayer voy a deberes."
               ],
-              "correctAnswers": [0]
+              "question": "Proposer après les cours : « Je vais faire mes devoirs. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Répondre positivement : « Oui, j'aime le sport. »",
+              "correctAnswers": [0],
               "explanation": "Sí, me gusta el deporte.",
+              "id": "q9",
               "options": [
                 "Sí, me gusta el deporte.",
                 "No, me gusta el deporte.",
                 "Sí, me gustan ayer.",
                 "Sí, voy a gusta deporte."
               ],
-              "correctAnswers": [0]
+              "question": "Répondre positivement : « Oui, j'aime le sport. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Remercier le prof : « Merci pour l'explication. »",
+              "correctAnswers": [0],
               "explanation": "Gracias por la explicación.",
+              "id": "q10",
               "options": [
                 "Gracias por la explicación.",
                 "Gracias la explicación por mañana.",
                 "Por gracias explicación.",
                 "Gracias ayer por explico."
               ],
-              "correctAnswers": [0]
+              "question": "Remercier le prof : « Merci pour l'explication. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q02",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Formuler : « Demain nous allons visiter le musée. » Quelles réponses sont correctes ?",
+              "correctAnswers": [0, 1],
               "explanation": "Mañana vamos a visitar el museo, avec ou sans precisión con la clase.",
+              "id": "q1",
               "options": [
                 "Mañana vamos a visitar el museo.",
                 "Mañana vamos a visitar el museo con la clase.",
                 "Ayer vamos a visitar el museo.",
                 "Mañana visité el museo."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Formuler : « Demain nous allons visiter le musée. » Quelles réponses sont correctes ?",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Exprimer une préférence : « Je préfère les maths. »",
+              "correctAnswers": [0],
               "explanation": "Prefiero las matemáticas.",
+              "id": "q2",
               "options": [
                 "Prefiero las matemáticas.",
                 "Prefiero las matemáticas ayer.",
                 "Me gusta prefiero matemáticas.",
                 "Voy a prefiero matemáticas."
               ],
-              "correctAnswers": [0]
+              "question": "Exprimer une préférence : « Je préfère les maths. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Raconter hier : « J'ai mangé à la cantine. »",
+              "correctAnswers": [0],
               "explanation": "Comí en la cantina au pretérito.",
+              "id": "q3",
               "options": [
                 "Comí en la cantina.",
                 "Como en la cantina ayer.",
                 "Voy a comer ayer cantina.",
                 "Comí mañana cantina."
               ],
-              "correctAnswers": [0]
+              "question": "Raconter hier : « J'ai mangé à la cantine. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Donner ton avis : « À mon avis, c'est important. »",
+              "correctAnswers": [0],
               "explanation": "En mi opinión, es importante.",
+              "id": "q4",
               "options": [
                 "En mi opinión, es importante.",
                 "En mi opinión, es importante ayer.",
                 "Opinión en mi mañana.",
                 "Es opinión importante voy."
               ],
-              "correctAnswers": [0]
+              "question": "Donner ton avis : « À mon avis, c'est important. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Demander où est la bibliothèque.",
+              "correctAnswers": [0],
               "explanation": "¿Dónde está la biblioteca?",
+              "id": "q5",
               "options": [
                 "¿Dónde está la biblioteca?",
                 "¿Qué está la biblioteca?",
                 "¿Dónde es la biblioteca ayer?",
                 "¿Dónde voy biblioteca?"
               ],
-              "correctAnswers": [0]
+              "question": "Demander où est la bibliothèque.",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Dire que tu vas appeler un ami cet après-midi.",
+              "correctAnswers": [0],
               "explanation": "Voy a llamar a mi amigo esta tarde.",
+              "id": "q6",
               "options": [
                 "Voy a llamar a mi amigo esta tarde.",
                 "Llamé a mi amigo mañana.",
                 "Voy a llamar ayer tarde.",
                 "Llamo a voy amigo tarde."
               ],
-              "correctAnswers": [0]
+              "question": "Dire que tu vas appeler un ami cet après-midi.",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Refuser poliment le portable en cours.",
+              "correctAnswers": [0],
               "explanation": "No voy a usar el móvil en clase.",
+              "id": "q7",
               "options": [
                 "No voy a usar el móvil en clase.",
                 "Voy a usar el móvil en clase mucho.",
                 "Usé el móvil mañana en clase.",
                 "No uso móvil ayer mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Refuser poliment le portable en cours.",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Parler d'un examen mardi dernier.",
+              "correctAnswers": [0],
               "explanation": "El examen fue el martes pasado.",
+              "id": "q8",
               "options": [
                 "El examen fue el martes pasado.",
                 "El examen es el martes pasado mañana.",
                 "El examen voy a martes.",
                 "Fue examen martes mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Parler d'un examen mardi dernier.",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Dire que tu adores travailler en groupe.",
+              "correctAnswers": [0],
               "explanation": "Me encanta trabajar en grupo.",
+              "id": "q9",
               "options": [
                 "Me encanta trabajar en grupo.",
                 "No me encanta trabajar en grupo.",
                 "Me encanta ayer grupo.",
                 "Encanta me voy grupo."
               ],
-              "correctAnswers": [0]
+              "question": "Dire que tu adores travailler en groupe.",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Conclure : « C'était un peu difficile mais j'ai compris. »",
+              "correctAnswers": [0],
               "explanation": "Fue un poco difícil pero entendí.",
+              "id": "q10",
               "options": [
                 "Fue un poco difícil pero entendí.",
                 "Es un poco difícil pero entendí mañana.",
                 "Fue difícil pero voy a entender ayer.",
                 "Fue fácil pero no entendí nada."
               ],
-              "correctAnswers": [0]
+              "question": "Conclure : « C'était un peu difficile mais j'ai compris. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q03",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dire : « Aujourd'hui j'ai EPS et demain je vais préparer un exposé. »",
+              "correctAnswers": [0, 1],
               "explanation": "Hoy tengo educación física ; mañana voy a preparar una exposición.",
+              "id": "q1",
               "options": [
                 "Hoy tengo educación física.",
                 "Mañana voy a preparar una exposición.",
                 "Ayer tengo educación física mañana.",
                 "Mañana tuve educación física."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Dire : « Aujourd'hui j'ai EPS et demain je vais préparer un exposé. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Compléter : « La prof est très ___ et patiente. » (sympathique)",
+              "correctAnswers": [0],
               "explanation": "Simpática accorde avec la professeure.",
+              "id": "q2",
               "options": ["simpática", "simpático", "simpaticas", "simpáticos"],
-              "correctAnswers": [0]
+              "question": "Compléter : « La prof est très ___ et patiente. » (sympathique)",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Annoncer : « Je vais étudier plus pour mes notes. »",
+              "correctAnswers": [0],
               "explanation": "Voy a estudiar más para mis notas.",
+              "id": "q3",
               "options": [
                 "Voy a estudiar más para mis notas.",
                 "Estudié más para mis notas mañana.",
                 "Voy a estudiar ayer notas.",
                 "Estudio más voy notas."
               ],
-              "correctAnswers": [0]
+              "question": "Annoncer : « Je vais étudier plus pour mes notes. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Exprimer : « Rendre le projet vendredi. »",
+              "correctAnswers": [0],
               "explanation": "Entregar el proyecto el viernes.",
+              "id": "q4",
               "options": [
                 "Entregar el proyecto el viernes.",
                 "Entregué el proyecto el viernes mañana.",
                 "Voy a entregar ayer viernes.",
                 "Entrego proyecto viernes pasado."
               ],
-              "correctAnswers": [0]
+              "question": "Exprimer : « Rendre le projet vendredi. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Raconter : « Hier nous avons parlé des vacances. »",
+              "correctAnswers": [0],
               "explanation": "Ayer hablamos de vacaciones.",
+              "id": "q5",
               "options": [
                 "Ayer hablamos de vacaciones.",
                 "Mañana hablamos de vacaciones.",
                 "Ayer vamos a hablar vacaciones.",
                 "Hablamos ayer mañana vacaciones."
               ],
-              "correctAnswers": [0]
+              "question": "Raconter : « Hier nous avons parlé des vacances. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Opinion : « Apprendre les langues est important. »",
+              "correctAnswers": [0],
               "explanation": "Aprender idiomas es importante.",
+              "id": "q6",
               "options": [
                 "Aprender idiomas es importante.",
                 "Aprender idiomas es importante ayer.",
                 "Aprendo idiomas es importante.",
                 "Aprender idiomas voy importante."
               ],
-              "correctAnswers": [0]
+              "question": "Opinion : « Apprendre les langues est important. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Prévoir : « Demain je n'apporterai pas l'ordinateur. »",
+              "correctAnswers": [0],
               "explanation": "Mañana no voy a llevar el ordenador.",
+              "id": "q7",
               "options": [
                 "Mañana no voy a llevar el ordenador.",
                 "Mañana voy a llevar el ordenador siempre.",
                 "Ayer no llevé mañana ordenador.",
                 "No llevo ordenador ayer mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Prévoir : « Demain je n'apporterai pas l'ordinateur. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Demander : « Tu aimes la musique ? » et répondre « Oui, j'aime chanter. »",
+              "correctAnswers": [0],
               "explanation": "¿Te gusta la música? — Sí, me gusta cantar.",
+              "id": "q8",
               "options": [
                 "¿Te gusta la música? — Sí, me gusta cantar.",
                 "¿Te gusta la música? — No, me gusta cantar.",
                 "¿Te gusta música ayer? — Sí.",
                 "Te gusta cantar música mañana ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Demander : « Tu aimes la musique ? » et répondre « Oui, j'aime chanter. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Expliquer : « J'ai perdu ma trousse en classe hier. »",
+              "correctAnswers": [0],
               "explanation": "Ayer perdí mi estuche en el aula.",
+              "id": "q9",
               "options": [
                 "Ayer perdí mi estuche en el aula.",
                 "Mañana perdí mi estuche.",
                 "Perdí estuche voy a aula.",
                 "Ayer pierdo mi estuche."
               ],
-              "correctAnswers": [0]
+              "question": "Expliquer : « J'ai perdu ma trousse en classe hier. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Saluer en classe : « Bonjour, professeur. »",
+              "correctAnswers": [0],
               "explanation": "Buenos días, profesor/profesora.",
+              "id": "q10",
               "options": [
                 "Buenos días, profesor.",
                 "Buenas noches, profesor en clase.",
                 "Hola profesor ayer.",
                 "Buenos días profesor mañana ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Saluer en classe : « Bonjour, professeur. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q04",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Exprimer : « Je vais poser une question après le cours. »",
+              "correctAnswers": [0, 1],
               "explanation": "Voy a preguntar después de clase ; también puedo preguntar después de clase.",
+              "id": "q1",
               "options": [
                 "Voy a preguntar después de clase.",
                 "Puedo preguntar después de clase.",
                 "Pregunté mañana después de clase.",
                 "Voy a preguntar ayer en clase."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Exprimer : « Je vais poser une question après le cours. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Raconter : « Hier nous avons partagé le matériel. »",
+              "correctAnswers": [0],
               "explanation": "Compartimos el material ayer.",
+              "id": "q2",
               "options": [
                 "Ayer compartimos el material.",
                 "Mañana compartimos el material.",
                 "Ayer voy a compartir material.",
                 "Compartimos mañana ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Raconter : « Hier nous avons partagé le matériel. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Avis : « Je trouve la géographie intéressante. »",
+              "correctAnswers": [0],
               "explanation": "Creo que la geografía es interesante.",
+              "id": "q3",
               "options": [
                 "Creo que la geografía es interesante.",
                 "Creo geografía interesante ayer.",
                 "Me gusta geografía mañana voy.",
                 "Geografía creo es mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Avis : « Je trouve la géographie intéressante. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Futur proche : « Demain il y a une réunion de parents. »",
+              "correctAnswers": [0],
               "explanation": "Mañana hay una reunión de padres.",
+              "id": "q4",
               "options": [
                 "Mañana hay una reunión de padres.",
                 "Ayer hay una reunión de padres.",
                 "Mañana hubo reunión padres.",
                 "Hay mañana ayer reunión."
               ],
-              "correctAnswers": [0]
+              "question": "Futur proche : « Demain il y a une réunion de parents. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Passé : « J'ai écrit un mail au prof hier soir. »",
+              "correctAnswers": [0],
               "explanation": "Escribí un correo al profesor anoche.",
+              "id": "q5",
               "options": [
                 "Escribí un correo al profesor anoche.",
                 "Escribo un correo anoche mañana.",
                 "Voy a escribir anoche.",
                 "Escribí mañana anoche."
               ],
-              "correctAnswers": [0]
+              "question": "Passé : « J'ai écrit un mail au prof hier soir. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Localiser : « La salle est au deuxième étage. »",
+              "correctAnswers": [0],
               "explanation": "El aula está en el segundo piso.",
+              "id": "q6",
               "options": [
                 "El aula está en el segundo piso.",
                 "El aula está en la cantina.",
                 "El aula mañana está ayer.",
                 "Está aula segundo mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Localiser : « La salle est au deuxième étage. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Habitude de révision : « Je préfère étudier au calme à la bibliothèque. »",
+              "correctAnswers": [0],
               "explanation": "Prefiero estudiar en silencio en la biblioteca.",
+              "id": "q7",
               "options": [
                 "Prefiero estudiar en silencio en la biblioteca.",
                 "Prefiero estudiar ruido en clase.",
                 "Prefiero ayer biblioteca mañana.",
                 "Estudio prefiero silencio voy."
               ],
-              "correctAnswers": [0]
+              "question": "Habitude de révision : « Je préfère étudier au calme à la bibliothèque. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Problème passé : « Je n'ai pas compris la dernière question. »",
+              "correctAnswers": [0],
               "explanation": "No entendí la última pregunta.",
+              "id": "q8",
               "options": [
                 "No entendí la última pregunta.",
                 "No entiendo la última pregunta ayer.",
                 "Voy a entender ayer pregunta.",
                 "Entendí no la pregunta mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Problème passé : « Je n'ai pas compris la dernière question. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Invitation sortie : « Oui, j'apporterai mon appareil photo. »",
+              "correctAnswers": [0],
               "explanation": "Sí, voy a traer mi cámara.",
+              "id": "q9",
               "options": [
                 "Sí, voy a traer mi cámara.",
                 "Sí, traje mi cámara mañana.",
                 "No voy a traer mi cámara siempre.",
                 "Traigo ayer cámara mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Invitation sortie : « Oui, j'apporterai mon appareil photo. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Opinion horaire : « L'emploi du temps me semble compliqué. »",
+              "correctAnswers": [0],
               "explanation": "Me parece que el horario es complicado.",
+              "id": "q10",
               "options": [
                 "Me parece que el horario es complicado.",
                 "Me parece horario fácil siempre.",
                 "Parece me ayer horario.",
                 "Horario me parece mañana ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Opinion horaire : « L'emploi du temps me semble compliqué. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q05",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Dire : « Après le collège je fais mes devoirs puis j'écoute de la musique. »",
+              "correctAnswers": [0, 1],
               "explanation": "Voy a hacer mis deberes ; luego escucho música.",
+              "id": "q1",
               "options": [
                 "Voy a hacer mis deberes después del instituto.",
                 "Después hago mis deberes y luego escucho música.",
                 "Ayer voy a hacer deberes mañana.",
                 "Mañana hice deberes ayer."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Dire : « Après le collège je fais mes devoirs puis j'écoute de la musique. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Comparer saisons : « J'aime plus l'hiver que l'été. »",
+              "correctAnswers": [0],
               "explanation": "Me gusta más el invierno que el verano.",
+              "id": "q2",
               "options": [
                 "Me gusta más el invierno que el verano.",
                 "Me gusta más el verano que el invierno.",
                 "Me gusta invierno ayer verano.",
                 "Gusta más invierno mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Comparer saisons : « J'aime plus l'hiver que l'été. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Projet examen : « J'utiliserai le dictionnaire. »",
+              "correctAnswers": [0],
               "explanation": "Voy a usar el diccionario.",
+              "id": "q3",
               "options": [
                 "Voy a usar el diccionario.",
                 "Usé el diccionario mañana.",
                 "Voy a usé diccionario.",
                 "Uso ayer diccionario mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Projet examen : « J'utiliserai le dictionnaire. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Désaccord poli : « Je ne suis pas d'accord, le test était facile. »",
+              "correctAnswers": [0],
               "explanation": "No estoy de acuerdo: creo que el test fue fácil.",
+              "id": "q4",
               "options": [
                 "No estoy de acuerdo: creo que el test fue fácil.",
                 "Estoy de acuerdo: el test fue difícil.",
                 "No estoy de acuerdo mañana test.",
                 "Creo test fácil voy ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Désaccord poli : « Je ne suis pas d'accord, le test était facile. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Organisation : « Nous sortons de la salle à midi et demi. »",
+              "correctAnswers": [0],
               "explanation": "Salimos del aula a las doce y media.",
+              "id": "q5",
               "options": [
                 "Salimos del aula a las doce y media.",
                 "Salimos a las doce mañana ayer.",
                 "Salimos doce y media mañana pasado.",
                 "Salir aula doce voy."
               ],
-              "correctAnswers": [0]
+              "question": "Organisation : « Nous sortons de la salle à midi et demi. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Demain en classe : « Nous allons pratiquer la prononciation. »",
+              "correctAnswers": [0],
               "explanation": "Mañana vamos a practicar la pronunciación.",
+              "id": "q6",
               "options": [
                 "Mañana vamos a practicar la pronunciación.",
                 "Ayer practicamos la pronunciación mañana.",
                 "Mañana practicamos ayer.",
                 "Vamos practicar ayer mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Demain en classe : « Nous allons pratiquer la prononciation. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Rencontre : « Je l'ai vu dans le couloir. »",
+              "correctAnswers": [0],
               "explanation": "Le vi en el pasillo.",
+              "id": "q7",
               "options": [
                 "Le vi en el pasillo.",
                 "Le veo en el pasillo ayer.",
                 "Voy a ver en pasillo ayer.",
                 "Vi le mañana pasillo."
               ],
-              "correctAnswers": [0]
+              "question": "Rencontre : « Je l'ai vu dans le couloir. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Règles : « Nous avons signé un contrat de convivencia. »",
+              "correctAnswers": [0],
               "explanation": "Firmamos un contrato de convivencia.",
+              "id": "q8",
               "options": [
                 "Firmamos un contrato de convivencia.",
                 "Firmamos mañana contrato ayer.",
                 "Voy a firmar contrato pasado.",
                 "Contrato firmamos mañana ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Règles : « Nous avons signé un contrat de convivencia. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Correction prof : « La prof a corrigé nos exercices. »",
+              "correctAnswers": [0],
               "explanation": "La profesora corrigió nuestros ejercicios.",
+              "id": "q9",
               "options": [
                 "La profesora corrigió nuestros ejercicios.",
                 "La profesora corrige ayer ejercicios.",
                 "Corrigió profesora mañana.",
                 "Ejercicios corrigió voy."
               ],
-              "correctAnswers": [0]
+              "question": "Correction prof : « La prof a corrigé nos exercices. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Fête passée : « Hier nous avons organisé la fête de fin d'année. »",
+              "correctAnswers": [0],
               "explanation": "Ayer organizamos la fiesta de fin de curso.",
+              "id": "q10",
               "options": [
                 "Ayer organizamos la fiesta de fin de curso.",
                 "Mañana organizamos la fiesta ayer.",
                 "Organizamos fiesta mañana pasado.",
                 "Ayer voy a organizar fiesta."
               ],
-              "correctAnswers": [0]
+              "question": "Fête passée : « Hier nous avons organisé la fête de fin d'année. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q06",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Expliquer la pluie d'hier : « Il a plu, pas de EPS dehors. »",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer llovió ; no pudimos hacer educación física fuera.",
+              "id": "q1",
               "options": [
                 "Ayer llovió.",
                 "No pudimos hacer educación física fuera.",
                 "Mañana llovió mucho.",
                 "Hicimos educación física fuera ayer."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Expliquer la pluie d'hier : « Il a plu, pas de EPS dehors. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Valeur : « Il est important d'arriver à l'heure. »",
+              "correctAnswers": [0],
               "explanation": "Es importante llegar puntual.",
+              "id": "q2",
               "options": [
                 "Es importante llegar puntual.",
                 "Es importante llegar tarde.",
                 "Es importante ayer puntual mañana.",
                 "Importante es voy tarde."
               ],
-              "correctAnswers": [0]
+              "question": "Valeur : « Il est important d'arriver à l'heure. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Collaboration : « Je vais échanger des idées avec ma camarade. »",
+              "correctAnswers": [0],
               "explanation": "Voy a intercambiar ideas con mi compañera.",
+              "id": "q3",
               "options": [
                 "Voy a intercambiar ideas con mi compañera.",
                 "Intercambié ideas mañana compañera.",
                 "Voy a intercambiar ayer ideas.",
                 "Intercambiar voy compañera ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Collaboration : « Je vais échanger des idées avec ma camarade. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Erreur passée : « J'ai mal noté la date dans mon agenda. »",
+              "correctAnswers": [0],
               "explanation": "Copié mal la fecha en mi agenda.",
+              "id": "q4",
               "options": [
                 "Copié mal la fecha en mi agenda.",
                 "Copio mal la fecha mañana.",
                 "Voy a copiar mal ayer.",
                 "Copié bien la fecha siempre."
               ],
-              "correctAnswers": [0]
+              "question": "Erreur passée : « J'ai mal noté la date dans mon agenda. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Rendre devoir : « Je rends mon travail de sciences demain. »",
+              "correctAnswers": [0],
               "explanation": "Mañana entrego el trabajo de ciencias.",
+              "id": "q5",
               "options": [
                 "Mañana entrego el trabajo de ciencias.",
                 "Ayer entrego el trabajo mañana.",
                 "Entregué mañana ciencias.",
                 "Entrego ayer trabajo mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Rendre devoir : « Je rends mon travail de sciences demain. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Aider : « J'aime aider les nouveaux élèves. »",
+              "correctAnswers": [0],
               "explanation": "Me gusta ayudar a los compañeros nuevos.",
+              "id": "q6",
               "options": [
                 "Me gusta ayudar a los compañeros nuevos.",
                 "No me gusta ayudar a nadie.",
                 "Me gusta ayudar ayer mañana.",
                 "Ayudar gusta voy nuevos."
               ],
-              "correctAnswers": [0]
+              "question": "Aider : « J'aime aider les nouveaux élèves. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Assemblée : « Le directeur a parlé de respect. »",
+              "correctAnswers": [0],
               "explanation": "El director habló de respeto.",
+              "id": "q7",
               "options": [
                 "El director habló de respeto.",
                 "El director habla mañana de respeto ayer.",
                 "Habló director mañana.",
                 "Respeto habló voy director."
               ],
-              "correctAnswers": [0]
+              "question": "Assemblée : « Le directeur a parlé de respect. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Promesse : « Je n'oublierai plus mon livre. »",
+              "correctAnswers": [0],
               "explanation": "No voy a olvidar mi libro la próxima vez.",
+              "id": "q8",
               "options": [
                 "No voy a olvidar mi libro la próxima vez.",
                 "Voy a olvidar mi libro siempre.",
                 "Olvidé mi libro mañana.",
                 "No olvido ayer libro mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Promesse : « Je n'oublierai plus mon livre. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Vocabulaire : « Nous avons appris des mots sur la famille. »",
+              "correctAnswers": [0],
               "explanation": "Aprendimos palabras sobre la familia.",
+              "id": "q9",
               "options": [
                 "Aprendimos palabras sobre la familia.",
                 "Aprendemos palabras ayer familia mañana.",
                 "Aprendimos mañana familia.",
                 "Palabras aprendimos voy familia."
               ],
-              "correctAnswers": [0]
+              "question": "Vocabulaire : « Nous avons appris des mots sur la famille. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Définition : « Recreo, c'est la pause entre les cours. »",
+              "correctAnswers": [0],
               "explanation": "Recreo es el descanso entre clases.",
+              "id": "q10",
               "options": [
                 "Recreo es el descanso entre clases.",
                 "Recreo es el examen final.",
                 "Recreo es mañana clase.",
                 "Descanso recreo voy ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Définition : « Recreo, c'est la pause entre les cours. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q07",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Présentation : « J'ai fini hier, j'explique demain. »",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer terminé la presentación ; mañana la explico.",
+              "id": "q1",
               "options": [
                 "Ayer terminé la presentación.",
                 "Mañana explico la presentación.",
                 "Mañana terminé ayer.",
                 "Ayer explico mañana presentación."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Présentation : « J'ai fini hier, j'explique demain. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Travail d'équipe : « Travailler en équipe est utile. »",
+              "correctAnswers": [0],
               "explanation": "Trabajar en equipo es útil.",
+              "id": "q2",
               "options": [
                 "Trabajar en equipo es útil.",
                 "Trabajar en equipo es inútil.",
                 "Trabajar equipo ayer útil mañana.",
                 "Equipo trabajar voy útil."
               ],
-              "correctAnswers": [0]
+              "question": "Travail d'équipe : « Travailler en équipe est utile. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Oral : « L'épreuve orale sera jeudi. »",
+              "correctAnswers": [0],
               "explanation": "El examen oral será el jueves.",
+              "id": "q3",
               "options": [
                 "El examen oral será el jueves.",
                 "El examen oral fue el jueves mañana.",
                 "Será examen oral ayer.",
                 "Oral examen jueves voy."
               ],
-              "correctAnswers": [0]
+              "question": "Oral : « L'épreuve orale sera jeudi. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Recherche : « J'ai cherché des infos sur Internet. »",
+              "correctAnswers": [0],
               "explanation": "Busqué información en Internet.",
+              "id": "q4",
               "options": [
                 "Busqué información en Internet.",
                 "Busco información mañana Internet ayer.",
                 "Voy a buscar ayer Internet.",
                 "Información busqué mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Recherche : « J'ai cherché des infos sur Internet. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Ce soir : « Je vais réviser les verbes irréguliers. »",
+              "correctAnswers": [0],
               "explanation": "Voy a repasar los verbos irregulares esta noche.",
+              "id": "q5",
               "options": [
                 "Voy a repasar los verbos irregulares esta noche.",
                 "Repasé los verbos mañana noche.",
                 "Voy a repasar ayer noche.",
                 "Repaso verbos voy mañana ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Ce soir : « Je vais réviser les verbes irréguliers. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Heure tutorat : « C'est à 8 h 45. »",
+              "correctAnswers": [0],
               "explanation": "Es a las nueve menos cuarto.",
+              "id": "q6",
               "options": [
                 "Es a las nueve menos cuarto.",
                 "Es a las nueve y cuarto mañana.",
                 "Es menos nueve ayer.",
                 "Nueve cuarto es voy."
               ],
-              "correctAnswers": [0]
+              "question": "Heure tutorat : « C'est à 8 h 45. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Honnêteté : « Je n'aime pas tricher à l'examen. »",
+              "correctAnswers": [0],
               "explanation": "No me gusta copiar en los exámenes.",
+              "id": "q7",
               "options": [
                 "No me gusta copiar en los exámenes.",
                 "Me gusta copiar en los exámenes.",
                 "No copiar gusta ayer mañana.",
                 "Copiar exámenes me gusta."
               ],
-              "correctAnswers": [0]
+              "question": "Honnêteté : « Je n'aime pas tricher à l'examen. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Échange scolaire : « Demain échange avec Madrid. »",
+              "correctAnswers": [0],
               "explanation": "Mañana hay un intercambio con un colegio de Madrid.",
+              "id": "q8",
               "options": [
                 "Mañana hay un intercambio con un colegio de Madrid.",
                 "Ayer hay intercambio Madrid mañana.",
                 "Hay intercambio ayer colegio.",
                 "Intercambio Madrid voy ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Échange scolaire : « Demain échange avec Madrid. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Compréhension partielle : « Presque tout, sauf un mot. »",
+              "correctAnswers": [0],
               "explanation": "Entendí casi todo, pero una palabra era difícil.",
+              "id": "q9",
               "options": [
                 "Entendí casi todo, pero una palabra era difícil.",
                 "No entendí nada.",
                 "Entendí todo sin problemas.",
                 "Entendí mañana ayer palabra."
               ],
-              "correctAnswers": [0]
+              "question": "Compréhension partielle : « Presque tout, sauf un mot. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Avis pratique : « S'entraîner à voix haute aide beaucoup. »",
+              "correctAnswers": [0],
               "explanation": "Practicar en voz alta ayuda mucho.",
+              "id": "q10",
               "options": [
                 "Practicar en voz alta ayuda mucho.",
                 "Practicar en silencio ayuda nada.",
                 "Practicar voz alta ayer mañana.",
                 "Ayuda practicar voy voz."
               ],
-              "correctAnswers": [0]
+              "question": "Avis pratique : « S'entraîner à voix haute aide beaucoup. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q08",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Préparation examen : « Hier j'ai révisé, demain je m'entraîne. »",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer repasé ; mañana voy a hacer simulacros.",
+              "id": "q1",
               "options": [
                 "Ayer repasé.",
                 "Mañana voy a hacer simulacros.",
                 "Mañana repasé ayer.",
                 "No repaso nunca."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Préparation examen : « Hier j'ai révisé, demain je m'entraîne. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Cours dynamique : « J'aime quand la classe est active. »",
+              "correctAnswers": [0],
               "explanation": "Me gusta cuando la clase es dinámica.",
+              "id": "q2",
               "options": [
                 "Me gusta cuando la clase es dinámica.",
                 "Me gusta cuando la clase es aburrida.",
                 "Me gusta clase ayer dinámica mañana.",
                 "Clase dinámica gusta voy."
               ],
-              "correctAnswers": [0]
+              "question": "Cours dynamique : « J'aime quand la classe est active. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Traduction : « Hier nous avons traduit un texte sur l'école. »",
+              "correctAnswers": [0],
               "explanation": "Ayer tradujimos un texto sobre el colegio.",
+              "id": "q3",
               "options": [
                 "Ayer tradujimos un texto sobre el colegio.",
                 "Mañana tradujimos texto ayer.",
                 "Tradujimos mañana colegio.",
                 "Texto tradujimos voy colegio."
               ],
-              "correctAnswers": [0]
+              "question": "Traduction : « Hier nous avons traduit un texte sur l'école. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Matinée : « Je vais prendre le petit-déjeuner avant de partir. »",
+              "correctAnswers": [0],
               "explanation": "Voy a desayunar antes de salir de casa.",
+              "id": "q4",
               "options": [
                 "Voy a desayunar antes de salir de casa.",
                 "Desayuné mañana antes salir.",
                 "Voy a desayunar después de clase mañana ayer.",
                 "Desayunar voy salir ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Matinée : « Je vais prendre le petit-déjeuner avant de partir. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Pratique quotidienne : « La pratique chaque jour fonctionne. »",
+              "correctAnswers": [0],
               "explanation": "La práctica diaria funciona.",
+              "id": "q5",
               "options": [
                 "La práctica diaria funciona.",
                 "La práctica diaria no funciona.",
                 "Práctica diaria ayer mañana.",
                 "Funciona práctica voy diaria."
               ],
-              "correctAnswers": [0]
+              "question": "Pratique quotidienne : « La pratique chaque jour fonctionne. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Discipline : « Nous entrons en file quand sonne la cloche. »",
+              "correctAnswers": [0],
               "explanation": "Entramos en fila cuando suena el timbre.",
+              "id": "q6",
               "options": [
                 "Entramos en fila cuando suena el timbre.",
                 "Entramos corriendo sin orden.",
                 "Entramos fila ayer mañana.",
                 "Timbre suena entramos voy."
               ],
-              "correctAnswers": [0]
+              "question": "Discipline : « Nous entrons en file quand sonne la cloche. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Confusion passée : « Au début je n'ai pas compris la consigne. »",
+              "correctAnswers": [0],
               "explanation": "Al principio no entendí la consigna.",
+              "id": "q7",
               "options": [
                 "Al principio no entendí la consigna.",
                 "Al final no entendí mañana.",
                 "Entendí la consigna al principio.",
                 "Consigna entendí voy ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Confusion passée : « Au début je n'ai pas compris la consigne. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Bilan : « Demain nous évaluerons nos progrès. »",
+              "correctAnswers": [0],
               "explanation": "Mañana vamos a evaluar nuestro progreso.",
+              "id": "q8",
               "options": [
                 "Mañana vamos a evaluar nuestro progreso.",
                 "Ayer evaluamos mañana progreso.",
                 "Evaluamos progreso ayer mañana.",
                 "Progreso evaluar voy mañana ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Bilan : « Demain nous évaluerons nos progrès. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Participation : « Je suis plus confiant quand je participe. »",
+              "correctAnswers": [0],
               "explanation": "Me siento más confiado cuando participo.",
+              "id": "q9",
               "options": [
                 "Me siento más confiado cuando participo.",
                 "Me siento peor cuando participo.",
                 "Siento confiado ayer participo mañana.",
                 "Participo siento voy confiado."
               ],
-              "correctAnswers": [0]
+              "question": "Participation : « Je suis plus confiant quand je participe. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Remerciement prof : « Grâce au prof j'ai amélioré ma rédaction. »",
+              "correctAnswers": [0],
               "explanation": "Gracias a la ayuda del prof, mejoré mi redacción.",
+              "id": "q10",
               "options": [
                 "Gracias a la ayuda del prof, mejoré mi redacción.",
                 "Gracias prof empeoré redacción.",
                 "Mejoré redacción mañana ayer prof.",
                 "Redacción mejoré voy gracias."
               ],
-              "correctAnswers": [0]
+              "question": "Remerciement prof : « Grâce au prof j'ai amélioré ma rédaction. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q09",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Entraînement oral : « Hier répétition, demain enregistrement vidéo. »",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer practiqué la entrevista ; mañana voy a grabar un vídeo.",
+              "id": "q1",
               "options": [
                 "Ayer practiqué la entrevista.",
                 "Mañana voy a grabar un vídeo en español.",
                 "Mañana practiqué ayer entrevista.",
                 "Ayer grabé mañana vídeo."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Entraînement oral : « Hier répétition, demain enregistrement vidéo. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Curiosité : « Connaître d'autres cultures m'intéresse. »",
+              "correctAnswers": [0],
               "explanation": "Me parece interesante conocer otras culturas.",
+              "id": "q2",
               "options": [
                 "Me parece interesante conocer otras culturas.",
                 "Me parece aburrido conocer culturas.",
                 "Conocer culturas ayer mañana.",
                 "Interesante culturas voy conocer."
               ],
-              "correctAnswers": [0]
+              "question": "Curiosité : « Connaître d'autres cultures m'intéresse. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Exemple prof : « Il a donné un exemple clair au tableau. »",
+              "correctAnswers": [0],
               "explanation": "El profesor puso un ejemplo claro en la pizarra.",
+              "id": "q3",
               "options": [
                 "El profesor puso un ejemplo claro en la pizarra.",
                 "El profesor puso ejemplo en cantina.",
                 "Puso profesor mañana ejemplo.",
                 "Ejemplo claro voy pizarra."
               ],
-              "correctAnswers": [0]
+              "question": "Exemple prof : « Il a donné un exemple clair au tableau. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Demande d'aide : « Si je ne comprends pas, je demanderai. »",
+              "correctAnswers": [0],
               "explanation": "Voy a pedir ayuda si no entiendo.",
+              "id": "q4",
               "options": [
                 "Voy a pedir ayuda si no entiendo.",
                 "No voy a pedir ayuda nunca.",
                 "Pedí ayuda mañana si entiendo.",
                 "Ayuda pedir voy entender ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Demande d'aide : « Si je ne comprends pas, je demanderai. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Projet ville : « Hier nous avons commencé un projet sur la ville. »",
+              "correctAnswers": [0],
               "explanation": "Ayer empezamos un proyecto sobre la ciudad.",
+              "id": "q5",
               "options": [
                 "Ayer empezamos un proyecto sobre la ciudad.",
                 "Mañana empezamos proyecto ayer.",
                 "Empezamos ciudad mañana pasado.",
                 "Proyecto empezamos voy ciudad."
               ],
-              "correctAnswers": [0]
+              "question": "Projet ville : « Hier nous avons commencé un projet sur la ville. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Écoute : « Écouter le prof est essentiel. »",
+              "correctAnswers": [0],
               "explanation": "Escuchar al prof es fundamental.",
+              "id": "q6",
               "options": [
                 "Escuchar al prof es fundamental.",
                 "Escuchar al prof no es importante.",
                 "Escuchar prof ayer mañana.",
                 "Fundamental escuchar voy prof."
               ],
-              "correctAnswers": [0]
+              "question": "Écoute : « Écouter le prof est essentiel. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Jour férié : « Demain pas de cours, c'est férié. »",
+              "correctAnswers": [0],
               "explanation": "Mañana no hay clase por un día festivo.",
+              "id": "q7",
               "options": [
                 "Mañana no hay clase por un día festivo.",
                 "Mañana hay clase extra festivo.",
                 "No hay clase ayer festivo mañana.",
                 "Festivo hay clase mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Jour férié : « Demain pas de cours, c'est férié. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Classement notes : « J'ai rangé mes notes dans une chemise bleue. »",
+              "correctAnswers": [0],
               "explanation": "Guardé mis apuntes en una carpeta azul.",
+              "id": "q8",
               "options": [
                 "Guardé mis apuntes en una carpeta azul.",
                 "Guardé apuntes en papelera.",
                 "Guardo apuntes mañana ayer azul.",
                 "Apuntes guardé voy carpeta."
               ],
-              "correctAnswers": [0]
+              "question": "Classement notes : « J'ai rangé mes notes dans une chemise bleue. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Préférence cours : « Je préfère les cours interactifs. »",
+              "correctAnswers": [0],
               "explanation": "Prefiero las clases interactivas.",
+              "id": "q9",
               "options": [
                 "Prefiero las clases interactivas.",
                 "Prefiero las clases aburridas.",
                 "Prefiero clases ayer interactivas mañana.",
                 "Clases interactivas prefiero voy."
               ],
-              "correctAnswers": [0]
+              "question": "Préférence cours : « Je préfère les cours interactifs. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Réflexion : « J'ai résolu l'exercice après avoir réfléchi. »",
+              "correctAnswers": [0],
               "explanation": "Resolví el ejercicio después de pensar un poco.",
+              "id": "q10",
               "options": [
                 "Resolví el ejercicio después de pensar un poco.",
                 "Resolví sin pensar nada.",
                 "Resuelvo ejercicio mañana ayer.",
                 "Ejercicio resolví voy pensar."
               ],
-              "correctAnswers": [0]
+              "question": "Réflexion : « J'ai résolu l'exercice après avoir réfléchi. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         },
         {
           "id": "q10",
           "questions": [
             {
-              "id": "q1",
-              "type": "multiple_choice",
-              "question": "Objectif examen : « Réviser hier et s'entraîner demain. »",
+              "correctAnswers": [0, 1],
               "explanation": "Ayer repasé pour l'examen ; mañana haré más simulacros.",
+              "id": "q1",
               "options": [
                 "Ayer repasé para el examen.",
                 "Mañana voy a hacer más simulacros.",
                 "Mañana repasé ayer examen.",
                 "No estudio nunca."
               ],
-              "correctAnswers": [0, 1]
+              "question": "Objectif examen : « Réviser hier et s'entraîner demain. »",
+              "type": "multiple_choice"
             },
             {
-              "id": "q2",
-              "type": "single_choice",
-              "question": "Motivation : « J'aime quand le cours est vivant. »",
+              "correctAnswers": [0],
               "explanation": "Me gusta cuando la clase es animada.",
+              "id": "q2",
               "options": [
                 "Me gusta cuando la clase es animada.",
                 "Me gusta cuando la clase es silenciosa siempre.",
                 "Me gusta clase ayer animada mañana.",
                 "Clase animada gusta voy."
               ],
-              "correctAnswers": [0]
+              "question": "Motivation : « J'aime quand le cours est vivant. »",
+              "type": "single_choice"
             },
             {
-              "id": "q3",
-              "type": "single_choice",
-              "question": "Bilan oral : « Je peux présenter mon avis poliment. »",
+              "correctAnswers": [0],
               "explanation": "Puedo dar mi opinión con respeto.",
+              "id": "q3",
               "options": [
                 "Puedo dar mi opinión con respeto.",
                 "No puedo hablar en clase.",
                 "Doy opinión sin respeto.",
                 "Opinión doy ayer mañana."
               ],
-              "correctAnswers": [0]
+              "question": "Bilan oral : « Je peux présenter mon avis poliment. »",
+              "type": "single_choice"
             },
             {
-              "id": "q4",
-              "type": "single_choice",
-              "question": "Plan demain : « Demain je parlerai avec la prof après le cours. »",
+              "correctAnswers": [0],
               "explanation": "Mañana voy a hablar con la profesora después de clase.",
+              "id": "q4",
               "options": [
                 "Mañana voy a hablar con la profesora después de clase.",
                 "Ayer hablé mañana con profesora.",
                 "Hablo ayer después mañana.",
                 "Profesora hablar voy ayer."
               ],
-              "correctAnswers": [0]
+              "question": "Plan demain : « Demain je parlerai avec la prof après le cours. »",
+              "type": "single_choice"
             },
             {
-              "id": "q5",
-              "type": "single_choice",
-              "question": "Passé récent : « La semaine dernière je n'ai pas pu aller au club de lecture. »",
+              "correctAnswers": [0],
               "explanation": "La semana pasada no pude ir al club de lectura.",
+              "id": "q5",
               "options": [
                 "La semana pasada no pude ir al club de lectura.",
                 "La semana pasada fui al club mañana.",
                 "Pude ir club ayer mañana.",
                 "Club lectura voy semana."
               ],
-              "correctAnswers": [0]
+              "question": "Passé récent : « La semaine dernière je n'ai pas pu aller au club de lecture. »",
+              "type": "single_choice"
             },
             {
-              "id": "q6",
-              "type": "single_choice",
-              "question": "Quantité : « J'ai onze matières cette année. »",
+              "correctAnswers": [0],
               "explanation": "Tengo once asignaturas este año.",
+              "id": "q6",
               "options": [
                 "Tengo once asignaturas este año.",
                 "Tengo tres asignaturas.",
                 "Tengo once asignaturas ayer mañana.",
                 "Once asignaturas tengo voy."
               ],
-              "correctAnswers": [0]
+              "question": "Quantité : « J'ai onze matières cette année. »",
+              "type": "single_choice"
             },
             {
-              "id": "q7",
-              "type": "single_choice",
-              "question": "Durée récréation : « La récréation dure vingt minutes. »",
+              "correctAnswers": [0],
               "explanation": "El recreo dura veinte minutos.",
+              "id": "q7",
               "options": [
                 "El recreo dura veinte minutos.",
                 "El recreo dura dos horas.",
                 "Recreo dura ayer veinte mañana.",
                 "Veinte minutos dura voy."
               ],
-              "correctAnswers": [0]
+              "question": "Durée récréation : « La récréation dure vingt minutes. »",
+              "type": "single_choice"
             },
             {
-              "id": "q8",
-              "type": "single_choice",
-              "question": "Documentaire : « Hier j'ai vu un doc sur l'environnement. »",
+              "correctAnswers": [0],
               "explanation": "Ayer vi un documental sobre el medio ambiente.",
+              "id": "q8",
               "options": [
                 "Ayer vi un documental sobre el medio ambiente.",
                 "Mañana vi documental ayer.",
                 "Vi documental mañana ambiente.",
                 "Documental vi voy ambiente."
               ],
-              "correctAnswers": [0]
+              "question": "Documentaire : « Hier j'ai vu un doc sur l'environnement. »",
+              "type": "single_choice"
             },
             {
-              "id": "q9",
-              "type": "single_choice",
-              "question": "Formule de clôture : « Merci, à demain en classe. »",
+              "correctAnswers": [0],
               "explanation": "Gracias, hasta mañana en clase.",
+              "id": "q9",
               "options": [
                 "Gracias, hasta mañana en clase.",
                 "Gracias, hasta ayer en clase.",
                 "Hasta mañana ayer gracias.",
                 "Clase hasta voy gracias."
               ],
-              "correctAnswers": [0]
+              "question": "Formule de clôture : « Merci, à demain en classe. »",
+              "type": "single_choice"
             },
             {
-              "id": "q10",
-              "type": "single_choice",
-              "question": "Synthèse : « Je peux parler de hier, de demain et donner mon avis. »",
+              "correctAnswers": [0],
               "explanation": "Puedo hablar de ayer, de mañana con voy a y dar mi opinión.",
+              "id": "q10",
               "options": [
                 "Puedo hablar de ayer, de mañana y dar mi opinión.",
                 "Solo puedo hablar de ayer.",
                 "No puedo usar voy a.",
                 "Opinión no doy nunca."
               ],
-              "correctAnswers": [0]
+              "question": "Synthèse : « Je peux parler de hier, de demain et donner mon avis. »",
+              "type": "single_choice"
             }
-          ]
+          ],
+          "title": "Quiz"
         }
-      ]
+      ],
+      "title": "Expression"
     }
-  ]
+  ],
+  "year": "5e"
 }

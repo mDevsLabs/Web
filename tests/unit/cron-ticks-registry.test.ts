@@ -30,9 +30,10 @@ function ticksDuRegistre(): Tick[] {
 const TICKS = ticksDuRegistre();
 
 describe("Cron — registre des ticks hôte", () => {
-  it("déclare les cinq ticks attendus", () => {
+  it("déclare les six ticks attendus", () => {
     expect(TICKS.map((tick) => tick.nom).sort()).toEqual([
       "agent",
+      "may",
       "notifications",
       "planning",
       "quizzly",
@@ -82,6 +83,8 @@ describe("Cron — table cron_ticks", () => {
   });
 
   it("est déclarée dans le schéma Drizzle", () => {
-    expect(lire("lib/db/schema.ts")).toMatch(/pgTable\(\s*"cron_ticks"/);
+    expect(lire("lib/db/schema/integrations-and-prefs.ts")).toMatch(
+      /pgTable\(\s*"cron_ticks"/
+    );
   });
 });

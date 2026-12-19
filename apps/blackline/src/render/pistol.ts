@@ -49,6 +49,6 @@ export function createPistol(w:WeaponSpec,firstPerson:boolean,skin:SkinId,equipp
   }
   addWeaponDetails(root,w);
   addWeaponAttachments(root,w,equipped);
-  root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&!o.material.transparent)finishMaterial(o.material,o.material.metalness>=.5?'metal':'polymer');});
+  root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&!o.material.transparent)o.material=finishMaterial(o.material,o.material.metalness>=.5?'metal':'polymer');});
   root.userData.weaponId=w.id;applyWeaponSkin(root,w.color,skin);optimizeModel(root);if(firstPerson){root.traverse(o=>{if(o instanceof T.Mesh){o.castShadow=false;o.receiveShadow=false;o.frustumCulled=false;}});const flash=createMuzzleFlash();flash.position.copy(root.userData.muzzle);root.add(flash);}return root;
 }

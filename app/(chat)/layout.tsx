@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { AppSidebar } from "@/components/chat/app-sidebar";
 import { ChatHost } from "@/components/chat/chat-host";
@@ -15,6 +16,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { ActiveChatProvider } from "@/hooks/use-active-chat";
 import { AgentModeProvider } from "@/hooks/use-agent-mode";
 import { SharedDraftProvider } from "@/hooks/use-shared-draft";
+import { isAgentMode } from "@/lib/agent/channel";
 import { getMaiUser, readMaiSessionCookie } from "@/lib/auth/session";
 import { isDevNoAiEnabled, isDevPreviewEnabled } from "@/lib/dev/preview";
 import { EconomyProvider } from "@/lib/resources/economy";
@@ -60,7 +62,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 
 async function SidebarShell({ children }: { children: React.ReactNode }) {
-  const [user, cookieStore] = await Promise.all([getMaiUser(), cookies()]);
+  // Établit la frontière dynamique avant toute lecture d'horloge (Date.now)
+  // dans la résolution de session sous cacheComponents (Next 16).
+  await connection();
+  const cookieStore = await cookies();
+  const user = await getMaiUser();
   const isCollapsed = cookieStore.get("sidebar_state")?.value !== "true";
   // Un cookie de session présent alors qu'aucun utilisateur n'a pu être
   // résolu : la session est morte (expirée, révoquée, ou signée avec une clé
@@ -77,10 +83,9 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
     ? decodeURIComponent(rawAgentCookie)
     : undefined;
   const rawAgentModeCookie = cookieStore.get("agent-mode")?.value;
-  const initialAgentMode =
-    rawAgentModeCookie === "agent" || rawAgentModeCookie === "chat"
-      ? rawAgentModeCookie
-      : undefined;
+  const initialAgentMode = isAgentMode(rawAgentModeCookie)
+    ? rawAgentModeCookie
+    : undefined;
 
   return (
     <SidebarProvider defaultOpen={!isCollapsed}>
@@ -100,7 +105,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
         >
           <AgentModeProvider initialMode={initialAgentMode}>
             <AppSidebar hasDeadSession={hasDeadSession} user={user} />
-            <SidebarInset className="flex flex-col has-[.site-root]:bg-white has-[.site-root]:[transform:none] has-[.vibe-root]:[transform:none]">
+            <SidebarInset className="flex flex-col has-[.site-root]:bg-white dark:has-[.site-root]:bg-[#0d0d10] has-[.site-root]:[transform:none] has-[.vibe-root]:[transform:none]">
               <DesktopUpdateBanner />
               {/*
                 Le noyau de chat n'est chargé que sur les routes de
@@ -110,7 +115,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
               */}
               <ChatHost />
               <div className="flex flex-1 flex-col">
-                <div className="flex-1">{children}</div>
+                <div className="flex flex-1 flex-col">{children}</div>
               </div>
               <OnboardingTutorial />
               <NotificationPermissionGate />

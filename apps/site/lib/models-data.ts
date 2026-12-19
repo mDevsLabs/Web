@@ -26,17 +26,114 @@ export type ModelInfo = {
   huggingFaceTag?: string;
   /** Modèle servi dans le cloud via l'API mAI (pas d'exécution locale). */
   cloud?: boolean;
-  /** Alias d'appel de l'API mAI (ex: "mai-2"). */
+  /** Alias d'appel de l'API mAI (ex: "mai-3-omni"). */
   apiAlias?: string;
-  /** Modèle fournisseur sous-jacent (routage API, non affiché). */
-  backingModel?: string;
+  /** Disponibilité cloud hybride en complément du local. */
+  cloudAccess?: "free" | "paid";
   /** Sortie maximale de tokens (modèles cloud). */
   maxOutput?: string;
   readmeContent?: string;
 };
 
 export const modelsData: Omit<ModelInfo, 'readmeContent'>[] = [
-  // ─── Série mAI-2.5 (nouvelle génération cloud) ────────────────────────────
+  // ─── Série mAI-3 (nouvelle génération Cloud & Open Source) ───────────────
+  {
+    id: 'mai-3-opal',
+    name: 'mAI-3-Opal',
+    tagline: 'Le fleuron de la génération mAI-3 pour les tâches complexes et un raisonnement puissant.',
+    badge: 'Cloud • Vision • Tools • 1M',
+    vision: true,
+    context: '1M',
+    releaseDate: '01/2027',
+    bannerImage: '/mai-3-opal/mAI-3-Opal.png',
+    squareImage: '/mai-3-opal/icon.png',
+    cloud: true,
+    cloudAccess: 'paid',
+    apiAlias: 'mai-3-opal',
+    maxOutput: '256K',
+  },
+  {
+    id: 'mai-3-apex',
+    name: 'mAI-3-Apex',
+    tagline: 'L\'intelligence de pointe à bas coût, au meilleur rapport qualité/prix.',
+    badge: 'Cloud • Vision • Tools • 1M',
+    vision: true,
+    context: '1M',
+    releaseDate: '01/2027',
+    bannerImage: '/mai-3-apex/mAI-3-Apex.png',
+    squareImage: '/mai-3-apex/icon.png',
+    cloud: true,
+    cloudAccess: 'paid',
+    apiAlias: 'mai-3-apex',
+    maxOutput: '256K',
+  },
+  {
+    id: 'mai-3-omni',
+    name: 'mAI-3-Omni',
+    tagline: 'Modèle cloud agile pour le quotidien et une réflexion légère, avec vision et outils.',
+    badge: 'Cloud • Gratuit • Vision • Tools • 1M',
+    vision: true,
+    context: '1M',
+    releaseDate: '01/2027',
+    bannerImage: '/mai-3-omni/mAI-3-Omni.png',
+    squareImage: '/mai-3-omni/icon.png',
+    cloud: true,
+    cloudAccess: 'free',
+    apiAlias: 'mai-3-omni',
+    maxOutput: '128K',
+  },
+  {
+    id: 'mai-3-oss',
+    name: 'mAI-3-OSS',
+    tagline: 'Modèle open source 4B pour la réflexion légère et les tâches moyennes (local et cloud mAI Plus/Pro/Max).',
+    badge: '4B • Vision • Tools • 256K',
+    parameters: '4B',
+    vision: true,
+    context: '256K',
+    releaseDate: '01/2027',
+    bannerImage: '/mai-3-oss/mAI-3-OSS.png',
+    squareImage: '/mai-3-oss/mAI-3-OSS.png',
+    ollamaTag: 'mDevsLabs/mAI-3-OSS',
+    huggingFaceTag: 'mDevsLabs/mAI-3-OSS',
+    cloudAccess: 'paid',
+    apiAlias: 'mAI-3-OSS',
+    maxOutput: '32K',
+  },
+  {
+    id: 'mai-3-coder-oss',
+    name: 'mAI-3-Coder-OSS',
+    tagline: 'Modèle open source spécialisé code 4B multi-langages (local et cloud mAI Plus/Pro/Max).',
+    badge: '4B • Code • Vision • Tools • 256K',
+    parameters: '4B',
+    vision: true,
+    context: '256K',
+    releaseDate: '01/2027',
+    bannerImage: '/mai-3-oss/mAI-3-OSS-Coder.png',
+    squareImage: '/mai-3-oss/mAI-3-OSS-Coder.png',
+    ollamaTag: 'mDevsLabs/mAI-3-Coder-OSS',
+    huggingFaceTag: 'mDevsLabs/mAI-3-Coder-OSS',
+    cloudAccess: 'paid',
+    apiAlias: 'mAI-3-Coder-OSS',
+    maxOutput: '32K',
+  },
+  {
+    id: 'mai-3-omni-oss',
+    name: 'mAI-3-Omni-OSS',
+    tagline: 'Modèle open source compact 2B pour la vitesse et le quotidien (local et cloud gratuit mAI).',
+    badge: '2B • Gratuit • Vision • Tools • 256K',
+    parameters: '2B',
+    vision: true,
+    context: '256K',
+    releaseDate: '01/2027',
+    bannerImage: '/mai-3-oss/mAI-3-OSS-Omni.png',
+    squareImage: '/mai-3-oss/mAI-3-OSS-Omni.png',
+    ollamaTag: 'mDevsLabs/mAI-3-Omni-OSS',
+    huggingFaceTag: 'mDevsLabs/mAI-3-Omni-OSS',
+    cloudAccess: 'free',
+    apiAlias: 'mAI-3-Omni-OSS',
+    maxOutput: '32K',
+  },
+  // ─── Série mAI-2.5 (génération cloud) ───────────────────────────────────────
   {
     id: 'mai-2.5-opal',
     name: 'mAI-2.5-Opal',
@@ -49,7 +146,6 @@ export const modelsData: Omit<ModelInfo, 'readmeContent'>[] = [
     squareImage: '/mai-2.5-opal/icon.png',
     cloud: true,
     apiAlias: 'mai-2.5-opal',
-    backingModel: 'openai/gpt-6.1-sol',
     maxOutput: '384K',
   },
   {
@@ -64,7 +160,6 @@ export const modelsData: Omit<ModelInfo, 'readmeContent'>[] = [
     squareImage: '/mai-2.5-apex/icon.png',
     cloud: true,
     apiAlias: 'mai-2.5-apex',
-    backingModel: 'openai/gpt-6.1-terra',
     maxOutput: '256K',
   },
   {
@@ -79,7 +174,6 @@ export const modelsData: Omit<ModelInfo, 'readmeContent'>[] = [
     squareImage: '/mai-2.5-omni/icon.png',
     cloud: true,
     apiAlias: 'mai-2.5-omni',
-    backingModel: 'openai/gpt-6-luna',
     maxOutput: '128K',
   },
   // ─── Série mAI-2 (génération cloud) ────────────────────────────────────────
@@ -96,7 +190,6 @@ export const modelsData: Omit<ModelInfo, 'readmeContent'>[] = [
     introVideoId: 'C6rJKVFhXOY',
     cloud: true,
     apiAlias: 'mai-2',
-    backingModel: 'deepseek/deepseek-v4.1-flash',
     maxOutput: '384K',
   },
   {
@@ -112,7 +205,6 @@ export const modelsData: Omit<ModelInfo, 'readmeContent'>[] = [
     introVideoId: 'DTeAjTqBKJc',
     cloud: true,
     apiAlias: 'mai-2-mini',
-    backingModel: 'minimax/minimax-m3',
     maxOutput: '128K',
   },
   // ─── Série mAI-1.5 (nouvelle génération 1.5) ───────────────────────────────

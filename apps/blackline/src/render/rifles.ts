@@ -102,7 +102,7 @@ export function createRifle(w:WeaponSpec,firstPerson=false,skin:SkinId='factory'
   addWeaponDetails(root,w);addWeaponAttachments(root,w,equipped);
   // Animated pieces stay separate; static steel and polymer use a high-contrast metallic/polymer palette.
   root.traverse(o=>{if(!(o instanceof T.Mesh)||!(o.material instanceof T.MeshStandardMaterial))return;const c=o.material.color.getHex();if(c===steel||c===0x181e22)o.material=material(steel,.78,.28);else if(c===body)o.material=material(body,.58,.42);else if(c===tan||c===0x73715a)o.material=material(tan,.12,.72);});
-  root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&!o.material.transparent)finishMaterial(o.material,o.material.metalness>=.5?'metal':'polymer');});
+  root.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial&&!o.material.transparent)o.material=finishMaterial(o.material,o.material.metalness>=.5?'metal':'polymer');});
   root.userData.weaponId=w.id;applyWeaponSkin(root,w.color,skin);optimizeModel(root);if(firstPerson){root.traverse(o=>{if(o instanceof T.Mesh){o.castShadow=false;o.receiveShadow=false;}});const flash=createMuzzleFlash();flash.position.copy(root.userData.muzzle);root.add(flash);}return root;
 }
 

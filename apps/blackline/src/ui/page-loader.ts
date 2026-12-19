@@ -13,4 +13,12 @@ export function preloadPage(name:string):Promise<void>{if(ready.has(name))return
 }
 export function pageMarkup(ui:UI,name:string){const render=ready.get(name);if(render)return render(ui);void preloadPage(name).then(()=>{if(ui.state==='menu'&&ui.screen===name)ui.menu();}).catch(()=>{ui.notice('Cette page n’a pas pu se charger. Réessayez avec une connexion disponible.');});return '<section class="sub-screen"><span class="eyebrow">PRÉPARATION DE LA PAGE…</span><p>Chargement de votre équipement et de vos données.</p></section>';}
 
-export async function preloadMenuPages(allowed:()=>boolean=()=>true){for(const name of ['quests','arsenal','shop','classic','guide']){await nextTask();if(!allowed())return;try{await preloadPage(name);}catch{ /* La navigation peut réessayer un préchargement optionnel. */ }}}
+// BL-63 / Q1-A : préchargement strictement sur intention (hover/focus) pour éviter de télécharger
+// `blackworld-data` et `quests-catalog` dès le menu. Conservé en export compatible no-op/gardé.
+export async function preloadMenuPages(
+  _allowed: () => boolean = () => true,
+  _batterySaver = false
+): Promise<void> {
+  // Respecte saveData / 2g / batterie / Q1-A : aucun préchargement idle automatique des pages lourdes.
+  void nextTask;
+}

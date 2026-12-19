@@ -1,16 +1,26 @@
 import { EOL } from "node:os"
 import {
+  buildFallbackSkillsSnapshot,
   deleteMaiPersonalSkill,
   fetchMaiSkills,
+  isMaiCodeLocalDevEnv,
   type MaiPersonalSkillItem,
   type MaiSkillsSnapshot,
   type MaiSkillTemplateItem,
+  readLocalInstalledSkillTemplates,
+  removeLocalSkillTemplate,
   uninstallMaiSkillTemplate,
+  updateLocalSkillTemplate,
   updateMaiPersonalSkill,
   updateMaiSkillTemplate,
 } from "@mdevs/mai-auth"
 import { Effect } from "effect"
-import { requireMaiCliSession, unwrapMaiApi } from "../auth/mai-extensions"
+import {
+  requireMaiCliSession,
+  resolveOptionalMaiCliSession,
+  syncAfterMaiCliMutation,
+  unwrapMaiApi,
+} from "../auth/mai-extensions"
 
 function normalizeKey(value: string): string {
   return value.trim().toLowerCase()
@@ -80,7 +90,32 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
   readonly mode: "enable" | "disable" | "remove"
   readonly personalOnly?: boolean
 }) {
-  const { session } = yield* requireMaiCliSession()
+  const resolved = resolveOptionalMaiCliSession()
+  if (!resolved) {
+    if (!isMaiCodeLocalDevEnv()) {
+      yield* requireMaiCliSession()
+    }
+    const snap = buildFallbackSkillsSnapshot()
+    const tpl = input.personalOnly ? undefined : resolveSkillTemplateMatch(snap, input.query)
+    if (!tpl || !tpl.installed) {
+      return yield* Effect.fail(
+        new Error(`Skill local introuvable ou non installé : « ${input.query} ». Exécutez « mai skill list ».`),
+      )
+    }
+    if (input.mode === "remove") {
+      const localRes = removeLocalSkillTemplate(tpl.id)
+      if (!localRes.ok) return yield* Effect.fail(new Error(localRes.error))
+      process.stdout.write(`Template de skill « ${tpl.name} » désinstallé localement.${EOL}`)
+      return
+    }
+    const isEnabled = input.mode === "enable"
+    const localRes = updateLocalSkillTemplate(tpl.id, isEnabled)
+    if (!localRes.ok) return yield* Effect.fail(new Error(localRes.error))
+    process.stdout.write(`Template de skill « ${tpl.name} » ${isEnabled ? "activé" : "désactivé"} localement.${EOL}`)
+    return
+  }
+
+  const { session } = resolved
   const snap = yield* Effect.promise(() => fetchMaiSkills(session.token)).pipe(
     Effect.flatMap((res) => unwrapMaiApi(res, session)),
   )
@@ -95,16 +130,38 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
       )
     }
     if (input.mode === "remove") {
-      yield* Effect.promise(() => uninstallMaiSkillTemplate(session.token, tpl.id)).pipe(
-        Effect.flatMap((res) => unwrapMaiApi(res, session)),
-      )
+      const remoteRes = yield* Effect.promise(() => uninstallMaiSkillTemplate(session.token, tpl.id))
+      if (!remoteRes.ok && (remoteRes.status >= 500 || remoteRes.status === 404)) {
+        const localRes = removeLocalSkillTemplate(tpl.id, { tier: session.tier })
+        if (localRes.ok) {
+          process.stdout.write(`Template de skill « ${tpl.name} » désinstallé localement.${EOL}`)
+          return
+        }
+      }
+      yield* unwrapMaiApi(remoteRes, session)
+      if (readLocalInstalledSkillTemplates().has(tpl.id)) {
+        removeLocalSkillTemplate(tpl.id, { tier: session.tier })
+      }
+      yield* syncAfterMaiCliMutation(session.token)
       process.stdout.write(`Template de skill « ${tpl.name} » désinstallé.${EOL}`)
       return
     }
     const isEnabled = input.mode === "enable"
-    yield* Effect.promise(() => updateMaiSkillTemplate(session.token, tpl.id, { isEnabled })).pipe(
-      Effect.flatMap((res) => unwrapMaiApi(res, session)),
-    )
+    const remoteRes = yield* Effect.promise(() => updateMaiSkillTemplate(session.token, tpl.id, { isEnabled }))
+    if (!remoteRes.ok && (remoteRes.status >= 500 || remoteRes.status === 404)) {
+      const localRes = updateLocalSkillTemplate(tpl.id, isEnabled, { tier: session.tier })
+      if (localRes.ok) {
+        process.stdout.write(
+          `Template de skill « ${tpl.name} » ${isEnabled ? "activé" : "désactivé"} localement.${EOL}`,
+        )
+        return
+      }
+    }
+    yield* unwrapMaiApi(remoteRes, session)
+    if (readLocalInstalledSkillTemplates().has(tpl.id)) {
+      updateLocalSkillTemplate(tpl.id, isEnabled, { tier: session.tier })
+    }
+    yield* syncAfterMaiCliMutation(session.token)
     process.stdout.write(`Template de skill « ${tpl.name} » ${isEnabled ? "activé" : "désactivé"}.${EOL}`)
     return
   }
@@ -122,6 +179,7 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
     yield* Effect.promise(() => deleteMaiPersonalSkill(session.token, personal.id)).pipe(
       Effect.flatMap((res) => unwrapMaiApi(res, session)),
     )
+    yield* syncAfterMaiCliMutation(session.token)
     process.stdout.write(`Skill personnel « ${personal.name} » supprimé.${EOL}`)
     return
   }
@@ -130,5 +188,6 @@ export const mutateMaiSkillCli = Effect.fn("cli.skill.mutate")(function* (input:
   yield* Effect.promise(() => updateMaiPersonalSkill(session.token, personal.id, { isEnabled })).pipe(
     Effect.flatMap((res) => unwrapMaiApi(res, session)),
   )
+  yield* syncAfterMaiCliMutation(session.token)
   process.stdout.write(`Skill personnel « ${personal.name} » ${isEnabled ? "activé" : "désactivé"}.${EOL}`)
 })

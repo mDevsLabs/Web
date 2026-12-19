@@ -7,6 +7,7 @@ import { PageBackButton } from "@/components/chat/page-back-button";
 import { ToolsSwitcher } from "@/components/tools/tools-switcher";
 import { Input } from "@/components/ui/input";
 import { TOOLS_ACTIONS_ID, type ToolsTab } from "@/lib/tools/tabs";
+import CommunityAppsPanel from "./community-apps-panel";
 import PluginsPanel from "./plugins-panel";
 import SkillsPanel from "./skills-panel";
 
@@ -27,21 +28,21 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
   };
 
   return (
-    <div className="flex flex-1 flex-col bg-background text-foreground">
-      {/* En-tête de la page Applications */}
-      <header className="z-20 flex flex-col gap-3 border-b border-border/60 bg-background/80 px-3 py-3 backdrop-blur-md shadow-[inset_0_-1px_0_var(--md-highlight)] sm:gap-4 sm:px-6 sm:py-4">
+    <div className="flex min-h-full flex-1 flex-col bg-background text-foreground">
+      {/* En-tête unifié de la page Tools (fond plein sans rupture gris/blanc). */}
+      <header className="z-20 flex flex-col gap-3 border-b border-border/60 bg-background px-3 py-3 sm:gap-4 sm:px-6 sm:py-4">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <PageBackButton fallbackHref="/" label="Retour au chat" />
           <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/60 bg-card text-foreground shadow-xs">
               <PuzzleIcon className="size-5" />
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
-                Applications
+                Tools
               </h1>
               <p className="truncate text-xs text-muted-foreground">
-                Plugins et Skills
+                Applications natives, communautaires, connectées, MCP et Skills
               </p>
             </div>
           </div>
@@ -55,8 +56,8 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
           <div className="relative w-full sm:max-w-md sm:flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              aria-label="Rechercher dans les applications"
-              className="h-11 rounded-full border-border/60 bg-muted/30 pr-3 pl-9 text-sm sm:h-9"
+              aria-label="Rechercher dans les outils"
+              className="h-11 rounded-full border-border/60 bg-card pr-3 pl-9 text-sm shadow-xs sm:h-9"
               data-testid="tools-global-search"
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Rechercher dans les outils…"
@@ -72,10 +73,14 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
 
       <section
         aria-label="Contenu des outils"
-        className="mx-auto w-full max-w-full flex-1 px-3 pt-4 pb-10 sm:px-6"
+        className="mx-auto w-full max-w-full flex-1 bg-background px-3 pt-5 pb-10 sm:px-6"
       >
         {activeTab === "plugins" ? (
           <PluginsPanel searchQuery={searchQuery} />
+        ) : null}
+
+        {activeTab === "community" ? (
+          <CommunityAppsPanel searchQuery={searchQuery} />
         ) : null}
 
         {activeTab === "skills" ? (

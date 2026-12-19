@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -333,8 +334,8 @@ export default function LoginPage() {
               )}
             </div>
 
-            <button
-              className="mt-2 h-10 w-full rounded-lg bg-foreground text-background font-medium text-sm transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+            <Button
+              className="mt-2 h-10 w-full rounded-lg bg-foreground text-background font-medium text-sm hover:opacity-90"
               disabled={isLoading}
               type="submit"
             >
@@ -346,7 +347,7 @@ export default function LoginPage() {
               ) : (
                 "Continuer"
               )}
-            </button>
+            </Button>
 
             <p className="text-center text-[13px] text-muted-foreground mt-2">
               Pas encore de compte ?{" "}
@@ -397,8 +398,8 @@ export default function LoginPage() {
               />
             </div>
 
-            <button
-              className="h-10 w-full rounded-lg bg-foreground text-background font-medium text-sm transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+            <Button
+              className="h-10 w-full rounded-lg bg-foreground text-background font-medium text-sm hover:opacity-90"
               disabled={isLoading}
               type="submit"
             >
@@ -410,7 +411,7 @@ export default function LoginPage() {
               ) : (
                 "Valider et se connecter"
               )}
-            </button>
+            </Button>
 
             <div className="flex items-center justify-between text-[13px] text-muted-foreground pt-2">
               <button
@@ -464,8 +465,8 @@ export default function LoginPage() {
               />
             </div>
 
-            <button
-              className="h-10 w-full rounded-lg bg-foreground text-background font-medium text-sm transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer"
+            <Button
+              className="h-10 w-full rounded-lg bg-foreground text-background font-medium text-sm hover:opacity-90"
               disabled={isLoading}
               type="submit"
             >
@@ -477,7 +478,7 @@ export default function LoginPage() {
               ) : (
                 "Se connecter"
               )}
-            </button>
+            </Button>
 
             <div className="flex items-center justify-between text-[13px] text-muted-foreground pt-2">
               <button

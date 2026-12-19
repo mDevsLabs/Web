@@ -167,6 +167,12 @@ export function chunkCoords(x: number, z: number): { cx: number; cz: number; key
 let cachedCity: BlackowlCityData | null = null;
 let pendingCityPromise: Promise<BlackowlCityData> | null = null;
 
+/** BL-51 / Q6-A : libère la ville mise en cache lors du démontage complet de BlackWorld. */
+export function clearCachedBlackowlCity(): void {
+  cachedCity = null;
+  pendingCityPromise = null;
+}
+
 function createCityState() {
   const biome = getBiomeLayouts();
   const blocks = getCityBlocks();

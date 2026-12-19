@@ -2,10 +2,19 @@ import "server-only";
 
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { getTierRank } from "@/lib/auth/plan";
-import { MAI_API_URL } from "@/lib/constants";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { invalidatePersistedTierAsync } from "@/lib/db/users";
+import type { VerificationBillingSummary } from "@/lib/email/templates";
+import {
+  freezeMayAccountOnDowngrade,
+  unfreezeMayAccountOnUpgrade,
+} from "@/lib/may/quota";
 import { sendVerificationEmail } from "@/lib/site/email";
+import {
+  type BillingProfileInput,
+  formatTierBillingLabel,
+  type StoredBillingProfile,
+} from "@/lib/site/pricing-checkout";
 import { trySignRefreshedToken } from "./session";
 import type { AuthActionResult } from "./types";
 
@@ -121,7 +130,155 @@ async function readCurrentTier(
   return rows[0] ? normalizePlanTierLabel(rows[0].tier) : null;
 }
 
+async function upsertBillingProfile(
+  runner: SqlQueryRunner,
+  params: {
+    billing: BillingProfileInput;
+    tier: PlanTierLabel;
+    userId: string;
+  }
+): Promise<void> {
+  const b = params.billing;
+  const priceLabel = formatTierBillingLabel(params.tier, b.currency);
+  try {
+    await runner`
+      INSERT INTO subscription_billing_profiles (
+        user_id, full_name, contact_email, phone, company, tax_id,
+        address_line_1, address_line_2, postal_code, city, country,
+        currency, payment_method, last_plan, last_price_label, updated_at
+      ) VALUES (
+        ${params.userId}::text,
+        ${b.fullName},
+        ${b.contactEmail},
+        ${b.phone || null},
+        ${b.company || null},
+        ${b.taxId || null},
+        ${b.addressLine1},
+        ${b.addressLine2 || null},
+        ${b.postalCode},
+        ${b.city},
+        ${b.country || "France"},
+        ${b.currency || "EUR"},
+        'code',
+        ${params.tier},
+        ${priceLabel},
+        NOW()
+      )
+      ON CONFLICT (user_id) DO UPDATE SET
+        full_name = EXCLUDED.full_name,
+        contact_email = EXCLUDED.contact_email,
+        phone = EXCLUDED.phone,
+        company = EXCLUDED.company,
+        tax_id = EXCLUDED.tax_id,
+        address_line_1 = EXCLUDED.address_line_1,
+        address_line_2 = EXCLUDED.address_line_2,
+        postal_code = EXCLUDED.postal_code,
+        city = EXCLUDED.city,
+        country = EXCLUDED.country,
+        currency = EXCLUDED.currency,
+        payment_method = 'code',
+        last_plan = EXCLUDED.last_plan,
+        last_price_label = EXCLUDED.last_price_label,
+        updated_at = NOW()
+    `;
+  } catch (err) {
+    if (!isUndefinedTableError(err)) {
+      console.warn(
+        "[auth] sauvegarde profil facturation impossible:",
+        err instanceof Error ? err.message : err
+      );
+    }
+  }
+}
+
+function buildEmailBillingSummary(
+  tier: PlanTierLabel,
+  billing?: BillingProfileInput | null
+): VerificationBillingSummary | undefined {
+  if (!billing) return undefined;
+  return {
+    addressLine1: billing.addressLine1,
+    addressLine2: billing.addressLine2 || undefined,
+    city: billing.city,
+    company: billing.company || undefined,
+    country: billing.country,
+    currency: billing.currency,
+    fullName: billing.fullName,
+    paymentMethod: "Code",
+    phone: billing.phone || undefined,
+    postalCode: billing.postalCode,
+    priceLabel: formatTierBillingLabel(tier, billing.currency),
+    taxId: billing.taxId || undefined,
+  };
+}
+
+export async function readBillingProfileForUser(
+  userId: string
+): Promise<StoredBillingProfile | null> {
+  if (!userId) return null;
+  await dbReady();
+  const sql = getRawClient();
+  if (!sql) return null;
+
+  type BillingRow = {
+    address_line_1: string;
+    address_line_2: string | null;
+    city: string;
+    company: string | null;
+    contact_email: string;
+    country: string;
+    currency: string;
+    full_name: string;
+    last_plan: string | null;
+    last_price_label: string | null;
+    payment_method: string;
+    phone: string | null;
+    postal_code: string;
+    tax_id: string | null;
+    updated_at: Date | string | null;
+  };
+
+  try {
+    const rows = await sql<BillingRow[]>`
+      SELECT address_line_1, address_line_2, city, company, contact_email,
+             country, currency, full_name, last_plan, last_price_label,
+             payment_method, phone, postal_code, tax_id, updated_at
+      FROM subscription_billing_profiles
+      WHERE user_id = ${userId}::text
+      LIMIT 1
+    `;
+    const row = rows[0];
+    if (!row) return null;
+    return {
+      addressLine1: row.address_line_1,
+      addressLine2: row.address_line_2 ?? "",
+      city: row.city,
+      company: row.company ?? "",
+      contactEmail: row.contact_email,
+      country: row.country || "France",
+      currency: row.currency === "USD" ? "USD" : "EUR",
+      fullName: row.full_name,
+      lastPlan: row.last_plan,
+      lastPriceLabel: row.last_price_label,
+      paymentMethod: "code",
+      phone: row.phone ?? "",
+      postalCode: row.postal_code,
+      taxId: row.tax_id ?? "",
+      updatedAt: row.updated_at ? new Date(row.updated_at).toISOString() : null,
+    };
+  } catch (err) {
+    if (!isUndefinedTableError(err)) {
+      console.warn(
+        "[auth] lecture subscription_billing_profiles impossible:",
+        err instanceof Error ? err.message : err
+      );
+    }
+    return null;
+  }
+}
+
 async function finalizeTierChange(params: {
+  billing?: BillingProfileInput | null;
   notifyUpgradeEmail: boolean;
   sql: SqlQueryRunner;
   tier: PlanTierLabel;
@@ -134,12 +291,25 @@ async function finalizeTierChange(params: {
   // F-07 : invalider le cache de forfait local et Redis dès la mutation.
   await invalidatePersistedTierAsync(params.user.id);
 
+  // Cycle de vie May : gel immédiat sur retour Free (délai de grâce 30 j),
+  // dégel et reprise propre sur réabonnement Plus/Pro/Max.
+  if (params.tier === "Free") {
+    await freezeMayAccountOnDowngrade(params.user.id).catch(() => {});
+  } else {
+    await unfreezeMayAccountOnUpgrade(params.user.id).catch(() => {});
+  }
+
   if (params.notifyUpgradeEmail && params.user.email) {
+    const billingSummary = buildEmailBillingSummary(
+      params.tier,
+      params.billing
+    );
     await sendVerificationEmail(
       params.user.email,
       "",
       "subscription_unlocked",
       {
+        billing: billingSummary,
         tier: params.tier,
         username: params.user.username,
       }
@@ -149,6 +319,18 @@ async function finalizeTierChange(params: {
         mailErr instanceof Error ? mailErr.message : mailErr
       );
     });
+
+    const billingEmail = params.billing?.contactEmail?.trim();
+    if (
+      billingEmail &&
+      billingEmail.toLowerCase() !== params.user.email.trim().toLowerCase()
+    ) {
+      await sendVerificationEmail(billingEmail, "", "subscription_unlocked", {
+        billing: billingSummary,
+        tier: params.tier,
+        username: params.billing?.fullName || params.user.username,
+      }).catch(() => {});
+    }
   }
 
   // Un changement de forfait (montée comme descente) incrémente la version de
@@ -176,13 +358,12 @@ async function finalizeTierChange(params: {
 
 /**
  * Active un code d'upgrade (Plus, Pro ou Max) directement sur Neon PostgreSQL,
- * avec repli vers les variables d'environnement puis vers le backend Val Town
- * durant la phase de transition.
+ * avec repli vers les variables d'environnement.
  */
 export async function redeemUpgradeCodeForUser(params: {
+  billing?: BillingProfileInput | null;
   code: string;
   email?: string;
-  sessionToken?: string;
   userId: string;
 }): Promise<AuthActionResult> {
   const inputCode = (params.code || "").trim().toUpperCase();
@@ -361,7 +542,16 @@ export async function redeemUpgradeCodeForUser(params: {
       throw err;
     }
 
+    if (params.billing) {
+      await upsertBillingProfile(sql, {
+        billing: params.billing,
+        tier: targetTier,
+        userId: updatedUser.id || params.userId,
+      });
+    }
+
     return finalizeTierChange({
+      billing: params.billing,
       notifyUpgradeEmail: true,
       sql,
       tier: targetTier,
@@ -422,92 +612,21 @@ export async function redeemUpgradeCodeForUser(params: {
       };
     }
 
+    if (params.billing) {
+      await upsertBillingProfile(sql, {
+        billing: params.billing,
+        tier: envTier,
+        userId: updatedUser.id || params.userId,
+      });
+    }
+
     return finalizeTierChange({
+      billing: params.billing,
       notifyUpgradeEmail: true,
       sql,
       tier: envTier,
       user: updatedUser,
     });
-  }
-
-  // 3. Repli transitoire vers Val Town si le code n'est configuré que là-bas
-  const upstreamBase = (process.env.MAI_API_URL || MAI_API_URL || "").trim();
-  if (params.sessionToken && upstreamBase) {
-    try {
-      const upstreamRes = await fetch(`${upstreamBase}/verify-code`, {
-        body: JSON.stringify({ code: inputCode }),
-        cache: "no-store",
-        headers: {
-          Authorization: `Bearer ${params.sessionToken}`,
-          "Content-Type": "application/json",
-        },
-        method: "POST",
-        signal: AbortSignal.timeout(10_000),
-      });
-
-      const upstreamData = (await upstreamRes.json().catch(() => null)) as {
-        error?: unknown;
-        success?: unknown;
-        tier?: unknown;
-        token?: unknown;
-      } | null;
-
-      if (upstreamRes.ok && upstreamData?.success) {
-        const resolvedTier =
-          normalizePlanTierLabel(
-            typeof upstreamData.tier === "string" ? upstreamData.tier : null
-          ) ?? "Plus";
-        // F-08 : refuser toute rétrogradation même sur le chemin amont,
-        // invalider le cache de forfait, incrémenter token_version et réémettre
-        // un jeton signé avec la nouvelle version.
-        const currentTier = await readCurrentTier(sql, params.userId);
-        if (
-          currentTier &&
-          getTierRank(resolvedTier) < getTierRank(currentTier)
-        ) {
-          return {
-            code: "downgrade_refused",
-            error: `Ce code débloque le forfait ${resolvedTier}, inférieur à votre forfait actuel (${currentTier}).`,
-            success: false,
-          };
-        }
-
-        const updatedUser = await updateUserTierRow(sql, {
-          email: params.email,
-          tier: resolvedTier,
-          userId: params.userId,
-        });
-        if (!updatedUser) {
-          return {
-            code: "user_not_found",
-            error: "Compte utilisateur introuvable.",
-            success: false,
-          };
-        }
-
-        return finalizeTierChange({
-          notifyUpgradeEmail: false,
-          sql,
-          tier: resolvedTier,
-          user: updatedUser,
-        });
-      }
-
-      if (
-        upstreamRes.status >= 400 &&
-        upstreamRes.status < 500 &&
-        typeof upstreamData?.error === "string" &&
-        upstreamData.error.trim()
-      ) {
-        return {
-          code: "invalid_code",
-          error: upstreamData.error,
-          success: false,
-        };
-      }
-    } catch {
-      // Val Town injoignable : on renvoie simplement l'échec standard ci-dessous.
-    }
   }
 
   return {

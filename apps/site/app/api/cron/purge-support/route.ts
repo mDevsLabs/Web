@@ -3,6 +3,8 @@ import { timingSafeEqual } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import { AwsClient } from "aws4fetch";
 
+const PENDING_TTL_HOURS = 24;
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -124,9 +126,10 @@ export async function GET(req: NextRequest) {
     // 3. Purger Z1 Storage
     let purgedFiles = 0;
     let failedFiles = 0;
-    for (const f of fileKeys) {
-      const parsed = findNodeForKey(f.file_key, f.file_url);
-      if (!parsed) continue;
+    const deleteStoredObject = async (fileKey: string, fileUrl?: string) => {
+      if (fileKey.startsWith("reserving:")) return true;
+      const parsed = findNodeForKey(fileKey, fileUrl);
+      if (!parsed) return false;
       try {
         const client = new AwsClient({
           accessKeyId: parsed.node.accessKeyId,
@@ -136,18 +139,86 @@ export async function GET(req: NextRequest) {
         });
         const url = `${parsed.node.endpoint}/${parsed.node.bucket}/${parsed.rawKey}`;
         const res = await client.fetch(url, { method: "DELETE" });
-        if (res.ok || res.status === 204 || res.status === 404) purgedFiles++;
-        else failedFiles++;
+        return res.ok || res.status === 204 || res.status === 404;
       } catch {
-        failedFiles++;
+        return false;
+      }
+    };
+
+    for (const f of fileKeys) {
+      if (await deleteStoredObject(f.file_key, f.file_url)) purgedFiles++;
+      else failedFiles++;
+    }
+
+    // 4. C-04 : Fichiers « pending » (ticket_id IS NULL) expirés au-delà du TTL.
+    let pendingFiles: Array<{ id: string; file_key: string; file_url: string }> = [];
+    try {
+      const rows: any[] = await sql`
+        SELECT id::text AS id, file_key, file_url FROM support_ticket_attachments
+        WHERE ticket_id IS NULL
+          AND created_at < NOW() - make_interval(hours => ${PENDING_TTL_HOURS})
+      `;
+      pendingFiles = rows as Array<{ id: string; file_key: string; file_url: string }>;
+    } catch (e: any) {
+      if (!String(e?.message || "").includes("does not exist")) {
+        console.error("purge pending list error", e);
+      }
+    }
+
+    let deletedPendingFiles = 0;
+    let failedPendingFiles = 0;
+    for (const f of pendingFiles) {
+      if (!(await deleteStoredObject(f.file_key, f.file_url))) {
+        failedPendingFiles++;
+        continue;
+      }
+      try {
+        await sql`DELETE FROM support_ticket_attachments WHERE id = ${f.id}::uuid`;
+        deletedPendingFiles++;
+      } catch (deleteErr) {
+        console.error("purge pending delete error", deleteErr);
+        failedPendingFiles++;
+      }
+    }
+
+    // 5. C-16 : Outbox durable des suppressions manuelles de tickets (idempotente).
+    let tombstones: Array<{ file_key: string; file_url: string | null }> = [];
+    try {
+      const rows: any[] = await sql`
+        SELECT file_key, file_url FROM support_storage_tombstones
+        ORDER BY created_at ASC
+        LIMIT 200
+      `;
+      tombstones = rows as Array<{ file_key: string; file_url: string | null }>;
+    } catch (e: any) {
+      if (!String(e?.message || "").includes("does not exist")) {
+        console.error("purge tombstones list error", e);
+      }
+    }
+
+    let purgedTombstones = 0;
+    let failedTombstones = 0;
+    for (const t of tombstones) {
+      if (!(await deleteStoredObject(t.file_key, t.file_url ?? undefined))) {
+        failedTombstones++;
+        continue;
+      }
+      try {
+        await sql`DELETE FROM support_storage_tombstones WHERE file_key = ${t.file_key}`;
+        purgedTombstones++;
+      } catch (deleteErr) {
+        console.error("purge tombstone delete error", deleteErr);
+        failedTombstones++;
       }
     }
 
     return NextResponse.json({
       success: true,
       deletedTickets: deletedCount,
-      purgedFiles,
-      failedFiles,
+      deletedPendingFiles,
+      purgedTombstones,
+      purgedFiles: purgedFiles + deletedPendingFiles + purgedTombstones,
+      failedFiles: failedFiles + failedPendingFiles + failedTombstones,
       checkedAt: new Date().toISOString(),
     });
   } catch (err: any) {

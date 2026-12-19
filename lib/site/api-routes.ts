@@ -1,17 +1,16 @@
 /**
  * Routes de l'API Site officielles (montées sous /api/site/...).
- * Centralise les chemins pour éviter les divergences entre composants clients et handlers BFF.
+ * Centralise les chemins pour éviter les divergences entre composants clients
+ * et handlers BFF.
  */
 
 export const SITE_API_ROUTES = {
-  // Consommation réelle du compte (IA + audio), agrégée sur Neon par l'hôte.
-  accountUsage: "/api/site/v1/usage",
+  // Forfait et consommation réelle du compte (agrégés sur Neon par l'hôte).
   accountPlan: "/api/site/v1/plan",
-  device: (id: string) => `/api/site/v1/devices/${encodeURIComponent(id)}`,
+  accountUsage: "/api/site/v1/usage",
 
-  // Appareils connectés
-  devices: "/api/site/v1/devices",
-  devicesOthers: "/api/site/v1/devices/others",
+  // Déconnexion de la session Site (cookie httpOnly).
+  authLogout: "/api/site/v1/auth/logout",
 
   // GitHub BFF
   githubActivity: (repo?: string) =>

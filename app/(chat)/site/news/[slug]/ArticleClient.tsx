@@ -18,9 +18,9 @@ import {
 } from "@mdevs/icons";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
 import { useAuth } from "@/components/site/auth-provider";
-import Link from "@/components/site/router";
+import { HostLink } from "@/components/site/router";
+import { toast } from "@/components/site/ui/toast-provider";
 import { formatDisplayDate } from "@/lib/site/date-format";
 
 export type Comment = {
@@ -483,7 +483,7 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
   const [editingComment, setEditingComment] = useState<Comment | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
-  const nextPath = `/news/${articleSlug}`;
+  const nextPath = `/site/news/${articleSlug}`;
 
   useEffect(() => {
     const storedComments = localStorage.getItem(`comments_${articleSlug}`);
@@ -608,20 +608,20 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
             commentaire.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold transition-colors"
-              href={`/account/login?next=${encodeURIComponent(nextPath)}`}
+            <HostLink
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-semibold transition-colors"
+              href={`/login?redirectUrl=${encodeURIComponent(nextPath)}`}
             >
               <LogIn className="w-4 h-4" />
               Se connecter
-            </Link>
-            <Link
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-700 text-sm font-semibold transition-colors"
-              href={`/account/register?next=${encodeURIComponent(nextPath)}`}
+            </HostLink>
+            <HostLink
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 text-sm font-semibold transition-colors"
+              href={`/register?redirectUrl=${encodeURIComponent(nextPath)}`}
             >
               <UserPlus className="w-4 h-4" />
               Créer un compte
-            </Link>
+            </HostLink>
           </div>
         </div>
       )}
@@ -644,8 +644,8 @@ export function CommentSection({ articleSlug }: { articleSlug: string }) {
           <h4 className="text-lg font-medium text-slate-700 mb-2">
             Soyez le premier à commenter
           </h4>
-          <p className="text-slate-500">
-            Partagez vos thoughts et aidez les autres à découvrir cet article
+          <p className="text-zinc-600">
+            Partagez votre avis et échangez avec les autres lecteurs.
           </p>
         </div>
       )}

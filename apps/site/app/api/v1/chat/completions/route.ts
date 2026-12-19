@@ -54,16 +54,41 @@ export async function POST(req: NextRequest) {
     const isPaidPlan = ['plus', 'pro', 'max'].includes(planStr);
     const isFreePlan = !isPaidPlan;
     const modelName = (body.model || '').toLowerCase().trim();
+    const baseModelName = modelName.split(':', 1)[0];
 
-    // Modèles cloud souverains de la famille mAI (mAI-2 et mAI-2.5) :
-    // mAI-2, mAI-2-Mini et mAI-2.5-Omni sont ouverts au forfait Free.
-    // mAI-2.5-Opal et mAI-2.5-Apex sont réservés aux forfaits payants (Plus, Pro, Max).
+    if (
+      baseModelName === 'google/gemini-4-carbon' ||
+      baseModelName === 'google/gemini-4-neon' ||
+      baseModelName === 'google/gemini-4-hydrogen'
+    ) {
+      return NextResponse.json<OpenAIErrorResponse>(
+        {
+          error: {
+            message: `Le modèle '${body.model}' est indisponible.`,
+            type: 'invalid_request_error',
+            param: 'model',
+            code: 'model_unavailable',
+          },
+        },
+        { status: 404 }
+      );
+    }
+
+    // Modèles cloud souverains de la famille mAI (mAI-2, mAI-2.5 et mAI-3) :
+    // mAI-3-Omni, mAI-3-Omni-OSS, mAI-2, mAI-2-Mini et mAI-2.5-Omni sont ouverts au forfait Free.
+    // Les modèles Opal, Apex, mAI-3-OSS et mAI-3-Coder-OSS sont réservés aux forfaits payants (Plus, Pro, Max).
     const isFreeMaiModel =
+      modelName === 'mai-3-omni' ||
+      modelName === 'mai-3-omni-oss' ||
       modelName === 'mai-2' ||
       modelName === 'mai-2-mini' ||
       modelName === 'mai-2.5-omni';
     const isMaiCloudAlias =
       isFreeMaiModel ||
+      modelName === 'mai-3-opal' ||
+      modelName === 'mai-3-apex' ||
+      modelName === 'mai-3-oss' ||
+      modelName === 'mai-3-coder-oss' ||
       modelName === 'mai-2.5-opal' ||
       modelName === 'mai-2.5-apex';
 
@@ -71,7 +96,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json<OpenAIErrorResponse>(
         {
           error: {
-            message: `Le modèle '${body.model}' nécessite un forfait payant (Plus, Pro ou Max). Votre forfait actuel (${auth.plan}) autorise uniquement les modèles gratuits (:free, mAI-2, mAI-2 Mini, mAI-2.5 Omni).`,
+            message: `Le modèle '${body.model}' nécessite un forfait payant (Plus, Pro ou Max). Votre forfait actuel (${auth.plan}) autorise uniquement les modèles gratuits (:free, mAI-3 Omni, mAI-3 Omni OSS, mAI-2, mAI-2 Mini, mAI-2.5 Omni).`,
             type: 'permission_error',
             param: 'model',
             code: 'model_access_denied',
@@ -81,16 +106,21 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Vérifier si le modèle est local (mAI / Ollama) ou Cloud (OpenRouter / Val Town).
+    // 2. Vérifier si le modèle est local (mAI / Ollama) ou Cloud (API mAI Code).
     // Les alias mai-2 / mai-2-mini sont des modèles cloud : ils ne passent pas par Ollama.
     const isLocalModel = !isMaiCloudAlias && (
       body.model.startsWith('mDevsLabs/') || body.model.startsWith('mai-') || body.model.includes('mAI')
     );
     const authHeader = req.headers.get('authorization') || req.headers.get('Authorization') || '';
 
-    // Si c'est un modèle cloud (ou si l'utilisateur demande directement un modèle cloud), on délègue au proxy Val Town
+    // Si c'est un modèle cloud (ou si l'utilisateur demande directement un modèle cloud), on délègue à l'API mAI
     if (!isLocalModel) {
-      const valTownRes = await fetch('https://mai.val.run/v1/chat/completions', {
+      const upstreamOrigin = (
+        process.env.MAI_UPSTREAM_ORIGIN ||
+        process.env.NEXT_PUBLIC_APP_URL ||
+        'https://mai-officiel.vercel.app'
+      ).replace(/\/$/, '');
+      const upstreamRes = await fetch(`${upstreamOrigin}/api/code/v1/chat/completions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -99,10 +129,10 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify(body),
       });
 
-      return new Response(valTownRes.body, {
-        status: valTownRes.status,
+      return new Response(upstreamRes.body, {
+        status: upstreamRes.status,
         headers: {
-          'Content-Type': valTownRes.headers.get('Content-Type') || 'application/json',
+          'Content-Type': upstreamRes.headers.get('Content-Type') || 'application/json',
         },
       });
     }

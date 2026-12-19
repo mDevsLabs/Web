@@ -18,7 +18,7 @@ export const dict = {
   "server.connect.scan.description":
     "Pointez votre appareil photo vers le code QR affiché dans Paramètres → Appairage sur le serveur.",
   "server.connect.scan.invalid":
-    "Il ne s'agit pas d'un code d'appairage mAI Code. Scannez le code affiché dans Paramètres → Appairage.",
+    "Il ne s'agit pas d'un code d'appairage mAICLI. Scannez le code affiché dans Paramètres → Appairage.",
   "server.connect.camera": "Caméra de couplage",
   "server.connect.camera.starting": "Ouverture de la caméra…",
   "server.connect.mixedContent":
@@ -30,7 +30,7 @@ export const dict = {
   "home.workspaceTip":
     "Démarrez la prochaine session dans un nouvel espace de travail pour garder les modifications isolées",
   "project.settings.name.title": "Nom du projet",
-  "project.settings.name.description": "Le nom affiché pour ce projet dans mAI Code",
+  "project.settings.name.description": "Le nom affiché pour ce projet dans mAICLI",
   "project.settings.icon.description": "Recommandé : 128×128px. Cliquez ou faites glisser pour télécharger une image.",
   "project.settings.color.description":
     "Utilisé pour l'icône du projet lorsqu'aucune image personnalisée n'est définie",
@@ -38,11 +38,11 @@ export const dict = {
   "project.settings.worktree.startup.hint.base": "Utilisez $MAI_CODE_WORKTREE_BASE pour l'espace de travail de base.",
   "project.settings.worktree.startup.hint.new": "Utilisez $MAI_CODE_WORKTREE_PATH pour le nouvel espace de travail.",
   "project.settings.extensions.empty.mcps.title": "Pas encore de MCPs",
-  "project.settings.extensions.empty.mcps.description": "MCPs disponible pour mAI Code apparaîtra ici",
+  "project.settings.extensions.empty.mcps.description": "MCPs disponible pour mAICLI apparaîtra ici",
   "project.settings.extensions.empty.plugins.title": "Pas encore de plugin",
-  "project.settings.extensions.empty.plugins.description": "Les plugins disponibles pour mAI Code apparaîtront ici",
+  "project.settings.extensions.empty.plugins.description": "Les plugins disponibles pour mAICLI apparaîtront ici",
   "project.settings.extensions.empty.skills.title": "Aucune compétence pour l'instant",
-  "project.settings.extensions.empty.skills.description": "Les compétences disponibles pour mAI Code apparaîtront ici",
+  "project.settings.extensions.empty.skills.description": "Les compétences disponibles pour mAICLI apparaîtront ici",
   "project.settings.extensions.lsp.configured": "Serveurs de langues configurés",
   "project.settings.extensions.lsp.status.enabled": "Activé dans la configuration",
   "project.settings.extensions.lsp.status.disabled": "Désactivé dans la configuration",
@@ -76,7 +76,7 @@ export const dict = {
   "project.settings.extensions.shared": "Partagé avec tous les projets",
   "project.settings.extensions.lsp.description": "Détection automatique à partir des types de fichiers",
   "server.row.incompatible":
-    "Ce serveur exécute mAI Code {{version}}, qui n'est pas compatible avec cette application. Mettez-le à niveau vers mAI Code V2 pour continuer.",
+    "Ce serveur exécute mAICLI {{version}}, qui n'est pas compatible avec cette application. Mettez-le à niveau vers mAICLI V2 pour continuer.",
   "experiment.voiceCalls": "Appels vocaux",
   "server.thisComputer": "Cet ordinateur",
   "mcp.status.connected": "Connecté",
@@ -103,7 +103,7 @@ export const dict = {
   "server.connect.link.unreachable":
     "Impossible de joindre {{url}}. Vérifiez que cet appareil peut accéder au serveur, puis réessayez.",
   "server.connect.link.legacy":
-    "Ce code d’appairage provient d’une ancienne version d’mAI Code. Mettez à jour mAI Code sur le serveur, puis générez un nouveau lien.",
+    "Ce code d’appairage provient d’une ancienne version de mAICLI. Mettez à jour mAICLI sur le serveur, puis générez un nouveau lien.",
   "server.connect.camera.native":
     "Cette page ne peut pas utiliser la caméra via HTTP. Collez le lien d’appairage ci-dessus.",
   "home.project.missing.title": "Dossier du projet introuvable",
@@ -126,6 +126,6 @@ export const dict = {
   "project.browse.back": "Retour aux projets",
   "project.browse.newSession": "Nouvelle session ici",
   "project.browse.partial": "Certaines sessions n’ont pas pu être chargées",
-  "app.update.upToDate": "mAI Code {{version}} est à jour",
+  "app.update.upToDate": "mAICLI {{version}} est à jour",
   "app.update.unavailable": "Vérification des mises à jour indisponible",
 }

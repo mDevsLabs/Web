@@ -7,7 +7,7 @@ import { pressed } from '../keybindings.ts';
 import { circleBlocked,clamp,damp,pointInBoxXZ,rayBox } from '../math.ts';
 import { opticY } from '../optics.ts';
 import { nearBoxes } from '../spatial.ts';
-import { COYOTE_TIME,supportHeight,verticalStep } from '../traversal.ts';
+import { COYOTE_TIME,clampCameraBelowCeiling,supportHeight,verticalStep } from '../traversal.ts';
 import { animateWeaponParts } from '../viewmodel.ts';
 import { stepThrow,throwPose } from './grenade-throw.ts';
 import { updateLadder } from './ladder-controller.ts';
@@ -174,7 +174,8 @@ export function updatePlayer(this:Game,dt:number):void{
     const breathAmp=aiming?(this.holdingBreath?.0012:.005):moving?0:.004;
     const breathY=Math.sin(this.time*1.9)*breathAmp,breathX=Math.cos(this.time*.95)*breathAmp*.65;
     const bob=(this.settings.cameraShake&&!this.settings.reduceMotion)&&moving&&this.grounded&&!aiming?Math.sin(this.walkTime)*(sprint?.042:.018):0,kick=(this.settings.cameraShake&&!this.settings.reduceMotion)?this.viewKick*.009:0;
-    const camY=a.y+this.eyeHeight-(this.landingDip??0)+bob+breathY;
+    const rawCamY=a.y+this.eyeHeight-(this.landingDip??0)+bob+breathY;
+    const camY=clampCameraBelowCeiling(a,rawCamY,nearCols);
     let camX=a.x,camZ=a.z;
     for(const b of nearBoxes(nearCols,a,.75)){
       if(b.solid===false||(b as {kind?:string}).kind==='window_glass')continue;
@@ -213,9 +214,12 @@ export function updatePlayer(this:Game,dt:number):void{
       const pose=throwPose(this.grenadeThrow);this.grenadeHand.visible=pose.handVisible;
       this.grenadeHand.position.set(pose.x,pose.y,pose.z);this.grenadeHand.rotation.set(pose.rx,pose.ry,pose.rz);
       const held=this.grenadeHand.userData.grenade as {visible:boolean}|undefined;if(held)held.visible=pose.grenadeVisible;
-      const pin=this.grenadeHand.getObjectByName('grenade-pin');if(pin)pin.visible=pose.pin<.86;
+      const pin=(this.grenadeHand.userData.pin as {visible:boolean}|undefined)??(this.grenadeHand.userData.pin=this.grenadeHand.getObjectByName('grenade-pin')??undefined);
+      if(pin)pin.visible=pose.pin<.86;
     }else if(this.grenadeHand)this.grenadeHand.visible=false;
-    this.gunCamera.fov=64-this.aimAmount*10;this.gunCamera.updateProjectionMatrix();this.mouseX*=.8;this.mouseY*=.8;
+    const targetGunFov=64-this.aimAmount*10;
+    if(Math.abs(this.gunCamera.fov-targetGunFov)>0.01){this.gunCamera.fov=targetGunFov;this.gunCamera.updateProjectionMatrix();}
+    this.mouseX*=.8;this.mouseY*=.8;
     const auto=this.mobile&&this.settings.mobileAutoFire!==false&&!this.activeLadder&&!this.climbExit&&!!crosshairEnemy.call(this);
     if((this.mouseDown&&isAutoMode)||this.touch.firing||this.fireBuffer>0||auto)this.firePlayer(false);
     if(a.hp<100&&this.time-a.lastDamaged>5.2)a.hp=Math.min(100,a.hp+dt*16);

@@ -60,6 +60,20 @@ if (isTrustedWebOrigin) {
     getUpdateState: () => ipcRenderer.invoke("desktop:get-update-state"),
     launchMaiCode: (opts?: { workspacePath?: string }) =>
       ipcRenderer.invoke("desktop:launch-mai-code", opts),
+    listLocalSessions: () =>
+      ipcRenderer.invoke("desktop:list-local-sessions"),
+    openLocalSession: (opts: {
+      mode: "agent" | "plan";
+      sessionId?: string;
+    }) => ipcRenderer.invoke("desktop:open-local-session", opts),
+    setLocalViewBounds: (bounds: {
+      height: number;
+      width: number;
+      x: number;
+      y: number;
+    }) => ipcRenderer.invoke("desktop:set-local-view-bounds", bounds),
+    setLocalViewVisible: (visible: boolean) =>
+      ipcRenderer.invoke("desktop:set-local-view-visible", visible),
     openAbout: () => ipcRenderer.invoke("desktop:open-about"),
     openCli: () => ipcRenderer.invoke("desktop:open-cli"),
     quit: () => ipcRenderer.send("desktop:quit"),

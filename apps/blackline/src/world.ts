@@ -44,8 +44,12 @@ export class World {
   private openWorldPromise: Promise<BlackowlWorldRenderer> | null = null;
   private disposed = false;
   private sharedGeometrySet = new Set<T.BufferGeometry>();
+  private prevFog: T.FogBase | null = null;
+  private prevBackground: T.Color | T.Texture | T.CubeTexture | null = null;
 
   constructor(readonly scene: T.Scene, readonly map: MapData, readonly mobile = false, readonly software = false) {
+    this.prevFog = scene.fog;
+    this.prevBackground = scene.background;
     if (map.id === 'blackowl') {
       this.buildMenuBackdrop();
       scene.add(this.root);
@@ -135,8 +139,10 @@ export class World {
     const hemiSky = forest ? 0xb8d9c4 : foundry ? 0xe0bca0 : harbor ? 0xc2dce2 : 0xc9d9df;
     const hemiGround = forest ? 0x3a4a33 : foundry ? 0x4f3b30 : harbor ? 0x455043 : 0x756349;
     const hemi = new T.HemisphereLight(hemiSky, hemiGround, forest ? 1.75 : foundry ? 1.58 : 1.65); this.root.add(hemi);
-    const sun = new T.DirectionalLight(theme.sun, forest ? 2.9 : harbor ? 3.45 : foundry ? 3.85 : 4.3); sun.position.copy(SUN_POSITION).multiplyScalar(1.35); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -this.map.width * .62, right: this.map.width * .62, top: this.map.depth * .65, bottom: -this.map.depth * .65, near: 1, far: 320 }); sun.shadow.normalBias = .024; sun.shadow.bias = -.0002; this.root.add(sun);
-    const road = material(harbor ? 0x303b3e : forest ? 0x4f5646 : foundry ? 0x46403c : 0x675f51, .1, .87), paint = material(0xbbad75, .05, .85), dark = material(0x29332f, .2, .9), concreteMat = material(harbor ? 0x7a827d : forest ? 0x6c7566 : foundry ? 0x786d64 : 0xa1957f, .05, .95);
+    const sun = new T.DirectionalLight(theme.sun, forest ? 2.9 : harbor ? 3.45 : foundry ? 3.85 : 4.3); sun.position.copy(SUN_POSITION).multiplyScalar(1.35); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -this.map.width * .52, right: this.map.width * .52, top: this.map.depth * .52, bottom: -this.map.depth * .52, near: 1, far: 280 }); sun.shadow.normalBias = .024; sun.shadow.bias = -.0002; this.root.add(sun);
+    // BL-42 : clone le matériau route avant d'y poser les cartes PBR (ne mute jamais le cache `material()`).
+    const road = material(harbor ? 0x303b3e : forest ? 0x4f5646 : foundry ? 0x46403c : 0x675f51, .1, .87).clone(); this.owned.push(road);
+    const paint = material(0xbbad75, .05, .85), dark = material(0x29332f, .2, .9), concreteMat = material(harbor ? 0x7a827d : forest ? 0x6c7566 : foundry ? 0x786d64 : 0xa1957f, .05, .95);
     const asphalt = environmentMaps('asphalt'); road.map = asphalt.color; road.normalMap = asphalt.normal; road.normalScale.setScalar(.44); road.roughnessMap = asphalt.roughness;
     b.box(this.map.width - 2, .017, 12, 0, .014, 0, road, 0, 0, true); b.box(11, .017, this.map.depth - 2, 0, .015, 0, road, 0, 0, true);
     for (let x = -this.map.width / 2 + 4; x < this.map.width / 2; x += 7) { b.box(3, .018, .13, x, .038, -5, paint); b.box(3, .018, .13, x, .038, 5, paint); } for (let z = -this.map.depth / 2 + 5; z < this.map.depth / 2 - 1; z += 7) { b.box(.13, .019, 3, -4.5, .04, z, paint); b.box(.13, .019, 3, 4.5, .04, z, paint); }
@@ -174,6 +180,18 @@ export class World {
     for (let i = 0; i < 3; i++) this.objective(this.map.objectives[i].x, this.map.objectives[i].z, String.fromCharCode(65 + i));
     this.signAtlas?.batch(this.root);
     this.root.updateMatrixWorld(true);
+    // BL-44 : gèle les matrices des meshes statiques du monde classique après construction.
+    const dynamicObjSet = new Set<T.Object3D>();
+    for (const o of this.objectives) dynamicObjSet.add(o.root);
+    for (const f of this.sceneryFlags) dynamicObjSet.add(f);
+    for (const m of this.barrelMeshes.values()) dynamicObjSet.add(m);
+    if (this.dust) dynamicObjSet.add(this.dust);
+    this.root.traverse((o) => {
+      if (dynamicObjSet.has(o) || (o.parent && dynamicObjSet.has(o.parent))) return;
+      if (o instanceof T.Mesh || o instanceof T.InstancedMesh) {
+        o.matrixAutoUpdate = false;
+      }
+    });
   }
   prop(...args: Parameters<typeof props.prop>): ReturnType<typeof props.prop> { return props.prop.apply(this, args); }
   sign(...args: Parameters<typeof props.sign>): ReturnType<typeof props.sign> { return props.sign.apply(this, args); }
@@ -202,10 +220,26 @@ export class World {
     this.relief?.dispose();
     this.relief = null;
     this.facadeTexture = null;
+    // BL-20 : libère les textures non partagées créées pour le monde classique et l'atlas d'enseignes.
+    this.signAtlas?.dispose();
+    this.signAtlas = null;
+    for (const tex of this.textures) {
+      try {
+        tex.dispose();
+      } catch {
+        // Ignore une texture déjà libérée.
+      }
+    }
     this.textures = [];
     for (const m of this.owned) m.dispose();
+    this.owned = [];
+    for (const g of this.ownedGeometries) g.dispose();
+    this.ownedGeometries = [];
     for (const p of this.collision) (p as T.Mesh).material instanceof T.Material && ((p as T.Mesh).material as T.Material).dispose();
     this.collision = [];
     this.barrelMeshes.clear();
+    // Restaure fog / background précédents.
+    this.scene.fog = this.prevFog;
+    this.scene.background = this.prevBackground;
   }
 }

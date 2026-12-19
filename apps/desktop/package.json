@@ -1,6 +1,6 @@
 {
   "name": "@mdevs/desktop",
-  "version": "0.9.8",
+  "version": "1.0.0",
   "description": "mAI Desktop – Application Electron pour https://mai-officiel.vercel.app",
   "author": "mAI",
   "private": true,
@@ -37,7 +37,7 @@
     ],
     "productName": "mAI",
     "executableName": "mai",
-    "copyright": "Copyright © 2026 mAI",
+    "copyright": "Copyright © 2027 mAI",
     "npmRebuild": true,
     "directories": {
       "buildResources": "build",
@@ -129,24 +129,9 @@
       "syncDesktopName": true,
       "artifactName": "mAI-${version}-linux-${arch}.${ext}",
       "target": [
-        {
-          "target": "AppImage",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "deb",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "rpm",
-          "arch": [
-            "x64"
-          ]
-        }
+        "AppImage",
+        "deb",
+        "rpm"
       ],
       "icon": "build/icon.png",
       "category": "Office",

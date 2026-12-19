@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { getTableColumns } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
@@ -24,6 +24,17 @@ const ROOT = path.resolve(import.meta.dirname, "..", "..");
 
 function source(file: string): string {
   return readFileSync(path.join(ROOT, file), "utf8");
+}
+
+function sourceDir(dir: string): string {
+  const base = path.join(ROOT, dir);
+  return readdirSync(base, { withFileTypes: true })
+    .flatMap((entry) => {
+      const rel = path.join(dir, entry.name);
+      if (entry.isDirectory()) return [sourceDir(rel)];
+      return entry.name.endsWith(".ts") ? [source(rel)] : [];
+    })
+    .join("\n");
 }
 
 describe("Quota d'agents par forfait", () => {
@@ -59,8 +70,8 @@ describe("Quota d'agents par forfait", () => {
     expect(getTierAgentLimit("inconnu")).toBe(getTierAgentLimit("free"));
   });
 
-  it("garde le miroir backend (config.ts) aligné sur lib/plans/tier-limits.ts", () => {
-    const config = source("config.ts");
+  it("garde le miroir Vibe (lib/vibe/server/api/backend/config.ts) aligné sur lib/plans/tier-limits.ts", () => {
+    const config = source("lib/vibe/server/api/backend/config.ts");
 
     // Le quota d'agents par forfait n'a PAS de pendant backend : les agents
     // vivent dans la base Next et la limite est appliquée par la BFF
@@ -110,30 +121,30 @@ describe("Quota d'agents par forfait", () => {
 });
 
 describe("Modèle par défaut", () => {
-  it("est défini en un seul point et vaut mAI-2-Mini", () => {
-    // Le modèle par défaut de l'application. Il a changé en bêta 7.2
-    // (mAI-2-Mini) : la migration 0066 réaligne les DEFAULTS des colonnes
-    // sur cette valeur, et la 0029 alignait déjà les données existantes.
-    expect(DEFAULT_CHAT_MODEL).toBe("mai-2-mini");
+  it("est défini en un seul point et vaut mAI-3-Omni", () => {
+    // Le modèle par défaut de l'application (mAI-3-Omni depuis la 1.0.0) :
+    // la migration 0126 réaligne les DEFAULTS des colonnes sur cette valeur,
+    // après les alignements 0029 et 0066.
+    expect(DEFAULT_CHAT_MODEL).toBe("mai-3-omni");
   });
 
   it("n'est plus codé en dur ailleurs que dans la constante et les migrations", () => {
     // Le littéral ne doit subsister que dans lib/ai/models.ts (la constante)
     // et dans les migrations (alignement des données existantes).
-    for (const file of [
-      "lib/db/queries.ts",
-      "lib/db/schema.ts",
-      "lib/planning/executor.ts",
-      "app/(chat)/api/planning/route.ts",
+    for (const content of [
+      sourceDir("lib/db/queries"),
+      sourceDir("lib/db/schema"),
+      source("lib/planning/executor.ts"),
+      source("app/(chat)/api/planning/route.ts"),
     ]) {
-      expect(source(file)).not.toContain('"google/gemini-2.5-flash"');
-      expect(source(file)).not.toContain('"gemini/gemini-3.8-flash"');
+      expect(content).not.toContain('"google/gemini-2.5-flash"');
+      expect(content).not.toContain('"gemini/gemini-3.8-flash"');
     }
   });
 
   it("aligne les valeurs existantes et les DEFAULT des colonnes", () => {
     // La migration 0029 a aligné les données sur le modèle alors en usage ;
-    // la 0066 a réaligné les DEFAULTS des colonnes sur le modèle courant.
+    // la 0066 puis la 0126 ont réaligné les DEFAULTS des colonnes sur le modèle courant.
     const migration = source(
       "lib/db/migrations/0029_agent_templates_icons_and_tool_modes.sql"
     );
@@ -146,7 +157,6 @@ describe("Modèle par défaut", () => {
     const reparation = source(
       "lib/db/migrations/0066_default_model_mai2_mini.sql"
     );
-    // Les trois mêmes colonnes, avec le modèle courant.
     expect(
       reparation.match(
         /ALTER COLUMN "defaultModelId" SET DEFAULT 'mai-2-mini'/g
@@ -154,6 +164,18 @@ describe("Modèle par défaut", () => {
     ).toHaveLength(2);
     expect(
       reparation.match(/ALTER COLUMN "modelId" SET DEFAULT 'mai-2-mini'/g)
+    ).toHaveLength(1);
+
+    const migrationMai3 = source(
+      "lib/db/migrations/0126_mai3_model_catalog.sql"
+    );
+    expect(
+      migrationMai3.match(
+        /ALTER COLUMN "defaultModelId" SET DEFAULT 'mai-3-omni'/g
+      )
+    ).toHaveLength(2);
+    expect(
+      migrationMai3.match(/ALTER COLUMN "modelId" SET DEFAULT 'mai-3-omni'/g)
     ).toHaveLength(1);
   });
 
@@ -209,7 +231,7 @@ describe("Modèles d'agents : pas de doublon", () => {
   });
 
   it("pose un index UNIQUE sur le nom des modèles", () => {
-    expect(source("lib/db/schema.ts")).toContain(
+    expect(source("lib/db/schema/core.ts")).toContain(
       'uniqueIndex("AgentTemplate_name_key")'
     );
     expect(source("lib/db/queries/connection.ts")).toContain(
@@ -325,16 +347,18 @@ describe("Palette de badges", () => {
   });
 });
 
-describe("Onglet Types de bots", () => {
-  it("expose trois onglets dont un dédié aux types de bots", () => {
+describe("Onglet Types de modèles d'agents", () => {
+  it("expose trois onglets dont un dédié aux types de modèles d'agents", () => {
     const client = source("app/(chat)/agents/agents-client.tsx");
     expect(client).toContain('"agents" | "templates" | "stats"');
     // L'onglet porte le nom de ce qu'il liste. « Modèles » y désignait les
     // modèles d'IA qu'on choisit ailleurs dans l'interface : l'ambiguïté
     // valait deux lectures du même mot dans la même page.
-    expect(client).toContain("Types de bots ({templates.length})");
+    expect(client).toContain(
+      "Types de modèles d&apos;agents ({templates.length})"
+    );
     expect(source("components/agents/agent-template-grid.tsx")).toContain(
-      "Rechercher un type de bot..."
+      "Rechercher un type de modèle d'agent..."
     );
   });
 
@@ -511,7 +535,9 @@ describe("Planification : modes d'outils", () => {
   });
 
   it("ajoute toolMode à la table ScheduledMessage avec une contrainte", () => {
-    expect(source("lib/db/schema.ts")).toContain("toolMode");
+    expect(source("lib/db/schema/agent-runtime-and-apps.ts")).toContain(
+      "toolMode"
+    );
     const migration = source(
       "lib/db/migrations/0029_agent_templates_icons_and_tool_modes.sql"
     );

@@ -17,9 +17,13 @@ export function preloadBlackWorldMinimap():Promise<void>{
   return loadingBwDrawer;
 }
 
+const minimapCtxCache=new WeakMap<HTMLCanvasElement,CanvasRenderingContext2D>();
 export function drawMinimap(this:UI,data:HUDData):void{
   if(!this.minimap)return;
-  const ctx=this.minimap.getContext('2d')!,w=280,h=230;
+  // BL-70 : met en cache le contexte 2D de la minimap au lieu de le demander toutes les 110 ms.
+  let ctx=minimapCtxCache.get(this.minimap);
+  if(!ctx){const next=this.minimap.getContext('2d');if(!next)return;ctx=next;minimapCtxCache.set(this.minimap,ctx);}
+  const w=280,h=230;
   ctx.fillStyle='#101b19e8';
   ctx.fillRect(0,0,w,h);
   ctx.strokeStyle='#75917e1e';
@@ -30,8 +34,12 @@ export function drawMinimap(this:UI,data:HUDData):void{
   // Mode monde ouvert Blackowl : radar dynamique chargé à la demande hors bundle statique
   if(data.blackworld){
     if(cachedBwDrawer){
-      cachedBwDrawer(ctx,w,h,data);
-      return;
+      try{
+        cachedBwDrawer(ctx,w,h,data);
+        return;
+      }catch(error){
+        console.warn('[minimap] Rendu BlackWorld échoué:',error);
+      }
     }
     void preloadBlackWorldMinimap();
     // Flèche joueur centrée le temps que le chunk minimap BlackWorld arrive

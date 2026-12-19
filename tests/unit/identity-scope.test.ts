@@ -74,20 +74,8 @@ describe("variantes d'identité en lecture", () => {
 });
 
 describe("BUG-C01 — plus de résolution polymorphe sur les routes sensibles", () => {
-  it("GET /api-keys ne résout plus l'identité par username/email", () => {
-    const code = codeOnly("auth.ts");
-    const apiKeys = code.slice(code.indexOf('app.get("/api-keys"'));
-    expect(apiKeys).not.toContain("IN (SELECT username");
-    expect(apiKeys).not.toContain("IN (SELECT email");
-    expect(apiKeys).toContain("JOIN users u ON k.user_id = u.id::text");
-    expect(apiKeys).toMatch(/WHERE k\.user_id = \$\{userId\}::text/);
-  });
-
   it("handleGetFiles / handleGetStorage ne listent que user_id canonique", () => {
-    for (const file of [
-      "storage.ts",
-      "lib/vibe/server/api/backend/storage.ts",
-    ]) {
+    for (const file of ["lib/vibe/server/api/backend/storage/routes.ts"]) {
       const code = codeOnly(file);
       expect(code, file).not.toContain("IN (SELECT username");
       expect(code, file).not.toContain("IN (SELECT email");
@@ -96,7 +84,7 @@ describe("BUG-C01 — plus de résolution polymorphe sur les routes sensibles", 
   });
 
   it("getUserQuotaBoost ne retient que l'ID canonique (ou 'all')", () => {
-    const code = codeOnly("config.ts");
+    const code = codeOnly("lib/vibe/server/api/backend/config.ts");
     const boost = code.slice(
       code.indexOf("export async function getUserQuotaBoost")
     );
@@ -107,35 +95,23 @@ describe("BUG-C01 — plus de résolution polymorphe sur les routes sensibles", 
   });
 
   it("verifyToken ordonne explicitement la résolution d'identité", () => {
-    const code = codeOnly("config.ts");
+    const code = codeOnly("lib/vibe/server/api/backend/config.ts");
     const verify = code.slice(
       code.indexOf("export async function verifyToken")
     );
     expect(verify).toMatch(/ORDER BY \(id::text = \$\{subject\}::text\) DESC/);
   });
 
-  it("C-06 : audio.ts, images.ts et apps/site/lib/tiers.ts ne contiennent aucune sous-requête IN (SELECT email|username)", () => {
-    for (const file of ["audio.ts", "images.ts", "apps/site/lib/tiers.ts"]) {
-      const code = codeOnly(file);
-      expect(code, file).not.toContain("IN (SELECT username");
-      expect(code, file).not.toContain("IN (SELECT email");
-      expect(code, file).not.toMatch(
-        /IN\s*\(\s*SELECT\s+(?:id|email|username)/i
-      );
-    }
-
-    // Contrôle audio.ts / images.ts : seul users.id canonique est autorisé
-    // hors drapeau CHAT_OWNER_LEGACY_MATCH.
-    for (const file of ["audio.ts", "images.ts"]) {
-      const code = codeOnly(file);
-      expect(code, file).toContain("legacyIdentityMatchEnabled");
-      expect(code, file).toContain("resolveReadOwnerIds");
-    }
+  it("C-06 : apps/site/lib/tiers.ts ne contient aucune sous-requête IN (SELECT email|username)", () => {
+    const code = codeOnly("apps/site/lib/tiers.ts");
+    expect(code).not.toContain("IN (SELECT username");
+    expect(code).not.toContain("IN (SELECT email");
+    expect(code).not.toMatch(/IN\s*\(\s*SELECT\s+(?:id|email|username)/i);
   });
 });
 
-describe("C-05 — Résolution IP fail-closed unifiée (config.ts et apps/site)", () => {
-  it("apps/site et config.ts rejettent les entrées XFF malformées et appliquent TRUSTED_PROXY_COUNT", async () => {
+describe("C-05 — Résolution IP fail-closed unifiée (backend Vibe et apps/site)", () => {
+  it("apps/site et lib/net/client-ip rejettent les entrées XFF malformées et appliquent TRUSTED_PROXY_COUNT", async () => {
     const { getClientIp: hostGetClientIp } = await import(
       "@/lib/net/client-ip"
     );
@@ -167,14 +143,12 @@ describe("C-05 — Résolution IP fail-closed unifiée (config.ts et apps/site)"
     expect(hostGetClientIp(twoProxies, 2)).toBe("198.51.100.42");
     expect(siteGetClientIp(twoProxies, 2)).toBe("198.51.100.42");
 
-    // Zéro .split(',')[0] sur x-forwarded-for dans apps/site et config.ts
+    // Zéro .split(',')[0] sur x-forwarded-for dans apps/site, backend Vibe et API appareils
     for (const file of [
-      "config.ts",
+      "lib/vibe/server/api/backend/config.ts",
       "apps/site/lib/bearer-auth.ts",
       "apps/site/lib/openai-auth.ts",
       "apps/site/app/api/v1/web/search/route.ts",
-      "apps/site/app/api/v1/devices/route.ts",
-      "apps/site/app/api/v1/devices/[id]/route.ts",
     ]) {
       const code = codeOnly(file);
       expect(code, file).not.toMatch(

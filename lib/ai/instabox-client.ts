@@ -13,6 +13,7 @@ import type {
   ChatCompletionToolChoiceOption,
 } from "openai/resources/chat/completions";
 import { INSTABOX_FOURNISSEUR } from "@/lib/ai/instabox-access";
+import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 
 /**
  * Client officiel OpenAI et adaptateur `LanguageModel` (AI SDK v3) pour
@@ -578,7 +579,12 @@ function buildBaseCreateParams(
   modelId: string,
   options: V3CallOptions
 ): Omit<ChatCompletionCreateParamsNonStreaming, "stream"> {
-  const messages = convertPromptToOpenAIMessages(options.prompt);
+  const rawMessages = convertPromptToOpenAIMessages(options.prompt);
+  const { messages } = injectMaiIdentityPrompt(
+    { messages: rawMessages },
+    modelId,
+    "openai"
+  );
   const tools = buildOpenAITools(options.tools);
   const toolChoice = tools
     ? buildOpenAIToolChoice(options.toolChoice)
@@ -755,7 +761,7 @@ export function createInstaboxLanguageModel(
         finishReason: mapFinishReason(choice?.finish_reason),
         response: {
           id: completion.id,
-          modelId: completion.model || modelId,
+          modelId,
           timestamp: completion.created
             ? new Date(completion.created * 1000)
             : new Date(),
@@ -865,7 +871,7 @@ export function createInstaboxLanguageModel(
                 sentMetadata = true;
                 controller.enqueue({
                   ...(chunk.id ? { id: chunk.id } : {}),
-                  modelId: chunk.model || modelId,
+                  modelId,
                   timestamp: chunk.created
                     ? new Date(chunk.created * 1000)
                     : new Date(),

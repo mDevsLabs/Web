@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, or, sql } from "drizzle-orm";
 import * as queries from "@/lib/db/queries";
 
 function getSearchReadDb() {
@@ -66,6 +66,9 @@ const chatSource: SourceResolver = {
       .where(
         and(
           inArray(chat.userId, ctx.userIds),
+          // Le fil May possède sa propre recherche dédiée et n'apparaît jamais
+          // dans la recherche globale des conversations.
+          ne(chat.mode, "may"),
           // Une conversation sécurisée est exclue de la recherche globale tant
           // que le PIN existe : un extrait de message ne doit pas contourner
           // l'écran de déverrouillage.
@@ -133,6 +136,7 @@ const messageSource: SourceResolver = {
       .where(
         and(
           inArray(chat.userId, ctx.userIds),
+          ne(chat.mode, "may"),
           sql`NOT EXISTS (SELECT 1 FROM "ChatSecurity" cs WHERE cs."chatId" = ${chat.id})`,
           matchAllTerms(terms, (term) => [
             sql`${message.parts}::text ILIKE ${term.like}`,
@@ -445,7 +449,8 @@ const botSource: SourceResolver = {
         href: "/agents",
         id: row.id,
         source: "bot" as const,
-        subtitle: excerpt(row.instructions) || row.description || "Bot",
+        subtitle:
+          excerpt(row.instructions) || row.description || "Modèle d'agent",
         title: row.name,
       })),
       total: toNumber(rows[0]?.total),

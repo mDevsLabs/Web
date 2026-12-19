@@ -24,5 +24,5 @@ export function takeLaunchLinks() {
 }
 
 export function deepLinkArguments(argv: readonly string[]) {
-  return argv.filter((arg) => arg.startsWith("mai-code://"))
+  return argv.filter((arg) => arg.startsWith("maicli://") || arg.startsWith("mai-code://"))
 }

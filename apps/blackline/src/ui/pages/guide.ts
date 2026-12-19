@@ -251,6 +251,19 @@ export function guideMarkup(
       </aside>
     </div>
 
+    <section class="sub-card save-panel" id="save-panel" aria-labelledby="save-panel-title">
+      <div class="section-row">
+        <h2 id="save-panel-title"><span>SAUVEGARDE</span> LOCALE &amp; TRANSFERT JSON</h2>
+        <span class="quiet">PROGRESSION SUR CET APPAREIL</span>
+      </div>
+      <p>Votre progression est stockée localement sur cet appareil. Exportez-la régulièrement en JSON pour disposer d’une copie de secours.</p>
+      <div class="guide-actions">
+        <button type="button" class="secondary-button" data-save-export>EXPORTER JSON</button>
+        <label class="secondary-button" style="cursor:pointer;">IMPORTER JSON<input type="file" accept="application/json,.json" data-save-import hidden></label>
+        <button type="button" class="text-button" data-save-reset>RÉINITIALISER</button>
+      </div>
+    </section>
+
     ${isBW ? districtsMarkup(profile) : ''}
   </section>`;
 }

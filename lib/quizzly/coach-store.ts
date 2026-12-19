@@ -70,6 +70,7 @@ function lireIntent(valeur: string): CoachIntent {
     valeur === "chat" ||
     valeur === "explain" ||
     valeur === "summary" ||
+    valeur === "weekly_plan" ||
     valeur === "encourage"
   ) {
     return valeur;
@@ -475,7 +476,7 @@ export function messageEchecFil(
 ): string {
   switch (code) {
     case "full_conversations":
-      return "Tu as atteint le nombre de conversations du Coach.";
+      return "Tu as atteint le nombre de conversations avec May.";
     case "full_messages":
       return "Cette conversation est complète. Ouvre-en une nouvelle.";
     case "invalid_text":

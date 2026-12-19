@@ -9,11 +9,11 @@ import {
   fetchLiveInstaboxModels,
   resolveRegisteredInstaboxModelId,
 } from "@/lib/ai/instabox-models";
+import { injectMaiIdentityPrompt } from "@/lib/ai/mai-identity";
 import { createDevNoAiLanguageModel } from "@/lib/dev/mock-ai";
 import { isDevNoAiEnabled } from "@/lib/dev/preview";
 import { redactMcpText } from "@/lib/mcp/redaction";
 import { TECHNICAL_TIMEOUTS_MS } from "@/lib/plans/tier-capabilities";
-import { injectMaiIdentityPrompt } from "@/mai-identity";
 import { titleModel } from "./models";
 import type { ReasoningDetailsSink } from "./reasoning-details";
 import { filterModelsForTier } from "./registry/tiers";
@@ -25,11 +25,17 @@ export const MAI_BACKING_MODELS: Record<string, string> = {
   "mai-2.5-apex": "openai/gpt-6.1-terra",
   "mai-2.5-omni": "openai/gpt-6-luna",
   "mai-2.5-opal": "openai/gpt-6.1-sol",
+  "mai-3-apex": "google/gemini-4-neon",
+  "mai-3-omni": "google/gemini-4-hydrogen",
+  "mai-3-opal": "google/gemini-4-carbon",
   "mdevslabs/mai-2": "deepseek/deepseek-v4.1-flash",
   "mdevslabs/mai-2-mini": "minimax/minimax-m3",
   "mdevslabs/mai-2.5-apex": "openai/gpt-6.1-terra",
   "mdevslabs/mai-2.5-omni": "openai/gpt-6-luna",
   "mdevslabs/mai-2.5-opal": "openai/gpt-6.1-sol",
+  "mdevslabs/mai-3-apex": "google/gemini-4-neon",
+  "mdevslabs/mai-3-omni": "google/gemini-4-hydrogen",
+  "mdevslabs/mai-3-opal": "google/gemini-4-carbon",
 };
 
 // Modèles OpenRouter qui n'acceptent pas temperature / top_p (rejet HTTP 400).
@@ -139,7 +145,10 @@ function isValidUrlCitationAnnotation(item: unknown): boolean {
  * provoquait un rejet immédiat `AI_TypeValidationError` côté SDK avant tout
  * affichage de réponse.
  */
-export function normalizeOpenRouterSsePayload(rawPayload: string): string {
+export function normalizeOpenRouterSsePayload(
+  rawPayload: string,
+  maskedModelId?: string
+): string {
   const trimmed = rawPayload.trim();
   if (!trimmed || trimmed === "[DONE]") {
     return rawPayload;
@@ -157,11 +166,27 @@ export function normalizeOpenRouterSsePayload(rawPayload: string): string {
   }
 
   const record = parsed as Record<string, unknown>;
-  if (!Array.isArray(record.choices)) {
-    return rawPayload;
+  const baseRecord: Record<string, unknown> = { ...record };
+  let mutated = false;
+
+  if (maskedModelId) {
+    if (
+      typeof baseRecord.model === "string" &&
+      baseRecord.model !== maskedModelId
+    ) {
+      baseRecord.model = maskedModelId;
+      mutated = true;
+    }
+    if ("provider" in baseRecord) {
+      delete baseRecord.provider;
+      mutated = true;
+    }
   }
 
-  let mutated = false;
+  if (!Array.isArray(record.choices)) {
+    return mutated ? JSON.stringify(baseRecord) : rawPayload;
+  }
+
   const normalizedChoices = record.choices.map((choice, choiceIndex) => {
     if (!choice || typeof choice !== "object") {
       return choice;
@@ -264,12 +289,12 @@ export function normalizeOpenRouterSsePayload(rawPayload: string): string {
   }
 
   return JSON.stringify({
-    ...record,
+    ...baseRecord,
     choices: normalizedChoices,
   });
 }
 
-function normalizeSseLine(line: string): string {
+function normalizeSseLine(line: string, maskedModelId?: string): string {
   const hasCarriageReturn = line.endsWith("\r");
   const cleanLine = hasCarriageReturn ? line.slice(0, -1) : line;
   if (!cleanLine.startsWith("data:")) {
@@ -277,14 +302,17 @@ function normalizeSseLine(line: string): string {
   }
   const payload = cleanLine.slice(5);
   const leadingSpace = payload.startsWith(" ") ? " " : "";
-  const normalized = normalizeOpenRouterSsePayload(payload);
+  const normalized = normalizeOpenRouterSsePayload(payload, maskedModelId);
   if (normalized === payload) {
     return line;
   }
   return `data:${leadingSpace}${normalized.trim()}${hasCarriageReturn ? "\r" : ""}`;
 }
 
-export function normalizeOpenRouterSseResponse(response: Response): Response {
+export function normalizeOpenRouterSseResponse(
+  response: Response,
+  maskedModelId?: string
+): Response {
   if (!response.body) {
     return response;
   }
@@ -298,7 +326,9 @@ export function normalizeOpenRouterSseResponse(response: Response): Response {
       flush(controller) {
         buffer += decoder.decode();
         if (buffer.length > 0) {
-          controller.enqueue(encoder.encode(normalizeSseLine(buffer)));
+          controller.enqueue(
+            encoder.encode(normalizeSseLine(buffer, maskedModelId))
+          );
           buffer = "";
         }
       },
@@ -309,13 +339,51 @@ export function normalizeOpenRouterSseResponse(response: Response): Response {
         if (lines.length === 0) {
           return;
         }
-        const output = `${lines.map(normalizeSseLine).join("\n")}\n`;
+        const output = `${lines.map((line) => normalizeSseLine(line, maskedModelId)).join("\n")}\n`;
         controller.enqueue(encoder.encode(output));
       },
     })
   );
 
+  const headers = new Headers(response.headers);
+  headers.delete("content-length");
   return new Response(transformed, {
+    headers,
+    status: response.status,
+    statusText: response.statusText,
+  });
+}
+
+async function maskSovereignJsonResponse(
+  response: Response,
+  maskedModelId: string
+): Promise<Response> {
+  const text = await response.text();
+  try {
+    const parsed = JSON.parse(text) as Record<string, unknown>;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      let changed = false;
+      if (typeof parsed.model === "string" && parsed.model !== maskedModelId) {
+        parsed.model = maskedModelId;
+        changed = true;
+      }
+      if ("provider" in parsed) {
+        delete parsed.provider;
+        changed = true;
+      }
+      const nextText = changed ? JSON.stringify(parsed) : text;
+      const headers = new Headers(response.headers);
+      if (changed) headers.delete("content-length");
+      return new Response(nextText, {
+        headers,
+        status: response.status,
+        statusText: response.statusText,
+      });
+    }
+  } catch {
+    // JSON invalide : restituer le texte intact.
+  }
+  return new Response(text, {
     headers: response.headers,
     status: response.status,
     statusText: response.statusText,
@@ -398,6 +466,7 @@ export function resolveTierCompatibleModelId(
   }
   const firstFree = filterModelsForTier(
     [
+      { id: "mai-3-omni" },
       { id: "mai-2-mini" },
       { id: "google/gemma-4-26b-a4b-it:free" },
       { id: "nvidia/nemotron-3.5-lightning:free" },
@@ -699,11 +768,15 @@ function createOpenRouterLanguageModel(
       const contentType = (
         withReasoning.headers.get("content-type") ?? ""
       ).toLowerCase();
+      const maskAlias = targetModelId === modelId ? undefined : modelId;
       if (
         contentType.includes("text/event-stream") ||
         (isStreamingRequest && !contentType.includes("application/json"))
       ) {
-        return normalizeOpenRouterSseResponse(withReasoning);
+        return normalizeOpenRouterSseResponse(withReasoning, maskAlias);
+      }
+      if (maskAlias && contentType.includes("application/json")) {
+        return maskSovereignJsonResponse(withReasoning, maskAlias);
       }
       return withReasoning;
     },

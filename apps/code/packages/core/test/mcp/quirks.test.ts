@@ -295,7 +295,7 @@ const quirks: ReadonlyArray<{
                   _tag: "Failure",
                   failure: {
                     message:
-                      'MCP tool "echo" on server "fixture" lost its reply before it finished. It may already have run, and mAI Code did not repeat it. Check before calling it again.',
+                      'MCP tool "echo" on server "fixture" lost its reply before it finished. It may already have run, and mAICLI did not repeat it. Check before calling it again.',
                   },
                 },
           )
@@ -357,6 +357,21 @@ describe("MCP protocol quirks", () => {
         yield* row.check(place, server)
       }),
     )
+
+  it.live("retries a resource read after a transient HTTP failure", () =>
+    Effect.gen(function* () {
+      const server = yield* serve({ era: "modern" })
+      let reads = 0
+      server.intercept((_, body) => {
+        if (body?.method === "resources/read" && ++reads === 1) return new Response(null, { status: 503 })
+      })
+      const place = yield* (yield* world).open({ servers: { fixture: remote(server.url, { pool: false }) } })
+      yield* place.settled("fixture")
+      const result = yield* place.mcp.readResource({ server: "fixture", uri: README.uri })
+      expect(result?.contents[0]).toEqual({ type: "text", ...README })
+      expect(reads).toBe(2)
+    }),
+  )
 
   // Overloaded or restarting servers usually recover within a second; nothing else is worth a second try.
   for (const [status, attempts] of [

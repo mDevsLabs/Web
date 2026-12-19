@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { Alert } from "@mdevs/ui/primitives/alert";
+import { Badge } from "@mdevs/ui/primitives/badge";
+import { Button } from "@mdevs/ui/primitives/button";
 import { ActivityIcon as Activity, AlertTriangleIcon as AlertTriangle, CheckCircle2Icon as CheckCircle2, ExternalLinkIcon as ExternalLink, InfoIcon as Info, Loader2Icon as Loader2, RefreshCwIcon as RefreshCw } from "@mdevs/icons";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -125,12 +128,12 @@ function StatusBadge({ status }: { status: SupportStatus }) {
   const presentation = STATUS_PRESENTATION[status];
   const Icon = presentation.icon;
   return (
-    <span
+    <Badge
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold ${presentation.background} ${presentation.text}`}
     >
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       {presentation.label}
-    </span>
+    </Badge>
   );
 }
 
@@ -185,15 +188,16 @@ export function SupportServiceStatus() {
             La plateforme fonctionne-t-elle ?
           </h2>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="outline"
+          size="sm"
           onClick={refresh}
           disabled={loading}
           className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
           Actualiser
-        </button>
+        </Button>
       </div>
 
       <div className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm" aria-busy={loading}>
@@ -203,16 +207,18 @@ export function SupportServiceStatus() {
             Chargement de l&apos;état des services…
           </div>
         ) : error ? (
-          <div className="flex gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4" role="alert">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-bold text-amber-900">Statut indisponible</p>
-              <p className="mt-1 text-xs leading-relaxed text-amber-800">{error}</p>
-              <button type="button" onClick={refresh} className="mt-3 text-xs font-bold text-amber-900 underline">
-                Réessayer
-              </button>
+          <Alert tone="warning" live className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+            <div className="flex gap-3">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+              <div>
+                <p className="text-sm font-bold text-amber-900">Statut indisponible</p>
+                <p className="mt-1 text-xs leading-relaxed text-amber-800">{error}</p>
+                <Button variant="ghost" size="sm" onClick={refresh} className="mt-3 text-xs font-bold text-amber-900 underline">
+                  Réessayer
+                </Button>
+              </div>
             </div>
-          </div>
+          </Alert>
         ) : data ? (
           <div className="space-y-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

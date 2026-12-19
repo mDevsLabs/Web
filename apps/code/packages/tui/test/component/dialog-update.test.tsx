@@ -48,8 +48,8 @@ test("installation progress replaces checking while the update job is still pend
     setState({ type: "installing", version: "2.0.0" })
     await app.waitForFrame(
       (frame) =>
-        frame.includes("Mise à jour de mAI Code") &&
-        frame.includes("Installation de mAI Code 2.0.0") &&
+        frame.includes("Mise à jour de mAICLI") &&
+        frame.includes("Installation de mAICLI 2.0.0") &&
         !frame.includes("Recherche"),
     )
     expect(app.captureCharFrame()).not.toContain("Ignorer")

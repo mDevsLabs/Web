@@ -28,6 +28,141 @@ type ModelCardData = {
   serieBg: string;
 };
 
+const models3Cloud: ModelCardData[] = [
+  {
+    id: "mai-3-opal",
+    name: "mAI-3-Opal",
+    num: "01",
+    badge: "Cloud • Texte + images + outils • 1M",
+    description:
+      "Le fleuron absolu de la génération mAI-3. Raisonnement approfondi, architecture logicielle critique et maîtrise des tâches complexes sur 1M de tokens.",
+    tagline: "Tâches complexes et raisonnement puissant dans le cloud mAI.",
+    cloud: true,
+    vision: true,
+    context: "1M tokens",
+    releaseDate: "01/2027",
+    bannerImage: "/mai-3-opal/mAI-3-Opal.png",
+    squareImage: "/mai-3-opal/icon.png",
+    color: "from-zinc-700 via-zinc-700 to-zinc-700",
+    shadowHover: "hover:shadow-[0_8px_32px_0_rgba(168,85,247,0.25)]",
+    borderHover: "hover:border-zinc-700/40",
+    tags: ["Cloud (API mAI)", "Contexte 1M", "Raisonnement & Tools", "Plus+"],
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
+  },
+  {
+    id: "mai-3-apex",
+    name: "mAI-3-Apex",
+    num: "02",
+    badge: "Cloud • Texte + images + outils • 1M",
+    description:
+      "L'intelligence à bas coût au meilleur rapport qualité/prix de la génération mAI-3. Idéal pour le code, les agents autonomes et les workflows d'entreprise.",
+    tagline: "Intelligence au meilleur rapport qualité/prix sur 1M de tokens.",
+    cloud: true,
+    vision: true,
+    context: "1M tokens",
+    releaseDate: "01/2027",
+    bannerImage: "/mai-3-apex/mAI-3-Apex.png",
+    squareImage: "/mai-3-apex/icon.png",
+    color: "from-amber-500 to-rose-600",
+    shadowHover: "hover:shadow-[0_8px_32px_0_rgba(245,158,11,0.25)]",
+    borderHover: "hover:border-amber-500/40",
+    tags: ["Cloud (API mAI)", "Contexte 1M", "Qualité / Prix", "Plus+"],
+    serieColor: "text-amber-600",
+    serieBg: "bg-amber-500/10 border-amber-500/20",
+  },
+  {
+    id: "mai-3-omni",
+    name: "mAI-3-Omni",
+    num: "03",
+    badge: "Gratuit • Cloud • Images + outils • 1M",
+    description:
+      "Le modèle par défaut de mAI-3. Rapide, fluide et multimodal avec réflexion légère et appels d'outils sur 1M de tokens pour tous les utilisateurs.",
+    tagline: "Quotidien, réflexion légère et polyvalence 1M accessible gratuitement.",
+    cloud: true,
+    vision: true,
+    context: "1M tokens",
+    releaseDate: "01/2027",
+    bannerImage: "/mai-3-omni/mAI-3-Omni.png",
+    squareImage: "/mai-3-omni/icon.png",
+    color: "from-zinc-700 via-zinc-700 to-zinc-900",
+    shadowHover: "hover:shadow-[0_8px_32px_0_rgba(6,182,212,0.25)]",
+    borderHover: "hover:border-zinc-500/40",
+    tags: ["Gratuit (Free+)", "Cloud (API mAI)", "Contexte 1M", "Vision & Tools"],
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
+  },
+];
+
+const models3Oss: ModelCardData[] = [
+  {
+    id: "mai-3-oss",
+    name: "mAI-3-OSS",
+    num: "04",
+    badge: "Open Source • Cloud & Local • 256K",
+    description:
+      "Modèle open source multimodal pour la réflexion légère et les tâches moyennes. Contexte 256K, vision et outils en local comme sur l'API Cloud mAI.",
+    tagline: "Réflexion légère et tâches moyennes, ouvert et souverain (256K).",
+    parameters: "4B paramètres",
+    cloud: false,
+    vision: true,
+    context: "256K tokens",
+    releaseDate: "01/2027",
+    bannerImage: "/mai-3-oss/mAI-3-OSS.png",
+    squareImage: "/mai-3-oss/mAI-3-OSS.png",
+    color: "from-zinc-900 to-zinc-900",
+    shadowHover: "hover:shadow-[0_8px_32px_0_rgba(124,58,237,0.25)]",
+    borderHover: "hover:border-zinc-700/40",
+    tags: ["Cloud mAI & Local", "Contexte 256K", "Vision & Tools", "Plus+"],
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
+  },
+  {
+    id: "mai-3-coder-oss",
+    name: "mAI-3-Coder-OSS",
+    num: "05",
+    badge: "Open Source • Code • 256K",
+    description:
+      "Modèle open source spécialisé en développement multi-langages, génération de correctifs et usage d'outils. Contexte 256K en local ou Cloud mAI.",
+    tagline: "Conçu pour coder dans de multiples langages avec outils (256K).",
+    parameters: "4B paramètres",
+    cloud: false,
+    vision: true,
+    context: "256K tokens",
+    releaseDate: "01/2027",
+    bannerImage: "/mai-3-oss/mAI-3-OSS-Coder.png",
+    squareImage: "/mai-3-oss/mAI-3-OSS-Coder.png",
+    color: "from-zinc-900 to-zinc-900",
+    shadowHover: "hover:shadow-[0_8px_32px_0_rgba(16,185,129,0.25)]",
+    borderHover: "hover:border-zinc-700/40",
+    tags: ["Cloud mAI & Local", "Multi-langages", "Contexte 256K", "Plus+"],
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
+  },
+  {
+    id: "mai-3-omni-oss",
+    name: "mAI-3-Omni-OSS",
+    num: "06",
+    badge: "Gratuit • Open Source • 256K",
+    description:
+      "Version ouverte la plus agile de mAI-3 pour la vitesse et les tâches quotidiennes. 256K de contexte, images et outils gratuits sur l'API Cloud mAI.",
+    tagline: "Vitesse, efficacité et tâches du quotidien accessibles gratuitement.",
+    parameters: "2B paramètres",
+    cloud: false,
+    vision: true,
+    context: "256K tokens",
+    releaseDate: "01/2027",
+    bannerImage: "/mai-3-oss/mAI-3-OSS-Omni.png",
+    squareImage: "/mai-3-oss/mAI-3-OSS-Omni.png",
+    color: "from-zinc-700 to-zinc-900",
+    shadowHover: "hover:shadow-[0_8px_32px_0_rgba(14,165,233,0.25)]",
+    borderHover: "hover:border-zinc-700/40",
+    tags: ["Gratuit (Free+)", "Cloud mAI & Local", "Contexte 256K", "Vision & Tools"],
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
+  },
+];
+
 const models25: ModelCardData[] = [
   {
     id: "mai-2.5-opal",
@@ -43,12 +178,12 @@ const models25: ModelCardData[] = [
     releaseDate: "19/11/2026",
     bannerImage: "/mai-2.5-opal/mAI-2.5-Opal.png",
     squareImage: "/mai-2.5-opal/icon.png",
-    color: "from-indigo-500 via-purple-500 to-pink-500",
+    color: "from-zinc-700 via-zinc-700 to-zinc-700",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(168,85,247,0.25)]",
-    borderHover: "hover:border-purple-500/40",
+    borderHover: "hover:border-zinc-700/40",
     tags: ["Cloud (API mAI)", "Contexte 1M", "Thinking & Tools", "Flagship", "Computer Use"],
-    serieColor: "text-purple-600",
-    serieBg: "bg-purple-500/10 border-purple-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
   {
     id: "mai-2.5-apex",
@@ -85,12 +220,12 @@ const models25: ModelCardData[] = [
     releaseDate: "19/11/2026",
     bannerImage: "/mai-2.5-omni/mAI-2.5-Omni.png",
     squareImage: "/mai-2.5-omni/icon.png",
-    color: "from-cyan-500 via-sky-500 to-blue-600",
+    color: "from-zinc-700 via-zinc-700 to-zinc-900",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(6,182,212,0.25)]",
-    borderHover: "hover:border-cyan-400/40",
+    borderHover: "hover:border-zinc-500/40",
     tags: ["Cloud (API mAI)", "Contexte 1M", "Ultra-rapide", "Quotidien"],
-    serieColor: "text-cyan-600",
-    serieBg: "bg-cyan-500/10 border-cyan-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
 ];
 
@@ -109,12 +244,12 @@ const models2: ModelCardData[] = [
     releaseDate: "25/10/2026",
     bannerImage: "/mai-2/mai-2-169.png",
     squareImage: "/mai-2/icon.png",
-    color: "from-sky-500 to-indigo-600",
+    color: "from-zinc-700 to-zinc-900",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(14,165,233,0.25)]",
-    borderHover: "hover:border-sky-500/40",
+    borderHover: "hover:border-zinc-700/40",
     tags: ["Cloud (API mAI)", "Contexte 1M", "Texte + images", "Flagship"],
-    serieColor: "text-sky-600",
-    serieBg: "bg-sky-500/10 border-sky-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
   {
     id: "mai-2-mini",
@@ -130,12 +265,12 @@ const models2: ModelCardData[] = [
     releaseDate: "25/10/2026",
     bannerImage: "/mai-2/mai-2-169.png",
     squareImage: "/mai-2/mai-galaxy.png",
-    color: "from-teal-400 to-sky-600",
+    color: "from-zinc-500 to-zinc-900",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(45,212,191,0.25)]",
-    borderHover: "hover:border-teal-400/40",
+    borderHover: "hover:border-zinc-500/40",
     tags: ["Cloud (API mAI)", "Contexte 1M", "Texte + images", "Équilibré"],
-    serieColor: "text-teal-600",
-    serieBg: "bg-teal-500/10 border-teal-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
 ];
 
@@ -154,12 +289,12 @@ const models15: ModelCardData[] = [
     releaseDate: "28/08/2026",
     bannerImage: "/mai-1.5-light/mAI-1.5-Light.png",
     squareImage: "/mai-1.5-light/mAI-1.5-Light.png",
-    color: "from-cyan-400 to-blue-500",
+    color: "from-zinc-500 to-zinc-700",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(6,182,212,0.25)]",
-    borderHover: "hover:border-cyan-400/40",
+    borderHover: "hover:border-zinc-500/40",
     tags: ["4B Paramètres", "Vision Multimodale", "Thinking", "Tools", "Contexte 256K"],
-    serieColor: "text-cyan-600",
-    serieBg: "bg-cyan-500/10 border-cyan-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
   {
     id: "mai-1.5-apex",
@@ -196,12 +331,12 @@ const models15: ModelCardData[] = [
     releaseDate: "28/08/2026",
     bannerImage: "/mai-1.5-opal/mAI-1.5-Opal.png",
     squareImage: "/mai-1.5-opal/mAI-1.5-Opal.png",
-    color: "from-indigo-500 to-purple-600",
+    color: "from-zinc-700 to-zinc-900",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(99,102,241,0.25)]",
-    borderHover: "hover:border-indigo-500/40",
+    borderHover: "hover:border-zinc-700/40",
     tags: ["27B Paramètres", "Haute Intelligence", "Vision", "Thinking", "Tools"],
-    serieColor: "text-indigo-600",
-    serieBg: "bg-indigo-500/10 border-indigo-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
 ];
 
@@ -220,12 +355,12 @@ const models12: ModelCardData[] = [
     releaseDate: "22/07/2026",
     bannerImage: "/mai-1.2-light/mai-1.2-light.png",
     squareImage: "/mai-1.2-light/mai-1.2-light.png",
-    color: "from-emerald-400 to-teal-500",
+    color: "from-zinc-500 to-zinc-700",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(52,211,153,0.25)]",
-    borderHover: "hover:border-emerald-400/40",
+    borderHover: "hover:border-zinc-500/40",
     tags: ["3B Paramètres", "Vision Multimodale", "Contexte 256K", "Local-first"],
-    serieColor: "text-emerald-600",
-    serieBg: "bg-emerald-500/10 border-emerald-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
   {
     id: "mai-1.2-apex",
@@ -262,12 +397,12 @@ const models12: ModelCardData[] = [
     releaseDate: "22/07/2026",
     bannerImage: "/mai-1.2-opal/mai-1.2-opal.png",
     squareImage: "/mai-1.2-opal/mai-1.2-opal.png",
-    color: "from-violet-500 to-purple-600",
+    color: "from-zinc-700 to-zinc-900",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(139,92,246,0.25)]",
-    borderHover: "hover:border-violet-500/40",
+    borderHover: "hover:border-zinc-700/40",
     tags: ["33B Paramètres", "Vision Multimodale", "Contexte 256K", "Équilibré"],
-    serieColor: "text-violet-600",
-    serieBg: "bg-violet-500/10 border-violet-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
 ];
 
@@ -286,12 +421,12 @@ const models1: ModelCardData[] = [
     releaseDate: "11/07/2026",
     bannerImage: "/mai-1/mai-1.png",
     squareImage: "/mai-1/mai-1-carre.png",
-    color: "from-purple-500 to-indigo-600",
+    color: "from-zinc-700 to-zinc-900",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(168,85,247,0.25)]",
-    borderHover: "hover:border-purple-500/40",
+    borderHover: "hover:border-zinc-700/40",
     tags: ["12B Paramètres", "Vision Multimodale", "Contexte 256K", "Local-first"],
-    serieColor: "text-purple-600",
-    serieBg: "bg-purple-500/10 border-purple-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
   {
     id: "mai-1-light",
@@ -307,12 +442,12 @@ const models1: ModelCardData[] = [
     releaseDate: "11/07/2026",
     bannerImage: "/mai-1-light/mai-1-light.png",
     squareImage: "/mai-1-light/mai-1-light-carre.png",
-    color: "from-blue-500 to-cyan-500",
+    color: "from-zinc-700 to-zinc-700",
     shadowHover: "hover:shadow-[0_8px_32px_0_rgba(59,130,246,0.25)]",
-    borderHover: "hover:border-blue-500/40",
+    borderHover: "hover:border-zinc-700/40",
     tags: ["3B Paramètres", "Texte Uniquement", "Contexte 128K", "Léger & Rapide"],
-    serieColor: "text-blue-600",
-    serieBg: "bg-blue-500/10 border-blue-500/20",
+    serieColor: "text-zinc-900",
+    serieBg: "bg-zinc-700/10 border-zinc-700/20",
   },
 ];
 
@@ -378,9 +513,9 @@ function ModelCard({ model, index }: { model: ModelCardData; index: number }) {
         <div className="grid grid-cols-2 gap-3 mb-6 p-4 rounded-2xl bg-white/30 backdrop-blur-sm border border-white/50">
           <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
             {model.cloud ? (
-              <Cloud className="w-4 h-4 text-sky-500 shrink-0" />
+              <Cloud className="w-4 h-4 text-zinc-700 shrink-0" />
             ) : (
-              <Cpu className="w-4 h-4 text-purple-500 shrink-0" />
+              <Cpu className="w-4 h-4 text-zinc-700 shrink-0" />
             )}
             <span>
               {model.cloud ? "Exécution" : "Paramètres"} :{" "}
@@ -389,14 +524,14 @@ function ModelCard({ model, index }: { model: ModelCardData; index: number }) {
           </div>
           <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
             {model.vision ? (
-              <Eye className="w-4 h-4 text-emerald-500 shrink-0" />
+              <Eye className="w-4 h-4 text-zinc-700 shrink-0" />
             ) : (
               <EyeOff className="w-4 h-4 text-slate-400 shrink-0" />
             )}
             <span>Vision : <strong>{model.vision ? "Oui (Multimodal)" : "Non (Texte)"}</strong></span>
           </div>
           <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
-            <Layers className="w-4 h-4 text-blue-500 shrink-0" />
+            <Layers className="w-4 h-4 text-zinc-700 shrink-0" />
             <span>Contexte : <strong>{model.context}</strong></span>
           </div>
           <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
@@ -433,7 +568,7 @@ export default function ModelsPage() {
           className="text-4xl sm:text-5xl md:text-7xl font-black italic tracking-tighter leading-[0.9] md:leading-[0.85] uppercase text-slate-900"
         >
           Modèles <br className="hidden sm:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-blue-500 to-emerald-500">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-zinc-700 to-zinc-700">
             mDevsLabs
           </span>
         </motion.h1>
@@ -444,7 +579,7 @@ export default function ModelsPage() {
           transition={{ delay: 0.1 }}
           className="text-slate-500 text-base md:text-lg font-light mt-2 md:mt-4 max-w-2xl"
         >
-          Explorez la gamme de modèles mAI : la génération cloud mAI-2 via l&apos;API mAI, et les modèles open-weights exécutables localement via Ollama.
+          Explorez la gamme de modèles mAI : la nouvelle génération mAI-3 (Cloud 1M et Open Source 256K), mAI-2.5, mAI-2 et les modèles locaux via Ollama.
         </motion.p>
 
         <motion.div
@@ -457,7 +592,55 @@ export default function ModelsPage() {
         </motion.div>
       </div>
 
-      {/* ─── Section mAI-2.5 (Nouvelle Génération Cloud) ─────────────── */}
+      {/* ─── Section mAI-3 (Nouvelle Génération Cloud 1M) ───────────── */}
+      <motion.section
+        id="mai-3"
+        className="scroll-mt-24"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.05 }}
+      >
+        <div className="mb-3">
+          <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
+            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-amber-500 to-zinc-700">mAI-3</span>
+          </h2>
+          <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
+            Notre nouvelle génération Cloud à 1 million de tokens : raisonnement avancé, excellent rapport qualité/prix et polyvalence quotidienne avec vision et outils natifs.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-6">
+          {models3Cloud.map((model, index) => (
+            <ModelCard key={model.id} model={model} index={index} />
+          ))}
+        </div>
+      </motion.section>
+
+      {/* ─── Section mAI-3 OSS (Open Source 256K & Cloud mAI) ───────── */}
+      <motion.section
+        id="mai-3-oss"
+        className="scroll-mt-24"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.08 }}
+      >
+        <div className="mb-3">
+          <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
+            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-700">mAI-3 OSS</span>
+          </h2>
+          <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
+            Modèles open source et locaux 256K avec vision et outils, également exécutables directement dans le Cloud via l&apos;API mAI.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-6">
+          {models3Oss.map((model, index) => (
+            <ModelCard key={model.id} model={model} index={index} />
+          ))}
+        </div>
+      </motion.section>
+
+      {/* ─── Section mAI-2.5 (Génération Cloud) ─────────────── */}
       <motion.section
         id="mai-2.5"
         className="scroll-mt-24"
@@ -467,7 +650,7 @@ export default function ModelsPage() {
       >
         <div className="mb-3">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-amber-500 to-cyan-500">mAI-2.5</span>
+            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-900 via-amber-500 to-zinc-700">mAI-2.5</span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
             La toute nouvelle génération mAI dans le cloud : avancées décisives sur le raisonnement (thinking), le codage de pointe et l&apos;utilisation autonome de l&apos;ordinateur (computer use).
@@ -491,7 +674,7 @@ export default function ModelsPage() {
       >
         <div className="mb-3">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-indigo-500 to-teal-500">mAI-2</span>
+            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-zinc-700 to-zinc-700">mAI-2</span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
             La nouvelle génération de mAI, exécutée dans le cloud via l&apos;API mAI : contexte jusqu&apos;à 1 million de tokens, texte + images, disponible pour tous les forfaits.
@@ -515,7 +698,7 @@ export default function ModelsPage() {
       >
         <div className="mb-3">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 via-amber-500 to-indigo-600">mAI-1.5</span>
+            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-amber-500 to-zinc-900">mAI-1.5</span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
             La toute dernière génération mAI : vision multimodale intégrée, mode thinking (raisonnement étape par étape) et support natif des appels d'outils (tools) 100% en local.
@@ -539,7 +722,7 @@ export default function ModelsPage() {
       >
         <div className="mb-3">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 via-violet-500 to-rose-500">mAI-1.2</span>
+            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 via-zinc-700 to-rose-500">mAI-1.2</span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
             Rapides et intelligents, 100% en local via Ollama. Tous les modèles mAI-1.2 sont multimodaux, à l'exception de mAI-1.2-Opal, qui reste orienté texte.
@@ -563,7 +746,7 @@ export default function ModelsPage() {
       >
         <div className="mb-3">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-500">mAI-1</span>
+            Série <span className="text-transparent bg-clip-text bg-gradient-to-r from-zinc-700 to-zinc-700">mAI-1</span>
           </h2>
           <p className="text-slate-500 text-sm font-light mt-1 max-w-2xl">
             La première génération de modèles locaux mDevsLabs. Robustes, éprouvés et toujours disponibles via Ollama.

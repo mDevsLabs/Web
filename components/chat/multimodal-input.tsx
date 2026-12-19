@@ -1,7 +1,6 @@
 "use client";
 
 import type { UseChatHelpers } from "@ai-sdk/react";
-import { ArrowUpIcon } from "@mdevs/icons";
 import type { UIMessage } from "ai";
 import equal from "fast-deep-equal";
 import { usePathname, useRouter } from "next/navigation";
@@ -24,11 +23,13 @@ import { AgentSelectorCompact } from "@/components/agents/agent-selector";
 import {
   PromptInput,
   PromptInputFooter,
-  PromptInputSubmit,
   PromptInputTextarea,
-  PromptInputTools,
 } from "@/components/ai-elements/prompt-input";
 import { CloudFilePickerDialog } from "@/components/chat/cloud-file-picker-dialog";
+import {
+  ComposerSendButton,
+  composerShellChildClass,
+} from "@/components/chat/composer-primitives";
 import { AttachmentPreviewItem } from "@/components/chat/input/attachment-preview-item";
 import {
   AgentChip,
@@ -451,7 +452,7 @@ function PureMultimodalInput({
       } else if (payload.type === "agent") {
         setActiveAgent(payload.agent);
         toast.success(
-          `Bot activé : ${payload.agent.name} — modèle ${(payload.agent as any).defaultModelId}`
+          `Modèle d'agent activé : ${payload.agent.name} — modèle ${(payload.agent as any).defaultModelId}`
         );
       } else if (payload.type === "system") {
         if (payload.action === "web") {
@@ -913,7 +914,10 @@ function PureMultimodalInput({
       {!supportsTools && <NoToolsWarning />}
 
       <PromptInput
-        className="[&>div]:rounded-[28px] [&>div]:border [&>div]:border-border/60 [&>div]:bg-card/80 [&>div]:backdrop-blur-xl [&>div]:shadow-[inset_0_1px_0_var(--md-highlight),var(--md-shadow)] [&>div]:transition-all [&>div]:duration-200 [&>div]:focus-within:border-border/90 [&>div]:focus-within:shadow-[inset_0_1px_0_var(--md-highlight),0_4px_24px_-4px_oklch(0_0_0/0.14)]"
+        className={cn(
+          composerShellChildClass,
+          "[&>div]:p-2 [&>div]:has-[[data-slot=input-group-control]:focus-visible]:ring-0 [&>div]:has-[[data-slot=input-group-control]:focus-visible]:border-border/70 [&>div]:has-[[data-slot=input-group-control]:focus-visible]:outline-none"
+        )}
         data-onboarding="chat-input"
         onSubmit={handlePromptSubmit}
       >
@@ -986,7 +990,7 @@ function PureMultimodalInput({
                 <div
                   aria-hidden="true"
                   className={cn(
-                    "pointer-events-none absolute inset-0 overflow-hidden min-h-[48px] max-h-36 px-4 pb-1.5 text-[16px] md:text-[13.5px] leading-relaxed tracking-normal whitespace-pre-wrap break-words text-foreground select-none font-sans box-border border-0 m-0",
+                    "pointer-events-none absolute inset-0 overflow-hidden min-h-[52px] max-h-36 px-4 pb-1.5 text-[15px] leading-relaxed tracking-normal whitespace-pre-wrap break-words text-foreground select-none font-sans box-border border-0 m-0",
                     topPaddingClass
                   )}
                   ref={overlayRef}
@@ -1005,7 +1009,7 @@ function PureMultimodalInput({
                   editingMessage ? "Modifier votre message" : "Message à mAI"
                 }
                 className={cn(
-                  "min-h-[48px] max-h-36 text-[16px] md:text-[13.5px] leading-relaxed tracking-normal px-4 pb-1.5 placeholder:text-muted-foreground/45 resize-none relative z-10 font-sans no-scrollbar box-border border-0 m-0",
+                  "min-h-[52px] max-h-36 text-[15px] leading-relaxed tracking-normal px-4 pb-1.5 outline-none focus-visible:outline-none placeholder:text-muted-foreground/60 resize-none relative z-10 font-sans no-scrollbar box-border border-0 m-0",
                   topPaddingClass,
                   hasMention
                     ? "bg-transparent text-transparent caret-foreground selection:bg-blue-500/30 selection:text-transparent"
@@ -1031,58 +1035,50 @@ function PureMultimodalInput({
             </div>
           );
         })()}
-        <PromptInputFooter className="px-3 pb-2.5 pt-0">
-          <PromptInputTools>
+        <PromptInputFooter className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1 pt-0">
+          <div className="flex min-w-0 items-center gap-1">
             <PlusMenuButton
               fileInputRef={fileInputRef}
+              memoryAtLimit={memoryAtLimit}
               onOpenCloudPicker={() => setCloudPickerOpen(true)}
               selectedModelId={selectedModelId}
               status={status}
               supportsTools={supportsTools}
             />
-            <VoiceRecorderButton
-              input={input}
-              setInput={setInput}
-              textareaRef={textareaRef}
-            />
+          </div>
+
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-1 sm:shrink-0 sm:flex-nowrap">
+            <AgentSelectorCompact />
             <ModelSelectorCompact
               fallbackModels={chatModels}
               focusInputAfterSelect
               onModelChange={onModelChange}
               selectedModelId={selectedModelId}
             />
-            <AgentSelectorCompact />
-          </PromptInputTools>
-
-          {status === "submitted" || status === "streaming" ? (
-            <StopButton setMessages={setMessages} stop={stop} />
-          ) : (
-            <PromptInputSubmit
-              className={cn(
-                "h-9 w-9 sm:h-8 sm:w-8 rounded-full transition-all duration-200",
-                isQuotaExhausted
-                  ? "bg-destructive/20 text-destructive cursor-not-allowed opacity-70"
-                  : input.trim() || attachments.length > 0
-                    ? "bg-foreground text-background hover:opacity-85 active:scale-95"
-                    : "bg-muted text-muted-foreground/25 cursor-not-allowed"
-              )}
-              data-testid="send-button"
-              disabled={
-                (!input.trim() && attachments.length === 0) ||
-                uploadQueue.length > 0 ||
-                isQuotaExhausted
-              }
-              status={status}
-              title={
-                isQuotaExhausted
-                  ? "Quota hebdomadaire mAI atteint"
-                  : "Envoyer le message"
-              }
-              variant="secondary"
-            >
-              <ArrowUpIcon className="size-4" />
-            </PromptInputSubmit>
-          )}
+            <VoiceRecorderButton
+              input={input}
+              setInput={setInput}
+              textareaRef={textareaRef}
+            />
+            {status === "submitted" || status === "streaming" ? (
+              <StopButton setMessages={setMessages} stop={stop} />
+            ) : (
+              <ComposerSendButton
+                canSend={Boolean(input.trim() || attachments.length > 0)}
+                loading={uploadQueue.length > 0}
+                quotaExhausted={isQuotaExhausted}
+                sendLabel="Envoyer le message"
+                sendTestId="send-button"
+                sendTitle={
+                  isQuotaExhausted
+                    ? "Quota hebdomadaire mAI atteint"
+                    : "Envoyer le message"
+                }
+                stopLabel="Arrêter la génération"
+                type="submit"
+              />
+            )}
+          </div>
         </PromptInputFooter>
       </PromptInput>
 

@@ -1,11 +1,11 @@
 import type { Interface } from "node:readline/promises";
 import QRCode from "qrcode";
+import type { SqlClient } from "../lib/ai/openrouter-models.ts";
 import {
   REWARD_LABELS,
   REWARD_TYPES,
   type RewardType,
 } from "../lib/forms/types.ts";
-import type { SqlClient } from "./openrouter-models.ts";
 
 // Styles & Palette ANSI
 const c = {

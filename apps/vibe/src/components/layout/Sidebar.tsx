@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { HomeIcon as Home, CompassIcon as Compass, BellIcon as Bell, MailIcon as Mail, SparklesIcon as Sparkles, LibraryIcon as Library, UserIcon, SettingsIcon as Settings, PenSquareIcon as PenSquare, LogOutIcon as LogOut } from "@mdevs/icons";
+import { HomeIcon as Home, CompassIcon as Compass, BellIcon as Bell, MessageCircleIcon as MessageCircle, SparklesIcon as Sparkles, LibraryIcon as Library, UserIcon, SettingsIcon as Settings, PenSquareIcon as PenSquare, LogOutIcon as LogOut } from "@mdevs/icons";
 import { useAuth } from '../../context/AuthContext';
 import { VibeLogo } from './VibeLogo';
 import { VerifiedBadge } from '../common/VerifiedBadge';
@@ -25,7 +25,7 @@ const NAV_ITEMS = [
   { path: '/explore', label: 'Explorer', icon: Compass },
   // En xl, cette entrée est remplacée par le bouton cloche en haut à droite du logo
   { path: '/notifications', label: 'Notifications', icon: Bell, badgeKey: 'notifications' as const, compactOnly: true },
-  { path: '/messages', label: 'Messages', icon: Mail, badgeKey: 'messages' as const },
+  { path: '/messages', label: 'Chat', icon: MessageCircle, badgeKey: 'messages' as const },
   { path: '/books', label: 'Livres', icon: Library },
   { path: '/mai', label: 'mAI', icon: Sparkles },
   { path: '/settings', label: 'Paramètres', icon: Settings },

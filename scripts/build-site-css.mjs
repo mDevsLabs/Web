@@ -15,6 +15,16 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import postcss from "postcss";
 
+function inlineLocalCssImports(filePath, seen = new Set()) {
+  const canonical = resolve(filePath);
+  if (seen.has(canonical)) return "";
+  seen.add(canonical);
+  const raw = readFileSync(canonical, "utf8");
+  return raw.replace(/^@import\s+["'](\.[^"']+\.css)["']\s*;\s*$/gm, (_, rel) =>
+    inlineLocalCssImports(resolve(dirname(canonical), rel), seen)
+  );
+}
+
 const RACINE = resolve(import.meta.dirname, "..");
 const SOURCE = resolve(RACINE, "apps/site/app/globals.css");
 const SORTIE = resolve(RACINE, "components/site/site.css");
@@ -143,14 +153,47 @@ function ancrerTete(tete) {
   return `${PORTEUR} ${tete}`;
 }
 
+const DARK_EXPLICIT_GUARDS = [
+  [/^\.hover\\:bg-/, ':not([class*="dark:hover:bg-"])'],
+  [/^\.focus\\:bg-/, ':not([class*="dark:focus:bg-"])'],
+  [/^\.bg-/, ':not([class*="dark:bg-"])'],
+  [/^\.hover\\:text-/, ':not([class*="dark:hover:text-"])'],
+  [/^\.text-/, ':not([class*="dark:text-"])'],
+  [/^\.hover\\:border-/, ':not([class*="dark:hover:border-"])'],
+  [/^\.focus\\:border-/, ':not([class*="dark:focus:border-"])'],
+  [/^\.border-/, ':not([class*="dark:border-"])'],
+];
+
+function protegerDarkExplicite(selecteur) {
+  if (!selecteur.startsWith(`${PORTEUR}.dark `)) {
+    return selecteur;
+  }
+  const reste = selecteur.slice(`${PORTEUR}.dark `.length);
+  // N'agit que sur les règles utilitaires directes (pas les descendants composés
+  // ni les sélecteurs multi-segments complexes).
+  if (/[\s>+~]/.test(reste)) {
+    return selecteur;
+  }
+  for (const [pattern, guard] of DARK_EXPLICIT_GUARDS) {
+    if (pattern.test(reste)) {
+      if (/:(hover|focus)$/.test(reste)) {
+        return `${PORTEUR}.dark ${reste.replace(/:(hover|focus)$/, `${guard}:$1`)}`;
+      }
+      return `${PORTEUR}.dark ${reste}${guard}`;
+    }
+  }
+  return selecteur;
+}
+
 function ancrer(selecteur) {
   const s = normaliser(selecteur);
   if (dejaAncre(s)) return s;
 
   const [tete, reste] = decouperTete(s);
   const ancree = ancrerTete(tete);
+  const resultat = !reste || reste === "body" ? ancree : `${ancree} ${reste}`;
 
-  return !reste || reste === "body" ? ancree : `${ancree} ${reste}`;
+  return protegerDarkExplicite(resultat);
 }
 
 const pluginSite = () => {
@@ -290,7 +333,7 @@ const pluginSite = () => {
 pluginSite.postcss = true;
 
 async function compiler() {
-  const css = readFileSync(SOURCE, "utf8");
+  const css = inlineLocalCssImports(SOURCE);
   const resultat = await postcss([pluginSite()]).process(css, {
     from: SOURCE,
     to: SORTIE,

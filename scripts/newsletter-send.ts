@@ -6,6 +6,10 @@ import { stdin as input, stdout as output } from "node:process";
 import * as readline from "node:readline/promises";
 import { neon } from "@neondatabase/serverless";
 import nodemailer from "nodemailer";
+import {
+  type EmailTone,
+  renderNewsletterEmailHtml,
+} from "../lib/email/templates";
 
 const sql = neon(process.env.DATABASE_URL!);
 
@@ -44,8 +48,7 @@ const c = {
 // ─────────────────────────────────────────────
 interface EmailTemplate {
   badge: string;
-  badgeBg: string;
-  badgeColor: string;
+  badgeTone?: EmailTone;
   defaultContent: string;
   defaultSubject: string;
   hasCta?: boolean;
@@ -56,48 +59,44 @@ interface EmailTemplate {
 const TEMPLATES: Record<string, EmailTemplate> = {
   "1": {
     badge: "NOUVEAUTÉ PRODUIT",
-    badgeBg: "rgba(168, 85, 247, 0.15)",
-    badgeColor: "#c084fc",
+    badgeTone: "neutral",
     defaultContent:
       "Nous sommes ravis de vous présenter les dernières avancées de l'écosystème mAI: nouvelles architectures de modèles, vision multimodale et studio de requêtes interactif.",
     defaultSubject:
-      " Découvrez les nouvelles fonctionnalités de la plateforme mAI!",
+      "Découvrez les nouvelles fonctionnalités de la plateforme mAI",
     hasCta: true,
     id: "feature",
-    name: " Nouveauté Produit / Mise à jour Majeure",
+    name: "Nouveauté Produit / Mise à jour Majeure",
   },
   "2": {
     badge: "ANNONCE OFFICIELLE",
-    badgeBg: "rgba(59, 130, 246, 0.15)",
-    badgeColor: "#60a5fa",
+    badgeTone: "info",
     defaultContent:
       "Bonjour {{username}},\n\nToute l'équipe mDevsLabs tenait à partager avec vous une mise à jour stratégique sur l'évolution de nos infrastructures souveraines et de nos offres.",
-    defaultSubject: " Des nouvelles importantes concernant mAI et nos services",
+    defaultSubject: "Des nouvelles importantes concernant mAI et nos services",
     hasCta: false,
     id: "announcement",
-    name: " Annonce Officielle & Communauté",
+    name: "Annonce Officielle & Communauté",
   },
   "3": {
     badge: "INFOS SYSTÈME",
-    badgeBg: "rgba(245, 158, 11, 0.15)",
-    badgeColor: "#fbbf24",
+    badgeTone: "warning",
     defaultContent:
       "Une mise à niveau de nos passerelles de routage est programmée afin de réduire la latence d'inférence et d'accroître la résilience de notre réseau. L'ensemble de vos accès reste opérationnel.",
-    defaultSubject: " Maintenance et optimisation des infrastructures mAI",
+    defaultSubject: "Maintenance et optimisation des infrastructures mAI",
     hasCta: false,
     id: "system",
-    name: " Info Système & Maintenance Programmée",
+    name: "Info Système & Maintenance Programmée",
   },
   "4": {
     badge: "NEWSLETTER",
-    badgeBg: "rgba(16, 185, 129, 0.15)",
-    badgeColor: "#34d399",
+    badgeTone: "neutral",
     defaultContent:
       "Bonjour {{username}},\n\nVoici le récapitulatif des faits marquants et des nouveautés de la communauté mAI.",
     defaultSubject: "L'actualité technologique de l'écosystème mAI",
     hasCta: false,
     id: "custom",
-    name: " Newsletter Libre / HTML Sur-Mesure",
+    name: "Newsletter Libre / HTML Sur-Mesure",
   },
 };
 
@@ -384,20 +383,20 @@ export async function runVisualEditorServer() {
     }
   });
 
-  server.listen(port, () => {
+  server.listen(port, "127.0.0.1", () => {
     console.log(
-      `\n${c.brightGreen}✔ Éditeur visuel démarré sur http://localhost:${port}/${c.reset}`
+      `\n${c.brightGreen}✔ Éditeur visuel démarré sur http://127.0.0.1:${port}/${c.reset}`
     );
 
     // Ouvrir le navigateur
     const platform = process.platform;
     let command = "";
     if (platform === "win32") {
-      command = `start http://localhost:${port}/`;
+      command = `start http://127.0.0.1:${port}/`;
     } else if (platform === "darwin") {
-      command = `open http://localhost:${port}/`;
+      command = `open http://127.0.0.1:${port}/`;
     } else {
-      command = `xdg-open http://localhost:${port}/`;
+      command = `xdg-open http://127.0.0.1:${port}/`;
     }
     exec(command);
   });
@@ -421,74 +420,16 @@ function buildNewsletterHtml(
   ctaText?: string,
   ctaUrl?: string
 ) {
-  if (customHtml && customHtml.trim().length > 0) {
-    return customHtml.replace(/{{username}}/g, username);
-  }
-
-  const formattedContent = textContent
-    .replace(/{{username}}/g, username)
-    .replace(/\n\n/g, "</p><p style='margin-bottom:18px;'>")
-    .replace(/\n/g, "<br>");
-
-  const ctaSection =
-    ctaText && ctaUrl
-      ? `
-    <div style="text-align:center; margin:36px 0 20px 0;">
-      <a href="${ctaUrl}" target="_blank" style="display:inline-block; background:linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%); color:#ffffff; font-weight:800; font-size:15px; text-decoration:none; padding:16px 36px; border-radius:14px; box-shadow:0 10px 25px -5px rgba(124, 58, 237, 0.45); letter-spacing:0.3px;">
-        ${ctaText} →
-      </a>
-    </div>
-  `
-      : "";
-
-  return `
-    <!DOCTYPE html>
-    <html lang="fr">
-    <head>
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>${subject}</title>
-    </head>
-    <body style="margin:0; padding:0; background-color:#080c14; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#f1f5f9; -webkit-font-smoothing:antialiased;">
-      <div style="max-width:600px; margin:40px auto; background:#0f172a; border:1px solid #1e293b; border-radius:24px; overflow:hidden; box-shadow:0 25px 50px -12px rgba(0,0,0,0.85);">
-
-        <!-- Top Bar Badge -->
-        <div style="background:#090e1a; padding:14px 24px; text-align:center; border-bottom:1px solid #1e293b;">
-          <span style="display:inline-block; background:${templateInfo.badgeBg}; color:${templateInfo.badgeColor}; border:1px solid ${templateInfo.badgeColor}44; font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; padding:4px 14px; border-radius:100px;">
-            ${templateInfo.badge}
-          </span>
-        </div>
-
-        <!-- Header & Logo -->
-        <div style="background:linear-gradient(135deg, #1e1b4b 0%, #2e1065 50%, #0f172a 100%); padding:38px 28px 32px 28px; text-align:center; border-bottom:1px solid #2e1065;">
-          <img src="https://upload.fs.fr/azq3C6GLea.png" alt="mAI Logo" style="height:46px; width:auto; max-width:180px; object-fit:contain; display:inline-block;" />
-          <h1 style="color:#ffffff; font-size:22px; font-weight:800; margin:18px 0 0 0; letter-spacing:-0.5px; line-height:1.3;">
-            ${subject}
-          </h1>
-        </div>
-
-        <!-- Body Content -->
-        <div style="padding:36px 32px; line-height:1.75; font-size:15px; color:#cbd5e1;">
-          <p style="margin-top:0; margin-bottom:18px; font-size:16px; font-weight:600; color:#ffffff;">
-            Bonjour ${username},
-          </p>
-          <div style="color:#cbd5e1; font-size:15px;">
-            <p style="margin-bottom:18px;">${formattedContent}</p>
-          </div>
-          ${ctaSection}
-        </div>
-
-        <!-- Footer -->
-        <div style="background-color:#070a12; padding:24px 28px; text-align:center; border-top:1px solid #1e293b; font-size:12px; color:#64748b; line-height:1.6;">
-          <p style="margin:0 0 8px 0; font-weight:600; color:#94a3b8;">© 2026 mAI — Plateforme d'IA Souveraine &amp; APIs</p>
-          <p style="margin:0 0 4px 0;">Vous recevez cet e-mail car votre compte est inscrit aux actualités mAI.</p>
-          <p style="margin:0; font-size:11px; color:#475569;">Hébergement sécurisé dans l'UE &amp; USA • Politique Zero Data Retention (ZDR) priorisée</p>
-        </div>
-
-      </div>
-    </body>
-    </html>
-  `;
+  return renderNewsletterEmailHtml({
+    badge: templateInfo.badge,
+    badgeTone: templateInfo.badgeTone,
+    ctaText,
+    ctaUrl,
+    customHtml,
+    subject,
+    textContent,
+    username,
+  });
 }
 
 // ─────────────────────────────────────────────
@@ -715,9 +656,9 @@ export async function runNewsletterStudio() {
           ctaUrl =
             (
               await rl.question(
-                ` ${c.cyan}→${c.reset} Lien URL du bouton (ex: https://mai.val.run): `
+                ` ${c.cyan}→${c.reset} Lien URL du bouton (ex: https://mai-officiel.vercel.app): `
               )
-            ).trim() || "https://mai.val.run";
+            ).trim() || "https://mai-officiel.vercel.app";
         }
       }
     }

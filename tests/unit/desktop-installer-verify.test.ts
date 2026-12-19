@@ -174,7 +174,7 @@ describe("téléchargement et ouverture d'installateur", () => {
     expect(res.error).toContain("empreinte");
     expect(openPath).not.toHaveBeenCalled();
     // Le fichier écarté n'est pas laissé sur le disque.
-    expect(fs.readdirSync(dir)).toEqual([]);
+    expect(fs.readdirSync(path.join(dir, "updates"))).toEqual([]);
   });
 
   it("refuse une taille qui ne correspond pas au manifeste", async () => {
@@ -257,7 +257,7 @@ describe("téléchargement et ouverture d'installateur", () => {
     expect(res.error).toContain("Erreur pendant le téléchargement");
     expect(openPath).not.toHaveBeenCalled();
     // Aucun installateur tronqué ne reste dans le dossier de téléchargement.
-    expect(fs.readdirSync(dir)).toEqual([]);
+    expect(fs.readdirSync(path.join(dir, "updates"))).toEqual([]);
   });
 
   it("signale une échec de shell.openPath au lieu de l'ignorer", async () => {

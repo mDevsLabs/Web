@@ -10,7 +10,7 @@ import {
   resolveModelConflicts,
   type StoredModel,
   type StoredSyncModel,
-} from "../../scripts/openrouter-models";
+} from "@/lib/ai/openrouter-models";
 
 function stored(
   overrides: Record<string, unknown> = {},

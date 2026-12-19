@@ -178,12 +178,8 @@ export async function proxy(request: NextRequest) {
     return continueWithCsp();
   }
 
-  // Le site officiel et portail vitrine (/site) est public par défaut.
-  // Seul l'espace de gestion de compte (/site/account) exige une authentification.
-  if (
-    pathname === "/site" ||
-    (pathname.startsWith("/site/") && !pathname.startsWith("/site/account"))
-  ) {
+  // Le site officiel et portail vitrine (/site) est public.
+  if (pathname === "/site" || pathname.startsWith("/site/")) {
     return continueWithCsp();
   }
 
@@ -204,8 +200,6 @@ export async function proxy(request: NextRequest) {
   // Elles ne requièrent pas de cookie de session navigateur. La liste et la
   // normalisation du basePath vivent dans lib/security/proxy-policy.ts, module pur
   // dont la frontière d'authentification est testable sans runtime Next.
-  // `/api/site/v1/devices` est explicitement exclu de l'exemption : ce relais
-  // ne sert que la session du porteur, le cookie y est donc requis dès ici.
   if (estRouteApiAutonome(pathname, process.env.NEXT_PUBLIC_BASE_PATH ?? "")) {
     return continueWithCsp();
   }

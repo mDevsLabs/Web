@@ -138,7 +138,7 @@ export const Plugin = {
                           {
                             key: "status",
                             title: "Status",
-                            description: `Choose Done once ${input.name} is added in mAI Code Secrets.`,
+                            description: `Choose Done once ${input.name} is added in mAICLI Secrets.`,
                             type: "string",
                             required: true,
                             custom: false,
@@ -183,7 +183,7 @@ export const Plugin = {
                     const saved = findEffective(yield* secrets.list({ projectID: location.project.id }), input.name)
                     if (!saved) {
                       return yield* new ToolFailure({
-                        message: `${input.name} is still not set. The user has to add it in mAI Code Secrets (the desktop app's Settings › Secrets, or /secret ${input.name} in its composer) before shell commands can use it.`,
+                        message: `${input.name} is still not set. The user has to add it in mAICLI Secrets (the desktop app's Settings › Secrets, or /secret ${input.name} in its composer) before shell commands can use it.`,
                       })
                     }
 
@@ -205,7 +205,7 @@ export const Plugin = {
 function fallbackMessage(name: EnvSecret.Name, reason: string | undefined) {
   return [
     ...(reason ? [reason] : []),
-    `Add ${name} in mAI Code Secrets: in the desktop app, open Settings › Secrets or type /secret ${name} in the composer. Don't paste the value here.`,
+    `Add ${name} in mAICLI Secrets: in the desktop app, open Settings › Secrets or type /secret ${name} in the composer. Don't paste the value here.`,
   ].join("\n\n")
 }
 

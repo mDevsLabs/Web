@@ -374,7 +374,7 @@ export const CommentSection: React.FC<CommentSectionProps> = ({ postId }) => {
             />
             <span className="text-xs font-bold text-white truncate">{cm.display_name || cm.username}</span>
             {cm.username === 'mai' && (
-              <span className="flex items-center gap-0.5 text-[9px] font-bold uppercase tracking-wide text-violet-300 bg-violet-500/10 border border-violet-500/30 px-1.5 py-0.5 rounded-full shrink-0">
+              <span className="flex items-center gap-0.5 text-[9px] font-bold uppercase tracking-wide text-zinc-200 bg-zinc-500/10 border border-zinc-400/30 px-1.5 py-0.5 rounded-full shrink-0">
                 <Sparkles className="w-2.5 h-2.5" />
                 mAI
               </span>

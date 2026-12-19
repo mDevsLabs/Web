@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AgentShell } from "@/components/agent/agent-shell";
 import { AgentUpgradeDialog } from "@/components/agent/agent-upgrade-dialog";
+import { PlanShell } from "@/components/plan/plan-shell";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -23,8 +24,10 @@ import {
   useArtifact,
   useArtifactSelector,
 } from "@/hooks/use-artifact";
+import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useSharedDraft } from "@/hooks/use-shared-draft";
 import { useTier } from "@/hooks/use-tier";
+import type { AgentMode } from "@/lib/agent/channel";
 import { resolveChatExperience } from "@/lib/agent/mode-gate";
 import { isInFlightChat } from "@/lib/chat/in-flight";
 import type { ChatMessage } from "@/lib/types";
@@ -43,6 +46,7 @@ export function ChatShell() {
   const router = useRouter();
   const isChatRoute = pathname === "/" || pathname?.startsWith("/chat");
   const { mode, setMode } = useAgentMode();
+  const { isDesktop } = useIsDesktopApp();
   const { flags, tier: flagsTier } = useAgentFlags();
   // Tier indépendant de /api/agent/flags : useSettings est déjà chargé par le
   // compositeur (quota). Un échec de l'un des deux canaux ne doit plus forcer
@@ -187,16 +191,22 @@ export function ChatShell() {
 
   const experience = resolveChatExperience({
     agentEnabled: flags["agent.enabled"],
+    isDesktop,
     mode,
     tier: knownTier,
   });
 
-  const handleModeChange = (next: "chat" | "agent") => {
+  const handleModeChange = (next: AgentMode) => {
+    if (next === "may") {
+      router.push("/may");
+      return;
+    }
     // Garde d'interface : un clic « Agent » depuis Chat peut être bloqué si le
-    // flag est coupé ou si le tier CONNU est free. Sinon, le choix est honoré
-    // immédiatement — plus de réassignation silencieuse (bug Plus → Chat).
+    // flag est coupé ou si le tier CONNU est free sur le Web. Sur Desktop,
+    // Agent et Plan locaux sont ouverts dès Free.
     const probe = resolveChatExperience({
       agentEnabled: flags["agent.enabled"],
+      isDesktop,
       mode: next,
       tier: knownTier,
     });
@@ -204,15 +214,11 @@ export function ChatShell() {
       handleBlockedAgentSelect();
       return;
     }
-    // Le `router.push("/")` ci-dessous change de `chatId`, ce qui déclencherait
-    // les deux effets de purge du brouillon. On le déclare à l'avance pour que
-    // ce changement précis soit traité comme une bascule et non comme un
-    // changement de conversation.
-    if (next === "agent" && pathname !== "/") {
+    if ((next === "agent" || next === "plan") && pathname !== "/") {
       requestPreserveDraft();
     }
     setMode(next);
-    if (next === "agent" && pathname !== "/") {
+    if ((next === "agent" || next === "plan") && pathname !== "/") {
       router.push("/");
     }
   };
@@ -225,10 +231,50 @@ export function ChatShell() {
     setAgentUpgradeOpen(true);
   };
 
-  if (experience.status === "agent") {
+  if (experience.status === "plan") {
     return (
       <>
-        <AgentShell />
+        <PlanShell
+          onBlockedAgentSelect={handleBlockedAgentSelect}
+          onModeChange={handleModeChange}
+        />
+        <AgentUpgradeDialog
+          onOpenChange={setAgentUpgradeOpen}
+          open={agentUpgradeOpen}
+        />
+      </>
+    );
+  }
+
+  if (experience.status === "agent") {
+    const fromCode =
+      typeof window !== "undefined" &&
+      !isDesktop &&
+      new URLSearchParams(window.location.search).get("source") === "code";
+    return (
+      <>
+        {fromCode ? (
+          <div className="mx-auto mt-3 w-full max-w-3xl px-3">
+            <div className="surface-muted flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>
+                <strong className="text-foreground">
+                  mAI Code est intégré à Agent et Plan :
+                </strong>{" "}
+                sur le Web, Agent s&apos;exécute dans le Cloud (APIs et MCP,
+                sans VM). Téléchargez{" "}
+                <strong className="text-foreground">mAI Desktop</strong> pour
+                l&apos;exécution locale (fichiers, terminal PTY, Git, LSP).
+              </span>
+              <a
+                className="font-medium text-primary underline underline-offset-2"
+                href="/site/downloads"
+              >
+                Télécharger mAI Desktop
+              </a>
+            </div>
+          </div>
+        ) : null}
+        <AgentShell onBlockedAgentSelect={handleBlockedAgentSelect} />
         <AgentUpgradeDialog
           onOpenChange={setAgentUpgradeOpen}
           open={agentUpgradeOpen}
@@ -270,7 +316,8 @@ export function ChatShell() {
                 messages.length === 0 && !isLoading ? (
                   <HomeModeSwitcher
                     mode={
-                      experience.status === "blocked"
+                      experience.status === "blocked" ||
+                      experience.status === "may"
                         ? "chat"
                         : experience.status
                     }

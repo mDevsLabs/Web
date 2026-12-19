@@ -11,6 +11,7 @@ import {
 import {
   askUserSection,
   attachmentsSection,
+  computerSection,
   extensionsSection,
   memorySection,
   planSection,
@@ -86,6 +87,7 @@ export function buildAgentSystemPrompt(input: AgentPromptInput): string {
     base: AGENT_BASE_PROMPT,
     capabilitySections: [
       toolsSection(capabilities),
+      computerSection(capabilities),
       tasksSection(capabilities),
       memorySection(capabilities),
       attachmentsSection(capabilities),

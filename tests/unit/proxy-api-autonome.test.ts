@@ -32,10 +32,9 @@ describe("Proxy — préfixes autonomes réellement déclarés", () => {
     }
   });
 
-  it("exclut le relais d'appareils, qui ne sert que la session du porteur", () => {
-    expect(estPrefixeApiAutonome("/api/site/v1/devices")).toBe(false);
-    expect(estPrefixeApiAutonome("/api/site/v1/devices/dev_1")).toBe(false);
-    // La comparaison reste stricte : un chemin voisin n'hérite de rien.
+  it("exempte les anciens chemins d'appareils, désormais sans route", () => {
+    expect(estPrefixeApiAutonome("/api/site/v1/devices")).toBe(true);
+    expect(estPrefixeApiAutonome("/api/site/v1/devices/dev_1")).toBe(true);
     expect(estPrefixeApiAutonome("/api/site/v1/devicesevil")).toBe(true);
   });
 });

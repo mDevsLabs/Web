@@ -4,8 +4,10 @@ Client Electron qui ouvre **`https://mai-officiel.vercel.app`** dans une fenêtr
 de bureau : l'interface et les fonctions IA viennent du site distant. Ce n'est pas
 une coquille vide — la fenêtre principale héberge aussi un **terminal natif**
 (`node-pty` + xterm.js) lançant le binaire embarqué `mai` (**mAI CLI**), une fenêtre
-« À propos », un **lanceur de mAI Code** (`apps/code`) et un mécanisme de recharge
-à la nouvelle version Web.
+« À propos », l'interface locale **mAI Code** intégrée pour Agent et Plan
+(`WebContentsView` reliée au serveur local `mai serve`, `apps/code`) et un
+mécanisme de recharge à la nouvelle version Web. Le lien profond `mai://code`
+ouvre le mode Agent local ; `mai://cli` ouvre mAI CLI.
 
 Les payloads **mAI Code** et **mAI CLI** (`mai`) sont embarqués dans
 l'installateur : aucun téléchargement externe ni installation globale npm

@@ -42,6 +42,52 @@ export function verticalStep(p:Vec3,velocity:number,grounded:boolean,dt:number,b
   return {y,velocity,grounded:false};
 }
 export function ladderExitClear(l:Ladder,props:Prop[]){return !circleBlocked(l.exit,.36,props,l.roofY,1.63);}
+/** Borne la hauteur caméra juste sous une dalle solide pour éviter le clipping plafond. */
+export function clampCameraBelowCeiling(pos:Vec3,eyeY:number,boxes:Box[]):number {
+  const minHead=pos.y+.45;
+  let clamped=eyeY;
+  for(const b of nearBoxes(boxes,pos,.45)){
+    if(b.solid===false)continue;
+    const bottom=b.y??0;
+    if(bottom>pos.y+.55&&bottom<=clamped+.14&&pointInBoxXZ(pos,.28,b)){
+      clamped=Math.min(clamped,Math.max(minHead,bottom-.12));
+    }
+  }
+  return clamped;
+}
+/**
+ * Valide un point de spawn ou une `lastPosition` sauvegardée : si la position
+ * traverse un volume solide ou manque de hauteur sous plafond, on retombe sur
+ * la position sûre de secours au niveau du sol extérieur.
+ */
+export function resolveSafeSpawnPosition(
+  candidate:Vec3,
+  fallback:Vec3,
+  boxes:Box[],
+  groundHeight?:(x:number,z:number,feetY?:number)=>number,
+  playerHeight=1.63
+):Vec3 {
+  const terrainAt=(p:Vec2)=>groundHeight?groundHeight(p.x,p.z,candidate.y):0;
+  const candTerrain=terrainAt(candidate);
+  const candY=Math.max(candTerrain,supportHeight(candidate,Math.max(candTerrain,candidate.y),boxes,groundHeight));
+  const candPos:Vec3={x:candidate.x,y:candY,z:candidate.z};
+  const bodyBlocked=circleBlocked(candPos,.34,boxes,candY+.05,playerHeight-.1);
+  let tightCeiling=false;
+  for(const b of nearBoxes(boxes,candPos,.4)){
+    if(b.solid===false)continue;
+    const bottom=b.y??0;
+    if(bottom>candY+.1&&bottom<candY+playerHeight+.05&&pointInBoxXZ(candPos,.28,b)){
+      tightCeiling=true;
+      break;
+    }
+  }
+  if(Number.isFinite(candPos.x)&&Number.isFinite(candPos.y)&&Number.isFinite(candPos.z)&&!bodyBlocked&&!tightCeiling){
+    return candPos;
+  }
+  const fbTerrain=groundHeight?groundHeight(fallback.x,fallback.z,fallback.y):0;
+  const fbY=Math.max(fbTerrain,supportHeight(fallback,Math.max(fbTerrain,fallback.y),boxes,groundHeight));
+  return {x:fallback.x,y:fbY,z:fallback.z};
+}
 export function roofProps(building:Prop):Prop[]{
   const b=building,roofY=b.h+.22,l=buildingLadder(b),wall=(x:number,z:number,w:number,d:number,h:number,y:number,color:number):Prop=>({kind:'wall',x,z,w,d,h,y,color});
   const props=[wall(b.x,b.z,b.w+.24,b.d+.24,.32,b.h-.1,0x505d5b)];

@@ -127,17 +127,21 @@ const CHEMINS: { attentes: string[]; nom: string; chemin: string }[] = [
     chemin: SITE_API_ROUTES.accountPlan,
     nom: "accountPlan",
   },
-  { attentes: ["GET"], chemin: SITE_API_ROUTES.devices, nom: "devices" },
+  {
+    attentes: ["GET"],
+    chemin: SITE_API_ROUTES.accountUsage,
+    nom: "accountUsage",
+  },
+  {
+    attentes: ["POST"],
+    chemin: SITE_API_ROUTES.authLogout,
+    nom: "authLogout",
+  },
   { attentes: ["GET"], chemin: SITE_API_ROUTES.status, nom: "status" },
   {
     attentes: ["POST"],
     chemin: SITE_API_ROUTES.supportUpload,
     nom: "supportUpload",
-  },
-  {
-    attentes: ["DELETE", "PUT"],
-    chemin: SITE_API_ROUTES.device(SENTINELLE),
-    nom: "device(id)",
   },
   {
     attentes: ["GET"],

@@ -8,10 +8,10 @@ import { legacyIdentityMatchEnabled } from "@/lib/auth/legacy-identity";
 
 // Limites de tokens hebdomadaires (Input + Output) — utilisées pour weekly_usage
 export const TIER_TOKEN_LIMITS: Record<string, number> = {
-  Free: 10_000_000,
-  Max: 50_000_000,
-  Plus: 20_000_000,
-  Pro: 30_000_000,
+  Free: 20_000_000,
+  Max: 100_000_000,
+  Plus: 40_000_000,
+  Pro: 60_000_000,
 };
 
 /**
@@ -44,7 +44,7 @@ export function resolveTierTokenLimit(tier?: string | null): number | null {
  * Cette table ne portait historiquement aucun alias minuscule, alors que toutes les
  * autres familles de quotas en ont un et sont résolues via un accesseur
  * case-insensitive. Un `tier` reçu en minuscules ("pro") retombait donc sur le
- * forfait Free et l'interface annonçait 10 M au lieu de 30 M.
+ * forfait Free et l'interface annonçait 20 M au lieu de 60 M.
  */
 export function getTierTokenLimit(tier?: string | null): number {
   return resolveTierTokenLimit(tier) ?? TIER_TOKEN_LIMITS.Free;

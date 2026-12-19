@@ -9,11 +9,13 @@ import {
   lireNomAffiche,
 } from "@/lib/quizzly/display-name";
 import { origineConfiance } from "@/lib/quizzly/http";
+import { quizzlyPreferencesPatchSchema } from "@/lib/quizzly/preferences";
 import { SCHOOL_YEARS } from "@/lib/quizzly/program";
 import {
   choisirAnnee,
   enregistrerMatieres,
   enregistrerModeleQuizzly,
+  enregistrerPreferencesQuizzly,
   equiperCadre,
   equiperInsigne,
   equiperTitre,
@@ -27,6 +29,7 @@ const corpsSchema = z
     equippedFrame: z.string().min(1).max(40).nullable().optional(),
     equippedTitle: z.string().min(1).max(40).nullable().optional(),
     modelId: z.string().max(120).nullable().optional(),
+    preferences: quizzlyPreferencesPatchSchema.optional(),
     schoolYear: z.enum(SCHOOL_YEARS).optional(),
     subjects: z.array(z.string().min(1).max(40)).max(40).optional(),
   })
@@ -38,6 +41,7 @@ const corpsSchema = z
       valeur.equippedFrame !== undefined ||
       valeur.equippedTitle !== undefined ||
       valeur.modelId !== undefined ||
+      valeur.preferences !== undefined ||
       valeur.schoolYear !== undefined ||
       valeur.subjects !== undefined,
     { message: "Aucune modification." }
@@ -113,6 +117,12 @@ export async function PUT(request: Request) {
     }
     if (modelId !== undefined) {
       await enregistrerModeleQuizzly(session.userId, modelId);
+    }
+    if (parsed.data.preferences !== undefined) {
+      await enregistrerPreferencesQuizzly(
+        session.userId,
+        parsed.data.preferences
+      );
     }
     if (parsed.data.equippedFrame !== undefined) {
       const equipe = await equiperCadre(

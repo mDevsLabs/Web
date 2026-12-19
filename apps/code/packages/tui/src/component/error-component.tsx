@@ -1,5 +1,6 @@
 import { TextAttributes, type ScrollBoxRenderable } from "@opentui/core"
-import { useKeyboard, useTerminalDimensions } from "@opentui/solid"
+import { useKeyboard } from "@opentui/solid"
+import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { createSignal, For, Show } from "solid-js"
 import { getScrollAcceleration } from "../util/scroll"
 import { useClipboard } from "../context/clipboard"
@@ -118,7 +119,7 @@ export function ErrorComponent(props: { error: Error; reset: () => void; mode?: 
         {/* Headline */}
         <box flexDirection="column" alignItems="center" flexShrink={0}>
           <text attributes={TextAttributes.BOLD} fg={colors.text}>
-            mAI Code a planté
+            mAICLI a planté
           </text>
           <Show when={showSubtext()}>
             <text fg={colors.muted}>Une erreur inattendue a interrompu la session.</text>
@@ -211,7 +212,7 @@ export function ErrorComponent(props: { error: Error; reset: () => void; mode?: 
                   ? "Impossible de copier dans le presse-papiers. Réessayez ou signalez le plantage manuellement."
                   : "Copiez le rapport et ouvrez une issue GitHub pour nous aider à corriger ce problème."}
             </text>
-            <text fg={colors.muted}>mAI Code {app.version}</text>
+            <text fg={colors.muted}>mAICLI {app.version}</text>
           </box>
         </Show>
       </box>
@@ -227,7 +228,7 @@ function buildIssueURL(message: string, stack: string, version: string) {
   url.searchParams.set("terminal", describeTerminal())
   url.searchParams.set(
     "reproduce",
-    "Reported automatically from the mAI Code crash screen. If you can, describe what you were doing when it crashed.",
+    "Reported automatically from the mAICLI crash screen. If you can, describe what you were doing when it crashed.",
   )
 
   // Budget the stack against the fully URL-encoded length (not the raw length) so
@@ -236,7 +237,7 @@ function buildIssueURL(message: string, stack: string, version: string) {
   // so measuring url.toString() is both correct and safe on any input.
   const MAX_URL_LENGTH = 6000
   const marker = "\n… (truncated)"
-  const head = `The mAI Code TUI crashed with an unexpected error.\n\n**Error:** ${message}\n\n**Stack trace:**\n`
+  const head = `The mAICLI TUI crashed with an unexpected error.\n\n**Error:** ${message}\n\n**Stack trace:**\n`
   const setBody = (body: string) => url.searchParams.set("description", head + "```\n" + body + "\n```")
 
   setBody(stack)

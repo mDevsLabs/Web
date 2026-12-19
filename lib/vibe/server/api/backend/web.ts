@@ -1,16 +1,16 @@
 // @ts-nocheck
 // ---------------------------------------------------------------------------
-// PORTAGE HÔTE — copie fidèle de web.ts (backend Val Town).
-// Transformations : imports .ts sans extension, npm:hono -> hono,
-// Deno.env -> process.env, KV SQLite remplacé par un stub (config.ts).
-// Ce code Deno n'était pas dans le périmètre de types du projet ; il est
-// exécuté tel quel par Next, sans réécriture métier.
+// BACKEND VIBE HÔTE — exécuté côté serveur Next.js (`local-app.ts`).
 // ---------------------------------------------------------------------------
 import type { Hono } from "hono";
 import {
   readBodyWithLimit,
   WEB_SEARCH_BODY_MAX_BYTES,
 } from "@/lib/net/body-limit";
+import {
+  isYouKeyCoolingDown,
+  recordYouHttpError,
+} from "@/lib/search/you/race";
 import { clientIp, rateLimitShared } from "./config";
 import {
   clampWebSearchCount,
@@ -295,6 +295,9 @@ async function runWebSearch(
 
     for (const key of keys) {
       for (const endpointUrl of endpoints) {
+        if (isYouKeyCoolingDown(key, endpointUrl)) {
+          continue;
+        }
         // Un appel ne peut pas multiplier indéfiniment les tentatives
         // fournisseur (clés × points d'entrée) : quatre au maximum.
         if (providerAttempts >= WEB_SEARCH_MAX_PROVIDER_ATTEMPTS) {
@@ -377,6 +380,7 @@ async function runWebSearch(
           }
 
           const status = res.status;
+          recordYouHttpError({ endpoint: endpointUrl, key, status });
           const errBody = await res.text().catch(() => "");
           lastError = new Error(`HTTP ${status}: ${errBody}`);
         } catch (err: any) {

@@ -18,6 +18,7 @@ const SEGMENTS_AUTORISES = new Set([
   "chat",
   "images",
   "library",
+  "may",
   "mcp",
   "pages",
   "planning",
@@ -47,7 +48,9 @@ export function parseDeepLink(raw: string): DeepLink {
     return null;
   }
   if (url.hostname === "code" || url.pathname === "//code") {
-    return { kind: "code" };
+    // Dans mAI 1.0.0, mai://code ouvre directement le mode Agent (local)
+    // intégré dans la fenêtre principale mAI Desktop.
+    return { kind: "route", path: "/?mode=agent" };
   }
   if (url.hostname === "cli" || url.pathname === "//cli") {
     return { kind: "cli" };

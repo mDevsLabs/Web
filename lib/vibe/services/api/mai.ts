@@ -170,7 +170,8 @@ export class ApiMaiService extends ApiSettingsService {
     execute_tool?: { name: string; args: any },
     model?: string,
     context?: { post_id?: string },
-    conversationId?: string
+    conversationId?: string,
+    signal?: AbortSignal
   ): Promise<{
     reasoning?: string;
     reply: string;
@@ -196,6 +197,7 @@ export class ApiMaiService extends ApiSettingsService {
     return ApiServiceCore.request("/v1/mai/chat", {
       body: JSON.stringify(payload),
       method: "POST",
+      signal,
     });
   }
 

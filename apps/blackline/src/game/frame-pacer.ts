@@ -5,5 +5,6 @@ export class FramePacer {
   reset(){this.deadline=0;this.limit=0;}
   due(now:number,fps:number){if(this.limit!==fps){this.limit=fps;this.deadline=now;}return now+.75>=this.deadline;}
   rendered(now:number){const interval=1000/this.limit;this.deadline+=interval;if(this.deadline<now-interval)this.deadline=now+interval;}
-  delay(_now:number){return 0;}
+  /** BL-47 : en cadence basse (menu/batterie), laisse dormir le thread jusqu'à ~24 ms avant l'échéance. */
+  delay(now:number){if(this.limit<=0||this.limit>32)return 0;const remain=this.deadline-now;return remain>24?Math.min(60,Math.floor(remain-12)):0;}
 }

@@ -39,7 +39,11 @@ describe("F-24 — durcissement des arbres satellites apps/site et apps/vibe", (
   });
 
   it("apps/vibe ne stocke aucun JWT en localStorage, n'envoie pas Bearer ni ?token= et utilise credentials: 'include'", () => {
-    const apiSrc = readRepoFile("apps/vibe/src/services/api.ts");
+    const apiSrc = [
+      readRepoFile("apps/vibe/src/services/api.ts"),
+      readRepoFile("apps/vibe/src/services/api-base.ts"),
+      readRepoFile("apps/vibe/src/services/api-social.ts"),
+    ].join("\n");
     const realtimeSrc = readRepoFile(
       "apps/vibe/src/services/realtimeService.ts"
     );

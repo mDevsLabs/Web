@@ -400,8 +400,8 @@ it.effect("replacing a managed service registration stops its owner and preserve
   }),
 )
 
-// Real process: a server whose boot failed must still be watching its registration.
-test.concurrent("deleting a failed service registration stops its owner", async () => {
+// Séquentiel pour éviter qu'une grappe de démarrages CLI à froid ne sature le runner CI sous --parallel=2.
+test("deleting a failed service registration stops its owner", async () => {
   const service = await startManagedService("mai-service-failed-delete-", true)
   try {
     await waitForFailed(service.info)
@@ -411,9 +411,9 @@ test.concurrent("deleting a failed service registration stops its owner", async 
   } finally {
     await stopManagedService(service)
   }
-}, 30_000)
+}, 60_000)
 
-test.concurrent("concurrent service processes elect one server", async () => {
+test("concurrent service processes elect one server", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-election-"))
   const env = serviceEnv(root)
   const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
@@ -472,7 +472,7 @@ test.concurrent("concurrent service processes elect one server", async () => {
   }
 }, 120_000)
 
-test.concurrent("a policy that turns off remote access refuses it before the CLI changes anything", async () => {
+test("a policy that turns off remote access refuses it before the CLI changes anything", async () => {
   const content = JSON.stringify({ policies: [{ action: "experimental.server.pair", resource: "*", effect: "deny" }] })
   const service = await startManagedService("mai-service-remote-policy-", false, content)
   try {
@@ -497,9 +497,9 @@ test.concurrent("a policy that turns off remote access refuses it before the CLI
   } finally {
     await stopManagedService(service)
   }
-}, 45_000)
+}, 60_000)
 
-test.concurrent("configured managed service port overrides the channel default", async () => {
+test("configured managed service port overrides the channel default", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-port-"))
   const port = await availablePort()
   const env = serviceEnv(root)
@@ -524,9 +524,9 @@ test.concurrent("configured managed service port overrides the channel default",
     await owner.exited
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)
 
-test.concurrent.each([
+test.each([
   { args: [], origins: ["http://192.0.2.10:3001", "https://configured.example.com"] },
   {
     args: ["--cors", "http://192.0.2.20:3001", "--cors", "https://override.example.com"],
@@ -565,7 +565,7 @@ test.concurrent.each([
       await fs.rm(root, { recursive: true, force: true })
     }
   },
-  30_000,
+  60_000,
 )
 
 // Not concurrent, like the next test: each waits for its contender's first probes, which come only after a cold CLI
@@ -602,7 +602,7 @@ test("the original managed service contender binds when the occupied port is rel
   const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
     env: isolatedEnv(root),
     stderr: "pipe",
-    stdout: "ignore",
+    stdout: "pipe",
   })
   const stderr = new Response(contender.stderr).text()
   try {
@@ -611,11 +611,11 @@ test("the original managed service contender binds when the occupied port is rel
     expect(requests).toEqual(["/api/info", "/api/info"])
     await listener.stop(true)
 
-    const info = await Promise.race([
-      waitForInfo(registration, (info) => info.pid === contender.pid),
-      contender.exited.then(() => undefined),
-    ])
-    expect(info?.pid, contender.exitCode === null ? undefined : await stderr).toBe(contender.pid)
+    // Polling the registration here would hold the stale file open while the contender renames its own over it,
+    // which Windows refuses with EPERM.
+    const ready = await listening(contender.stdout)
+    expect(ready, ready ? undefined : await stderr).toBe(true)
+    expect((await waitForInfo(registration)).pid).toBe(contender.pid)
     const endpoint = await Effect.runPromise(
       Service.discover({ file: registration }).pipe(
         Effect.filterOrFail((value) => value !== undefined),
@@ -733,7 +733,7 @@ test.concurrent("service registration replaces a stale owner with the bound addr
   }
 })
 
-test.concurrent("a failed service stays registered and owns the selected port until stopped", async () => {
+test("a failed service stays registered and owns the selected port until stopped", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-failed-"))
   const port = await availablePort()
   const database = path.join(root, "database")
@@ -764,23 +764,36 @@ test.concurrent("a failed service stays registered and owns the selected port un
     await owner.exited
     await fs.rm(root, { recursive: true, force: true })
   }
-}, 30_000)
+}, 60_000)
 
 // The child writes and serves these over real files and sockets, so the waits check again after each event-loop turn.
 // A state that never comes hangs until the test timeout.
 const turn = () => new Promise((resolve) => setImmediate(resolve))
 
-async function waitForInfo(file: string, accept: (info: Info) => boolean = () => true) {
+// Only for a registration that does not exist yet: each check fails to open it until it appears. Polling one the
+// service will rename over holds it open, and Windows then refuses the rename with EPERM.
+async function waitForInfo(file: string) {
   while (true) {
     const value = await Bun.file(file)
       .json()
       .catch(() => undefined)
-    if (value !== undefined) {
-      const info = await Schema.decodeUnknownPromise(Service.Info)(value)
-      if (accept(info)) return info
-    }
+    if (value !== undefined) return Schema.decodeUnknownPromise(Service.Info)(value)
     await turn()
   }
+}
+
+// A service prints this once it has registered and booted; false if it exits first. The stream is left open rather
+// than cancelled, so a later write by the child cannot fail on a closed pipe.
+async function listening(stdout: ReadableStream<Uint8Array>) {
+  const reader = stdout.getReader()
+  const decoder = new TextDecoder()
+  let text = ""
+  while (!text.includes("server listening on ")) {
+    const chunk = await reader.read()
+    if (chunk.done) return false
+    text += decoder.decode(chunk.value, { stream: true })
+  }
+  return true
 }
 
 // The registration is written once the port is bound, before the server has booted. Until then /api/info answers

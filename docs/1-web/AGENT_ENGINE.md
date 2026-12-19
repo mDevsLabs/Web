@@ -288,7 +288,7 @@ Ce contrat régit l'effort de réflexion exposé par les modèles mAI :
 enum contenant exactement les sept niveaux de l'API unifiée d'OpenRouter
 (`max`, `xhigh`, `high`, `medium`, `low`, `minimal`, `none`) et le sérialise
 sous la clé historique `reasoning_effort` (traduite vers `reasoning: { effort }`
-dans `lib/ai/providers.ts` côté Next et dans le proxy legacy `models.ts`).
+dans `lib/ai/providers.ts`).
 Aucune table de correspondance n'existe, et aucun kill switch : le contrat est
 dans le schéma du provider.
 

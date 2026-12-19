@@ -72,14 +72,14 @@ export function Spotlight({ selector }: { selector?: string }) {
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
-        className="fixed z-[100] pointer-events-none rounded-2xl border-2 border-purple-500 shadow-[0_0_0_6px_rgba(168,85,247,0.18),0_8px_30px_rgba(0,0,0,0.2)]"
+        className="fixed z-[100] pointer-events-none rounded-2xl border-2 border-zinc-700 shadow-[0_0_0_6px_rgba(168,85,247,0.18),0_8px_30px_rgba(0,0,0,0.2)]"
         style={{ left: x, top: y, width: w, height: h }}
       />
       {/* pulsating outer glow */}
       <motion.div
         animate={{ opacity: [0.18, 0.32, 0.18], scale: [1, 1.02, 1] }}
         transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed z-[99] pointer-events-none rounded-2xl bg-purple-500/20 blur-[1px]"
+        className="fixed z-[99] pointer-events-none rounded-2xl bg-zinc-700/20 blur-[1px]"
         style={{ left: x - 2, top: y - 2, width: w + 4, height: h + 4 }}
       />
     </>
