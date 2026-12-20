@@ -199,6 +199,9 @@ patchedDependencies:
   '@kobalte/core@0.13.13':
     hash: 529a6df410c55a02c76f1c2f42530057a81cc2f727057ccc491ba4b04d6c705c
     path: apps/code/patches/@kobalte%2Fcore@0.13.13.patch
+  '@modelcontextprotocol/client@2.6.0':
+    hash: 964057c98382a3ac0fd4e4dc33f620b94bb938b7359e43eb2fde704d77f69ac4
+    path: apps/code/patches/@modelcontextprotocol__client@2.6.0.patch
   '@npmcli/agent@4.0.2':
     hash: 6c3354fde497bc6a310b15e87b3c5675f066b738235ebffa82e0da90e2cfff84
     path: apps/code/patches/@npmcli%2Fagent@4.0.2.patch
@@ -1128,7 +1131,7 @@ importers:
         version: link:../httpapi-codegen
       '@modelcontextprotocol/client':
         specifier: 2.6.0
-        version: 2.6.0
+        version: 2.6.0(patch_hash=964057c98382a3ac0fd4e4dc33f620b94bb938b7359e43eb2fde704d77f69ac4)
       '@tsconfig/bun':
         specifier: 'catalog:'
         version: 1.0.12
@@ -1216,7 +1219,7 @@ importers:
         version: link:../util
       '@modelcontextprotocol/client':
         specifier: 2.6.0
-        version: 2.6.0
+        version: 2.6.0(patch_hash=964057c98382a3ac0fd4e4dc33f620b94bb938b7359e43eb2fde704d77f69ac4)
       '@modelcontextprotocol/core':
         specifier: 2.6.0
         version: 2.6.0
@@ -15858,7 +15861,7 @@ snapshots:
     dependencies:
       '@chevrotain/types': 13.2.0
 
-  '@modelcontextprotocol/client@2.6.0':
+  '@modelcontextprotocol/client@2.6.0(patch_hash=964057c98382a3ac0fd4e4dc33f620b94bb938b7359e43eb2fde704d77f69ac4)':
     dependencies:
       '@modelcontextprotocol/core': 2.6.0
       '@opentelemetry/api': 1.9.1

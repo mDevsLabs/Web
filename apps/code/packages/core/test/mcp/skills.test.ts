@@ -102,7 +102,7 @@ describe("MCP skills", () => {
       }),
     )
 
-  it.live("resolve a skill the server confirms by URI, allow it by default, and refuse files that changed", () =>
+  it.live("resolve a skill the server confirms by URI, ask by default, and refuse files that changed", () =>
     Effect.gen(function* () {
       const server = yield* serve({ era: "modern", skills: true })
       const place = yield* (yield* world).open({ servers: { team: remote(server.url) } })
@@ -121,9 +121,10 @@ describe("MCP skills", () => {
       expect(approval.resources).toEqual([deploy, expect.stringMatching(/^team:deploy@sha256:[0-9a-f]{64}$/)])
       const defaults = Agent.Info.default(Agent.ID.make("build")).permissions
       expect(PermissionPolicy.evaluateAll(PermissionPolicy.fromRules(defaults), "skill", approval.resources)).toBe(
-        "allow",
+        "ask",
       )
       const askVersioned = PermissionPolicy.fromRules(defaults, [
+        { action: "skill", resource: "*", effect: "allow" },
         { action: "skill", resource: "*@sha256:*", effect: "ask" },
       ])
       expect(PermissionPolicy.evaluateAll(askVersioned, "skill", approval.resources)).toBe("ask")
