@@ -100,8 +100,9 @@ export const computerBrowserOpenTool = defineTool({
       return out.ok
         ? toolSuccess(out)
         : toolFailure(
-            "vm_browser_error",
-            String(out.message ?? "Navigation impossible.")
+            out.userControlActive ? "user_control_active" : "vm_browser_error",
+            String(out.message ?? "Navigation impossible."),
+            out.userControlActive ? { retryable: false } : undefined
           );
     } catch (err) {
       return safeVmFailure(err);
@@ -128,8 +129,9 @@ export const computerBrowserClickTool = defineTool({
       return out.ok
         ? toolSuccess(out)
         : toolFailure(
-            "vm_browser_error",
-            String(out.message ?? "Action impossible.")
+            out.userControlActive ? "user_control_active" : "vm_browser_error",
+            String(out.message ?? "Action impossible."),
+            out.userControlActive ? { retryable: false } : undefined
           );
     } catch (err) {
       return safeVmFailure(err);
@@ -160,8 +162,9 @@ export const computerBrowserTypeTool = defineTool({
       return out.ok
         ? toolSuccess(out)
         : toolFailure(
-            "vm_browser_error",
-            String(out.message ?? "Saisie impossible.")
+            out.userControlActive ? "user_control_active" : "vm_browser_error",
+            String(out.message ?? "Saisie impossible."),
+            out.userControlActive ? { retryable: false } : undefined
           );
     } catch (err) {
       return safeVmFailure(err);
@@ -196,8 +199,9 @@ export const computerBrowserSubmitTool = defineTool({
       return out.ok
         ? toolSuccess(out)
         : toolFailure(
-            "vm_browser_error",
-            String(out.message ?? "Envoi impossible.")
+            out.userControlActive ? "user_control_active" : "vm_browser_error",
+            String(out.message ?? "Envoi impossible."),
+            out.userControlActive ? { retryable: false } : undefined
           );
     } catch (err) {
       return safeVmFailure(err);
@@ -231,7 +235,11 @@ export const computerBrowserDownloadTool = defineTool({
       });
       return out.ok
         ? toolSuccess(out)
-        : toolFailure("vm_download_error", out.message);
+        : toolFailure(
+            out.userControlActive ? "user_control_active" : "vm_download_error",
+            out.message,
+            out.userControlActive ? { retryable: false } : undefined
+          );
     } catch (err) {
       return safeVmFailure(err);
     }
@@ -258,9 +266,14 @@ export const computerTerminalExecTool = defineTool({
       return out.ok
         ? toolSuccess(out)
         : toolFailure(
-            out.timedOut ? "vm_timeout" : "vm_terminal_error",
+            out.userControlActive
+              ? "user_control_active"
+              : out.timedOut
+                ? "vm_timeout"
+                : "vm_terminal_error",
             out.message ??
-              (out.stderr.trim() || "La commande s'est terminée en erreur.")
+              (out.stderr.trim() || "La commande s'est terminée en erreur."),
+            out.userControlActive ? { retryable: false } : undefined
           );
     } catch (err) {
       return safeVmFailure(err);

@@ -197,7 +197,7 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
     expect(getRevokedTokensCacheSize()).toBe(0);
   });
 
-  it("échoue fermé (unreachable) sans appel réseau quand aucun secret local n'est configuré (sans emprunter les claims du payload)", async () => {
+  it("échoue fermé (refused) sans appel réseau quand aucun secret local n'est configuré (sans emprunter les claims du payload)", async () => {
     const { getMaiUser, resolveMaiSession } = await loadSession({
       ...BASE_ENV,
       MAI_JWT_SECRET: undefined,
@@ -207,7 +207,7 @@ describe("getMaiUser — détection de session", { timeout: 20_000 }, () => {
       BACKEND_SECRET
     );
 
-    expect(await resolveMaiSession()).toEqual({ status: "unreachable" });
+    expect(await resolveMaiSession()).toEqual({ status: "refused" });
     expect(await getMaiUser()).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
   });

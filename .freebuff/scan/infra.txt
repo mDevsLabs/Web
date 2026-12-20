@@ -1,0 +1,90 @@
+app/(chat)/api/files/upload/route.ts:175: new Error("BLOB_READ_WRITE_TOKEN / VERCEL_OIDC_TOKEN absents")
+app/(chat)/api/images/generations/route.ts:350: logError("Erreur confirmation réservation image en base", dbErr);
+app/(chat)/api/mcp/[id]/route.ts:436: "Le cache d'outils est découvert côté serveur et ne peut pas être modifié par le client.",
+app/(chat)/api/mcp/test/route.ts:116: "Le transport et la commande d'un serveur enregistré sont imposés par la configuration en base.",
+app/(chat)/api/settings/route.ts:83: host === "public.blob.vercel-storage.com" ||
+app/(chat)/api/settings/route.ts:84: host.endsWith(".public.blob.vercel-storage.com")
+app/(chat)/api/site/support/upload/route.ts:320: "Upload stocké mais rattachement impossible. Réessayez ou contactez le support.",
+app/(chat)/api/storage/private/route.ts:268: { error: "Base de données indisponible." },
+app/(chat)/api/may/devices/route.ts:117: message: "Impossible d'enregistrer cet appareil.",
+app/(chat)/api/may/devices/route.ts:168: message: "Impossible de révoquer cet appareil.",
+app/(chat)/mcp/mcp-client.tsx:622: toast.success(data.message ?? "Outils synchronisés avec succès !");
+app/(chat)/site/news/[slug]/ArticleClient.tsx:60: toast.error("Partage non supporté sur cet appareil");
+app/(chat)/site/news/[slug]/ArticleClient.tsx:120: toast.error("Copie impossible sur cet appareil");
+app/(chat)/site/news/[slug]/ArticleClient.tsx:314: localStorage.setItem(
+app/(chat)/site/news/[slug]/ArticleClient.tsx:341: localStorage.setItem(
+app/(chat)/site/news/[slug]/ArticleClient.tsx:515: localStorage.setItem(
+app/(chat)/tools/mcp/[templateId]/mcp-detail-client.tsx:307: "Secret enregistré (chiffré côté serveur)."
+app/(chat)/tools/mcp/[templateId]/mcp-detail-client.tsx:365: "Outils synchronisés."
+app/(chat)/tools/mcp/[templateId]/mcp-detail-client.tsx:665: Chiffré AES-256-GCM côté serveur. Jamais affiché, journalisé ni
+app/(chat)/tools/mcp/[templateId]/page.tsx:79: ? "Cette intégration exige un flux OAuth interactif non encore pris en charge par mAI Web : l'installation est refusée côté serveur."
+app/api/cron/agent/route.ts:23: "[cron/agent] CRON_SECRET manquant dans un environnement déployé — refusé"
+app/api/cron/notifications/route.ts:64: "[cron/notifications] CRON_SECRET manquant dans un environnement déployé — refusé"
+app/api/cron/planning/route.ts:17: "[cron/planning] CRON_SECRET manquant dans un environnement déployé — refusé"
+app/api/cron/quizzly/route.ts:18: "[cron/quizzly] CRON_SECRET manquant dans un environnement déployé — refusé"
+app/api/cron/vibe/route.ts:41: "[cron/vibe] CRON_SECRET manquant dans un environnement déployé — refusé"
+app/api/cron/hourly/route.ts:25: "[cron/hourly] CRON_SECRET manquant dans un environnement déployé — refusé"
+app/api/code/v1/chat/completions/route.ts:302: "HTTP-Referer": "https://mai-officiel.vercel.app",
+components/blackline/age-gate.tsx:84: text: "XP, armes et carrière restent sur cet appareil, avec export et import.",
+components/blackline/age-gate.tsx:275: Ne plus demander sur cet appareil
+components/blackline/age-gate.tsx:278: L&apos;accord reste sur ce navigateur, jamais sur votre
+components/blackline/age-gate.tsx:308: Le jeu ne consomme aucun token IA · Progression stockée sur cet
+components/blackline/blackline-settings-section.tsx:257: d&apos;accueil ne vaut que pour cet appareil : elle n&apos;est
+components/chat/notification-permission-gate.tsx:64: window.localStorage.removeItem(DISMISSED_KEY);
+components/chat/podcast-card.tsx:194: {/* Sous-titre synchronisé */}
+components/chat/search-dialog.tsx:109: localStorage.setItem(MAI_PENDING_ATTACHMENT_KEY, hit.pendingPrompt);
+components/chat/shell.tsx:167: "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card",
+components/chat/shell.tsx:451: activiez la passerelle IA Vercel.
+components/chat/suggested-actions.tsx:121: window.localStorage.setItem(
+components/chat/input/voice-recorder-button.tsx:99: toast.error("Enregistrement audio non supporté par ce navigateur.");
+components/coder/coder-install-bar.tsx:16: command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+components/coder/coder-install-bar.tsx:22: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
+components/coder/coder-install-bar.tsx:44: toast.error("Copie impossible depuis ce navigateur.");
+components/common/theme-preference-sync.tsx:45: window.localStorage.getItem(NEXT_THEMES_STORAGE_KEY) ??
+components/common/suite-command-bar.tsx:372: localStorage.setItem(MAI_PENDING_ATTACHMENT_KEY, hit.pendingPrompt);
+components/mcp/mcp-tutorial-tab.tsx:85: Commande: npx -y @modelcontextprotocol/server-postgres
+components/mcp/mcp-types.ts:61: highlight: "PostgreSQL hébergé",
+components/mcp/mcp-server-modal.tsx:375: placeholder="-y @modelcontextprotocol/server-postgres ..."
+components/planning/planning-reminders.tsx:256: toast.error("Ce navigateur ne gère pas les notifications.");
+components/planning/planning-reminders.tsx:479: Aucun rappel. Les rappels sont propres à cet appareil.
+components/quizzly/shell.tsx:242: window.location.origin !== "https://mai-officiel.vercel.app" ||
+components/search/search-alerts-panel.tsx:98: : "Veille enregistrée (planification automatique inactive)."
+components/settings/agent-tab.tsx:247: Le réglage de la réflexion est désactivé côté serveur pour
+components/settings/agent-tab.tsx:538: description="Ce que votre compte peut réellement utiliser. Une pastille verte signale une fonction active, une pastille grise une fonction indisponible — pour votre forfait, ou parce qu'elle est éteinte côté serveur. Ces pastilles
+components/settings/notifications-tab.tsx:243: "Les notifications ne sont pas supportées par ce navigateur."
+components/settings/notifications-tab.tsx:390: ? "Ce navigateur ne prend pas en charge les notifications système."
+components/settings/notifications-tab.tsx:391: : "Autorisez les notifications pour les recevoir sur cet appareil."}
+components/settings/notifications-tab.tsx:528: desc: "Lorsqu'une tâche de planification automatique se termine avec succès",
+components/settings/usage-tab.tsx:362: <span>Fichiers hébergés :</span>
+components/settings/web-push-digest-card.tsx:143: "Ce navigateur ne prend pas encore en charge les abonnements Web Push."
+components/settings/web-push-digest-card.tsx:208: toast.success("Notifications push activées sur cet appareil.");
+components/settings/web-push-digest-card.tsx:237: toast.success("Notifications push désactivées sur cet appareil.");
+components/settings/web-push-digest-card.tsx:281: Ce navigateur ne prend pas en charge les notifications Web Push.
+components/settings/web-push-digest-card.tsx:298: ? "Actualiser cet appareil"
+components/settings/web-push-digest-card.tsx:308: Désactiver sur cet appareil
+components/settings/quizzly-tab.tsx:586: réglages sont mémorisés sur cet appareil.
+components/site/home/may-showcase.tsx:36: "Votre assistante personnelle continue : briefing quotidien, mémoire partagée et fil unique synchronisé.",
+components/vibe/common/OfflineBanner.tsx:27: Connexion rétablie • Flux synchronisé !
+components/vibe/layout/Sidebar.tsx:83: "Votre session unifiée mAI Web et Vibe sera fermée sur cet appareil.",
+components/vibe/messages/page/useMessagesPageState.ts:270: (k) => k.startsWith("vibe_dm_draft_") && localStorage.getItem(k)
+components/vibe/messages/page/useMessagesPageData.ts:544: localStorage.setItem(dmDraftKey(activePartnerId), messageInput);
+components/vibe/messages/page/useMessagesPageData.ts:551: localStorage.removeItem(dmDraftKey(activePartnerId));
+components/vibe/messages/page/useMessagesPageActions.ts:403: localStorage.removeItem(dmDraftKey(activePartnerId));
+components/vibe/pages/ProfilePage.tsx:740: "Votre session unifiée mAI Web et Vibe sera fermée sur cet appareil.",
+components/vibe/pages/NotificationsPage.tsx:503: ? "Notifications bloquées sur cet appareil"
+components/vibe/pages/NotificationsPage.tsx:505: ? "Notifications non supportées sur cet appareil"
+components/vibe/settings/AppearanceSettingsSection.tsx:55: Synchronisé mAI
+components/vibe/settings/NotificationsHapticsSection.tsx:44: : "Les notifications ne sont pas encore autorisées sur cet appareil."}
+components/vibe/settings/NotificationsHapticsSection.tsx:93: ici: ce sont des réglages de cet appareil.
+components/vibe/settings/NotificationsHapticsSection.tsx:131: : "Retour haptique non disponible sur cet appareil."}
+components/vibe/settings/AccountSection.tsx:46: "Votre session unifiée mAI Web et Vibe sera fermée sur cet appareil.",
+components/vibe/stories/StoryComposer.tsx:126: "clean" | "translucent" | "solid" | "neon"
+components/vibe/stories/story-styles.ts:36: id: "neon-cyber",
+components/vibe/stories/story-styles.ts:152: id: "clean" | "translucent" | "solid" | "neon";
+components/vibe/stories/story-styles.ts:160: { id: "neon", name: "Néon" },
+components/vibe/stories/story-styles.ts:279: } else if (textStyle === "neon") {
+components/vibe/stories/story-styles.ts:315: window.localStorage.setItem(LOCAL_STYLE_STORAGE_KEY, JSON.stringify(next));
+components/may/may-composer.tsx:198: "La dictée vocale n'est pas prise en charge par ce navigateur."
+components/may/may-onboarding.tsx:236: , synchronisé sur Web, Desktop et mobile.
+components/may/may-onboarding.tsx:662: Ce navigateur ne prend pas en charge les notifications push.
+components/may/may-upgrade-dialog.tsx:23: "Un fil unique infini synchronisé sur Web, Desktop et mobile",

@@ -262,7 +262,9 @@ export async function GET(req: NextRequest) {
     });
   } catch (error) {
     logError("Erreur Settings GET", error);
-    return errorResponse("internal_error", { message: "Erreur serveur." });
+    return errorResponse("internal_error", {
+      message: "Le service est momentanément indisponible.",
+    });
   }
 }
 
@@ -604,7 +606,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     logError("Erreur update profil", err);
     return errorResponse("internal_error", {
-      message: "Erreur serveur lors de la mise à jour du profil.",
+      message: "Impossible de mettre à jour le profil pour le moment.",
     });
   }
 }

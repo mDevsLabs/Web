@@ -34,7 +34,7 @@ export async function generateVerificationCode(
 
   await dbReady();
   const sql = getRawClient();
-  if (!sql) throw new Error("Base de données indisponible.");
+  if (!sql) throw new Error("Service momentanément indisponible.");
 
   const cleanEmail = email.trim().toLowerCase();
   await sql`
@@ -59,7 +59,7 @@ export async function regenerateVerificationCode(
 ): Promise<{ code: string; expiresAt: string } | null> {
   await dbReady();
   const sql = getRawClient();
-  if (!sql) throw new Error("Base de données indisponible.");
+  if (!sql) throw new Error("Service momentanément indisponible.");
 
   const cleanEmail = email.trim().toLowerCase();
   const rows = await sql<{ attempts: number; expires_at: Date }[]>`
@@ -110,7 +110,7 @@ export async function verifyVerificationCode(
 ): Promise<boolean> {
   await dbReady();
   const sql = getRawClient();
-  if (!sql) throw new Error("Base de données indisponible.");
+  if (!sql) throw new Error("Service momentanément indisponible.");
 
   const cleanEmail = email.trim().toLowerCase();
   const codeDigest = hashVerificationCode(cleanEmail, action, code);

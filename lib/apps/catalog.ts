@@ -15,8 +15,6 @@ export const APP_KEYS = [
   "mai",
   "site",
   "vibe",
-  "code",
-  "cli",
   "blackline",
   "quizzly",
 ] as const;
@@ -50,22 +48,6 @@ export const APP_CATALOG: Record<AppKey, AppCatalogEntry> = {
     // Jeu 3D embarqué : la page hôte monte le bundle statique du jeu.
     path: "/blackline",
     pathPrefix: "/blackline",
-  },
-  cli: {
-    description: "Terminal CLI agentique mAICLI",
-    key: "cli",
-    label: "mAICLI",
-    path: "/coder#cli",
-    pathPrefix: "/cli",
-  },
-  code: {
-    description: "Capacités locales intégrées à Agent et Plan sur Desktop",
-    key: "code",
-    label: "mAICLI",
-    // Redirigé vers Agent (mode local sur Desktop, encart explicatif sur Web).
-    path: "/?mode=agent&source=code",
-    pathAliases: ["/code", "/coder"],
-    pathPrefix: "/coder",
   },
   mai: {
     description: "L'application de conversations et travail",
@@ -151,9 +133,6 @@ export function isAppKey(value: unknown): value is AppKey {
 }
 
 export function normalizeAppKey(value: unknown): AppKey {
-  if (value === "coder") {
-    return "code";
-  }
   return isAppKey(value) ? value : DEFAULT_APP_KEY;
 }
 

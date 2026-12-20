@@ -49,8 +49,14 @@ Dans le cadre du décommissionnement de Val Town, les opérations critiques sont
   - Tables `cloud_storage_usage` & `cloud_files` : lecture des quotas d'espace par utilisateur et forfait (`bytes_limit`, `bytes_used`), listing paginé des fichiers, renommage et suppression directe en base avec transactions atomiques.
 - **Authentification & OTP** : `lib/auth/verification.ts` & `lib/auth/server-auth.ts`
   - Tables `verification_codes`, `token_blacklist` : émission et validation des codes de vérification OTP, mise à jour sécurisée des profils et avatars utilisateur.
+- **Migrations récentes notable (`1.0.0`)** :
+  - `0126_mai3_model_catalog.sql` : catalogue des modèles mAI-3.
+  - `0139_may_message_shares.sql` : partages publics de messages May (`/may/s/[token]`).
+  - `0140_may_message_feedback.sql` : retours de qualité (feedback) sur les réponses May.
+  - `0141_may_display_name.sql` : nom d'affichage personnalisé pour May.
+  - `0142_may_computer_live_control.sql` : état et verrous du contrôle en direct de l'ordinateur May.
 - **Moteur d'usage en %** : `lib/plans/usage-engine.ts`
-  - Comptabilisation et agrégation directe des métriques d'utilisation en pourcentage par forfait (Free: 100, Plus: 200, Pro: 400, Max: 1 000 unités), réinitialisé de manière hebdomadaire (lundi à 00:00 UTC).
+  - Comptabilisation et agrégation directe des métriques d'utilisation en pourcentage pour l'affichage interface (l'enforcement serveur repose sur `weekly_usage.tokens_used` et `TIER_LIMITS.*.chatWeeklyTokens`), réinitialisé chaque lundi à 00:00 UTC.
 
 ---
 

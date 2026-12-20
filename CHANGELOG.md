@@ -2,31 +2,34 @@
 
 ## 1.0.0
 
+### Retraits
+
+- **Navigation simplifiée** : mAI Code et mAI CLI ne sont plus présentés comme des applications indépendantes dans le sélecteur d'espaces, la recherche globale ni le centre d'assistance. Les quatre espaces principaux sont désormais mAI, Vibe, BlackWorld et Quizzly, accompagnés de Tools et du Site officiel.
+
 ### Nouveautés
 
-- **mAI 1.0.0 — plateforme unifiée** : passage de l’ensemble de la plateforme en version 1.0.0 (application Web, mAI Code, CLI et applications natives).
-- **Génération mAI-3** : arrivée de la famille mAI-3 avec la gamme Cloud (mAI-3-Opal, mAI-3-Apex et mAI-3-Omni, contexte 1 M ; Omni devient le modèle gratuit par défaut) et la gamme Open Source gratuite (mAI-3-OSS, mAI-3-Coder-OSS et mAI-3-Omni-OSS, contexte 256 K).
-- **Quatre modes (Chat, Agent, Plan et May)** : Plan fonctionne en lecture seule dès le forfait Free, en Cloud comme sur Desktop, et l’option « Exécuter ce plan dans Agent » ouvre une conversation liée à partir du plan établi. Sur Desktop, Agent et Plan locaux sont accessibles dès Free avec le quota hebdomadaire partagé ; Agent Cloud reste réservé aux forfaits payants. May est votre compagnon au quotidien !
-- **Tools** : nouveau centre d’applications réunissant applications natives, Connected Apps, Community Apps, Bots et Skills (avec Vibe en lecture seule). Il propose des permissions détaillées, une approbation obligatoire pour les actions sensibles ou destructives, leur révocation à tout moment et un suivi unifié.
-- **Community Apps** : ajout d’applications communautaires sécurisées, avec chiffrement des accès, espace de test et processus de validation avant publication.
-- **Navigation 1.0.0** : les espaces principaux deviennent mAI, Vibe, BlackWorld et Quizzly. mAI Tools dispose de sa propre entrée, le Site reste accessible via un lien discret, et les anciens accès mAI Code, mAI CLI et Applications redirigent vers les nouveaux espaces.
-- **mAI Desktop & mAI Code 1.0.0** : mAI Desktop intègre désormais mAI Code en mode Agent local et conserve l’outil terminal mAI CLI. Les modèles par défaut de mAI Code passent à la génération mAI-3.
-- **Site officiel & support** : ajout des pages Documentation et Téléchargements, suivi et statistiques des tickets d’assistance, gestion des profils de facturation et refonte de la navigation, des actualités, des tarifs et de la recherche.
-- **Documentation & lancement** : publication d’un guide dédié à mAI Tools et mise à jour de la documentation pour la version 1.0.0.
+- **mAI 1.0.0 — plateforme unifiée** : l'ensemble de la plateforme passe en version 1.0.0 sur le Web et les applications natives.
+- **Génération mAI-3** : arrivée de la famille mAI-3 avec la gamme Cloud (mAI-3-Opal, mAI-3-Apex et mAI-3-Omni, qui devient le modèle gratuit par défaut) et la gamme Open Source gratuite (mAI-3-OSS, mAI-3-Coder-OSS et mAI-3-Omni-OSS).
+- **Quatre modes complémentaires** : Chat, Agent, Plan et May forment désormais une seule expérience. Le mode Plan fonctionne en lecture seule dès le forfait Free et permet de transformer un plan en tâche Agent liée. May devient votre assistante personnelle continue sur les forfaits payants.
+- **May en direct, partages et planification** : vous pouvez désormais suivre et prendre la main en direct sur l'ordinateur de May, partager une réponse précise par lien public, envoyer des retours de qualité, personnaliser le nom utilisé par May et programmer des tâches automatiques.
+- **Voix et appels vocaux** : un mode vocal complet est intégré au Chat et à May, avec des réglages audio dédiés, la détection automatique de la parole et la lecture vocale des réponses.
+- **Nouveaux outils intégrés** : l'assistant gagne de nouveaux utilitaires du quotidien pour effectuer des calculs, convertir des unités, consulter la date et l'heure, suivre des flux d'actualités, rechercher dans votre espace, analyser des textes et proposer des questions de suivi.
+- **Tools et Community Apps** : un nouveau centre réunit vos applications natives, comptes externes connectés, applications communautaires vérifiées, Bots et Skills, avec un contrôle clair des permissions et une confirmation obligatoire pour toute action sensible.
+- **Site officiel, documentation et assistance** : ajout de nouveaux guides utilisateur, intégration des fiches complètes de chaque modèle dans la documentation, enrichissement du suivi et des statistiques de tickets d'assistance, et amélioration de la connexion et de la sécurité du compte.
 
 ### Améliorations
 
-- **Sécurité & authentification** : renforcement de la connexion, de l’inscription, du renvoi de code, de la gestion des mots de passe, de la double authentification et de la révocation des sessions.
-- **Modèles & catalogue** : harmonisation du catalogue autour de la gamme mAI-3 et alignement des modèles par défaut pour les agents et les tâches planifiées.
-- **Base de données** : mise à jour pour prendre en charge le mode Plan, mAI Tools, le catalogue mAI-3 et les profils de facturation.
-- **Applications & architecture** : réorganisation et simplification interne de mAI, Vibe, BlackWorld, Quizzly et du Site.
-- **Qualité** : renforcement des vérifications et des tests sur les modes, mAI Tools, les permissions, le catalogue de modèles et la documentation du Site.
+- **BlackLine et BlackWorld** : optimisation globale des performances, de la fluidité d'affichage, de la sauvegarde, du son et de l'accessibilité des fenêtres et contrôles du jeu.
+- **Sécurité et confidentialité** : renforcement de la connexion, de la double authentification, de la gestion des sessions et de la protection générale de la plateforme.
+- **Modèles et benchmarks** : harmonisation du catalogue autour de mAI-3 et mise à jour des fiches modèles et tableaux comparatifs.
+- **Notifications et automatisations** : fiabilisation des tâches planifiées, de la remise à zéro des quotas hebdomadaires et des notifications push sur mobile, y compris sur iOS.
+- **Documentation** : nettoyage des anciens documents devenus inutiles et réorganisation complète de la documentation en ligne pour la version 1.0.0.
 
 ### Corrections
 
-- **Vibe & Stories** : renforcement des contrôles sur les médias et quotas des Stories, amélioration de l’accès et du raisonnement de l’IA, et stabilité accrue du fil et de la messagerie.
-- **Site** : suppression d’anciens relais obsolètes et correction du chargement de la documentation et des redirections de navigation.
-- **mAI Code** : nettoyage des références tierces, synchronisation fiabilisée du catalogue d’extensions et alignement de la version 1.0.0 sur l’ensemble des composants.
+- **Maintenances du site** : les maintenances programmées et en cours sont désormais synchronisées automatiquement avec la page de statut officielle Instatus (avec prise en charge de la base de données en secours), s'actualisent correctement et ne provoquent plus de boucles de redirection.
+- **Vibe et Stories** : fiabilisation du fil, de la messagerie, des médias des Stories et de l'accès à l'IA intégrée.
+- **Site officiel** : correction du chargement de la documentation, de la recherche interne et de plusieurs redirections de navigation.
 
 ## 0.9.8
 
@@ -71,7 +74,7 @@
 
 ### Retraits
 
-- **Wakies** : l’application Wakies est retirée. Les données existantes restent toutefois conservées.
+- **Wakies** : l'application Wakies est retirée. Les données déjà enregistrées restent toutefois conservées sans suppression.
 
 ### Nouveautés
 
@@ -90,7 +93,7 @@
 - **Messages du chat** : refonte des messages, des pièces jointes et des approbations d’outils pour un affichage plus robuste.
 - **Vibe** : enrichissement des profils (bandeau, édition, onglets créateur), de la messagerie (modales, modération) et du compositeur de publications.
 - **Quizzly** : nouvelles statistiques.
-- **Sécurité** : renforcement de la protection contre les requêtes non autorisées et limitation de la taille des données traitées.
+- **Sécurité** : une garde d'origine unique protège les mutations (anti-CSRF) et la lecture des requêtes est bornée en octets (anti-saturation mémoire).
 - **Assistance** : affichage plus rapide de l’état des services et écrans de chargement pour éviter les écrans blancs.
 - **Dépendances** : mises à jour de sécurité et de compatibilité des composants internes.
 

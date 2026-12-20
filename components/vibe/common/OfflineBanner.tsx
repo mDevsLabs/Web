@@ -23,16 +23,14 @@ export const OfflineBanner: React.FC = () => {
       {isOnline ? (
         <div className="px-4 py-2.5 rounded-2xl bg-emerald-950/95 border border-emerald-500/40 text-emerald-200 shadow-2xl backdrop-blur-md flex items-center gap-2 text-xs">
           <Wifi className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span className="font-semibold">
-            Connexion rétablie • Flux synchronisé !
-          </span>
+          <span className="font-semibold">Connexion rétablie.</span>
         </div>
       ) : (
         <div className="px-4 py-2.5 rounded-2xl bg-zinc-950/95 border border-amber-500/40 text-amber-200 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2">
             <WifiOff className="w-4 h-4 text-amber-400 shrink-0 animate-pulse" />
             <span className="font-medium">
-              Mode hors-ligne • Consultation du cache local
+              Mode hors-ligne • Consultation seule
             </span>
           </div>
           <button

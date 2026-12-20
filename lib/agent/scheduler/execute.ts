@@ -198,7 +198,7 @@ export async function executeScheduledRun(params: {
     );
     return {
       outcome: "no_tools",
-      reason: "Impossible de vérifier votre quota hebdomadaire en base.",
+      reason: "Impossible de vérifier votre quota hebdomadaire pour le moment.",
       runId: null,
     };
   }

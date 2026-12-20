@@ -63,4 +63,4 @@ Exemples :
 - "quel temps fait-il à Lyon" → Météo à Lyon
 - "salut" → Salutation et premier échange
 - "aide-moi à débugger ce script python" → Débogage script Python
-- "what's the weather in nyc" → Weather in NYC`;
+- "quel temps fait-il à New York" → Météo à New York`;

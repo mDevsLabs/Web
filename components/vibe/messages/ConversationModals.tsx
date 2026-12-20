@@ -215,7 +215,7 @@ export const MessageInfoModal: React.FC<{
               <Check className="w-3.5 h-3.5 text-zinc-400" /> Reçu / Délivré
             </span>
             <span className="text-emerald-500 font-semibold flex items-center gap-1">
-              <Check className="w-3.5 h-3.5" /> Reçu par le serveur
+              <Check className="w-3.5 h-3.5" /> Délivré
             </span>
           </div>
 

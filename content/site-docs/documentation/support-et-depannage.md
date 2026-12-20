@@ -35,6 +35,6 @@ Le centre d'assistance (/support) centralise la base de connaissances, le statut
 |---|---|---|
 | **Session expirée** | Expiration de sécurité ou invalidation après inactivité | Reconnectez-vous ; l'historique de conversations et de tickets reste conservé sur votre compte. |
 | **Erreur HTTP 429** | Quota hebdomadaire/quotidien ou limite de débit API atteinte | Attendez la réinitialisation ou consultez votre usage dans `/account`. |
-| **« Le coffre de secrets n'est pas configuré »** | Variable d'environnement `MCP_ENCRYPTION_KEY` manquante sur l'instance | Signalez l'anomalie avec la mention exacte du connecteur concerné (OAuth / MCP). |
-| **Serveur inaccessible (Desktop hors-ligne)** | Absence de connexion réseau ou URL serveur incorrecte | Vérifiez votre connexion, cliquez sur **Réessayer** dans la vue hors-ligne ou mettez à jour l'URL du serveur dans mAI Desktop. |
+| **« Connexion sécurisée momentanément indisponible »** | Indisponibilité temporaire du service | Réessayez plus tard ; si le problème persiste, signalez l'anomalie avec le nom du connecteur concerné (OAuth / MCP). |
+| **Service inaccessible (Desktop hors-ligne)** | Absence de connexion réseau ou adresse du service incorrecte | Vérifiez votre connexion, cliquez sur **Réessayer** dans la vue hors-ligne ou mettez à jour l'adresse du service dans mAI Desktop. |
 | **Extension/MCP Web non visible dans CLI ou Desktop** | Cache de synchronisation local périmé | Exécutez `mai reload` en CLI (ou `/reload` dans la TUI) ou cliquez sur **Synchroniser** dans les paramètres d'extensions. |

@@ -38,7 +38,6 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
-import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useQuickSearch } from "@/hooks/use-quick-search";
 import { MAI_PENDING_ATTACHMENT_KEY } from "@/lib/constants";
 import {
@@ -327,7 +326,6 @@ export function SuiteCommandBar({
 }) {
   const pathname = usePathname() ?? "";
   const router = useRouter();
-  const { isDesktop } = useIsDesktopApp();
   const [searchQuery, setSearchQuery] = useState("");
 
   const isQuizzly = pathname.startsWith("/quizzly");
@@ -530,9 +528,9 @@ export function SuiteCommandBar({
               >
                 <GlobeIcon className="size-4 text-primary" />
                 <span>
-                  Chercher « <strong>{cleanQuery}</strong> » avec Search
+                  Chercher « <strong>{cleanQuery}</strong> » avec mAI Search
                 </span>
-                <CommandShortcut>Search</CommandShortcut>
+                <CommandShortcut>mAI Search</CommandShortcut>
               </CommandItem>
             </CommandGroup>
           </>
@@ -614,12 +612,7 @@ export function SuiteCommandBar({
               : "Applications de la suite mAI"
           }
         >
-          {MAI_SUITE_APPS.filter(
-            // mAI Code et mAI CLI ne s'exécutent que dans l'application de bureau :
-            // hors desktop, les entrées sont masquées.
-            (app) =>
-              (app.id !== "app-code" && app.id !== "app-cli") || isDesktop
-          ).map((app) => {
+          {MAI_SUITE_APPS.map((app) => {
             const AppIcon = app.icon;
             const isCurrent =
               pathname === app.href ||

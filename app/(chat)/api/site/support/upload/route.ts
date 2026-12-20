@@ -148,8 +148,7 @@ export async function POST(req: NextRequest) {
     if (getStorageNodes().length === 0) {
       return NextResponse.json(
         {
-          error:
-            "Le stockage de fichiers n'est pas configuré sur cette instance.",
+          error: "L'envoi de fichiers est momentanément indisponible.",
           success: false,
         },
         { status: 503 }
@@ -316,8 +315,7 @@ export async function POST(req: NextRequest) {
       );
       return NextResponse.json(
         {
-          error:
-            "Upload stocké mais rattachement impossible. Réessayez ou contactez le support.",
+          error: "Envoi impossible. Réessayez ou contactez le support.",
           success: false,
         },
         { status: 500 }
@@ -326,7 +324,7 @@ export async function POST(req: NextRequest) {
   } catch (err: any) {
     console.error("Support upload error", err);
     return NextResponse.json(
-      { error: "Erreur serveur upload.", success: false },
+      { error: "Envoi impossible.", success: false },
       { status: 500 }
     );
   }

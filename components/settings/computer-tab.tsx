@@ -31,6 +31,9 @@ export function ComputerTab() {
   );
   const [erasePhrase, setErasePhrase] = useState("");
   const [erasing, setErasing] = useState(false);
+  const [exportingBrowser, setExportingBrowser] = useState(false);
+  const [clearingBrowser, setClearingBrowser] = useState(false);
+  const [confirmClearBrowser, setConfirmClearBrowser] = useState(false);
 
   const loadAll = useCallback(async () => {
     if (isFree) {
@@ -91,6 +94,59 @@ export function ComputerTab() {
       await loadAll();
     } finally {
       setErasing(false);
+    }
+  };
+
+  const handleExportBrowserData = async () => {
+    setExportingBrowser(true);
+    try {
+      const res = await fetch("/api/computer/browser-data/export", {
+        method: "POST",
+      });
+      if (!res.ok) {
+        toast.error("Impossible d'exporter les données du navigateur Cloud.");
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mai-navigateur-cloud-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success("Export du navigateur Cloud téléchargé.");
+    } catch {
+      toast.error("L'export du navigateur Cloud a échoué.");
+    } finally {
+      setExportingBrowser(false);
+    }
+  };
+
+  const handleClearBrowserData = async () => {
+    setClearingBrowser(true);
+    try {
+      const res = await fetch("/api/computer/browser-data/clear", {
+        method: "POST",
+      });
+      if (!res.ok) {
+        toast.error("Impossible de supprimer les données du navigateur Cloud.");
+        return;
+      }
+      const data = (await res.json()) as {
+        deletedFiles: number;
+        deletedJournalEntries: number;
+      };
+      setConfirmClearBrowser(false);
+      toast.success(
+        `Données du navigateur supprimées (${data.deletedJournalEntries} entrée(s), ${data.deletedFiles} fichier(s)).`
+      );
+      await loadAll();
+    } catch {
+      toast.error("La suppression des données du navigateur a échoué.");
+    } finally {
+      setClearingBrowser(false);
     }
   };
 
@@ -312,6 +368,68 @@ export function ComputerTab() {
             ))}
           </div>
         )}
+      </section>
+
+      <section
+        className="surface-card space-y-3 scroll-mt-6"
+        id="computer-browser-data"
+      >
+        <div className="space-y-1">
+          <h3 className="text-sm font-semibold">Données du navigateur Cloud</h3>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            Le navigateur fonctionne en profil éphémère : les cookies et
+            sessions sont détruits après chaque action. Exportez ou supprimez
+            ici l&apos;historique de navigation (7 jours) et les fichiers
+            téléchargés depuis le web sans affecter le reste de votre machine
+            virtuelle.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            disabled={exportingBrowser}
+            onClick={() => void handleExportBrowserData()}
+            size="sm"
+            type="button"
+            variant="outline"
+          >
+            <Download className="mr-1.5 size-3.5" />
+            {exportingBrowser ? "Export…" : "Exporter les données (JSON)"}
+          </Button>
+          {confirmClearBrowser ? (
+            <>
+              <Button
+                disabled={clearingBrowser}
+                onClick={() => void handleClearBrowserData()}
+                size="sm"
+                type="button"
+                variant="destructive"
+              >
+                <Trash2 className="mr-1.5 size-3.5" />
+                {clearingBrowser ? "Suppression…" : "Confirmer la suppression"}
+              </Button>
+              <Button
+                disabled={clearingBrowser}
+                onClick={() => setConfirmClearBrowser(false)}
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
+                Annuler
+              </Button>
+            </>
+          ) : (
+            <Button
+              disabled={clearingBrowser}
+              onClick={() => setConfirmClearBrowser(true)}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              <Trash2 className="mr-1.5 size-3.5 text-destructive" />
+              Supprimer les données du navigateur
+            </Button>
+          )}
+        </div>
       </section>
 
       <section

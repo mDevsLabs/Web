@@ -247,9 +247,8 @@ export function TotpSecurityCard() {
               service.
             </p>
             <p className="text-muted-foreground mt-0.5">
-              L&apos;activation de la double authentification est temporairement
-              indisponible tant que la configuration de sécurité n&apos;est pas
-              finalisée par un administrateur.
+              L&apos;activation de la double authentification est momentanément
+              indisponible. Réessayez un peu plus tard.
             </p>
           </div>
         </div>

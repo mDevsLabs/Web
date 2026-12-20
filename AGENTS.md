@@ -32,7 +32,7 @@ L'application Next.js 16 prend directement en charge la persistance, l'authentif
 Conséquences pratiques:
 
 - **Persistance directe sur Neon** : Toutes les écritures et lectures critiques (utilisateurs, OTP, messages, fils de discussion, projets) s'exécutent directement sur PostgreSQL Neon via Drizzle avec transactions sécurisées.
-- **Modèles mAI-2.5** : Les alias souverains `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` sont routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `lib/ai/mai-identity.ts`.
+- **Modèles mAI-3 et mAI-2.5** : Le modèle par défaut (`DEFAULT_CHAT_MODEL` dans `lib/ai/models.ts`) est `mai-3-omni` (génération mAI-3 : `mai-3-opal`, `mai-3-apex`, `mai-3-omni`). Les alias souverains historiques `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` restent routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `lib/ai/mai-identity.ts`.
 - **Ordonnancement des 5 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique périodique n'est actif**. Le planificateur GitHub Actions `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés. L'ordonnancement de production est **événementiel via Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules`, ou déclenché à la demande via `scripts/cron/run-tick.mjs`. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme.
 - **Comptabilisation et enforcement des quotas hebdomadaires** : L'enforcement serveur des quotas (Chat, Agent, Planning, Traduction, Titres) repose exclusivement sur les jetons hebdomadaires (`weekly_usage.tokens_used` comparé à `TIER_LIMITS[tier].chatWeeklyTokens`, incluant les jetons de reasoning via `resolveBillableTotal`). Le module `lib/plans/usage-engine.ts` fournit uniquement un utilitaire d'affichage en pourcentage pour l'interface et n'est pas utilisé comme barrière de quota. Le blocage de quota de requêtes publiques mAI est levé.
 - Le détail de l'Agent est dans **`docs/1-web/AGENT_ENGINE.md`**.
@@ -49,10 +49,10 @@ Conséquences pratiques:
 
 | Domaine | Choix |
 |---|---|
-| Framework | Next **16.3.8** (App Router, `cacheComponents`, `reactCompiler`), React 19.3 |
+| Framework | Next **16.5.3** (App Router, `cacheComponents`, `reactCompiler`), React 19.3 |
 | Interception | `proxy.ts` — **pas** `middleware.ts` (renommé en Next 16) |
 | Styles | Tailwind CSS **v4 CSS-first** (aucun `tailwind.config.js`) |
-| UI | Radix (`radix-ui` unifié), `cva`, `cmdk`, `sonner`, `framer-motion`, `lucide-react` |
+| UI | `@mdevs/ui` (variante `chatgpt`, `MdevsIsland`), `@mdevs/icons`, `cva`, `cmdk`, `sonner`, `framer-motion` |
 | Base | `drizzle-orm` + `postgres` (PG) · `zod` v4 |
 | Auth | `next-auth` 5 (beta), `jose`, `bcrypt` |
 | État client | `swr` (jamais React Query ni Redux) |

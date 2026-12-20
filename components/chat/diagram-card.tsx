@@ -132,10 +132,21 @@ export function sanitizeSvg(svg: string): string {
   });
 }
 
+function prepareSvgForExport(svg: string): string {
+  const sanitized = sanitizeSvg(svg);
+  if (!sanitized) return "";
+  return sanitized.replace(/<svg\b([^>]*)>/i, (full, attrs: string) =>
+    /\bxmlns\s*=/.test(attrs)
+      ? full
+      : `<svg xmlns="http://www.w3.org/2000/svg"${attrs}>`
+  );
+}
+
 async function exportSvg(svg: string, title: string) {
-  const withXmlns = svg.includes("<svg")
-    ? svg.replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg"')
-    : svg;
+  const withXmlns = prepareSvgForExport(svg);
+  if (!withXmlns) {
+    throw new Error("SVG invalide ou vide");
+  }
   downloadBlob(
     new Blob([withXmlns], { type: "image/svg+xml;charset=utf-8" }),
     `${slugify(title)}.svg`
@@ -143,9 +154,10 @@ async function exportSvg(svg: string, title: string) {
 }
 
 async function exportPng(svg: string, title: string) {
-  const withXmlns = svg.includes("<svg")
-    ? svg.replace(/<svg/, '<svg xmlns="http://www.w3.org/2000/svg"')
-    : svg;
+  const withXmlns = prepareSvgForExport(svg);
+  if (!withXmlns) {
+    throw new Error("SVG invalide ou vide");
+  }
   const svgBlob = new Blob([withXmlns], {
     type: "image/svg+xml;charset=utf-8",
   });
@@ -298,7 +310,7 @@ export function DiagramCard({
 
   if (output?.error) {
     return (
-      <div className="w-[min(100%,450px)] rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+      <div className="w-[min(100%,450px)] rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
         {output.error}
       </div>
     );

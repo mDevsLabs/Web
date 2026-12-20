@@ -15,7 +15,7 @@ mAI-3-Coder-OSS est la déclinaison spécialisée développement logiciel (4B pa
 | Appels d'outils (Tools) | Oui (Natifs) |
 | Accès Cloud mAI (API mAI) | Plus, Pro, Max |
 | Licence indiquée | Apache-2.0 |
-| Date de sortie indiquée | 15 décembre 2026 |
+| Date de sortie indiquée | Janvier 2027 (`01/2027`) |
 
 ## Avancées technologiques majeures
 
@@ -26,7 +26,7 @@ Entraîné sur des dépôts variés (TypeScript, Python, Rust, Go, C++, SQL, she
 Grâce à ses **256K tokens** et à la **vision native**, il croise simultanément plusieurs fichiers source, journaux de trace et captures d'interface UI.
 
 ### 3. Intégration aux outils développeurs
-Supporte nativement les appels d'outils pour **mAI Code**, l'édition assistée et les workflows agentiques dans le Cloud ou sur poste local.
+Supporte nativement les appels d'outils pour le **Mode Agent**, l'édition assistée et les workflows automatisés dans le Cloud ou sur poste local.
 
 ---
 
@@ -39,6 +39,8 @@ Supporte nativement les appels d'outils pour **mAI Code**, l'édition assistée 
 | **Vision (images)** | Oui | Oui | Oui | Oui |
 | **Appels d'outils (Tools)** | Oui | Oui | Oui | Oui |
 | **Exécution Cloud API mAI** | Plus, Pro, Max | Plus, Pro, Max | Gratuit (Free+) | Plus, Pro, Max |
+
+> **Note benchmarks** : aucune campagne d'évaluation standardisée commune (type `Intelligence Index v5.0` / `Terminal-Bench 4.1`) n'est encore publiée pour la gamme ouverte `mAI-3-OSS`.
 
 ---
 

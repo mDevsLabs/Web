@@ -199,9 +199,9 @@ export default function SkillDetailClient({
           <span className="text-xs text-muted-foreground">
             {state.installed
               ? state.enabled
-                ? "Ce skill est actif dans le chat (mention @), dans Agent et dans mAI Code."
-                : "Ce skill est installé mais désactivé dans vos conversations et dans mAI Code."
-              : "Installez ce skill pour l'utiliser dans vos conversations et dans mAI Code."}
+                ? "Ce skill est actif dans le chat (mention @) et dans Agent."
+                : "Ce skill est installé mais désactivé dans vos conversations."
+              : "Installez ce skill pour l'utiliser dans vos conversations."}
           </span>
         </div>
         {locked ? (

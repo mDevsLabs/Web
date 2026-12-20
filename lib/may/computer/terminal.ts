@@ -9,11 +9,15 @@ import { syncWorkspaceFilesFromVm } from "@/lib/may/computer/files";
 import type { InstaboxVmClient } from "@/lib/may/computer/instabox-client";
 import { appendComputerJournalEntry } from "@/lib/may/computer/journal";
 import {
+  appendLiveTerminalOutput,
+  assertAiHasComputerControl,
+  updateSessionLiveActivity,
+} from "@/lib/may/computer/live-daemon";
+import {
   recordAbuseAndApplySlowdown,
   recordSessionUsageSeconds,
 } from "@/lib/may/computer/queue";
 import {
-  containerNameForUser,
   execInUserContainer,
   touchComputerSessionActivity,
 } from "@/lib/may/computer/sessions";
@@ -143,9 +147,11 @@ export type TerminalExecResult = {
   stdout: string;
   timedOut?: boolean;
   truncated: boolean;
+  userControlActive?: boolean;
 };
 
 export async function runComputerTerminalCommand(params: {
+  allowUserControl?: boolean;
   client?: InstaboxVmClient;
   command: string;
   runId?: string | null;
@@ -153,6 +159,24 @@ export async function runComputerTerminalCommand(params: {
   signal?: AbortSignal;
   userId: string;
 }): Promise<TerminalExecResult> {
+  if (!params.allowUserControl) {
+    const controlCheck = await assertAiHasComputerControl(
+      params.userId,
+      params.sessionId
+    );
+    if (!controlCheck.ok) {
+      return {
+        exitCode: 1,
+        message: controlCheck.message,
+        ok: false,
+        stderr: "",
+        stdout: "",
+        truncated: false,
+        userControlActive: true,
+      };
+    }
+  }
+
   const safety = inspectTerminalCommandSafety(params.command);
   if (safety.kind === "abuse") {
     await recordAbuseAndApplySlowdown({
@@ -188,6 +212,21 @@ export async function runComputerTerminalCommand(params: {
       stdout: "",
       truncated: false,
     };
+  }
+
+  if (!params.allowUserControl) {
+    await updateSessionLiveActivity({
+      activeSurface: "terminal",
+      currentActionFr: "Exécution d'une tâche dans le terminal…",
+      sessionId: params.sessionId,
+      userId: params.userId,
+    });
+    await appendLiveTerminalOutput({
+      chunk: "",
+      client: params.client,
+      label: "[IA] Exécution d'une commande dans l'espace de travail…",
+      userId: params.userId,
+    });
   }
 
   await publishMayRealtimeEvent(params.userId, {
@@ -240,12 +279,23 @@ export async function runComputerTerminalCommand(params: {
     } else if (elapsedMs < MAY_COMPUTER_COMMAND_TIMEOUT_MS - 10_000) {
       oomKilled = true;
     }
-    // Note : `containerNameForUser` utilisé en référence future d'audit uniquement.
-    void containerNameForUser(params.userId);
   }
   const timedOut = res.exitCode === 124 || (res.exitCode === 137 && !oomKilled);
   const out = truncateTerminalOutput(res.stdout);
   const err = truncateTerminalOutput(res.stderr);
+
+  const combinedLiveOutput = [
+    out.text,
+    err.text ? `[stderr]\n${err.text}` : "",
+    `[exit ${res.exitCode}${timedOut ? " · timeout" : ""}${oomKilled ? " · OOM" : ""}]`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  await appendLiveTerminalOutput({
+    chunk: combinedLiveOutput,
+    client: params.client,
+    userId: params.userId,
+  });
 
   // Synchronise /workspace et supprime tout exécutable éventuellement compilé/téléchargé
   const syncRes = await syncWorkspaceFilesFromVm({

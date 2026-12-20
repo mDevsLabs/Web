@@ -319,7 +319,7 @@ export async function executeSocialTool(params: {
           );
           if (!llm) {
             throw new Error(
-              "Génération indisponible: aucune clé IA configurée sur le serveur."
+              "Génération indisponible pour le moment."
             );
           }
           resultData = { style, suggestions: llm, topic };
@@ -335,7 +335,7 @@ export async function executeSocialTool(params: {
           );
           if (!llm) {
             throw new Error(
-              "Traduction indisponible: aucune clé IA configurée sur le serveur."
+              "Traduction indisponible pour le moment."
             );
           }
           resultData = { targetLanguage: target_language, translated: llm };

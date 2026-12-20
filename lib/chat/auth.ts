@@ -17,7 +17,11 @@ import { isDevPreviewEnabled, isDevPreviewUserId } from "@/lib/dev/preview";
 import { ChatbotError } from "@/lib/errors";
 import { getClientIp } from "@/lib/net/client-ip";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
-import { checkIpRateLimit, RateLimitUnavailableError } from "@/lib/ratelimit";
+import {
+  type ChatRateLimitScope,
+  checkIpRateLimit,
+  RateLimitUnavailableError,
+} from "@/lib/ratelimit";
 
 export type ChatAuth = {
   sessionToken: string;
@@ -370,10 +374,11 @@ export async function reserveWeeklyTokenQuota(params: {
 
 export async function enforceChatRateLimit(
   request: Request,
-  userId: string
+  userId: string,
+  scope: ChatRateLimitScope = "chat"
 ): Promise<void> {
   try {
-    await checkIpRateLimit(getClientIp(request.headers), userId);
+    await checkIpRateLimit(getClientIp(request.headers), userId, scope);
   } catch (error) {
     // En production, l'absence de Redis ne bascule plus sur un seau mémoire
     // par instance (quota multiplié par N). Le chat IA répond 503.

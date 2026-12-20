@@ -1,9 +1,11 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import { isProviderImageUrl } from "@/lib/images/display-src";
+import { sniffImageType } from "@/lib/search/image-sniff";
 import { safeFetchBuffer } from "@/lib/web/safe-fetch";
 
 /**
@@ -44,6 +46,15 @@ export async function GET(req: NextRequest) {
     return errorResponse("auth_required", {
       message: "Connectez-vous pour afficher cette image.",
     });
+  }
+
+  const limited = await enforceApiRateLimit({
+    action: "image_proxy",
+    request: req,
+    userId: auth.userId,
+  });
+  if (limited) {
+    return limited;
   }
 
   const parsed = srcSchema.safeParse(req.nextUrl.searchParams.get("src"));
@@ -87,14 +98,21 @@ export async function GET(req: NextRequest) {
     });
   }
 
+  const detected = sniffImageType(result.buffer);
+  if (!detected) {
+    return errorResponse("invalid_request", {
+      message: "Format d'image non autorisé.",
+      status: 415,
+    });
+  }
+
   return new NextResponse(new Uint8Array(result.buffer), {
     headers: {
-      // Le type est celui réellement renvoyé par l'amont, déjà contrôlé
-      // (magic bytes non requis ici : `allowedContentTypes` a filtré, et
-      // `nosniff` empêche toute interprétation navigateur).
       "Cache-Control": `private, max-age=${IMAGE_CACHE_SECONDS}, immutable`,
       "Content-Length": String(result.bytes),
-      "Content-Type": result.contentType || "image/png",
+      "Content-Security-Policy": "default-src 'none'; sandbox",
+      "Content-Type": detected,
+      "Cross-Origin-Resource-Policy": "same-origin",
       "X-Content-Type-Options": "nosniff",
     },
     status: 200,

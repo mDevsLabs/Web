@@ -779,7 +779,9 @@ describe("Flux OAuth 2.0 interactif pour templates MCP (F-07)", () => {
     );
     expect(res.status).toBe(503);
     const body = (await res.json()) as { message: string };
-    expect(body.message).toContain("MCP_ENCRYPTION_KEY");
+    expect(body.message).toContain(
+      "La connexion sécurisée est momentanément indisponible"
+    );
   });
 
   it("désactive le serveur et purge les jetons si le rafraîchissement OAuth échoue (invalid_grant)", async () => {

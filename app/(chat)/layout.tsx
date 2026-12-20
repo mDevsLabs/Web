@@ -105,7 +105,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
         >
           <AgentModeProvider initialMode={initialAgentMode}>
             <AppSidebar hasDeadSession={hasDeadSession} user={user} />
-            <SidebarInset className="flex flex-col has-[.site-root]:bg-white dark:has-[.site-root]:bg-[#0d0d10] has-[.site-root]:[transform:none] has-[.vibe-root]:[transform:none]">
+            <SidebarInset className="flex flex-col has-[[data-chat-app-shell]]:h-dvh has-[[data-chat-app-shell]]:max-h-dvh has-[[data-chat-app-shell]]:overflow-clip has-[.site-root]:bg-white dark:has-[.site-root]:bg-[#0d0d10] has-[.site-root]:[transform:none] has-[.vibe-root]:[transform:none]">
               <DesktopUpdateBanner />
               {/*
                 Le noyau de chat n'est chargé que sur les routes de

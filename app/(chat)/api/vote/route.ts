@@ -32,7 +32,7 @@ export async function GET(request: Request) {
   if (!chatId) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter chatId is required."
+      "Le paramètre chatId est requis."
     ).toResponse();
   }
 
@@ -67,7 +67,7 @@ export async function PATCH(request: Request) {
   } catch {
     return new ChatbotError(
       "bad_request:api",
-      "Parameters chatId, messageId, and type are required."
+      "Les paramètres chatId, messageId et type sont requis."
     ).toResponse();
   }
 
@@ -97,5 +97,5 @@ export async function PATCH(request: Request) {
     type,
   });
 
-  return new Response("Message voted", { status: 200 });
+  return new Response("Vote enregistré", { status: 200 });
 }

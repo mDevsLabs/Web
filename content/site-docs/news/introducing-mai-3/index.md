@@ -66,23 +66,24 @@ Les mesures ci-dessous comparent exclusivement la nouvelle génération **mAI-3*
 | **Intelligence Index (v5.0)** | 59 | 62 | 54 | — | — | — |
 | **GPQA Diamond** | 96.5 | 96.3 | 96.8 | 95.4 | 94.3 | 90.9 |
 | **HLE (Humanity's Last Exam)** | 69.1 | 71.3 | 58.8 | 52.9 | 46.2 | 36.8 |
-| **Terminal-Bench 4.0** | 65.2 | — | — | 56.1 | 50.3 | 31.2 |
+| **Terminal-Bench 4.0** | 65.2 | 63.6 | — | 56.1 | 50.3 | 31.2 |
 | **Terminal-Bench 4.1** | 66.2 | 65.2 | 57.0 | — | — | — |
 | **FrontierCode 2.0** | 40.0 | 46.2 | 39.0 | — | — | — |
-| **FrontierSWE 2** | 61.2 | — | — | — | — | — |
+| **FrontierSWE 2** | 61.2 | 62.4 | — | — | — | — |
 | **Coding Agent Index** | 59 | 58.6 | 52 | — | — | — |
 | **Agents' Last Exam (v1.1)** | 77.4 | 75.8 | 71.6 | — | — | — |
-| **SEC-Bench Pro** | 88.2 | — | — | 78.8 | 83.3 | 62.8 |
-| **CWE-Bench** | 71.0 | — | — | — | — | — |
+| **SEC-Bench Pro** | 88.2 | 90.5 | — | 78.8 | 83.3 | 62.8 |
+| **CWE-Bench** | 71.0 | 70.7 | — | — | — | — |
 
 ### Notes méthodologiques
 
 - Un tiret cadratin (`—`) signifie que la métrique ou la version d'épreuve n'a pas été exécutée sous le même harnais pour cette génération.
-- Sur `GPQA Diamond` et `Intelligence Index`, les scores de **mAI-3 Apex** (`96.3`, `62`) et **mAI-3 Omni** (`96.8`, `54`) sont relevés à effort `xhigh` ; **mAI-3 Opal** atteint `64.8` sur la déclinaison `Terminal-Bench Science`.
+- Sur `GPQA Diamond` et `Intelligence Index`, les scores de **mAI-3 Apex** (`96.3`, `62`) et **mAI-3 Omni** (`96.8`, `54`) sont relevés à effort `xhigh` (non disponible sur **mAI-3 Opal**, plafonné à `high`) ; **mAI-3 Opal** atteint `64.8` sur la déclinaison `Terminal-Bench Science`.
+- Le score `CWE-Bench` de **mAI-3 Apex** (`70.7`) correspond à l'évaluation `CWE-Bench v2`.
 - Les scores `Terminal-Bench 4.0` et `Terminal-Bench 4.1` utilisent des environnements distincts et sont présentés séparément.
 
 ---
 
 ## Disponibilité immédiate
 
-Tous les modèles **mAI-3** sont disponibles dès maintenant dans **mAI Web**, **mAI Agent**, **mAI Vibe**, **mAI Code** et sur la page [Modèles](/models#mai-3).
+Tous les modèles **mAI-3** sont disponibles dès maintenant dans **mAI Web**, **Mode Agent**, **Mode Plan**, **mAI Vibe** et sur la page [Modèles](/models#mai-3).

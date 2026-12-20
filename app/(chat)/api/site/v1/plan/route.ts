@@ -182,7 +182,7 @@ export async function POST(request: NextRequest): Promise<Response> {
   } catch (error) {
     logError("POST /api/site/v1/plan", error);
     return errorResponse("internal_error", {
-      message: "Erreur serveur lors du changement de forfait.",
+      message: "Impossible de modifier le forfait pour le moment.",
     });
   }
 }

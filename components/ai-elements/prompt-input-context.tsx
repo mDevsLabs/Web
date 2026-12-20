@@ -218,7 +218,7 @@ export const usePromptInputAttachments = () => {
   const context = local ?? provider;
   if (!context) {
     throw new Error(
-      "usePromptInputAttachments must be used within a PromptInput or PromptInputProvider"
+      "usePromptInputAttachments doit être utilisé dans un PromptInput ou un PromptInputProvider"
     );
   }
   return context;
@@ -242,7 +242,7 @@ export const usePromptInputReferencedSources = () => {
   const ctx = useContext(LocalReferencedSourcesContext);
   if (!ctx) {
     throw new Error(
-      "usePromptInputReferencedSources must be used within a LocalReferencedSourcesContext.Provider"
+      "usePromptInputReferencedSources doit être utilisé dans un LocalReferencedSourcesContext.Provider"
     );
   }
   return ctx;

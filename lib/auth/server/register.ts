@@ -66,7 +66,7 @@ export async function registerUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }
@@ -175,7 +175,7 @@ export async function verifyRegisterUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }
@@ -290,7 +290,7 @@ export async function resendVerificationCodeUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }

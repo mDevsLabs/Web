@@ -582,8 +582,7 @@ export function QuizzlyTab() {
             6. Ligues & compétition
           </h3>
           <p className="text-xs text-muted-foreground">
-            Soyez informé sur les montées, relégations et votre bouclier. Ces
-            réglages sont mémorisés sur cet appareil.
+            Soyez informé des montées, des relégations et de votre bouclier.
           </p>
         </div>
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { AlertCircleIcon, XIcon } from "@mdevs/icons";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -8,7 +10,6 @@ import { AgentUpgradeDialog } from "@/components/agent/agent-upgrade-dialog";
 import { PlanShell } from "@/components/plan/plan-shell";
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -82,6 +83,8 @@ export function ChatShell() {
     refreshChat,
     showCreditCardAlert,
     setShowCreditCardAlert,
+    chatError,
+    clearChatError,
   } = useActiveChat();
 
   const [editingMessage, setEditingMessage] = useState<ChatMessage | null>(
@@ -157,14 +160,6 @@ export function ChatShell() {
     });
     setInput("");
   }, [editingMessage, input, regenerate, setInput, setMessages]);
-
-  const handleActivateGateway = useCallback(() => {
-    window.open(
-      "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card",
-      "_blank"
-    );
-    window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
-  }, []);
 
   if (!isChatRoute) {
     return null;
@@ -334,6 +329,47 @@ export function ChatShell() {
               votes={votes}
             />
 
+            {chatError ? (
+              <div
+                className={cn(
+                  "mx-auto mb-2 flex w-full max-w-3xl items-start gap-2.5 px-3 md:px-4"
+                )}
+                role="alert"
+              >
+                <div
+                  className={cn(
+                    "flex w-full items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm shadow-xs",
+                    chatError.isQuotaOrLimit
+                      ? "border-warning/40 bg-warning/10 text-warning"
+                      : "border-destructive/40 bg-destructive/10 text-destructive"
+                  )}
+                >
+                  <AlertCircleIcon className="mt-0.5 size-4 shrink-0" />
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <p className="font-medium leading-snug text-foreground">
+                      {chatError.message}
+                    </p>
+                    {chatError.isQuotaOrLimit ? (
+                      <Link
+                        className="inline-flex text-xs font-medium underline underline-offset-4 hover:opacity-80"
+                        href="/settings#usage"
+                      >
+                        Voir ma consommation et mon forfait
+                      </Link>
+                    ) : null}
+                  </div>
+                  <button
+                    aria-label="Fermer l'alerte"
+                    className="shrink-0 rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    onClick={clearChatError}
+                    type="button"
+                  >
+                    <XIcon className="size-4" />
+                  </button>
+                </div>
+              </div>
+            ) : null}
+
             {/* Barre de message collante en bas : mêmes largeur (max-w-3xl),
                 paddings et bordure supérieure que la barre d'Agent, pour que
                 l'accueil des deux modes partage le même gabarit. */}
@@ -397,20 +433,16 @@ export function ChatShell() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Activer la passerelle IA</AlertDialogTitle>
+            <AlertDialogTitle>
+              Service momentanément indisponible
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Cette application exige que{" "}
-              {process.env.NODE_ENV === "production"
-                ? "le propriétaire"
-                : "vous"}
-              activiez la passerelle IA Vercel.
+              Cette fonctionnalité n&apos;est pas disponible pour le moment.
+              Réessayez dans un instant.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction onClick={handleActivateGateway}>
-              Activer
-            </AlertDialogAction>
+            <AlertDialogCancel>Fermer</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

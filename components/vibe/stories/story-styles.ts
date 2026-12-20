@@ -58,7 +58,7 @@ export const BACKGROUND_PRESETS: BackgroundPreset[] = [
   {
     className: "bg-gradient-to-br from-yellow-400 via-orange-500 to-red-700",
     id: "golden-hour",
-    name: "Golden Hour",
+    name: "Heure dorée",
     preview: "linear-gradient(135deg, #facc15, #f97316, #b91c1c)",
   },
   {
@@ -174,7 +174,16 @@ export const TEXT_COLORS = [
 export const STICKER_CATEGORIES = {
   badges: {
     label: "Badges Vibe",
-    stickers: ["VIBE", "NEW", "LIVE", "TOP", "MOOD", "LOVE", "CHILL", "HOT"],
+    stickers: [
+      "VIBE",
+      "NOUVEAU",
+      "EN DIRECT",
+      "TENDANCE",
+      "HUMEUR",
+      "AMOUR",
+      "DÉTENTE",
+      "CHAUD",
+    ],
   },
   emotions: {
     label: "Émotions",
@@ -195,7 +204,7 @@ export const STICKER_CATEGORIES = {
   },
   infos: {
     label: "Infos & Heure",
-    stickers: ["📍 ICI", "⭐ 10/10", "HEURE_LOCALE", "DATE_JOUR"],
+    stickers: ["ICI", "10/10", "HEURE_LOCALE", "DATE_JOUR"],
   },
   vibes: {
     label: "Vibes & Fêtes",
@@ -217,11 +226,7 @@ export const STICKER_CATEGORIES = {
 } as const;
 
 export function isBadgeSticker(emoji: string): boolean {
-  return (
-    /[a-zA-Z0-9]/.test(emoji) ||
-    emoji.startsWith("📍") ||
-    emoji.startsWith("⭐")
-  );
+  return /[a-zA-Z0-9]/.test(emoji);
 }
 
 export function resolveStoryBackground(

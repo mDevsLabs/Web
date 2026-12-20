@@ -141,6 +141,6 @@ describe("createIntegrationSecretResolver", () => {
     const resolver = createIntegrationSecretResolver({ userId: "user-1" });
     await expect(
       resolver({ key: "github.access_token", kind: "auth" })
-    ).rejects.toThrow(/Coffre non configur/);
+    ).rejects.toThrow(/momentanément indisponibles/);
   });
 });

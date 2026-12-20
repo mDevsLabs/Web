@@ -10,7 +10,7 @@ import {
 } from "./manifest";
 
 /**
- * Moteur déclaratif HTTP REST pour les Community Apps (Q20 & Q28).
+ * Moteur déclaratif HTTP REST pour les Applications de la communauté (Q20 & Q28).
  *
  * Aucune exécution de code utilisateur côté serveur : le créateur déclare des
  * actions HTTP typées dans son manifeste, et ce moteur les exécute sous :

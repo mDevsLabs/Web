@@ -37,7 +37,7 @@ export async function GET(request: Request) {
   if (!id) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter id is missing"
+      "Le paramètre id est manquant."
     ).toResponse();
   }
 
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
   if (!id) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter id is required."
+      "Le paramètre id est requis."
     ).toResponse();
   }
 
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
   } catch {
     return new ChatbotError(
       "bad_request:api",
-      "Invalid request body."
+      "Corps de requête invalide."
     ).toResponse();
   }
 
@@ -143,14 +143,14 @@ export async function DELETE(request: Request) {
   if (!id) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter id is required."
+      "Le paramètre id est requis."
     ).toResponse();
   }
 
   if (!timestamp) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter timestamp is required."
+      "Le paramètre timestamp est requis."
     ).toResponse();
   }
 
@@ -193,7 +193,7 @@ export async function DELETE(request: Request) {
   if (Number.isNaN(parsedTimestamp.getTime())) {
     return new ChatbotError(
       "bad_request:api",
-      "Invalid timestamp."
+      "Horodatage invalide."
     ).toResponse();
   }
 

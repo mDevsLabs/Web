@@ -80,7 +80,7 @@ export const PrivacySecuritySettingsSection: React.FC<
   const totpDescription = totpStatus?.verified
     ? "La double authentification TOTP est activée sur votre compte mAI."
     : totpStatus?.vaultConfigured === false
-      ? "La 2FA TOTP est indisponible tant que le coffre de secrets n'est pas configuré."
+      ? "La 2FA TOTP est momentanément indisponible."
       : "La 2FA TOTP n'est pas encore activée. Vous pouvez la configurer dans les réglages Sécurité mAI.";
 
   return (

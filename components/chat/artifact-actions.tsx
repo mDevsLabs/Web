@@ -89,7 +89,7 @@ function PureArtifactActions({
   );
 
   if (!artifactDefinition) {
-    throw new Error("Artifact definition not found!");
+    throw new Error("Définition d'artefact introuvable !");
   }
 
   const actionContext: ArtifactActionContext = {
@@ -117,7 +117,9 @@ function PureArtifactActions({
             action={action}
             actionContext={actionContext}
             disabled={disabled}
-            isActive={mode === "diff" && action.description === "View changes"}
+            isActive={
+              mode === "diff" && action.description === "Voir les modifications"
+            }
             key={action.description}
             setIsLoading={setIsLoading}
           />

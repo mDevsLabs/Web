@@ -36,7 +36,7 @@ La version 0.9.1 a élargi mAI bien au-delà du chat.
 - **Site officiel mAI** : portail intégré avec présentation des modèles, actualités, benchmarks et connexion transparente par authentification unique.
 - **Intégrations externes OAuth** : connexion sécurisée de comptes tiers, avec gestion chiffrée des jetons d'accès.
 - **Formulaires et récompenses** : sondages et signalements de bugs depuis les paramètres, avec attribution de récompenses.
-- **mAI Coder et applications natives** : intégration de l'IDE mAI Coder et du client de bureau, avec détection et synchronisation des mises à jour.
+- **Application de bureau** : arrivée du client natif mAI Desktop, avec détection et synchronisation automatiques des mises à jour.
 - **mAI Search** : moteur de recherche intégré pour résumer, consulter des images, des vidéos et bien plus, avec l'aide de mAI.
 
 La sécurité a également progressé : validation centralisée de l'identité utilisateur, rapports de violations CSP, protection anti-clickjacking et limitation de débit sur les routes coûteuses.
@@ -88,27 +88,25 @@ La version 0.9.7 a rassemblé plusieurs corrections de bugs dans mAI et dans la 
 
 ---
 
-## 0.9.8 — mAI Code en bêta et le CLI unifié
+## 0.9.8 — Harmonisation Desktop et icônes natives
 
-- **mAI Code (bêta)** : sortie en bêta de l'atelier de développement mAI Code, avec l'application Electron native, l'interface SolidJS, la TUI terminal et les modes Agent, Plan et Chat.
-- **Paquet npm officiel `@mdevs/cli`** : publication directe du CLI en paquet autonome, avec vérification de l'empreinte SHA-256 via `installer-manifest.json` depuis les releases GitHub.
-- **Icônes `@mdevs/icons`** : remplacement des SVG écrits en dur par le catalogue d'icônes dans les applications Desktop.
-- **Convergence CLI et mAI Code** : suppression du wrapper séparé, la compilation, les tests et l'embarquement dans Desktop ciblent directement le CLI unifié.
+- **Icônes `@mdevs/icons`** : remplacement des SVG écrits en dur par le catalogue d'icônes unifié dans les applications Desktop.
+- **Authentification renforcée** : durcissement de la connexion (code unique, mot de passe, double authentification) et nettoyage des références tierces.
+- **Alignement de la plateforme** : convergence de l'expérience de bureau et préparation de la sortie 1.0.0.
 
 ---
 
-## 1.0.0 — Récompenses, compagnons et performances
+## 1.0.0 — mAI-3, quatre modes unifiés, May, Voix et Tools
 
-La version 1.0.0 a apporté la touche finale à cette progression.
+La version 1.0.0 réunit l'ensemble de l'écosystème mAI autour d'une expérience cohérente et accessible au quotidien.
 
-- **Quêtes** : 700 quêtes quotidiennes et 700 quêtes hebdomadaires entièrement rédigées en français.
-- **Badges** : 100 badges uniques associés à 100 emojis, classés par rareté.
-- **Niveau** : courbe de progression réajustée pour demander exactement 200 MP par niveau.
-- **Bonus** : limitation à trois quêtes quotidiennes bonus par jour.
-- **FAQ et paramètres** : FAQ en Markdown de dix guides et réorganisation de l'onglet Paramètres.
-- **Compagnons virtuels** : correction de l'orientation des pattes lors du déplacement vers la droite.
-- **Localisation** : traduction intégrale des clés de gamification, de compagnons et de navigation dans les 18 langues de l'application.
-- **Performances et interface** : mémoïsation des cartes de badges, correction de l'affichage en colonnes multiples et effets de fondu sur la page Niveau.
+- **Génération mAI-3** : arrivée des modèles Cloud à contexte 1 M (**mAI-3-Opal**, **mAI-3-Apex** et **mAI-3-Omni**, modèle gratuit par défaut) et des modèles Open Source gratuits à contexte 256 K (**mAI-3-OSS**, **mAI-3-Coder-OSS** et **mAI-3-Omni-OSS**).
+- **Quatre modes (Chat, Agent, Plan et May)** : Plan fonctionne en lecture seule dès le forfait Free et permet d'exécuter un plan directement dans Agent ; May devient votre assistante personnelle continue sur les forfaits Plus, Pro et Max.
+- **May en direct & Voix** : contrôle interactif de l'ordinateur cloud de May, partages publics de messages, tâches planifiées et mode vocal intégré (appels vocaux, synthèse locale et détection d'activité vocale).
+- **Tools & Community Apps** : nouveau centre d'applications réunissant applications natives, Connected Apps (OAuth), Community Apps sécurisées, Bots, Skills et serveurs MCP avec permissions granulaires.
+- **Navigation simplifiée** : les quatre espaces principaux sont désormais **mAI**, **Vibe**, **BlackWorld** et **Quizzly**, complétés par **Tools** et le **Site officiel**.
+- **BlackWorld & Quizzly** : nombreuses optimisations de performance, d'accessibilité et de stabilité sur l'ensemble des modules.
+- **Site officiel, documentation & support** : nouvelles pages de documentation, fiches modèles détaillées, suivi statistique des tickets d'assistance et sécurité renforcée (TOTP, CSP et maintenances fiabilisées).
 
 ---
 
@@ -118,7 +116,7 @@ Avec la version **1.0.0**, mAI n'est plus une promesse en construction : c'est u
 
 - **Stable** : les fonctionnalités principales sont en place, testées et documentées.
 - **Pour tous** : mAI s'adresse aux particuliers, aux étudiants, aux créateurs et aux développeurs.
-- **Partout** : mAI est accessible sur le Web, sur ordinateur avec mAI Desktop, sur mobile avec Android et iOS, et dans le terminal avec mAI Code et le CLI.
+- **Partout** : mAI est accessible sur le Web, sur ordinateur avec mAI Desktop, et sur mobile avec Android et iOS.
 - **Gratuitement** : mAI est disponible gratuitement, sans condition d'accès.
 
 Merci à toutes les personnes qui ont testé, signalé des bugs et accompagné mAI jusqu'ici. La suite s'écrit maintenant avec vous.

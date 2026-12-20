@@ -161,7 +161,7 @@ export function AccueilQuizzly() {
         throw new Error("Impossible de récupérer l'offre du jour.");
       }
       setFeteCadeau(true);
-      toast.success("Cadeau quotidien récupéré ! +5 gemmes 💎");
+      toast.success("Cadeau quotidien récupéré ! +5 gemmes");
       await resume.mutate();
       setTimeout(() => setFeteCadeau(false), 2500);
     } catch (e) {

@@ -63,7 +63,7 @@ export const BooksJoinPage: React.FC<{
   }, [codeParam, navigate]);
 
   return (
-    <div className="flex-1 border-r border-zinc-800 min-h-screen bg-black pb-16 md:pb-0">
+    <div className="flex-1 border-r border-zinc-800 min-h-dvh bg-black pb-16 md:pb-0">
       <header className="sticky top-0 z-10 backdrop-blur-md bg-black/70 border-b border-zinc-800 p-4 flex items-center gap-3">
         <button
           className="p-2 -m-2 rounded-full text-zinc-400 hover:text-white"

@@ -87,7 +87,7 @@ export async function POST(
     if (!isChatUnlockConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 
@@ -138,8 +138,7 @@ export async function POST(
     if (!sent) {
       await clearChatPinResetCode({ chatId: id });
       return errorResponse("service_unavailable", {
-        message:
-          "L'envoi du code a échoué. Vérifiez la configuration e-mail de l'instance et réessayez.",
+        message: "L'envoi du code a échoué. Réessayez dans un instant.",
       });
     }
 
@@ -188,7 +187,7 @@ export async function PUT(
     if (!isChatUnlockConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 
@@ -242,7 +241,7 @@ export async function PUT(
     if (!cookieSet) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
     await resetChatPinAttempt({ chatId: id, userId });

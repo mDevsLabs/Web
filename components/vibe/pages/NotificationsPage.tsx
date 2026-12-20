@@ -448,7 +448,7 @@ export const NotificationsPage: React.FC<{
   const messagesCount = notifications.filter((n) => n.type === "dm").length;
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8 select-none">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8 select-none">
       {/* Header */}
       <header className="sticky top-0 z-20 backdrop-blur-md bg-black/80 border-b border-zinc-800 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-4 flex items-center justify-between">
         <div>
@@ -500,9 +500,9 @@ export const NotificationsPage: React.FC<{
           <div className="flex-1 space-y-2">
             <p className="text-xs font-bold text-white">
               {permission === "denied"
-                ? "Notifications bloquées sur cet appareil"
+                ? "Notifications bloquées"
                 : permission === "unsupported"
-                  ? "Notifications non supportées sur cet appareil"
+                  ? "Notifications non prises en charge"
                   : "Activez les notifications Vibe"}
             </p>
             <p className="text-[11px] text-zinc-500 leading-relaxed">
@@ -510,7 +510,7 @@ export const NotificationsPage: React.FC<{
                 ? "Pour les réactiver, autorisez les notifications pour ce site dans les réglages de votre navigateur."
                 : permission === "unsupported"
                   ? "Votre navigateur ne prend pas encore en charge les notifications système."
-                  : "Recevez les likes, réponses, abonnements et messages en direct sur votre appareil."}
+                  : "Recevez les likes, réponses, abonnements et messages en direct."}
             </p>
             {(permission === "default" || permission === "denied") && (
               <button

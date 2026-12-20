@@ -78,7 +78,10 @@
       // Logos de marque (graphistes, non des icônes Lucide) : le formatter les
       // déploierait en multiligne. Ils sont servis tels quels et relèvent des
       // assets protégés — la norme du dépôt est de ne pas retoucher les images.
-      "!public/**/*.svg"
+      "!public/**/*.svg",
+      // Actifs statiques vendored (WASM, ONNX, worklet) copiés par
+      // scripts/copy-voice-assets.mjs depuis @ricky0123/vad-web et onnxruntime-web.
+      "!public/voice/vad"
     ]
   },
   // Vibe : les tables de réglages (thèmes de bulles, fonds de discussion, formes,

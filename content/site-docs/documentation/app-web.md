@@ -11,11 +11,12 @@ order: 3
 
 ## Espaces clés
 
-- **Chat** : discussions multi-modèles, pièce jointe cloud, export HTML imprimable, synthèse vocale et transcription.
+- **Chat** : discussions multi-modèles, pièces jointes cloud, export HTML imprimable, mode vocal (synthèse locale et appels vocaux) et transcription.
+- **Agent & Plan** : mode Plan en lecture seule (dès Free) et exécution autonome multi-étapes en mode Agent (Plus/Pro/Max) — voir [Modes Chat, Agent et Plan](/docs?doc=mode-agent-et-plan).
+- **May (`/may`)** : assistante personnelle continue avec briefing quotidien, ordinateur cloud contrôlable en direct, partages et tâches planifiées — voir [May Computer, partages et mode vocal](/docs?doc=may-computer-et-voix).
 - **Agents (`/agents`)** : création et configuration d'assistants spécialisés (`8 / 15 / 25 / illimité` selon le forfait) avec instructions dédiées et outils.
 - **Projets (`/projects`)** : regroupement de conversations, contextes documentaires et instructions partagées.
-- **Planification (`/planning`)** : exécution différée ou récurrente de prompts automatisés.
-- **mAI Search** : recherche web en temps réel bornée par source selon votre forfait (`50 / 100 / 150 / 200` résultats par source) avec préférences persistées côté serveur.
-- **Connecteurs, MCP & Skills (`/mcp`, `/skills`, `/tools`)** : connexion OAuth sécurisée (Google, GitHub, etc.), serveurs MCP distants et templates prêts à l'emploi.
-
-Les paramètres de plugins, serveurs MCP et skills configurés sur **mAI Web** sont automatiquement répercutés sur **mAI Desktop** et **mAI CLI** (`/docs?doc=mai-code-et-extensions`).
+- **Planification (`/planning`)** : exécution différée ou récurrente de prompts automatisés — voir [Tâches planifiées, notifications et Web Push](/docs?doc=taches-planifiees-et-notifications).
+- **mAI Search** : recherche web en temps réel bornée par source selon votre forfait (`50 / 100 / 150 / 200` résultats par source) avec préférences enregistrées automatiquement.
+- **Tools (`/tools`)** : connexion OAuth sécurisée (Google, GitHub, etc.), serveurs MCP distants, Community Apps et Skills — voir [Tools, MCP, Plugins, Skills et intégrations](/docs?doc=mai-tools-et-integrations).
+- **BlackWorld & Quizzly** : accessibles depuis le sélecteur d'applications — voir [BlackWorld et Quizzly](/docs?doc=blackworld-et-quizzly).

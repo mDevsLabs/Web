@@ -115,7 +115,7 @@ export default function PrivacyPage() {
               d&apos;origine May. Vous pouvez exporter ou réinitialiser May à
               tout moment indépendamment de votre compte mAI. Concernant
               l&apos;ordinateur de May, chaque utilisateur dispose d&apos;un
-              environnement de travail isolé dans le cloud : l&apos;espace de
+              environnement de travail isolé et sécurisé : l&apos;espace de
               travail personnel (plafonné à 1 Go, non réservé), les fichiers
               temporaires et le journal en lecture seule expirent après 7 jours,
               la navigation est strictement publique (aucun compte connecté ni

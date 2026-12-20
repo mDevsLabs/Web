@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useIdle, usePageVisible } from "@/hooks/use-idle";
 
 export type MaySyncEvent = {
   payload?: Record<string, unknown>;
@@ -22,104 +23,57 @@ export type MaySyncEvent = {
     | "computer_incident";
 };
 
+const ACTIVE_POLL_INTERVAL_MS = 120_000;
+const BUSY_POLL_INTERVAL_MS = 15_000;
+
 /**
- * Synchronisation multi-appareils du fil May :
- * - Ouvre un flux SSE `/api/may/events` adossé à Redis Pub/Sub lorsque l'onglet
- *   est visible.
- * - Bascule automatiquement sur un repli polling adaptatif si le flux SSE
- *   tombe (reconnexion ou environnement sans Redis).
+ * Synchronisation adaptative du fil May optimisée pour Vercel Fluid Compute :
+ * - Remplace le flux SSE permanent (`/api/may/events`, 55 s en boucle + Redis
+ *   dupliqué par onglet) par un polling espacé et conditionnel.
+ * - Pause totale quand l'onglet est masqué ou que l'utilisateur est inactif
+ *   (> 10 min via `useIdle`).
+ * - Intervalle de 60 s au repos, 15 s uniquement lorsqu'une tâche VM ou
+ *   d'arrière-plan est en cours (`busy = true`).
+ * - Rafraîchissement immédiat au retour sur l'onglet.
  */
 export function useMaySync(params: {
+  busy?: boolean;
   enabled: boolean;
-  onEvent: (event: MaySyncEvent) => void;
+  onEvent?: (event: MaySyncEvent) => void;
   onFallbackPoll: () => void;
 }) {
-  const onEventRef = useRef(params.onEvent);
-  onEventRef.current = params.onEvent;
+  const isVisible = usePageVisible();
+  const isIdle = useIdle();
   const onPollRef = useRef(params.onFallbackPoll);
   onPollRef.current = params.onFallbackPoll;
+  const wasActiveRef = useRef(isVisible && !isIdle);
 
   useEffect(() => {
     if (!params.enabled || typeof window === "undefined") {
       return;
     }
 
-    let closed = false;
-    let source: EventSource | null = null;
-    let fallbackTimer: ReturnType<typeof setInterval> | null = null;
-    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    const active = isVisible && !isIdle;
+    if (!wasActiveRef.current && active) {
+      onPollRef.current();
+    }
+    wasActiveRef.current = active;
 
-    const startFallbackPoll = () => {
-      if (fallbackTimer) return;
-      fallbackTimer = setInterval(() => {
-        if (!document.hidden) {
-          onPollRef.current();
-        }
-      }, 15_000);
-    };
+    if (!active) {
+      return;
+    }
 
-    const stopFallbackPoll = () => {
-      if (fallbackTimer) {
-        clearInterval(fallbackTimer);
-        fallbackTimer = null;
-      }
-    };
-
-    const connect = () => {
-      if (closed || document.hidden) return;
-      try {
-        source = new EventSource("/api/may/events");
-        source.addEventListener("connected", () => {
-          stopFallbackPoll();
-        });
-        source.addEventListener("may", (rawEvent) => {
-          try {
-            const parsed = JSON.parse(
-              (rawEvent as MessageEvent<string>).data
-            ) as MaySyncEvent;
-            if (parsed && typeof parsed.type === "string") {
-              onEventRef.current(parsed);
-            }
-          } catch {
-            // Événement ignoré
-          }
-        });
-        source.onerror = () => {
-          source?.close();
-          source = null;
-          startFallbackPoll();
-          if (!closed && !reconnectTimer) {
-            reconnectTimer = setTimeout(() => {
-              reconnectTimer = null;
-              connect();
-            }, 8000);
-          }
-        };
-      } catch {
-        startFallbackPoll();
-      }
-    };
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        source?.close();
-        source = null;
-        stopFallbackPoll();
-      } else {
+    const intervalMs = params.busy
+      ? BUSY_POLL_INTERVAL_MS
+      : ACTIVE_POLL_INTERVAL_MS;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
         onPollRef.current();
-        connect();
       }
-    };
-
-    connect();
-    document.addEventListener("visibilitychange", handleVisibility);
+    }, intervalMs);
 
     return () => {
-      closed = true;
-      document.removeEventListener("visibilitychange", handleVisibility);
-      source?.close();
-      stopFallbackPoll();
-      if (reconnectTimer) clearTimeout(reconnectTimer);
+      window.clearInterval(timer);
     };
-  }, [params.enabled]);
+  }, [isIdle, isVisible, params.busy, params.enabled]);
 }

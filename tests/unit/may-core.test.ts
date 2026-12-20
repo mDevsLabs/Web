@@ -88,6 +88,7 @@ describe("May — Permissions fail-closed et actions jamais automatiques", () =>
       category: "memory",
       effect: "read",
       writeCategories: {
+        computer: false,
         documents: false,
         mcp: false,
         memory: false,

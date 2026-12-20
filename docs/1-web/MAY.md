@@ -17,7 +17,16 @@ Ce guide résume l'architecture, les garde-fous et l'exploitation de May sur la 
 - `quota.ts` : jauge hebdomadaire, arrêt complet à épuisement, gel 30 jours sur downgrade (`finalizeTierChange`), reprise sur réabonnement, export complet JSON, réinitialisation forte.
 - `notifications.ts` : classificateur d'urgence strict, Web Push + APNs/FCM sans contenu de fil.
 - `realtime.ts` : SSE `/api/may/events` adossé à Redis Pub/Sub + repli polling SWR.
-- `computer/*` : ordinateur cloud de May sur VM Instabox unique de 20 Go (voir `docs/1-web/MAY_COMPUTER.md`).
+- `activity.ts` : suivi d'activité en direct et journalisation structurée pour le panneau May.
+- `extra-tools.ts` : intégration des outils additionnels de productivité (calculatrice, conversions, date/heure, RSS, recherche espace de travail, suggestions de suivi, statistiques de texte).
+- `share.ts` & `export-markdown.ts` : partages publics de messages (`/may/s/[token]`, migration `0139_may_message_shares.sql`), retours qualité (`/api/may/messages/[id]/feedback`, migration `0140_may_message_feedback.sql`) et export Markdown.
+- `computer/*` : ordinateur cloud de May sur VM Instabox unique de 20 Go avec contrôle live navigateur/écran/terminal (voir `docs/1-web/MAY_COMPUTER.md`).
+
+## Routes et modules complémentaires (1.0.0)
+
+- **Tâches planifiées May** : `/api/may/schedules`, `/api/may/schedules/[id]`, `/api/may/schedules/[id]/run` et tick `/api/cron/may`.
+- **Nom d'affichage personnalisé** : colonne dédiée via la migration `0141_may_display_name.sql`.
+- **Voix et appels vocaux** : `lib/voice/` (`preferences.ts`, `text-chunker.ts`, `tts-client.ts`, `tts.worker.ts`, `use-voice-call.ts`), composants `components/voice/` et onglet `components/settings/voice-tab.tsx` (avec détection VAD Silero sous `public/voice/vad/`).
 
 ## Activation et exploitation 1.0.0
 

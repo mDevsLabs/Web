@@ -495,7 +495,7 @@ export function SidebarHistory({
             <AlertDialogTitle>Supprimer cette discussion ?</AlertDialogTitle>
             <AlertDialogDescription>
               Cette action est irréversible. La discussion sera définitivement
-              effacée de nos serveurs.
+              supprimée.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

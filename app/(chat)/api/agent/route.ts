@@ -811,6 +811,11 @@ export async function POST(request: Request) {
       planOnly: isPlanMode,
     });
 
+    const planExecutionOverride =
+      !isPlanMode && ctx.chat?.parentChatId
+        ? "TRANSITION PLAN → AGENT : cette conversation exécute un plan préparé précédemment en mode Plan. Tu N'ES PLUS en mode lecture seule : utilise réellement tes outils d'action, d'écriture, d'exécution terminal (`computerterminalexec`, `computerfilewrite`) et de suppression (`computerfiledelete`, qui déclenche l'approbation utilisateur) plutôt que de générer des commandes théoriques ou un journal d'échec lecture seule."
+        : null;
+
     const agentContext = await buildAgentContext({
       assistantInstructions: ctx.agentInstructions,
       attachments,
@@ -818,6 +823,7 @@ export async function POST(request: Request) {
       chatInstructions:
         [
           isPlanMode ? PLAN_CLOUD_SYSTEM_PROMPT : null,
+          planExecutionOverride,
           ctx.chatCustomInstructions,
           oneShotInstructions,
           resumeSummary,

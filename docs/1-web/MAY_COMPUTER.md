@@ -25,8 +25,17 @@ Documentation technique et opérationnelle de l'ordinateur cloud de May dans mAI
 | `queue.ts` | Concurrence dynamique, file équitable corrigée par usage récent, ralentissement anti-abus |
 | `journal.ts` | Journal 7 jours lecture seule (étapes résumées + sites visités, aucune commande brute) |
 | `tools.ts` | 12 outils structurés exposés au modèle May + outil lecture seule pour briefings/veilles |
+| `live-control.ts` | Orchestration du contrôle interactif en direct (verrous de prise de contrôle, état session, migration `0142_may_computer_live_control.sql`) |
+| `live-daemon.ts` | Liaison avec le daemon navigateur (`scripts/may-computer/browser-daemon.mjs`) pour streaming d'écran et saisie |
+| `live-schemas.ts` | Schémas Zod de validation des événements souris/clavier/terminal/contrôle |
 
-## 3. Exploitation et administration
+## 3. Routes API de contrôle en direct
+
+- Côté May : `/api/may/computer/live`, `/api/may/computer/control`, `/api/may/computer/input`, `/api/may/computer/screen`.
+- Côté Computer partagé : `/api/computer/live`, `/api/computer/control`, `/api/computer/input`, `/api/computer/screen`, `/api/computer/browser-data/export`, `/api/computer/browser-data/clear`.
+- Composants UI : `components/computer/` (`computer-screen-viewer.tsx`, `computer-status-badge.tsx`, `computer-terminal-view.tsx`, `computer-workspace-panel.tsx`) et hook `hooks/use-computer-live.ts`.
+
+## 4. Exploitation et administration
 
 - CLI d'administration : `bun admin may-computer` (et `bun admin may-computer resolve`).
 - Scripts SSH VM : `scripts/may-computer/` (`diag.sh`, `cleanup-disk.sh`, `update-runtime.sh`, `smoke-test.sh`, `RUNBOOK.md`).

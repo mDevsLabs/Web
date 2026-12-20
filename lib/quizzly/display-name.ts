@@ -268,7 +268,7 @@ export async function enregistrerNomAffiche(
       };
     }
     return {
-      message: "Le profil Vibe n'est pas disponible sur cette instance.",
+      message: "Le profil Vibe n'est pas disponible pour le moment.",
       ok: false,
     };
   }

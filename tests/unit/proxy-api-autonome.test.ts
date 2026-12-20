@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  CHEMINS_API_AUTONOMES,
   cheminSansBasePath,
   estPrefixeApiAutonome,
   estRouteApiAutonome,
@@ -20,7 +21,9 @@ describe("Proxy — préfixes autonomes réellement déclarés", () => {
     expect(PREFIXES_API_AUTONOMES).toContain("/api/site/v1/");
     expect(PREFIXES_API_AUTONOMES).not.toContain("/api/site/v1beta/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/site/github/");
-    expect(PREFIXES_API_AUTONOMES).toContain("/api/site/search/");
+    expect(PREFIXES_API_AUTONOMES).not.toContain("/api/site/search/");
+    expect(CHEMINS_API_AUTONOMES).toContain("/api/site/search");
+    expect(CHEMINS_API_AUTONOMES).toContain("/api/site/search/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/cron/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/skills/share/");
     expect(PREFIXES_API_AUTONOMES).toContain("/api/code/");
@@ -45,7 +48,7 @@ describe("Proxy — un client sans cookie atteint son endpoint public/autonome",
     "/api/cron/agent",
     "/api/skills/share/abc123",
     "/api/site/github/stats?repo=mDevsLabs/CLI",
-    "/api/site/search/query?q=mai",
+    "/api/site/search?q=mai",
     "/api/code/auth/login",
     "/api/code/v1/models",
   ])("%s est exempté", (pathname) => {

@@ -1,3 +1,4 @@
+import { CheckIcon, XIcon } from "@mdevs/icons";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -442,7 +443,7 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
           }}
           type="button"
         >
-          ✕
+          <XIcon className="size-5" />
         </button>
       </div>
 
@@ -602,7 +603,9 @@ export const StoryViewer: React.FC<StoryViewerProps> = ({
                             {part}%
                           </span>
                         ) : null}
-                        {choisi ? <span className="shrink-0">✓</span> : null}
+                        {choisi ? (
+                          <CheckIcon className="size-3.5 shrink-0" />
+                        ) : null}
                       </span>
                     </button>
                   );

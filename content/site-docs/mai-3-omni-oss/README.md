@@ -15,7 +15,7 @@ mAI-3-Omni-OSS est le modèle open source compact (2B paramètres) de la famille
 | Appels d'outils (Tools) | Oui (Natifs) |
 | Accès Cloud mAI (API mAI) | **Gratuit** (Free, Plus, Pro, Max) |
 | Licence indiquée | Apache-2.0 |
-| Date de sortie indiquée | 15 décembre 2026 |
+| Date de sortie indiquée | Janvier 2027 (`01/2027`) |
 
 ## Avancées technologiques majeures
 
@@ -26,7 +26,7 @@ Avec **2B paramètres**, mAI-3-Omni-OSS délivre une latence minimale sur ordina
 Contrairement aux petits modèles limités au texte brut, mAI-3-Omni-OSS gère directement les **images**, les **appels d'outils** et jusqu'à **256K tokens** de contexte.
 
 ### 3. Gratuit dans le Cloud via l'API mAI
-Accessible sans surcoût dès le forfait **Free** dans mAI Web, mAI Vibe et mAI Code pour une exécution Cloud immédiate sans installation.
+Accessible sans surcoût dès le forfait **Free** dans mAI Web et mAI Vibe pour une exécution Cloud immédiate sans installation.
 
 ---
 
@@ -39,6 +39,8 @@ Accessible sans surcoût dès le forfait **Free** dans mAI Web, mAI Vibe et mAI 
 | **Vision (images)** | Oui | Oui | Oui | Oui |
 | **Appels d'outils (Tools)** | Oui | Oui | Oui | Oui |
 | **Exécution Cloud API mAI** | **Gratuit (Free+)** | Plus, Pro, Max | Plus, Pro, Max | **Gratuit (Free+)** |
+
+> **Note benchmarks** : aucune campagne d'évaluation standardisée commune (type `Intelligence Index v5.0` / `Terminal-Bench 4.1`) n'est encore publiée pour la gamme ouverte `mAI-3-OSS`.
 
 ---
 

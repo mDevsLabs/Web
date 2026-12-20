@@ -247,7 +247,7 @@ describe("Contrats Lots 5 & 6 — Recherche, MCP, stubs et génération Vibe", (
         transport: "websocket",
       })
     ).toMatchObject({
-      badgeLabel: "WebSocket non supporté",
+      badgeLabel: "WebSocket non pris en charge",
       supported: false,
     });
   });

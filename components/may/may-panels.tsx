@@ -6,12 +6,14 @@ import {
   SearchIcon,
   StarIcon,
   TrashIcon,
+  Volume2Icon,
   XIcon,
 } from "@mdevs/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { VoiceSettingsPanel } from "@/components/voice/voice-settings-panel";
 import { cn } from "@/lib/utils";
 
 type SearchHit = {
@@ -52,13 +54,15 @@ function highlightMatch(text: string, query: string) {
  * fil May, saut à une date et gestion des épingles / favoris.
  */
 export function MaySidePanel({
+  assistantName = "May",
   mode,
   onClose,
   onJumpToDate,
   onJumpToMessage,
   onUnpin,
 }: {
-  mode: "search" | "pins" | null;
+  assistantName?: string;
+  mode: "search" | "pins" | "voice" | null;
   onClose: () => void;
   onJumpToDate: (date: string) => void;
   onJumpToMessage: (messageId: string) => void;
@@ -71,7 +75,6 @@ export function MaySidePanel({
   const [searching, setSearching] = useState(false);
   const [jumpDate, setJumpDate] = useState("");
 
-  const [pinsTab, setPinsTab] = useState<"all" | "pin" | "favorite">("all");
   const [pins, setPins] = useState<PinItem[]>([]);
   const [loadingPins, setLoadingPins] = useState(false);
 
@@ -120,8 +123,7 @@ export function MaySidePanel({
     }
   }, [loadPins, mode]);
 
-  const filteredPins =
-    pinsTab === "all" ? pins : pins.filter((p) => p.kind === pinsTab);
+  const filteredPins = pins;
 
   return (
     <AnimatePresence>
@@ -130,8 +132,10 @@ export function MaySidePanel({
           animate={{ opacity: 1, x: 0 }}
           aria-label={
             mode === "search"
-              ? "Rechercher dans le fil May"
-              : "Épingles et favoris May"
+              ? `Rechercher dans le fil ${assistantName}`
+              : mode === "voice"
+                ? `Paramètres Voix de ${assistantName}`
+                : `Épingles et favoris ${assistantName}`
           }
           className="fixed inset-0 z-40 flex flex-col bg-background/98 backdrop-blur-md md:static md:inset-auto md:w-80 md:shrink-0 md:border-l md:border-border/50 lg:w-96"
           exit={{ opacity: 0, x: 24 }}
@@ -145,6 +149,11 @@ export function MaySidePanel({
                 <>
                   <SearchIcon className="size-4" />
                   <span>Rechercher dans le fil</span>
+                </>
+              ) : mode === "voice" ? (
+                <>
+                  <Volume2Icon className="size-4" />
+                  <span>Voix &amp; Appel</span>
                 </>
               ) : (
                 <>
@@ -166,7 +175,23 @@ export function MaySidePanel({
           </div>
 
           <AnimatePresence mode="wait">
-            {mode === "search" ? (
+            {mode === "voice" ? (
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4"
+                exit={{ opacity: 0, y: -4 }}
+                initial={{ opacity: 0, y: 4 }}
+                key="panel-voice"
+                transition={{ duration: 0.16 }}
+              >
+                <p className="mb-4 text-xs text-muted-foreground">
+                  Réglez la voix, la vitesse, le moteur audio local 0 € et la
+                  détection d'interruption pour vos appels avec {assistantName}{" "}
+                  et mAI.
+                </p>
+                <VoiceSettingsPanel compact />
+              </motion.div>
+            ) : mode === "search" ? (
               <motion.div
                 animate={{ opacity: 1, y: 0 }}
                 className="flex min-h-0 flex-1 flex-col p-4"
@@ -213,9 +238,9 @@ export function MaySidePanel({
 
                 <div className="mt-3 flex items-center gap-2 border-b border-border/50 pb-3">
                   <CalendarIcon className="size-4 shrink-0 text-muted-foreground" />
-                  <input
+                  <Input
                     aria-label="Aller à une date"
-                    className="field-input h-8 flex-1 rounded-lg border border-border/60 bg-background px-2 text-xs"
+                    className="h-8 flex-1 text-xs"
                     onChange={(e) => setJumpDate(e.target.value)}
                     type="date"
                     value={jumpDate}
@@ -253,7 +278,7 @@ export function MaySidePanel({
                       >
                         <div className="mb-1 flex items-center justify-between text-[11px] text-muted-foreground">
                           <span className="font-medium text-foreground">
-                            {hit.role === "user" ? "Vous" : "May"}
+                            {hit.role === "user" ? "Vous" : assistantName}
                           </span>
                           <span>
                             {new Date(hit.createdAt).toLocaleDateString(
@@ -296,24 +321,6 @@ export function MaySidePanel({
                 key="panel-pins"
                 transition={{ duration: 0.16 }}
               >
-                <div className="mb-3 flex gap-1.5">
-                  {(["all", "pin", "favorite"] as const).map((tab) => (
-                    <button
-                      className="chip text-xs"
-                      data-active={pinsTab === tab}
-                      key={tab}
-                      onClick={() => setPinsTab(tab)}
-                      type="button"
-                    >
-                      {tab === "all"
-                        ? "Tous"
-                        : tab === "pin"
-                          ? "Épingles"
-                          : "Favoris"}
-                    </button>
-                  ))}
-                </div>
-
                 <div className="flex-1 space-y-2 overflow-y-auto pr-0.5">
                   {loadingPins ? (
                     <div className="space-y-2 py-2">
@@ -322,7 +329,7 @@ export function MaySidePanel({
                     </div>
                   ) : filteredPins.length === 0 ? (
                     <p className="py-6 text-center text-xs text-muted-foreground">
-                      Aucun élément enregistré pour le moment.
+                      Aucun favori enregistré pour le moment.
                     </p>
                   ) : (
                     filteredPins.map((item) => (
@@ -332,12 +339,8 @@ export function MaySidePanel({
                       >
                         <div className="mb-1 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                           <span className="inline-flex items-center gap-1 font-medium text-foreground">
-                            {item.kind === "pin" ? (
-                              <PinIcon className="size-3 text-warning" />
-                            ) : (
-                              <StarIcon className="size-3 text-warning" />
-                            )}
-                            {item.role === "user" ? "Vous" : "May"}
+                            <StarIcon className="size-3 text-warning" />
+                            {item.role === "user" ? "Vous" : assistantName}
                           </span>
                           <div className="flex items-center gap-1">
                             <span>

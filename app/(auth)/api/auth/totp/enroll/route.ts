@@ -36,7 +36,7 @@ export async function POST(request: Request) {
 
   if (!isTotpVaultConfigured()) {
     return errorResponse("service_unavailable", {
-      message: "Le coffre de secrets n'est pas configuré sur cette instance.",
+      message: "La double authentification est momentanément indisponible.",
       status: 503,
     });
   }

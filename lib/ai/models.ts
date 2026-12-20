@@ -545,8 +545,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text+image->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle léger 4B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox",
+    description: "Modèle léger 4B de la gamme mAI-1.5",
     fournisseur: "mai-api",
     id: "mAI-1.5-Light",
     isFree: true,
@@ -575,8 +574,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text+image->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle léger 3B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox",
+    description: "Modèle léger 3B de la gamme mAI-1.2",
     fournisseur: "mai-api",
     id: "mAI-1.2-Light",
     isFree: true,
@@ -605,8 +603,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle léger 3B première génération hébergé dans le cloud sur Instabox",
+    description: "Modèle léger 3B première génération",
     fournisseur: "mai-api",
     id: "mAI-1-Light",
     isFree: true,
@@ -634,8 +631,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text+image->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle polyvalent 27B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox",
+    description: "Modèle polyvalent 27B de la gamme mAI-1.5",
     fournisseur: "mai-api",
     id: "mAI-1.5-Opal",
     isFree: false,
@@ -664,8 +660,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text+image->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle haute performance 9B de la gamme mAI-1.5 hébergé dans le cloud sur Instabox",
+    description: "Modèle haute performance 9B de la gamme mAI-1.5",
     fournisseur: "mai-api",
     id: "mAI-1.5-Apex",
     isFree: false,
@@ -694,8 +689,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle polyvalent 33B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox",
+    description: "Modèle polyvalent 33B de la gamme mAI-1.2",
     fournisseur: "mai-api",
     id: "mAI-1.2-Opal",
     isFree: false,
@@ -724,8 +718,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text+image->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle haute performance 9B de la gamme mAI-1.2 hébergé dans le cloud sur Instabox",
+    description: "Modèle haute performance 9B de la gamme mAI-1.2",
     fournisseur: "mai-api",
     id: "mAI-1.2-Apex",
     isFree: false,
@@ -754,8 +747,7 @@ export const FALLBACK_MODELS: ChatModel[] = [
       modality: "text+image->text",
       output_modalities: ["text"],
     },
-    description:
-      "Modèle multimodal 12B première génération hébergé dans le cloud sur Instabox",
+    description: "Modèle multimodal 12B première génération",
     fournisseur: "mai-api",
     id: "mAI-1",
     isFree: false,

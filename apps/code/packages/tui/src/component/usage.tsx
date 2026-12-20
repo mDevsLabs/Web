@@ -213,8 +213,8 @@ export function DialogUsage() {
           title: item.name,
           value: `session:model:${item.name}`,
           category: "Utilisation IA (session)",
-          description: `${item.turns} tour${item.turns > 1 ? "s" : ""} · ${Locale.number(item.input)} ent. · ${Locale.number(item.output)} sort.`,
-          footer: `${Locale.number(item.total)} jetons`,
+          description: `${item.turns}t · ${Locale.number(item.input)}e · ${Locale.number(item.output)}s`,
+          footer: `${Locale.number(item.total)} j.`,
         })
       }
     }
@@ -224,8 +224,8 @@ export function DialogUsage() {
         title: "Activité récente (30 j)",
         value: "stats:recent",
         category: "Historique IA",
-        description: `${recent.sessions} session${recent.sessions > 1 ? "s" : ""} · ${recent.activeDays} j actif${recent.activeDays > 1 ? "s" : ""}`,
-        footer: `${Locale.number(TokenUsage.total(recent.tokens))} jetons`,
+        description: `${recent.sessions} sess. · ${recent.activeDays} j`,
+        footer: `${Locale.number(TokenUsage.total(recent.tokens))} j.`,
       })
     }
     return options
@@ -277,15 +277,13 @@ export function DialogUsage() {
         title: "Génération d'images",
         value: "mai:images",
         category,
-        description: account.images?.resetsAt
-          ? `Réinit. ${formatReset(account.images.resetsAt)}`
-          : "Réinitialisation quotidienne",
+        description: account.images?.resetsAt ? `Réinit. ${formatReset(account.images.resetsAt)}` : "Quotidien",
         footer: `[${barText(imgPct)}] ${imgPct}%`,
         footerColor:
           imgPct >= 100 ? theme.text.feedback.error.base : imgPct >= 70 ? theme.text.feedback.warning.base : undefined,
       },
       {
-        title: "Audio & Synthèse vocale",
+        title: "Audio & Synthèse",
         value: "mai:speech",
         category,
         description: `Réinit. ${formatReset(account.speech?.resetsAt ?? account.ai.resetsAt)}`,
@@ -301,7 +299,7 @@ export function DialogUsage() {
         title: "Stockage cloud",
         value: "mai:storage",
         category,
-        description: "Espace de stockage du compte",
+        description: "Espace utilisé",
         footer: `[${barText(storagePct)}] ${storagePct}%`,
         footerColor: account.storage?.overLimit || storagePct >= 90 ? theme.text.feedback.error.base : undefined,
       },
@@ -486,6 +484,11 @@ export function useUsageAlerts(sessionID: () => string) {
   const limits = useUsageLimits()
   onCleanup(
     data.on("session.execution.succeeded", (event) => {
+      if (event.data.sessionID === sessionID() && limits.info()) limits.load(true)
+    }),
+  )
+  onCleanup(
+    data.on("session.execution.failed", (event) => {
       if (event.data.sessionID === sessionID() && limits.info()) limits.load(true)
     }),
   )

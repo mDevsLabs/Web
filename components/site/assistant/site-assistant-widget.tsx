@@ -176,7 +176,9 @@ export function SiteAssistantWidget() {
         });
 
         if (!response.ok || !response.body) {
-          throw new Error("Nos serveurs sont actuellement surchargés.");
+          throw new Error(
+            "Le service est momentanément indisponible. Réessayez dans un instant."
+          );
         }
 
         const reader = response.body.getReader();
@@ -240,7 +242,9 @@ export function SiteAssistantWidget() {
                 )
               );
             } else if (event.type === "error") {
-              setErrorMessage("Nos serveurs sont actuellement surchargés.");
+              setErrorMessage(
+                "Le service est momentanément indisponible. Réessayez dans un instant."
+              );
               setMessages((prev) =>
                 prev.filter(
                   (msg) => !(msg.id === assistantId && !msg.content.trim())
@@ -251,7 +255,9 @@ export function SiteAssistantWidget() {
         }
       } catch (err) {
         if ((err as { name?: string })?.name !== "AbortError") {
-          setErrorMessage("Nos serveurs sont actuellement surchargés.");
+          setErrorMessage(
+            "Le service est momentanément indisponible. Réessayez dans un instant."
+          );
           setMessages((prev) =>
             prev.filter(
               (msg) => !(msg.id === assistantId && !msg.content.trim())

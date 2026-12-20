@@ -94,8 +94,7 @@ export async function GET(
 
   if (!isEncryptionConfigured()) {
     return errorResponse("service_unavailable", {
-      message:
-        "Le coffre de secrets n'est pas configuré sur cette instance : MCP_ENCRYPTION_KEY doit être posée sur le serveur.",
+      message: "La connexion sécurisée est momentanément indisponible.",
     });
   }
 

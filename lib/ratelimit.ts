@@ -7,8 +7,15 @@ import { ChatbotError } from "@/lib/errors";
 const _MAX_MESSAGES = 10;
 const TTL_SECONDS = 60 * 60;
 
-const MAX_MESSAGES_PER_USER = 50;
-const MAX_MESSAGES_PER_IP = 20;
+export type ChatRateLimitScope = "chat" | "code";
+
+const CHAT_RATE_LIMITS: Record<
+  ChatRateLimitScope,
+  { ip: number; user: number }
+> = {
+  chat: { ip: 200, user: 120 },
+  code: { ip: 500, user: 300 },
+};
 
 // ─── Indisponibilité de l'infrastructure de limitation ───────────────────────
 //
@@ -74,13 +81,15 @@ if (isProductionEnvironment && !process.env.REDIS_URL) {
 // Redis est absent, en cours d'initialisation ou en erreur).
 function enforceMemoryChatRateLimit(
   ip: string | undefined,
-  userId?: string
+  userId?: string,
+  scope: ChatRateLimitScope = "chat"
 ): void {
+  const limits = CHAT_RATE_LIMITS[scope];
   const now = Date.now();
   if (userId) {
     const userCheck = checkMemoryBucket(
-      `chat:user:${userId}`,
-      { limit: MAX_MESSAGES_PER_USER, windowSeconds: TTL_SECONDS },
+      `${scope}:user:${userId}`,
+      { limit: limits.user, windowSeconds: TTL_SECONDS },
       now
     );
     if (!userCheck.allowed) {
@@ -89,8 +98,8 @@ function enforceMemoryChatRateLimit(
   }
   if (ip) {
     const ipCheck = checkMemoryBucket(
-      `chat:ip:${ip}`,
-      { limit: MAX_MESSAGES_PER_IP, windowSeconds: TTL_SECONDS },
+      `${scope}:ip:${ip}`,
+      { limit: limits.ip, windowSeconds: TTL_SECONDS },
       now
     );
     if (!ipCheck.allowed) {
@@ -101,8 +110,10 @@ function enforceMemoryChatRateLimit(
 
 export async function checkIpRateLimit(
   ip: string | undefined,
-  userId?: string
+  userId?: string,
+  scope: ChatRateLimitScope = "chat"
 ) {
+  const limits = CHAT_RATE_LIMITS[scope];
   // En dev, on rate-limit aussi si REDIS_URL présent (évite bypass)
   const shouldCheck = isProductionEnvironment || !!process.env.REDIS_URL;
   if (!shouldCheck) {
@@ -114,22 +125,25 @@ export async function checkIpRateLimit(
 
   if (!hasRedis) {
     if (isProductionEnvironment) {
-      logRateLimitIncident("chat");
+      logRateLimitIncident(scope);
       throw new RateLimitUnavailableError();
     }
-    enforceMemoryChatRateLimit(ip, userId);
+    enforceMemoryChatRateLimit(ip, userId, scope);
     return;
   }
+
+  const userKey = `rate:${scope}:user:${userId}`;
+  const ipKey = `ip-rate-limit:${scope}:${ip}`;
 
   try {
     const multi = redis?.multi();
     if (userId) {
-      multi.incr(`rate:user:${userId}`);
-      multi.expire(`rate:user:${userId}`, TTL_SECONDS, "NX" as any);
+      multi.incr(userKey);
+      multi.expire(userKey, TTL_SECONDS, "NX" as any);
     }
     if (ip) {
-      multi.incr(`ip-rate-limit:${ip}`);
-      multi.expire(`ip-rate-limit:${ip}`, TTL_SECONDS, "NX" as any);
+      multi.incr(ipKey);
+      multi.expire(ipKey, TTL_SECONDS, "NX" as any);
     }
     const rawResults = (await multi.exec()) as unknown as unknown[];
 
@@ -193,10 +207,10 @@ export async function checkIpRateLimit(
       }
     }
 
-    if (typeof userCount === "number" && userCount > MAX_MESSAGES_PER_USER) {
+    if (typeof userCount === "number" && userCount > limits.user) {
       throw new ChatbotError("rate_limit:chat");
     }
-    if (typeof ipCount === "number" && ipCount > MAX_MESSAGES_PER_IP) {
+    if (typeof ipCount === "number" && ipCount > limits.ip) {
       throw new ChatbotError("rate_limit:chat");
     }
   } catch (error) {
@@ -207,14 +221,14 @@ export async function checkIpRateLimit(
       throw error;
     }
     if (isProductionEnvironment) {
-      logRateLimitIncident("chat");
+      logRateLimitIncident(scope);
       throw new RateLimitUnavailableError();
     }
     console.warn(
-      "[ratelimit] Échec Redis pour le rate limit chat, repli mémoire:",
+      `[ratelimit] Échec Redis pour le rate limit ${scope}, repli mémoire:`,
       error instanceof Error ? error.message : error
     );
-    enforceMemoryChatRateLimit(ip, userId);
+    enforceMemoryChatRateLimit(ip, userId, scope);
   }
 }
 

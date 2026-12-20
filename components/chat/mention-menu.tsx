@@ -483,7 +483,7 @@ function MentionItem({
             </span>
             {isDisabled && (
               <span className="text-[9px] bg-destructive/10 text-destructive font-semibold px-1.5 py-0.2 rounded">
-                Non supporté
+                Non pris en charge
               </span>
             )}
           </div>
@@ -529,7 +529,7 @@ function MentionItem({
             </span>
             {isDisabled && (
               <span className="text-[9px] bg-destructive/10 text-destructive font-semibold px-1.5 py-0.2 rounded">
-                Non supporté
+                Non pris en charge
               </span>
             )}
           </div>
@@ -573,7 +573,7 @@ function MentionItem({
             </span>
             {isDisabled && (
               <span className="text-[9px] bg-destructive/10 text-destructive font-semibold px-1.5 py-0.2 rounded">
-                Non supporté
+                Non pris en charge
               </span>
             )}
           </div>

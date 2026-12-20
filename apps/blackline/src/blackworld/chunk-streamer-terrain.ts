@@ -169,7 +169,7 @@ export function initMaterialsAndSky(
     self.sun = new T.DirectionalLight(owl.sunColor, owl.sunIntensity);
     self.sun.position.copy(SUN_POSITION);
     self.sun.castShadow = true;
-    self.sun.shadow.mapSize.set(self.mobile ? 1024 : 4096, self.mobile ? 1024 : 4096);
+    self.sun.shadow.mapSize.set(self.mobile ? 1024 : 2048, self.mobile ? 1024 : 2048);
     Object.assign(self.sun.shadow.camera, {
       left: -62,
       right: 62,
@@ -349,30 +349,40 @@ export function applyMetroPortalDiscard(
     if (!allCutouts.length) return;
     // Chaque découpe est exprimée dans SON repère : centrée, tournée sur le
     // lacet du portail, et — quand les bornes existent — limitée en altitude.
-    // L'ancien test ne regardait que x/z : la colonne entière du flanc était
-    // supprimée, ce qui ouvrait une cheminée dans la montagne.
-    const checks = allCutouts
+    // On précalcule cos/sin côté CPU et on génère une fonction GLSL explicite
+    // (sans opérateur virgule) pour éviter les échecs de compilation ANGLE/Mesa
+    // et les gels GPU (TDR) sur les pilotes WebGL stricts.
+    const checkStatements = allCutouts
       .map((c) => {
         const hw = (c.w * 0.5).toFixed(2);
         const hd = (c.d * 0.5).toFixed(2);
-        const rot = (c.rotY ?? 0).toFixed(5);
+        const rot = c.rotY ?? 0;
+        const cosR = Math.cos(rot).toFixed(5);
+        const sinR = Math.sin(rot).toFixed(5);
         const parts = [
           `abs(q.x) < ${hw}`,
           `abs(q.y) < ${hd}`,
         ];
         if (c.minY !== undefined) {
-          parts.push(`vMetroCutPos.y > ${c.minY.toFixed(2)}`);
+          parts.push(`pos.y > ${c.minY.toFixed(2)}`);
         }
         if (c.maxY !== undefined) {
-          parts.push(`vMetroCutPos.y < ${c.maxY.toFixed(2)}`);
+          parts.push(`pos.y < ${c.maxY.toFixed(2)}`);
         }
         return (
-          `((p = vMetroCutPos.xz - vec2(${c.x.toFixed(2)}, ${c.z.toFixed(2)})), ` +
-          `(q = vec2(cos(${rot}) * p.x + sin(${rot}) * p.y, -sin(${rot}) * p.x + cos(${rot}) * p.y)), ` +
-          `(${parts.join(' && ')}))`
+          `  p = pos.xz - vec2(${c.x.toFixed(2)}, ${c.z.toFixed(2)});\n` +
+          `  q = vec2(${cosR} * p.x + ${sinR} * p.y, -${sinR} * p.x + ${cosR} * p.y);\n` +
+          `  if (${parts.join(' && ')}) return true;`
         );
       })
-      .join(' || ');
+      .join('\n');
+    const cutoutFn =
+      `varying vec3 vMetroCutPos;\n` +
+      `bool isInsideMetroCutout(vec3 pos) {\n` +
+      `  vec2 p;\n  vec2 q;\n` +
+      `${checkStatements}\n` +
+      `  return false;\n` +
+      `}`;
     const prevCompile = mat.onBeforeCompile;
     mat.onBeforeCompile = (shader, renderer) => {
       prevCompile?.(shader, renderer);
@@ -383,10 +393,10 @@ export function applyMetroPortalDiscard(
           '#include <worldpos_vertex>\nvMetroCutPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
         );
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
+        .replace('#include <common>', `#include <common>\n${cutoutFn}`)
         .replace(
           '#include <clipping_planes_fragment>',
-          `#include <clipping_planes_fragment>\nvec2 p; vec2 q; if (${checks}) discard;`
+          '#include <clipping_planes_fragment>\nif (isInsideMetroCutout(vMetroCutPos)) discard;'
         );
     };
     // La clé de cache DOIT dépendre des découpes : deux matériaux identiques

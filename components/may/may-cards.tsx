@@ -49,11 +49,13 @@ const CARD_MARKDOWN_COMPONENTS = {
 };
 
 export function MayStructuredCard({
+  assistantName = "May",
   card,
   onApprovalDecision,
   onExportMay,
   onQuickPrompt,
 }: {
+  assistantName?: string;
   card: MayCardPart;
   onApprovalDecision?: (
     approvalId: string,
@@ -87,7 +89,7 @@ export function MayStructuredCard({
             </h3>
           </div>
           <span className="shrink-0 rounded-full border border-border/50 bg-muted/30 px-2 py-0.5 text-[11px] text-muted-foreground">
-            Préparé par May
+            Préparé par {assistantName}
           </span>
         </div>
 
@@ -659,7 +661,7 @@ export function MayStructuredCard({
     <div className="surface-card space-y-3 border-border">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-foreground">
-          May est actuellement gelée
+          {assistantName} est actuellement gelée
         </h3>
         <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[11px] font-medium text-warning">
           {card.graceDaysRemaining} j restants
@@ -675,7 +677,7 @@ export function MayStructuredCard({
             variant="outline"
           >
             <DownloadIcon className="mr-1.5 size-3.5" />
-            Exporter mes données May
+            Exporter mes données {assistantName}
           </Button>
         ) : null}
         <Button asChild size="sm">

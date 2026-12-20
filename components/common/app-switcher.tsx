@@ -45,7 +45,7 @@ export function AppSwitcherMenu({
 }: AppSwitcherProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const { isDesktop, launchMaiCode, openCli } = useIsDesktopApp();
+  const { isDesktop } = useIsDesktopApp();
   const currentApp =
     currentAppOverride === undefined
       ? appKeyFromPath(pathname)
@@ -98,46 +98,6 @@ export function AppSwitcherMenu({
         return;
       }
 
-      if (key === "cli") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI CLI nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder."
-          );
-          return;
-        }
-        void openCli().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI CLI");
-        });
-        return;
-      }
-
-      if (key === "code") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI Code nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
-            {
-              action: {
-                label: "Télécharger",
-                onClick: () =>
-                  window.open(
-                    "https://github.com/mDevsLabs/Web/releases/latest",
-                    "_blank"
-                  ),
-              },
-              duration: 5000,
-            }
-          );
-          return;
-        }
-        void launchMaiCode().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI Code");
-        });
-        router.push("/coder");
-        return;
-      }
-
       if (path === "/") {
         resetChat?.();
         router.push("/");
@@ -146,7 +106,7 @@ export function AppSwitcherMenu({
 
       router.push(path);
     },
-    [currentApp, isAuthed, isDesktop, launchMaiCode, openCli, resetChat, router]
+    [currentApp, isAuthed, resetChat, router]
   );
 
   return (
@@ -194,8 +154,8 @@ export function AppSwitcherMenu({
 
         {/*
           Les entrées sont rendues par le module partagé : l'ordre du menu
-          (mAI, Site, Vibe, mAI Code, mAI CLI, Blackline, Quizzly) n'existe qu'à un seul
-          endroit, et les trois rendus du menu ne peuvent plus diverger.
+          (mAI, Vibe, BlackWorld, Quizzly + lien Site) n'existe qu'à un seul
+          endroit, et les différents rendus du menu ne peuvent plus diverger.
         */}
         <AppMenuItems
           currentApp={currentApp}

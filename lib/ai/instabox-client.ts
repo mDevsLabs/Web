@@ -36,9 +36,7 @@ export function getInstaboxBaseUrl(): string {
 export function getInstaboxApiKey(): string {
   const key = process.env.MAI_API_KEY?.trim();
   if (!key) {
-    throw new Error(
-      "Clé API mAI manquante : configurez MAI_API_KEY côté serveur."
-    );
+    throw new Error("Le service IA est momentanément indisponible.");
   }
   return key;
 }

@@ -38,7 +38,9 @@ const buildPatchSchema = (tier?: string | null) =>
     modelId: z.string().min(1).optional(),
     monthlyPolicy: z.enum(["clamp", "report", "skip"]).optional(),
     prompt: z.string().min(1).max(5000).optional(),
-    recurrence: z.enum(["none", "daily", "weekly", "monthly"]).optional(),
+    recurrence: z
+      .enum(["none", "hourly", "daily", "weekly", "monthly"])
+      .optional(),
     scheduledAt: z.string().datetime().optional(),
     status: z
       .enum(["pending", "processing", "completed", "failed", "cancelled"])

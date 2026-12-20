@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { resolveEffectiveUserTier } from "@/lib/chat/auth";
@@ -43,6 +44,11 @@ export async function GET(
 
   try {
     const { id } = await context.params;
+    if (!z.string().uuid().safeParse(id).success) {
+      return errorResponse("invalid_request", {
+        message: "Identifiant de fichier invalide.",
+      });
+    }
     const readRes = await readWorkspaceFileBytesForUser({
       fileId: id,
       userId: session.userId,

@@ -561,7 +561,7 @@ export function registerWebRoutes(app: Hono) {
       return c.json(
         {
           details: err?.message,
-          error: "Erreur serveur lors de la recherche Web.",
+          error: "La recherche web a échoué. Réessayez.",
         },
         500
       );
@@ -597,7 +597,7 @@ export function registerWebRoutes(app: Hono) {
       return c.json(
         {
           details: err?.message,
-          error: "Erreur serveur lors de la recherche Web.",
+          error: "La recherche web a échoué. Réessayez.",
         },
         500
       );

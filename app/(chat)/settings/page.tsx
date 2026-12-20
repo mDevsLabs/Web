@@ -12,6 +12,7 @@ import {
   SettingsIcon,
   SparklesIcon,
   UserIcon,
+  Volume2Icon,
   WrenchIcon,
   ZapIcon,
 } from "@mdevs/icons";
@@ -42,6 +43,7 @@ import {
   SettingsAnchorNav,
 } from "@/components/settings/settings-anchor-nav";
 import { UsageTab } from "@/components/settings/usage-tab";
+import { VoiceTab } from "@/components/settings/voice-tab";
 import { preloadApplicationSettings } from "@/lib/settings/preload-applications";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +60,8 @@ type SettingsTab =
   | "preferences"
   | "profile"
   | "quizzly"
-  | "usage";
+  | "usage"
+  | "voice";
 
 const SETTINGS_GROUPS: {
   id: string;
@@ -83,6 +86,7 @@ const SETTINGS_GROUPS: {
     label: "IA & Automatisation",
     tabs: [
       { icon: SparklesIcon, id: "preferences", label: "Préférences IA" },
+      { icon: Volume2Icon, id: "voice", label: "Voix" },
       { icon: BotIcon, id: "agent", label: "Agent" },
       { icon: SparklesIcon, id: "may", label: "May" },
       { icon: MonitorIcon, id: "computer", label: "Machine virtuelle" },
@@ -300,6 +304,8 @@ function SettingsPageInner() {
           { id: "quizzly-audio", label: "Sons & Rythme" },
           { id: "quizzly-quetes", label: "Série & Rappels" },
         ];
+      case "voice":
+        return [{ id: "voice-settings", label: "Voix & Appel" }];
       case "memory":
         return [
           { id: "memory-card", label: "Ma mémoire" },
@@ -441,6 +447,8 @@ function SettingsPageInner() {
             <ProfileTab />
           ) : activeTab === "preferences" ? (
             <PreferencesTab />
+          ) : activeTab === "voice" ? (
+            <VoiceTab />
           ) : activeTab === "applications" ? (
             <ApplicationsTab />
           ) : activeTab === "quizzly" ? (

@@ -51,12 +51,12 @@ Chaque quartier de Blackowl a son **ambiance**, sa **palette**, ses **particules
 
 | Quartier | Ambiance | Danger | Faction |
 |:---|:---|:---:|:---|
-| **Owl** | Centre métropolitain | ★☆☆ | Sentinelles d'Owl |
-| **Sylva** | Végétal, canopée | ★☆☆ | Rôdeurs de la Canopée |
-| **Port-Aigue** | Portuaire, embruns | ★☆☆ | Corsaires d'Aigue |
-| **Givremur** | Glacé, neige | ★★☆ | Syndicat Cryo |
-| **Apex-Chantier** | Construction cyber | ★★☆ | Mercenaires d'Apex |
-| **Braise** | En feu, braises | ★★★ | Écumeurs de Braise |
+| **Owl** | Centre métropolitain | Faible | Sentinelles d'Owl |
+| **Sylva** | Végétal, canopée | Faible | Rôdeurs de la Canopée |
+| **Port-Aigue** | Portuaire, embruns | Faible | Corsaires d'Aigue |
+| **Givremur** | Glacé, neige | Moyen | Syndicat Cryo |
+| **Apex-Chantier** | Construction cyber | Moyen | Mercenaires d'Apex |
+| **Braise** | En feu, braises | Élevé | Écumeurs de Braise |
 
 Au-delà des six quartiers, l'extension périphérique ajoute **quatre biomes** complets, chacun avec son relief, sa faune et ses activités :
 
@@ -129,7 +129,7 @@ La progression de BlackWorld 2.0 repose sur une **monnaie propre, la BW** (Black
 - **BlackWorld Pass mensuel** : 50 paliers à 150 BW, une récompense et un boost par palier, remis à zéro chaque mois.
 - **Arsenal** : chaque arme dispose de **200 niveaux de maîtrise**, d'accessoires déblocables et de rangs de **puissance**.
 
-La **progression reste locale** (dans le `localStorage` de l'appareil, avec export/import JSON) : seuls les **réglages** sont partagés par compte. Blackline a **volontairement retiré** la synchronisation en ligne — les sauvegardes d'un jeu solo local ne relèvent pas d'une économie serveur anti-triche.
+La **progression reste locale** (avec export/import JSON) : seuls les **réglages** sont partagés par compte. La synchronisation en ligne n'est pas proposée pour ce jeu solo.
 
 ---
 

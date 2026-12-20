@@ -104,7 +104,7 @@ export default function PluginsPanel({
   const handleUninstall = async (plugin: PluginCatalogEntry) => {
     if (
       !(await confirmInApp(
-        `Désinstaller ${plugin.name} ? Cette action est définitive sur cet appareil.`
+        `Désinstaller ${plugin.name} ? Cette action est définitive.`
       ))
     ) {
       return;

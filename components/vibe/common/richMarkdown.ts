@@ -27,6 +27,7 @@ import { renderToString as renderKatex } from "katex";
 import type { StateInline, Token } from "markdown-it";
 import MarkdownIt from "markdown-it";
 import markPlugin from "markdown-it-mark";
+import { registerTrustedKatexHtml } from "@/components/vibe/common/richSanitizer";
 import { escapeHtml } from "@/components/vibe/common/richTextUtils";
 
 hljs.registerLanguage("javascript", javascript);
@@ -119,7 +120,10 @@ function vibeMathRule(state: StateInline, silent: boolean): boolean {
       html = "";
     }
     if (!html) return false;
-    state.push("vibe_math", "", 0).content = html;
+    // M-46 : le HTML émis par KaTeX est isolé sous un jeton éphémère non
+    // devinable afin que `sanitizeRichHtml` bloque `position/top/left/...`
+    // sur tout HTML utilisateur — même encapsulé dans `<span class="katex">`.
+    state.push("vibe_math", "", 0).content = registerTrustedKatexHtml(html);
   }
   state.pos = end + delim;
   return true;

@@ -116,7 +116,7 @@ describe("Phase 9 — Panne VM, charge simulée et documentation d'exploitation"
 
     expect(runbook).toContain("update-runtime.sh");
     expect(runbook).toContain("rollback");
-    expect(privacy).toContain("environnement de travail isolé dans le cloud");
+    expect(privacy).toContain("environnement de travail isolé et sécurisé");
     expect(privacy).toContain("1 Go");
     expect(privacy).not.toContain("Instabox");
     expect(terms).toContain("environnements cloud isolés");

@@ -43,7 +43,7 @@ export function useSiteSearch(
         const res = await fetch(`/api/site/search?${params.toString()}`, {
           signal: controller.signal,
         });
-        if (!res.ok) throw new Error("search failed");
+        if (!res.ok) throw new Error("Échec de la recherche");
         const json = await res.json();
         setResults(Array.isArray(json.results) ? json.results : []);
         setResolvedQuery(trimmed);

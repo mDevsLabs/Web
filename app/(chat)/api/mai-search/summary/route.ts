@@ -43,7 +43,7 @@ import {
   wrapUntrustedContent,
 } from "@/lib/security/untrusted-content";
 
-export const maxDuration = 300;
+export const maxDuration = 120;
 
 const EMPTY_SUMMARY =
   "Les résultats ne contiennent aucune source à synthétiser.";

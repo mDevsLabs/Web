@@ -78,7 +78,7 @@ describe("Politique de maintenance — exemptions strictes", () => {
 
   it("définit le message d'erreur 503 exact demandé par l'utilisateur", () => {
     expect(MESSAGE_MAINTENANCE_API).toBe(
-      "Une maintenance de nos serveurs est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite."
+      "Une maintenance est en cours. Nous faisons tout notre possible pour rétablir les services au plus vite."
     );
   });
 });

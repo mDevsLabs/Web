@@ -53,8 +53,8 @@ export function HighlightedText({
           <mark
             className={
               isCurrent
-                ? "bg-yellow-400 text-black rounded px-0.5"
-                : "bg-yellow-200 dark:bg-yellow-800 rounded px-0.5"
+                ? "bg-warning text-warning-foreground rounded px-0.5"
+                : "bg-warning/25 text-foreground rounded px-0.5"
             }
             key={i}
           >

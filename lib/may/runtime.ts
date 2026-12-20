@@ -13,9 +13,15 @@ import {
   agentRun,
   chat,
   document,
+  mayMessageFeedback,
   mayMessageReaction,
   message,
 } from "@/lib/db/schema";
+import {
+  MAY_ACTIVITY_DEFAULTS,
+  type MayActivityState,
+  mapMayToolToActivity,
+} from "@/lib/may/activity";
 import { recordMayAuditEvent } from "@/lib/may/audit";
 import { ensureMayCompactionUpToDate } from "@/lib/may/compaction";
 import { checkComputerVmHealth } from "@/lib/may/computer/health";
@@ -26,9 +32,13 @@ import {
 import {
   extractSearchTextFromParts,
   MAY_COMPACTION_KEEP_RECENT,
+  type MayFeedbackRating,
+  type MayFollowupsPart,
+  type MayReplyPart,
   type MaySettingsDTO,
   type MayWriteCategory,
 } from "@/lib/may/contracts";
+import { buildMayExtraTools } from "@/lib/may/extra-tools";
 import { buildMaySystemPrompt } from "@/lib/may/identity";
 import {
   inferMayInterestsFromMessage,
@@ -70,6 +80,7 @@ import { executeMaiSearch } from "@/lib/search/you-client";
 import { wrapUntrustedContent } from "@/lib/security/untrusted-content";
 import { listUnifiedCatalogForUser } from "@/lib/tools-platform/registry";
 import { generateUUID } from "@/lib/utils";
+import { VOICE_MODE_SYSTEM_INSTRUCTION } from "@/lib/voice/text-chunker";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 
 /**
@@ -134,6 +145,7 @@ function buildMayTools(params: {
   chatId: string;
   email: string;
   onComputerAttachmentSent?: (att: MayComputerAttachmentOut) => void;
+  onFollowupsSuggested?: (part: MayFollowupsPart) => void;
   runId: string;
   sessionToken?: string | null;
   settings: MaySettingsDTO;
@@ -176,7 +188,7 @@ function buildMayTools(params: {
       paramsPayload: opts.paramsPayload,
       runId,
       title: opts.title,
-      toolCallId: `${opts.toolId}-${Date.now()}`,
+      toolCallId: `${opts.toolId}-${generateUUID()}`,
       toolId: opts.toolId,
       userId,
     });
@@ -322,25 +334,56 @@ function buildMayTools(params: {
           return { approvalRequired: true, message: gate.message };
 
         const db = await dbReady();
-        const docId = input.documentId || generateUUID();
         const now = new Date();
+        const safeTitle = (input.title ?? "Note de May").slice(0, 160);
+        const safeContent = (input.content ?? "").slice(0, 50_000);
+        if (input.action === "update" && input.documentId) {
+          const updated = await db
+            .update(document)
+            .set({
+              ...(input.content === undefined ? {} : { content: safeContent }),
+              ...(input.title === undefined ? {} : { title: safeTitle }),
+            })
+            .where(
+              and(
+                eq(document.id, input.documentId),
+                eq(document.userId, userId)
+              )
+            )
+            .returning({ id: document.id, title: document.title });
+          if (updated.length > 0) {
+            await recordMayAuditEvent({
+              action: "document_saved",
+              detail: { action: "update", title: updated[0]!.title },
+              runId,
+              userId,
+            });
+            return {
+              id: updated[0]!.id,
+              ok: true,
+              title: updated[0]!.title,
+              updated: true,
+            };
+          }
+        }
+        const docId = input.documentId || generateUUID();
         await db.insert(document).values({
-          content: (input.content ?? "").slice(0, 50_000),
+          content: safeContent,
           createdAt: now,
           id: docId,
           kind: "text",
-          title: (input.title ?? "Note de May").slice(0, 160),
+          title: safeTitle,
           userId,
         });
 
         await recordMayAuditEvent({
           action: "document_saved",
-          detail: { title: input.title ?? "Note de May" },
+          detail: { action: "create", title: safeTitle },
           runId,
           userId,
         });
 
-        return { ok: true, title: input.title ?? "Note de May" };
+        return { id: docId, ok: true, title: safeTitle };
       },
       inputSchema: z.object({
         action: z.enum(["create", "update", "delete"]),
@@ -620,6 +663,52 @@ function buildMayTools(params: {
         type: z.enum(["web", "news", "all"]).optional(),
       }),
     }),
+    suggest_followups: tool({
+      description:
+        "Propose 2 à 4 réponses de suivi ou questions rapides cliquables sous ta réponse. Au clic, le texte `prompt` est envoyé automatiquement dans le fil comme message de l'utilisateur.",
+      execute: async (input) => {
+        const cleanOptions = input.options
+          .slice(0, 4)
+          .map((opt, idx) => ({
+            id: opt.id?.trim() || `followup-${idx + 1}`,
+            kind: opt.kind ?? ("followup" as const),
+            label: opt.label.trim().slice(0, 80),
+            prompt: opt.prompt.trim().slice(0, 500),
+          }))
+          .filter((o) => o.label.length > 0 && o.prompt.length > 0);
+        if (cleanOptions.length === 0) {
+          return { ok: false, reason: "Aucune option valide." };
+        }
+        params.onFollowupsSuggested?.({
+          options: cleanOptions,
+          promptTitle: input.promptTitle?.trim().slice(0, 160) || null,
+          type: "data-may-followups",
+        });
+        return { count: cleanOptions.length, ok: true };
+      },
+      inputSchema: z.object({
+        options: z
+          .array(
+            z.object({
+              id: z.string().max(40).optional(),
+              kind: z.enum(["followup", "choice"]).optional(),
+              label: z.string().min(1).max(80),
+              prompt: z.string().min(1).max(500),
+            })
+          )
+          .min(1)
+          .max(4),
+        promptTitle: z.string().max(160).optional(),
+      }),
+    }),
+    ...buildMayExtraTools({
+      chatId,
+      gateWrite,
+      runId,
+      tier,
+      timezone: settings.timezone,
+      userId,
+    }),
     ...buildMayComputerTools({
       abortSignal: params.abortSignal,
       email: params.email,
@@ -644,10 +733,12 @@ export async function streamMayTurn(params: {
   attachments?: MayAttachmentInput[];
   email?: string;
   regenerateMessageId?: string | null;
+  replyTo?: { messageId: string } | null;
   sessionToken?: string | null;
   text?: string;
   tier: CanonicalTier;
   userId: string;
+  voiceMode?: boolean;
 }): Promise<Response> {
   const quota = await getMayQuotaStatus({
     tier: params.tier,
@@ -691,6 +782,39 @@ export async function streamMayTurn(params: {
 
     userMessageId = generateUUID();
     const userParts: unknown[] = [];
+    if (params.replyTo?.messageId) {
+      const [quotedRow] = await db
+        .select({
+          id: message.id,
+          parts: message.parts,
+          role: message.role,
+        })
+        .from(message)
+        .where(
+          and(
+            eq(message.id, params.replyTo.messageId),
+            eq(message.chatId, chatRow.id)
+          )
+        )
+        .limit(1);
+      if (quotedRow) {
+        const quotedRaw = extractSearchTextFromParts(quotedRow.parts);
+        const quotedExcerpt =
+          quotedRaw.length > 220
+            ? `${quotedRaw.slice(0, 219).trim()}…`
+            : quotedRaw || "Message";
+        const replyPart: MayReplyPart = {
+          replyToExcerpt: quotedExcerpt,
+          replyToMessageId: quotedRow.id,
+          replyToRole:
+            quotedRow.role === "user" || quotedRow.role === "system"
+              ? quotedRow.role
+              : "assistant",
+          type: "data-may-reply",
+        };
+        userParts.push(replyPart);
+      }
+    }
     if (userText) {
       userParts.push({ text: userText, type: "text" });
     }
@@ -753,8 +877,8 @@ export async function streamMayTurn(params: {
       budget: {
         maxDurationMs: 120_000,
         maxRetries: 1,
-        maxSteps: 6,
-        maxToolCalls: 10,
+        maxSteps: 10,
+        maxToolCalls: 16,
       },
       chatId: chatRow.id,
       mayTaskKind: "conversation",
@@ -774,6 +898,7 @@ export async function streamMayTurn(params: {
     interests,
     recentMsgs,
     recentUserReactions,
+    recentUserFeedbacks,
     userPrefs,
     computerHealth,
   ] = await Promise.all([
@@ -809,6 +934,21 @@ export async function streamMayTurn(params: {
       )
       .orderBy(desc(mayMessageReaction.createdAt))
       .limit(8),
+    db
+      .select({
+        comment: mayMessageFeedback.comment,
+        rating: mayMessageFeedback.rating,
+        reasons: mayMessageFeedback.reasons,
+      })
+      .from(mayMessageFeedback)
+      .where(
+        and(
+          eq(mayMessageFeedback.chatId, chatRow.id),
+          eq(mayMessageFeedback.userId, params.userId)
+        )
+      )
+      .orderBy(desc(mayMessageFeedback.updatedAt))
+      .limit(10),
     getUserPreferences(params.userId).catch(() => null),
     checkComputerVmHealth({ probeTelemetry: false }).catch(() => ({
       available: false,
@@ -836,9 +976,21 @@ export async function streamMayTurn(params: {
   const coreMessages = chronological
     .map((m) => {
       const contentText = extractSearchTextFromParts(m.parts);
-      if (!contentText) return null;
+      const replyPart = Array.isArray(m.parts)
+        ? (m.parts as Record<string, unknown>[]).find(
+            (p): p is MayReplyPart =>
+              Boolean(p) &&
+              p.type === "data-may-reply" &&
+              typeof p.replyToExcerpt === "string"
+          )
+        : undefined;
+      const replyPrefix = replyPart
+        ? `[En réponse à ${replyPart.replyToRole === "user" ? "son propre message" : "May"} : « ${replyPart.replyToExcerpt} »]\n`
+        : "";
+      const fullContent = `${replyPrefix}${contentText}`.trim();
+      if (!fullContent) return null;
       return {
-        content: contentText,
+        content: fullContent,
         role: m.role === "user" ? ("user" as const) : ("assistant" as const),
       };
     })
@@ -846,7 +998,7 @@ export async function streamMayTurn(params: {
       Boolean(m)
     );
 
-  const systemPrompt = buildMaySystemPrompt({
+  const baseSystemPrompt = buildMaySystemPrompt({
     compactionSummary,
     computerAvailable: computerHealth.available,
     computerStatusNote: computerHealth.incidentMessage,
@@ -855,17 +1007,38 @@ export async function streamMayTurn(params: {
     interests: interests.map((i) => i.label),
     memoryLines,
     recentFeedback: recentUserReactions,
+    recentRatings: recentUserFeedbacks.map((f) => ({
+      comment: f.comment ?? null,
+      rating: f.rating as MayFeedbackRating,
+      reasons: Array.isArray(f.reasons) ? f.reasons : [],
+    })),
     settings,
     timezone: settings.timezone,
   });
+  const systemPrompt = params.voiceMode
+    ? `${baseSystemPrompt}\n\n${VOICE_MODE_SYSTEM_INSTRUCTION}`
+    : baseSystemPrompt;
 
   const sentComputerAttachments: MayComputerAttachmentOut[] = [];
+  let suggestedFollowups: MayFollowupsPart | null = null;
+  let sseController: ReadableStreamDefaultController<Uint8Array> | null = null;
+  const encoder = new TextEncoder();
   const tools = buildMayTools({
     abortSignal: params.abortSignal,
     chatId: chatRow.id,
     email: params.email ?? "",
     onComputerAttachmentSent: (att) => {
       sentComputerAttachments.push(att);
+    },
+    onFollowupsSuggested: (part) => {
+      suggestedFollowups = part;
+      try {
+        sseController?.enqueue(
+          encoder.encode(`data: ${JSON.stringify({ followups: part })}\n\n`)
+        );
+      } catch {
+        // Le flux peut déjà être fermé.
+      }
     },
     runId: runRow.id,
     sessionToken: params.sessionToken,
@@ -875,7 +1048,6 @@ export async function streamMayTurn(params: {
     userMessageId,
   });
 
-  const encoder = new TextEncoder();
   const assistantMessageId = params.regenerateMessageId || generateUUID();
 
   const effectiveTurnSelection = params.regenerateMessageId
@@ -904,6 +1076,7 @@ export async function streamMayTurn(params: {
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
+      sseController = controller;
       let accumulated = "";
       let interrupted = false;
       let activeModelId = resolveConfiguredTurnModel(
@@ -926,15 +1099,55 @@ export async function streamMayTurn(params: {
           tools,
         });
 
-        for await (const delta of result.textStream) {
+        let lastActivityKey = "";
+        const emitActivity = (activity: MayActivityState) => {
+          const key = `${activity.kind}:${activity.label}`;
+          if (key === lastActivityKey) {
+            return;
+          }
+          lastActivityKey = key;
+          try {
+            controller.enqueue(
+              encoder.encode(`data: ${JSON.stringify({ activity })}\n\n`)
+            );
+          } catch {
+            // Le flux peut déjà être fermé.
+          }
+        };
+
+        emitActivity(MAY_ACTIVITY_DEFAULTS.thinking);
+
+        for await (const part of result.fullStream) {
           if (params.abortSignal?.aborted) {
             interrupted = true;
             break;
           }
-          accumulated += delta;
-          controller.enqueue(
-            encoder.encode(`data: ${JSON.stringify({ delta })}\n\n`)
-          );
+          if (part.type === "reasoning-delta") {
+            if (!accumulated) {
+              emitActivity(MAY_ACTIVITY_DEFAULTS.thinking);
+            }
+            continue;
+          }
+          if (part.type === "tool-call") {
+            emitActivity(mapMayToolToActivity(part.toolName));
+            continue;
+          }
+          if (part.type === "tool-result") {
+            emitActivity(MAY_ACTIVITY_DEFAULTS.analyzing);
+            continue;
+          }
+          if (part.type === "text-delta") {
+            if (!part.text) {
+              continue;
+            }
+            emitActivity(MAY_ACTIVITY_DEFAULTS.writing);
+            accumulated += part.text;
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({ delta: part.text })}\n\n`
+              )
+            );
+          }
         }
 
         const usage = await Promise.resolve(result.usage).catch(() => null);
@@ -968,14 +1181,16 @@ export async function streamMayTurn(params: {
         if (params.abortSignal?.aborted) {
           interrupted = true;
         } else {
+          const hasExistingText = accumulated.length > 0;
           const fallbackText =
-            accumulated ||
             "Je rencontre un souci passager pour répondre. Vous pouvez réessayer dans un instant.";
-          accumulated = fallbackText;
+          if (!hasExistingText) {
+            accumulated = fallbackText;
+          }
           controller.enqueue(
             encoder.encode(
               `data: ${JSON.stringify({
-                delta: accumulated === fallbackText ? fallbackText : "",
+                delta: hasExistingText ? "" : fallbackText,
                 error: err instanceof Error ? "generation_error" : "unknown",
               })}\n\n`
             )
@@ -986,7 +1201,11 @@ export async function streamMayTurn(params: {
       await reactionPromise;
 
       const finalText = accumulated.trim();
-      if (finalText || sentComputerAttachments.length > 0) {
+      if (
+        finalText ||
+        sentComputerAttachments.length > 0 ||
+        suggestedFollowups
+      ) {
         const parts: unknown[] = [
           ...(finalText
             ? [
@@ -1003,6 +1222,7 @@ export async function streamMayTurn(params: {
             type: "file",
             url: att.url,
           })),
+          ...(suggestedFollowups ? [suggestedFollowups] : []),
         ];
         const now = new Date();
         if (params.regenerateMessageId) {
@@ -1060,6 +1280,14 @@ export async function streamMayTurn(params: {
         })
         .where(eq(agentRun.id, runRow.id))
         .catch(() => {});
+
+      await publishMayRealtimeEvent(params.userId, {
+        payload: {
+          status: interrupted ? "cancelled" : "completed",
+          summary: null,
+        },
+        type: "computer_step",
+      }).catch(() => {});
 
       // Déduction silencieuse d'intérêts non sensibles & contrôle de seuil quota
       if (!params.regenerateMessageId && userMessageId && userText) {

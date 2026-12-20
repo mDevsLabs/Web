@@ -17,7 +17,7 @@ import { useTerminalDimensions } from "../util/terminal-dimensions"
 import { For, Match, Show, Switch, createEffect, createMemo, createSignal } from "solid-js"
 import {
   createPermissionBodyState,
-  permissionAlwaysLines,
+  permissionAlwaysSections,
   permissionCancel,
   permissionEscape,
   permissionHover,
@@ -496,15 +496,46 @@ export function RunPermissionBody(props: {
                 </box>
               </Match>
               <Match when={true}>
-                <box width="100%" flexDirection="column" flexShrink={0} gap={compact() ? 0 : 1}>
-                  <For each={permissionAlwaysLines(props.request)}>
-                    {(line) => (
-                      <text width="100%" fg={props.theme.text} wrapMode="word" flexShrink={0}>
-                        {line}
-                      </text>
-                    )}
-                  </For>
-                </box>
+                {(() => {
+                  const cmdText =
+                    props.request.action === "shell"
+                      ? info()
+                          .lines.join("; ")
+                          .replace(/^\$\s*/, "")
+                      : undefined
+                  const sections = permissionAlwaysSections({
+                    action: props.request.action,
+                    save: props.request.save,
+                    command: cmdText,
+                  })
+                  return (
+                    <box width="100%" flexDirection="column" flexShrink={0} gap={compact() ? 0 : 1}>
+                      <Show when={info().lines.length > 0}>
+                        <box width="100%" flexDirection="column" flexShrink={0} gap={0}>
+                          <For each={info().lines}>
+                            {(line) => (
+                              <text width="100%" fg={props.theme.text} wrapMode="word" flexShrink={0}>
+                                {line}
+                              </text>
+                            )}
+                          </For>
+                        </box>
+                      </Show>
+                      <box width="100%" flexDirection="column" flexShrink={0} gap={0}>
+                        <text width="100%" fg={props.theme.muted} wrapMode="word" flexShrink={0}>
+                          {sections.heading}
+                        </text>
+                        <For each={sections.patterns}>
+                          {(pattern) => (
+                            <text width="100%" fg={props.theme.text} wrapMode="word" flexShrink={0}>
+                              {`- ${pattern}`}
+                            </text>
+                          )}
+                        </For>
+                      </box>
+                    </box>
+                  )
+                })()}
               </Match>
             </Switch>
           </scrollbox>

@@ -13,6 +13,8 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 import {
+  MAY_COMPUTER_ACTIVE_SURFACES,
+  MAY_COMPUTER_CONTROL_OWNERS,
   MAY_COMPUTER_FILE_ORIGINS,
   MAY_COMPUTER_INCIDENT_KINDS,
   MAY_COMPUTER_INCIDENT_STATUSES,
@@ -20,6 +22,8 @@ import {
   MAY_COMPUTER_QUEUE_STATUSES,
   MAY_COMPUTER_SCAN_STATUSES,
   MAY_COMPUTER_SESSION_STATUSES,
+  MAY_COMPUTER_VIEWPORT_HEIGHT,
+  MAY_COMPUTER_VIEWPORT_WIDTH,
   MAY_COMPUTER_WORKSPACE_QUOTA_BYTES,
   MAY_COMPUTER_WORKSPACE_STATUSES,
 } from "@/lib/may/computer/constants";
@@ -129,16 +133,35 @@ export type MayComputerFile = InferSelectModel<typeof mayComputerFile>;
 export const mayComputerSession = pgTable(
   "MayComputerSession",
   {
+    activeSurface: varchar("activeSurface", {
+      enum: MAY_COMPUTER_ACTIVE_SURFACES,
+      length: 16,
+    })
+      .notNull()
+      .default("none"),
     containerName: varchar("containerName", { length: 120 }),
+    controlChangedAt: timestamp("controlChangedAt", { withTimezone: true }),
+    controlOwner: varchar("controlOwner", {
+      enum: MAY_COMPUTER_CONTROL_OWNERS,
+      length: 16,
+    })
+      .notNull()
+      .default("ai"),
+    controlPauseReason: text("controlPauseReason"),
     createdAt: timestamp("createdAt", { withTimezone: true })
       .notNull()
       .defaultNow(),
+    currentActionFr: varchar("currentActionFr", { length: 240 }),
+    currentSite: varchar("currentSite", { length: 160 }),
+    currentTitle: varchar("currentTitle", { length: 240 }),
+    currentUrl: text("currentUrl"),
     endReason: varchar("endReason", { length: 64 }),
     endedAt: timestamp("endedAt", { withTimezone: true }),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
     lastActivityAt: timestamp("lastActivityAt", { withTimezone: true })
       .notNull()
       .defaultNow(),
+    lastScreenAt: timestamp("lastScreenAt", { withTimezone: true }),
     runId: uuid("runId"),
     startedAt: timestamp("startedAt", { withTimezone: true }),
     status: varchar("status", {
@@ -151,6 +174,12 @@ export const mayComputerSession = pgTable(
       .notNull()
       .defaultNow(),
     userId: text("userId").notNull(),
+    viewportHeight: integer("viewportHeight")
+      .notNull()
+      .default(MAY_COMPUTER_VIEWPORT_HEIGHT),
+    viewportWidth: integer("viewportWidth")
+      .notNull()
+      .default(MAY_COMPUTER_VIEWPORT_WIDTH),
   },
   (table) => ({
     statusActivityIdx: index("MayComputerSession_status_lastActivityAt_idx").on(

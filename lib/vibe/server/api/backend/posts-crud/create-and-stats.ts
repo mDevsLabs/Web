@@ -567,7 +567,7 @@ export function registerPostCrudCoreRoutes(registerMulti: RegisterMultiFn) {
       );
     } catch (err: any) {
       console.error("[Vibe API] Error creating post:", err);
-      return c.json({ error: "Erreur serveur lors de la publication." }, 500);
+      return c.json({ error: "La publication a échoué. Réessayez." }, 500);
     }
   };
 

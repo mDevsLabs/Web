@@ -405,6 +405,7 @@ export async function POST(request: Request) {
       reasoningEffort: resolvedReasoning.effort,
       reasoningSink,
       reasoningSupported,
+      voiceMode: body.voiceMode === true,
     });
     quotaHandedOffToStream = true;
 

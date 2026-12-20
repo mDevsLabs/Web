@@ -92,8 +92,10 @@ export function resize(this:Game){
   if(sizeChanged){
     this.renderer.setPixelRatio(target.ratio);this.renderer.setSize(w,h,false);
     if(!this.lowSpec){
+      const safeTargetW=Math.max(1,w);
+      const safeTargetH=Math.max(1,h);
       comp._pixelRatio=target.ratio;
-      this.composer.setSize(w,h);
+      this.composer.setSize(safeTargetW,safeTargetH);
       resizeAmbientOcclusion(this);
     }
   }

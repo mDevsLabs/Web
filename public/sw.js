@@ -55,8 +55,10 @@ self.addEventListener("install", (event) => {
     caches
       .open(STATIC_CACHE)
       .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
       .catch(() => undefined)
+      // Toujours activer le SW même si le précache transitoire échoue (evite
+      // un SW bloqué en `waiting` sur iOS qui empêcherait Web Push).
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -138,28 +140,29 @@ self.addEventListener("fetch", (event) => {
 });
 
 // Réception des notifications Web Push (Lot B2).
+// Sur iOS/WebKit, chaque événement `push` DOIT appeler `showNotification`
+// dans `event.waitUntil`, sinon le fournisseur révoque la souscription.
 self.addEventListener("push", (event) => {
-  if (!event.data) {
-    return;
-  }
   let payload = { body: "", link: "/", title: "mAI" };
-  try {
-    const parsed = event.data.json();
-    payload = {
-      body: typeof parsed.body === "string" ? parsed.body.slice(0, 240) : "",
-      link:
-        typeof parsed.link === "string" &&
-        parsed.link.startsWith("/") &&
-        !parsed.link.startsWith("//")
-          ? parsed.link
-          : "/",
-      title:
-        typeof parsed.title === "string" && parsed.title.trim()
-          ? parsed.title.slice(0, 120)
-          : "mAI",
-    };
-  } catch {
-    payload.body = event.data.text().slice(0, 240);
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      payload = {
+        body: typeof parsed.body === "string" ? parsed.body.slice(0, 240) : "",
+        link:
+          typeof parsed.link === "string" &&
+          parsed.link.startsWith("/") &&
+          !parsed.link.startsWith("//")
+            ? parsed.link
+            : "/",
+        title:
+          typeof parsed.title === "string" && parsed.title.trim()
+            ? parsed.title.slice(0, 120)
+            : "mAI",
+      };
+    } catch {
+      payload.body = event.data.text().slice(0, 240);
+    }
   }
 
   event.waitUntil(

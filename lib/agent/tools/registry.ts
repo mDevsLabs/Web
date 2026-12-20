@@ -4,6 +4,7 @@ import { AGENT_TOOL_CATALOG } from "@/lib/agent/tools/catalog";
 import { toRegisteredTool } from "@/lib/agent/tools/define-tool";
 import { askUserTool } from "@/lib/agent/tools/internal/ask-user";
 import { attachToProjectTool } from "@/lib/agent/tools/internal/attach-to-project";
+import { calculatorTool } from "@/lib/agent/tools/internal/calculator";
 import { codeExecutionTool } from "@/lib/agent/tools/internal/code-execution";
 import {
   computerBrowserClickTool,
@@ -19,15 +20,21 @@ import {
   computerFileWriteTool,
   computerTerminalExecTool,
 } from "@/lib/agent/tools/internal/computer";
+import { convertUnitsTool } from "@/lib/agent/tools/internal/convert-units";
 import { createArtifactTool } from "@/lib/agent/tools/internal/create-artifact";
+import { dateTimeTool } from "@/lib/agent/tools/internal/date-time";
 import { exportDeliverableTool } from "@/lib/agent/tools/internal/export-deliverable";
+import { fetchRssTool } from "@/lib/agent/tools/internal/fetch-rss";
 import { generateAudioTool } from "@/lib/agent/tools/internal/generate-audio";
 import { generateImageTool } from "@/lib/agent/tools/internal/generate-image";
 import { manageMemoryTool } from "@/lib/agent/tools/internal/manage-memory";
 import { readFileTool } from "@/lib/agent/tools/internal/read-file";
 import { readUrlTool } from "@/lib/agent/tools/internal/read-url";
 import { searchWebTool } from "@/lib/agent/tools/internal/search-web";
+import { searchWorkspaceTool } from "@/lib/agent/tools/internal/search-workspace";
+import { suggestFollowupsTool } from "@/lib/agent/tools/internal/suggest-followups";
 import { tasksTool } from "@/lib/agent/tools/internal/tasks";
+import { textStatsTool } from "@/lib/agent/tools/internal/text-stats";
 import type { AgentTool, RegisteredAgentTool } from "@/lib/agent/types";
 
 // Registre centralisé des outils Agent. Ajouter une capacité se limite à
@@ -70,6 +77,13 @@ export function registerBuiltinAgentTools(): void {
   registerAgentTool(computerFileSendToThreadTool);
   registerAgentTool(computerEraseWorkspaceTool);
   registerAgentTool(tasksTool);
+  registerAgentTool(calculatorTool);
+  registerAgentTool(dateTimeTool);
+  registerAgentTool(convertUnitsTool);
+  registerAgentTool(textStatsTool);
+  registerAgentTool(fetchRssTool);
+  registerAgentTool(searchWorkspaceTool);
+  registerAgentTool(suggestFollowupsTool);
   registerAgentTool(generateImageTool);
   registerAgentTool(generateAudioTool);
   registerAgentTool(manageMemoryTool);

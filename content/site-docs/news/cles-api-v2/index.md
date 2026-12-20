@@ -24,7 +24,7 @@ mai-[free|plus|pro|max]-XXXXX-XXXXXXXX
 - La clé est générée **automatiquement** par le système au moment de la création dans la console.
 - Elle est **exposée en clair une unique fois** à l\'utilisateur, au moment de sa génération.
 - Le secret complet est **exposé une seule fois** ; les listes et consoles d’usage ne reçoivent ensuite que son préfixe public.
-- Les opérations autorisées résolvent la clé **côté serveur** après vérification de la session, du propriétaire et de l’état de la clé.
+- Les opérations autorisées vérifient la clé après contrôle de la session, du propriétaire et de l’état de la clé.
 
 ---
 

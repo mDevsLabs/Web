@@ -94,6 +94,7 @@ describe("Phase 7 & 8 — Outils modèle, prompt système et invariants UI", () 
   it("explique l'ordinateur dans le prompt système sans révéler de fournisseur ou VM", () => {
     const prompt = buildMaySystemPrompt({
       settings: {
+        displayName: "May",
         emojiLevel: "balanced",
         frozenAt: null,
         graceEndsAt: null,

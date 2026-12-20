@@ -1,5 +1,6 @@
 import type { UseChatHelpers } from "@ai-sdk/react";
 import { formatDistance } from "date-fns";
+import { fr } from "date-fns/locale";
 import equal from "fast-deep-equal";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -312,7 +313,7 @@ function PureArtifact({
   );
 
   if (!artifactDefinition) {
-    throw new Error("Artifact definition not found!");
+    throw new Error("Définition d'artefact introuvable !");
   }
 
   useEffect(() => {
@@ -359,18 +360,18 @@ function PureArtifact({
                 {isContentDirty ? (
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <div className="size-1.5 animate-pulse rounded-full bg-warning" />
-                    Saving...
+                    Enregistrement...
                   </div>
                 ) : document ? (
                   <div className="text-xs text-muted-foreground">
-                    {`Updated ${formatDistance(new Date(document.createdAt), new Date(), { addSuffix: true })}`}
+                    {`Mis à jour ${formatDistance(new Date(document.createdAt), new Date(), { addSuffix: true, locale: fr })}`}
                   </div>
                 ) : artifact.status === "streaming" ? (
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <div className="animate-spin">
                       <LoaderIcon size={12} />
                     </div>
-                    Generating...
+                    Génération...
                   </div>
                 ) : (
                   <div className="h-3 w-24 animate-pulse rounded bg-muted-foreground/10" />

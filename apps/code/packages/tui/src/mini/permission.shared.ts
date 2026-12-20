@@ -1,5 +1,10 @@
 import type { MiniPermissionRequest, PermissionReply } from "./types"
-import { permissionAlwaysLines, permissionOptionLabel, permissionPresentation } from "../util/permission"
+import {
+  permissionAlwaysLines,
+  permissionAlwaysSections,
+  permissionOptionLabel,
+  permissionPresentation,
+} from "../util/permission"
 import { toolPath } from "./tool"
 import { monoPrefix } from "./mono"
 
@@ -74,7 +79,7 @@ export function permissionLabel(option: PermissionOption, compact = false): stri
   return permissionOptionLabel(option, compact)
 }
 
-export { permissionAlwaysLines }
+export { permissionAlwaysLines, permissionAlwaysSections }
 
 function permissionReply(
   sessionID: string,

@@ -36,7 +36,7 @@ export async function accessTokenForProvider(params: {
 }): Promise<AccessTokenOutcome> {
   if (!isEncryptionConfigured()) {
     throw new Error(
-      "Coffre non configuré (MCP_ENCRYPTION_KEY) : les intégrations externes sont indisponibles."
+      "Les intégrations externes sont momentanément indisponibles."
     );
   }
   const descriptor = getIntegrationProvider(params.provider);

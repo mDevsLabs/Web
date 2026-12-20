@@ -92,7 +92,7 @@ export default function RegisterPage() {
     try {
       res = await registerAction(formData);
     } catch {
-      toast.error("Impossible de contacter le serveur. Réessayez.");
+      toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
     } finally {
       setIsLoading(false);
@@ -127,7 +127,7 @@ export default function RegisterPage() {
         otpCode.trim()
       );
     } catch {
-      toast.error("Impossible de contacter le serveur. Réessayez.");
+      toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
     } finally {
       setIsLoading(false);
@@ -156,7 +156,7 @@ export default function RegisterPage() {
     try {
       res = await resendCodeAction(email.trim(), "register");
     } catch {
-      toast.error("Impossible de contacter le serveur. Réessayez.");
+      toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
     } finally {
       setIsLoading(false);

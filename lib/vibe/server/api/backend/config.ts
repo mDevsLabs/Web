@@ -35,9 +35,23 @@ export const BCRYPT_ROUNDS = 12;
 const MAX_VERIFICATION_ATTEMPTS = 5;
 
 // ─────────────────────────────────────────────
-// Rate limiting en mémoire (par clé : ip ou user)
+// Rate limiting en mémoire (par clé : ip ou user) — borné contre les fuites RAM
 // ─────────────────────────────────────────────
+const MAX_RATE_BUCKETS = 10_000;
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function pruneRateBuckets(now: number): void {
+  for (const [entryKey, entry] of rateBuckets) {
+    if (now >= entry.resetAt) {
+      rateBuckets.delete(entryKey);
+    }
+  }
+  while (rateBuckets.size >= MAX_RATE_BUCKETS) {
+    const oldestKey = rateBuckets.keys().next().value;
+    if (oldestKey === undefined) break;
+    rateBuckets.delete(oldestKey);
+  }
+}
 
 export function rateLimit(
   key: string,
@@ -49,6 +63,9 @@ export function rateLimit(
   // `>=` et non `>` : à l'instant exact d'expiration la fenêtre est close, et
   // la fenêtre annoncée vaut `windowMs`, pas `windowMs + 1`.
   if (!bucket || now >= bucket.resetAt) {
+    if (!bucket && rateBuckets.size >= MAX_RATE_BUCKETS) {
+      pruneRateBuckets(now);
+    }
     rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
     return true;
   }

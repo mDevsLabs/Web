@@ -65,6 +65,7 @@ export const maySettings = pgTable("MaySettings", {
   createdAt: timestamp("createdAt", { withTimezone: true })
     .notNull()
     .defaultNow(),
+  displayName: varchar("displayName", { length: 40 }),
   emojiLevel: varchar("emojiLevel", {
     enum: MAY_EMOJI_LEVELS,
     length: 20,
@@ -544,3 +545,61 @@ export const mayAuditEvent = pgTable(
 );
 
 export type MayAuditEvent = InferSelectModel<typeof mayAuditEvent>;
+
+export const mayMessageShare = pgTable(
+  "MayMessageShare",
+  {
+    chatId: uuid("chatId").notNull(),
+    createdAt: timestamp("createdAt", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    messageId: uuid("messageId").notNull(),
+    revokedAt: timestamp("revokedAt", { withTimezone: true }),
+    tokenHash: varchar("tokenHash", { length: 64 }).notNull(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    tokenHashUniqueIdx: uniqueIndex("MayMessageShare_tokenHash_key").on(
+      table.tokenHash
+    ),
+    userMessageIdx: index("MayMessageShare_userId_messageId_idx").on(
+      table.userId,
+      table.messageId
+    ),
+  })
+);
+
+export type MayMessageShare = InferSelectModel<typeof mayMessageShare>;
+
+export const mayMessageFeedback = pgTable(
+  "MayMessageFeedback",
+  {
+    chatId: uuid("chatId")
+      .notNull()
+      .references(() => chat.id, { onDelete: "cascade" }),
+    comment: text("comment"),
+    createdAt: timestamp("createdAt", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    messageId: text("messageId").notNull(),
+    rating: varchar("rating", { enum: ["good", "bad"], length: 8 }).notNull(),
+    reasons: jsonb("reasons").$type<string[]>().notNull().default([]),
+    updatedAt: timestamp("updatedAt", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    chatMessageIdx: index("MayMessageFeedback_chatId_messageId_idx").on(
+      table.chatId,
+      table.messageId
+    ),
+    userMessageUnique: uniqueIndex(
+      "MayMessageFeedback_userId_messageId_key"
+    ).on(table.userId, table.messageId),
+  })
+);
+
+export type MayMessageFeedback = InferSelectModel<typeof mayMessageFeedback>;

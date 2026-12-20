@@ -49,6 +49,19 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
       readOnly: false,
     },
   },
+  calculator: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Effectue un calcul mathématique exact (+, -, *, /, %, ^, parenthèses) sans approximation ni exécution de code arbitraire.",
+    id: "calculator",
+    name: "Calculatrice exacte",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
   code_execution: {
     availability: {
       categories: ["internal"],
@@ -260,6 +273,19 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
       readOnly: false,
     },
   },
+  convert_units: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Convertit des valeurs entre unités courantes (longueur, masse, température, données numériques, durée).",
+    id: "convert_units",
+    name: "Convertisseur d'unités",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
   create_artifact: {
     availability: {
       categories: ["artifact"],
@@ -273,6 +299,19 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     name: "Créer un livrable",
     permissions: { default: "auto", impact: "local_creation" },
   },
+  date_time: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Donne la date, l'heure exacte, la semaine ISO et convertit une date vers un autre fuseau horaire IANA.",
+    id: "date_time",
+    name: "Date et heure",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
   export_deliverable: {
     availability: {
       categories: ["artifact"],
@@ -285,6 +324,19 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     id: "export_deliverable",
     name: "Exporter un livrable",
     permissions: { default: "auto", impact: "local_creation", readOnly: false },
+  },
+  fetch_rss: {
+    availability: {
+      categories: ["web"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "web",
+    description:
+      "Lit les derniers articles d'un flux RSS ou Atom public (protégé SSRF) pour une veille ou une synthèse.",
+    id: "fetch_rss",
+    name: "Lire un flux RSS",
+    permissions: { default: "auto", impact: "read", readOnly: true },
   },
   generate_audio: {
     availability: {
@@ -368,6 +420,32 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     name: "Recherche Web",
     permissions: { default: "auto", readOnly: true },
   },
+  search_workspace: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Recherche en lecture seule dans l'espace mAI de l'utilisateur (conversations, documents/pages, projets).",
+    id: "search_workspace",
+    name: "Rechercher dans l'espace mAI",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  suggest_followups: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Propose 2 à 4 réponses de suivi ou questions cliquables qui s'envoient automatiquement lorsque l'utilisateur clique dessus.",
+    id: "suggest_followups",
+    name: "Suggestions de suivi",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
   tasks: {
     availability: {
       categories: ["internal"],
@@ -385,6 +463,19 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     id: "tasks",
     name: "Planifier les tâches",
     permissions: { default: "auto", readOnly: true },
+  },
+  text_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Calcule des statistiques précises sur un texte (mots, caractères, lignes, phrases, temps de lecture estimé).",
+    id: "text_stats",
+    name: "Statistiques de texte",
+    permissions: { default: "auto", impact: "read", readOnly: true },
   },
 };
 

@@ -29,7 +29,7 @@ export async function GET(request: Request) {
   if (!id) {
     return new ChatbotError(
       "bad_request:api",
-      "Parameter id is required."
+      "Le paramètre id est requis."
     ).toResponse();
   }
 
@@ -39,7 +39,7 @@ export async function GET(request: Request) {
   if (!format) {
     return new ChatbotError(
       "bad_request:api",
-      `Invalid format. Allowed: ${ALLOWED_FORMATS.join(", ")}.`
+      `Format invalide. Formats autorisés : ${ALLOWED_FORMATS.join(", ")}.`
     ).toResponse();
   }
 

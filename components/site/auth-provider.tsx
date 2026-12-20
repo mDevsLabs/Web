@@ -105,11 +105,31 @@ export function AuthProvider({
     let cancelled = false;
 
     async function hydrate() {
-      if (!initialUser) {
-        if (!cancelled) setLoading(false);
-        return;
-      }
       try {
+        let hasSession = Boolean(initialUser);
+        if (!hasSession) {
+          const meRes = await fetch("/api/site/v1/auth/me", {
+            cache: "no-store",
+            credentials: "same-origin",
+          });
+          if (cancelled) return;
+          if (!meRes.ok) {
+            return;
+          }
+          const meData = (await meRes.json()) as {
+            authenticated?: boolean;
+            user?: AuthUser | null;
+          };
+          if (cancelled) return;
+          if (!meData?.authenticated || !meData.user) {
+            dropSession();
+            return;
+          }
+          setUser(meData.user);
+          setAuthenticated(true);
+          hasSession = true;
+        }
+        if (!hasSession) return;
         const data = await getUsage();
         if (cancelled) return;
         applyUsage(data);

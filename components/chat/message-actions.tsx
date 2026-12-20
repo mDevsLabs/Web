@@ -1,7 +1,11 @@
 import type { UseChatHelpers } from "@ai-sdk/react";
 import {
+  CheckIcon,
+  ChevronDownIcon,
   CopyIcon,
   GitForkIcon,
+  LanguagesIcon,
+  MoreHorizontalIcon,
   PencilIcon,
   RefreshCwIcon,
   Share2Icon,
@@ -20,6 +24,10 @@ import { useActiveChat } from "@/hooks/use-active-chat";
 import { speakText, stopSpeaking } from "@/hooks/use-speech";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import type { Vote } from "@/lib/db/schema";
+import {
+  TRANSLATION_TARGETS,
+  translationTargetLabel,
+} from "@/lib/i18n/languages";
 import type { ChatMessage } from "@/lib/types";
 import { fetcher } from "@/lib/utils";
 import {
@@ -30,10 +38,14 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import {
-  MessageTranslateMenu,
   MessageTranslationBlock,
   useMessageTranslation,
 } from "./message-translation";
@@ -365,8 +377,15 @@ export function PureMessageActions({
 
   if (message.role === "user") {
     return (
-      <Actions className="-mr-0.5 justify-end opacity-100 md:opacity-0 md:transition-opacity md:duration-150 md:group-hover/message:opacity-100">
+      <Actions className="-mr-0.5 justify-end opacity-100 md:opacity-0 md:transition-opacity md:duration-150 md:group-hover/message:opacity-100 focus-within:opacity-100">
         <div className="flex items-center gap-0.5">
+          <Action
+            className="size-7 text-muted-foreground/75 hover:text-foreground"
+            onClick={handleCopy}
+            tooltip="Copier"
+          >
+            <CopyIcon className="size-4" />
+          </Action>
           {onEdit ? (
             <Action
               className="size-7 text-muted-foreground/75 hover:text-foreground"
@@ -377,54 +396,54 @@ export function PureMessageActions({
               <PencilIcon className="size-4" />
             </Action>
           ) : null}
-          <Action
-            className="size-7 text-muted-foreground/75 hover:text-foreground"
-            onClick={handleCopy}
-            tooltip="Copier"
-          >
-            <CopyIcon className="size-4" />
-          </Action>
-          <Action
-            className="size-7 text-muted-foreground/75 hover:text-foreground"
-            onClick={handleRegenerate}
-            tooltip={`Régénérer (${regenerateMode})`}
-          >
-            <RefreshCwIcon className="size-4" />
-          </Action>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                aria-label="Partager"
-                className="size-7 inline-flex items-center justify-center rounded-md text-muted-foreground/75 hover:text-foreground hover:bg-muted/40"
+                aria-label="Plus d'actions"
+                className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground/75 hover:bg-muted/40 hover:text-foreground"
                 type="button"
               >
-                <Share2Icon className="size-4" />
+                <MoreHorizontalIcon className="size-4" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem onClick={() => handleShare("copy")}>
-                Copier le texte + lien
+              <DropdownMenuItem onClick={handleRegenerate}>
+                <RefreshCwIcon className="size-4" />
+                <span>Régénérer ({regenerateMode})</span>
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleShare("x")}>
-                Partager sur X
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleShare("facebook")}>
-                Facebook
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleShare("linkedin")}>
-                LinkedIn
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleShare("whatsapp")}>
-                WhatsApp
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleShare("telegram")}>
-                Telegram
-              </DropdownMenuItem>
-              {(navigator as any).share && (
-                <DropdownMenuItem onClick={() => handleShare("native")}>
-                  Partage natif
-                </DropdownMenuItem>
-              )}
+              <DropdownMenuSeparator />
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                  <Share2Icon className="size-4" />
+                  <span>Partager</span>
+                </DropdownMenuSubTrigger>
+                <DropdownMenuSubContent className="w-48">
+                  <DropdownMenuItem onClick={() => handleShare("copy")}>
+                    Copier le texte + lien
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleShare("x")}>
+                    Partager sur X
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleShare("facebook")}>
+                    Facebook
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleShare("linkedin")}>
+                    LinkedIn
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleShare("whatsapp")}>
+                    WhatsApp
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleShare("telegram")}>
+                    Telegram
+                  </DropdownMenuItem>
+                  {typeof navigator !== "undefined" &&
+                    Boolean((navigator as { share?: unknown }).share) && (
+                      <DropdownMenuItem onClick={() => handleShare("native")}>
+                        Partage natif
+                      </DropdownMenuItem>
+                    )}
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -434,7 +453,7 @@ export function PureMessageActions({
 
   return (
     <div className="flex flex-col gap-2">
-      <Actions className="-ml-0.5 opacity-100 md:opacity-0 md:transition-opacity md:duration-150 md:group-hover/message:opacity-100">
+      <Actions className="-ml-0.5 opacity-100 md:opacity-0 md:transition-opacity md:duration-150 md:group-hover/message:opacity-100 focus-within:opacity-100">
         <Action
           className="size-7 text-muted-foreground/75 hover:text-foreground"
           onClick={handleCopy}
@@ -451,96 +470,151 @@ export function PureMessageActions({
           <RefreshCwIcon className="size-4" />
         </Action>
 
-        <MessageTranslateMenu
-          defaultTarget={defaultTarget}
-          isPending={translation.isPending}
-          onSelect={translate}
-        />
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              aria-label="Donner son avis"
+              className={`inline-flex h-7 items-center gap-0.5 rounded-md px-1.5 text-xs hover:bg-muted/40 ${
+                vote?.isUpvoted
+                  ? "text-success"
+                  : vote && !vote.isUpvoted
+                    ? "text-destructive"
+                    : "text-muted-foreground/75 hover:text-foreground"
+              }`}
+              title="Avis"
+              type="button"
+            >
+              {vote && !vote.isUpvoted ? (
+                <ThumbsDownIcon className="size-3.5" />
+              ) : (
+                <ThumbsUpIcon className="size-3.5" />
+              )}
+              <ChevronDownIcon className="size-3 opacity-70" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-48">
+            <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
+              Évaluer cette réponse
+            </DropdownMenuLabel>
+            <DropdownMenuItem
+              data-testid="message-upvote"
+              disabled={vote?.isUpvoted}
+              onClick={handleUpvote}
+            >
+              <ThumbsUpIcon className="size-4 text-success" />
+              <span>Bonne réponse</span>
+              {vote?.isUpvoted ? (
+                <CheckIcon className="ml-auto size-3.5 text-success" />
+              ) : null}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              data-testid="message-downvote"
+              disabled={Boolean(vote && !vote.isUpvoted)}
+              onClick={handleDownvote}
+            >
+              <ThumbsDownIcon className="size-4 text-destructive" />
+              <span>Mauvaise réponse</span>
+              {vote && !vote.isUpvoted ? (
+                <CheckIcon className="ml-auto size-3.5 text-destructive" />
+              ) : null}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
-              aria-label="Partager"
-              className="size-7 inline-flex items-center justify-center rounded-md text-muted-foreground/75 hover:text-foreground hover:bg-muted/40"
+              aria-label="Plus d'actions"
+              className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground/75 hover:bg-muted/40 hover:text-foreground"
+              title="Plus d'actions"
               type="button"
             >
-              <Share2Icon className="size-4" />
+              <MoreHorizontalIcon className="size-4" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-48">
-            <DropdownMenuItem onClick={() => handleShare("copy")}>
-              Copier le texte + lien
+          <DropdownMenuContent align="start" className="w-52">
+            <DropdownMenuItem onClick={handleSpeak}>
+              {isSpeaking ? (
+                <>
+                  <VolumeXIcon className="size-4" />
+                  <span>Arrêter la lecture</span>
+                </>
+              ) : (
+                <>
+                  <Volume2Icon className="size-4" />
+                  <span>Écouter la réponse</span>
+                </>
+              )}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => handleShare("x")}>
-              Partager sur X
+
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger disabled={translation.isPending}>
+                <LanguagesIcon className="size-4" />
+                <span>
+                  {translation.isPending ? "Traduction…" : "Traduire"}
+                </span>
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent className="max-h-72 w-48 overflow-y-auto">
+                {defaultTarget ? (
+                  <>
+                    <DropdownMenuItem onClick={() => translate(defaultTarget)}>
+                      {translationTargetLabel(defaultTarget)} (préf.)
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                  </>
+                ) : null}
+                {TRANSLATION_TARGETS.map((target) => (
+                  <DropdownMenuItem
+                    key={target.code}
+                    onClick={() => translate(target.code)}
+                  >
+                    <span>{target.label}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger>
+                <Share2Icon className="size-4" />
+                <span>Partager</span>
+              </DropdownMenuSubTrigger>
+              <DropdownMenuSubContent className="w-48">
+                <DropdownMenuItem onClick={() => handleShare("copy")}>
+                  Copier le texte + lien
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleShare("x")}>
+                  Partager sur X
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleShare("facebook")}>
+                  Facebook
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleShare("linkedin")}>
+                  LinkedIn
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleShare("whatsapp")}>
+                  WhatsApp
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleShare("telegram")}>
+                  Telegram
+                </DropdownMenuItem>
+                {typeof navigator !== "undefined" &&
+                  Boolean((navigator as { share?: unknown }).share) && (
+                    <DropdownMenuItem onClick={() => handleShare("native")}>
+                      Partage natif
+                    </DropdownMenuItem>
+                  )}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+
+            <DropdownMenuSeparator />
+
+            <DropdownMenuItem onClick={handleFork}>
+              <GitForkIcon className="size-4" />
+              <span>Brancher (fork)</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => handleShare("facebook")}>
-              Facebook
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => handleShare("linkedin")}>
-              LinkedIn
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => handleShare("whatsapp")}>
-              WhatsApp
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => handleShare("telegram")}>
-              Telegram
-            </DropdownMenuItem>
-            {(navigator as any).share && (
-              <DropdownMenuItem onClick={() => handleShare("native")}>
-                Partage natif
-              </DropdownMenuItem>
-            )}
           </DropdownMenuContent>
         </DropdownMenu>
-
-        <Action
-          className="size-7 text-muted-foreground/75 hover:text-foreground"
-          onClick={handleSpeak}
-          tooltip={isSpeaking ? "Stop" : "Écouter"}
-        >
-          {isSpeaking ? (
-            <VolumeXIcon className="size-4" />
-          ) : (
-            <Volume2Icon className="size-4" />
-          )}
-        </Action>
-
-        <Action
-          className="size-7 text-muted-foreground/75 hover:text-foreground"
-          onClick={handleFork}
-          tooltip="Brancher (fork)"
-        >
-          <GitForkIcon className="size-4" />
-        </Action>
-
-        <Action
-          className={`size-7 ${
-            vote?.isUpvoted
-              ? "text-foreground disabled:opacity-100"
-              : "text-muted-foreground/75 hover:text-foreground"
-          }`}
-          data-testid="message-upvote"
-          disabled={vote?.isUpvoted}
-          onClick={handleUpvote}
-          tooltip="Bonne réponse"
-        >
-          <ThumbsUpIcon className="size-4" />
-        </Action>
-
-        <Action
-          className={`size-7 ${
-            vote && !vote.isUpvoted
-              ? "text-foreground disabled:opacity-100"
-              : "text-muted-foreground/75 hover:text-foreground"
-          }`}
-          data-testid="message-downvote"
-          disabled={vote && !vote.isUpvoted}
-          onClick={handleDownvote}
-          tooltip="Mauvaise réponse"
-        >
-          <ThumbsDownIcon className="size-4" />
-        </Action>
       </Actions>
       {/* Le bloc vit HORS de <Actions> : celle-ci s'efface au survol, une
           traduction affichée doit rester lisible. */}

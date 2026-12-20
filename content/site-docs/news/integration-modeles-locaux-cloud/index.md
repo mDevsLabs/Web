@@ -30,7 +30,7 @@ Les variantes de pointe dédiées au raisonnement avancé, au développement log
 
 ## Une synchronisation dynamique avec Instabox
 
-L'intégration repose sur une connexion sécurisée côté serveur entre mAI Web et notre API compatible OpenAI exposée par **Instabox** (`Ollama`).
+L'intégration repose sur une connexion sécurisée entre mAI Web et notre API compatible OpenAI exposée par **Instabox** (`Ollama`).
 
 Plutôt que de maintenir une liste figée, l'application interroge dynamiquement le catalogue exposé par le serveur (`GET /v1/models`). Dès qu'un nouveau modèle est déployé sur notre infrastructure Instabox, il apparaît automatiquement dans mAI Web avec ses paramètres et règles d'accès par forfait, sans nécessiter de mise à jour manuelle du code.
 

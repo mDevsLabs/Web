@@ -556,9 +556,17 @@ export class BlackWorldController {
       this.city.map.props,
       terrainHeightAt
     );
-    this.game.player.x = safeSpawn.x;
-    this.game.player.y = safeSpawn.y;
-    this.game.player.z = safeSpawn.z;
+    const validSpawn =
+      Number.isFinite(safeSpawn.x) &&
+      Number.isFinite(safeSpawn.y) &&
+      Number.isFinite(safeSpawn.z) &&
+      safeSpawn.y > -30 &&
+      safeSpawn.y < 120
+        ? safeSpawn
+        : defaultSpawn;
+    this.game.player.x = validSpawn.x;
+    this.game.player.y = validSpawn.y;
+    this.game.player.z = validSpawn.z;
     this.currentDistrict = districtAt(this.game.player.x, this.game.player.z);
     this.discoveredDistricts.add(this.currentDistrict);
     this.missions.init(

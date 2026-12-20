@@ -100,7 +100,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // ─────────────────────────────────────────────
-  // 🔒 VÉRIFICATION DE LA PÉRIODE DE MAINTENANCE
+  // VÉRIFICATION DE LA PÉRIODE DE MAINTENANCE
   // ─────────────────────────────────────────────
   const isMaintenancePage = estPageMaintenance(pathname, base);
 
@@ -149,14 +149,23 @@ export async function proxy(request: NextRequest) {
       }
 
       // Toute tentative de navigation vers n'importe quelle URL est redirigée vers /maintenance
-      return withCsp(
-        NextResponse.redirect(new URL(`${base}/maintenance`, request.url))
-      );
+      // (sans mise en cache afin d'éviter toute boucle après la fin de maintenance).
+      if (!isMaintenancePage) {
+        const redirectResponse = NextResponse.redirect(
+          new URL(`${base}/maintenance`, request.url)
+        );
+        redirectResponse.headers.set("Cache-Control", "no-store, private");
+        return withCsp(redirectResponse);
+      }
     }
   } else if (isMaintenancePage) {
     // Si aucune maintenance n'est en cours et que l'utilisateur tente d'aller sur /maintenance,
-    // on le redirige vers l'accueil.
-    return withCsp(NextResponse.redirect(new URL(`${base}/`, request.url)));
+    // on le redirige vers l'accueil sans mise en cache de la redirection.
+    const redirectResponse = NextResponse.redirect(
+      new URL(`${base}/`, request.url)
+    );
+    redirectResponse.headers.set("Cache-Control", "no-store, private");
+    return withCsp(redirectResponse);
   }
 
   // La page de maintenance est exemptée du blocage ci-dessus : une fois atteinte
@@ -300,6 +309,6 @@ export const config = {
     // Aucune exemption par EXTENSION : une route applicative nommée
     // `/chat/mon-id.png` doit traverser le proxy comme n'importe quelle page
     // privée. Seuls les répertoires d'assets déclarés sont exclus.
-    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|preview\\.mp4|site/logo\\.png|sitemap\\.xml|robots\\.txt|models/|blackline/|images/|icons/|demo-assets/).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|may\\.png|download\\.png|manifest\\.webmanifest|sw\\.js|theme-init\\.js|preview\\.mp4|coder/logo\\.png|vibe/logo\\.png|site/(?:[^/]+\\.(?:ico|png|jpg|JPG|jpeg|webp|svg)|(?:blackworld|devices|mai-[^/]+|news|sounds)/)|quizzly/[^/]+\\.(?:gif|webp)$|sitemap\\.xml|robots\\.txt|models/|blackline/|images/|icons/|plugins/|voice/|workers/|demo-assets/|may/avatar-(?:32|64|192|512)\\.(?:png|webp)$|may/may-(?:contente|coucou|idee|pc|recherche)\\.gif$).*)",
   ],
 };

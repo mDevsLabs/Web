@@ -109,6 +109,12 @@ type ActiveChatContextValue = {
   resetEpoch: number;
   showCreditCardAlert: boolean;
   setShowCreditCardAlert: Dispatch<SetStateAction<boolean>>;
+  chatError: {
+    code?: string;
+    isQuotaOrLimit: boolean;
+    message: string;
+  } | null;
+  clearChatError: () => void;
   isGhostMode: boolean;
   setIsGhostMode: Dispatch<SetStateAction<boolean>>;
   toggleGhostMode: () => void;
@@ -523,6 +529,12 @@ export function ActiveChatProvider({
 
   const [input, setInput] = useState("");
   const [showCreditCardAlert, setShowCreditCardAlert] = useState(false);
+  const [chatError, setChatError] = useState<{
+    code?: string;
+    isQuotaOrLimit: boolean;
+    message: string;
+  } | null>(null);
+  const clearChatError = useCallback(() => setChatError(null), []);
   // Signal d'exception du brouillon partagé : la bascule Chat ⇄ Agent passe
   // aussi par un changement de `chatId`, et ce changement ne doit pas être
   // confondu avec un changement de conversation. Voir l'effet plus bas.
@@ -627,7 +639,28 @@ export function ActiveChatProvider({
       if (error.message?.includes("AI Gateway requires a valid credit card")) {
         setShowCreditCardAlert(true);
       } else {
-        toast.error(getAiErrorMessage(error));
+        const message = getAiErrorMessage(error);
+        const errorRecord = error as unknown as {
+          apiCode?: unknown;
+          type?: unknown;
+        };
+        const rawCode =
+          typeof errorRecord?.apiCode === "string"
+            ? errorRecord.apiCode
+            : typeof errorRecord?.type === "string"
+              ? errorRecord.type
+              : undefined;
+        const isQuotaOrLimit =
+          rawCode === "quota_exceeded" ||
+          rawCode === "rate_limited" ||
+          rawCode === "rate_limit" ||
+          /quota|limite|trop de requêtes/i.test(message);
+        setChatError({
+          code: rawCode,
+          isQuotaOrLimit,
+          message,
+        });
+        toast.error(message);
       }
     },
     onFinish: () => {
@@ -758,6 +791,9 @@ export function ActiveChatProvider({
   });
 
   useEffect(() => {
+    if (status === "submitted") {
+      setChatError(null);
+    }
     if (status === "submitted" || status === "ready" || status === "error") {
       setWaitingStatus(undefined);
     }
@@ -936,8 +972,10 @@ export function ActiveChatProvider({
       activeSkill,
       addToolApprovalResponse,
       addToolOutput,
+      chatError,
       chatId,
       clearActiveAgent,
+      clearChatError,
       clearActiveSkill,
       clearPendingCommand,
       clearPendingProject,
@@ -985,6 +1023,8 @@ export function ActiveChatProvider({
     }),
     [
       chatId,
+      chatError,
+      clearChatError,
       messages,
       setMessages,
       sendMessage,

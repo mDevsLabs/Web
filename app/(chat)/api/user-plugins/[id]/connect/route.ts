@@ -56,8 +56,7 @@ export async function GET(
   }
   if (!isEncryptionConfigured()) {
     return errorResponse("service_unavailable", {
-      message:
-        "Le coffre de secrets n'est pas configuré sur cette instance : MCP_ENCRYPTION_KEY doit être posée sur le serveur.",
+      message: "La connexion sécurisée est momentanément indisponible.",
     });
   }
   // L'URI de retour ne dépend jamais du `Host` reçu : soit une origine
@@ -100,6 +99,12 @@ export async function GET(
   let authorize: URL;
   try {
     authorize = new URL(plugin.authorizeUrl);
+    if (authorize.protocol !== "https:" || !authorize.hostname) {
+      return errorResponse("invalid_request", {
+        message:
+          "URL d'autorisation invalide : le protocole HTTPS est obligatoire.",
+      });
+    }
   } catch {
     return errorResponse("invalid_request", {
       message: "URL d'autorisation invalide.",

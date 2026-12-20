@@ -14,6 +14,7 @@ import {
   resolveNewChatDraftKey,
   saveDraft,
 } from "@/lib/chat/drafts";
+import type { PendingQuotedMessage } from "@/lib/chat/quoted-message";
 import { MAI_PENDING_ATTACHMENT_KEY } from "@/lib/constants";
 import type { Attachment } from "@/lib/types";
 
@@ -36,6 +37,7 @@ export function useDrafts(params: {
   setInput: Dispatch<SetStateAction<string>>;
   setAttachments: Dispatch<SetStateAction<Attachment[]>>;
   setPendingTools: (tools: ToolId[]) => void;
+  setQuotedMessage?: Dispatch<SetStateAction<PendingQuotedMessage | null>>;
   isNewChatInput: boolean;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
 }) {
@@ -45,6 +47,7 @@ export function useDrafts(params: {
     setInput,
     setAttachments,
     setPendingTools,
+    setQuotedMessage,
     isNewChatInput,
   } = params;
 
@@ -129,6 +132,7 @@ export function useDrafts(params: {
         mediaType?: string;
         name?: string;
         prompt?: string;
+        quotedMessage?: PendingQuotedMessage;
         tools?: unknown;
         url?: string;
       };
@@ -145,6 +149,14 @@ export function useDrafts(params: {
       if (Array.isArray(pending.tools)) {
         setPendingTools(pending.tools.filter(isChatToolId));
       }
+      if (
+        setQuotedMessage &&
+        pending.quotedMessage &&
+        pending.quotedMessage.source === "may" &&
+        typeof pending.quotedMessage.excerpt === "string"
+      ) {
+        setQuotedMessage(pending.quotedMessage);
+      }
       if (pending.prompt) {
         setInput(pending.prompt);
       }
@@ -154,7 +166,13 @@ export function useDrafts(params: {
         error instanceof Error ? error.message : error
       );
     }
-  }, [isNewChatInput, setInput, setAttachments, setPendingTools]);
+  }, [
+    isNewChatInput,
+    setInput,
+    setAttachments,
+    setPendingTools,
+    setQuotedMessage,
+  ]);
 
   // Efface le brouillon de la conversation courante (après envoi). Expose
   // également un effacement de l'ancienne clé de compatibilité si un

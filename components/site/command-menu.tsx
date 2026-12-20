@@ -72,28 +72,28 @@ export function CommandMenu({
       title="Recherche"
     >
       <Command
-        className="flex h-full w-full flex-col bg-white"
+        className="flex h-full w-full flex-col bg-white dark:bg-zinc-950"
         label="Menu de recherche"
         shouldFilter={false}
       >
-        <div className="flex items-center border-b border-zinc-200 bg-white px-4 pr-12">
+        <div className="flex items-center border-b border-zinc-200 bg-white px-4 pr-12 dark:border-zinc-800 dark:bg-zinc-950">
           <Search
             aria-hidden="true"
-            className="mr-2 h-5 w-5 shrink-0 text-zinc-500"
+            className="mr-2 h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400"
           />
           <Command.Input
             autoFocus
-            className="h-14 w-full bg-transparent text-zinc-950 outline-none placeholder:text-zinc-500"
+            className="h-14 w-full bg-transparent text-zinc-950 outline-none placeholder:text-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus-visible:ring-inset dark:text-zinc-100 dark:placeholder:text-zinc-400"
             onValueChange={setQuery}
             placeholder="Rechercher sur tout le site…"
             value={query}
           />
         </div>
-        <Command.List className="max-h-[420px] overflow-y-auto bg-white p-2 scroll-py-2">
+        <Command.List className="max-h-[420px] overflow-y-auto bg-white p-2 scroll-py-2 dark:bg-zinc-950">
           {searching ? (
             results.length === 0 ? (
               loading ? (
-                <div className="flex items-center justify-center gap-2 py-6 text-sm text-zinc-600">
+                <div className="flex items-center justify-center gap-2 py-6 text-sm text-zinc-600 dark:text-zinc-400">
                   <Loader2
                     aria-hidden="true"
                     className="h-4 w-4 animate-spin"
@@ -101,7 +101,7 @@ export function CommandMenu({
                   Recherche…
                 </div>
               ) : (
-                <Command.Empty className="py-6 text-center text-sm text-zinc-600">
+                <Command.Empty className="py-6 text-center text-sm text-zinc-600 dark:text-zinc-400">
                   Aucun résultat trouvé.
                 </Command.Empty>
               )
@@ -113,13 +113,13 @@ export function CommandMenu({
                 if (groupItems.length === 0) return null;
                 return (
                   <Command.Group
-                    className="px-2 py-2 text-xs font-semibold text-zinc-600"
+                    className="px-2 py-2 text-xs font-semibold text-zinc-600 dark:text-zinc-400"
                     heading={SEARCH_TYPE_LABELS[groupType]}
                     key={groupType}
                   >
                     {groupItems.map((result) => (
                       <Command.Item
-                        className="mb-0.5 flex cursor-pointer items-start gap-2 rounded-lg px-3 py-2.5 text-sm text-zinc-800 transition-colors aria-selected:bg-zinc-100 aria-selected:text-zinc-950"
+                        className="mb-0.5 flex cursor-pointer items-start gap-2 rounded-lg px-3 py-2.5 text-sm text-zinc-800 transition-colors aria-selected:bg-zinc-100 aria-selected:text-zinc-950 dark:text-zinc-200 dark:aria-selected:bg-zinc-800 dark:aria-selected:text-zinc-50"
                         key={`${result.type}-${result.href}-${result.title}`}
                         onSelect={() =>
                           runCommand(() => router.push(result.href))
@@ -128,14 +128,14 @@ export function CommandMenu({
                       >
                         <FileText
                           aria-hidden="true"
-                          className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600 dark:text-zinc-400"
                         />
                         <span className="flex min-w-0 flex-1 flex-col">
                           <span className="truncate font-medium">
                             {result.title}
                           </span>
                           {result.description && (
-                            <span className="mt-0.5 line-clamp-1 text-xs text-zinc-600">
+                            <span className="mt-0.5 line-clamp-1 text-xs text-zinc-600 dark:text-zinc-400">
                               {result.description}
                             </span>
                           )}
@@ -152,75 +152,75 @@ export function CommandMenu({
           ) : (
             <>
               <Command.Group
-                className="text-xs font-semibold text-slate-500 px-2 py-2"
+                className="text-xs font-semibold text-slate-500 px-2 py-2 dark:text-zinc-400"
                 heading="Plateforme mAI"
               >
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                   onSelect={() => runCommand(() => router.push("/models"))}
                   value="nav-models"
                 >
-                  <Sparkles className="w-4 h-4 text-zinc-700" />
+                  <Sparkles className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                   <span>Modèles d&apos;IA &amp; Comparatif</span>
                 </Command.Item>
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                   onSelect={() => runCommand(() => router.push("/docs"))}
                   value="nav-docs"
                 >
-                  <FileText className="w-4 h-4 text-zinc-700" />
+                  <FileText className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                   <span>Centre de Documentation</span>
                 </Command.Item>
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                   onSelect={() => runCommand(() => router.push("/pricing"))}
                   value="nav-pricing"
                 >
-                  <DollarSign className="w-4 h-4 text-zinc-700" />
+                  <DollarSign className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                   <span>Grille Tarifaire &amp; Forfaits</span>
                 </Command.Item>
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                   onSelect={() => runCommand(() => router.push("/downloads"))}
                   value="nav-downloads"
                 >
-                  <Download className="w-4 h-4 text-zinc-700" />
+                  <Download className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                   <span>Téléchargements &amp; Applications</span>
                 </Command.Item>
               </Command.Group>
 
               <Command.Group
-                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2"
+                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2 dark:text-zinc-400"
                 heading="Aide et assistance"
               >
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                   onSelect={() => runCommand(() => router.push("/support"))}
                   value="support-centre"
                 >
-                  <LifeBuoy className="w-4 h-4 text-zinc-900" />
+                  <LifeBuoy className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
                   <span>Centre d’assistance</span>
                 </Command.Item>
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                   onSelect={() => runCommand(() => router.push("/support/new"))}
                   value="support-ticket-new"
                 >
-                  <PlusCircle className="w-4 h-4 text-zinc-900" />
+                  <PlusCircle className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
                   <span>Signaler un bug / Créer un ticket</span>
                 </Command.Item>
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                   onSelect={() =>
                     runCommand(() => router.push("/support/tickets"))
                   }
                   value="support-tickets"
                 >
-                  <LifeBuoy className="w-4 h-4 text-zinc-900" />
+                  <LifeBuoy className="w-4 h-4 text-zinc-900 dark:text-zinc-100" />
                   <span>Mes tickets &amp; Historique</span>
                 </Command.Item>
                 <Command.Item
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-800 rounded-lg cursor-pointer aria-selected:bg-zinc-100 aria-selected:text-zinc-950 transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-zinc-800 rounded-lg cursor-pointer aria-selected:bg-zinc-100 aria-selected:text-zinc-950 transition-colors dark:text-zinc-200 dark:aria-selected:bg-zinc-800 dark:aria-selected:text-zinc-50"
                   onSelect={() =>
                     runCommand(() => router.push("/support/stats"))
                   }
@@ -228,19 +228,19 @@ export function CommandMenu({
                 >
                   <BarChart3
                     aria-hidden="true"
-                    className="w-4 h-4 text-zinc-700"
+                    className="w-4 h-4 text-zinc-700 dark:text-zinc-300"
                   />
                   <span>Statistiques de l’assistance</span>
                 </Command.Item>
               </Command.Group>
 
               <Command.Group
-                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2"
+                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2 dark:text-zinc-400"
                 heading="Changelog mAI"
               >
                 {changelogs?.mAI?.map((change) => (
                   <Command.Item
-                    className="flex flex-col px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors mb-1"
+                    className="flex flex-col px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors mb-1 dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                     key={`mai-${change.version}`}
                     onSelect={() =>
                       runCommand(() => router.push("/changelog/mai"))
@@ -248,12 +248,12 @@ export function CommandMenu({
                     value={`changelog-mai-${change.version}`}
                   >
                     <div className="flex items-center gap-2 font-medium">
-                      <FileText className="w-4 h-4 text-zinc-700" />
+                      <FileText className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                       <span>
                         {change.version} - {change.title}
                       </span>
                     </div>
-                    <div className="pl-6 text-xs text-slate-500 line-clamp-1 mt-1">
+                    <div className="pl-6 text-xs text-slate-500 line-clamp-1 mt-1 dark:text-zinc-400">
                       {change.description.replace(/\n/g, " ")}
                     </div>
                   </Command.Item>
@@ -261,12 +261,12 @@ export function CommandMenu({
               </Command.Group>
 
               <Command.Group
-                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2"
+                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2 dark:text-zinc-400"
                 heading="Changelog mSearch"
               >
                 {changelogs?.mSearch?.map((change) => (
                   <Command.Item
-                    className="flex flex-col px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors mb-1"
+                    className="flex flex-col px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors mb-1 dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                     key={`msearch-${change.version}`}
                     onSelect={() =>
                       runCommand(() => router.push("/changelog/msearch"))
@@ -274,12 +274,12 @@ export function CommandMenu({
                     value={`changelog-msearch-${change.version}`}
                   >
                     <div className="flex items-center gap-2 font-medium">
-                      <FileText className="w-4 h-4 text-zinc-700" />
+                      <FileText className="w-4 h-4 text-zinc-700 dark:text-zinc-300" />
                       <span>
                         {change.version} - {change.title}
                       </span>
                     </div>
-                    <div className="pl-6 text-xs text-slate-500 line-clamp-1 mt-1">
+                    <div className="pl-6 text-xs text-slate-500 line-clamp-1 mt-1 dark:text-zinc-400">
                       {change.description.replace(/\n/g, " ")}
                     </div>
                   </Command.Item>
@@ -287,12 +287,12 @@ export function CommandMenu({
               </Command.Group>
 
               <Command.Group
-                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2"
+                className="text-xs font-semibold text-slate-500 px-2 pt-4 pb-2 dark:text-zinc-400"
                 heading="Actualités"
               >
                 {news?.map((article) => (
                   <Command.Item
-                    className="flex flex-col px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors mb-1"
+                    className="flex flex-col px-3 py-2 text-sm text-slate-700 rounded-lg cursor-pointer aria-selected:bg-black/5 aria-selected:text-slate-900 transition-colors mb-1 dark:text-zinc-300 dark:aria-selected:bg-white/10 dark:aria-selected:text-zinc-50"
                     key={`news-${article.slug}`}
                     onSelect={() =>
                       runCommand(() => router.push(`/news/${article.slug}`))
@@ -302,11 +302,11 @@ export function CommandMenu({
                     <div className="flex items-center gap-2 font-medium">
                       <FileText
                         aria-hidden="true"
-                        className="w-4 h-4 text-zinc-700"
+                        className="w-4 h-4 text-zinc-700 dark:text-zinc-300"
                       />
                       <span>{article.title}</span>
                     </div>
-                    <div className="pl-6 text-xs text-slate-500 line-clamp-1 mt-1">
+                    <div className="pl-6 text-xs text-slate-500 line-clamp-1 mt-1 dark:text-zinc-400">
                       {article.description}
                     </div>
                   </Command.Item>

@@ -113,7 +113,7 @@ export async function POST(request: Request) {
         return Response.json(
           {
             message:
-              "Le transport et la commande d'un serveur enregistré sont imposés par la configuration en base.",
+              "Le transport et la commande d'un serveur enregistré ne sont pas modifiables.",
             success: false,
             tools: [],
             toolsCount: 0,
@@ -187,7 +187,7 @@ export async function POST(request: Request) {
         return Response.json(
           {
             message:
-              "Aucun secret du coffre n'est utilisable sans serveur enregistré : saisissez explicitement les identifiants à tester.",
+              "Aucun secret enregistré n'est utilisable sans serveur enregistré : saisissez explicitement les identifiants à tester.",
             success: false,
             tools: [],
             toolsCount: 0,

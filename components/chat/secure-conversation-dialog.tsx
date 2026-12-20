@@ -180,7 +180,7 @@ export function SecureConversationDialog({
       }
       onOpenChange(false);
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSubmitting(false);
     }
@@ -209,7 +209,7 @@ export function SecureConversationDialog({
       toast.success("Protection retirée : la conversation reste publique.");
       onOpenChange(false);
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSubmitting(false);
     }
@@ -233,7 +233,7 @@ export function SecureConversationDialog({
       setCooldown(60);
       toast.success("Code de réinitialisation envoyé.");
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSendingCode(false);
     }
@@ -270,7 +270,7 @@ export function SecureConversationDialog({
       toast.success("Code PIN réinitialisé.");
       onOpenChange(false);
     } catch {
-      setError("Impossible de contacter le serveur. Réessayez.");
+      setError("Le service est momentanément indisponible. Réessayez.");
     } finally {
       setSubmitting(false);
     }

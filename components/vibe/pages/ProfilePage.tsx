@@ -657,7 +657,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   }, [activeTab, posts, likedPosts]);
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8 select-none">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8 select-none">
       {/* Hidden file inputs for direct camera / file upload via storage.ts */}
       <input
         accept="image/jpeg,image/png,image/webp,image/gif"

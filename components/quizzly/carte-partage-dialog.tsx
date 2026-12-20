@@ -1,5 +1,6 @@
 "use client";
 
+import { XIcon } from "@mdevs/icons";
 import { Button } from "@mdevs/ui";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -180,7 +181,7 @@ export function CartePartageDialog() {
                 type="button"
                 variant="ghost"
               >
-                ✕
+                <XIcon className="size-4" />
               </Button>
             </div>
             {isLoading || enCours ? (

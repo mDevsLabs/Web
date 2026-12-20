@@ -7,7 +7,7 @@ HTTPS GET vers les domaines fixes déclarés dans `lib/plugins/shared/public-api
 > Discord, Notion, Vercel) ne relèvent pas de ce fichier : leur flux OAuth ou
 > leur jeton personnel, leurs portées et leurs variables sont décrits dans
 > [INTEGRATIONS.md](INTEGRATIONS.md). Pour le système central unifié **mAI Tools
-> 1.0.0** (Native Apps, Community Apps, Bots, permissions granulaires et audit),
+> 1.0.0** (Native Apps, Applications de la communauté, Bots, permissions granulaires et audit),
 > voir [MAI_TOOLS.md](MAI_TOOLS.md).
 
 | Plugin | Source | Configuration |

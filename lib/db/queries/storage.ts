@@ -294,7 +294,7 @@ export async function uploadUserCloudFile(params: {
       ok: false,
       payload: {
         code: "database_error",
-        message: "Base de données indisponible.",
+        message: "Service momentanément indisponible.",
         status: 503,
       },
     };
@@ -307,8 +307,7 @@ export async function uploadUserCloudFile(params: {
       ok: false,
       payload: {
         code: "service_unavailable",
-        message:
-          "Le stockage de fichiers n'est pas configuré sur cette instance.",
+        message: "L'envoi de fichiers est momentanément indisponible.",
         status: 503,
       },
     };
@@ -666,7 +665,7 @@ export async function deleteUserCloudFile(
   await dbReady().catch(() => null);
   const sql = getRawClient();
   if (!sql) {
-    return { error: "Base de données non disponible", success: false };
+    return { error: "Service momentanément indisponible", success: false };
   }
 
   try {
@@ -734,6 +733,9 @@ export async function deleteUserCloudFile(
     return { success: true };
   } catch (error) {
     console.error("[Storage] Erreur suppression cloud_files:", error);
-    return { error: "Erreur serveur lors de la suppression.", success: false };
+    return {
+      error: "La suppression a échoué. Réessayez.",
+      success: false,
+    };
   }
 }

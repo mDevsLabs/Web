@@ -1,10 +1,17 @@
 "use client";
 
-import { CpuIcon, FolderKanbanIcon, SparklesIcon, XIcon } from "@mdevs/icons";
+import {
+  CornerUpLeftIcon,
+  CpuIcon,
+  FolderKanbanIcon,
+  SparklesIcon,
+  XIcon,
+} from "@mdevs/icons";
 import type { Dispatch, SetStateAction } from "react";
 import { AgentIcon } from "@/components/agents/agent-icon";
 import { ProjectIcon } from "@/components/chat/project-icon";
 import { TOOLS_META, type ToolId } from "@/lib/ai/tools/config";
+import type { PendingQuotedMessage } from "@/lib/chat/quoted-message";
 import type { Agent, McpServer, Skill } from "@/lib/db/schema";
 import { getPluginByToolId } from "@/lib/plugins/core/catalog";
 import { PluginIcon } from "@/lib/plugins/core/icon";
@@ -82,6 +89,42 @@ export function AgentChip({
       <span className="max-w-full truncate text-[11px] text-muted-foreground">
         Sélection globale — modèle {activeAgent.defaultModelId}
       </span>
+    </div>
+  );
+}
+
+export function QuotedMessageChip({
+  clearQuotedMessage,
+  quotedMessage,
+}: {
+  clearQuotedMessage: () => void;
+  quotedMessage: PendingQuotedMessage;
+}) {
+  return (
+    <div className="flex items-center gap-2 px-1 -mb-1">
+      <div className="flex min-w-0 max-w-full items-center gap-2 rounded-2xl border border-info/35 bg-info/10 px-3 py-1.5 text-xs text-foreground">
+        <CornerUpLeftIcon className="size-3.5 shrink-0 text-info" />
+        <div className="min-w-0 flex-1">
+          <span className="mr-1.5 font-semibold text-foreground">
+            {quotedMessage.author}
+          </span>
+          <span className="text-[11px] text-muted-foreground">
+            · depuis May
+          </span>
+          <p className="truncate text-[11.5px] text-muted-foreground">
+            {quotedMessage.excerpt}
+          </p>
+        </div>
+        <button
+          aria-label="Retirer la mention"
+          className="ml-1 shrink-0 cursor-pointer rounded-full p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          onClick={clearQuotedMessage}
+          title="Retirer la mention"
+          type="button"
+        >
+          <XIcon className="size-3.5" />
+        </button>
+      </div>
     </div>
   );
 }
@@ -226,7 +269,7 @@ export function PendingToolsChips({
         }
         return (
           <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 px-2.5 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400 shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full bg-info/10 border border-info/30 px-2.5 py-0.5 text-[11px] font-medium text-info shadow-xs"
             key={tidStr}
           >
             {plugin ? (
@@ -237,7 +280,7 @@ export function PendingToolsChips({
             <span>{label}</span>
             <button
               aria-label="Désactiver l'outil"
-              className="ml-0.5 rounded-full p-0.5 hover:bg-blue-500/20 cursor-pointer"
+              className="ml-0.5 rounded-full p-0.5 hover:bg-info/20 cursor-pointer"
               onClick={() => {
                 togglePendingTool(tid);
                 removeToken(tidStr);

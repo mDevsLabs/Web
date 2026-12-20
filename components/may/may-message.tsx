@@ -1,16 +1,22 @@
 "use client";
 
 import {
+  ArrowUpRightIcon,
   CheckIcon,
   CopyIcon,
+  CornerUpLeftIcon,
+  DownloadIcon,
   ExternalLinkIcon,
   FileTextIcon,
-  Link2Icon,
+  LanguagesIcon,
+  MoreHorizontalIcon,
   PencilIcon,
-  PinIcon,
   RefreshCwIcon,
+  Share2Icon,
   StarIcon,
   TrashIcon,
+  Volume2Icon,
+  VolumeXIcon,
   XIcon,
 } from "@mdevs/icons";
 import { AnimatePresence, motion } from "framer-motion";
@@ -20,6 +26,10 @@ import remarkGfm from "remark-gfm";
 import { toast } from "sonner";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import {
+  MessageTranslationBlock,
+  useMessageTranslation,
+} from "@/components/chat/message-translation";
+import {
   MessageBubble,
   type MessageGroupPosition,
   shouldShowMessageTail,
@@ -27,17 +37,53 @@ import {
 import { MayAvatar, type MayAvatarState } from "@/components/may/may-avatar";
 import { MayStructuredCard } from "@/components/may/may-cards";
 import {
+  MayFeedbackMenu,
+  MayReplyForwardMenu,
+} from "@/components/may/may-message-menus";
+import {
   MayMessageReactionsBar,
   MayReactionPickerButton,
 } from "@/components/may/may-reactions";
+import { MayMessageShareDialog } from "@/components/may/may-share-dialog";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Textarea } from "@/components/ui/textarea";
-import type { MayCardPart, MayThreadMessage } from "@/lib/may/contracts";
+import { speakText, stopSpeaking } from "@/hooks/use-speech";
+import {
+  TRANSLATION_TARGETS,
+  translationTargetLabel,
+} from "@/lib/i18n/languages";
+import type {
+  MayCardPart,
+  MayFeedbackRating,
+  MayFollowupsPart,
+  MayReplyPart,
+  MayThreadMessage,
+} from "@/lib/may/contracts";
+import { downloadMayMarkdown } from "@/lib/may/export-markdown";
 import { cn } from "@/lib/utils";
 
 type MessagePart = Record<string, unknown>;
 
-function MayThinkingIndicator({ isBriefing }: { isBriefing: boolean }) {
+function MayThinkingIndicator({
+  activityLabel,
+  assistantName = "May",
+  isBriefing,
+}: {
+  activityLabel?: string | null;
+  assistantName?: string;
+  isBriefing: boolean;
+}) {
   return (
     <MessageBubble direction="incoming" position="single">
       <div
@@ -51,7 +97,11 @@ function MayThinkingIndicator({ isBriefing }: { isBriefing: boolean }) {
           <span className="size-1.5 rounded-full bg-current/70 may-dot-wave [animation-delay:320ms]" />
         </span>
         <Shimmer as="span" className="font-medium" duration={1.4}>
-          {isBriefing ? "Prépare votre briefing…" : "May réfléchit…"}
+          {activityLabel
+            ? activityLabel
+            : isBriefing
+              ? "Prépare votre briefing…"
+              : `${assistantName} réfléchit…`}
         </Shimmer>
       </div>
     </MessageBubble>
@@ -59,26 +109,44 @@ function MayThinkingIndicator({ isBriefing }: { isBriefing: boolean }) {
 }
 
 export function MayMessageItem({
+  activityLabel,
   animateEntrance = false,
+  assistantName = "May",
   disabled = false,
+  externalEditRequested = false,
   groupPosition = "single",
   highlighted = false,
+  isLatestAssistant = false,
   isStreaming = false,
   message,
   onApprovalDecision,
   onDelete,
+  onDeleteFeedback,
   onEdit,
   onExportMay,
+  onExternalEditConsumed,
+  onForwardToChat,
+  onJumpToMessage,
   onQuickPrompt,
   onRegenerate,
-  onTogglePin,
+  onReply,
+  onStartSelection,
+  onSubmitFeedback,
+  onToggleFavorite,
   onToggleReaction,
+  onToggleSelect,
+  selected = false,
+  selectionMode = false,
   showAuthorHeader = true,
 }: {
+  activityLabel?: string | null;
   animateEntrance?: boolean;
+  assistantName?: string;
   disabled?: boolean;
+  externalEditRequested?: boolean;
   groupPosition?: MessageGroupPosition;
   highlighted?: boolean;
+  isLatestAssistant?: boolean;
   isStreaming?: boolean;
   message: MayThreadMessage;
   onApprovalDecision: (
@@ -86,20 +154,33 @@ export function MayMessageItem({
     decision: "approved" | "denied"
   ) => Promise<void>;
   onDelete: (messageId: string) => Promise<void>;
+  onDeleteFeedback: (messageId: string) => Promise<void>;
   onEdit: (messageId: string, nextText: string) => Promise<void>;
   onExportMay: () => void;
+  onExternalEditConsumed?: () => void;
+  onForwardToChat: (message: MayThreadMessage) => void;
+  onJumpToMessage: (messageId: string) => void;
   onQuickPrompt: (text: string) => void;
   onRegenerate: (messageId: string) => Promise<void>;
-  onTogglePin: (
+  onReply: (message: MayThreadMessage) => void;
+  onStartSelection: (messageId: string) => void;
+  onSubmitFeedback: (
     messageId: string,
-    kind: "pin" | "favorite",
-    active: boolean
+    payload: {
+      comment: string | null;
+      rating: MayFeedbackRating;
+      reasons: string[];
+    }
   ) => Promise<void>;
+  onToggleFavorite: (message: MayThreadMessage) => Promise<void>;
   onToggleReaction: (
     messageId: string,
     emoji: string,
     currentlyHasUser: boolean
   ) => Promise<void>;
+  onToggleSelect?: (messageId: string) => void;
+  selected?: boolean;
+  selectionMode?: boolean;
   showAuthorHeader?: boolean;
 }) {
   const isUser = message.role === "user";
@@ -117,6 +198,11 @@ export function MayMessageItem({
     (p): p is MayCardPart => p?.type === "data-may-card"
   );
 
+  const followupParts = parts.filter(
+    (p): p is MayFollowupsPart =>
+      p?.type === "data-may-followups" && Array.isArray(p.options)
+  );
+
   const sources = parts
     .filter((p) => p?.type === "source-url" && typeof p.url === "string")
     .map((p) => ({
@@ -127,6 +213,27 @@ export function MayMessageItem({
   const fileParts = parts.filter(
     (p) => p?.type === "file" && typeof p.url === "string"
   );
+
+  const replyPart = parts.find(
+    (p): p is MayReplyPart =>
+      p?.type === "data-may-reply" &&
+      typeof p.replyToMessageId === "string" &&
+      typeof p.replyToExcerpt === "string"
+  );
+
+  const isSavedFavorite = Boolean(message.favorited || message.pinned);
+  const fullPlainText =
+    textContent ||
+    cardParts
+      .map((c) => ("summary" in c ? c.summary : "title" in c ? c.title : ""))
+      .filter(Boolean)
+      .join("\n");
+
+  const {
+    defaultTarget,
+    state: translation,
+    translate,
+  } = useMessageTranslation(fullPlainText);
 
   const isWaitingFirstToken =
     !isUser &&
@@ -145,17 +252,35 @@ export function MayMessageItem({
   const [editDraft, setEditDraft] = useState(textContent);
   const [savingEdit, setSavingEdit] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
   const [mobileActionsOpen, setMobileActionsOpen] = useState(false);
   const longPressRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const speakTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
     () => () => {
       if (longPressRef.current) clearTimeout(longPressRef.current);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
     },
     []
   );
+
+  useEffect(() => {
+    if (externalEditRequested && isUser && !disabled) {
+      setEditDraft(textContent);
+      setIsEditing(true);
+      onExternalEditConsumed?.();
+    }
+  }, [
+    disabled,
+    externalEditRequested,
+    isUser,
+    onExternalEditConsumed,
+    textContent,
+  ]);
 
   const handleTouchStart = () => {
     longPressRef.current = setTimeout(() => {
@@ -171,24 +296,32 @@ export function MayMessageItem({
   };
 
   const handleCopyText = async () => {
-    const toCopy =
-      textContent ||
-      cardParts
-        .map((c) => ("summary" in c ? c.summary : "title" in c ? c.title : ""))
-        .filter(Boolean)
-        .join("\n");
-    if (!toCopy.trim()) return;
-    await navigator.clipboard.writeText(toCopy);
+    if (!fullPlainText.trim()) return;
+    await navigator.clipboard.writeText(fullPlainText);
     setCopied(true);
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     copyTimerRef.current = setTimeout(() => setCopied(false), 1600);
     toast.success("Copié dans le presse-papiers.");
   };
 
-  const handleCopyDeepLink = async () => {
-    const url = `${window.location.origin}/may?message=${encodeURIComponent(message.id)}`;
-    await navigator.clipboard.writeText(url);
-    toast.success("Lien du message copié.");
+  const handleSpeak = () => {
+    if (isSpeaking) {
+      stopSpeaking();
+      setIsSpeaking(false);
+      if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+      return;
+    }
+    if (!fullPlainText.trim()) {
+      toast.error("Aucun texte à lire.");
+      return;
+    }
+    setIsSpeaking(true);
+    speakText(fullPlainText);
+    if (speakTimerRef.current) clearTimeout(speakTimerRef.current);
+    speakTimerRef.current = setTimeout(
+      () => setIsSpeaking(false),
+      Math.min(45_000, fullPlainText.length * 65)
+    );
   };
 
   const handleSaveEdit = async () => {
@@ -221,16 +354,44 @@ export function MayMessageItem({
         compactTop ? "pt-0.5" : "pt-1.5",
         compactBottom ? "pb-0.5" : "pb-1.5",
         highlighted && "bg-info/10 ring-1 ring-info/35 shadow-sm",
+        selected && "bg-muted/50 ring-1 ring-foreground/25",
+        selectionMode && "cursor-pointer",
         isUser ? "items-end" : "items-start"
       )}
       data-may-message-id={message.id}
       id={`may-msg-${message.id}`}
       initial={animateEntrance ? { opacity: 0, scale: 0.985, y: 10 } : false}
+      onClick={
+        selectionMode
+          ? (e) => {
+              e.stopPropagation();
+              onToggleSelect?.(message.id);
+            }
+          : undefined
+      }
       onTouchCancel={handleTouchEnd}
       onTouchEnd={handleTouchEnd}
       onTouchStart={handleTouchStart}
       transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
     >
+      {selectionMode ? (
+        <div
+          className={cn(
+            "mb-1 flex items-center gap-1.5 px-1",
+            isUser ? "self-end" : "self-start"
+          )}
+        >
+          <Checkbox
+            aria-label="Sélectionner ce message"
+            checked={selected}
+            onCheckedChange={() => onToggleSelect?.(message.id)}
+            onClick={(e) => e.stopPropagation()}
+          />
+          <span className="text-[10.5px] text-muted-foreground">
+            {selected ? "Sélectionné" : "Sélectionner"}
+          </span>
+        </div>
+      ) : null}
       <div
         className={cn(
           "flex min-w-0 max-w-[92%] sm:max-w-[78%]",
@@ -262,9 +423,7 @@ export function MayMessageItem({
             !isUser && "flex flex-col items-start"
           )}
         >
-          {!isUser &&
-          (isStreaming || message.pinned || message.favorited) &&
-          showAuthorHeader ? (
+          {!isUser && (isStreaming || isSavedFavorite) && showAuthorHeader ? (
             <div className="mb-1 flex items-center gap-1.5 px-1">
               {isStreaming ? (
                 <span className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-muted/40 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
@@ -272,12 +431,7 @@ export function MayMessageItem({
                   {isWaitingFirstToken ? "Réfléchit" : "Écrit"}
                 </span>
               ) : null}
-              {message.pinned ? (
-                <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium text-warning">
-                  Épinglé
-                </span>
-              ) : null}
-              {message.favorited ? (
+              {isSavedFavorite ? (
                 <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium text-warning">
                   Favori
                 </span>
@@ -333,7 +487,35 @@ export function MayMessageItem({
                 key="content"
               >
                 {isWaitingFirstToken ? (
-                  <MayThinkingIndicator isBriefing={isBriefingStream} />
+                  <MayThinkingIndicator
+                    activityLabel={activityLabel}
+                    assistantName={assistantName}
+                    isBriefing={isBriefingStream}
+                  />
+                ) : null}
+
+                {replyPart ? (
+                  <button
+                    className={cn(
+                      "mb-1 flex max-w-full cursor-pointer items-center gap-1.5 rounded-xl border border-border/60 bg-muted/40 px-2.5 py-1 text-left text-[11px] text-muted-foreground transition-colors hover:border-border hover:text-foreground",
+                      isUser && "self-end"
+                    )}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onJumpToMessage(replyPart.replyToMessageId);
+                    }}
+                    title="Aller au message cité"
+                    type="button"
+                  >
+                    <CornerUpLeftIcon className="size-3 shrink-0 text-info" />
+                    <span className="shrink-0 font-medium text-foreground/85">
+                      {replyPart.replyToRole === "user"
+                        ? "Vous"
+                        : assistantName}{" "}
+                      :
+                    </span>
+                    <span className="truncate">{replyPart.replyToExcerpt}</span>
+                  </button>
                 ) : null}
 
                 {textContent ? (
@@ -385,6 +567,7 @@ export function MayMessageItem({
                   <div className="mt-2 w-full min-w-0 space-y-2">
                     {cardParts.map((card, index) => (
                       <MayStructuredCard
+                        assistantName={assistantName}
                         card={card}
                         key={`${message.id}-card-${index}`}
                         onApprovalDecision={onApprovalDecision}
@@ -463,24 +646,52 @@ export function MayMessageItem({
                     ))}
                   </div>
                 ) : null}
+
+                {!isUser &&
+                isLatestAssistant &&
+                !isStreaming &&
+                followupParts.length > 0 ? (
+                  <div className="mt-2.5 flex w-full flex-col gap-1.5">
+                    {followupParts.map((fp, fpIdx) => (
+                      <div
+                        className="flex flex-col gap-1.5"
+                        key={`${message.id}-followups-${fpIdx}`}
+                      >
+                        {fp.promptTitle ? (
+                          <p className="px-1 text-[11px] font-medium text-muted-foreground">
+                            {fp.promptTitle}
+                          </p>
+                        ) : null}
+                        <div className="flex flex-wrap gap-1.5">
+                          {fp.options.map((opt) => (
+                            <button
+                              aria-label={`Envoyer : ${opt.prompt}`}
+                              className="group/opt inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border/70 bg-card/85 px-3 py-1.5 text-left text-xs font-medium text-foreground shadow-2xs transition-all duration-150 hover:border-foreground/40 hover:bg-muted/60 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+                              disabled={disabled}
+                              key={opt.id}
+                              onClick={() => onQuickPrompt(opt.prompt)}
+                              type="button"
+                            >
+                              <span>{opt.label}</span>
+                              <ArrowUpRightIcon className="size-3 shrink-0 text-muted-foreground transition-transform group-hover/opt:translate-x-0.5 group-hover/opt:-translate-y-0.5 group-hover/opt:text-foreground" />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             )}
           </AnimatePresence>
 
           {isUser &&
-          (message.pinned ||
-            message.favorited ||
-            shouldShowMessageTail(groupPosition)) ? (
+          (isSavedFavorite || shouldShowMessageTail(groupPosition)) ? (
             <div className="mt-1 flex items-center gap-1.5 px-1 text-[10px] text-muted-foreground">
               <span className="opacity-0 transition-opacity group-hover:opacity-100">
                 {timeLabel}
               </span>
-              {message.pinned ? (
-                <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium text-warning">
-                  Épinglé
-                </span>
-              ) : null}
-              {message.favorited ? (
+              {isSavedFavorite ? (
                 <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium text-warning">
                   Favori
                 </span>
@@ -489,6 +700,7 @@ export function MayMessageItem({
           ) : null}
 
           <MayMessageReactionsBar
+            assistantName={assistantName}
             disabled={disabled || isStreaming}
             onToggleUserReaction={(emoji, hasUser) =>
               void onToggleReaction(message.id, emoji, hasUser)
@@ -496,11 +708,11 @@ export function MayMessageItem({
             reactions={message.reactions}
           />
 
-          {isStreaming ? null : (
+          {isStreaming || selectionMode ? null : (
             <div
               className={cn(
                 "mt-1 flex flex-wrap items-center gap-0.5 transition-all duration-150",
-                mobileActionsOpen
+                mobileActionsOpen || message.feedback
                   ? "translate-y-0 opacity-100"
                   : "translate-y-0.5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 focus-within:translate-y-0 focus-within:opacity-100"
               )}
@@ -534,110 +746,187 @@ export function MayMessageItem({
                   <CopyIcon className="size-3.5" />
                 )}
               </Button>
-              <Button
-                aria-label={
-                  message.pinned ? "Retirer l'épingle" : "Épingler le message"
-                }
-                className={cn(
-                  "h-7 w-7 transition-transform active:scale-90",
-                  message.pinned
-                    ? "text-warning"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                disabled={disabled}
-                onClick={() =>
-                  void onTogglePin(message.id, "pin", message.pinned)
-                }
-                size="icon-sm"
-                title={message.pinned ? "Désépingler" : "Épingler"}
-                type="button"
-                variant="ghost"
-              >
-                <PinIcon className="size-3.5" />
-              </Button>
-              <Button
-                aria-label={
-                  message.favorited
-                    ? "Retirer des favoris"
-                    : "Ajouter aux favoris"
-                }
-                className={cn(
-                  "h-7 w-7 transition-transform active:scale-90",
-                  message.favorited
-                    ? "text-warning"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-                disabled={disabled}
-                onClick={() =>
-                  void onTogglePin(message.id, "favorite", message.favorited)
-                }
-                size="icon-sm"
-                title={message.favorited ? "Retirer favori" : "Favori"}
-                type="button"
-                variant="ghost"
-              >
-                <StarIcon className="size-3.5" />
-              </Button>
-              <Button
-                aria-label="Copier le lien du message"
-                className="h-7 w-7 text-muted-foreground transition-transform hover:text-foreground active:scale-90"
-                onClick={() => void handleCopyDeepLink()}
-                size="icon-sm"
-                title="Copier le lien"
-                type="button"
-                variant="ghost"
-              >
-                <Link2Icon className="size-3.5" />
-              </Button>
 
-              {isUser ? (
-                <>
-                  <Button
-                    aria-label="Modifier ce message"
-                    className="h-7 w-7 text-muted-foreground transition-transform hover:text-foreground active:scale-90"
-                    disabled={disabled}
-                    onClick={() => {
-                      setEditDraft(textContent);
-                      setIsEditing(true);
-                    }}
-                    size="icon-sm"
-                    title="Modifier"
-                    type="button"
-                    variant="ghost"
-                  >
-                    <PencilIcon className="size-3.5" />
-                  </Button>
-                  <Button
-                    aria-label="Supprimer ce message"
-                    className="h-7 w-7 text-muted-foreground transition-transform hover:text-destructive active:scale-90"
-                    disabled={disabled}
-                    onClick={() => void onDelete(message.id)}
-                    size="icon-sm"
-                    title="Supprimer"
-                    type="button"
-                    variant="ghost"
-                  >
-                    <TrashIcon className="size-3.5" />
-                  </Button>
-                </>
-              ) : (
-                <Button
-                  aria-label="Régénérer la réponse de May"
-                  className="h-7 w-7 text-muted-foreground transition-transform hover:text-foreground active:scale-90"
+              {isUser ? null : (
+                <MayFeedbackMenu
                   disabled={disabled}
-                  onClick={() => void onRegenerate(message.id)}
-                  size="icon-sm"
-                  title="Régénérer"
-                  type="button"
-                  variant="ghost"
-                >
-                  <RefreshCwIcon className="size-3.5" />
-                </Button>
+                  feedback={message.feedback}
+                  onDeleteFeedback={() => onDeleteFeedback(message.id)}
+                  onSubmitFeedback={(payload) =>
+                    onSubmitFeedback(message.id, payload)
+                  }
+                />
               )}
+
+              <MayReplyForwardMenu
+                disabled={disabled}
+                onForwardToChat={() => onForwardToChat(message)}
+                onReply={() => onReply(message)}
+              />
+
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    aria-label="Plus d'actions"
+                    className="h-7 w-7 text-muted-foreground transition-transform hover:text-foreground active:scale-90"
+                    size="icon-sm"
+                    title="Plus d'actions"
+                    type="button"
+                    variant="ghost"
+                  >
+                    <MoreHorizontalIcon className="size-3.5" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align={isUser ? "end" : "start"}
+                  className="w-56"
+                >
+                  <DropdownMenuItem
+                    disabled={disabled}
+                    onClick={() => void onToggleFavorite(message)}
+                  >
+                    <StarIcon
+                      className={cn(
+                        "size-4",
+                        isSavedFavorite && "text-warning"
+                      )}
+                    />
+                    <span>
+                      {isSavedFavorite
+                        ? "Retirer des favoris"
+                        : "Ajouter aux favoris"}
+                    </span>
+                  </DropdownMenuItem>
+
+                  {fullPlainText.trim() ? (
+                    <>
+                      <DropdownMenuItem onClick={handleSpeak}>
+                        {isSpeaking ? (
+                          <>
+                            <VolumeXIcon className="size-4" />
+                            <span>Arrêter la lecture</span>
+                          </>
+                        ) : (
+                          <>
+                            <Volume2Icon className="size-4" />
+                            <span>Écouter</span>
+                          </>
+                        )}
+                      </DropdownMenuItem>
+
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger
+                          disabled={translation.isPending}
+                        >
+                          <LanguagesIcon className="size-4" />
+                          <span>
+                            {translation.isPending ? "Traduction…" : "Traduire"}
+                          </span>
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent className="max-h-72 w-48 overflow-y-auto">
+                          {defaultTarget ? (
+                            <>
+                              <DropdownMenuItem
+                                onClick={() => void translate(defaultTarget)}
+                              >
+                                {translationTargetLabel(defaultTarget)} (préf.)
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                            </>
+                          ) : null}
+                          {TRANSLATION_TARGETS.map((target) => (
+                            <DropdownMenuItem
+                              key={target.code}
+                              onClick={() => void translate(target.code)}
+                            >
+                              {target.label}
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    </>
+                  ) : null}
+
+                  <DropdownMenuItem onClick={() => setShareOpen(true)}>
+                    <Share2Icon className="size-4" />
+                    <span>Partager</span>
+                  </DropdownMenuItem>
+
+                  <DropdownMenuItem
+                    onClick={() => {
+                      downloadMayMarkdown([message]);
+                      toast.success("Message exporté en Markdown.");
+                    }}
+                  >
+                    <DownloadIcon className="size-4" />
+                    <span>Exporter en Markdown</span>
+                  </DropdownMenuItem>
+
+                  <DropdownMenuItem
+                    onClick={() => onStartSelection(message.id)}
+                  >
+                    <CheckIcon className="size-4" />
+                    <span>Sélectionner</span>
+                  </DropdownMenuItem>
+
+                  <DropdownMenuSeparator />
+
+                  {isUser ? (
+                    <>
+                      <DropdownMenuItem
+                        disabled={disabled}
+                        onClick={() => {
+                          setEditDraft(textContent);
+                          setIsEditing(true);
+                        }}
+                      >
+                        <PencilIcon className="size-4" />
+                        <span>Modifier</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        disabled={disabled}
+                        onClick={() => void onDelete(message.id)}
+                        variant="destructive"
+                      >
+                        <TrashIcon className="size-4" />
+                        <span>Supprimer</span>
+                      </DropdownMenuItem>
+                    </>
+                  ) : (
+                    <DropdownMenuItem
+                      disabled={disabled}
+                      onClick={() => void onRegenerate(message.id)}
+                    >
+                      <RefreshCwIcon className="size-4" />
+                      <span>Régénérer</span>
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           )}
+
+          {translation.text || translation.isPending ? (
+            <div className="mt-1.5 w-full max-w-full">
+              <MessageTranslationBlock state={translation} />
+            </div>
+          ) : null}
         </div>
       </div>
+      <MayMessageShareDialog
+        messageId={message.id}
+        messageText={
+          textContent ||
+          cardParts
+            .map((c) =>
+              "summary" in c ? c.summary : "title" in c ? c.title : ""
+            )
+            .filter(Boolean)
+            .join("\n")
+        }
+        onOpenChange={setShareOpen}
+        open={shareOpen}
+      />
     </motion.article>
   );
 }

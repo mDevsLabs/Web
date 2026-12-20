@@ -43,7 +43,7 @@ export async function loginUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }
@@ -209,7 +209,7 @@ export async function verifyLoginUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }
@@ -324,7 +324,7 @@ export async function completeTotpLoginSession(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }

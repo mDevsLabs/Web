@@ -121,7 +121,7 @@ export function SearchDrawerConversation({
                 <div className="flex flex-col min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span className="font-semibold text-xs text-foreground">
-                      Search Assistant
+                      Assistant de recherche
                     </span>
                     <span className="chip text-[10px] py-0 px-1.5 bg-primary/10 text-primary font-medium">
                       {targetConversation.target.type.toUpperCase()}

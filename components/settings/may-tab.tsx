@@ -16,7 +16,10 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { MayAvatar } from "@/components/may/may-avatar";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
+  MAY_DISPLAY_NAME_MAX_LENGTH,
+  MAY_NAME,
   MAY_WRITE_CATEGORIES,
   MAY_WRITE_CATEGORY_LABELS,
   type MayEmojiLevel,
@@ -25,6 +28,7 @@ import {
   type MayResponseLength,
   type MaySettingsDTO,
   type MayTone,
+  resolveMayDisplayName,
 } from "@/lib/may/contracts";
 
 type InterestItem = {
@@ -98,6 +102,8 @@ export function MayTab() {
     null
   );
   const [settings, setSettings] = useState<MaySettingsDTO | null>(null);
+  const [displayNameDraft, setDisplayNameDraft] = useState<string>(MAY_NAME);
+  const [savingDisplayName, setSavingDisplayName] = useState(false);
   const [interests, setInterests] = useState<InterestItem[]>([]);
   const [memories, setMemories] = useState<SharedMemoryItem[]>([]);
   const [memoryLimit, setMemoryLimit] = useState(50);
@@ -131,6 +137,9 @@ export function MayTab() {
         settings: MaySettingsDTO;
       };
       setSettings(settingsData.settings);
+      setDisplayNameDraft(
+        resolveMayDisplayName(settingsData.settings.displayName)
+      );
 
       const [intRes, memRes, appRes, revRes, devRes, verRes] =
         await Promise.all([
@@ -195,6 +204,7 @@ export function MayTab() {
     }
     const data = (await res.json()) as { settings: MaySettingsDTO };
     setSettings(data.settings);
+    setDisplayNameDraft(resolveMayDisplayName(data.settings.displayName));
     toast.success("Réglages May enregistrés.");
   };
 
@@ -358,6 +368,21 @@ export function MayTab() {
     );
   }
 
+  const saveDisplayName = async (nextRaw: string | null) => {
+    setSavingDisplayName(true);
+    try {
+      const normalized =
+        nextRaw === null
+          ? null
+          : nextRaw.trim().slice(0, MAY_DISPLAY_NAME_MAX_LENGTH);
+      await patchSettings({
+        displayName: normalized ? normalized : null,
+      });
+    } finally {
+      setSavingDisplayName(false);
+    }
+  };
+
   const declaredInterests = interests.filter((i) => i.origin !== "inferred");
   const inferredInterests = interests.filter((i) => i.origin === "inferred");
   const filteredMemories = memories.filter((m) =>
@@ -374,15 +399,68 @@ export function MayTab() {
           <div className="flex items-center gap-3">
             <MayAvatar interactive state="breathing" variant="header" />
             <div>
-              <h2 className="text-base font-semibold">Profil de May</h2>
+              <h2 className="text-base font-semibold">
+                Profil de {resolveMayDisplayName(settings.displayName)}
+              </h2>
               <p className="text-xs text-muted-foreground">
-                Le nom « May » et son avatar étoile arc-en-ciel sont fixes.
+                Son nom est personnalisable. Son avatar étoile arc-en-ciel reste
+                fixe.
               </p>
             </div>
           </div>
           <Button asChild size="sm" variant="outline">
-            <Link href="/may">Ouvrir le fil May</Link>
+            <Link href="/may">Ouvrir le fil</Link>
           </Button>
+        </div>
+
+        <div className="space-y-1.5">
+          <label
+            className="text-xs font-medium text-muted-foreground"
+            htmlFor="may-display-name"
+          >
+            Nom affiché (avatar fixe)
+          </label>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <input
+              className="field-input flex-1"
+              id="may-display-name"
+              maxLength={MAY_DISPLAY_NAME_MAX_LENGTH}
+              onChange={(e) => setDisplayNameDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  void saveDisplayName(displayNameDraft);
+                }
+              }}
+              placeholder={MAY_NAME}
+              type="text"
+              value={displayNameDraft}
+            />
+            <Button
+              disabled={
+                savingDisplayName ||
+                resolveMayDisplayName(displayNameDraft) ===
+                  resolveMayDisplayName(settings.displayName)
+              }
+              onClick={() => void saveDisplayName(displayNameDraft)}
+              size="sm"
+              type="button"
+              variant="outline"
+            >
+              {savingDisplayName ? "Enregistrement…" : "Enregistrer"}
+            </Button>
+            {resolveMayDisplayName(settings.displayName) === MAY_NAME ? null : (
+              <Button
+                disabled={savingDisplayName}
+                onClick={() => void saveDisplayName(null)}
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
+                Réinitialiser
+              </Button>
+            )}
+          </div>
         </div>
 
         <p className="surface-muted text-xs text-muted-foreground">
@@ -737,18 +815,17 @@ export function MayTab() {
                     {meta.description}
                   </p>
                 </div>
-                <input
+                <Checkbox
                   checked={enabled}
-                  className="mt-1 size-4 accent-foreground"
-                  onChange={(e) =>
+                  className="mt-1 shrink-0"
+                  onCheckedChange={(checked) =>
                     patchSettings({
                       writeCategories: {
                         ...settings.writeCategories,
-                        [cat]: e.target.checked,
+                        [cat]: Boolean(checked),
                       },
                     })
                   }
-                  type="checkbox"
                 />
               </label>
             );
@@ -848,8 +925,7 @@ export function MayTab() {
 
         {devices.length === 0 ? (
           <p className="text-xs text-muted-foreground">
-            Aucun appareil mobile enregistré pour le push natif (repli Web Push
-            actif si autorisé).
+            Aucun appareil mobile enregistré pour les notifications push.
           </p>
         ) : (
           <div className="space-y-2">

@@ -253,9 +253,8 @@ export function BlacklineSettingsSection() {
           <p>
             Ce jeu contient des représentations de violence. Son accès est
             conditionné à une confirmation d&apos;âge, redemandée à chaque
-            lancement. La case « Ne plus demander » de l&apos;écran
-            d&apos;accueil ne vaut que pour cet appareil : elle n&apos;est
-            jamais enregistrée sur votre compte.
+            lancement. Vous pouvez choisir de ne plus la demander à
+            l&apos;avenir ; ce choix se révoque à tout moment ci-dessous.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <button

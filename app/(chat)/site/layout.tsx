@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { connection } from "next/server";
 import "@mdevs/ui/styles.css";
 import "@/components/site/site.css";
 import { SiteAssistantWidget } from "@/components/site/assistant/site-assistant-widget";
@@ -12,7 +11,6 @@ import { Navbar } from "@/components/site/navbar";
 import { OnboardingProvider } from "@/components/site/onboarding/onboarding-provider";
 import { SiteThemeSync } from "@/components/site/theme-sync";
 import { CookieBanner, ToastProvider } from "@/components/site/ui/index";
-import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import { getChangelogs } from "@/lib/site/changelog";
 import { getNewsArticles } from "@/lib/site/news";
 
@@ -44,35 +42,23 @@ export const viewport: Viewport = {
   width: "device-width",
 };
 
-export default async function SiteLayout({
+export default function SiteLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  await connection();
-  const token = await getMaiSessionToken();
-  const user = token ? await getMaiUser(token) : null;
+  // Pas de `await connection()` ni de lecture de session serveur ici : les
+  // pages publiques `/site/*` restent cacheables sur le CDN Vercel, et
+  // `AuthProvider` hydrate la session à la demande via `/api/site/v1/auth/me`.
   const changelogs = getChangelogs();
   const news = getNewsArticles();
 
-  // Mapping AuthUser
-  const initialUser = user
-    ? {
-        avatarUrl: user.avatarUrl ?? undefined,
-        email: user.email,
-        id: user.id,
-        phone: user.phone,
-        tier: user.tier,
-        username: user.username,
-      }
-    : null;
-
   return (
-    <div className="site-root md-root min-h-screen flex flex-col relative bg-white text-zinc-950 dark:bg-[#0d0d10] dark:text-zinc-100 w-full overflow-x-hidden selection:bg-zinc-900 selection:text-white">
+    <div className="site-root md-root min-h-dvh flex flex-col relative bg-white text-zinc-950 dark:bg-[#0d0d10] dark:text-zinc-100 w-full overflow-x-clip selection:bg-zinc-900 selection:text-white">
       <SiteThemeSync>
         <MotionProvider>
           <ToastProvider>
-            <AuthProvider initialUser={initialUser}>
+            <AuthProvider initialUser={null}>
               <OnboardingProvider>
                 <DownloadsImagePreload />
                 <Navbar changelogs={changelogs} news={news} />

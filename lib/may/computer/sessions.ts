@@ -436,6 +436,11 @@ export async function stopUserComputerContainer(params: {
   await db
     .update(mayComputerSession)
     .set({
+      activeSurface: "none",
+      controlChangedAt: null,
+      controlOwner: "ai",
+      controlPauseReason: null,
+      currentActionFr: null,
       endReason: params.endReason,
       endedAt: now,
       status: finalStatus,

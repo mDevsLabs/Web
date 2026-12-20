@@ -31,7 +31,7 @@ const filePartSchema = z.object({
         value.startsWith("text/") ||
         value === "application/pdf" ||
         value === "application/json",
-      { message: "Type de fichier non supporté" }
+      { message: "Type de fichier non pris en charge" }
     ),
   name: z.string().min(1).max(255),
   type: z.enum(["file"]),

@@ -18,6 +18,7 @@ export type MayRealtimeEvent = {
     | "message_updated"
     | "message_deleted"
     | "reaction_updated"
+    | "feedback_updated"
     | "pin_updated"
     | "approval_updated"
     | "status_updated"

@@ -39,7 +39,7 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">
-                Tools
+                Outils
               </h1>
               <p className="truncate text-xs text-muted-foreground">
                 Applications natives, communautaires, connectées, MCP et Skills

@@ -40,21 +40,21 @@ Les trois modèles bénéficient d'un **contexte étendu atteignant 1 million de
 
 ## Les trois révolutions de la génération 2.5
 
-### 🧠 1. Le Raisonnement approfondi (Thinking)
+### 1. Le Raisonnement approfondi (Thinking)
 
 Les requêtes complexes ne peuvent pas être traitées en une seule passe prédictive. La génération mAI-2.5 intègre un mode de réflexion dynamique :
 * **Décomposition arborescente** : Le modèle sépare le problème en sous-objectifs autonomes et vérifie chaque étape intermédiaire.
 * **Auto-correction et retour arrière** : S'il détecte une impasse logique dans son raisonnement, il réévalue ses prémisses avant de poursuivre.
 * **Paliers de réflexion modulables** : Choisissez l'effort alloué à la réflexion selon la criticité de votre tâche (`low`, `high`, `max`).
 
-### 💻 2. Le Codage de nouvelle génération
+### 2. Le Codage de nouvelle génération
 
 Le développement logiciel avec mAI-2.5 dépasse la simple génération de blocs de code :
 * **Compréhension globale du dépôt** : Avec 1M de tokens, mAI-2.5 peut ingérer des projets entiers, comprendre leurs conventions et respecter leurs contraintes de conception.
 * **Refactoring sans régression** : Capacité démontrée à modifier des modules transverses tout en adaptant automatiquement la suite de tests associée.
 * **Programmation défensive** : Gestion proactive des erreurs marginales, des typages complexes et des considérations de scalabilité.
 
-### 🖥️ 3. L'Utilisation de l'ordinateur (Computer Use)
+### 3. L'Utilisation de l'ordinateur (Computer Use)
 
 Le changement de paradigme le plus marquant de mAI-2.5 réside dans sa capacité à agir directement sur l'ordinateur :
 * **Navigation GUI & Web** : Compréhension visuelle des écrans, localisation des boutons, formulaires et interactions utilisateur.

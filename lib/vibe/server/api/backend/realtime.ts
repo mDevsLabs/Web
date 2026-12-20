@@ -224,9 +224,10 @@ export async function pushRealtimeEvent(
 const openConnections = new Map<string, number>();
 
 const MAX_CONNECTIONS_PER_USER = 6;
-// Marge sous maxDuration (300s) pour clore le flux SSE avant le timeout Vercel.
-const MAX_STREAM_DURATION_MS = 240_000;
-const REDIS_CONN_TTL_SECONDS = 360;
+// Marge sous maxDuration (120s dans app/(chat)/api/vibe/[...path]/route.ts)
+// pour clore le flux SSE proprement avant le timeout Vercel et limiter Fluid Compute.
+const MAX_STREAM_DURATION_MS = 90_000;
+const REDIS_CONN_TTL_SECONDS = 150;
 const HEARTBEAT_INTERVAL_MS = 15_000;
 const UNREAD_INTERVAL_MS = 30_000;
 const NOTIF_MIN_INTERVAL_MS = 2_000;

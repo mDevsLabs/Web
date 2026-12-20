@@ -1,3 +1,4 @@
+import { SparklesIcon, XIcon } from "@mdevs/icons";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import type React from "react";
 import {
@@ -510,7 +511,7 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                 className="size-8 rounded-full bg-gradient-to-tr from-rose-500 via-pink-500 to-amber-500 flex items-center justify-center text-xs font-bold shadow-md shadow-rose-500/20"
                 style={{ color: "#ffffff" }}
               >
-                ✦
+                <SparklesIcon className="size-4" />
               </div>
               <div>
                 <DialogTitle
@@ -535,7 +536,7 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                 onClick={onClose}
                 type="button"
               >
-                ✕
+                <XIcon className="size-4" />
               </button>
             </div>
           </div>
@@ -677,7 +678,7 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                             color: "#09090b",
                           }}
                         >
-                          ✕
+                          <XIcon className="size-3" />
                         </span>
                       </button>
                     </div>
@@ -749,7 +750,8 @@ export const StoryComposer: React.FC<StoryComposerProps> = ({
                       onClick={() => setActiveFilterId("none")}
                       type="button"
                     >
-                      Filtre: {filtreActif.name} ✕
+                      Filtre : {filtreActif.name}
+                      <XIcon className="size-3" />
                     </button>
                   )}
                 </div>

@@ -265,7 +265,7 @@ export async function GET(req: NextRequest) {
     const sql = await resolvePrivateReadSql();
     if (!sql) {
       return NextResponse.json(
-        { error: "Base de données indisponible." },
+        { error: "Service momentanément indisponible." },
         { status: 503 }
       );
     }
@@ -335,6 +335,9 @@ export async function GET(req: NextRequest) {
     });
   } catch (error) {
     logError("Erreur proxy fichier privé", error);
-    return NextResponse.json({ error: "Erreur serveur." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Le service est momentanément indisponible." },
+      { status: 500 }
+    );
   }
 }

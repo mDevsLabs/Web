@@ -36,7 +36,9 @@ const buildCreateSchema = (tier?: string | null) =>
     modelId: z.string().min(1).default(DEFAULT_CHAT_MODEL),
     monthlyPolicy: z.enum(["clamp", "report", "skip"]).optional(),
     prompt: z.string().min(1).max(5000),
-    recurrence: z.enum(["none", "daily", "weekly", "monthly"]).default("none"),
+    recurrence: z
+      .enum(["none", "hourly", "daily", "weekly", "monthly"])
+      .default("none"),
     scheduledAt: z.string().datetime(),
     temperature: z.number().min(0).max(2).nullable().optional(),
     // Récurrence calendaire (migration 0046) : vérité = heure murale dans le

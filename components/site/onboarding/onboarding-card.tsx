@@ -110,7 +110,7 @@ function ModelsHubVisual() {
     },
     {
       col: "from-slate-900 to-zinc-900",
-      desc: "Web, mAI CLI, mAI Code et Vibe",
+      desc: "mAI Web, Vibe, BlackWorld et Quizzly",
       href: "/downloads",
       name: "Applications mAI",
     },

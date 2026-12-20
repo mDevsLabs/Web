@@ -3,11 +3,16 @@
 import {
   ArrowDownIcon,
   ArrowLeftIcon,
+  CheckIcon,
   ChevronRightIcon,
+  CopyIcon,
   DownloadIcon,
+  ForwardIcon,
   PinIcon,
   SearchIcon,
   SettingsIcon,
+  Volume2Icon,
+  XIcon,
 } from "@mdevs/icons";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
@@ -32,19 +37,41 @@ import {
   type MayAvatarState,
   type MayMood,
 } from "@/components/may/may-avatar";
-import { type MayAttachment, MayComposer } from "@/components/may/may-composer";
+import {
+  type MayAttachment,
+  MayComposer,
+  type MayReplyTarget,
+} from "@/components/may/may-composer";
+import {
+  MayHubDialog,
+  type MayHubSection,
+} from "@/components/may/may-hub-dialog";
 import { MayMessageItem } from "@/components/may/may-message";
 import { MayOnboarding } from "@/components/may/may-onboarding";
 import { MaySidePanel } from "@/components/may/may-panels";
 import { Button } from "@/components/ui/button";
 import { useMayNativePush } from "@/hooks/use-may-native-push";
-import { type MaySyncEvent, useMaySync } from "@/hooks/use-may-sync";
-import { MAI_UPGRADE_URL } from "@/lib/constants";
-import type {
-  MayReactionView,
-  MaySettingsDTO,
-  MayThreadMessage,
+import { useMaySync } from "@/hooks/use-may-sync";
+import type { PendingQuotedMessage } from "@/lib/chat/quoted-message";
+import { MAI_PENDING_ATTACHMENT_KEY, MAI_UPGRADE_URL } from "@/lib/constants";
+import type { MayActivityState } from "@/lib/may/activity";
+import {
+  type MayFeedbackRating,
+  type MayFeedbackView,
+  type MayFollowupsPart,
+  type MayReactionView,
+  type MayReplyPart,
+  type MaySettingsDTO,
+  type MayThreadFilter,
+  type MayThreadMessage,
+  resolveMayDisplayName,
 } from "@/lib/may/contracts";
+import {
+  downloadMayMarkdown,
+  extractMayMessageExcerpt,
+  extractMayMessagePlainText,
+  formatMayMessagesToMarkdown,
+} from "@/lib/may/export-markdown";
 import { cn } from "@/lib/utils";
 
 type ThreadPayload = {
@@ -93,12 +120,25 @@ export function MayShell() {
   const [streamingMessageId, setStreamingMessageId] = useState<string | null>(
     null
   );
+  const [liveActivity, setLiveActivity] = useState<MayActivityState | null>(
+    null
+  );
   const [animatedMessageIds, setAnimatedMessageIds] = useState<Set<string>>(
     () => new Set()
   );
-  const [panelMode, setPanelMode] = useState<"search" | "pins" | null>(null);
+  const [panelMode, setPanelMode] = useState<
+    "search" | "pins" | "voice" | null
+  >(null);
+  const [hubOpen, setHubOpen] = useState(false);
+  const [hubSection, setHubSection] = useState<MayHubSection>("schedules");
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
+  const [replyTarget, setReplyTarget] = useState<MayReplyTarget | null>(null);
+  const [threadFilter, setThreadFilter] = useState<MayThreadFilter>("all");
+  const [selectionMode, setSelectionMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [externalEditId, setExternalEditId] = useState<string | null>(null);
+  const composerTextareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const markMessageAnimated = useCallback((id: string) => {
     setAnimatedMessageIds((prev) => {
@@ -110,6 +150,7 @@ export function MayShell() {
   }, []);
   const [computerStatus, setComputerStatus] = useState<{
     active: boolean;
+    controlOwner: "ai" | "user";
     estimatedWaitSeconds: number | null;
     incidentMessage: string | null;
     queuePosition: number | null;
@@ -117,13 +158,14 @@ export function MayShell() {
     stepSummary: string | null;
   }>({
     active: false,
+    controlOwner: "ai",
     estimatedWaitSeconds: null,
     incidentMessage: null,
     queuePosition: null,
     site: null,
     stepSummary: null,
   });
-  const [headerMoodFlash, setHeaderMoodFlash] = useState<MayMood | null>(null);
+  const [headerMoodFlash] = useState<MayMood | null>(null);
   const moodFlashTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(
@@ -192,6 +234,11 @@ export function MayShell() {
               c: {
                 available?: boolean;
                 incidentMessage?: string | null;
+                live?: {
+                  controlOwner?: "ai" | "user";
+                  currentActionFr?: string | null;
+                  currentSite?: string | null;
+                };
                 queue?: {
                   estimatedWaitSeconds: number;
                   position: number;
@@ -205,20 +252,20 @@ export function MayShell() {
               } | null
             ) => {
               if (!c) return;
-              const sessionTs = Date.parse(
-                c.session?.lastActivityAt ?? c.session?.updatedAt ?? ""
-              );
+              const rawTs =
+                c.session?.lastActivityAt ?? c.session?.updatedAt ?? "";
+              const sessionTs = rawTs ? Date.parse(rawTs) : Number.NaN;
               const sessionFresh =
-                !Number.isFinite(sessionTs) ||
-                Date.now() - sessionTs < 5 * 60_000;
+                Number.isFinite(sessionTs) &&
+                Date.now() - sessionTs < 2 * 60_000;
               const sessActive =
                 sessionFresh &&
                 (c.session?.status === "starting" ||
-                  c.session?.status === "active" ||
                   c.session?.status === "queued");
               setComputerStatus((prev) => ({
                 ...prev,
                 active: Boolean(sessActive),
+                controlOwner: c.live?.controlOwner ?? "ai",
                 estimatedWaitSeconds:
                   c.queue?.status === "waiting"
                     ? c.queue.estimatedWaitSeconds
@@ -230,6 +277,10 @@ export function MayShell() {
                     : null,
                 queuePosition:
                   c.queue?.status === "waiting" ? c.queue.position : null,
+                site: c.live?.currentSite ?? prev.site,
+                stepSummary: sessActive
+                  ? (c.live?.currentActionFr ?? prev.stepSummary)
+                  : null,
               }));
             }
           )
@@ -426,105 +477,13 @@ export function MayShell() {
     thread?.hasOnboarding,
   ]);
 
-  // Synchronisation multi-appareils SSE + repli polling SWR adaptatif
-  const handleSyncEvent = useCallback(
-    (event: MaySyncEvent) => {
-      if (event.type === "computer_step" && event.payload) {
-        const status = String(event.payload.status ?? "");
-        const summary =
-          typeof event.payload.summary === "string"
-            ? event.payload.summary
-            : null;
-        const site =
-          typeof event.payload.site === "string" ? event.payload.site : null;
-        const isDone = status === "cancelled" || status === "completed";
-        setComputerStatus((prev) => ({
-          ...prev,
-          active: !isDone && Boolean(summary),
-          queuePosition: isDone ? null : prev.queuePosition,
-          site: isDone ? null : site,
-          stepSummary: isDone ? null : summary,
-        }));
-        return;
-      }
-      if (event.type === "computer_queue" && event.payload) {
-        const status = String(event.payload.status ?? "");
-        const position = Number(event.payload.position ?? 0);
-        const estimatedWaitSeconds = Number(
-          event.payload.estimatedWaitSeconds ?? 0
-        );
-        setComputerStatus((prev) => ({
-          ...prev,
-          active: status === "waiting",
-          estimatedWaitSeconds:
-            status === "waiting" ? estimatedWaitSeconds : null,
-          queuePosition: status === "waiting" && position > 0 ? position : null,
-        }));
-        return;
-      }
-      if (event.type === "computer_incident" && event.payload) {
-        const incMsg =
-          typeof event.payload.message === "string"
-            ? event.payload.message
-            : null;
-        setComputerStatus((prev) => ({
-          ...prev,
-          active: false,
-          incidentMessage: event.payload?.status === "open" ? incMsg : null,
-        }));
-        return;
-      }
-      if (event.type === "reaction_updated" && event.payload) {
-        const msgId = String(event.payload.messageId ?? "");
-        const nextReactions = event.payload.reactions as MayReactionView[];
-        if (msgId && Array.isArray(nextReactions)) {
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === msgId ? { ...m, reactions: nextReactions } : m
-            )
-          );
-        }
-        return;
-      }
-      if (event.type === "message_deleted" && event.payload?.messageId) {
-        const deletedId = String(event.payload.messageId);
-        setMessages((prev) => prev.filter((m) => m.id !== deletedId));
-        return;
-      }
-      if (event.type === "pin_updated" && event.payload?.messageId) {
-        const msgId = String(event.payload.messageId);
-        const kind = event.payload.kind;
-        const active = Boolean(event.payload.active);
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === msgId
-              ? {
-                  ...m,
-                  ...(kind === "pin" ? { pinned: active } : {}),
-                  ...(kind === "favorite" ? { favorited: active } : {}),
-                }
-              : m
-          )
-        );
-        return;
-      }
-      if (event.type === "briefing_ready") {
-        setHeaderMoodFlash("contente");
-        if (moodFlashTimerRef.current) clearTimeout(moodFlashTimerRef.current);
-        moodFlashTimerRef.current = setTimeout(() => {
-          setHeaderMoodFlash(null);
-        }, 6000);
-        void loadThread();
-        return;
-      }
-      void loadThread();
-    },
-    [loadThread]
-  );
-
   useMaySync({
+    busy: Boolean(
+      computerStatus.active ||
+        computerStatus.queuePosition ||
+        (thread?.activeBackgroundTasks ?? 0) > 0
+    ),
     enabled: Boolean(thread?.hasOnboarding && !streamingMessageId),
-    onEvent: handleSyncEvent,
     onFallbackPoll: () => {
       if (!streamingMessageId) {
         void loadThread();
@@ -592,6 +551,7 @@ export function MayShell() {
         markMessageAnimated(assistantTempId);
       }
       setStreamingMessageId(assistantTempId);
+      setLiveActivity({ kind: "thinking", label: "Réflexion…" });
 
       if (!targetMessageId) {
         setMessages((prev) => [
@@ -611,6 +571,7 @@ export function MayShell() {
       }
 
       let accumulated = "";
+      let liveFollowups: MayFollowupsPart | null = null;
       let accepted = false;
       try {
         const res = await fetch(endpoint, {
@@ -657,16 +618,54 @@ export function MayShell() {
             if (!raw || raw === "[DONE]") continue;
             try {
               const evt = JSON.parse(raw) as {
+                activity?: MayActivityState;
                 delta?: string;
+                followups?: MayFollowupsPart;
                 messageId?: string;
                 type?: string;
               };
-              if (typeof evt.delta === "string") {
-                accumulated += evt.delta;
+              if (
+                evt.activity &&
+                typeof evt.activity.label === "string" &&
+                evt.activity.label.trim()
+              ) {
+                setLiveActivity({
+                  kind: evt.activity.kind,
+                  label: evt.activity.label,
+                });
+              }
+              if (evt.followups && Array.isArray(evt.followups.options)) {
+                liveFollowups = evt.followups;
+                const fp = liveFollowups;
                 setMessages((prev) =>
                   prev.map((m) =>
                     m.id === assistantTempId
-                      ? { ...m, parts: [{ text: accumulated, type: "text" }] }
+                      ? {
+                          ...m,
+                          parts: [
+                            ...(accumulated
+                              ? [{ text: accumulated, type: "text" }]
+                              : []),
+                            fp,
+                          ],
+                        }
+                      : m
+                  )
+                );
+              }
+              if (typeof evt.delta === "string") {
+                accumulated += evt.delta;
+                const fp = liveFollowups;
+                setMessages((prev) =>
+                  prev.map((m) =>
+                    m.id === assistantTempId
+                      ? {
+                          ...m,
+                          parts: [
+                            { text: accumulated, type: "text" },
+                            ...(fp ? [fp] : []),
+                          ],
+                        }
                       : m
                   )
                 );
@@ -709,6 +708,17 @@ export function MayShell() {
       } finally {
         abortControllerRef.current = null;
         setStreamingMessageId(null);
+        setLiveActivity(null);
+        setComputerStatus((prev) =>
+          prev.queuePosition
+            ? prev
+            : {
+                ...prev,
+                active: false,
+                site: null,
+                stepSummary: null,
+              }
+        );
       }
     },
     [loadThread, markMessageAnimated, scrollToBottom]
@@ -717,14 +727,25 @@ export function MayShell() {
   const handleSend = useCallback(
     async ({
       attachments,
+      replyTo,
       text,
     }: {
       attachments: MayAttachment[];
+      replyTo?: MayReplyTarget | null;
       text: string;
     }) => {
       const optimisticId = `user-${Date.now()}`;
       markMessageAnimated(optimisticId);
+      const replyPart: MayReplyPart | null = replyTo
+        ? {
+            replyToExcerpt: replyTo.excerpt,
+            replyToMessageId: replyTo.messageId,
+            replyToRole: replyTo.role,
+            type: "data-may-reply",
+          }
+        : null;
       const userParts: unknown[] = [
+        ...(replyPart ? [replyPart] : []),
         ...(text ? [{ text, type: "text" }] : []),
         ...attachments.map((a) => ({
           filename: a.name,
@@ -752,6 +773,7 @@ export function MayShell() {
       const outcome = await streamMayResponse("/api/may/messages", {
         attachments,
         clientMessageId: optimisticId,
+        ...(replyTo ? { replyTo: { messageId: replyTo.messageId } } : {}),
         text,
       });
       if (outcome === "rejected") {
@@ -763,12 +785,338 @@ export function MayShell() {
     [markMessageAnimated, scrollToBottom, streamMayResponse]
   );
 
+  const handleSubmitFeedback = useCallback(
+    async (
+      messageId: string,
+      payload: {
+        comment: string | null;
+        rating: MayFeedbackRating;
+        reasons: string[];
+      }
+    ) => {
+      const res = await fetch(
+        `/api/may/messages/${encodeURIComponent(messageId)}/feedback`,
+        {
+          body: JSON.stringify(payload),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        }
+      );
+      if (!res.ok) {
+        toast.error("Impossible d'enregistrer votre avis.");
+        return;
+      }
+      const data = (await res.json()) as { feedback: MayFeedbackView };
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === messageId ? { ...m, feedback: data.feedback } : m
+        )
+      );
+      toast.success(
+        payload.rating === "good"
+          ? "Merci pour votre retour positif."
+          : "Merci, May en tiendra compte."
+      );
+    },
+    []
+  );
+
+  const handleDeleteFeedback = useCallback(async (messageId: string) => {
+    const res = await fetch(
+      `/api/may/messages/${encodeURIComponent(messageId)}/feedback`,
+      { method: "DELETE" }
+    );
+    if (!res.ok) {
+      toast.error("Impossible de retirer votre avis.");
+      return;
+    }
+    setMessages((prev) =>
+      prev.map((m) => (m.id === messageId ? { ...m, feedback: null } : m))
+    );
+    toast.success("Avis retiré.");
+  }, []);
+
+  const handleReply = useCallback((msg: MayThreadMessage) => {
+    setReplyTarget({
+      excerpt: extractMayMessageExcerpt(msg, 180),
+      messageId: msg.id,
+      role: msg.role,
+    });
+  }, []);
+
+  const handleForwardToChat = useCallback(
+    (msg: MayThreadMessage) => {
+      const author = msg.role === "user" ? "Vous" : "May";
+      const excerpt = extractMayMessageExcerpt(msg, 160);
+      const text = extractMayMessagePlainText(msg) || excerpt;
+      const quotedMessage: PendingQuotedMessage = {
+        author,
+        excerpt,
+        messageId: msg.id,
+        source: "may",
+        text,
+      };
+      try {
+        sessionStorage.setItem(
+          MAI_PENDING_ATTACHMENT_KEY,
+          JSON.stringify({ quotedMessage })
+        );
+      } catch {
+        // Navigation privée stricte : on redirige quand même vers Chat.
+      }
+      toast.success("Message transféré vers Chat.");
+      router.push("/");
+    },
+    [router]
+  );
+
+  const handleToggleFavorite = useCallback(async (msg: MayThreadMessage) => {
+    const isSaved = Boolean(msg.favorited || msg.pinned);
+    if (isSaved) {
+      const reqs: Promise<Response>[] = [];
+      if (msg.favorited) {
+        reqs.push(
+          fetch(`/api/may/messages/${encodeURIComponent(msg.id)}/pin`, {
+            body: JSON.stringify({ kind: "favorite" }),
+            headers: { "Content-Type": "application/json" },
+            method: "DELETE",
+          })
+        );
+      }
+      if (msg.pinned) {
+        reqs.push(
+          fetch(`/api/may/messages/${encodeURIComponent(msg.id)}/pin`, {
+            body: JSON.stringify({ kind: "pin" }),
+            headers: { "Content-Type": "application/json" },
+            method: "DELETE",
+          })
+        );
+      }
+      const results = await Promise.all(reqs);
+      if (results.every((r) => r.ok)) {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === msg.id ? { ...m, favorited: false, pinned: false } : m
+          )
+        );
+        toast.success("Retiré des favoris.");
+      } else {
+        toast.error("Impossible de retirer des favoris.");
+      }
+      return;
+    }
+
+    const res = await fetch(
+      `/api/may/messages/${encodeURIComponent(msg.id)}/pin`,
+      {
+        body: JSON.stringify({ kind: "favorite" }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      }
+    );
+    if (res.ok) {
+      setMessages((prev) =>
+        prev.map((m) => (m.id === msg.id ? { ...m, favorited: true } : m))
+      );
+      toast.success("Ajouté aux favoris.");
+    } else {
+      toast.error("Impossible d'ajouter aux favoris.");
+    }
+  }, []);
+
+  const handleStartSelection = useCallback((messageId: string) => {
+    setSelectionMode(true);
+    setSelectedIds(new Set([messageId]));
+  }, []);
+
+  const handleToggleSelect = useCallback((messageId: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(messageId)) {
+        next.delete(messageId);
+      } else {
+        next.add(messageId);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleClearSelection = useCallback(() => {
+    setSelectionMode(false);
+    setSelectedIds(new Set());
+  }, []);
+
+  const filteredMessages = useMemo(() => {
+    if (threadFilter === "all") return messages;
+    return messages.filter((m) => {
+      const parts = (Array.isArray(m.parts) ? m.parts : []) as Record<
+        string,
+        unknown
+      >[];
+      if (threadFilter === "favorites") {
+        return Boolean(m.favorited || m.pinned);
+      }
+      if (threadFilter === "files") {
+        return parts.some(
+          (p) => p?.type === "file" && typeof p.url === "string"
+        );
+      }
+      if (threadFilter === "briefings") {
+        return parts.some(
+          (p) =>
+            p?.type === "data-may-card" &&
+            (p.cardKind === "briefing" || p.cardKind === "catchup")
+        );
+      }
+      if (threadFilter === "tasks") {
+        return parts.some(
+          (p) => p?.type === "data-may-card" && p.cardKind === "task_result"
+        );
+      }
+      if (threadFilter === "approvals") {
+        return parts.some(
+          (p) =>
+            p?.type === "data-may-card" &&
+            (p.cardKind === "approval" || p.cardKind === "urgent_alert")
+        );
+      }
+      return true;
+    });
+  }, [messages, threadFilter]);
+
+  const selectedMessages = useMemo(
+    () => messages.filter((m) => selectedIds.has(m.id)),
+    [messages, selectedIds]
+  );
+
+  const handleForwardSelectionToChat = useCallback(() => {
+    if (selectedMessages.length === 0) return;
+    const sorted = [...selectedMessages].sort(
+      (a, b) =>
+        new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+    );
+    const md = sorted
+      .map((m) => {
+        const who = m.role === "user" ? "Vous" : "May";
+        return `**${who}** : ${extractMayMessagePlainText(m) || extractMayMessageExcerpt(m)}`;
+      })
+      .join("\n\n");
+    const quotedMessage: PendingQuotedMessage = {
+      author: "Sélection May",
+      excerpt: `${sorted.length} message(s) sélectionné(s)`,
+      messageId: sorted[0].id,
+      source: "may",
+      text: md,
+    };
+    try {
+      sessionStorage.setItem(
+        MAI_PENDING_ATTACHMENT_KEY,
+        JSON.stringify({ quotedMessage })
+      );
+    } catch {
+      // Navigation privée stricte
+    }
+    handleClearSelection();
+    toast.success(`${sorted.length} message(s) transféré(s) vers Chat.`);
+    router.push("/");
+  }, [handleClearSelection, router, selectedMessages]);
+
+  const handleCopySelection = useCallback(async () => {
+    if (selectedMessages.length === 0) return;
+    await navigator.clipboard.writeText(
+      formatMayMessagesToMarkdown(selectedMessages)
+    );
+    toast.success(`${selectedMessages.length} message(s) copié(s).`);
+  }, [selectedMessages]);
+
+  useEffect(() => {
+    if (!thread?.hasOnboarding) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      const isEditable =
+        tag === "input" ||
+        tag === "textarea" ||
+        tag === "select" ||
+        Boolean(target?.isContentEditable);
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPanelMode((prev) => (prev === "search" ? null : "search"));
+        return;
+      }
+      if (event.key === "Escape") {
+        if (replyTarget) {
+          setReplyTarget(null);
+          return;
+        }
+        if (selectionMode) {
+          handleClearSelection();
+          return;
+        }
+        if (panelMode) {
+          setPanelMode(null);
+        }
+        return;
+      }
+      if (
+        event.key.toLowerCase() === "r" &&
+        !isEditable &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey
+      ) {
+        const lastMsg = messages.at(-1);
+        if (lastMsg && !streamingMessageId) {
+          event.preventDefault();
+          handleReply(lastMsg);
+        }
+        return;
+      }
+      if (
+        event.key === "ArrowUp" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !streamingMessageId
+      ) {
+        const isEmptyComposer =
+          target === composerTextareaRef.current &&
+          !(composerTextareaRef.current?.value ?? "").trim();
+        if (!isEditable || isEmptyComposer) {
+          const lastUser = [...messages]
+            .reverse()
+            .find((m) => m.role === "user");
+          if (lastUser) {
+            event.preventDefault();
+            setExternalEditId(lastUser.id);
+            document
+              .getElementById(`may-msg-${lastUser.id}`)
+              ?.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    handleClearSelection,
+    handleReply,
+    messages,
+    panelMode,
+    replyTarget,
+    selectionMode,
+    streamingMessageId,
+    thread?.hasOnboarding,
+  ]);
+
   const handleStop = useCallback(() => {
     const hadActiveStream =
       abortControllerRef.current !== null || streamingMessageId !== null;
     abortControllerRef.current?.abort();
     abortControllerRef.current = null;
     setStreamingMessageId(null);
+    setLiveActivity(null);
     if (
       hadActiveStream ||
       computerStatus.active ||
@@ -1006,19 +1354,51 @@ export function MayShell() {
             String((p as { text?: unknown }).text ?? "").trim().length > 0
         )
       );
+      if (liveActivity) {
+        const isWriting = liveActivity.kind === "writing";
+        const isSearchingOrBrowsing =
+          liveActivity.kind === "searching" ||
+          liveActivity.kind === "browsing" ||
+          liveActivity.kind === "reading";
+        const isExecuting = liveActivity.kind === "executing";
+        return {
+          avatarState: isWriting
+            ? "streaming"
+            : isExecuting
+              ? "working"
+              : "thinking",
+          dot: isWriting
+            ? "bg-foreground animate-pulse"
+            : "bg-info animate-pulse",
+          label: liveActivity.label,
+          mood: isExecuting
+            ? "pc"
+            : isSearchingOrBrowsing
+              ? "recherche"
+              : "recherche",
+        };
+      }
       return hasText
         ? {
             avatarState: "streaming",
             dot: "bg-foreground animate-pulse",
-            label: "Écrit…",
+            label: "Rédaction…",
             mood: "recherche",
           }
         : {
             avatarState: "thinking",
             dot: "bg-info animate-pulse",
-            label: "Réfléchit…",
+            label: "Réflexion…",
             mood: "recherche",
           };
+    }
+    if (computerStatus.controlOwner === "user") {
+      return {
+        avatarState: "idle",
+        dot: "bg-warning animate-pulse",
+        label: "Contrôle utilisateur",
+        mood: "pc",
+      };
     }
     if (computerStatus.active || computerStatus.queuePosition) {
       return {
@@ -1044,8 +1424,10 @@ export function MayShell() {
     };
   }, [
     computerStatus.active,
+    computerStatus.controlOwner,
     computerStatus.queuePosition,
     headerMoodFlash,
+    liveActivity,
     messages,
     streamingMessageId,
     thread,
@@ -1197,6 +1579,7 @@ export function MayShell() {
     );
   }
 
+  const assistantName = resolveMayDisplayName(thread.settings.displayName);
   const isFrozen =
     thread.settings.lifecycleState === "frozen" ||
     thread.settings.lifecycleState === "deletion_scheduled";
@@ -1210,8 +1593,8 @@ export function MayShell() {
 
   return (
     <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
-      {/* En-tête flottant centré (avatar + pilule May) */}
-      <header className="relative z-30 flex min-h-[calc(env(safe-area-inset-top)+4.5rem)] shrink-0 items-center justify-between gap-2 bg-background/85 px-3 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 backdrop-blur-md md:px-5">
+      {/* En-tête flottant centré (avatar + pilule nom + action en direct) */}
+      <header className="relative z-30 flex min-h-[calc(env(safe-area-inset-top)+5.25rem)] shrink-0 items-center justify-between gap-2 bg-background/85 px-3 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 backdrop-blur-md md:px-5">
         <div className="flex items-center">
           <Button
             aria-label="Retourner à Chat"
@@ -1227,16 +1610,21 @@ export function MayShell() {
           </Button>
         </div>
 
-        <Link
-          className="group absolute left-1/2 top-[calc(env(safe-area-inset-top)+0.45rem)] flex -translate-x-1/2 flex-col items-center"
-          href="/settings?tab=may"
+        <button
+          className="group absolute left-1/2 top-[calc(env(safe-area-inset-top)+0.45rem)] flex -translate-x-1/2 cursor-pointer flex-col items-center"
+          onClick={() => {
+            setHubSection("schedules");
+            setHubOpen(true);
+          }}
           title={
             statusIndicator?.label
-              ? `May — ${statusIndicator.label}`
-              : "Paramètres May"
+              ? `${assistantName} — ${statusIndicator.label} (ouvrir le menu ${assistantName})`
+              : `Ouvrir le menu ${assistantName}`
           }
+          type="button"
         >
           <MayAvatar
+            alt={assistantName}
             className="size-10 drop-shadow-xs"
             interactive
             mood={statusIndicator?.mood}
@@ -1253,10 +1641,31 @@ export function MayShell() {
                 )}
               />
             ) : null}
-            <span>May</span>
-            <ChevronRightIcon className="size-3 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+            <span className="max-w-[160px] truncate">{assistantName}</span>
+            <ChevronRightIcon className="size-3 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
           </span>
-        </Link>
+          {statusIndicator &&
+          (streamingMessageId ||
+            computerStatus.active ||
+            computerStatus.queuePosition ||
+            thread.activeBackgroundTasks > 0) ? (
+            <span
+              aria-live="polite"
+              className="mt-1 inline-flex items-center gap-1 text-[10.5px] font-medium leading-none text-muted-foreground"
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  "inline-block size-1.5 shrink-0 rounded-full",
+                  statusIndicator.dot
+                )}
+              />
+              <Shimmer as="span" duration={1.4}>
+                {statusIndicator.label}
+              </Shimmer>
+            </span>
+          ) : null}
+        </button>
 
         <div className="flex items-center gap-1">
           {thread.quota.percent >= thread.quota.alertPercent ? (
@@ -1317,6 +1726,22 @@ export function MayShell() {
             <PinIcon className="size-4" />
           </Button>
           <Button
+            aria-label="Paramètres Voix de May"
+            className={cn(
+              "size-9 rounded-full border border-border/50 bg-card/85 shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform active:scale-90",
+              panelMode === "voice" && "bg-muted text-foreground"
+            )}
+            onClick={() =>
+              setPanelMode((prev) => (prev === "voice" ? null : "voice"))
+            }
+            size="icon-sm"
+            title="Paramètres Voix"
+            type="button"
+            variant="ghost"
+          >
+            <Volume2Icon className="size-4" />
+          </Button>
+          <Button
             aria-label="Paramètres de May"
             asChild
             className="relative size-9 rounded-full border border-border/50 bg-card/85 shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform active:scale-90"
@@ -1336,6 +1761,32 @@ export function MayShell() {
           </Button>
         </div>
       </header>
+
+      {/* Barre de filtres discrète */}
+      <div className="shrink-0 border-b border-border/40 bg-background/75 px-3 py-1.5 backdrop-blur-sm md:px-5">
+        <div className="mx-auto flex max-w-3xl items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {(
+            [
+              { id: "all", label: "Tout" },
+              { id: "briefings", label: "Briefings" },
+              { id: "tasks", label: "Tâches" },
+              { id: "approvals", label: "Approbations" },
+              { id: "files", label: "Fichiers" },
+              { id: "favorites", label: "Favoris" },
+            ] as const
+          ).map((f) => (
+            <button
+              className="chip shrink-0 cursor-pointer px-2.5 py-0.5 text-[11px]"
+              data-active={threadFilter === f.id ? "true" : undefined}
+              key={f.id}
+              onClick={() => setThreadFilter(f.id)}
+              type="button"
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {/* Corps principal : zone messages + panneau latéral optionnel */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
@@ -1372,6 +1823,7 @@ export function MayShell() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <MayAvatar
+                    alt={assistantName}
                     interactive
                     mood="coucou"
                     priority
@@ -1379,7 +1831,7 @@ export function MayShell() {
                     variant="onboarding"
                   />
                   <p className="mt-4 text-base font-semibold text-foreground">
-                    Bonjour, je suis May.
+                    Bonjour, je suis {assistantName}.
                   </p>
                   <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-muted-foreground">
                     Je prépare votre premier briefing personnalisé… Vous pouvez
@@ -1406,14 +1858,30 @@ export function MayShell() {
                     </div>
                   )}
                 </motion.div>
+              ) : filteredMessages.length === 0 ? (
+                <div className="py-16 text-center text-xs text-muted-foreground">
+                  Aucun message pour ce filtre.{" "}
+                  <button
+                    className="cursor-pointer font-medium text-foreground underline underline-offset-2"
+                    onClick={() => setThreadFilter("all")}
+                    type="button"
+                  >
+                    Tout afficher
+                  </button>
+                </div>
               ) : (
                 (() => {
-                  const groupItems = messages.map((m) => ({
+                  const groupItems = filteredMessages.map((m) => ({
                     authorKey: m.role,
                     createdAt: m.createdAt,
                   }));
-                  return messages.map((msg, index) => {
-                    const prevMsg = index > 0 ? messages[index - 1] : null;
+                  const lastAssistantId =
+                    [...filteredMessages]
+                      .reverse()
+                      .find((m) => m.role === "assistant")?.id ?? null;
+                  return filteredMessages.map((msg, index) => {
+                    const prevMsg =
+                      index > 0 ? filteredMessages[index - 1] : null;
                     const showTimeSep = shouldShowCenteredTimestamp(
                       prevMsg?.createdAt,
                       msg.createdAt
@@ -1440,22 +1908,42 @@ export function MayShell() {
                           </div>
                         ) : null}
                         <MayMessageItem
+                          activityLabel={
+                            streamingMessageId === msg.id
+                              ? (liveActivity?.label ?? null)
+                              : null
+                          }
                           animateEntrance={animatedMessageIds.has(msg.id)}
+                          assistantName={assistantName}
                           disabled={composerDisabled}
+                          externalEditRequested={externalEditId === msg.id}
                           groupPosition={groupPosition}
                           highlighted={highlightedId === msg.id}
+                          isLatestAssistant={msg.id === lastAssistantId}
                           isStreaming={streamingMessageId === msg.id}
                           message={msg}
                           onApprovalDecision={handleApprovalDecision}
                           onDelete={handleDelete}
+                          onDeleteFeedback={handleDeleteFeedback}
                           onEdit={handleEdit}
                           onExportMay={() => void handleExportMay()}
+                          onExternalEditConsumed={() => setExternalEditId(null)}
+                          onForwardToChat={handleForwardToChat}
+                          onJumpToMessage={(messageId) =>
+                            void jumpToAround({ messageId })
+                          }
                           onQuickPrompt={(prompt) => {
                             void handleSend({ attachments: [], text: prompt });
                           }}
                           onRegenerate={handleRegenerate}
-                          onTogglePin={handleTogglePin}
+                          onReply={handleReply}
+                          onStartSelection={handleStartSelection}
+                          onSubmitFeedback={handleSubmitFeedback}
+                          onToggleFavorite={handleToggleFavorite}
                           onToggleReaction={handleToggleReaction}
+                          onToggleSelect={handleToggleSelect}
+                          selected={selectedIds.has(msg.id)}
+                          selectionMode={selectionMode}
                           showAuthorHeader={showAuthorHeader}
                         />
                       </Fragment>
@@ -1530,35 +2018,133 @@ export function MayShell() {
                       </span>
                     ) : null}
                   </div>
-                  {computerStatus.active || computerStatus.queuePosition ? (
+                  <div className="flex shrink-0 items-center gap-1">
                     <Button
                       className="h-6 shrink-0 px-2 text-[11px]"
-                      onClick={handleStop}
+                      onClick={() => {
+                        setHubSection("computer");
+                        setHubOpen(true);
+                      }}
                       size="sm"
                       type="button"
                       variant="ghost"
                     >
-                      Arrêter
+                      Voir la VM
                     </Button>
-                  ) : null}
+                    {computerStatus.active || computerStatus.queuePosition ? (
+                      <Button
+                        className="h-6 shrink-0 px-2 text-[11px]"
+                        onClick={handleStop}
+                        size="sm"
+                        type="button"
+                        variant="ghost"
+                      >
+                        Arrêter
+                      </Button>
+                    ) : null}
+                  </div>
+                </div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+
+          <AnimatePresence>
+            {selectionMode ? (
+              <motion.div
+                animate={{ opacity: 1, y: 0 }}
+                className="mx-auto mb-1.5 flex w-full max-w-3xl flex-wrap items-center justify-between gap-2 px-3 md:px-4"
+                exit={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.16 }}
+              >
+                <div className="flex flex-1 flex-wrap items-center justify-between gap-2 rounded-2xl border border-border/70 bg-card/95 px-3 py-2 text-xs shadow-[var(--shadow-float)] backdrop-blur-md">
+                  <div className="flex items-center gap-2 font-medium text-foreground">
+                    <CheckIcon className="size-3.5 text-info" />
+                    <span>{selectedIds.size} sélectionné(s)</span>
+                    <button
+                      className="cursor-pointer text-[11px] font-normal text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                      onClick={() =>
+                        setSelectedIds(
+                          selectedIds.size === filteredMessages.length
+                            ? new Set()
+                            : new Set(filteredMessages.map((m) => m.id))
+                        )
+                      }
+                      type="button"
+                    >
+                      {selectedIds.size === filteredMessages.length
+                        ? "Tout désélectionner"
+                        : "Tout sélectionner"}
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1">
+                    <Button
+                      disabled={selectedIds.size === 0}
+                      onClick={() => void handleCopySelection()}
+                      size="sm"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <CopyIcon className="mr-1 size-3.5" />
+                      Copier
+                    </Button>
+                    <Button
+                      disabled={selectedIds.size === 0}
+                      onClick={() => {
+                        downloadMayMarkdown(selectedMessages);
+                        toast.success("Sélection exportée en Markdown.");
+                      }}
+                      size="sm"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <DownloadIcon className="mr-1 size-3.5" />
+                      Export .md
+                    </Button>
+                    <Button
+                      disabled={selectedIds.size === 0}
+                      onClick={handleForwardSelectionToChat}
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                    >
+                      <ForwardIcon className="mr-1 size-3.5" />
+                      Vers Chat
+                    </Button>
+                    <Button
+                      aria-label="Quitter la sélection"
+                      onClick={handleClearSelection}
+                      size="icon-sm"
+                      type="button"
+                      variant="ghost"
+                    >
+                      <XIcon className="size-3.5" />
+                    </Button>
+                  </div>
                 </div>
               </motion.div>
             ) : null}
           </AnimatePresence>
 
           <MayComposer
+            assistantName={assistantName}
             computerBusy={Boolean(
-              computerStatus.active || computerStatus.queuePosition
+              computerStatus.stepSummary || computerStatus.queuePosition
             )}
             disabled={composerDisabled}
             disabledReason={composerDisabledReason}
+            externalTextareaRef={composerTextareaRef}
             isStreaming={Boolean(streamingMessageId)}
+            onCancelReply={() => setReplyTarget(null)}
             onSend={handleSend}
             onStop={handleStop}
+            onVoiceCallEnded={() => void loadThread()}
+            replyTarget={replyTarget}
           />
         </div>
 
         <MaySidePanel
+          assistantName={assistantName}
           mode={panelMode}
           onClose={() => setPanelMode(null)}
           onJumpToDate={(date) => {
@@ -1572,6 +2158,22 @@ export function MayShell() {
           onUnpin={(messageId, kind) => handleTogglePin(messageId, kind, true)}
         />
       </div>
+      <MayHubDialog
+        assistantName={assistantName}
+        avatarState={statusIndicator?.avatarState ?? "idle"}
+        disabled={composerDisabled}
+        initialSection={hubSection}
+        mood={statusIndicator?.mood}
+        onExportMay={() => void handleExportMay()}
+        onJumpToDate={(date) => void jumpToAround({ date })}
+        onJumpToMessage={(messageId) => void jumpToAround({ messageId })}
+        onOpenChange={setHubOpen}
+        onUnpin={(messageId, kind) => handleTogglePin(messageId, kind, true)}
+        open={hubOpen}
+        quota={thread.quota}
+        settings={thread.settings}
+        statusLabel={statusIndicator?.label ?? "Disponible"}
+      />
     </div>
   );
 }

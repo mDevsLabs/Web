@@ -49,6 +49,7 @@ import { toolKindFor } from "@/lib/prompts/capabilities";
 import { buildChatSystemPrompt } from "@/lib/prompts/chat";
 import type { ChatMessage } from "@/lib/types";
 import { generateUUID, getTextFromMessage } from "@/lib/utils";
+import { VOICE_MODE_SYSTEM_INSTRUCTION } from "@/lib/voice/text-chunker";
 
 export type ChatStreamParams = {
   ctx: ChatRequestContext;
@@ -78,6 +79,8 @@ export type ChatStreamParams = {
   reasoningEffort?: ReasoningLevel | null;
   /** Collecteur branché sur le flux du provider (voir `lib/ai/providers.ts`). */
   reasoningSink?: ReasoningDetailsSink;
+  /** Consigne d'oralité naturelle (appel vocal temps réel). */
+  voiceMode?: boolean;
   /** Réservation atomique du quota hebdomadaire (C-19). */
   quotaReservation?: {
     markCommitted: () => void;
@@ -126,6 +129,7 @@ export function createChatStream(params: ChatStreamParams) {
     reasoningSupported,
     reasoningSink,
     quotaReservation,
+    voiceMode,
   } = params;
 
   return createUIMessageStream({
@@ -176,7 +180,7 @@ export function createChatStream(params: ChatStreamParams) {
       }
 
       const usageEventKey = `chat:${ctx.id}:${ctx.message?.id ?? ctx.uiMessages.at(-1)?.id ?? `len-${ctx.uiMessages.length}`}:${ctx.chatModel}`;
-      const instructions = buildChatSystemPrompt({
+      const baseInstructions = buildChatSystemPrompt({
         addendum: effectiveAddendum || null,
         artifactsAvailable: hasArtifactChatTool(
           visibleTools.map((tool) => tool.id)
@@ -207,6 +211,9 @@ export function createChatStream(params: ChatStreamParams) {
         },
         requestHints: ctx.requestHints ?? null,
       });
+      const instructions = voiceMode
+        ? `${baseInstructions}\n\n${VOICE_MODE_SYSTEM_INSTRUCTION}`
+        : baseInstructions;
 
       const result = streamText({
         // `chatModelToolParams` type les outils en `unknown` : le SDK attend

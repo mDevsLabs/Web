@@ -136,7 +136,7 @@ export async function GET(
     return failRedirect(
       request,
       `/tools/mcp/${template.id}`,
-      "Le coffre de secrets MCP_ENCRYPTION_KEY n'est pas configuré sur cette instance."
+      "La connexion sécurisée est momentanément indisponible."
     );
   }
 
@@ -188,7 +188,7 @@ export async function GET(
       return failRedirect(
         request,
         returnPath,
-        "Configuration OAuth incomplète sur cette instance."
+        "Configuration OAuth incomplète."
       );
     }
     throw error;

@@ -22,8 +22,9 @@ const CATEGORY_ORDER_MAP: Record<string, number> = {
   API: 1,
   Applications: 2,
   "Modèles d'IA": 3,
-  Guides: 4,
-  Architecture: 5,
+  "Fiches modèles": 4,
+  Guides: 5,
+  Architecture: 6,
 };
 
 /**

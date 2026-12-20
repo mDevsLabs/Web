@@ -58,10 +58,12 @@ type GroupedReaction = {
  * - Libellés lecteurs d'écran complets en français.
  */
 export function MayMessageReactionsBar({
+  assistantName = "May",
   disabled = false,
   onToggleUserReaction,
   reactions,
 }: {
+  assistantName?: string;
   disabled?: boolean;
   onToggleUserReaction: (emoji: string, currentlyHasUser: boolean) => void;
   reactions: MayReactionView[];
@@ -95,9 +97,9 @@ export function MayMessageReactionsBar({
           const emojiName = describeEmojiInFrench(group.emoji);
           const ariaLabel =
             group.hasMay && group.hasUser
-              ? `Vous et May avez réagi avec ${emojiName}. Cliquer pour retirer votre réaction.`
+              ? `Vous et ${assistantName} avez réagi avec ${emojiName}. Cliquer pour retirer votre réaction.`
               : group.hasMay
-                ? `May a réagi avec ${emojiName}. Cliquer pour réagir également.`
+                ? `${assistantName} a réagi avec ${emojiName}. Cliquer pour réagir également.`
                 : `Vous avez réagi avec ${emojiName}. Cliquer pour retirer votre réaction.`;
 
           const count = (group.hasMay ? 1 : 0) + (group.hasUser ? 1 : 0);

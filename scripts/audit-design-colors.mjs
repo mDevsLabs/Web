@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
  * `tier-*`, `studio-cta-*`, `chart-*`) définis dans `app/globals.css`.
  */
 export const FORBIDDEN_COLOR_PATTERN =
-  /\b(?:bg|text|border|ring|from|to|via|stroke|fill|accent|decoration|outline|shadow|divide|caret|placeholder)-(?:emerald|amber|sky|violet|purple|rose|indigo|teal|cyan|pink)-(?:[0-9]{2,3})/g;
+  /\b(?:bg|text|border|ring|from|to|via|stroke|fill|accent|decoration|outline|shadow|divide|caret|placeholder)-(?:emerald|amber|sky|violet|purple|rose|indigo|teal|cyan|pink|red|green|blue|yellow|orange)-(?:[0-9]{2,3})/g;
 
 /** Dossiers racine inspectés par le garde-fou design system. */
 export const AUDIT_ROOT_DIRS = ["app", "components", "lib", "hooks"];

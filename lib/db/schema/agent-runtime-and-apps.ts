@@ -121,7 +121,7 @@ export const scheduledMessage = pgTable(
       .default("clamp"),
     prompt: text("prompt").notNull(),
     recurrence: varchar("recurrence", {
-      enum: ["none", "daily", "weekly", "monthly"],
+      enum: ["none", "hourly", "daily", "weekly", "monthly"],
     })
       .notNull()
       .default("none"),

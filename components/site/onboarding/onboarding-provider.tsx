@@ -38,7 +38,10 @@ const OnboardingContext = createContext<Ctx | null>(null);
 
 export function useOnboarding() {
   const c = useContext(OnboardingContext);
-  if (!c) throw new Error("useOnboarding must be inside OnboardingProvider");
+  if (!c)
+    throw new Error(
+      "useOnboarding doit être utilisé dans un OnboardingProvider"
+    );
   return c;
 }
 

@@ -81,7 +81,7 @@ export async function POST(
     if (!isChatUnlockConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 
@@ -129,7 +129,7 @@ export async function POST(
     if (!cookieSet) {
       return errorResponse("service_unavailable", {
         message:
-          "Le verrouillage des conversations n'est pas configuré sur cette instance (MAI_JWT_SECRET absent).",
+          "Le verrouillage des conversations est momentanément indisponible.",
       });
     }
 

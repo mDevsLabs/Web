@@ -6,7 +6,7 @@ import { getAllDocs } from "@/lib/site/docs";
 import { getSearchIndex } from "@/lib/site/search-index";
 
 describe("Documentation du site, menu Plus et index de recherche", () => {
-  it("contient les guides essentiels (forfaits, installation, modèles, support, mAI Code) dans content/site-docs/documentation", () => {
+  it("contient les guides essentiels (forfaits, installation, modèles, support, Tools) dans content/site-docs/documentation", () => {
     const docsDir = path.resolve(
       process.cwd(),
       "content/site-docs/documentation"
@@ -18,7 +18,7 @@ describe("Documentation du site, menu Plus et index de recherche", () => {
       "installation-et-applications",
       "modeles-et-api",
       "support-et-depannage",
-      "mai-code-et-extensions",
+      "mai-tools-et-integrations",
       "architecture-ecosysteme",
     ];
 

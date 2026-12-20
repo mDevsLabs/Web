@@ -860,8 +860,8 @@ export function registerVibeMAIChatRoutes(
           return c.json(
             {
               code: "upstream_error",
-              error: "Nos serveurs rencontrent des difficultés",
-              message: "Nos serveurs rencontrent des difficultés",
+              error: "Le service rencontre momentanément des difficultés",
+              message: "Le service rencontre momentanément des difficultés",
             },
             502
           );
@@ -968,8 +968,8 @@ export function registerVibeMAIChatRoutes(
       return c.json(
         {
           code: "internal_error",
-          error: "Nos serveurs rencontrent des difficultés",
-          message: "Nos serveurs rencontrent des difficultés",
+          error: "Le service rencontre momentanément des difficultés",
+          message: "Le service rencontre momentanément des difficultés",
         },
         500
       );

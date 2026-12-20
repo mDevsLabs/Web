@@ -15,13 +15,11 @@
 
 import {
   CheckIcon,
-  Code2Icon,
   CrosshairIcon,
   GlobeIcon,
   GraduationCapIcon,
   LockIcon,
   MessageCircleIcon,
-  TerminalIcon,
 } from "@mdevs/icons";
 import Image from "next/image";
 import type React from "react";
@@ -52,8 +50,6 @@ export const APP_MENU_ICONS: Record<
   React.ComponentType<{ className?: string }>
 > = {
   blackline: CrosshairIcon,
-  cli: TerminalIcon,
-  code: Code2Icon,
   mai: MessageCircleIcon,
   quizzly: GraduationCapIcon,
   site: GlobeIcon,

@@ -323,7 +323,7 @@ export async function checkComputerVmHealth(options?: {
       configured: false,
       incidentMessage:
         openIncident?.publicMessage ??
-        "L'ordinateur de May est en cours de raccordement côté serveur.",
+        "L'ordinateur de May est en cours de démarrage.",
       machineStatus: "unconfigured",
       telemetry: null,
     };

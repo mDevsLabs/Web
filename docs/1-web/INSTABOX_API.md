@@ -39,7 +39,7 @@ Testé en direct le `2026-11-29` avec la clé `MAI_API_KEY` de `.env` (préfixe 
   - Non-streaming : HTTP `200`, réponse valide (`"Bonjour !"` / `"Bonjour ! Comment puis-je vous aider aujourd'hui ?"`), `usage` retourné (`prompt_tokens`, `completion_tokens`, `total_tokens`).
   - Streaming (`doStream` et SDK brut) : HTTP `200`, `"OK."` sur 3 chunks SSE.
 - **`mAI-1.2-Light`** :
-  - Non-streaming : HTTP `200`, réponse valide (`"Bonjour ! Je suis là pour t’aider. 😊"`), `response_format: { type: "json_object" }` valide (`"{\"ok\":true}"`).
+  - Non-streaming : HTTP `200`, réponse valide (`"Bonjour ! Je suis là pour t’aider."`), `response_format: { type: "json_object" }` valide (`"{\"ok\":true}"`).
   - Streaming (`doStream` et SDK brut) : HTTP `200`, `"OK."` / `"**OK.**"`.
 - **`mAI-1.5-Light`** :
   - Non-streaming (`maxOutputTokens: 2048`) : HTTP `200` en `18,1 s` (`"OK"`), avec `outputTokens: 269` consommés en interne avant le mot visible ; retourne `content: ""` lorsque `max_tokens` est trop bas (`64` ou `512`), et a retourné `502 tunnel disconnected` sans `max_tokens` ou `Request timed out` sous un timeout de `45 s`.

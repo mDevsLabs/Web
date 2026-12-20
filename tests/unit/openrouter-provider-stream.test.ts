@@ -69,7 +69,7 @@ describe("Routage et normalisation OpenRouter (lib/ai/providers.ts)", () => {
         apiKey: "mai_secret_key",
         sessionToken: "eyJhbGciOiJIUzI1NiJ9.payload.sig",
       })
-    ).toThrow(/OPENROUTER_API_KEY/i);
+    ).toThrow(/momentanément indisponible/i);
   });
 
   it("accepte OPENROUTER_API_KEY nettoyée des espaces/retours ligne", () => {

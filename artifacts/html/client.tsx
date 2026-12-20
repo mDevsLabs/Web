@@ -14,9 +14,9 @@ import { SandboxPreview } from "@/components/chat/sandbox-preview";
 export const htmlArtifact = new Artifact<"html">({
   actions: [
     {
-      description: "Copy HTML",
+      description: "Copier le HTML",
       icon: <CopyIcon size={18} />,
-      label: "Copy",
+      label: "Copier",
       onClick: ({ content }) => {
         navigator.clipboard.writeText(content);
         toast.success("Copié !");
@@ -40,13 +40,13 @@ export const htmlArtifact = new Artifact<"html">({
       },
     },
     {
-      description: "View Previous version",
+      description: "Voir la version précédente",
       icon: <UndoIcon size={18} />,
       isDisabled: ({ currentVersionIndex }) => currentVersionIndex === 0,
       onClick: ({ handleVersionChange }) => handleVersionChange("prev"),
     },
     {
-      description: "View Next version",
+      description: "Voir la version suivante",
       icon: <RedoIcon size={18} />,
       isDisabled: ({ isCurrentVersion }) => isCurrentVersion,
       onClick: ({ handleVersionChange }) => handleVersionChange("next"),
@@ -85,7 +85,7 @@ export const htmlArtifact = new Artifact<"html">({
             className={`px-3 py-1 text-xs rounded ${view === "split" ? "bg-primary text-primary-foreground" : "bg-muted"}`}
             onClick={() => setView("split")}
           >
-            Split
+            Côte à côte
           </button>
           <button
             className={`px-3 py-1 text-xs rounded ${view === "code" ? "bg-primary text-primary-foreground" : "bg-muted"}`}
@@ -97,7 +97,7 @@ export const htmlArtifact = new Artifact<"html">({
             className={`px-3 py-1 text-xs rounded ${view === "preview" ? "bg-primary text-primary-foreground" : "bg-muted"}`}
             onClick={() => setView("preview")}
           >
-            Preview Live
+            Aperçu
           </button>
         </div>
         <div
@@ -131,7 +131,7 @@ export const htmlArtifact = new Artifact<"html">({
     );
   },
   description:
-    "Pages HTML/Tailwind/React interactives avec sandbox live (console, responsive, export).",
+    "Pages HTML/Tailwind/React interactives avec aperçu sécurisé (console, responsive, export).",
   kind: "html",
   onStreamPart: ({ streamPart, setArtifact }: any) => {
     if ((streamPart as any).type === "data-htmlDelta") {
@@ -150,8 +150,7 @@ export const htmlArtifact = new Artifact<"html">({
   },
   toolbar: [
     {
-      description:
-        "Télécharger la page HTML (aperçu sûr, hors origine applicative)",
+      description: "Télécharger la page HTML (aperçu sécurisé)",
       icon: <PlayIcon size={18} />,
       onClick: async (props: any) => {
         const c = props.content ?? "";

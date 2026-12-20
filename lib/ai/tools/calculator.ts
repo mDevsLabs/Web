@@ -856,7 +856,7 @@ class SafeMathEvaluator {
           return args[0] ** args[1];
         default:
           throw new Error(
-            `Fonction mathématique inconnue ou non supportée : "${name}"`
+            `Fonction mathématique inconnue ou non prise en charge : "${name}"`
           );
       }
     }

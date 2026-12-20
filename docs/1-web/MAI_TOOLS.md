@@ -1,6 +1,6 @@
 # mAI Tools 1.0.0 — Système central d'applications
 
-`mAI Tools` (`/tools`) est le système central d'applications de mAI. Il unifie les **Native Apps**, les **Community Apps**, les **Connected Apps** et les **Bots** (`/agents`), tout en maintenant les **Skills** comme entité distincte (onglet dédié) et **Vibe** isolé (exposé en lecture seule informative).
+`mAI Tools` (`/tools`) est le système central d'applications de mAI. Il unifie les **Native Apps**, les **Applications de la communauté**, les **Connected Apps** et les **Bots** (`/agents`), tout en maintenant les **Skills** comme entité distincte (onglet dédié) et **Vibe** isolé (exposé en lecture seule informative).
 
 ---
 
@@ -26,7 +26,7 @@
 
 ---
 
-## 3. Community Apps, Isolation & Sécurité
+## 3. Applications de la communauté, Isolation & Sécurité
 
 - **Moteur déclaratif HTTP REST** ([`lib/tools-platform/http-executor.ts`](../../lib/tools-platform/http-executor.ts)) : aucun code arbitraire exécuté sur Next.js. Exécution soumise à allowlist d'hôtes HTTPS, protection SSRF DNS-pinned (`validateAndResolveUrl` + `safeFetchText`), et plafonds durs (`30 s` max, `1 Mo` requête, `2 Mo` réponse, `60 req/min` par utilisateur/app).
 - **Isolation stricte des secrets** ([`lib/tools-platform/community-store.ts`](../../lib/tools-platform/community-store.ts)) :

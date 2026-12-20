@@ -4,18 +4,39 @@ import { requireMayAccess } from "@/lib/may/access";
 import { streamMayTurn } from "@/lib/may/runtime";
 import { getMayChat, listMayMessagesPaginated } from "@/lib/may/thread";
 
+export const maxDuration = 120;
+
+const safeHttpUrlSchema = z
+  .string()
+  .url()
+  .max(2000)
+  .refine((value) => {
+    try {
+      const parsed = new URL(value);
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      return false;
+    }
+  }, "Seules les URL HTTP(S) sont autorisées.");
+
 const postMessageSchema = z.object({
   attachments: z
     .array(
       z.object({
         contentType: z.string().max(120).optional(),
         name: z.string().max(240).optional(),
-        url: z.string().url().max(2000),
+        url: safeHttpUrlSchema,
       })
     )
     .max(10)
     .optional(),
+  replyTo: z
+    .object({
+      messageId: z.string().min(1).max(120),
+    })
+    .optional(),
   text: z.string().max(20_000).optional(),
+  voiceMode: z.boolean().optional(),
 });
 
 /**
@@ -86,9 +107,11 @@ export async function POST(request: Request) {
       abortSignal: request.signal,
       attachments: parsed.data.attachments,
       email,
+      replyTo: parsed.data.replyTo ?? null,
       text: parsed.data.text,
       tier,
       userId,
+      voiceMode: parsed.data.voiceMode === true,
     });
   } catch (error) {
     logError("POST /api/may/messages", error);

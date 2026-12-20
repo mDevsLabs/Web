@@ -220,7 +220,7 @@ export function AccountProfileCard({
       // Pas d'addToolOutput : la continuation échouerait aussi, on laisse
       // l'utilisateur réessayer depuis la carte.
       setError(
-        "Impossible de contacter le serveur. Vérifiez votre connexion et réessayez."
+        "Le service est momentanément indisponible. Vérifiez votre connexion et réessayez."
       );
     } finally {
       setIsSubmitting(false);
@@ -310,7 +310,7 @@ export function AccountProfileCard({
         )}
 
         {status === PROFILE_STATUS.INVALID && (
-          <div className="flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+          <div className="flex items-center gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
             <AlertTriangleIcon className="size-4 shrink-0" />
             <span>{output?.error || "Demande de modification invalide."}</span>
           </div>
@@ -369,13 +369,13 @@ export function AccountProfileCard({
                 value={password}
               />
               <p className="text-[10.5px] text-muted-foreground">
-                Il n'est jamais transmis à l'IA et sert uniquement à valider le
-                changement auprès du serveur.
+                Il n'est jamais transmis à l'IA et sert uniquement à confirmer
+                votre identité.
               </p>
             </div>
 
             {error && (
-              <div className="flex items-start gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-600">
+              <div className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 <AlertTriangleIcon className="mt-0.5 size-3.5 shrink-0" />
                 <span>{error}</span>
               </div>

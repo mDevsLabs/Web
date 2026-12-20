@@ -73,7 +73,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await enforceChatRateLimit(request, auth.userId);
+    await enforceChatRateLimit(request, auth.userId, "code");
   } catch (rateError) {
     if (rateError instanceof RateLimitUnavailableError) {
       return errorResponse("service_unavailable", {
@@ -231,8 +231,7 @@ export async function POST(request: Request) {
       if (!hasInstaboxApiKey()) {
         await quotaReservation.release();
         return errorResponse("service_unavailable", {
-          message:
-            "Ce modèle souverain local est temporairement indisponible sur cette instance.",
+          message: "Ce modèle souverain local est temporairement indisponible.",
         });
       }
       const instaboxBody = ensureUsageIncluded(

@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
 import { buildSecurityHeaders } from "./lib/security/headers";
@@ -6,8 +5,12 @@ import { buildImageRemotePatterns } from "./lib/security/image-hosts";
 
 const basePath = process.env.IS_DEMO === "1" ? "/demo" : "";
 const isProd = process.env.NODE_ENV === "production";
-// Identifiant commun au bundle client et au serveur, même sans numéro de release.
-const webBuildId = process.env.VERCEL_DEPLOYMENT_ID || randomUUID();
+// Identifiant déterministe commun au bundle client et au serveur hors Vercel.
+const webBuildId =
+  process.env.VERCEL_DEPLOYMENT_ID ||
+  process.env.VERCEL_GIT_COMMIT_SHA ||
+  process.env.GITHUB_SHA ||
+  "local-build";
 
 /**
  * HÔTES MÉDIA VIBE EXPOSÉS AU CLIENT.

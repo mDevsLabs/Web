@@ -29,17 +29,16 @@ describe("catalogue des applications", () => {
     ]);
   });
 
-  it("reconnaît cli comme application à part entière", () => {
-    expect(normalizeAppKey("cli")).toBe("cli");
-    expect(normalizeAppKey("coder")).toBe("code");
+  it("retombe sur mai pour cli et coder (retirés du catalogue)", () => {
+    expect(normalizeAppKey("cli")).toBe("mai");
+    expect(normalizeAppKey("coder")).toBe("mai");
+    expect(normalizeAppKey("code")).toBe("mai");
   });
 
   it("pointe chaque application vers sa route d'entrée", () => {
     expect(APP_CATALOG.mai.path).toBe("/");
     expect(APP_CATALOG.site.path).toBe("/site");
     expect(APP_CATALOG.vibe.path).toBe("/vibe");
-    expect(APP_CATALOG.code.path).toBe("/?mode=agent&source=code");
-    expect(APP_CATALOG.cli.path).toBe("/coder#cli");
     expect(APP_CATALOG.blackline.path).toBe("/blackline");
     expect(APP_CATALOG.quizzly.path).toBe("/quizzly");
   });
@@ -54,10 +53,6 @@ describe("catalogue des applications", () => {
     expect(APP_CATALOG.vibe.description).toBe(
       "Votre plateforme de divertissement"
     );
-    expect(APP_CATALOG.code.description).toBe(
-      "Capacités locales intégrées à Agent et Plan sur Desktop"
-    );
-    expect(APP_CATALOG.cli.description).toBe("Terminal CLI agentique mAICLI");
     expect(APP_CATALOG.blackline.description).toBe(
       "Détendez-vous en attendant votre agent !"
     );
@@ -73,8 +68,6 @@ describe("normalizeAppKey", () => {
       "mai",
       "site",
       "vibe",
-      "code",
-      "cli",
       "blackline",
       "quizzly",
     ] as const) {
@@ -108,7 +101,7 @@ describe("favoriteAppToPath", () => {
     expect(favoriteAppToPath("mai")).toBe("/");
     expect(favoriteAppToPath("site")).toBe("/site");
     expect(favoriteAppToPath("vibe")).toBe("/vibe");
-    expect(favoriteAppToPath("code")).toBe("/?mode=agent&source=code");
+    expect(favoriteAppToPath("code")).toBe("/");
     expect(favoriteAppToPath("blackline")).toBe("/blackline");
     expect(favoriteAppToPath("quizzly")).toBe("/quizzly");
   });

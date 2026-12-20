@@ -35,6 +35,7 @@ import {
   AgentChip,
   PendingToolsChips,
   ProjectChip,
+  QuotedMessageChip,
   SkillChip,
 } from "@/components/chat/input/context-chips";
 import {
@@ -65,6 +66,7 @@ import {
 } from "@/components/chat/slash-commands";
 import { SuggestedActions } from "@/components/chat/suggested-actions";
 import type { VisibilityType } from "@/components/chat/visibility-selector";
+import { ChatVoiceButton } from "@/components/voice/chat-voice-button";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import {
   MAX_FILES_PER_MESSAGE,
@@ -77,6 +79,10 @@ import { chatModels } from "@/lib/ai/models";
 import { asArray, jsonArray, jsonObject } from "@/lib/api/client-fetch";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import { markInFlightChat } from "@/lib/chat/in-flight";
+import {
+  formatQuotedMessagePrompt,
+  type PendingQuotedMessage,
+} from "@/lib/chat/quoted-message";
 import { runSlashCommand } from "@/lib/chat/slash-commands";
 import { executeCustomCommand } from "@/lib/commands/exec";
 import type { Agent, CustomCommand, McpServer, Skill } from "@/lib/db/schema";
@@ -168,6 +174,8 @@ function PureMultimodalInput({
     resetChat,
     clearPendingCommand,
   } = useActiveChat();
+  const [quotedMessage, setQuotedMessage] =
+    useState<PendingQuotedMessage | null>(null);
   const { clearCurrentDraft } = useDrafts({
     chatId,
     input,
@@ -175,6 +183,7 @@ function PureMultimodalInput({
     setAttachments,
     setInput,
     setPendingTools,
+    setQuotedMessage,
     textareaRef,
   });
 
@@ -610,6 +619,10 @@ function PureMultimodalInput({
       );
     }
 
+    const outgoingText = quotedMessage
+      ? formatQuotedMessagePrompt(quotedMessage, input)
+      : input;
+
     sendMessage({
       parts: [
         ...attachments.map((attachment) => ({
@@ -620,7 +633,7 @@ function PureMultimodalInput({
           url: attachment.url,
         })),
         {
-          text: input,
+          text: outgoingText,
           type: "text",
         },
       ],
@@ -629,6 +642,7 @@ function PureMultimodalInput({
 
     setAttachments([]);
     setInput("");
+    setQuotedMessage(null);
     resetUploadedBytes();
     // Le message est parti : le brouillon local n'a plus de raison d'exister.
     // En cas d'échec réseau, le contenu reste dans le dernier message affiché
@@ -640,6 +654,7 @@ function PureMultimodalInput({
     }
   }, [
     input,
+    quotedMessage,
     setInput,
     attachments,
     sendMessage,
@@ -757,7 +772,7 @@ function PureMultimodalInput({
       }
     }
 
-    if (!input.trim() && attachments.length === 0) {
+    if (!input.trim() && attachments.length === 0 && !quotedMessage) {
       return;
     }
     if (attachments.length > 0 && !hasVisionSupport && hasStrictCaps) {
@@ -779,6 +794,7 @@ function PureMultimodalInput({
     hasStrictCaps,
     input,
     mentionOpen,
+    quotedMessage,
     slashOpen,
     status,
     submitForm,
@@ -808,6 +824,7 @@ function PureMultimodalInput({
         status === "submitted" ||
         status === "streaming" ||
         input.trim().length > 0 ||
+        Boolean(quotedMessage) ||
         attachments.length > 0 ||
         uploadQueue.length > 0 ||
         Boolean(editingMessage)
@@ -832,6 +849,13 @@ function PureMultimodalInput({
         <SkillChip
           activeSkill={activeSkill}
           clearActiveSkill={clearActiveSkill}
+        />
+      ) : null}
+
+      {quotedMessage ? (
+        <QuotedMessageChip
+          clearQuotedMessage={() => setQuotedMessage(null)}
+          quotedMessage={quotedMessage}
         />
       ) : null}
 
@@ -1012,7 +1036,7 @@ function PureMultimodalInput({
                   "min-h-[52px] max-h-36 text-[15px] leading-relaxed tracking-normal px-4 pb-1.5 outline-none focus-visible:outline-none placeholder:text-muted-foreground/60 resize-none relative z-10 font-sans no-scrollbar box-border border-0 m-0",
                   topPaddingClass,
                   hasMention
-                    ? "bg-transparent text-transparent caret-foreground selection:bg-blue-500/30 selection:text-transparent"
+                    ? "bg-transparent text-transparent caret-foreground selection:bg-info/30 selection:text-transparent"
                     : "text-foreground caret-foreground"
                 )}
                 data-testid="multimodal-input"
@@ -1060,11 +1084,18 @@ function PureMultimodalInput({
               setInput={setInput}
               textareaRef={textareaRef}
             />
+            <ChatVoiceButton
+              chatId={chatId}
+              disabled={isQuotaExhausted}
+              selectedModelId={selectedModelId}
+            />
             {status === "submitted" || status === "streaming" ? (
               <StopButton setMessages={setMessages} stop={stop} />
             ) : (
               <ComposerSendButton
-                canSend={Boolean(input.trim() || attachments.length > 0)}
+                canSend={Boolean(
+                  input.trim() || attachments.length > 0 || quotedMessage
+                )}
                 loading={uploadQueue.length > 0}
                 quotaExhausted={isQuotaExhausted}
                 sendLabel="Envoyer le message"

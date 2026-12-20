@@ -162,9 +162,7 @@ function renderMessagePart({
         key={key}
       >
         {hasSearch ? (
-          <div
-            className={cn(isCurrentMatch && "ring-1 ring-yellow-400 rounded")}
-          >
+          <div className={cn(isCurrentMatch && "ring-1 ring-warning rounded")}>
             <HighlightedText
               isCurrent={isCurrentMatch}
               query={searchQuery}

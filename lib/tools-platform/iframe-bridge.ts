@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Pont `postMessage` typé pour les interfaces isolées de Community Apps (Q22).
+ * Pont `postMessage` typé pour les interfaces isolées des Applications de la communauté (Q22).
  *
  * Inspiré de `lib/security/sandbox.ts` :
  *  - L'iframe n'a aucun accès aux cookies, au DOM hôte ni aux secrets.

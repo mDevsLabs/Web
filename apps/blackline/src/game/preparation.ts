@@ -308,8 +308,18 @@ export async function warmupDeferred(
     1200
   );
 
-  // Pré-allocation anticipée du GTAO et shadow map 4096 si le palier Ultra desktop est actif
-  if (!this.software && !this.mobile && (this.autoQuality?.tier === 'ultra' || this.settings.quality === 'ultra')) {
+  // Pré-allocation anticipée du GTAO et shadow map 4096 uniquement si Ultra explicite
+  // sur une machine desktop non contrainte (évite les gels GPU au lancement).
+  const isConstrainedDesktop =
+    this.deviceHints?.memory !== undefined &&
+    this.deviceHints.memory > 0 &&
+    this.deviceHints.memory <= 4;
+  if (
+    !this.software &&
+    !this.mobile &&
+    !isConstrainedDesktop &&
+    this.settings.quality === 'ultra'
+  ) {
     syncAmbientOcclusion(this, 'ultra');
     this.world.root.traverse((o) => {
       if (o instanceof T.DirectionalLight && o.castShadow && o.shadow.mapSize.x !== 4096) {

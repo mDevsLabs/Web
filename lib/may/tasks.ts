@@ -1,7 +1,7 @@
 import "server-only";
 
 import { generateText } from "ai";
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import type { CanonicalTier } from "@/lib/auth/plan";
@@ -28,6 +28,12 @@ import {
 import { publishMayRealtimeEvent } from "@/lib/may/realtime";
 import { getMaySettings } from "@/lib/may/settings";
 import { insertIdempotentMayMessage } from "@/lib/may/thread";
+import {
+  computeNextOccurrence,
+  DEFAULT_MONTHLY_POLICY,
+  DEFAULT_PLANNING_TIMEZONE,
+  isValidIANATimezone,
+} from "@/lib/planning/recurrence";
 import { composePersonalInstructions } from "@/lib/prompts/personal";
 import { executeMaiSearch } from "@/lib/search/you-client";
 
@@ -102,12 +108,336 @@ export async function listActiveMayBackgroundTasks(
   }));
 }
 
+export type MayScheduleRecurrence =
+  "once" | "hourly" | "daily" | "weekly" | "monthly";
+
+export type MayScheduleDTO = {
+  dayOfMonth: number | null;
+  hour: number;
+  id: string;
+  instructions: string;
+  kind: "background_task" | "reminder" | "watch";
+  lastError: string | null;
+  lastRunAt: string | null;
+  minute: number;
+  nextDueAt: string;
+  notifyUrgent: boolean;
+  recurrence: MayScheduleRecurrence;
+  status: "active" | "paused";
+  timezone: string;
+  title: string;
+  updatedAt: string;
+};
+
+export function computeNextMayScheduleDueAt(params: {
+  dayOfMonth?: number | null;
+  from?: Date;
+  hour: number;
+  minute: number;
+  recurrence: MayScheduleRecurrence;
+  timezone: string;
+}): Date {
+  const from = params.from ?? new Date();
+  const tz = isValidIANATimezone(params.timezone)
+    ? params.timezone
+    : DEFAULT_PLANNING_TIMEZONE;
+  if (params.recurrence === "once") {
+    return from;
+  }
+  const next = computeNextOccurrence(
+    {
+      dayOfMonth: params.dayOfMonth ?? null,
+      hour: params.hour,
+      minute: params.minute,
+      monthlyPolicy: DEFAULT_MONTHLY_POLICY,
+      recurrence: params.recurrence,
+      timezone: tz,
+    },
+    from
+  );
+  return next ?? new Date(from.getTime() + 60 * 60 * 1000);
+}
+
+function serializeMaySchedule(
+  row: typeof agentSchedule.$inferSelect
+): MayScheduleDTO {
+  const cfg = (row.config ?? {}) as Record<string, unknown>;
+  const rule = (row.rule ?? {}) as Record<string, unknown>;
+  const kind =
+    cfg.taskKind === "watch" || cfg.taskKind === "reminder"
+      ? cfg.taskKind
+      : "background_task";
+  const rawRec = String(rule.kind ?? "once");
+  const recurrence: MayScheduleRecurrence =
+    rawRec === "hourly" ||
+    rawRec === "daily" ||
+    rawRec === "weekly" ||
+    rawRec === "monthly"
+      ? rawRec
+      : "once";
+  const fallbackHour = row.nextDueAt.getHours();
+  const fallbackMinute = row.nextDueAt.getMinutes();
+  return {
+    dayOfMonth: typeof rule.dayOfMonth === "number" ? rule.dayOfMonth : null,
+    hour:
+      typeof rule.hour === "number" && rule.hour >= 0 && rule.hour <= 23
+        ? rule.hour
+        : fallbackHour,
+    id: row.id,
+    instructions: row.instructions,
+    kind,
+    lastError: row.lastError ?? null,
+    lastRunAt: row.lastRunAt?.toISOString() ?? null,
+    minute:
+      typeof rule.minute === "number" && rule.minute >= 0 && rule.minute <= 59
+        ? rule.minute
+        : fallbackMinute,
+    nextDueAt: row.nextDueAt.toISOString(),
+    notifyUrgent: Boolean(cfg.notifyUrgent),
+    recurrence,
+    status: row.status === "paused" ? "paused" : "active",
+    timezone: row.timezone,
+    title: row.title,
+    updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+export async function listMaySchedules(
+  userId: string
+): Promise<MayScheduleDTO[]> {
+  const db = await dbReady();
+  const rows = await db
+    .select()
+    .from(agentSchedule)
+    .where(
+      and(
+        eq(agentSchedule.userId, userId),
+        ne(agentSchedule.status, "deleted"),
+        sql`(${agentSchedule.config}->>'originChannel') = 'may'`
+      )
+    )
+    .orderBy(desc(agentSchedule.updatedAt))
+    .limit(50);
+  return rows.map(serializeMaySchedule);
+}
+
+export async function createMaySchedule(params: {
+  dayOfMonth?: number | null;
+  hour: number;
+  instructions: string;
+  kind: "background_task" | "reminder" | "watch";
+  minute: number;
+  notifyUrgent?: boolean;
+  recurrence: MayScheduleRecurrence;
+  runAt?: Date | null;
+  timezone?: string;
+  title: string;
+  userId: string;
+}): Promise<MayScheduleDTO> {
+  const db = await dbReady();
+  const settingsRow = await getMaySettings(params.userId);
+  const timezone =
+    params.timezone && isValidIANATimezone(params.timezone)
+      ? params.timezone
+      : settingsRow?.timezone && isValidIANATimezone(settingsRow.timezone)
+        ? settingsRow.timezone
+        : DEFAULT_PLANNING_TIMEZONE;
+  const mayMainModelId = await getInternalModelId("may_main");
+  const now = new Date();
+  const nextDueAt =
+    params.runAt && Number.isFinite(params.runAt.getTime())
+      ? params.runAt
+      : params.recurrence === "once"
+        ? computeNextMayScheduleDueAt({
+            dayOfMonth: params.dayOfMonth ?? null,
+            from: new Date(now.getTime() + 60 * 60 * 1000),
+            hour: params.hour,
+            minute: params.minute,
+            recurrence: "daily",
+            timezone,
+          })
+        : computeNextMayScheduleDueAt({
+            dayOfMonth: params.dayOfMonth ?? null,
+            from: now,
+            hour: params.hour,
+            minute: params.minute,
+            recurrence: params.recurrence,
+            timezone,
+          });
+  const cleanTitle = params.title.trim().slice(0, 120) || "Tâche May";
+  const [row] = await db
+    .insert(agentSchedule)
+    .values({
+      config: {
+        autonomy: "standard",
+        notifyUrgent: Boolean(params.notifyUrgent),
+        originChannel: "may",
+        taskKind: params.kind,
+      } as never,
+      instructions: params.instructions.trim().slice(0, 4000) || cleanTitle,
+      modelId: mayMainModelId,
+      nextDueAt,
+      rule: {
+        at: nextDueAt.toISOString(),
+        dayOfMonth: params.dayOfMonth ?? null,
+        hour: params.hour,
+        kind: params.recurrence,
+        minute: params.minute,
+      } as never,
+      status: "active",
+      timezone,
+      title: cleanTitle,
+      userId: params.userId,
+    })
+    .returning();
+
+  await recordMayAuditEvent({
+    action: "background_task_scheduled",
+    detail: {
+      kind: params.kind,
+      label: cleanTitle,
+      recurrence: params.recurrence,
+      runAt: nextDueAt.toISOString(),
+    },
+    userId: params.userId,
+  });
+
+  return serializeMaySchedule(row!);
+}
+
+export async function updateMaySchedule(params: {
+  dayOfMonth?: number | null;
+  hour?: number;
+  id: string;
+  instructions?: string;
+  kind?: "background_task" | "reminder" | "watch";
+  minute?: number;
+  nextDueAt?: Date;
+  notifyUrgent?: boolean;
+  recurrence?: MayScheduleRecurrence;
+  status?: "active" | "paused";
+  timezone?: string;
+  title?: string;
+  userId: string;
+}): Promise<MayScheduleDTO | null> {
+  const db = await dbReady();
+  const [existing] = await db
+    .select()
+    .from(agentSchedule)
+    .where(
+      and(
+        eq(agentSchedule.id, params.id),
+        eq(agentSchedule.userId, params.userId),
+        ne(agentSchedule.status, "deleted"),
+        sql`(${agentSchedule.config}->>'originChannel') = 'may'`
+      )
+    )
+    .limit(1);
+  if (!existing) return null;
+
+  const current = serializeMaySchedule(existing);
+  const nextRecurrence = params.recurrence ?? current.recurrence;
+  const nextHour = params.hour ?? current.hour;
+  const nextMinute = params.minute ?? current.minute;
+  const nextDayOfMonth =
+    params.dayOfMonth === undefined ? current.dayOfMonth : params.dayOfMonth;
+  const nextTz =
+    params.timezone && isValidIANATimezone(params.timezone)
+      ? params.timezone
+      : current.timezone;
+  const nextKind = params.kind ?? current.kind;
+  const nextDue =
+    params.nextDueAt && Number.isFinite(params.nextDueAt.getTime())
+      ? params.nextDueAt
+      : params.recurrence !== undefined ||
+          params.hour !== undefined ||
+          params.minute !== undefined ||
+          params.dayOfMonth !== undefined ||
+          params.timezone !== undefined
+        ? computeNextMayScheduleDueAt({
+            dayOfMonth: nextDayOfMonth,
+            from: new Date(),
+            hour: nextHour,
+            minute: nextMinute,
+            recurrence: nextRecurrence === "once" ? "daily" : nextRecurrence,
+            timezone: nextTz,
+          })
+        : existing.nextDueAt;
+
+  const [updated] = await db
+    .update(agentSchedule)
+    .set({
+      config: {
+        ...((existing.config ?? {}) as Record<string, unknown>),
+        notifyUrgent:
+          params.notifyUrgent === undefined
+            ? current.notifyUrgent
+            : params.notifyUrgent,
+        originChannel: "may",
+        taskKind: nextKind,
+      } as never,
+      instructions:
+        params.instructions === undefined
+          ? existing.instructions
+          : params.instructions.trim().slice(0, 4000),
+      nextDueAt: nextDue,
+      rule: {
+        at: nextDue.toISOString(),
+        dayOfMonth: nextDayOfMonth,
+        hour: nextHour,
+        kind: nextRecurrence,
+        minute: nextMinute,
+      } as never,
+      status: params.status ?? current.status,
+      timezone: nextTz,
+      title:
+        params.title === undefined
+          ? current.title
+          : params.title.trim().slice(0, 120) || current.title,
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(agentSchedule.id, params.id),
+        eq(agentSchedule.userId, params.userId)
+      )
+    )
+    .returning();
+
+  return updated ? serializeMaySchedule(updated) : null;
+}
+
+export async function deleteMaySchedule(params: {
+  id: string;
+  userId: string;
+}): Promise<boolean> {
+  const db = await dbReady();
+  const [deleted] = await db
+    .update(agentSchedule)
+    .set({
+      deletedAt: new Date(),
+      status: "deleted",
+      updatedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(agentSchedule.id, params.id),
+        eq(agentSchedule.userId, params.userId),
+        ne(agentSchedule.status, "deleted"),
+        sql`(${agentSchedule.config}->>'originChannel') = 'may'`
+      )
+    )
+    .returning({ id: agentSchedule.id });
+  return Boolean(deleted);
+}
+
 export async function launchMayBackgroundTask(params: {
   chatId: string;
   instructions: string;
   kind: "background_task" | "reminder" | "watch";
   label: string;
   notifyUrgent?: boolean;
+  recurrence?: MayScheduleRecurrence;
   runAt?: Date | null;
   sessionToken?: string | null;
   tier: CanonicalTier;
@@ -165,7 +495,10 @@ export async function launchMayBackgroundTask(params: {
         nextDueAt: params.runAt,
         rule: {
           at: params.runAt.toISOString(),
-          kind: params.kind === "watch" ? "daily" : "once",
+          hour: params.runAt.getHours(),
+          kind:
+            params.recurrence ?? (params.kind === "watch" ? "daily" : "once"),
+          minute: params.runAt.getMinutes(),
         } as never,
         status: "active",
         timezone,

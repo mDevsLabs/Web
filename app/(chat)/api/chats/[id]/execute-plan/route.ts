@@ -147,7 +147,12 @@ export async function POST(
             id: generateUUID(),
             parts: [
               {
-                text: `Exécute le plan d'action suivant issu de la conversation Plan "${sourceChat.title}" :\n\n${planMarkdown}`,
+                text: [
+                  `Exécute réellement le plan d'action suivant issu de la conversation Plan "${sourceChat.title}".`,
+                  "IMPORTANT : Tu es désormais en mode AGENT (lecture, écriture, exécution terminal et suppression avec approbation utilisateur autorisés). Les anciennes mentions « mode lecture seule » ou « commande théorique » présentes dans le texte du plan ci-dessous ne s'appliquent plus : applique concrètement chaque étape avec tes outils.",
+                  "",
+                  planMarkdown,
+                ].join("\n"),
                 type: "text",
               },
             ],

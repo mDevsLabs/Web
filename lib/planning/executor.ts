@@ -826,7 +826,7 @@ export async function executeScheduledMessage(
       recurrence === "none"
         ? ""
         : wakeScheduled === false
-          ? ` Prochaine exécution (${recurrenceLabel[recurrence]}) enregistrée sans réveil automatique QStash.`
+          ? ` Prochaine exécution (${recurrenceLabel[recurrence]}) enregistrée.`
           : ` Prochaine exécution automatique (${recurrenceLabel[recurrence]}) reprogrammée.`;
     await createNotification({
       body:

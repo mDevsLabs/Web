@@ -39,9 +39,7 @@ function deriveNonceHmacKey(): Buffer | null {
 export function sealNonceCookie(binding: OauthNonceCookieBinding): string {
   const key = deriveNonceHmacKey();
   if (!key) {
-    throw new Error(
-      "MCP_ENCRYPTION_KEY manquante pour signer le cookie OAuth."
-    );
+    throw new Error("La connexion sécurisée est momentanément indisponible.");
   }
   const encoded = Buffer.from(
     JSON.stringify({
@@ -236,7 +234,7 @@ export function sealState(
 ): string {
   if (!isEncryptionConfigured()) {
     throw new McpEncryptionConfigError(
-      "Coffre non configuré : MCP_ENCRYPTION_KEY manquante, impossible de sceller un état OAuth."
+      "La connexion sécurisée est momentanément indisponible."
     );
   }
   return encrypt(JSON.stringify(payload), context);
@@ -331,7 +329,7 @@ export async function issueMcpTemplateOAuthState(params: {
 } | null> {
   if (!isEncryptionConfigured()) {
     throw new McpEncryptionConfigError(
-      "Coffre non configuré : MCP_ENCRYPTION_KEY manquante, impossible d'initier le flux OAuth MCP."
+      "La connexion sécurisée est momentanément indisponible."
     );
   }
   if (!params.canonicalUserId || !params.templateId) {

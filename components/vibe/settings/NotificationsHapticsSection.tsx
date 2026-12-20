@@ -41,7 +41,7 @@ export const DevicePermissionHint: React.FC = () => {
       <p className="text-[11px] text-zinc-400">
         {state === "denied"
           ? "Les notifications sont bloquées pour ce site. Modifiez les réglages de votre navigateur pour les réactiver."
-          : "Les notifications ne sont pas encore autorisées sur cet appareil."}
+          : "Les notifications ne sont pas encore autorisées."}
       </p>
       {state === "default" && (
         <Button
@@ -89,8 +89,8 @@ export const NotificationsHapticsSection: React.FC<
           <span className="text-white font-semibold">
             Paramètres mAI → Notifications
           </span>
-          , avec celles de mAI . Le retour haptique et les animations restent
-          ici: ce sont des réglages de cet appareil.
+          , avec celles de mAI. Le retour haptique et les animations restent
+          ici.
         </p>
 
         <DevicePermissionHint />
@@ -109,8 +109,9 @@ export const NotificationsHapticsSection: React.FC<
               }}
             />
             <p className="text-zinc-500 text-[11px] pl-11">
-              Burst de likes, particules, spring navigation, transitions. Coupé
-              auto si « Réduire les animations» OS.
+              Explosion de likes, particules, transitions de navigation et
+              effets de ressort. Désactivé automatiquement si « Réduire les
+              animations » est activé sur votre système.
             </p>
           </div>
 
@@ -128,7 +129,7 @@ export const NotificationsHapticsSection: React.FC<
             <p className="text-zinc-500 text-[11px] pl-11">
               {hapticsSupported
                 ? "Sensations tactiles lors des likes (battement de cœur), publications, signets et navigation"
-                : "Retour haptique non disponible sur cet appareil."}
+                : "Retour haptique non disponible."}
             </p>
           </div>
 
@@ -140,7 +141,7 @@ export const NotificationsHapticsSection: React.FC<
                 size="sm"
                 variant="outline"
               >
-                Tester le Like (Heartbeat)
+                Tester le like (battement de cœur)
               </Button>
               <Button
                 className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-400 vibe-dark:text-zinc-400 text-xs font-medium transition-all active:scale-95 flex items-center gap-1.5"

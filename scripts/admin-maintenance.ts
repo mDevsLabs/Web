@@ -2,8 +2,7 @@ import type * as readline from "node:readline/promises";
 import { generateMaintenanceAccessCode } from "../lib/maintenance/maintenance-bypass.ts";
 import {
   clearMaintenanceCache,
-  parseMaintenanceRecord,
-  syncMaintenanceToEdgeConfig,
+  syncEffectiveMaintenanceFromDb,
 } from "../lib/maintenance/maintenance-service.ts";
 
 export { generateMaintenanceAccessCode };
@@ -325,7 +324,7 @@ export async function handleStartMaintenanceNow(
     `) as unknown as any[];
 
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(parseMaintenanceRecord(rows[0]));
+    await syncEffectiveMaintenanceFromDb(sql);
     console.log(
       ` ${c.brightGreen}✅ Fenêtre active ID : ${rows[0]?.id}${c.reset}`
     );
@@ -432,13 +431,13 @@ export async function handleScheduleMaintenance(
   }
 
   try {
-    const rows = (await sql`
+    await sql`
       INSERT INTO "MaintenanceWindow" ("name", "description", "startAt", "endAt", "isActive", "accessCode")
       VALUES (${nameInput}, ${descInput || "Maintenance planifiée"}, ${startDate.toISOString()}, ${endDate.toISOString()}, true, ${accessCode})
       RETURNING *;
-    `) as unknown as any[];
+    `;
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(parseMaintenanceRecord(rows[0]));
+    await syncEffectiveMaintenanceFromDb(sql);
     console.log(
       `\n${c.brightGreen}✅ Période de maintenance planifiée avec succès ! 📅${c.reset}`
     );
@@ -569,7 +568,7 @@ export async function handleStopMaintenance(
     `;
 
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(null);
+    await syncEffectiveMaintenanceFromDb(sql);
   } catch (error: any) {
     console.error(
       "❌ Erreur lors de l'arrêt de la maintenance :",
@@ -670,7 +669,7 @@ export async function handleExtendOrEditMaintenance(
       newAccessCode = codeIn?.trim() || suggested;
     }
 
-    const updatedRows = (await sql`
+    await sql`
       UPDATE "MaintenanceWindow"
       SET "endAt" = ${newEnd.toISOString()},
           "name" = ${newName},
@@ -679,10 +678,10 @@ export async function handleExtendOrEditMaintenance(
           "updatedAt" = NOW()
       WHERE "id" = ${current.id}
       RETURNING *;
-    `) as unknown as any[];
+    `;
 
     clearMaintenanceCache();
-    await syncMaintenanceToEdgeConfig(parseMaintenanceRecord(updatedRows[0]));
+    await syncEffectiveMaintenanceFromDb(sql);
 
     console.log(
       `\n${c.brightGreen}✅ Maintenance mise à jour avec succès !${c.reset}`
@@ -740,7 +739,7 @@ export async function handleDeleteMaintenance(
     if (isYes(confirm)) {
       await sql`DELETE FROM "MaintenanceWindow" WHERE "id" = ${item.id};`;
       clearMaintenanceCache();
-      await syncMaintenanceToEdgeConfig(null);
+      await syncEffectiveMaintenanceFromDb(sql);
       console.log(`\n${c.brightGreen}🗑️  Maintenance supprimée.${c.reset}\n`);
     } else {
       console.log(`\n${c.dim}↩️  Suppression annulée.${c.reset}`);

@@ -564,11 +564,6 @@ export async function recordTokenUsage({
   }
 
   try {
-    await dbReady();
-    if (!_rawClient) {
-      return;
-    }
-
     // Calcul du début de la semaine (Lundi 00:00 UTC)
     const now = new Date();
     const day = now.getUTCDay();
@@ -582,6 +577,46 @@ export async function recordTokenUsage({
     if (!targetUserId) {
       return;
     }
+
+    const hasDbUrl = Boolean(
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim()
+    );
+    const httpSql =
+      hasDbUrl && typeof connection.getHttpSql === "function"
+        ? connection.getHttpSql()
+        : null;
+
+    const runQuery = async (
+      query: string,
+      params: (string | number | boolean | null)[]
+    ) => {
+      const execute = async () => {
+        if (httpSql) {
+          return httpSql.query(query, params);
+        }
+        await dbReady();
+        if (!_rawClient) {
+          return null;
+        }
+        return _rawClient.unsafe(query, params);
+      };
+      try {
+        return await execute();
+      } catch (err) {
+        const code = (err as { code?: string })?.code;
+        const msg = err instanceof Error ? err.message : String(err);
+        const isTransient =
+          code === "CONNECT_TIMEOUT" ||
+          code === "ETIMEDOUT" ||
+          code === "ECONNRESET" ||
+          /CONNECT_TIMEOUT|ETIMEDOUT|fetch failed|socket hang up/i.test(msg);
+        if (!isTransient) {
+          throw err;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        return await execute();
+      }
+    };
 
     // weekly_usage.user_id est un INTEGER (table plateforme partagée avec le
     // backend mAI : handleGetUsage passe un integer). On n'y débite que les
@@ -615,20 +650,12 @@ export async function recordTokenUsage({
       chatMode === "may"
         ? chatMode
         : null;
-    // `client` est capturé localement : le garde `if (!_rawClient) return`
-    // plus haut ne survit pas à la fermeture.
-    const client = _rawClient;
 
     /**
      * UN aller-retour pour les deux écritures qui comptent.
      *
-     * Avant : `UsageEvent`, `weekly_usage`, puis `mprojects_api_logs` — trois
-     * requêtes séquentielles par réponse IA. `mprojects_api_logs` documente
-     * l'API publique et n'était lu par aucune surface de l'hôte : il dupliquait
-     * `UsageEvent` sur le chemin chaud et disparaît. Les deux écritures
-     * restantes partent dans la même requête ; le débit est conditionné à
-     * l'insertion RÉELLE par une CTE, donc un rejeu idempotent ne débite pas
-     * deux fois.
+     * Priorité au driver HTTP serverless Neon (`httpSql`) afin d'éliminer les
+     * `CONNECT_TIMEOUT` TCP lors des démarrages à froid Vercel.
      */
     const insertUsage = async (
       withChatId: boolean,
@@ -677,9 +704,6 @@ export async function recordTokenUsage({
       const totalParam = values.length + 3;
       const reservedParam = values.length + 4;
       const safeReservedTokens = Math.max(0, Math.floor(reservedTokens || 0));
-      // `debited` n'est pas relue : une CTE modificatrice s'exécute dès lors
-      // que l'instruction est présente. Le SELECT final renvoie les lignes
-      // réellement insérées, ce qui suffit à savoir si le débit a eu lieu.
       const query = `WITH inserted AS (
           INSERT INTO "UsageEvent" (${columns.map((column) => `"${column}"`).join(", ")})
           VALUES (${placeholders.join(", ")})
@@ -694,7 +718,7 @@ export async function recordTokenUsage({
           DO UPDATE SET tokens_used = GREATEST(0, weekly_usage.tokens_used + $${totalParam}::int - $${reservedParam}::int)
         )
         SELECT "id" FROM inserted`;
-      return client.unsafe(query, [
+      return runQuery(query, [
         ...values,
         numericUserId ? Number(numericUserId) : null,
         weekStartStr,
@@ -704,10 +728,6 @@ export async function recordTokenUsage({
     };
 
     try {
-      // La table est ajoutée par la migration 0026, `reasoningTokens` par la
-      // 0030, `chatId` par la 0033, l'attribution par la 0035. On descend d'un
-      // cran à chaque 42703 (colonne absente) : un environnement qui traîne une
-      // migration de retard continue d'enregistrer sa consommation.
       const attempts: [boolean, boolean][] = [
         [true, true],
         [true, false],
@@ -728,12 +748,18 @@ export async function recordTokenUsage({
       // hebdomadaire reste débité (en réconciliant la réservation préalable).
       if (numericUserId) {
         const safeReservedTokens = Math.max(0, Math.floor(reservedTokens || 0));
-        await client`
-          INSERT INTO weekly_usage (user_id, week_start, tokens_used)
-          VALUES (${Number(numericUserId)}, ${weekStartStr}::date, GREATEST(0, ${safeTotalTokens} - ${safeReservedTokens}))
-          ON CONFLICT (user_id, week_start)
-          DO UPDATE SET tokens_used = GREATEST(0, weekly_usage.tokens_used + ${safeTotalTokens} - ${safeReservedTokens})
-        `;
+        await runQuery(
+          `INSERT INTO weekly_usage (user_id, week_start, tokens_used)
+           VALUES ($1::int, $2::date, GREATEST(0, $3::int - $4::int))
+           ON CONFLICT (user_id, week_start)
+           DO UPDATE SET tokens_used = GREATEST(0, weekly_usage.tokens_used + $3::int - $4::int)`,
+          [
+            Number(numericUserId),
+            weekStartStr,
+            safeTotalTokens,
+            safeReservedTokens,
+          ]
+        );
       }
       console.warn(
         "UsageEvent indisponible, comptage direct conservé (aucun palier n'a abouti)."

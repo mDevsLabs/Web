@@ -63,7 +63,7 @@ export function SupportStatsCharts({ stats }: { stats: SupportStatsData }) {
       : [
           { name: "mAI Web", value: Math.max(1, stats.total || 1) },
           { name: "mAI Pulse", value: 0 },
-          { name: "mAI CLI", value: 0 },
+          { name: "Vibe", value: 0 },
         ];
   const priorityData: SupportPriorityDatum[] =
     stats.byPriority && stats.byPriority.length > 0

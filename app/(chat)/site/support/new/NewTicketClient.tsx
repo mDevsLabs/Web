@@ -194,10 +194,10 @@ export default function NewTicketClient() {
 
   if (authLoading) {
     return (
-      <div className="flex items-center justify-center gap-3 rounded-3xl border border-black/5 bg-white py-32 text-sm font-medium text-slate-500">
+      <div className="flex items-center justify-center gap-3 rounded-3xl border border-black/5 bg-white py-32 text-sm font-medium text-slate-500 dark:border-white/10 dark:bg-zinc-900/70 dark:text-zinc-400">
         <Loader2
           aria-hidden="true"
-          className="h-5 w-5 animate-spin text-zinc-900"
+          className="h-5 w-5 animate-spin text-zinc-900 dark:text-zinc-100"
         />
         <span>Vérification de la session...</span>
       </div>
@@ -206,26 +206,26 @@ export default function NewTicketClient() {
 
   if (!isAuthenticated) {
     return (
-      <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-black/5 bg-white p-8 text-center sm:p-12">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-50 text-zinc-900">
+      <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-black/5 bg-white p-8 text-center sm:p-12 dark:border-white/10 dark:bg-zinc-900/70">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-zinc-50 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
           <HelpCircle aria-hidden="true" className="h-7 w-7" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-zinc-100">
           Authentification requise
         </h2>
-        <p className="text-sm leading-relaxed text-slate-500">
+        <p className="text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
           Pour créer un ticket et recevoir un suivi personnalisé,
           connectez-vous.
         </p>
         <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
           <HostLink
-            className="rounded-xl bg-zinc-900 px-6 py-3 text-xs font-bold text-white hover:bg-zinc-700"
+            className="rounded-xl bg-zinc-900 px-6 py-3 text-xs font-bold text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-300"
             href={`/login?redirectUrl=${encodeURIComponent(returnTo)}`}
           >
             Se connecter
           </HostLink>
           <HostLink
-            className="rounded-xl bg-slate-100 px-6 py-3 text-xs font-bold text-slate-800 hover:bg-slate-200"
+            className="rounded-xl bg-slate-100 px-6 py-3 text-xs font-bold text-slate-800 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
             href={`/register?redirectUrl=${encodeURIComponent(returnTo)}`}
           >
             Créer un compte
@@ -238,18 +238,18 @@ export default function NewTicketClient() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <Link
-        className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-slate-900"
+        className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-zinc-100"
         href="/support"
       >
         <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Retour au centre de
         support
       </Link>
 
-      <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm">
-        <div className="border-b border-slate-100 p-6 sm:p-8">
+      <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm dark:border-white/10 dark:bg-zinc-900/70">
+        <div className="border-b border-slate-100 p-6 sm:p-8 dark:border-zinc-800">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h2 className="flex items-center gap-3 text-2xl font-black tracking-tight text-slate-900">
+              <h2 className="flex items-center gap-3 text-2xl font-black tracking-tight text-slate-900 dark:text-zinc-100">
                 {isBug ? (
                   <>
                     <Bug aria-hidden="true" className="h-7 w-7 text-red-500" />{" "}
@@ -259,18 +259,18 @@ export default function NewTicketClient() {
                   <>
                     <Sparkles
                       aria-hidden="true"
-                      className="h-7 w-7 text-zinc-900"
+                      className="h-7 w-7 text-zinc-900 dark:text-zinc-100"
                     />{" "}
                     Créer une nouvelle demande
                   </>
                 )}
               </h2>
-              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm">
+              <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm dark:text-zinc-400">
                 Un e-mail sera transmis à l&apos;équipe mAI. Vous pourrez suivre
                 la demande et échanger directement avec elle.
               </p>
             </div>
-            <span className="w-fit rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-600">
+            <span className="w-fit rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-bold text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
               {step + 1} / {WIZARD_STEPS.length}
             </span>
           </div>
@@ -280,20 +280,20 @@ export default function NewTicketClient() {
         <form className="space-y-6 p-6 sm:p-8" onSubmit={handleSubmit}>
           <div>
             <h2
-              className="text-lg font-extrabold text-slate-900 outline-none"
+              className="rounded-md text-lg font-extrabold text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/60 dark:text-zinc-100"
               ref={stepHeadingRef}
               tabIndex={-1}
             >
               {WIZARD_STEPS[step].title}
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
               {WIZARD_STEPS[step].description}
             </p>
           </div>
 
           {stepError ? (
             <div
-              className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+              className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
               role="alert"
             >
               <AlertTriangle

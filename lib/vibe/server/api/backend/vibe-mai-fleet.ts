@@ -93,7 +93,7 @@ export class MAIAgentFleet {
     const { text, tone = "executive" } = opts;
     const tonePrefixes: Record<string, string> = {
       executive: " ",
-      minimal: "✦ ",
+      minimal: " ",
       poetic: " ",
       viral: " ",
     };

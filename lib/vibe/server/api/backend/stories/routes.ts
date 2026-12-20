@@ -400,7 +400,7 @@ export function registerVibeStoriesRoutes(
       for (const [index, item] of items.entries()) {
         const mediaType = String(item?.media_type || item?.mediaType || "");
         if (mediaType !== "image" && mediaType !== "video") {
-          return c.json({ error: "Type de média non supporté." }, 400);
+          return c.json({ error: "Type de média non pris en charge." }, 400);
         }
 
         const location = resolveStoryMediaLocation(

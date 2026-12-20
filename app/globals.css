@@ -1268,3 +1268,161 @@ html[data-economy="true"] *::after {
       inset 0 1px 0 var(--md-highlight);
   }
 }
+
+/* ─── Orbe vocale Liquid Glass irisée (pilotée par --voice-level 0..1) ───── */
+@keyframes mai-orb-spin-slow {
+  from {
+    transform: rotate(0deg) scale(calc(1 + var(--voice-level, 0) * 0.22));
+  }
+  to {
+    transform: rotate(360deg) scale(calc(1 + var(--voice-level, 0) * 0.22));
+  }
+}
+
+@keyframes mai-orb-drift {
+  0%,
+  100% {
+    transform: translate(-4%, -3%) rotate(0deg);
+  }
+  50% {
+    transform: translate(4%, 5%) rotate(180deg);
+  }
+}
+
+@keyframes mai-orb-breathe {
+  0%,
+  100% {
+    transform: scale(calc(1 + var(--voice-level, 0) * 0.16));
+  }
+  50% {
+    transform: scale(calc(1.04 + var(--voice-level, 0) * 0.22));
+  }
+}
+
+.mai-voice-orb {
+  --voice-level: 0;
+  will-change: transform;
+}
+
+.mai-voice-orb-halo {
+  position: absolute;
+  inset: -14%;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(28px);
+  opacity: calc(0.42 + var(--voice-level, 0) * 0.48);
+  transition: opacity 160ms ease;
+}
+
+.mai-voice-orb-halo-1 {
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.72),
+    rgba(244, 63, 94, 0.62),
+    rgba(250, 204, 21, 0.65),
+    rgba(52, 211, 153, 0.68),
+    rgba(56, 189, 248, 0.72)
+  );
+  animation: mai-orb-spin-slow 14s linear infinite;
+}
+
+.mai-voice-orb-halo-2 {
+  inset: -6%;
+  filter: blur(18px);
+  opacity: calc(0.32 + var(--voice-level, 0) * 0.45);
+  background:
+    radial-gradient(circle at 30% 35%, rgba(56, 189, 248, 0.8), transparent 55%),
+    radial-gradient(circle at 75% 30%, rgba(251, 146, 60, 0.7), transparent 55%),
+    radial-gradient(
+      circle at 65% 78%,
+      rgba(52, 211, 153, 0.75),
+      transparent 55%
+    );
+  animation: mai-orb-drift 9s ease-in-out infinite;
+}
+
+.mai-voice-orb-halo-3 {
+  inset: 2%;
+  filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  opacity: calc(0.28 + var(--voice-level, 0) * 0.55);
+  animation: mai-orb-breathe 3.6s ease-in-out infinite;
+}
+
+.mai-voice-orb-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: radial-gradient(
+    circle at 36% 28%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(224, 242, 254, 0.76) 36%,
+    rgba(254, 226, 226, 0.5) 68%,
+    rgba(209, 250, 229, 0.62) 100%
+  );
+  box-shadow:
+    inset 0 12px 32px rgba(255, 255, 255, 0.92),
+    inset 0 -18px 40px rgba(56, 189, 248, 0.25),
+    0 24px 60px rgba(15, 23, 42, 0.14);
+  transform: scale(calc(1 + var(--voice-level, 0) * 0.12));
+  transition: transform 90ms linear;
+}
+
+.mai-voice-orb-caustics {
+  position: absolute;
+  inset: -18%;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 120deg,
+    rgba(14, 165, 233, 0.42),
+    rgba(244, 63, 94, 0.34),
+    rgba(250, 204, 21, 0.38),
+    rgba(16, 185, 129, 0.42),
+    rgba(14, 165, 233, 0.42)
+  );
+  mix-blend-mode: screen;
+  filter: blur(16px);
+  animation: mai-orb-spin-slow 10s linear infinite reverse;
+}
+
+.mai-voice-orb-gloss {
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 52%;
+  height: 36%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0) 72%
+  );
+  transform: rotate(-20deg);
+}
+
+.mai-voice-orb-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+    inset 8px 0 24px rgba(56, 189, 248, 0.32),
+    inset -8px 0 24px rgba(244, 63, 94, 0.25),
+    inset 0 -10px 26px rgba(52, 211, 153, 0.32);
+}
+
+.mai-voice-orb[data-voice-state="thinking"] .mai-voice-orb-halo-1 {
+  animation-duration: 4.5s;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-orb-halo-1 {
+  animation-duration: 6.5s;
+}
+
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-halo-1,
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-caustics {
+  animation-play-state: paused;
+}

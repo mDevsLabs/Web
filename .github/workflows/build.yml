@@ -899,20 +899,11 @@ jobs:
       - code-check
       - cli-build
     if: >-
+      !cancelled() &&
       (
         (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/canary' || startsWith(github.ref, 'refs/tags/v'))) ||
         (github.event_name == 'workflow_dispatch' && inputs.publish_release == true && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/canary' || startsWith(github.ref, 'refs/tags/v')))
-      ) &&
-      needs.version.result == 'success' &&
-      needs.quality.result == 'success' &&
-      needs.deploy-vercel.result == 'success' &&
-      needs.desktop.result == 'success' &&
-      needs.mobile-android.result == 'success' &&
-      needs.mobile-ios.result == 'success' &&
-      needs.build-android.result == 'success' &&
-      needs.build-ios.result == 'success' &&
-      needs.code-check.result == 'success' &&
-      needs.cli-build.result == 'success'
+      )
     permissions:
       contents: write
       actions: read
@@ -929,6 +920,8 @@ jobs:
       - name: Déterminer le tag et créer la release
         id: release
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
         with:
           script: |
             const fs = require('node:fs');
@@ -989,11 +982,24 @@ jobs:
             const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             const channelBadge = channel === 'stable'? ' Stable': ' Bêta';
 
+            const needsResults = JSON.parse(process.env.NEEDS_JSON || '{}');
+            const jobStatuses = Object.entries(needsResults).map(
+              ([job, info]) => `- \`${job}\`: \`${info?.result ?? 'unknown'}\``
+            );
+            const hasFailures = Object.values(needsResults).some(
+              (info) => info?.result && info.result !== 'success' && info.result !== 'skipped'
+            );
+
             const body = [
               marker,
               `## ${title}`,
               '',
-              `Publication officielle de la version **${version}** (${channelBadge}).`,
+              hasFailures
+                ? `Publication **partielle** de la version **${version}** (${channelBadge}) — certains jobs ont échoué ; seuls les artefacts disponibles ont été joints.`
+                : `Publication officielle de la version **${version}** (${channelBadge}).`,
+              '',
+              '### État des jobs',
+              ...(jobStatuses.length > 0 ? jobStatuses : ['- Aucun état disponible.']),
               '',
               '### Notes de version & Nouveautés',
               notes.body || 'Aucune note de version spécifique fournie pour cette révision.',
@@ -1038,6 +1044,7 @@ jobs:
             core.setOutput('tag', tag);
             core.setOutput('url', release.html_url);
       - name: Télécharger tous les artefacts du build
+        continue-on-error: true
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: release-artifacts

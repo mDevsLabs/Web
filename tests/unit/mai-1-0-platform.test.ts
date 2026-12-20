@@ -242,7 +242,7 @@ describe("mAI 1.0.0 — mAI Tools, Permissions granulaires & Isolation", () => {
     expect(expanded.added).toEqual(["write"]);
   });
 
-  it("valide le manifeste Community App et applique les plafonds serveur (30s, 60 req/min)", () => {
+  it("valide le manifeste d'application de la communauté et applique les plafonds serveur (30s, 60 req/min)", () => {
     const valid = appManifestSchema.safeParse({
       description: "App de test",
       id: "community:test",

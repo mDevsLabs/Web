@@ -261,7 +261,7 @@ export async function verifyLoginAction(
     console.error("Erreur verifyLoginAction:", err);
     return {
       code: "service_unavailable",
-      error: "Erreur serveur lors de la vérification du code.",
+      error: "Impossible de vérifier le code pour le moment.",
       success: false,
     };
   }
@@ -411,7 +411,7 @@ export async function verifyRegisterAction(
     console.error("Erreur verifyRegisterAction:", err);
     return {
       code: "service_unavailable",
-      error: "Erreur serveur lors de la finalisation de l'inscription.",
+      error: "Impossible de finaliser l'inscription pour le moment.",
       success: false,
     };
   }

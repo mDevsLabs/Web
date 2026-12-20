@@ -240,7 +240,7 @@ export const editDocument = ({ session, dataStream }: EditDocumentProps) =>
         return {
           id,
           kind: document.kind,
-          message: "Preview: would apply edit (not saved, preview=true).",
+          message: "Aperçu : l'édition serait appliquée (non enregistrée).",
           preview: updated.slice(0, 5000),
           previewLength: updated.length,
           title: effectiveTitle,

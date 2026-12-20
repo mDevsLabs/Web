@@ -326,9 +326,11 @@ export function McpServerModal({
                 }
                 value={formTransport}
               >
-                <option value="http">Distant HTTP (supporté)</option>
-                <option value="sse">Distant SSE (supporté)</option>
-                <option value="websocket">WebSocket (non supporté)</option>
+                <option value="http">Distant HTTP (pris en charge)</option>
+                <option value="sse">Distant SSE (pris en charge)</option>
+                <option value="websocket">
+                  WebSocket (non pris en charge)
+                </option>
                 <option value="stdio">
                   Local Stdio (désactivé par défaut)
                 </option>
@@ -479,7 +481,7 @@ export function McpServerModal({
                   </Label>
                 </div>
                 <span className="text-[10px] text-muted-foreground">
-                  Stockage chiffré AES-256-GCM
+                  Stockage sécurisé
                 </span>
               </div>
               <div className="space-y-2.5">

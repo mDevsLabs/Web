@@ -99,7 +99,7 @@ export default function LoginPage() {
     try {
       res = await loginAction(formData);
     } catch {
-      toast.error("Impossible de contacter le serveur. Réessayez.");
+      toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
     } finally {
       setIsLoading(false);
@@ -145,7 +145,7 @@ export default function LoginPage() {
     try {
       res = await verifyLoginAction(targetEmail, otpCode.trim());
     } catch {
-      toast.error("Impossible de contacter le serveur. Réessayez.");
+      toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
     } finally {
       setIsLoading(false);
@@ -191,7 +191,7 @@ export default function LoginPage() {
         return;
       }
     } catch {
-      toast.error("Impossible de contacter le serveur. Réessayez.");
+      toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
     } finally {
       setIsLoading(false);
@@ -210,7 +210,7 @@ export default function LoginPage() {
     try {
       res = await resendCodeAction(targetEmail, "login");
     } catch {
-      toast.error("Impossible de contacter le serveur. Réessayez.");
+      toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
     } finally {
       setIsLoading(false);

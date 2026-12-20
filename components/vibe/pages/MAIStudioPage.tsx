@@ -774,7 +774,7 @@ export const MAIStudioPage: React.FC = () => {
   return (
     <>
       <div
-        className="dark flex-1 h-screen border-r border-zinc-800 bg-black flex select-none"
+        className="flex-1 h-dvh border-r border-zinc-800 bg-black flex select-none"
         data-app-update-blocked={isExecuting || isRegenerating || isApproving}
         style={{ height: "calc(100dvh - var(--vibe-kb-offset, 0px))" }}
       >

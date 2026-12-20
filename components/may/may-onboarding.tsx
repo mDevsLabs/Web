@@ -15,6 +15,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { MayAvatar } from "@/components/may/may-avatar";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
 import {
   DEFAULT_MAY_WRITE_CATEGORIES,
   MAY_WRITE_CATEGORIES,
@@ -252,8 +254,8 @@ export function MayOnboarding({
                 <div className="surface-muted space-y-1 p-3">
                   <p className="text-xs font-medium">Proactivité maîtrisée</p>
                   <p className="text-xs text-muted-foreground">
-                    Elle agit dans le cloud selon vos permissions, et demande
-                    toujours votre accord pour toute action sensible.
+                    Elle agit selon vos permissions et demande toujours votre
+                    accord pour toute action sensible.
                   </p>
                 </div>
               </div>
@@ -314,8 +316,8 @@ export function MayOnboarding({
                   Ajouter un sujet libre
                 </label>
                 <div className="flex gap-2">
-                  <input
-                    className="field-input flex-1"
+                  <Input
+                    className="flex-1"
                     id="may-custom-interest"
                     onChange={(e) => setCustomInterest(e.target.value)}
                     onKeyDown={(e) => {
@@ -576,16 +578,15 @@ export function MayOnboarding({
                           {meta.description}
                         </p>
                       </div>
-                      <input
+                      <Checkbox
                         checked={enabled}
-                        className="mt-1 size-4 accent-foreground"
-                        onChange={(e) =>
+                        className="mt-1 shrink-0"
+                        onCheckedChange={(checked) =>
                           setWriteCategories((prev) => ({
                             ...prev,
-                            [cat]: e.target.checked,
+                            [cat]: Boolean(checked),
                           }))
                         }
-                        type="checkbox"
                       />
                     </label>
                   );

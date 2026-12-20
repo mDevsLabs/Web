@@ -307,13 +307,13 @@ export default function McpPanel({
 
       {/* Filtre par transport réellement supporté */}
       <section
-        aria-label="Transports MCP supportés"
+        aria-label="Transports MCP pris en charge"
         className="flex flex-wrap items-center gap-2"
       >
         {(
           [
             { id: "all", label: "Tous les transports" },
-            { id: "ready", label: "HTTP distant (supporté)" },
+            { id: "ready", label: "HTTP distant (pris en charge)" },
             { id: "oauth", label: "OAuth 2.0" },
             { id: "stdio", label: "stdio désactivé" },
           ] as const

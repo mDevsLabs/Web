@@ -19,6 +19,7 @@ import {
   mayContextSummary,
   mayDeviceToken,
   mayInterest,
+  mayMessageFeedback,
   mayMessagePin,
   mayMessageReaction,
   mayMessageSearch,
@@ -498,6 +499,9 @@ export async function resetMayAccountData(params: {
       .delete(mayMessageReaction)
       .where(eq(mayMessageReaction.userId, params.userId));
     await tx
+      .delete(mayMessageFeedback)
+      .where(eq(mayMessageFeedback.userId, params.userId));
+    await tx
       .delete(mayMessagePin)
       .where(eq(mayMessagePin.userId, params.userId));
     await tx
@@ -678,6 +682,7 @@ export async function exportMayAccountData(userId: string) {
     pins,
     versions,
     reactions,
+    feedbacks,
     approvals,
     auditEvents,
     computer,
@@ -723,6 +728,11 @@ export async function exportMayAccountData(userId: string) {
       .from(mayMessageReaction)
       .where(eq(mayMessageReaction.userId, userId))
       .orderBy(desc(mayMessageReaction.createdAt)),
+    db
+      .select()
+      .from(mayMessageFeedback)
+      .where(eq(mayMessageFeedback.userId, userId))
+      .orderBy(desc(mayMessageFeedback.updatedAt)),
     listMayApprovalsHistory({ limit: 200, userId }),
     db
       .select()
@@ -821,6 +831,13 @@ export async function exportMayAccountData(userId: string) {
       createdAt: r.createdAt.toISOString(),
       emoji: r.emoji,
       messageId: r.messageId,
+    })),
+    feedbacks: feedbacks.map((f) => ({
+      comment: f.comment,
+      messageId: f.messageId,
+      rating: f.rating,
+      reasons: f.reasons,
+      updatedAt: f.updatedAt.toISOString(),
     })),
     settings: settingsRow ? serializeMaySettings(settingsRow) : null,
     versions: versions.map((v) => ({

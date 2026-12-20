@@ -1,12 +1,12 @@
 import "server-only";
 
 import { streamText } from "ai";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, ne } from "drizzle-orm";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
-import type { CanonicalTier } from "@/lib/auth/plan";
+import { type CanonicalTier, isPaidTier } from "@/lib/auth/plan";
 import { recordTokenUsage } from "@/lib/db/queries/chats";
-import { dbReady } from "@/lib/db/queries/connection";
+import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { mayBriefing, maySettings } from "@/lib/db/schema";
 import { recordMayAuditEvent } from "@/lib/may/audit";
@@ -19,6 +19,7 @@ import {
   type MayCardPart,
   mayIdempotencyKey,
 } from "@/lib/may/contracts";
+import { evaluateMayFeatureFlag } from "@/lib/may/feature-flag";
 import { listMayInterests } from "@/lib/may/interests";
 import { getSharedMemoryContextLines } from "@/lib/may/memory";
 import { dispatchMayNotification } from "@/lib/may/notifications";
@@ -34,7 +35,10 @@ import {
   getOrCreateMayChat,
   insertIdempotentMayMessage,
 } from "@/lib/may/thread";
-import { getTierBriefingMaxTokens } from "@/lib/plans/tier-limits";
+import {
+  getTierBriefingMaxTokens,
+  normalizeTierKey,
+} from "@/lib/plans/tier-limits";
 import { composePersonalInstructions } from "@/lib/prompts/personal";
 import {
   alertDayKey,
@@ -585,4 +589,224 @@ export async function handleMayDailyOpen(params: {
       "X-Accel-Buffering": "no",
     },
   });
+}
+
+export type ScheduledMayBriefingsSummary = {
+  checked: number;
+  failed: number;
+  generated: number;
+  skipped: number;
+  truncatedByBudget: boolean;
+};
+
+/**
+ * Détermine si un forfait brut de la table `users` est éligible au briefing
+ * quotidien planifié de May (Plus, Pro, Max uniquement — fail-safe vers `false`).
+ */
+export function isMayBriefingTierEligible(
+  rawTier: string | null | undefined
+): boolean {
+  return isPaidTier(normalizeTierKey(rawTier));
+}
+
+/**
+ * Génère à minuit (via `.github/workflows/cron-hourly.yml` -> `POST /api/cron/may`)
+ * le briefing quotidien May pour tous les utilisateurs éligibles :
+ * - compte May actif et onboarding terminé ;
+ * - forfait persisté `plus`, `pro` ou `max` ;
+ * - feature flag May autorisé ;
+ * - aucun briefing déjà généré/en cours pour la date locale courante.
+ *
+ * La réclamation atomique `ON CONFLICT ("userId", "localDate") DO NOTHING`
+ * garantit qu'un rejeu du CRON ou une ouverture simultanée ne crée jamais de
+ * doublon.
+ */
+export async function runScheduledMayBriefings(options?: {
+  concurrency?: number;
+  limit?: number;
+  now?: Date;
+  timeBudgetMs?: number;
+}): Promise<ScheduledMayBriefingsSummary> {
+  const now = options?.now ?? new Date();
+  const limit = Math.min(200, Math.max(1, Math.floor(options?.limit ?? 50)));
+  const concurrency = Math.min(
+    5,
+    Math.max(1, Math.floor(options?.concurrency ?? 2))
+  );
+  const timeBudgetMs = Math.max(
+    10_000,
+    Math.floor(options?.timeBudgetMs ?? 95_000)
+  );
+  const deadlineMs = Date.now() + timeBudgetMs;
+
+  const db = await dbReady();
+  const sqlClient = getRawClient();
+  if (!sqlClient) {
+    return {
+      checked: 0,
+      failed: 0,
+      generated: 0,
+      skipped: 0,
+      truncatedByBudget: false,
+    };
+  }
+
+  const activeSettings = await db
+    .select({
+      timezone: maySettings.timezone,
+      userId: maySettings.userId,
+    })
+    .from(maySettings)
+    .where(
+      and(
+        eq(maySettings.lifecycleState, "active"),
+        isNotNull(maySettings.onboardingCompletedAt)
+      )
+    )
+    .limit(limit);
+
+  if (activeSettings.length === 0) {
+    return {
+      checked: 0,
+      failed: 0,
+      generated: 0,
+      skipped: 0,
+      truncatedByBudget: false,
+    };
+  }
+
+  const userIds = activeSettings.map((row) => row.userId);
+  const userRows = await sqlClient<
+    {
+      email: string | null;
+      id: string;
+      tier: string | null;
+    }[]
+  >`
+    SELECT id::text AS id, email, tier
+    FROM users
+    WHERE id::text = ANY(${userIds}::text[])
+  `;
+
+  const userById = new Map(userRows.map((row) => [row.id, row]));
+
+  // Évite de relancer la recherche et le LLM pour les utilisateurs qui ont déjà
+  // un briefing non échoué sur leur date locale du jour.
+  const localDateByUser = new Map(
+    activeSettings.map((row) => [
+      row.userId,
+      alertDayKey(now, normalizeAlertTimeZone(row.timezone)),
+    ])
+  );
+  const existingBriefings = await db
+    .select({
+      localDate: mayBriefing.localDate,
+      status: mayBriefing.status,
+      userId: mayBriefing.userId,
+    })
+    .from(mayBriefing)
+    .where(
+      and(
+        inArray(mayBriefing.userId, userIds),
+        ne(mayBriefing.status, "failed")
+      )
+    );
+
+  const alreadyHandled = new Set(
+    existingBriefings.map((row) => `${row.userId}:${row.localDate}`)
+  );
+
+  let generated = 0;
+  let skipped = 0;
+  let failed = 0;
+  let truncatedByBudget = false;
+
+  const eligible: Array<{
+    tier: CanonicalTier;
+    timezone: string;
+    userId: string;
+  }> = [];
+
+  for (const setting of activeSettings) {
+    const userRow = userById.get(setting.userId);
+    if (!(userRow && isMayBriefingTierEligible(userRow.tier))) {
+      skipped += 1;
+      continue;
+    }
+
+    const tier = normalizeTierKey(userRow.tier);
+    const localDate =
+      localDateByUser.get(setting.userId) ??
+      alertDayKey(now, normalizeAlertTimeZone(setting.timezone));
+    if (alreadyHandled.has(`${setting.userId}:${localDate}`)) {
+      skipped += 1;
+      continue;
+    }
+
+    const flag = await evaluateMayFeatureFlag({
+      email: userRow.email,
+      tier,
+      userId: setting.userId,
+    });
+    if (!flag.allowed) {
+      skipped += 1;
+      continue;
+    }
+
+    eligible.push({
+      tier,
+      timezone: setting.timezone,
+      userId: setting.userId,
+    });
+  }
+
+  for (let i = 0; i < eligible.length; i += concurrency) {
+    if (Date.now() >= deadlineMs) {
+      truncatedByBudget = true;
+      break;
+    }
+    const chunk = eligible.slice(i, i + concurrency);
+    const results = await Promise.allSettled(
+      chunk.map(async (target) => {
+        const res = await handleMayDailyOpen({
+          clientTimezone: target.timezone,
+          tier: target.tier,
+          userId: target.userId,
+        });
+        const contentType = res.headers.get("content-type") ?? "";
+        if (contentType.includes("text/event-stream")) {
+          // Consomme intégralement le flux SSE pour garantir la persistance
+          // finale dans `MayBriefing` et `Message_v2`.
+          const bodyText = await res.text();
+          if (
+            bodyText.includes('"error":') &&
+            !bodyText.includes('"messageId":')
+          ) {
+            return "failed" as const;
+          }
+          return "generated" as const;
+        }
+        await res.text().catch(() => "");
+        return "skipped" as const;
+      })
+    );
+
+    for (const result of results) {
+      if (result.status === "fulfilled") {
+        if (result.value === "generated") generated += 1;
+        else if (result.value === "failed") failed += 1;
+        else skipped += 1;
+      } else {
+        failed += 1;
+      }
+    }
+  }
+
+  return {
+    checked: activeSettings.length,
+    failed,
+    generated,
+    skipped,
+    truncatedByBudget,
+  };
 }

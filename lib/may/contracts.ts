@@ -6,6 +6,23 @@
  */
 
 export const MAY_NAME = "May" as const;
+export const MAY_DISPLAY_NAME_MAX_LENGTH = 40;
+
+/**
+ * Normalise le nom personnalisé de May (supprime les caractères de contrôle,
+ * compresse les espaces et borne à 40 caractères). Retombe toujours sur « May ».
+ */
+export function resolveMayDisplayName(raw?: string | null): string {
+  if (typeof raw !== "string") {
+    return MAY_NAME;
+  }
+  const cleaned = raw
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, MAY_DISPLAY_NAME_MAX_LENGTH);
+  return cleaned || MAY_NAME;
+}
 
 /** Modèle backing interne principal de May — jamais exposé dans l'interface. */
 export const MAY_INTERNAL_MODEL_ID =
@@ -65,6 +82,7 @@ export const MAY_WRITE_CATEGORIES = [
   "memory",
   "reminders",
   "documents",
+  "computer",
   "plugins",
   "mcp",
   "skills",
@@ -74,6 +92,7 @@ export type MayWriteCategory = (typeof MAY_WRITE_CATEGORIES)[number];
 export type MayWriteCategoriesConfig = Record<MayWriteCategory, boolean>;
 
 export const DEFAULT_MAY_WRITE_CATEGORIES: MayWriteCategoriesConfig = {
+  computer: true,
   documents: true,
   mcp: true,
   memory: true,
@@ -86,6 +105,11 @@ export const MAY_WRITE_CATEGORY_LABELS: Record<
   MayWriteCategory,
   { description: string; label: string }
 > = {
+  computer: {
+    description:
+      "Exécuter des commandes dans le terminal isolé, écrire des fichiers et télécharger de petits fichiers publics dans l'espace temporaire VM (jamais de suppression, effacement ou envoi de formulaire sans accord).",
+    label: "Machine virtuelle cloud",
+  },
   documents: {
     description:
       "Créer et modifier des notes, documents et fichiers dans votre espace mAI (jamais de suppression sans accord).",
@@ -269,6 +293,65 @@ export type MayCardPart =
       type: "data-may-card";
     };
 
+export type MayFollowupOption = {
+  id: string;
+  kind?: "followup" | "choice";
+  label: string;
+  prompt: string;
+};
+
+export type MayFollowupsPart = {
+  options: MayFollowupOption[];
+  promptTitle?: string | null;
+  type: "data-may-followups";
+};
+
+export const MAY_FEEDBACK_RATINGS = ["good", "bad"] as const;
+export type MayFeedbackRating = (typeof MAY_FEEDBACK_RATINGS)[number];
+
+export const MAY_FEEDBACK_REASONS: Record<
+  MayFeedbackRating,
+  Array<{ id: string; label: string }>
+> = {
+  bad: [
+    { id: "inaccurate", label: "Inexact" },
+    { id: "too_long", label: "Trop long" },
+    { id: "off_topic", label: "Hors-sujet" },
+    { id: "tone", label: "Ton inadapté" },
+    { id: "incomplete", label: "Incomplet" },
+  ],
+  good: [
+    { id: "accurate", label: "Précis et utile" },
+    { id: "clear", label: "Clair et concis" },
+    { id: "tone", label: "Bon ton" },
+    { id: "proactive", label: "Bonne initiative" },
+  ],
+};
+
+export type MayFeedbackView = {
+  comment: string | null;
+  rating: MayFeedbackRating;
+  reasons: string[];
+  updatedAt: string;
+};
+
+export type MayReplyPart = {
+  replyToExcerpt: string;
+  replyToMessageId: string;
+  replyToRole: "user" | "assistant" | "system";
+  type: "data-may-reply";
+};
+
+export const MAY_THREAD_FILTERS = [
+  "all",
+  "briefings",
+  "tasks",
+  "approvals",
+  "files",
+  "favorites",
+] as const;
+export type MayThreadFilter = (typeof MAY_THREAD_FILTERS)[number];
+
 export type MayReactionView = {
   actor: "user" | "may";
   createdAt: string;
@@ -280,6 +363,7 @@ export type MayThreadMessage = {
   attachments: unknown[];
   createdAt: string;
   favorited: boolean;
+  feedback?: MayFeedbackView | null;
   id: string;
   interrupted?: boolean;
   parts: unknown[];
@@ -289,6 +373,7 @@ export type MayThreadMessage = {
 };
 
 export type MaySettingsDTO = {
+  displayName: string;
   emojiLevel: MayEmojiLevel;
   frozenAt: string | null;
   graceEndsAt: string | null;
@@ -400,6 +485,10 @@ export function extractSearchTextFromParts(parts: unknown): string {
     }
     if (part.type === "text" && typeof part.text === "string") {
       chunks.push(part.text);
+    } else if (part.type === "data-may-followups") {
+      if (typeof part.promptTitle === "string" && part.promptTitle.trim()) {
+        chunks.push(part.promptTitle);
+      }
     } else if (part.type === "data-may-card") {
       if (typeof part.summary === "string") chunks.push(part.summary);
       if (typeof part.title === "string") chunks.push(part.title);

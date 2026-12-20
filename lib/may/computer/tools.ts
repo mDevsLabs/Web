@@ -76,6 +76,12 @@ export function buildMayComputerTools(params: {
       type: "computer_step",
     }).catch(() => {});
 
+  const notifyComputerResult = (
+    out: { ok?: boolean; userControlActive?: boolean },
+    fallback: "cancelled" | "completed" | "failed" = "completed"
+  ) =>
+    out.userControlActive ? Promise.resolve() : notifyComputerDone(fallback);
+
   const handleComputerError = async (err: unknown) => {
     const aborted =
       Boolean(params.abortSignal?.aborted) ||
@@ -142,7 +148,7 @@ export function buildMayComputerTools(params: {
             url: input.url,
             userId: params.userId,
           });
-          await notifyComputerDone("completed");
+          await notifyComputerResult(out);
           return out;
         } catch (err) {
           return handleComputerError(err);
@@ -159,6 +165,22 @@ export function buildMayComputerTools(params: {
         "Télécharge un petit fichier depuis une URL web publique ; le fichier est analysé avant ouverture et les exécutables sont refusés.",
       execute: async (input) => {
         try {
+          const gate = await params.gateWrite({
+            category: "computer",
+            dataSummary: `Téléchargement public depuis ${input.url}`,
+            effect: "write_non_destructive",
+            effectDescription:
+              "Téléchargement d'un fichier public analysé vers l'espace temporaire de la VM",
+            paramsPayload: {
+              targetPath: input.targetPath ?? null,
+              url: input.url,
+            },
+            title: "Télécharger un fichier public dans la VM",
+            toolId: "may.computerbrowserdownload",
+          });
+          if (!gate.allowed) {
+            return { approvalRequired: true, message: gate.message, ok: false };
+          }
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
           const out = await computerBrowserDownload({
@@ -169,7 +191,7 @@ export function buildMayComputerTools(params: {
             url: input.url,
             userId: params.userId,
           });
-          await notifyComputerDone("completed");
+          await notifyComputerResult(out);
           return out;
         } catch (err) {
           return handleComputerError(err);
@@ -196,7 +218,7 @@ export function buildMayComputerTools(params: {
             url: input.url,
             userId: params.userId,
           });
-          await notifyComputerDone("completed");
+          await notifyComputerResult(out);
           return out;
         } catch (err) {
           return handleComputerError(err);
@@ -219,7 +241,7 @@ export function buildMayComputerTools(params: {
             : undefined;
           if (input.isExternalPublishOrSend !== false) {
             const gate = await params.gateWrite({
-              category: "documents",
+              category: "computer",
               dataSummary: `Envoi de formulaire public sur ${input.url}`,
               effect: "external_send",
               effectDescription:
@@ -252,7 +274,7 @@ export function buildMayComputerTools(params: {
             url: input.url,
             userId: params.userId,
           });
-          await notifyComputerDone("completed");
+          await notifyComputerResult(out);
           return out;
         } catch (err) {
           return handleComputerError(err);
@@ -293,7 +315,7 @@ export function buildMayComputerTools(params: {
             url: input.url,
             userId: params.userId,
           });
-          await notifyComputerDone("completed");
+          await notifyComputerResult(out);
           return out;
         } catch (err) {
           return handleComputerError(err);
@@ -312,7 +334,7 @@ export function buildMayComputerTools(params: {
       execute: async (input) => {
         try {
           const gate = await params.gateWrite({
-            category: "documents",
+            category: "computer",
             dataSummary:
               "Effacement complet des fichiers temporaires de l'ordinateur de May",
             effect: "delete",
@@ -346,7 +368,7 @@ export function buildMayComputerTools(params: {
       execute: async (input) => {
         try {
           const gate = await params.gateWrite({
-            category: "documents",
+            category: "computer",
             dataSummary: `Fichier de l'ordinateur : ${input.path}`,
             effect: "delete",
             effectDescription:
@@ -481,6 +503,22 @@ export function buildMayComputerTools(params: {
         "Écrit un fichier non exécutable dans l'espace de travail de l'ordinateur (plafond 1 Go, expiration 7 jours).",
       execute: async (input) => {
         try {
+          const gate = await params.gateWrite({
+            category: "computer",
+            dataSummary: `Écriture du fichier « ${input.path} » (${input.content.length} car.)`,
+            effect: "write_non_destructive",
+            effectDescription:
+              "Création ou mise à jour d'un fichier non exécutable dans l'espace temporaire VM",
+            paramsPayload: {
+              mimeType: input.mimeType ?? "text/plain",
+              path: input.path,
+            },
+            title: `Écrire « ${input.path} » dans la VM`,
+            toolId: "may.computerfilewrite",
+          });
+          if (!gate.allowed) {
+            return { approvalRequired: true, message: gate.message, ok: false };
+          }
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
           return await writeValidatedFileToWorkspace({
@@ -508,6 +546,19 @@ export function buildMayComputerTools(params: {
         "Exécute une commande dans le terminal isolé de l'ordinateur (Python, Node.js, outils Linux de base ; 5 minutes max ; aucune installation système ; aucun exécutable).",
       execute: async (input) => {
         try {
+          const gate = await params.gateWrite({
+            category: "computer",
+            dataSummary: input.command.slice(0, 180),
+            effect: "write_non_destructive",
+            effectDescription:
+              "Exécution d'une commande dans le terminal Linux isolé de la VM",
+            paramsPayload: { command: input.command.slice(0, 1000) },
+            title: "Exécuter une commande dans la VM",
+            toolId: "may.computerterminalexec",
+          });
+          if (!gate.allowed) {
+            return { approvalRequired: true, message: gate.message, ok: false };
+          }
           const ready = await ensureReadySession();
           if (!ready.ok) return ready.error;
           const res = await runComputerTerminalCommand({
@@ -517,7 +568,7 @@ export function buildMayComputerTools(params: {
             signal: params.abortSignal,
             userId: params.userId,
           });
-          await notifyComputerDone("completed");
+          await notifyComputerResult(res);
           return res;
         } catch (err) {
           await auditComputerAction({

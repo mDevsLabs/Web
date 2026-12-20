@@ -7,7 +7,7 @@ order: 1
 
 # Forfaits, quotas et limites
 
-La plateforme mAI propose quatre forfaits (**Free**, **Plus**, **Pro** et **Max**) dont les limites sont contrôlées côté serveur afin de garantir une qualité de service constante sur l'ensemble des applications (Web, Desktop, CLI, Vibe et API).
+La plateforme mAI propose quatre forfaits (**Free**, **Plus**, **Pro** et **Max**) dont les limites sont appliquées automatiquement afin de garantir une qualité de service constante sur l'ensemble des applications (Web, Desktop, CLI, Vibe et API).
 
 ## Tableau comparatif des forfaits
 

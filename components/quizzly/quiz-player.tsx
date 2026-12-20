@@ -498,7 +498,6 @@ export function QuizPlayer({ quizId }: { quizId: string }) {
                       className="text-xs font-medium text-foreground"
                       key={succes.id}
                     >
-                      <span aria-hidden="true">★ </span>
                       {succes.titre} · {succes.description}
                     </li>
                   ))}

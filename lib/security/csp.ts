@@ -65,6 +65,10 @@ export function buildContentSecurityPolicy({
       // Pyodide télécharge ses paquets (index, wheel) depuis ce CDN.
       "https://cdn.jsdelivr.net",
       "https://kroki.io",
+      // Poids du modèle vocal local kokoro-js (téléchargés une fois puis mis en cache).
+      "https://huggingface.co",
+      "https://*.huggingface.co",
+      "https://*.hf.co",
       ...(isDev ? ["ws:", "wss:", "http://localhost:*"] : []),
     ],
     "default-src": ["'self'"],
@@ -81,8 +85,8 @@ export function buildContentSecurityPolicy({
     "frame-src": [
       "'self'",
       "blob:",
-      // Interfaces isolées de Community Apps mAI Tools (toujours HTTPS +
-      // `<iframe sandbox="allow-scripts allow-forms">` + consentement explicite).
+      // Interfaces isolées des Applications de la communauté mAI Tools (toujours
+      // HTTPS + `<iframe sandbox="allow-scripts allow-forms">` + consentement explicite).
       "https:",
       "https://*.public.blob.vercel-storage.com",
       // Les vidéos de présentation des modèles et la carte d'actualité mAI-2

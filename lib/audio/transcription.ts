@@ -45,8 +45,7 @@ export async function transcribeAudioWithOpenRouter(params: {
   });
   if (!apiKey) {
     return {
-      message:
-        "La transcription serveur n'est pas configurée sur cette instance (clé OpenRouter absente).",
+      message: "La transcription audio est momentanément indisponible.",
       ok: false,
       status: 503,
     };

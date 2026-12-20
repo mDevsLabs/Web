@@ -128,7 +128,9 @@ describe("Import de fichiers — /api/files/upload (issue #47)", () => {
     expect(body.code).toBe("service_unavailable");
     // Le message nomme la cause : l'utilisateur sait que le stockage manque,
     // pas que « son fichier a été retiré ».
-    expect(body.message).toContain("stockage de fichiers n'est pas configuré");
+    expect(body.message).toContain(
+      "L'envoi de fichiers est momentanément indisponible"
+    );
     // Rien n'a été envoyé au stockage.
     expect(putMock).not.toHaveBeenCalled();
   });

@@ -9,6 +9,7 @@ import { dbReady } from "@/lib/db/queries/connection";
 import {
   agentRun,
   mayContextSummary,
+  mayMessageFeedback,
   mayMessagePin,
   mayMessageReaction,
   mayMessageSearch,
@@ -213,6 +214,14 @@ export async function DELETE(
           and(
             eq(mayMessageReaction.chatId, chatRow.id),
             eq(mayMessageReaction.messageId, id)
+          )
+        );
+      await tx
+        .delete(mayMessageFeedback)
+        .where(
+          and(
+            eq(mayMessageFeedback.chatId, chatRow.id),
+            eq(mayMessageFeedback.messageId, id)
           )
         );
       await tx

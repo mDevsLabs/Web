@@ -164,7 +164,9 @@ describe("Lot A — Routes TOTP, challenge de connexion et gardes de sécurité"
     );
     expect(res.status).toBe(503);
     const json = (await res.json()) as { message: string };
-    expect(json.message).toContain("coffre de secrets");
+    expect(json.message).toContain(
+      "La double authentification est momentanément indisponible"
+    );
   });
 
   it("exécute le cycle complet : enroll -> status (sans secret) -> verify -> challenge (TOTP + backup unique) -> regenerate -> disable", async () => {

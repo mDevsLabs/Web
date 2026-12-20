@@ -1,3 +1,4 @@
+import { CheckIcon, ImagesIcon, SparklesIcon, XIcon } from "@mdevs/icons";
 import type React from "react";
 import {
   BACKGROUND_PRESETS,
@@ -263,7 +264,7 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                           color: "#ffffff",
                         }}
                       >
-                        ✕
+                        <XIcon className="size-3" />
                       </span>
                     </button>
                   </div>
@@ -286,7 +287,7 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                 onClick={() => inputRef.current?.click()}
                 type="button"
               >
-                <span className="text-2xl leading-none">📷</span>
+                <ImagesIcon className="size-7" />
                 <span className="text-xs font-semibold text-white">
                   Choisir une photo ou une vidéo
                 </span>
@@ -345,7 +346,7 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                         className="absolute top-1 right-1 size-4 rounded-full bg-rose-500 text-[9px] flex items-center justify-center font-bold shadow"
                         style={{ color: "#ffffff" }}
                       >
-                        ✓
+                        <CheckIcon className="size-3" />
                       </span>
                     ) : null}
                   </button>
@@ -579,9 +580,9 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                 const estBadge = isBadge(st);
                 const label =
                   st === "HEURE_LOCALE"
-                    ? "🕒 Heure"
+                    ? "Heure"
                     : st === "DATE_JOUR"
-                      ? "📅 Date"
+                      ? "Date"
                       : st;
                 return (
                   <button
@@ -618,7 +619,7 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                         onClick={() => retirerSticker(i)}
                         type="button"
                       >
-                        ✕
+                        <XIcon className="size-3" />
                       </button>
                     </div>
                   ))}
@@ -685,7 +686,7 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                           className="text-base font-bold"
                           style={{ color: "#ffffff" }}
                         >
-                          ✦
+                          <SparklesIcon className="size-4" />
                         </span>
                       )}
                     </div>
@@ -771,7 +772,7 @@ export function StoryToolsColumn(props: StoryToolsColumnProps) {
                           onClick={() => retirerOption(index)}
                           type="button"
                         >
-                          ✕
+                          <XIcon className="size-3.5" />
                         </button>
                       ) : null}
                     </div>

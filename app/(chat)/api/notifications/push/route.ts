@@ -55,7 +55,7 @@ export async function POST(request: Request) {
 
   if (!isWebPushConfigured()) {
     return errorResponse("service_unavailable", {
-      message: "Le service Web Push n'est pas configuré sur cette instance.",
+      message: "Les notifications push sont momentanément indisponibles.",
       status: 503,
     });
   }

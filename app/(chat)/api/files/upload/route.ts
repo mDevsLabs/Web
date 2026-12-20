@@ -176,7 +176,7 @@ export async function POST(request: Request) {
       );
       return errorResponse("service_unavailable", {
         message:
-          "Le stockage de fichiers n'est pas configuré sur cette instance. Le fichier n'a pas été envoyé.",
+          "L'envoi de fichiers est momentanément indisponible. Le fichier n'a pas été envoyé.",
       });
     }
 

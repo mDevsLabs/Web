@@ -197,7 +197,7 @@ export function MessagesPageView({ page }: { page: MessagesPageState }) {
 
   return (
     <div
-      className="vibe-chat-page flex-1 flex min-h-screen border-r pb-16 md:pb-0 select-none"
+      className="vibe-chat-page flex-1 flex min-h-dvh border-r pb-16 md:pb-0 select-none"
       data-app-update-blocked={
         isGeneratingSuggestion ||
         isSending ||

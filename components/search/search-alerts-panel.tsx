@@ -31,7 +31,6 @@ type AlertsPayload = {
     maxAlerts: number;
     maxResultsPerSource: number;
   };
-  qstashConfigured: boolean;
 };
 
 const fetchAlerts = async (url: string): Promise<AlertsPayload> => {
@@ -86,17 +85,12 @@ export function SearchAlertsPanel({
       });
       const json = (await res.json().catch(() => ({}))) as {
         message?: string;
-        scheduled?: boolean;
       };
       if (!res.ok) {
         toast.error(json.message || "Impossible de créer cette veille.");
         return;
       }
-      toast.success(
-        json.scheduled
-          ? "Veille créée et planifiée."
-          : "Veille enregistrée (planification automatique inactive)."
-      );
+      toast.success("Veille enregistrée.");
       await mutate();
     } catch {
       toast.error("Erreur réseau lors de la création de la veille.");
@@ -148,7 +142,7 @@ export function SearchAlertsPanel({
         <div className="flex items-center gap-2">
           <BellIcon className="size-4 text-foreground" />
           <h2 className="text-sm font-semibold text-foreground">
-            Veilles Search
+            Veilles de recherche
           </h2>
           {data && (
             <span className="text-xs text-muted-foreground">
@@ -156,12 +150,6 @@ export function SearchAlertsPanel({
             </span>
           )}
         </div>
-
-        {data && !data.qstashConfigured && (
-          <span className="inline-flex items-center rounded-full bg-warning/10 px-2.5 py-0.5 text-[11px] font-medium text-warning">
-            Planification inactive
-          </span>
-        )}
       </div>
 
       {canWatchCurrent && (

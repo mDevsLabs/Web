@@ -230,7 +230,7 @@ export function buildInstaboxChatModel(params: {
       description:
         eff.description ||
         detail?.description ||
-        `Modèle ${raw.id} hébergé dans le cloud sur Instabox.`,
+        `Modèle ${raw.id} disponible via l'API mAI.`,
       fournisseur: INSTABOX_FOURNISSEUR,
       id: raw.id,
       isFree: explicitIsFree ?? isInstaboxFreeModelId(raw.id),

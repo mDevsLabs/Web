@@ -55,83 +55,25 @@ export const STATIC_AUDIO_MODELS: UpstreamModel[] = [
   },
 ];
 
-export const CODER_STATIC_ENTRIES = [
-  {
-    description:
-      "Atelier de développement natif avec agent de code autonome, terminaux PTY et Git intégré.",
-    href: "/coder",
-    id: "coder-home",
-    meta: "Espace de code",
-    title: "mAI Code (Atelier de code IA)",
-  },
-  {
-    description:
-      "Revue de diff multi-fichiers, outils LSP/MCP et exécution locale connectée au compte mAI.",
-    href: "/coder",
-    id: "coder-monaco",
-    meta: "Agent & LSP/MCP",
-    title: "Diff multi-fichiers, LSP & MCP",
-  },
-  {
-    description:
-      "Agent autonome mAI Code pour le refactoring, les tests et l'assistance logicielle sous quota mAI.",
-    href: "/coder",
-    id: "coder-agent",
-    meta: "Agent mAI Code",
-    title: "Agent autonome mAI Code",
-  },
-  {
-    description:
-      "Téléchargement de mAI Code et mAI CLI pour macOS, Linux et Windows via mAI Desktop.",
-    href: "/coder",
-    id: "coder-download",
-    meta: "Téléchargement",
-    title: "Télécharger mAI Code & mAI CLI",
-  },
-];
-
 /**
- * mAI Code : espace de développement et agent terminal.
+ * Entrées historiques retirées (mAI Code et mAI CLI ne figurent plus dans la
+ * navigation ni dans la recherche globale mAI Web 1.0.0).
  */
+export const CODER_STATIC_ENTRIES: Array<{
+  description: string;
+  href: string;
+  id: string;
+  meta: string;
+  title: string;
+}> = [];
 
-export const CLI_STATIC_ENTRIES = [
-  {
-    description:
-      "Agent de code terminal `mai` avec connexion OTP mAI unique et quota hebdomadaire partagé.",
-    href: "/coder#cli",
-    id: "cli-intro",
-    meta: "Outil Terminal",
-    title: "mAI CLI (`mai`)",
-  },
-  {
-    description:
-      "Installation via npm install -g @mdevs/cli ou directement depuis le terminal intégré de mAI Desktop.",
-    href: "/coder#cli",
-    id: "cli-install-npm",
-    meta: "Installation",
-    title: "Installer mAI CLI (@mdevs/cli)",
-  },
-  {
-    description:
-      "Authentification unique OTP/2FA via `mai login` ou transmission automatique de session depuis mAI Desktop.",
-    href: "/coder#cli",
-    id: "cli-auth",
-    meta: "Connexion mAI",
-    title: "Connexion OTP & Quota (`mai login` / `mai usage`)",
-  },
-  {
-    description:
-      "Mise à jour intégrée vers les releases GitHub mDevsLabs/Web via `mai update` ou `/update`.",
-    href: "/coder#cli",
-    id: "cli-update",
-    meta: "Mise à jour",
-    title: "Mise à jour mAI CLI (`mai update`)",
-  },
-];
-
-/**
- * mAI CLI : documentation des commandes terminal et scripts.
- */
+export const CLI_STATIC_ENTRIES: Array<{
+  description: string;
+  href: string;
+  id: string;
+  meta: string;
+  title: string;
+}> = [];
 
 export const QUIZZLY_STATIC_ENTRIES = [
   {

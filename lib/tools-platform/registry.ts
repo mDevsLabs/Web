@@ -136,7 +136,7 @@ function buildVibeReadonlyEntry(): CatalogAppEntry {
 /**
  * Construit le catalogue unifié mAI Tools pour un utilisateur :
  * - Native Apps + Connected Apps (fusionnant les doublons plugin/template MCP),
- * - Community Apps (publiques publiées + créations personnelles),
+ * - Applications de la communauté (publiques publiées + créations personnelles),
  * - Bots personnalisés (`/agents`) exposés comme applications installables,
  * - Espace Vibe en lecture seule.
  */
@@ -248,7 +248,7 @@ export async function listUnifiedCatalogForUser(
     });
   }
 
-  // 2. Community Apps (table "App" + dernière "AppVersion")
+  // 2. Applications de la communauté (table "App" + dernière "AppVersion")
   for (const app of communityAppRows) {
     const versionToLoad =
       app.ownerUserId === userId

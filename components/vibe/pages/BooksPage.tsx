@@ -763,12 +763,12 @@ export const BooksPage: React.FC<{
 
     return (
       <div
-        className="flex-1 border-r border-zinc-800 min-h-screen bg-black pb-16 md:pb-0"
+        className="flex-1 border-r border-zinc-800 min-h-dvh bg-black pb-16 md:pb-0"
         data-app-update-blocked={
           isRegenerating || isSaving || isJoining || isLeaving || isSendingBook
         }
       >
-        <div className="flex min-h-screen">
+        <div className="flex min-h-dvh">
           <div className="flex-1 min-w-0">
             <BookDetailHeader
               book={book}
@@ -864,7 +864,7 @@ export const BooksPage: React.FC<{
   // ─────────────── Liste des Livres ───────────────
   return (
     <div
-      className="flex-1 border-r border-zinc-800 min-h-screen bg-black pb-16 md:pb-0"
+      className="flex-1 border-r border-zinc-800 min-h-dvh bg-black pb-16 md:pb-0"
       data-app-update-blocked={
         isRegenerating || isSaving || isJoining || isLeaving || isSendingBook
       }

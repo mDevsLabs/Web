@@ -349,7 +349,7 @@ export function registerVibeUsersWriteRoutes(_app: Hono, registerMulti: Register
             return c.json(
               {
                 error:
-                  "Format d'image non supporté (JPEG, PNG, WebP ou GIF requis).",
+                  "Format d'image non pris en charge (JPEG, PNG, WebP ou GIF requis).",
               },
               400
             );

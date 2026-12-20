@@ -380,7 +380,7 @@ export async function redeemUpgradeCodeForUser(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }
@@ -648,7 +648,7 @@ export async function downgradeUserToFree(params: {
   if (!sql) {
     return {
       code: "service_unavailable",
-      error: "Base de données indisponible.",
+      error: "Service momentanément indisponible.",
       success: false,
     };
   }

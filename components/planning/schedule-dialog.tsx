@@ -114,7 +114,7 @@ export function ScheduleDialog({
   );
   const [selectedChatId, setSelectedChatId] = useState<string>("");
   const [recurrence, setRecurrence] = useState<
-    "none" | "daily" | "weekly" | "monthly"
+    "none" | "hourly" | "daily" | "weekly" | "monthly"
   >("none");
   // Récurrence calendaire (migration 0046) : fuseau IANA, heure/minute
   // murales, jour du mois et politique des mois courts. L'aperçu affiche les
@@ -402,11 +402,13 @@ export function ScheduleDialog({
   const recurrenceLabel =
     recurrence === "none"
       ? "une seule fois"
-      : recurrence === "daily"
-        ? "chaque jour"
-        : recurrence === "weekly"
-          ? "chaque semaine"
-          : "chaque mois";
+      : recurrence === "hourly"
+        ? "toutes les heures"
+        : recurrence === "daily"
+          ? "chaque jour"
+          : recurrence === "weekly"
+            ? "chaque semaine"
+            : "chaque mois";
 
   return (
     <Dialog onOpenChange={(open) => !open && onClose()} open={isOpen}>
@@ -702,11 +704,12 @@ export function ScheduleDialog({
                 </span>
                 <fieldset
                   aria-labelledby={`${baseId}-recurrence-label`}
-                  className="m-0 mt-1 grid min-w-0 grid-cols-4 gap-1.5 border-0 p-0"
+                  className="m-0 mt-1 grid min-w-0 grid-cols-2 gap-1.5 border-0 p-0 sm:grid-cols-5"
                 >
                   {(
                     [
                       { id: "none", label: "Une fois" },
+                      { id: "hourly", label: "Horaire" },
                       { id: "daily", label: "Quotidien" },
                       { id: "weekly", label: "Hebdo" },
                       { id: "monthly", label: "Mensuel" },
@@ -727,7 +730,10 @@ export function ScheduleDialog({
                 {recurrence !== "none" && (
                   <>
                     <p className="mt-1.5 text-[11px] text-muted-foreground">
-                      Réexécution automatique {recurrenceLabel}, à la même heure
+                      Réexécution automatique {recurrenceLabel}
+                      {recurrence === "hourly"
+                        ? " (alignée sur le tick horaire)"
+                        : ", à la même heure"}{" "}
                       : une notification vous prévient à chaque fois.
                     </p>
 

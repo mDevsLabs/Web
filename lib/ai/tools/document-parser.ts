@@ -246,7 +246,7 @@ export const documentParser = tool({
       }
 
       return {
-        error: `Type de document non supporté (${contentType || "inconnu"}). Formats supportés : PDF, DOCX, CSV, texte.`,
+        error: `Type de document non pris en charge (${contentType || "inconnu"}). Formats acceptés : PDF, DOCX, CSV, texte.`,
         url,
       };
     } catch (err: any) {

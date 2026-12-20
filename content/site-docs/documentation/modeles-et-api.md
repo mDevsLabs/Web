@@ -11,24 +11,24 @@ La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu
 
 ## Série mAI-3 (Cloud & Open Source)
 
-| Modèle | Alias API | Usage principal | Contexte / Sortie max | Disponibilité |
-|---|---|---|---|---|
-| **mAI-3-Opal** | `mai-3-opal` | Raisonnement complexe, architecture logicielle et missions critiques | `1M` / `256K` | Cloud (Plus / Pro / Max) |
-| **mAI-3-Apex** | `mai-3-apex` | Hautes performances à coût maîtrisé, code & analyse | `1M` / `256K` | Cloud (Plus / Pro / Max) |
-| **mAI-3-Omni** | `mai-3-omni` | Modèle Cloud agile, vision, outils et tâches quotidiennes | `1M` / `128K` | Cloud gratuit & payants |
-| **mAI-3-OSS** *(4B)* | `mAI-3-OSS` | Modèle ouvert polyvalent, réflexion légère, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants |
-| **mAI-3-Coder-OSS** *(4B)* | `mAI-3-Coder-OSS` | Spécialisé code multi-langages, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants |
-| **mAI-3-Omni-OSS** *(2B)* | `mAI-3-Omni-OSS` | Ultra-rapide, vision & outils pour usages quotidiens | `256K` / `32K` | Local (Ollama / HF) + Cloud gratuit |
+| Modèle | Alias API | Usage principal | Contexte / Sortie max | Disponibilité | Fiche |
+|---|---|---|---|---|---|
+| **mAI-3-Opal** | `mai-3-opal` | Raisonnement complexe, architecture logicielle et missions critiques | `1M` / `256K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-opal) |
+| **mAI-3-Apex** | `mai-3-apex` | Hautes performances à coût maîtrisé, code & analyse | `1M` / `256K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-apex) |
+| **mAI-3-Omni** | `mai-3-omni` | Modèle Cloud agile, vision, outils et tâches quotidiennes | `1M` / `128K` | Cloud gratuit & payants | [Fiche](/docs?doc=modeles/mai-3-omni) |
+| **mAI-3-OSS** *(4B)* | `mAI-3-OSS` | Modèle ouvert polyvalent, réflexion légère, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants | [Fiche](/docs?doc=modeles/mai-3-oss) |
+| **mAI-3-Coder-OSS** *(4B)* | `mAI-3-Coder-OSS` | Spécialisé code multi-langages, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants | [Fiche](/docs?doc=modeles/mai-3-coder-oss) |
+| **mAI-3-Omni-OSS** *(2B)* | `mAI-3-Omni-OSS` | Ultra-rapide, vision & outils pour usages quotidiens | `256K` / `32K` | Local (Ollama / HF) + Cloud gratuit | [Fiche](/docs?doc=modeles/mai-3-omni-oss) |
 
 ## Série mAI-2.5 & mAI-2 (Cloud)
 
-| Modèle | Alias API | Points forts | Contexte / Sortie max |
-|---|---|---|---|
-| **mAI-2.5-Opal** | `mai-2.5-opal` | Intelligence cognitive avancée, code et computer use | `1M` / `384K` |
-| **mAI-2.5-Apex** | `mai-2.5-apex` | Rigueur analytique, audit de sécurité et ingénierie | `1M` / `256K` |
-| **mAI-2.5-Omni** | `mai-2.5-omni` | Exécution rapide, polyvalence quotidienne et automatisation | `1M` / `128K` |
-| **mAI-2** | `mai-2` | Modèle phare équilibré de génération mAI-2 | `1M` / `384K` |
-| **mAI-2-Mini** | `mai-2-mini` | Latence réduite pour tâches courantes | `1M` / `128K` |
+| Modèle | Alias API | Points forts | Contexte / Sortie max | Fiche |
+|---|---|---|---|---|
+| **mAI-2.5-Opal** | `mai-2.5-opal` | Intelligence cognitive avancée, code et computer use | `1M` / `384K` | [Fiche](/docs?doc=modeles/mai-2.5-opal) |
+| **mAI-2.5-Apex** | `mai-2.5-apex` | Rigueur analytique, audit de sécurité et ingénierie | `1M` / `256K` | [Fiche](/docs?doc=modeles/mai-2.5-apex) |
+| **mAI-2.5-Omni** | `mai-2.5-omni` | Exécution rapide, polyvalence quotidienne et automatisation | `1M` / `128K` | [Fiche](/docs?doc=modeles/mai-2.5-omni) |
+| **mAI-2** | `mai-2` | Modèle phare équilibré de génération mAI-2 | `1M` / `384K` | [Fiche](/docs?doc=modeles/mai-2) |
+| **mAI-2-Mini** | `mai-2-mini` | Latence réduite pour tâches courantes | `1M` / `128K` | [Fiche](/docs?doc=modeles/mai-2-mini) |
 
 ## Modèles locaux & hybrides (mAI-1.5, mAI-1.2, mAI-1)
 

@@ -184,7 +184,7 @@ export async function POST(request: Request) {
     if (inlineSecretCount > 0 && !isEncryptionConfigured()) {
       return errorResponse("service_unavailable", {
         message:
-          "Chiffrement des secrets MCP non configuré sur ce serveur (MCP_ENCRYPTION_KEY absente) : aucune valeur secrète n'a été enregistrée.",
+          "L'enregistrement des secrets est momentanément indisponible. Aucune valeur n'a été enregistrée.",
       });
     }
     const { row: serverRow } = splitInlineSecrets(

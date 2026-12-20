@@ -177,7 +177,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       await mutate();
       toast.success("Mémoire enregistrée");
     } catch {
-      toast.error("Impossible de contacter le serveur");
+      toast.error("Le service est momentanément indisponible");
     } finally {
       setIsSaving(false);
     }
@@ -211,7 +211,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       await mutate();
       toast.success("Mémoire mise à jour");
     } catch {
-      toast.error("Impossible de contacter le serveur");
+      toast.error("Le service est momentanément indisponible");
     } finally {
       setIsUpdating(false);
     }
@@ -252,7 +252,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       }
       await mutate();
       toast.success(
-        nextState ? "Marquée comme importante ⭐" : "Importance retirée"
+        nextState ? "Marquée comme importante" : "Importance retirée"
       );
     } catch {
       toast.error("Erreur réseau");
@@ -273,7 +273,7 @@ export function MemoryCard({ agentId, allScopes, projectId }: MemoryCardProps) {
       await mutate();
       toast.success("Mémoire effacée");
     } catch {
-      toast.error("Impossible de contacter le serveur");
+      toast.error("Le service est momentanément indisponible");
     } finally {
       setDeletingId(null);
       setPendingDelete(null);

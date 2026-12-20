@@ -76,7 +76,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
       {/* Header */}
       <div className="vibe-chat-sidebar-header p-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <h1 className="text-base font-bold tracking-tight">Chat</h1>
+          <h1 className="text-base font-bold tracking-tight">Discussions</h1>
         </div>
         <div className="flex items-center gap-1.5">
           <button

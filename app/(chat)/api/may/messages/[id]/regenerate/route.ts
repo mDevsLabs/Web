@@ -7,6 +7,8 @@ import { markMayCompactionDirty } from "@/lib/may/compaction";
 import { streamMayTurn } from "@/lib/may/runtime";
 import { getMayChat, saveMayMessageVersion } from "@/lib/may/thread";
 
+export const maxDuration = 120;
+
 /**
  * POST /api/may/messages/:id/regenerate
  * Régénère une réponse de May en place sur le fil unique (aucune branche)

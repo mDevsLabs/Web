@@ -16,7 +16,7 @@ const reviewSchema = z.object({
 
 /**
  * POST /api/admin/apps/[id]/review — Validation ou rejet administratif
- * d'une Community App soumise à publication publique (`pending_review`).
+ * d'une application de la communauté soumise à publication publique (`pending_review`).
  */
 export async function POST(
   request: Request,

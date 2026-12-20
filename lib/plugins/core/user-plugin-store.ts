@@ -100,7 +100,7 @@ function hostsFor(base: URL, extra: string[]): string[] {
 async function requireVault(needed: boolean) {
   if (needed && !isEncryptionConfigured()) {
     throw new UserPluginError(
-      "Le coffre de secrets n'est pas configuré sur cette instance : MCP_ENCRYPTION_KEY doit être posée sur le serveur."
+      "La connexion sécurisée est momentanément indisponible."
     );
   }
 }

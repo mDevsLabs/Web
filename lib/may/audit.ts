@@ -55,6 +55,7 @@ export type MayAuditAction =
   | "computer_session_cancelled"
   | "computer_browser_open"
   | "computer_browser_action"
+  | "computer_browser_data_cleared"
   | "computer_browser_download"
   | "computer_terminal_exec"
   | "computer_file_upload"
@@ -69,7 +70,11 @@ export type MayAuditAction =
   | "computer_security_block"
   | "computer_abuse_detected"
   | "computer_incident_opened"
-  | "computer_incident_resolved";
+  | "computer_incident_resolved"
+  | "computer_control_taken"
+  | "computer_control_released"
+  | "computer_user_input"
+  | "computer_user_terminal_exec";
 
 export async function recordMayAuditEvent(params: {
   action: MayAuditAction;

@@ -28,7 +28,7 @@ export function ImageSourceUploader({
         </span>
         {supportsImageToImage && (
           <span className="rounded bg-success/10 px-1.5 py-0.5 text-[10px] font-medium text-success">
-            Édition supportée
+            Édition prise en charge
           </span>
         )}
       </div>

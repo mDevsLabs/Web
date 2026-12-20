@@ -156,7 +156,7 @@ export function SandboxPreview({ content }: { content: string }) {
           title="Injecter Tailwind CSS (CDN)"
           type="button"
         >
-          Tailwind {tailwindEnabled ? "ON" : "OFF"}
+          Tailwind {tailwindEnabled ? "activé" : "désactivé"}
         </button>
         <button
           className={cn(
@@ -167,7 +167,7 @@ export function SandboxPreview({ content }: { content: string }) {
           title="Injecter React + Babel (transpilation JSX dans l'iframe)"
           type="button"
         >
-          React {reactMode ? "ON" : "OFF"}
+          React {reactMode ? "activé" : "désactivé"}
         </button>
 
         <span className="mx-1 h-4 w-px bg-border" />
@@ -214,7 +214,11 @@ export function SandboxPreview({ content }: { content: string }) {
             autoRefresh && "bg-success/15 text-success"
           )}
           onClick={() => setAutoRefresh((v) => !v)}
-          title={autoRefresh ? "Refresh auto activé" : "Refresh auto en pause"}
+          title={
+            autoRefresh
+              ? "Rafraîchissement automatique activé"
+              : "Rafraîchissement automatique en pause"
+          }
           type="button"
         >
           {autoRefresh ? (
@@ -227,7 +231,7 @@ export function SandboxPreview({ content }: { content: string }) {
         <button
           className="rounded-md border border-border/50 px-2 py-1 hover:bg-muted"
           onClick={reload}
-          title="Recharger la preview maintenant"
+          title="Recharger l'aperçu maintenant"
           type="button"
         >
           <PlayIcon className="mr-1 inline size-3" />
@@ -251,7 +255,7 @@ export function SandboxPreview({ content }: { content: string }) {
             </span>
           )}
           {errorCount > 0 && (
-            <span className="absolute -top-1 -right-1 size-2 rounded-full bg-red-500" />
+            <span className="absolute -top-1 -right-1 size-2 rounded-full bg-destructive" />
           )}
         </button>
       </div>
@@ -286,7 +290,7 @@ export function SandboxPreview({ content }: { content: string }) {
           <div className="flex-1 overflow-y-auto p-1.5 font-mono text-[10.5px] leading-relaxed">
             {logs.length === 0 ? (
               <p className="text-zinc-500">
-                Aucun log — utilise console.log() dans ton code.
+                Aucun journal — utilisez console.log() dans votre code.
               </p>
             ) : (
               logs.map((log) => (
@@ -321,7 +325,7 @@ export function SandboxPreview({ content }: { content: string }) {
           sandbox={SANDBOX_IFRAME_SANDBOX}
           srcDoc={srcDoc}
           style={deviceStyle}
-          title="Preview Live"
+          title="Aperçu"
         />
       </div>
       {logs.length > 0 && !consoleOpen ? (
@@ -333,7 +337,7 @@ export function SandboxPreview({ content }: { content: string }) {
           <ChevronUpIcon className="size-3" />
           {errorCount > 0
             ? `${errorLabel} console`
-            : `${logs.length} log(s) console`}
+            : `${logs.length} entrée(s) console`}
         </button>
       ) : null}
     </div>

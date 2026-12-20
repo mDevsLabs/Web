@@ -61,8 +61,7 @@ export async function connectIntegrationWithToken(params: {
   if (!isEncryptionConfigured()) {
     return {
       code: "service_unavailable",
-      message:
-        "Le coffre de secrets n'est pas configuré sur cette instance : MCP_ENCRYPTION_KEY doit être posée sur le serveur.",
+      message: "La connexion sécurisée est momentanément indisponible.",
       ok: false,
     };
   }

@@ -481,9 +481,7 @@ export default function PluginDetailClient({
                     </p>
                     <p className="text-muted-foreground leading-6">
                       Les accès {connector.label} ne peuvent pas encore être
-                      enregistrés en toute sécurité. Un administrateur doit
-                      finaliser la configuration de sécurité avant toute
-                      connexion.
+                      enregistrés en toute sécurité. Réessayez un peu plus tard.
                     </p>
                   </div>
                 </div>
@@ -514,9 +512,9 @@ export default function PluginDetailClient({
                         Coller un jeton personnel
                       </p>
                       <p className="text-sm leading-6 text-muted-foreground">
-                        Le jeton est validé chez {connector.label}, puis chiffré
-                        sur le serveur. Il n'est jamais renvoyé au navigateur ni
-                        écrit dans un journal.{" "}
+                        Le jeton est validé chez {connector.label}, puis
+                        enregistré en toute sécurité. Il n'est jamais
+                        journalisé.{" "}
                         <a
                           className="underline underline-offset-2"
                           href={connector.token.helpUrl}

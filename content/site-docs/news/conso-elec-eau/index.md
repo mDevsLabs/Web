@@ -47,7 +47,7 @@ Pour obtenir une estimation réaliste, examinons un cas concret mesuré cette an
 Avant même d’extrapoler à l’année entière, l’examen d’un échantillon précis de **1 615 requêtes** (couvrant **20 jours actifs** et **105,2 millions de jetons**, soit **2,15 %** du volume annuel) met en lumière un point contre-intuitif :
 
 - **Plus de 99 %** des jetons traités correspondent à la lecture du contexte (fichiers ouverts, historique des échanges) et seulement **0,49 %** à du texte nouvellement écrit par l’IA.
-- Près de la moitié des données d’entrée (**48,7 %** dans l’échantillon, et jusqu’à **96 %** lors des sessions continues les mieux optimisées) bénéficie d’une mise en mémoire temporaire côté serveur, qui évite de recalculer l’ensemble du document à chaque étape.
+- Près de la moitié des données d’entrée (**48,7 %** dans l’échantillon, et jusqu’à **96 %** lors des sessions continues les mieux optimisées) bénéficie d’une mise en mémoire temporaire, qui évite de recalculer l’ensemble du document à chaque étape.
 - Sur cet échantillon de 105,2 millions de jetons, la dépense estimée s’élève ainsi à seulement **~2,7 kWh** *(fourchette : 1,7 à 4,3 kWh)*, **~1,8 L** d’eau directe *(0,8 à 3,6 L)* et **~8,4 L** d’eau totale *(4,7 à 14,8 L)* — soit environ **135 recharges de smartphone**, **17 kilomètres** en voiture électrique et **0,54 €** d’électricité.
 
 ### Les estimations réalistes sur l’année complète (4,9 milliards de jetons)

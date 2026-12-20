@@ -431,7 +431,7 @@ function userFromVerifiedPayload(payload: any): MaiUser | null {
       : payload.sub
         ? String(payload.sub)
         : payload.email || "",
-    limit: Number(payload.limit || getTierChatWeeklyLimit(payload.tier)),
+    limit: getTierChatWeeklyLimit(payload.tier),
     phone: payload.phone || "",
     resetAt: payload.resetAt,
     tier: payload.tier || "Free",
@@ -666,6 +666,7 @@ async function resolveUserFromDb(
         phone: row.phone || "",
         resetAt: nextMonday.toISOString(),
         tier,
+        tokenVersion: Number(row.token_version || 0),
         tokensUsed: Number(row.tokens_used || 0),
         username: row.username || "Utilisateur",
         weekStart: weekStartStr,
@@ -834,11 +835,18 @@ export async function resolveMaiSession(
   }
 
   const hasSecret = getJwtSecret() !== null;
-  const payload = hasSecret ? await verifyJwtPayload(token) : null;
+  // Sans secret de signature utilisable (`MAI_JWT_SECRET` absent ou trop court),
+  // aucun payload ne peut être extrait ni vérifié localement : fail-closed au
+  // lieu d'appeler `resolveUserFromDb(token, null)` (qui retournait toujours
+  // `null` / `unreachable`).
+  if (!hasSecret) {
+    return { status: "refused" };
+  }
+  const payload = await verifyJwtPayload(token);
   // S-06 : si MAI_JWT_SECRET est configuré et que la signature/structure HS256
   // est invalide, refus local IMMÉDIAT sans requête Neon et
   // sans mémorisation en `revokedTokens` (empêche le remplissage RAM + DoS).
-  if (hasSecret && !payload) {
+  if (!payload) {
     return { status: "refused" };
   }
   const localUser = payload ? userFromVerifiedPayload(payload) : null;
@@ -895,7 +903,7 @@ export async function resolveMaiSession(
       iat: typeof payload?.iat === "number" ? payload.iat : undefined,
       jti: typeof payload?.jti === "string" ? payload.jti : undefined,
       tokenExp: typeof payload?.exp === "number" ? payload.exp : undefined,
-      tokenVersion: localUser?.tokenVersion,
+      tokenVersion: localUser?.tokenVersion ?? resolution.user.tokenVersion,
       userId: resolution.user.id || resolution.user.email,
     });
     return resolution;

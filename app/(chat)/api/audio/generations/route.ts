@@ -366,7 +366,7 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     logError("Erreur API audio/generations", error);
     return errorResponse("internal_error", {
-      message: "Erreur interne du serveur lors de la synthèse vocale.",
+      message: "La synthèse vocale a échoué. Réessayez.",
     });
   }
 }

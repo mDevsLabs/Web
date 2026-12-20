@@ -758,7 +758,7 @@ export default function McpClient({
       scope === "servers"
         ? `/api/mcp/export?format=${fmt}`
         : `/api/mcp/logs/export?format=${fmt}`;
-    window.open(url, "_blank");
+    window.open(url, "_blank", "noopener,noreferrer");
   };
   const handlePurgeLogs = async () => {
     if (
@@ -884,7 +884,7 @@ export default function McpClient({
       className={
         embedded
           ? "flex w-full flex-col text-foreground"
-          : "flex flex-col min-h-screen bg-background text-foreground"
+          : "flex flex-col min-h-dvh bg-background text-foreground"
       }
     >
       {embedded && actionsAnchor
@@ -920,7 +920,7 @@ export default function McpClient({
                         className="text-[10px] font-semibold"
                         variant="secondary"
                       >
-                        Standard Anthropic / Open Protocol
+                        Standard ouvert Anthropic
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground">

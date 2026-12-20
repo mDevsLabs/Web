@@ -124,11 +124,7 @@ export async function GET(
     });
   } catch (error) {
     if (error instanceof OAuthRedirectConfigError) {
-      return fail(
-        request,
-        id,
-        "Configuration OAuth incomplète sur cette instance."
-      );
+      return fail(request, id, "Configuration OAuth incomplète.");
     }
     throw error;
   }

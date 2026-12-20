@@ -259,7 +259,7 @@ export function AppSidebar({
   const pathname = usePathname();
   const { setOpenMobile, toggleSidebar } = useSidebar();
 
-  const { isDesktop, launchMaiCode, openCli } = useIsDesktopApp();
+  const { isDesktop } = useIsDesktopApp();
   type NavMenuKey = "plus";
   const [openMenu, setOpenMenu] = useState<NavMenuKey | null>(null);
 
@@ -353,46 +353,6 @@ export function AppSidebar({
         return;
       }
 
-      if (path === "/coder#cli") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI CLI nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder."
-          );
-          return;
-        }
-        void openCli().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI CLI");
-        });
-        return;
-      }
-
-      if (path === "/coder") {
-        if (!isDesktop) {
-          toast.error(
-            "mAI Code nécessite l'application de bureau mAI. Téléchargez l'application de bureau pour y accéder.",
-            {
-              action: {
-                label: "Télécharger",
-                onClick: () =>
-                  window.open(
-                    "https://github.com/mDevsLabs/Web/releases/latest",
-                    "_blank"
-                  ),
-              },
-              duration: 5000,
-            }
-          );
-          return;
-        }
-        // mAI Code : redirection vers son espace, avec déclenchement de la fenêtre native si disponible
-        void launchMaiCode().then((result) => {
-          if (!result.success)
-            toast.error(result.error || "Impossible de lancer mAI Code");
-        });
-        router.push("/coder");
-        return;
-      }
       if (path !== "/") {
         router.push(path);
         return;
@@ -401,15 +361,7 @@ export function AppSidebar({
       resetChat();
       router.push("/");
     },
-    [
-      handleNavClick,
-      isDesktop,
-      isUserLoggedIn,
-      launchMaiCode,
-      openCli,
-      resetChat,
-      router,
-    ]
+    [handleNavClick, isUserLoggedIn, resetChat, router]
   );
 
   const handleNewChat = useCallback(() => {
@@ -634,7 +586,7 @@ export function AppSidebar({
                     asChild
                     className="h-8 rounded-lg text-[13px] text-sidebar-foreground/70 transition-colors duration-150 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
                     isActive={isSearchActive}
-                    tooltip="Search"
+                    tooltip="Recherche"
                   >
                     <Link
                       data-onboarding="nav-search"
@@ -642,7 +594,7 @@ export function AppSidebar({
                       onClick={handleNavClick}
                     >
                       <SearchIcon className="size-4" />
-                      <span>Search</span>
+                      <span>Recherche</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -692,16 +644,16 @@ export function AppSidebar({
                       isToolsActive &&
                         "bg-sidebar-accent font-semibold text-sidebar-foreground"
                     )}
-                    tooltip="Tools (Plugins, MCP & Skills)"
+                    tooltip="Outils (Plugins, MCP et Skills)"
                   >
                     <Link
-                      aria-label="Tools (Plugins, MCP & Skills)"
+                      aria-label="Outils (Plugins, MCP et Skills)"
                       data-onboarding="nav-tools"
                       href="/tools"
                       onClick={handleNavClick}
                     >
                       <PuzzleIcon className="size-4" />
-                      <span>Tools</span>
+                      <span>Outils</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

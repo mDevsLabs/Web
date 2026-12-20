@@ -98,7 +98,7 @@ function getInstaboxRestApiKey(): string {
   if (!key) {
     throw new InstaboxClientError({
       code: "config_missing",
-      message: "Configuration Instabox absente côté serveur.",
+      message: "L'ordinateur de May est momentanément indisponible.",
     });
   }
   return key;

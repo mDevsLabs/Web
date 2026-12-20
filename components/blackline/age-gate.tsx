@@ -81,12 +81,12 @@ const PROMESSES = [
   },
   {
     icon: TrophyIcon,
-    text: "XP, armes et carrière restent sur cet appareil, avec export et import.",
-    title: "Progression locale",
+    text: "XP, armes et carrière sont conservés, avec export et import.",
+    title: "Progression conservée",
   },
   {
     icon: HardDriveIcon,
-    text: "Vos réglages suivent votre compte mAI ; la progression, elle, reste ici.",
+    text: "Vos réglages suivent votre compte mAI ; votre progression vous reste propre.",
     title: "Réglages partagés",
   },
 ] as const;
@@ -272,11 +272,11 @@ export function BlacklineAgeGate({
                 />
                 <span className="flex flex-col gap-0.5">
                   <span className="text-xs font-semibold text-white">
-                    Ne plus demander sur cet appareil
+                    Ne plus demander à l&apos;avenir
                   </span>
                   <span className="text-[11px] leading-relaxed text-zinc-400">
-                    L&apos;accord reste sur ce navigateur, jamais sur votre
-                    compte. Il se révoque dans les paramètres de Blackline.
+                    Cette confirmation ne sera plus redemandée. Vous pouvez la
+                    réactiver dans les paramètres de Blackline.
                   </span>
                 </span>
               </label>
@@ -305,8 +305,8 @@ export function BlacklineAgeGate({
         </section>
 
         <p className="text-center text-[10px] uppercase tracking-wider text-zinc-500">
-          Le jeu ne consomme aucun token IA · Progression stockée sur cet
-          appareil
+          Aucune ressource IA n&apos;est utilisée · Progression conservée
+          automatiquement
         </p>
       </div>
     </div>

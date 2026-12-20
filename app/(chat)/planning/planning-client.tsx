@@ -283,6 +283,7 @@ export function PlanningClient({
 
   const RECURRENCE_LABELS: Record<string, string> = {
     daily: "Quotidien",
+    hourly: "Toutes les heures",
     monthly: "Mensuel",
     weekly: "Hebdomadaire",
   };
@@ -706,7 +707,7 @@ export function PlanningClient({
                       </div>
                       {Array.isArray(item.cloudFileUrls) &&
                         (item.cloudFileUrls as string[]).length > 0 && (
-                          <span className="flex items-center gap-1 rounded-md bg-blue-500/10 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
+                          <span className="flex items-center gap-1 rounded-md bg-info/10 px-2 py-0.5 text-[11px] font-medium text-info">
                             <CloudIcon className="size-3" />
                             <span>
                               {(item.cloudFileUrls as string[]).length}{" "}

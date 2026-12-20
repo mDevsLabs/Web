@@ -1,64 +1,40 @@
 ---
 title: Installation et applications officielles
-description: Installer et configurer mAI Web, mAI Desktop, mAI Code, mAI CLI, mAI Vibe, mAI Pulse ainsi que les modèles locaux Ollama.
+description: Installer et configurer mAI Web, mAI Desktop, mAI Vibe, BlackWorld, Quizzly, mAI Pulse ainsi que les modèles locaux Ollama.
 category: Applications
 order: 1
 ---
 
 # Installation et applications officielles
 
-L'écosystème **mDevsLabs** regroupe plusieurs applications synchronisées autour de votre compte mAI : Web, Desktop, mAI Code, CLI, Vibe et Pulse. Retrouvez l'ensemble des liens binaires à jour sur la page [Téléchargements](/downloads).
+L'écosystème **mDevsLabs** regroupe plusieurs applications synchronisées autour de votre compte mAI : **mAI Web**, **mAI Desktop**, **Vibe**, **BlackWorld**, **Quizzly** et **mAI Pulse**. Retrouvez l'ensemble des liens binaires à jour sur la page [Téléchargements](/downloads).
 
 ## 1. mAI Web
 
-Accessible directement sans installation depuis tout navigateur moderne sur ordinateur, tablette ou mobile. Vous y retrouvez vos discussions, projets, agents autonomes, la recherche **mAI Search** et la gestion de vos connecteurs OAuth / MCP.
+Accessible directement sans installation depuis tout navigateur moderne sur ordinateur, tablette ou mobile. Vous y retrouvez les quatre modes (**Chat**, **Agent**, **Plan** et **May**), le mode vocal, vos projets, **mAI Search**, **Tools** (`/tools`) et la gestion de vos connecteurs OAuth / MCP.
 
 ## 2. mAI Desktop (Windows, macOS, Linux, mobile)
 
-L'application native de bureau apporte le multi-fenêtres, la persistance de session, l'intégration système, un terminal CLI embarqué et le lancement intégré de **mAI Code** avec transmission sécurisée de session.
+L'application native de bureau apporte le multi-fenêtres, la persistance de session et l'intégration système autour de votre compte mAI.
 
 | Plateforme | Format / Distribution |
 |---|---|
 | **Windows** | Installeur `.exe` |
 | **macOS** | Image disque `.dmg` |
 | **Linux** | `.AppImage` / `.deb` |
-| **Android & iOS** | Paquets dédiés sur GitHub Releases |
+| **Android & iOS** | Paquets dédiés et PWA installable |
 
 Au premier lancement, connectez votre compte mAI ou vérifiez l'URL du serveur configurée dans les préférences de bureau.
 
-## 3. mAI CLI & mAI Code (`apps/code`)
-
-### Installation rapide via cURL (recommandée)
-
-CLI seule :
-
-```bash
-curl -fsSL https://mai-officiel.vercel.app/install.sh | bash
-```
-
-Bureau + CLI :
-
-```bash
-curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop
-```
-
-### Installation via npm (CLI `mai`)
-
-```bash
-npm install -g @mdevs/cli
-```
-
-Une fois installée, connectez votre session mAI pour synchroniser automatiquement vos plugins, serveurs MCP, skills et quotas entre le Cloud, mAI Web et votre poste de travail :
-
-```bash
-mai --version
-mai plugin list --mai
-mai mcp list --mai
-```
-
-## 4. mAI Vibe (Réseau social)
+## 3. mAI Vibe (Réseau social)
 
 **mAI Vibe** est disponible directement depuis mAI Web (`/vibe`), en application Web progressive (PWA) installable sur votre écran d'accueil, ainsi qu'en paquets Android et iOS.
+
+## 4. BlackWorld & Quizzly
+
+Les deux espaces intégrés sont accessibles sans installation supplémentaire depuis le sélecteur d'applications :
+- **BlackWorld** (`/blackline`) : monde ouvert 3D.
+- **Quizzly** (`/quizzly`) : révisions et entraînement guidé.
 
 ## 5. mAI Pulse
 

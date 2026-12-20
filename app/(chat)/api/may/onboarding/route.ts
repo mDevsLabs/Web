@@ -35,6 +35,7 @@ const onboardingSchema = z.object({
   tone: z.enum(MAY_TONES).optional(),
   writeCategories: z
     .object({
+      computer: z.boolean().optional(),
       documents: z.boolean().optional(),
       mcp: z.boolean().optional(),
       memory: z.boolean().optional(),

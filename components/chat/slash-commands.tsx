@@ -124,14 +124,15 @@ export const slashCommands: SlashCommand[] = [
     action: "tasks",
     aliases: ["taches", "plan", "todo"],
     description:
-      "Plan de tâches : Agent concevra un plan et une liste de tâches avant d'agir (one-shot)",
+      "Plan de tâches : Agent concevra un plan et une liste de tâches avant d'agir (une seule fois)",
     icon: <ListChecksIcon className="size-3.5" />,
     name: "taches",
   },
   {
     action: "tool-image",
     aliases: ["image", "images", "generate"],
-    description: "Activer génération d'image (one-shot, fortement recommandé)",
+    description:
+      "Activer génération d'image (une seule fois, fortement recommandé)",
     icon: <ImageIcon className="size-3.5" />,
     name: "image",
   },
@@ -139,42 +140,42 @@ export const slashCommands: SlashCommand[] = [
     action: "tool-audio",
     aliases: ["audio", "son", "voice", "speech", "tts", "voix"],
     description:
-      "Activer génération audio & voix (one-shot, fortement recommandé)",
+      "Activer génération audio & voix (une seule fois, fortement recommandé)",
     icon: <Volume2Icon className="size-3.5" />,
     name: "audio",
   },
   {
     action: "tool-web",
     aliases: ["web", "recherche-web", "search-web"],
-    description: "Activer recherche Web en temps réel (one-shot)",
+    description: "Activer recherche Web en temps réel (une seule fois)",
     icon: <GlobeIcon className="size-3.5" />,
     name: "web",
   },
   {
     action: "tool-code",
     aliases: ["code", "execute", "run"],
-    description: "Activer exécution de code Pyodide (one-shot)",
+    description: "Activer exécution de code Pyodide (une seule fois)",
     icon: <Code2Icon className="size-3.5" />,
     name: "code",
   },
   {
     action: "tool-weather",
     aliases: ["weather", "meteo"],
-    description: "Activer outil météo (one-shot)",
+    description: "Activer outil météo (une seule fois)",
     icon: <CloudSunIcon className="size-3.5" />,
     name: "weather",
   },
   {
     action: "tool-doc",
     aliases: ["doc", "document"],
-    description: "Activer création/édition de documents (one-shot)",
+    description: "Activer création/édition de documents (une seule fois)",
     icon: <FileTextIcon className="size-3.5" />,
     name: "doc",
   },
   {
     action: "tool-suggest",
     aliases: ["suggest", "suggestion"],
-    description: "Activer suggestions d'amélioration (one-shot)",
+    description: "Activer suggestions d'amélioration (une seule fois)",
     icon: <LightbulbIcon className="size-3.5" />,
     name: "suggest",
   },
@@ -190,14 +191,14 @@ export const slashCommands: SlashCommand[] = [
     action: "tool-time",
     aliases: ["time", "date", "heure", "horloge", "fuseau", "timezone"],
     description:
-      "Activer date/heure, fuseaux horaires, calculs sur dates (one-shot)",
+      "Activer date/heure, fuseaux horaires, calculs sur dates (une seule fois)",
     icon: <CalendarIcon className="size-3.5" />,
     name: "time",
   },
   {
     action: "tool-note",
     aliases: ["note", "memo", "mémo"],
-    description: "Activer création de note téléchargeable (one-shot)",
+    description: "Activer création de note téléchargeable (une seule fois)",
     icon: <NotebookIcon className="size-3.5" />,
     name: "note",
   },
@@ -218,7 +219,8 @@ export const slashCommands: SlashCommand[] = [
   {
     action: "tool-chart",
     aliases: ["chart", "graphique", "diagramme", "plot"],
-    description: "Activer le générateur de graphiques interactifs (one-shot)",
+    description:
+      "Activer le générateur de graphiques interactifs (une seule fois)",
     icon: <BarChart3Icon className="size-3.5" />,
     name: "chart",
   },
@@ -226,14 +228,14 @@ export const slashCommands: SlashCommand[] = [
     action: "tool-memory",
     aliases: ["memory", "memoire", "souvenir"],
     description:
-      "Activer l'outil de gestion de la mémoire utilisateur (one-shot)",
+      "Activer l'outil de gestion de la mémoire utilisateur (une seule fois)",
     icon: <BrainIcon className="size-3.5" />,
     name: "memory",
   },
   {
     action: "tool-qr",
     aliases: ["qr", "qrcode"],
-    description: "Activer le générateur de QR Code (one-shot)",
+    description: "Activer le générateur de QR Code (une seule fois)",
     icon: <QrCodeIcon className="size-3.5" />,
     name: "qr",
   },
@@ -261,7 +263,7 @@ export const slashCommands: SlashCommand[] = [
   },
   {
     action: "theme",
-    description: "Toggle dark/light mode",
+    description: "Basculer entre le thème clair et le thème sombre",
     icon: <PaletteIcon className="size-3.5" />,
     name: "theme",
   },
@@ -311,7 +313,7 @@ function SlashCommandMenuItem({
   const handleClick = useCallback(() => {
     if (isDisabled) {
       toast.warning(
-        "Ce modèle ne prend pas en charge les outils (tools). Cette commande est indisponible pour ce modèle."
+        "Ce modèle ne prend pas en charge les outils. Cette commande est indisponible pour ce modèle."
       );
       return;
     }
@@ -353,7 +355,7 @@ function SlashCommandMenuItem({
       </span>
       {isDisabled ? (
         <span className="ml-auto text-[9px] bg-destructive/10 text-destructive font-semibold px-1.5 py-0.2 rounded">
-          Sans tools
+          Sans outils
         </span>
       ) : cmd.action === "custom" ? (
         <span className="ml-auto text-[9px] bg-primary/10 text-primary font-semibold px-1.5 py-0.5 rounded shrink-0">

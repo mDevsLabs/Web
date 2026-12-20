@@ -96,7 +96,7 @@ export function VoiceRecorderButton({
     }
 
     if (!canUseMediaRecorder) {
-      toast.error("Enregistrement audio non supporté par ce navigateur.");
+      toast.error("Enregistrement audio non pris en charge par ce navigateur.");
       return;
     }
 
@@ -153,7 +153,7 @@ export function VoiceRecorderButton({
           if (!res.ok) {
             toast.error(
               json.message ||
-                "Transcription serveur indisponible (configuration absente)."
+                "La transcription audio est momentanément indisponible."
             );
             return;
           }
@@ -229,7 +229,7 @@ export function VoiceRecorderButton({
               ? dictationLanguage === AUTO_DICTATION_LANGUAGE
                 ? "Dictée vocale (langue du navigateur)"
                 : "Dictée vocale"
-              : "Dictée vocale (transcription serveur)"
+              : "Dictée vocale (transcription audio)"
       }
       type="button"
       variant="ghost"

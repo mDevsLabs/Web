@@ -477,7 +477,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
   ];
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8 select-none">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8 select-none">
       {/* ─── Sticky Header ─────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-20 backdrop-blur-md bg-black/90 border-b border-zinc-800/80 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 space-y-3">
         {/* Barre de recherche */}
@@ -713,7 +713,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
             <section className="rounded-3xl bg-zinc-950 border border-zinc-800/90 overflow-hidden">
               <div className="flex items-center gap-2 px-4 pt-4 pb-1">
                 <Trophy className="w-4 h-4 text-amber-400" />
-                <h2 className="text-sm font-bold text-white">Top Vibe</h2>
+                <h2 className="text-sm font-bold text-white">Vibes tendance</h2>
                 <span className="ml-auto text-[10px] text-zinc-600 font-mono">
                   30 derniers jours
                 </span>
@@ -733,8 +733,8 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                 </div>
               ) : topPosts.length === 0 ? (
                 <p className="px-4 pb-4 pt-1 text-[11px] text-zinc-600">
-                  Pas encore assez d'activité pour un Top Vibe — publiez et
-                  engagez !
+                  Pas encore assez d'activité pour les tendances Vibe — publiez
+                  et engagez !
                 </p>
               ) : (
                 <div className="pb-2">
@@ -786,7 +786,9 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
             <section className="rounded-3xl bg-zinc-950 border border-zinc-800/90 overflow-hidden">
               <div className="flex items-center gap-2 px-4 pt-4 pb-1">
                 <Crown className="w-4 h-4 text-amber-400" />
-                <h2 className="text-sm font-bold text-white">Top Vibers</h2>
+                <h2 className="text-sm font-bold text-white">
+                  Vibers tendance
+                </h2>
                 <span className="ml-auto text-[10px] text-zinc-600 font-mono">
                   Plus d'abonnés
                 </span>

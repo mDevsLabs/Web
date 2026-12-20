@@ -211,7 +211,7 @@ export function buildMcpHeaders(
   if (
     !["none", "bearer", "basic", "oauth2", "custom_headers"].includes(authType)
   ) {
-    throw new Error("Type d'authentification MCP non supporté.");
+    throw new Error("Type d'authentification MCP non pris en charge.");
   }
   const headers: Record<string, string> = {
     Accept: "application/json, text/event-stream",
@@ -350,10 +350,12 @@ export function validateMcpConfig(config: McpServerConfig): void {
     throw new Error("Configuration MCP invalide.");
   }
   if (!["sse", "http", "stdio", "websocket"].includes(config.transport)) {
-    throw new Error("Transport MCP non supporté.");
+    throw new Error("Transport MCP non pris en charge.");
   }
   if (config.transport === "websocket") {
-    throw new Error("Le transport WebSocket MCP n'est pas encore supporté.");
+    throw new Error(
+      "Le transport WebSocket MCP n'est pas encore pris en charge."
+    );
   }
   const env = validateEnvMap(config.env);
   // We validate the command/args even for discovery so a malformed stdio

@@ -1052,7 +1052,8 @@ Peux-tu m'aider à analyser ou approfondir cela ?`;
                       onClick={() => setDomainFilter(null)}
                       type="button"
                     >
-                      Domaine : {domainFilter} ✕
+                      Domaine : {domainFilter}
+                      <XIcon className="size-3" />
                     </button>
                   ) : null}
                 </div>

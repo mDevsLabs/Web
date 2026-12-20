@@ -154,6 +154,9 @@ const REQUIRED_TABLES = [
   "MayDeviceToken",
   "MayMessageSearch",
   "MayAuditEvent",
+  "MayMessageShare",
+  // Migration 0140 : avis utilisateur (good/bad) sur les réponses de May.
+  "MayMessageFeedback",
   // Migration 0134 : ordinateur cloud de May (mAI 1.0.0).
   "MayComputerWorkspace",
   "MayComputerFile",
@@ -174,6 +177,20 @@ const REQUIRED_COLUMNS = [
   { column: "password_hash", table: "users" },
   { column: "tier", table: "users" },
   { column: "is_blocked", table: "users" },
+  // Migration 0140 : nom personnalisable de May (avatar fixe).
+  { column: "displayName", table: "MaySettings" },
+  // Migration 0142 : état live et prise de contrôle utilisateur sur la VM partagée.
+  { column: "controlOwner", table: "MayComputerSession" },
+  { column: "controlChangedAt", table: "MayComputerSession" },
+  { column: "controlPauseReason", table: "MayComputerSession" },
+  { column: "activeSurface", table: "MayComputerSession" },
+  { column: "currentUrl", table: "MayComputerSession" },
+  { column: "currentSite", table: "MayComputerSession" },
+  { column: "currentTitle", table: "MayComputerSession" },
+  { column: "currentActionFr", table: "MayComputerSession" },
+  { column: "lastScreenAt", table: "MayComputerSession" },
+  { column: "viewportWidth", table: "MayComputerSession" },
+  { column: "viewportHeight", table: "MayComputerSession" },
   // Migration 0104 : version de session, incrémentée à chaque révocation globale.
   { column: "token_version", table: "users" },
   // Migration 0086 : code d'accès / bypass de maintenance.
@@ -260,6 +277,7 @@ const REQUIRED_COLUMNS = [
   { column: "userId", table: "QuizzlyReport" },
   { column: "questions", table: "QuizzlyUserQuiz" },
   { column: "quizId", table: "QuizzlyUserSynthese" },
+  { column: "cardMetadata", table: "QuizzlyCardReview" },
   { column: "dueAt", table: "QuizzlyCardReview" },
   { column: "stability", table: "QuizzlyCardReview" },
   { column: "difficulty", table: "QuizzlyCardReview" },
@@ -338,6 +356,10 @@ const REQUIRED_COLUMNS = [
   { column: "stopReason", table: "AgentRun" },
   { column: "parentRunId", table: "AgentRun" },
   { column: "scheduleVersionId", table: "AgentScheduleOccurrence" },
+  { column: "sourceExcerpt", table: "UserMemory" },
+  { column: "confidence", table: "UserMemory" },
+  { column: "lastConfirmedAt", table: "UserMemory" },
+  { column: "mayTaskLabel", table: "AgentRun" },
   { column: "tags", table: "UserMemory" },
   // Migration 0030 : écran chargé à chaque arrivée sur l'accueil, et
   // décomposition du quota (les tokens de réflexion sont un sous-ensemble des

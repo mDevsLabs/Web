@@ -76,9 +76,9 @@ export default async function McpDetailPage({
     manifest.activation === "requires_oauth_flow" ||
     (manifest.authType === "oauth2" &&
       !isMcpOAuthTemplateSupported(manifest.id))
-      ? "Cette intégration exige un flux OAuth interactif non encore pris en charge par mAI Web : l'installation est refusée côté serveur."
+      ? "Cette intégration n'est pas encore disponible."
       : manifest.activation === "requires_vetted_stdio"
-        ? "Cette intégration stdio attend un wrapper vérifié par l'infrastructure. L'exécution de la commande du modèle est bloquée par sécurité."
+        ? "Cette intégration n'est pas encore disponible."
         : null;
   if (userId) {
     const server = await getMcpServerByTemplateId({

@@ -17,6 +17,7 @@ import { dbReady } from "@/lib/db/queries/connection";
 import {
   type Chat,
   chat,
+  mayMessageFeedback,
   mayMessagePin,
   mayMessageReaction,
   mayMessageSearch,
@@ -28,6 +29,8 @@ import {
   MAY_MAX_VERSIONS_PER_MESSAGE,
   MAY_NAME,
   MAY_VERSION_RETENTION_DAYS,
+  type MayFeedbackRating,
+  type MayFeedbackView,
   type MayReactionView,
   type MayThreadMessage,
 } from "@/lib/may/contracts";
@@ -214,7 +217,7 @@ async function enrichMayMessages(params: {
   const db = await dbReady();
   const messageIds = params.rows.map((r) => r.id);
 
-  const [reactions, pins] = await Promise.all([
+  const [reactions, pins, feedbacks] = await Promise.all([
     db
       .select()
       .from(mayMessageReaction)
@@ -235,6 +238,16 @@ async function enrichMayMessages(params: {
           inArray(mayMessagePin.messageId, messageIds)
         )
       ),
+    db
+      .select()
+      .from(mayMessageFeedback)
+      .where(
+        and(
+          eq(mayMessageFeedback.userId, params.userId),
+          eq(mayMessageFeedback.chatId, params.chatId),
+          inArray(mayMessageFeedback.messageId, messageIds)
+        )
+      ),
   ]);
 
   const reactionsByMessage = new Map<string, MayReactionView[]>();
@@ -249,6 +262,16 @@ async function enrichMayMessages(params: {
     reactionsByMessage.set(r.messageId, list);
   }
 
+  const feedbackByMessage = new Map<string, MayFeedbackView>();
+  for (const f of feedbacks) {
+    feedbackByMessage.set(f.messageId, {
+      comment: f.comment ?? null,
+      rating: f.rating as MayFeedbackRating,
+      reasons: Array.isArray(f.reasons) ? f.reasons : [],
+      updatedAt: f.updatedAt.toISOString(),
+    });
+  }
+
   const pinnedSet = new Set<string>();
   const favoritedSet = new Set<string>();
   for (const p of pins) {
@@ -260,6 +283,7 @@ async function enrichMayMessages(params: {
     attachments: Array.isArray(row.attachments) ? row.attachments : [],
     createdAt: row.createdAt.toISOString(),
     favorited: favoritedSet.has(row.id),
+    feedback: feedbackByMessage.get(row.id) ?? null,
     id: row.id,
     parts: Array.isArray(row.parts) ? row.parts : [],
     pinned: pinnedSet.has(row.id),

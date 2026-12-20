@@ -4,7 +4,6 @@ import {
   BrainIcon,
   CalendarClockIcon,
   ChevronDownIcon,
-  CodeIcon,
   CpuIcon,
   CrosshairIcon,
   FileIcon,
@@ -20,7 +19,6 @@ import {
   ServerIcon,
   SparklesIcon,
   SquarePenIcon,
-  TerminalIcon,
   UsersIcon,
   Volume2Icon,
 } from "@mdevs/icons";
@@ -80,7 +78,6 @@ const SOURCES: Array<{
   { href: pagePath("/quizzly"), icon: GraduationCapIcon, key: "quizzly" },
   { href: pagePath("/blackline"), icon: CrosshairIcon, key: "blackline" },
   { href: pagePath("/projects"), icon: FolderKanbanIcon, key: "project" },
-  { href: pagePath("/coder"), icon: CodeIcon, key: "coder" },
   { href: pagePath("/projects"), icon: FileIcon, key: "doc" },
   {
     href: pagePath("/tools?tab=skills"),
@@ -88,7 +85,6 @@ const SOURCES: Array<{
     key: "skill",
   },
   { href: pagePath("/"), icon: SquarePenIcon, key: "command" },
-  { href: pagePath("/site/projects/mai-cli"), icon: TerminalIcon, key: "cli" },
   { href: pagePath("/mcp"), icon: ServerIcon, key: "mcp" },
   { href: pagePath("/agents"), icon: BotGlyph, key: "bot" },
   { href: pagePath("/settings?tab=memory"), icon: BrainIcon, key: "memory" },
@@ -293,7 +289,6 @@ const QUICK_FILTERS: Array<{
     sources: [
       "quizzly",
       "blackline",
-      "coder",
       "vibe",
       "site",
       "skill",
@@ -303,7 +298,6 @@ const QUICK_FILTERS: Array<{
       "planning",
       "memory",
       "command",
-      "cli",
       "model",
       "stats",
       "run",

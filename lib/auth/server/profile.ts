@@ -45,7 +45,8 @@ export async function updateUserProfile(params: {
 }): Promise<AuthActionResult> {
   await dbReady();
   const sql = getRawClient();
-  if (!sql) return { error: "Base de données indisponible.", success: false };
+  if (!sql)
+    return { error: "Service momentanément indisponible.", success: false };
 
   const {
     username,
@@ -307,7 +308,7 @@ export async function confirmUserEmailChange(params: {
   await dbReady();
   const sql = getRawClient();
   if (!sql) {
-    return { error: "Base de données indisponible.", success: false };
+    return { error: "Service momentanément indisponible.", success: false };
   }
 
   const cleanEmail = params.email.trim().toLowerCase();

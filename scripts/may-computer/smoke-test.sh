@@ -30,6 +30,31 @@ docker run --rm --read-only --cap-drop=ALL --user 1000:1000 --network=none \
     node -v
     python3 --version
     chromium --version
+    test -f /opt/may-browser/daemon.mjs
   '
 
-echo "[smoke-test] Tous les contrôles d'isolation et de versions ont réussi."
+# 4. Vérification démon navigateur persistant (socket Unix 0600 + blocage SSRF + arrêt propre)
+docker run --rm --read-only --cap-drop=ALL --security-opt no-new-privileges:true --user 1000:1000 --network=none \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=128m \
+  -e HOME=/tmp/home -e TMPDIR=/tmp \
+  "${IMAGE}" sh -c '
+    mkdir -p /tmp/home
+    node /opt/may-browser/daemon.mjs >/dev/null 2>&1 &
+    DPID=$!
+    for i in $(seq 1 20); do
+      [ -S /tmp/may-live/daemon.sock ] && break
+      sleep 0.1
+    done
+    test -S /tmp/may-live/daemon.sock
+    MODE=$(stat -c %a /tmp/may-live/daemon.sock)
+    if [ "${MODE}" != "600" ]; then
+      echo "ECHEC : socket permissions attendues 600, reçues ${MODE}" >&2
+      kill "${DPID}" 2>/dev/null || true
+      exit 1
+    fi
+    node -e "const n=require(\"node:net\");const s=n.createConnection(\"/tmp/may-live/daemon.sock\");s.on(\"connect\",()=>s.write(JSON.stringify({action:\"ping\"})+\"\\n\"));let d=\"\";s.on(\"data\",c=>d+=c);s.on(\"end\",()=>{const j=JSON.parse(d);if(!j.ok)process.exit(1);});"
+    node -e "const n=require(\"node:net\");const s=n.createConnection(\"/tmp/may-live/daemon.sock\");s.on(\"connect\",()=>s.write(JSON.stringify({action:\"shutdown\"})+\"\\n\"));s.resume();"
+    wait "${DPID}" || true
+  '
+
+echo "[smoke-test] Tous les contrôles d'isolation, démon live et versions ont réussi."

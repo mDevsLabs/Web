@@ -426,7 +426,7 @@ export function resolveOpenRouterApiKey(options?: {
 
   if (isOpenRouterHost(baseUrl)) {
     throw new Error(
-      "Clé API OpenRouter manquante : configurez OPENROUTER_API_KEY sur cette instance."
+      "Le service IA est momentanément indisponible. Réessayez dans un instant."
     );
   }
 

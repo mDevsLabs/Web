@@ -18,6 +18,7 @@ import {
   type MaySettingsDTO,
   type MayTone,
   type MayWriteCategoriesConfig,
+  resolveMayDisplayName,
 } from "@/lib/may/contracts";
 import { normalizeAlertTimeZone } from "@/lib/search/alerts-logic";
 
@@ -36,6 +37,10 @@ export function normalizeWriteCategories(
   }
   const obj = raw as Record<string, unknown>;
   return {
+    computer:
+      typeof obj.computer === "boolean"
+        ? obj.computer
+        : DEFAULT_MAY_WRITE_CATEGORIES.computer,
     documents:
       typeof obj.documents === "boolean"
         ? obj.documents
@@ -63,6 +68,7 @@ export function normalizeWriteCategories(
 
 export function serializeMaySettings(row: MaySettings): MaySettingsDTO {
   return {
+    displayName: resolveMayDisplayName(row.displayName),
     emojiLevel: (MAY_EMOJI_LEVELS as readonly string[]).includes(row.emojiLevel)
       ? (row.emojiLevel as MayEmojiLevel)
       : "balanced",
@@ -142,6 +148,7 @@ export async function getOrCreateMaySettings(
 }
 
 export type MaySettingsPatch = {
+  displayName?: string | null;
   emojiLevel?: MayEmojiLevel;
   mayReactionsMode?: MayReactionsMode;
   proactivityLevel?: MayProactivityLevel;
@@ -164,10 +171,24 @@ export async function updateMaySettings(
       }
     : normalizeWriteCategories(current.writeCategories);
 
+  const normalizedDisplayName =
+    patch.displayName === undefined
+      ? undefined
+      : (() => {
+          if (patch.displayName === null) return null;
+          const cleaned = resolveMayDisplayName(patch.displayName);
+          return cleaned === "May" && !patch.displayName.trim()
+            ? null
+            : cleaned;
+        })();
+
   const db = await dbReady();
   const [updated] = await db
     .update(maySettings)
     .set({
+      ...(normalizedDisplayName === undefined
+        ? {}
+        : { displayName: normalizedDisplayName }),
       ...(patch.emojiLevel ? { emojiLevel: patch.emojiLevel } : {}),
       ...(patch.mayReactionsMode
         ? { mayReactionsMode: patch.mayReactionsMode }

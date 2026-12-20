@@ -5,10 +5,15 @@ import { isPaidTier } from "@/lib/auth/plan";
 import { dbReady } from "@/lib/db/queries/connection";
 import { agentSchedule, maySettings } from "@/lib/db/schema";
 import { getPersistedTier } from "@/lib/db/users";
+import { runScheduledMayBriefings } from "@/lib/may/briefing";
 import { stopIdleComputerSessions } from "@/lib/may/computer/sessions";
 import { processComputerExpirations } from "@/lib/may/computer/workspace";
 import { processMayGraceExpirations } from "@/lib/may/quota";
-import { launchMayBackgroundTask } from "@/lib/may/tasks";
+import {
+  computeNextMayScheduleDueAt,
+  launchMayBackgroundTask,
+  type MayScheduleRecurrence,
+} from "@/lib/may/tasks";
 import { getMayChat } from "@/lib/may/thread";
 import { normalizeTierKey } from "@/lib/plans/tier-limits";
 import { authorizeCronRequestAsync } from "@/lib/security/cron-auth";
@@ -31,6 +36,19 @@ async function handleMayCron(request: Request) {
   }
 
   try {
+    const body = (await request.json().catch(() => null)) as {
+      action?: string;
+    } | null;
+
+    if (body?.action === "daily_briefing") {
+      const briefings = await runScheduledMayBriefings();
+      return NextResponse.json({
+        action: "daily_briefing",
+        ...briefings,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
     const grace = await processMayGraceExpirations();
     const computerMaintenance = await Promise.all([
       processComputerExpirations().catch(() => ({
@@ -108,16 +126,39 @@ async function handleMayCron(request: Request) {
         userId: sched.userId,
       });
 
-      if (rule.kind === "daily") {
-        const nextDue = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-        await db
-          .update(agentSchedule)
-          .set({ lastRunAt: now, nextDueAt: nextDue, updatedAt: now })
-          .where(eq(agentSchedule.id, sched.id));
-      } else {
+      const rawRecurrence = String(rule.kind ?? "once");
+      const recurrence: MayScheduleRecurrence =
+        rawRecurrence === "hourly" ||
+        rawRecurrence === "daily" ||
+        rawRecurrence === "weekly" ||
+        rawRecurrence === "monthly"
+          ? rawRecurrence
+          : "once";
+
+      if (recurrence === "once") {
         await db
           .update(agentSchedule)
           .set({ lastRunAt: now, status: "paused", updatedAt: now })
+          .where(eq(agentSchedule.id, sched.id));
+      } else {
+        const nextDue = computeNextMayScheduleDueAt({
+          dayOfMonth:
+            typeof rule.dayOfMonth === "number" ? rule.dayOfMonth : null,
+          from: now,
+          hour:
+            typeof rule.hour === "number"
+              ? rule.hour
+              : sched.nextDueAt.getHours(),
+          minute:
+            typeof rule.minute === "number"
+              ? rule.minute
+              : sched.nextDueAt.getMinutes(),
+          recurrence,
+          timezone: sched.timezone,
+        });
+        await db
+          .update(agentSchedule)
+          .set({ lastRunAt: now, nextDueAt: nextDue, updatedAt: now })
           .where(eq(agentSchedule.id, sched.id));
       }
       schedulesExecuted += 1;

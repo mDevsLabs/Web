@@ -45,6 +45,51 @@ export const MAY_COMPUTER_BASE_IMAGE = "mai-may-computer:1.0.0";
 /** Phrase de confirmation forte pour l'effacement manuel de l'espace ordinateur. */
 export const MAY_COMPUTER_ERASE_CONFIRMATION = "EFFACER ORDINATEUR";
 
+/** Dimensions canoniques du viewport navigateur dans le conteneur isolé. */
+export const MAY_COMPUTER_VIEWPORT_WIDTH = 1280;
+export const MAY_COMPUTER_VIEWPORT_HEIGHT = 720;
+
+/** Dossier éphémère en tmpfs dans le conteneur (capture, meta, socket, buffer terminal). */
+export const MAY_COMPUTER_LIVE_DIR = "/tmp/may-live";
+export const MAY_COMPUTER_LIVE_SOCKET_PATH = `${MAY_COMPUTER_LIVE_DIR}/daemon.sock`;
+export const MAY_COMPUTER_LIVE_SCREEN_PATH = `${MAY_COMPUTER_LIVE_DIR}/latest.jpg`;
+export const MAY_COMPUTER_LIVE_META_PATH = `${MAY_COMPUTER_LIVE_DIR}/meta.json`;
+export const MAY_COMPUTER_LIVE_TERMINAL_PATH = `${MAY_COMPUTER_LIVE_DIR}/terminal.log`;
+
+/** Plafonds stricts pour garder la RAM et le tmpfs 128 Mo parfaitement maîtrisés. */
+export const MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES = 64 * 1024;
+export const MAY_COMPUTER_SCREEN_MAX_BYTES = 512 * 1024;
+
+export const MAY_COMPUTER_CONTROL_OWNERS = ["ai", "user"] as const;
+export type MayComputerControlOwner =
+  (typeof MAY_COMPUTER_CONTROL_OWNERS)[number];
+
+export const MAY_COMPUTER_ACTIVE_SURFACES = [
+  "none",
+  "browser",
+  "terminal",
+] as const;
+export type MayComputerActiveSurface =
+  (typeof MAY_COMPUTER_ACTIVE_SURFACES)[number];
+
+export const MAY_COMPUTER_ALLOWED_KEYS = [
+  "Enter",
+  "Backspace",
+  "Delete",
+  "Tab",
+  "Escape",
+  "Space",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "Home",
+  "End",
+  "PageUp",
+  "PageDown",
+] as const;
+export type MayComputerAllowedKey = (typeof MAY_COMPUTER_ALLOWED_KEYS)[number];
+
 export const MAY_COMPUTER_WORKSPACE_STATUSES = [
   "active",
   "evicted",
@@ -113,17 +158,102 @@ export const MAY_COMPUTER_INCIDENT_STATUSES = ["open", "resolved"] as const;
 export type MayComputerIncidentStatus =
   (typeof MAY_COMPUTER_INCIDENT_STATUSES)[number];
 
-export type MayComputerPublicStatusDTO = {
+export type MayComputerLiveSummaryDTO = {
+  activeSurface: MayComputerActiveSurface;
+  controlOwner: MayComputerControlOwner;
+  currentActionFr: string | null;
+  currentSite: string | null;
+  currentTitle: string | null;
+  hasScreen: boolean;
+  screenUpdatedAt: string | null;
+};
+
+export type MayComputerLiveStateDTO = {
+  activeSurface: MayComputerActiveSurface;
   available: boolean;
+  controlChangedAt: string | null;
+  controlOwner: MayComputerControlOwner;
+  controlPauseReason: string | null;
+  currentActionFr: string | null;
+  currentSite: string | null;
+  currentTitle: string | null;
+  currentUrl: string | null;
+  daemonAvailable: boolean;
+  hasScreen: boolean;
   incidentMessage: string | null;
   queue: {
     estimatedWaitSeconds: number;
     position: number;
     status: MayComputerQueueStatus;
   } | null;
+  screenSeq: number;
+  screenUpdatedAt: string | null;
   session: {
+    id: string;
+    lastActivityAt: string | null;
     startedAt: string | null;
     status: MayComputerSessionStatus;
+    updatedAt: string | null;
+  } | null;
+  terminalTail: string | null;
+  viewportHeight: number;
+  viewportWidth: number;
+  vmStatus: string | null;
+  workspace: {
+    fileCount: number;
+    lastActivityAt: string | null;
+    quotaBytes: number;
+    status: MayComputerWorkspaceStatus;
+    usedBytes: number;
+  };
+};
+
+export type MayComputerUserInputPayload =
+  | {
+      action: "clickAt";
+      button?: "left" | "middle" | "right";
+      x: number;
+      y: number;
+    }
+  | {
+      action: "wheel";
+      deltaX: number;
+      deltaY: number;
+    }
+  | {
+      action: "key";
+      key: MayComputerAllowedKey;
+    }
+  | {
+      action: "typeText";
+      text: string;
+    }
+  | {
+      action: "open";
+      url: string;
+    }
+  | {
+      action: "back" | "forward" | "reload" | "snapshot";
+    }
+  | {
+      action: "terminal";
+      command: string;
+    };
+
+export type MayComputerPublicStatusDTO = {
+  available: boolean;
+  incidentMessage: string | null;
+  live?: MayComputerLiveSummaryDTO;
+  queue: {
+    estimatedWaitSeconds: number;
+    position: number;
+    status: MayComputerQueueStatus;
+  } | null;
+  session: {
+    lastActivityAt: string | null;
+    startedAt: string | null;
+    status: MayComputerSessionStatus;
+    updatedAt: string | null;
   } | null;
   /** État réel de la VM cloud (ex. `running`, `suspended`, `stopped`). */
   vmStatus?: string | null;

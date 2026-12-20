@@ -235,7 +235,12 @@ export async function checkTokenRevocationInRedis(
         if (typeof options?.issuedAtSeconds !== "number") {
           return "revoked";
         }
-        return options.issuedAtSeconds * 1000 <= revokedAtMs
+        // `iat` est tronqué à la seconde entière : comparer à la seconde
+        // (et non <= `revokedAtMs`) évite de rejeter une reconnexion légitime
+        // effectuée dans la même seconde que la révocation globale. Les jetons
+        // antérieurs de cette seconde sont révoqués via leurs clés token/jti.
+        const revokedAtSeconds = Math.floor(revokedAtMs / 1000);
+        return options.issuedAtSeconds < revokedAtSeconds
           ? "revoked"
           : "active";
       }

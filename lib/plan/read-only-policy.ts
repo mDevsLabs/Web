@@ -47,6 +47,11 @@ export const PLAN_ALLOWED_INTERNAL_TOOL_IDS: ReadonlySet<string> = new Set([
   "ask_user",
   "calculator",
   "date_time",
+  "convert_units",
+  "text_stats",
+  "fetch_rss",
+  "search_workspace",
+  "suggest_followups",
   "create_artifact",
   "tasks",
 ]);

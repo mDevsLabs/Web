@@ -12,7 +12,7 @@ import {
 import type { AppUiConfig } from "@/lib/tools-platform/manifest";
 
 /**
- * Conteneur d'interface isolée pour Community Apps (Q22) :
+ * Conteneur d'interface isolée pour Applications de la communauté (Q22) :
  * - Mode `declarative` : rendu natif mAI sans hébergement tiers.
  * - Mode `iframe` : consentement explicite avant chargement, sandbox strict
  *   (`allow-scripts allow-forms`), `referrerPolicy="no-referrer"`, et pont

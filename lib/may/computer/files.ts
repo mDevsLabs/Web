@@ -512,7 +512,11 @@ export async function writeValidatedFileToWorkspace(params: {
     await client
       .exec(
         vmId,
-        { cmd: `rm -f ${shellQuote(remoteFile)}` },
+        {
+          cmd: wrapHostCommandWithPrivilege(
+            `($PRIV rm -f ${shellQuote(remoteFile)} 2>/dev/null || rm -f ${shellQuote(remoteFile)})`
+          ),
+        },
         { timeoutMs: 10_000 }
       )
       .catch(() => {});
@@ -727,7 +731,11 @@ export async function deleteWorkspaceFileForUser(params: {
   await client
     .exec(
       vmId,
-      { cmd: `rm -f ${shellQuote(remoteFile)}` },
+      {
+        cmd: wrapHostCommandWithPrivilege(
+          `($PRIV rm -f ${shellQuote(remoteFile)} 2>/dev/null || rm -f ${shellQuote(remoteFile)})`
+        ),
+      },
       { timeoutMs: 10_000 }
     )
     .catch(() => {});
@@ -794,7 +802,11 @@ export async function syncWorkspaceFilesFromVm(params: {
       await client
         .exec(
           vmId,
-          { cmd: `rm -f ${shellQuote(`${hostDir}/${relPath}`)}` },
+          {
+            cmd: wrapHostCommandWithPrivilege(
+              `($PRIV rm -f ${shellQuote(`${hostDir}/${relPath}`)} 2>/dev/null || rm -f ${shellQuote(`${hostDir}/${relPath}`)})`
+            ),
+          },
           { timeoutMs: 10_000 }
         )
         .catch(() => {});

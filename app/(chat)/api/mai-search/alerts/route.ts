@@ -6,7 +6,7 @@ import {
   planGuardResponse,
   requireAuthenticatedTier,
 } from "@/lib/auth/plan-guard";
-import { isEventDrivenCronEnabled, planifierReveil } from "@/lib/cron/schedule";
+import { planifierReveil } from "@/lib/cron/schedule";
 import { getUserPreferences } from "@/lib/db/queries";
 import {
   createUserSearchAlert,
@@ -60,7 +60,6 @@ export async function GET() {
         maxAlerts: getTierSearchAlertLimit(tier),
         maxResultsPerSource: getTierSearchResultsMax(tier),
       },
-      qstashConfigured: isEventDrivenCronEnabled(),
     },
     { headers: { "Cache-Control": "no-store" } }
   );

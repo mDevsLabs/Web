@@ -646,7 +646,7 @@ async function handleJsonRpcMessage(params: {
   return jsonRpcError(
     id,
     -32_601,
-    `Méthode MCP non supportée : ${message.method}`
+    `Méthode MCP non prise en charge : ${message.method}`
   );
 }
 

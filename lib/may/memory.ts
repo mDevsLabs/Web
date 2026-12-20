@@ -5,7 +5,10 @@ import { type CanonicalTier, memoryLimitForTier } from "@/lib/auth/plan";
 import { dbReady } from "@/lib/db/queries/connection";
 import { chat, type UserMemory, userMemory } from "@/lib/db/schema";
 import { recordMayAuditEvent } from "@/lib/may/audit";
-import type { MayWriteCategoriesConfig } from "@/lib/may/contracts";
+import {
+  DEFAULT_MAY_WRITE_CATEGORIES,
+  type MayWriteCategoriesConfig,
+} from "@/lib/may/contracts";
 import { evaluateMayToolPermission } from "@/lib/may/permissions";
 
 /**
@@ -62,12 +65,7 @@ export function canModeWriteSharedMemory(params: {
       category: "memory",
       effect: "write_non_destructive",
       writeCategories: params.mayWriteCategories ?? {
-        documents: true,
-        mcp: true,
-        memory: true,
-        plugins: true,
-        reminders: true,
-        skills: true,
+        ...DEFAULT_MAY_WRITE_CATEGORIES,
       },
     });
     if (evalRes.decision === "allow") {

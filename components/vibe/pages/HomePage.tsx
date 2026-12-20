@@ -258,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="flex-1 min-h-screen border-r border-zinc-800 bg-black pb-8 select-none">
+    <div className="flex-1 min-h-dvh border-r border-zinc-800 bg-black pb-8 select-none">
       {/* Pull-to-refresh (mobile) */}
       {(pullDistance > 0 || isRefreshing) && (
         <div

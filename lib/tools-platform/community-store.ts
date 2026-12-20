@@ -28,7 +28,7 @@ import {
 } from "./permissions";
 
 /**
- * Persistance & cycle de vie des Community Apps mAI Tools (Q20-Q24).
+ * Persistance & cycle de vie des Applications de la communauté mAI Tools (Q20-Q24).
  *
  * Invariants de sécurité :
  *  - Les secrets d'auteur A (`AppAuthorSecret`, ex. OAuth `clientSecret`) sont
@@ -134,7 +134,7 @@ export async function createCommunityApp(params: {
   if (params.authorClientSecret?.trim()) {
     if (!isEncryptionConfigured()) {
       throw new Error(
-        "Le coffre de secrets (MCP_ENCRYPTION_KEY) n'est pas configuré sur cette instance."
+        "L'enregistrement des secrets est momentanément indisponible."
       );
     }
     const encryptedValue = encrypt(
@@ -476,7 +476,7 @@ export async function installCommunityAppForUser(params: {
   if (params.secretToken?.trim()) {
     if (!isEncryptionConfigured()) {
       throw new Error(
-        "Le coffre de secrets (MCP_ENCRYPTION_KEY) n'est pas configuré sur cette instance."
+        "L'enregistrement des secrets est momentanément indisponible."
       );
     }
     const encryptedValue = encrypt(

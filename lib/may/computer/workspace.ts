@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, desc, eq, gt, isNull, lte } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, isNull, lte } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
   mayComputerFile,
@@ -13,6 +13,8 @@ import { recordMayAuditEvent } from "@/lib/may/audit";
 import {
   MAY_COMPUTER_EXPIRY_WARNING_HOURS,
   MAY_COMPUTER_WORKSPACE_QUOTA_BYTES,
+  type MayComputerActiveSurface,
+  type MayComputerControlOwner,
   type MayComputerPublicStatusDTO,
   type MayComputerQueueStatus,
   type MayComputerSessionStatus,
@@ -35,6 +37,7 @@ import {
 } from "@/lib/may/computer/journal";
 import {
   cancelUserComputerSession,
+  containerNameForUser,
   hostWorkspacePathForUser,
   wrapHostCommandWithPrivilege,
 } from "@/lib/may/computer/sessions";
@@ -90,6 +93,29 @@ export async function getComputerWorkspaceOverview(
   return {
     available: !unavailable,
     incidentMessage: incident?.publicMessage ?? health?.incidentMessage ?? null,
+    live: sessionRows
+      ? {
+          activeSurface:
+            (sessionRows.activeSurface as MayComputerActiveSurface) ?? "none",
+          controlOwner:
+            (sessionRows.controlOwner as MayComputerControlOwner) ?? "ai",
+          currentActionFr: sessionRows.currentActionFr ?? null,
+          currentSite: sessionRows.currentSite ?? null,
+          currentTitle: sessionRows.currentTitle ?? null,
+          hasScreen: Boolean(
+            sessionRows.status === "active" && sessionRows.lastScreenAt
+          ),
+          screenUpdatedAt: sessionRows.lastScreenAt?.toISOString() ?? null,
+        }
+      : {
+          activeSurface: "none",
+          controlOwner: "ai",
+          currentActionFr: null,
+          currentSite: null,
+          currentTitle: null,
+          hasScreen: false,
+          screenUpdatedAt: null,
+        },
     queue: queueRows
       ? {
           estimatedWaitSeconds: queueRows.estimatedWaitSeconds,
@@ -99,8 +125,10 @@ export async function getComputerWorkspaceOverview(
       : null,
     session: sessionRows
       ? {
+          lastActivityAt: sessionRows.lastActivityAt?.toISOString() ?? null,
           startedAt: sessionRows.startedAt?.toISOString() ?? null,
           status: sessionRows.status as MayComputerSessionStatus,
+          updatedAt: sessionRows.updatedAt?.toISOString() ?? null,
         }
       : null,
     vmStatus: health?.machineStatus ?? null,
@@ -351,6 +379,186 @@ export async function processComputerExpirations(options?: {
   const expiredJournal = await purgeExpiredComputerJournalEntries();
 
   return { expiredFiles, expiredJournal, warnedUsers };
+}
+
+const BROWSER_JOURNAL_STEP_TYPES = [
+  "browser_open",
+  "browser_action",
+  "download",
+] as const;
+
+/**
+ * Exporte les données persistées du navigateur Cloud de l'utilisateur
+ * (journal de navigation sur 7 j et métadonnées des fichiers téléchargés).
+ * Le profil Chromium étant éphémère, aucun cookie ni session n'est stocké.
+ */
+export async function exportUserBrowserData(userId: string) {
+  const db = await dbReady();
+  const now = new Date();
+  const [journalRows, fileRows] = await Promise.all([
+    db
+      .select()
+      .from(mayComputerJournalEntry)
+      .where(
+        and(
+          eq(mayComputerJournalEntry.userId, userId),
+          inArray(mayComputerJournalEntry.stepType, [
+            ...BROWSER_JOURNAL_STEP_TYPES,
+          ]),
+          gt(mayComputerJournalEntry.expiresAt, now)
+        )
+      )
+      .orderBy(desc(mayComputerJournalEntry.createdAt))
+      .limit(500),
+    db
+      .select()
+      .from(mayComputerFile)
+      .where(
+        and(
+          eq(mayComputerFile.userId, userId),
+          eq(mayComputerFile.origin, "downloaded_web"),
+          isNull(mayComputerFile.deletedAt)
+        )
+      )
+      .orderBy(desc(mayComputerFile.createdAt))
+      .limit(500),
+  ]);
+
+  return {
+    downloadedFiles: fileRows.map((file) => ({
+      createdAt: file.createdAt.toISOString(),
+      downloadUrl: `/api/computer/files/${encodeURIComponent(file.id)}/download`,
+      expiresAt: file.expiresAt.toISOString(),
+      id: file.id,
+      mimeType: file.mimeType,
+      path: file.path,
+      sizeBytes: file.sizeBytes,
+    })),
+    exportedAt: now.toISOString(),
+    journalEntries: journalRows.map((entry) => ({
+      createdAt: entry.createdAt.toISOString(),
+      expiresAt: entry.expiresAt.toISOString(),
+      id: entry.id,
+      stepType: entry.stepType,
+      summaryFr: entry.summaryFr,
+      visitedSite: entry.visitedSite,
+    })),
+    note: "Le navigateur Cloud fonctionne avec un profil éphémère : aucun cookie ni session n'est conservé entre deux tâches.",
+    profileMode: "ephemeral" as const,
+  };
+}
+
+/**
+ * Supprime les données persistées du navigateur Cloud de l'utilisateur :
+ * - entrées de journal de navigation (`browser_open`, `browser_action`, `download`) ;
+ * - fichiers téléchargés depuis le web (`origin = "downloaded_web"`) sur la VM et en base ;
+ * - purge préventive des éventuels profils temporaires `/tmp/may-browser-*`.
+ */
+export async function clearUserBrowserData(params: {
+  client?: InstaboxVmClient;
+  userId: string;
+}): Promise<{ deletedFiles: number; deletedJournalEntries: number }> {
+  const db = await dbReady();
+  const now = new Date();
+
+  const [downloadedRows, deletedJournal] = await Promise.all([
+    db
+      .select({
+        id: mayComputerFile.id,
+        path: mayComputerFile.path,
+        workspaceId: mayComputerFile.workspaceId,
+      })
+      .from(mayComputerFile)
+      .where(
+        and(
+          eq(mayComputerFile.userId, params.userId),
+          eq(mayComputerFile.origin, "downloaded_web"),
+          isNull(mayComputerFile.deletedAt)
+        )
+      ),
+    db
+      .delete(mayComputerJournalEntry)
+      .where(
+        and(
+          eq(mayComputerJournalEntry.userId, params.userId),
+          inArray(mayComputerJournalEntry.stepType, [
+            ...BROWSER_JOURNAL_STEP_TYPES,
+          ])
+        )
+      )
+      .returning({ id: mayComputerJournalEntry.id }),
+  ]);
+
+  // Nettoyage physique sur la VM (fichiers téléchargés + purge préventive /tmp/may-browser-*)
+  try {
+    const client = params.client ?? createInstaboxVmClient();
+    const vmId = await resolveSharedMayVmId(client);
+    const hostDir = hostWorkspacePathForUser(params.userId);
+    const containerName = containerNameForUser(params.userId);
+    const cmds = [
+      ...downloadedRows.map((row) => {
+        const remote = `${hostDir}/${row.path}`;
+        return `($PRIV rm -f ${shellQuote(remote)} 2>/dev/null || rm -f ${shellQuote(remote)} 2>/dev/null || true)`;
+      }),
+      `($DOCKER exec -u 1000:1000 ${shellQuote(containerName)} sh -lc 'rm -rf /tmp/may-browser-*' >/dev/null 2>&1 || true)`,
+    ];
+    if (cmds.length > 0) {
+      await client
+        .exec(
+          vmId,
+          { cmd: wrapHostCommandWithPrivilege(cmds.join(" ; ")) },
+          { timeoutMs: 20_000 }
+        )
+        .catch(() => {});
+    }
+  } catch {
+    // La purge DB doit aboutir même si la VM est en veille ou indisponible.
+  }
+
+  let deletedFiles = 0;
+  const touchedWorkspaces = new Set<string>();
+  for (const row of downloadedRows) {
+    await db
+      .update(mayComputerFile)
+      .set({ deletedAt: now, updatedAt: now })
+      .where(eq(mayComputerFile.id, row.id));
+    touchedWorkspaces.add(row.workspaceId);
+    deletedFiles += 1;
+  }
+
+  for (const wsId of touchedWorkspaces) {
+    const remaining = await db
+      .select({ sizeBytes: mayComputerFile.sizeBytes })
+      .from(mayComputerFile)
+      .where(
+        and(
+          eq(mayComputerFile.workspaceId, wsId),
+          isNull(mayComputerFile.deletedAt)
+        )
+      );
+    const total = remaining.reduce(
+      (sum, r) => sum + Math.max(0, r.sizeBytes),
+      0
+    );
+    await db
+      .update(mayComputerWorkspace)
+      .set({ updatedAt: now, usedBytes: total })
+      .where(eq(mayComputerWorkspace.id, wsId));
+  }
+
+  await recordMayAuditEvent({
+    action: "computer_browser_data_cleared",
+    detail: {
+      deletedFiles,
+      deletedJournalEntries: deletedJournal.length,
+    },
+    userId: params.userId,
+  });
+
+  return {
+    deletedFiles,
+    deletedJournalEntries: deletedJournal.length,
+  };
 }
 
 /**

@@ -48,7 +48,9 @@ export async function GET() {
     });
   } catch (error) {
     logError("Erreur API Library GET", error);
-    return errorResponse("internal_error", { message: "Erreur serveur." });
+    return errorResponse("internal_error", {
+      message: "Le service est momentanément indisponible.",
+    });
   }
 }
 

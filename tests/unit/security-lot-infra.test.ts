@@ -179,7 +179,7 @@ describe("S-06 — cache mémoire des jetons révoqués borné et zéro appel su
       "base64url"
     );
     cookieState.current = `hdr.${body}.sig_0`;
-    expect(await resolveMaiSession()).toEqual({ status: "unreachable" });
+    expect(await resolveMaiSession()).toEqual({ status: "refused" });
     expect(fetchMock).not.toHaveBeenCalled();
     expect(getRevokedTokensCacheSize()).toBe(0);
   });

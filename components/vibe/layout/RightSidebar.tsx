@@ -64,7 +64,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
   };
 
   return (
-    <aside className="hidden lg:flex flex-col w-80 xl:w-96 p-4 space-y-4 border-l border-zinc-800 bg-black min-h-screen sticky top-0 select-none">
+    <aside className="hidden lg:flex flex-col w-80 xl:w-96 p-4 space-y-4 border-l border-zinc-800 bg-black min-h-dvh sticky top-0 select-none">
       {/* Search Bar */}
       <form className="relative" onSubmit={handleSearchSubmit}>
         <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />

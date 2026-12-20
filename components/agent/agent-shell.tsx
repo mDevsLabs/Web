@@ -5,8 +5,10 @@ import {
   ArrowRightIcon,
   EyeIcon,
   Loader2Icon,
+  MonitorIcon,
   PanelLeftIcon,
   RefreshCwIcon,
+  XIcon,
 } from "@mdevs/icons";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -27,6 +29,8 @@ import { AgentChannelBadge } from "@/components/agent/alpha-badge";
 import { HomeModeSwitcher } from "@/components/chat/home-mode-switcher";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
 import { PreviewMessage, ThinkingMessage } from "@/components/chat/message";
+import { ComputerStatusBadge } from "@/components/computer/computer-status-badge";
+import { ComputerWorkspacePanel } from "@/components/computer/computer-workspace-panel";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/components/ui/sidebar";
 import { useActiveChat } from "@/hooks/use-active-chat";
@@ -36,6 +40,7 @@ import { useAgentFlags } from "@/hooks/use-agent-flags";
 import { extractChatIdFromPath, useAgentMode } from "@/hooks/use-agent-mode";
 import { useAgentModels } from "@/hooks/use-agent-models";
 import { useAgentSettings } from "@/hooks/use-agent-settings";
+import { useComputerLive } from "@/hooks/use-computer-live";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { type ProjectLite, useProjects } from "@/hooks/use-projects";
 import { useSharedDraft } from "@/hooks/use-shared-draft";
@@ -59,6 +64,7 @@ import { normalizeReasoningLevel } from "@/lib/ai/registry/reasoning";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { downloadChatAsMarkdown } from "@/lib/chat/export-markdown";
 import { apiEndpoints, pagePath } from "@/lib/client/api-endpoints";
+import type { MayComputerLiveStateDTO } from "@/lib/may/computer/constants";
 import { fetcher } from "@/lib/utils";
 
 // Enveloppe de l'expérience Agent : le provider d'état de flux est monté ici,
@@ -128,6 +134,11 @@ function AgentShellInner({
   const { isFree: isSettingsFree, loaded: isSettingsTierLoaded } = useTier();
   const { requestPreserveDraft } = useSharedDraft();
   const [executingPlan, setExecutingPlan] = useState(false);
+  const autoRunTriggeredForChatRef = useRef<string | null>(null);
+  const [vmPanelOpen, setVmPanelOpen] = useState(false);
+  const vmPanelDismissedRef = useRef(false);
+  const [vmLiveFromPanel, setVmLiveFromPanel] =
+    useState<MayComputerLiveStateDTO | null>(null);
 
   const {
     activeAgent,
@@ -152,6 +163,46 @@ function AgentShellInner({
   const { currentCapabilities, currentEntry } =
     useModelCapabilities(currentModelId);
   const { reset, state } = useAgentStream();
+  // Polling très espacé uniquement lorsque le panneau est fermé (zéro double requête).
+  const { live: vmLiveHeader } = useComputerLive({
+    apiBase: "/api/computer",
+    chatId: isNewChat ? undefined : chatId,
+    enabled: !isSettingsFree && isSettingsTierLoaded && !vmPanelOpen,
+    panelOpen: false,
+    screenActive: false,
+  });
+  const vmLive = vmPanelOpen ? (vmLiveFromPanel ?? vmLiveHeader) : vmLiveHeader;
+
+  const hasRunningComputerTool = useMemo(
+    () =>
+      state.tools.some(
+        (tool) =>
+          tool.status === "running" && tool.toolId.startsWith("computer")
+      ),
+    [state.tools]
+  );
+
+  // Ouverture automatique non intrusive dès qu'un outil VM démarre,
+  // sauf si l'utilisateur a explicitement refermé le panneau.
+  useEffect(() => {
+    if (
+      hasRunningComputerTool &&
+      !vmPanelDismissedRef.current &&
+      !vmPanelOpen
+    ) {
+      setVmPanelOpen(true);
+    }
+  }, [hasRunningComputerTool, vmPanelOpen]);
+
+  const openVmPanel = () => {
+    vmPanelDismissedRef.current = false;
+    setVmPanelOpen(true);
+  };
+
+  const closeVmPanel = () => {
+    vmPanelDismissedRef.current = true;
+    setVmPanelOpen(false);
+  };
 
   const currentModelIsAgentCompatible = Boolean(
     currentEntry?.capabilities.tools &&
@@ -492,9 +543,14 @@ function AgentShellInner({
         );
       }
       const data = (await res.json()) as { agentChatId: string };
+      try {
+        sessionStorage.setItem("mai.autoExecutePlanChatId", data.agentChatId);
+      } catch {
+        // Repli par query param si sessionStorage est indisponible.
+      }
       setMode("agent");
-      toast.success("Conversation Agent créée avec le plan injecté.");
-      router.push(pagePath(`/chat/${data.agentChatId}`));
+      toast.success("Exécution du plan lancée dans Agent.");
+      router.push(pagePath(`/chat/${data.agentChatId}?autoRun=1`));
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -557,6 +613,86 @@ function AgentShellInner({
     messageCount: messages.length,
     stepCount: state.steps.length,
   });
+
+  // Lancement automatique d'un plan importé depuis le mode Plan vers Agent :
+  // évite que l'utilisateur ait à cliquer une seconde fois sur « Envoyer ».
+  useEffect(() => {
+    if (
+      isPlanMode ||
+      isNewChat ||
+      isHydrating ||
+      isRunning ||
+      messages.length !== 1 ||
+      messages[0]?.role !== "user" ||
+      autoRunTriggeredForChatRef.current === chatId
+    ) {
+      return;
+    }
+    if (typeof window === "undefined") {
+      return;
+    }
+    const url = new URL(window.location.href);
+    const hasAutoRunParam = url.searchParams.get("autoRun") === "1";
+    let hasSessionFlag = false;
+    try {
+      hasSessionFlag =
+        sessionStorage.getItem("mai.autoExecutePlanChatId") === chatId;
+    } catch {
+      hasSessionFlag = false;
+    }
+    if (!hasAutoRunParam && !hasSessionFlag) {
+      return;
+    }
+    autoRunTriggeredForChatRef.current = chatId;
+    try {
+      sessionStorage.removeItem("mai.autoExecutePlanChatId");
+    } catch {
+      // Ignorer erreur de stockage navigateur.
+    }
+    if (hasAutoRunParam) {
+      url.searchParams.delete("autoRun");
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+    setOptions((current) => ({ ...current, tasksEnabled: true }));
+    regenerate({ body: { mode: "agent", tasksEnabled: true } });
+  }, [
+    chatId,
+    isHydrating,
+    isNewChat,
+    isPlanMode,
+    isRunning,
+    messages,
+    regenerate,
+  ]);
+
+  const canShowExecutePlanButton =
+    isPlanMode &&
+    !isNewChat &&
+    !isRunning &&
+    messages.some((message) => message.role === "assistant");
+
+  const executePlanButton = canShowExecutePlanButton ? (
+    <div className="flex justify-end">
+      <Button
+        disabled={executingPlan}
+        onClick={handleExecutePlanInAgent}
+        size="sm"
+        type="button"
+      >
+        {executingPlan ? (
+          <>
+            <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
+            Lancement dans Agent…
+          </>
+        ) : (
+          <>
+            Exécuter ce plan dans Agent
+            <ArrowRightIcon className="ml-1.5 size-3.5" />
+          </>
+        )}
+      </Button>
+    </div>
+  ) : null;
 
   const modelCompatibilityWarning =
     currentEntry && !currentModelIsAgentCompatible ? (
@@ -646,7 +782,10 @@ function AgentShellInner({
   );
 
   return (
-    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
+    <div
+      className="flex h-dvh max-h-dvh w-full shrink-0 flex-col overflow-clip bg-background"
+      data-chat-app-shell="true"
+    >
       {/* Le sélecteur Chat | Agent n'est plus dans l'en-tête Agent : il vit
           désormais dans la pile d'accueil (HomeModeSwitcher), au même endroit
           exactement que sur l'accueil Chat. L'en-tête ne porte que
@@ -670,6 +809,21 @@ function AgentShellInner({
         </Button>
 
         <div className="flex items-center gap-2">
+          <button
+            aria-label="Afficher ou masquer la machine virtuelle"
+            aria-pressed={vmPanelOpen}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"
+            data-testid="agent-vm-toggle"
+            onClick={() => (vmPanelOpen ? closeVmPanel() : openVmPanel())}
+            title="Ouvrir le panneau Machine virtuelle"
+            type="button"
+          >
+            <ComputerStatusBadge
+              compact
+              isFree={isSettingsFree}
+              live={vmLive}
+            />
+          </button>
           {isPlanMode ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-info/30 bg-info/10 px-2.5 py-0.5 text-xs font-medium text-info">
               <EyeIcon className="size-3.5" />
@@ -680,232 +834,289 @@ function AgentShellInner({
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col">
-        <div
-          aria-busy={isRunning}
-          aria-label={
-            isPlanMode ? PLAN_COMPOSER_ARIA_LABEL : AGENT_COMPOSER_ARIA_LABEL
-          }
-          className="min-h-0 flex-1 overflow-y-auto"
-          ref={scrollRef}
-        >
-          <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-5 md:px-4">
-            {showHome ? null : (
-              <>
-                {/* La zone d'exécution est la seule partie réellement exposée
-                    (icônes choisies par clé, listes, dialogue). Elle est
-                    encapsulée pour qu'un défaut d'affichage ne jette plus la
-                    conversation, le compositeur et l'historique avec. */}
+      <div className="relative flex min-h-0 flex-1 overflow-clip">
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-clip">
+          {showHome ? null : (
+            <div className="z-20 shrink-0 px-3 pt-3 md:px-4">
+              <div className="mx-auto w-full max-w-3xl">
+                {/* Timeline épinglée au-dessus du défilement : reste visible en
+                    bas de page ; repliée par défaut, dépliée au survol/clic. */}
                 <AgentRunErrorBoundary runId={state.run?.runId ?? null}>
-                  <AgentRunTimeline state={state} />
+                  <AgentRunTimeline
+                    onOpenVmPanel={openVmPanel}
+                    pinned
+                    state={state}
+                  />
                 </AgentRunErrorBoundary>
-                {flags["agent.activity"] &&
-                state.run &&
-                ["completed", "failed", "cancelled", "timed_out"].includes(
-                  state.run.status
-                ) ? (
-                  <AgentRunFeedback
-                    goalReached={
-                      (
-                        (history?.runs ?? []).find(
-                          (run) => run.id === state.run?.runId
-                        ) as { goalReached?: boolean | null } | undefined
-                      )?.goalReached ?? null
-                    }
-                    key={state.run.runId}
-                    runId={state.run.runId}
-                    useful={
-                      (
-                        (history?.runs ?? []).find(
-                          (run) => run.id === state.run?.runId
-                        ) as { useful?: boolean | null } | undefined
-                      )?.useful ?? null
-                    }
-                  />
-                ) : null}
-                {flags["agent.guidedResume"] &&
-                !isRunning &&
-                state.run?.status === "timed_out" ? (
-                  <div className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm">
-                    <p>
-                      Le délai est dépassé. Vous pouvez poursuivre dans un
-                      nouveau run lié à celui-ci.
-                    </p>
-                    <button
-                      className="mt-2 rounded-md bg-primary px-3 py-1.5 text-primary-foreground"
-                      onClick={() =>
-                        setResumeFromRunId(state.run?.runId ?? null)
+              </div>
+            </div>
+          )}
+          <div
+            aria-busy={isRunning}
+            aria-label={
+              isPlanMode ? PLAN_COMPOSER_ARIA_LABEL : AGENT_COMPOSER_ARIA_LABEL
+            }
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            ref={scrollRef}
+          >
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-3 py-5 md:px-4">
+              {showHome ? null : (
+                <>
+                  {flags["agent.activity"] &&
+                  state.run &&
+                  ["completed", "failed", "cancelled", "timed_out"].includes(
+                    state.run.status
+                  ) ? (
+                    <AgentRunFeedback
+                      goalReached={
+                        (
+                          (history?.runs ?? []).find(
+                            (run) => run.id === state.run?.runId
+                          ) as { goalReached?: boolean | null } | undefined
+                        )?.goalReached ?? null
                       }
-                      type="button"
-                    >
-                      Poursuivre
-                    </button>
-                    {resumeFromRunId ? (
-                      <p className="mt-2 text-xs">
-                        Ajoutez votre consigne dans la zone de saisie, puis
-                        envoyez-la.
+                      key={state.run.runId}
+                      runId={state.run.runId}
+                      useful={
+                        (
+                          (history?.runs ?? []).find(
+                            (run) => run.id === state.run?.runId
+                          ) as { useful?: boolean | null } | undefined
+                        )?.useful ?? null
+                      }
+                    />
+                  ) : null}
+                  {flags["agent.guidedResume"] &&
+                  !isRunning &&
+                  state.run?.status === "timed_out" ? (
+                    <div className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-sm">
+                      <p>
+                        Le délai est dépassé. Vous pouvez poursuivre dans un
+                        nouveau run lié à celui-ci.
                       </p>
-                    ) : null}
-                  </div>
-                ) : null}
-                {!isRunning && suggestedActions.length > 0 ? (
-                  <AgentSuggestedActions
-                    actions={suggestedActions}
-                    runId={state.run?.runId ?? ""}
-                  />
-                ) : null}
-                {isPlanMode &&
-                !isNewChat &&
-                !isRunning &&
-                messages.some((message) => message.role === "assistant") ? (
-                  <div className="flex justify-end">
-                    <Button
-                      disabled={executingPlan}
-                      onClick={handleExecutePlanInAgent}
-                      size="sm"
-                      type="button"
+                      <button
+                        className="mt-2 rounded-md bg-primary px-3 py-1.5 text-primary-foreground"
+                        onClick={() =>
+                          setResumeFromRunId(state.run?.runId ?? null)
+                        }
+                        type="button"
+                      >
+                        Poursuivre
+                      </button>
+                      {resumeFromRunId ? (
+                        <p className="mt-2 text-xs">
+                          Ajoutez votre consigne dans la zone de saisie, puis
+                          envoyez-la.
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
+                  {!isRunning && suggestedActions.length > 0 ? (
+                    <AgentSuggestedActions
+                      actions={suggestedActions}
+                      runId={state.run?.runId ?? ""}
+                    />
+                  ) : null}
+                  {executePlanButton}
+                  {messages.map((message, index) => (
+                    <PreviewMessage
+                      addToolApprovalResponse={addToolApprovalResponse}
+                      allMessages={messages}
+                      chatId={chatId}
+                      isLoading={
+                        status === "streaming" && index === messages.length - 1
+                      }
+                      isReadonly={false}
+                      key={message.id}
+                      message={message}
+                      onRegenerateTruncated={regenerateTruncated}
+                      regenerate={regenerate}
+                      requiresScrollPadding={false}
+                      setMessages={setMessages}
+                      submitUserInputAnswer={submitUserInputAnswer}
+                      vote={undefined}
+                    />
+                  ))}
+                  {status === "submitted" &&
+                  messages.at(-1)?.role !== "assistant" ? (
+                    <ThinkingMessage />
+                  ) : null}
+                  {!isRunning &&
+                  (errorMessage || state.run?.status === "failed") &&
+                  !(messages.at(-1)?.parts ?? []).some(
+                    (part) => (part as { type?: string }).type === "error"
+                  ) ? (
+                    <div
+                      className="flex items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-[13px] text-destructive"
+                      data-testid="agent-error-banner"
+                      role="alert"
                     >
-                      {executingPlan ? (
-                        <>
-                          <Loader2Icon className="mr-1.5 size-3.5 animate-spin" />
-                          Création du fil Agent…
-                        </>
-                      ) : (
-                        <>
-                          Exécuter ce plan dans Agent
-                          <ArrowRightIcon className="ml-1.5 size-3.5" />
-                        </>
-                      )}
-                    </Button>
-                  </div>
-                ) : null}
-                {messages.map((message, index) => (
-                  <PreviewMessage
-                    addToolApprovalResponse={addToolApprovalResponse}
-                    allMessages={messages}
-                    chatId={chatId}
-                    isLoading={
-                      status === "streaming" && index === messages.length - 1
-                    }
-                    isReadonly={false}
-                    key={message.id}
-                    message={message}
-                    onRegenerateTruncated={regenerateTruncated}
-                    regenerate={regenerate}
-                    requiresScrollPadding={false}
-                    setMessages={setMessages}
-                    submitUserInputAnswer={submitUserInputAnswer}
-                    vote={undefined}
-                  />
-                ))}
-                {status === "submitted" &&
-                messages.at(-1)?.role !== "assistant" ? (
-                  <ThinkingMessage />
-                ) : null}
-                {!isRunning &&
-                (errorMessage || state.run?.status === "failed") &&
-                !(messages.at(-1)?.parts ?? []).some(
-                  (part) => (part as { type?: string }).type === "error"
-                ) ? (
-                  <div
-                    className="flex items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-[13px] text-destructive"
-                    data-testid="agent-error-banner"
-                    role="alert"
-                  >
-                    <span className="min-w-0 break-words">
-                      {errorMessage ??
-                        state.run?.error ??
-                        MAI_SERVER_DIFFICULTIES_MESSAGE}
-                    </span>
-                    <button
-                      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-destructive/30 bg-background/60 px-2.5 py-1 font-medium text-xs text-destructive transition-colors hover:bg-destructive/15"
-                      onClick={handleRetryLastTurn}
-                      type="button"
-                    >
-                      <RefreshCwIcon className="size-3.5" />
-                      Régénérer
-                    </button>
-                  </div>
-                ) : null}
-                {isHydrating && messages.length === 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    Chargement de la conversation…
-                  </p>
-                ) : null}
-              </>
-            )}
+                      <span className="min-w-0 break-words">
+                        {errorMessage ??
+                          state.run?.error ??
+                          MAI_SERVER_DIFFICULTIES_MESSAGE}
+                      </span>
+                      <button
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-destructive/30 bg-background/60 px-2.5 py-1 font-medium text-xs text-destructive transition-colors hover:bg-destructive/15"
+                        onClick={handleRetryLastTurn}
+                        type="button"
+                      >
+                        <RefreshCwIcon className="size-3.5" />
+                        Régénérer
+                      </button>
+                    </div>
+                  ) : null}
+                  {isHydrating && messages.length === 0 ? (
+                    <p className="text-xs text-muted-foreground">
+                      Chargement de la conversation…
+                    </p>
+                  ) : null}
+                  {executePlanButton}
+                </>
+              )}
+            </div>
+
+            {showHome ? (
+              <div className="flex min-h-full flex-col">
+                <AgentHome
+                  capabilities={capabilities}
+                  flags={flags}
+                  isRunning={isRunning}
+                  mode={mode}
+                  modelCompatibilityKnown={Boolean(currentEntry)}
+                  modelId={currentModelId}
+                  modelIsCompatible={currentModelIsAgentCompatible}
+                  models={models}
+                  modeSwitcher={
+                    <HomeModeSwitcher
+                      mode={mode}
+                      onBlockedAgentSelect={onBlockedAgentSelect}
+                      onModeChange={(next) => {
+                        const knownTier =
+                          flagsTier ??
+                          (isSettingsTierLoaded
+                            ? isSettingsFree
+                              ? "free"
+                              : "paid"
+                            : null);
+                        const probe = resolveChatExperience({
+                          agentEnabled: flags["agent.enabled"],
+                          isDesktop,
+                          mode: next,
+                          tier: knownTier,
+                        });
+                        if (probe.status === "blocked") {
+                          onBlockedAgentSelect?.();
+                          return;
+                        }
+                        // Le `router.push("/")` ci-dessous change de `chatId`,
+                        // ce qui déclencherait les deux effets de purge du
+                        // brouillon. On le déclare à l'avance : ce changement de
+                        // `chatId` est une bascule de mode, pas un changement de
+                        // conversation, et le prompt saisi doit survivre au
+                        // retour en mode Chat. Voir hooks/use-shared-draft.tsx.
+                        if (!isNewChat && next !== mode) {
+                          requestPreserveDraft();
+                        }
+                        setMode(next);
+                        if (!isNewChat && next !== mode) {
+                          router.push("/");
+                        }
+                      }}
+                    />
+                  }
+                  onModelChange={setCurrentModelId}
+                  onOptionsChange={handleOptionsChange}
+                  onProjectChange={(next) => {
+                    setProject(next);
+                    handleOptionsChange({ projectId: next?.id ?? null });
+                  }}
+                  onSlashSideEffect={slashSideEffects}
+                  onStop={stopRun}
+                  onSubmit={handleSubmit}
+                  options={options}
+                  project={project}
+                />
+              </div>
+            ) : null}
           </div>
 
-          {showHome ? (
-            <div className="flex min-h-full flex-col">
-              <AgentHome
-                capabilities={capabilities}
-                flags={flags}
-                isRunning={isRunning}
-                mode={mode}
-                modelCompatibilityKnown={Boolean(currentEntry)}
-                modelId={currentModelId}
-                modelIsCompatible={currentModelIsAgentCompatible}
-                models={models}
-                modeSwitcher={
-                  <HomeModeSwitcher
-                    mode={mode}
-                    onBlockedAgentSelect={onBlockedAgentSelect}
-                    onModeChange={(next) => {
-                      const knownTier =
-                        flagsTier ??
-                        (isSettingsTierLoaded
-                          ? isSettingsFree
-                            ? "free"
-                            : "paid"
-                          : null);
-                      const probe = resolveChatExperience({
-                        agentEnabled: flags["agent.enabled"],
-                        isDesktop,
-                        mode: next,
-                        tier: knownTier,
-                      });
-                      if (probe.status === "blocked") {
-                        onBlockedAgentSelect?.();
-                        return;
-                      }
-                      // Le `router.push("/")` ci-dessous change de `chatId`,
-                      // ce qui déclencherait les deux effets de purge du
-                      // brouillon. On le déclare à l'avance : ce changement de
-                      // `chatId` est une bascule de mode, pas un changement de
-                      // conversation, et le prompt saisi doit survivre au
-                      // retour en mode Chat. Voir hooks/use-shared-draft.tsx.
-                      if (!isNewChat && next !== mode) {
-                        requestPreserveDraft();
-                      }
-                      setMode(next);
-                      if (!isNewChat && next !== mode) {
-                        router.push("/");
-                      }
-                    }}
-                  />
-                }
-                onModelChange={setCurrentModelId}
-                onOptionsChange={handleOptionsChange}
-                onProjectChange={(next) => {
-                  setProject(next);
-                  handleOptionsChange({ projectId: next?.id ?? null });
-                }}
-                onSlashSideEffect={slashSideEffects}
-                onStop={stopRun}
-                onSubmit={handleSubmit}
-                options={options}
-                project={project}
-              />
+          {showHome ? null : (
+            <div className="relative z-30 shrink-0 border-t border-border/10 bg-background px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:px-4">
+              <div className="mx-auto w-full max-w-3xl">{composer}</div>
             </div>
-          ) : null}
+          )}
         </div>
 
-        {showHome ? null : (
-          <div className="sticky bottom-0 z-30 shrink-0 border-t border-border/10 bg-background px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] md:px-4">
-            <div className="mx-auto w-full max-w-3xl">{composer}</div>
+        {/* Panneau latéral droit VM (desktop) */}
+        {vmPanelOpen ? (
+          <aside
+            aria-label="Machine virtuelle cloud"
+            className="hidden h-full w-[420px] shrink-0 flex-col border-l border-border/50 bg-card/40 lg:flex xl:w-[460px]"
+          >
+            <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-2.5">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
+                <MonitorIcon className="size-4 text-muted-foreground" />
+                Machine virtuelle
+              </span>
+              <Button
+                aria-label="Fermer le panneau Machine virtuelle"
+                onClick={closeVmPanel}
+                size="icon-sm"
+                type="button"
+                variant="ghost"
+              >
+                <XIcon className="size-4" />
+              </Button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-hidden p-4">
+              <ComputerWorkspacePanel
+                apiBase="/api/computer"
+                chatId={isNewChat ? undefined : chatId}
+                isFree={isSettingsFree}
+                onLiveChange={setVmLiveFromPanel}
+                readOnly={isPlanMode}
+                variant="sidebar"
+              />
+            </div>
+          </aside>
+        ) : null}
+
+        {/* Tiroir VM superposé (mobile / tablette) */}
+        {vmPanelOpen ? (
+          <div className="fixed inset-0 z-50 flex justify-end bg-background/60 backdrop-blur-xs lg:hidden">
+            <aside
+              aria-label="Machine virtuelle cloud"
+              className="flex h-full w-full max-w-md flex-col border-l border-border/60 bg-background shadow-xl"
+            >
+              <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <MonitorIcon className="size-4 text-muted-foreground" />
+                  Machine virtuelle
+                </span>
+                <Button
+                  aria-label="Fermer le panneau Machine virtuelle"
+                  onClick={closeVmPanel}
+                  size="icon-sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  <XIcon className="size-4" />
+                </Button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden p-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+                <ComputerWorkspacePanel
+                  apiBase="/api/computer"
+                  chatId={isNewChat ? undefined : chatId}
+                  isFree={isSettingsFree}
+                  onLiveChange={setVmLiveFromPanel}
+                  readOnly={isPlanMode}
+                  variant="sidebar"
+                />
+              </div>
+            </aside>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );

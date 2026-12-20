@@ -2,6 +2,8 @@
 
 import {
   ArrowUpIcon,
+  AudioLinesIcon,
+  CornerUpLeftIcon,
   MicOffIcon,
   PlusIcon,
   SquareIcon,
@@ -12,23 +14,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { MayVoiceButton } from "@/components/voice/may-voice-button";
 import { cn } from "@/lib/utils";
-
-function VoiceBarsIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeWidth={2}
-      viewBox="0 0 24 24"
-    >
-      <path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" />
-    </svg>
-  );
-}
 
 export type MayAttachment = {
   mediaType: string;
@@ -44,23 +31,40 @@ export type MayAttachment = {
  * - AUCUN sélecteur de modèle, AUCUN sélecteur d'outils, AUCUN bouton nouvelle conversation.
  * - Gestion hors-ligne propre et désactivation explicite en état quota épuisé / gelé.
  */
+export type MayReplyTarget = {
+  excerpt: string;
+  messageId: string;
+  role: "user" | "assistant" | "system";
+};
+
 export function MayComposer({
+  assistantName = "May",
   computerBusy = false,
   disabled = false,
   disabledReason,
+  externalTextareaRef,
   isStreaming = false,
+  onCancelReply,
   onSend,
   onStop,
+  onVoiceCallEnded,
+  replyTarget = null,
 }: {
+  assistantName?: string;
   computerBusy?: boolean;
   disabled?: boolean;
   disabledReason?: string | null;
+  externalTextareaRef?: React.MutableRefObject<HTMLTextAreaElement | null>;
   isStreaming?: boolean;
+  onCancelReply?: () => void;
   onSend: (payload: {
     attachments: MayAttachment[];
+    replyTo?: MayReplyTarget | null;
     text: string;
   }) => Promise<boolean>;
   onStop: () => void;
+  onVoiceCallEnded?: () => Promise<void> | void;
+  replyTarget?: MayReplyTarget | null;
 }) {
   const [text, setText] = useState("");
   const [attachments, setAttachments] = useState<MayAttachment[]>([]);
@@ -70,6 +74,18 @@ export function MayComposer({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const recognitionRef = useRef<{ stop: () => void } | null>(null);
+
+  useEffect(() => {
+    if (externalTextareaRef) {
+      externalTextareaRef.current = textareaRef.current;
+    }
+  });
+
+  useEffect(() => {
+    if (replyTarget) {
+      requestAnimationFrame(() => textareaRef.current?.focus());
+    }
+  }, [replyTarget]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -219,11 +235,17 @@ export function MayComposer({
       return;
     }
     const currentAttachments = [...attachments];
+    const currentReply = replyTarget;
     // Vidage optimiste immédiat : le message part tout de suite dans le fil
     // et ne reste plus bloqué dans la barre pendant tout le streaming.
     setText("");
     setAttachments([]);
-    const ok = await onSend({ attachments: currentAttachments, text: clean });
+    onCancelReply?.();
+    const ok = await onSend({
+      attachments: currentAttachments,
+      replyTo: currentReply,
+      text: clean,
+    });
     if (!ok) {
       setText((prev) => (prev.trim() ? prev : clean));
       setAttachments((prev) => (prev.length > 0 ? prev : currentAttachments));
@@ -285,6 +307,38 @@ export function MayComposer({
             )}
           >
             <AnimatePresence initial={false}>
+              {replyTarget ? (
+                <motion.div
+                  animate={{ opacity: 1, height: "auto" }}
+                  className="mb-1 pt-1"
+                  exit={{ opacity: 0, height: 0 }}
+                  initial={{ opacity: 0, height: 0 }}
+                  key="reply-banner"
+                  transition={{ duration: 0.16 }}
+                >
+                  <div className="flex items-center gap-2 rounded-xl border border-info/30 bg-info/10 px-2.5 py-1.5 text-xs">
+                    <CornerUpLeftIcon className="size-3.5 shrink-0 text-info" />
+                    <div className="min-w-0 flex-1">
+                      <span className="font-semibold text-foreground">
+                        {replyTarget.role === "user"
+                          ? "En réponse à vous"
+                          : `En réponse à ${assistantName}`}
+                      </span>
+                      <p className="truncate text-[11px] text-muted-foreground">
+                        {replyTarget.excerpt}
+                      </p>
+                    </div>
+                    <button
+                      aria-label="Annuler la réponse"
+                      className="shrink-0 cursor-pointer rounded-full p-0.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      onClick={onCancelReply}
+                      type="button"
+                    >
+                      <XIcon className="size-3.5" />
+                    </button>
+                  </div>
+                </motion.div>
+              ) : null}
               {attachments.length > 0 || uploading ? (
                 <motion.div
                   animate={{ opacity: 1, height: "auto" }}
@@ -334,7 +388,7 @@ export function MayComposer({
 
             <div className="flex items-end gap-2">
               <textarea
-                aria-label="Écrire un message à May"
+                aria-label={`Écrire un message à ${assistantName}`}
                 className="max-h-40 min-h-[34px] w-full resize-none bg-transparent py-1.5 text-[15px] leading-snug text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-0"
                 disabled={disabled}
                 onChange={(e) => setText(e.target.value)}
@@ -344,7 +398,7 @@ export function MayComposer({
                     void handleSubmit();
                   }
                 }}
-                placeholder="Discuter avec May"
+                placeholder={`Discuter avec ${assistantName}`}
                 ref={textareaRef}
                 rows={1}
                 value={text}
@@ -379,7 +433,7 @@ export function MayComposer({
                       }}
                     >
                       <Button
-                        aria-label="Arrêter la tâche ou la réponse de May"
+                        aria-label={`Arrêter la tâche ou la réponse de ${assistantName}`}
                         className="size-8 rounded-full bg-foreground text-background transition-transform hover:opacity-85 active:scale-90"
                         onClick={onStop}
                         size="icon-sm"
@@ -402,7 +456,7 @@ export function MayComposer({
                       }}
                     >
                       <Button
-                        aria-label="Envoyer le message à May"
+                        aria-label={`Envoyer le message à ${assistantName}`}
                         className="size-8 rounded-full bg-[var(--bubble-outgoing)] text-[var(--bubble-outgoing-foreground)] shadow-xs transition-transform hover:opacity-90 active:scale-90"
                         disabled={!canSend}
                         onClick={() => void handleSubmit()}
@@ -415,6 +469,7 @@ export function MayComposer({
                   ) : (
                     <motion.div
                       animate={{ opacity: 1, scale: 1 }}
+                      className="flex items-center gap-0.5"
                       exit={{ opacity: 0, scale: 0.88 }}
                       initial={{ opacity: 0, scale: 0.88 }}
                       key="voice"
@@ -452,9 +507,13 @@ export function MayComposer({
                             <MicOffIcon className="relative size-4" />
                           </>
                         ) : (
-                          <VoiceBarsIcon className="size-4" />
+                          <AudioLinesIcon className="size-4" />
                         )}
                       </Button>
+                      <MayVoiceButton
+                        disabled={disabled}
+                        onCallEnded={onVoiceCallEnded}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>

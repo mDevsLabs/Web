@@ -72,7 +72,7 @@ export async function POST(request: Request) {
   const formData = multipart.formData;
   if (String(formData.get("isGhostMode") ?? "") === "true") {
     return errorResponse("access_denied", {
-      message: "La transcription serveur est désactivée en mode fantôme.",
+      message: "La transcription audio est désactivée en mode fantôme.",
       status: 403,
     });
   }

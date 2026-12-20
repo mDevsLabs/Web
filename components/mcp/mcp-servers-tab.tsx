@@ -371,7 +371,11 @@ export function McpServersTab({
                         : "text-warning"
                     )}
                   >
-                    ● {s.uptimeStatus || "unknown"}
+                    {s.uptimeStatus === "online"
+                      ? "En ligne"
+                      : s.uptimeStatus === "offline"
+                        ? "Hors ligne"
+                        : s.uptimeStatus || "Inconnu"}
                   </span>
                   <span>·</span>
                   <span>

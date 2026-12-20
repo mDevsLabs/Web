@@ -45,7 +45,7 @@ export function getMcpTemplateAvailability(template: {
 
   if (template.transport === "websocket") {
     return {
-      badgeLabel: "WebSocket non supporté",
+      badgeLabel: "WebSocket non pris en charge",
       badgeTone: "destructive",
       reason:
         "Le transport WebSocket n'est pas encore pris en charge par le client MCP.",
@@ -77,8 +77,7 @@ export function getMcpTemplateAvailability(template: {
     return {
       badgeLabel: "stdio désactivé",
       badgeTone: "warning",
-      reason:
-        "L'exécution locale stdio est désactivée par défaut par la politique serveur.",
+      reason: "L'exécution locale stdio est désactivée par défaut.",
       supported: false,
       transportLabel,
     };

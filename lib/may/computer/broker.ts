@@ -1,9 +1,9 @@
 import "server-only";
 
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { type CanonicalTier, isPaidTier } from "@/lib/auth/plan";
 import { dbReady } from "@/lib/db/queries/connection";
-import { maySettings } from "@/lib/db/schema";
+import { chat, maySettings } from "@/lib/db/schema";
 import { type MayAuditAction, recordMayAuditEvent } from "@/lib/may/audit";
 import {
   checkComputerVmHealth,
@@ -34,6 +34,29 @@ export type ComputerBrokerGuardResult =
       code: "plan_required" | "feature_disabled" | "frozen" | "vm_unavailable";
       message: string;
     };
+
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * Vérifie côté serveur si une conversation appartient à l'utilisateur et est
+ * en mode Plan (lecture seule stricte : aucune prise de contrôle interactive).
+ */
+export async function isChatInPlanMode(
+  chatId: string | null | undefined,
+  userId: string
+): Promise<boolean> {
+  if (!chatId || !UUID_PATTERN.test(chatId.trim())) {
+    return false;
+  }
+  const db = await dbReady();
+  const [row] = await db
+    .select({ mode: chat.mode })
+    .from(chat)
+    .where(and(eq(chat.id, chatId.trim()), eq(chat.userId, userId)))
+    .limit(1);
+  return row?.mode === "plan";
+}
 
 /**
  * Garde globale de la Machine virtuelle partagée (May, Agent et Plan).
@@ -202,14 +225,14 @@ export function toSafeComputerErrorMessage(
         msg
       )
     ) {
-      return "Erreur technique côté serveur : l'image logicielle de la machine virtuelle cloud n'est pas encore construite sur la VM (ce n'est pas un refus d'approbation utilisateur).";
+      return "Erreur technique : l'espace de travail de May n'est pas encore prêt (ce n'est pas un refus d'approbation utilisateur).";
     }
     if (
       /permission denied|operation not permitted|eacces|eperm|unauthorized/i.test(
         msg
       )
     ) {
-      return "Erreur technique côté serveur : les droits système de l'espace de travail sur la machine virtuelle cloud ont été refusés (ce n'est pas une demande d'approbation utilisateur).";
+      return "Erreur technique : les droits système de l'espace de travail de May ont été refusés (ce n'est pas une demande d'approbation utilisateur).";
     }
     // Filtrer tout chemin système ou détail infra accidentel
     if (

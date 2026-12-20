@@ -3,6 +3,7 @@ import { stepCountIs, streamText, tool } from "ai";
 import { z } from "zod";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getClientIp } from "@/lib/net/client-ip";
+import { checkKeyedRateLimit } from "@/lib/ratelimit";
 import {
   createThinkSplitter,
   stripThinkTags,
@@ -34,7 +35,7 @@ export const maxDuration = 60;
  */
 
 const SITE_ASSISTANT_OVERLOAD_ERROR =
-  "Nos serveurs sont actuellement surchargés.";
+  "Le service est momentanément indisponible. Réessayez dans un instant.";
 
 /**
  * Chaîne de modèles de secours OpenRouter essayée automatiquement si le modèle
@@ -43,11 +44,12 @@ const SITE_ASSISTANT_OVERLOAD_ERROR =
 const SITE_ASSISTANT_FALLBACK_MODELS: readonly string[] = [
   "google/gemini-2.5-flash",
   "google/gemma-4-31b-it:free",
-  "google/gemma-4-26b-a4b-it:free",
-  "nvidia/nemotron-3.5-lightning:free",
 ];
 
-const PER_MODEL_TIMEOUT_MS = 20_000;
+// Réduit la durée d'occupation Fluid Compute et protège le budget LLM sur
+// cette route publique (2 tentatives rapides max dans un budget global de 25 s).
+const PER_MODEL_TIMEOUT_MS = 12_000;
+const GLOBAL_BUDGET_MS = 25_000;
 
 function buildCandidateModels(primaryModelId: string): string[] {
   const candidates = [
@@ -109,30 +111,8 @@ function buildLocalSiteFallback(question: string): string | null {
   return null;
 }
 
-const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_WINDOW_SECONDS = 60;
 const RATE_LIMIT_MAX_PER_IP = 30;
-const ipBuckets = new Map<string, number[]>();
-
-function checkIpRateLimit(ip: string): boolean {
-  const now = Date.now();
-  const key = ip || "unknown";
-  const previous = ipBuckets.get(key) ?? [];
-  const recent = previous.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT_MAX_PER_IP) {
-    ipBuckets.set(key, recent);
-    return false;
-  }
-  recent.push(now);
-  ipBuckets.set(key, recent);
-  if (ipBuckets.size > 5000) {
-    for (const [entryKey, timestamps] of ipBuckets) {
-      if (timestamps.every((ts) => now - ts >= RATE_LIMIT_WINDOW_MS)) {
-        ipBuckets.delete(entryKey);
-      }
-    }
-  }
-  return true;
-}
 
 const requestSchema = z.object({
   currentPath: z.string().max(180).optional(),
@@ -174,13 +154,22 @@ function encodeEvent(event: AssistantSseEvent): string {
 
 export async function POST(request: Request) {
   const clientIp = getClientIp(request.headers);
-  if (!checkIpRateLimit(clientIp)) {
+  const rateCheck = await checkKeyedRateLimit({
+    key: `ip:${clientIp || "unknown"}`,
+    limit: RATE_LIMIT_MAX_PER_IP,
+    scope: "site-assistant",
+    windowSeconds: RATE_LIMIT_WINDOW_SECONDS,
+  });
+  if (!rateCheck.allowed) {
     return Response.json(
       {
         error:
           "Trop de requêtes envoyées. Patientez quelques secondes avant de réessayer.",
       },
-      { status: 429 }
+      {
+        headers: { "Retry-After": String(rateCheck.retryAfterSeconds) },
+        status: 429,
+      }
     );
   }
 
@@ -377,10 +366,15 @@ export async function POST(request: Request) {
       };
 
       let hasText = false;
+      const deadline = Date.now() + GLOBAL_BUDGET_MS;
       startThinking();
 
-      for (const candidateModelId of candidateModels) {
+      for (const candidateModelId of candidateModels.slice(0, 3)) {
         if (request.signal.aborted) {
+          break;
+        }
+        const remainingMs = deadline - Date.now();
+        if (remainingMs <= 1000) {
           break;
         }
         const splitter = createThinkSplitter();
@@ -388,7 +382,7 @@ export async function POST(request: Request) {
         let attemptFailed = false;
         const attemptSignal = AbortSignal.any([
           request.signal,
-          AbortSignal.timeout(PER_MODEL_TIMEOUT_MS),
+          AbortSignal.timeout(Math.min(PER_MODEL_TIMEOUT_MS, remainingMs)),
         ]);
 
         try {

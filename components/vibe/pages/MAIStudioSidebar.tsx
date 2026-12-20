@@ -168,12 +168,12 @@ export function MAIStudioConversationList(props: {
   } = props;
   return (
     <>
-      <div className="p-3 border-b border-zinc-800 flex items-center justify-between gap-2 shrink-0">
-        <span className="text-xs font-bold text-white uppercase tracking-wide flex items-center gap-1.5">
+      <div className="p-3 border-b border-[var(--border-subtle)] vibe-dark:border-zinc-800 flex items-center justify-between gap-2 shrink-0">
+        <span className="text-xs font-bold text-[var(--text-primary)] vibe-dark:text-white uppercase tracking-wide flex items-center gap-1.5">
           <MessagesSquare className="w-3.5 h-3.5" /> Discussions
         </span>
         <button
-          className="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
+          className="p-1.5 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-400 vibe-dark:hover:text-white vibe-dark:hover:bg-zinc-900 transition-colors"
           onClick={handleNewConversation}
           title="Nouvelle discussion mAI"
         >
@@ -195,13 +195,13 @@ export function MAIStudioConversationList(props: {
             const isRenaming = renamingId === c.id;
             return (
               <div
-                className={`group/item relative rounded-xl transition-colors ${isActive ? "bg-zinc-900" : "hover:bg-zinc-900/60"}`}
+                className={`group/item relative rounded-xl transition-colors ${isActive ? "bg-[var(--chat-hover)] vibe-dark:bg-zinc-900" : "hover:bg-[var(--chat-hover)]/60 vibe-dark:hover:bg-zinc-900/60"}`}
                 key={c.id}
               >
                 {isRenaming ? (
                   <input
                     autoFocus
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
+                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-xs text-[var(--text-primary)] vibe-dark:bg-zinc-900 vibe-dark:border-zinc-700 vibe-dark:text-white focus-visible:ring-2 focus-visible:ring-zinc-400/60"
                     maxLength={120}
                     onBlur={() => {
                       if (cancelRenameRef.current) {
@@ -232,7 +232,7 @@ export function MAIStudioConversationList(props: {
                     type="button"
                   >
                     <span className="flex items-center gap-1.5">
-                      <span className="block text-[11px] font-bold text-white truncate flex-1">
+                      <span className="block text-[11px] font-bold text-[var(--text-primary)] vibe-dark:text-white truncate flex-1">
                         {stripMarkdownText(c.title)}
                       </span>
                       <span className="text-[9px] text-zinc-600 font-mono shrink-0">
@@ -253,7 +253,7 @@ export function MAIStudioConversationList(props: {
                       }
                       return (
                         <span
-                          className="block text-[10px] text-zinc-500 truncate mt-0.5 [&_strong]:font-semibold [&_strong]:text-zinc-300 [&_b]:font-semibold [&_b]:text-zinc-300 [&_code]:bg-zinc-800 [&_code]:px-1 [&_code]:rounded [&_code]:text-[9px]"
+                          className="block text-[10px] text-[var(--text-secondary)] vibe-dark:text-zinc-500 truncate mt-0.5 [&_strong]:font-semibold [&_strong]:text-[var(--text-primary)] vibe-dark:[&_strong]:text-zinc-300 [&_b]:font-semibold [&_b]:text-[var(--text-primary)] vibe-dark:[&_b]:text-zinc-300 [&_code]:bg-[var(--chat-hover)] vibe-dark:[&_code]:bg-zinc-800 [&_code]:px-1 [&_code]:rounded [&_code]:text-[9px]"
                           // biome-ignore lint/security/noDangerouslySetInnerHtml: aperçu produit par formatConversationPreview → sanitizeRichHtml (DOMPurify).
                           dangerouslySetInnerHTML={formatted}
                         />
@@ -264,7 +264,7 @@ export function MAIStudioConversationList(props: {
                 {!isRenaming && (
                   <div className="absolute right-1 top-1.5">
                     <button
-                      className={`p-1 rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 transition-opacity ${convItemMenuId === c.id ? "opacity-100" : "opacity-0 group-hover/item:opacity-100"}`}
+                      className={`p-1 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-500 vibe-dark:hover:text-white vibe-dark:hover:bg-zinc-800 transition-opacity ${convItemMenuId === c.id ? "opacity-100" : "opacity-0 group-hover/item:opacity-100"}`}
                       onClick={() =>
                         setConvItemMenuId(convItemMenuId === c.id ? null : c.id)
                       }
@@ -281,7 +281,7 @@ export function MAIStudioConversationList(props: {
                         />
                         <div className="absolute right-0 top-full mt-1 w-48 z-40 p-1 rounded-xl vibe-menu shadow-2xl animate-fadeIn">
                           <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-300 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white text-left"
                             onClick={() => {
                               setConvItemMenuId(null);
                               setRenamingId(c.id);
@@ -292,15 +292,15 @@ export function MAIStudioConversationList(props: {
                             <Edit2 className="w-3.5 h-3.5" /> Renommer
                           </button>
                           <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-300 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white text-left"
                             onClick={() => handleDuplicateConversation(c.id)}
                             type="button"
                           >
                             <CopyPlus className="w-3.5 h-3.5" /> Dupliquer
                           </button>
-                          <div className="border-t border-zinc-800 my-1" />
+                          <div className="border-t border-[var(--border-subtle)] vibe-dark:border-zinc-800 my-1" />
                           <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-300 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white text-left"
                             onClick={() => handleExportConversation(c.id, "md")}
                             type="button"
                           >
@@ -308,7 +308,7 @@ export function MAIStudioConversationList(props: {
                             (Markdown)
                           </button>
                           <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-300 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white text-left"
                             onClick={() =>
                               handleExportConversation(c.id, "json")
                             }
@@ -317,7 +317,7 @@ export function MAIStudioConversationList(props: {
                             <FileJson className="w-3.5 h-3.5" /> Exporter (JSON)
                           </button>
                           <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-300 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white text-left"
                             onClick={() => handleCopyConversation(c.id)}
                             type="button"
                           >
@@ -325,14 +325,14 @@ export function MAIStudioConversationList(props: {
                             (Markdown)
                           </button>
                           <button
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-zinc-300 hover:bg-zinc-800 hover:text-white text-left"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-[var(--text-primary)] hover:bg-[var(--chat-hover)] vibe-dark:text-zinc-300 vibe-dark:hover:bg-zinc-800 vibe-dark:hover:text-white text-left"
                             onClick={() => handleCopyConversationAsJson(c.id)}
                             type="button"
                           >
                             <ClipboardCopy className="w-3.5 h-3.5" /> Copier
                             (JSON)
                           </button>
-                          <div className="border-t border-zinc-800 my-1" />
+                          <div className="border-t border-[var(--border-subtle)] vibe-dark:border-zinc-800 my-1" />
                           <button
                             className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] text-red-400 hover:bg-red-950/40 text-left"
                             onClick={() => handleDeleteConversation(c.id)}

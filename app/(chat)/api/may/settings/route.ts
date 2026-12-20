@@ -3,6 +3,7 @@ import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { recordMayAuditEvent } from "@/lib/may/audit";
 import {
+  MAY_DISPLAY_NAME_MAX_LENGTH,
   MAY_EMOJI_LEVELS,
   MAY_PROACTIVITY_LEVELS,
   MAY_REACTIONS_MODES,
@@ -17,6 +18,12 @@ import {
 } from "@/lib/may/settings";
 
 const putSettingsSchema = z.object({
+  displayName: z
+    .string()
+    .trim()
+    .max(MAY_DISPLAY_NAME_MAX_LENGTH)
+    .nullable()
+    .optional(),
   emojiLevel: z.enum(MAY_EMOJI_LEVELS).optional(),
   mayReactionsMode: z.enum(MAY_REACTIONS_MODES).optional(),
   proactivityLevel: z.enum(MAY_PROACTIVITY_LEVELS).optional(),
@@ -26,6 +33,7 @@ const putSettingsSchema = z.object({
   tone: z.enum(MAY_TONES).optional(),
   writeCategories: z
     .object({
+      computer: z.boolean().optional(),
       documents: z.boolean().optional(),
       mcp: z.boolean().optional(),
       memory: z.boolean().optional(),

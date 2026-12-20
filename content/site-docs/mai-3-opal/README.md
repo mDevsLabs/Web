@@ -15,7 +15,7 @@ mAI-3-Opal est le fleuron de la génération mAI-3 dans le Cloud. Conçu pour le
 | Entrée documents & fichiers | Oui |
 | Accès Cloud mAI | Plus, Pro, Max |
 | Licence indiquée | Propriétaire |
-| Date de sortie indiquée | 15 décembre 2026 |
+| Date de sortie indiquée | Janvier 2027 (`01/2027`) |
 
 ## Avancées technologiques majeures
 
@@ -53,8 +53,9 @@ Entraîné pour piloter des environnements terminal, navigateurs et serveurs MCP
 ### Notes de méthode
 
 - Un tiret cadratin (`—`) indique qu'aucune mesure équivalente sous la même version de harnais n'est publiée pour la génération comparée.
+- Les scores de **mAI-3-Opal** sont mesurés jusqu'au palier d'effort maximal `high` ; **mAI-3-Apex** et **mAI-3-Omni** disposent d'un palier `xhigh` supplémentaire, ce qui peut leur permettre de dépasser ponctuellement Opal sur certains indices globaux ou scientifiques.
 - Sur **Terminal-Bench Science**, mAI-3-Opal atteint `64.8`.
 
 ## Disponibilité
 
-Disponible dans le Cloud sur la plateforme mAI (Chat, Mode Agent, Vibe et Code) pour les forfaits **Plus, Pro et Max**.
+Disponible dans le Cloud sur la plateforme mAI (Chat, Mode Agent, Mode Plan et Vibe) pour les forfaits **Plus, Pro et Max**.
