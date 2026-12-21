@@ -61,6 +61,9 @@ jobs:
     name: Filtrer les chemins modifiés
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
     # Vibe, mobile, Desktop et CLI sont compilés à CHAQUE exécution, sans
     # passer par ce filtre : un changement partagé (packages/ui, icônes, contrat
     # d'API) peut casser ces applications même quand leur dossier n'a pas bougé,
@@ -97,30 +100,63 @@ jobs:
               - ".github/workflows/build.yml"
               - "package.json"
               - "pnpm-lock.yaml"
-      # Un push qui ne touche QUE la doc ou les apps natives (code, cli, desktop,
-      # mobile) ne change rien au bundle web : inutile de redéployer sur Vercel.
-      # En cas d'échec (premier push d'une branche, force-push), la sortie reste
-      # vide et le déploiement a lieu quand même (repli « true »).
+      # Un push qui ne touche QUE la doc ou les apps natives (code hors patchs,
+      # desktop, mobile) ne change rien au bundle web : inutile de redéployer
+      # sur Vercel. La comparaison se fait depuis le dernier commit de la
+      # branche dont le job `Déploiement Vercel` a réellement réussi — et non
+      # depuis `github.event.before`, sinon un run précédent annulé ou en échec
+      # faisait sauter les changements web non encore déployés.
+      # En cas d'échec ou d'absence de base, la sortie reste vide et le
+      # déploiement a lieu quand même (repli « true »).
       - name: Détecter un changement de l'application web
         id: web
         if: ${{ github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/') }}
         continue-on-error: true
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
-          base: ${{ github.event.before }}
-          # « every » : un fichier compte seulement s'il ne correspond à AUCUNE exclusion.
-          predicate-quantifier: every
-          filters: |-
-            web:
-              - "**"
-              - "!docs/**"
-              - "!apps/code/**"
-              - "!apps/desktop/**"
-              - "!apps/mobile/**"
-              - "!tools/mai-rename/**"
-              - "!AGENTS.md"
-              - "!CLAUDE.md"
-              - "!README.md"
+          script: |
+            const {
+              DEFAULT_DEPLOY_JOB_NAME,
+              evaluateWebDeploy,
+              findLastSuccessfulDeploySha,
+              listChangedFiles,
+            } = await import(process.cwd() + '/scripts/should-deploy-web.mjs');
+
+            const branch = context.ref.startsWith('refs/heads/')
+              ? context.ref.slice('refs/heads/'.length)
+              : null;
+            if (!branch) {
+              core.info(`Branche non reconnue (${context.ref}) : déploiement forcé.`);
+              core.setOutput('web', 'true');
+              return;
+            }
+
+            const baseSha = await findLastSuccessfulDeploySha({
+              github,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              branch,
+              currentRunId: context.runId,
+              deployJobName: DEFAULT_DEPLOY_JOB_NAME,
+            });
+            const changedFiles =
+              baseSha && baseSha.toLowerCase() !== context.sha.toLowerCase()
+                ? listChangedFiles(baseSha, 'HEAD')
+                : [];
+            const result = evaluateWebDeploy({
+              baseSha,
+              headSha: context.sha,
+              changedFiles,
+            });
+
+            core.info(
+              `Décision web=${result.shouldDeploy} (branche=${branch}, base=${baseSha ?? 'aucune'}, head=${context.sha.slice(0, 9)}) : ${result.reason}`
+            );
+            if (result.matchingFiles.length > 0) {
+              const preview = result.matchingFiles.slice(0, 20).join('\n');
+              core.info(`Extrait des fichiers web modifiés :\n${preview}`);
+            }
+            core.setOutput('web', String(result.shouldDeploy));
 
   # ─────────────────────────────────────────────────────────────────────────────
   # JOB — Qualité (un seul job qualité : pas de workflows concurrents)
@@ -210,6 +246,8 @@ jobs:
 
   deploy-vercel:
     needs: [version, quality, changes]
+    # Nom utilisé par `scripts/should-deploy-web.mjs` pour retrouver le dernier
+    # déploiement Vercel réussi sur la branche.
     name: Déploiement Vercel
     # `!cancelled()` + résultats explicites : un échec du job `changes` (filtre
     # des applications) ne doit pas bloquer le déploiement web. Seul un
