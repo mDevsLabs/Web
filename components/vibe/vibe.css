@@ -125,7 +125,7 @@
   color: var(--text-primary) !important;
 }
 .vibe-root .vibe-msg-bubble-partner,
-.vibe-root .vibe-msg-bubble-partner *,
+.vibe-root .vibe-msg-bubble-partner *:not(.vibe-msg-tail):not(.vibe-msg-tail *),
 .vibe-root .vibe-msg-bubble-partner .rich-content,
 .vibe-root .vibe-msg-bubble-partner .rich-content * {
   color: var(--text-primary) !important;
@@ -139,7 +139,7 @@
   color: var(--vibe-sent-bubble-color) !important;
 }
 .vibe-root .vibe-msg-bubble-me-mono,
-.vibe-root .vibe-msg-bubble-me-mono *,
+.vibe-root .vibe-msg-bubble-me-mono *:not(.vibe-msg-tail):not(.vibe-msg-tail *),
 .vibe-root .vibe-msg-bubble-me-mono .rich-content,
 .vibe-root .vibe-msg-bubble-me-mono .rich-content * {
   color: var(--vibe-sent-bubble-color) !important;
@@ -194,11 +194,16 @@
   color: var(--vibe-bubble-tail-color, var(--vibe-sent-bubble-bg));
 }
 .vibe-root .vibe-msg-bubble-partner > .vibe-msg-tail,
-.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail {
+.vibe-root .vibe-msg-bubble-partner > .vibe-msg-tail path {
   color: var(--vibe-bubble-tail-color, var(--bg-secondary)) !important;
+  fill: var(--vibe-bubble-tail-color, var(--bg-secondary)) !important;
 }
-.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail-out {
+.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail,
+.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail path,
+.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail-out,
+.vibe-root .vibe-msg-bubble-me-mono > .vibe-msg-tail-out path {
   color: var(--vibe-sent-bubble-bg) !important;
+  fill: var(--vibe-sent-bubble-bg) !important;
 }
 
 /* Citation de message auquel on répond */

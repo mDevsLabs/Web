@@ -152,6 +152,16 @@ export const settings: Setting[] = [
     keywords: ["tokens per second", "throughput"],
   },
   {
+    title: "Mode par défaut",
+    category: "Session",
+    path: ["session", "default_mode"],
+    description: "Mode utilisé au lancement d’une nouvelle session (Agent, Chat ou Plan)",
+    default: "build",
+    values: ["build", "chat", "plan"],
+    labels: ["Agent", "Chat", "Plan"],
+    keywords: ["mode", "default mode", "agent", "chat", "plan", "build", "défaut"],
+  },
+  {
     title: "Répertoire des nouvelles sessions",
     category: "Session",
     path: ["session", "new_location"],
@@ -365,16 +375,6 @@ export const settings: Setting[] = [
     max: 1,
     format: (value) => `${Math.round(Number(value) * 100)}%`,
     keywords: ["sound volume", "audio volume"],
-  },
-  {
-    title: "Notes de version",
-    category: "Alertes",
-    path: ["highlights"],
-    description: "Afficher les nouveautés après une mise à jour",
-    default: true,
-    values: [false, true],
-    labels: ["désactivées", "activées"],
-    keywords: ["what's new", "changelog", "release notes"],
   },
   {
     title: "Titre de fenêtre",

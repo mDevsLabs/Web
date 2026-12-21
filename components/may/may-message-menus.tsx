@@ -25,6 +25,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
+import { useMayDisplayName } from "@/hooks/use-may-display-name";
 import {
   MAY_FEEDBACK_REASONS,
   type MayFeedbackRating,
@@ -54,6 +55,7 @@ export function MayFeedbackMenu({
     reasons: string[];
   }) => Promise<void>;
 }) {
+  const assistantName = useMayDisplayName();
   const [open, setOpen] = useState(false);
   const [selectedRating, setSelectedRating] =
     useState<MayFeedbackRating | null>(feedback?.rating ?? null);
@@ -157,7 +159,7 @@ export function MayFeedbackMenu({
             Avis sur cette réponse
           </p>
           <p className="text-[11px] text-muted-foreground">
-            May tient compte de vos retours pour s&apos;améliorer.
+            {assistantName} tient compte de vos retours pour s&apos;améliorer.
           </p>
         </div>
 

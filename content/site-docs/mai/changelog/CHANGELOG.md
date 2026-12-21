@@ -1,3 +1,29 @@
+## [Version 3.1.0](https://github.com/mDevsLabs/mAI/releases/latest)
+
+<sup>Released on **2026-12-21**</sup>
+
+**Title:** Recherche approfondie & Connecteurs Plugins
+**Type:** feature
+**Icon:** Search
+
+#### Recherche approfondie (Deep Research)
+- Jobs de recherche en arrière-plan survivant à la fermeture d'onglet, reprise événementielle et annulation propre.
+- Plan auto-généré et modifiable en cours d'exécution (ajout, retrait, relance d'angles et historique).
+- Collecte multi-sources (web, fichiers, projets, Bibliothèque, connecteurs personnels) avec séparation stricte web vs personnel et score de fiabilité explicable.
+- Rapport document structuré, garde anti-hallucination, citations cliquables et export **Markdown / PDF** (liens cliquables dans le PDF).
+
+#### Connecteurs Plugins & Plugins personnalisés
+- Socle générique de connecteurs avec OAuth 2.0 / PKCE / GitHub App (+ repli jeton personnel), rafraîchissement atomique, révocation immédiate, résilience rate-limit et cartes UI typées dans le chat.
+- Indexation incrémentale plein texte isolée par utilisateur et purgée à la déconnexion.
+- **GitHub** : PR (détail, diff borné, checks, reviews), releases et Actions (workflows, runs, jobs, logs bornés), sans merge/suppression/push.
+- **Google** : connexion unique avec Gmail (brouillons uniquement), Agenda et Drive en consentement incrémental.
+- **Notion** : mise à jour de page approuvée et indexation des pages accessibles.
+- **Vercel** : lecture des domaines et redéploiement approuvé, sans aucun accès aux variables d'environnement.
+- **Plugins personnalisés** : support OAuth 2.0 + PKCE (client public ou confidentiel), caps serveur alignés (30 s, 60 req/min), exécution REST déclarative câblée dans Chat/Agent/Plan/May, banc de test borné et re-consentement sur élargissement de permissions.
+
+#### May
+- Briefing enrichi depuis les connecteurs indexés, alertes proactives critiques dédupliquées et désactivables, permissions d'écriture par connecteur désactivées par défaut (opt-in explicite).
+
 ## [Version 3.0.0](https://github.com/mDevsLabs/mAI/releases/latest)
 
 <sup>Released on **2026-12-15**</sup>

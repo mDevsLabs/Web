@@ -3,6 +3,13 @@
 // STORAGE_LIMITS_BYTES du backend Val Town (config.ts) — toute évolution de
 // forfait doit être répercutée des deux côtés.
 
+import {
+  CONNECTOR_INDEX_TIER_LIMITS,
+  type ConnectorIndexTierLimits,
+  DEEP_RESEARCH_TIER_POLICIES,
+  type DeepResearchTierPolicy,
+} from "@/lib/research/config";
+
 export const TIER_KEYS = ["free", "plus", "pro", "max"] as const;
 export type TierKey = (typeof TIER_KEYS)[number];
 
@@ -285,4 +292,18 @@ export function exceedsCustomInstructionsProductLimit(
 ): boolean {
   const productMax = getTierCustomInstructionsMax(tier);
   return productMax !== null && length > productMax;
+}
+
+/** Politique Deep Research pour un forfait (délègue à `lib/research/config.ts`). */
+export function getTierDeepResearchPolicy(
+  tier?: string | null
+): DeepResearchTierPolicy {
+  return DEEP_RESEARCH_TIER_POLICIES[normalizeTierKey(tier)];
+}
+
+/** Quotas d'indexation de connecteurs pour un forfait (`lib/research/config.ts`). */
+export function getTierConnectorIndexLimits(
+  tier?: string | null
+): ConnectorIndexTierLimits {
+  return CONNECTOR_INDEX_TIER_LIMITS[normalizeTierKey(tier)];
 }

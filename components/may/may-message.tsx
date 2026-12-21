@@ -11,7 +11,6 @@ import {
   LanguagesIcon,
   MoreHorizontalIcon,
   PencilIcon,
-  RefreshCwIcon,
   Share2Icon,
   StarIcon,
   TrashIcon,
@@ -34,6 +33,7 @@ import {
   type MessageGroupPosition,
   shouldShowMessageTail,
 } from "@/components/common/message-bubble";
+import { RetryDropdown } from "@/components/common/retry-dropdown";
 import { MayAvatar, type MayAvatarState } from "@/components/may/may-avatar";
 import { MayStructuredCard } from "@/components/may/may-cards";
 import {
@@ -161,7 +161,10 @@ export function MayMessageItem({
   onForwardToChat: (message: MayThreadMessage) => void;
   onJumpToMessage: (messageId: string) => void;
   onQuickPrompt: (text: string) => void;
-  onRegenerate: (messageId: string) => Promise<void>;
+  onRegenerate: (
+    messageId: string,
+    variant?: "default" | "shorter" | "longer"
+  ) => Promise<void>;
   onReply: (message: MayThreadMessage) => void;
   onStartSelection: (messageId: string) => void;
   onSubmitFeedback: (
@@ -893,13 +896,14 @@ export function MayMessageItem({
                       </DropdownMenuItem>
                     </>
                   ) : (
-                    <DropdownMenuItem
+                    <RetryDropdown
+                      asSubmenu
                       disabled={disabled}
-                      onClick={() => void onRegenerate(message.id)}
-                    >
-                      <RefreshCwIcon className="size-4" />
-                      <span>Régénérer</span>
-                    </DropdownMenuItem>
+                      label="Réessayer"
+                      onSelect={(variant) =>
+                        void onRegenerate(message.id, variant)
+                      }
+                    />
                   )}
                 </DropdownMenuContent>
               </DropdownMenu>

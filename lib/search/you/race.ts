@@ -74,6 +74,8 @@ export function getYouApiKeys(): string[] {
     process.env.YOU_API_KEY_1,
     process.env.YOU_API_KEY_2,
     process.env.YOU_API_KEY_3,
+    process.env.YOU_API_KEY_4,
+    process.env.YOU_API_KEY_5,
     process.env.YOU_API_KEY,
     process.env.YDC_API_KEY,
   ];

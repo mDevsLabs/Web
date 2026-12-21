@@ -2,10 +2,15 @@
 
 import { AudioLinesIcon } from "@mdevs/icons";
 import dynamic from "next/dynamic";
-import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
+import { useSWRConfig } from "swr";
+import { unstable_serialize } from "swr/infinite";
+import { getChatHistoryPaginationKey } from "@/components/chat/sidebar-history";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { readUiMessageTextStream } from "@/components/voice/chat-voice-button";
+import { cn, generateUUID } from "@/lib/utils";
 import type {
   VoiceStreamParams,
   VoiceTurnEntry,
@@ -20,71 +25,51 @@ const VoiceCallOverlay = dynamic(
 );
 
 /**
- * Extrait les fragments texte du flux SSE produit par `POST /api/may/messages`.
- */
-async function readMayTextStream(
-  response: Response,
-  onDelta: (delta: string) => void
-): Promise<string> {
-  const reader = response.body?.getReader();
-  if (!reader) return "";
-  const decoder = new TextDecoder();
-  let buffer = "";
-  let full = "";
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split(/\r?\n/);
-    buffer = lines.pop() ?? "";
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
-      if (!line.startsWith("data:")) continue;
-      const payload = line.slice(5).trim();
-      if (!payload || payload === "[DONE]") continue;
-      try {
-        const parsed = JSON.parse(payload) as {
-          delta?: string;
-          text?: string;
-          type?: string;
-        };
-        if (parsed.type === "delta" || parsed.type === "text-delta") {
-          const piece = parsed.delta ?? parsed.text ?? "";
-          if (piece) {
-            full += piece;
-            onDelta(piece);
-          }
-        }
-      } catch {
-        // Ignore les commentaires ou lignes partielles.
-      }
-    }
-  }
-  return full;
-}
-
-/**
  * Bouton « Appel vocal » pour May (`/may`).
- * Suit l'accès May (comptes payants), réutilise `/api/may/messages` avec
- * `voiceMode: true` et recharge le fil unique May à la fin de l'appel.
+ *
+ * Isolé dans une conversation vocale dédiée (`voiceChatId`) afin de ne jamais
+ * polluer le fil écrit unique de May avec la transcription de l'appel.
  */
 export function MayVoiceButton({
+  assistantName = "May",
   className,
   disabled = false,
-  onCallEnded,
 }: {
+  assistantName?: string;
   className?: string;
   disabled?: boolean;
   onCallEnded?: () => Promise<void> | void;
 }) {
+  const router = useRouter();
+  const { mutate } = useSWRConfig();
   const [open, setOpen] = useState(false);
+  const voiceChatIdRef = useRef<string | null>(null);
+
+  const openCall = useCallback(() => {
+    voiceChatIdRef.current = generateUUID();
+    setOpen(true);
+  }, []);
 
   const streamReply = useCallback(
     async ({ onDelta, signal, text }: VoiceStreamParams): Promise<string> => {
-      const response = await fetch("/api/may/messages", {
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      const targetVoiceChatId = voiceChatIdRef.current ?? generateUUID();
+      voiceChatIdRef.current = targetVoiceChatId;
+
+      const response = await fetch(`${basePath}/api/chat`, {
         body: JSON.stringify({
-          text,
+          customInstructions: `Tu réponds en mode appel vocal sous l'identité de ${assistantName}, l'assistante personnelle bienveillante de l'utilisateur.`,
+          enabledTools: [],
+          id: targetVoiceChatId,
+          isGhostMode: false,
+          message: {
+            id: generateUUID(),
+            parts: [{ text, type: "text" }],
+            role: "user",
+          },
+          selectedChatModel: "mai-3-omni",
+          selectedVisibilityType: "private",
+          voiceLabel: assistantName,
           voiceMode: true,
         }),
         headers: { "Content-Type": "application/json" },
@@ -93,7 +78,7 @@ export function MayVoiceButton({
       });
 
       if (!response.ok) {
-        let message = "May n'a pas pu répondre en mode vocal.";
+        let message = `${assistantName} n'a pas pu répondre en mode vocal.`;
         try {
           const err = (await response.json()) as { message?: string };
           if (err?.message) message = err.message;
@@ -103,33 +88,43 @@ export function MayVoiceButton({
         throw new Error(message);
       }
 
-      return await readMayTextStream(response, onDelta);
+      return await readUiMessageTextStream(response, onDelta);
     },
-    []
+    [assistantName]
   );
 
   const handleCallEnd = useCallback(
     async (transcript: VoiceTurnEntry[]) => {
-      if (transcript.length > 0) {
-        await onCallEnded?.();
-        toast.success("Appel vocal ajouté au fil May.");
+      const savedChatId = voiceChatIdRef.current;
+      if (transcript.length === 0 || !savedChatId) {
+        return;
       }
+      await mutate(unstable_serialize(getChatHistoryPaginationKey));
+      toast.success(
+        `Appel vocal avec ${assistantName} enregistré séparément.`,
+        {
+          action: {
+            label: "Ouvrir",
+            onClick: () => router.push(`/chat/${savedChatId}`),
+          },
+        }
+      );
     },
-    [onCallEnded]
+    [assistantName, mutate, router]
   );
 
   return (
     <>
       <Button
-        aria-label="Appeler May en temps réel"
+        aria-label={`Appeler ${assistantName} en temps réel`}
         className={cn(
           "size-8 rounded-full text-muted-foreground transition-transform hover:text-foreground active:scale-90",
           className
         )}
         disabled={disabled}
-        onClick={() => setOpen(true)}
+        onClick={openCall}
         size="icon-sm"
-        title="Appel vocal temps réel avec May"
+        title={`Appel vocal temps réel avec ${assistantName}`}
         type="button"
         variant="ghost"
       >
@@ -142,7 +137,7 @@ export function MayVoiceButton({
           onClose={() => setOpen(false)}
           open={open}
           streamReply={streamReply}
-          title="May"
+          title={assistantName}
         />
       ) : null}
     </>

@@ -10,6 +10,7 @@ import { generateTitleFromConversation } from "@/app/(chat)/actions";
 import { readReasoningTokens, resolveBillableTotal } from "@/lib/agent/usage";
 import type { ReasoningDetailsSink } from "@/lib/ai/reasoning-details";
 import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
+import { getRegenerateVariantInstruction } from "@/lib/ai/regenerate-variant";
 import {
   normalizeReasoningLevel,
   type ReasoningLevel,
@@ -211,9 +212,16 @@ export function createChatStream(params: ChatStreamParams) {
         },
         requestHints: ctx.requestHints ?? null,
       });
-      const instructions = voiceMode
-        ? `${baseInstructions}\n\n${VOICE_MODE_SYSTEM_INSTRUCTION}`
-        : baseInstructions;
+      const variantInstruction = getRegenerateVariantInstruction(
+        ctx.regenerateVariant
+      );
+      const instructions = [
+        baseInstructions,
+        voiceMode ? VOICE_MODE_SYSTEM_INSTRUCTION : null,
+        variantInstruction,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
 
       const result = streamText({
         // `chatModelToolParams` type les outils en `unknown` : le SDK attend

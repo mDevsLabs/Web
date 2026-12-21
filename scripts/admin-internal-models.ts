@@ -12,7 +12,8 @@ import { tui } from "./admin-tui.ts";
  * Gestionnaire CLI des modèles internes masqués (`bun admin modeles internes`).
  *
  * Configure en base (`InternalModelConfig`) les identifiants OpenRouter utilisés
- * par Search, May (principal & rapide), Pages et mAI Assistant (`/site`).
+ * par Search, May (principal & rapide), Pages, mAI Assistant (`/site`),
+ * Deep Research et mAI Voice (TTS & STT).
  */
 
 async function ensureInternalModelRows(): Promise<void> {
@@ -134,9 +135,10 @@ export async function runInternalModelsManager(
 
   while (true) {
     await printTable();
+    const maxChoice = INTERNAL_MODEL_LIST.length;
     const choice = (
       await rl.question(
-        "\nNuméro à modifier (1–5), 'r' pour réinitialiser, Entrée pour revenir : "
+        `\nNuméro à modifier (1–${maxChoice}), 'r' pour réinitialiser, Entrée pour revenir : `
       )
     ).trim();
     if (!choice) {
@@ -144,7 +146,7 @@ export async function runInternalModelsManager(
     }
     if (choice.toLowerCase() === "r") {
       const target = (
-        await rl.question("Numéro du rôle à réinitialiser (1–5) : ")
+        await rl.question(`Numéro du rôle à réinitialiser (1–${maxChoice}) : `)
       ).trim();
       const idx = Number.parseInt(target, 10) - 1;
       const def = INTERNAL_MODEL_LIST[idx];

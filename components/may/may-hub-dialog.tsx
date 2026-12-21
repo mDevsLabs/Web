@@ -45,7 +45,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import type { MaySettingsDTO } from "@/lib/may/contracts";
+import {
+  MAY_PROACTIVITY_LABELS,
+  MAY_REACTIONS_MODE_LABELS,
+  MAY_TONE_LABELS,
+  type MaySettingsDTO,
+} from "@/lib/may/contracts";
 import { cn } from "@/lib/utils";
 
 export type MayHubSection =
@@ -444,12 +449,7 @@ export function MayHubDialog({
 
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
-      <DialogContent
-        className={cn(
-          "flex max-h-[88dvh] w-full flex-col gap-0 overflow-hidden p-0 transition-all",
-          section === "computer" ? "max-w-4xl" : "max-w-2xl"
-        )}
-      >
+      <DialogContent className="flex h-[88dvh] max-h-[92dvh] w-[95vw] max-w-[95vw] flex-col gap-0 overflow-hidden p-0 transition-all sm:max-w-6xl">
         <DialogHeader className="shrink-0 border-b border-border/50 px-5 pt-4 pb-3">
           <div className="flex items-center gap-3">
             <MayAvatar
@@ -557,7 +557,7 @@ export function MayHubDialog({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-foreground">
-                          {tpl.title}
+                          {tpl.title.replace(/\bMay\b/g, assistantName)}
                         </span>
                         <span className="rounded-full border border-border/50 px-1.5 py-0.5 text-[10px] text-muted-foreground">
                           {RECURRENCE_LABELS[tpl.recurrence]} ·{" "}
@@ -577,7 +577,7 @@ export function MayHubDialog({
                   <p className="text-xs font-semibold text-foreground">
                     {editingId
                       ? "Modifier la tâche planifiée"
-                      : "Planifier une tâche May"}
+                      : `Planifier une tâche ${assistantName}`}
                   </p>
                   <Input
                     className="field-input text-sm"
@@ -716,8 +716,9 @@ export function MayHubDialog({
                   </div>
                 ) : filteredSchedules.length === 0 ? (
                   <div className="surface-muted py-6 text-center text-xs text-muted-foreground">
-                    Aucune tâche planifiée dans May pour le moment. Choisissez
-                    un modèle ci-dessus ou cliquez sur « Nouvelle tâche ».
+                    Aucune tâche planifiée dans {assistantName} pour le moment.
+                    Choisissez un modèle ci-dessus ou cliquez sur « Nouvelle
+                    tâche ».
                   </div>
                 ) : (
                   filteredSchedules.map((item) => (
@@ -831,7 +832,7 @@ export function MayHubDialog({
                 <Input
                   className="field-input flex-1 text-sm"
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Rechercher dans tout le fil May…"
+                  placeholder={`Rechercher dans tout le fil ${assistantName}…`}
                   value={searchQuery}
                 />
                 <Button disabled={searching} size="sm" type="submit">
@@ -882,7 +883,7 @@ export function MayHubDialog({
                     >
                       <div className="mb-1 flex items-center justify-between text-[11px] text-muted-foreground">
                         <span className="font-medium text-foreground">
-                          {hit.role === "user" ? "Vous" : "May"}
+                          {hit.role === "user" ? "Vous" : assistantName}
                         </span>
                         <span>
                           {new Date(hit.createdAt).toLocaleDateString("fr-FR")}
@@ -914,7 +915,7 @@ export function MayHubDialog({
                       <div className="mb-1 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                         <span className="inline-flex items-center gap-1 font-medium text-foreground">
                           <StarIcon className="size-3 text-warning" />
-                          {item.role === "user" ? "Vous" : "May"}
+                          {item.role === "user" ? "Vous" : assistantName}
                         </span>
                         <button
                           aria-label="Retirer"
@@ -1007,7 +1008,8 @@ export function MayHubDialog({
                     Réactions emoji
                   </p>
                   <p className="mt-0.5 font-medium text-foreground">
-                    {settings.mayReactionsMode}
+                    {MAY_REACTIONS_MODE_LABELS[settings.mayReactionsMode] ??
+                      settings.mayReactionsMode}
                   </p>
                 </div>
                 <div className="rounded-xl border border-border/50 bg-card/60 p-3">
@@ -1015,13 +1017,14 @@ export function MayHubDialog({
                     Proactivité
                   </p>
                   <p className="mt-0.5 font-medium text-foreground">
-                    {settings.proactivityLevel}
+                    {MAY_PROACTIVITY_LABELS[settings.proactivityLevel] ??
+                      settings.proactivityLevel}
                   </p>
                 </div>
                 <div className="rounded-xl border border-border/50 bg-card/60 p-3">
                   <p className="text-[10.5px] text-muted-foreground">Ton</p>
                   <p className="mt-0.5 font-medium text-foreground">
-                    {settings.tone}
+                    {MAY_TONE_LABELS[settings.tone] ?? settings.tone}
                   </p>
                 </div>
               </div>
@@ -1030,7 +1033,7 @@ export function MayHubDialog({
                 <Button asChild size="sm">
                   <Link href="/settings?tab=may">
                     <SettingsIcon className="mr-1.5 size-3.5" />
-                    Tous les paramètres May
+                    Tous les paramètres {assistantName}
                     <ExternalLinkIcon className="ml-1.5 size-3" />
                   </Link>
                 </Button>

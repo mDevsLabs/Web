@@ -57,6 +57,8 @@ async function ensureComputerSession(context: ToolExecutionContext) {
     };
   }
   const admission = await acquireComputerSessionThroughQueue({
+    chatId: context.chatId,
+    ownerScope: "agent",
     runId: context.runId,
     userId: context.userId,
   });
@@ -91,6 +93,7 @@ export const computerBrowserOpenTool = defineTool({
       if (!ready.ok) return ready.error;
       const out = await computerBrowserAction({
         action: "open",
+        ownerScope: "agent",
         runId: context.runId,
         sessionId: ready.session.id,
         signal: context.signal,
@@ -119,6 +122,7 @@ export const computerBrowserClickTool = defineTool({
       if (!ready.ok) return ready.error;
       const out = await computerBrowserAction({
         action: "click",
+        ownerScope: "agent",
         runId: context.runId,
         selector: input.selector,
         sessionId: ready.session.id,
@@ -151,6 +155,7 @@ export const computerBrowserTypeTool = defineTool({
       if (!ready.ok) return ready.error;
       const out = await computerBrowserAction({
         action: "type",
+        ownerScope: "agent",
         runId: context.runId,
         selector: input.selector,
         sessionId: ready.session.id,
@@ -189,6 +194,7 @@ export const computerBrowserSubmitTool = defineTool({
       const out = await computerBrowserAction({
         action: "submit",
         fields: fieldsMap,
+        ownerScope: "agent",
         runId: context.runId,
         selector: input.selector,
         sessionId: ready.session.id,
@@ -226,6 +232,7 @@ export const computerBrowserDownloadTool = defineTool({
       const ready = await ensureComputerSession(context);
       if (!ready.ok) return ready.error;
       const out = await computerBrowserDownload({
+        ownerScope: "agent",
         runId: context.runId,
         sessionId: ready.session.id,
         signal: context.signal,
@@ -258,6 +265,7 @@ export const computerTerminalExecTool = defineTool({
       if (!ready.ok) return ready.error;
       const out = await runComputerTerminalCommand({
         command: input.command,
+        ownerScope: "agent",
         runId: context.runId,
         sessionId: ready.session.id,
         signal: context.signal,

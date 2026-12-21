@@ -155,10 +155,14 @@ function formatCliBar(percent: number): string {
 }
 
 export function formatUsageReport(usage: MaiUsageSnapshot): string {
+  const aiUsed = usage.ai?.tokensUsed ?? usage.tokensUsed
+  const aiLimit = usage.ai?.limit ?? usage.limit
   const aiPercent =
-    typeof usage.ai?.percent === "number"
-      ? Math.min(100, Math.max(0, Math.round(usage.ai.percent)))
-      : computePercent(usage.tokensUsed, usage.limit)
+    aiLimit > 0 && Number.isFinite(aiUsed)
+      ? computePercent(aiUsed, aiLimit)
+      : typeof usage.ai?.percent === "number"
+        ? Math.min(100, Math.max(0, Math.round(usage.ai.percent)))
+        : computePercent(usage.tokensUsed, usage.limit)
   const tierLabel = formatTierLabel(usage.tier)
   const imgPct = usage.images ? Math.min(100, Math.max(0, Math.round(usage.images.percent))) : 0
   const speechPct = usage.speech ? Math.min(100, Math.max(0, Math.round(usage.speech.percent))) : 0

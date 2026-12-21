@@ -69,6 +69,8 @@ export async function POST(request: Request) {
   try {
     if (parsed.data.action === "take_over") {
       const res = await takeOverComputerControl({
+        chatId: parsed.data.chatId ?? null,
+        ownerScope: "agent",
         reason: parsed.data.reason,
         userId: session.userId,
       });
@@ -85,6 +87,7 @@ export async function POST(request: Request) {
     }
 
     const res = await releaseComputerControl({
+      ownerScope: "agent",
       summary: parsed.data.summary,
       userId: session.userId,
     });

@@ -97,7 +97,36 @@ export async function POST(
       userId: session.userId,
     });
 
-    return Response.json(outcome, { status: outcome.ok ? 200 : 422 });
+    // Aperçu borné et sanitisé (CP-2) : aucun secret ni réponse hors gabarit.
+    const safePreview = outcome.ok
+      ? {
+          ...outcome,
+          data:
+            typeof outcome.data === "string"
+              ? outcome.data.slice(0, 8000)
+              : outcome.data,
+          requestPreview: {
+            host: (() => {
+              try {
+                return new URL(outcome.url).host;
+              } catch {
+                return "";
+              }
+            })(),
+            method: tool.http?.method ?? "GET",
+            pathTemplate: tool.http?.pathTemplate ?? "",
+          },
+        }
+      : {
+          ...outcome,
+          error: outcome.error.slice(0, 400),
+          requestPreview: {
+            method: tool.http?.method ?? "GET",
+            pathTemplate: tool.http?.pathTemplate ?? "",
+          },
+        };
+
+    return Response.json(safePreview, { status: outcome.ok ? 200 : 422 });
   } catch (error) {
     logError("POST /api/apps/[id]/test", error);
     return errorResponse("internal_error", {

@@ -268,8 +268,8 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
             Documentation {titleSpan || "mAI"}
           </h1>
           <p className="text-slate-500 text-base md:text-lg font-light mt-2 md:mt-4 max-w-2xl">
-            Forfaits, modes Chat/Agent/Plan/May, Voix, Tools, fiches modèles,
-            support et spécifications d&apos;API mDevsLabs.
+            Forfaits, modes Chat/Agent/Plan/May, mAI Voice, Tools, fiches
+            modèles, support et spécifications d&apos;API mDevsLabs.
           </p>
         </div>
 

@@ -16,7 +16,9 @@ import {
   MAY_COMPUTER_WORKSPACE_QUOTA_BYTES,
   type MayComputerActiveSurface,
   type MayComputerControlOwner,
+  type MayComputerDaemonStatus,
   type MayComputerLiveStateDTO,
+  type MayComputerOwnerScope,
   type MayComputerQueueStatus,
   type MayComputerSessionStatus,
   type MayComputerUserInputPayload,
@@ -76,8 +78,13 @@ export function checkUserInputRateLimit(userId: string): boolean {
 
 export async function getComputerLiveState(
   userId: string,
-  options?: { includeTerminal?: boolean }
+  options?: {
+    chatId?: string | null;
+    includeTerminal?: boolean;
+    ownerScope?: MayComputerOwnerScope;
+  }
 ): Promise<MayComputerLiveStateDTO> {
+  const ownerScope: MayComputerOwnerScope = options?.ownerScope ?? "may";
   const db = await dbReady();
   const [ws, files, sessionRow, queueRow, incident, health] = await Promise.all(
     [
@@ -91,7 +98,12 @@ export async function getComputerLiveState(
       db
         .select()
         .from(mayComputerSession)
-        .where(eq(mayComputerSession.userId, userId))
+        .where(
+          and(
+            eq(mayComputerSession.userId, userId),
+            eq(mayComputerSession.ownerScope, ownerScope)
+          )
+        )
         .orderBy(desc(mayComputerSession.createdAt))
         .limit(1)
         .then((r) => r[0] ?? null),
@@ -119,8 +131,15 @@ export async function getComputerLiveState(
 
   const vmRunning = health?.machineStatus === "running";
   const sessionActive = sessionRow?.status === "active";
+  const sessionCompleted = sessionRow?.status === "completed";
 
   let daemonAvailable = false;
+  let daemonStatus: MayComputerDaemonStatus = vmRunning
+    ? sessionActive
+      ? "starting"
+      : "sleeping"
+    : "sleeping";
+  let daemonDiagnostic: string | null = null;
   let screenSeq = 0;
   let currentUrl = sessionRow?.currentUrl ?? null;
   let currentSite = sessionRow?.currentSite ?? null;
@@ -132,24 +151,33 @@ export async function getComputerLiveState(
   let viewportHeight =
     sessionRow?.viewportHeight ?? MAY_COMPUTER_VIEWPORT_HEIGHT;
 
-  if (vmRunning && sessionActive) {
+  if (vmRunning && (sessionActive || sessionCompleted)) {
     const [daemonInfo, terminal] = await Promise.all([
-      readDaemonLiveMeta({ userId }),
+      sessionActive
+        ? readDaemonLiveMeta({ ownerScope, userId })
+        : Promise.resolve(null),
       options?.includeTerminal
-        ? readLiveTerminalBuffer({ userId })
+        ? readLiveTerminalBuffer({ ownerScope, userId })
         : Promise.resolve(null),
     ]);
-    daemonAvailable = daemonInfo.daemonAvailable;
-    if (daemonInfo.meta) {
-      screenSeq = daemonInfo.meta.seq;
-      if (daemonInfo.meta.url) currentUrl = daemonInfo.meta.url;
-      if (daemonInfo.meta.site) currentSite = daemonInfo.meta.site;
-      if (daemonInfo.meta.title) currentTitle = daemonInfo.meta.title;
-      if (daemonInfo.meta.updatedAt)
-        screenUpdatedAt = daemonInfo.meta.updatedAt;
-      hasScreen = daemonInfo.meta.seq > 0 || hasScreen;
-      viewportWidth = daemonInfo.meta.viewportWidth;
-      viewportHeight = daemonInfo.meta.viewportHeight;
+    if (daemonInfo) {
+      daemonAvailable = daemonInfo.daemonAvailable || daemonInfo.hasScreenFile;
+      daemonStatus = daemonInfo.daemonStatus;
+      daemonDiagnostic = daemonInfo.daemonDiagnostic;
+      if (daemonInfo.meta) {
+        screenSeq = daemonInfo.meta.seq;
+        if (daemonInfo.meta.url) currentUrl = daemonInfo.meta.url;
+        if (daemonInfo.meta.site) currentSite = daemonInfo.meta.site;
+        if (daemonInfo.meta.title) currentTitle = daemonInfo.meta.title;
+        if (daemonInfo.meta.updatedAt)
+          screenUpdatedAt = daemonInfo.meta.updatedAt;
+        hasScreen =
+          daemonInfo.meta.seq > 0 || daemonInfo.hasScreenFile || hasScreen;
+        viewportWidth = daemonInfo.meta.viewportWidth;
+        viewportHeight = daemonInfo.meta.viewportHeight;
+      } else if (daemonInfo.hasScreenFile) {
+        hasScreen = true;
+      }
     }
     if (options?.includeTerminal) {
       terminalTail = terminal ?? "";
@@ -168,8 +196,11 @@ export async function getComputerLiveState(
     currentTitle,
     currentUrl,
     daemonAvailable,
+    daemonDiagnostic,
+    daemonStatus,
     hasScreen,
     incidentMessage: incident?.publicMessage ?? health?.incidentMessage ?? null,
+    ownerScope,
     queue: queueRow
       ? {
           estimatedWaitSeconds: queueRow.estimatedWaitSeconds,
@@ -203,6 +234,8 @@ export async function getComputerLiveState(
 }
 
 export async function takeOverComputerControl(params: {
+  chatId?: string | null;
+  ownerScope?: MayComputerOwnerScope;
   reason?: string;
   userId: string;
 }): Promise<
@@ -213,9 +246,15 @@ export async function takeOverComputerControl(params: {
       ok: false;
     }
 > {
-  let session = await getActiveOrQueuedSessionForUser(params.userId);
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
+  let session = await getActiveOrQueuedSessionForUser(
+    params.userId,
+    ownerScope
+  );
   if (session?.status !== "active") {
     const admission = await acquireComputerSessionThroughQueue({
+      chatId: params.chatId ?? null,
+      ownerScope,
       userId: params.userId,
     });
     if (!admission.admitted) {
@@ -248,28 +287,41 @@ export async function takeOverComputerControl(params: {
       )
     );
 
+  // Capture fraîche non bloquante pour rafraîchir l'aperçu immédiatement après la prise de contrôle.
+  void sendDaemonCommand({
+    ownerScope,
+    payload: { action: "snapshot", force: true, mode: "user" },
+    startIfMissing: true,
+    timeoutMs: 12_000,
+    userId: params.userId,
+  }).catch(() => {});
+
   await recordMayAuditEvent({
     action: "computer_control_taken",
-    detail: { sessionId: session.id },
+    detail: { ownerScope, sessionId: session.id },
     userId: params.userId,
   });
 
-  await publishMayRealtimeEvent(params.userId, {
-    payload: {
-      controlOwner: "user",
-      status: "user_control",
-      summary: "Vous avez pris le contrôle de la machine virtuelle.",
-    },
-    type: "computer_step",
-  }).catch(() => {});
+  if (ownerScope === "may") {
+    await publishMayRealtimeEvent(params.userId, {
+      payload: {
+        controlOwner: "user",
+        status: "user_control",
+        summary: "Vous avez pris le contrôle de la machine virtuelle.",
+      },
+      type: "computer_step",
+    }).catch(() => {});
+  }
 
   return { controlOwner: "user", ok: true, sessionId: session.id };
 }
 
 export async function releaseComputerControl(params: {
+  ownerScope?: MayComputerOwnerScope;
   summary?: string;
   userId: string;
 }): Promise<{ controlOwner: "ai"; ok: true; released: boolean }> {
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
   const db = await dbReady();
   const now = new Date();
 
@@ -287,6 +339,7 @@ export async function releaseComputerControl(params: {
     .where(
       and(
         eq(mayComputerSession.userId, params.userId),
+        eq(mayComputerSession.ownerScope, ownerScope),
         inArray(mayComputerSession.status, ["queued", "starting", "active"])
       )
     )
@@ -295,6 +348,7 @@ export async function releaseComputerControl(params: {
   if (updated.length > 0) {
     // Capture fraîche non bloquante pour montrer l'état exact laissé par l'utilisateur.
     void sendDaemonCommand({
+      ownerScope,
       payload: { action: "snapshot", force: true, mode: "user" },
       startIfMissing: false,
       timeoutMs: 12_000,
@@ -303,18 +357,20 @@ export async function releaseComputerControl(params: {
 
     await recordMayAuditEvent({
       action: "computer_control_released",
-      detail: { sessionId: updated[0]?.id ?? null },
+      detail: { ownerScope, sessionId: updated[0]?.id ?? null },
       userId: params.userId,
     });
 
-    await publishMayRealtimeEvent(params.userId, {
-      payload: {
-        controlOwner: "ai",
-        status: "completed",
-        summary: "Main rendue à l'IA.",
-      },
-      type: "computer_step",
-    }).catch(() => {});
+    if (ownerScope === "may") {
+      await publishMayRealtimeEvent(params.userId, {
+        payload: {
+          controlOwner: "ai",
+          status: "completed",
+          summary: "Main rendue à l'IA.",
+        },
+        type: "computer_step",
+      }).catch(() => {});
+    }
   }
 
   return { controlOwner: "ai", ok: true, released: updated.length > 0 };
@@ -322,13 +378,18 @@ export async function releaseComputerControl(params: {
 
 export async function readLiveScreenSnapshot(params: {
   ifNoneMatch?: string | null;
+  ownerScope?: MayComputerOwnerScope;
   userId: string;
 }): Promise<
   | { kind: "unavailable" }
   | { etag: string; kind: "not_modified" }
   | { buffer: Buffer; etag: string; kind: "image" }
 > {
-  const session = await getActiveOrQueuedSessionForUser(params.userId);
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
+  const session = await getActiveOrQueuedSessionForUser(
+    params.userId,
+    ownerScope
+  );
   if (session?.status !== "active") {
     return { kind: "unavailable" };
   }
@@ -342,6 +403,7 @@ export async function readLiveScreenSnapshot(params: {
 
   const file = await readLiveScreenFileBase64({
     maxBytes: MAY_COMPUTER_SCREEN_MAX_BYTES,
+    ownerScope,
     userId: params.userId,
   });
   if (!file) {
@@ -361,6 +423,7 @@ export async function readLiveScreenSnapshot(params: {
 }
 
 export async function dispatchUserComputerInput(params: {
+  ownerScope?: MayComputerOwnerScope;
   payload: MayComputerUserInputPayload;
   userId: string;
 }): Promise<
@@ -379,6 +442,7 @@ export async function dispatchUserComputerInput(params: {
       ok: false;
     }
 > {
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
   if (!checkUserInputRateLimit(params.userId)) {
     return {
       code: "rate_limited",
@@ -387,7 +451,10 @@ export async function dispatchUserComputerInput(params: {
     };
   }
 
-  const session = await getActiveOrQueuedSessionForUser(params.userId);
+  const session = await getActiveOrQueuedSessionForUser(
+    params.userId,
+    ownerScope
+  );
   if (session?.status !== "active") {
     return {
       code: "control_required",
@@ -412,6 +479,7 @@ export async function dispatchUserComputerInput(params: {
     if (safety.kind !== "allow") {
       await appendLiveTerminalOutput({
         label: "$ [commande bloquée par sécurité]",
+        ownerScope,
         userId: params.userId,
         chunk:
           safety.kind === "abuse"
@@ -436,12 +504,14 @@ export async function dispatchUserComputerInput(params: {
     await appendLiveTerminalOutput({
       chunk: "",
       label: "$ [commande manuelle]",
+      ownerScope,
       userId: params.userId,
     });
 
     const out = await runComputerTerminalCommand({
       allowUserControl: true,
       command,
+      ownerScope,
       sessionId: session.id,
       userId: params.userId,
     });
@@ -493,6 +563,7 @@ export async function dispatchUserComputerInput(params: {
   };
 
   const rpc = await sendDaemonCommand({
+    ownerScope,
     payload: rpcPayload,
     startIfMissing: true,
     timeoutMs: 35_000,
@@ -505,7 +576,9 @@ export async function dispatchUserComputerInput(params: {
       message:
         rpc.reason === "daemon_missing"
           ? "L'image Docker actuelle de la VM ne contient pas encore le démon d'écran en direct. Utilisez l'onglet Terminal ou mettez à jour l'image."
-          : "Le navigateur de la VM ne répond pas momentanément.",
+          : rpc.reason === "daemon_start_timeout"
+            ? `Le navigateur de la VM met trop de temps à démarrer${rpc.diagnostic ? ` (${rpc.diagnostic})` : ""}.`
+            : "Le navigateur de la VM ne répond pas momentanément.",
       ok: false,
     };
   }

@@ -29,24 +29,6 @@ export function extraTokenProviders(
   return [
     tokenProvider({
       accessSummary:
-        "Salons, messages et fils de discussion Slack accessibles à votre bot, et envoi de message dans l'Agent après approbation. Le jeton se révoque depuis votre application Slack.",
-      account: {
-        expect: { equals: "true", path: "ok" },
-        idField: "user_id",
-        labelFallback: "Workspace Slack",
-        labelFields: ["user", "team"],
-        method: "POST",
-        url: "https://slack.com/api/auth.test",
-      },
-      helpUrl: "https://api.slack.com/apps",
-      hosts: ["slack.com"],
-      id: "slack",
-      label: "Slack",
-      mentionToken: "Slack",
-      placeholder: "Jeton Bot Slack (xoxb-…)",
-    }),
-    tokenProvider({
-      accessSummary:
         "Bases, tables et enregistrements Airtable accessibles à votre jeton personnel, avec création de fiche dans l'Agent après approbation. Le jeton se révoque depuis votre compte Airtable.",
       account: {
         emailField: "email",

@@ -19,17 +19,11 @@ import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { useWindowSize } from "usehooks-ts";
-import { AgentSelectorCompact } from "@/components/agents/agent-selector";
 import {
   PromptInput,
-  PromptInputFooter,
   PromptInputTextarea,
 } from "@/components/ai-elements/prompt-input";
-import { CloudFilePickerDialog } from "@/components/chat/cloud-file-picker-dialog";
-import {
-  ComposerSendButton,
-  composerShellChildClass,
-} from "@/components/chat/composer-primitives";
+import { composerShellChildClass } from "@/components/chat/composer-primitives";
 import { AttachmentPreviewItem } from "@/components/chat/input/attachment-preview-item";
 import {
   AgentChip,
@@ -45,28 +39,25 @@ import {
   QuotaBanner,
 } from "@/components/chat/input/input-banners";
 import { renderHighlightedMentions } from "@/components/chat/input/mention-utils";
-import { PlusMenuButton } from "@/components/chat/input/plus-menu";
-import { StopButton } from "@/components/chat/input/stop-button";
 import { useDrafts } from "@/components/chat/input/use-drafts";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
 import { useQuotaMeter } from "@/components/chat/input/use-quota-meter";
-import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import {
   MentionMenu,
   type MentionSelectPayload,
 } from "@/components/chat/mention-menu";
-import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
+import {
+  MultimodalFooterBar,
+  MultimodalOverlays,
+} from "@/components/chat/multimodal-input-footer";
 import { PreviewAttachment } from "@/components/chat/preview-attachment";
-import { QuizConfigDialog } from "@/components/chat/quiz-config-dialog";
 import { getChatHistoryPaginationKey } from "@/components/chat/sidebar-history";
-import { SkillParamsDialog } from "@/components/chat/skill-params-dialog";
 import {
   type SlashCommand,
   SlashCommandMenu,
 } from "@/components/chat/slash-commands";
 import { SuggestedActions } from "@/components/chat/suggested-actions";
 import type { VisibilityType } from "@/components/chat/visibility-selector";
-import { ChatVoiceButton } from "@/components/voice/chat-voice-button";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import {
   MAX_FILES_PER_MESSAGE,
@@ -75,7 +66,6 @@ import {
 import { useComposerTriggers } from "@/hooks/use-composer-triggers";
 import { useProjects } from "@/hooks/use-projects";
 import { useTier } from "@/hooks/use-tier";
-import { chatModels } from "@/lib/ai/models";
 import { asArray, jsonArray, jsonObject } from "@/lib/api/client-fetch";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import { markInFlightChat } from "@/lib/chat/in-flight";
@@ -334,8 +324,12 @@ function PureMultimodalInput({
   } = useQuotaMeter();
 
   // Capacités du modèle sélectionné (source unique via /api/models)
-  const { hasStrictCaps, hasVisionSupport, supportsTools } =
-    useModelCapabilities(selectedModelId);
+  const {
+    currentCapabilities,
+    hasStrictCaps,
+    hasVisionSupport,
+    supportsTools,
+  } = useModelCapabilities(selectedModelId);
 
   // Vider les outils si le modèle ne supporte pas les tools
   useEffect(() => {
@@ -1059,76 +1053,39 @@ function PureMultimodalInput({
             </div>
           );
         })()}
-        <PromptInputFooter className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1 pt-0">
-          <div className="flex min-w-0 items-center gap-1">
-            <PlusMenuButton
-              fileInputRef={fileInputRef}
-              memoryAtLimit={memoryAtLimit}
-              onOpenCloudPicker={() => setCloudPickerOpen(true)}
-              selectedModelId={selectedModelId}
-              status={status}
-              supportsTools={supportsTools}
-            />
-          </div>
-
-          <div className="flex min-w-0 flex-wrap items-center justify-end gap-1 sm:shrink-0 sm:flex-nowrap">
-            <AgentSelectorCompact />
-            <ModelSelectorCompact
-              fallbackModels={chatModels}
-              focusInputAfterSelect
-              onModelChange={onModelChange}
-              selectedModelId={selectedModelId}
-            />
-            <VoiceRecorderButton
-              input={input}
-              setInput={setInput}
-              textareaRef={textareaRef}
-            />
-            <ChatVoiceButton
-              chatId={chatId}
-              disabled={isQuotaExhausted}
-              selectedModelId={selectedModelId}
-            />
-            {status === "submitted" || status === "streaming" ? (
-              <StopButton setMessages={setMessages} stop={stop} />
-            ) : (
-              <ComposerSendButton
-                canSend={Boolean(
-                  input.trim() || attachments.length > 0 || quotedMessage
-                )}
-                loading={uploadQueue.length > 0}
-                quotaExhausted={isQuotaExhausted}
-                sendLabel="Envoyer le message"
-                sendTestId="send-button"
-                sendTitle={
-                  isQuotaExhausted
-                    ? "Quota hebdomadaire mAI atteint"
-                    : "Envoyer le message"
-                }
-                stopLabel="Arrêter la génération"
-                type="submit"
-              />
-            )}
-          </div>
-        </PromptInputFooter>
+        <MultimodalFooterBar
+          attachmentsCount={attachments.length}
+          chatId={chatId}
+          contextWindow={currentCapabilities?.contextWindow}
+          fileInputRef={fileInputRef}
+          input={input}
+          isNewChatInput={isNewChatInput}
+          isQuotaExhausted={isQuotaExhausted}
+          memoryAtLimit={memoryAtLimit}
+          onModelChange={onModelChange}
+          onOpenCloudPicker={() => setCloudPickerOpen(true)}
+          quotedMessage={quotedMessage}
+          selectedModelId={selectedModelId}
+          setInput={setInput}
+          setMessages={setMessages}
+          status={status}
+          stop={stop}
+          supportsTools={supportsTools}
+          textareaRef={textareaRef}
+          uploadQueueCount={uploadQueue.length}
+        />
       </PromptInput>
 
-      <CloudFilePickerDialog
-        onOpenChange={setCloudPickerOpen}
-        onSelectAttachments={handleCloudAttachments}
-        open={cloudPickerOpen}
-      />
-
-      <SkillParamsDialog
-        onOpenChange={setSkillParamsDialogOpen}
-        onSubmit={handleSkillParamsSubmit}
-        open={skillParamsDialogOpen}
-        skill={activeSkill}
-      />
-
-      <QuizConfigDialog
-        isOpen={quizDialogOpen}
-        onClose={() => setQuizDialogOpen(false)}
+      <MultimodalOverlays
+        activeSkill={activeSkill}
+        cloudPickerOpen={cloudPickerOpen}
+        onCloseQuiz={() => setQuizDialogOpen(false)}
+        onCloudAttachments={handleCloudAttachments}
+        onSkillParamsSubmit={handleSkillParamsSubmit}
+        quizDialogOpen={quizDialogOpen}
+        setCloudPickerOpen={setCloudPickerOpen}
+        setSkillParamsDialogOpen={setSkillParamsDialogOpen}
+        skillParamsDialogOpen={skillParamsDialogOpen}
       />
     </div>
   );

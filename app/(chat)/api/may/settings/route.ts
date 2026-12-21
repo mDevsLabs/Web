@@ -18,6 +18,24 @@ import {
 } from "@/lib/may/settings";
 
 const putSettingsSchema = z.object({
+  connectorAlertPrefs: z
+    .object({
+      calendar_conflict: z.boolean().optional(),
+      github_pr_review_requested: z.boolean().optional(),
+      github_workflow_failed: z.boolean().optional(),
+      vercel_deploy_failed: z.boolean().optional(),
+    })
+    .optional(),
+  connectorWriteCategories: z
+    .object({
+      github: z.boolean().optional(),
+      google_calendar: z.boolean().optional(),
+      google_drive: z.boolean().optional(),
+      google_gmail: z.boolean().optional(),
+      notion: z.boolean().optional(),
+      vercel: z.boolean().optional(),
+    })
+    .optional(),
   displayName: z
     .string()
     .trim()

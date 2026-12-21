@@ -36,7 +36,10 @@ export const layer = Layer.effect(
 
       const aiUsed = usage.ai?.tokensUsed ?? usage.tokensUsed
       const aiLimit = usage.ai?.limit ?? usage.limit
-      const percent = usage.ai?.percent ?? (aiLimit > 0 ? Math.min(100, Math.round((aiUsed / aiLimit) * 100)) : 0)
+      const percent =
+        aiLimit > 0 && Number.isFinite(aiUsed)
+          ? Math.min(100, Math.round((aiUsed / aiLimit) * 100))
+          : (usage.ai?.percent ?? 0)
       const resetSource = usage.ai?.resetAt ?? usage.resetAt
       const resetsAt = resetSource ? new Date(resetSource).getTime() : Date.now() + 7 * 24 * 60 * 60 * 1000
       const weekStartMs =

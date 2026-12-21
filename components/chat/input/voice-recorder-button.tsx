@@ -151,6 +151,12 @@ export function VoiceRecorderButton({
             texte?: string;
           };
           if (!res.ok) {
+            // Repli automatique sur la reconnaissance vocale du navigateur si disponible.
+            if (isSpeechSupported) {
+              toast.info("Bascule automatique sur la dictée du navigateur.");
+              toggleListening();
+              return;
+            }
             toast.error(
               json.message ||
                 "La transcription audio est momentanément indisponible."
@@ -163,6 +169,11 @@ export function VoiceRecorderButton({
             toast.info("Aucune parole détectée.");
           }
         } catch {
+          if (isSpeechSupported) {
+            toast.info("Bascule automatique sur la dictée du navigateur.");
+            toggleListening();
+            return;
+          }
           toast.error("Impossible de transcrire l'enregistrement audio.");
         } finally {
           setIsTranscribingServer(false);
@@ -180,24 +191,32 @@ export function VoiceRecorderButton({
     handleSpeechTranscript,
     input,
     isRecordingServer,
+    isSpeechSupported,
+    toggleListening,
   ]);
 
   const handleMicClick = useCallback(() => {
     if (isTranscribingServer) {
       return;
     }
-    if (!isSpeechSupported) {
+    if (isListening) {
+      toggleListening();
+      return;
+    }
+    // Priorité au modèle serveur (`fish-audio/transcribe-2-pro:free`), avec
+    // repli automatique vers la reconnaissance vocale du navigateur si indisponible.
+    if (canUseMediaRecorder) {
       void toggleServerRecording();
       return;
     }
-    if (!isListening) {
-      // La base est le texte présent au démarrage. `trimEnd` au moment de la
-      // jonction évite un second espace si l'utilisateur a déjà tapé une
-      // espace avant de dicter.
-      speechBaseRef.current = input;
+    if (!isSpeechSupported) {
+      toast.error("Enregistrement audio non pris en charge par ce navigateur.");
+      return;
     }
+    speechBaseRef.current = input;
     toggleListening();
   }, [
+    canUseMediaRecorder,
     isListening,
     isSpeechSupported,
     isTranscribingServer,

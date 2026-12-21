@@ -17,6 +17,7 @@ import {
   GlobeIcon,
   HomeIcon,
   ImageIcon,
+  LayersIcon,
   LightbulbIcon,
   ListChecksIcon,
   ListIcon,
@@ -33,9 +34,19 @@ import {
   XIcon,
   ZapIcon,
 } from "@mdevs/icons";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { BotGlyph } from "@/components/agents/bot-avatar";
+import {
+  CommandPopoverShell,
+  HighlightMatch,
+} from "@/components/chat/command-popover-shell";
+import {
+  resolveSlashCommandGroup,
+  SLASH_GROUP_LABELS,
+  SLASH_GROUP_ORDER,
+  type SlashGroupId,
+} from "@/lib/chat/slash-command-groups";
 import { AGENT_EXCLUDED_SLASH_ACTIONS } from "@/lib/chat/slash-command-outcomes";
 import type { SlashCommand } from "@/lib/chat/slash-commands-types";
 import type { CustomCommand } from "@/lib/db/schema";
@@ -65,6 +76,14 @@ export const slashCommands: SlashCommand[] = [
     description: "Effacer la conversation en cours",
     icon: <Trash2Icon className="size-3.5" />,
     name: "clear",
+  },
+  {
+    action: "compact",
+    aliases: ["compacter"],
+    description:
+      "Compacter le contexte de la conversation (conserve vos messages visibles)",
+    icon: <LayersIcon className="size-3.5" />,
+    name: "compact",
   },
   {
     action: "rename",
@@ -297,6 +316,7 @@ function SlashCommandMenuItem({
   id,
   index,
   onSelect,
+  query,
   selectedIndex,
   supportsTools = true,
 }: {
@@ -304,6 +324,7 @@ function SlashCommandMenuItem({
   id?: string;
   index: number;
   onSelect: (command: SlashCommand) => void;
+  query: string;
   selectedIndex: number;
   supportsTools?: boolean;
 }) {
@@ -346,13 +367,17 @@ function SlashCommandMenuItem({
       role="option"
       type="button"
     >
-      <div className="flex size-6 shrink-0 items-center justify-center text-muted-foreground/60">
+      <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-border/40 bg-background text-muted-foreground">
         {cmd.icon}
       </div>
-      <span className="font-mono text-[13px] text-foreground">/{cmd.name}</span>
-      <span className="text-[12px] text-muted-foreground/50">
-        {cmd.description}
-      </span>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate font-mono text-[13px] font-medium text-foreground">
+          /<HighlightMatch query={query} text={cmd.name} />
+        </span>
+        <span className="truncate text-[11px] text-muted-foreground">
+          <HighlightMatch query={query} text={cmd.description} />
+        </span>
+      </div>
       {isDisabled ? (
         <span className="ml-auto text-[9px] bg-destructive/10 text-destructive font-semibold px-1.5 py-0.2 rounded">
           Sans outils
@@ -470,7 +495,37 @@ export function SlashCommandMenu({
   customCommands = [],
 }: SlashCommandMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
-  const filtered = getFilteredSlashCommands(query, context, customCommands);
+  const [activeGroup, setActiveGroup] = useState<SlashGroupId>("all");
+  const allFiltered = useMemo(
+    () => getFilteredSlashCommands(query, context, customCommands),
+    [query, context, customCommands]
+  );
+
+  const tabs = useMemo(() => {
+    const counts = new Map<SlashGroupId, number>();
+    for (const cmd of allFiltered) {
+      const g = resolveSlashCommandGroup(cmd.action);
+      counts.set(g, (counts.get(g) ?? 0) + 1);
+    }
+    return [
+      { count: allFiltered.length, id: "all", label: SLASH_GROUP_LABELS.all },
+      ...SLASH_GROUP_ORDER.filter((g) => (counts.get(g) ?? 0) > 0).map((g) => ({
+        count: counts.get(g) ?? 0,
+        id: g,
+        label: SLASH_GROUP_LABELS[g],
+      })),
+    ];
+  }, [allFiltered]);
+
+  const filtered = useMemo(
+    () =>
+      activeGroup === "all"
+        ? allFiltered
+        : allFiltered.filter(
+            (cmd) => resolveSlashCommandGroup(cmd.action) === activeGroup
+          ),
+    [allFiltered, activeGroup]
+  );
 
   const selectedOptionId = filtered[selectedIndex]
     ? `${id}-option-${selectedIndex}`
@@ -486,37 +541,33 @@ export function SlashCommandMenu({
     }
   }, [selectedOptionId]);
 
-  if (filtered.length === 0) {
+  if (allFiltered.length === 0) {
     return null;
   }
 
   return (
-    <div
-      aria-label="Commandes slash"
-      className="absolute bottom-full left-0 right-0 z-50 mb-3 overflow-hidden rounded-2xl border border-border/80 bg-white dark:bg-zinc-900 text-foreground shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
+    <CommandPopoverShell
+      activeTab={activeGroup}
+      ariaLabel="Commandes slash"
+      countLabel={`${filtered.length} commande${filtered.length > 1 ? "s" : ""}`}
       id={id}
-      ref={menuRef}
-      role="listbox"
+      onTabChange={(tabId) => setActiveGroup(tabId as SlashGroupId)}
+      shellRef={menuRef}
+      tabs={tabs}
+      title="Commandes (/)"
     >
-      <div className="px-4 py-2.5 bg-muted/40 border-b border-border/40 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center justify-between">
-        <span>Commandes (/)</span>
-        <span className="text-[10px] normal-case tracking-normal font-normal text-muted-foreground/70">
-          {filtered.length} commande(s)
-        </span>
-      </div>
-      <div className="max-h-64 overflow-y-auto pb-1 no-scrollbar">
-        {filtered.map((cmd, index) => (
-          <SlashCommandMenuItem
-            cmd={cmd}
-            id={`${id}-option-${index}`}
-            index={index}
-            key={`${cmd.action}-${cmd.name}`}
-            onSelect={onSelect}
-            selectedIndex={selectedIndex}
-            supportsTools={supportsTools}
-          />
-        ))}
-      </div>
-    </div>
+      {filtered.map((cmd, index) => (
+        <SlashCommandMenuItem
+          cmd={cmd}
+          id={`${id}-option-${index}`}
+          index={index}
+          key={`${cmd.action}-${cmd.name}`}
+          onSelect={onSelect}
+          query={query}
+          selectedIndex={selectedIndex}
+          supportsTools={supportsTools}
+        />
+      ))}
+    </CommandPopoverShell>
   );
 }

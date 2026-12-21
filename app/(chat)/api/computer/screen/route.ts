@@ -34,6 +34,7 @@ export async function GET(request: Request) {
   try {
     const snap = await readLiveScreenSnapshot({
       ifNoneMatch: request.headers.get("if-none-match"),
+      ownerScope: "agent",
       userId: session.userId,
     });
     if (snap.kind === "unavailable") {

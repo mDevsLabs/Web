@@ -131,15 +131,31 @@ export function resolveMaiMcpServerMatch(
   )
 }
 
+export function isWebOnlyOauthPlugin(item: MaiPluginCatalogItem): boolean {
+  const integration = item.integration
+  if (!integration) return false
+  return (
+    integration.webOnlyAuth === true ||
+    integration.authMode === "oauth" ||
+    integration.authMode === "github_app"
+  )
+}
+
 export function formatMaiPluginsTable(snapshot: MaiPluginsSnapshot): string {
   const catalogRows = snapshot.catalog.map((item) => {
     const status = item.installed ? (item.enabled ? "Activé ✓" : "Désactivé ○") : "Disponible"
+    const countSuffix =
+      item.integration && (item.integration.accountCount ?? 0) > 1
+        ? ` (${item.integration.accountCount} comptes)`
+        : ""
     const auth = item.integration
       ? item.integration.connected
-        ? `Connecté (${item.integration.label})`
-        : item.integration.fields.length > 0
-          ? `Config. requise (${item.integration.fields.length} champs)`
-          : "Jeton requis"
+        ? `Connecté${countSuffix} (${item.integration.accountLabel ?? item.integration.label})`
+        : isWebOnlyOauthPlugin(item)
+          ? "OAuth (Web uniquement → synchro)"
+          : item.integration.fields.length > 0
+            ? `Config. requise (${item.integration.fields.length} champs)`
+            : "Jeton requis"
       : "Sans configuration"
     return [item.id, item.name, item.categoryLabel, status, auth]
   })
@@ -148,7 +164,7 @@ export function formatMaiPluginsTable(snapshot: MaiPluginsSnapshot): string {
     item.name,
     "Personnel",
     item.isEnabled ? "Activé ✓" : "Désactivé ○",
-    item.kind ?? "-",
+    item.kind === "oauth" ? "OAuth (Web uniquement → synchro)" : (item.kind ?? "-"),
   ])
 
   const all = [...catalogRows, ...personalRows]

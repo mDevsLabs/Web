@@ -674,15 +674,24 @@ export function useAgentChat({
     ({
       removedMessages,
       targetMessageId,
+      variant,
     }: {
       removedMessages: ChatMessage[];
       targetMessageId: string;
+      variant?: "default" | "shorter" | "longer";
     }) => {
       setErrorState(null);
       pendingTruncationRef.current = { chatId, removed: removedMessages };
       locallyCreatedChatIdRef.current = chatId;
       markInFlightChat(chatId);
-      regenerate({ body: { truncateAfterMessageId: targetMessageId } });
+      regenerate({
+        body: {
+          ...(variant && variant !== "default"
+            ? { regenerateVariant: variant }
+            : {}),
+          truncateAfterMessageId: targetMessageId,
+        },
+      });
     },
     [chatId, regenerate]
   );

@@ -2,7 +2,6 @@
 
 import {
   HandIcon,
-  HistoryIcon,
   LockIcon,
   MonitorIcon,
   PlayIcon,
@@ -11,20 +10,17 @@ import {
   TerminalIcon,
 } from "@mdevs/icons";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ComputerScreenViewer } from "@/components/computer/computer-screen-viewer";
 import { ComputerStatusBadge } from "@/components/computer/computer-status-badge";
 import { ComputerTerminalView } from "@/components/computer/computer-terminal-view";
 import { Button } from "@/components/ui/button";
 import { useComputerLive } from "@/hooks/use-computer-live";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
-import type {
-  MayComputerLiveStateDTO,
-  MayComputerPublicJournalEntryDTO,
-} from "@/lib/may/computer/constants";
+import type { MayComputerLiveStateDTO } from "@/lib/may/computer/constants";
 import { cn } from "@/lib/utils";
 
-type PanelTab = "screen" | "terminal" | "journal";
+type PanelTab = "screen" | "terminal";
 
 function formatBytesShort(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 Mo";
@@ -54,10 +50,6 @@ export function ComputerWorkspacePanel({
   variant?: "dialog" | "sidebar";
 }) {
   const [tab, setTab] = useState<PanelTab>("screen");
-  const [journal, setJournal] = useState<MayComputerPublicJournalEntryDTO[]>(
-    []
-  );
-  const [loadingJournal, setLoadingJournal] = useState(false);
 
   const {
     cancelSession,
@@ -82,27 +74,6 @@ export function ComputerWorkspacePanel({
   useEffect(() => {
     onLiveChange?.(live);
   }, [live, onLiveChange]);
-
-  const loadJournal = useCallback(async () => {
-    if (isFree) return;
-    setLoadingJournal(true);
-    try {
-      const res = await fetch(`${apiBase}/journal`, { cache: "no-store" });
-      if (!res.ok) return;
-      const data = (await res.json()) as {
-        entries?: MayComputerPublicJournalEntryDTO[];
-      };
-      setJournal(data.entries ?? []);
-    } finally {
-      setLoadingJournal(false);
-    }
-  }, [apiBase, isFree]);
-
-  useEffect(() => {
-    if (tab === "journal") {
-      void loadJournal();
-    }
-  }, [loadJournal, tab]);
 
   if (isFree) {
     return (
@@ -257,15 +228,6 @@ export function ComputerWorkspacePanel({
           <TerminalIcon className="size-3.5" />
           Terminal
         </button>
-        <button
-          className="chip cursor-pointer gap-1.5 text-xs"
-          data-active={tab === "journal" ? "true" : undefined}
-          onClick={() => setTab("journal")}
-          type="button"
-        >
-          <HistoryIcon className="size-3.5" />
-          Journal
-        </button>
       </div>
 
       {/* Contenu actif */}
@@ -278,41 +240,13 @@ export function ComputerWorkspacePanel({
             onOpenTerminalTab={() => setTab("terminal")}
             screenUrl={screenUrl}
           />
-        ) : tab === "terminal" ? (
+        ) : (
           <ComputerTerminalView
             canInteract={canInteract}
             onInput={sendInput}
             readOnly={readOnly}
             terminalTail={live?.terminalTail ?? null}
           />
-        ) : (
-          <div className="space-y-2">
-            {loadingJournal ? (
-              <div className="h-20 animate-pulse rounded-xl bg-muted/40" />
-            ) : journal.length === 0 ? (
-              <p className="surface-muted py-6 text-center text-xs text-muted-foreground">
-                Aucune action enregistrée dans le journal récent (7 jours).
-              </p>
-            ) : (
-              journal.map((entry) => (
-                <div
-                  className="rounded-xl border border-border/50 bg-card/60 px-3 py-2 text-xs"
-                  key={entry.id}
-                >
-                  <div className="flex items-center justify-between gap-2 text-[10.5px] text-muted-foreground">
-                    <span>{entry.visitedSite ?? entry.stepType}</span>
-                    <span>
-                      {new Date(entry.createdAt).toLocaleString("fr-FR", {
-                        dateStyle: "short",
-                        timeStyle: "short",
-                      })}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-foreground">{entry.summaryFr}</p>
-                </div>
-              ))
-            )}
-          </div>
         )}
       </div>
 

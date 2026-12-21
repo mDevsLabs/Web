@@ -24,6 +24,7 @@ import { SessionMessage } from "@mdevs/mai-core/session/message"
 import { SessionProjector } from "@mdevs/mai-core/session/projector"
 import { SessionExecution } from "@mdevs/mai-core/session/execution"
 import { SessionInbox } from "@mdevs/mai-core/session/inbox"
+import { SessionDoorbell } from "@mdevs/mai-core/session/doorbell"
 import { SessionInboxTable, SessionMessageTable, SessionTable } from "@mdevs/mai-core/session/sql"
 import { SessionStore } from "@mdevs/mai-core/session/store"
 import { BlobStore } from "@mdevs/mai-core/blob-store"
@@ -68,6 +69,10 @@ const execution = Layer.succeed(
         return activeSessions.delete(sessionID)
       }),
     wake: (sessionID) =>
+      Effect.sync(() => {
+        wakeCalls.push(sessionID)
+      }),
+    poke: (sessionID) =>
       Effect.sync(() => {
         wakeCalls.push(sessionID)
       }),
@@ -1041,16 +1046,19 @@ describe("Session.prompt", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* Session.Service
+      const { db } = yield* Database.Service
       const input = {
         sessionID,
         id: messageID,
         text: "Recover committed prompt",
-        resume: false,
+        resume: true,
       }
+      // The first admission rang the doorbell, but its poke was lost before execution saw it.
       const first = yield* session.prompt(input)
+      expect(yield* SessionDoorbell.peek(db, sessionID)).toBe(true)
       wakeCalls.length = 0
 
-      const retried = yield* session.prompt({ ...input, resume: true })
+      const retried = yield* session.prompt(input)
 
       expect(retried).toEqual(first)
       expect(wakeCalls).toEqual([sessionID])

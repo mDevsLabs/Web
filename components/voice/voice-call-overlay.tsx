@@ -10,6 +10,17 @@ import {
   VolumeXIcon,
   XIcon,
 } from "@mdevs/icons";
+import { type FormEvent, useState } from "react";
+import { VoiceConversationPanel } from "@/components/voice/voice-conversation-panel";
+import { VoiceOrb } from "@/components/voice/voice-orb";
+import { VoiceSettingsPanel } from "@/components/voice/voice-settings-panel";
+import { cn } from "@/lib/utils";
+import { useVoicePreferences } from "@/lib/voice/preferences";
+import {
+  useVoiceCall,
+  type VoiceStreamParams,
+  type VoiceTurnEntry,
+} from "@/lib/voice/use-voice-call";
 
 function SubtitlesSvg({ className }: { className?: string }) {
   return (
@@ -47,16 +58,41 @@ function HangUpSvg({ className }: { className?: string }) {
   );
 }
 
-import { useState } from "react";
-import { VoiceOrb } from "@/components/voice/voice-orb";
-import { VoiceSettingsPanel } from "@/components/voice/voice-settings-panel";
-import { cn } from "@/lib/utils";
-import { useVoicePreferences } from "@/lib/voice/preferences";
-import {
-  useVoiceCall,
-  type VoiceStreamParams,
-  type VoiceTurnEntry,
-} from "@/lib/voice/use-voice-call";
+function KeyboardSvg({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.85}
+      viewBox="0 0 24 24"
+    >
+      <rect height="14" rx="2.5" width="20" x="2" y="5" />
+      <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 13h.01M11 13h.01M15 13h.01M8 16h8" />
+    </svg>
+  );
+}
+
+function SendSvg({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.9}
+      viewBox="0 0 24 24"
+    >
+      <path d="m22 2-7 20-4-9-9-4Z" />
+      <path d="M22 2 11 13" />
+    </svg>
+  );
+}
 
 export type VoiceCallOverlayProps = {
   onCallEnd?: (transcript: VoiceTurnEntry[]) => Promise<void> | void;
@@ -67,8 +103,9 @@ export type VoiceCallOverlayProps = {
 };
 
 /**
- * Interface plein écran d'appel vocal temps réel (Liquid Glass thème clair).
- * Conçue pour être chargée dynamiquement avec `ssr: false` depuis mAI Chat et May.
+ * Interface plein écran d'appel vocal temps réel (zéro WebGPU).
+ * Affiche l'aura centrale réactive et la conversation intégrale en bulles
+ * scrollables, isolée du fil écrit actif.
  */
 export function VoiceCallOverlay({
   open,
@@ -79,6 +116,8 @@ export function VoiceCallOverlay({
 }: VoiceCallOverlayProps) {
   const { preferences } = useVoicePreferences();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [textOpen, setTextOpen] = useState(false);
+  const [textDraft, setTextDraft] = useState("");
 
   const voice = useVoiceCall({
     onCallEnd,
@@ -96,28 +135,15 @@ export function VoiceCallOverlay({
     onClose();
   };
 
-  const engineBadge = (() => {
-    if (
-      preferences.engine === "browser" ||
-      voice.ttsStatus.status === "browser"
-    ) {
-      return "Voix système";
+  const handleSendText = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const cleaned = textDraft.trim();
+    if (!cleaned) {
+      return;
     }
-    if (voice.ttsStatus.status === "loading") {
-      return voice.ttsStatus.progress
-        ? `Chargement voix ${voice.ttsStatus.progress}%`
-        : "Chargement voix locale…";
-    }
-    if (voice.ttsStatus.status === "ready") {
-      return voice.ttsStatus.device === "webgpu"
-        ? "Kokoro · WebGPU"
-        : "Kokoro · WASM";
-    }
-    if (voice.ttsStatus.status === "error") {
-      return "Secours système";
-    }
-    return "Voix locale";
-  })();
+    voice.sendTextMessage(cleaned);
+    setTextDraft("");
+  };
 
   return (
     <div
@@ -128,15 +154,13 @@ export function VoiceCallOverlay({
     >
       {/* En-tête translucide */}
       <header className="flex items-center justify-between px-5 py-4 sm:px-8">
-        <div className="flex items-center gap-3">
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight text-slate-900">
-              Appel vocal · {title}
-            </span>
-            <span className="text-[11px] font-medium text-slate-500">
-              {engineBadge}
-            </span>
-          </div>
+        <div className="flex flex-col">
+          <span className="text-sm font-semibold tracking-tight text-slate-900">
+            Appel vocal · {title}
+          </span>
+          <span className="text-[11px] font-medium text-slate-500">
+            mAI Voice · {voice.activeVoiceLabel}
+          </span>
         </div>
 
         <button
@@ -153,8 +177,8 @@ export function VoiceCallOverlay({
         </button>
       </header>
 
-      {/* Centre : Orbe fluide + sous-titres 3 lignes */}
-      <main className="relative flex flex-1 flex-col items-center justify-center gap-8 px-6">
+      {/* Centre : Aura liquide + conversation scrollable en bulles */}
+      <main className="relative flex flex-1 flex-col items-center justify-center gap-6 overflow-hidden px-4 sm:px-6">
         <VoiceOrb
           onClick={() => {
             if (
@@ -171,29 +195,25 @@ export function VoiceCallOverlay({
         />
 
         {voice.errorMessage ? (
-          <div className="max-w-md rounded-2xl border border-warning/40 bg-white/75 px-4 py-2.5 text-center text-xs font-medium text-slate-700 shadow-xs backdrop-blur-xl">
+          <div className="max-w-md rounded-2xl border border-warning/40 bg-white/80 px-4 py-2.5 text-center text-xs font-medium text-slate-700 shadow-xs backdrop-blur-xl">
             {voice.errorMessage}
           </div>
         ) : null}
 
         {voice.showSubtitles ? (
-          <div className="w-full max-w-xl rounded-2xl border border-white/70 bg-white/60 px-5 py-3.5 text-center shadow-sm backdrop-blur-xl">
-            <p className="line-clamp-1 min-h-[1.25rem] text-xs font-medium text-slate-500">
-              {voice.userSubtitle || "Parlez naturellement…"}
-            </p>
-            <p className="mt-1.5 line-clamp-3 min-h-[1.5rem] text-sm font-medium leading-relaxed text-slate-900">
-              {voice.aiSubtitle ||
-                (voice.callState === "thinking" ? "Réflexion en cours…" : "")}
-            </p>
-          </div>
+          <VoiceConversationPanel
+            isThinking={voice.callState === "thinking"}
+            liveUserText={voice.liveUserText}
+            messages={voice.transcript}
+          />
         ) : null}
 
-        {/* Tiroir rapide Paramètres Voix pendant le lancement ou l'appel */}
+        {/* Tiroir rapide Paramètres mAI Voice */}
         {settingsOpen ? (
-          <aside className="absolute right-4 top-2 z-20 max-h-[68vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl border border-white/80 bg-white/85 p-5 shadow-xl backdrop-blur-2xl sm:right-8">
+          <aside className="absolute right-4 top-2 z-20 max-h-[68vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl border border-white/80 bg-white/88 p-5 shadow-xl backdrop-blur-2xl sm:right-8">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-slate-900">
-                Paramètres Voix
+                Paramètres mAI Voice
               </h2>
               <button
                 aria-label="Fermer les réglages vocaux"
@@ -209,16 +229,70 @@ export function VoiceCallOverlay({
         ) : null}
       </main>
 
-      {/* Barre flottante de contrôles essentiels */}
-      <footer className="flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-4">
-        <div className="flex items-center gap-2 rounded-full border border-white/80 bg-white/70 p-2 shadow-lg backdrop-blur-2xl sm:gap-3">
+      {/* Barre flottante de saisie texte + contrôles */}
+      <footer className="flex flex-col items-center gap-3 px-4 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] pt-3">
+        {textOpen ? (
+          <form
+            aria-label="Envoyer un message texte en mode vocal"
+            className="flex w-full max-w-lg items-center gap-2 rounded-full border border-white/80 bg-white/85 p-1.5 pl-4 shadow-lg backdrop-blur-2xl"
+            onSubmit={handleSendText}
+          >
+            <input
+              aria-label="Message texte pour réponse vocale"
+              autoFocus
+              className="min-w-0 flex-1 rounded-full bg-transparent text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              onChange={(event) => setTextDraft(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  setTextOpen(false);
+                }
+              }}
+              placeholder="Écrivez un message… l'IA vous répondra à voix haute"
+              type="text"
+              value={textDraft}
+            />
+            <button
+              aria-label="Envoyer le message texte"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-900 text-white transition-all hover:bg-slate-800 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+              disabled={!textDraft.trim()}
+              title="Envoyer"
+              type="submit"
+            >
+              <SendSvg className="size-4" />
+            </button>
+          </form>
+        ) : null}
+
+        <div className="flex items-center gap-2 rounded-full border border-white/80 bg-white/75 p-2 shadow-lg backdrop-blur-2xl sm:gap-3">
+          <button
+            aria-expanded={textOpen}
+            aria-label={
+              textOpen ? "Masquer la saisie texte" : "Envoyer un message texte"
+            }
+            className={cn(
+              "flex size-12 items-center justify-center rounded-full transition-all active:scale-95",
+              textOpen
+                ? "bg-slate-900 text-white"
+                : "bg-white/85 text-slate-800 hover:bg-white"
+            )}
+            onClick={() => setTextOpen((prev) => !prev)}
+            title={
+              textOpen
+                ? "Masquer la saisie texte"
+                : "Écrire un message (réponse vocale)"
+            }
+            type="button"
+          >
+            <KeyboardSvg className="size-5" />
+          </button>
+
           <button
             aria-label={voice.micMuted ? "Activer le micro" : "Couper le micro"}
             className={cn(
               "flex size-12 items-center justify-center rounded-full transition-all active:scale-95",
               voice.micMuted
                 ? "bg-slate-900 text-white"
-                : "bg-white/80 text-slate-800 hover:bg-white"
+                : "bg-white/85 text-slate-800 hover:bg-white"
             )}
             onClick={voice.toggleMicMute}
             title={voice.micMuted ? "Activer le micro" : "Couper le micro"}
@@ -237,7 +311,7 @@ export function VoiceCallOverlay({
               "flex size-12 items-center justify-center rounded-full transition-all active:scale-95",
               voice.paused
                 ? "bg-warning text-white"
-                : "bg-white/80 text-slate-800 hover:bg-white"
+                : "bg-white/85 text-slate-800 hover:bg-white"
             )}
             onClick={voice.togglePause}
             title={voice.paused ? "Reprendre l'appel" : "Mettre en pause"}
@@ -254,13 +328,13 @@ export function VoiceCallOverlay({
             aria-label={
               voice.aiMuted
                 ? "Activer la voix de l'IA"
-                : "Couper la voix de l'IA (sous-titres seuls)"
+                : "Couper la voix de l'IA (bulles seules)"
             }
             className={cn(
               "flex size-12 items-center justify-center rounded-full transition-all active:scale-95",
               voice.aiMuted
                 ? "bg-slate-900 text-white"
-                : "bg-white/80 text-slate-800 hover:bg-white"
+                : "bg-white/85 text-slate-800 hover:bg-white"
             )}
             onClick={voice.toggleAiMute}
             title={
@@ -280,8 +354,8 @@ export function VoiceCallOverlay({
           <button
             aria-label={
               voice.showSubtitles
-                ? "Masquer les sous-titres"
-                : "Afficher les sous-titres"
+                ? "Masquer la conversation"
+                : "Afficher la conversation"
             }
             className={cn(
               "flex size-12 items-center justify-center rounded-full transition-all active:scale-95",
@@ -292,8 +366,8 @@ export function VoiceCallOverlay({
             onClick={() => voice.setShowSubtitles((prev) => !prev)}
             title={
               voice.showSubtitles
-                ? "Masquer les sous-titres"
-                : "Afficher les sous-titres"
+                ? "Masquer la conversation"
+                : "Afficher la conversation"
             }
             type="button"
           >

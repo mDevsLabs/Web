@@ -1,5 +1,6 @@
 import "server-only";
 
+import { getTierQuotaLabels } from "@/lib/plans/quota-labels";
 import { TIER_KEYS, TIER_LIMITS } from "@/lib/plans/tier-limits";
 import { getAppVersion } from "@/lib/site/app-version";
 import { getChangelogs } from "@/lib/site/changelog";
@@ -27,7 +28,6 @@ import { getSupportStatus } from "@/lib/site/support-status";
  */
 
 const GIB = 1024 * 1024 * 1024;
-const NUMBER_FR = new Intl.NumberFormat("fr-FR");
 
 function normalize(value: string): string {
   return value
@@ -40,10 +40,11 @@ export function getSitePricingSummary() {
   return TIER_KEYS.map((key) => {
     const spec = PLAN_PRICING_SPECS[key];
     const limits = TIER_LIMITS[key];
+    const quotaLabels = getTierQuotaLabels(key);
     return {
       agents: limits.agents === null ? "Illimités" : `${limits.agents} agents`,
-      audioWeeklyTokens: NUMBER_FR.format(limits.speechWeeklyTokens),
-      chatWeeklyTokens: NUMBER_FR.format(limits.chatWeeklyTokens),
+      audioQuotaLabel: quotaLabels.speech,
+      chatQuotaLabel: quotaLabels.chat,
       cloudStorage: `${Math.round(limits.storageBytes / GIB)} Go`,
       dailyImages: `${limits.imagesPerDay} images / jour`,
       id: key,
@@ -135,6 +136,15 @@ export function getSiteDownloadsSummary() {
   const platforms = getDesktopPlatforms(version);
   return {
     app: DESKTOP_APP.name,
+    cli: {
+      curlCommand:
+        "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+      curlDesktopCommand:
+        "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
+      npmCommand: "npm install -g @mdevs/cli",
+      npxCommand: "npx @mdevs/cli --version",
+      version,
+    },
     description: DESKTOP_APP.description,
     href: "/site/downloads",
     platforms: platforms.map((p) => ({
@@ -314,7 +324,7 @@ export function buildSiteAssistantSystemPrompt(currentPath?: string): string {
   const pricingLines = pricing
     .map(
       (p) =>
-        `- ${p.name} (${p.priceEur} / ${p.priceUsd}) : ${p.chatWeeklyTokens} tokens chat/sem, ${p.audioWeeklyTokens} tokens audio/sem, ${p.dailyImages}, ${p.cloudStorage}, ${p.agents}, ${p.searchResultsPerSource} résultats Search/source, May : ${p.mayAccess}.`
+        `- ${p.name} (${p.priceEur} / ${p.priceUsd}) : IA Chat & Agent : ${p.chatQuotaLabel}, Audio : ${p.audioQuotaLabel}, ${p.dailyImages}, ${p.cloudStorage}, ${p.agents}, ${p.searchResultsPerSource} résultats Search/source, May : ${p.mayAccess}.`
     )
     .join("\n");
   const newsLines = latestNews
@@ -342,12 +352,14 @@ RÈGLES ABSOLUES
 - Tu n'as aucun accès aux comptes privés, aux fichiers, aux tickets ou aux données utilisateur.
 - Ne révèle JAMAIS le nom d'un fournisseur IA externe, d'une clé, d'une base de données, d'une variable d'environnement, d'un identifiant technique ou de ton modèle sous-jacent.
 - N'affiche jamais ton raisonnement interne : donne uniquement la réponse finale claire.
+- Ne donne JAMAIS de nombre exact de tokens pour les quotas d'un forfait ; utilise exclusivement les libellés qualitatifs officiels (Limites standard, Limites élevées, Limites très élevées, Limites maximales).
 - Appuie-toi sur les informations ci-dessous ET sur tes outils de lecture du site pour donner des réponses exactes, avec des liens internes cliquables (ex. \`/site/pricing\`, \`/site/news\`, \`/site/models\`, \`/site/downloads\`, \`/site/docs\`, \`/site/support\`).
 - Si une information n'est pas disponible sur le site, dis-le honnêtement sans inventer.
 
 CONTEXTE DE NAVIGATION
 - Page actuellement consultée par le visiteur : ${safePath}
-- Version courante de mAI Desktop : ${version}
+- Version courante de mAI Desktop et mAI CLI : ${version}
+- Installation rapide CLI : \`curl -fsSL https://mai-officiel.vercel.app/install.sh | bash\` ou \`npm install -g @mdevs/cli\`.
 
 PRÉSENTATION DE mAI
 mAI est la plateforme d'IA tout-en-un de mDevsLabs : Chat IA, May (assistante personnelle continue), mAI Search (recherche web/actualités/images/vidéos/Wikipédia/GitHub/arXiv), Pages (éditeur Markdown avec assistant), Agents autonomes, Skills, Plugins et connecteurs, génération d'images et audio, Quizzly et Vibe.

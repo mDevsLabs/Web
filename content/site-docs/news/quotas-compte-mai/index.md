@@ -10,11 +10,11 @@ Cette intégration centralise la gestion de profil, le suivi d'utilisation des m
 
 ## Fonctionnement du suivi des quotas mAI
 
-Chaque requête adressée aux modèles **mAI** mobilise un volume de *tokens*. Afin de garantir une répartition équitable des ressources d'inférence, un système de **quotas hebdomadaires** est appliqué.
+Chaque requête adressée aux modèles **mAI** s'impute sur votre capacité hebdomadaire. Afin de garantir une répartition équitable des ressources d'inférence, un système de **quotas hebdomadaires** est appliqué.
 
 Depuis le tableau de bord, vous pouvez suivre en temps réel :
 
-- **Le volume de tokens consommés** par rapport au plafond hebdomadaire alloué.
+- **Votre niveau de consommation** affiché en pourcentage du forfait.
 - **Le taux d'utilisation** du quota, représenté par un indicateur visuel de progression.
 - **La date et l'heure de réinitialisation**, indiquant le moment précis du renouvellement du quota.
 - **Le forfait associé** (Free, Plus, Pro ou Max).
@@ -33,7 +33,7 @@ Le **Compte mAI** constitue le point d'accès centralisé entre **mAI** et l'ens
 - **Identifiant visuel** : Génération automatique des initiales de profil.
 
 ### Gestion des forfaits
-- **Suivi d'utilisation** : Visualisation claire de la consommation de tokens (consommés / maximum).
+- **Suivi d'utilisation** : Visualisation claire de la progression de votre quota hebdomadaire.
 - **Mise à niveau** : Activation de codes d'évolution (*Plus*, *Pro* ou *Max*) pour étendre instantanément les capacités de traitement.
 
 ### Outils et accès développeur
@@ -42,18 +42,18 @@ Le **Compte mAI** constitue le point d'accès centralisé entre **mAI** et l'ens
 
 ---
 
-## Plafonds hebdomadaires par forfait
+## Niveaux d'utilisation par forfait
 
-La grille ci-dessous détaille le volume hebdomadaire de tokens (entrée et sortie confondues) attribué par niveau :
+La grille ci-dessous présente le palier hebdomadaire attribué par niveau :
 
-*Remarque : Aucune limitation restrictive de débit par minute (RPM/TPM) n'est imposée. Seul le volume total hebdomadaire de tokens fait l'objet d'un décompte.*
+*Remarque : Aucune limitation restrictive de débit par minute (RPM/TPM) n'est imposée. Le suivi porte sur votre capacité hebdomadaire globale.*
 
-| Forfait | Plafond de tokens / semaine |
+| Forfait | Capacité hebdomadaire IA |
 |---|---|
-| **Community / Free** | 2 000 000 |
-| **Plus** | 5 000 000 |
-| **Pro** | 10 000 000 |
-| **Max** | 20 000 000 |
+| **Community / Free** | Limites standard |
+| **Plus** | Limites élevées |
+| **Pro** | Limites très élevées |
+| **Max** | Limites maximales |
 
 *En cas d'atteinte du plafond alloué, l'accès aux modèles est suspendu jusqu'à la réinitialisation hebdomadaire suivante.*
 

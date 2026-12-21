@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ArrowUpIcon,
-  MessageSquareIcon,
-  PaperclipIcon,
-  PinIcon,
-  PlusIcon,
-  XIcon,
-} from "@mdevs/icons";
-import { Button, Input, Spinner, Textarea } from "@mdevs/ui";
+import { Button } from "@mdevs/ui";
 import { useRouter } from "next/navigation";
 import {
   type ChangeEvent,
@@ -20,20 +12,24 @@ import {
 } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
-import { MessageResponse } from "@/components/ai-elements/message";
-import { Shimmer } from "@/components/ai-elements/shimmer";
-import { StopIcon } from "@/components/chat/icons";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
-import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
-import {
-  computeMessageGroupPosition,
-  formatCenteredTimestamp,
-  MessageBubble,
-  shouldShowCenteredTimestamp,
-  shouldShowMessageTail,
-} from "@/components/common/message-bubble";
 import { MayAvatar } from "@/components/may/may-avatar";
+import {
+  CoachComposerForm,
+  CoachMissesPanel,
+} from "@/components/quizzly/coach-composer";
+import { CoachHistorySidebar } from "@/components/quizzly/coach-history-sidebar";
+import { CoachMessageList } from "@/components/quizzly/coach-message-list";
+import {
+  type CoachDonnees,
+  type ConversationListe,
+  type Fil,
+  type Intention,
+  MESSAGES_MAX,
+  type MessageFil,
+  TYPES_IMAGES_ACCEPTES,
+} from "@/components/quizzly/coach-parts";
 import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { chatModels, DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import {
@@ -44,7 +40,6 @@ import { extractApiErrorMessage } from "@/lib/api/client-error";
 import { apiEndpoints } from "@/lib/client/api-endpoints";
 import {
   COACH_ATTACHMENTS_MAX,
-  COACH_IMAGE_CONTENT_TYPES,
   COACH_IMAGES_NON_SUPPORTEES,
   type CoachAttachment,
 } from "@/lib/quizzly/coach";
@@ -53,30 +48,14 @@ import {
   COACH_DONNEES_URL,
   ENTETE_CONVERSATION_COACH,
 } from "@/lib/quizzly/coach-paths";
-import {
-  markdownConversation,
-  markdownMessage,
-  nomFichierCoach,
-  partagerTexte,
-  telechargerMarkdown,
-} from "@/lib/quizzly/coach-share";
+import { partagerTexte } from "@/lib/quizzly/coach-share";
 import { playClickSound, playCorrectSound } from "@/lib/quizzly/sound-effects";
-import { cn, fetcher } from "@/lib/utils";
+import { fetcher } from "@/lib/utils";
 
-import {
-  type CoachDonnees,
-  CoachEmptyState,
-  type ConversationListe,
-  type Fil,
-  type Intention,
-  MESSAGES_MAX,
-  MenuActions,
-  MenuMessageEleve,
-  MenuMessageIa,
-  type MessageFil,
-  TYPES_IMAGES_ACCEPTES,
-} from "./coach-parts";
-
+/**
+ * Interface principale du coach Quizzly : coordonne les données SWR, le
+ * streaming SSE et l'upload d'images avec les sous-composants `coach-*.tsx`.
+ */
 export function CoachQuizzly({
   conversationId,
   questionId,
@@ -147,8 +126,7 @@ export function CoachQuizzly({
     toast.error(COACH_IMAGES_NON_SUPPORTEES);
   }, [hasStrictCaps, piecesJointes.length, supporteImages]);
 
-  // Effacer l'épilogue dès que le message persisté est présent dans le fil SWR
-  // ou si l'élève change de conversation : empêche tout doublon d'affichage.
+  // Effacer l'épilogue dès que le message persisté est présent dans le fil SWR.
   useEffect(() => {
     if (!epilogue) {
       return;
@@ -343,13 +321,14 @@ export function CoachQuizzly({
             error?: string;
             message?: string;
           } | null;
-          const errMessage = formatUserFacingAiError({
-            code: corps?.code,
-            error: corps?.error,
-            message: corps?.message,
-            status: reponse.status,
-          });
-          throw new Error(errMessage);
+          throw new Error(
+            formatUserFacingAiError({
+              code: corps?.code,
+              error: corps?.error,
+              message: corps?.message,
+              status: reponse.status,
+            })
+          );
         }
         const identifiant = reponse.headers.get(ENTETE_CONVERSATION_COACH);
         const reader = reponse.body?.getReader();
@@ -522,7 +501,7 @@ export function CoachQuizzly({
 
   if (donnees.isLoading || liste.isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 gap-3 text-muted-foreground">
+      <div className="flex flex-col items-center justify-center gap-3 p-12 text-muted-foreground">
         <MayAvatar
           alt="May"
           mood="coucou"
@@ -536,7 +515,7 @@ export function CoachQuizzly({
 
   if (donnees.error || !donnees.data) {
     return (
-      <p className="p-8 text-sm text-destructive text-center">
+      <p className="p-8 text-center text-sm text-destructive">
         May n'a pas pu être chargée.
       </p>
     );
@@ -579,168 +558,36 @@ export function CoachQuizzly({
 
   return (
     <section className="flex h-full min-h-0 flex-col bg-background text-foreground md:flex-row">
-      {/* Volet Historique gauche */}
-      <aside
-        className={cn(
-          "flex max-h-72 shrink-0 flex-col gap-3 overflow-auto border-b border-border bg-card p-4 md:max-h-none md:w-72 md:border-r md:border-b-0",
-          historiqueOuvert ? "flex" : "hidden md:flex"
-        )}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-medium text-foreground">Historique</h2>
-          <Button
-            className="rounded-xl bg-q-level px-3 text-xs font-medium text-q-on hover:opacity-90"
-            onClick={() => {
-              playClickSound();
-              setMontrerErreurs(false);
-              setMessage(null);
-              setEpilogue(null);
-              setPiecesJointes([]);
-              router.replace("/quizzly/coach", { scroll: false });
-            }}
-            size="sm"
-            type="button"
-            variant="solid"
-          >
-            <PlusIcon className="size-3.5" />
-            Nouveau
-          </Button>
-        </div>
+      <CoachHistorySidebar
+        conversationId={conversationId}
+        conversations={conversations}
+        historiqueOuvert={historiqueOuvert}
+        onNewConversation={() => {
+          setMontrerErreurs(false);
+          setMessage(null);
+          setEpilogue(null);
+          setPiecesJointes([]);
+          router.replace("/quizzly/coach", { scroll: false });
+        }}
+        onPatchConversation={patchConversation}
+        onSelectConversation={(id) => {
+          setHistoriqueOuvert(false);
+          setMontrerErreurs(false);
+          setEpilogue(null);
+          router.replace(
+            `/quizzly/coach?conversation=${encodeURIComponent(id)}`,
+            {
+              scroll: false,
+            }
+          );
+        }}
+        onSetMessage={setMessage}
+        onSetRenommage={setRenommage}
+        onShare={partager}
+        renommage={renommage}
+      />
 
-        {conversations.length === 0 ? (
-          <p className="py-4 text-center text-xs text-muted-foreground">
-            Les conversations apparaîtront ici.
-          </p>
-        ) : (
-          <ul className="flex flex-col gap-1.5">
-            {conversations.map((conversation) => {
-              const actif = conversation.id === conversationId;
-              const edition =
-                renommage?.kind === "conversation" &&
-                renommage.id === conversation.id;
-              return (
-                <li
-                  className={cn(
-                    "group flex items-center gap-2 rounded-2xl border px-3 py-2 text-sm transition-all",
-                    actif
-                      ? "border-q-level/60 bg-q-level/10 font-semibold text-foreground shadow-xs"
-                      : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-                  )}
-                  key={conversation.id}
-                >
-                  <MessageSquareIcon
-                    className={cn(
-                      "size-4 shrink-0",
-                      actif ? "text-q-level" : "text-muted-foreground"
-                    )}
-                  />
-                  {edition ? (
-                    <form
-                      className="flex min-w-0 flex-1 flex-col gap-1"
-                      onSubmit={(evenement) => {
-                        evenement.preventDefault();
-                        void patchConversation(conversation.id, {
-                          title: renommage.text,
-                        });
-                      }}
-                    >
-                      <Input
-                        className="h-8 bg-background text-xs text-foreground"
-                        maxLength={80}
-                        onChange={(evenement) =>
-                          setRenommage({
-                            id: conversation.id,
-                            kind: "conversation",
-                            text: evenement.target.value,
-                          })
-                        }
-                        value={renommage.text}
-                      />
-                      <Button
-                        className="h-7 rounded-lg bg-q-level px-2 text-xs font-medium text-q-on"
-                        size="sm"
-                        type="submit"
-                        variant="solid"
-                      >
-                        Enregistrer
-                      </Button>
-                    </form>
-                  ) : (
-                    <button
-                      className="min-w-0 flex-1 truncate text-left text-xs"
-                      onClick={() => {
-                        playClickSound();
-                        setHistoriqueOuvert(false);
-                        setMontrerErreurs(false);
-                        setEpilogue(null);
-                        router.replace(
-                          `/quizzly/coach?conversation=${encodeURIComponent(conversation.id)}`,
-                          { scroll: false }
-                        );
-                      }}
-                      type="button"
-                    >
-                      {conversation.pinned ? (
-                        <PinIcon className="mr-1 inline size-3 text-warning" />
-                      ) : null}
-                      {conversation.title}
-                    </button>
-                  )}
-                  <MenuActions
-                    epingle={conversation.pinned}
-                    onEpingler={() => {
-                      void patchConversation(conversation.id, {
-                        pinned: !conversation.pinned,
-                      });
-                    }}
-                    onExporter={() => {
-                      void (async () => {
-                        const charge = (await fetcher(
-                          `${COACH_CONVERSATIONS_URL}/${conversation.id}`
-                        )) as Fil;
-                        telechargerMarkdown(
-                          nomFichierCoach(charge.conversation.title),
-                          markdownConversation(
-                            charge.conversation.title,
-                            charge.messages
-                          )
-                        );
-                      })().catch(() => {
-                        setMessage("L'export a échoué.");
-                      });
-                    }}
-                    onPartager={() => {
-                      void (async () => {
-                        const charge = (await fetcher(
-                          `${COACH_CONVERSATIONS_URL}/${conversation.id}`
-                        )) as Fil;
-                        await partager(
-                          charge.conversation.title,
-                          markdownConversation(
-                            charge.conversation.title,
-                            charge.messages
-                          )
-                        );
-                      })();
-                    }}
-                    onRenommer={() =>
-                      setRenommage({
-                        id: conversation.id,
-                        kind: "conversation",
-                        text: conversation.title,
-                      })
-                    }
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </aside>
-
-      {/* Zone de discussion principale */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-background text-foreground">
-        {/* En-tête */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-5 py-3">
           <div className="flex items-center gap-2">
             <Button
@@ -775,281 +622,62 @@ export function CoachQuizzly({
           </div>
         </header>
 
-        {/* Corps des messages ou Écran d'accueil de May */}
-        <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-x-hidden overflow-y-auto bg-background p-4 sm:p-6">
-          {epingles.length > 0 ? (
-            <div className="mb-3 flex flex-col gap-1 rounded-2xl border border-warning/30 bg-warning/10 px-4 py-2.5 text-xs">
-              {epingles.map((entree) => (
-                <p
-                  className="truncate font-medium text-foreground"
-                  key={entree.id}
-                >
-                  <PinIcon className="mr-1.5 inline size-3 text-warning" />
-                  {entree.text}
-                </p>
-              ))}
-            </div>
-          ) : null}
+        <CoachMessageList
+          affiches={affiches}
+          basRef={bas}
+          courant={courant}
+          demander={demander}
+          epingles={epingles}
+          onCopyText={copierTexte}
+          onPatchMessage={patchMessage}
+          onSetMontrerErreurs={setMontrerErreurs}
+          onSetRenommage={setRenommage}
+          onShare={partager}
+          renommage={renommage}
+          sheetId={sheetId}
+          sheetTitle={sheetTitle}
+        />
 
-          {/* État d'accueil si conversation vide */}
-          {affiches.length === 0 && courant === null ? (
-            <CoachEmptyState
-              demander={demander}
-              setMontrerErreurs={setMontrerErreurs}
-              sheetId={sheetId}
-              sheetTitle={sheetTitle}
-            />
-          ) : null}
-
-          {/* Liste des bulles de messages */}
-          {(() => {
-            const groupable = affiches.map((item) => ({
-              authorKey: item.role,
-              createdAt: item.createdAt || null,
-            }));
-            return affiches.map((bulle, index) => {
-              const isUser = bulle.role === "user";
-              const prevBulle = index > 0 ? affiches[index - 1] : null;
-              const showTimestamp = shouldShowCenteredTimestamp(
-                prevBulle?.createdAt || null,
-                bulle.createdAt || null
-              );
-              const groupPosition = computeMessageGroupPosition(
-                groupable,
-                index
-              );
-              const showTail = shouldShowMessageTail(groupPosition);
-              const showAvatar = !isUser && showTail && courant === null;
-              const edition =
-                renommage?.kind === "message" && renommage.id === bulle.id;
-              const imagesBulle = bulle.attachments ?? [];
-
-              return (
-                <div className={showTail ? "mb-2" : "mb-0.5"} key={bulle.id}>
-                  {showTimestamp ? (
-                    <div className="flex justify-center pt-3 pb-2">
-                      <span className="text-[11px] font-medium text-muted-foreground">
-                        {formatCenteredTimestamp(bulle.createdAt)}
-                      </span>
-                    </div>
-                  ) : null}
-                  <div
-                    className={cn(
-                      "flex items-end gap-2",
-                      isUser
-                        ? "justify-end animate-[fade-up_0.25s_cubic-bezier(0.22,1,0.36,1)]"
-                        : "justify-start message-fade-in"
-                    )}
-                  >
-                    {isUser ? null : (
-                      <div className="flex size-7 shrink-0 items-end justify-center pb-0.5">
-                        {showAvatar ? (
-                          <MayAvatar
-                            alt="May"
-                            mood={sheetId || sheetTitle ? "idee" : undefined}
-                            variant="message"
-                          />
-                        ) : null}
-                      </div>
-                    )}
-                    <MessageBubble
-                      className="flex max-w-[82%] flex-col gap-2 px-3.5 py-2.5 text-sm shadow-xs"
-                      direction={isUser ? "outgoing" : "incoming"}
-                      position={groupPosition}
-                    >
-                      {imagesBulle.length > 0 ? (
-                        <div className="flex flex-wrap gap-2">
-                          {imagesBulle.map((piece) => (
-                            <a
-                              className="block overflow-hidden rounded-xl border border-border/40 bg-background/10"
-                              href={piece.url}
-                              key={`${bulle.id}-${piece.url}`}
-                              rel="noreferrer"
-                              target="_blank"
-                            >
-                              <img
-                                alt={piece.name}
-                                className="max-h-48 max-w-56 object-cover"
-                                src={piece.url}
-                              />
-                            </a>
-                          ))}
-                        </div>
-                      ) : null}
-                      {edition ? (
-                        <form
-                          className="flex flex-col gap-2"
-                          onSubmit={(evenement) => {
-                            evenement.preventDefault();
-                            void patchMessage(bulle.id, {
-                              text: renommage.text,
-                            });
-                          }}
-                        >
-                          <textarea
-                            className="field-input min-h-20 bg-background text-xs text-foreground"
-                            maxLength={isUser ? 2000 : 8000}
-                            onChange={(evenement) =>
-                              setRenommage({
-                                id: bulle.id,
-                                kind: "message",
-                                text: evenement.target.value,
-                              })
-                            }
-                            value={renommage.text}
-                          />
-                          <button
-                            className="rounded-xl bg-background px-3 py-1 text-xs font-bold text-foreground"
-                            type="submit"
-                          >
-                            Enregistrer
-                          </button>
-                        </form>
-                      ) : isUser ? (
-                        <p className="whitespace-pre-wrap leading-relaxed">
-                          {bulle.text}
-                        </p>
-                      ) : (
-                        <MessageResponse className="text-sm leading-relaxed">
-                          {bulle.text}
-                        </MessageResponse>
-                      )}
-                      {bulle.id === "epilogue" ? null : isUser ? (
-                        <MenuMessageEleve
-                          onCopier={() => {
-                            void copierTexte(bulle.text);
-                          }}
-                          onModifier={() =>
-                            setRenommage({
-                              id: bulle.id,
-                              kind: "message",
-                              text: bulle.text,
-                            })
-                          }
-                        />
-                      ) : (
-                        <MenuMessageIa
-                          onCopier={() => {
-                            void copierTexte(bulle.text);
-                          }}
-                          onExporter={() => {
-                            telechargerMarkdown(
-                              nomFichierCoach("may"),
-                              markdownMessage(bulle)
-                            );
-                          }}
-                          onModifier={() =>
-                            setRenommage({
-                              id: bulle.id,
-                              kind: "message",
-                              text: bulle.text,
-                            })
-                          }
-                          onPartager={() => {
-                            void partager("May", bulle.text);
-                          }}
-                        />
-                      )}
-                    </MessageBubble>
-                  </div>
-                </div>
-              );
-            });
-          })()}
-
-          {courant === null ? null : (
-            <div className="mb-2 flex items-end justify-start gap-2 message-fade-in">
-              <div className="flex size-7 shrink-0 items-end justify-center pb-0.5">
-                <MayAvatar
-                  alt="May"
-                  mood="recherche"
-                  state={courant.trim() ? "streaming" : "thinking"}
-                  variant="message"
-                />
-              </div>
-              <MessageBubble
-                className="max-w-[82%] px-3.5 py-2.5 text-sm shadow-xs"
-                direction="incoming"
-                position="single"
-              >
-                {courant.trim() ? (
-                  <MessageResponse className="text-sm leading-relaxed">
-                    {courant}
-                  </MessageResponse>
-                ) : (
-                  <div className="flex items-center gap-2 text-[13px] leading-[1.65]">
-                    <Shimmer
-                      as="span"
-                      className="font-medium whitespace-normal break-words"
-                      duration={1}
-                    >
-                      Réflexion
-                    </Shimmer>
-                  </div>
-                )}
-              </MessageBubble>
-            </div>
-          )}
-          <div ref={bas} />
-        </div>
-
-        {/* Sélecteur d'erreurs si mode explain activé */}
         {montrerErreurs ? (
-          <div className="border-t border-border bg-muted/40 p-4">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-foreground">
-                Choisis une question à analyser :
-              </span>
-              <button
-                className="text-xs text-muted-foreground hover:text-foreground"
-                onClick={() => setMontrerErreurs(false)}
-                type="button"
-              >
-                Fermer
-              </button>
-            </div>
-            {donnees.data.misses.length === 0 ? (
-              <p className="text-xs text-muted-foreground">
-                Fais un quiz pour que je puisse analyser tes erreurs.
-              </p>
-            ) : (
-              <ul className="flex max-h-40 flex-col gap-2 overflow-auto">
-                {donnees.data.misses.map((erreur) => (
-                  <li key={`${erreur.quizId}:${erreur.questionId}`}>
-                    <button
-                      className="flex w-full flex-col gap-1 rounded-2xl border border-border bg-card p-2.5 text-left transition-all hover:border-q-level/60 hover:bg-q-level/10"
-                      disabled={enCours}
-                      onClick={() => {
-                        setMontrerErreurs(false);
-                        void demander({
-                          intent: "explain",
-                          questionId: erreur.questionId,
-                          quizId: erreur.quizId,
-                        });
-                      }}
-                      type="button"
-                    >
-                      <span className="text-[10px] font-bold text-q-level">
-                        {[erreur.subjectLabel, erreur.quizTitle]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
-                      <span className="text-xs font-medium text-foreground">
-                        {erreur.question}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <CoachMissesPanel
+            enCours={enCours}
+            misses={donnees.data.misses}
+            onClose={() => setMontrerErreurs(false)}
+            onExplain={(targetQuizId, targetQuestionId) => {
+              setMontrerErreurs(false);
+              void demander({
+                intent: "explain",
+                questionId: targetQuestionId,
+                quizId: targetQuizId,
+              });
+            }}
+          />
         ) : null}
 
-        {/* Barre de saisie inférieure avec support pièces jointes images */}
-        <form
-          className="border-t border-border bg-card p-3 sm:p-4"
-          onSubmit={(evenement) => {
-            evenement.preventDefault();
+        <CoachComposerForm
+          brouillon={brouillon}
+          complet={complet}
+          courant={courant}
+          enCours={enCours}
+          envoiFichier={envoiFichier}
+          fileInputRef={fileInputRef}
+          hasStrictCaps={hasStrictCaps}
+          message={message}
+          onFileChange={handleFileChange}
+          onPaste={handlePaste}
+          onRemoveAttachment={(idx) =>
+            setPiecesJointes((actuelles) =>
+              actuelles.filter((_, index) => index !== idx)
+            )
+          }
+          onSetBrouillon={setBrouillon}
+          onSetMessage={setMessage}
+          onStop={() => {
+            abandon.current?.abort();
+            setCourant(null);
+            setEnCours(false);
+          }}
+          onSubmit={() => {
             const text = brouillon.trim();
             if (
               (!text && piecesJointes.length === 0) ||
@@ -1074,164 +702,10 @@ export function CoachQuizzly({
               text: text || undefined,
             });
           }}
-        >
-          <input
-            accept={COACH_IMAGE_CONTENT_TYPES.join(",")}
-            className="hidden"
-            multiple
-            onChange={(event) => {
-              void handleFileChange(event);
-            }}
-            ref={fileInputRef}
-            type="file"
-          />
-
-          {piecesJointes.length > 0 ? (
-            <div className="mb-2 flex flex-wrap gap-2">
-              {piecesJointes.map((piece, idx) => (
-                <div
-                  className="group relative overflow-hidden rounded-xl border border-border bg-muted"
-                  key={`${piece.url}-${idx}`}
-                >
-                  <img
-                    alt={piece.name}
-                    className="size-16 object-cover"
-                    src={piece.url}
-                  />
-                  <button
-                    aria-label={`Retirer ${piece.name}`}
-                    className="absolute top-1 right-1 flex size-5 items-center justify-center rounded-full bg-foreground/75 text-background transition-opacity hover:bg-foreground"
-                    onClick={() =>
-                      setPiecesJointes((actuelles) =>
-                        actuelles.filter((_, index) => index !== idx)
-                      )
-                    }
-                    type="button"
-                  >
-                    <XIcon className="size-3" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          ) : null}
-
-          <div className="flex flex-col rounded-[28px] border border-border/60 bg-card/80 backdrop-blur-xl shadow-[inset_0_1px_0_var(--md-highlight),var(--md-shadow)] transition-all duration-200 focus-within:border-border/90 focus-within:shadow-[inset_0_1px_0_var(--md-highlight),0_4px_24px_-4px_oklch(0_0_0/0.14)]">
-            <Textarea
-              className="max-h-36 min-h-[48px] w-full resize-none border-0 bg-transparent px-4 pt-3 pb-1.5 text-[15px] md:text-[13.5px] leading-relaxed text-foreground shadow-none placeholder:text-muted-foreground/45 focus:ring-0 focus:outline-none focus-visible:outline-none focus-visible:ring-0 no-scrollbar"
-              disabled={enCours || complet}
-              id="quizzly-coach-saisie"
-              maxLength={2000}
-              onChange={(evenement) => setBrouillon(evenement.target.value)}
-              onKeyDown={(evenement) => {
-                if (evenement.key === "Enter" && !evenement.shiftKey) {
-                  evenement.preventDefault();
-                  evenement.currentTarget.form?.requestSubmit();
-                }
-              }}
-              onPaste={handlePaste}
-              placeholder="Poser une question à May"
-              ref={textareaRef}
-              rows={1}
-              value={brouillon}
-            />
-
-            <div className="flex items-center justify-between gap-2 px-3 pb-2.5 pt-0">
-              <div className="flex items-center gap-1">
-                <button
-                  aria-label="Joindre une image"
-                  className={cn(
-                    "shrink-0 flex size-8 items-center justify-center rounded-full transition-colors cursor-pointer",
-                    hasStrictCaps && !supporteImages
-                      ? "text-muted-foreground/50 hover:text-destructive"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                  disabled={enCours || complet || envoiFichier}
-                  onClick={() => {
-                    if (hasStrictCaps && !supporteImages) {
-                      setMessage(COACH_IMAGES_NON_SUPPORTEES);
-                      toast.error(COACH_IMAGES_NON_SUPPORTEES);
-                      return;
-                    }
-                    fileInputRef.current?.click();
-                  }}
-                  title={
-                    hasStrictCaps && !supporteImages
-                      ? COACH_IMAGES_NON_SUPPORTEES
-                      : "Joindre une image"
-                  }
-                  type="button"
-                >
-                  {envoiFichier ? (
-                    <Spinner label="Chargement de l'image" />
-                  ) : (
-                    <PaperclipIcon className="size-4" />
-                  )}
-                </button>
-                <VoiceRecorderButton
-                  input={brouillon}
-                  setInput={setBrouillon}
-                  textareaRef={textareaRef}
-                />
-              </div>
-
-              {enCours || courant !== null ? (
-                <Button
-                  aria-label="Arrêter la génération"
-                  className="h-8 w-8 rounded-full bg-foreground p-1 text-background transition-all duration-200 hover:opacity-85 active:scale-95"
-                  onClick={() => {
-                    abandon.current?.abort();
-                    setCourant(null);
-                    setEnCours(false);
-                  }}
-                  title="Arrêter la génération"
-                  type="button"
-                >
-                  <StopIcon size={14} />
-                </Button>
-              ) : (
-                <Button
-                  aria-label="Envoyer le message"
-                  className={cn(
-                    "h-8 w-8 rounded-full p-0 transition-all duration-200",
-                    (brouillon.trim().length > 0 || piecesJointes.length > 0) &&
-                      !complet &&
-                      !envoiFichier
-                      ? "cursor-pointer bg-foreground text-background hover:opacity-85 active:scale-95"
-                      : "cursor-not-allowed bg-muted text-muted-foreground/25"
-                  )}
-                  disabled={
-                    complet ||
-                    envoiFichier ||
-                    (brouillon.trim().length === 0 &&
-                      piecesJointes.length === 0)
-                  }
-                  size="sm"
-                  title="Envoyer le message"
-                  type="submit"
-                  variant="solid"
-                >
-                  <ArrowUpIcon className="size-4" />
-                </Button>
-              )}
-            </div>
-          </div>
-
-          {hasStrictCaps && !supporteImages ? (
-            <p className="mt-1.5 text-center text-[11px] text-muted-foreground">
-              {COACH_IMAGES_NON_SUPPORTEES}
-            </p>
-          ) : null}
-          {complet ? (
-            <p className="mt-2 text-center text-xs text-muted-foreground">
-              Cette conversation est complète. Ouvre-en une nouvelle.
-            </p>
-          ) : null}
-          {message ? (
-            <p className="mt-2 text-center text-xs text-destructive">
-              {message}
-            </p>
-          ) : null}
-        </form>
+          piecesJointes={piecesJointes}
+          supporteImages={supporteImages}
+          textareaRef={textareaRef}
+        />
       </div>
     </section>
   );

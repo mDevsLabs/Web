@@ -27,6 +27,7 @@ import {
   ComposerShell,
   composerTextareaClass,
 } from "@/components/chat/composer-primitives";
+import { ContextMeterPopover } from "@/components/chat/context-meter-popover";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import {
   MentionMenu,
@@ -42,6 +43,7 @@ import {
   type SlashCommand,
   SlashCommandMenu,
 } from "@/components/chat/slash-commands";
+import { DeepResearchDialogHost } from "@/components/research/deep-research-dialog-host";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import type {
   AgentRequestOptions,
@@ -104,6 +106,7 @@ const ONE_SHOT_CHIP_META: Partial<
 
 export function AgentComposer({
   capabilities,
+  chatId,
   className,
   /**
    * Niveau de réflexion enregistré dans les paramètres du compte. Sert de
@@ -128,6 +131,7 @@ export function AgentComposer({
   project,
 }: {
   capabilities: ModelCapabilities;
+  chatId?: string | null;
   className?: string;
   defaultReasoningLevel?: ReasoningLevel;
   flags: AgentFlags;
@@ -163,6 +167,7 @@ export function AgentComposer({
     AgentComposerActionId | "reasoning" | null
   >(null);
   const [isCloudPickerOpen, setIsCloudPickerOpen] = useState(false);
+  const [deepResearchOpen, setDeepResearchOpen] = useState(false);
   const [skillParamsDialogOpen, setSkillParamsDialogOpen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const router = useRouter();
@@ -426,6 +431,45 @@ export function AgentComposer({
         case "export_markdown":
           onSlashSideEffect.exportMarkdown();
           return;
+        case "compact_context": {
+          if (!chatId) {
+            toast.info(
+              "Ouvrez une conversation active pour compacter son contexte."
+            );
+            return;
+          }
+          const loadingId = toast.loading("Compaction du contexte en cours…");
+          void fetch(`/api/chat/${chatId}/compact`, {
+            body: JSON.stringify({ modelId }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          })
+            .then(async (res) => {
+              const data = (await res.json().catch(() => null)) as {
+                compactedCount?: number;
+                message?: string;
+                savedTokens?: number;
+              } | null;
+              if (!res.ok) {
+                toast.error(data?.message ?? "La compaction a échoué.", {
+                  id: loadingId,
+                });
+                return;
+              }
+              toast.success(
+                (data?.compactedCount ?? 0) > 0
+                  ? `Contexte compacté (${data?.compactedCount} message(s), ~${data?.savedTokens ?? 0} jetons économisés).`
+                  : "Le contexte est déjà suffisamment compact.",
+                { id: loadingId }
+              );
+            })
+            .catch(() => {
+              toast.error("Impossible de compacter le contexte.", {
+                id: loadingId,
+              });
+            });
+          return;
+        }
         case "notice":
           toast.info(outcome.message);
           return;
@@ -439,7 +483,16 @@ export function AgentComposer({
           );
       }
     },
-    [mode, onOptionsChange, onSlashSideEffect, resolvedTheme, router, setTheme]
+    [
+      chatId,
+      mode,
+      modelId,
+      onOptionsChange,
+      onSlashSideEffect,
+      resolvedTheme,
+      router,
+      setTheme,
+    ]
   );
 
   // Triggers @ et / : la logique (détection, navigation clavier, insertion de
@@ -588,6 +641,9 @@ export function AgentComposer({
     (id: AgentComposerActionId) => {
       // Entrées one-shot : toggle de l'option correspondante, sans panneau.
       switch (id) {
+        case "deep-research":
+          setDeepResearchOpen(true);
+          return;
         case "audio":
           if (mode === "plan") {
             toast.info(
@@ -814,6 +870,13 @@ export function AgentComposer({
               placeholder="Modèle d'IA"
               selectedModelId={modelId}
             />
+            <ContextMeterPopover
+              chatId={chatId}
+              contextWindow={capabilities.contextWindow}
+              draftText={input}
+              isHome={!chatId}
+              modelId={modelId}
+            />
             <VoiceRecorderButton
               input={input}
               setInput={setInput}
@@ -927,6 +990,13 @@ export function AgentComposer({
         onOpenChange={setIsCloudPickerOpen}
         onSelectAttachments={handleCloudAttachments}
         open={isCloudPickerOpen}
+      />
+
+      <DeepResearchDialogHost
+        initialQuery={input.trim()}
+        mode={mode}
+        onOpenChange={setDeepResearchOpen}
+        open={deepResearchOpen}
       />
 
       <SkillParamsDialog

@@ -16,7 +16,7 @@ import type { MaintenancePhase, MaintenanceRecord } from "./types";
 
 const DEFAULT_INSTATUS_SUMMARY_URL = "https://mai.instatus.com/summary.json";
 const DEFAULT_INSTATUS_PAGE_URL = "https://mai.instatus.com/";
-const INSTATUS_REQUEST_TIMEOUT_MS = 2500;
+const INSTATUS_REQUEST_TIMEOUT_MS = 1800;
 const DEFAULT_DURATION_MINUTES = 60;
 
 type JsonRecord = Record<string, unknown>;

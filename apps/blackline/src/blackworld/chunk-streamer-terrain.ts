@@ -320,6 +320,8 @@ export function finalizeRootSetup(
    */
 export function applyMetroPortalDiscard(
     self: BlackowlWorldRenderer,mat: T.MeshStandardMaterial): void {
+    void self;
+    if (mat.userData?.__metroPortalApplied) return;
     // S'assure que le réseau métro est initialisé pour remplir les découpes
     const metroCutouts = getMetroPortalCutouts();
     const extraCutouts = getGroundCutouts();
@@ -347,6 +349,19 @@ export function applyMetroPortalDiscard(
       }
     }
     if (!allCutouts.length) return;
+    // Boîte englobante globale : rejette > 99 % des pixels en une seule comparaison
+    // avant de parcourir les découpes individuelles (préserve les performances GPU/ANGLE).
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minZ = Infinity;
+    let maxZ = -Infinity;
+    for (const c of allCutouts) {
+      const reach = Math.hypot(c.w * 0.5, c.d * 0.5) + 0.5;
+      if (c.x - reach < minX) minX = c.x - reach;
+      if (c.x + reach > maxX) maxX = c.x + reach;
+      if (c.z - reach < minZ) minZ = c.z - reach;
+      if (c.z + reach > maxZ) maxZ = c.z + reach;
+    }
     // Chaque découpe est exprimée dans SON repère : centrée, tournée sur le
     // lacet du portail, et — quand les bornes existent — limitée en altitude.
     // On précalcule cos/sin côté CPU et on génère une fonction GLSL explicite
@@ -379,18 +394,39 @@ export function applyMetroPortalDiscard(
     const cutoutFn =
       `varying vec3 vMetroCutPos;\n` +
       `bool isInsideMetroCutout(vec3 pos) {\n` +
+      `  if (pos.x < ${minX.toFixed(2)} || pos.x > ${maxX.toFixed(2)} || pos.z < ${minZ.toFixed(2)} || pos.z > ${maxZ.toFixed(2)}) return false;\n` +
       `  vec2 p;\n  vec2 q;\n` +
       `${checkStatements}\n` +
       `  return false;\n` +
       `}`;
     const prevCompile = mat.onBeforeCompile;
+    const prevKeyFn = mat.customProgramCacheKey;
+    // Empreinte FNV-1a courte (au lieu d'une clé de plusieurs Ko).
+    const rawSig = allCutouts
+      .map((c) => `${c.x.toFixed(1)},${c.z.toFixed(1)},${(c.rotY ?? 0).toFixed(3)},${c.minY ?? ''},${c.maxY ?? ''}`)
+      .join('|');
+    let hash = 2166136261;
+    for (let i = 0; i < rawSig.length; i++) {
+      hash ^= rawSig.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    const cutKey = `metro-cut-v2-${(hash >>> 0).toString(16)}`;
+    mat.userData = { ...mat.userData, __metroPortalApplied: true };
     mat.onBeforeCompile = (shader, renderer) => {
       prevCompile?.(shader, renderer);
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
         .replace(
           '#include <worldpos_vertex>',
-          '#include <worldpos_vertex>\nvMetroCutPos = (modelMatrix * vec4(transformed, 1.0)).xyz;'
+          `#include <worldpos_vertex>
+vec4 metroCutWorldPos = vec4(transformed, 1.0);
+#ifdef USE_BATCHING
+  metroCutWorldPos = batchingMatrix * metroCutWorldPos;
+#endif
+#ifdef USE_INSTANCING
+  metroCutWorldPos = instanceMatrix * metroCutWorldPos;
+#endif
+vMetroCutPos = (modelMatrix * metroCutWorldPos).xyz;`
         );
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>\n${cutoutFn}`)
@@ -399,13 +435,12 @@ export function applyMetroPortalDiscard(
           '#include <clipping_planes_fragment>\nif (isInsideMetroCutout(vMetroCutPos)) discard;'
         );
     };
-    // La clé de cache DOIT dépendre des découpes : deux matériaux identiques
-    // partageant un programme alors que les uniformes diffèrent figeaient la
-    // mauvaise géométrie de trou après un changement de niveau de détail.
-    mat.customProgramCacheKey = () =>
-      `metro-cut-${allCutouts
-        .map((c) => `${c.x.toFixed(1)},${c.z.toFixed(1)},${(c.rotY ?? 0).toFixed(3)},${c.minY ?? ''},${c.maxY ?? ''}`)
-        .join('|')}`;
+    // Chaîne la clé existante (ex. `biome-terrain-pbr-v1`) avec le hash des découpes.
+    mat.customProgramCacheKey = () => {
+      const prev = typeof prevKeyFn === 'function' ? prevKeyFn() : '';
+      return prev ? `${prev}|${cutKey}` : cutKey;
+    };
+    mat.needsUpdate = true;
   }
 
 export function buildBaseTerrainAndSkyline(

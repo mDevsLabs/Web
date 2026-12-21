@@ -1,4 +1,4 @@
-import { streamText } from "ai";
+import { stepCountIs, streamText } from "ai";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { resolveBillableTotal } from "@/lib/agent/usage";
@@ -28,6 +28,7 @@ import { getProjectAccess } from "@/lib/projects/access";
 import { buildPlanSystemPrompt } from "@/lib/prompts/plan";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { resolveAuthorizedAppTools } from "@/lib/tools-platform/registry";
+import { buildDeclarativeAppAiTools } from "@/lib/tools-platform/runtime-bridge";
 import { generateUUID } from "@/lib/utils";
 
 export const maxDuration = 120;
@@ -177,13 +178,23 @@ export async function POST(request: Request) {
 
     // Résolution des capacités mAI Tools strictement lecture seule côté serveur
     // + mémoire partagée et instructions personnalisées du compte.
-    const [authorizedReadTools, userPrefs, memoryContext] = await Promise.all([
+    const [
+      authorizedReadTools,
+      declarativePlanTools,
+      userPrefs,
+      memoryContext,
+    ] = await Promise.all([
       resolveAuthorizedAppTools({
         mode: "plan",
         modelSupportsTools: true,
         runtime: "cloud",
         userId,
       }).catch(() => []),
+      buildDeclarativeAppAiTools({
+        chatId,
+        mode: "plan",
+        userId,
+      }).catch(() => ({ toolIds: [] as string[], tools: {} })),
       getUserPreferences(userId).catch(() => null),
       buildMemoryContext({
         effectiveAgentId: null,
@@ -272,6 +283,12 @@ export async function POST(request: Request) {
         }
       },
       prompt: parsed.data.prompt,
+      ...(declarativePlanTools.toolIds.length > 0
+        ? {
+            stopWhen: stepCountIs(4),
+            tools: declarativePlanTools.tools,
+          }
+        : {}),
       system: buildPlanSystemPrompt({
         extraInstructions: readCapabilitiesNote,
         userInstructions: combinedUserInstructions || null,

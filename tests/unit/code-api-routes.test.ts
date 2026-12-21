@@ -16,6 +16,7 @@ const {
   mockEnforceWeeklyTokenQuota,
   mockEnforceChatRateLimit,
   mockReserveWeeklyTokenQuota,
+  mockResolveEffectiveUserTier,
   mockRecordTokenUsage,
   mockCheckAuthRateLimit,
   mockFetchWithTimeout,
@@ -34,6 +35,7 @@ const {
   mockRequireUser: vi.fn(),
   mockResendVerificationCodeUser: vi.fn(),
   mockReserveWeeklyTokenQuota: vi.fn(),
+  mockResolveEffectiveUserTier: vi.fn(),
   mockVerifyLoginUser: vi.fn(),
   mockVerifyRegisterUser: vi.fn(),
   mockVerifyTotpChallengeToken: vi.fn(),
@@ -83,6 +85,7 @@ vi.mock("@/lib/chat/auth", () => ({
   enforceChatRateLimit: mockEnforceChatRateLimit,
   enforceWeeklyTokenQuota: mockEnforceWeeklyTokenQuota,
   reserveWeeklyTokenQuota: mockReserveWeeklyTokenQuota,
+  resolveEffectiveUserTier: mockResolveEffectiveUserTier,
 }));
 
 vi.mock("@/lib/db/queries/chats", () => ({
@@ -215,6 +218,10 @@ describe("routes /api/code/* (auth Neon, usage, models, chat/completions)", () =
       release: vi.fn().mockResolvedValue(undefined),
       reserved: 1,
       response: null,
+    });
+    mockResolveEffectiveUserTier.mockResolvedValue({
+      ok: true,
+      tier: "free",
     });
     mockRecordTokenUsage.mockResolvedValue(undefined);
     mockFetchUserModels.mockResolvedValue(CATALOG);

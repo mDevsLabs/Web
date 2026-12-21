@@ -1,3 +1,4 @@
+import { DownloadIcon, FileTextIcon } from "@mdevs/icons";
 import { toast } from "sonner";
 import { Artifact } from "@/components/chat/create-artifact";
 import { DiffView } from "@/components/chat/diffview";
@@ -68,6 +69,46 @@ export const textArtifact = new Artifact<"text", TextArtifactMetadata>({
       onClick: ({ content }) => {
         navigator.clipboard.writeText(content);
         toast.success("Copié dans le presse-papiers !");
+      },
+    },
+    {
+      description: "Exporter en Markdown (.md)",
+      icon: <DownloadIcon className="size-4" />,
+      onClick: ({ content, documentId, title }) => {
+        if (documentId && documentId !== "init") {
+          window.open(
+            `/api/document/export?id=${encodeURIComponent(documentId)}&format=md`,
+            "_blank",
+            "noopener,noreferrer"
+          );
+          return;
+        }
+        const blob = new Blob([content], {
+          type: "text/markdown;charset=utf-8",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${(title || "rapport").replace(/[^a-z0-9-_]+/gi, "-").toLowerCase()}.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast.success("Export Markdown téléchargé.");
+      },
+    },
+    {
+      description: "Exporter en PDF",
+      icon: <FileTextIcon className="size-4" />,
+      isDisabled: ({ documentId }) => !documentId || documentId === "init",
+      onClick: ({ documentId }) => {
+        if (!documentId || documentId === "init") {
+          toast.info("Enregistrez d'abord le document pour l'exporter en PDF.");
+          return;
+        }
+        window.open(
+          `/api/document/export?id=${encodeURIComponent(documentId)}&format=pdf`,
+          "_blank",
+          "noopener,noreferrer"
+        );
       },
     },
   ],

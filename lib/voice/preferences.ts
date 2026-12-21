@@ -5,113 +5,77 @@ import { useCallback, useEffect, useState } from "react";
 /**
  * Préférences vocales côté client (0 € — stockées en `localStorage`,
  * synchronisées instantanément entre Paramètres, May et l'overlay d'appel).
+ *
+ * Synthèse 100 % navigateur (zéro WebGPU, zéro téléchargement de modèle).
  */
 
-export type VoiceEnginePreference = "auto" | "webgpu" | "wasm" | "browser";
 export type VoiceBargeInSensitivity = "low" | "normal" | "high";
 
-export type VoiceCatalogEntry = {
-  id: string;
-  label: string;
-  language: string;
-  description: string;
-  gender: "F" | "M";
-};
-
-export const KOKORO_VOICES: readonly VoiceCatalogEntry[] = [
-  {
-    description: "Voix française naturelle et claire (recommandée)",
-    gender: "F",
-    id: "ff_siwis",
-    label: "Siwis (FR)",
-    language: "fr-FR",
-  },
-  {
-    description: "Voix anglaise chaleureuse et posée",
-    gender: "F",
-    id: "af_heart",
-    label: "Heart (EN)",
-    language: "en-US",
-  },
-  {
-    description: "Voix anglaise douce et fluide",
-    gender: "F",
-    id: "af_bella",
-    label: "Bella (EN)",
-    language: "en-US",
-  },
-  {
-    description: "Voix anglaise claire et dynamique",
-    gender: "F",
-    id: "af_sarah",
-    label: "Sarah (EN)",
-    language: "en-US",
-  },
-  {
-    description: "Voix anglaise grave et calme",
-    gender: "M",
-    id: "am_adam",
-    label: "Adam (EN)",
-    language: "en-US",
-  },
-  {
-    description: "Voix britannique posée",
-    gender: "F",
-    id: "bf_emma",
-    label: "Emma (UK)",
-    language: "en-GB",
-  },
-];
-
 export type VoicePreferences = {
-  /** Voix `kokoro-js` sélectionnée (par défaut : `ff_siwis`). */
-  voiceId: string;
-  /** Vitesse de parole (0.75× à 1.5×). */
-  speed: number;
-  /** Moteur de synthèse vocale préféré. */
-  engine: VoiceEnginePreference;
-  /** Sensibilité de détection d'interruption (barge-in) pendant la parole IA. */
-  bargeInSensitivity: VoiceBargeInSensitivity;
   /** Délai d'inactivité avant mise en pause automatique (secondes, 0 = désactivé). */
   autoPauseSeconds: number;
-  /** Afficher les sous-titres par défaut à l'ouverture de l'appel. */
-  showSubtitles: boolean;
+  /** Sensibilité de détection d'interruption (barge-in) pendant la parole IA. */
+  bargeInSensitivity: VoiceBargeInSensitivity;
   /** Activer l'annulation d'écho et la réduction de bruit micro. */
   echoCancellation: boolean;
-  /** Couper la voix IA par défaut (lecture silencieuse des sous-titres). */
-  startAiMuted: boolean;
-  /** Enregistrer automatiquement la transcription dans le fil à la fin de l'appel. */
+  /** Hauteur / intonation de la voix navigateur (0.80 à 1.20). */
+  pitch: number;
+  /** Enregistrer chaque appel dans une nouvelle conversation vocale dédiée. */
   saveTranscript: boolean;
+  /** Afficher la conversation en bulles dès l'ouverture de l'appel. */
+  showSubtitles: boolean;
+  /** Délai de silence avant envoi du tour (ms). */
+  silenceTimeoutMs: number;
+  /** Vitesse de parole (0.60× à 1.50×). */
+  speed: number;
+  /** Couper la voix IA par défaut (lecture silencieuse des bulles). */
+  startAiMuted: boolean;
+  /** URI exacte de la voix navigateur sélectionnée (`""` = meilleure voix FR auto). */
+  voiceURI: string;
 };
 
 export const DEFAULT_VOICE_PREFERENCES: VoicePreferences = {
   autoPauseSeconds: 90,
   bargeInSensitivity: "normal",
   echoCancellation: true,
-  engine: "auto",
+  pitch: 1.0,
   saveTranscript: true,
   showSubtitles: true,
-  speed: 1.0,
+  silenceTimeoutMs: 550,
+  speed: 1.05,
   startAiMuted: false,
-  voiceId: "ff_siwis",
+  voiceURI: "",
 };
 
-const STORAGE_KEY = "mai.voice.preferences.v1";
+const STORAGE_KEY = "mai.voice.preferences.v2";
+const LEGACY_STORAGE_KEY = "mai.voice.preferences.v1";
 const SYNC_EVENT = "mai:voice-preferences-changed";
-
-const VALID_VOICE_IDS = new Set(KOKORO_VOICES.map((voice) => voice.id));
 
 export function normalizeVoicePreferences(raw: unknown): VoicePreferences {
   if (!raw || typeof raw !== "object") {
     return { ...DEFAULT_VOICE_PREFERENCES };
   }
-  const obj = raw as Partial<Record<keyof VoicePreferences, unknown>>;
+  const obj = raw as Partial<
+    Record<keyof VoicePreferences | "voiceId", unknown>
+  >;
   const speedNum =
     typeof obj.speed === "number" ? obj.speed : Number(obj.speed);
+  const pitchNum =
+    typeof obj.pitch === "number" ? obj.pitch : Number(obj.pitch);
   const pauseNum =
     typeof obj.autoPauseSeconds === "number"
       ? obj.autoPauseSeconds
       : Number(obj.autoPauseSeconds);
+  const silenceNum =
+    typeof obj.silenceTimeoutMs === "number"
+      ? obj.silenceTimeoutMs
+      : Number(obj.silenceTimeoutMs);
+
+  // Migration douce : l'ancien identifiant `ff_siwis` / moteur `webgpu` est ignoré.
+  const safeVoiceURI =
+    typeof obj.voiceURI === "string" && obj.voiceURI !== "ff_siwis"
+      ? obj.voiceURI.trim()
+      : "";
 
   return {
     autoPauseSeconds:
@@ -128,13 +92,10 @@ export function normalizeVoicePreferences(raw: unknown): VoicePreferences {
       typeof obj.echoCancellation === "boolean"
         ? obj.echoCancellation
         : DEFAULT_VOICE_PREFERENCES.echoCancellation,
-    engine:
-      obj.engine === "auto" ||
-      obj.engine === "webgpu" ||
-      obj.engine === "wasm" ||
-      obj.engine === "browser"
-        ? obj.engine
-        : DEFAULT_VOICE_PREFERENCES.engine,
+    pitch:
+      Number.isFinite(pitchNum) && pitchNum >= 0.8 && pitchNum <= 1.2
+        ? Math.round(pitchNum * 20) / 20
+        : DEFAULT_VOICE_PREFERENCES.pitch,
     saveTranscript:
       typeof obj.saveTranscript === "boolean"
         ? obj.saveTranscript
@@ -143,18 +104,19 @@ export function normalizeVoicePreferences(raw: unknown): VoicePreferences {
       typeof obj.showSubtitles === "boolean"
         ? obj.showSubtitles
         : DEFAULT_VOICE_PREFERENCES.showSubtitles,
+    silenceTimeoutMs:
+      Number.isFinite(silenceNum) && silenceNum >= 300 && silenceNum <= 2000
+        ? Math.round(silenceNum)
+        : DEFAULT_VOICE_PREFERENCES.silenceTimeoutMs,
     speed:
-      Number.isFinite(speedNum) && speedNum >= 0.7 && speedNum <= 1.6
+      Number.isFinite(speedNum) && speedNum >= 0.6 && speedNum <= 1.5
         ? Math.round(speedNum * 20) / 20
         : DEFAULT_VOICE_PREFERENCES.speed,
     startAiMuted:
       typeof obj.startAiMuted === "boolean"
         ? obj.startAiMuted
         : DEFAULT_VOICE_PREFERENCES.startAiMuted,
-    voiceId:
-      typeof obj.voiceId === "string" && VALID_VOICE_IDS.has(obj.voiceId)
-        ? obj.voiceId
-        : DEFAULT_VOICE_PREFERENCES.voiceId,
+    voiceURI: safeVoiceURI,
   };
 }
 
@@ -163,7 +125,9 @@ export function loadVoicePreferences(): VoicePreferences {
     return { ...DEFAULT_VOICE_PREFERENCES };
   }
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) {
       return { ...DEFAULT_VOICE_PREFERENCES };
     }
@@ -178,6 +142,7 @@ export function saveVoicePreferences(next: VoicePreferences): VoicePreferences {
   if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
       window.dispatchEvent(
         new CustomEvent<VoicePreferences>(SYNC_EVENT, { detail: normalized })
       );
@@ -197,8 +162,8 @@ export function updateVoicePreferences(
 
 export function useVoicePreferences(): {
   preferences: VoicePreferences;
-  update: (patch: Partial<VoicePreferences>) => void;
   reset: () => void;
+  update: (patch: Partial<VoicePreferences>) => void;
 } {
   const [preferences, setPreferences] = useState<VoicePreferences>(() =>
     loadVoicePreferences()
@@ -214,7 +179,7 @@ export function useVoicePreferences(): {
       );
     };
     const onStorage = (event: StorageEvent) => {
-      if (event.key === STORAGE_KEY) {
+      if (event.key === STORAGE_KEY || event.key === LEGACY_STORAGE_KEY) {
         setPreferences(loadVoicePreferences());
       }
     };
@@ -247,8 +212,8 @@ export function resolveVadThresholds(sensitivity: VoiceBargeInSensitivity): {
     case "high":
       return { idleThreshold: 0.45, speakingThreshold: 0.68 };
     case "low":
-      return { idleThreshold: 0.65, speakingThreshold: 0.88 };
+      return { idleThreshold: 0.68, speakingThreshold: 0.9 };
     default:
-      return { idleThreshold: 0.55, speakingThreshold: 0.8 };
+      return { idleThreshold: 0.56, speakingThreshold: 0.82 };
   }
 }

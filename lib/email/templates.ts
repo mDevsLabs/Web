@@ -115,7 +115,7 @@ export function renderMinimalistEmailLayout({
   badge,
   badgeTone = "neutral",
   bodyHtml,
-  footerSubtitle = "Plateforme d'Intelligence Artificielle Souveraine",
+  footerSubtitle,
   subtitle,
   title,
 }: {
@@ -187,7 +187,7 @@ export function renderMinimalistEmailLayout({
           </div>
 
           <div class="mai-footer" style="background-color:#fafafa;padding:18px 28px;border-top:1px solid #e4e4e7;text-align:left;font-size:12px;line-height:1.6;color:#71717a;">
-            <p style="margin:0 0 2px 0;font-weight:600;color:#3f3f46;">© ${EMAIL_COPYRIGHT_YEAR} mAI — ${escapeEmailHtml(footerSubtitle)}</p>
+            <p style="margin:0 0 2px 0;font-weight:600;color:#3f3f46;">${EMAIL_COPYRIGHT_YEAR} - mAI${footerSubtitle ? ` — ${escapeEmailHtml(footerSubtitle)}` : ""}</p>
             <p style="margin:0;color:#71717a;">Cet e-mail automatique a été envoyé de manière sécurisée.</p>
           </div>
         </div>

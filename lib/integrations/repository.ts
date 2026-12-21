@@ -32,7 +32,11 @@ export type StorableConnection = {
   accessToken: string;
   accountEmail: string | null;
   accountLabel: string | null;
+  /** Nom personnalisé saisi par l'utilisateur (conservé au re-consentement). */
+  displayAlias?: string | null;
   expiresAt: Date | null;
+  /** Si `false`, conserve le compte principal existant s'il y en a déjà un. */
+  makePrimary?: boolean;
   provider: IntegrationProviderId;
   providerAccountId: string;
   refreshToken: string | null;
@@ -52,6 +56,38 @@ export async function storeConnection(
     provider: params.provider,
     userId: params.userId,
   });
+  const existingActive = await database
+    .select({
+      displayAlias: integrationConnection.displayAlias,
+      id: integrationConnection.id,
+      isPrimary: integrationConnection.isPrimary,
+      providerAccountId: integrationConnection.providerAccountId,
+    })
+    .from(integrationConnection)
+    .where(
+      and(
+        eq(integrationConnection.userId, params.userId),
+        eq(integrationConnection.provider, params.provider),
+        isNull(integrationConnection.revokedAt)
+      )
+    );
+  const matchingExisting = existingActive.find(
+    (r) => r.providerAccountId === params.providerAccountId
+  );
+  const hasOtherPrimary = existingActive.some(
+    (r) => r.providerAccountId !== params.providerAccountId && r.isPrimary
+  );
+  const shouldBePrimary =
+    params.makePrimary === true
+      ? true
+      : matchingExisting
+        ? matchingExisting.isPrimary || !hasOtherPrimary
+        : !hasOtherPrimary;
+  const normalizedAlias =
+    params.displayAlias === undefined
+      ? (matchingExisting?.displayAlias ?? null)
+      : params.displayAlias?.trim().slice(0, 48) || null;
+
   const [row] = await database
     .insert(integrationConnection)
     .values({
@@ -59,8 +95,9 @@ export async function storeConnection(
       accountEmail: params.accountEmail,
       accountLabel: params.accountLabel,
       createdAt: now,
+      displayAlias: normalizedAlias,
       expiresAt: params.expiresAt,
-      isPrimary: true,
+      isPrimary: shouldBePrimary,
       lastRefreshedAt: null,
       provider: params.provider,
       providerAccountId: params.providerAccountId,
@@ -79,8 +116,12 @@ export async function storeConnection(
         accessToken: encrypt(params.accessToken, context),
         accountEmail: params.accountEmail,
         accountLabel: params.accountLabel,
+        displayAlias:
+          params.displayAlias === undefined
+            ? sql`COALESCE(${integrationConnection.displayAlias}, ${normalizedAlias})`
+            : normalizedAlias,
         expiresAt: params.expiresAt,
-        isPrimary: true,
+        isPrimary: shouldBePrimary,
         refreshToken: params.refreshToken
           ? encrypt(params.refreshToken, context)
           : null,
@@ -139,7 +180,11 @@ export async function listActiveConnections(params: {
         isNull(integrationConnection.revokedAt)
       )
     )
-    .orderBy(integrationConnection.provider);
+    .orderBy(
+      integrationConnection.provider,
+      desc(integrationConnection.isPrimary),
+      integrationConnection.createdAt
+    );
 }
 
 /** Le porteur en clair, ou `null` si la ligne n'est plus utilisable. */

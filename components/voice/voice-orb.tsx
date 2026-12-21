@@ -15,12 +15,10 @@ const STATE_LABELS: Record<VoiceCallState, string> = {
 };
 
 /**
- * Orbe fluide Liquid Glass inspirée de la bulle irisée (halos bleu, corail,
- * or et émeraude).
+ * Aura centrale liquide et réactive pour mAI Voice (100 % CSS GPU, zéro WebGPU).
  *
- * Performance : la pulsation et l'énergie audio sont pilotées par la variable
- * CSS `--voice-level` (0..1) mise à jour directement sur `orbRef.current` via
- * `requestAnimationFrame` — aucun re-rendu React à 60 FPS.
+ * Pilotée directement à 60 FPS via quatre variables CSS mises à jour sur
+ * `orbRef.current` : `--voice-level`, `--voice-low`, `--voice-mid`, `--voice-high`.
  */
 export function VoiceOrb({
   orbRef,
@@ -32,7 +30,10 @@ export function VoiceOrb({
   state: VoiceCallState;
 }) {
   const initialStyle = {
+    "--voice-high": "0",
     "--voice-level": "0",
+    "--voice-low": "0",
+    "--voice-mid": "0",
   } as CSSProperties;
 
   return (
@@ -44,8 +45,8 @@ export function VoiceOrb({
             : STATE_LABELS[state]
         }
         className={cn(
-          "mai-voice-orb group relative flex size-52 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent outline-none transition-transform duration-300 focus-visible:ring-4 focus-visible:ring-info/30 active:scale-95 sm:size-64",
-          state === "paused" && "opacity-65 grayscale-[0.25]"
+          "mai-voice-orb group relative flex size-48 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent outline-none transition-transform duration-300 focus-visible:ring-4 focus-visible:ring-info/30 active:scale-95 sm:size-60",
+          state === "paused" && "opacity-65 grayscale-[0.28]"
         )}
         data-voice-state={state}
         onClick={onClick}
@@ -53,7 +54,17 @@ export function VoiceOrb({
         style={initialStyle}
         type="button"
       >
-        {/* Halos prismatiques fluides en arrière-plan */}
+        {/* Ondes concentriques de parole (visibles et rythmées quand l'IA parle ou écoute fort) */}
+        <span
+          aria-hidden="true"
+          className="mai-voice-ripple mai-voice-ripple-1"
+        />
+        <span
+          aria-hidden="true"
+          className="mai-voice-ripple mai-voice-ripple-2"
+        />
+
+        {/* Halos organiques multi-bandes */}
         <span
           aria-hidden="true"
           className="mai-voice-orb-halo mai-voice-orb-halo-1"
@@ -67,29 +78,39 @@ export function VoiceOrb({
           className="mai-voice-orb-halo mai-voice-orb-halo-3"
         />
 
-        {/* Sphère principale Liquid Glass irisée */}
+        {/* Sphère principale liquide irisée */}
         <span aria-hidden="true" className="mai-voice-orb-core">
+          <span className="mai-voice-orb-wave mai-voice-orb-wave-a" />
+          <span className="mai-voice-orb-wave mai-voice-orb-wave-b" />
           <span className="mai-voice-orb-caustics" />
           <span className="mai-voice-orb-gloss" />
           <span className="mai-voice-orb-rim" />
+        </span>
+
+        {/* Barres vocales discrètes au centre pendant la parole */}
+        <span aria-hidden="true" className="mai-voice-bars">
+          <span className="mai-voice-bar mai-voice-bar-1" />
+          <span className="mai-voice-bar mai-voice-bar-2" />
+          <span className="mai-voice-bar mai-voice-bar-3" />
+          <span className="mai-voice-bar mai-voice-bar-4" />
         </span>
       </button>
 
       <div className="flex flex-col items-center gap-1 text-center">
         <span
           className={cn(
-            "inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/55 px-3.5 py-1 text-xs font-medium tracking-wide text-slate-800 shadow-xs backdrop-blur-xl",
+            "inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/65 px-3.5 py-1 text-xs font-medium tracking-wide text-slate-800 shadow-xs backdrop-blur-xl",
             state === "thinking" && "animate-pulse"
           )}
         >
           <span
             aria-hidden="true"
             className={cn(
-              "size-1.5 rounded-full",
+              "size-1.5 rounded-full transition-colors",
               state === "listening" && "bg-info",
               state === "speaking" && "bg-success",
               state === "thinking" && "bg-warning",
-              state === "connecting" && "bg-slate-400 animate-pulse",
+              state === "connecting" && "animate-pulse bg-slate-400",
               state === "paused" && "bg-slate-400"
             )}
           />

@@ -205,6 +205,7 @@ export class ApiMaiService extends ApiSettingsService {
     model?: string;
     postId?: string;
     conversationId?: string;
+    variant?: "default" | "shorter" | "longer";
   }): Promise<{
     success: boolean;
     reasoning?: string;
@@ -218,6 +219,7 @@ export class ApiMaiService extends ApiSettingsService {
       conversation_id: opts?.conversationId,
       model: opts?.model,
       reasoning_effort: "medium",
+      regenerate_variant: opts?.variant ?? "default",
     });
     return ApiServiceCore.request("/v1/mai/regenerate", {
       body: payload,

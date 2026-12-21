@@ -101,6 +101,19 @@ export default function CommunityAppsPanel({
     await mutate();
   }
 
+  async function handleAcceptUpdate(installationId: string) {
+    const res = await fetch(
+      `/api/tools/installations/${installationId}/accept-update`,
+      { method: "POST" }
+    );
+    if (!res.ok) {
+      toast.error("Impossible d'accepter la mise à jour.");
+      return;
+    }
+    toast.success("Mise à jour et nouvelles permissions acceptées.");
+    await mutate();
+  }
+
   async function handleInstall(appId: string) {
     const res = await fetch(`/api/apps/${appId}/install`, {
       body: JSON.stringify({}),
@@ -258,6 +271,19 @@ export default function CommunityAppsPanel({
                     >
                       <SendIcon className="mr-1 size-3.5" />
                       Soumettre
+                    </Button>
+                  ) : null}
+                  {app.pendingUpdateVersion && app.installationId ? (
+                    <Button
+                      className="border-warning/40 text-warning"
+                      onClick={() =>
+                        handleAcceptUpdate(app.installationId as string)
+                      }
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                    >
+                      Valider v{app.pendingUpdateVersion}
                     </Button>
                   ) : null}
                   {app.manifest.ui.mode === "none" ? null : (

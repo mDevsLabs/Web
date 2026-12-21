@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
+import { IntegrationLogo } from "@/lib/integrations/logo";
 import { getIntegrationByPluginId } from "@/lib/integrations/providers";
 import type { IntegrationStatus } from "@/lib/integrations/status";
 import { PLUGIN_CATEGORIES } from "@/lib/plugins/core/catalog";
@@ -230,7 +231,14 @@ export default function PluginsPanel({
                     title={`${plugin.name} — voir la page du plugin`}
                     type="button"
                   >
-                    <PluginIcon className="size-6" icon={plugin.icon} />
+                    {(() => {
+                      const desc = getIntegrationByPluginId(plugin.id);
+                      return desc ? (
+                        <IntegrationLogo className="size-6" descriptor={desc} />
+                      ) : (
+                        <PluginIcon className="size-6" icon={plugin.icon} />
+                      );
+                    })()}
                   </button>
                   <button
                     aria-label={`Désinstaller ${plugin.name}`}
@@ -346,7 +354,14 @@ export default function PluginsPanel({
                     type="button"
                   >
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/60 bg-background">
-                      <PluginIcon className="size-5" icon={plugin.icon} />
+                      {connectorDescriptor ? (
+                        <IntegrationLogo
+                          className="size-5"
+                          descriptor={connectorDescriptor}
+                        />
+                      ) : (
+                        <PluginIcon className="size-5" icon={plugin.icon} />
+                      )}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-sm font-semibold text-foreground">
@@ -366,8 +381,12 @@ export default function PluginsPanel({
                             )}
                           />
                           {connector.connected
-                            ? `Connecté${connector.accountLabel ? ` — ${connector.accountLabel}` : ""}`
-                            : "Jeton personnel requis"}
+                            ? (connector.accounts?.length ?? 0) > 1
+                              ? `${connector.accounts.length} comptes connectés${connector.accountLabel ? ` · ${connector.accountLabel} par défaut` : ""}`
+                              : `Connecté${connector.accountLabel ? ` — ${connector.accountLabel}` : ""}`
+                            : connector.oauthConfigured
+                              ? "Connexion OAuth requise"
+                              : "Jeton personnel requis"}
                         </span>
                       ) : (
                         <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">

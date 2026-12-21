@@ -1299,54 +1299,118 @@ html[data-economy="true"] *::after {
   }
 }
 
+@keyframes mai-orb-morph {
+  0%,
+  100% {
+    border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%;
+  }
+  33% {
+    border-radius: 46% 54% 52% 48% / 54% 46% 54% 46%;
+  }
+  66% {
+    border-radius: 55% 45% 47% 53% / 47% 54% 46% 53%;
+  }
+}
+
+@keyframes mai-orb-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
 .mai-voice-orb {
   --voice-level: 0;
+  --voice-low: 0;
+  --voice-mid: 0;
+  --voice-high: 0;
   will-change: transform;
+}
+
+.mai-voice-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  opacity: 0;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-ripple {
+  border-color: rgba(16, 185, 129, 0.4);
+  animation: mai-orb-ripple 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-ripple-2 {
+  animation-delay: 1.05s;
+}
+
+.mai-voice-orb[data-voice-state="listening"] .mai-voice-ripple-1 {
+  border-color: rgba(56, 189, 248, 0.35);
+  opacity: calc(var(--voice-low, 0) * 0.65);
+  transform: scale(calc(1 + var(--voice-low, 0) * 0.28));
+  transition:
+    transform 80ms linear,
+    opacity 100ms ease;
 }
 
 .mai-voice-orb-halo {
   position: absolute;
-  inset: -14%;
+  inset: -16%;
   border-radius: 9999px;
   pointer-events: none;
   filter: blur(28px);
-  opacity: calc(0.42 + var(--voice-level, 0) * 0.48);
-  transition: opacity 160ms ease;
+  opacity: calc(0.38 + var(--voice-level, 0) * 0.54);
+  transition: opacity 120ms ease;
 }
 
 .mai-voice-orb-halo-1 {
   background: conic-gradient(
     from 0deg,
-    rgba(56, 189, 248, 0.72),
-    rgba(244, 63, 94, 0.62),
-    rgba(250, 204, 21, 0.65),
-    rgba(52, 211, 153, 0.68),
-    rgba(56, 189, 248, 0.72)
+    rgba(56, 189, 248, 0.78),
+    rgba(244, 63, 94, 0.58),
+    rgba(250, 204, 21, 0.62),
+    rgba(52, 211, 153, 0.72),
+    rgba(56, 189, 248, 0.78)
   );
+  transform: scale(calc(1 + var(--voice-low, 0) * 0.14));
   animation: mai-orb-spin-slow 14s linear infinite;
 }
 
 .mai-voice-orb-halo-2 {
-  inset: -6%;
+  inset: -7%;
   filter: blur(18px);
-  opacity: calc(0.32 + var(--voice-level, 0) * 0.45);
+  opacity: calc(0.34 + var(--voice-mid, 0) * 0.52);
   background:
-    radial-gradient(circle at 30% 35%, rgba(56, 189, 248, 0.8), transparent 55%),
-    radial-gradient(circle at 75% 30%, rgba(251, 146, 60, 0.7), transparent 55%),
     radial-gradient(
-      circle at 65% 78%,
-      rgba(52, 211, 153, 0.75),
-      transparent 55%
+      circle at 28% 34%,
+      rgba(56, 189, 248, 0.85),
+      transparent 56%
+    ),
+    radial-gradient(
+      circle at 76% 32%,
+      rgba(251, 146, 60, 0.72),
+      transparent 56%
+    ),
+    radial-gradient(
+      circle at 64% 78%,
+      rgba(52, 211, 153, 0.78),
+      transparent 56%
     );
-  animation: mai-orb-drift 9s ease-in-out infinite;
+  transform: scale(calc(1 + var(--voice-mid, 0) * 0.12));
+  animation: mai-orb-drift 8.5s ease-in-out infinite;
 }
 
 .mai-voice-orb-halo-3 {
   inset: 2%;
   filter: blur(10px);
-  border: 2px solid rgba(255, 255, 255, 0.6);
-  opacity: calc(0.28 + var(--voice-level, 0) * 0.55);
-  animation: mai-orb-breathe 3.6s ease-in-out infinite;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  opacity: calc(0.28 + var(--voice-high, 0) * 0.62);
+  animation: mai-orb-breathe 3.4s ease-in-out infinite;
 }
 
 .mai-voice-orb-core {
@@ -1354,21 +1418,52 @@ html[data-economy="true"] *::after {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   background: radial-gradient(
-    circle at 36% 28%,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(224, 242, 254, 0.76) 36%,
-    rgba(254, 226, 226, 0.5) 68%,
-    rgba(209, 250, 229, 0.62) 100%
+    circle at 35% 27%,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(224, 242, 254, 0.78) 38%,
+    rgba(254, 226, 226, 0.52) 68%,
+    rgba(209, 250, 229, 0.66) 100%
   );
   box-shadow:
-    inset 0 12px 32px rgba(255, 255, 255, 0.92),
-    inset 0 -18px 40px rgba(56, 189, 248, 0.25),
-    0 24px 60px rgba(15, 23, 42, 0.14);
-  transform: scale(calc(1 + var(--voice-level, 0) * 0.12));
-  transition: transform 90ms linear;
+    inset 0 14px 36px rgba(255, 255, 255, 0.95),
+    inset 0 -20px 44px rgba(56, 189, 248, 0.28),
+    0 26px 64px rgba(15, 23, 42, 0.15);
+  transform: scale(calc(1 + var(--voice-level, 0) * 0.13));
+  transition: transform 75ms linear;
+  animation: mai-orb-morph 7.5s ease-in-out infinite;
+}
+
+.mai-voice-orb-wave {
+  position: absolute;
+  inset: -12%;
+  border-radius: 44% 56% 52% 48% / 48% 45% 55% 52%;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.mai-voice-orb-wave-a {
+  background: radial-gradient(
+    circle at 42% 62%,
+    rgba(56, 189, 248, 0.7),
+    transparent 65%
+  );
+  opacity: calc(0.28 + var(--voice-low, 0) * 0.62);
+  transform: scale(calc(0.95 + var(--voice-low, 0) * 0.22));
+  animation: mai-orb-spin-slow 9s linear infinite;
+}
+
+.mai-voice-orb-wave-b {
+  background: radial-gradient(
+    circle at 60% 38%,
+    rgba(52, 211, 153, 0.65),
+    transparent 62%
+  );
+  opacity: calc(0.22 + var(--voice-high, 0) * 0.62);
+  transform: scale(calc(0.95 + var(--voice-high, 0) * 0.24));
+  animation: mai-orb-spin-slow 12s linear infinite reverse;
 }
 
 .mai-voice-orb-caustics {
@@ -1377,11 +1472,11 @@ html[data-economy="true"] *::after {
   border-radius: 9999px;
   background: conic-gradient(
     from 120deg,
-    rgba(14, 165, 233, 0.42),
-    rgba(244, 63, 94, 0.34),
+    rgba(14, 165, 233, 0.45),
+    rgba(244, 63, 94, 0.36),
     rgba(250, 204, 21, 0.38),
-    rgba(16, 185, 129, 0.42),
-    rgba(14, 165, 233, 0.42)
+    rgba(16, 185, 129, 0.44),
+    rgba(14, 165, 233, 0.45)
   );
   mix-blend-mode: screen;
   filter: blur(16px);
@@ -1397,7 +1492,7 @@ html[data-economy="true"] *::after {
   border-radius: 9999px;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.96),
     rgba(255, 255, 255, 0) 72%
   );
   transform: rotate(-20deg);
@@ -1406,23 +1501,82 @@ html[data-economy="true"] *::after {
 .mai-voice-orb-rim {
   position: absolute;
   inset: 0;
-  border-radius: 9999px;
+  border-radius: inherit;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.65),
-    inset 8px 0 24px rgba(56, 189, 248, 0.32),
-    inset -8px 0 24px rgba(244, 63, 94, 0.25),
-    inset 0 -10px 26px rgba(52, 211, 153, 0.32);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    inset 8px 0 26px rgba(56, 189, 248, 0.34),
+    inset -8px 0 26px rgba(244, 63, 94, 0.26),
+    inset 0 -10px 28px rgba(52, 211, 153, 0.34);
+}
+
+.mai-voice-bars {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-bars,
+.mai-voice-orb[data-voice-state="listening"] .mai-voice-bars {
+  opacity: calc(0.18 + var(--voice-level, 0) * 0.82);
+}
+
+.mai-voice-bar {
+  width: 5px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.52);
+  height: 12px;
+  transition: transform 70ms linear;
+}
+
+.mai-voice-bar-1 {
+  transform: scaleY(calc(0.55 + var(--voice-low, 0) * 2.2));
+}
+
+.mai-voice-bar-2 {
+  transform: scaleY(calc(0.7 + var(--voice-mid, 0) * 3.1));
+}
+
+.mai-voice-bar-3 {
+  transform: scaleY(calc(0.65 + var(--voice-high, 0) * 2.8));
+}
+
+.mai-voice-bar-4 {
+  transform: scaleY(calc(0.5 + var(--voice-low, 0) * 1.9));
 }
 
 .mai-voice-orb[data-voice-state="thinking"] .mai-voice-orb-halo-1 {
-  animation-duration: 4.5s;
+  animation-duration: 3.8s;
+}
+
+.mai-voice-orb[data-voice-state="thinking"] .mai-voice-orb-core {
+  animation-duration: 3.2s;
 }
 
 .mai-voice-orb[data-voice-state="speaking"] .mai-voice-orb-halo-1 {
-  animation-duration: 6.5s;
+  animation-duration: 5.2s;
+}
+
+.mai-voice-orb[data-voice-state="speaking"] .mai-voice-orb-core {
+  animation-duration: 4s;
 }
 
 .mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-halo-1,
-.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-caustics {
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-caustics,
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-core,
+.mai-voice-orb[data-voice-state="paused"] .mai-voice-orb-wave {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mai-voice-orb-halo,
+  .mai-voice-orb-core,
+  .mai-voice-orb-caustics,
+  .mai-voice-orb-wave,
+  .mai-voice-ripple {
+    animation: none !important;
+  }
 }

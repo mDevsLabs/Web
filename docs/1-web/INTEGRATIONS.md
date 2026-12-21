@@ -1,7 +1,7 @@
 # Connexions par jeton personnel aux applications externes (intégrations)
 
 Un **connecteur** relie le compte mAI d'un utilisateur à un service externe
-(GitHub, Slack, Airtable, Notion, Linear, Sentry, etc.) par **jeton personnel**
+(GitHub, Airtable, Notion, Linear, Sentry, etc.) par **jeton personnel**
 (ou clé API) chiffré côté serveur, et expose ses fonctions comme outils de l'IA.
 À la différence des plugins d'[API publiques](PLUGINS.md), un connecteur lit et
 modifie **les données du compte de l'utilisateur**, avec son jeton.

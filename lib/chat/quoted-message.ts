@@ -4,7 +4,7 @@
  */
 
 export type PendingQuotedMessage = {
-  author: "May" | "Vous" | "Sélection May";
+  author: string;
   excerpt: string;
   messageId: string;
   source: "may";

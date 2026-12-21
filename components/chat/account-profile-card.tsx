@@ -95,7 +95,8 @@ export function AccountProfileCard({
     const last = messages.at(-1);
     return Boolean(
       last?.parts?.some(
-        (part) => (part as { toolCallId?: string }).toolCallId === toolCallId
+        (part: unknown) =>
+          (part as { toolCallId?: string }).toolCallId === toolCallId
       )
     );
   }, [messages, toolCallId]);

@@ -2,6 +2,7 @@ import {
   AtomIcon,
   BarChart3Icon,
   BookOpenIcon,
+  BotIcon,
   BrainIcon,
   CalculatorIcon,
   CalendarIcon,
@@ -24,8 +25,11 @@ import {
   PencilIcon,
   PlayIcon,
   PodcastIcon,
+  PuzzleIcon,
   QrCodeIcon,
+  SparklesIcon,
   UserRoundIcon,
+  UsersIcon,
   Volume2Icon,
   WaypointsIcon,
 } from "@mdevs/icons";
@@ -160,6 +164,13 @@ export const TOOLS_META: Record<ToolId, ToolMeta> = {
     id: "generateDiagram",
     label: "Générer diagramme",
   },
+  getAccountProfile: {
+    description:
+      "Consulte les informations sûres de votre compte mAI (nom d'utilisateur, avatar défini ou non, forfait actuel, téléphone masqué).",
+    icon: UserRoundIcon as any,
+    id: "getAccountProfile",
+    label: "Mon profil",
+  },
   getAccountUsage: {
     description:
       "Affiche votre forfait (Free/Plus/Pro/Max) et votre consommation : tokens IA hebdomadaires, images générées du jour, synthèse vocale et stockage cloud, avec jauges et dates de réinitialisation.",
@@ -167,12 +178,151 @@ export const TOOLS_META: Record<ToolId, ToolMeta> = {
     id: "getAccountUsage",
     label: "Consommation & forfait",
   },
+  getConversationsByDate: {
+    description:
+      "Compte le nombre exact de conversations créées sur un jour précis ou une période (détail Chat, Agent, Plan, May et titres récents).",
+    icon: CalendarIcon as any,
+    id: "getConversationsByDate",
+    label: "Conversations par date",
+  },
   getUsageStats: {
     description:
       "Analyse l'historique de consommation : tokens dans le temps (texte, image, audio), conversations créées par mode et classement des modèles. Les images sont comptées en nombre de générations, pas en tokens.",
     icon: LineChartIcon as any,
     id: "getUsageStats",
     label: "Analyser mes statistiques",
+  },
+  fetchRss: {
+    description: "Lit les derniers articles d'un flux RSS ou Atom public.",
+    icon: GlobeIcon as any,
+    id: "fetchRss",
+    label: "Lire flux RSS",
+  },
+  listAgents: {
+    description: "Liste vos modèles d'agents / bots personnalisés.",
+    icon: BotIcon as any,
+    id: "listAgents",
+    label: "Mes agents",
+  },
+  listNotifications: {
+    description: "Consulte vos notifications récentes mAI et Vibe.",
+    icon: LightbulbIcon as any,
+    id: "listNotifications",
+    label: "Notifications",
+  },
+  listPlanning: {
+    description: "Liste vos envois et tâches planifiés dans mAI Planning.",
+    icon: CalendarIcon as any,
+    id: "listPlanning",
+    label: "Mes planifications",
+  },
+  listSearchAlerts: {
+    description: "Liste vos alertes de veille actives mAI Search.",
+    icon: GlobeIcon as any,
+    id: "listSearchAlerts",
+    label: "Alertes de veille",
+  },
+  listSkills: {
+    description: "Liste vos Skills (compétences) configurés dans mAI.",
+    icon: PuzzleIcon as any,
+    id: "listSkills",
+    label: "Mes Skills",
+  },
+  managePlanning: {
+    description:
+      "Crée ou supprime un envoi planifié (approbation explicite obligatoire).",
+    icon: CalendarPlusIcon as any,
+    id: "managePlanning",
+    label: "Gérer la planification",
+  },
+  manageSearchAlerts: {
+    description:
+      "Crée, met en pause ou supprime une veille mAI Search (approbation explicite obligatoire).",
+    icon: GlobeIcon as any,
+    id: "manageSearchAlerts",
+    label: "Gérer les veilles",
+  },
+  quizzlyCreateQuiz: {
+    description:
+      "Crée un quiz personnalisé dans Quizzly (approbation explicite obligatoire).",
+    icon: SparklesIcon as any,
+    id: "quizzlyCreateQuiz",
+    label: "Créer un quiz Quizzly",
+  },
+  quizzlyProfile: {
+    description:
+      "Consulte votre profil Quizzly (niveau, XP, série, cœurs, gemmes, ligue).",
+    icon: SparklesIcon as any,
+    id: "quizzlyProfile",
+    label: "Profil Quizzly",
+  },
+  quizzlyQuests: {
+    description:
+      "Affiche vos quêtes Quizzly quotidiennes et hebdomadaires et leur avancement.",
+    icon: SparklesIcon as any,
+    id: "quizzlyQuests",
+    label: "Quêtes Quizzly",
+  },
+  quizzlyStats: {
+    description:
+      "Analyse vos statistiques détaillées Quizzly (progression, réussite, succès, SRS).",
+    icon: BarChart3Icon as any,
+    id: "quizzlyStats",
+    label: "Statistiques Quizzly",
+  },
+  searchWorkspace: {
+    description:
+      "Recherche dans vos conversations, documents/Pages et projets mAI.",
+    icon: FileSearchIcon as any,
+    id: "searchWorkspace",
+    label: "Rechercher dans mAI",
+  },
+  textStats: {
+    description:
+      "Calcule des statistiques précises sur un texte (mots, phrases, temps de lecture).",
+    icon: FileTextIcon as any,
+    id: "textStats",
+    label: "Statistiques de texte",
+  },
+  vibeAnalytics: {
+    description:
+      "Analyse votre audience, meilleurs créneaux, formats, hashtags et performances Vibe.",
+    icon: LineChartIcon as any,
+    id: "vibeAnalytics",
+    label: "Analytics Vibe",
+  },
+  vibeCreatePost: {
+    description: "Publie un post sur Vibe (approbation explicite obligatoire).",
+    icon: UsersIcon as any,
+    id: "vibeCreatePost",
+    label: "Publier sur Vibe",
+  },
+  vibeInteract: {
+    description:
+      "Like, favori, suivi ou suppression sur Vibe (approbation explicite obligatoire).",
+    icon: UsersIcon as any,
+    id: "vibeInteract",
+    label: "Interagir sur Vibe",
+  },
+  vibeSearch: {
+    description: "Recherche des posts ou consulte les tendances sur Vibe.",
+    icon: UsersIcon as any,
+    id: "vibeSearch",
+    label: "Recherche & tendances Vibe",
+  },
+  vibeSendMessage: {
+    description:
+      "Envoie un message privé sur Vibe (approbation explicite obligatoire).",
+    icon: UsersIcon as any,
+    id: "vibeSendMessage",
+    label: "Message privé Vibe",
+  },
+  vibeStats: {
+    description:
+      "Consulte votre profil, statistiques de compte et notifications Vibe.",
+    icon: UsersIcon as any,
+    id: "vibeStats",
+    label: "Compte & stats Vibe",
   },
   getWeather: {
     description:

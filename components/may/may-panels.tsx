@@ -134,7 +134,7 @@ export function MaySidePanel({
             mode === "search"
               ? `Rechercher dans le fil ${assistantName}`
               : mode === "voice"
-                ? `Paramètres Voix de ${assistantName}`
+                ? `Paramètres mAI Voice de ${assistantName}`
                 : `Épingles et favoris ${assistantName}`
           }
           className="fixed inset-0 z-40 flex flex-col bg-background/98 backdrop-blur-md md:static md:inset-auto md:w-80 md:shrink-0 md:border-l md:border-border/50 lg:w-96"
@@ -153,7 +153,7 @@ export function MaySidePanel({
               ) : mode === "voice" ? (
                 <>
                   <Volume2Icon className="size-4" />
-                  <span>Voix &amp; Appel</span>
+                  <span>mAI Voice &amp; Appel</span>
                 </>
               ) : (
                 <>

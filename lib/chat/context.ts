@@ -4,6 +4,11 @@ import { chatOwnerMatches } from "@/lib/agent/channel";
 import { DEFAULT_CHAT_MODEL, getModelCapabilities } from "@/lib/ai/models";
 import type { RequestHints } from "@/lib/ai/prompts";
 import type { ChatAuth } from "@/lib/chat/auth";
+import {
+  buildChatContextSnapshot,
+  compactChatContext,
+  getChatContextSummary,
+} from "@/lib/chat/compaction";
 import { buildProjectFilesPromptBlock } from "@/lib/chat/project-files";
 import { assertChatUnlocked } from "@/lib/chat/security";
 import { intersecterFiltres, prepareSkillContext } from "@/lib/chat/skills";
@@ -58,6 +63,12 @@ export type ChatRequestBodyShape = {
   // suit ce message repère. La suppression en base est différée tant que la
   // nouvelle réponse n'est pas persistée (issue #46).
   truncateAfterMessageId?: string | null;
+  /** Variante de régénération : réponse standard, plus courte ou plus longue. */
+  regenerateVariant?: "default" | "shorter" | "longer" | null;
+  /** Appel vocal temps réel isolé (titre dédié dans l'historique). */
+  voiceMode?: boolean;
+  /** Libellé d'origine affiché dans le titre d'appel vocal (ex. « May »). */
+  voiceLabel?: string | null;
 };
 
 // Message brut d'une session Fantôme, tel que validé par le schéma de la
@@ -125,6 +136,7 @@ export type ChatRequestContext = {
 
   // Régénération (mode truncate) : repère de remplacement différé.
   truncateAfterMessageId: string | null;
+  regenerateVariant: "default" | "shorter" | "longer" | null;
 
   // Overrides au niveau chat
   chatCustomInstructions: string | null;
@@ -158,6 +170,9 @@ export async function buildChatContext(
     isGhostMode,
     mode,
     truncateAfterMessageId,
+    regenerateVariant,
+    voiceMode,
+    voiceLabel,
   } = body;
   const { maiUser, sessionToken, userId, isFreeUser } = auth;
 
@@ -439,6 +454,16 @@ export async function buildChatContext(
         projectId = null;
       }
     }
+    const nowTime = new Intl.DateTimeFormat("fr-FR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date());
+    const initialTitle = voiceMode
+      ? voiceLabel?.trim()
+        ? `Appel vocal · ${voiceLabel.trim().slice(0, 40)} · ${nowTime}`
+        : `Appel vocal · ${nowTime}`
+      : "Nouvelle discussion";
+
     await saveChat({
       agentId: effectiveAgentId ?? null,
       customInstructions: customInstructions ?? null,
@@ -448,12 +473,12 @@ export async function buildChatContext(
       skillId: effectiveSkillId ?? null,
       tags: tags ?? [],
       temperatureOverride: temperatureOverride ?? null,
-      title: "Nouvelle discussion",
+      title: initialTitle,
       userId,
       visibility: selectedVisibilityType,
     });
-    shouldRenameAfterFirst = true;
-    firstUserMessageForTitle = message;
+    shouldRenameAfterFirst = !voiceMode;
+    firstUserMessageForTitle = voiceMode ? null : message;
   } else if (chat && projectId !== undefined && !isGhostMode) {
     // Update project association on existing chat if explicitly passed
     try {
@@ -580,7 +605,54 @@ export async function buildChatContext(
     });
   }
 
-  const modelMessages = await convertToModelMessages(uiMessages);
+  let effectiveUiMessages = uiMessages;
+  let contextSummaryBlock: string | null = null;
+  if (!isGhostMode && chat) {
+    // Auto-compaction transparente si la fenêtre configurée est dépassée.
+    const snapshot = await buildChatContextSnapshot({
+      chatId: id,
+      modelId: chatModel,
+      userId,
+    }).catch(() => null);
+    if (snapshot?.shouldAutoCompact) {
+      await compactChatContext({
+        chatId: id,
+        mode:
+          chat.mode === "agent"
+            ? "agent"
+            : chat.mode === "plan"
+              ? "plan"
+              : "chat",
+        modelId: chatModel,
+        sessionToken,
+        userId,
+      }).catch(() => null);
+    }
+
+    const summaryRow = await getChatContextSummary({
+      chatId: id,
+      userId,
+    }).catch(() => null);
+    if (summaryRow?.summary?.trim()) {
+      contextSummaryBlock = `Résumé compacté des échanges précédents (conservés dans l'interface) :\n${summaryRow.summary.trim()}`;
+      if (summaryRow.lastMessageAt) {
+        const cutoff = summaryRow.lastMessageAt.getTime();
+        const afterCutoff = uiMessages.filter((entry) => {
+          const dbMatch = messagesFromDb.find((row) => row.id === entry.id);
+          if (!dbMatch) return true;
+          return dbMatch.createdAt.getTime() > cutoff;
+        });
+        if (afterCutoff.length > 0) {
+          effectiveUiMessages = afterCutoff;
+        }
+      }
+    }
+  }
+
+  const convertedMessages = await convertToModelMessages(effectiveUiMessages);
+  const modelMessages: ModelMessage[] = contextSummaryBlock
+    ? [{ content: contextSummaryBlock, role: "system" }, ...convertedMessages]
+    : convertedMessages;
 
   // Fichiers du projet : manifest + textes extraits sous budget, filtrés par
   // les capacités du modèle (un modèle texte seul ne reçoit jamais d'image).
@@ -672,6 +744,7 @@ export async function buildChatContext(
     tags,
     temperatureOverride,
     truncateAfterMessageId: truncateAfterMessageId ?? null,
+    regenerateVariant: regenerateVariant ?? null,
     uiMessages,
     userApiKey,
     userCustomEnabled: userPrefs.customInstructionsEnabled,

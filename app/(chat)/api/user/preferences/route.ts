@@ -38,6 +38,8 @@ import { normalizeThemePreference } from "@/lib/theme/preference";
 // caractères, alors que le produit l'annonçait sans limite.
 const buildSchema = (tier?: string | null) =>
   z.object({
+    autoCompactEnabled: z.boolean().optional(),
+    autoCompactThresholdPct: z.number().int().min(50).max(95).optional(),
     customInstructions: buildCustomInstructionsSchema(tier),
     defaultAgentId: z.string().uuid().nullable().optional(),
     // Menu favori : les quatre clés viennent du même catalogue que l'interface
@@ -116,6 +118,8 @@ export async function GET() {
   } catch (e) {
     console.error("GET user preferences error", e);
     return NextResponse.json({
+      autoCompactEnabled: true,
+      autoCompactThresholdPct: 80,
       customInstructions: "",
       defaultAgentId: null,
       defaultApp: "mai",

@@ -106,6 +106,12 @@
       "manifest": "./packs/communication/brevo/index.json"
     },
     {
+      "id": "canva",
+      "dir": "packs/productivite/canva",
+      "entry": "./packs/productivite/canva",
+      "manifest": "./packs/productivite/canva/index.json"
+    },
+    {
       "id": "cloudflare",
       "dir": "packs/infra/cloudflare",
       "entry": "./packs/infra/cloudflare",
@@ -164,6 +170,12 @@
       "dir": "packs/research/huggingface",
       "entry": "./packs/research/huggingface",
       "manifest": "./packs/research/huggingface/index.json"
+    },
+    {
+      "id": "google",
+      "dir": "packs/productivite/google",
+      "entry": "./packs/productivite/google",
+      "manifest": "./packs/productivite/google/index.json"
     },
     {
       "id": "google-maps",
@@ -266,12 +278,6 @@
       "dir": "packs/dev/sentry",
       "entry": "./packs/dev/sentry",
       "manifest": "./packs/dev/sentry/index.json"
-    },
-    {
-      "id": "slack",
-      "dir": "packs/communication/slack",
-      "entry": "./packs/communication/slack",
-      "manifest": "./packs/communication/slack/index.json"
     },
     {
       "id": "sonarcloud",

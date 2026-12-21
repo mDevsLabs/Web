@@ -81,7 +81,7 @@ function buildLocalSiteFallback(question: string): string | null {
   if (/tarif|prix|forfait|plan|quota|token|gratuit|plus|pro|max/.test(q)) {
     const lines = getSitePricingSummary().map(
       (p) =>
-        `- **${p.name}** (${p.priceEur} / ${p.priceUsd}) : ${p.chatWeeklyTokens} tokens chat/sem., ${p.dailyImages}, ${p.cloudStorage}`
+        `- **${p.name}** (${p.priceEur} / ${p.priceUsd}) : IA ${p.chatQuotaLabel}, Audio ${p.audioQuotaLabel}, ${p.dailyImages}, ${p.cloudStorage}`
     );
     return `Nos modèles IA sont momentanément très sollicités, mais voici les tarifs officiels actuels :\n\n${lines.join("\n")}\n\nRetrouvez le détail complet sur [Tarifs](/site/pricing).`;
   }

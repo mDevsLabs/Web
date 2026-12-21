@@ -11,7 +11,6 @@ import {
   BarChart2Icon as BarChart2,
   CalendarClockIcon as CalendarClock,
   EyeOffIcon as EyeOff,
-  Loader2Icon as Loader2,
   LogOutIcon as LogOut,
   MoreHorizontalIcon as MoreHorizontal,
   SettingsIcon,
@@ -22,7 +21,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useConfirmDialog } from "@/components/vibe/common/ConfirmDialog";
 import type { RichTextEditorHandle } from "@/components/vibe/common/RichTextEditor";
 import { VerifiedBadge } from "@/components/vibe/common/VerifiedBadge";
-import { PostCard } from "@/components/vibe/feed/PostCard";
+import { ProfilePostsStream } from "@/components/vibe/pages/ProfilePostsStream";
 import { ProfileCreatorTabs } from "@/components/vibe/profile/ProfileCreatorTabs";
 import { ProfileEditModal } from "@/components/vibe/profile/ProfileEditModal";
 import { ProfileFollowModal } from "@/components/vibe/profile/ProfileFollowModal";
@@ -928,69 +927,25 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         targetUsername={targetUsername}
       />
 
-      {/* Real Posts Stream from DB (masqué sur les onglets stats/programmés) */}
       {activeTab !== "stats" && activeTab !== "scheduled" && (
-        <div className="divide-y divide-zinc-900">
-          {(isLoadingProfile || (activeTab === "likes" && isLoadingLiked)) && (
-            <div className="p-16 text-center text-zinc-400 text-sm flex flex-col items-center gap-3">
-              <Loader2 className="w-6 h-6 animate-spin text-zinc-500" />
-              <span>
-                {activeTab === "likes"
-                  ? "Chargement des mentions J’aime…"
-                  : "Chargement des publications…"}
-              </span>
-            </div>
-          )}
-
-          {!isLoadingProfile &&
-            !(activeTab === "likes" && isLoadingLiked) &&
-            profileError && (
-              <div className="p-16 text-center text-zinc-500 text-xs flex flex-col items-center gap-3">
-                <span>{profileError}</span>
-                <button
-                  className="py-2 px-4 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-200 text-xs font-semibold hover:bg-zinc-800"
-                  onClick={fetchProfile}
-                >
-                  Réessayer
-                </button>
-              </div>
-            )}
-
-          {!isLoadingProfile &&
-            !(activeTab === "likes" && isLoadingLiked) &&
-            !profileError &&
-            displayedPosts.map((p) => (
-              <PostCard
-                key={p.id}
-                onOpenProfile={onOpenProfile}
-                onOpenThread={onOpenThread}
-                onPostDeleted={(postId) => {
-                  setPosts((prev) =>
-                    prev.filter((x) => String(x.id) !== String(postId))
-                  );
-                  setLikedPosts((prev) =>
-                    prev.filter((x) => String(x.id) !== String(postId))
-                  );
-                }}
-                post={p}
-              />
-            ))}
-
-          {!isLoadingProfile &&
-            !(activeTab === "likes" && isLoadingLiked) &&
-            !profileError &&
-            displayedPosts.length === 0 && (
-              <div className="p-16 text-center text-zinc-500 text-xs">
-                {activeTab === "media"
-                  ? "Aucun média partagé pour le moment."
-                  : activeTab === "likes"
-                    ? "Aucune mention J’aime pour le moment."
-                    : activeTab === "replies"
-                      ? "Aucune réponse publiée pour le moment."
-                      : "Aucune vibe publiée pour le moment."}
-              </div>
-            )}
-        </div>
+        <ProfilePostsStream
+          activeTab={activeTab}
+          displayedPosts={displayedPosts}
+          fetchProfile={fetchProfile}
+          isLoadingLiked={isLoadingLiked}
+          isLoadingProfile={isLoadingProfile}
+          onOpenProfile={onOpenProfile}
+          onOpenThread={onOpenThread}
+          onPostDeleted={(postId) => {
+            setPosts((prev) =>
+              prev.filter((x) => String(x.id) !== String(postId))
+            );
+            setLikedPosts((prev) =>
+              prev.filter((x) => String(x.id) !== String(postId))
+            );
+          }}
+          profileError={profileError}
+        />
       )}
 
       <ProfileEditModal

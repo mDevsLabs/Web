@@ -149,18 +149,18 @@ export function resetRealtimePurgeForTests(): void {
 /**
  * Calcule l'intervalle d'interrogation SSE selon le temps écoulé sans
  * événement :
- *   - < 30 s : 1 s
- *   - 30 s à 2 min : 5 s
- *   - >= 2 min : 15 s
+ *   - < 30 s : 3 s
+ *   - 30 s à 2 min : 8 s
+ *   - >= 2 min : 20 s
  */
 export function computeRealtimePollDelayMs(idleDurationMs: number): number {
   if (idleDurationMs < 30_000) {
-    return 1000;
+    return 3000;
   }
   if (idleDurationMs < 120_000) {
-    return 5000;
+    return 8000;
   }
-  return 15_000;
+  return 20_000;
 }
 
 const typingChannel = (userId: number | string) => `vibe:typing:${userId}`;
@@ -224,10 +224,10 @@ export async function pushRealtimeEvent(
 const openConnections = new Map<string, number>();
 
 const MAX_CONNECTIONS_PER_USER = 6;
-// Marge sous maxDuration (120s dans app/(chat)/api/vibe/[...path]/route.ts)
-// pour clore le flux SSE proprement avant le timeout Vercel et limiter Fluid Compute.
-const MAX_STREAM_DURATION_MS = 90_000;
-const REDIS_CONN_TTL_SECONDS = 150;
+// Marge nette sous maxDuration (120 s) pour limiter la durée d'occupation
+// Fluid Compute et éviter les flux orphelins prolongés.
+const MAX_STREAM_DURATION_MS = 55_000;
+const REDIS_CONN_TTL_SECONDS = 90;
 const HEARTBEAT_INTERVAL_MS = 15_000;
 const UNREAD_INTERVAL_MS = 30_000;
 const NOTIF_MIN_INTERVAL_MS = 2_000;

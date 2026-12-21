@@ -16,6 +16,14 @@ Interface et documentation **en français**.
 
 ---
 
+## Règles impératives de travail
+
+- **Confidentialité de l'infrastructure** : ne jamais rédiger (dans le code, les commentaires, la documentation, les messages de commit ou les réponses) de détails sur les serveurs, bases de données, images Docker ou toute autre information sensible d'infrastructure.
+- **Aucun sous-agent** : ne jamais employer ni déléguer à des sous-agents. Exécuter toutes les analyses, modifications et vérifications directement.
+- **Préférence pour les petits fichiers** : privilégier plusieurs petits fichiers clairs et ciblés plutôt qu'un seul gros fichier. Découper les modules longs par responsabilité métier ou technique.
+
+---
+
 ## 1. Architecture : Next.js Full-Stack, Neon & GitHub Actions
 
 L'application Next.js 16 prend directement en charge la persistance, l'authentification et l'intégration des modèles d'IA sur PostgreSQL Neon.

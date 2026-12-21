@@ -603,6 +603,25 @@ function AgentShellInner({
     setResumeFromRunId(null);
   }, [clearErrorMessage, isRunning, reset, resetEpoch, stopRun]);
 
+  // Si l'utilisateur revient sur `/` depuis une conversation existante (ex. via
+  // « Nouvelle discussion » ou navigation arrière), vider immédiatement l'état
+  // résiduel d'`AgentStreamProvider` — sans jamais effacer un run qui vient de
+  // se terminer sur `/` avant la mise à jour de `usePathname()`.
+  const prevIsNewChatRef = useRef(isNewChat);
+  useEffect(() => {
+    const enteredNewChat = isNewChat && !prevIsNewChatRef.current;
+    prevIsNewChatRef.current = isNewChat;
+    if (enteredNewChat) {
+      if (isRunning) {
+        void stopRun();
+      }
+      hydratedRunIdRef.current = null;
+      reset();
+      clearErrorMessage();
+      setResumeFromRunId(null);
+    }
+  }, [clearErrorMessage, isNewChat, isRunning, reset, stopRun]);
+
   // Hydratation de la conversation : le fetch /api/messages est-il encore en
   // cours ET l'agent est-il inerte ? Un run actif prime toujours — pendant une
   // génération, la conversation est déjà là, et « Chargement » s'affichait
@@ -653,8 +672,20 @@ function AgentShellInner({
       url.searchParams.delete("autoRun");
       window.history.replaceState({}, "", url.pathname + url.search + url.hash);
     }
-    setOptions((current) => ({ ...current, tasksEnabled: true }));
-    regenerate({ body: { mode: "agent", tasksEnabled: true } });
+    setOptions((current) => ({
+      ...current,
+      enabledCategories: null,
+      tasksEnabled: true,
+      toolMode: "auto",
+    }));
+    regenerate({
+      body: {
+        enabledCategories: null,
+        mode: "agent",
+        tasksEnabled: true,
+        toolMode: "auto",
+      },
+    });
   }, [
     chatId,
     isHydrating,
@@ -722,11 +753,12 @@ function AgentShellInner({
         downloadChatAsMarkdown(chatId);
       },
       resetConversation: () => {
+        setMode("chat");
         resetChat();
         router.push(pagePath("/"));
       },
     }),
-    [chatId, isNewChat, resetChat, router]
+    [chatId, isNewChat, resetChat, router, setMode]
   );
 
   const composer = (
@@ -734,6 +766,7 @@ function AgentShellInner({
       {modelCompatibilityWarning}
       <AgentComposer
         capabilities={capabilities}
+        chatId={isNewChat ? null : chatId}
         defaultReasoningLevel={defaultReasoningLevel}
         flags={flags}
         isRunning={isRunning}

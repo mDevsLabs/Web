@@ -71,6 +71,39 @@ export type MayProactivityLevel = (typeof MAY_PROACTIVITY_LEVELS)[number];
 export const MAY_REACTIONS_MODES = ["off", "discreet", "expressive"] as const;
 export type MayReactionsMode = (typeof MAY_REACTIONS_MODES)[number];
 
+/** Libellés français canoniques des réglages de May (source unique d'affichage). */
+export const MAY_TONE_LABELS: Record<MayTone, string> = {
+  calm: "Calme",
+  direct: "Direct",
+  playful: "Enjoué",
+  warm_natural: "Chaleureux",
+};
+
+export const MAY_EMOJI_LEVEL_LABELS: Record<MayEmojiLevel, string> = {
+  balanced: "Équilibrés",
+  expressive: "Expressifs",
+  none: "Aucun",
+  subtle: "Discrets",
+};
+
+export const MAY_RESPONSE_LENGTH_LABELS: Record<MayResponseLength, string> = {
+  balanced: "Équilibrées",
+  concise: "Courtes",
+  detailed: "Détaillées",
+};
+
+export const MAY_PROACTIVITY_LABELS: Record<MayProactivityLevel, string> = {
+  balanced: "Équilibrée",
+  high: "Élevée",
+  low: "Peu",
+};
+
+export const MAY_REACTIONS_MODE_LABELS: Record<MayReactionsMode, string> = {
+  discreet: "Discrètes",
+  expressive: "Expressives",
+  off: "Désactivées",
+};
+
 export const MAY_LIFECYCLE_STATES = [
   "active",
   "frozen",
@@ -152,6 +185,117 @@ export const MAY_TASK_KINDS = [
 ] as const;
 export type MayTaskKind = (typeof MAY_TASK_KINDS)[number];
 
+export const MAY_CONNECTOR_WRITE_CATEGORIES = [
+  "canva",
+  "discord",
+  "github",
+  "google_gmail",
+  "google_calendar",
+  "google_drive",
+  "notion",
+  "vercel",
+] as const;
+export type MayConnectorWriteCategory =
+  (typeof MAY_CONNECTOR_WRITE_CATEGORIES)[number];
+
+export type MayConnectorWriteCategoriesConfig = Record<
+  MayConnectorWriteCategory,
+  boolean
+>;
+
+/** Opt-in strict : aucune écriture connecteur n'est automatique par défaut dans May. */
+export const DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES: MayConnectorWriteCategoriesConfig =
+  {
+    canva: false,
+    discord: false,
+    github: false,
+    google_calendar: false,
+    google_drive: false,
+    google_gmail: false,
+    notion: false,
+    vercel: false,
+  };
+
+export const MAY_CONNECTOR_WRITE_CATEGORY_LABELS: Record<
+  MayConnectorWriteCategory,
+  { description: string; label: string }
+> = {
+  canva: {
+    description:
+      "Créer des designs simples et lancer des exports PDF/PNG/JPG (sans Brand Templates ni Autofill).",
+    label: "Canva",
+  },
+  discord: {
+    description:
+      "Envoyer des messages dans un salon Discord via votre bot (l'envoi externe reste soumis à approbation explicite).",
+    label: "Discord",
+  },
+  github: {
+    description:
+      "Créer des issues, commenter et ouvrir des pull requests (jamais de merge, suppression ou push direct).",
+    label: "GitHub",
+  },
+  google_calendar: {
+    description:
+      "Créer et modifier des événements d'agenda (jamais de suppression automatique).",
+    label: "Google Agenda",
+  },
+  google_drive: {
+    description:
+      "Créer et mettre à jour des fichiers Drive créés avec mAI (jamais de partage externe automatique).",
+    label: "Google Drive",
+  },
+  google_gmail: {
+    description:
+      "Créer et mettre à jour des brouillons Gmail (aucun envoi automatique en v1).",
+    label: "Gmail (brouillons)",
+  },
+  notion: {
+    description: "Créer et mettre à jour des pages Notion accessibles.",
+    label: "Notion",
+  },
+  vercel: {
+    description:
+      "Déclencher un redéploiement Vercel non destructif (jamais d'accès aux variables d'environnement).",
+    label: "Vercel",
+  },
+};
+
+export const MAY_CONNECTOR_ALERT_TYPES = [
+  "vercel_deploy_failed",
+  "github_pr_review_requested",
+  "github_workflow_failed",
+  "calendar_conflict",
+] as const;
+export type MayConnectorAlertType = (typeof MAY_CONNECTOR_ALERT_TYPES)[number];
+
+export type MayConnectorAlertPrefs = Partial<
+  Record<MayConnectorAlertType, boolean>
+>;
+
+export const DEFAULT_MAY_CONNECTOR_ALERT_PREFS: Record<
+  MayConnectorAlertType,
+  boolean
+> = {
+  calendar_conflict: true,
+  github_pr_review_requested: true,
+  github_workflow_failed: true,
+  vercel_deploy_failed: true,
+};
+
+export type MayConnectorBriefingHighlight = {
+  category:
+    | "pr_review"
+    | "workflow_failed"
+    | "important_mail"
+    | "calendar_today"
+    | "deployment";
+  provider: string;
+  subtitle?: string;
+  title: string;
+  url: string;
+};
+
 export const MAY_NEVER_AUTO_ACTIONS = [
   "delete",
   "payment",
@@ -221,6 +365,7 @@ export type MayPluginFindingCardItem = {
 export type MayCardPart =
   | {
       cardKind: "briefing";
+      connectorHighlights?: MayConnectorBriefingHighlight[];
       dateLabel: string;
       localDate: string;
       pluginHighlights: MayPluginFindingCardItem[];
@@ -373,6 +518,8 @@ export type MayThreadMessage = {
 };
 
 export type MaySettingsDTO = {
+  connectorAlertPrefs?: MayConnectorAlertPrefs;
+  connectorWriteCategories?: MayConnectorWriteCategoriesConfig;
   displayName: string;
   emojiLevel: MayEmojiLevel;
   frozenAt: string | null;

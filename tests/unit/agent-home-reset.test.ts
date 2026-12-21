@@ -73,8 +73,9 @@ describe("L'accueil Agent exige une conversation ET une timeline vides", () => {
 describe("Le reset triggered par le sidebar atteint bien l'état Agent", () => {
   it("resetChat incrémente resetEpoch (le signal que l'Agent écoute)", () => {
     const src = source(ACTIVE_CHAT);
+    const typesSrc = source("hooks/use-active-chat-types.ts");
     expect(src).toMatch(/setResetEpoch\(\(epoch\) => epoch \+ 1\);/);
-    expect(src).toMatch(/resetEpoch: number;/);
+    expect(typesSrc).toMatch(/resetEpoch: number;/);
   });
 
   it("AgentShell vide la timeline et arrête le run sur resetEpoch", () => {

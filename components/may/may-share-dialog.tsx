@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { useMayDisplayName } from "@/hooks/use-may-display-name";
 
 type ShareStatus = {
   active: boolean;
@@ -46,6 +47,7 @@ export function MayMessageShareDialog({
 }) {
   const [status, setStatus] = useState<ShareStatus | null>(null);
   const [loading, setLoading] = useState(false);
+  const assistantName = useMayDisplayName();
   const [busy, setBusy] = useState(false);
   const [oneTimeUrl, setOneTimeUrl] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<
@@ -111,7 +113,7 @@ export function MayMessageShareDialog({
     try {
       await navigator.share({
         text: messageText.slice(0, 600),
-        title: "Message de May — mAI",
+        title: `Message de ${assistantName} — mAI`,
         url,
       });
     } catch {

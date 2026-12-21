@@ -50,6 +50,11 @@ import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { toAgentToolId } from "@/lib/ai/tools/ids";
 import { errorResponse } from "@/lib/api/error-response";
 import { authenticateChatRequest, enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  buildChatContextSnapshot,
+  compactChatContext,
+  getChatContextSummary,
+} from "@/lib/chat/compaction";
 import { buildChatContext } from "@/lib/chat/context";
 import { loadMcpContext } from "@/lib/chat/mcp";
 import { buildMemoryContext } from "@/lib/chat/memory";
@@ -625,6 +630,34 @@ export async function POST(request: Request) {
           selectedTools = [...selectedTools, tool];
         }
       }
+
+      // Transition Plan → Agent : garantir la présence des outils d'action VM
+      // (écriture, terminal, suppression avec approbation, navigateur) lorsque
+      // le compte est payant, sans laisser `toolMode: "auto"` ou le routeur LLM
+      // réduire le plateau aux seuls outils de lecture seule.
+      if (!isPlanMode && ctx.chat?.parentChatId && paidAccount) {
+        const planExecComputerToolIds = [
+          "computerfilelist",
+          "computerfileread",
+          "computerfilewrite",
+          "computerfiledelete",
+          "computerterminalexec",
+          "computerbrowseropen",
+          "computerbrowserclick",
+          "computerbrowsertype",
+          "computerbrowsersubmit",
+          "computerbrowserdownload",
+          "computerfilesendtothread",
+        ];
+        for (const toolId of planExecComputerToolIds) {
+          if (!selectedTools.some((selected) => selected.id === toolId)) {
+            const candidate = baselineTools.find((tool) => tool.id === toolId);
+            if (candidate) {
+              selectedTools = [...selectedTools, candidate];
+            }
+          }
+        }
+      }
     }
 
     const permissions = applyToolPermissions({
@@ -643,6 +676,32 @@ export async function POST(request: Request) {
     const approvalRequiredToolIds = flags["agent.approvals"]
       ? permissions.approvalRequiredToolIds
       : [];
+
+    if (!isPlanMode && ctx.chat?.parentChatId && paidAccount) {
+      const enabledIds = new Set(enabledTools.map((tool) => tool.id));
+      const missingActions = [
+        "computerfilewrite",
+        "computerfiledelete",
+        "computerterminalexec",
+      ].filter((id) => !enabledIds.has(id));
+      if (missingActions.length > 0) {
+        console.warn(
+          JSON.stringify({
+            approvalsFlag: flags["agent.approvals"],
+            chatId: ctx.id,
+            event: "plan_to_agent_missing_tools",
+            missingActions,
+            parentChatId: ctx.chat.parentChatId,
+            policyOverrides: Object.fromEntries(
+              missingActions.map((id) => [
+                id,
+                settings.toolPolicies?.[id] ?? null,
+              ])
+            ),
+          })
+        );
+      }
+    }
 
     if (enabledTools.length === 0) {
       return errorResponse("service_unavailable", {
@@ -813,8 +872,53 @@ export async function POST(request: Request) {
 
     const planExecutionOverride =
       !isPlanMode && ctx.chat?.parentChatId
-        ? "TRANSITION PLAN → AGENT : cette conversation exécute un plan préparé précédemment en mode Plan. Tu N'ES PLUS en mode lecture seule : utilise réellement tes outils d'action, d'écriture, d'exécution terminal (`computerterminalexec`, `computerfilewrite`) et de suppression (`computerfiledelete`, qui déclenche l'approbation utilisateur) plutôt que de générer des commandes théoriques ou un journal d'échec lecture seule."
+        ? (() => {
+            const availableActionIds = enabledTools
+              .map((t) => t.id)
+              .filter((id) =>
+                [
+                  "computerfilewrite",
+                  "computerfiledelete",
+                  "computerterminalexec",
+                  "computerbrowseropen",
+                  "computerbrowserclick",
+                  "computerbrowsertype",
+                  "computerbrowsersubmit",
+                ].includes(id)
+              );
+            const listLabel =
+              availableActionIds.length > 0
+                ? availableActionIds.map((id) => `\`${id}\``).join(", ")
+                : "aucun outil d'action VM actif";
+            return `TRANSITION PLAN → AGENT : cette conversation exécute un plan préparé précédemment en mode Plan. Tu N'ES PLUS en mode lecture seule. Outils d'action VM effectivement actifs dans ce tour : ${listLabel}. Ignore toute mention « lecture seule », « aucun droit d'écriture » ou « commande théorique » issue du texte du plan source et appelle directement les outils (la suppression via \`computerfiledelete\` déclenche une demande d'approbation utilisateur).`;
+          })()
         : null;
+
+    let chatContextSummaryBlock: string | null = null;
+    if (ctx.id) {
+      const ctxSnap = await buildChatContextSnapshot({
+        chatId: ctx.id,
+        explicitContextWindow: capabilities.contextWindow,
+        modelId: ctx.chatModel,
+        userId: ctx.userId,
+      }).catch(() => null);
+      if (ctxSnap?.shouldAutoCompact) {
+        await compactChatContext({
+          chatId: ctx.id,
+          mode: isPlanMode ? "plan" : "agent",
+          modelId: ctx.chatModel,
+          sessionToken: ctx.sessionToken,
+          userId: ctx.userId,
+        }).catch(() => null);
+      }
+      const existingSummary = await getChatContextSummary({
+        chatId: ctx.id,
+        userId: ctx.userId,
+      }).catch(() => null);
+      if (existingSummary?.summary?.trim()) {
+        chatContextSummaryBlock = `Résumé compacté des échanges précédents (conservés dans l'interface) :\n${existingSummary.summary.trim()}`;
+      }
+    }
 
     const agentContext = await buildAgentContext({
       assistantInstructions: ctx.agentInstructions,
@@ -826,6 +930,7 @@ export async function POST(request: Request) {
           planExecutionOverride,
           ctx.chatCustomInstructions,
           oneShotInstructions,
+          chatContextSummaryBlock,
           resumeSummary,
         ]
           .filter(Boolean)
@@ -926,6 +1031,7 @@ export async function POST(request: Request) {
       tier,
       tools: enabledTools,
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,
+      regenerateVariant: body.regenerateVariant ?? null,
 
       userEmail: ctx.userEmail,
       userId: ctx.userId,

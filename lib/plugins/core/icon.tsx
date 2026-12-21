@@ -145,14 +145,27 @@ export function resolveLucideIcon(
 export function PluginIcon({
   className,
   icon,
+  monochrome,
 }: {
   className?: string;
   icon: PluginIconRef;
+  /** `false` pour conserver les couleurs officielles (ex. Google, Discord). */
+  monochrome?: boolean;
 }) {
   if (icon.type === "image") {
+    if (monochrome === false) {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          alt=""
+          aria-hidden
+          className={cn("size-6 shrink-0 object-contain", className)}
+          src={icon.src}
+        />
+      );
+    }
     // Même masque que les logos de connexion (`.integration-logo`) : le SVG
     // sert de forme, `currentColor` fournit le noir ou le blanc du thème.
-    // Un `<img>` garderait les couleurs de marque.
     return (
       <span
         aria-hidden

@@ -11,7 +11,11 @@ export async function GET() {
     const items = await listBlackworldShopItems();
     return Response.json(
       { items },
-      { headers: { "Cache-Control": "private, no-store" } }
+      {
+        headers: {
+          "Cache-Control": "private, max-age=60, stale-while-revalidate=300",
+        },
+      }
     );
   } catch (error) {
     console.error("GET /api/blackline/shop", error);

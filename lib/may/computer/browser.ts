@@ -2,6 +2,10 @@ import "server-only";
 
 import { recordMayAuditEvent } from "@/lib/may/audit";
 import {
+  computerLivePathsForScope,
+  type MayComputerOwnerScope,
+} from "@/lib/may/computer/constants";
+import {
   getMaxComputerFileBytes,
   writeValidatedFileToWorkspace,
 } from "@/lib/may/computer/files";
@@ -14,6 +18,7 @@ import {
   sanitizeVisitedSite,
 } from "@/lib/may/computer/journal";
 import {
+  appendLiveTerminalOutput,
   assertAiHasComputerControl,
   sendDaemonCommand,
   updateSessionLiveActivity,
@@ -115,15 +120,19 @@ export async function validatePublicBrowserUrl(
 
 async function runBrowserActionInContainer(params: {
   client?: InstaboxVmClient;
+  ownerScope: MayComputerOwnerScope;
   payload: Record<string, unknown>;
   sessionId: string;
   signal?: AbortSignal;
   userId: string;
 }): Promise<Record<string, unknown>> {
+  const paths = computerLivePathsForScope(params.ownerScope);
   // Préfère le démon persistant (capture JPEG en direct + session réutilisée).
-  // Si l'image Docker n'embarque pas encore `daemon.mjs`, repli automatique sur `runner.mjs`.
+  // Si l'image Docker n'embarque pas encore `daemon.mjs`, repli automatique sur `runner.mjs`
+  // qui écrit aussi une capture JPEG de secours dans le même dossier isolé.
   const daemonRes = await sendDaemonCommand({
     client: params.client,
+    ownerScope: params.ownerScope,
     payload: { ...params.payload, mode: "ai" },
     signal: params.signal,
     startIfMissing: true,
@@ -142,7 +151,7 @@ async function runBrowserActionInContainer(params: {
   const encoded = Buffer.from(JSON.stringify(params.payload), "utf8").toString(
     "base64"
   );
-  const cmd = `printf %s ${shellQuote(encoded)} | base64 -d | node /opt/may-browser/runner.mjs`;
+  const cmd = `mkdir -p ${shellQuote(paths.liveDir)} && chmod 700 ${shellQuote(paths.liveDir)} && printf %s ${shellQuote(encoded)} | base64 -d | MAY_LIVE_DIR=${shellQuote(paths.liveDir)} node /opt/may-browser/runner.mjs`;
   const res = await execInUserContainer({
     client: params.client,
     cmd,
@@ -181,6 +190,7 @@ export async function computerBrowserAction(params: {
   action: "open" | "click" | "type" | "submit";
   client?: InstaboxVmClient;
   fields?: Record<string, string>;
+  ownerScope?: MayComputerOwnerScope;
   runId?: string | null;
   selector?: string;
   sessionId: string;
@@ -189,9 +199,11 @@ export async function computerBrowserAction(params: {
   url: string;
   userId: string;
 }): Promise<BrowserPageResult> {
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
   const controlCheck = await assertAiHasComputerControl(
     params.userId,
-    params.sessionId
+    params.sessionId,
+    ownerScope
   );
   if (!controlCheck.ok) {
     return {
@@ -247,17 +259,34 @@ export async function computerBrowserAction(params: {
     userId: params.userId,
   });
 
-  await publishMayRealtimeEvent(params.userId, {
-    payload: {
-      site,
-      status: "running",
-      summary: stepLabel,
-    },
-    type: "computer_step",
-  }).catch(() => {});
+  if (ownerScope === "may") {
+    await publishMayRealtimeEvent(params.userId, {
+      payload: {
+        site,
+        status: "running",
+        summary: stepLabel,
+      },
+      type: "computer_step",
+    }).catch(() => {});
+  }
+
+  // Trace légère dans le tampon terminal éphémère (domaine uniquement, zéro secret).
+  await appendLiveTerminalOutput({
+    chunk: "",
+    client: params.client,
+    label:
+      params.action === "open"
+        ? `[navigateur] Ouverture de ${site ?? "une page publique"}…`
+        : params.action === "submit"
+          ? `[navigateur] Envoi d'un formulaire public sur ${site ?? "le site"}…`
+          : `[navigateur] Interaction sur ${site ?? "la page"}…`,
+    ownerScope,
+    userId: params.userId,
+  });
 
   const raw = await runBrowserActionInContainer({
     client: params.client,
+    ownerScope,
     payload: {
       action: params.action,
       fields: params.fields,
@@ -355,6 +384,14 @@ export async function computerBrowserAction(params: {
     userId: params.userId,
   });
 
+  await appendLiveTerminalOutput({
+    chunk: "",
+    client: params.client,
+    label: `[navigateur] Page chargée : ${finalTitle || sanitizeVisitedSite(finalUrl) || site || "page publique"}`,
+    ownerScope,
+    userId: params.userId,
+  });
+
   return {
     authFormDetected: Boolean(raw.authFormDetected),
     captchaDetected: false,
@@ -378,6 +415,7 @@ export async function computerBrowserAction(params: {
  */
 export async function computerBrowserDownload(params: {
   client?: InstaboxVmClient;
+  ownerScope?: MayComputerOwnerScope;
   runId?: string | null;
   sessionId: string;
   signal?: AbortSignal;
@@ -391,9 +429,11 @@ export async function computerBrowserDownload(params: {
     }
   | { message: string; ok: false; userControlActive?: boolean }
 > {
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
   const controlCheck = await assertAiHasComputerControl(
     params.userId,
-    params.sessionId
+    params.sessionId,
+    ownerScope
   );
   if (!controlCheck.ok) {
     return {
@@ -419,14 +459,24 @@ export async function computerBrowserDownload(params: {
     userId: params.userId,
   });
 
-  await publishMayRealtimeEvent(params.userId, {
-    payload: {
-      site,
-      status: "running",
-      summary: downloadSummary,
-    },
-    type: "computer_step",
-  }).catch(() => {});
+  if (ownerScope === "may") {
+    await publishMayRealtimeEvent(params.userId, {
+      payload: {
+        site,
+        status: "running",
+        summary: downloadSummary,
+      },
+      type: "computer_step",
+    }).catch(() => {});
+  }
+
+  await appendLiveTerminalOutput({
+    chunk: "",
+    client: params.client,
+    label: `[navigateur] Téléchargement depuis ${site ?? "une source publique"}…`,
+    ownerScope,
+    userId: params.userId,
+  });
 
   const client = params.client ?? createInstaboxVmClient();
   const maxBytes = getMaxComputerFileBytes();

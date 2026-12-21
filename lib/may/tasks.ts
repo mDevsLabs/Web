@@ -825,6 +825,7 @@ export async function cancelMayBackgroundTaskByQuery(params: {
   if (active.length === 0) {
     // Annulation convergente si une session ordinateur seule est active/en file
     const compRes = await cancelUserComputerSession({
+      ownerScope: "may",
       reason: "conversational_cancel",
       userId: params.userId,
     }).catch(() => ({ cancelled: false }));
@@ -866,6 +867,7 @@ export async function cancelMayBackgroundTaskByQuery(params: {
 
   // Arrête aussi toute session ordinateur associée à la demande conversationnelle
   await cancelUserComputerSession({
+    ownerScope: "may",
     reason: "conversational_cancel",
     userId: params.userId,
   }).catch(() => {});

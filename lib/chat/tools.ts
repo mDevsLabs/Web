@@ -14,20 +14,25 @@ import { documentParser } from "@/lib/ai/tools/document-parser";
 import { editDocument } from "@/lib/ai/tools/edit-document";
 import { generateChart } from "@/lib/ai/tools/generate-chart";
 import { generateDiagram } from "@/lib/ai/tools/generate-diagram";
+import { getAccountProfileTool } from "@/lib/ai/tools/get-account-profile";
 import { getAccountUsage } from "@/lib/ai/tools/get-account-usage";
+import { getConversationsByDateTool } from "@/lib/ai/tools/get-conversations-by-date";
 import { getUsageStatsTool } from "@/lib/ai/tools/get-usage-stats";
 import { searchGithub } from "@/lib/ai/tools/github-search";
 import { imageGenerate } from "@/lib/ai/tools/image-generate";
 import { memory } from "@/lib/ai/tools/memory";
 import { note } from "@/lib/ai/tools/note";
 import { qrCodeGenerator } from "@/lib/ai/tools/qr-code-generator";
+import { createQuizzlyChatTools } from "@/lib/ai/tools/quizzly";
 import { readUrl } from "@/lib/ai/tools/read-url";
 import { requestSuggestions } from "@/lib/ai/tools/request-suggestions";
 import { updateAccountProfile } from "@/lib/ai/tools/update-account-profile";
 import { updateDocument } from "@/lib/ai/tools/update-document";
 import { updateProfilePicture } from "@/lib/ai/tools/update-profile-picture";
+import { createVibeChatTools } from "@/lib/ai/tools/vibe";
 import { webCapture } from "@/lib/ai/tools/web-capture";
 import { webSearch } from "@/lib/ai/tools/web-search";
+import { createWorkspaceChatTools } from "@/lib/ai/tools/workspace";
 import type { MaiUser } from "@/lib/auth/session";
 import { guardNativeChatTools } from "@/lib/chat/native-tool-guard";
 import {
@@ -211,11 +216,30 @@ export function createChatTools(
       }),
       generateChart,
       generateDiagram,
+      getAccountProfile: getAccountProfileTool({ maiUser }),
       getAccountUsage: getAccountUsage({ maiUser, sessionToken }),
+      getConversationsByDate: getConversationsByDateTool({
+        userId: isGhostMode ? null : userId,
+      }),
       getUsageStats: getUsageStatsTool({
         userEmail,
         userId: isGhostMode ? null : userId,
       }),
+      ...(isGhostMode
+        ? {}
+        : createQuizzlyChatTools({
+            avatarUrl: maiUser.avatarUrl,
+            userId,
+            username: maiUser.username,
+          })),
+      ...(isGhostMode
+        ? {}
+        : createVibeChatTools({
+            email: userEmail,
+            userId,
+            username: maiUser.username,
+          })),
+      ...(isGhostMode ? {} : createWorkspaceChatTools({ userId })),
       imageGenerate: imageGenerate({
         dataStream,
         session: userSessionWithToken,

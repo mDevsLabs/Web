@@ -33,10 +33,13 @@ export async function GET(request: Request) {
 
   const url = new URL(request.url);
   const includeTerminal = url.searchParams.get("includeTerminal") === "1";
+  const chatId = url.searchParams.get("chatId")?.trim() || null;
 
   try {
     const live = await getComputerLiveState(session.userId, {
+      chatId,
       includeTerminal,
+      ownerScope: "agent",
     });
     return Response.json(live, {
       headers: { "Cache-Control": "no-store" },

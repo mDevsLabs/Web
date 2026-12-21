@@ -13,6 +13,8 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 import {
+  DEFAULT_MAY_CONNECTOR_ALERT_PREFS,
+  DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES,
   DEFAULT_MAY_WRITE_CATEGORIES,
   MAY_EMOJI_LEVELS,
   MAY_LIFECYCLE_STATES,
@@ -21,6 +23,8 @@ import {
   MAY_RESPONSE_LENGTHS,
   MAY_TONES,
   type MayBriefingSource,
+  type MayConnectorAlertPrefs,
+  type MayConnectorWriteCategoriesConfig,
   type MayWriteCategoriesConfig,
 } from "@/lib/may/contracts";
 import { agentRun, userMemory } from "./agent-runtime-and-apps";
@@ -62,6 +66,14 @@ export const mayFeatureFlag = pgTable(
 export type MayFeatureFlag = InferSelectModel<typeof mayFeatureFlag>;
 
 export const maySettings = pgTable("MaySettings", {
+  connectorAlertPrefs: jsonb("connectorAlertPrefs")
+    .$type<MayConnectorAlertPrefs>()
+    .notNull()
+    .default(DEFAULT_MAY_CONNECTOR_ALERT_PREFS),
+  connectorWriteCategories: jsonb("connectorWriteCategories")
+    .$type<MayConnectorWriteCategoriesConfig>()
+    .notNull()
+    .default(DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES),
   createdAt: timestamp("createdAt", { withTimezone: true })
     .notNull()
     .defaultNow(),

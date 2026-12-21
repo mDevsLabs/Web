@@ -42,6 +42,60 @@ export function buildReleaseAssetUrl(
   return `${RELEASES_BASE_URL}/${RELEASES_TAG_PREFIX}${version}/${fileName}`;
 }
 
+export type CliInstallCommand = {
+  command: string;
+  id: string;
+  label: string;
+  note: string;
+};
+
+export type CliInstallMethod = {
+  commands: CliInstallCommand[];
+  id: "curl" | "npm";
+  label: string;
+};
+
+/** Méthodes d'installation du CLI officiel mAI (`mai`). */
+export const CLI_INSTALL_METHODS: CliInstallMethod[] = [
+  {
+    commands: [
+      {
+        command: "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash",
+        id: "curl-cli",
+        label: "CLI Terminal (`mai`)",
+        note: "Installe le binaire dans ~/.mai/bin",
+      },
+      {
+        command:
+          "curl -fsSL https://mai-officiel.vercel.app/install.sh | bash -s -- --desktop",
+        id: "curl-desktop",
+        label: "Bureau + CLI",
+        note: "Installe l'application Bureau et le CLI",
+      },
+    ],
+    id: "curl",
+    label: "cURL",
+  },
+  {
+    commands: [
+      {
+        command: "npm install -g @mdevs/cli",
+        id: "npm-global",
+        label: "Installation globale (npm)",
+        note: "Linux x64/arm64, macOS, Windows x64",
+      },
+      {
+        command: "npx @mdevs/cli --version",
+        id: "npx-run",
+        label: "Exécution ponctuelle (npx)",
+        note: "Sans installation globale",
+      },
+    ],
+    id: "npm",
+    label: "npm",
+  },
+];
+
 export const DESKTOP_APP: DesktopApp = {
   description:
     "Utilisez mAI sur votre ordinateur et vos appareils mobiles avec multi-fenêtres et synchronisation complète de vos conversations.",

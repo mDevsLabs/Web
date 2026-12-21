@@ -4,15 +4,13 @@ import { and, eq, inArray } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import { mayComputerSession } from "@/lib/db/schema";
 import {
-  MAY_COMPUTER_LIVE_DIR,
-  MAY_COMPUTER_LIVE_META_PATH,
-  MAY_COMPUTER_LIVE_SCREEN_PATH,
-  MAY_COMPUTER_LIVE_SOCKET_PATH,
-  MAY_COMPUTER_LIVE_TERMINAL_PATH,
+  computerLivePathsForScope,
   MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES,
   MAY_COMPUTER_VIEWPORT_HEIGHT,
   MAY_COMPUTER_VIEWPORT_WIDTH,
   type MayComputerActiveSurface,
+  type MayComputerDaemonStatus,
+  type MayComputerOwnerScope,
 } from "@/lib/may/computer/constants";
 import type { InstaboxVmClient } from "@/lib/may/computer/instabox-client";
 import { execInUserContainer } from "@/lib/may/computer/sessions";
@@ -43,7 +41,8 @@ export type AiControlCheck =
 
 export async function assertAiHasComputerControl(
   userId: string,
-  sessionId?: string | null
+  sessionId?: string | null,
+  ownerScope: MayComputerOwnerScope = "may"
 ): Promise<AiControlCheck> {
   const db = await dbReady();
   const [row] = await db
@@ -57,6 +56,7 @@ export async function assertAiHasComputerControl(
           )
         : and(
             eq(mayComputerSession.userId, userId),
+            eq(mayComputerSession.ownerScope, ownerScope),
             inArray(mayComputerSession.status, ["queued", "starting", "active"])
           )
     )
@@ -142,6 +142,7 @@ export async function updateSessionLiveActivity(params: {
  */
 export async function sendDaemonCommand(params: {
   client?: InstaboxVmClient;
+  ownerScope?: MayComputerOwnerScope;
   payload: Record<string, unknown>;
   signal?: AbortSignal;
   startIfMissing?: boolean;
@@ -149,25 +150,30 @@ export async function sendDaemonCommand(params: {
   userId: string;
 }): Promise<
   | { available: true; data: Record<string, unknown> }
-  | { available: false; reason: "daemon_missing" | "exec_failed" }
+  | {
+      available: false;
+      diagnostic?: string;
+      reason: "daemon_missing" | "daemon_start_timeout" | "exec_failed";
+    }
 > {
+  const paths = computerLivePathsForScope(params.ownerScope ?? "may");
   const encoded = Buffer.from(JSON.stringify(params.payload), "utf8").toString(
     "base64"
   );
   const startSnippet =
     params.startIfMissing === false
-      ? `if [ ! -S ${shellQuote(MAY_COMPUTER_LIVE_SOCKET_PATH)} ]; then echo '{"ok":false,"daemonMissing":true}'; exit 0; fi`
+      ? `if [ ! -S ${shellQuote(paths.socketPath)} ]; then echo '{"ok":false,"daemonMissing":true}'; exit 0; fi`
       : [
           `if [ ! -f /opt/may-browser/daemon.mjs ]; then echo '{"ok":false,"daemonMissing":true}'; exit 0; fi`,
-          `mkdir -p ${shellQuote(MAY_COMPUTER_LIVE_DIR)} && chmod 700 ${shellQuote(MAY_COMPUTER_LIVE_DIR)}`,
-          `if [ ! -S ${shellQuote(MAY_COMPUTER_LIVE_SOCKET_PATH)} ]; then (nohup node /opt/may-browser/daemon.mjs >/dev/null 2>&1 &) ; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do [ -S ${shellQuote(MAY_COMPUTER_LIVE_SOCKET_PATH)} ] && break; sleep 0.1; done; fi`,
+          `mkdir -p ${shellQuote(paths.liveDir)} && chmod 700 ${shellQuote(paths.liveDir)}`,
+          `if [ ! -S ${shellQuote(paths.socketPath)} ]; then (MAY_LIVE_DIR=${shellQuote(paths.liveDir)} nohup node /opt/may-browser/daemon.mjs >${shellQuote(paths.daemonErrPath)} 2>&1 &) ; for i in $(seq 1 60); do [ -S ${shellQuote(paths.socketPath)} ] && break; sleep 0.1; done; fi`,
         ].join(" ; ");
 
   // Petit client socket Unix inline (aucune dépendance externe, timeout borné).
   const rpcCmd = [
     startSnippet,
-    `if [ ! -S ${shellQuote(MAY_COMPUTER_LIVE_SOCKET_PATH)} ]; then echo '{"ok":false,"daemonMissing":true}'; exit 0; fi`,
-    `printf %s ${shellQuote(encoded)} | base64 -d | node -e 'const fs=require("node:fs"),net=require("node:net");const input=fs.readFileSync(0,"utf8");const s=net.createConnection(${JSON.stringify(MAY_COMPUTER_LIVE_SOCKET_PATH)});s.setTimeout(${Math.max(5000, (params.timeoutMs ?? 45_000) - 2000)});let d="";s.on("connect",()=>s.write(input+"\\n"));s.on("data",c=>d+=c);s.on("end",()=>{process.stdout.write(d.trim()||JSON.stringify({ok:false,error:"Réponse vide du démon."}));});s.on("timeout",()=>{s.destroy();process.stdout.write(JSON.stringify({ok:false,error:"Délai dépassé du démon navigateur."}));});s.on("error",()=>{process.stdout.write(JSON.stringify({ok:false,daemonMissing:true}));});'`,
+    `if [ ! -S ${shellQuote(paths.socketPath)} ]; then ERR=""; if [ -f ${shellQuote(paths.daemonErrPath)} ]; then ERR=$(tail -c 240 ${shellQuote(paths.daemonErrPath)} | tr '\\n\\r"' '   ' 2>/dev/null || true); fi; echo "{\\"ok\\":false,\\"daemonTimeout\\":true,\\"err\\":\\"$ERR\\"}"; exit 0; fi`,
+    `printf %s ${shellQuote(encoded)} | base64 -d | node -e 'const fs=require("node:fs"),net=require("node:net");const input=fs.readFileSync(0,"utf8");const s=net.createConnection(${JSON.stringify(paths.socketPath)});s.setTimeout(${Math.max(5000, (params.timeoutMs ?? 45_000) - 2000)});let d="";s.on("connect",()=>s.write(input+"\\n"));s.on("data",c=>d+=c);s.on("end",()=>{process.stdout.write(d.trim()||JSON.stringify({ok:false,error:"Réponse vide du démon."}));});s.on("timeout",()=>{s.destroy();process.stdout.write(JSON.stringify({ok:false,error:"Délai dépassé du démon navigateur."}));});s.on("error",()=>{process.stdout.write(JSON.stringify({ok:false,daemonMissing:true}));});'`,
   ].join(" ; ");
 
   const res = await execInUserContainer({
@@ -179,6 +185,9 @@ export async function sendDaemonCommand(params: {
   });
 
   if (res.exitCode !== 0 && !res.stdout.trim()) {
+    console.warn(
+      `[may-computer] sendDaemonCommand exec_failed (scope=${params.ownerScope ?? "may"}, exit=${res.exitCode})`
+    );
     return { available: false, reason: "exec_failed" };
   }
 
@@ -196,6 +205,20 @@ export async function sendDaemonCommand(params: {
     if (parsed.daemonMissing === true) {
       return { available: false, reason: "daemon_missing" };
     }
+    if (parsed.daemonTimeout === true) {
+      const diag =
+        typeof parsed.err === "string" && parsed.err.trim()
+          ? parsed.err.trim().slice(0, 160)
+          : undefined;
+      console.warn(
+        `[may-computer] daemon_start_timeout (scope=${params.ownerScope ?? "may"})${diag ? ` : ${diag}` : ""}`
+      );
+      return {
+        available: false,
+        diagnostic: diag,
+        reason: "daemon_start_timeout",
+      };
+    }
     return { available: true, data: parsed };
   } catch {
     return { available: false, reason: "exec_failed" };
@@ -204,11 +227,22 @@ export async function sendDaemonCommand(params: {
 
 export async function readDaemonLiveMeta(params: {
   client?: InstaboxVmClient;
+  ownerScope?: MayComputerOwnerScope;
   userId: string;
-}): Promise<{ daemonAvailable: boolean; meta: DaemonLiveMeta | null }> {
+}): Promise<{
+  daemonAvailable: boolean;
+  daemonDiagnostic: string | null;
+  daemonStatus: MayComputerDaemonStatus;
+  hasScreenFile: boolean;
+  meta: DaemonLiveMeta | null;
+}> {
+  const paths = computerLivePathsForScope(params.ownerScope ?? "may");
   const cmd = [
     `if [ -f /opt/may-browser/daemon.mjs ]; then echo "DAEMON=1"; else echo "DAEMON=0"; fi`,
-    `if [ -f ${shellQuote(MAY_COMPUTER_LIVE_META_PATH)} ]; then echo "META=$(tr -d '\\n' < ${shellQuote(MAY_COMPUTER_LIVE_META_PATH)})"; else echo "META="; fi`,
+    `if [ -S ${shellQuote(paths.socketPath)} ]; then echo "SOCK=1"; else echo "SOCK=0"; fi`,
+    `if [ -f ${shellQuote(paths.screenPath)} ]; then echo "SCREEN=1"; else echo "SCREEN=0"; fi`,
+    `if [ -f ${shellQuote(paths.metaPath)} ]; then echo "META=$(tr -d '\\n' < ${shellQuote(paths.metaPath)})"; else echo "META="; fi`,
+    `if [ -f ${shellQuote(paths.daemonErrPath)} ]; then echo "DERR=$(tail -c 160 ${shellQuote(paths.daemonErrPath)} | tr '\\n\\r' '  ' 2>/dev/null || true)"; else echo "DERR="; fi`,
   ].join(" ; ");
 
   const res = await execInUserContainer({
@@ -216,30 +250,68 @@ export async function readDaemonLiveMeta(params: {
     cmd,
     timeoutMs: 8000,
     userId: params.userId,
-  }).catch(() => null);
+  }).catch((err) => {
+    console.warn(
+      `[may-computer] readDaemonLiveMeta failed (scope=${params.ownerScope ?? "may"}):`,
+      err instanceof Error ? err.message : "unknown"
+    );
+    return null;
+  });
 
   if (res?.exitCode !== 0) {
-    return { daemonAvailable: false, meta: null };
+    return {
+      daemonAvailable: false,
+      daemonDiagnostic: null,
+      daemonStatus: "exec_failed",
+      hasScreenFile: false,
+      meta: null,
+    };
   }
 
   let daemonAvailable = false;
+  let socketPresent = false;
+  let hasScreenFile = false;
   let metaRaw = "";
+  let daemonErr = "";
   for (const line of res.stdout.split("\n")) {
     if (line.startsWith("DAEMON=")) {
       daemonAvailable = line.slice(7).trim() === "1";
+    } else if (line.startsWith("SOCK=")) {
+      socketPresent = line.slice(5).trim() === "1";
+    } else if (line.startsWith("SCREEN=")) {
+      hasScreenFile = line.slice(7).trim() === "1";
     } else if (line.startsWith("META=")) {
       metaRaw = line.slice(5).trim();
+    } else if (line.startsWith("DERR=")) {
+      daemonErr = line.slice(5).trim();
     }
   }
 
+  const daemonStatus: MayComputerDaemonStatus = daemonAvailable
+    ? socketPresent || hasScreenFile
+      ? "ready"
+      : "starting"
+    : hasScreenFile
+      ? "ready"
+      : "missing";
+
   if (!metaRaw) {
-    return { daemonAvailable, meta: null };
+    return {
+      daemonAvailable,
+      daemonDiagnostic: daemonErr ? daemonErr.slice(0, 160) : null,
+      daemonStatus,
+      hasScreenFile,
+      meta: null,
+    };
   }
 
   try {
     const parsed = JSON.parse(metaRaw) as Partial<DaemonLiveMeta>;
     return {
       daemonAvailable,
+      daemonDiagnostic: daemonErr ? daemonErr.slice(0, 160) : null,
+      daemonStatus,
+      hasScreenFile,
       meta: {
         active: Boolean(parsed.active),
         seq: typeof parsed.seq === "number" ? parsed.seq : 0,
@@ -259,23 +331,31 @@ export async function readDaemonLiveMeta(params: {
       },
     };
   } catch {
-    return { daemonAvailable, meta: null };
+    return {
+      daemonAvailable,
+      daemonDiagnostic: daemonErr ? daemonErr.slice(0, 160) : null,
+      daemonStatus,
+      hasScreenFile,
+      meta: null,
+    };
   }
 }
 
 export async function readLiveScreenFileBase64(params: {
   client?: InstaboxVmClient;
   maxBytes: number;
+  ownerScope?: MayComputerOwnerScope;
   userId: string;
 }): Promise<{ base64: string; seq: number } | null> {
+  const paths = computerLivePathsForScope(params.ownerScope ?? "may");
   const cmd = [
-    `if [ ! -f ${shellQuote(MAY_COMPUTER_LIVE_SCREEN_PATH)} ]; then echo "MISSING"; exit 0; fi`,
-    `SIZE=$(wc -c < ${shellQuote(MAY_COMPUTER_LIVE_SCREEN_PATH)} 2>/dev/null || echo 0)`,
+    `if [ ! -f ${shellQuote(paths.screenPath)} ]; then echo "MISSING"; exit 0; fi`,
+    `SIZE=$(wc -c < ${shellQuote(paths.screenPath)} 2>/dev/null || echo 0)`,
     `if [ "$SIZE" -le 0 ] || [ "$SIZE" -gt ${params.maxBytes} ]; then echo "TOO_LARGE"; exit 0; fi`,
-    "SEQ=0",
-    `if [ -f ${shellQuote(MAY_COMPUTER_LIVE_META_PATH)} ]; then SEQ=$(node -e 'try{const j=JSON.parse(require("node:fs").readFileSync(${JSON.stringify(MAY_COMPUTER_LIVE_META_PATH)},"utf8"));console.log(Number(j.seq)||0)}catch{console.log(0)}' 2>/dev/null || echo 0); fi`,
+    "SEQ=1",
+    `if [ -f ${shellQuote(paths.metaPath)} ]; then SEQ=$(node -e 'try{const j=JSON.parse(require("node:fs").readFileSync(${JSON.stringify(paths.metaPath)},"utf8"));console.log(Number(j.seq)||1)}catch{console.log(1)}' 2>/dev/null || echo 1); fi`,
     `echo "SEQ=$SEQ"`,
-    `base64 -w 0 ${shellQuote(MAY_COMPUTER_LIVE_SCREEN_PATH)} 2>/dev/null || base64 ${shellQuote(MAY_COMPUTER_LIVE_SCREEN_PATH)} | tr -d '\\n'`,
+    `base64 -w 0 ${shellQuote(paths.screenPath)} 2>/dev/null || base64 ${shellQuote(paths.screenPath)} | tr -d '\\n'`,
   ].join(" ; ");
 
   const res = await execInUserContainer({
@@ -303,20 +383,22 @@ export async function readLiveScreenFileBase64(params: {
   if (!header.startsWith("SEQ=") || !base64) {
     return null;
   }
-  const seq = Number(header.slice(4)) || 0;
+  const seq = Number(header.slice(4)) || 1;
   return { base64, seq };
 }
 
 /**
- * Ajoute un bloc borné dans le tampon terminal éphémère `/tmp/may-live/terminal.log`
+ * Ajoute un bloc borné dans le tampon terminal éphémère isolé par canal
  * (rotation circulaire 64 Ko, permissions 0600, jamais persisté en base).
  */
 export async function appendLiveTerminalOutput(params: {
   chunk: string;
   client?: InstaboxVmClient;
   label?: string;
+  ownerScope?: MayComputerOwnerScope;
   userId: string;
 }): Promise<void> {
+  const paths = computerLivePathsForScope(params.ownerScope ?? "may");
   const pieces: string[] = [];
   if (params.label) {
     pieces.push(params.label);
@@ -329,11 +411,11 @@ export async function appendLiveTerminalOutput(params: {
 
   const encoded = Buffer.from(`${text}\n`, "utf8").toString("base64");
   const cmd = [
-    `mkdir -p ${shellQuote(MAY_COMPUTER_LIVE_DIR)} && chmod 700 ${shellQuote(MAY_COMPUTER_LIVE_DIR)}`,
-    `printf %s ${shellQuote(encoded)} | base64 -d >> ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)}`,
-    `chmod 600 ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)} 2>/dev/null || true`,
-    `SIZE=$(wc -c < ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)} 2>/dev/null || echo 0)`,
-    `if [ "$SIZE" -gt ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ]; then tail -c ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)} > ${shellQuote(`${MAY_COMPUTER_LIVE_TERMINAL_PATH}.tmp`)} && mv ${shellQuote(`${MAY_COMPUTER_LIVE_TERMINAL_PATH}.tmp`)} ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)} && chmod 600 ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)} 2>/dev/null || true; fi`,
+    `mkdir -p ${shellQuote(paths.liveDir)} && chmod 700 ${shellQuote(paths.liveDir)}`,
+    `printf %s ${shellQuote(encoded)} | base64 -d >> ${shellQuote(paths.terminalPath)}`,
+    `chmod 600 ${shellQuote(paths.terminalPath)} 2>/dev/null || true`,
+    `SIZE=$(wc -c < ${shellQuote(paths.terminalPath)} 2>/dev/null || echo 0)`,
+    `if [ "$SIZE" -gt ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ]; then tail -c ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ${shellQuote(paths.terminalPath)} > ${shellQuote(`${paths.terminalPath}.tmp`)} && mv ${shellQuote(`${paths.terminalPath}.tmp`)} ${shellQuote(paths.terminalPath)} && chmod 600 ${shellQuote(paths.terminalPath)} 2>/dev/null || true; fi`,
   ].join(" ; ");
 
   await execInUserContainer({
@@ -341,20 +423,33 @@ export async function appendLiveTerminalOutput(params: {
     cmd,
     timeoutMs: 8000,
     userId: params.userId,
-  }).catch(() => {});
+  }).catch((err) => {
+    console.warn(
+      `[may-computer] appendLiveTerminalOutput failed (scope=${params.ownerScope ?? "may"}):`,
+      err instanceof Error ? err.message : "unknown"
+    );
+  });
 }
 
 export async function readLiveTerminalBuffer(params: {
   client?: InstaboxVmClient;
+  ownerScope?: MayComputerOwnerScope;
   userId: string;
 }): Promise<string | null> {
-  const cmd = `if [ -f ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)} ]; then tail -c ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ${shellQuote(MAY_COMPUTER_LIVE_TERMINAL_PATH)}; fi`;
+  const paths = computerLivePathsForScope(params.ownerScope ?? "may");
+  const cmd = `if [ -f ${shellQuote(paths.terminalPath)} ]; then tail -c ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ${shellQuote(paths.terminalPath)}; fi`;
   const res = await execInUserContainer({
     client: params.client,
     cmd,
     timeoutMs: 8000,
     userId: params.userId,
-  }).catch(() => null);
+  }).catch((err) => {
+    console.warn(
+      `[may-computer] readLiveTerminalBuffer failed (scope=${params.ownerScope ?? "may"}):`,
+      err instanceof Error ? err.message : "unknown"
+    );
+    return null;
+  });
 
   if (res?.exitCode !== 0) {
     return null;

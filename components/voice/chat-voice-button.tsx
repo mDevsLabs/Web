@@ -2,10 +2,13 @@
 
 import { AudioLinesIcon } from "@mdevs/icons";
 import dynamic from "next/dynamic";
-import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
+import { useSWRConfig } from "swr";
+import { unstable_serialize } from "swr/infinite";
+import { getChatHistoryPaginationKey } from "@/components/chat/sidebar-history";
 import { useOptionalActiveChat } from "@/hooks/use-active-chat";
-import type { ChatMessage } from "@/lib/types";
 import { cn, generateUUID } from "@/lib/utils";
 import type {
   VoiceStreamParams,
@@ -21,7 +24,7 @@ const VoiceCallOverlay = dynamic(
 );
 
 /** Extrait le texte utile d'un flux SSE AI SDK (`text-delta`). */
-async function readUiMessageTextStream(
+export async function readUiMessageTextStream(
   response: Response,
   onDelta: (delta: string) => void
 ): Promise<string> {
@@ -68,11 +71,11 @@ async function readUiMessageTextStream(
 
 /**
  * Bouton « Appel vocal » pour mAI Chat.
- * Utilise le routeur gratuit mAI déjà en place (`voiceMode: true`), conserve
- * le contexte du fil ouvert et ajoute la transcription à la fin de l'appel.
+ *
+ * Chaque appel crée une **conversation vocale dédiée et isolée**
+ * (`voiceChatId`) : rien n'est ajouté au chat écrit actuellement ouvert.
  */
 export function ChatVoiceButton({
-  chatId,
   className,
   disabled = false,
   selectedModelId,
@@ -83,29 +86,46 @@ export function ChatVoiceButton({
   selectedModelId?: string;
 }) {
   const activeChat = useOptionalActiveChat();
+  const router = useRouter();
+  const { mutate } = useSWRConfig();
   const [open, setOpen] = useState(false);
+  const voiceChatIdRef = useRef<string | null>(null);
+  const ghostTurnsRef = useRef<
+    Array<{
+      id: string;
+      parts: Array<{ text: string; type: "text" }>;
+      role: "user" | "assistant";
+    }>
+  >([]);
+
+  const openCall = useCallback(() => {
+    voiceChatIdRef.current = generateUUID();
+    ghostTurnsRef.current = [];
+    setOpen(true);
+  }, []);
 
   const streamReply = useCallback(
     async ({ onDelta, signal, text }: VoiceStreamParams): Promise<string> => {
       const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
       const isGhost = activeChat?.isGhostMode ?? false;
       const modelToUse = selectedModelId || "mai-3-omni";
+      const targetVoiceChatId = voiceChatIdRef.current ?? generateUUID();
+      voiceChatIdRef.current = targetVoiceChatId;
 
+      const userMsgId = generateUUID();
       const response = await fetch(`${basePath}/api/chat`, {
         body: JSON.stringify({
           enabledTools: [],
-          ...(isGhost && activeChat?.messages
-            ? { ghostHistory: activeChat.messages }
-            : {}),
-          id: chatId,
+          ...(isGhost ? { ghostHistory: ghostTurnsRef.current } : {}),
+          id: targetVoiceChatId,
           isGhostMode: isGhost,
           message: {
-            id: generateUUID(),
+            id: userMsgId,
             parts: [{ text, type: "text" }],
             role: "user",
           },
           selectedChatModel: modelToUse,
-          selectedVisibilityType: activeChat?.visibilityType ?? "private",
+          selectedVisibilityType: "private",
           voiceMode: true,
         }),
         headers: { "Content-Type": "application/json" },
@@ -124,32 +144,38 @@ export function ChatVoiceButton({
         throw new Error(message);
       }
 
-      return await readUiMessageTextStream(response, onDelta);
+      const fullReply = await readUiMessageTextStream(response, onDelta);
+      if (isGhost && fullReply.trim()) {
+        ghostTurnsRef.current = [
+          ...ghostTurnsRef.current,
+          { id: userMsgId, parts: [{ text, type: "text" }], role: "user" },
+          {
+            id: generateUUID(),
+            parts: [{ text: fullReply, type: "text" }],
+            role: "assistant",
+          },
+        ];
+      }
+      return fullReply;
     },
-    [activeChat, chatId, selectedModelId]
+    [activeChat?.isGhostMode, selectedModelId]
   );
 
   const handleCallEnd = useCallback(
     async (transcript: VoiceTurnEntry[]) => {
-      if (!activeChat || transcript.length === 0) {
+      const savedChatId = voiceChatIdRef.current;
+      if (transcript.length === 0 || !savedChatId || activeChat?.isGhostMode) {
         return;
       }
-      // En mode non-fantôme, les tours ont déjà été persistés par /api/chat :
-      // on rafraîchit simplement le fil pour une continuité immédiate.
-      if (!activeChat.isGhostMode) {
-        activeChat.refreshChat();
-        toast.success("Transcription vocale ajoutée à la discussion.");
-        return;
-      }
-      const appended: ChatMessage[] = transcript.map((entry) => ({
-        id: entry.id,
-        parts: [{ text: entry.text, type: "text" }],
-        role: entry.role,
-      }));
-      activeChat.setMessages((prev) => [...prev, ...appended]);
-      toast.success("Transcription vocale ajoutée à la session éphémère.");
+      await mutate(unstable_serialize(getChatHistoryPaginationKey));
+      toast.success("Conversation vocale enregistrée séparément.", {
+        action: {
+          label: "Ouvrir",
+          onClick: () => router.push(`/chat/${savedChatId}`),
+        },
+      });
     },
-    [activeChat]
+    [activeChat?.isGhostMode, mutate, router]
   );
 
   return (
@@ -161,7 +187,7 @@ export function ChatVoiceButton({
           className
         )}
         disabled={disabled}
-        onClick={() => setOpen(true)}
+        onClick={openCall}
         title="Appel vocal temps réel"
         type="button"
       >

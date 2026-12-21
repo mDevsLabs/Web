@@ -477,6 +477,273 @@ export const AGENT_TOOL_CATALOG: Record<string, AgentToolMetadata> = {
     name: "Statistiques de texte",
     permissions: { default: "auto", impact: "read", readOnly: true },
   },
+  get_account_usage: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte le forfait actif et l'état des quotas hebdomadaires/journaliers (Chat, Audio, Images, Stockage cloud).",
+    id: "get_account_usage",
+    name: "Forfait et consommation",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  get_usage_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Analyse l'historique détaillé d'activité mAI (séries de jours, pic hebdomadaire, répartition Chat/Agent, modèles et outils les plus utilisés).",
+    id: "get_usage_stats",
+    name: "Statistiques d'activité",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_profile: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte le profil Quizzly de l'utilisateur (niveau, XP, série, cœurs, gemmes, ligue, matières).",
+    id: "quizzly_profile",
+    name: "Profil Quizzly",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Analyse les statistiques détaillées Quizzly (progression par matière, taux de réussite, succès débloqués, SRS).",
+    id: "quizzly_stats",
+    name: "Statistiques Quizzly",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_quests: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Liste les quêtes Quizzly quotidiennes et hebdomadaires et leur avancement.",
+    id: "quizzly_quests",
+    name: "Quêtes Quizzly",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  quizzly_create_quiz: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Crée un quiz personnalisé dans Quizzly. Exige toujours l'approbation explicite de l'utilisateur.",
+    id: "quizzly_create_quiz",
+    name: "Créer un quiz Quizzly",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  vibe_stats: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Consulte les statistiques de compte et les dernières notifications sur Vibe.",
+    id: "vibe_stats",
+    name: "Statistiques Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  vibe_analytics: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Analyse l'audience, les meilleurs créneaux, formats, hashtags, comparaisons de périodes et activité DM sur Vibe.",
+    id: "vibe_analytics",
+    name: "Analytics Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  vibe_search: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Recherche des publications ou consulte les tendances hashtags sur Vibe.",
+    id: "vibe_search",
+    name: "Recherche et tendances Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  vibe_create_post: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Publie un post sur Vibe. Exige toujours l'approbation explicite de l'utilisateur.",
+    id: "vibe_create_post",
+    name: "Publier sur Vibe",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  vibe_send_message: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Envoie un message privé sur Vibe. Exige toujours l'approbation explicite de l'utilisateur.",
+    id: "vibe_send_message",
+    name: "Message privé Vibe",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  vibe_interact: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Like, favori, suivi ou suppression de post sur Vibe. Exige toujours l'approbation explicite.",
+    id: "vibe_interact",
+    name: "Interaction Vibe",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  list_notifications: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Consulte les dernières notifications mAI et Vibe.",
+    id: "list_notifications",
+    name: "Notifications mAI & Vibe",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  list_agents: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Liste les modèles d'agents / bots personnalisés de l'utilisateur.",
+    id: "list_agents",
+    name: "Liste des agents",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  list_skills: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Liste les Skills configurés par l'utilisateur dans mAI.",
+    id: "list_skills",
+    name: "Liste des Skills",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  list_planning: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Liste les envois et tâches récurrentes mAI Planification.",
+    id: "list_planning",
+    name: "Liste des planifications",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  manage_planning: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Crée ou supprime un envoi planifié dans mAI Planification. Approbation explicite obligatoire.",
+    id: "manage_planning",
+    name: "Gérer la planification",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
+  list_search_alerts: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description: "Liste les alertes de veille automatiques mAI Search.",
+    id: "list_search_alerts",
+    name: "Alertes de veille Search",
+    permissions: { default: "auto", impact: "read", readOnly: true },
+  },
+  manage_search_alerts: {
+    availability: {
+      categories: ["internal"],
+      requires: { tools: true },
+      tiers: "all",
+    },
+    category: "internal",
+    description:
+      "Crée, met en pause ou supprime une veille mAI Search. Approbation explicite obligatoire.",
+    id: "manage_search_alerts",
+    name: "Gérer les veilles Search",
+    permissions: {
+      default: "ask",
+      impact: "external_mutation",
+      readOnly: false,
+    },
+  },
 };
 
 export const AGENT_TOOL_IDS = Object.keys(AGENT_TOOL_CATALOG);

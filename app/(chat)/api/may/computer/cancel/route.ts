@@ -28,6 +28,7 @@ export async function POST() {
 
   try {
     const res = await cancelUserComputerSession({
+      ownerScope: "may",
       reason: "stop_button",
       userId: access.context.userId,
     });

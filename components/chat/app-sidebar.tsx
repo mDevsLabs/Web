@@ -57,6 +57,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useActiveChat } from "@/hooks/use-active-chat";
+import { useAgentMode } from "@/hooks/use-agent-mode";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { useProjects } from "@/hooks/use-projects";
 import { appKeyFromPath } from "@/lib/apps/catalog";
@@ -287,6 +288,7 @@ export function AppSidebar({
   const _isLibraryActive = pathname?.startsWith("/library");
 
   const { resetChat } = useActiveChat();
+  const { setMode } = useAgentMode();
 
   const handleNavClick = useCallback(() => {
     setOpenMobile(false);
@@ -308,9 +310,10 @@ export function AppSidebar({
 
   const _handleGoHome = useCallback(() => {
     handleNavClick();
+    setMode("chat");
     resetChat();
     router.push("/");
-  }, [handleNavClick, resetChat, router]);
+  }, [handleNavClick, resetChat, router, setMode]);
 
   // Sélecteur d'application du logo (mAI / Site / Vibe / Code). Seule
   // l'application courante est cochée : le réglage « Menu favori » décide de
@@ -358,17 +361,19 @@ export function AppSidebar({
         return;
       }
       // Retour à mAI (Web classique) : purge du brouillon et de la conversation active
+      setMode("chat");
       resetChat();
       router.push("/");
     },
-    [handleNavClick, isUserLoggedIn, resetChat, router]
+    [handleNavClick, isUserLoggedIn, resetChat, router, setMode]
   );
 
   const handleNewChat = useCallback(() => {
     handleNavClick();
+    setMode("chat");
     resetChat();
     router.push("/");
-  }, [handleNavClick, resetChat, router]);
+  }, [handleNavClick, resetChat, router, setMode]);
 
   // La page de recherche est un ÉCRAN, pas une modale : on referme la barre
   // mobile puis on navigue. La modale de recherche rapide (⌘K, `/search`,

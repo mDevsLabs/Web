@@ -84,6 +84,15 @@ export type CatalogTranscriptionModel = {
 export const TRANSCRIPTION_MODELS_CATALOG: readonly CatalogTranscriptionModel[] =
   [
     {
+      description:
+        "Transcription multilingue nouvelle génération (Fish Audio Transcribe 2 Pro, gratuit).",
+      fournisseur: "openrouter",
+      id: "fish-audio/transcribe-2-pro:free",
+      isFree: true,
+      name: "Transcribe 2 Pro",
+      provider: "fish-audio",
+    },
+    {
       description: "Transcription multilingue précise (OpenAI Whisper v3).",
       fournisseur: "openrouter",
       id: "openai/whisper-large-v3",

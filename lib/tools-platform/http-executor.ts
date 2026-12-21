@@ -1,5 +1,6 @@
 import "server-only";
 
+import { getRedisClient } from "@/lib/cache/redis-client";
 import { redactMcpText } from "@/lib/mcp/redaction";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 import { validateAndResolveUrl } from "@/lib/web/ssrf";
@@ -23,12 +24,28 @@ import {
 type RateBucket = { count: number; resetAt: number };
 const rateLimitBuckets = new Map<string, RateBucket>();
 
-function consumeRateLimit(key: string, maxPerMin: number): boolean {
-  const now = Date.now();
+async function consumeRateLimit(
+  key: string,
+  maxPerMin: number
+): Promise<boolean> {
   const limit = Math.min(
     Math.max(1, maxPerMin),
     COMMUNITY_APP_LIMITS.maxRateLimitPerMin
   );
+  const redis = await getRedisClient().catch(() => null);
+  if (redis) {
+    const redisKey = `mai:app:rl:${key}`;
+    try {
+      const count = await redis.incr(redisKey);
+      if (count === 1) {
+        await redis.expire(redisKey, 60);
+      }
+      return count <= limit;
+    } catch {
+      // Repli mémoire ci-dessous si Redis échoue momentanément.
+    }
+  }
+  const now = Date.now();
   const bucket = rateLimitBuckets.get(key);
   if (!bucket || bucket.resetAt <= now) {
     rateLimitBuckets.set(key, { count: 1, resetAt: now + 60_000 });
@@ -130,7 +147,9 @@ export async function executeDeclarativeHttpAction(params: {
   }
 
   const rateKey = `${params.userId}:${params.appKey}`;
-  if (!consumeRateLimit(rateKey, params.manifest.network.rateLimitPerMin)) {
+  if (
+    !(await consumeRateLimit(rateKey, params.manifest.network.rateLimitPerMin))
+  ) {
     return {
       durationMs: Date.now() - startedAt,
       error:

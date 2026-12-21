@@ -7,9 +7,10 @@ import {
   DOCUMENT_EXPORT_MIME,
   markdownToDocx,
   markdownToHtml,
+  markdownToPdf,
 } from "@/lib/export/document-export";
 
-const ALLOWED_FORMATS = ["html", "md", "docx"] as const;
+const ALLOWED_FORMATS = ["html", "md", "docx", "pdf"] as const;
 type ExportFormat = (typeof ALLOWED_FORMATS)[number];
 
 /**
@@ -83,6 +84,17 @@ export async function GET(request: Request) {
       headers: {
         "Content-Disposition": `attachment; filename="${buildExportFilename(title, "html")}"`,
         "Content-Type": DOCUMENT_EXPORT_MIME.html,
+      },
+      status: 200,
+    });
+  }
+
+  if (format === "pdf") {
+    const bytes = await markdownToPdf(content, title);
+    return new Response(bytes as unknown as BodyInit, {
+      headers: {
+        "Content-Disposition": `attachment; filename="${buildExportFilename(title, "pdf")}"`,
+        "Content-Type": DOCUMENT_EXPORT_MIME.pdf,
       },
       status: 200,
     });

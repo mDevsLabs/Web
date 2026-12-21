@@ -44,6 +44,7 @@ import {
   getPluginSystemHints,
 } from "@/lib/plugins/core/server";
 import { customPluginChatTools } from "@/lib/plugins/core/user-plugin-tools";
+import { buildDeclarativeAppAiTools } from "@/lib/tools-platform/runtime-bridge";
 import { buildPostRequestBodySchema, type PostRequestBody } from "./schema";
 
 export const maxDuration = 300;
@@ -155,6 +156,9 @@ export async function POST(request: Request) {
       tags: body.tags,
       temperatureOverride: body.temperatureOverride,
       truncateAfterMessageId: body.truncateAfterMessageId ?? null,
+      regenerateVariant: body.regenerateVariant ?? null,
+      voiceMode: body.voiceMode === true,
+      voiceLabel: body.voiceLabel ?? null,
     });
 
     // 2 bis. Compteur d'usage des commandes personnalisées.
@@ -352,6 +356,14 @@ export async function POST(request: Request) {
           ? { addendum: "", ids: [] as string[], tools: {} }
           : await customPluginChatTools(ctx.userId);
 
+        const declarativeApps = ctx.isGhostMode
+          ? { toolIds: [] as string[], tools: {} }
+          : await buildDeclarativeAppAiTools({
+              chatId: ctx.chat?.id ?? null,
+              mode: "chat",
+              userId: ctx.userId,
+            }).catch(() => ({ toolIds: [] as string[], tools: {} }));
+
         const tools = createChatTools(
           {
             // `chatId` n'est renseigné que si la conversation est déjà
@@ -373,7 +385,7 @@ export async function POST(request: Request) {
             userId: ctx.userId,
           },
           mcpCtx.mcpTools,
-          { ...pluginTools, ...customPlugins.tools }
+          { ...pluginTools, ...customPlugins.tools, ...declarativeApps.tools }
         );
 
         const announced = resolveActiveChatTools({

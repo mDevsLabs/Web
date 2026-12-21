@@ -131,12 +131,21 @@ export function registerVibeMAIExecuteRoutes(
       const primaryModel = _resolveOpenRouterModel(effectiveModel);
       const openRouterApiKey = await getOpenRouterKey(sql, userId);
 
+      const rawVariant = body?.regenerate_variant;
+      const variantInstruction =
+        rawVariant === "shorter"
+          ? " CONSIGNE : reformule ta réponse de façon nettement plus courte, concise et directe."
+          : rawVariant === "longer"
+            ? " CONSIGNE : développe davantage ta réponse avec plus de détails et d'exemples."
+            : "";
+
       const systemContent =
         "Tu es mAI, l'intelligence artificielle intégrée au réseau social Vibe. Tu es concis, créatif, pertinent et tu réponds en français avec des émojis." +
         " Tu connais l'historique de la conversation en cours: apporte ta réponse en continuité naturelle avec les échanges précédents, sans redemander des informations déjà données." +
         (postContextBlock
           ? " Une publication Vibe est jointe à la fin du message: base ta réponse sur son contenu, ses statistiques et ses commentaires."
-          : "");
+          : "") +
+        variantInstruction;
 
       let reply = "";
       let capturedReasoning = "";

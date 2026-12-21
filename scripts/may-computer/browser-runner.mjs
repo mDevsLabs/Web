@@ -12,7 +12,14 @@
  */
 
 import { lookup } from "node:dns/promises";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import net from "node:net";
 import path from "node:path";
@@ -122,6 +129,58 @@ async function isBlockedDestination(hostname) {
   }
 }
 
+const RAW_LIVE_DIR = process.env.MAY_LIVE_DIR || "/tmp/may-live";
+const LIVE_DIR = path.resolve(RAW_LIVE_DIR).startsWith("/tmp/")
+  ? path.resolve(RAW_LIVE_DIR)
+  : "/tmp/may-live";
+const VIEWPORT_WIDTH = 1280;
+const VIEWPORT_HEIGHT = 720;
+
+function writeFallbackSnapshot(buffer, rawUrl, title) {
+  try {
+    mkdirSync(LIVE_DIR, { mode: 0o700, recursive: true });
+    let site = null;
+    let safeUrl = null;
+    try {
+      const parsed = new URL(String(rawUrl || ""));
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        site = parsed.hostname.slice(0, 120);
+        safeUrl = parsed.toString().slice(0, 1000);
+      }
+    } catch {
+      // URL non http(s) ignorée
+    }
+    const screenPath = path.join(LIVE_DIR, "latest.jpg");
+    const screenTmpPath = path.join(LIVE_DIR, "latest.jpg.tmp");
+    const metaPath = path.join(LIVE_DIR, "meta.json");
+    const metaTmpPath = path.join(LIVE_DIR, "meta.json.tmp");
+    let seq = 1;
+    try {
+      const prev = JSON.parse(readFileSync(metaPath, "utf8"));
+      if (typeof prev?.seq === "number") seq = prev.seq + 1;
+    } catch {
+      // Première capture
+    }
+    const meta = {
+      active: true,
+      seq,
+      site,
+      title: String(title || "").slice(0, 240),
+      updatedAt: new Date().toISOString(),
+      url: safeUrl,
+      viewportHeight: VIEWPORT_HEIGHT,
+      viewportWidth: VIEWPORT_WIDTH,
+    };
+    writeFileSync(screenTmpPath, buffer, { mode: 0o600 });
+    renameSync(screenTmpPath, screenPath);
+    writeFileSync(metaTmpPath, JSON.stringify(meta), { mode: 0o600 });
+    renameSync(metaTmpPath, metaPath);
+    return meta;
+  } catch {
+    return null;
+  }
+}
+
 async function readStdin() {
   const chunks = [];
   for await (const chunk of process.stdin) {
@@ -193,6 +252,7 @@ async function main() {
       ],
       executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
       headless: true,
+      viewport: { height: VIEWPORT_HEIGHT, width: VIEWPORT_WIDTH },
     });
 
     const page = context.pages()[0] || (await context.newPage());
@@ -315,12 +375,25 @@ async function main() {
     });
 
     const signals = detectPageSignals(snapshot);
+    let fallbackMeta = null;
+    try {
+      const shot = await page.screenshot({
+        fullPage: false,
+        quality: 68,
+        timeout: 8000,
+        type: "jpeg",
+      });
+      fallbackMeta = writeFallbackSnapshot(shot, page.url(), snapshot.title);
+    } catch {
+      // Capture non bloquante : l'action navigateur reste valide
+    }
     console.log(
       JSON.stringify({
         authFormDetected: signals.authFormDetected,
         captchaDetected: signals.captchaDetected,
         finalUrl: page.url(),
         links: snapshot.links,
+        ...(fallbackMeta ? { meta: fallbackMeta } : {}),
         ok: true,
         paymentFormDetected: signals.paymentFormDetected,
         text: snapshot.text,

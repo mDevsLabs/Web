@@ -114,6 +114,7 @@ export function start(this:Game,config:MatchConfig,bwSaved?:BlackWorldSave,Black
       publishBootMetric('initialChunksMs',performance.now()-tChunks);
       this.setState('playing');
       this.hooks.event('start',{mode:'BLACKWORLD',map:'BLACKOWL'});
+      try{this.hooks.hud(this.snapshot());}catch{/* la boucle de rendu rafraîchira le HUD */}
       if(!this.mobile)this.lockMouse();
       return;
     }

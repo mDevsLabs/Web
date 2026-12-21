@@ -44,6 +44,7 @@ import {
 } from "@/components/settings/settings-anchor-nav";
 import { UsageTab } from "@/components/settings/usage-tab";
 import { VoiceTab } from "@/components/settings/voice-tab";
+import { useMayDisplayName } from "@/hooks/use-may-display-name";
 import { preloadApplicationSettings } from "@/lib/settings/preload-applications";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +87,7 @@ const SETTINGS_GROUPS: {
     label: "IA & Automatisation",
     tabs: [
       { icon: SparklesIcon, id: "preferences", label: "Préférences IA" },
-      { icon: Volume2Icon, id: "voice", label: "Voix" },
+      { icon: Volume2Icon, id: "voice", label: "mAI Voice" },
       { icon: BotIcon, id: "agent", label: "Agent" },
       { icon: SparklesIcon, id: "may", label: "May" },
       { icon: MonitorIcon, id: "computer", label: "Machine virtuelle" },
@@ -129,6 +130,7 @@ export default function SettingsPage() {
 function SettingsPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const assistantName = useMayDisplayName();
   const initialTab = searchParams.get("tab") as SettingsTab | null;
   const [activeTab, setActiveTab] = useState<SettingsTab>(
     initialTab && SETTINGS_TABS.some((t) => t.id === initialTab)
@@ -259,11 +261,10 @@ function SettingsPageInner() {
           { id: "computer-status", label: "État & espace" },
           { id: "computer-files", label: "Fichiers temporaires" },
           { id: "computer-journal", label: "Journal (7 j)" },
-          { id: "computer-erase", label: "Effacer l'espace" },
         ];
       case "may":
         return [
-          { id: "may-profile", label: "Profil May" },
+          { id: "may-profile", label: `Profil ${assistantName}` },
           { id: "may-interests", label: "Centres d'intérêt" },
           { id: "may-memory", label: "Mémoire partagée" },
           { id: "may-permissions", label: "Permissions d'écriture" },
@@ -271,7 +272,7 @@ function SettingsPageInner() {
           { id: "may-plugins", label: "Revue plugins" },
           { id: "may-notifications", label: "Notifications & appareils" },
           { id: "may-versions", label: "Anciennes versions" },
-          { id: "may-data", label: "Export & réinitialisation" },
+          { id: "may-data", label: "Export" },
         ];
       case "preferences":
         return [
@@ -286,7 +287,7 @@ function SettingsPageInner() {
       case "applications":
         return [
           { id: "vibe", label: "Vibe — Réseau & Studio IA" },
-          { id: "vibe-ai", label: "↳ IA & Voix (Unifiées)" },
+          { id: "vibe-ai", label: "↳ IA & mAI Voice (Unifiées)" },
           { id: "vibe-feed", label: "↳ Fil & Modération" },
           { id: "vibe-privacy", label: "↳ Confidentialité" },
           { id: "vibe-circle", label: "↳ Cercle Privé" },
@@ -300,12 +301,12 @@ function SettingsPageInner() {
         return [
           { id: "quizzly-classe", label: "Classe & Niveau" },
           { id: "quizzly-matieres", label: "Matières suivies" },
-          { id: "quizzly-coach", label: "May" },
+          { id: "quizzly-coach", label: assistantName },
           { id: "quizzly-audio", label: "Sons & Rythme" },
           { id: "quizzly-quetes", label: "Série & Rappels" },
         ];
       case "voice":
-        return [{ id: "voice-settings", label: "Voix & Appel" }];
+        return [{ id: "voice-settings", label: "mAI Voice & Appel" }];
       case "memory":
         return [
           { id: "memory-card", label: "Ma mémoire" },
@@ -334,13 +335,16 @@ function SettingsPageInner() {
           { id: "data-history", label: "Historique" },
           { id: "data-memory", label: "Mémoire" },
           { id: "data-generations", label: "Images & audios" },
+          { id: "data-may", label: assistantName },
+          { id: "data-vm", label: "Machine virtuelle" },
+          { id: "data-browser", label: "Navigateur Cloud" },
         ];
       case "forms":
         return [{ id: "forms-list", label: "Formulaires" }];
       default:
         return [];
     }
-  }, [activeTab]);
+  }, [activeTab, assistantName]);
 
   return (
     <div className="flex flex-1 flex-col bg-background lg:h-dvh lg:min-h-0 lg:overflow-hidden">
@@ -363,7 +367,11 @@ function SettingsPageInner() {
                 <span aria-hidden="true" className="text-border">
                   /
                 </span>
-                <span className="text-foreground">{activeTabMeta.label}</span>
+                <span className="text-foreground">
+                  {activeTabMeta.id === "may"
+                    ? assistantName
+                    : activeTabMeta.label}
+                </span>
               </div>
               <h1 className="text-2xl truncate md:text-3xl font-bold tracking-tight text-foreground">
                 Paramètres du compte
@@ -404,6 +412,8 @@ function SettingsPageInner() {
                       (candidate) => candidate.id === tab.id
                     );
                     const isSelected = activeTab === tab.id;
+                    const displayTabLabel =
+                      tab.id === "may" ? assistantName : tab.label;
                     return (
                       <button
                         aria-controls={`settings-panel-${tab.id}`}
@@ -425,7 +435,7 @@ function SettingsPageInner() {
                         type="button"
                       >
                         <tab.icon className="size-3.5 shrink-0" />
-                        <span>{tab.label}</span>
+                        <span>{displayTabLabel}</span>
                       </button>
                     );
                   })}

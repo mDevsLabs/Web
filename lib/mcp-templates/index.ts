@@ -140,45 +140,6 @@ export const MCP_TEMPLATES: McpTemplateDefinition[] = [
     manifest: {
       activation: "ready",
       author: "mAI",
-      authType: "bearer",
-      category: "collab",
-      credentials: [
-        {
-          docsUrl: "https://api.slack.com/apps",
-          instructions:
-            "Ouvrez https://api.slack.com/apps, sélectionnez ou créez votre application Slack → « OAuth & Permissions », ajoutez les scopes Bot Token nécessaires (channels:read, channels:history, groups:read, groups:history, chat:write), installez l'application sur votre espace de travail et copiez le « Bot User OAuth Token » (xoxb-…) dans le champ ci-dessous.",
-          key: "token",
-          kind: "auth",
-          label: "Jeton Bot OAuth Slack (xoxb-…)",
-          required: true,
-        },
-      ],
-      description:
-        "Rechercher dans Slack, lire les canaux et envoyer des messages via le serveur MCP distant officiel de Slack.",
-      docsUrl: "https://docs.slack.dev/ai/slack-mcp-server",
-      icon: { name: "MessageSquare", type: "lucide" },
-      id: "slack",
-      minTier: "free",
-      name: "Slack",
-      readOnly: false,
-      requireApproval: "write_only",
-      setupInstructions: [
-        "1. Ouvrez https://api.slack.com/apps et créez ou sélectionnez une application pour votre espace de travail.",
-        "2. Dans « OAuth & Permissions », accordez les scopes Bot Token (channels:read, channels:history, groups:read, groups:history, chat:write).",
-        "3. Installez l'application sur votre workspace et copiez le « Bot User OAuth Token » (xoxb-…).",
-        "4. Installez ce modèle MCP puis collez le jeton dans la fiche du serveur (il sera protégé).",
-        "5. Les lectures de canaux et fils sont automatiques ; l'envoi de messages demande votre approbation.",
-      ],
-      tags: ["Slack", "Messages", "Équipe"],
-      transport: "http",
-      url: "https://mcp.slack.com/mcp",
-      verifiedAt: "2026-09-25",
-    },
-  },
-  {
-    manifest: {
-      activation: "ready",
-      author: "mAI",
       authType: "oauth2",
       category: "collab",
       credentials: [],

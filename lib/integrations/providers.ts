@@ -17,11 +17,13 @@ export type IntegrationProviderId =
   | "asana"
   | "brave"
   | "brevo"
+  | "canva"
   | "cloudflare"
   | "discord"
   | "dockerhub"
   | "exchange-rate"
   | "github"
+  | "google"
   | "google-maps"
   | "jira"
   | "linear"
@@ -33,7 +35,6 @@ export type IntegrationProviderId =
   | "posthog"
   | "resend"
   | "sentry"
-  | "slack"
   | "sonarcloud"
   | "stripe"
   | "supabase"
@@ -43,7 +44,7 @@ export type IntegrationProviderId =
   | "youtube"
   | "zapier";
 
-export type IntegrationAuthMode = "token";
+export type IntegrationAuthMode = "token" | "oauth" | "github_app";
 
 export type IntegrationHttpAuth =
   | { kind: "basic"; userField: string }
@@ -165,6 +166,56 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
       maxLength: 300,
       minLength: 20,
       placeholder: "Jeton personnel GitHub (github_pat_… ou ghp_…)",
+    },
+  },
+  {
+    accessSummary:
+      "Une seule connexion Google regroupant Gmail (lecture + brouillons uniquement), Agenda et Drive. Chaque service s'active séparément avec ses scopes minimaux.",
+    account: {
+      emailField: "email",
+      idField: "sub",
+      labelFallback: "Compte Google",
+      labelFields: ["name", "email"],
+      method: "GET",
+      url: "https://www.googleapis.com/oauth2/v3/userinfo",
+    },
+    authMode: "oauth",
+    hosts: ["gmail.googleapis.com", "www.googleapis.com"],
+    id: "google",
+    label: "Google",
+    mentionToken: "Google",
+    monochrome: false,
+    pluginId: "google",
+    token: {
+      helpUrl: "https://console.cloud.google.com/apis/credentials",
+      maxLength: 2000,
+      minLength: 20,
+      placeholder: "Connexion OAuth Google",
+    },
+  },
+  {
+    accessSummary:
+      "Votre profil Canva, vos designs et dossiers accessibles, la création de designs simples et l'export en PDF/PNG/JPG via l'API Connect officielle (fonctions compatibles Canva Free). Les Brand Templates et l'Autofill (réservés aux forfaits Canva Pro/Enterprise) ne sont pas exposés.",
+    account: {
+      idField: "user_id",
+      labelFallback: "Compte Canva",
+      labelFields: ["display_name"],
+      method: "GET",
+      responsePath: "team_user",
+      url: "https://api.canva.com/rest/v1/users/me",
+    },
+    authMode: "oauth",
+    hosts: ["api.canva.com", "www.canva.com"],
+    id: "canva",
+    label: "Canva",
+    mentionToken: "Canva",
+    monochrome: false,
+    pluginId: "canva",
+    token: {
+      helpUrl: "https://www.canva.com/developers/",
+      maxLength: 2000,
+      minLength: 20,
+      placeholder: "Connexion OAuth Canva",
     },
   },
   {

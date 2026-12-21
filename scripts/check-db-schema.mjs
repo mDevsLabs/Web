@@ -166,6 +166,18 @@ const REQUIRED_TABLES = [
   "MayComputerIncident",
   // Migration 0135 : configuration en base des modèles cachés.
   "InternalModelConfig",
+  // Migration 0144 : socle connecteurs & index plein texte.
+  "ConnectorIndexItem",
+  "ConnectorSyncState",
+  "MayAlertDedupe",
+  // Migration 0145 : jobs Deep Research.
+  "DeepResearchJob",
+  "DeepResearchAngle",
+  "DeepResearchPlanEvent",
+  "DeepResearchSource",
+  // Migration 0147 : multi-comptes plugins OAuth perso & compaction contexte Chat/Agent/Plan.
+  "UserPluginAccount",
+  "ChatContextSummary",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
@@ -177,6 +189,21 @@ const REQUIRED_COLUMNS = [
   { column: "password_hash", table: "users" },
   { column: "tier", table: "users" },
   { column: "is_blocked", table: "users" },
+  // Migration 0144 : colonnes additives connecteurs, May et audit.
+  { column: "authKind", table: "IntegrationConnection" },
+  { column: "displayAlias", table: "IntegrationConnection" },
+  { column: "autoCompactEnabled", table: "user_preferences" },
+  { column: "autoCompactThresholdPct", table: "user_preferences" },
+  { column: "installationId", table: "IntegrationConnection" },
+  { column: "grantedScopeMeta", table: "IntegrationConnection" },
+  { column: "enabledServices", table: "IntegrationConnection" },
+  { column: "syncCursor", table: "IntegrationConnection" },
+  { column: "lastSyncAt", table: "IntegrationConnection" },
+  { column: "lastSyncError", table: "IntegrationConnection" },
+  { column: "needsReconnect", table: "IntegrationConnection" },
+  { column: "connectorWriteCategories", table: "MaySettings" },
+  { column: "connectorAlertPrefs", table: "MaySettings" },
+  { column: "effects", table: "ToolExecution" },
   // Migration 0140 : nom personnalisable de May (avatar fixe).
   { column: "displayName", table: "MaySettings" },
   // Migration 0142 : état live et prise de contrôle utilisateur sur la VM partagée.
@@ -191,6 +218,9 @@ const REQUIRED_COLUMNS = [
   { column: "lastScreenAt", table: "MayComputerSession" },
   { column: "viewportWidth", table: "MayComputerSession" },
   { column: "viewportHeight", table: "MayComputerSession" },
+  // Migration 0143 : séparation des canaux VM live entre May et Agent.
+  { column: "ownerScope", table: "MayComputerSession" },
+  { column: "chatId", table: "MayComputerSession" },
   // Migration 0104 : version de session, incrémentée à chaque révocation globale.
   { column: "token_version", table: "users" },
   // Migration 0086 : code d'accès / bypass de maintenance.

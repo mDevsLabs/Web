@@ -14,14 +14,26 @@ import {
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
+import { useSWRConfig } from "swr";
 import { MayAvatar } from "@/components/may/may-avatar";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
+  DEFAULT_MAY_CONNECTOR_ALERT_PREFS,
+  DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES,
+  MAY_CONNECTOR_ALERT_TYPES,
+  MAY_CONNECTOR_WRITE_CATEGORIES,
+  MAY_CONNECTOR_WRITE_CATEGORY_LABELS,
   MAY_DISPLAY_NAME_MAX_LENGTH,
+  MAY_EMOJI_LEVEL_LABELS,
   MAY_NAME,
+  MAY_PROACTIVITY_LABELS,
+  MAY_REACTIONS_MODE_LABELS,
+  MAY_RESPONSE_LENGTH_LABELS,
+  MAY_TONE_LABELS,
   MAY_WRITE_CATEGORIES,
   MAY_WRITE_CATEGORY_LABELS,
+  type MayConnectorAlertType,
   type MayEmojiLevel,
   type MayProactivityLevel,
   type MayReactionsMode,
@@ -30,6 +42,31 @@ import {
   type MayTone,
   resolveMayDisplayName,
 } from "@/lib/may/contracts";
+
+const CONNECTOR_ALERT_LABELS: Record<
+  MayConnectorAlertType,
+  { description: string; label: string }
+> = {
+  calendar_conflict: {
+    description:
+      "Alerter lorsqu'un conflit horaire est détecté dans Google Agenda.",
+    label: "Conflits d'agenda",
+  },
+  github_pr_review_requested: {
+    description:
+      "Alerter lorsqu'une pull request GitHub demande votre relecture.",
+    label: "Relecture de PR GitHub",
+  },
+  github_workflow_failed: {
+    description:
+      "Alerter lorsqu'un workflow GitHub Actions échoue sur vos dépôts.",
+    label: "Échec de workflow GitHub",
+  },
+  vercel_deploy_failed: {
+    description: "Alerter lorsqu'un déploiement Vercel échoue.",
+    label: "Échec de déploiement Vercel",
+  },
+};
 
 type InterestItem = {
   confidence: number;
@@ -94,9 +131,8 @@ type VersionItem = {
   reason: "edit" | "regenerate";
 };
 
-const RESET_CONFIRMATION_PHRASE = "RÉINITIALISER MAY";
-
 export function MayTab() {
+  const { mutate } = useSWRConfig();
   const [loading, setLoading] = useState(true);
   const [unavailableReason, setUnavailableReason] = useState<string | null>(
     null
@@ -114,8 +150,6 @@ export function MayTab() {
   const [reviews, setReviews] = useState<PluginReviewItem[]>([]);
   const [devices, setDevices] = useState<DeviceItem[]>([]);
   const [versions, setVersions] = useState<VersionItem[]>([]);
-  const [resetPhrase, setResetPhrase] = useState("");
-  const [resetting, setResetting] = useState(false);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
@@ -193,19 +227,23 @@ export function MayTab() {
   }, [loadAll]);
 
   const patchSettings = async (patch: Record<string, unknown>) => {
+    const currentName = resolveMayDisplayName(settings?.displayName);
     const res = await fetch("/api/may/settings", {
       body: JSON.stringify(patch),
       headers: { "Content-Type": "application/json" },
       method: "PUT",
     });
     if (!res.ok) {
-      toast.error("Impossible de mettre à jour ce réglage May.");
+      toast.error(`Impossible de mettre à jour ce réglage de ${currentName}.`);
       return;
     }
     const data = (await res.json()) as { settings: MaySettingsDTO };
     setSettings(data.settings);
     setDisplayNameDraft(resolveMayDisplayName(data.settings.displayName));
-    toast.success("Réglages May enregistrés.");
+    void mutate("/api/may/status");
+    toast.success(
+      `Réglages de ${resolveMayDisplayName(data.settings.displayName)} enregistrés.`
+    );
   };
 
   const addInterest = async () => {
@@ -281,14 +319,18 @@ export function MayTab() {
       toast.error(err.message || "Restauration impossible.");
       return;
     }
-    toast.success("Ancienne réponse restaurée dans le fil May.");
+    toast.success(
+      `Ancienne réponse restaurée dans le fil de ${resolveMayDisplayName(settings?.displayName)}.`
+    );
     await loadAll();
   };
 
   const handleExport = async () => {
     const res = await fetch("/api/may/export", { method: "POST" });
     if (!res.ok) {
-      toast.error("Impossible d'exporter vos données May.");
+      toast.error(
+        `Impossible d'exporter vos données ${resolveMayDisplayName(settings?.displayName)}.`
+      );
       return;
     }
     const blob = await res.blob();
@@ -298,31 +340,9 @@ export function MayTab() {
     a.download = `mai-may-export-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success("Export May téléchargé.");
-  };
-
-  const handleReset = async () => {
-    if (resetPhrase.trim() !== RESET_CONFIRMATION_PHRASE) {
-      toast.error(`Saisissez exactement « ${RESET_CONFIRMATION_PHRASE} ».`);
-      return;
-    }
-    setResetting(true);
-    try {
-      const res = await fetch("/api/may/reset", {
-        body: JSON.stringify({ confirmation: resetPhrase.trim() }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-      });
-      if (!res.ok) {
-        toast.error("La réinitialisation de May a échoué.");
-        return;
-      }
-      setResetPhrase("");
-      toast.success("Toutes les données May ont été réinitialisées.");
-      await loadAll();
-    } finally {
-      setResetting(false);
-    }
+    toast.success(
+      `Export ${resolveMayDisplayName(settings?.displayName)} téléchargé.`
+    );
   };
 
   if (loading) {
@@ -367,6 +387,8 @@ export function MayTab() {
       </div>
     );
   }
+
+  const assistantName = resolveMayDisplayName(settings.displayName);
 
   const saveDisplayName = async (nextRaw: string | null) => {
     setSavingDisplayName(true);
@@ -464,8 +486,8 @@ export function MayTab() {
         </div>
 
         <p className="surface-muted text-xs text-muted-foreground">
-          May suit également votre mémoire partagée et les consignes définies
-          dans l&apos;onglet{" "}
+          {assistantName} suit également votre mémoire partagée et les consignes
+          définies dans l&apos;onglet{" "}
           <Link
             className="font-medium text-foreground underline underline-offset-2"
             href="/settings?tab=personalization"
@@ -485,10 +507,12 @@ export function MayTab() {
               }
               value={settings.tone}
             >
-              <option value="warm_natural">Chaleureux et naturel</option>
-              <option value="direct">Direct</option>
-              <option value="calm">Calme et posé</option>
-              <option value="playful">Enjoué et complice</option>
+              <option value="warm_natural">
+                {MAY_TONE_LABELS.warm_natural}
+              </option>
+              <option value="direct">{MAY_TONE_LABELS.direct}</option>
+              <option value="calm">{MAY_TONE_LABELS.calm}</option>
+              <option value="playful">{MAY_TONE_LABELS.playful}</option>
             </select>
           </label>
 
@@ -503,10 +527,14 @@ export function MayTab() {
               }
               value={settings.emojiLevel}
             >
-              <option value="none">Aucun</option>
-              <option value="subtle">Discrets</option>
-              <option value="balanced">Équilibrés</option>
-              <option value="expressive">Expressifs</option>
+              <option value="none">{MAY_EMOJI_LEVEL_LABELS.none}</option>
+              <option value="subtle">{MAY_EMOJI_LEVEL_LABELS.subtle}</option>
+              <option value="balanced">
+                {MAY_EMOJI_LEVEL_LABELS.balanced}
+              </option>
+              <option value="expressive">
+                {MAY_EMOJI_LEVEL_LABELS.expressive}
+              </option>
             </select>
           </label>
 
@@ -523,9 +551,15 @@ export function MayTab() {
               }
               value={settings.responseLength}
             >
-              <option value="concise">Courtes</option>
-              <option value="balanced">Équilibrées</option>
-              <option value="detailed">Détaillées</option>
+              <option value="concise">
+                {MAY_RESPONSE_LENGTH_LABELS.concise}
+              </option>
+              <option value="balanced">
+                {MAY_RESPONSE_LENGTH_LABELS.balanced}
+              </option>
+              <option value="detailed">
+                {MAY_RESPONSE_LENGTH_LABELS.detailed}
+              </option>
             </select>
           </label>
 
@@ -542,15 +576,17 @@ export function MayTab() {
               }
               value={settings.proactivityLevel}
             >
-              <option value="low">Sobre</option>
-              <option value="balanced">Équilibrée</option>
-              <option value="high">Initiative</option>
+              <option value="low">{MAY_PROACTIVITY_LABELS.low}</option>
+              <option value="balanced">
+                {MAY_PROACTIVITY_LABELS.balanced}
+              </option>
+              <option value="high">{MAY_PROACTIVITY_LABELS.high}</option>
             </select>
           </label>
 
           <label className="space-y-1 text-xs">
             <span className="font-medium text-muted-foreground">
-              Réactions emoji de May
+              Réactions emoji de {assistantName}
             </span>
             <select
               className="field-input w-full"
@@ -561,9 +597,13 @@ export function MayTab() {
               }
               value={settings.mayReactionsMode}
             >
-              <option value="off">Désactivées</option>
-              <option value="discreet">Discrètes (par défaut)</option>
-              <option value="expressive">Expressives</option>
+              <option value="off">{MAY_REACTIONS_MODE_LABELS.off}</option>
+              <option value="discreet">
+                {MAY_REACTIONS_MODE_LABELS.discreet} (par défaut)
+              </option>
+              <option value="expressive">
+                {MAY_REACTIONS_MODE_LABELS.expressive}
+              </option>
             </select>
           </label>
 
@@ -593,9 +633,9 @@ export function MayTab() {
           <h3 className="text-base font-semibold">Centres d&apos;intérêt</h3>
           <p className="text-xs text-muted-foreground">
             Les intérêts déduits affichent leur source exacte. En supprimer un
-            empêche May de le redéduire depuis cette même source. Les catégories
-            sensibles (santé, politique, religion, orientation, finances
-            personnelles, adresse précise) ne sont jamais déduites.
+            empêche {assistantName} de le redéduire depuis cette même source.
+            Les catégories sensibles (santé, politique, religion, orientation,
+            finances personnelles, adresse précise) ne sont jamais déduites.
           </p>
         </div>
 
@@ -656,7 +696,8 @@ export function MayTab() {
 
           <div className="border-t border-border/60 pt-3">
             <p className="mb-2 text-xs font-medium text-muted-foreground">
-              Déduits silencieusement par May ({inferredInterests.length})
+              Déduits silencieusement par {assistantName} (
+              {inferredInterests.length})
             </p>
             {inferredInterests.length === 0 ? (
               <p className="text-xs text-muted-foreground">
@@ -839,6 +880,101 @@ export function MayTab() {
             changement de permissions ou changement de sécurité.
           </span>
         </div>
+
+        <div className="border-t border-border/60 pt-4 space-y-3">
+          <div>
+            <h4 className="text-sm font-semibold">
+              Écritures via vos connecteurs (opt-in)
+            </h4>
+            <p className="text-xs text-muted-foreground">
+              Toutes désactivées par défaut : tant qu&apos;une case n&apos;est
+              pas cochée, {assistantName} demandera systématiquement votre
+              approbation explicite avant chaque action d&apos;écriture.
+            </p>
+          </div>
+          <div className="space-y-2">
+            {MAY_CONNECTOR_WRITE_CATEGORIES.map((cat) => {
+              const meta = MAY_CONNECTOR_WRITE_CATEGORY_LABELS[cat];
+              const currentMap =
+                settings.connectorWriteCategories ??
+                DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES;
+              const isEnabled = Boolean(currentMap[cat]);
+              return (
+                <label
+                  className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-border/60 p-3"
+                  key={cat}
+                >
+                  <div>
+                    <p className="text-sm font-medium">{meta.label}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {meta.description}
+                    </p>
+                  </div>
+                  <Checkbox
+                    checked={isEnabled}
+                    className="mt-1 shrink-0"
+                    onCheckedChange={(checked) =>
+                      patchSettings({
+                        connectorWriteCategories: {
+                          ...currentMap,
+                          [cat]: Boolean(checked),
+                        },
+                      })
+                    }
+                  />
+                </label>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="border-t border-border/60 pt-4 space-y-3">
+          <div>
+            <h4 className="text-sm font-semibold">
+              Alertes proactives des connecteurs
+            </h4>
+            <p className="text-xs text-muted-foreground">
+              Dédupliquées automatiquement et désactivables par type pour éviter
+              tout bruit inutile.
+            </p>
+          </div>
+          <div className="space-y-2">
+            {MAY_CONNECTOR_ALERT_TYPES.map((alertType) => {
+              const meta = CONNECTOR_ALERT_LABELS[alertType];
+              const currentAlerts =
+                settings.connectorAlertPrefs ??
+                DEFAULT_MAY_CONNECTOR_ALERT_PREFS;
+              const isEnabled =
+                currentAlerts[alertType] ??
+                DEFAULT_MAY_CONNECTOR_ALERT_PREFS[alertType];
+              return (
+                <label
+                  className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-border/60 p-3"
+                  key={alertType}
+                >
+                  <div>
+                    <p className="text-sm font-medium">{meta.label}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {meta.description}
+                    </p>
+                  </div>
+                  <Checkbox
+                    checked={isEnabled}
+                    className="mt-1 shrink-0"
+                    onCheckedChange={(checked) =>
+                      patchSettings({
+                        connectorAlertPrefs: {
+                          ...currentAlerts,
+                          [alertType]: Boolean(checked),
+                        },
+                      })
+                    }
+                  />
+                </label>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       {/* 5. Historique des approbations */}
@@ -971,8 +1107,8 @@ export function MayTab() {
         </div>
         <p className="text-xs text-muted-foreground">
           Conservées 90 jours (jusqu&apos;à 20 versions par message). Une
-          ancienne réponse de May peut être restaurée si elle ne contredit pas
-          une action déjà effectuée.
+          ancienne réponse de {assistantName} peut être restaurée si elle ne
+          contredit pas une action déjà effectuée.
         </p>
         {versions.length === 0 ? (
           <p className="text-xs text-muted-foreground">
@@ -987,8 +1123,10 @@ export function MayTab() {
               >
                 <div className="space-y-1">
                   <p className="font-medium">
-                    {v.author === "may" ? "Réponse de May" : "Votre message"} (
-                    {v.reason === "regenerate" ? "régénéré" : "édité"}) —{" "}
+                    {v.author === "may"
+                      ? `Réponse de ${assistantName}`
+                      : "Votre message"}{" "}
+                    ({v.reason === "regenerate" ? "régénéré" : "édité"}) —{" "}
                     {new Date(v.createdAt).toLocaleString("fr-FR")}
                   </p>
                   <p className="text-muted-foreground">{v.excerpt}</p>
@@ -1025,8 +1163,8 @@ export function MayTab() {
             </h3>
             <p className="text-xs text-muted-foreground">
               L&apos;état, les fichiers temporaires (1 Go / 7 j), le journal et
-              l&apos;effacement sont désormais regroupés pour May, Agent et
-              Plan.
+              l&apos;effacement sont désormais regroupés pour {assistantName},
+              Agent et Plan.
             </p>
           </div>
         </div>
@@ -1039,7 +1177,7 @@ export function MayTab() {
       <section className="surface-card space-y-4 scroll-mt-6" id="may-data">
         <div>
           <h3 className="text-base font-semibold">
-            Données May, export et réinitialisation
+            Données {assistantName}, export et réinitialisation
           </h3>
           <p className="text-xs text-muted-foreground">
             État actuel : <strong>{settings.lifecycleState}</strong>
@@ -1058,40 +1196,20 @@ export function MayTab() {
             variant="outline"
           >
             <Download className="mr-1.5 size-4" />
-            Exporter toutes mes données May (JSON)
+            Exporter toutes mes données {assistantName} (JSON)
           </Button>
         </div>
 
-        <div className="space-y-3 rounded-xl border border-destructive/40 bg-destructive/5 p-4">
-          <p className="text-sm font-medium text-destructive">
-            Réinitialiser complètement May
-          </p>
+        <div className="surface-muted flex flex-wrap items-center justify-between gap-3 p-3">
           <p className="text-xs text-muted-foreground">
-            Supprime définitivement votre fil May, vos réglages, vos centres
-            d&apos;intérêt, vos briefings, vos revues plugins, vos réactions,
-            vos épingles, vos anciennes versions, vos jetons push May et les
-            souvenirs créés par May. Vos autres conversations (Chat, Agent,
-            Plan) et votre compte mAI ne sont pas supprimés.
+            La réinitialisation complète de {assistantName} est désormais
+            centralisée dans l&apos;onglet <strong>Gestion des données</strong>.
           </p>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <input
-              className="field-input flex-1"
-              onChange={(e) => setResetPhrase(e.target.value)}
-              placeholder={`Saisissez « ${RESET_CONFIRMATION_PHRASE} » pour confirmer`}
-              value={resetPhrase}
-            />
-            <Button
-              disabled={
-                resetting || resetPhrase.trim() !== RESET_CONFIRMATION_PHRASE
-              }
-              onClick={handleReset}
-              size="sm"
-              type="button"
-              variant="destructive"
-            >
-              {resetting ? "Réinitialisation…" : "Réinitialiser May"}
-            </Button>
-          </div>
+          <Button asChild size="sm" variant="outline">
+            <Link href="/settings?tab=data#data-may">
+              Ouvrir Gestion des données
+            </Link>
+          </Button>
         </div>
       </section>
     </div>

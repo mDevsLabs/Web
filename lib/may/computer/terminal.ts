@@ -2,8 +2,11 @@ import "server-only";
 
 import { recordMayAuditEvent } from "@/lib/may/audit";
 import {
+  computerLivePathsForScope,
   MAY_COMPUTER_COMMAND_TIMEOUT_MS,
   MAY_COMPUTER_MAX_OUTPUT_CHARS,
+  MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES,
+  type MayComputerOwnerScope,
 } from "@/lib/may/computer/constants";
 import { syncWorkspaceFilesFromVm } from "@/lib/may/computer/files";
 import type { InstaboxVmClient } from "@/lib/may/computer/instabox-client";
@@ -154,15 +157,19 @@ export async function runComputerTerminalCommand(params: {
   allowUserControl?: boolean;
   client?: InstaboxVmClient;
   command: string;
+  ownerScope?: MayComputerOwnerScope;
   runId?: string | null;
   sessionId: string;
   signal?: AbortSignal;
   userId: string;
 }): Promise<TerminalExecResult> {
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
+  const paths = computerLivePathsForScope(ownerScope);
   if (!params.allowUserControl) {
     const controlCheck = await assertAiHasComputerControl(
       params.userId,
-      params.sessionId
+      params.sessionId,
+      ownerScope
     );
     if (!controlCheck.ok) {
       return {
@@ -225,22 +232,33 @@ export async function runComputerTerminalCommand(params: {
       chunk: "",
       client: params.client,
       label: "[IA] Exécution d'une commande dans l'espace de travail…",
+      ownerScope,
       userId: params.userId,
     });
   }
 
-  await publishMayRealtimeEvent(params.userId, {
-    payload: {
-      status: "running",
-      summary: "J'exécute une tâche dans mon espace de travail…",
-    },
-    type: "computer_step",
-  }).catch(() => {});
+  if (ownerScope === "may") {
+    await publishMayRealtimeEvent(params.userId, {
+      payload: {
+        status: "running",
+        summary: "J'exécute une tâche dans mon espace de travail…",
+      },
+      type: "computer_step",
+    }).catch(() => {});
+  }
 
   const startedAt = Date.now();
   const timeoutSeconds = Math.floor(MAY_COMPUTER_COMMAND_TIMEOUT_MS / 1000);
-  // `timeout -k 5s 300s` envoie SIGTERM à 5 min puis SIGKILL 5s plus tard à tout l'arbre
-  const boundedCmd = `timeout --kill-after=5s ${timeoutSeconds}s bash -lc ${shellQuote(params.command)}`;
+  // Streaming temps réel vers `terminal.log` via `tee` (isolation `may`/`agent`)
+  // tout en conservant stdout/stderr séparés et une rotation à 64 Ko.
+  const rotateSnippet = `SIZE=$(wc -c < "$3" 2>/dev/null || echo 0); if [ "$SIZE" -gt ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ]; then tail -c ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} "$3" > "$3.tmp" && mv "$3.tmp" "$3" && chmod 600 "$3" 2>/dev/null || true; fi`;
+  const boundedCmd = [
+    `mkdir -p ${shellQuote(paths.liveDir)} && chmod 700 ${shellQuote(paths.liveDir)}`,
+    `touch ${shellQuote(paths.terminalPath)} && chmod 600 ${shellQuote(paths.terminalPath)}`,
+    `bash -c ${shellQuote(
+      `timeout --kill-after=5s "$1"s bash -lc "$2" > >(tee -a "$3") 2> >(tee -a "$3" >&2); RC=$?; sleep 0.05; ${rotateSnippet}; exit $RC`
+    )} _ ${timeoutSeconds} ${shellQuote(params.command)} ${shellQuote(paths.terminalPath)}`,
+  ].join(" && ");
 
   const res = await execInUserContainer({
     client: params.client,
@@ -284,16 +302,11 @@ export async function runComputerTerminalCommand(params: {
   const out = truncateTerminalOutput(res.stdout);
   const err = truncateTerminalOutput(res.stderr);
 
-  const combinedLiveOutput = [
-    out.text,
-    err.text ? `[stderr]\n${err.text}` : "",
-    `[exit ${res.exitCode}${timedOut ? " · timeout" : ""}${oomKilled ? " · OOM" : ""}]`,
-  ]
-    .filter(Boolean)
-    .join("\n");
+  const exitFooter = `[exit ${res.exitCode}${timedOut ? " · timeout" : ""}${oomKilled ? " · OOM" : ""}]`;
   await appendLiveTerminalOutput({
-    chunk: combinedLiveOutput,
+    chunk: exitFooter,
     client: params.client,
+    ownerScope,
     userId: params.userId,
   });
 

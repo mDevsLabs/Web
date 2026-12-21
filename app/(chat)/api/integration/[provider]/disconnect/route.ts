@@ -23,9 +23,17 @@ export async function POST(
   }
 
   const { provider } = await params;
+  const body = (await request.json().catch(() => null)) as {
+    connectionId?: unknown;
+  } | null;
+  const connectionId =
+    typeof body?.connectionId === "string" && body.connectionId.trim()
+      ? body.connectionId.trim()
+      : null;
 
   try {
     const result = await disconnectIntegrationProvider({
+      connectionId,
       provider,
       userId: auth.userId,
     });
@@ -33,9 +41,10 @@ export async function POST(
       return errorResponse(result.code, { message: result.message });
     }
     return NextResponse.json({
+      deletedIndexItems: result.deletedIndexItems ?? 0,
       message: result.message,
       revoked: result.revoked,
-      revokedAtProvider: false,
+      revokedAtProvider: result.revokedAtProvider ?? false,
       success: true,
     });
   } catch (error) {

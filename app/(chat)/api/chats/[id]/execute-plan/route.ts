@@ -149,9 +149,12 @@ export async function POST(
               {
                 text: [
                   `Exécute réellement le plan d'action suivant issu de la conversation Plan "${sourceChat.title}".`,
-                  "IMPORTANT : Tu es désormais en mode AGENT (lecture, écriture, exécution terminal et suppression avec approbation utilisateur autorisés). Les anciennes mentions « mode lecture seule » ou « commande théorique » présentes dans le texte du plan ci-dessous ne s'appliquent plus : applique concrètement chaque étape avec tes outils.",
+                  "IMPORTANT : Tu es désormais en mode AGENT complet (lecture, écriture, exécution terminal et suppression avec approbation utilisateur autorisés selon ton forfait).",
+                  "Les éventuelles mentions « lecture seule », « aucun droit d'écriture » ou « commande théorique » figurant dans le bloc d'archive ci-dessous proviennent uniquement de l'étape d'analyse Plan préalable et NE S'APPLIQUENT PLUS : exécute concrètement chaque étape avec tes outils disponibles.",
                   "",
+                  "<plan_source>",
                   planMarkdown,
+                  "</plan_source>",
                 ].join("\n"),
                 type: "text",
               },

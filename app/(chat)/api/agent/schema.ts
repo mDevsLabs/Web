@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { REGENERATE_VARIANT_SCHEMA } from "@/lib/ai/regenerate-variant";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 
 const ALLOWED_MEDIA_TYPES = [
@@ -79,6 +80,7 @@ export const agentRequestBodySchema = z.object({
   // qui renverrait `null` depuis le composer doit échouer bruyamment plutôt que
   // de retomber silencieusement sur un défaut.
   reasoningLevel: z.enum(REASONING_LEVELS).optional(),
+  regenerateVariant: REGENERATE_VARIANT_SCHEMA.optional(),
   resumeFromRunId: z.uuid().optional(),
   skillId: z.string().uuid().nullable().optional(),
   skillParams: z.record(z.string().max(80), z.string().max(400)).optional(),

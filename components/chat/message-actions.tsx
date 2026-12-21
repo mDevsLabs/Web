@@ -7,7 +7,6 @@ import {
   LanguagesIcon,
   MoreHorizontalIcon,
   PencilIcon,
-  RefreshCwIcon,
   Share2Icon,
   ThumbsDownIcon,
   ThumbsUpIcon,
@@ -20,6 +19,7 @@ import { memo, useCallback, useState } from "react";
 import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { useCopyToClipboard } from "usehooks-ts";
+import { RetryDropdown } from "@/components/common/retry-dropdown";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import { speakText, stopSpeaking } from "@/hooks/use-speech";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
@@ -69,6 +69,7 @@ export function PureMessageActions({
   onRegenerateTruncated?: (params: {
     removedMessages: ChatMessage[];
     targetMessageId: string;
+    variant?: "default" | "shorter" | "longer";
   }) => void;
   onSetMessages?: UseChatHelpers<ChatMessage>["setMessages"];
 }) {
@@ -253,80 +254,94 @@ export function PureMessageActions({
     });
   }, [chatId, message.id, mutate]);
 
-  const handleRegenerate = useCallback(async () => {
-    try {
-      // Determine target user message id
-      let targetUserId: string | null = null;
-      let targetIndex = -1;
-      if (message.role === "user") {
-        targetUserId = message.id;
-        targetIndex = messages.findIndex(
-          (m: ChatMessage) => m.id === message.id
-        );
-      } else {
-        // assistant: find preceding user (ou dernier message user si bulle éphémère)
-        const idx = messages.findIndex((m: ChatMessage) => m.id === message.id);
-        const startIdx = idx >= 0 ? idx - 1 : messages.length - 1;
-        for (let i = startIdx; i >= 0; i--) {
-          if (messages[i].role === "user") {
-            targetUserId = messages[i].id;
-            targetIndex = i;
-            break;
+  const handleRegenerate = useCallback(
+    async (variant: "default" | "shorter" | "longer" = "default") => {
+      try {
+        // Determine target user message id
+        let targetUserId: string | null = null;
+        let targetIndex = -1;
+        if (message.role === "user") {
+          targetUserId = message.id;
+          targetIndex = messages.findIndex(
+            (m: ChatMessage) => m.id === message.id
+          );
+        } else {
+          // assistant: find preceding user (ou dernier message user si bulle éphémère)
+          const idx = messages.findIndex(
+            (m: ChatMessage) => m.id === message.id
+          );
+          const startIdx = idx >= 0 ? idx - 1 : messages.length - 1;
+          for (let i = startIdx; i >= 0; i--) {
+            if (messages[i].role === "user") {
+              targetUserId = messages[i].id;
+              targetIndex = i;
+              break;
+            }
+          }
+          if (!targetUserId) {
+            toast.error("Aucun message utilisateur précédent à régénérer");
+            return;
           }
         }
-        if (!targetUserId) {
-          toast.error("Aucun message utilisateur précédent à régénérer");
+
+        if (regenerateMode === "fork") {
+          // Fork branch up to target user message
+          const res = await fetch(`/api/chats/${chatId}/fork`, {
+            body: JSON.stringify({ upToMessageId: targetUserId }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(extractApiErrorMessage(data) || "Erreur fork");
+          }
+          toast.success(
+            "Branche créée — régénération dans la nouvelle conversation"
+          );
+          router.push(`/chat/${data.id}`);
           return;
         }
-      }
 
-      if (regenerateMode === "fork") {
-        // Fork branch up to target user message
-        const res = await fetch(`/api/chats/${chatId}/fork`, {
-          body: JSON.stringify({ upToMessageId: targetUserId }),
-          headers: { "Content-Type": "application/json" },
-          method: "POST",
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(extractApiErrorMessage(data) || "Erreur fork");
+        // truncate mode : le remplacement de la queue est DIFFÉRÉ — le serveur ne
+        // supprime les anciens messages qu'après le succès de la nouvelle
+        // réponse, et l'écran est restauré si la génération échoue (issue #46).
+        // Supprimer en base avant de générer détruisait le tour valide à chaque
+        // échec de /api/chat.
+        if (targetUserId) {
+          const removedMessages =
+            targetIndex >= 0 ? messages.slice(targetIndex + 1) : [];
+          if (targetIndex >= 0) {
+            setMessages((prev: ChatMessage[]) =>
+              prev.slice(0, targetIndex + 1)
+            );
+          }
+          regenerateTruncated({
+            removedMessages,
+            targetMessageId: targetUserId,
+            variant,
+          });
+          toast.success(
+            variant === "shorter"
+              ? "Régénération plus courte lancée"
+              : variant === "longer"
+                ? "Régénération plus détaillée lancée"
+                : "Régénération lancée"
+          );
         }
-        toast.success(
-          "Branche créée — régénération dans la nouvelle conversation"
-        );
-        router.push(`/chat/${data.id}`);
-        return;
+      } catch (e: any) {
+        toast.error(e.message || "Erreur régénération");
       }
-
-      // truncate mode : le remplacement de la queue est DIFFÉRÉ — le serveur ne
-      // supprime les anciens messages qu'après le succès de la nouvelle
-      // réponse, et l'écran est restauré si la génération échoue (issue #46).
-      // Supprimer en base avant de générer détruisait le tour valide à chaque
-      // échec de /api/chat.
-      if (targetUserId) {
-        const removedMessages =
-          targetIndex >= 0 ? messages.slice(targetIndex + 1) : [];
-        if (targetIndex >= 0) {
-          setMessages((prev: ChatMessage[]) => prev.slice(0, targetIndex + 1));
-        }
-        regenerateTruncated({
-          removedMessages,
-          targetMessageId: targetUserId,
-        });
-        toast.success("Régénération lancée");
-      }
-    } catch (e: any) {
-      toast.error(e.message || "Erreur régénération");
-    }
-  }, [
-    chatId,
-    message,
-    messages,
-    regenerateMode,
-    regenerateTruncated,
-    router,
-    setMessages,
-  ]);
+    },
+    [
+      chatId,
+      message,
+      messages,
+      regenerateMode,
+      regenerateTruncated,
+      router,
+      setMessages,
+    ]
+  );
 
   const handleShare = useCallback(
     (platform: string) => {
@@ -407,10 +422,11 @@ export function PureMessageActions({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem onClick={handleRegenerate}>
-                <RefreshCwIcon className="size-4" />
-                <span>Régénérer ({regenerateMode})</span>
-              </DropdownMenuItem>
+              <RetryDropdown
+                asSubmenu
+                label={`Réessayer (${regenerateMode})`}
+                onSelect={(variant) => void handleRegenerate(variant)}
+              />
               <DropdownMenuSeparator />
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>
@@ -462,13 +478,12 @@ export function PureMessageActions({
           <CopyIcon className="size-4" />
         </Action>
 
-        <Action
-          className="size-7 text-muted-foreground/75 hover:text-foreground"
-          onClick={handleRegenerate}
-          tooltip={`Régénérer (${regenerateMode})`}
-        >
-          <RefreshCwIcon className="size-4" />
-        </Action>
+        <RetryDropdown
+          align="start"
+          label={`Réessayer (${regenerateMode})`}
+          onSelect={(variant) => void handleRegenerate(variant)}
+          variant="icon"
+        />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

@@ -1,4 +1,3 @@
-import { existsSync } from "fs"
 import path from "path"
 import { render, useRenderer } from "@opentui/solid"
 import { useTerminalDimensions } from "./util/terminal-dimensions"
@@ -44,7 +43,6 @@ import {
   TuiStartupProvider,
   TuiTerminalEnvironmentProvider,
   useTuiApp,
-  useTuiPaths,
   useTuiStartup,
   useTuiTerminalEnvironment,
   type TuiApp,
@@ -65,8 +63,6 @@ import { LocationProvider, useLocation } from "./context/location"
 import { LocalProvider, useLocal } from "./context/local"
 import { PermissionProvider } from "./context/permission"
 import { useConnected } from "./component/use-connected"
-import { DialogHighlights } from "./component/dialog-highlights"
-import { claim } from "./util/highlights"
 import { moveOpenSession } from "./component/dialog-open"
 import { SessionTabs } from "./component/session-tabs"
 import { clampSessionTabsWidth, sessionTabsFitVertically, SESSION_SIDEBAR_WIDTH } from "./ui/layout"
@@ -782,30 +778,6 @@ function App() {
         finishStartup(result.id)
       })
       .catch(failStartup)
-  })
-
-  // Opens the release highlights once after an update, but only into an idle home screen during startup.
-  const storage = useStorage()
-  const paths = useTuiPaths()
-  let highlighted = false
-  createEffect(() => {
-    if (highlighted || !plugins.ready() || client.connection.status() !== "connected") return
-    highlighted = true
-    const items = app.highlights ?? []
-    if (config.data.highlights === false) return
-    if (route.data.type !== "home" || dialog.stack.length > 0 || promptRef.current?.current.text) return
-    if (args.prompt || args.continue || args.sessionID || args.newSessionID) return
-    if (process.env.MAI_CODE_DRIVE || process.env.MAI_CODE_STORY || process.env.MAI_CODE_ROUTE) return
-    void claim(storage, {
-      version: app.version,
-      count: items.length,
-      history: existsSync(path.join(paths.state, "prompt-history.jsonl")),
-    })
-      .then((show) => {
-        if (show && dialog.stack.length === 0)
-          dialog.replace(() => <DialogHighlights version={app.version} items={items} />)
-      })
-      .catch(toast.error)
   })
 
   const connected = useConnected()

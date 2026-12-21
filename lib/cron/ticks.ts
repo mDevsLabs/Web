@@ -12,6 +12,7 @@ import "server-only";
 
 export type CronTickName =
   | "agent"
+  | "connectors-sync"
   | "mai-search-alerts"
   | "may"
   | "notifications"
@@ -83,6 +84,14 @@ export const CRON_TICKS: readonly CronTickDefinition[] = [
       (await import("@/app/api/cron/mai-search-alerts/route")).POST,
     method: "POST",
     name: "mai-search-alerts",
+  },
+  {
+    budgetMs: 100_000,
+    intervalMs: 60 * MINUTE,
+    load: async () =>
+      (await import("@/app/api/cron/connectors-sync/route")).POST,
+    method: "POST",
+    name: "connectors-sync",
   },
 ];
 

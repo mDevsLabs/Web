@@ -118,7 +118,7 @@ describe("mAI 1.0.0 — Mode Plan strictement lecture seule & passerelle Code", 
     });
     const writePlugin = makeTool({
       category: "plugins",
-      id: "slackPostMessage",
+      id: "githubCreateIssue",
       permissions: {
         default: "ask",
         impact: "external_mutation",

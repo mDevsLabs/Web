@@ -27,6 +27,10 @@ import { persistInlineMcpSecrets } from "@/lib/mcp/secrets-write";
 import { safeFetchText } from "@/lib/web/safe-fetch";
 import { validateAndResolveUrl } from "@/lib/web/ssrf";
 import { isLucideIconName } from "./icon-allowlist";
+import {
+  readUserPluginAccountToken,
+  upsertUserPluginAccount,
+} from "./user-plugin-accounts";
 import type {
   UserPluginCreateInput,
   UserPluginUpdateInput,
@@ -392,14 +396,22 @@ async function createOauthPlugin(
   if (!row) {
     throw new UserPluginError("Le plugin n'a pas pu être enregistré.");
   }
+  const trimmedSecret = input.clientSecret?.trim() ?? "";
+  if (!trimmedSecret && !input.pkceEnabled) {
+    throw new UserPluginError(
+      "Indiquez un secret client ou activez OAuth2 PKCE (client public)."
+    );
+  }
   try {
-    await upsertPluginSecret({
-      key: "client_secret",
-      kind: "auth",
-      pluginId: row.id,
-      userId,
-      value: input.clientSecret,
-    });
+    if (trimmedSecret) {
+      await upsertPluginSecret({
+        key: "client_secret",
+        kind: "auth",
+        pluginId: row.id,
+        userId,
+        value: trimmedSecret,
+      });
+    }
   } catch (error) {
     await database.delete(userPlugin).where(eq(userPlugin.id, row.id));
     throw error;
@@ -673,8 +685,14 @@ export async function readPluginSecret(params: {
 
 export async function storeOauthAccessToken(params: {
   accessToken: string;
+  accountEmail?: string | null;
   accountLabel: string;
+  displayAlias?: string | null;
+  expiresAt?: Date | null;
   pluginId: string;
+  providerAccountId?: string | null;
+  refreshToken?: string | null;
+  scopes?: string;
   userId: string;
 }) {
   await upsertPluginSecret({
@@ -684,6 +702,18 @@ export async function storeOauthAccessToken(params: {
     userId: params.userId,
     value: params.accessToken,
   });
+  await upsertUserPluginAccount({
+    accessToken: params.accessToken,
+    accountEmail: params.accountEmail,
+    accountLabel: params.accountLabel,
+    displayAlias: params.displayAlias,
+    expiresAt: params.expiresAt,
+    pluginId: params.pluginId,
+    providerAccountId: params.providerAccountId,
+    refreshToken: params.refreshToken,
+    scopes: params.scopes,
+    userId: params.userId,
+  }).catch(() => {});
   const database = await getDb();
   await database
     .update(userPlugin)
@@ -704,6 +734,7 @@ const PATH_OK = /^\/(?!\/)(?!.*\.\.)[A-Za-z0-9._~!$&'()*+,;=:@%/-]{0,300}$/;
 const QUERY_KEY = /^[A-Za-z0-9_-]{1,40}$/;
 
 export async function readUserOauthResource(params: {
+  accountRef?: string | null;
   path: string;
   pluginId: string;
   query?: Record<string, string>;
@@ -719,14 +750,25 @@ export async function readUserOauthResource(params: {
   if (!row.apiBaseUrl || !PATH_OK.test(params.path)) {
     return { error: "Chemin refusé." };
   }
-  const token = await readPluginSecret({
-    key: "access_token",
+  const resolvedAccount = await readUserPluginAccountToken({
+    accountRef: params.accountRef,
     pluginId: row.id,
     userId: params.userId,
-  });
+  }).catch(() => null);
+  const token =
+    resolvedAccount?.token ??
+    (params.accountRef
+      ? null
+      : await readPluginSecret({
+          key: "access_token",
+          pluginId: row.id,
+          userId: params.userId,
+        }));
   if (!token) {
     return {
-      error: `Le plugin « ${row.name} » n'est pas connecté. Ouvrez sa fiche et lancez la connexion OAuth.`,
+      error: params.accountRef
+        ? `Aucun compte « ${params.accountRef} » n'est connecté pour « ${row.name} ».`
+        : `Le plugin « ${row.name} » n'est pas connecté. Ouvrez sa fiche et lancez la connexion OAuth.`,
     };
   }
   let url: URL;

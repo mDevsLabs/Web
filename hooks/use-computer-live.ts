@@ -57,7 +57,10 @@ export function useComputerLive(params: {
     if (!params.enabled || liveInFlightRef.current) return;
     liveInFlightRef.current = true;
     try {
-      const qs = params.includeTerminal ? "?includeTerminal=1" : "";
+      const search = new URLSearchParams();
+      if (params.includeTerminal) search.set("includeTerminal", "1");
+      if (params.chatId) search.set("chatId", params.chatId);
+      const qs = search.toString() ? `?${search.toString()}` : "";
       const res = await fetch(`${apiBase}/live${qs}`, { cache: "no-store" });
       if (res.status === 403 || res.status === 401) {
         setError(null);
@@ -79,7 +82,13 @@ export function useComputerLive(params: {
       liveInFlightRef.current = false;
       setLoading(false);
     }
-  }, [apiBase, params.enabled, params.includeTerminal, revokeScreenUrl]);
+  }, [
+    apiBase,
+    params.chatId,
+    params.enabled,
+    params.includeTerminal,
+    revokeScreenUrl,
+  ]);
 
   const fetchScreen = useCallback(async () => {
     if (
@@ -96,7 +105,10 @@ export function useComputerLive(params: {
       if (etagRef.current) {
         headers["If-None-Match"] = etagRef.current;
       }
-      const res = await fetch(`${apiBase}/screen`, {
+      const search = new URLSearchParams();
+      if (params.chatId) search.set("chatId", params.chatId);
+      const qs = search.toString() ? `?${search.toString()}` : "";
+      const res = await fetch(`${apiBase}/screen${qs}`, {
         cache: "no-store",
         headers,
       });
@@ -127,6 +139,7 @@ export function useComputerLive(params: {
     }
   }, [
     apiBase,
+    params.chatId,
     params.enabled,
     params.panelOpen,
     params.screenActive,
@@ -160,7 +173,7 @@ export function useComputerLive(params: {
         : 15_000
       : sessionHot
         ? 10_000
-        : 30_000;
+        : 120_000;
 
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") {
@@ -236,6 +249,7 @@ export function useComputerLive(params: {
           );
           return false;
         }
+        etagRef.current = null;
         toast.success("Contrôle pris : l'IA est en pause.");
         await fetchLive();
         if (params.screenActive) {

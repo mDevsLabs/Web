@@ -95,11 +95,13 @@ function PureArtifactActions({
   const actionContext: ArtifactActionContext = {
     content: artifact.content,
     currentVersionIndex,
+    documentId: artifact.documentId,
     handleVersionChange,
     isCurrentVersion,
     metadata,
     mode,
     setMetadata,
+    title: artifact.title,
   };
 
   return (

@@ -328,6 +328,11 @@ export const maiSearchAlert = pgTable(
 export type MaiSearchAlertRow = InferSelectModel<typeof maiSearchAlert>;
 
 export const userPreferences = pgTable("user_preferences", {
+  // Préférences de compaction automatique de contexte (migration 0147).
+  autoCompactEnabled: boolean("autoCompactEnabled").notNull().default(true),
+  autoCompactThresholdPct: integer("autoCompactThresholdPct")
+    .notNull()
+    .default(80),
   customInstructions: text("customInstructions").notNull().default(""),
   customInstructionsEnabled: boolean("customInstructionsEnabled")
     .notNull()
@@ -636,6 +641,45 @@ export const userPluginSecret = pgTable(
 
 export type UserPluginSecret = InferSelectModel<typeof userPluginSecret>;
 
+// Comptes OAuth multiples rattachés à un même plugin personnel (migration 0147).
+export const userPluginAccount = pgTable(
+  "UserPluginAccount",
+  {
+    accessTokenEncrypted: text("accessTokenEncrypted").notNull(),
+    accountEmail: text("accountEmail"),
+    accountLabel: text("accountLabel"),
+    createdAt: timestamp("createdAt", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    displayAlias: text("displayAlias"),
+    expiresAt: timestamp("expiresAt", { withTimezone: true }),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    isPrimary: boolean("isPrimary").notNull().default(false),
+    pluginId: uuid("pluginId")
+      .notNull()
+      .references(() => userPlugin.id, { onDelete: "cascade" }),
+    providerAccountId: text("providerAccountId").notNull(),
+    refreshTokenEncrypted: text("refreshTokenEncrypted"),
+    revokedAt: timestamp("revokedAt", { withTimezone: true }),
+    scopes: text("scopes").notNull().default(""),
+    updatedAt: timestamp("updatedAt", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    userId: text("userId").notNull(),
+  },
+  (table) => ({
+    pluginProviderAccountUnique: uniqueIndex(
+      "UserPluginAccount_pluginId_providerAccountId_key"
+    ).on(table.pluginId, table.providerAccountId),
+    userPluginIdx: index("UserPluginAccount_userId_pluginId_idx").on(
+      table.userId,
+      table.pluginId
+    ),
+  })
+);
+
+export type UserPluginAccount = InferSelectModel<typeof userPluginAccount>;
+
 // Connexion d'un compte à une application externe (GitHub, Google Maps,
 // YouTube, et les autres connecteurs à jeton). Les jetons sont chiffrés
 // (AES-256-GCM, lib/mcp/encryption.ts) ; les
@@ -649,11 +693,26 @@ export const integrationConnection = pgTable(
     accessToken: text("accessToken").notNull(),
     accountEmail: text("accountEmail"),
     accountLabel: text("accountLabel"),
+    authKind: varchar("authKind", { length: 24 }).notNull().default("token"),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
+    // Nom personnalisé attribué par l'utilisateur (migration 0147).
+    displayAlias: text("displayAlias"),
+    enabledServices: jsonb("enabledServices")
+      .$type<string[]>()
+      .notNull()
+      .default([]),
     expiresAt: timestamp("expiresAt"),
+    grantedScopeMeta: jsonb("grantedScopeMeta")
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default({}),
     id: uuid("id").primaryKey().notNull().defaultRandom(),
+    installationId: text("installationId"),
     isPrimary: boolean("isPrimary").notNull().default(true),
     lastRefreshedAt: timestamp("lastRefreshedAt"),
+    lastSyncAt: timestamp("lastSyncAt", { withTimezone: true }),
+    lastSyncError: text("lastSyncError"),
+    needsReconnect: boolean("needsReconnect").notNull().default(false),
     // Colonne `varchar` : ajouter un fournisseur ne demande AUCUNE migration.
     // La liste sert au typage Drizzle ; un identifiant hors liste serait de
     // toute façon rejeté par `getIntegrationProvider`.
@@ -663,11 +722,13 @@ export const integrationConnection = pgTable(
         "asana",
         "brave",
         "brevo",
+        "canva",
         "cloudflare",
         "discord",
         "dockerhub",
         "exchange-rate",
         "github",
+        "google",
         "google-maps",
         "jira",
         "linear",
@@ -679,7 +740,6 @@ export const integrationConnection = pgTable(
         "posthog",
         "resend",
         "sentry",
-        "slack",
         "sonarcloud",
         "stripe",
         "supabase",
@@ -694,6 +754,10 @@ export const integrationConnection = pgTable(
     refreshToken: text("refreshToken"),
     revokedAt: timestamp("revokedAt"),
     scopes: text("scopes").notNull().default(""),
+    syncCursor: jsonb("syncCursor")
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default({}),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     userId: text("userId").notNull(),
   },

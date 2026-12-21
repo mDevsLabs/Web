@@ -52,6 +52,7 @@ export async function POST(request: Request) {
   try {
     if (parsed.data.action === "take_over") {
       const res = await takeOverComputerControl({
+        ownerScope: "may",
         reason: parsed.data.reason,
         userId: access.context.userId,
       });
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
     }
 
     const res = await releaseComputerControl({
+      ownerScope: "may",
       summary: parsed.data.summary,
       userId: access.context.userId,
     });

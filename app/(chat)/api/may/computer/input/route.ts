@@ -48,6 +48,7 @@ export async function POST(request: Request) {
 
   try {
     const res = await dispatchUserComputerInput({
+      ownerScope: "may",
       payload: parsed.data.input,
       userId: access.context.userId,
     });

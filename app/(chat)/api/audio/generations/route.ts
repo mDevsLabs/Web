@@ -1,19 +1,18 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import { resolveSpeechModelForRequest } from "@/lib/ai/catalog/media-models";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import {
   ALLOWED_AUDIO_FORMATS,
-  audioFormatFromMime,
-  buildAudioDataUrl,
-  isPcmMimeType,
-  normalizePlayableAudioBinary,
-  parsePcmAudioParams,
   parseRequestedAudioFormat,
-  resolveAudioMimeType,
-  wrapPcm16AsWav,
 } from "@/lib/audio/format";
+import {
+  OPENROUTER_SPEECH_ERROR_MESSAGE,
+  OPENROUTER_SPEECH_FALLBACK_MODELS,
+  synthesizeSpeechWithFallback,
+} from "@/lib/audio/openrouter-speech-fallback";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
@@ -159,26 +158,24 @@ export async function POST(req: NextRequest) {
       requestedSpeed: speed,
       requestedVoice,
       tier,
-    });
-    if (!resolved.ok) {
-      const apiCode =
-        resolved.status === 403
-          ? "model_access_denied"
-          : resolved.status === 404
-            ? "not_found"
-            : resolved.status === 503
-              ? "service_unavailable"
-              : "invalid_request";
-      return errorResponse(apiCode, {
-        details: { reason: resolved.code },
-        message: resolved.message,
-        status: resolved.status,
-      });
-    }
+    }).catch(() => null);
 
-    const model = resolved.model.id;
-    const voice = resolved.voice;
-    const responseFormat = resolved.responseFormat;
+    // En cas d'indisponibilité catalogue ou d'absence de modèle explicite, on
+    // lit la configuration interne `voice_tts` (repli silencieux sur la chaîne
+    // officielle des 3 modèles gratuits OpenRouter).
+    const configuredVoiceTts = requestedModel
+      ? null
+      : await getInternalModelId("voice_tts").catch(() => null);
+    const model =
+      configuredVoiceTts ||
+      (resolved?.ok ? resolved.model.id : OPENROUTER_SPEECH_FALLBACK_MODELS[0]);
+    const voice = resolved?.ok ? resolved.voice : requestedVoice;
+    const responseFormat = resolved?.ok
+      ? resolved.responseFormat
+      : requestedFormat;
+    const basePayload = resolved?.ok
+      ? (resolved.payload as Record<string, unknown>)
+      : undefined;
 
     // Réservation atomique et verrouillée du quota Speech hebdomadaire AVANT
     // l'appel externe (BUG-001 & BUG-003) : aucune concurrence ni erreur
@@ -217,122 +214,41 @@ export async function POST(req: NextRequest) {
       }
     };
 
-    let openRouterRes: Response;
+    let synthesis: Awaited<ReturnType<typeof synthesizeSpeechWithFallback>>;
     try {
-      openRouterRes = await fetch("https://openrouter.ai/api/v1/audio/speech", {
-        body: JSON.stringify({
-          input,
-          ...resolved.payload,
-        }),
-        cache: "no-store",
-        headers: {
-          Authorization: `Bearer ${openRouterApiKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://mai.mdevs.fr",
-          "X-Title": "mAI Speech",
+      synthesis = await synthesizeSpeechWithFallback({
+        apiKey: openRouterApiKey,
+        basePayload,
+        input,
+        onAttemptError: (failedModel, detail) => {
+          logError(
+            "Erreur amont audio/generations (fallback suivant)",
+            new Error(`${failedModel}: ${detail}`)
+          );
         },
-        method: "POST",
-        signal: AbortSignal.timeout(60_000),
+        requestedModel: model,
+        responseFormat,
+        speed,
+        timeoutMs: 25_000,
+        voice,
       });
     } catch (fetchErr) {
       await releaseReservation();
       throw fetchErr;
     }
 
-    // Le détail de l'erreur amont reste dans les journaux serveur : il n'est
-    // jamais relayé tel quel au navigateur.
-    if (!openRouterRes.ok) {
+    if (!synthesis.ok) {
       await releaseReservation();
-      const upstreamDetail = await openRouterRes.text().catch(() => "");
-      logError(
-        "Erreur amont audio/generations",
-        new Error(
-          `HTTP ${openRouterRes.status}: ${upstreamDetail.slice(0, 500)}`
-        )
-      );
       return errorResponse("upstream_error", {
-        message: "Le service de synthèse vocale a renvoyé une erreur.",
+        message: OPENROUTER_SPEECH_ERROR_MESSAGE,
+        status: synthesis.status,
       });
     }
 
-    const contentType = openRouterRes.headers.get("content-type") || "";
-    let audioUrl = "";
-    let resolvedMimeType = resolveAudioMimeType({
-      requestedFormat: responseFormat,
-      upstreamContentType: contentType,
-    });
-
-    try {
-      if (contentType.includes("application/json")) {
-        const json = (await openRouterRes.json().catch(() => null)) as {
-          audio_url?: unknown;
-          audioContent?: unknown;
-          content_type?: unknown;
-          format?: unknown;
-          mime_type?: unknown;
-        } | null;
-        resolvedMimeType = resolveAudioMimeType({
-          jsonFormat: json?.format,
-          jsonMimeType: json?.mime_type ?? json?.content_type,
-          requestedFormat: responseFormat,
-        });
-        if (typeof json?.audio_url === "string" && json.audio_url) {
-          audioUrl = json.audio_url;
-        } else if (
-          typeof json?.audioContent === "string" &&
-          json.audioContent
-        ) {
-          if (isPcmMimeType(resolvedMimeType)) {
-            const wavBytes = wrapPcm16AsWav(
-              Buffer.from(json.audioContent, "base64"),
-              parsePcmAudioParams(
-                typeof json.mime_type === "string"
-                  ? json.mime_type
-                  : contentType
-              )
-            );
-            resolvedMimeType = "audio/wav";
-            audioUrl = buildAudioDataUrl(
-              Buffer.from(wavBytes).toString("base64"),
-              "audio/wav"
-            );
-          } else {
-            audioUrl = buildAudioDataUrl(json.audioContent, resolvedMimeType);
-          }
-        }
-      } else {
-        const arrayBuf = await openRouterRes.arrayBuffer();
-        if (arrayBuf.byteLength > 0) {
-          const normalized = normalizePlayableAudioBinary({
-            bytes: new Uint8Array(arrayBuf),
-            requestedFormat: responseFormat,
-            upstreamContentType: contentType,
-          });
-          resolvedMimeType = normalized.mimeType;
-          audioUrl = buildAudioDataUrl(
-            Buffer.from(normalized.bytes).toString("base64"),
-            normalized.mimeType
-          );
-        }
-      }
-    } catch (readErr) {
-      await releaseReservation();
-      throw readErr;
-    }
-
-    // Une réponse sans audio était annoncée comme un succès : on libère la
-    // réservation et on renvoie une erreur explicite.
-    if (!audioUrl) {
-      await releaseReservation();
-      return errorResponse("upstream_error", {
-        message: "Aucun flux audio n'a été retourné.",
-      });
-    }
-
-    const resolvedFormat = audioFormatFromMime(
-      resolvedMimeType,
-      responseFormat
-    );
+    const audioUrl = synthesis.audioUrl;
+    const resolvedMimeType = synthesis.mimeType;
+    const resolvedFormat = synthesis.format;
+    const resolvedModel = synthesis.model;
 
     // Le quota est déjà durablement réservé et confirmé avant la réponse.
     // L'historique reste enregistré sans pouvoir annuler la comptabilisation.
@@ -341,7 +257,7 @@ export async function POST(req: NextRequest) {
         audioUrl,
         characterCount: input.length,
         inputText: input,
-        model,
+        model: resolvedModel,
         tokensCount: tokensUsed,
         userId,
         voice,
@@ -357,7 +273,7 @@ export async function POST(req: NextRequest) {
       format: resolvedFormat,
       id: `audio_${Date.now()}`,
       mime_type: resolvedMimeType,
-      model,
+      model: resolvedModel,
       success: true,
       text: input,
       tokens_used: tokensUsed,
@@ -366,7 +282,7 @@ export async function POST(req: NextRequest) {
   } catch (error: unknown) {
     logError("Erreur API audio/generations", error);
     return errorResponse("internal_error", {
-      message: "La synthèse vocale a échoué. Réessayez.",
+      message: OPENROUTER_SPEECH_ERROR_MESSAGE,
     });
   }
 }

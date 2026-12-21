@@ -25,6 +25,7 @@ import { DowngradeFreeDialog } from "@/components/site/pricing/downgrade-free-di
 import { UpgradeCelebration } from "@/components/site/pricing/upgrade-celebration";
 import Link, { HostLink } from "@/components/site/router";
 import { getTierRank } from "@/lib/auth/plan";
+import { getTierQuotaLabels } from "@/lib/plans/quota-labels";
 import { TIER_KEYS, TIER_LIMITS, type TierKey } from "@/lib/plans/tier-limits";
 import {
   type BillingProfileInput,
@@ -33,11 +34,6 @@ import {
 } from "@/lib/site/pricing-checkout";
 
 const GIB = 1024 * 1024 * 1024;
-const NUMBER_FR = new Intl.NumberFormat("fr-FR");
-
-function formatTokenCount(tokens: number): string {
-  return `${NUMBER_FR.format(tokens)} tokens / semaine`;
-}
 
 function formatStorageGo(bytes: number): string {
   return `${Math.round(bytes / GIB)} Go`;
@@ -87,17 +83,18 @@ const PLAN_META: Record<
 const PLANS = TIER_KEYS.map((key) => {
   const pricing = PLAN_PRICING_SPECS[key];
   const limits = TIER_LIMITS[key];
+  const quotaLabels = getTierQuotaLabels(key);
   const meta = PLAN_META[key];
 
   return {
     agentsLabel: formatAgents(limits.agents),
-    audioTokens: formatTokenCount(limits.speechWeeklyTokens),
+    audioQuota: quotaLabels.speech,
     badge: meta.badge,
     cloudStorage: formatStorageGo(limits.storageBytes),
     dailyImages: `${limits.imagesPerDay} images / jour`,
     id: key,
     isRecommended: Boolean(meta.isRecommended),
-    maiTokens: formatTokenCount(limits.chatWeeklyTokens),
+    maiQuota: quotaLabels.chat,
     mayAccess: meta.mayAccess,
     name: pricing.name,
     periodLabel: `/ ${pricing.periodLabel.replace(/^par\s+/i, "")}`,
@@ -378,9 +375,9 @@ function PricingContent() {
                     </span>
                     <div>
                       <p className="font-semibold text-zinc-950">
-                        Tokens mAI Web
+                        Utilisation IA (Chat &amp; Agent)
                       </p>
-                      <p className="text-zinc-600">{plan.maiTokens}</p>
+                      <p className="text-zinc-600">{plan.maiQuota}</p>
                     </div>
                   </li>
 
@@ -414,7 +411,7 @@ function PricingContent() {
                       <p className="font-semibold text-zinc-950">
                         Audio (synthèse vocale)
                       </p>
-                      <p className="text-zinc-600">{plan.audioTokens}</p>
+                      <p className="text-zinc-600">{plan.audioQuota}</p>
                     </div>
                   </li>
 
@@ -487,7 +484,7 @@ function PricingContent() {
           </h2>
           <p className="text-sm text-zinc-600">
             Toutes les limites ci-dessous proviennent directement de la
-            configuration 1.0.0 de la plateforme.
+            configuration officielle actuelle de la plateforme.
           </p>
         </div>
 
@@ -534,7 +531,7 @@ function PricingContent() {
               </tr>
               <tr>
                 <th className="px-4 py-3 font-medium text-zinc-800" scope="row">
-                  Tokens mAI Web
+                  Utilisation IA (Chat &amp; Agent)
                 </th>
                 {PLANS.map((plan) => (
                   <td
@@ -543,8 +540,7 @@ function PricingContent() {
                     }`}
                     key={plan.id}
                   >
-                    {NUMBER_FR.format(TIER_LIMITS[plan.id].chatWeeklyTokens)} /
-                    sem.
+                    {plan.maiQuota}
                   </td>
                 ))}
               </tr>
@@ -559,8 +555,7 @@ function PricingContent() {
                     }`}
                     key={plan.id}
                   >
-                    {NUMBER_FR.format(TIER_LIMITS[plan.id].speechWeeklyTokens)}{" "}
-                    / sem.
+                    {plan.audioQuota}
                   </td>
                 ))}
               </tr>

@@ -112,13 +112,17 @@ export interface MaiPluginTokenField {
 }
 
 export interface MaiPluginIntegrationMeta {
+  readonly accountCount?: number
   readonly accountLabel: string | null
+  readonly authMode?: "token" | "oauth" | "github_app"
   readonly connected: boolean
   readonly fields: readonly MaiPluginTokenField[]
   readonly helpUrl: string
   readonly label: string
   readonly placeholder: string
   readonly providerId: string
+  readonly webOnlyAuth?: boolean
+  readonly webUrl?: string
 }
 
 export interface MaiPluginCatalogItem {
@@ -159,6 +163,7 @@ export interface MaiPersonalPluginItem {
   readonly slug?: string
   readonly toolCount?: number
   readonly updatedAt?: string
+  readonly webOnlyAuth?: boolean
 }
 
 export interface MaiPluginsSnapshot {

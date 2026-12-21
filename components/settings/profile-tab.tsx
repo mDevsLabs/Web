@@ -203,8 +203,9 @@ export function ProfileTab() {
   };
 
   const handleVerifyNewEmail = async () => {
-    if (!emailOtpCode || emailOtpCode.trim().length < 4) {
-      toast.error("Veuillez saisir le code de vérification.");
+    const cleanedOtp = emailOtpCode.replace(/\D/g, "").slice(0, 6);
+    if (cleanedOtp.length !== 6) {
+      toast.error("Veuillez saisir les 6 chiffres du code de vérification.");
       return;
     }
 
@@ -213,7 +214,7 @@ export function ProfileTab() {
       const res = await fetch("/api/settings", {
         body: JSON.stringify({
           action: "verify_new_email",
-          code: emailOtpCode.trim(),
+          code: cleanedOtp,
           email: pendingEmail,
         }),
         headers: { "Content-Type": "application/json" },
@@ -550,10 +551,15 @@ export function ProfileTab() {
 
           <div className="my-3">
             <Input
+              autoComplete="one-time-code"
               autoFocus
               className="h-11 text-center text-lg font-mono tracking-widest font-bold"
-              maxLength={8}
-              onChange={(e) => setEmailOtpCode(e.target.value)}
+              inputMode="numeric"
+              maxLength={6}
+              onChange={(e) =>
+                setEmailOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+              }
+              pattern="[0-9]*"
               placeholder="123456"
               type="text"
               value={emailOtpCode}

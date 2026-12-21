@@ -168,12 +168,19 @@ export const SUPPORT_GUIDES = [
   {
     category: "apps",
     description:
-      "Télécharger mAI Desktop pour Windows, macOS, Linux, iOS et Android.",
+      "Télécharger mAI Desktop (Windows, macOS, Linux, iOS, Android) et installer mAI CLI via cURL ou npm.",
     href: "/downloads",
     id: "app-downloads",
-    keywords: ["desktop", "installation", "téléchargement"],
+    keywords: [
+      "desktop",
+      "cli",
+      "curl",
+      "npm",
+      "installation",
+      "téléchargement",
+    ],
     readTime: "2 min",
-    title: "Téléchargements",
+    title: "Téléchargements & CLI",
   },
   {
     category: "models",

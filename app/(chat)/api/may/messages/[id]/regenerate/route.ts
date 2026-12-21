@@ -1,4 +1,5 @@
 import { and, eq } from "drizzle-orm";
+import { REGENERATE_VARIANT_SCHEMA } from "@/lib/ai/regenerate-variant";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { dbReady } from "@/lib/db/queries/connection";
 import { message } from "@/lib/db/schema";
@@ -27,6 +28,16 @@ export async function POST(
   const { id } = await context.params;
 
   try {
+    const body = (await request.json().catch(() => ({}))) as {
+      regenerateVariant?: unknown;
+    };
+    const parsedVariant = REGENERATE_VARIANT_SCHEMA.safeParse(
+      body?.regenerateVariant
+    );
+    const regenerateVariant = parsedVariant.success
+      ? parsedVariant.data
+      : undefined;
+
     const chatRow = await getMayChat(userId);
     if (!chatRow) {
       return errorResponse("not_found", { message: "Fil May introuvable." });
@@ -63,6 +74,7 @@ export async function POST(
       abortSignal: request.signal,
       email,
       regenerateMessageId: existing.id,
+      regenerateVariant,
       tier,
       userId,
     });

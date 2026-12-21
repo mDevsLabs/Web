@@ -6,6 +6,7 @@ import arxivPluginManifest from "./packs/research/arxiv/index.json";
 import asanaPluginManifest from "./packs/productivite/asana/index.json";
 import bravePluginManifest from "./packs/web/brave/index.json";
 import brevoPluginManifest from "./packs/communication/brevo/index.json";
+import canvaPluginManifest from "./packs/productivite/canva/index.json";
 import cloudflarePluginManifest from "./packs/infra/cloudflare/index.json";
 import crossrefPluginManifest from "./packs/research/crossref/index.json";
 import discordPluginManifest from "./packs/communication/discord/index.json";
@@ -15,6 +16,7 @@ import exchangeRatePluginManifest from "./packs/finance/exchange-rate/index.json
 import frHolidaysPluginManifest from "./packs/productivite/fr-holidays/index.json";
 import githubPluginManifest from "./packs/dev/github/index.json";
 import gitlabPublicPluginManifest from "./packs/dev/gitlab-public/index.json";
+import googlePluginManifest from "./packs/productivite/google/index.json";
 import googleMapsPluginManifest from "./packs/mobilite/google-maps/index.json";
 import huggingfacePluginManifest from "./packs/research/huggingface/index.json";
 import jiraPluginManifest from "./packs/productivite/jira/index.json";
@@ -33,7 +35,6 @@ import posthogPluginManifest from "./packs/data/posthog/index.json";
 import resendPluginManifest from "./packs/communication/resend/index.json";
 import semanticScholarPluginManifest from "./packs/research/semantic-scholar/index.json";
 import sentryPluginManifest from "./packs/dev/sentry/index.json";
-import slackPluginManifest from "./packs/communication/slack/index.json";
 import sonarcloudPluginManifest from "./packs/dev/sonarcloud/index.json";
 import stackExchangePluginManifest from "./packs/dev/stack-exchange/index.json";
 import stripePluginManifest from "./packs/finance/stripe/index.json";
@@ -61,6 +62,7 @@ export const PLUGIN_MANIFESTS = [
   asanaPluginManifest,
   bravePluginManifest,
   brevoPluginManifest,
+  canvaPluginManifest,
   cloudflarePluginManifest,
   crossrefPluginManifest,
   discordPluginManifest,
@@ -70,6 +72,7 @@ export const PLUGIN_MANIFESTS = [
   frHolidaysPluginManifest,
   githubPluginManifest,
   gitlabPublicPluginManifest,
+  googlePluginManifest,
   googleMapsPluginManifest,
   huggingfacePluginManifest,
   jiraPluginManifest,
@@ -88,7 +91,6 @@ export const PLUGIN_MANIFESTS = [
   resendPluginManifest,
   semanticScholarPluginManifest,
   sentryPluginManifest,
-  slackPluginManifest,
   sonarcloudPluginManifest,
   stackExchangePluginManifest,
   stripePluginManifest,

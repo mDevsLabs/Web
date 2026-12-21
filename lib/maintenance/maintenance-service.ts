@@ -20,14 +20,15 @@ let cachedMaintenance: {
   value: MaintenanceRecord | null;
   expiresAt: number;
 } | null = null;
+let inFlightMaintenance: Promise<MaintenanceRecord | null> | null = null;
+let maintenanceCacheGeneration = 0;
 /**
- * Cache mémoire court (30 s) : réduit les lectures répétées sur chaque requête
- * du proxy tout en garantissant qu'une maintenance lancée, modifiée, arrêtée
- * ou programmée se propage rapidement sur les instances serverless déjà chaudes.
- * Pour une maintenance programmée ou en cours, `cacheMaintenanceDecision` borne
- * en plus l'expiration à `startAt` / `endAt`.
+ * Cache mémoire court (60 s) avec fusion des requêtes concurrentes :
+ * réduit de moitié les appels sortants et lectures distantes dans `proxy.ts`
+ * (économie Fluid Active CPU / temps d'attente), tout en bornant l'expiration
+ * à `startAt` / `endAt` dès qu'une maintenance est programmée ou en cours.
  */
-const CACHE_TTL_MS = 30_000;
+const CACHE_TTL_MS = 60_000;
 
 let cachedClient: NeonQueryFunction<false, false> | null = null;
 let cachedClientUrl: string | null = null;
@@ -50,7 +51,9 @@ function getDbClient() {
  * Invalide le cache en mémoire (appelé après création, modification ou arrêt de maintenance).
  */
 export function clearMaintenanceCache(): void {
+  maintenanceCacheGeneration += 1;
   cachedMaintenance = null;
+  inFlightMaintenance = null;
 }
 
 type MaintenanceDbRow = {
@@ -356,26 +359,50 @@ export async function getMaintenanceState(
     cachedMaintenance = null;
   }
 
-  const instatusResult = await fetchMaintenanceFromInstatus();
-  if (instatusResult.ok && instatusResult.maintenance) {
-    // Préserve un éventuel code d'accès administrateur défini dans le stockage local
-    // (Instatus n'héberge jamais ce secret privé).
-    const localRecord = await readLocalFallbackMaintenance().catch(() => null);
-    const merged: MaintenanceRecord = {
-      ...instatusResult.maintenance,
-      accessCode: localRecord?.accessCode || "",
-      source: "instatus",
-    };
-    return cacheMaintenanceDecision(merged, nowMs);
+  if (!forceRefresh && inFlightMaintenance) {
+    return inFlightMaintenance;
   }
 
-  const fallbackRecord = await readLocalFallbackMaintenance();
-  return cacheMaintenanceDecision(
-    fallbackRecord
+  const generation = maintenanceCacheGeneration;
+  const refreshPromise = (async (): Promise<MaintenanceRecord | null> => {
+    const instatusResult = await fetchMaintenanceFromInstatus();
+    if (instatusResult.ok && instatusResult.maintenance) {
+      // Préserve un éventuel code d'accès administrateur défini dans le stockage local
+      // (Instatus n'héberge jamais ce secret privé).
+      const localRecord = await readLocalFallbackMaintenance().catch(
+        () => null
+      );
+      const merged: MaintenanceRecord = {
+        ...instatusResult.maintenance,
+        accessCode: localRecord?.accessCode || "",
+        source: "instatus",
+      };
+      if (generation !== maintenanceCacheGeneration) {
+        return merged;
+      }
+      return cacheMaintenanceDecision(merged, Date.now());
+    }
+
+    const fallbackRecord = await readLocalFallbackMaintenance();
+    const resolved = fallbackRecord
       ? { ...fallbackRecord, source: fallbackRecord.source ?? "database" }
-      : null,
-    nowMs
-  );
+      : null;
+    if (generation !== maintenanceCacheGeneration) {
+      return resolved;
+    }
+    return cacheMaintenanceDecision(resolved, Date.now());
+  })();
+
+  if (!forceRefresh) {
+    inFlightMaintenance = refreshPromise;
+  }
+  try {
+    return await refreshPromise;
+  } finally {
+    if (inFlightMaintenance === refreshPromise) {
+      inFlightMaintenance = null;
+    }
+  }
 }
 
 /**

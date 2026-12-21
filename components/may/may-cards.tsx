@@ -650,7 +650,7 @@ export function MayStructuredCard({
           </p>
         ) : null}
         <Button asChild size="sm" variant="outline">
-          <Link href="/settings?tab=may">Voir le quota May</Link>
+          <Link href="/settings?tab=may">Voir le quota {assistantName}</Link>
         </Button>
       </div>
     );

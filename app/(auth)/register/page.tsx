@@ -112,8 +112,9 @@ export default function RegisterPage() {
   // Étape 2 : Validation du code OTP
   const handleOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!otpCode || otpCode.trim().length < 4) {
-      toast.error("Veuillez saisir le code de vérification.");
+    const cleanedOtp = otpCode.replace(/\D/g, "").slice(0, 6);
+    if (cleanedOtp.length !== 6) {
+      toast.error("Veuillez saisir les 6 chiffres du code de vérification.");
       return;
     }
 
@@ -124,7 +125,7 @@ export default function RegisterPage() {
         email.trim(),
         username.trim(),
         password,
-        otpCode.trim()
+        cleanedOtp
       );
     } catch {
       toast.error("Le service est momentanément indisponible. Réessayez.");
@@ -345,11 +346,16 @@ export default function RegisterPage() {
                 Code de vérification (6 chiffres)
               </Label>
               <Input
+                autoComplete="one-time-code"
                 autoFocus
                 className="h-12 text-center text-xl font-mono tracking-[0.3em] font-bold rounded-lg border-border/60 bg-muted/40 focus:bg-background"
                 id="otpCode"
-                maxLength={8}
-                onChange={(e) => setOtpCode(e.target.value)}
+                inputMode="numeric"
+                maxLength={6}
+                onChange={(e) =>
+                  setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                }
+                pattern="[0-9]*"
                 placeholder="123456"
                 required
                 type="text"

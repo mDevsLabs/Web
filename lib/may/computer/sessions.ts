@@ -13,6 +13,7 @@ import {
   MAY_COMPUTER_BASE_IMAGE,
   MAY_COMPUTER_DEFAULT_IDLE_MINUTES,
   MAY_COMPUTER_WORKSPACE_QUOTA_BYTES,
+  type MayComputerOwnerScope,
 } from "@/lib/may/computer/constants";
 import {
   createInstaboxVmClient,
@@ -139,7 +140,8 @@ export function wrapHostCommandWithPrivilege(command: string): string {
 }
 
 export async function getActiveOrQueuedSessionForUser(
-  userId: string
+  userId: string,
+  ownerScope: MayComputerOwnerScope = "may"
 ): Promise<typeof mayComputerSession.$inferSelect | null> {
   const db = await dbReady();
   const [row] = await db
@@ -148,6 +150,7 @@ export async function getActiveOrQueuedSessionForUser(
     .where(
       and(
         eq(mayComputerSession.userId, userId),
+        eq(mayComputerSession.ownerScope, ownerScope),
         inArray(mayComputerSession.status, ["queued", "starting", "active"])
       )
     )
@@ -222,11 +225,14 @@ export async function ensureWorkspaceRecord(userId: string) {
  * Ne contourne jamais la file d'attente lorsque l'appelant passe par `queue.ts`.
  */
 export async function startIsolatedUserContainer(params: {
+  chatId?: string | null;
   client?: InstaboxVmClient;
+  ownerScope?: MayComputerOwnerScope;
   runId?: string | null;
   sessionId?: string;
   userId: string;
 }): Promise<typeof mayComputerSession.$inferSelect> {
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
   const client = params.client ?? createInstaboxVmClient();
   const vmId = await resolveSharedMayVmId(client);
   await ensureVmAwake({ client, vmId });
@@ -259,7 +265,10 @@ export async function startIsolatedUserContainer(params: {
   }
 
   if (!sessionRow) {
-    const existing = await getActiveOrQueuedSessionForUser(params.userId);
+    const existing = await getActiveOrQueuedSessionForUser(
+      params.userId,
+      ownerScope
+    );
     if (existing && existing.status === "active") {
       await db
         .update(mayComputerSession)
@@ -271,8 +280,10 @@ export async function startIsolatedUserContainer(params: {
     const [created] = await db
       .insert(mayComputerSession)
       .values({
+        chatId: params.chatId ?? null,
         containerName,
         lastActivityAt: now,
+        ownerScope,
         runId: params.runId ?? null,
         startedAt: now,
         status: "starting",
@@ -407,32 +418,15 @@ export async function stopUserComputerContainer(params: {
   client?: InstaboxVmClient;
   endReason: string;
   finalStatus?: "completed" | "cancelled" | "failed";
+  ownerScope?: MayComputerOwnerScope;
   sessionId?: string;
   userId: string;
 }): Promise<void> {
   const db = await dbReady();
   const now = new Date();
   const containerName = containerNameForUser(params.userId);
-
-  try {
-    const client = params.client ?? createInstaboxVmClient();
-    const vmId = await resolveSharedMayVmId(client);
-    await client
-      .exec(
-        vmId,
-        {
-          cmd: wrapHostCommandWithPrivilege(
-            `$DOCKER rm -f ${shellQuote(containerName)} >/dev/null 2>&1 || true`
-          ),
-        },
-        { timeoutMs: 20_000 }
-      )
-      .catch(() => {});
-  } catch {
-    // Non bloquant si la VM est déjà en pause/injoignable lors d'un arrêt
-  }
-
   const finalStatus = params.finalStatus ?? "completed";
+
   await db
     .update(mayComputerSession)
     .set({
@@ -452,11 +446,61 @@ export async function stopUserComputerContainer(params: {
             eq(mayComputerSession.id, params.sessionId),
             eq(mayComputerSession.userId, params.userId)
           )
-        : and(
-            eq(mayComputerSession.userId, params.userId),
-            inArray(mayComputerSession.status, ["queued", "starting", "active"])
-          )
+        : params.ownerScope
+          ? and(
+              eq(mayComputerSession.userId, params.userId),
+              eq(mayComputerSession.ownerScope, params.ownerScope),
+              inArray(mayComputerSession.status, [
+                "queued",
+                "starting",
+                "active",
+              ])
+            )
+          : and(
+              eq(mayComputerSession.userId, params.userId),
+              inArray(mayComputerSession.status, [
+                "queued",
+                "starting",
+                "active",
+              ])
+            )
     );
+
+  // N'arrête le conteneur Docker partagé que si l'autre canal (may vs agent)
+  // n'a aucune session active/en démarrage pour ce même utilisateur.
+  const otherActive =
+    params.ownerScope || params.sessionId
+      ? await db
+          .select({ id: mayComputerSession.id })
+          .from(mayComputerSession)
+          .where(
+            and(
+              eq(mayComputerSession.userId, params.userId),
+              inArray(mayComputerSession.status, ["starting", "active"])
+            )
+          )
+          .limit(1)
+      : [];
+
+  if (otherActive.length === 0) {
+    try {
+      const client = params.client ?? createInstaboxVmClient();
+      const vmId = await resolveSharedMayVmId(client);
+      await client
+        .exec(
+          vmId,
+          {
+            cmd: wrapHostCommandWithPrivilege(
+              `$DOCKER rm -f ${shellQuote(containerName)} >/dev/null 2>&1 || true`
+            ),
+          },
+          { timeoutMs: 20_000 }
+        )
+        .catch(() => {});
+    } catch {
+      // Non bloquant si la VM est déjà en pause/injoignable lors d'un arrêt
+    }
+  }
 }
 
 /**
@@ -465,6 +509,7 @@ export async function stopUserComputerContainer(params: {
  */
 export async function cancelUserComputerSession(params: {
   client?: InstaboxVmClient;
+  ownerScope?: MayComputerOwnerScope;
   reason?: string;
   userId: string;
 }): Promise<{ cancelled: boolean }> {
@@ -475,23 +520,31 @@ export async function cancelUserComputerSession(params: {
     .select({ id: mayComputerSession.id, runId: mayComputerSession.runId })
     .from(mayComputerSession)
     .where(
-      and(
-        eq(mayComputerSession.userId, params.userId),
-        inArray(mayComputerSession.status, ["queued", "starting", "active"])
-      )
+      params.ownerScope
+        ? and(
+            eq(mayComputerSession.userId, params.userId),
+            eq(mayComputerSession.ownerScope, params.ownerScope),
+            inArray(mayComputerSession.status, ["queued", "starting", "active"])
+          )
+        : and(
+            eq(mayComputerSession.userId, params.userId),
+            inArray(mayComputerSession.status, ["queued", "starting", "active"])
+          )
     );
 
   if (active.length === 0) {
     return { cancelled: false };
   }
 
+  const activeIds = active.map((row) => row.id);
   await db
     .update(mayComputerQueueEntry)
     .set({ status: "cancelled", updatedAt: now })
     .where(
       and(
         eq(mayComputerQueueEntry.userId, params.userId),
-        eq(mayComputerQueueEntry.status, "waiting")
+        eq(mayComputerQueueEntry.status, "waiting"),
+        inArray(mayComputerQueueEntry.sessionId, activeIds)
       )
     );
 
@@ -499,19 +552,26 @@ export async function cancelUserComputerSession(params: {
     client: params.client,
     endReason: params.reason ?? "user_cancelled",
     finalStatus: "cancelled",
+    ownerScope: params.ownerScope,
     userId: params.userId,
   });
 
   await recordMayAuditEvent({
     action: "computer_session_cancelled",
-    detail: { count: active.length, reason: params.reason ?? "user_cancelled" },
+    detail: {
+      count: active.length,
+      ownerScope: params.ownerScope ?? "all",
+      reason: params.reason ?? "user_cancelled",
+    },
     userId: params.userId,
   });
 
-  await publishMayRealtimeEvent(params.userId, {
-    payload: { status: "cancelled" },
-    type: "computer_step",
-  }).catch(() => {});
+  if (!params.ownerScope || params.ownerScope === "may") {
+    await publishMayRealtimeEvent(params.userId, {
+      payload: { status: "cancelled" },
+      type: "computer_step",
+    }).catch(() => {});
+  }
 
   return { cancelled: true };
 }

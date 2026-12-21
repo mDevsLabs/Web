@@ -5,6 +5,7 @@ import { CheckIcon } from "@mdevs/icons";
 import { memo, useState } from "react";
 import { toast } from "sonner";
 import { AgentPlusMenu } from "@/components/agent/composer/agent-plus-menu";
+import { DeepResearchDialogHost } from "@/components/research/deep-research-dialog-host";
 import {
   Dialog,
   DialogContent,
@@ -27,7 +28,9 @@ import { useModelCapabilities } from "./use-model-capabilities";
 // ou réservés au paramétrage de compte (non affichés dans le sélecteur Outils).
 const DEDICATED_OR_ACCOUNT_CHAT_TOOLS = new Set<string>([
   "audioGenerate",
+  "getAccountProfile",
   "getAccountUsage",
+  "getConversationsByDate",
   "getUsageStats",
   "imageGenerate",
   "memory",
@@ -76,6 +79,7 @@ function PurePlusMenuButton({
   const { projects, isLoading: isProjectsLoading } = useProjects();
   const [projectDialogOpen, setProjectDialogOpen] = useState(false);
   const [toolsDialogOpen, setToolsDialogOpen] = useState(false);
+  const [deepResearchOpen, setDeepResearchOpen] = useState(false);
 
   const handleDeviceUploadClick = () => {
     if (!hasFileOrImage && hasStrictCapsBtn && !isVisionLoading) {
@@ -123,12 +127,15 @@ function PurePlusMenuButton({
   const isAudioActive = pendingTools.includes("audioGenerate" as ToolId);
   const isWebActive = pendingTools.includes("webSearch" as ToolId);
   const isMemoryActive = pendingTools.includes("memory" as ToolId);
-  const hasOtherToolsActive = pendingTools.some((id) =>
+  const hasOtherToolsActive = pendingTools.some((id: ToolId) =>
     SELECTABLE_CHAT_TOOLS.includes(id as (typeof SELECTABLE_CHAT_TOOLS)[number])
   );
 
   const handleSelect = (id: AgentComposerActionId) => {
     switch (id) {
+      case "deep-research":
+        setDeepResearchOpen(true);
+        return;
       case "files":
         handleDeviceUploadClick();
         return;
@@ -199,6 +206,12 @@ function PurePlusMenuButton({
         hasActiveSelection={pendingTools.length > 0 || Boolean(pendingProject)}
         onSelect={handleSelect}
         testId="plus-menu-button"
+      />
+
+      <DeepResearchDialogHost
+        mode="chat"
+        onOpenChange={setDeepResearchOpen}
+        open={deepResearchOpen}
       />
 
       {/* Sélecteur de projet pour le prochain échange Chat */}

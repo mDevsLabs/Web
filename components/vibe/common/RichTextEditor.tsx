@@ -9,9 +9,7 @@
 import {
   BoldIcon as Bold,
   BracesIcon as Braces,
-  CheckIcon as Check,
   CodeIcon as Code,
-  CornerDownLeftIcon as CornerDownLeft,
   HighlighterIcon as Highlighter,
   ItalicIcon as Italic,
   Link2Icon as Link2,
@@ -34,6 +32,15 @@ import {
   useRef,
   useState,
 } from "react";
+import {
+  COLOR_SWATCHES,
+  escapeAttr,
+  type LinkDraft,
+  type RichTextEditorHandle,
+  type RichTextEditorProps,
+  RichTextLinkPopover,
+  URL_RE,
+} from "@/components/vibe/common/RichTextEditorParts";
 import { VIBE_COLORS } from "@/components/vibe/common/richMarkdown";
 import { prepareEditorHtml } from "@/components/vibe/common/richSanitizer";
 import { tryApplyInlineMarkdown } from "@/components/vibe/common/richTextUtils";
@@ -44,62 +51,7 @@ import {
 } from "@/components/vibe/feed/MentionAutocomplete";
 import { ApiService } from "@/lib/vibe/services/api";
 
-export interface RichTextEditorHandle {
-  clear: () => void;
-  focus: () => void;
-  getHTML: () => string;
-  getText: () => string;
-  /** Insertion de HTML (références de Livres, cartes) à la position du curseur ou en fin. */
-  insertHtml: (html: string) => void;
-  /** Insertion de texte (dictée vocale) à la position du curseur ou en fin. */
-  insertText: (text: string) => void;
-  isEmpty: () => boolean;
-  setHTML: (html: string) => void;
-}
-
-interface RichTextEditorProps {
-  className?: string;
-  /** Mode compact (commentaires) : barre d'outils resserrée, hauteur réduite. */
-  compact?: boolean;
-  disabled?: boolean;
-  /** Mode étendu (modal) : remplit toute la hauteur disponible */
-  fillHeight?: boolean;
-  /** HTML initial (lu au montage uniquement). */
-  initialHTML?: string;
-  /** Cap de caractères (texte brut) : bloque la frappe et tronque le collage au-delà. */
-  maxChars?: number;
-  onChange?: (html: string, text: string) => void;
-  placeholder?: string;
-}
-
-interface LinkDraft {
-  lockedUrl: boolean;
-  text: string;
-  /** URL verrouillée (collée) ou saisie manuellement. */
-  url: string;
-}
-
-const URL_RE = /^https?:\/\/[^\s<>"']+$/i;
-
-const escapeAttr = (v: string) =>
-  v
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-
-/** Teintes des pastilles de la palette (miroir des classes .vibe-color-*). */
-const COLOR_SWATCHES: Record<string, string> = {
-  ambre: "#eab308",
-  bleu: "#3b82f6",
-  emeraude: "#10b981",
-  gris: "#71717a",
-  orange: "#f97316",
-  rose: "#ec4899",
-  rouge: "#ef4444",
-  vert: "#22c55e",
-  violet: "#8b5cf6",
-};
+export type { RichTextEditorHandle };
 
 /**
  * React 19 : `ref` est une prop comme une autre, `forwardRef` est déprécié.
@@ -1075,84 +1027,19 @@ export function RichTextEditor({
       )}
       {/* Popover de nommage des liens (collage d'URL ou bouton lien) */}
       {linkDraft && (
-        <div className="absolute z-30 top-0 left-0 right-0 p-3 rounded-2xl bg-white vibe-dark:bg-zinc-950 border border-zinc-200 vibe-dark:border-zinc-700 shadow-2xl animate-fadeIn space-y-2 text-black vibe-dark:text-white">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 vibe-dark:text-zinc-400 flex items-center gap-1.5">
-              <Link2 className="w-3 h-3" />
-              {linkDraft.lockedUrl ? "Coller un lien" : "Insérer un lien"}
-            </span>
-            <button
-              className="p-0.5 rounded-full text-zinc-400 hover:text-black vibe-dark:hover:text-white"
-              onClick={() => setLinkDraft(null)}
-              type="button"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <div className="flex gap-2">
-            <input
-              className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-500"
-              onChange={(e) =>
-                setLinkDraft((d) => (d ? { ...d, text: e.target.value } : d))
-              }
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  confirmLink();
-                }
-              }}
-              placeholder="Nom du lien (ex : ICI)"
-              ref={linkTextInputRef}
-              type="text"
-              value={linkDraft.text}
-            />
-            {!linkDraft.lockedUrl && (
-              <input
-                className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-zinc-50 vibe-dark:bg-black border border-zinc-200 vibe-dark:border-zinc-800 text-sm text-black vibe-dark:text-white placeholder-zinc-400 vibe-dark:placeholder-zinc-500 focus-visible:ring-2 focus-visible:ring-zinc-400/60 focus:border-zinc-400 vibe-dark:focus:border-zinc-500 font-mono text-xs"
-                onChange={(e) =>
-                  setLinkDraft((d) => (d ? { ...d, url: e.target.value } : d))
-                }
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    confirmLink();
-                  }
-                }}
-                placeholder="https://…"
-                type="url"
-                value={linkDraft.url}
-              />
-            )}
-            <button
-              className="px-3 py-2 rounded-xl bg-zinc-900 text-white vibe-dark:bg-white vibe-dark:text-black text-xs font-bold hover:bg-zinc-800 vibe-dark:hover:bg-zinc-200 transition-colors flex items-center gap-1 shrink-0"
-              onClick={confirmLink}
-              type="button"
-            >
-              <Check className="w-3.5 h-3.5" />
-              Insérer
-            </button>
-          </div>
-          {linkDraft.lockedUrl && (
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] text-zinc-500 font-mono truncate">
-                {linkDraft.url}
-              </span>
-              <button
-                className="text-[11px] text-zinc-500 hover:text-black vibe-dark:text-zinc-400 vibe-dark:hover:text-white flex items-center gap-1 shrink-0"
-                onClick={() => {
-                  restoreSelection();
-                  document.execCommand("insertText", false, linkDraft.url);
-                  setLinkDraft(null);
-                  emitChange();
-                }}
-                type="button"
-              >
-                <CornerDownLeft className="w-3 h-3" />
-                Coller l'URL telle quelle
-              </button>
-            </div>
-          )}
-        </div>
+        <RichTextLinkPopover
+          linkDraft={linkDraft}
+          linkTextInputRef={linkTextInputRef}
+          onChangeDraft={setLinkDraft}
+          onClose={() => setLinkDraft(null)}
+          onConfirm={confirmLink}
+          onPasteRawUrl={() => {
+            restoreSelection();
+            document.execCommand("insertText", false, linkDraft.url);
+            setLinkDraft(null);
+            emitChange();
+          }}
+        />
       )}
     </div>
   );

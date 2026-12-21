@@ -13,6 +13,7 @@ import {
 } from "@mdevs/icons";
 import type { ComponentType } from "react";
 
+import { getTierQuotaLabels } from "@/lib/plans/quota-labels";
 import { TIER_KEYS, TIER_LIMITS } from "@/lib/plans/tier-limits";
 
 export type OnboardingStep = {
@@ -25,25 +26,15 @@ export type OnboardingStep = {
   icon: ComponentType<{ className?: string }>;
 };
 
-function formatMillions(tokens: number): string {
-  const millions = tokens / 1_000_000;
-  return `${millionText(millions)} M`;
-}
-
-function millionText(value: number): string {
-  return Number.isInteger(value)
-    ? String(value)
-    : value.toLocaleString("fr-FR", { maximumFractionDigits: 1 });
-}
-
 function formatGiB(bytes: number): string {
   return `${Math.round(bytes / (1024 * 1024 * 1024))} Gio`;
 }
 
-// Résumé d'un forfait, dérivé du SSOT des quotas (lib/plans/tier-limits.ts)
+// Résumé d'un forfait, dérivé des libellés qualitatifs et limites non-tokens
 export const PLAN_SUMMARY_BULLETS: string[] = TIER_KEYS.map((key) => {
   const limits = TIER_LIMITS[key];
-  return `${limits.label} — ${formatMillions(limits.chatWeeklyTokens)} tokens chat/sem., ${formatMillions(limits.speechWeeklyTokens)} speech/sem., ${limits.imagesPerDay} images/jour, ${formatGiB(limits.storageBytes)} de stockage`;
+  const quotaLabels = getTierQuotaLabels(key);
+  return `${limits.label} — IA : ${quotaLabels.chat}, audio : ${quotaLabels.speech}, ${limits.imagesPerDay} images/jour, ${formatGiB(limits.storageBytes)} de stockage`;
 });
 
 export const ONBOARDING_STEPS: OnboardingStep[] = [
@@ -74,8 +65,8 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     bullets: [
-      "Chat : un quota hebdomadaire de tokens mAI, affiché dans le bandeau au-dessus de la zone de saisie.",
-      "Speech : la synthèse vocale consomme un quota séparé (visible dans Images → onglet Audio et dans vos Paramètres).",
+      "Chat & Agent : limites hebdomadaires renouvelées chaque lundi, visibles dans le menu de votre compte.",
+      "Audio : synthèse vocale soumise à son propre quota hebdomadaire (visible dans Audio et dans vos Paramètres).",
       "Images : un quota journalier par forfait, réinitialisé chaque minuit UTC.",
     ],
     content:
@@ -125,7 +116,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   {
     bullets: PLAN_SUMMARY_BULLETS,
     content:
-      "Envie de plus de tokens chat, de synthèse vocale ou d'images ? Quatre forfaits sont disponibles. Chaque forfait débloque aussi les Modèles d'Agents, Skills et MCP connecteurs à partir de Plus.",
+      "Besoin de limites plus élevées pour le chat, la synthèse vocale ou les images ? Quatre forfaits sont disponibles. Chaque forfait débloque aussi les Modèles d'Agents, Skills et MCP connecteurs à partir de Plus.",
     icon: BadgeCheckIcon,
     id: "plans",
     route: "/settings",

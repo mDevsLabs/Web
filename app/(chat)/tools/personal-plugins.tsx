@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import useSWR from "swr";
+import { IntegrationLogo } from "@/lib/integrations/logo";
+import { getIntegrationProvider } from "@/lib/integrations/providers";
 import { PluginIcon } from "@/lib/plugins/core/icon";
 import type { PluginIconRef } from "@/lib/plugins/core/types";
 import type { UserPluginView } from "@/lib/plugins/core/user-plugin-input";
@@ -45,6 +47,16 @@ function communityStatusLabel(app: CatalogAppEntry): string {
     return "Non répertorié";
   }
   return "Personnel";
+}
+
+function inferConnectorForPersonalPlugin(name: string, kindLabel: string) {
+  if (kindLabel !== "OAuth") return;
+  const lower = name.toLowerCase();
+  for (const id of ["google", "github", "notion", "vercel", "discord"]) {
+    if (lower.includes(id)) {
+      return getIntegrationProvider(id);
+    }
+  }
 }
 
 export function PersonalPlugins({ searchQuery }: { searchQuery: string }) {
@@ -131,7 +143,24 @@ export function PersonalPlugins({ searchQuery }: { searchQuery: string }) {
               type="button"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-border/60 bg-background">
-                <PluginIcon className="size-5" icon={item.icon} />
+                {(() => {
+                  const matchedConnector = inferConnectorForPersonalPlugin(
+                    item.name,
+                    item.kindLabel
+                  );
+                  return matchedConnector && item.icon.type !== "image" ? (
+                    <IntegrationLogo
+                      className="size-5"
+                      descriptor={matchedConnector}
+                    />
+                  ) : (
+                    <PluginIcon
+                      className="size-5"
+                      icon={item.icon}
+                      monochrome={matchedConnector?.monochrome}
+                    />
+                  );
+                })()}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">

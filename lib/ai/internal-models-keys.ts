@@ -12,6 +12,11 @@ export const INTERNAL_MODEL_KEYS = [
   "may_fast",
   "pages_default",
   "site_assistant",
+  "research_planner",
+  "research_analyst",
+  "research_writer",
+  "voice_tts",
+  "voice_stt",
 ] as const;
 
 export type InternalModelKey = (typeof INTERNAL_MODEL_KEYS)[number];
@@ -48,6 +53,27 @@ export const INTERNAL_MODEL_DEFINITIONS: Record<
     key: "pages_default",
     label: "Pages (assistant d'édition)",
   },
+  research_analyst: {
+    description:
+      "Modèle interne invisible d'analyse et de synthèse par angle (Deep Research).",
+    fallbackModelId: "mai-2.5-omni",
+    key: "research_analyst",
+    label: "Deep Research (analyse)",
+  },
+  research_planner: {
+    description:
+      "Modèle interne invisible de planification et décomposition (Deep Research).",
+    fallbackModelId: "mai-2.5-omni",
+    key: "research_planner",
+    label: "Deep Research (planification)",
+  },
+  research_writer: {
+    description:
+      "Modèle interne invisible de rédaction finale du rapport sourcé (Deep Research).",
+    fallbackModelId: "mai-2.5-omni",
+    key: "research_writer",
+    label: "Deep Research (rédaction)",
+  },
   search_default: {
     description:
       "Modèle OpenRouter utilisé par défaut pour les synthèses et suivis Search.",
@@ -60,6 +86,20 @@ export const INTERNAL_MODEL_DEFINITIONS: Record<
     fallbackModelId: "openai/gpt-6-luna",
     key: "site_assistant",
     label: "mAI Assistant (/site)",
+  },
+  voice_stt: {
+    description:
+      "Modèle OpenRouter principal de transcription vocale pour mAI Voice.",
+    fallbackModelId: "fish-audio/transcribe-2-pro:free",
+    key: "voice_stt",
+    label: "mAI Voice (transcription STT)",
+  },
+  voice_tts: {
+    description:
+      "Modèle OpenRouter principal de synthèse vocale pour mAI Voice.",
+    fallbackModelId: "fish-audio/s3-pro:free",
+    key: "voice_tts",
+    label: "mAI Voice (synthèse vocale TTS)",
   },
 };
 

@@ -93,14 +93,15 @@ export function TotpSecurityCard() {
 
   const handleConfirmEnroll = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (confirmCode.trim().length < 6) {
-      toast.error("Saisissez le code à 6 chiffres de votre application.");
+    const cleanedCode = confirmCode.replace(/\D/g, "").slice(0, 6);
+    if (cleanedCode.length !== 6) {
+      toast.error("Saisissez les 6 chiffres du code de votre application.");
       return;
     }
     setBusy(true);
     try {
       const res = await fetch("/api/auth/totp/verify", {
-        body: JSON.stringify({ code: confirmCode.trim() }),
+        body: JSON.stringify({ code: cleanedCode }),
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -346,8 +347,11 @@ export function TotpSecurityCard() {
               autoComplete="one-time-code"
               className="field-input flex-1 font-mono tracking-[0.2em] text-center"
               inputMode="numeric"
-              maxLength={8}
-              onChange={(e) => setConfirmCode(e.target.value)}
+              maxLength={6}
+              onChange={(e) =>
+                setConfirmCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+              }
+              pattern="[0-9]*"
               placeholder="123456"
               required
               type="text"

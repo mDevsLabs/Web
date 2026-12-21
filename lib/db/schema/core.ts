@@ -566,6 +566,41 @@ export const chat = pgTable(
 
 export type Chat = InferSelectModel<typeof chat>;
 
+// Compaction persistée du contexte des conversations Chat / Agent / Plan (migration 0147).
+// L'historique visuel des messages reste intact dans `Message_v2` ; ce résumé
+// remplace uniquement les anciens échanges transmis au modèle.
+export const chatContextSummary = pgTable(
+  "ChatContextSummary",
+  {
+    chatId: uuid("chatId")
+      .notNull()
+      .references(() => chat.id, { onDelete: "cascade" }),
+    compactedCount: integer("compactedCount").notNull().default(0),
+    compactedTokens: integer("compactedTokens").notNull().default(0),
+    id: uuid("id").primaryKey().notNull().defaultRandom(),
+    lastMessageAt: timestamp("lastMessageAt", { withTimezone: true }),
+    lastMessageId: uuid("lastMessageId"),
+    recalcStatus: varchar("recalcStatus", {
+      enum: ["clean", "dirty"],
+      length: 16,
+    })
+      .notNull()
+      .default("clean"),
+    summary: text("summary").notNull().default(""),
+    updatedAt: timestamp("updatedAt", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    userId: text("userId").notNull(),
+    version: integer("version").notNull().default(1),
+  },
+  (table) => ({
+    chatIdUnique: uniqueIndex("ChatContextSummary_chatId_key").on(table.chatId),
+    userIdIdx: index("ChatContextSummary_userId_idx").on(table.userId),
+  })
+);
+
+export type ChatContextSummary = InferSelectModel<typeof chatContextSummary>;
+
 // ─────────────────────────────────────────────
 // CONVERSATIONS SÉCURISÉES (migration 0069) : PIN par conversation
 // ─────────────────────────────────────────────

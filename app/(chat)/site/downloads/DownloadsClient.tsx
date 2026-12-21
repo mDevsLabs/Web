@@ -10,6 +10,7 @@ import {
 } from "@mdevs/icons";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { CliInstallSection } from "@/components/site/downloads/cli-install-section";
 import {
   buildReleaseAssetUrl,
   type DesktopApp,
@@ -164,6 +165,8 @@ export function DownloadsClient({
           );
         })}
       </div>
+
+      <CliInstallSection version={version} />
 
       <p className="text-center text-sm text-slate-500">
         Les fichiers sont publiés sur{" "}

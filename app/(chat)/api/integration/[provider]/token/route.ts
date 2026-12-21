@@ -36,7 +36,7 @@ export async function POST(
     return limited;
   }
 
-  let body: { fields?: unknown; token?: unknown };
+  let body: { displayAlias?: unknown; fields?: unknown; token?: unknown };
   try {
     const raw = await request.text();
     if (raw.length > MAX_BODY_BYTES) {
@@ -44,7 +44,11 @@ export async function POST(
         message: "Jeton trop long.",
       });
     }
-    body = JSON.parse(raw || "{}") as { fields?: unknown; token?: unknown };
+    body = JSON.parse(raw || "{}") as {
+      displayAlias?: unknown;
+      fields?: unknown;
+      token?: unknown;
+    };
   } catch {
     return errorResponse("invalid_request", {
       message: "Corps de requête illisible.",
@@ -53,9 +57,12 @@ export async function POST(
 
   const { provider } = await params;
   const token = typeof body.token === "string" ? body.token : "";
+  const displayAlias =
+    typeof body.displayAlias === "string" ? body.displayAlias : undefined;
 
   try {
     const result = await connectIntegrationWithToken({
+      displayAlias,
       fields: body.fields,
       provider,
       token,

@@ -550,6 +550,8 @@ export type ApiRateLimitAction =
   | "mcp_test"
   | "file_upload"
   | "chat_bulk"
+  | "connector_sync"
+  | "deep_research"
   | "web_search"
   | "quizzly_report"
   | "plan_upgrade_code"
@@ -584,6 +586,16 @@ const API_RATE_LIMITS: Record<
   audio_generation: {
     ip: { limit: 90, windowSeconds: 3600 },
     user: { limit: 30, windowSeconds: 3600 },
+  },
+  // Synchronisation incrémentale manuelle d'index de connecteur.
+  connector_sync: {
+    ip: { limit: 40, windowSeconds: 3600 },
+    user: { limit: 20, windowSeconds: 3600 },
+  },
+  // Lancement de jobs Deep Research (quota global vérifié en plus).
+  deep_research: {
+    ip: { limit: 30, windowSeconds: 3600 },
+    user: { limit: 15, windowSeconds: 3600 },
   },
   // Archivage/suppression en masse d'historique.
   chat_bulk: {

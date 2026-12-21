@@ -13,6 +13,7 @@ import {
 export function AgentModeSwitcher({
   className,
   lockedModes,
+  mayLabel,
   mayUrgentBadge = false,
   mode,
   onModeChange,
@@ -22,6 +23,7 @@ export function AgentModeSwitcher({
 }: {
   className?: string;
   lockedModes?: Partial<Record<AgentMode, boolean>>;
+  mayLabel?: string;
   mayUrgentBadge?: boolean;
   mode: AgentMode;
   onBlockedAgentSelect?: () => void;
@@ -29,15 +31,17 @@ export function AgentModeSwitcher({
   onModeChange: (mode: AgentMode) => void;
   size?: "md" | "sm";
 }) {
+  const resolvedMayLabel = mayLabel?.trim() || AGENT_MODE_LABELS.may;
   return (
     <PillSwitcher
       activeId={mode}
-      ariaLabel="Choisir entre Chat, Agent, Plan et May"
+      ariaLabel={`Choisir entre Chat, Agent, Plan et ${resolvedMayLabel}`}
       className={className}
       items={AGENT_MODES.map((candidate) => ({
         badge: candidate === "may" ? mayUrgentBadge : false,
         id: candidate,
-        label: AGENT_MODE_LABELS[candidate],
+        label:
+          candidate === "may" ? resolvedMayLabel : AGENT_MODE_LABELS[candidate],
         locked: Boolean(lockedModes?.[candidate]),
       }))}
       layoutId="agent-mode-pill"

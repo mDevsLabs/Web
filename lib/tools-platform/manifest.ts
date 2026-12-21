@@ -119,6 +119,7 @@ export const appToolDeclarationSchema = z.object({
   }),
   label: z.string().trim().min(1).max(100),
   mcpToolName: z.string().trim().min(1).max(120).optional(),
+  outputSchema: z.record(z.string(), z.unknown()).optional(),
   requiredPermissions: z
     .array(z.enum(APP_PERMISSIONS))
     .min(1)
@@ -141,11 +142,13 @@ export const appAuthConfigSchema = z.object({
     .optional(),
   clientId: z.string().trim().max(200).optional(),
   headerName: z.string().trim().max(80).optional(),
+  isPublicClient: z.boolean().optional(),
   kind: z
     .enum([
       "none",
       "personal_token",
       "oauth2_user",
+      "oauth2_pkce",
       "oauth2_author_app",
       "oauth2_platform",
       "custom_headers",

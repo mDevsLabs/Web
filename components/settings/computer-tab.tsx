@@ -1,17 +1,17 @@
 "use client";
 
-import { Download, MonitorIcon, RefreshCwIcon, Trash2 } from "@mdevs/icons";
+import { Download, MonitorIcon, RefreshCwIcon } from "@mdevs/icons";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useMayDisplayName } from "@/hooks/use-may-display-name";
 import { useTier } from "@/hooks/use-tier";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
-import {
-  MAY_COMPUTER_ERASE_CONFIRMATION,
-  type MayComputerPublicFileDTO,
-  type MayComputerPublicJournalEntryDTO,
-  type MayComputerPublicStatusDTO,
+import type {
+  MayComputerPublicFileDTO,
+  MayComputerPublicJournalEntryDTO,
+  MayComputerPublicStatusDTO,
 } from "@/lib/may/computer/constants";
 
 /**
@@ -23,17 +23,14 @@ import {
  */
 export function ComputerTab() {
   const { isFree } = useTier();
+  const assistantName = useMayDisplayName();
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState<MayComputerPublicStatusDTO | null>(null);
   const [files, setFiles] = useState<MayComputerPublicFileDTO[]>([]);
   const [journal, setJournal] = useState<MayComputerPublicJournalEntryDTO[]>(
     []
   );
-  const [erasePhrase, setErasePhrase] = useState("");
-  const [erasing, setErasing] = useState(false);
   const [exportingBrowser, setExportingBrowser] = useState(false);
-  const [clearingBrowser, setClearingBrowser] = useState(false);
-  const [confirmClearBrowser, setConfirmClearBrowser] = useState(false);
 
   const loadAll = useCallback(async () => {
     if (isFree) {
@@ -71,32 +68,6 @@ export function ComputerTab() {
     void loadAll();
   }, [loadAll]);
 
-  const handleErase = async () => {
-    if (erasePhrase.trim() !== MAY_COMPUTER_ERASE_CONFIRMATION) {
-      toast.error(
-        `Saisissez exactement « ${MAY_COMPUTER_ERASE_CONFIRMATION} ».`
-      );
-      return;
-    }
-    setErasing(true);
-    try {
-      const res = await fetch("/api/computer/erase", {
-        body: JSON.stringify({ confirmation: erasePhrase.trim() }),
-        headers: { "Content-Type": "application/json" },
-        method: "POST",
-      });
-      if (!res.ok) {
-        toast.error("Impossible d'effacer l'espace de la machine virtuelle.");
-        return;
-      }
-      setErasePhrase("");
-      toast.success("L'espace de la machine virtuelle a été effacé.");
-      await loadAll();
-    } finally {
-      setErasing(false);
-    }
-  };
-
   const handleExportBrowserData = async () => {
     setExportingBrowser(true);
     try {
@@ -124,32 +95,6 @@ export function ComputerTab() {
     }
   };
 
-  const handleClearBrowserData = async () => {
-    setClearingBrowser(true);
-    try {
-      const res = await fetch("/api/computer/browser-data/clear", {
-        method: "POST",
-      });
-      if (!res.ok) {
-        toast.error("Impossible de supprimer les données du navigateur Cloud.");
-        return;
-      }
-      const data = (await res.json()) as {
-        deletedFiles: number;
-        deletedJournalEntries: number;
-      };
-      setConfirmClearBrowser(false);
-      toast.success(
-        `Données du navigateur supprimées (${data.deletedJournalEntries} entrée(s), ${data.deletedFiles} fichier(s)).`
-      );
-      await loadAll();
-    } catch {
-      toast.error("La suppression des données du navigateur a échoué.");
-    } finally {
-      setClearingBrowser(false);
-    }
-  };
-
   if (isFree) {
     return (
       <div className="mx-auto flex max-w-4xl flex-col gap-6 py-6">
@@ -167,8 +112,8 @@ export function ComputerTab() {
                 La machine virtuelle cloud partagée (navigateur public isolé,
                 terminal Linux, espace de fichiers temporaires 1 Go / 7 jours)
                 est réservée aux forfaits <strong>Plus</strong>,{" "}
-                <strong>Pro</strong> et <strong>Max</strong> — utilisée par May,
-                Agent et en lecture seule dans Plan.
+                <strong>Pro</strong> et <strong>Max</strong> — utilisée par{" "}
+                {assistantName}, Agent et en lecture seule dans Plan.
               </p>
             </div>
           </div>
@@ -197,7 +142,7 @@ export function ComputerTab() {
             <p className="text-xs leading-relaxed text-muted-foreground">
               Espace cloud isolé partagé entre{" "}
               <Link className="underline underline-offset-2" href="/may">
-                May
+                {assistantName}
               </Link>
               ,{" "}
               <Link
@@ -395,77 +340,27 @@ export function ComputerTab() {
             <Download className="mr-1.5 size-3.5" />
             {exportingBrowser ? "Export…" : "Exporter les données (JSON)"}
           </Button>
-          {confirmClearBrowser ? (
-            <>
-              <Button
-                disabled={clearingBrowser}
-                onClick={() => void handleClearBrowserData()}
-                size="sm"
-                type="button"
-                variant="destructive"
-              >
-                <Trash2 className="mr-1.5 size-3.5" />
-                {clearingBrowser ? "Suppression…" : "Confirmer la suppression"}
-              </Button>
-              <Button
-                disabled={clearingBrowser}
-                onClick={() => setConfirmClearBrowser(false)}
-                size="sm"
-                type="button"
-                variant="ghost"
-              >
-                Annuler
-              </Button>
-            </>
-          ) : (
-            <Button
-              disabled={clearingBrowser}
-              onClick={() => setConfirmClearBrowser(true)}
-              size="sm"
-              type="button"
-              variant="outline"
-            >
-              <Trash2 className="mr-1.5 size-3.5 text-destructive" />
-              Supprimer les données du navigateur
-            </Button>
-          )}
+          <Button asChild size="sm" variant="outline">
+            <Link href="/settings?tab=data#data-browser">
+              Supprimer dans Gestion des données
+            </Link>
+          </Button>
         </div>
       </section>
 
       <section
-        className="surface-card space-y-3 border-destructive/30 scroll-mt-6"
+        className="surface-card flex flex-wrap items-center justify-between gap-3 scroll-mt-6"
         id="computer-erase"
       >
-        <div className="flex items-center gap-2 text-destructive">
-          <Trash2 className="size-4" />
-          <h3 className="text-sm font-semibold">
-            Effacer l&apos;espace de la machine virtuelle
-          </h3>
-        </div>
         <p className="text-xs text-muted-foreground">
-          Supprime immédiatement tous les fichiers temporaires partagés entre
-          May, Agent et Plan, et arrête toute session en cours. Votre
-          Bibliothèque mAI et vos conversations ne sont pas affectées.
+          L&apos;effacement complet de la machine virtuelle est désormais
+          regroupé dans <strong>Gestion des données</strong>.
         </p>
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <input
-            className="field-input flex-1"
-            onChange={(e) => setErasePhrase(e.target.value)}
-            placeholder={`Saisissez « ${MAY_COMPUTER_ERASE_CONFIRMATION} » pour confirmer`}
-            value={erasePhrase}
-          />
-          <Button
-            disabled={
-              erasing || erasePhrase.trim() !== MAY_COMPUTER_ERASE_CONFIRMATION
-            }
-            onClick={() => void handleErase()}
-            size="sm"
-            type="button"
-            variant="destructive"
-          >
-            {erasing ? "Effacement…" : "Effacer l'espace"}
-          </Button>
-        </div>
+        <Button asChild size="sm" variant="outline">
+          <Link href="/settings?tab=data#data-vm">
+            Ouvrir Gestion des données
+          </Link>
+        </Button>
       </section>
     </div>
   );

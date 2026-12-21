@@ -4,6 +4,7 @@ import type { MaiMcpTemplatesSnapshot, MaiPluginsSnapshot } from "@mdevs/mai-aut
 import {
   formatMaiMcpTemplatesTable,
   formatMaiPluginsTable,
+  isWebOnlyOauthPlugin,
   looksLikeNpmOrLocalPluginSpec,
   resolveMaiMcpServerMatch,
   resolveMaiMcpTemplateMatch,
@@ -113,8 +114,58 @@ describe("cli mai-extensions helpers", () => {
 
     const table = formatMaiPluginsTable(pluginsFixture)
     expect(table).toContain("github")
-    expect(table).toContain("Connecté (Personal Access Token)")
+    expect(table).toContain("Connecté (@demo)")
     expect(table).toContain("Mon Script Perso")
+  })
+
+  test("détecte les plugins OAuth réservés au Web et affiche le nombre de comptes", () => {
+    const oauthItem: MaiPluginsSnapshot["catalog"][number] = {
+      ...pluginsFixture.catalog[0]!,
+      id: "google",
+      name: "Google",
+      integration: {
+        providerId: "google",
+        label: "Compte Google",
+        placeholder: "",
+        helpUrl: "",
+        fields: [],
+        accountCount: 2,
+        accountLabel: "travail@exemple.fr",
+        authMode: "oauth",
+        connected: true,
+        webOnlyAuth: true,
+      },
+    }
+    const disconnectedOauth: MaiPluginsSnapshot["catalog"][number] = {
+      ...oauthItem,
+      integration: {
+        ...oauthItem.integration!,
+        accountCount: 0,
+        accountLabel: undefined,
+        connected: false,
+      },
+    }
+    expect(isWebOnlyOauthPlugin(pluginsFixture.catalog[0]!)).toBe(false)
+    expect(isWebOnlyOauthPlugin(oauthItem)).toBe(true)
+
+    const snapshot: MaiPluginsSnapshot = {
+      ...pluginsFixture,
+      catalog: [oauthItem, disconnectedOauth],
+      personal: [
+        {
+          id: "usr_oauth",
+          name: "API OAuth Perso",
+          description: "",
+          slug: "api-oauth",
+          isEnabled: true,
+          kind: "oauth",
+          webOnlyAuth: true,
+        },
+      ],
+    }
+    const table = formatMaiPluginsTable(snapshot)
+    expect(table).toContain("Connecté (2 comptes) (travail@exemple.fr)")
+    expect(table).toContain("OAuth (Web uniquement → synchro)")
   })
 
   test("résout et formate les modèles et serveurs MCP mAI Web", () => {

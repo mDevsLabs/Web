@@ -27,6 +27,7 @@ export type UnifiedAuditEntry = {
   channel: string | null;
   createdAt: string;
   durationMs: number | null;
+  effects?: string[];
   error: string | null;
   id: string;
   source: "tool_execution" | "mcp_log" | "may_audit";
@@ -50,6 +51,7 @@ export async function listUnifiedToolAudit(params: {
         channel: toolExecution.channel,
         createdAt: toolExecution.createdAt,
         durationMs: toolExecution.durationMs,
+        effects: toolExecution.effects,
         error: toolExecution.error,
         id: toolExecution.id,
         status: toolExecution.status,
@@ -106,6 +108,7 @@ export async function listUnifiedToolAudit(params: {
       channel: row.channel ?? null,
       createdAt: row.createdAt.toISOString(),
       durationMs: row.durationMs ?? null,
+      effects: Array.isArray(row.effects) ? row.effects : undefined,
       error: row.error ? redactMcpText(row.error).slice(0, 300) : null,
       id: row.id,
       source: "tool_execution" as const,

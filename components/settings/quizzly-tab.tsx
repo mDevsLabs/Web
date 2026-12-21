@@ -19,6 +19,7 @@ import { useResumeQuizzly } from "@/components/quizzly/shell";
 import { IconeMatiere } from "@/components/quizzly/subject-icon";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { useMayDisplayName } from "@/hooks/use-may-display-name";
 import {
   libelleAnnee,
   PROGRAM,
@@ -71,6 +72,7 @@ const LEAGUE_GOALS = [
 ] as const;
 
 export function QuizzlyTab() {
+  const assistantName = useMayDisplayName();
   const { data, error, isLoading, mutate } = useResumeQuizzly();
   const [enCours, setEnCours] = useState(false);
   const [sonActif, setSonActif] = useState(true);
@@ -249,8 +251,8 @@ export function QuizzlyTab() {
               Quizzly — Paramètres & Préférences
             </h2>
             <p className="text-xs text-muted-foreground">
-              Personnalisez votre classe, vos matières scolaires, May et votre
-              expérience de jeu.
+              Personnalisez votre classe, vos matières scolaires,{" "}
+              {assistantName} et votre expérience de jeu.
             </p>
           </div>
         </div>
@@ -365,7 +367,7 @@ export function QuizzlyTab() {
       <section className="flex flex-col gap-4 scroll-mt-24" id="quizzly-coach">
         <div>
           <h3 className="text-sm font-bold text-foreground">
-            3. May & Pédagogie
+            3. {assistantName} &amp; Pédagogie
           </h3>
           <p className="text-xs text-muted-foreground">
             Configurez le modèle d'intelligence artificielle et l'approche
@@ -376,7 +378,7 @@ export function QuizzlyTab() {
         <div className="surface-card flex flex-col gap-4 p-5 rounded-3xl">
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold text-foreground">
-              Modèle d'IA dédié à May
+              Modèle d&apos;IA dédié à {assistantName}
             </label>
             <p className="text-[11px] text-muted-foreground">
               Ce modèle répondra à vos questions sur les cours et analysera vos

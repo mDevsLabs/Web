@@ -33,7 +33,8 @@ export type ToolEffect = (typeof TOOL_EFFECTS)[number];
 
 export type ExecutionRuntime = "cloud" | "local";
 
-export type ToolApprovalPolicy = "always_ask" | "session_allow" | "auto_read";
+export type ToolApprovalPolicy =
+  "always_ask" | "session_allow" | "auto_read" | "auto_write_may";
 
 export const APP_PERMISSION_META: Record<
   AppPermission,
@@ -105,11 +106,28 @@ export function isAppPermission(value: unknown): value is AppPermission {
 }
 
 /**
- * Une opération destructive (`delete`) ou `sensitive` ne peut JAMAIS être
- * exécutée automatiquement ni mémorisée pour la session.
+ * Une opération destructive (`delete`), `sensitive`, ou comportant un effet
+ * interdit en automatique (envoi externe, paiement, changement de permissions
+ * ou de sécurité) ne peut JAMAIS être exécutée automatiquement ni mémorisée
+ * pour la session.
  */
-export function isAlwaysAskEffect(effects: readonly ToolEffect[]): boolean {
-  return effects.includes("delete") || effects.includes("sensitive");
+export function isAlwaysAskEffect(
+  effects: readonly ToolEffect[],
+  flags?: {
+    isExternalSend?: boolean;
+    isPayment?: boolean;
+    isPermissionChange?: boolean;
+    isSecurityChange?: boolean;
+  }
+): boolean {
+  return (
+    effects.includes("delete") ||
+    effects.includes("sensitive") ||
+    Boolean(flags?.isExternalSend) ||
+    Boolean(flags?.isPayment) ||
+    Boolean(flags?.isPermissionChange) ||
+    Boolean(flags?.isSecurityChange)
+  );
 }
 
 export function isStrictlyReadOnlyEffects(
@@ -158,8 +176,14 @@ export type ToolAccessDecision =
  * - le support tool-calling du modèle.
  */
 export function evaluateToolAccess(params: {
+  connectorId?: string | null;
   effects: readonly ToolEffect[];
   environments: readonly ExecutionRuntime[];
+  isExternalSend?: boolean;
+  isPayment?: boolean;
+  isPermissionChange?: boolean;
+  isSecurityChange?: boolean;
+  mayConnectorCategories?: Readonly<Record<string, boolean>> | null;
   mode: AgentMode;
   modelSupportsTools: boolean;
   requiredPermissions: readonly AppPermission[];
@@ -187,6 +211,13 @@ export function evaluateToolAccess(params: {
     }
   }
 
+  const sensitiveFlags = {
+    isExternalSend: params.isExternalSend,
+    isPayment: params.isPayment,
+    isPermissionChange: params.isPermissionChange,
+    isSecurityChange: params.isSecurityChange,
+  };
+
   // Règle impérative : Plan est strictement en lecture seule, sans exception.
   if (params.mode === "plan") {
     if (
@@ -209,8 +240,36 @@ export function evaluateToolAccess(params: {
     return { allowed: true, approvalPolicy: "auto_read" };
   }
 
+  // Mode May (fail-closed) : lecture auto, écritures non destructives uniquement
+  // si la catégorie du connecteur est explicitement activée par l'utilisateur.
+  // Les actions sensibles/destructives/envoi externe restent toujours `always_ask`.
+  if (params.mode === "may") {
+    if (isAlwaysAskEffect(params.effects, sensitiveFlags)) {
+      return { allowed: true, approvalPolicy: "always_ask" };
+    }
+    if (isStrictlyReadOnlyEffects(params.effects)) {
+      return {
+        allowed: true,
+        approvalPolicy:
+          params.userPolicy === "always_ask" ? "always_ask" : "auto_read",
+      };
+    }
+    const categoryKey = params.connectorId?.trim();
+    if (
+      categoryKey &&
+      params.mayConnectorCategories &&
+      params.mayConnectorCategories[categoryKey] === true
+    ) {
+      return { allowed: true, approvalPolicy: "auto_write_may" };
+    }
+    return { allowed: true, approvalPolicy: "always_ask" };
+  }
+
   // Mode Agent : toutes les capacités compatibles avec le runtime, sous
-  // contrôle de la politique d'approbation.
+  // contrôle de la politique d'approbation (always_ask forcé sur sensibles).
+  if (isAlwaysAskEffect(params.effects, sensitiveFlags)) {
+    return { allowed: true, approvalPolicy: "always_ask" };
+  }
   return {
     allowed: true,
     approvalPolicy: resolveEffectiveToolPolicy({

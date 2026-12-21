@@ -8,6 +8,7 @@ import {
   YoutubeIcon as Youtube,
 } from "@mdevs/icons";
 import { HostLink } from "@/components/site/router";
+import { SiteReveal } from "@/components/site/ui/reveal";
 import {
   COMMUNITY_LINKS,
   type CommunityLinkId,
@@ -79,52 +80,59 @@ export function CommunitySection() {
       aria-labelledby="community-heading"
       className="w-full space-y-10 pb-4"
     >
-      <div className="space-y-6 text-center">
-        <div className="mx-auto max-w-2xl space-y-1.5">
-          <h2
-            className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl"
-            id="community-heading"
-          >
-            Rejoignez la communauté
-          </h2>
-          <p className="text-sm text-zinc-600 sm:text-base">
-            Posez vos questions, suivez les annonces et retrouvez nos modèles
-            sur les plateformes officielles.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
-          {COMMUNITY_LINKS.map((social) => (
-            <a
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
-              href={social.href}
-              key={social.id}
-              rel="noreferrer"
-              target="_blank"
+      <SiteReveal>
+        <div className="space-y-6 text-center">
+          <div className="mx-auto max-w-2xl space-y-1.5">
+            <h2
+              className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl"
+              id="community-heading"
             >
-              <CommunityIcon id={social.id} />
-              <span>{social.name}</span>
-            </a>
-          ))}
+              Rejoignez la communauté
+            </h2>
+            <p className="text-sm text-zinc-600 sm:text-base">
+              Posez vos questions, suivez les annonces et retrouvez nos modèles
+              sur les plateformes officielles.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {COMMUNITY_LINKS.map((social) => (
+              <a
+                className="site-card-interactive inline-flex min-h-[44px] items-center gap-2 rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-900 hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
+                href={social.href}
+                key={social.id}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <CommunityIcon id={social.id} />
+                <span>{social.name}</span>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
+      </SiteReveal>
 
       {/* CTA final unique */}
-      <div className="flex flex-col items-center rounded-3xl border border-zinc-900 bg-zinc-950 px-6 py-12 text-center text-white sm:px-10 dark:border-zinc-800 dark:bg-zinc-900">
-        <h2 className="max-w-xl text-2xl font-bold tracking-tight sm:text-3xl">
-          Prêt à découvrir mAI ?
-        </h2>
-        <p className="mt-3 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">
-          Créez un compte gratuitement et commencez à discuter dès maintenant.
-        </p>
-        <HostLink
-          className="mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-          href={SITE_BRAND.ctaPrimaryHref}
-        >
-          {SITE_BRAND.ctaPrimaryLabel}
-          <ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </HostLink>
-      </div>
+      <SiteReveal delayMs={80}>
+        <div className="site-cta-surface flex flex-col items-center rounded-3xl border border-zinc-900 bg-zinc-950 px-6 py-12 text-center text-white sm:px-10 dark:border-white/10 dark:bg-[#111115]">
+          <h2 className="relative max-w-xl text-2xl font-bold tracking-tight sm:text-3xl">
+            Prêt à découvrir mAI ?
+          </h2>
+          <p className="relative mt-3 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-base">
+            Créez un compte gratuitement et commencez à discuter dès maintenant.
+          </p>
+          <HostLink
+            className="group relative mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-sm font-semibold text-zinc-950 transition-all hover:bg-zinc-200 active:scale-[0.98] dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+            href={SITE_BRAND.ctaPrimaryHref}
+          >
+            {SITE_BRAND.ctaPrimaryLabel}
+            <ArrowRight
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+            />
+          </HostLink>
+        </div>
+      </SiteReveal>
     </section>
   );
 }

@@ -22,7 +22,6 @@ import { DialogStatus } from "./component/dialog-status"
 import { DialogConfig } from "./component/dialog-config"
 import { DialogDebug } from "./component/dialog-debug"
 import { DialogDev } from "./component/dialog-dev"
-import { DialogHighlights } from "./component/dialog-highlights"
 import { DialogThemeList } from "./component/dialog-theme-list"
 import { DialogHelp } from "./ui/dialog-help"
 import { DialogAgent } from "./component/dialog-agent"
@@ -81,7 +80,6 @@ export type AppCommandsContext = {
 
 export function createAppCommands(ctx: AppCommandsContext) {
   const {
-    app,
     config,
     route,
     renderer,
@@ -414,17 +412,6 @@ export function createAppCommands(ctx: AppCommandsContext) {
               category: "Compte mAI",
             },
           ]),
-      ...(app.highlights?.length
-        ? [
-            {
-              name: "mai.highlights",
-              title: "Nouveautés de version",
-              slash: { name: "highlights" },
-              run: () => dialog.replace(() => <DialogHighlights version={app.version} items={app.highlights ?? []} />),
-              category: "Système",
-            },
-          ]
-        : []),
       {
         name: "mai.settings",
         title: "Ouvrir les paramètres",

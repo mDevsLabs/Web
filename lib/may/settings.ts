@@ -4,12 +4,18 @@ import { eq } from "drizzle-orm";
 import { dbReady } from "@/lib/db/queries/connection";
 import { type MaySettings, maySettings } from "@/lib/db/schema";
 import {
+  DEFAULT_MAY_CONNECTOR_ALERT_PREFS,
+  DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES,
   DEFAULT_MAY_WRITE_CATEGORIES,
+  MAY_CONNECTOR_ALERT_TYPES,
+  MAY_CONNECTOR_WRITE_CATEGORIES,
   MAY_EMOJI_LEVELS,
   MAY_PROACTIVITY_LEVELS,
   MAY_REACTIONS_MODES,
   MAY_RESPONSE_LENGTHS,
   MAY_TONES,
+  type MayConnectorAlertPrefs,
+  type MayConnectorWriteCategoriesConfig,
   type MayEmojiLevel,
   type MayLifecycleState,
   type MayProactivityLevel,
@@ -66,8 +72,48 @@ export function normalizeWriteCategories(
   };
 }
 
+export function normalizeConnectorWriteCategories(
+  raw: unknown
+): MayConnectorWriteCategoriesConfig {
+  const out: MayConnectorWriteCategoriesConfig = {
+    ...DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES,
+  };
+  if (!raw || typeof raw !== "object") {
+    return out;
+  }
+  const obj = raw as Record<string, unknown>;
+  for (const key of MAY_CONNECTOR_WRITE_CATEGORIES) {
+    if (typeof obj[key] === "boolean") {
+      out[key] = obj[key];
+    }
+  }
+  return out;
+}
+
+export function normalizeConnectorAlertPrefs(
+  raw: unknown
+): MayConnectorAlertPrefs {
+  const out: MayConnectorAlertPrefs = {
+    ...DEFAULT_MAY_CONNECTOR_ALERT_PREFS,
+  };
+  if (!raw || typeof raw !== "object") {
+    return out;
+  }
+  const obj = raw as Record<string, unknown>;
+  for (const key of MAY_CONNECTOR_ALERT_TYPES) {
+    if (typeof obj[key] === "boolean") {
+      out[key] = obj[key];
+    }
+  }
+  return out;
+}
+
 export function serializeMaySettings(row: MaySettings): MaySettingsDTO {
   return {
+    connectorAlertPrefs: normalizeConnectorAlertPrefs(row.connectorAlertPrefs),
+    connectorWriteCategories: normalizeConnectorWriteCategories(
+      row.connectorWriteCategories
+    ),
     displayName: resolveMayDisplayName(row.displayName),
     emojiLevel: (MAY_EMOJI_LEVELS as readonly string[]).includes(row.emojiLevel)
       ? (row.emojiLevel as MayEmojiLevel)
@@ -148,6 +194,8 @@ export async function getOrCreateMaySettings(
 }
 
 export type MaySettingsPatch = {
+  connectorAlertPrefs?: MayConnectorAlertPrefs;
+  connectorWriteCategories?: Partial<MayConnectorWriteCategoriesConfig>;
   displayName?: string | null;
   emojiLevel?: MayEmojiLevel;
   mayReactionsMode?: MayReactionsMode;
@@ -170,6 +218,23 @@ export async function updateMaySettings(
         ...patch.writeCategories,
       }
     : normalizeWriteCategories(current.writeCategories);
+
+  const nextConnectorWrites: MayConnectorWriteCategoriesConfig =
+    patch.connectorWriteCategories
+      ? {
+          ...normalizeConnectorWriteCategories(
+            current.connectorWriteCategories
+          ),
+          ...patch.connectorWriteCategories,
+        }
+      : normalizeConnectorWriteCategories(current.connectorWriteCategories);
+
+  const nextConnectorAlerts: MayConnectorAlertPrefs = patch.connectorAlertPrefs
+    ? {
+        ...normalizeConnectorAlertPrefs(current.connectorAlertPrefs),
+        ...patch.connectorAlertPrefs,
+      }
+    : normalizeConnectorAlertPrefs(current.connectorAlertPrefs);
 
   const normalizedDisplayName =
     patch.displayName === undefined
@@ -209,6 +274,8 @@ export async function updateMaySettings(
         ? { timezone: normalizeAlertTimeZone(patch.timezone) }
         : {}),
       ...(patch.tone ? { tone: patch.tone } : {}),
+      connectorAlertPrefs: nextConnectorAlerts,
+      connectorWriteCategories: nextConnectorWrites,
       updatedAt: new Date(),
       writeCategories: nextWriteCategories,
     })

@@ -19,6 +19,7 @@ import type { SlashCommandAction } from "@/lib/chat/slash-command-catalog";
 export const ALL_SLASH_COMMAND_ACTIONS = [
   "new",
   "clear",
+  "compact",
   "ghost",
   "rename",
   "model",
@@ -75,6 +76,8 @@ export type SlashCommandOutcome =
   | { kind: "open_bot_selector" }
   /** Export de la conversation courante en Markdown. */
   | { kind: "export_markdown" }
+  /** Déclenche la compaction du contexte de la conversation active. */
+  | { kind: "compact_context" }
   /** Message informatif : la commande n'agit pas ici mais n'est pas fausse. */
   | { kind: "notice"; message: string }
   /**
@@ -95,6 +98,7 @@ export type SlashCommandOutcome =
 export const AGENT_SUPPORTED_ACTIONS = new Set<SlashCommandAction>([
   "bots",
   "clear",
+  "compact",
   "export",
   "home",
   "library",
@@ -156,6 +160,8 @@ export function resolveSlashCommandOutcome(params: {
       return { kind: "open_bot_selector" };
     case "export":
       return { kind: "export_markdown" };
+    case "compact":
+      return { kind: "compact_context" };
     default: {
       const message = NOTICE_MESSAGES[action];
       // Une action sans issue ne doit jamais être proposée en mode Agent : le

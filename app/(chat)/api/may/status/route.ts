@@ -9,6 +9,7 @@ import {
   maySettings,
   notification,
 } from "@/lib/db/schema";
+import { resolveMayDisplayName } from "@/lib/may/contracts";
 import { evaluateMayFeatureFlag } from "@/lib/may/feature-flag";
 
 /**
@@ -52,6 +53,7 @@ export async function GET() {
   const paid = isPaidTier(tier);
 
   let settingsRow: {
+    displayName: string | null;
     lifecycleState: string;
     onboardingCompletedAt: Date | null;
   } | null = null;
@@ -59,6 +61,7 @@ export async function GET() {
     const db = await dbReady();
     const [row] = await db
       .select({
+        displayName: maySettings.displayName,
         lifecycleState: maySettings.lifecycleState,
         onboardingCompletedAt: maySettings.onboardingCompletedAt,
       })
@@ -70,6 +73,8 @@ export async function GET() {
     settingsRow = null;
   }
 
+  const displayName = resolveMayDisplayName(settingsRow?.displayName);
+
   if (!paid) {
     const isFrozen =
       settingsRow?.lifecycleState === "frozen" ||
@@ -77,6 +82,7 @@ export async function GET() {
     return Response.json(
       {
         allowed: isFrozen,
+        ...(isFrozen ? { displayName } : {}),
         hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
         lifecycleState: settingsRow?.lifecycleState ?? null,
         reason: isFrozen ? "frozen" : "plan_required",
@@ -147,6 +153,7 @@ export async function GET() {
   return Response.json(
     {
       allowed: true,
+      displayName,
       hasOnboarding: Boolean(settingsRow?.onboardingCompletedAt),
       lifecycleState: settingsRow?.lifecycleState ?? "active",
       reason: "ok",

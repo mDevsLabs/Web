@@ -6,6 +6,7 @@ import {
   LibraryIcon,
   MicIcon,
   PaperclipIcon,
+  SearchIcon,
   WrenchIcon,
 } from "@mdevs/icons";
 import type { AgentFlagKey } from "@/lib/agent/flags";
@@ -22,6 +23,7 @@ import type { ModelCapabilities } from "@/lib/ai/registry/capabilities";
 
 export type AgentComposerActionId =
   | "audio"
+  | "deep-research"
   | "files"
   | "image"
   | "library"
@@ -126,6 +128,13 @@ export const AGENT_COMPOSER_ACTIONS: AgentComposerAction[] = [
         ? modelLacksTools(availability)
         : null;
     },
+  },
+  {
+    description:
+      "Lancer une recherche multi-sources en arrière-plan (rapport sourcé, export PDF/Markdown).",
+    icon: SearchIcon,
+    id: "deep-research",
+    label: "Recherche approfondie",
   },
   {
     description: "Activer la recherche Web pour la prochaine tâche (one-shot).",

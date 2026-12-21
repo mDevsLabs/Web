@@ -49,7 +49,7 @@ export default function ToolsClient({ initialTab }: { initialTab: ToolsTab }) {
         </div>
         <ToolsSwitcher
           activeTab={activeTab}
-          className="w-full max-w-md self-center [&>button]:min-h-11 [&>button]:flex-1 sm:w-auto sm:[&>button]:min-h-0 sm:[&>button]:flex-none"
+          className="max-w-full self-center overflow-x-auto [&>button]:shrink-0 [&>button]:whitespace-nowrap"
           onChange={handleTabChange}
         />
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center">

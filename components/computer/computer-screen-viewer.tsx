@@ -259,16 +259,30 @@ export function ComputerScreenViewer({
           )}
         </span>
         <p className="text-xs font-medium text-foreground">
-          {live?.session?.status === "active" && !live.daemonAvailable
-            ? "Aperçu navigateur indisponible sur cette image"
-            : live?.activeSurface === "terminal"
-              ? "L'IA travaille dans le terminal"
-              : "Aucune page ouverte pour le moment"}
+          {live?.session?.status === "active" &&
+          live.daemonStatus === "starting"
+            ? "Démarrage du navigateur isolé…"
+            : live?.session?.status === "active" &&
+                live.daemonStatus === "exec_failed"
+              ? "Impossible de lire l'écran en direct"
+              : live?.session?.status === "active" && !live.daemonAvailable
+                ? "Aperçu navigateur indisponible sur cette image"
+                : live?.activeSurface === "terminal"
+                  ? "L'IA travaille dans le terminal"
+                  : "Aucune page ouverte pour le moment"}
         </p>
         <p className="max-w-xs text-[11px] leading-relaxed text-muted-foreground">
-          {live?.session?.status === "active" && !live.daemonAvailable
-            ? "L'image Docker active sur la VM ne contient pas encore le démon d'écran en direct. Le terminal et le journal restent disponibles."
-            : "Ouvrez une URL en mode contrôle utilisateur ou consultez l'onglet Terminal."}
+          {live?.session?.status === "active" &&
+          live.daemonStatus === "starting"
+            ? "La première capture d'écran apparaîtra dans quelques instants. Le terminal reste disponible."
+            : live?.session?.status === "active" &&
+                live.daemonStatus === "exec_failed"
+              ? live.daemonDiagnostic
+                ? `Erreur de lecture (${live.daemonDiagnostic}). Le terminal reste disponible.`
+                : "La capture n'a pas pu être lue pour le moment. Le terminal reste disponible."
+              : live?.session?.status === "active" && !live.daemonAvailable
+                ? "L'image Docker active sur la VM ne contient pas encore le démon d'écran en direct. Le terminal reste disponible."
+                : "Ouvrez une URL en mode contrôle utilisateur ou consultez l'onglet Terminal."}
         </p>
         <Button
           onClick={onOpenTerminalTab}

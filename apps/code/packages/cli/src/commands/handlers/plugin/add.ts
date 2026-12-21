@@ -13,6 +13,7 @@ import { resolveConfigPath } from "../mcp/add"
 import { Config } from "../../../config"
 import {
   fetchMaiPlugins,
+  isWebOnlyOauthPlugin,
   looksLikeNpmOrLocalPluginSpec,
   notifyRunningMaiServerReload,
   promptCredentialField,
@@ -58,7 +59,24 @@ export default Runtime.handler(
         process.stdout.write(`Plugin mAI Web « ${match.name} » (${match.id}) installé.${EOL}`)
 
         const integration = installed.catalog.find((item) => item.id === match.id)?.integration
-        if (integration) {
+        const catalogEntry = installed.catalog.find((item) => item.id === match.id)
+        if (integration && catalogEntry && isWebOnlyOauthPlugin(catalogEntry)) {
+          if (suppliedToken || (suppliedFields && Object.keys(suppliedFields).length > 0)) {
+            process.stderr.write(
+              `Le plugin OAuth « ${match.name} » se connecte uniquement sur mAI Web (les jetons locaux ne sont pas acceptés dans le CLI).${EOL}`,
+            )
+          }
+          if (integration.connected) {
+            process.stdout.write(
+              `Plugin OAuth « ${match.name} » déjà connecté sur mAI Web (${integration.accountCount ?? 1} compte(s)) : synchronisé automatiquement.${EOL}`,
+            )
+          } else {
+            const targetPath = integration.webUrl ?? `/tools/plugins/${match.id}`
+            process.stdout.write(
+              `Le plugin OAuth « ${match.name} » n’est connectable que sur mAI Web (${targetPath}). Connectez-y votre compte, puis relancez « mai sync » ou rechargez la session.${EOL}`,
+            )
+          }
+        } else if (integration) {
           let token = suppliedToken
           let fields = suppliedFields
           if (!token && (!fields || Object.keys(fields).length === 0) && process.stdin.isTTY && process.stdout.isTTY) {

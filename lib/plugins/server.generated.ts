@@ -7,6 +7,7 @@ import { arxivPlugin } from "./packs/research/arxiv";
 import { asanaPlugin } from "./packs/productivite/asana";
 import { bravePlugin } from "./packs/web/brave";
 import { brevoPlugin } from "./packs/communication/brevo";
+import { canvaPlugin } from "./packs/productivite/canva";
 import { cloudflarePlugin } from "./packs/infra/cloudflare";
 import { crossrefPlugin } from "./packs/research/crossref";
 import { discordPlugin } from "./packs/communication/discord";
@@ -16,6 +17,7 @@ import { exchangeRatePlugin } from "./packs/finance/exchange-rate";
 import { frHolidaysPlugin } from "./packs/productivite/fr-holidays";
 import { githubPlugin } from "./packs/dev/github";
 import { gitlabPublicPlugin } from "./packs/dev/gitlab-public";
+import { googlePlugin } from "./packs/productivite/google";
 import { googleMapsPlugin } from "./packs/mobilite/google-maps";
 import { huggingfacePlugin } from "./packs/research/huggingface";
 import { jiraPlugin } from "./packs/productivite/jira";
@@ -34,7 +36,6 @@ import { posthogPlugin } from "./packs/data/posthog";
 import { resendPlugin } from "./packs/communication/resend";
 import { semanticScholarPlugin } from "./packs/research/semantic-scholar";
 import { sentryPlugin } from "./packs/dev/sentry";
-import { slackPlugin } from "./packs/communication/slack";
 import { sonarcloudPlugin } from "./packs/dev/sonarcloud";
 import { stackExchangePlugin } from "./packs/dev/stack-exchange";
 import { stripePlugin } from "./packs/finance/stripe";
@@ -59,6 +60,7 @@ export const PLUGIN_DEFINITIONS: PluginDefinition[] = [
   asanaPlugin,
   bravePlugin,
   brevoPlugin,
+  canvaPlugin,
   cloudflarePlugin,
   crossrefPlugin,
   discordPlugin,
@@ -68,6 +70,7 @@ export const PLUGIN_DEFINITIONS: PluginDefinition[] = [
   frHolidaysPlugin,
   githubPlugin,
   gitlabPublicPlugin,
+  googlePlugin,
   googleMapsPlugin,
   huggingfacePlugin,
   jiraPlugin,
@@ -86,7 +89,6 @@ export const PLUGIN_DEFINITIONS: PluginDefinition[] = [
   resendPlugin,
   semanticScholarPlugin,
   sentryPlugin,
-  slackPlugin,
   sonarcloudPlugin,
   stackExchangePlugin,
   stripePlugin,

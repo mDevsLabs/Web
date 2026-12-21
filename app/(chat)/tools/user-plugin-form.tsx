@@ -4,15 +4,11 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { PageBackButton } from "@/components/chat/page-back-button";
+import { UserPluginAccountsPanel } from "@/components/plugins/user-plugin-accounts-panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { AGENT_MODES, type AgentMode } from "@/lib/agent/channel";
-import { PLUGIN_CATEGORIES } from "@/lib/plugins/core/catalog";
+import type { AgentMode } from "@/lib/agent/channel";
 import { PluginIcon } from "@/lib/plugins/core/icon";
-import {
-  isLucideIconName,
-  LUCIDE_ICON_NAMES,
-} from "@/lib/plugins/core/icon-allowlist";
 import type { UserPluginView } from "@/lib/plugins/core/user-plugin-input";
 import type { AppManifest, AppUiConfig } from "@/lib/tools-platform/manifest";
 import type { AppPermission } from "@/lib/tools-platform/permissions";
@@ -20,80 +16,20 @@ import {
   type CommunityAppInitial,
   type DraftHttpTool,
   HttpToolsEditor,
-  PermissionsPicker,
   PluginCommunitySection,
   PluginUiEditor,
   toAppToolDeclarations,
 } from "./plugin-designer-sections";
-
-type PluginKind = "http" | "mcp" | "oauth";
-
-const fieldClass = "field-input h-11 w-full text-sm sm:h-9";
-
-const MODE_LABELS: Record<AgentMode, string> = {
-  agent: "Agent",
-  chat: "Chat",
-  may: "May",
-  plan: "Plan",
-};
-
-function iconRefFromValue(value: string): AppManifest["icon"] {
-  if (value.startsWith("/plugins/") && value.endsWith(".svg")) {
-    return { src: value, type: "image" };
-  }
-  return { name: isLucideIconName(value) ? value : "Puzzle", type: "lucide" };
-}
-
-function initialIconString(
-  initial?: UserPluginView | null,
-  communityApp?: CommunityAppInitial | null
-): string {
-  if (initial?.icon) return initial.icon;
-  const icon = communityApp?.icon;
-  if (icon?.type === "image" && icon.src) return icon.src;
-  if (icon?.type === "lucide" && icon.name) return icon.name;
-  return "Puzzle";
-}
-
-function slugFromName(raw: string): string {
-  return raw
-    .toLowerCase()
-    .normalize("NFD")
-    .replaceAll(/[\u0300-\u036f]/g, "")
-    .replaceAll(/[^a-z0-9]+/g, "-")
-    .replaceAll(/^-+|-+$/g, "")
-    .slice(0, 60);
-}
-
-function initialDraftTools(
-  communityApp?: CommunityAppInitial | null
-): DraftHttpTool[] {
-  const tools = communityApp?.manifest?.tools ?? [];
-  if (tools.length === 0) {
-    return [
-      {
-        description: "Récupère le statut principal du service.",
-        effects: ["read"],
-        id: "fetch_status",
-        key: "tool-init-1",
-        label: "Lire le statut",
-        method: "GET",
-        pathTemplate: "/status",
-        systemHint: "",
-      },
-    ];
-  }
-  return tools.map((tool, index) => ({
-    description: tool.description,
-    effects: tool.effects,
-    id: tool.id,
-    key: `tool-init-${index}-${tool.id}`,
-    label: tool.label,
-    method: tool.http?.method ?? "GET",
-    pathTemplate: tool.http?.pathTemplate ?? "/status",
-    systemHint: tool.systemHint ?? "",
-  }));
-}
+import { UserPluginFormActions } from "./user-plugin-form-actions";
+import {
+  userPluginFieldClass as fieldClass,
+  iconRefFromValue,
+  initialDraftTools,
+  initialIconString,
+  type PluginKind,
+  slugFromName,
+} from "./user-plugin-form-helpers";
+import { PluginIdentitySection } from "./user-plugin-identity-section";
 
 export function UserPluginForm({
   initial,
@@ -188,6 +124,9 @@ export function UserPluginForm({
   const [tokenUrl, setTokenUrl] = useState(initial?.tokenUrl ?? "");
   const [clientId, setClientId] = useState(initial?.clientId ?? "");
   const [clientSecret, setClientSecret] = useState("");
+  const [pkceEnabled, setPkceEnabled] = useState(
+    Boolean(initial?.kind === "oauth" && !initial.hasSecret)
+  );
   const [scopes, setScopes] = useState(initial?.scopes ?? "");
   const [apiBaseUrl, setApiBaseUrl] = useState(initial?.apiBaseUrl ?? "");
   const [hosts, setHosts] = useState(
@@ -477,9 +416,10 @@ export function UserPluginForm({
             apiBaseUrl,
             authorizeUrl,
             clientId,
-            clientSecret,
+            clientSecret: clientSecret.trim() || undefined,
             hosts: parsedHosts,
             kind: "oauth" as const,
+            pkceEnabled,
             scopes,
             tokenUrl,
           };
@@ -688,105 +628,24 @@ export function UserPluginForm({
       )}
 
       {/* Identité & catalogue */}
-      <div className="surface-card flex flex-col gap-3">
-        <h2 className="text-sm font-semibold text-foreground">
-          Identité &amp; présentation
-        </h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_140px]">
-          <label className="flex flex-col gap-1 text-sm">
-            Nom du plugin
-            <Input
-              className={fieldClass}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Ex: Mon connecteur Notion"
-              value={name}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Version (SemVer)
-            <Input
-              className={fieldClass}
-              onChange={(event) => setVersion(event.target.value)}
-              placeholder="1.0.0"
-              value={version}
-            />
-          </label>
-        </div>
-        <label className="flex flex-col gap-1 text-sm">
-          Description
-          <Input
-            className={fieldClass}
-            onChange={(event) => setDescription(event.target.value)}
-            placeholder="Décrivez les capacités exposées par ce plugin"
-            value={description}
-          />
-        </label>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <label className="flex flex-col gap-1 text-sm">
-            Icône (aperçu ci-dessus)
-            <select
-              className={fieldClass}
-              onChange={(event) => setIcon(event.target.value)}
-              value={icon}
-            >
-              {(LUCIDE_ICON_NAMES as readonly string[]).includes(
-                icon
-              ) ? null : (
-                <option value={icon}>{icon}</option>
-              )}
-              {LUCIDE_ICON_NAMES.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Catégorie
-            <select
-              className={fieldClass}
-              onChange={(event) => setCategory(event.target.value)}
-              value={category}
-            >
-              {PLUGIN_CATEGORIES.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.label}
-                </option>
-              ))}
-              {PLUGIN_CATEGORIES.some((cat) => cat.id === category) ? null : (
-                <option value={category}>{category}</option>
-              )}
-            </select>
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Tags (séparés par virgules)
-            <Input
-              className={fieldClass}
-              onChange={(event) => setTagsText(event.target.value)}
-              placeholder="productivité, api, dev"
-              value={tagsText}
-            />
-          </label>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs font-medium text-muted-foreground">
-            Modes compatibles :
-          </span>
-          {AGENT_MODES.map((mode) => (
-            <button
-              aria-pressed={supportedModes.includes(mode)}
-              className="chip px-3 py-1 text-xs"
-              data-active={supportedModes.includes(mode) ? "true" : undefined}
-              key={mode}
-              onClick={() => toggleMode(mode)}
-              type="button"
-            >
-              {MODE_LABELS[mode]}
-            </button>
-          ))}
-        </div>
-        <PermissionsPicker onChange={setPermissions} value={permissions} />
-      </div>
+      <PluginIdentitySection
+        category={category}
+        description={description}
+        icon={icon}
+        name={name}
+        onChangeCategory={setCategory}
+        onChangeDescription={setDescription}
+        onChangeIcon={setIcon}
+        onChangeName={setName}
+        onChangePermissions={setPermissions}
+        onChangeTagsText={setTagsText}
+        onChangeVersion={setVersion}
+        onToggleMode={toggleMode}
+        permissions={permissions}
+        supportedModes={supportedModes}
+        tagsText={tagsText}
+        version={version}
+      />
 
       {/* Configuration technique */}
       {kind === "http" ? (
@@ -848,18 +707,24 @@ export function UserPluginForm({
             </label>
             <div className="grid grid-cols-2 gap-3">
               <label className="flex flex-col gap-1 text-sm">
-                Délai max (ms)
+                Délai max (ms, ≤ 30 000)
                 <Input
                   className={fieldClass}
+                  max={30_000}
+                  min={1000}
                   onChange={(event) => setTimeoutMs(event.target.value)}
+                  type="number"
                   value={timeoutMs}
                 />
               </label>
               <label className="flex flex-col gap-1 text-sm">
-                Plafond / min
+                Plafond / min (≤ 60)
                 <Input
                   className={fieldClass}
+                  max={60}
+                  min={1}
                   onChange={(event) => setRateLimit(event.target.value)}
+                  type="number"
                   value={rateLimit}
                 />
               </label>
@@ -972,18 +837,24 @@ export function UserPluginForm({
             </label>
             <div className="grid grid-cols-2 gap-3">
               <label className="flex flex-col gap-1 text-sm">
-                Délai (ms)
+                Délai (ms, ≤ 30 000)
                 <Input
                   className={fieldClass}
+                  max={30_000}
+                  min={1000}
                   onChange={(event) => setTimeoutMs(event.target.value)}
+                  type="number"
                   value={timeoutMs}
                 />
               </label>
               <label className="flex flex-col gap-1 text-sm">
-                Plafond / min
+                Plafond / min (≤ 60)
                 <Input
                   className={fieldClass}
+                  max={60}
+                  min={1}
                   onChange={(event) => setRateLimit(event.target.value)}
+                  type="number"
                   value={rateLimit}
                 />
               </label>
@@ -1027,13 +898,35 @@ export function UserPluginForm({
               value={clientId}
             />
           </label>
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-border/60 p-3 text-sm">
+            <input
+              checked={pkceEnabled}
+              className="mt-1 accent-foreground"
+              onChange={(event) => setPkceEnabled(event.target.checked)}
+              type="checkbox"
+            />
+            <span>
+              <span className="block font-medium">
+                Activer OAuth2 PKCE (S256)
+              </span>
+              <span className="block text-xs text-muted-foreground">
+                Recommandé pour les clients publics sans secret client.
+              </span>
+            </span>
+          </label>
           <label className="flex flex-col gap-1 text-sm">
-            Secret client (reste strictement privé)
+            {pkceEnabled
+              ? "Secret client (optionnel avec PKCE, reste strictement privé)"
+              : "Secret client (reste strictement privé)"}
             <Input
               className={fieldClass}
               onChange={(event) => setClientSecret(event.target.value)}
               placeholder={
-                initial?.hasSecret ? "Laisser vide pour conserver" : ""
+                initial?.hasSecret
+                  ? "Laisser vide pour conserver"
+                  : pkceEnabled
+                    ? "Optionnel en mode PKCE"
+                    : ""
               }
               type="password"
               value={clientSecret}
@@ -1055,6 +948,13 @@ export function UserPluginForm({
               value={hosts}
             />
           </label>
+          {initial?.kind === "oauth" ? (
+            <UserPluginAccountsPanel
+              pkceEnabled={pkceEnabled}
+              pluginId={initial.id}
+              pluginName={initial.name}
+            />
+          ) : null}
           {initial?.connected ? (
             <p className="text-sm text-success">
               Connecté
@@ -1066,12 +966,13 @@ export function UserPluginForm({
             <Button
               className="h-11 sm:h-9"
               onClick={() => {
-                window.location.href = `/api/user-plugins/${initial.id}/connect`;
+                const suffix = pkceEnabled ? "?pkce=1" : "";
+                window.location.href = `/api/user-plugins/${initial.id}/connect${suffix}`;
               }}
               type="button"
               variant="outline"
             >
-              Connecter
+              Connecter{pkceEnabled ? " (PKCE)" : ""}
             </Button>
           ) : null}
         </div>
@@ -1109,82 +1010,19 @@ export function UserPluginForm({
         visibility={visibility}
       />
 
-      {editing ? (
-        <label className="flex flex-col gap-1 text-sm">
-          Notes de version (optionnel)
-          <Input
-            className={fieldClass}
-            onChange={(event) => setChangelog(event.target.value)}
-            placeholder="Ex: Ajout d'une action et mise à jour des permissions"
-            value={changelog}
-          />
-        </label>
-      ) : null}
-
-      {initial ? (
-        <label className="flex min-h-11 items-center gap-2 text-sm">
-          <input
-            checked={enabled}
-            disabled={oauthNotConnected}
-            onChange={(event) => setEnabled(event.target.checked)}
-            type="checkbox"
-          />
-          Activé
-          {oauthNotConnected ? (
-            <span className="text-xs text-muted-foreground">
-              Connectez le plugin pour l&apos;activer.
-            </span>
-          ) : null}
-        </label>
-      ) : null}
-
-      {initial && initial.tools.length > 0 ? (
-        <div className="surface-muted flex flex-col gap-1.5 text-sm">
-          <span className="text-xs font-semibold text-foreground">
-            Outils détectés ({initial.tools.length})
-          </span>
-          <ul className="flex flex-wrap gap-1.5 text-xs text-muted-foreground">
-            {initial.tools.map((tool) => (
-              <li
-                className="rounded-md border border-border/50 bg-background/60 px-2 py-0.5 font-mono"
-                key={tool.name}
-              >
-                {tool.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <Button
-          className="h-11 sm:h-9"
-          disabled={saving}
-          onClick={save}
-          type="button"
-        >
-          {saving
-            ? "Enregistrement…"
-            : editing
-              ? visibility === "public"
-                ? "Enregistrer et publier"
-                : "Enregistrer"
-              : visibility === "public"
-                ? "Créer et publier dans la communauté"
-                : "Créer le plugin"}
-        </Button>
-        {editing ? (
-          <Button
-            className="h-11 sm:h-9"
-            disabled={saving}
-            onClick={remove}
-            type="button"
-            variant="outline"
-          >
-            Supprimer
-          </Button>
-        ) : null}
-      </div>
+      <UserPluginFormActions
+        changelog={changelog}
+        editing={editing}
+        enabled={enabled}
+        initial={initial}
+        oauthNotConnected={oauthNotConnected}
+        onChangeChangelog={setChangelog}
+        onChangeEnabled={setEnabled}
+        onRemove={remove}
+        onSave={save}
+        saving={saving}
+        visibility={visibility}
+      />
     </div>
   );
 }

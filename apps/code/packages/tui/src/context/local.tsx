@@ -112,7 +112,12 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
                 agentStore.current)
               : agentStore.current
           // A command can switch the session to a hidden agent, which stays out of the list but is still in use.
-          return primaryAgents().find((agent) => agent.id === selected) ?? agents().at(0)
+          const preferredDefault = config.session.default_mode
+          return (
+            primaryAgents().find((agent) => agent.id === selected) ??
+            agents().find((agent) => agent.id === preferredDefault) ??
+            agents().at(0)
+          )
         },
         set(id: string) {
           if (!agents().some((agent) => agent.id === id))

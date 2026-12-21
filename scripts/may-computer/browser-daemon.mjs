@@ -33,7 +33,10 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require("/opt/may-browser/node_modules/playwright-core");
 
-const LIVE_DIR = "/tmp/may-live";
+const RAW_LIVE_DIR = process.env.MAY_LIVE_DIR || "/tmp/may-live";
+const LIVE_DIR = path.resolve(RAW_LIVE_DIR).startsWith("/tmp/")
+  ? path.resolve(RAW_LIVE_DIR)
+  : "/tmp/may-live";
 const SOCKET_PATH = path.join(LIVE_DIR, "daemon.sock");
 const SCREEN_PATH = path.join(LIVE_DIR, "latest.jpg");
 const SCREEN_TMP_PATH = path.join(LIVE_DIR, "latest.jpg.tmp");
@@ -43,7 +46,7 @@ const PID_PATH = path.join(LIVE_DIR, "daemon.pid");
 
 const VIEWPORT_WIDTH = 1280;
 const VIEWPORT_HEIGHT = 720;
-const IDLE_TIMEOUT_MS = 10 * 60 * 1000;
+const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
 const SNAPSHOT_MIN_INTERVAL_MS = 700;
 const MAX_REQUEST_BYTES = 128 * 1024;
 

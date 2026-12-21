@@ -65,10 +65,6 @@ export function buildContentSecurityPolicy({
       // Pyodide télécharge ses paquets (index, wheel) depuis ce CDN.
       "https://cdn.jsdelivr.net",
       "https://kroki.io",
-      // Poids du modèle vocal local kokoro-js (téléchargés une fois puis mis en cache).
-      "https://huggingface.co",
-      "https://*.huggingface.co",
-      "https://*.hf.co",
       ...(isDev ? ["ws:", "wss:", "http://localhost:*"] : []),
     ],
     "default-src": ["'self'"],

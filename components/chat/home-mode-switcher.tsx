@@ -8,10 +8,12 @@ import { AgentModeSwitcher } from "@/components/agent/agent-mode-switcher";
 import { MayUpgradeDialog } from "@/components/may/may-upgrade-dialog";
 import { useTier } from "@/hooks/use-tier";
 import type { AgentMode } from "@/lib/agent/channel";
+import { resolveMayDisplayName } from "@/lib/may/contracts";
 import { cn, fetcher } from "@/lib/utils";
 
 type MayStatusLite = {
   allowed: boolean;
+  displayName?: string | null;
   reason?: string;
   tier?: string;
   urgentBadgeCount?: number;
@@ -119,6 +121,7 @@ export function HomeModeSwitcher({
       >
         <AgentModeSwitcher
           lockedModes={lockedModes}
+          mayLabel={resolveMayDisplayName(mayStatus?.displayName)}
           mayUrgentBadge={Boolean((mayStatus?.urgentBadgeCount ?? 0) > 0)}
           mode={mode}
           onBlockedAgentSelect={onBlockedAgentSelect}

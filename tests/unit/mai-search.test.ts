@@ -32,8 +32,25 @@ afterEach(() => {
 
 describe("mAI Search — Moteur You.com et Fallback", () => {
   it("récupère les clés YOU_API_KEY_1, YOU_API_KEY_2 et YOU_API_KEY_3 définies", () => {
+    process.env.YOU_API_KEY_4 = "";
+    process.env.YOU_API_KEY_5 = "";
     const keys = getYouApiKeys();
     expect(keys).toEqual(["test_key_1", "test_key_2", "test_key_3"]);
+  });
+
+  it("prend aussi en charge YOU_API_KEY_4 et YOU_API_KEY_5 sans doublon", () => {
+    process.env.YOU_API_KEY_4 = "test_key_4";
+    process.env.YOU_API_KEY_5 = "test_key_5";
+    const keys = getYouApiKeys();
+    expect(keys).toEqual([
+      "test_key_1",
+      "test_key_2",
+      "test_key_3",
+      "test_key_4",
+      "test_key_5",
+    ]);
+    process.env.YOU_API_KEY_4 = "";
+    process.env.YOU_API_KEY_5 = "";
   });
 
   it("gère l'absence de clé ou échec You.com avec bascule sur le fallback Wikipedia", async () => {

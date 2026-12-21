@@ -56,6 +56,31 @@ export const MAY_COMPUTER_LIVE_SCREEN_PATH = `${MAY_COMPUTER_LIVE_DIR}/latest.jp
 export const MAY_COMPUTER_LIVE_META_PATH = `${MAY_COMPUTER_LIVE_DIR}/meta.json`;
 export const MAY_COMPUTER_LIVE_TERMINAL_PATH = `${MAY_COMPUTER_LIVE_DIR}/terminal.log`;
 
+export const MAY_COMPUTER_OWNER_SCOPES = ["may", "agent"] as const;
+export type MayComputerOwnerScope = (typeof MAY_COMPUTER_OWNER_SCOPES)[number];
+
+export type MayComputerDaemonStatus =
+  "ready" | "missing" | "starting" | "exec_failed" | "sleeping";
+
+/**
+ * Retourne les chemins tmpfs strictement isolés par canal (`may` vs `agent`)
+ * à l'intérieur du conteneur utilisateur partageant `/workspace`.
+ */
+export function computerLivePathsForScope(
+  ownerScope: MayComputerOwnerScope = "may"
+) {
+  const scope: MayComputerOwnerScope = ownerScope === "agent" ? "agent" : "may";
+  const liveDir = `${MAY_COMPUTER_LIVE_DIR}/${scope}`;
+  return {
+    daemonErrPath: `${liveDir}/daemon.err`,
+    liveDir,
+    metaPath: `${liveDir}/meta.json`,
+    screenPath: `${liveDir}/latest.jpg`,
+    socketPath: `${liveDir}/daemon.sock`,
+    terminalPath: `${liveDir}/terminal.log`,
+  };
+}
+
 /** Plafonds stricts pour garder la RAM et le tmpfs 128 Mo parfaitement maîtrisés. */
 export const MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES = 64 * 1024;
 export const MAY_COMPUTER_SCREEN_MAX_BYTES = 512 * 1024;
@@ -179,8 +204,11 @@ export type MayComputerLiveStateDTO = {
   currentTitle: string | null;
   currentUrl: string | null;
   daemonAvailable: boolean;
+  daemonDiagnostic?: string | null;
+  daemonStatus?: MayComputerDaemonStatus;
   hasScreen: boolean;
   incidentMessage: string | null;
+  ownerScope?: MayComputerOwnerScope;
   queue: {
     estimatedWaitSeconds: number;
     position: number;

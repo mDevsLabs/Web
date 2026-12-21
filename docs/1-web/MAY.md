@@ -26,7 +26,7 @@ Ce guide résume l'architecture, les garde-fous et l'exploitation de May sur la 
 
 - **Tâches planifiées May** : `/api/may/schedules`, `/api/may/schedules/[id]`, `/api/may/schedules/[id]/run` et tick `/api/cron/may`.
 - **Nom d'affichage personnalisé** : colonne dédiée via la migration `0141_may_display_name.sql`.
-- **Voix et appels vocaux** : `lib/voice/` (`preferences.ts`, `text-chunker.ts`, `tts-client.ts`, `tts.worker.ts`, `use-voice-call.ts`), composants `components/voice/` et onglet `components/settings/voice-tab.tsx` (avec détection VAD Silero sous `public/voice/vad/`).
+- **mAI Voice et appels vocaux** : `lib/voice/` (`preferences.ts`, `text-chunker.ts`, `tts-client.ts`, `tts.worker.ts`, `use-voice-call.ts`), composants `components/voice/` et onglet `components/settings/voice-tab.tsx` (avec détection VAD Silero sous `public/voice/vad/`).
 
 ## Activation et exploitation 1.0.0
 

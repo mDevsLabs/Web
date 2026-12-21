@@ -2,10 +2,12 @@
 
 import {
   ArrowUpIcon,
-  AudioLinesIcon,
   CornerUpLeftIcon,
+  MicIcon,
   MicOffIcon,
+  PaperclipIcon,
   PlusIcon,
+  SearchIcon,
   SquareIcon,
   WifiOffIcon,
   XIcon,
@@ -13,7 +15,14 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { DeepResearchDialogHost } from "@/components/research/deep-research-dialog-host";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { MayVoiceButton } from "@/components/voice/may-voice-button";
 import { cn } from "@/lib/utils";
 
@@ -69,6 +78,7 @@ export function MayComposer({
   const [text, setText] = useState("");
   const [attachments, setAttachments] = useState<MayAttachment[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [deepResearchOpen, setDeepResearchOpen] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -287,18 +297,38 @@ export function MayComposer({
             ref={fileInputRef}
             type="file"
           />
-          <Button
-            aria-label="Joindre une image ou un fichier"
-            className="size-10 shrink-0 rounded-full border border-border/65 bg-card/90 text-foreground shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform hover:bg-muted/60 active:scale-95"
-            disabled={disabled || uploading}
-            onClick={() => fileInputRef.current?.click()}
-            size="icon"
-            title="Joindre un fichier"
-            type="button"
-            variant="ghost"
-          >
-            <PlusIcon className="size-5" />
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                aria-label="Joindre un fichier ou lancer une recherche approfondie"
+                className="size-10 shrink-0 rounded-full border border-border/65 bg-card/90 text-foreground shadow-[var(--shadow-composer)] backdrop-blur-md transition-transform hover:bg-muted/60 active:scale-95"
+                disabled={disabled || uploading}
+                size="icon"
+                title="Ajouter"
+                type="button"
+                variant="ghost"
+              >
+                <PlusIcon className="size-5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" side="top">
+              <DropdownMenuItem onSelect={() => fileInputRef.current?.click()}>
+                <PaperclipIcon className="mr-2 size-4" />
+                Joindre un fichier
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setDeepResearchOpen(true)}>
+                <SearchIcon className="mr-2 size-4" />
+                Recherche approfondie
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DeepResearchDialogHost
+            initialQuery={text.trim()}
+            mode="may"
+            onOpenChange={setDeepResearchOpen}
+            open={deepResearchOpen}
+          />
 
           <div
             className={cn(
@@ -507,10 +537,11 @@ export function MayComposer({
                             <MicOffIcon className="relative size-4" />
                           </>
                         ) : (
-                          <AudioLinesIcon className="size-4" />
+                          <MicIcon className="size-4" />
                         )}
                       </Button>
                       <MayVoiceButton
+                        assistantName={assistantName}
                         disabled={disabled}
                         onCallEnded={onVoiceCallEnded}
                       />

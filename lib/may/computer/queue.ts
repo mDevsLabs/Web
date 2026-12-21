@@ -9,6 +9,7 @@ import {
   mayComputerWorkspace,
 } from "@/lib/db/schema";
 import { recordMayAuditEvent } from "@/lib/may/audit";
+import type { MayComputerOwnerScope } from "@/lib/may/computer/constants";
 import type { VmTelemetrySnapshot } from "@/lib/may/computer/health";
 import { readVmTelemetry } from "@/lib/may/computer/health";
 import {
@@ -226,10 +227,13 @@ export type QueueAdmissionResult =
  *   admet ou place en file d'attente équitable avec position et estimation.
  */
 export async function acquireComputerSessionThroughQueue(params: {
+  chatId?: string | null;
   client?: InstaboxVmClient;
+  ownerScope?: MayComputerOwnerScope;
   runId?: string | null;
   userId: string;
 }): Promise<QueueAdmissionResult> {
+  const ownerScope: MayComputerOwnerScope = params.ownerScope ?? "may";
   const db = await dbReady();
   const now = new Date();
 
@@ -255,7 +259,10 @@ export async function acquireComputerSessionThroughQueue(params: {
     };
   }
 
-  const existing = await getActiveOrQueuedSessionForUser(params.userId);
+  const existing = await getActiveOrQueuedSessionForUser(
+    params.userId,
+    ownerScope
+  );
   if (existing && existing.status === "active") {
     return { admitted: true, session: existing };
   }
@@ -284,7 +291,9 @@ export async function acquireComputerSessionThroughQueue(params: {
 
   if (activeCount < limit && waitingRows.length === 0) {
     const session = await startIsolatedUserContainer({
+      chatId: params.chatId ?? null,
       client,
+      ownerScope,
       runId: params.runId ?? null,
       sessionId: existing?.id,
       userId: params.userId,
@@ -298,6 +307,8 @@ export async function acquireComputerSessionThroughQueue(params: {
     const [queuedSess] = await db
       .insert(mayComputerSession)
       .values({
+        chatId: params.chatId ?? null,
+        ownerScope,
         runId: params.runId ?? null,
         status: "queued",
         userId: params.userId,
@@ -378,7 +389,9 @@ export async function acquireComputerSessionThroughQueue(params: {
       .where(eq(mayComputerQueueEntry.id, refreshed[0].id));
 
     const session = await startIsolatedUserContainer({
+      chatId: params.chatId ?? null,
       client,
+      ownerScope,
       runId: params.runId ?? null,
       sessionId,
       userId: params.userId,

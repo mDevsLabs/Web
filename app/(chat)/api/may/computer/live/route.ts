@@ -31,6 +31,7 @@ export async function GET(request: Request) {
   try {
     const live = await getComputerLiveState(access.context.userId, {
       includeTerminal,
+      ownerScope: "may",
     });
     return Response.json(live, {
       headers: { "Cache-Control": "no-store" },

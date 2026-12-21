@@ -32,6 +32,8 @@ const EVENT_TYPES = [
   "stream_end",
 ];
 const MAX_RECONNECT_DELAY = 30_000;
+const STREAM_END_RECONNECT_BASE_MS = 3000;
+const STREAM_END_RECONNECT_JITTER_MS = 2000;
 
 class RealtimeClient {
   private es: EventSource | null = null;
@@ -198,11 +200,15 @@ class RealtimeClient {
         es.addEventListener(type, (e: MessageEvent) => {
           this.reconnectDelay = 1000;
           if (type === "stream_end") {
-            // Fin normale côté serveur après 5 min : fermeture propre + reconnexion immédiate.
+            // Fin normale côté serveur : reconnexion différée avec gigue pour
+            // éviter les rafales synchronisées et réduire la charge Fluid Compute.
             es.close();
             this.es = null;
             this.notifyStateChange();
-            this.scheduleReconnect(1000);
+            const jitter = Math.floor(
+              Math.random() * STREAM_END_RECONNECT_JITTER_MS
+            );
+            this.scheduleReconnect(STREAM_END_RECONNECT_BASE_MS + jitter);
             return;
           }
           let payload: unknown = e.data;

@@ -96,13 +96,13 @@ La version 0.9.7 a rassemblé plusieurs corrections de bugs dans mAI et dans la 
 
 ---
 
-## 1.0.0 — mAI-3, quatre modes unifiés, May, Voix et Tools
+## 1.0.0 — mAI-3, quatre modes unifiés, May, mAI Voice et Tools
 
 La version 1.0.0 réunit l'ensemble de l'écosystème mAI autour d'une expérience cohérente et accessible au quotidien.
 
 - **Génération mAI-3** : arrivée des modèles Cloud à contexte 1 M (**mAI-3-Opal**, **mAI-3-Apex** et **mAI-3-Omni**, modèle gratuit par défaut) et des modèles Open Source gratuits à contexte 256 K (**mAI-3-OSS**, **mAI-3-Coder-OSS** et **mAI-3-Omni-OSS**).
 - **Quatre modes (Chat, Agent, Plan et May)** : Plan fonctionne en lecture seule dès le forfait Free et permet d'exécuter un plan directement dans Agent ; May devient votre assistante personnelle continue sur les forfaits Plus, Pro et Max.
-- **May en direct & Voix** : contrôle interactif de l'ordinateur cloud de May, partages publics de messages, tâches planifiées et mode vocal intégré (appels vocaux, synthèse locale et détection d'activité vocale).
+- **May en direct & mAI Voice** : contrôle interactif de l'ordinateur cloud de May, partages publics de messages, tâches planifiées et mode vocal intégré (appels vocaux, synthèse locale et détection d'activité vocale).
 - **Tools & Community Apps** : nouveau centre d'applications réunissant applications natives, Connected Apps (OAuth), Community Apps sécurisées, Bots, Skills et serveurs MCP avec permissions granulaires.
 - **Navigation simplifiée** : les quatre espaces principaux sont désormais **mAI**, **Vibe**, **BlackWorld** et **Quizzly**, complétés par **Tools** et le **Site officiel**.
 - **BlackWorld & Quizzly** : nombreuses optimisations de performance, d'accessibilité et de stabilité sur l'ensemble des modules.

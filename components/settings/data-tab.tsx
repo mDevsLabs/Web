@@ -13,6 +13,7 @@ import {
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { DataResetSections } from "@/components/settings/data-reset-sections";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -396,6 +397,8 @@ export function DataTab() {
             conversations. Les quotas déjà consommés ne sont pas remboursés.
           </p>
         </div>
+
+        <DataResetSections />
       </div>
 
       <AlertDialog

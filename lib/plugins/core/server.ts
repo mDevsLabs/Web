@@ -1,11 +1,29 @@
 import "server-only";
 
+import { AsyncLocalStorage } from "node:async_hooks";
 import type { Tool } from "ai";
+import { z } from "zod";
 import { isProviderToolName } from "@/lib/mcp/provider-tool-id";
 import { PLUGIN_DEFINITIONS } from "../server.generated";
 import { PLUGIN_MANIFEST_LIST } from "./catalog";
 import { toolEffect } from "./tool-effect";
 import type { PluginDefinition, PluginToolDeps } from "./types";
+
+// Stockage asynchrone local pour transmettre un sélecteur de compte optionnel
+// (`account`) aux appels de plugins multi-comptes sans altérer la signature de
+// chaque pack existant.
+const pluginAccountRefStore = new AsyncLocalStorage<string | undefined>();
+
+export function getActivePluginAccountRef(): string | undefined {
+  return pluginAccountRefStore.getStore();
+}
+
+export function withPluginAccountRef<T>(
+  accountRef: string | undefined,
+  fn: () => Promise<T>
+): Promise<T> {
+  return pluginAccountRefStore.run(accountRef?.trim() || undefined, fn);
+}
 
 export const PLUGIN_DEFINITION_LIST: PluginDefinition[] = PLUGIN_DEFINITIONS;
 
@@ -97,7 +115,44 @@ export function createPluginTools(
           `Le plugin « ${manifest.id} » ne fournit pas l'outil « ${manifestTool.id} ».`
         );
       }
-      tools[manifestTool.id] = implementation;
+      // Pour les plugins authentifiés par compte utilisateur, expose un
+      // paramètre optionnel `account` permettant de cibler un compte nommé.
+      const baseExecute = implementation.execute;
+      const baseSchema = implementation.inputSchema;
+      if (
+        manifest.permissions.readsUserData &&
+        typeof baseExecute === "function" &&
+        baseSchema instanceof z.ZodObject
+      ) {
+        const extendedSchema = baseSchema.extend({
+          account: z
+            .string()
+            .max(64)
+            .optional()
+            .describe(
+              "Nom personnalisé, e-mail ou identifiant du compte connecté à utiliser. Omis : compte principal."
+            ),
+        });
+        tools[manifestTool.id] = {
+          ...implementation,
+          execute: async (args: Record<string, unknown>, options: unknown) => {
+            const { account, ...rest } = args ?? {};
+            const ref =
+              typeof account === "string" && account.trim()
+                ? account.trim()
+                : undefined;
+            return withPluginAccountRef(ref, async () =>
+              (baseExecute as (a: unknown, o: unknown) => Promise<unknown>)(
+                rest,
+                options
+              )
+            );
+          },
+          inputSchema: extendedSchema,
+        } as Tool;
+      } else {
+        tools[manifestTool.id] = implementation;
+      }
     }
   }
   return tools;

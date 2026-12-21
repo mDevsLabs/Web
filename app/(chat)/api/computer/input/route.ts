@@ -66,6 +66,7 @@ export async function POST(request: Request) {
 
   try {
     const res = await dispatchUserComputerInput({
+      ownerScope: "agent",
       payload: parsed.data.input,
       userId: session.userId,
     });

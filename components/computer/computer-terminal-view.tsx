@@ -6,10 +6,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { MayComputerUserInputPayload } from "@/lib/may/computer/constants";
 
+type LocalTerminalEntry = {
+  command: string;
+  exitCode?: number;
+  id: number;
+  message?: string;
+  pending?: boolean;
+  stderr?: string;
+  stdout?: string;
+};
+
 /**
- * Vue terminal live éphémère (64 Ko max en `/tmp/may-live/terminal.log`).
- * La saisie manuelle n'est activée que lorsque l'utilisateur détient la main
- * et hors mode Plan.
+ * Vue terminal live éphémère (64 Ko max en `/tmp/may-live/<canal>/terminal.log`).
+ * La saisie manuelle affiche un écho local immédiat et la sortie retournée,
+ * sans jamais persister la commande brute en base ni dans l'audit.
  */
 export function ComputerTerminalView({
   canInteract,
@@ -18,34 +28,67 @@ export function ComputerTerminalView({
   terminalTail,
 }: {
   canInteract: boolean;
-  onInput: (input: MayComputerUserInputPayload) => Promise<{ ok: boolean }>;
+  onInput: (input: MayComputerUserInputPayload) => Promise<{
+    data?: Record<string, unknown>;
+    message?: string;
+    ok: boolean;
+  }>;
   readOnly: boolean;
   terminalTail: string | null;
 }) {
   const [command, setCommand] = useState("");
   const [running, setRunning] = useState(false);
   const [autoScroll, setAutoScroll] = useState(true);
+  const [localEntries, setLocalEntries] = useState<LocalTerminalEntry[]>([]);
+  const nextEntryIdRef = useRef(1);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (autoScroll && terminalTail) {
+    if (autoScroll && (terminalTail || localEntries.length > 0)) {
       endRef.current?.scrollIntoView({ behavior: "auto", block: "end" });
     }
-  }, [autoScroll, terminalTail]);
+  }, [autoScroll, localEntries, terminalTail]);
 
   const handleRun = async () => {
     const trimmed = command.trim();
     if (!trimmed || !canInteract || running) return;
+    const entryId = nextEntryIdRef.current++;
+    setLocalEntries((prev) => [
+      ...prev.slice(-39),
+      { command: trimmed, id: entryId, pending: true },
+    ]);
+    setCommand("");
     setRunning(true);
     try {
       const res = await onInput({ action: "terminal", command: trimmed });
-      if (res.ok) {
-        setCommand("");
-      }
+      const data = res.data ?? {};
+      const stdout = typeof data.stdout === "string" ? data.stdout : "";
+      const stderr = typeof data.stderr === "string" ? data.stderr : "";
+      const exitCode =
+        typeof data.exitCode === "number" ? data.exitCode : undefined;
+      setLocalEntries((prev) =>
+        prev.map((entry) =>
+          entry.id === entryId
+            ? {
+                ...entry,
+                exitCode,
+                message: res.ok
+                  ? undefined
+                  : (res.message ?? "Erreur d'exécution."),
+                pending: false,
+                stderr,
+                stdout,
+              }
+            : entry
+        )
+      );
     } finally {
       setRunning(false);
     }
   };
+
+  const hasRemoteTail = Boolean(terminalTail && terminalTail.trim().length > 0);
+  const hasLocal = localEntries.length > 0;
 
   return (
     <div className="space-y-2">
@@ -63,14 +106,47 @@ export function ComputerTerminalView({
         </button>
       </div>
 
-      <div className="h-64 overflow-y-auto overscroll-contain rounded-xl border border-border/60 bg-muted/40 p-3 font-mono text-[11.5px] leading-relaxed text-foreground">
-        {terminalTail && terminalTail.trim().length > 0 ? (
+      <div className="h-64 space-y-2 overflow-y-auto overscroll-contain rounded-xl border border-border/60 bg-muted/40 p-3 font-mono text-[11.5px] leading-relaxed text-foreground">
+        {hasRemoteTail ? (
           <pre className="whitespace-pre-wrap break-words">{terminalTail}</pre>
-        ) : (
+        ) : null}
+        {hasLocal ? (
+          <div className="space-y-1.5 border-t border-border/40 pt-2">
+            {localEntries.map((entry) => (
+              <div className="space-y-0.5" key={entry.id}>
+                <p className="font-semibold text-foreground">
+                  $ {entry.command}
+                </p>
+                {entry.pending ? (
+                  <p className="text-muted-foreground">Exécution…</p>
+                ) : null}
+                {entry.stdout ? (
+                  <pre className="whitespace-pre-wrap break-words text-foreground">
+                    {entry.stdout}
+                  </pre>
+                ) : null}
+                {entry.stderr ? (
+                  <pre className="whitespace-pre-wrap break-words text-destructive">
+                    {entry.stderr}
+                  </pre>
+                ) : null}
+                {entry.message ? (
+                  <p className="text-destructive">{entry.message}</p>
+                ) : null}
+                {typeof entry.exitCode === "number" ? (
+                  <p className="text-[10.5px] text-muted-foreground">
+                    [exit {entry.exitCode}]
+                  </p>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {!hasRemoteTail && !hasLocal ? (
           <p className="font-sans text-xs text-muted-foreground">
             Aucune sortie terminal pour la session en cours.
           </p>
-        )}
+        ) : null}
         <div ref={endRef} />
       </div>
 

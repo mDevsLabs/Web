@@ -26,6 +26,7 @@ import { AgentChannelNotice } from "@/components/agent/alpha-badge";
 import { ModelSelectorCompact } from "@/components/chat/model-selector-compact";
 import { OptionSelector } from "@/components/settings/option-selector";
 import { useAgentSettings } from "@/hooks/use-agent-settings";
+import { useMayDisplayName } from "@/hooks/use-may-display-name";
 import { useProjects } from "@/hooks/use-projects";
 import { resolveReasoningOptions } from "@/lib/agent/reasoning-options";
 import { AGENT_FAMILY_LABELS } from "@/lib/agent/tools/selector/families";
@@ -105,6 +106,7 @@ function Section({
 }
 
 export function AgentTab() {
+  const assistantName = useMayDisplayName();
   const { data, isLoading, update } = useAgentSettings();
   const { projects } = useProjects();
 
@@ -570,7 +572,8 @@ export function AgentTab() {
         <div className="surface-muted mt-2 flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
           <span className="inline-flex items-center gap-2 text-muted-foreground">
             <MonitorIcon className="size-3.5 text-foreground" />
-            Machine virtuelle partagée (May, Agent et Plan) : 1 Go / 7 jours.
+            Machine virtuelle partagée ({assistantName}, Agent et Plan) : 1 Go /
+            7 jours.
           </span>
           <Link
             className="font-medium text-foreground underline underline-offset-2"

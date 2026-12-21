@@ -7,7 +7,7 @@ code a tort** : vérifiez la source avant d'appliquer une instruction.
 
 | Espace | Ce qu'il couvre | Entrée |
 | --- | --- | --- |
-| `1-web` | Application Next.js, modes Chat/Agent/Plan/May, Voix, mAI Tools, Agent, base, sécurité, intégrations OAuth | [mAI Web](1-web/README.md) |
+| `1-web` | Application Next.js, modes Chat/Agent/Plan/May, mAI Voice, mAI Tools, Agent, base, sécurité, intégrations OAuth | [mAI Web](1-web/README.md) |
 | `2-vibe` | Source Vite de Vibe et son port sous `/vibe` | [Vibe](2-vibe/README.md) |
 | `5-site` | Site officiel autonome et son port sous `/site` | [Site officiel](5-site/README.md) |
 | `6-blackline` | FPS Three.js et BlackWorld montés sous `/blackline` | [Blackline](6-blackline/README.md) |

@@ -24,9 +24,9 @@ May dispose d'un environnement isolé pour parcourir le web, exécuter des comma
 - **Nom d'affichage personnalisé** : choisissez le nom que May utilise pour s'adresser à vous dans les paramètres May.
 - **Tâches planifiées May** : programmez des vérifications ou synthèses récurrentes exécutées automatiquement par le moteur May selon votre forfait.
 
-## Voix et appels vocaux
+## mAI Voice et appels vocaux
 
-Le mode vocal est disponible directement dans le **Chat** et dans **May**, configurable depuis **Paramètres → Voix**.
+Le mode vocal est disponible directement dans le **Chat** et dans **May**, configurable depuis **Paramètres → mAI Voice**.
 
 - **Détection d'activité vocale (VAD)** : segmentation automatique de la parole pour des échanges naturels sans cliquer en continu.
 - **Synthèse vocale locale** : la lecture des réponses s'exécute via un worker audio dédié pour une latence réduite et une meilleure confidentialité.

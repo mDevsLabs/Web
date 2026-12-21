@@ -510,7 +510,7 @@ describe("Planification : modes d'outils", () => {
   });
 
   it("n'expose plus la grille d'outils unitaires dans le dialogue", () => {
-    const dialog = source("components/planning/schedule-dialog.tsx");
+    const dialog = source("components/planning/schedule-dialog-options.tsx");
     expect(dialog).toContain("Outils disponibles pour l'exécution");
     expect(dialog).not.toContain("toggleTool");
     expect(dialog).not.toContain("Outils activés pour l'exécution");
@@ -535,7 +535,7 @@ describe("Planification : modes d'outils", () => {
   });
 
   it("ajoute toolMode à la table ScheduledMessage avec une contrainte", () => {
-    expect(source("lib/db/schema/agent-runtime-and-apps.ts")).toContain(
+    expect(source("lib/db/schema/agent-memory-and-scheduled.ts")).toContain(
       "toolMode"
     );
     const migration = source(

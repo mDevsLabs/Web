@@ -26,18 +26,20 @@ const ABBREVIATIONS = new Set([
 ]);
 
 /**
- * Retire Markdown, blocs de code, URLs brutes et emojis afin que la synthèse
- * vocale (kokoro-js / SpeechSynthesis) lise uniquement du texte naturel.
+ * Retire Markdown, blocs de code, balises HTML, URLs brutes et emojis afin que
+ * la synthèse vocale navigateur lise uniquement du texte français naturel.
  */
 export function stripForSpeech(input: string): string {
   if (!input) return "";
 
   let text = input;
 
-  // Blocs de code multi-lignes : remplacés par une brève mention orale
+  // Blocs de code multi-lignes : retirés de la lecture orale
   text = text.replace(/```[\s\S]*?```/g, " ");
   // Code inline
   text = text.replace(/`([^`]+)`/g, "$1");
+  // Balises HTML résiduelles
+  text = text.replace(/<[^>]+>/g, " ");
   // Images Markdown ![alt](url)
   text = text.replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1");
   // Liens Markdown [label](url) -> label
@@ -79,12 +81,19 @@ export function stripForSpeech(input: string): string {
  */
 export class StreamingSentenceChunker {
   private buffer = "";
+  private emittedCount = 0;
+  private readonly firstChunkMinChars: number;
   private readonly minChunkChars: number;
   private readonly maxChunkChars: number;
 
-  constructor(options?: { maxChunkChars?: number; minChunkChars?: number }) {
+  constructor(options?: {
+    firstChunkMinChars?: number;
+    maxChunkChars?: number;
+    minChunkChars?: number;
+  }) {
+    this.firstChunkMinChars = options?.firstChunkMinChars ?? 12;
     this.minChunkChars = options?.minChunkChars ?? 22;
-    this.maxChunkChars = options?.maxChunkChars ?? 220;
+    this.maxChunkChars = options?.maxChunkChars ?? 175;
   }
 
   push(delta: string): string[] {
@@ -101,6 +110,7 @@ export class StreamingSentenceChunker {
       this.buffer = this.buffer.slice(splitIndex + 1).trimStart();
       const cleaned = stripForSpeech(rawChunk);
       if (cleaned.length > 0) {
+        this.emittedCount += 1;
         ready.push(cleaned);
       }
     }
@@ -111,31 +121,42 @@ export class StreamingSentenceChunker {
   flush(): string[] {
     const cleaned = stripForSpeech(this.buffer);
     this.buffer = "";
-    return cleaned.length > 0 ? [cleaned] : [];
+    if (cleaned.length > 0) {
+      this.emittedCount += 1;
+      return [cleaned];
+    }
+    return [];
   }
 
   reset(): void {
     this.buffer = "";
+    this.emittedCount = 0;
+  }
+
+  private currentMinChars(): number {
+    return this.emittedCount === 0
+      ? this.firstChunkMinChars
+      : this.minChunkChars;
   }
 
   private findSplitIndex(buf: string): number {
+    const minChars = this.currentMinChars();
     for (let i = 0; i < buf.length; i += 1) {
       const ch = buf[i];
       const next = buf[i + 1];
 
       // Saut de ligne fort
-      if (ch === "\n" && i >= this.minChunkChars - 1) {
+      if (ch === "\n" && i >= minChars - 1) {
         return i;
       }
 
-      // Fin de phrase (. ! ? …) suivie d'un espace ou fin de buffer long
+      // Fin de phrase (. ! ? …) suivie d'un espace
       if (ch === "!" || ch === "?" || ch === "…" || ch === ".") {
         const atBoundary = next === " " || next === "\n" || next === "\t";
         if (!atBoundary) {
           continue;
         }
         if (ch === ".") {
-          // Évite de couper les décimaux (3.14) ou abréviations courantes (M., Dr.)
           const prev = buf[i - 1];
           const afterSpace = buf[i + 2];
           if (/\d/.test(prev ?? "") && /\d/.test(afterSpace ?? "")) {
@@ -147,13 +168,18 @@ export class StreamingSentenceChunker {
             continue;
           }
         }
-        if (i + 1 >= this.minChunkChars) {
+        if (i + 1 >= minChars) {
           return i;
         }
       }
 
-      // Virgule / deux-points / point-virgule uniquement pour débloquer un segment long
-      if ((ch === ";" || ch === ":" || ch === ",") && i >= 90 && next === " ") {
+      // Virgule / deux-points / point-virgule pour amorcer rapidement le 1er segment
+      const clauseThreshold = this.emittedCount === 0 ? 48 : 80;
+      if (
+        (ch === ";" || ch === ":" || ch === ",") &&
+        i >= clauseThreshold &&
+        next === " "
+      ) {
         return i;
       }
     }
@@ -161,7 +187,7 @@ export class StreamingSentenceChunker {
     // Coupe forcée sur un espace si le buffer dépasse la longueur max
     if (buf.length >= this.maxChunkChars) {
       const spaceIdx = buf.lastIndexOf(" ", this.maxChunkChars);
-      if (spaceIdx > this.minChunkChars) {
+      if (spaceIdx > minChars) {
         return spaceIdx;
       }
       return this.maxChunkChars - 1;

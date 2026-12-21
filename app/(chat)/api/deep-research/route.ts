@@ -1,0 +1,181 @@
+import { and, eq, gte, inArray, sql } from "drizzle-orm";
+import { after } from "next/server";
+import { z } from "zod";
+import { AGENT_MODES } from "@/lib/agent/channel";
+import {
+  errorResponse,
+  logError,
+  zodIssuesMessage,
+} from "@/lib/api/error-response";
+import { enforceApiRateLimit } from "@/lib/api/rate-limit";
+import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { getMaiSessionToken } from "@/lib/auth/session";
+import { reserveWeeklyTokenQuota } from "@/lib/chat/auth";
+import { dbReady } from "@/lib/db/queries/connection";
+import { deepResearchJob } from "@/lib/db/schema";
+import { isDeepResearchEnabled } from "@/lib/features/connector-research-flags";
+import { getTierDeepResearchPolicy } from "@/lib/plans/tier-limits";
+import {
+  DEEP_RESEARCH_DEPTHS,
+  getDeepResearchDepthConfig,
+} from "@/lib/research/config";
+import { runDeepResearchStep } from "@/lib/research/runner";
+import { listDeepResearchJobsForUser } from "@/lib/research/store";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
+
+export const maxDuration = 120;
+
+const createSchema = z.object({
+  chatId: z.string().uuid().nullable().optional(),
+  depth: z.enum(DEEP_RESEARCH_DEPTHS).default("standard"),
+  mode: z.enum(AGENT_MODES).default("chat"),
+  query: z.string().trim().min(3).max(4000),
+  selectedSources: z
+    .object({
+      connectorIds: z.array(z.string().max(32)).max(10).default([]),
+      files: z.boolean().default(true),
+      library: z.boolean().default(true),
+      projects: z.boolean().default(true),
+      web: z.boolean().default(true),
+    })
+    .default({
+      connectorIds: [],
+      files: true,
+      library: true,
+      projects: true,
+      web: true,
+    }),
+});
+
+export async function GET() {
+  const session = await requireUser();
+  if (!session) return unauthorizedResponse();
+  const jobs = await listDeepResearchJobsForUser({ userId: session.userId });
+  return Response.json({ jobs });
+}
+
+export async function POST(request: Request) {
+  const refused = refuserMutationCrossOrigin(request);
+  if (refused) return refused;
+  if (!isDeepResearchEnabled()) {
+    return errorResponse("service_unavailable", {
+      message: "La Recherche approfondie est temporairement désactivée.",
+    });
+  }
+
+  const session = await requireUser();
+  if (!session) return unauthorizedResponse();
+
+  const limited = await enforceApiRateLimit({
+    action: "deep_research",
+    request,
+    userId: session.userId,
+  });
+  if (limited) return limited;
+
+  const parsed = createSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    return errorResponse("invalid_request", {
+      message: zodIssuesMessage(parsed.error),
+    });
+  }
+
+  const tier = session.user.tier ?? "free";
+  const policy = getTierDeepResearchPolicy(tier);
+  if (!policy.allowedDepths.includes(parsed.data.depth)) {
+    return errorResponse("access_denied", {
+      message: "Cette profondeur n'est pas incluse dans votre forfait actuel.",
+      status: 403,
+    });
+  }
+
+  try {
+    const db = await dbReady();
+    // Vérifie la concurrence et le plafond hebdomadaire éventuel (Free).
+    const activeCount = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(deepResearchJob)
+      .where(
+        and(
+          eq(deepResearchJob.userId, session.userId),
+          inArray(deepResearchJob.status, [
+            "queued",
+            "planning",
+            "researching",
+            "synthesizing",
+          ])
+        )
+      );
+    if ((activeCount[0]?.count ?? 0) >= policy.maxConcurrentJobs) {
+      return errorResponse("rate_limited", {
+        message: `Vous avez déjà ${policy.maxConcurrentJobs} recherche(s) en cours. Patientez ou annulez-en une.`,
+        status: 429,
+      });
+    }
+
+    if (policy.weeklyRunLimit !== null) {
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      const weekly = await db
+        .select({ count: sql<number>`count(*)::int` })
+        .from(deepResearchJob)
+        .where(
+          and(
+            eq(deepResearchJob.userId, session.userId),
+            gte(deepResearchJob.createdAt, weekAgo)
+          )
+        );
+      if ((weekly[0]?.count ?? 0) >= policy.weeklyRunLimit) {
+        return errorResponse("rate_limited", {
+          message: `Limite hebdomadaire de ${policy.weeklyRunLimit} recherches approfondies atteinte sur votre forfait.`,
+          status: 429,
+        });
+      }
+    }
+
+    const depthConfig = getDeepResearchDepthConfig(parsed.data.depth);
+    // Vérification préventive du quota global hebdomadaire en jetons.
+    const quota = await reserveWeeklyTokenQuota({
+      reserveTokens: Math.min(depthConfig.estimatedTokens, 5000),
+      tier: tier === "plus" || tier === "pro" || tier === "max" ? tier : "free",
+      userId: session.userId,
+    });
+    if (quota.response) {
+      return quota.response;
+    }
+
+    const [created] = await db
+      .insert(deepResearchJob)
+      .values({
+        budget: {
+          maxDurationMs: depthConfig.maxDurationMs,
+          maxQueries: depthConfig.maxQueries,
+          maxSourcesRead: depthConfig.maxSourcesRead,
+          maxTokensBudget: depthConfig.maxTokensBudget,
+        },
+        chatId: parsed.data.chatId ?? null,
+        depth: parsed.data.depth,
+        mode: parsed.data.mode,
+        progress: { label: "Initialisation…", step: "queued" },
+        query: parsed.data.query,
+        selectedSources: parsed.data.selectedSources,
+        status: "queued",
+        userId: session.userId,
+      })
+      .returning({ id: deepResearchJob.id });
+
+    // Libère la réservation d'amorçage : la consommation réelle est comptabilisée à la fin.
+    await quota.release().catch(() => {});
+
+    const sessionToken = (await getMaiSessionToken()) ?? "";
+    after(async () => {
+      await runDeepResearchStep({ jobId: created.id, sessionToken });
+    });
+
+    return Response.json({ id: created.id, status: "queued" }, { status: 201 });
+  } catch (error) {
+    logError("POST /api/deep-research", error);
+    return errorResponse("internal_error", {
+      message: "Impossible de démarrer la recherche approfondie.",
+    });
+  }
+}

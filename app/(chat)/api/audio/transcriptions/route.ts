@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { resolveTranscriptionModelForTier } from "@/lib/ai/catalog/media-models-pure";
+import { getInternalModelId } from "@/lib/ai/internal-models";
 import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
@@ -135,12 +136,17 @@ export async function POST(request: Request) {
     });
   }
 
+  const configuredVoiceStt = requestedModel
+    ? null
+    : await getInternalModelId("voice_stt").catch(() => null);
+  const sttModelId = configuredVoiceStt || resolvedModel.id;
+
   const result = await transcribeAudioWithOpenRouter({
     bytes,
     estimatedDurationSeconds: validation.durationSeconds,
     format: validation.format,
     language: rawLang,
-    modelId: resolvedModel.id,
+    modelId: sttModelId,
     userId,
   });
 
@@ -162,7 +168,7 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       ...result.result,
-      model: resolvedModel.id,
+      model: sttModelId,
     },
     { headers: { "Cache-Control": "no-store" } }
   );

@@ -32,6 +32,7 @@ export async function POST() {
 
   try {
     const res = await cancelUserComputerSession({
+      ownerScope: "agent",
       reason: "stop_button",
       userId: session.userId,
     });

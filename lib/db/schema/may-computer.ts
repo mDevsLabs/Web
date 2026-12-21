@@ -19,6 +19,7 @@ import {
   MAY_COMPUTER_INCIDENT_KINDS,
   MAY_COMPUTER_INCIDENT_STATUSES,
   MAY_COMPUTER_JOURNAL_STEP_TYPES,
+  MAY_COMPUTER_OWNER_SCOPES,
   MAY_COMPUTER_QUEUE_STATUSES,
   MAY_COMPUTER_SCAN_STATUSES,
   MAY_COMPUTER_SESSION_STATUSES,
@@ -139,6 +140,7 @@ export const mayComputerSession = pgTable(
     })
       .notNull()
       .default("none"),
+    chatId: uuid("chatId"),
     containerName: varchar("containerName", { length: 120 }),
     controlChangedAt: timestamp("controlChangedAt", { withTimezone: true }),
     controlOwner: varchar("controlOwner", {
@@ -162,6 +164,12 @@ export const mayComputerSession = pgTable(
       .notNull()
       .defaultNow(),
     lastScreenAt: timestamp("lastScreenAt", { withTimezone: true }),
+    ownerScope: varchar("ownerScope", {
+      enum: MAY_COMPUTER_OWNER_SCOPES,
+      length: 32,
+    })
+      .notNull()
+      .default("may"),
     runId: uuid("runId"),
     startedAt: timestamp("startedAt", { withTimezone: true }),
     status: varchar("status", {
@@ -186,6 +194,9 @@ export const mayComputerSession = pgTable(
       table.status,
       table.lastActivityAt
     ),
+    userScopeStatusIdx: index(
+      "MayComputerSession_userId_ownerScope_status_idx"
+    ).on(table.userId, table.ownerScope, table.status),
     userStatusIdx: index("MayComputerSession_userId_status_idx").on(
       table.userId,
       table.status

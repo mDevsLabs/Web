@@ -56,6 +56,8 @@ function getYouApiKeys(): string[] {
     getEnv("YOU_API_KEY_1"),
     getEnv("YOU_API_KEY_2"),
     getEnv("YOU_API_KEY_3"),
+    getEnv("YOU_API_KEY_4"),
+    getEnv("YOU_API_KEY_5"),
     getEnv("YDC_API_KEY"),
   ];
 

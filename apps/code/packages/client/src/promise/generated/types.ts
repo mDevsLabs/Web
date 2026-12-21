@@ -96,6 +96,8 @@ export type PluginFeatures = { server?: true; tui?: true; rpc?: true; gui?: true
 
 export type PluginState = { status: "active" } | { status: "failed"; error: string; ref?: string }
 
+export type PluginGuiFile = { path: string; content: string }
+
 export type PluginInfo = { id?: PluginID; source: PluginSource; features: PluginFeatures; state: PluginState }
 
 export type PluginGuiBundle = {
@@ -103,6 +105,8 @@ export type PluginGuiBundle = {
   manifest: string
   revision: string
   options: { [x: string]: JsonValue }
+  files?: Array<PluginGuiFile>
+  filesError?: string
 }
 
 export type SessionID = string
@@ -3871,6 +3875,8 @@ export type PluginListOutput = { location: LocationPublicRef; data: Array<Plugin
 export type PluginGuiInput = {
   readonly location?: { readonly directory?: string | undefined } | undefined
   readonly id: string
+  readonly include?: "files" | undefined
+  readonly revision?: string | undefined
 }
 
 export type PluginGuiOutput = { location: LocationPublicRef; data: PluginGuiBundle }

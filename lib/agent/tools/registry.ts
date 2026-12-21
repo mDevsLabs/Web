@@ -2,6 +2,10 @@ import "server-only";
 
 import { AGENT_TOOL_CATALOG } from "@/lib/agent/tools/catalog";
 import { toRegisteredTool } from "@/lib/agent/tools/define-tool";
+import {
+  getAccountUsageAgentTool,
+  getUsageStatsAgentTool,
+} from "@/lib/agent/tools/internal/account-stats";
 import { askUserTool } from "@/lib/agent/tools/internal/ask-user";
 import { attachToProjectTool } from "@/lib/agent/tools/internal/attach-to-project";
 import { calculatorTool } from "@/lib/agent/tools/internal/calculator";
@@ -28,6 +32,12 @@ import { fetchRssTool } from "@/lib/agent/tools/internal/fetch-rss";
 import { generateAudioTool } from "@/lib/agent/tools/internal/generate-audio";
 import { generateImageTool } from "@/lib/agent/tools/internal/generate-image";
 import { manageMemoryTool } from "@/lib/agent/tools/internal/manage-memory";
+import {
+  quizzlyCreateQuizAgentTool,
+  quizzlyProfileAgentTool,
+  quizzlyQuestsAgentTool,
+  quizzlyStatsAgentTool,
+} from "@/lib/agent/tools/internal/quizzly";
 import { readFileTool } from "@/lib/agent/tools/internal/read-file";
 import { readUrlTool } from "@/lib/agent/tools/internal/read-url";
 import { searchWebTool } from "@/lib/agent/tools/internal/search-web";
@@ -35,6 +45,23 @@ import { searchWorkspaceTool } from "@/lib/agent/tools/internal/search-workspace
 import { suggestFollowupsTool } from "@/lib/agent/tools/internal/suggest-followups";
 import { tasksTool } from "@/lib/agent/tools/internal/tasks";
 import { textStatsTool } from "@/lib/agent/tools/internal/text-stats";
+import {
+  vibeAnalyticsAgentTool,
+  vibeCreatePostAgentTool,
+  vibeInteractAgentTool,
+  vibeSearchAgentTool,
+  vibeSendMessageAgentTool,
+  vibeStatsAgentTool,
+} from "@/lib/agent/tools/internal/vibe";
+import {
+  listAgentsAgentTool,
+  listNotificationsAgentTool,
+  listPlanningAgentTool,
+  listSearchAlertsAgentTool,
+  listSkillsAgentTool,
+  managePlanningAgentTool,
+  manageSearchAlertsAgentTool,
+} from "@/lib/agent/tools/internal/workspace-extras";
 import type { AgentTool, RegisteredAgentTool } from "@/lib/agent/types";
 
 // Registre centralisé des outils Agent. Ajouter une capacité se limite à
@@ -87,6 +114,25 @@ export function registerBuiltinAgentTools(): void {
   registerAgentTool(generateImageTool);
   registerAgentTool(generateAudioTool);
   registerAgentTool(manageMemoryTool);
+  registerAgentTool(getAccountUsageAgentTool);
+  registerAgentTool(getUsageStatsAgentTool);
+  registerAgentTool(quizzlyProfileAgentTool);
+  registerAgentTool(quizzlyStatsAgentTool);
+  registerAgentTool(quizzlyQuestsAgentTool);
+  registerAgentTool(quizzlyCreateQuizAgentTool);
+  registerAgentTool(vibeStatsAgentTool);
+  registerAgentTool(vibeAnalyticsAgentTool);
+  registerAgentTool(vibeSearchAgentTool);
+  registerAgentTool(vibeCreatePostAgentTool);
+  registerAgentTool(vibeSendMessageAgentTool);
+  registerAgentTool(vibeInteractAgentTool);
+  registerAgentTool(listNotificationsAgentTool);
+  registerAgentTool(listAgentsAgentTool);
+  registerAgentTool(listSkillsAgentTool);
+  registerAgentTool(listPlanningAgentTool);
+  registerAgentTool(managePlanningAgentTool);
+  registerAgentTool(listSearchAlertsAgentTool);
+  registerAgentTool(manageSearchAlertsAgentTool);
 }
 
 export function getRegisteredAgentTool(
