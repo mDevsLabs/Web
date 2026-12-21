@@ -141,7 +141,7 @@ describe("cli mai-extensions helpers", () => {
       integration: {
         ...oauthItem.integration!,
         accountCount: 0,
-        accountLabel: undefined,
+        accountLabel: null,
         connected: false,
       },
     }
