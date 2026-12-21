@@ -134,20 +134,14 @@ export function resolveMaiMcpServerMatch(
 export function isWebOnlyOauthPlugin(item: MaiPluginCatalogItem): boolean {
   const integration = item.integration
   if (!integration) return false
-  return (
-    integration.webOnlyAuth === true ||
-    integration.authMode === "oauth" ||
-    integration.authMode === "github_app"
-  )
+  return integration.webOnlyAuth === true || integration.authMode === "oauth" || integration.authMode === "github_app"
 }
 
 export function formatMaiPluginsTable(snapshot: MaiPluginsSnapshot): string {
   const catalogRows = snapshot.catalog.map((item) => {
     const status = item.installed ? (item.enabled ? "Activé ✓" : "Désactivé ○") : "Disponible"
     const countSuffix =
-      item.integration && (item.integration.accountCount ?? 0) > 1
-        ? ` (${item.integration.accountCount} comptes)`
-        : ""
+      item.integration && (item.integration.accountCount ?? 0) > 1 ? ` (${item.integration.accountCount} comptes)` : ""
     const auth = item.integration
       ? item.integration.connected
         ? `Connecté${countSuffix} (${item.integration.accountLabel ?? item.integration.label})`
