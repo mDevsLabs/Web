@@ -9,7 +9,7 @@ import {
   hasHiddenPathSegment,
   isSecretEnvFile,
   isSensitiveBlockedPath,
-} from "@/lib/code/path-policy";
+} from "@/lib/code/path-policy-pure";
 import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
 import { relaySignedDeviceRequest } from "@/lib/code/remote-relay";
 

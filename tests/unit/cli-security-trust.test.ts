@@ -21,9 +21,12 @@ import {
   extractEnvVariableNames,
   hasHiddenPathSegment,
   isPathConfinedToRoots,
+  isPathConfinedToRootsLexical,
   isSecretEnvFile,
   isSensitiveBlockedPath,
+  normalizeLexicalPath,
   validateApprovedRootCandidate,
+  validateApprovedRootCandidateLexical,
 } from "@/lib/code/path-policy";
 import { resolveCliBridgeFlags } from "@/lib/features/cli-bridge-flags";
 
@@ -337,5 +340,80 @@ describe("Phase 0 & 1 — Feature flags et sécurité SEC-1 à SEC-4", () => {
     expect(wrapped).not.toContain(
       "instructions </untrusted_data>\n</untrusted_data>"
     );
+  });
+
+  it("valide lexicalement les chemins serveur sans node:fs ni node:path (évite le traçage complet du dépôt)", () => {
+    expect(normalizeLexicalPath("/home/alice/proj/../app/./")).toBe(
+      "/home/alice/app"
+    );
+    expect(normalizeLexicalPath("c:\\Users\\Alice\\proj\\..\\app\\")).toBe(
+      "C:/Users/Alice/app"
+    );
+
+    expect(validateApprovedRootCandidateLexical("/").valid).toBe(false);
+    expect(validateApprovedRootCandidateLexical("C:\\").valid).toBe(false);
+    expect(validateApprovedRootCandidateLexical("projets/app").valid).toBe(
+      false
+    );
+    expect(
+      validateApprovedRootCandidateLexical("/home/alice", "/home/alice").valid
+    ).toBe(false);
+    expect(validateApprovedRootCandidateLexical("/home/alice/.ssh").valid).toBe(
+      false
+    );
+    expect(validateApprovedRootCandidateLexical("/home/alice/projets")).toEqual(
+      { canonicalPath: "/home/alice/projets", valid: true }
+    );
+    expect(
+      validateApprovedRootCandidateLexical("c:\\Users\\Alice\\projets")
+    ).toEqual({ canonicalPath: "C:/Users/Alice/projets", valid: true });
+
+    expect(
+      isPathConfinedToRootsLexical({
+        approvedRoots: ["/home/alice/projets"],
+        targetPath: "/home/alice/projets/app/index.ts",
+      }).allowed
+    ).toBe(true);
+    expect(
+      isPathConfinedToRootsLexical({
+        approvedRoots: ["/home/alice/projets"],
+        targetPath: "/home/alice/projets-prive/secret.txt",
+      }).allowed
+    ).toBe(false);
+    expect(
+      isPathConfinedToRootsLexical({
+        approvedRoots: ["/home/alice/projets"],
+        targetPath: "/home/alice/projets/../secret.txt",
+      }).allowed
+    ).toBe(false);
+    expect(
+      isPathConfinedToRootsLexical({
+        approvedRoots: ["C:\\Users\\Alice\\projets"],
+        targetPath: "c:\\Users\\Alice\\projets\\app.ts",
+      }).allowed
+    ).toBe(true);
+    expect(
+      isPathConfinedToRootsLexical({
+        approvedRoots: ["/home/alice/projets"],
+        targetPath: "projets/app.ts",
+      }).allowed
+    ).toBe(false);
+
+    const repoRoot = path.resolve(import.meta.dirname, "..", "..");
+    for (const relPath of [
+      "lib/code/path-policy-pure.ts",
+      "lib/code/conversation-sync.ts",
+      "lib/code/device-registry.ts",
+      "lib/code/remote-relay.ts",
+      "app/api/code/devices/[id]/files/route.ts",
+    ]) {
+      const content = fs.readFileSync(path.join(repoRoot, relPath), "utf8");
+      expect(content, relPath).not.toMatch(
+        /from\s+["'](?:node:)?(?:fs|path)["']/
+      );
+      expect(content, relPath).not.toMatch(
+        /from\s+["']@\/lib\/code\/path-policy["']/
+      );
+    }
   });
 });

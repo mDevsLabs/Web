@@ -14,7 +14,7 @@ import {
 } from "@/lib/code/bridge-config";
 import { revokeCliDeviceSessions } from "@/lib/code/cli-session-service";
 import { computePublicKeyFingerprint } from "@/lib/code/device-signature";
-import { validateApprovedRootCandidate } from "@/lib/code/path-policy";
+import { validateApprovedRootCandidateLexical } from "@/lib/code/path-policy-pure";
 import {
   decryptTunnelSecret,
   encryptTunnelSecret,
@@ -678,7 +678,7 @@ export async function addOrRequestDeviceRoot(params: {
   | { ok: true; root: PublicCliDeviceRoot }
   | { ok: false; message: string; status: number }
 > {
-  const validation = validateApprovedRootCandidate(params.rawPath);
+  const validation = validateApprovedRootCandidateLexical(params.rawPath);
   if (!validation.valid || !validation.canonicalPath) {
     return {
       message: validation.reason ?? "Chemin de racine interdit.",

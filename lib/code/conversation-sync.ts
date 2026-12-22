@@ -13,7 +13,7 @@ import { recordCliRemoteAudit } from "@/lib/code/device-registry";
 import {
   isSecretEnvFile,
   isSensitiveBlockedPath,
-} from "@/lib/code/path-policy";
+} from "@/lib/code/path-policy-pure";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
   chat,

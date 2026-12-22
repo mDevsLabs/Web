@@ -8,7 +8,7 @@ import {
   recordCliRemoteAudit,
 } from "@/lib/code/device-registry";
 import { signRelayRequest } from "@/lib/code/device-signature";
-import { isPathConfinedToRoots } from "@/lib/code/path-policy";
+import { isPathConfinedToRootsLexical } from "@/lib/code/path-policy-pure";
 import { redactTunnelArtifacts } from "@/lib/code/tunnel-vault";
 
 /**
@@ -117,7 +117,7 @@ export async function relaySignedDeviceRequest<
         status: 403,
       };
     }
-    const confinement = isPathConfinedToRoots({
+    const confinement = isPathConfinedToRootsLexical({
       approvedRoots,
       targetPath: params.targetDirectory,
     });

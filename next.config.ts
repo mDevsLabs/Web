@@ -283,18 +283,28 @@ const nextConfig: NextConfig = {
   // (`path.join(process.cwd(), …)`) jusqu'à des dossiers entiers. Aucune route
   // ne lit `docs/` racine, les applications natives ni les tests à l'exécution.
   // Les clés sont comparées en « contient » par Next (collect-build-traces.js) :
-  // `/*` vise toutes les routes, `/site` toutes celles du Site (pages et
+  // `/*` vise toutes les routes, `/api/code/**` celles du pont CLI (sans
+  // assets publics ni curriculum), `/site` toutes celles du Site (pages et
   // `/api/site/**`). Le curriculum reste tracé pour les routes Quizzly, seules
   // à le lire (lib/quizzly/load.ts).
   outputFileTracingExcludes: {
     "/*": [
+      "./.freebuff/**",
       "./.github/**",
+      "./apps/blackline/**",
       "./apps/code/**",
       "./apps/desktop/**",
       "./apps/mobile/**",
+      "./apps/vibe/**",
       "./docs/**",
       "./tests/**",
       "./tools/mai-rename/**",
+    ],
+    "/api/code/**": [
+      "./content/**",
+      "./lib/quizzly/**",
+      "./public/**",
+      "./scripts/**",
     ],
     "/site": ["./lib/quizzly/curriculum/**"],
   },

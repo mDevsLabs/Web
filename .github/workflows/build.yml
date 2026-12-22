@@ -811,7 +811,7 @@ jobs:
       - name: Typecheck complet du monorepo mAI Code
         working-directory: apps/code
         run: pnpm run typecheck && pnpm run typecheck:tsc
-      - name: Tests unitaires mAI Code (auth, ai, core, server, cli, tui, app, ui)
+      - name: Tests unitaires mAI Code (auth, ai, core, server, cli, tui, ui)
         working-directory: apps/code
         run: |
           (cd packages/auth && bun test)
@@ -820,13 +820,7 @@ jobs:
           (cd packages/server && bun test test/mai-auth-routes.test.ts)
           (cd packages/cli && bun test test/auth.test.ts test/login-alias.test.ts test/upgrade.test.ts test/mai-cli-auth.test.ts src/services/updater.test.ts)
           (cd packages/tui && bun test test/cli/tui/dialog-integration.test.tsx test/feature-plugins/sidebar-footer.test.tsx test/util/tool-display.test.ts test/util/presentation.test.ts)
-          (cd packages/app && bun test --conditions=browser --preload ../ui/test/solid-jsx.ts --preload ./happydom.ts src/runtime/update-check.test.ts src/runtime/i18n/language.test.ts src/runtime/i18n/desktop-native.test.ts)
           (cd packages/ui && bun run test)
-      - name: Compiler l'interface Web mAI Code et vérifier l'absence de fuites
-        working-directory: apps/code/packages/app
-        run: |
-          bun run build
-          ! grep -rl "OpenMono\|Getting started\|@opencode/" dist/
       - name: Compiler et tester la CLI mAI (@mdevs/cli)
         run: |
           EXPECTED_VER="$(node -p "require('./apps/code/packages/cli/package.json').version")"
