@@ -8,6 +8,7 @@ import {
   getClientIp,
   guardAuthAction,
 } from "@/lib/auth/actions-guard";
+import { setLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import {
   OTP_CHALLENGE_COOKIE,
   TOTP_CHALLENGE_COOKIE,
@@ -173,6 +174,7 @@ export async function loginAction(formData: FormData): Promise<AuthResponse> {
     // formulaire attendrait un code qui ne viendra jamais).
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
       return {
         success: true,
         status: "authenticated",
@@ -253,6 +255,7 @@ export async function verifyLoginAction(
 
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
     }
     await clearOtpChallengeCookie();
 
@@ -395,6 +398,7 @@ export async function verifyRegisterAction(
 
     if (result.token) {
       await setMaiSessionToken(result.token);
+      await setLastLoginMethodCookie("email");
     }
     await clearOtpChallengeCookie();
     return { success: true, tier: result.tier };

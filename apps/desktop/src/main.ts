@@ -19,7 +19,6 @@ import {
 import { pickSessionToken } from "./session-token";
 import { parseDeepLink } from "./deep-link";
 import { notifierBureau } from "./notifications";
-import { LocalRuntimeViewController } from "./local-runtime-view";
 import { applyLinuxGpuFallback } from "./gpu-fallback";
 import { createTray, destroyTray } from "./tray";
 import { checkForUpdates } from "./updater";
@@ -999,39 +998,12 @@ function handleGetCodeStatusIpc(_event: Electron.IpcMainInvokeEvent) {
   };
 }
 
-const localRuntimeView = new LocalRuntimeViewController();
-
+// CLI-D1 / CLI-D15 : l'interface locale SolidJS du fork (`LocalRuntimeViewController`)
+// a été retirée. mAI Desktop charge mAI Web et conserve la fenêtre terminal CLI.
 ipcMain.handle("desktop:launch-mai-code", (event) => handleLaunchCodeIpc(event));
 ipcMain.handle("desktop:open-code", (event) => handleLaunchCodeIpc(event));
 ipcMain.handle("desktop:get-code-status", (event) => handleGetCodeStatusIpc(event));
-ipcMain.handle("desktop:list-local-sessions", async (event) => {
-  if (!trustedSender(event)) return [];
-  return localRuntimeView.listLocalSessions();
-});
-ipcMain.handle(
-  "desktop:open-local-session",
-  (event, opts: { mode: "agent" | "plan"; sessionId?: string }) => {
-    if (!trustedSender(event) || !mainWindow || mainWindow.isDestroyed()) {
-      return { ok: false };
-    }
-    const mode = opts?.mode === "plan" ? "plan" : "agent";
-    const ok = localRuntimeView.ensureAttached(mainWindow, {
-      mode,
-      sessionId: opts?.sessionId,
-    });
-    return { ok };
-  }
-);
-ipcMain.handle(
-  "desktop:set-local-view-bounds",
-  (event, bounds: { height: number; width: number; x: number; y: number }) => {
-    if (!trustedSender(event)) return;
-    localRuntimeView.setBounds(bounds);
-  }
-);
-ipcMain.handle("desktop:set-local-view-visible", (event, visible: boolean) => {
-  if (!trustedSender(event)) return;
-  if (!visible) {
-    localRuntimeView.hide();
-  }
-});
+ipcMain.handle("desktop:list-local-sessions", async () => []);
+ipcMain.handle("desktop:open-local-session", () => ({ ok: false }));
+ipcMain.handle("desktop:set-local-view-bounds", () => undefined);
+ipcMain.handle("desktop:set-local-view-visible", () => undefined);

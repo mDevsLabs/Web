@@ -148,7 +148,7 @@ const plugins = (config: boolean) =>
         )
       }),
     ),
-    deps: [Bus.node, Config.node, Mcp.node, Skill.node, Command.node, Location.node],
+    deps: [Bus.node, Config.node, Mcp.node, Skill.node, Command.node, Location.node, Global.node],
   })
 
 export interface Configuration {

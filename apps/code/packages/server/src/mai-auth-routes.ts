@@ -8,6 +8,7 @@ import {
   buildFallbackMcpTemplatesSnapshot,
   buildFallbackPluginsSnapshot,
   buildFallbackSkillsSnapshot,
+  buildMaiWebAuthHeaders,
   deleteMaiPersonalSkill,
   fetchMaiMcpTemplates,
   fetchMaiPlugins,
@@ -18,6 +19,7 @@ import {
   installMaiPlugin,
   installMaiSkillTemplate,
   invalidateMaiSyncCache,
+  getLocalDevicePublicIdentity,
   isMaiCodeLocalDevEnv,
   mergeSkillsSnapshotWithLocal,
   readLocalInstalledSkillTemplates,
@@ -848,6 +850,216 @@ export const layer = HttpRouter.use((router) =>
             status: usage.ok ? 200 : usage.status,
           })
         }),
+      ),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/devices",
+      guardedGet((client) =>
+        Effect.tryPromise(async () => {
+          const token = activeTokenForClient(client)
+          const identity = getLocalDevicePublicIdentity()
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              {
+                ok: false,
+                code: "auth_required",
+                currentFingerprint: identity.fingerprint,
+                hostname: os.hostname(),
+                devices: [],
+                limit: 5,
+                message: "Connectez-vous à votre compte mAI (/login ou « mai login ») pour voir vos appareils.",
+              },
+              { status: 401 },
+            )
+          }
+          const res = await client.fetcher(`${client.baseUrl}/devices`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+            signal: AbortSignal.timeout(12_000),
+          })
+          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+          return HttpServerResponse.jsonUnsafe(
+            {
+              ok: res.ok,
+              ...payload,
+              currentFingerprint: identity.fingerprint,
+              hostname: os.hostname(),
+            },
+            { status: res.ok ? 200 : res.status },
+          )
+        }).pipe(
+          Effect.catch((error) =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  message:
+                    error instanceof Error ? error.message : "Impossible de joindre le registre d'appareils mAI.",
+                },
+                { status: 502 },
+              ),
+            ),
+          ),
+        ),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/devices/roots",
+      guarded((client, body) =>
+        Effect.tryPromise(async () => {
+          const token = activeTokenForClient(client)
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Connexion mAI requise pour autoriser un dossier." },
+              { status: 401 },
+            )
+          }
+          const deviceId = readString(body, "deviceId").trim()
+          const targetPath = readString(body, "path").trim()
+          if (!deviceId || !targetPath) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Identifiant d'appareil et chemin requis." },
+              { status: 400 },
+            )
+          }
+          const res = await client.fetcher(`${client.baseUrl}/devices/${encodeURIComponent(deviceId)}/roots`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({ path: targetPath, validatedLocally: true }),
+            signal: AbortSignal.timeout(12_000),
+          })
+          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+          return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
+        }).pipe(
+          Effect.catch((error) =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                { ok: false, message: error instanceof Error ? error.message : "Impossible d'ajouter cette racine." },
+                { status: 502 },
+              ),
+            ),
+          ),
+        ),
+      ),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/conversations",
+      guardedGet((client) =>
+        Effect.tryPromise(async () => {
+          const token = activeTokenForClient(client)
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              {
+                ok: false,
+                code: "auth_required",
+                conversations: [],
+                message: "Connectez-vous à votre compte mAI pour consulter vos conversations synchronisées.",
+              },
+              { status: 401 },
+            )
+          }
+          const res = await client.fetcher(`${client.baseUrl}/conversations?limit=15`, {
+            headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+            signal: AbortSignal.timeout(12_000),
+          })
+          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+          return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
+        }).pipe(
+          Effect.catch((error) =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  message:
+                    error instanceof Error ? error.message : "Impossible de récupérer les conversations synchronisées.",
+                },
+                { status: 502 },
+              ),
+            ),
+          ),
+        ),
+      ),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/may/thread",
+      guardedGet((client) =>
+        Effect.tryPromise(async () => {
+          const token = activeTokenForClient(client)
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, code: "auth_required", message: "Connectez-vous à votre compte mAI pour accéder à May." },
+              { status: 401 },
+            )
+          }
+          const webOrigin = client.baseUrl.replace(/\/api\/code\/?$/, "")
+          const res = await client.fetcher(`${webOrigin}/api/may/thread?limit=20`, {
+            headers: buildMaiWebAuthHeaders(token, { Accept: "application/json" }),
+            signal: AbortSignal.timeout(12_000),
+          })
+          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+          return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
+        }).pipe(
+          Effect.catch((error) =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                { ok: false, message: error instanceof Error ? error.message : "Impossible de charger le fil May." },
+                { status: 502 },
+              ),
+            ),
+          ),
+        ),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/may/messages",
+      guarded((client, body) =>
+        Effect.tryPromise(async () => {
+          const token = activeTokenForClient(client)
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, code: "auth_required", message: "Connectez-vous à votre compte mAI pour écrire à May." },
+              { status: 401 },
+            )
+          }
+          const text = readString(body, "text").trim()
+          if (!text) {
+            return HttpServerResponse.jsonUnsafe({ ok: false, message: "Message vide." }, { status: 400 })
+          }
+          const webOrigin = client.baseUrl.replace(/\/api\/code\/?$/, "")
+          const res = await client.fetcher(`${webOrigin}/api/may/messages`, {
+            method: "POST",
+            headers: buildMaiWebAuthHeaders(token, {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            }),
+            body: JSON.stringify({ text }),
+            signal: AbortSignal.timeout(30_000),
+          })
+          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+          return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
+        }).pipe(
+          Effect.catch((error) =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                { ok: false, message: error instanceof Error ? error.message : "Échec de l'envoi à May." },
+                { status: 502 },
+              ),
+            ),
+          ),
+        ),
       ),
     )
 

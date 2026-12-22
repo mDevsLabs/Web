@@ -412,8 +412,10 @@ export function applyMetroPortalDiscard(
     }
     const cutKey = `metro-cut-v2-${(hash >>> 0).toString(16)}`;
     mat.userData = { ...mat.userData, __metroPortalApplied: true };
-    mat.onBeforeCompile = (shader, renderer) => {
-      prevCompile?.(shader, renderer);
+    mat.onBeforeCompile = function (this: T.Material, shader, renderer) {
+      if (typeof prevCompile === 'function') {
+        prevCompile.call(this, shader, renderer);
+      }
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vMetroCutPos;')
         .replace(
@@ -436,8 +438,9 @@ vMetroCutPos = (modelMatrix * metroCutWorldPos).xyz;`
         );
     };
     // Chaîne la clé existante (ex. `biome-terrain-pbr-v1`) avec le hash des découpes.
-    mat.customProgramCacheKey = () => {
-      const prev = typeof prevKeyFn === 'function' ? prevKeyFn() : '';
+    // `customProgramCacheKey` de Three.js lit `this.onBeforeCompile` : préserver le receveur `this`.
+    mat.customProgramCacheKey = function (this: T.Material) {
+      const prev = typeof prevKeyFn === 'function' ? prevKeyFn.call(this) : '';
       return prev ? `${prev}|${cutKey}` : cutKey;
     };
     mat.needsUpdate = true;

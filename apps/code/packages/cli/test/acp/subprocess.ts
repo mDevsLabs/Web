@@ -1,4 +1,5 @@
 import type { InitializeResponse, NewSessionResponse } from "@agentclientprotocol/sdk"
+import { writeStoredMaiSession } from "@mdevs/mai-auth"
 import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
@@ -57,7 +58,37 @@ export async function createAcpFixture(
     hostname: "127.0.0.1",
     port: 0,
     async fetch(request) {
-      if (request.method !== "POST" || new URL(request.url).pathname !== "/v1/chat/completions") {
+      const pathname = new URL(request.url).pathname
+      if (request.method === "GET" && pathname === "/api/code/v1/models") {
+        return Response.json({
+          data: [
+            {
+              id: "test-model",
+              name: "Test Model",
+              ownedBy: "mai",
+              maxContext: 100_000,
+              maxOutput: 10_000,
+              reasoning: true,
+              toolcall: true,
+              vision: true,
+            },
+            {
+              id: "second-model",
+              name: "Second Test Model",
+              ownedBy: "mai",
+              maxContext: 100_000,
+              maxOutput: 10_000,
+              reasoning: true,
+              toolcall: true,
+              vision: true,
+            },
+          ],
+        })
+      }
+      if (
+        request.method !== "POST" ||
+        (pathname !== "/v1/chat/completions" && pathname !== "/api/code/v1/chat/completions")
+      ) {
         return new Response("Not found", { status: 404 })
       }
       const body: unknown = await request.json().catch(() => undefined)
@@ -69,7 +100,26 @@ export async function createAcpFixture(
       })
     },
   })
-  await Bun.write(path.join(config, "mai.json"), JSON.stringify(verifierConfig(`http://127.0.0.1:${llm.port}/v1`)))
+  const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")
+  const payload = Buffer.from(
+    JSON.stringify({
+      sub: "acp-test",
+      email: "acp@mai.fr",
+      tier: "pro",
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    }),
+  ).toString("base64url")
+  const sessionEnv = isolatedEnv(root)
+  writeStoredMaiSession(
+    {
+      token: `${header}.${payload}.sig`,
+      email: "acp@mai.fr",
+      tier: "pro",
+      updatedAt: new Date().toISOString(),
+    },
+    { env: sessionEnv },
+  )
+  await Bun.write(path.join(config, "mai.json"), JSON.stringify({ update: "disable", model: "mai/test-model" }))
   await Bun.write(models, "{}")
 
   const processes = new Set<AcpProcess>()
@@ -81,9 +131,11 @@ export async function createAcpFixture(
       const acp = spawnAcp({
         env: isolatedEnv(root, {
           USERPROFILE: root,
+          MAI_CODE_API_BASE: `http://127.0.0.1:${llm.port}/api/code`,
           MAI_CODE_CONFIG: undefined,
           MAI_CODE_CONFIG_CONTENT: undefined,
           MAI_CODE_DISABLE_AUTOUPDATE: "true",
+          MAI_CODE_DISABLE_MODELS_FETCH: "0",
           MAI_CODE_MODELS_PATH: models,
           // The scripted model calls read and shell directly, which full_codemode moves inside execute.
           MAI_CODE_FLAGS: "-full_codemode",
@@ -166,37 +218,6 @@ export function toolCallStream(id: string, name: string, input: unknown) {
   return new Response(`${chunks.map((chunk) => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n`, {
     headers: { "content-type": "text/event-stream" },
   })
-}
-
-function verifierConfig(llmUrl: string) {
-  const model = {
-    capabilities: { tools: true, input: ["text", "image"], output: ["text"] },
-    cost: { input: 0, output: 0 },
-    limit: { context: 100_000, output: 10_000 },
-  }
-  return {
-    update: "disable",
-    model: "mai/test-model",
-    providers: {
-      mai: {
-        name: "mAI Test",
-        package: "aisdk:@ai-sdk/openai-compatible",
-        settings: { apiKey: "test-key", baseURL: llmUrl },
-        models: {
-          "test-model": {
-            ...model,
-            name: "Test Model",
-            variants: [{ id: "low" }, { id: "high" }],
-          },
-          "second-model": {
-            ...model,
-            name: "Second Test Model",
-            variants: [{ id: "medium" }, { id: "max" }],
-          },
-        },
-      },
-    },
-  }
 }
 
 function spawnAcp(input: { readonly env: Record<string, string | undefined> }): AcpProcess {

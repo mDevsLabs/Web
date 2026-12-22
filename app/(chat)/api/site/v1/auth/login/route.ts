@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { applyLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import { loginUser } from "@/lib/auth/server-auth";
 import { setMaiSessionToken } from "@/lib/auth/session";
 import { getClientIp } from "@/lib/net/client-ip";
@@ -76,6 +77,9 @@ export async function POST(request: NextRequest): Promise<Response> {
       { headers: { "Cache-Control": "no-store" } }
     );
     setAuthChallengeCookies(response, result);
+    if (result.token) {
+      applyLastLoginMethodCookie(response, "email");
+    }
     return response;
   } catch (error) {
     logError("POST /api/site/v1/auth/login", error);

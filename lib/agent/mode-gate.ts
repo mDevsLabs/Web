@@ -22,8 +22,8 @@ export type ChatExperience =
 
 export type ChatExperienceInput = {
   agentEnabled: boolean;
-  /** Sur mAI Desktop, Agent et Plan locaux sont ouverts dès le forfait Free (Q7).
-   *  May ne bénéficie d'AUCUNE exception Desktop Free. */
+  /** Conservé pour compatibilité des appelants : sur Web comme sur Desktop,
+   *  le forfait Free n'a droit qu'au mode Chat (Agent, Plan et May bloqués). */
   isDesktop?: boolean;
   /** Feature flag May pour le compte courant (null = non encore chargé). */
   mayEnabled?: boolean | null;
@@ -43,13 +43,7 @@ export function isTierKnownFree(tier: string | null | undefined): boolean {
 export function resolveChatExperience(
   input: ChatExperienceInput
 ): ChatExperience {
-  const {
-    agentEnabled,
-    isDesktop = false,
-    mayEnabled = null,
-    mode,
-    tier,
-  } = input;
+  const { agentEnabled, mayEnabled = null, mode, tier } = input;
 
   // Mode demandé par l'utilisateur, borné aux valeurs connues. Un stockage
   // corrompu retombe sur « chat » sans jamais lever.
@@ -75,17 +69,16 @@ export function resolveChatExperience(
     return { reason: "disabled", status: "blocked" };
   }
 
-  // Mode Plan : ouvert dès le forfait Free (Cloud et Desktop Local), strictement
-  // en lecture seule côté serveur.
+  // Le forfait Free n'a droit qu'au mode Chat : Agent et Plan exigent Plus,
+  // Pro ou Max sur toutes les surfaces (Web et Desktop).
+  if (isTierKnownFree(tier)) {
+    return { reason: "plan", status: "blocked" };
+  }
+
   if (requestedMode === "plan") {
     return { status: "plan" };
   }
 
-  // mode === "agent" : sur Desktop, le runtime local est ouvert dès Free (avec
-  // modèles gratuits et quota serveur) ; sur Web Cloud, Agent reste payant.
-  if (!isDesktop && isTierKnownFree(tier)) {
-    return { reason: "plan", status: "blocked" };
-  }
   return { status: "agent" };
 }
 

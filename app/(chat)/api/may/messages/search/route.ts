@@ -7,7 +7,7 @@ import { getMayChat, searchMayMessages } from "@/lib/may/thread";
  * Recherche plein texte et trigramme strictement bornée au fil May du compte.
  */
 export async function GET(request: Request) {
-  const access = await requireMayAccess({ allowFrozenRead: true });
+  const access = await requireMayAccess({ allowFrozenRead: true, request });
   if (!access.allowed) {
     return access.response;
   }

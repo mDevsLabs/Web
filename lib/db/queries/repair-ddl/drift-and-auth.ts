@@ -108,6 +108,7 @@ export async function ensureCoreAndAuthTables(
     "secret" text NOT NULL,
     "verified" boolean DEFAULT false NOT NULL,
     "backup_codes" text[] DEFAULT '{}' NOT NULL,
+    "last_used_step" bigint,
     "created_at" timestamp DEFAULT now() NOT NULL,
     "verified_at" timestamp
   )`);

@@ -105,6 +105,12 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
       Flag.optional,
     ),
     prompt: Flag.String("prompt").pipe(Flag.withAlias("p"), Flag.withDescription("Invite initiale"), Flag.optional),
+    agent: Flag.Boolean("agent").pipe(Flag.withDescription("Lancer mAI en mode Agent"), Flag.withDefault(false)),
+    plan: Flag.Boolean("plan").pipe(
+      Flag.withDescription("Lancer mAI en mode Plan (lecture seule)"),
+      Flag.withDefault(false),
+    ),
+    chat: Flag.Boolean("chat").pipe(Flag.withDescription("Lancer mAI en mode Chat"), Flag.withDefault(false)),
   },
   commands: [
     Spec.make("upgrade", {
@@ -577,46 +583,97 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
         ),
       },
     }),
-    Spec.make("mini", {
-      description: "Démarrer l’interface interactive minimale",
-      globalFlags: ServerFlags,
+    Spec.make("may", {
+      hidden: true,
+      description: "Discuter avec May sur votre fil unique cloud (aucun accès aux fichiers locaux)",
       params: {
-        continue: Flag.Boolean("continue").pipe(
-          Flag.withAlias("c"),
-          Flag.withDescription("Poursuivre la dernière session"),
+        message: Argument.String("message").pipe(
+          Argument.withDescription("Message optionnel à envoyer directement à May"),
+          Argument.optional,
+        ),
+        fichier: Flag.String("fichier").pipe(
+          Flag.withAlias("f"),
+          Flag.withDescription("Pièce jointe explicite à envoyer à May (répétable, .env interdit)"),
+          Flag.atMost(10),
+        ),
+      },
+    }),
+    Spec.make("appareils", {
+      description: "Gérer les appareils enregistrés sur votre compte mAI (5 maximum)",
+      params: {
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | statut | renommer | disponibilité | révoquer"),
+          Argument.withDefault("liste"),
+        ),
+        target: Argument.String("cible").pipe(
+          Argument.withDescription("Identifiant d’appareil ou mode de disponibilité"),
+          Argument.optional,
+        ),
+        value: Argument.String("valeur").pipe(
+          Argument.withDescription("Nouveau nom ou mode (service | cli)"),
+          Argument.optional,
+        ),
+        format: OutputFormatFlag,
+      },
+    }),
+    Spec.make("dossiers", {
+      description: "Gérer les dossiers (racines autorisées) accessibles à distance sur cet appareil",
+      params: {
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | ajouter | valider | retirer"),
+          Argument.withDefault("liste"),
+        ),
+        target: Argument.String("chemin-ou-id").pipe(
+          Argument.withDescription("Chemin local à autoriser ou identifiant de racine"),
+          Argument.optional,
+        ),
+        format: OutputFormatFlag,
+      },
+    }),
+    Spec.make("conversations", {
+      description: "Lister, créer, consulter ou supprimer vos conversations synchronisées Web ↔ CLI",
+      params: {
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | créer | historique | reprendre | supprimer"),
+          Argument.withDefault("liste"),
+        ),
+        id: Argument.String("id").pipe(Argument.withDescription("Identifiant de conversation"), Argument.optional),
+        mode: Flag.Literals("mode", ["chat", "agent", "plan"]).pipe(
+          Flag.withDescription("Mode figé à la création (chat, agent ou plan)"),
+          Flag.optional,
+        ),
+        lieu: Flag.Literals("lieu", ["cloud", "appareil"]).pipe(
+          Flag.withDescription("Lieu d’exécution figé à la création (cloud ou appareil)"),
+          Flag.optional,
+        ),
+        dossier: Flag.String("dossier").pipe(
+          Flag.withDescription("Dossier local cible lorsque --lieu appareil est choisi"),
+          Flag.optional,
+        ),
+        titre: Flag.String("titre").pipe(Flag.withDescription("Titre initial de la conversation"), Flag.optional),
+        page: Flag.Int("page").pipe(
+          Flag.withSchema(Schema.Int.check(Schema.isGreaterThanOrEqualTo(1))),
+          Flag.withDescription("Page d’historique à afficher"),
+          Flag.optional,
+        ),
+        format: OutputFormatFlag,
+      },
+    }),
+    Spec.make("plugins", {
+      description: "Gérer les Applications et Plugins OAuth de votre compte mAI (exécutés dans le Cloud)",
+      aliases: ["applications"],
+      params: {
+        action: Argument.String("action").pipe(
+          Argument.withDescription("liste | statut | connecter | déconnecter"),
+          Argument.withDefault("liste"),
+        ),
+        id: Argument.String("id").pipe(Argument.withDescription("Identifiant du plugin"), Argument.optional),
+        oui: Flag.Boolean("oui").pipe(
+          Flag.withAlias("y"),
+          Flag.withDescription("Confirmer sans invite interactive"),
           Flag.withDefault(false),
         ),
-        session: Flag.String("session").pipe(
-          Flag.withAlias("s"),
-          Flag.withDescription("ID de session à reprendre ou créer si absente"),
-          Flag.optional,
-        ),
-        fork: Flag.Boolean("fork").pipe(
-          Flag.withDescription("Bifurquer la session lors de la reprise"),
-          Flag.withDefault(false),
-        ),
-        replay: Flag.Boolean("replay").pipe(
-          Flag.withDescription(
-            "Restaurer l’historique à la reprise et au redimensionnement (--no-replay pour désactiver)",
-          ),
-          Flag.optional,
-        ),
-        replayLimit: Flag.Int("replay-limit").pipe(
-          Flag.withDescription("Limiter la restauration aux N derniers messages (par défaut : 200)"),
-          Flag.optional,
-        ),
-        model: Flag.String("model").pipe(
-          Flag.withAlias("m"),
-          Flag.withDescription("Modèle à utiliser au format fournisseur/modèle"),
-          Flag.optional,
-        ),
-        agent: Flag.String("agent").pipe(Flag.withDescription("Agent à utiliser"), Flag.optional),
-        prompt: Flag.String("prompt").pipe(
-          Flag.withAlias("p"),
-          Flag.withDescription("Invite à envoyer"),
-          Flag.optional,
-        ),
-        demo: Flag.Boolean("demo").pipe(Flag.withDefault(false), Flag.withHidden),
+        format: OutputFormatFlag,
       },
     }),
     Spec.make("run", {
@@ -817,23 +874,6 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           },
         }),
       ],
-    }),
-    Spec.make("serve", {
-      description: "Démarrer le serveur API v2 et web",
-      params: {
-        hostname: Flag.String("hostname").pipe(Flag.optional),
-        port: Flag.Int("port").pipe(
-          Flag.withSchema(Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 65_535 }))),
-          Flag.optional,
-        ),
-        cors: Flag.String("cors").pipe(
-          Flag.withSchema(Schema.NonEmptyString),
-          Flag.withDescription("Origine CORS supplémentaire autorisée (répétable)"),
-          Flag.atLeast(0),
-        ),
-        service: Flag.Boolean("service").pipe(Flag.withDefault(false)),
-        stdio: Flag.Boolean("stdio").pipe(Flag.withDefault(false)),
-      },
     }),
     Spec.make("dev", {
       description: "Outils du Mode Dev : pull upstream, conflits et commandes sauvegardées",

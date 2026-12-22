@@ -1,6 +1,6 @@
 import "server-only";
 
-import { generateText } from "ai";
+import { streamText } from "ai";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
@@ -25,13 +25,14 @@ export type GeneratedPlanAngle = {
  */
 export async function generateInitialResearchPlan(params: {
   config: DeepResearchDepthConfig;
+  onReasoningDelta?: (delta: string) => void;
   query: string;
   sessionToken?: string | null;
   userId: string;
 }): Promise<{ angles: GeneratedPlanAngle[]; tokensUsed: number }> {
   const modelId = await getInternalModelId("research_planner");
   try {
-    const result = await generateText({
+    const stream = streamText({
       abortSignal: AbortSignal.timeout(25_000),
       maxOutputTokens: 1200,
       model: getLanguageModel(modelId, {
@@ -43,8 +44,18 @@ export async function generateInitialResearchPlan(params: {
         "Tu es un planificateur de recherche francophone rigoureux. Décompose le sujet en angles complémentaires, concrets et vérifiables (définitions/contexte, données récentes, comparatifs/alternatives, risques/limites). N'utilise aucun nom de modèle ni de fournisseur. Retourne uniquement un JSON valide.",
     });
 
-    const tokensUsed = result.usage?.totalTokens ?? 0;
-    const raw = result.text
+    let fullText = "";
+    for await (const part of stream.fullStream) {
+      if (part.type === "reasoning-delta" && part.text) {
+        params.onReasoningDelta?.(part.text);
+      } else if (part.type === "text-delta" && part.text) {
+        fullText += part.text;
+      }
+    }
+
+    const usage = await Promise.resolve(stream.usage).catch(() => null);
+    const tokensUsed = usage?.totalTokens ?? 0;
+    const raw = fullText
       .trim()
       .replace(/^```json\s*/i, "")
       .replace(/```$/, "");

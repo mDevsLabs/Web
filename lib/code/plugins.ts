@@ -26,8 +26,16 @@ export type CodePluginIntegrationMeta = {
   fields: readonly TokenFieldSpec[];
   helpUrl: string;
   label: string;
+  modePermissions: {
+    agent: "read_and_approved_write";
+    chat: "read_only";
+    may: "configured_categories";
+    plan: "read_only";
+  };
+  needsReconnect: boolean;
   placeholder: string;
   providerId: string;
+  scopes: string[];
   webOnlyAuth: boolean;
   webUrl: string;
 };
@@ -118,8 +126,20 @@ export async function buildCodePluginsSnapshot(
               fields: descriptor.token.fields ?? [],
               helpUrl: descriptor.token.helpUrl,
               label: descriptor.label,
+              modePermissions: {
+                agent: "read_and_approved_write",
+                chat: "read_only",
+                may: "configured_categories",
+                plan: "read_only",
+              },
+              needsReconnect: Boolean(connection?.needsReconnect),
               placeholder: descriptor.token.placeholder,
               providerId: descriptor.id,
+              scopes: Array.isArray(connection?.scopes)
+                ? connection.scopes.filter(
+                    (s): s is string => typeof s === "string"
+                  )
+                : [],
               webOnlyAuth:
                 descriptor.authMode === "oauth" ||
                 descriptor.authMode === "github_app",

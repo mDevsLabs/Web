@@ -13,10 +13,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import {
-  planGuardResponse,
-  requireAuthenticatedTier,
-} from "@/lib/auth/plan-guard";
+import { planGuardResponse, requirePaidPlan } from "@/lib/auth/plan-guard";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import { enforceChatRateLimit, reserveWeeklyTokenQuota } from "@/lib/chat/auth";
 import { buildMemoryContext, joinMemoryBlocks } from "@/lib/chat/memory";
@@ -43,7 +40,7 @@ const planRequestSchema = z.object({
 /**
  * POST /api/plan — Runtime Cloud du mode Plan (strictement lecture seule).
  *
- * - Ouvert dès le forfait Free (modèles gratuits + quota hebdomadaire partagé).
+ * - Réservé aux forfaits Plus, Pro et Max (quota hebdomadaire partagé).
  * - Mode fixe par conversation : refuse de lancer Plan sur un fil `chat` ou `agent`.
  * - N'expose côté serveur que des outils strictement `read` (aucune écriture,
  *   aucun média, aucune exécution de code).
@@ -54,7 +51,7 @@ export async function POST(request: Request) {
     return refused;
   }
 
-  const guard = await requireAuthenticatedTier();
+  const guard = await requirePaidPlan("plus");
   if (!guard.allowed) {
     return planGuardResponse(guard) as Response;
   }

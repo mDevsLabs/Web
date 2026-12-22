@@ -1,12 +1,13 @@
 /// <reference types="vite/client" />
 import { createComponent, createSignal, ErrorBoundary, onCleanup, Show, type JSX } from "solid-js"
 import { $$component, $$refresh, type Registry } from "solid-refresh/dist/solid-refresh.mjs"
-import type { ErrorOverlay } from "./error-overlay"
 import { host } from "@mdevs/cli/vite-host"
 
-let overlay: typeof ErrorOverlay
+type ErrorOverlayComponent = (props: { component: string; error: unknown; onClose: () => void }) => JSX.Element
+
+let overlay: ErrorOverlayComponent
 const [activeError, setActiveError] = createSignal<symbol>()
-export function configureErrorOverlay(component: typeof ErrorOverlay) {
+export function configureErrorOverlay(component: ErrorOverlayComponent) {
   overlay = component
 }
 

@@ -34,6 +34,8 @@ export type ConnectorOAuthProviderSpec = {
   id: string;
   /** Permet le consentement incrémental Google (`include_granted_scopes`). */
   incrementalScopes?: boolean;
+  /** Flux d'installation Marketplace/Intégration (ex. Vercel `/integrations/<slug>/new`). */
+  integrationInstallFlow?: boolean;
   /** Paramètres additionnels spécifiques au fournisseur (ex. `access_type=offline`). */
   extraAuthParams?: Record<string, string>;
   tokenAuthMethod: "body" | "basic";
@@ -198,19 +200,26 @@ export async function buildConnectorAuthorizationUrl(params: {
   });
 
   const url = new URL(params.spec.authorizeUrl);
-  url.searchParams.set("client_id", params.spec.clientId);
-  url.searchParams.set("redirect_uri", redirectUri);
-  url.searchParams.set("response_type", "code");
-  url.searchParams.set("state", state);
-  if (params.scopes.length > 0) {
-    url.searchParams.set("scope", params.scopes.join(" "));
-  }
-  if (params.spec.incrementalScopes) {
-    url.searchParams.set("include_granted_scopes", "true");
-  }
-  if (pkce) {
-    url.searchParams.set("code_challenge", pkce.codeChallenge);
-    url.searchParams.set("code_challenge_method", pkce.codeChallengeMethod);
+  if (params.spec.integrationInstallFlow) {
+    // Les intégrations Marketplace Vercel (`/integrations/<slug>/new`) gèrent
+    // les permissions et l'URL de retour depuis la console Vercel et ne
+    // prennent que `state`.
+    url.searchParams.set("state", state);
+  } else {
+    url.searchParams.set("client_id", params.spec.clientId);
+    url.searchParams.set("redirect_uri", redirectUri);
+    url.searchParams.set("response_type", "code");
+    url.searchParams.set("state", state);
+    if (params.scopes.length > 0) {
+      url.searchParams.set("scope", params.scopes.join(" "));
+    }
+    if (params.spec.incrementalScopes) {
+      url.searchParams.set("include_granted_scopes", "true");
+    }
+    if (pkce) {
+      url.searchParams.set("code_challenge", pkce.codeChallenge);
+      url.searchParams.set("code_challenge_method", pkce.codeChallengeMethod);
+    }
   }
   for (const [k, v] of Object.entries(params.spec.extraAuthParams ?? {})) {
     url.searchParams.set(k, v);
@@ -286,6 +295,11 @@ export async function exchangeConnectorOAuthCode(params: {
     timeoutMs: 12_000,
   });
   if (!response.ok) {
+    // Journalisation diagnostique sans aucun secret ni code d'autorisation.
+    const safeError = response.error.split("?")[0]?.slice(0, 120) ?? "";
+    console.warn(
+      `[oauth] Échec échange token ${params.spec.id} (HTTP ${response.status ?? "inconnu"}${safeError ? `, error=${safeError}` : ""})`
+    );
     return null;
   }
 

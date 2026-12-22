@@ -46,7 +46,6 @@ export const SLASH_COMMAND_ALIASES: Readonly<Record<string, readonly string[]>> 
   open: ["projects", "project", "projet", "projets", "ouvrir", "dossier"],
   models: ["model", "modele", "modeles", "llm", "ia"],
   model: ["models", "modele", "modeles", "llm", "ia"],
-  chat: ["discussion", "discuter", "parler"],
   agent: ["agents", "assistant", "bots"],
   agents: ["agent", "assistant", "bots"],
   usage: ["quota", "quotas", "conso", "consommation", "limites", "budget", "credits"],
@@ -78,6 +77,9 @@ export const SLASH_COMMAND_ALIASES: Readonly<Record<string, readonly string[]>> 
   editor: ["editeur", "vim", "nano"],
   cd: ["dir", "dossier"],
   secret: ["secrets", "cle", "cles"],
+  appareils: ["devices", "appareil", "dossiers", "racines"],
+  execution: ["executions", "lieu", "sync"],
+  may: ["assistante", "briefing"],
 }
 
 export function getSlashAliases(name: string, extra: readonly string[] = []): readonly string[] {

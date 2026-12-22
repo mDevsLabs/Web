@@ -18,16 +18,6 @@
     "./host": "./src/host.ts",
     "./runtime": "./src/runtime.ts",
     "./tui": "./src/tui/index.ts",
-    "./gui": "./src/gui/index.ts",
-    "./gui/main": "./src/gui/main.ts",
-    "./gui/host": "./src/gui/host.ts",
-    "./gui/builtin": "./src/gui/builtin.ts",
-    "./gui/file": "./src/gui/file.ts",
-    "./gui/review": "./src/gui/review.ts",
-    "./gui/browser": "./src/gui/browser.ts",
-    "./gui/updater": "./src/gui/updater.ts",
-    "./gui/vite": "./src/gui/vite.ts",
-    "./gui/*": null,
     "./*": "./src/*.ts"
   },
   "imports": {

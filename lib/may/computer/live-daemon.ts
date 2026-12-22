@@ -12,6 +12,10 @@ import {
   type MayComputerDaemonStatus,
   type MayComputerOwnerScope,
 } from "@/lib/may/computer/constants";
+import {
+  getFallbackBrowserDaemonBase64,
+  getFallbackDaemonPath,
+} from "@/lib/may/computer/daemon-fallback";
 import type { InstaboxVmClient } from "@/lib/may/computer/instabox-client";
 import { execInUserContainer } from "@/lib/may/computer/sessions";
 import { shellQuote } from "@/lib/may/computer/shell";
@@ -160,13 +164,26 @@ export async function sendDaemonCommand(params: {
   const encoded = Buffer.from(JSON.stringify(params.payload), "utf8").toString(
     "base64"
   );
+  const fallbackDaemonPath = getFallbackDaemonPath();
+  const fallbackDaemonB64 =
+    params.startIfMissing === false ? null : getFallbackBrowserDaemonBase64();
+  const resolveDaemonSnippet = fallbackDaemonB64
+    ? [
+        `DAEMON_BIN="/opt/may-browser/daemon.mjs"`,
+        `if [ ! -f "$DAEMON_BIN" ]; then if [ -d /opt/may-browser/node_modules/playwright-core ]; then mkdir -p /tmp/may-live/runtime && chmod 700 /tmp/may-live/runtime && printf %s ${shellQuote(fallbackDaemonB64)} | base64 -d > ${shellQuote(fallbackDaemonPath)} && chmod 600 ${shellQuote(fallbackDaemonPath)} && DAEMON_BIN=${shellQuote(fallbackDaemonPath)}; else echo '{"ok":false,"daemonMissing":true}'; exit 0; fi; fi`,
+      ]
+    : [
+        `DAEMON_BIN="/opt/may-browser/daemon.mjs"`,
+        `if [ ! -f "$DAEMON_BIN" ]; then echo '{"ok":false,"daemonMissing":true}'; exit 0; fi`,
+      ];
+
   const startSnippet =
     params.startIfMissing === false
       ? `if [ ! -S ${shellQuote(paths.socketPath)} ]; then echo '{"ok":false,"daemonMissing":true}'; exit 0; fi`
       : [
-          `if [ ! -f /opt/may-browser/daemon.mjs ]; then echo '{"ok":false,"daemonMissing":true}'; exit 0; fi`,
+          ...resolveDaemonSnippet,
           `mkdir -p ${shellQuote(paths.liveDir)} && chmod 700 ${shellQuote(paths.liveDir)}`,
-          `if [ ! -S ${shellQuote(paths.socketPath)} ]; then (MAY_LIVE_DIR=${shellQuote(paths.liveDir)} nohup node /opt/may-browser/daemon.mjs >${shellQuote(paths.daemonErrPath)} 2>&1 &) ; for i in $(seq 1 60); do [ -S ${shellQuote(paths.socketPath)} ] && break; sleep 0.1; done; fi`,
+          `if [ ! -S ${shellQuote(paths.socketPath)} ]; then (MAY_LIVE_DIR=${shellQuote(paths.liveDir)} nohup node "$DAEMON_BIN" >${shellQuote(paths.daemonErrPath)} 2>&1 &) ; for i in $(seq 1 60); do [ -S ${shellQuote(paths.socketPath)} ] && break; sleep 0.1; done; fi`,
         ].join(" ; ");
 
   // Petit client socket Unix inline (aucune dépendance externe, timeout borné).
@@ -238,7 +255,7 @@ export async function readDaemonLiveMeta(params: {
 }> {
   const paths = computerLivePathsForScope(params.ownerScope ?? "may");
   const cmd = [
-    `if [ -f /opt/may-browser/daemon.mjs ]; then echo "DAEMON=1"; else echo "DAEMON=0"; fi`,
+    `if [ -f /opt/may-browser/daemon.mjs ]; then echo "DAEMON=1"; elif [ -d /opt/may-browser/node_modules/playwright-core ]; then echo "DAEMON=FALLBACK"; else echo "DAEMON=0"; fi`,
     `if [ -S ${shellQuote(paths.socketPath)} ]; then echo "SOCK=1"; else echo "SOCK=0"; fi`,
     `if [ -f ${shellQuote(paths.screenPath)} ]; then echo "SCREEN=1"; else echo "SCREEN=0"; fi`,
     `if [ -f ${shellQuote(paths.metaPath)} ]; then echo "META=$(tr -d '\\n' < ${shellQuote(paths.metaPath)})"; else echo "META="; fi`,
@@ -275,7 +292,10 @@ export async function readDaemonLiveMeta(params: {
   let daemonErr = "";
   for (const line of res.stdout.split("\n")) {
     if (line.startsWith("DAEMON=")) {
-      daemonAvailable = line.slice(7).trim() === "1";
+      const value = line.slice(7).trim();
+      daemonAvailable =
+        value === "1" ||
+        (value === "FALLBACK" && getFallbackBrowserDaemonBase64() !== null);
     } else if (line.startsWith("SOCK=")) {
       socketPresent = line.slice(5).trim() === "1";
     } else if (line.startsWith("SCREEN=")) {

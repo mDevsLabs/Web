@@ -1,5 +1,9 @@
+import { errorResponse } from "@/lib/api/error-response";
+import { isPaidTier } from "@/lib/auth/plan";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { buildCodeSyncBundle, parseCodeSyncMode } from "@/lib/code/sync";
+import { MAI_UPGRADE_URL } from "@/lib/constants";
 
 /**
  * Retourne le catalogue synchronisé des plugins, serveurs MCP et skills
@@ -10,6 +14,23 @@ export async function GET(request: Request) {
   const auth = await requireCodeBearerUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+
+  // Ce bundle alimente exclusivement les modes Agent et Plan : le forfait Free
+  // n'a droit qu'au mode Chat parmi les modes.
+  const tierResolution = await resolveEffectiveUserTier(auth.user);
+  if (!tierResolution.ok) {
+    return tierResolution.response;
+  }
+  if (!isPaidTier(tierResolution.tier)) {
+    return errorResponse("plan_required", {
+      details: {
+        requiredMinTier: "plus",
+        upgradeUrl: MAI_UPGRADE_URL,
+      },
+      message:
+        "Les modes Agent et Plan sont disponibles avec mAI Plus, Pro et Max. Votre forfait Free autorise uniquement le mode Chat.",
+    });
   }
 
   try {

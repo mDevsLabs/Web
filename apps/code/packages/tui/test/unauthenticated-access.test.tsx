@@ -242,7 +242,10 @@ test("DialogMaiAccount rejette une réponse HTML 200 sur /mai-auth/status", asyn
   await setup.waitForFrame((frame) => frame.includes("/login"), { maxPasses: 120 })
   setup.mockInput.pressEnter()
 
-  await setup.waitForFrame((frame) => frame.includes("contenu non JSON"), { maxPasses: 120 })
+  await setup.waitForFrame(
+    (frame) => frame.includes("Réponse invalide du serveur mAI local") && frame.includes("contenu non"),
+    { maxPasses: 120 },
+  )
   expect(setup.captureCharFrame()).toContain("Réessayer la vérification du compte")
   takeDraft(undefined)
 }, 45_000)

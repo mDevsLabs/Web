@@ -1,25 +1,26 @@
 "use client";
 
+import { XIcon } from "@mdevs/icons";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import useSWR from "swr";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { revalidateChatHistories } from "@/hooks/revalidate-chat-histories";
 import type { AgentMode } from "@/lib/agent/channel";
 import type { IntegrationStatus } from "@/lib/integrations/status";
 import { fetcher } from "@/lib/utils";
+import { DeepResearchChatCard } from "./deep-research-chat-card";
 import {
   type ConnectedConnectorChoice,
   DeepResearchLaunchDialog,
 } from "./deep-research-launch-dialog";
-import { DeepResearchProgressCard } from "./deep-research-progress-card";
 
 /**
- * Hôte léger combinant la fenêtre de lancement Deep Research et la vue
- * de suivi/plan modifiable, utilisable depuis Chat, Agent, Plan et May.
+ * Hôte léger pour le lancement Deep Research :
+ * - En modes Chat / Agent / Plan : ferme la fenêtre, rafraîchit l'historique
+ *   et ouvre la conversation `/chat/[id]` dédiée (aucune modale bloquante).
+ * - En mode May (sans redirection hors du fil unique) : affiche un panneau
+ *   flottant non bloquant dans le coin inférieur droit.
  */
 export function DeepResearchDialogHost({
   chatId,
@@ -34,7 +35,8 @@ export function DeepResearchDialogHost({
   onOpenChange: (open: boolean) => void;
   open: boolean;
 }) {
-  const [activeJobId, setActiveJobId] = useState<string | null>(null);
+  const router = useRouter();
+  const [floatingJobId, setFloatingJobId] = useState<string | null>(null);
   const { data } = useSWR<{ integrations: IntegrationStatus[] }>(
     open ? "/api/integration" : null,
     fetcher
@@ -54,7 +56,13 @@ export function DeepResearchDialogHost({
               ? "Notion"
               : item.provider === "vercel"
                 ? "Vercel"
-                : item.provider,
+                : item.provider === "canva"
+                  ? "Canva"
+                  : item.provider === "cloudflare"
+                    ? "Cloudflare"
+                    : item.provider === "discord"
+                      ? "Discord"
+                      : item.provider,
     }));
 
   return (
@@ -64,26 +72,35 @@ export function DeepResearchDialogHost({
         connectedConnectors={connectedConnectors}
         initialQuery={initialQuery}
         mode={mode}
-        onLaunched={(jobId) => setActiveJobId(jobId)}
+        onLaunched={(jobId, targetChatId) => {
+          if (targetChatId) {
+            void revalidateChatHistories();
+            router.push(`/chat/${targetChatId}`);
+            return;
+          }
+          setFloatingJobId(jobId);
+        }}
         onOpenChange={onOpenChange}
         open={open}
       />
 
-      <Dialog
-        onOpenChange={(next) => {
-          if (!next) setActiveJobId(null);
-        }}
-        open={Boolean(activeJobId)}
-      >
-        <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Suivi de la recherche approfondie</DialogTitle>
-          </DialogHeader>
-          {activeJobId ? (
-            <DeepResearchProgressCard jobId={activeJobId} />
-          ) : null}
-        </DialogContent>
-      </Dialog>
+      {floatingJobId ? (
+        <div className="fixed right-4 bottom-4 z-40 max-h-[75vh] w-[min(calc(100vw-2rem),460px)] overflow-y-auto rounded-2xl shadow-[var(--shadow-float)]">
+          <div className="relative">
+            <Button
+              aria-label="Fermer le suivi de recherche"
+              className="absolute top-3 right-3 z-10 size-7"
+              onClick={() => setFloatingJobId(null)}
+              size="icon"
+              type="button"
+              variant="ghost"
+            >
+              <XIcon className="size-4" />
+            </Button>
+            <DeepResearchChatCard jobId={floatingJobId} />
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

@@ -31,6 +31,7 @@ import { ApplicationsTab } from "@/components/settings/applications-tab";
 import { ComputerTab } from "@/components/settings/computer-tab";
 import { ConfigurationSection } from "@/components/settings/configuration-client";
 import { DataTab } from "@/components/settings/data-tab";
+import { DevicesTab } from "@/components/settings/devices-tab";
 import { FormsTab } from "@/components/settings/forms-tab";
 import { MayTab } from "@/components/settings/may-tab";
 import { MemoryCard } from "@/components/settings/memory-card";
@@ -54,6 +55,7 @@ type SettingsTab =
   | "computer"
   | "configuration"
   | "data"
+  | "devices"
   | "forms"
   | "may"
   | "memory"
@@ -78,6 +80,7 @@ const SETTINGS_GROUPS: {
     label: "Compte",
     tabs: [
       { icon: UserIcon, id: "profile", label: "Mon Profil" },
+      { icon: MonitorIcon, id: "devices", label: "Appareils" },
       { icon: ZapIcon, id: "usage", label: "Consommation & Forfait" },
       { icon: BellIcon, id: "notifications", label: "Notifications" },
     ],
@@ -244,6 +247,8 @@ function SettingsPageInner() {
           { id: "profile-avatar", label: "Photo de profil" },
           { id: "profile-form", label: "Informations personnelles" },
           { id: "profile-security", label: "Sécurité & mot de passe" },
+          { id: "profile-linked-accounts", label: "Comptes liés" },
+          { id: "profile-totp", label: "Double authentification" },
         ];
       case "agent":
         return [
@@ -497,6 +502,10 @@ function SettingsPageInner() {
           ) : activeTab === "configuration" ? (
             <div className="py-6 max-w-4xl">
               <ConfigurationSection />
+            </div>
+          ) : activeTab === "devices" ? (
+            <div className="py-6 max-w-4xl">
+              <DevicesTab />
             </div>
           ) : activeTab === "data" ? (
             <div className="py-6 max-w-4xl">

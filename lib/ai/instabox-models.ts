@@ -14,6 +14,7 @@ import {
 import type { ChatModel } from "@/lib/ai/models";
 import type { StoredModel } from "@/lib/ai/openrouter-models";
 import { effectiveModel, isPublicChatModel } from "@/lib/ai/openrouter-models";
+import { getRedisClient } from "@/lib/cache/redis-client";
 import { maiModelsList } from "@/lib/site/mai-models";
 
 /**
@@ -31,6 +32,57 @@ import { maiModelsList } from "@/lib/site/mai-models";
 export const INSTABOX_CATALOG_TTL_MS = 120_000;
 const INSTABOX_ERROR_BACKOFF_MS = [60_000, 300_000, 900_000] as const;
 const INSTABOX_FETCH_TIMEOUT_MS = 5000;
+const INSTABOX_DOWN_REDIS_KEY = "ai:instabox:models-down";
+
+async function readSharedInstaboxDownUntil(): Promise<number> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return 0;
+  }
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return 0;
+    }
+    const raw = await redis.get(INSTABOX_DOWN_REDIS_KEY).catch(() => null);
+    const parsed = raw ? Number(raw) : 0;
+    return Number.isFinite(parsed) ? parsed : 0;
+  } catch {
+    return 0;
+  }
+}
+
+async function writeSharedInstaboxDown(cooldownMs: number): Promise<void> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return;
+  }
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return;
+    }
+    const until = Date.now() + cooldownMs;
+    await redis.set(INSTABOX_DOWN_REDIS_KEY, String(until), {
+      EX: Math.max(1, Math.ceil(cooldownMs / 1000)),
+    });
+  } catch {
+    // Repli mémoire silencieux.
+  }
+}
+
+async function clearSharedInstaboxDown(): Promise<void> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return;
+  }
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return;
+    }
+    await redis.del(INSTABOX_DOWN_REDIS_KEY);
+  } catch {
+    // Repli mémoire silencieux.
+  }
+}
 
 export type InstaboxRawModel = {
   id: string;
@@ -105,6 +157,13 @@ export async function fetchLiveInstaboxModels(options?: {
   if (!options?.forceRefresh && failedUntil > now) {
     return cachedList?.models ?? null;
   }
+  if (!options?.forceRefresh && !options?.client) {
+    const sharedUntil = await readSharedInstaboxDownUntil();
+    if (sharedUntil > now) {
+      failedUntil = sharedUntil;
+      return cachedList?.models ?? null;
+    }
+  }
 
   if (!options?.forceRefresh && inFlightList) {
     return inFlightList;
@@ -139,8 +198,13 @@ export async function fetchLiveInstaboxModels(options?: {
         });
       }
 
+      const recovered = consecutiveFailures > 0;
       failedUntil = 0;
       consecutiveFailures = 0;
+      void clearSharedInstaboxDown();
+      if (recovered) {
+        console.info("[instabox] Connexion GET /v1/models rétablie.");
+      }
       cachedList = {
         expiresAt: Date.now() + INSTABOX_CATALOG_TTL_MS,
         models,
@@ -155,14 +219,17 @@ export async function fetchLiveInstaboxModels(options?: {
         INSTABOX_ERROR_BACKOFF_MS.length - 1
       );
       const cooldownMs = INSTABOX_ERROR_BACKOFF_MS[backoffIndex];
-      const shouldLog = consecutiveFailures === 0 || failedUntil <= Date.now();
+      // Journaliser une seule fois lors du passage en panne pour ne pas saturer
+      // les logs à chaque fin de backoff tant que l'endpoint reste injoignable.
+      const shouldLog = consecutiveFailures === 0;
       consecutiveFailures += 1;
       failedUntil = Date.now() + cooldownMs;
+      void writeSharedInstaboxDown(cooldownMs);
       if (shouldLog) {
         console.warn(
           `[instabox] Impossible de lire GET /v1/models : ${
             error instanceof Error ? error.message : String(error)
-          } (pause ${Math.round(cooldownMs / 1000)} s)`
+          } (pause ${Math.round(cooldownMs / 1000)} s, prochaines alertes masquées jusqu'au rétablissement)`
         );
       }
       return cachedList?.models ?? null;

@@ -504,6 +504,18 @@ export const chat = pgTable(
     mode: varchar("mode", { enum: ["chat", "agent", "plan", "may"] })
       .notNull()
       .default("chat"),
+    // Lieu d'exécution figé à la création (CLI-D7) : Cloud ou Appareil local.
+    executionTarget: varchar("executionTarget", {
+      enum: ["cloud", "device"],
+      length: 16,
+    })
+      .notNull()
+      .default("cloud"),
+    executionDeviceId: uuid("executionDeviceId"),
+    executionDirectory: text("executionDirectory"),
+    executionRootId: uuid("executionRootId"),
+    cliSessionId: text("cliSessionId"),
+    syncSeq: integer("syncSeq").notNull().default(0),
     // Filiation Plan → Agent : lorsqu'un plan est exécuté, la nouvelle
     // conversation Agent pointe vers le fil Plan d'origine.
     parentChatId: uuid("parentChatId"),
@@ -872,6 +884,7 @@ export type TokenBlacklist = InferSelectModel<typeof tokenBlacklist>;
 export const userTotp = pgTable("user_totp", {
   backupCodes: text("backup_codes").array().notNull().default([]),
   createdAt: timestamp("created_at").notNull().defaultNow(),
+  lastUsedStep: bigint("last_used_step", { mode: "number" }),
   secret: text("secret").notNull(),
   userId: text("user_id").primaryKey().notNull(),
   verified: boolean("verified").notNull().default(false),

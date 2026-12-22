@@ -153,6 +153,11 @@ const nextConfig: NextConfig = {
       "sonner",
     ],
     prefetchInlining: true,
+    // CSP par hachage (Subresource Integrity) compatible avec le pré-rendu
+    // statique (`cacheComponents: true`) sans `'unsafe-inline'`.
+    sri: {
+      algorithm: "sha256",
+    },
     // Aucun cache .next restauré en CI ; option locale pour les disques contraints.
     turbopackFileSystemCacheForBuild:
       process.env.GITHUB_ACTIONS !== "true" &&
@@ -299,6 +304,11 @@ const nextConfig: NextConfig = {
   // Sans ces entrées, un build tracé (standalone) les oublierait et les
   // pages seraient vides. Les clés sont triées : Biome l'exige.
   outputFileTracingIncludes: {
+    "/api/agent": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/may/computer/input": ["./scripts/may-computer/browser-daemon.mjs"],
+    "/api/may/computer/live": ["./scripts/may-computer/browser-daemon.mjs"],
     "/api/site/search": ["./content/site-docs/**/*"],
     "/changelog": ["./CHANGELOG.md"],
     "/site": ["./content/site-docs/news/**"],

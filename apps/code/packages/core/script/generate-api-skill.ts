@@ -102,7 +102,7 @@ const SHOWN = [
 ]
 
 const INDEX_HEADER = [
-  "# MaiCode HTTP API",
+  "# mAICLI HTTP API",
   "",
   'Call any endpoint below from Code Mode with `fetch("mai-code:///api/...")`. Each group\'s file lists its parameters, bodies and responses.',
   "",
@@ -217,6 +217,7 @@ function renderGroup(name: string, endpoints: ReadonlyArray<Endpoint>, schemas: 
       ...(parameters.length > 0
         ? [
             "Parameters:",
+            "",
             ...parameters.map((parameter) =>
               item(parameter.name, parameter.required ?? false, format(parameter.schema), describe(parameter, schemas)),
             ),
@@ -226,6 +227,7 @@ function renderGroup(name: string, endpoints: ReadonlyArray<Endpoint>, schemas: 
       ...(fields.length > 0
         ? [
             "Body:",
+            "",
             ...fields.map(([field, schema]) =>
               item(field, required.has(field), format(schema), describe({ schema }, schemas)),
             ),

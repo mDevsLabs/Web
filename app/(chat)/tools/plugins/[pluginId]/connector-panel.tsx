@@ -11,7 +11,7 @@ import {
   ShieldCheckIcon,
   UnlinkIcon,
 } from "@mdevs/icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { ConnectedAccountsList } from "@/components/plugins/connected-accounts-list";
@@ -94,10 +94,38 @@ export function ConnectorPanel({
       ? connection.enabledServices
       : selectedServices;
 
-  const isRateLimited = Boolean(
-    connection?.rateLimitedUntil &&
-      new Date(connection.rateLimitedUntil).getTime() > Date.now()
+  const [isRateLimited, setIsRateLimited] = useState(false);
+
+  useEffect(() => {
+    const until = connection?.rateLimitedUntil;
+    if (!until) {
+      setIsRateLimited(false);
+      return;
+    }
+    const targetMs = new Date(until).getTime();
+    const update = () => setIsRateLimited(targetMs > Date.now());
+    update();
+    const delay = targetMs - Date.now();
+    if (delay <= 0) {
+      return;
+    }
+    const timer = window.setTimeout(update, Math.min(delay + 250, 60_000));
+    return () => window.clearTimeout(timer);
+  }, [connection?.rateLimitedUntil]);
+
+  const supportsOAuth = Boolean(
+    connection?.supportsOAuth ??
+      (definition
+        ? definition.authModes.includes("oauth") ||
+          definition.authModes.includes("github_app")
+        : false)
   );
+  const supportsToken = Boolean(
+    connector.token &&
+      (connection?.fallbackTokenAvailable ??
+        (definition ? definition.authModes.includes("token") : true))
+  );
+  const oauthReady = Boolean(connection?.oauthConfigured);
 
   const handleOAuthConnect = (extraServices?: string[], alias?: string) => {
     const params = new URLSearchParams();
@@ -390,6 +418,16 @@ export function ConnectorPanel({
               Connecté
             </span>
           )
+        ) : isIntegrationLoading ? (
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+            <Loader2Icon className="size-3 animate-spin" />
+            Vérification…
+          </span>
+        ) : integrationError ? (
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-destructive/10 px-2.5 py-1 text-[11px] font-medium text-destructive">
+            <AlertTriangleIcon className="size-3" />
+            Indisponible
+          </span>
         ) : (
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
             Non connecté
@@ -643,32 +681,43 @@ export function ConnectorPanel({
       ) : connection?.vaultConfigured ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            {connection.oauthConfigured ? (
+            {supportsOAuth ? (
               <Button
+                disabled={!oauthReady}
                 onClick={() => handleOAuthConnect(effectiveServices)}
                 size="sm"
+                title={
+                  oauthReady
+                    ? `Connecter ${connector.label} via OAuth`
+                    : `OAuth ${connector.label} en attente de configuration sur cette instance`
+                }
                 type="button"
               >
                 <IntegrationLogo className="size-4" descriptor={connector} />
                 Connecter avec {connector.label}
               </Button>
             ) : null}
-            {connector.token && !isTokenFormOpen ? (
+            {supportsToken && !isTokenFormOpen ? (
               <Button
                 onClick={() => setIsTokenFormOpen(true)}
                 size="sm"
                 type="button"
-                variant={connection.oauthConfigured ? "outline" : "default"}
+                variant={supportsOAuth ? "outline" : "default"}
               >
                 <KeyRoundIcon className="size-4" />
-                {connection.oauthConfigured
+                {supportsOAuth
                   ? "Utiliser un jeton personnel"
                   : "Enregistrer un jeton"}
               </Button>
             ) : null}
           </div>
 
-          {!connection.oauthConfigured && definition?.oauthFallbackNoteFr ? (
+          {supportsOAuth && !oauthReady ? (
+            <p className="text-xs text-muted-foreground">
+              {definition?.oauthFallbackNoteFr ??
+                `La connexion OAuth ${connector.label} n'est pas encore activée sur cette instance.`}
+            </p>
+          ) : !oauthReady && definition?.oauthFallbackNoteFr ? (
             <p className="text-xs text-muted-foreground">
               {definition.oauthFallbackNoteFr}
             </p>

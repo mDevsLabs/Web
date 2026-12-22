@@ -11,9 +11,11 @@ import {
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import type { MaiUser } from "@/lib/auth/session";
 import { resolveEffectiveUserTier } from "@/lib/chat/auth";
+import { extractBearerToken } from "@/lib/code/auth-bearer";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 import { dbReady } from "@/lib/db/queries/connection";
 import { maySettings } from "@/lib/db/schema";
+import { getCliBridgeFlags } from "@/lib/features/cli-bridge-flags";
 import type { MayLifecycleState } from "@/lib/may/contracts";
 import { evaluateMayFeatureFlag } from "@/lib/may/feature-flag";
 
@@ -55,8 +57,20 @@ export async function requireMayAccess(options?: {
   allowFrozenRead?: boolean;
   /** Ignore la vérification de flag uniquement pour les lectures de statut/export gelé. */
   bypassFlagWhenFrozen?: boolean;
+  /** Requête HTTP optionnelle pour accepter un jeton Bearer CLI (`mai may`). */
+  request?: Request;
 }): Promise<MayAccessResult> {
-  const session = await requireUser();
+  const bearer = options?.request ? extractBearerToken(options.request) : null;
+  if (bearer && !getCliBridgeFlags()["cli.may"]) {
+    return {
+      allowed: false,
+      response: errorResponse("access_denied", {
+        message: "L'accès à May depuis le CLI est actuellement désactivé.",
+        status: 403,
+      }),
+    };
+  }
+  const session = bearer ? await requireUser(bearer) : await requireUser();
   if (!session) {
     return { allowed: false, response: unauthorizedResponse() };
   }

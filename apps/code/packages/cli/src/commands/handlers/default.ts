@@ -1,3 +1,4 @@
+import { getMaiCodeApiBase } from "@mdevs/mai-auth"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Global } from "@mdevs/mai-util/global"
 import { Commands } from "../commands"
@@ -7,6 +8,7 @@ import { Context, Effect, FileSystem, Option, Queue, Schedule, Semaphore } from 
 import { CliError } from "effect/cli"
 import { ServerConnection } from "../../services/server-connection"
 import { ServiceConfig } from "../../services/service-config"
+import { flushOfflineSyncQueue } from "../../services/sync-queue"
 import { Updater, buildCliRestartSpec, schedulePendingCliRestart } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
 import { Npm } from "@mdevs/mai-util/npm"
@@ -16,26 +18,57 @@ import { Service } from "@mdevs/mai-client/effect/service"
 import { MaiCode } from "@mdevs/mai-client/promise"
 import { findSession } from "../../session-target"
 import { errorMessage } from "../../util/error"
+import { resolveActiveCliSession } from "./auth/mai-cli-client"
+import { triggerDailyMayBriefingIfDue } from "../../repl/interactive-repl"
 
 export default Runtime.handler(Commands, (input) =>
   Effect.gen(function* () {
+    const requestedModes = [
+      input.agent ? ("build" as const) : null,
+      input.plan ? ("plan" as const) : null,
+      input.chat ? ("chat" as const) : null,
+    ].filter((mode): mode is "build" | "plan" | "chat" => mode !== null)
+    if (requestedModes.length > 1) {
+      return yield* new CliError.ShowHelp({
+        commandPath: [Commands.name],
+        errors: [
+          new CliError.ValidationError({
+            message: "Les options --agent, --plan et --chat ne peuvent pas être combinées.",
+          }),
+        ],
+      })
+    }
+    const requestedAgent = requestedModes[0]
     const requestedDirectory = Option.getOrUndefined(input.directory)
     const requestedServer = Option.getOrUndefined(input.server)
+    let initialPrompt = Option.getOrUndefined(input.prompt)
     if (requestedDirectory !== undefined) {
       const isDirectory = yield* FileSystem.FileSystem.pipe(
         Effect.flatMap((fileSystem) => fileSystem.stat(requestedDirectory)),
         Effect.map((info) => info.type === "Directory"),
         Effect.orElseSucceed(() => false),
       )
-      // `mai login` reads as a mistyped command more often than a directory, so answer with help, not ENOENT.
-      if (!isDirectory)
+      if (isDirectory) {
+        process.chdir(requestedDirectory)
+      } else if (!initialPrompt && /\s/.test(requestedDirectory.trim())) {
+        // CLI-D18 : `mai "fais ceci"` transmet le prompt direct à l'interface CLI.
+        initialPrompt = requestedDirectory.trim()
+      } else {
+        // `mai logn` ressemble davantage à une commande mal orthographiée qu'à un dossier.
         return yield* new CliError.ShowHelp({
           commandPath: [Commands.name],
           errors: [
             new CliError.ValidationError({ message: `Aucun dossier ni commande nommé « ${requestedDirectory} »` }),
           ],
         })
-      process.chdir(requestedDirectory)
+      }
+    }
+    const activeSession = resolveActiveCliSession(process.env)
+    if (activeSession?.token) {
+      const apiBase = getMaiCodeApiBase(process.env)
+      // Rattrapage silencieux de la file de synchronisation et briefing May du jour (non bloquants).
+      void flushOfflineSyncQueue({ apiBase, token: activeSession.token }).catch(() => undefined)
+      void triggerDailyMayBriefingIfDue({ silent: true, token: activeSession.token }).catch(() => undefined)
     }
     const preflight = UpdatePreflight.make()
     yield* Effect.addFinalizer(() => Effect.promise(() => preflight.close()))
@@ -137,10 +170,11 @@ export default Runtime.handler(Commands, (input) =>
           : undefined,
       },
       args: {
+        agent: requestedAgent,
         continue: input.continue,
         sessionID: sessionExists ? session : undefined,
         newSessionID: sessionExists ? undefined : session,
-        prompt: Option.getOrUndefined(input.prompt),
+        prompt: initialPrompt,
         auto: input.auto || input.yolo || input.dangerouslySkipPermissions,
       },
       config: {

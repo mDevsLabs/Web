@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { updateMessage } from "@/lib/db/queries/chats";
 import { dbReady } from "@/lib/db/queries/connection";
 import { deepResearchJob } from "@/lib/db/schema";
 import { runDeepResearchStep } from "@/lib/research/runner";
@@ -68,10 +69,42 @@ export async function DELETE(
         eq(deepResearchJob.userId, session.userId)
       )
     )
-    .returning({ id: deepResearchJob.id });
+    .returning({
+      chatId: deepResearchJob.chatId,
+      depth: deepResearchJob.depth,
+      documentId: deepResearchJob.documentId,
+      id: deepResearchJob.id,
+      mode: deepResearchJob.mode,
+      progress: deepResearchJob.progress,
+      query: deepResearchJob.query,
+    });
 
   if (updated.length === 0) {
     return errorResponse("not_found", { message: "Recherche introuvable." });
+  }
+  const row = updated[0];
+  const assistantMessageId =
+    typeof row.progress?.assistantMessageId === "string"
+      ? row.progress.assistantMessageId
+      : null;
+  if (row.chatId && assistantMessageId && row.mode !== "may") {
+    await updateMessage({
+      chatId: row.chatId,
+      id: assistantMessageId,
+      parts: [
+        {
+          data: {
+            depth: row.depth,
+            documentId: row.documentId ?? null,
+            jobId: row.id,
+            query: row.query,
+            status: "cancelled",
+          },
+          type: "data-deep-research",
+        },
+      ] as never,
+      userId: session.userId,
+    }).catch(() => {});
   }
   return Response.json({ cancelled: true, ok: true });
 }

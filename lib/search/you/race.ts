@@ -1,14 +1,18 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
+import { getRedisClient } from "@/lib/cache/redis-client";
 
 /**
  * Durée de mise en pause d'un couple `(hash(clé), endpoint)` après une erreur
  * d'authentification ou de crédit (`401`, `402`, `403`). Évite de marteler
  * plusieurs endpoints en parallèle et de saturer les logs avant le repli.
+ * La pause est également répliquée dans Redis afin d'être partagée entre
+ * instances serverless (évite de retenter une clé épuisée à chaque cold start).
  */
 export const YOU_AUTH_COOLDOWN_MS = 15 * 60_000;
 const YOU_AUTH_COOLDOWN_STATUSES = new Set([401, 402, 403]);
+const YOU_COOLDOWN_REDIS_PREFIX = "search:you:cooldown:";
 const youKeyCooldowns = new Map<string, number>();
 
 function hashYouKeyPrefix(key: string): string {
@@ -17,6 +21,66 @@ function hashYouKeyPrefix(key: string): string {
 
 function cooldownKeyFor(key: string, endpoint: string): string {
   return `${hashYouKeyPrefix(key)}|${endpoint}`;
+}
+
+function redisCooldownKeyFor(id: string): string {
+  return `${YOU_COOLDOWN_REDIS_PREFIX}${id}`;
+}
+
+async function persistYouCooldownInRedis(
+  id: string,
+  untilMs: number
+): Promise<void> {
+  if (!process.env.REDIS_URL?.trim()) {
+    return;
+  }
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return;
+    }
+    const ttlSeconds = Math.max(1, Math.ceil((untilMs - Date.now()) / 1000));
+    await redis.set(redisCooldownKeyFor(id), String(untilMs), {
+      EX: ttlSeconds,
+    });
+  } catch {
+    // Repli mémoire silencieux.
+  }
+}
+
+/**
+ * Hydrate le cache mémoire local des pauses `401`/`402`/`403` depuis Redis
+ * pour éviter qu'un cold start ne relance immédiatement une clé épuisée.
+ */
+export async function syncYouKeyCooldownsFromRedis(
+  keys: readonly string[],
+  endpoint: string,
+  now = Date.now()
+): Promise<void> {
+  if (keys.length === 0 || !process.env.REDIS_URL?.trim()) {
+    return;
+  }
+  try {
+    const redis = await getRedisClient();
+    if (!redis?.isReady) {
+      return;
+    }
+    await Promise.all(
+      keys.map(async (key) => {
+        const id = cooldownKeyFor(key, endpoint);
+        if ((youKeyCooldowns.get(id) ?? 0) > now) {
+          return;
+        }
+        const raw = await redis.get(redisCooldownKeyFor(id)).catch(() => null);
+        const until = raw ? Number(raw) : 0;
+        if (Number.isFinite(until) && until > now) {
+          youKeyCooldowns.set(id, until);
+        }
+      })
+    );
+  } catch {
+    // Repli mémoire silencieux.
+  }
 }
 
 export function isYouKeyCoolingDown(
@@ -50,7 +114,9 @@ export function recordYouHttpError(params: {
   if (YOU_AUTH_COOLDOWN_STATUSES.has(status)) {
     const id = cooldownKeyFor(key, endpoint);
     const alreadyCooling = (youKeyCooldowns.get(id) ?? 0) > now;
-    youKeyCooldowns.set(id, now + YOU_AUTH_COOLDOWN_MS);
+    const untilMs = now + YOU_AUTH_COOLDOWN_MS;
+    youKeyCooldowns.set(id, untilMs);
+    void persistYouCooldownInRedis(id, untilMs);
     if (!alreadyCooling) {
       console.warn(
         `[mAI-Search] You.com ${endpoint} -> HTTP ${status} (clé mise en pause 15 min)`
@@ -143,13 +209,17 @@ export function recordYouAttemptFailure(params: {
   const { error, label, raceSignal, timeoutSignal } = params;
   if (raceSignal?.aborted && raceSignal.reason === YOU_RACE_CANCELLED_REASON) {
     youRaceTelemetry.raceCancelled += 1;
-    console.info(
-      JSON.stringify({
-        event: "you_search_attempt",
-        outcome: "race_cancelled",
-        target: label,
-      })
-    );
+    // Journalisation opt-in uniquement : les annulations de course perdue sont
+    // nominales et saturaient les logs lors des recherches approfondies.
+    if (process.env.MAI_DEBUG_SEARCH === "1") {
+      console.info(
+        JSON.stringify({
+          event: "you_search_attempt",
+          outcome: "race_cancelled",
+          target: label,
+        })
+      );
+    }
     return;
   }
   if (isTimeoutError(error, timeoutSignal)) {

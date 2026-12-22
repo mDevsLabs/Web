@@ -110,8 +110,8 @@ export function AgentModeProvider({
     }
     preferenceLoadedRef.current = true;
     // La base l'emporte sur le cache local, sauf si elle dit « chat » alors
-    // que le cache dit « agent » : c'est le cas d'un compte qui perd l'accès,
-    // où appliquer « agent » afficherait un écran que le gate refusera.
+    // que le cache dit « agent » ou « plan » : c'est le cas d'un compte qui
+    // perd l'accès, où appliquer ces modes afficherait un écran refusé par le gate.
     if (
       isAgentMode(preference.defaultMode) &&
       preference.defaultMode !== "may"
@@ -131,7 +131,7 @@ export function AgentModeProvider({
     }
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (!isAgentMode(stored) || stored === "agent") {
+      if (!isAgentMode(stored) || stored === "agent" || stored === "plan") {
         setModeState("chat");
         if (typeof document !== "undefined") {
           document.cookie = `${AGENT_MODE_COOKIE_NAME}=chat; path=/; max-age=${AGENT_MODE_COOKIE_MAX_AGE}`;
@@ -148,7 +148,12 @@ export function AgentModeProvider({
   const { data } = useSWR<{ mode?: string; runs?: AgentRunRecord[] }>(
     chatId ? apiEndpoints.agentRunsForChat(chatId) : null,
     fetcher,
-    { dedupingInterval: 30_000, revalidateOnFocus: false }
+    {
+      dedupingInterval: 30_000,
+      revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
+    }
   );
 
   useEffect(() => {
@@ -182,14 +187,16 @@ export function AgentModeProvider({
     } catch {
       // Sans stockage, le choix ne survit pas au rechargement : sans gravité.
     }
-    // Écriture opportuniste : l'affichage est déjà à jour, la base suit derrière.
-    // Un échec n'a rien à signaler — l'utilisateur a ce qu'il a demandé, et le
-    // gate interdit de toute façon d'utiliser un mode interdit.
-    fetch(apiEndpoints.agentMode(), {
-      body: JSON.stringify({ defaultMode: next }),
-      headers: { "Content-Type": "application/json" },
-      method: "PATCH",
-    }).catch(() => {});
+    // Écriture opportuniste uniquement pour les modes d'accueil persistés
+    // (« chat » / « agent ») afin d'éviter un PATCH inutile lorsque l'utilisateur
+    // sélectionne « plan ».
+    if (next === "chat" || next === "agent") {
+      fetch(apiEndpoints.agentMode(), {
+        body: JSON.stringify({ defaultMode: next }),
+        headers: { "Content-Type": "application/json" },
+        method: "PATCH",
+      }).catch(() => {});
+    }
   }, []);
 
   const value = useMemo<AgentModeContextValue>(

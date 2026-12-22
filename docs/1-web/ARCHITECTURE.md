@@ -63,7 +63,7 @@ L'application Next.js gère :
 
 - **Quatre modes de travail unifiés** : **Chat** (`lib/chat/stream.ts`), **Agent** (`lib/agent/runtime.ts`), **Plan** (`app/(chat)/api/plan/route.ts`, strictement lecture seule côté serveur via `lib/plan/read-only-policy.ts`) et **May** (`lib/may/`, assistante continue réservée aux forfaits payants avec ordinateur cloud et contrôle live). Le mode d'une conversation (`Chat.mode`) est fixe ; le bouton « Exécuter ce plan dans Agent » crée une conversation enfant liée (`Chat.parentChatId`) avec le plan Markdown structuré injecté.
 - **Deux runtimes distincts** :
-  - **Web — Cloud Runtime** : exécution sans VM ni conteneur distant pour Chat/Agent/Plan, uniquement via APIs externes, outils natifs, MCP distants et apps `mAI Tools` (plus Pyodide navigateur en Chat et Agent Cloud, exclu en Plan). Agent Cloud exige un forfait payant (`Plus+`), Plan Cloud est ouvert dès `Free`.
+  - **Web — Cloud Runtime** : exécution sans VM ni conteneur distant pour Chat/Agent/Plan, uniquement via APIs externes, outils natifs, MCP distants et apps `mAI Tools` (plus Pyodide navigateur en Chat et Agent Cloud, exclu en Plan). Agent et Plan exigent un forfait payant (`Plus+`) ; seul le mode `Chat` est ouvert au forfait `Free`.
   - **Desktop — Local Runtime** : enveloppe Electron (`apps/desktop`) permettant l'exécution locale sous quota hebdomadaire partagé (`weekly_usage`).
 - **Espaces principaux** : `mAI`, `Vibe`, `BlackWorld` (route `/blackline`), `Quizzly`, plus l'accès dédié **Tools** (`/tools`) et le lien discret vers le **Site** officiel (`/site`). `mAI Code` et `mAI CLI` ne sont plus présents dans le panneau des applications Web.
 

@@ -3,6 +3,7 @@ import "server-only";
 import { and, eq, isNull } from "drizzle-orm";
 import { revokeGitHubInstallationCache } from "@/lib/connectors/github/app-auth";
 import { purgeUserConnectorIndex } from "@/lib/connectors/index/store";
+import { getConnectorDefinition } from "@/lib/connectors/registry";
 import { dbReady } from "@/lib/db/queries/connection";
 import { maiAppSessionApproval } from "@/lib/db/schema";
 import { resolveAccount } from "@/lib/integrations/account";
@@ -65,7 +66,11 @@ export async function connectIntegrationWithToken(params: {
       ok: false,
     };
   }
-  if (descriptor.authMode !== "token") {
+  const definition = getConnectorDefinition(descriptor.id);
+  const allowsToken = definition
+    ? definition.authModes.includes("token")
+    : descriptor.authMode === "token";
+  if (!allowsToken) {
     return {
       code: "invalid_request",
       message: `${descriptor.label} se connecte par consentement OAuth, pas par jeton.`,

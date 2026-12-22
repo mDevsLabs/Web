@@ -46,7 +46,7 @@ export function DeepResearchLaunchDialog({
   connectedConnectors?: ConnectedConnectorChoice[];
   initialQuery?: string;
   mode?: AgentMode;
-  onLaunched?: (jobId: string) => void;
+  onLaunched?: (jobId: string, chatId?: string | null) => void;
   onOpenChange: (open: boolean) => void;
   open: boolean;
 }) {
@@ -101,6 +101,7 @@ export function DeepResearchLaunchDialog({
         method: "POST",
       });
       const payload = (await res.json().catch(() => ({}))) as {
+        chatId?: string | null;
         id?: string;
         message?: string;
       };
@@ -108,9 +109,13 @@ export function DeepResearchLaunchDialog({
         toast.error(payload.message ?? "Impossible de démarrer la recherche.");
         return;
       }
-      toast.success("Recherche approfondie lancée en arrière-plan.");
+      toast.success(
+        payload.chatId
+          ? "Recherche approfondie ouverte dans une conversation."
+          : "Recherche approfondie lancée en arrière-plan."
+      );
       onOpenChange(false);
-      onLaunched?.(payload.id);
+      onLaunched?.(payload.id, payload.chatId ?? null);
     } finally {
       setSubmitting(false);
     }

@@ -6,21 +6,6 @@
   "importedAt": "2026-12-21T08:37:37.264Z",
   "mapping": "tools/mai-rename/mapping.json",
   "denylist": "tools/mai-rename/denylist.json",
-  "preservePrefixes": [
-    "packages/app/",
-    "packages/gui-plugins/",
-    "packages/patchmark/",
-    "packages/plugin/script/icon-name.ts",
-    "packages/plugin/src/gui/",
-    "packages/plugin/test/gui-host.test.ts",
-    "packages/plugin/test/gui-scope.test.ts",
-    "packages/plugin/test/gui-vite.test.ts",
-    "packages/session-ui/",
-    "patches/@corvu%2Fdrawer@0.2.4.patch",
-    "patches/@dnd-kit%2Fdom@0.5.0.patch",
-    "patches/@pierre%2Ftrees@1.0.0-beta.6.patch",
-    "patches/@tanstack%2Fvirtual-core@3.17.8.patch",
-    "patches/electron-updater@6.8.9.patch"
-  ],
-  "notes": "Fork interne mAI Code basé sur anomalyco/opencode (cœur/CLI/TUI/Server/AI/UI synchronisés, pile SolidJS app+gui-plugins+session-ui conservée ; packages/desktop retiré), renommé et purgé de tout fournisseur tiers et de toute authentification non-mAI."
+  "preservePrefixes": ["patches/electron-updater@6.8.9.patch"],
+  "notes": "Fork interne mAI CLI (interface terminal TUI adaptée appareils/exécutions, serveur interne headless sans commande mai serve, OpenTunnel, protocole ACP) basé sur anomalyco/opencode. Les interfaces Web/GUI locales du fork (app, gui-plugins, session-ui, patchmark, locale, nav-menus, plugin/gui, packages/desktop) sont retirées ; mAI Web est l'interface graphique."
 }

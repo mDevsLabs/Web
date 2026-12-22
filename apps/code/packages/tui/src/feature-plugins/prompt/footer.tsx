@@ -71,7 +71,7 @@ export function PromptFooter(props: {
       width: Math.max(0, dimensions().width - 8),
       core: items.core,
       extras: items.extras,
-      shortcuts: command ? [`${command} commands`] : [],
+      shortcuts: command ? [`${command} commandes`] : [],
     })
   })
 
@@ -134,7 +134,7 @@ export function PromptFooter(props: {
             flexShrink={0}
           >
             {shortcut("command.palette.show")}{" "}
-            <span style={interactive() ? { fg: props.context.theme.text.muted } : {}}>commands</span>
+            <span style={interactive() ? { fg: props.context.theme.text.muted } : {}}>commandes</span>
           </text>
         </Show>
       </Match>

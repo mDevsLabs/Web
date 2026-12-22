@@ -269,23 +269,28 @@ export function DialogMaiAccount(props: {
     message?: string
   }
 
-  const finishAuthentication = async () => {
-    await client.api.location.reload().catch(() => undefined)
-    data.location.model.invalidate(location)
-    data.location.provider.invalidate(location)
-    data.location.mcp.server.invalidate(location)
-    data.location.mcp.resource.invalidate(location)
-    data.location.skill.invalidate(location)
-    await Promise.all([
-      data.location.model.sync(location),
-      data.location.provider.sync(location),
-      data.location.mcp.server.sync(location),
-      data.location.mcp.resource.sync(location),
-      data.location.skill.sync(location),
-    ]).catch(() => undefined)
+  const finishAuthentication = () => {
     toast.show({ variant: "success", message: "Compte mAI connecté" })
+    // Fermer immédiatement la fenêtre de connexion sans bloquer sur le rechargement du catalogue.
     if (props.onConnected) props.onConnected("mai")
     else dialog.clear()
+    void client.api.location
+      .reload()
+      .then(() => {
+        data.location.model.invalidate(location)
+        data.location.provider.invalidate(location)
+        data.location.mcp.server.invalidate(location)
+        data.location.mcp.resource.invalidate(location)
+        data.location.skill.invalidate(location)
+        return Promise.all([
+          data.location.model.sync(location),
+          data.location.provider.sync(location),
+          data.location.mcp.server.sync(location),
+          data.location.mcp.resource.sync(location),
+          data.location.skill.sync(location),
+        ])
+      })
+      .catch(() => undefined)
   }
 
   const completeOtpAndTotpFlow = async (input: {
@@ -403,7 +408,7 @@ export function DialogMaiAccount(props: {
     }
 
     props.onAuthChange?.(true)
-    await finishAuthentication()
+    finishAuthentication()
     return true
   }
 

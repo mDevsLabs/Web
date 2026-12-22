@@ -57,4 +57,4 @@ mAI-3-Omni exécute de façon fiable les outils de recherche web, les connecteur
 
 ## Disponibilité
 
-Accessible gratuitement pour tous les utilisateurs dès le forfait **Free** (ainsi que Plus, Pro et Max) sur **mAI Web**, **Mode Plan** et **mAI Vibe**.
+Accessible gratuitement pour tous les utilisateurs dès le forfait **Free** (ainsi que Plus, Pro et Max) sur **mAI Web** (mode Chat) et **mAI Vibe** ; disponible en mode **Plan** sur les forfaits Plus, Pro et Max.

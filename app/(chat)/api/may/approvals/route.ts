@@ -6,8 +6,8 @@ import { listMayApprovalsHistory } from "@/lib/may/permissions";
  * GET /api/may/approvals
  * Historique complet des demandes d'approbation de May (affiché dans les paramètres).
  */
-export async function GET() {
-  const access = await requireMayAccess({ allowFrozenRead: true });
+export async function GET(request: Request) {
+  const access = await requireMayAccess({ allowFrozenRead: true, request });
   if (!access.allowed) {
     return access.response;
   }

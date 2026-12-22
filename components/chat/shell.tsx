@@ -196,9 +196,8 @@ export function ChatShell() {
       router.push("/may");
       return;
     }
-    // Garde d'interface : un clic « Agent » depuis Chat peut être bloqué si le
-    // flag est coupé ou si le tier CONNU est free sur le Web. Sur Desktop,
-    // Agent et Plan locaux sont ouverts dès Free.
+    // Garde d'interface : Agent et Plan sont bloqués si le flag est coupé ou
+    // si le tier CONNU est free (Web comme Desktop : Free = Chat uniquement).
     const probe = resolveChatExperience({
       agentEnabled: flags["agent.enabled"],
       isDesktop,

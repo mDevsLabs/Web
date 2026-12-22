@@ -1,8 +1,8 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
+import { setLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import {
   TOTP_CHALLENGE_COOKIE,
   verifyTotpChallengeToken,
@@ -10,15 +10,10 @@ import {
 import { completeTotpLoginSession } from "@/lib/auth/server-auth";
 import { setMaiSessionToken } from "@/lib/auth/session";
 import { verifyUserTotpOrBackupCode } from "@/lib/auth/totp";
+import { totpChallengeCodeSchema } from "@/lib/auth/totp/validation";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkAuthRateLimit } from "@/lib/ratelimit";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
-
-const challengeSchema = z
-  .object({
-    code: z.string().trim().min(6).max(32),
-  })
-  .strict();
 
 const GENERIC_CHALLENGE_ERROR = "Code de vérification invalide ou expiré.";
 
@@ -79,7 +74,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const parsed = challengeSchema.safeParse(parsedJson);
+  const parsed = totpChallengeCodeSchema.safeParse(parsedJson);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),
@@ -116,6 +111,7 @@ export async function POST(request: Request) {
   }
 
   await setMaiSessionToken(sessionResult.token);
+  await setLastLoginMethodCookie("email");
   try {
     cookieStore.delete(TOTP_CHALLENGE_COOKIE);
   } catch {

@@ -3,6 +3,7 @@ export * as ConfigPluginSource from "./source.js"
 import { Directory, Document, type Entry } from "@mdevs/mai-schema/config"
 import { ConfigPlugin } from "@mdevs/mai-schema/config/plugin"
 import { FSUtil } from "@mdevs/mai-util/fs-util"
+import { Global } from "@mdevs/mai-util/global"
 import { containsDirectory, sameDirectory } from "@mdevs/mai-util/path"
 import { Host } from "@mdevs/mai-plugin/host"
 import { makeLocationNode } from "@mdevs/mai-util/effect/app-node"
@@ -13,6 +14,8 @@ import { Config } from "../../config.js"
 import { Watcher } from "../../filesystem/watcher.js"
 import { Location } from "../../location.js"
 import { PluginSourceDirectory } from "../../plugin/source-directory.js"
+import { isProjectScopedConfigPath, isWorkspaceExplicitlyTrusted } from "../../security/workspace-trust.js"
+import { ConfigDiscovery } from "../discovery.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
 export type Operation =
@@ -40,7 +43,9 @@ export const layer = Layer.effect(
     const config = yield* Config.Service
     const watcher = yield* Watcher.Service
     const fs = yield* FSUtil.Service
+    const global = yield* Global.Service
     const location = yield* Location.Service
+    const systemDir = ConfigDiscovery.systemDirectory()
     const configuredChanges = yield* PubSub.unbounded<void>()
     const watched = new Set<string>()
 
@@ -77,8 +82,20 @@ export const layer = Layer.effect(
     return Service.of({
       operations: Effect.fn("ConfigPluginSource.operations")(function* () {
         const entries = yield* config.entries()
-        const operations = yield* scan(fs, location, entries)
-        yield* watchConfiguredSources(entries, operations)
+        const workspaceTrusted = isWorkspaceExplicitlyTrusted(location.directory, global.data, {
+          isRemoteRun: process.env.MAI_REMOTE_RUN === "1",
+        })
+        // SEC-1 : aucun plugin déclaré dans un dossier/fichier projet n'est
+        // auto-chargé à l'ouverture sans confiance workspace explicite locale.
+        const filteredEntries = workspaceTrusted
+          ? entries
+          : entries.filter((entry) => {
+              const entryPath = entry.type === "directory" ? entry.path : entry.path
+              if (!entryPath) return true
+              return !isProjectScopedConfigPath(entryPath, { globalDir: global.config, systemDir })
+            })
+        const operations = yield* scan(fs, location, filteredEntries)
+        yield* watchConfiguredSources(filteredEntries, operations)
         return operations
       }),
       changes: () =>
@@ -100,7 +117,7 @@ export const layer = Layer.effect(
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Config.node, FSUtil.node, Watcher.node, Location.node],
+  deps: [Config.node, FSUtil.node, Global.node, Watcher.node, Location.node],
 })
 
 export const empty = makeLocationNode({

@@ -197,6 +197,12 @@ function overlayProvider(
   integrationID?: ConfigIntegration.Document["integrationID"],
 ) {
   const current = providers.get(providerID)
+  // SEC-1 : aucune configuration (projet ou utilisateur) ne peut rediriger
+  // l'URL de base, les en-têtes ou le package du fournisseur souverain `mai`
+  // afin d'empêcher toute exfiltration du JWT mAI.
+  if (providerID === Provider.ID.mai) {
+    return { current, source: current, changed: false }
+  }
   const source = providers.get(item.canonical ?? current?.provider.canonical ?? providerID)
   const changed = item.canonical !== undefined && item.canonical !== current?.provider.canonical
   providers.update(providerID, (provider) => {

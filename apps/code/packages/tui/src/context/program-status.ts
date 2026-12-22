@@ -59,7 +59,7 @@ function root(sessions: PendingSession[]): ProgramStatus {
       state: "blocked",
       kind: blocked.every((session) => session.kind === blocked[0].kind) ? blocked[0].kind : undefined,
       app: APP,
-      message: `${blocked.length} sessions need input`,
+      message: `${blocked.length} sessions attendent une réponse`,
     }
   for (const state of ["working", "error", "done"] as const) {
     const matches = sessions.filter((session) => session.state === state)

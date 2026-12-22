@@ -11,6 +11,7 @@ import {
   XIcon,
 } from "@mdevs/icons";
 import { type FormEvent, useState } from "react";
+import { createPortal } from "react-dom";
 import { VoiceConversationPanel } from "@/components/voice/voice-conversation-panel";
 import { VoiceOrb } from "@/components/voice/voice-orb";
 import { VoiceSettingsPanel } from "@/components/voice/voice-settings-panel";
@@ -95,6 +96,7 @@ function SendSvg({ className }: { className?: string }) {
 }
 
 export type VoiceCallOverlayProps = {
+  brandLabel?: string;
   onCallEnd?: (transcript: VoiceTurnEntry[]) => Promise<void> | void;
   onClose: () => void;
   open: boolean;
@@ -108,6 +110,7 @@ export type VoiceCallOverlayProps = {
  * scrollables, isolée du fil écrit actif.
  */
 export function VoiceCallOverlay({
+  brandLabel = "mAI Voice",
   open,
   title = "mAI",
   streamReply,
@@ -126,7 +129,7 @@ export function VoiceCallOverlay({
     streamReply,
   });
 
-  if (!open) {
+  if (!open || typeof document === "undefined") {
     return null;
   }
 
@@ -137,6 +140,7 @@ export function VoiceCallOverlay({
 
   const handleSendText = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    event.stopPropagation();
     const cleaned = textDraft.trim();
     if (!cleaned) {
       return;
@@ -145,11 +149,19 @@ export function VoiceCallOverlay({
     setTextDraft("");
   };
 
-  return (
+  const overlay = (
     <div
       aria-label={`Appel vocal avec ${title}`}
       aria-modal="true"
       className="fixed inset-0 z-50 flex flex-col justify-between overflow-hidden bg-gradient-to-br from-white/95 via-slate-50/92 to-info/10 text-slate-900 backdrop-blur-2xl"
+      onKeyDown={(event) => {
+        // Évite que Enter/Escape fuitent vers le compositeur parent.
+        event.stopPropagation();
+      }}
+      onSubmit={(event) => {
+        // Évite qu'un submit interne ne remonte vers `<PromptInput>`.
+        event.stopPropagation();
+      }}
       role="dialog"
     >
       {/* En-tête translucide */}
@@ -159,7 +171,7 @@ export function VoiceCallOverlay({
             Appel vocal · {title}
           </span>
           <span className="text-[11px] font-medium text-slate-500">
-            mAI Voice · {voice.activeVoiceLabel}
+            {brandLabel} · {voice.activeVoiceLabel}
           </span>
         </div>
 
@@ -213,7 +225,7 @@ export function VoiceCallOverlay({
           <aside className="absolute right-4 top-2 z-20 max-h-[68vh] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto rounded-3xl border border-white/80 bg-white/88 p-5 shadow-xl backdrop-blur-2xl sm:right-8">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-slate-900">
-                Paramètres mAI Voice
+                Paramètres {brandLabel}
               </h2>
               <button
                 aria-label="Fermer les réglages vocaux"
@@ -234,16 +246,18 @@ export function VoiceCallOverlay({
         {textOpen ? (
           <form
             aria-label="Envoyer un message texte en mode vocal"
-            className="flex w-full max-w-lg items-center gap-2 rounded-full border border-white/80 bg-white/85 p-1.5 pl-4 shadow-lg backdrop-blur-2xl"
+            className="flex w-full max-w-lg items-center gap-2 rounded-full border border-white/80 bg-white/85 p-1.5 pl-4 shadow-lg backdrop-blur-2xl focus-within:ring-2 focus-within:ring-slate-300/60"
             onSubmit={handleSendText}
           >
             <input
               aria-label="Message texte pour réponse vocale"
               autoFocus
-              className="min-w-0 flex-1 rounded-full bg-transparent text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="min-w-0 flex-1 border-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:outline-none focus-visible:outline-none focus-visible:ring-0"
               onChange={(event) => setTextDraft(event.target.value)}
               onKeyDown={(event) => {
+                event.stopPropagation();
                 if (event.key === "Escape") {
+                  event.preventDefault();
                   setTextOpen(false);
                 }
               }}
@@ -387,4 +401,6 @@ export function VoiceCallOverlay({
       </footer>
     </div>
   );
+
+  return createPortal(overlay, document.body);
 }

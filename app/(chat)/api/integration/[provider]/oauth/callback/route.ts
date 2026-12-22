@@ -77,7 +77,9 @@ export async function GET(
     userId: auth.userId,
   });
   if (!nonce) {
-    return fail("Session de connexion expirée ou invalide. Recommencez.");
+    return fail(
+      "Session de connexion expirée ou origine différente de l'URL de retour configurée. Lancez la connexion depuis le domaine principal."
+    );
   }
 
   const payload = openState(state, {
@@ -193,7 +195,20 @@ export async function GET(
       if (typeof userIdRaw === "string" && userIdRaw) {
         providerAccountId = userIdRaw;
       }
-      if (typeof teamId === "string" && teamId) {
+      const identity = await resolveAccount(descriptor, exchanged.accessToken);
+      if (identity) {
+        accountLabel =
+          typeof teamId === "string" && teamId
+            ? `${identity.accountLabel ?? "Vercel"} (${teamId})`
+            : (identity.accountLabel ?? "Vercel");
+        accountEmail = identity.accountEmail;
+        if (
+          !providerAccountId ||
+          providerAccountId === `${provider}:${auth.userId}`
+        ) {
+          providerAccountId = identity.providerAccountId;
+        }
+      } else if (typeof teamId === "string" && teamId) {
         accountLabel = `Vercel (${teamId})`;
       }
     } else if (

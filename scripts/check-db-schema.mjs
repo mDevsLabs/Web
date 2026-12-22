@@ -178,6 +178,19 @@ const REQUIRED_TABLES = [
   // Migration 0147 : multi-comptes plugins OAuth perso & compaction contexte Chat/Agent/Plan.
   "UserPluginAccount",
   "ChatContextSummary",
+  // Migration 0148 : identités OAuth de connexion (séparées des connecteurs).
+  "user_oauth_accounts",
+  // Migration 0149 : anti-rejeu TOTP (RFC 6238 §5.2).
+  "user_totp",
+  // Migration 0150 : registre d'appareils CLI, racines, sessions 30 j et audit distant.
+  "CliDevice",
+  "CliDeviceRoot",
+  "CliDeviceSession",
+  "CliBrowserLoginChallenge",
+  "CliRemoteAudit",
+  // Migration 0151 : artefacts synchronisés 90 j et tombstones CLI.
+  "SyncedRunArtifact",
+  "CliSyncTombstone",
 ];
 
 // Colonnes introduites par des migrations récentes : détecte une base partiellement migrée.
@@ -189,6 +202,19 @@ const REQUIRED_COLUMNS = [
   { column: "password_hash", table: "users" },
   { column: "tier", table: "users" },
   { column: "is_blocked", table: "users" },
+  // Migration 0148 : colonnes critiques des identités OAuth de connexion.
+  { column: "id", table: "user_oauth_accounts" },
+  { column: "user_id", table: "user_oauth_accounts" },
+  { column: "provider", table: "user_oauth_accounts" },
+  { column: "provider_account_id", table: "user_oauth_accounts" },
+  { column: "email_verified", table: "user_oauth_accounts" },
+  // Migration 0151 : lieu d'exécution figé et réconciliation CLI sur Chat.
+  { column: "executionTarget", table: "Chat" },
+  { column: "executionDeviceId", table: "Chat" },
+  { column: "executionDirectory", table: "Chat" },
+  { column: "executionRootId", table: "Chat" },
+  { column: "cliSessionId", table: "Chat" },
+  { column: "syncSeq", table: "Chat" },
   // Migration 0144 : colonnes additives connecteurs, May et audit.
   { column: "authKind", table: "IntegrationConnection" },
   { column: "displayAlias", table: "IntegrationConnection" },
@@ -516,6 +542,8 @@ const REQUIRED_COLUMNS = [
   { column: "payment_method", table: "subscription_billing_profiles" },
   // Migration 0135 : modèles internes masqués (Search, May, Pages, mAI Assistant).
   { column: "openrouterModelId", table: "InternalModelConfig" },
+  // Migration 0149 : anti-rejeu TOTP (RFC 6238 §5.2).
+  { column: "last_used_step", table: "user_totp" },
 ];
 
 // `mprojects_api_keys` (migrations 0040 et 0106) est créée hors Drizzle par

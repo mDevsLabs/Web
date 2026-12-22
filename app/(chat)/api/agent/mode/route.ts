@@ -19,7 +19,7 @@ import { getPersistedTier } from "@/lib/db/users";
 // calcul côté client.
 
 const patchSchema = z.object({
-  defaultMode: z.enum(["chat", "agent"]),
+  defaultMode: z.enum(["chat", "agent", "plan"]),
 });
 
 async function resolveCanUseAgent(userId: string, fallbackTier: string) {
@@ -75,15 +75,15 @@ export async function PATCH(request: Request) {
     });
   }
 
-  // Même garde que /api/agent/settings : enregistrer « agent » pour un compte
-  // qui ne peut pas l'utiliser produirait une préférence muette, puis un écran
-  // qui ne correspond jamais au réglage.
-  if (patch.defaultMode === "agent") {
+  // Même garde que /api/agent/settings : enregistrer « agent » ou « plan » pour
+  // un compte qui ne peut pas les utiliser produirait une préférence muette,
+  // puis un écran qui ne correspond jamais au réglage.
+  if (patch.defaultMode === "agent" || patch.defaultMode === "plan") {
     const canUseAgent = await resolveCanUseAgent(userId, user.tier);
     if (!canUseAgent) {
       return errorResponse("plan_required", {
         message:
-          "Le mode Agent nécessite un forfait payant et n'est pas disponible sur ce compte.",
+          "Les modes Agent et Plan nécessitent un forfait payant et ne sont pas disponibles sur ce compte.",
       });
     }
   }

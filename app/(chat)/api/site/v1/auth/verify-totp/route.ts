@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { applyLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import {
   TOTP_CHALLENGE_COOKIE,
   verifyTotpChallengeToken,
@@ -8,12 +9,13 @@ import {
 import { completeTotpLoginSession } from "@/lib/auth/server-auth";
 import { setMaiSessionToken } from "@/lib/auth/session";
 import { verifyUserTotpOrBackupCode } from "@/lib/auth/totp";
+import { BACKUP_CODE_MAX_INPUT_LENGTH } from "@/lib/auth/totp/recovery-codes";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkAuthRateLimit } from "@/lib/ratelimit";
 import { isSameOriginRequest, readAuthJsonBody } from "@/lib/site/auth-http";
 
 const verifyTotpSchema = z.object({
-  code: z.string().trim().min(6).max(32),
+  code: z.string().trim().min(6).max(BACKUP_CODE_MAX_INPUT_LENGTH),
 });
 
 const GENERIC_TOTP_ERROR = "Code de vérification TOTP invalide ou expiré.";
@@ -103,6 +105,7 @@ export async function POST(request: NextRequest): Promise<Response> {
       { headers: { "Cache-Control": "no-store" } }
     );
     response.cookies.delete(TOTP_CHALLENGE_COOKIE);
+    applyLastLoginMethodCookie(response, "email");
     return response;
   } catch (error) {
     logError("POST /api/site/v1/auth/verify-totp", error);

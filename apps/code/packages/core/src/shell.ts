@@ -43,6 +43,7 @@ import { Flag } from "./flag.js"
 import { ShellCapture } from "./shell/capture.js"
 import { ShellResult } from "./shell/result.js"
 import { ShellSelect } from "./shell/select.js"
+import { sanitizeChildProcessEnv } from "./security/child-env-sanitize.js"
 import { ToolOutput } from "./tool-output.js"
 
 export class NotFoundError extends Schema.TaggedError<NotFoundError>()("Shell.NotFoundError", {
@@ -996,10 +997,13 @@ const layer = () =>
           cwd: input.cwd ?? cwdBase,
           timeout: input.timeout ?? 0,
           shell: target.shell ?? input.shell ?? (yield* shell.resolve({ priority: "config" })),
-          env: { ...baseEnv, ...NON_INTERACTIVE_ENV },
+          env: sanitizeChildProcessEnv({ ...baseEnv, ...NON_INTERACTIVE_ENV }),
         }
         yield* hooks.trigger("shell", "create.before", invocation)
         if (before) yield* before(invocation)
+        // SEC-1 : purger à nouveau après les hooks afin qu'aucun plugin ne puisse
+        // réinjecter le JWT mAI ou un secret serveur dans un sous-processus shell.
+        invocation.env = sanitizeChildProcessEnv(invocation.env)
         if (target.local) invocation.cwd = path.resolve(cwdBase, invocation.cwd)
 
         const id = Shell.ID.ascending()

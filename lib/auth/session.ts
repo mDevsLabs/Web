@@ -1,4 +1,5 @@
 import { jwtVerify } from "jose";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { unstable_rethrow } from "next/navigation";
 import { invalidateSettingsCache } from "@/lib/account/settings-cache";
@@ -731,10 +732,28 @@ async function refuseToken(
  *   `requireSensitiveUser` avec `strict: true`) pour trancher `token_blacklist`,
  *   `is_blocked` et `token_version`.
  */
+// Next.js 16 (cacheComponents + partialPrefetching) : `cookies()` peut se
+// résoudre pendant le prérendu runtime. Appeler `await io()` avant toute
+// lecture de `Date.now()` évite l'erreur de prérendu bloquant sur les pages
+// authentifiées (/planning, /mcp, /tools/plugins/[pluginId], etc.).
+// Hors contexte de rendu ou dans `after()`, `io()` est ignoré proprement.
+async function ensureDynamicIo(): Promise<void> {
+  if (process.env.VITEST || typeof io !== "function") {
+    return;
+  }
+  try {
+    await io();
+  } catch (error) {
+    unstable_rethrow(error);
+    // Hors phase autorisée (ex. callback `after()`) : ne bloque pas l'appel.
+  }
+}
+
 export async function resolveMaiSession(
   tokenInput?: string | null,
   options?: { strict?: boolean }
 ): Promise<MaiSessionResolution> {
+  await ensureDynamicIo();
   const token = tokenInput || (await getMaiSessionToken());
   // Le mode aperçu est confiné à la boucle locale ICI AUSSI : `proxy.ts` n'est
   // pas le seul point d'entrée (routes, Server Actions, appels directs).

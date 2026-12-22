@@ -14,11 +14,14 @@ import { useData } from "./context/data"
 import { useSessionTabs } from "./context/session-tabs"
 import { useLocation } from "./context/location"
 import { useLocal } from "./context/local"
-import { DialogModel, openAfterSignIn } from "./component/dialog-model"
+import { DialogModel } from "./component/dialog-model"
 import { useConnected } from "./component/use-connected"
 import { DialogMcp } from "./component/dialog-mcp"
 import { DialogUsage } from "./component/usage"
 import { DialogStatus } from "./component/dialog-status"
+import { DialogDevices } from "./component/dialog-devices"
+import { DialogExecution } from "./component/dialog-execution"
+import { DialogMay } from "./component/dialog-may"
 import { DialogConfig } from "./component/dialog-config"
 import { DialogDebug } from "./component/dialog-debug"
 import { DialogDev } from "./component/dialog-dev"
@@ -305,15 +308,6 @@ export function createAppCommands(ctx: AppCommandsContext) {
         },
       },
       {
-        name: "agent.chat",
-        title: "Passer en mode Chat",
-        category: "Agent",
-        slash: { name: "chat", aliases: [...getSlashAliases("chat")] },
-        run: () => {
-          local.agent.set("chat")
-        },
-      },
-      {
         name: "agent.list",
         title: "Changer d’agent",
         category: "Agent",
@@ -392,10 +386,7 @@ export function createAppCommands(ctx: AppCommandsContext) {
               slash: { name: "login", aliases: [...getSlashAliases("login")] },
               run: () => {
                 dialog.replace(() => (
-                  <DialogIntegration
-                    onConnected={(integrationID) => openAfterSignIn(local, dialog, integrationID)}
-                    onAuthChange={(auth) => setMaiSignedIn(auth)}
-                  />
+                  <DialogIntegration onConnected={() => dialog.clear()} onAuthChange={(auth) => setMaiSignedIn(auth)} />
                 ))
               },
               category: "Compte mAI",
@@ -424,12 +415,41 @@ export function createAppCommands(ctx: AppCommandsContext) {
       },
       {
         name: "mai.status",
-        title: "Afficher l’état",
+        title: "Afficher l’état (appareil & MCP)",
         slash: { name: "status", aliases: [...getSlashAliases("status")] },
         run: () => {
           dialog.replace(() => <DialogStatus />)
         },
         category: "Système",
+      },
+      {
+        name: "mai.devices",
+        title: "Appareils et dossiers autorisés",
+        suggested: true,
+        slash: { name: "appareils", aliases: [...getSlashAliases("appareils")] },
+        run: () => {
+          dialog.replace(() => <DialogDevices />, undefined, { size: "large" })
+        },
+        category: "Appareils & Exécutions",
+      },
+      {
+        name: "mai.execution",
+        title: "Exécutions et synchronisation mAI Web",
+        suggested: true,
+        slash: { name: "execution", aliases: [...getSlashAliases("execution")] },
+        run: () => {
+          dialog.replace(() => <DialogExecution />, undefined, { size: "large" })
+        },
+        category: "Appareils & Exécutions",
+      },
+      {
+        name: "mai.may",
+        title: "May — fil unique Cloud",
+        slash: { name: "may", aliases: [...getSlashAliases("may")] },
+        run: () => {
+          dialog.replace(() => <DialogMay />, undefined, { size: "large" })
+        },
+        category: "Compte mAI",
       },
       ...(updater.open
         ? [

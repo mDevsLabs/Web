@@ -26,7 +26,7 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const access = await requireMayAccess({ allowFrozenRead: false });
+  const access = await requireMayAccess({ allowFrozenRead: false, request });
   if (!access.allowed) {
     return access.response;
   }

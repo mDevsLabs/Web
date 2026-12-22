@@ -286,9 +286,9 @@ export function entrySplashLayout(input: { width: number; version: string; detai
     .reverse()
     .filter((path) => stringWidth(path) < stringWidth(detail))
   const prismGlyph = input.mono ? "[M]" : "▪"
-  let layout = { label: Locale.takeWidth("mAICLI mini", input.width), version: "", path: "", metadata: "" }
+  let layout = { label: Locale.takeWidth("mAI mini", input.width), version: "", path: "", metadata: "" }
   const stages = [
-    { label: `${prismGlyph} mAICLI mini` },
+    { label: `${prismGlyph} mAI mini` },
     ...(leaf ? [{ path: leaf }] : []),
     ...(input.version ? [{ version: input.version }] : []),
     ...paths.concat(detail ? [detail] : []).map((path) => ({ path })),

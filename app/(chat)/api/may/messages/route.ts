@@ -44,7 +44,7 @@ const postMessageSchema = z.object({
  * Pagination par curseur du fil unique May.
  */
 export async function GET(request: Request) {
-  const access = await requireMayAccess({ allowFrozenRead: true });
+  const access = await requireMayAccess({ allowFrozenRead: true, request });
   if (!access.allowed) {
     return access.response;
   }
@@ -87,7 +87,7 @@ export async function GET(request: Request) {
  * Envoie un message utilisateur dans le fil unique May et streame la réponse.
  */
 export async function POST(request: Request) {
-  const access = await requireMayAccess({ allowFrozenRead: false });
+  const access = await requireMayAccess({ allowFrozenRead: false, request });
   if (!access.allowed) {
     return access.response;
   }

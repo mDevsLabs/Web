@@ -3,7 +3,6 @@
 import {
   AlertTriangleIcon,
   CheckIcon,
-  CopyIcon,
   KeyRoundIcon,
   Loader2Icon,
   RefreshCwIcon,
@@ -13,10 +12,17 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
+import { RecoveryCodesPanel } from "@/components/settings/totp/recovery-codes-panel";
+import {
+  TotpActionForm,
+  type TotpActionMode,
+} from "@/components/settings/totp/totp-action-form";
+import { TotpEnrollPanel } from "@/components/settings/totp/totp-enroll-panel";
 
 type TotpStatusResponse = {
   backupCodesRemaining: number;
   enrolled: boolean;
+  recoveryCodesTotal?: number;
   vaultConfigured: boolean;
   verified: boolean;
   verifiedAt: string | null;
@@ -38,15 +44,12 @@ const fetcher = async (url: string): Promise<TotpStatusResponse> => {
 };
 
 /**
- * Carte de gestion 2FA TOTP (enrôlement, confirmation, affichage unique des
- * codes de secours, régénération et désactivation) dans Paramètres > Profil.
- *
- * Cohérence transverse : les changements de mot de passe et d'e-mail conservent
- * leur double garde existante (`requireSensitiveUser` + mot de passe courant +
- * OTP e-mail sur la nouvelle adresse) ; l'activation TOTP protège l'ouverture
- * de session et les opérations TOTP (désactivation, régénération des secours).
+ * Carte de gestion 2FA TOTP dans Paramètres > Mon Profil :
+ * enrôlement / remplacement, confirmation, téléchargement unique des 10 codes
+ * de récupération de 40 caractères, régénération par mot de passe et
+ * désactivation.
  */
-export function TotpSecurityCard() {
+export function TotpSecurityCard({ accountLabel }: { accountLabel?: string }) {
   const { data, error, isLoading, mutate } = useSWR<TotpStatusResponse>(
     "/api/auth/totp/status",
     fetcher,
@@ -58,21 +61,27 @@ export function TotpSecurityCard() {
     null
   );
   const [confirmCode, setConfirmCode] = useState("");
-  const [actionMode, setActionMode] = useState<null | "disable" | "regenerate">(
-    null
-  );
+  const [actionMode, setActionMode] = useState<TotpActionMode | null>(null);
   const [proofCode, setProofCode] = useState("");
   const [proofPassword, setProofPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [copiedSecret, setCopiedSecret] = useState(false);
-  const [copiedCodes, setCopiedCodes] = useState(false);
 
-  const handleStartEnroll = async () => {
+  const resetAction = () => {
+    setActionMode(null);
+    setProofCode("");
+    setProofPassword("");
+  };
+
+  const startEnrollRequest = async (proof?: {
+    code?: string;
+    password?: string;
+  }) => {
     setBusy(true);
-    setOneTimeBackupCodes(null);
     try {
       const res = await fetch("/api/auth/totp/enroll", {
+        body: proof ? JSON.stringify(proof) : undefined,
         credentials: "same-origin",
+        headers: proof ? { "Content-Type": "application/json" } : undefined,
         method: "POST",
       });
       const json = await res.json();
@@ -80,9 +89,11 @@ export function TotpSecurityCard() {
         toast.error(json.message || "Impossible de démarrer l'activation 2FA.");
         return;
       }
-      setEnrollment(json as EnrollResponse);
-      setOneTimeBackupCodes((json as EnrollResponse).backupCodes);
+      const nextEnrollment = json as EnrollResponse;
+      setEnrollment(nextEnrollment);
+      setOneTimeBackupCodes(nextEnrollment.backupCodes);
       setConfirmCode("");
+      resetAction();
       await mutate();
     } catch {
       toast.error("Erreur réseau lors de l'enrôlement 2FA.");
@@ -112,6 +123,8 @@ export function TotpSecurityCard() {
         return;
       }
       toast.success("Double authentification TOTP activée.");
+      // On conserve `oneTimeBackupCodes` affiché jusqu'à fermeture explicite
+      // afin que l'utilisateur puisse les télécharger après confirmation.
       setEnrollment(null);
       setConfirmCode("");
       await mutate();
@@ -122,20 +135,35 @@ export function TotpSecurityCard() {
     }
   };
 
-  const handleProofSubmit = async (e: React.FormEvent) => {
+  const handleActionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!actionMode) {
       return;
     }
-    const payload: { code?: string; password?: string } = {};
-    if (proofCode.trim()) {
-      payload.code = proofCode.trim();
+
+    if (actionMode === "replace") {
+      const payload: { code?: string; password?: string } = {};
+      if (proofCode.trim()) {
+        payload.code = proofCode.trim();
+      }
+      if (proofPassword) {
+        payload.password = proofPassword;
+      }
+      if (!payload.code && !payload.password) {
+        toast.error("Saisissez un code 2FA ou votre mot de passe actuel.");
+        return;
+      }
+      await startEnrollRequest(payload);
+      return;
     }
-    if (proofPassword) {
-      payload.password = proofPassword;
-    }
-    if (!payload.code && !payload.password) {
-      toast.error("Saisissez un code TOTP ou votre mot de passe actuel.");
+
+    if (actionMode === "regenerate") {
+      if (!proofPassword) {
+        toast.error("Saisissez votre mot de passe actuel.");
+        return;
+      }
+    } else if (!proofCode.trim() && !proofPassword) {
+      toast.error("Saisissez un code 2FA ou votre mot de passe actuel.");
       return;
     }
 
@@ -143,6 +171,13 @@ export function TotpSecurityCard() {
       actionMode === "disable"
         ? "/api/auth/totp/disable"
         : "/api/auth/totp/backup-codes/regenerate";
+    const payload =
+      actionMode === "regenerate"
+        ? { password: proofPassword }
+        : {
+            ...(proofCode.trim() ? { code: proofCode.trim() } : {}),
+            ...(proofPassword ? { password: proofPassword } : {}),
+          };
 
     setBusy(true);
     try {
@@ -162,12 +197,10 @@ export function TotpSecurityCard() {
         setOneTimeBackupCodes(null);
         setEnrollment(null);
       } else {
-        toast.success("Nouveaux codes de secours générés.");
+        toast.success("10 nouveaux codes de récupération générés.");
         setOneTimeBackupCodes(json.backupCodes as string[]);
       }
-      setActionMode(null);
-      setProofCode("");
-      setProofPassword("");
+      resetAction();
       await mutate();
     } catch {
       toast.error("Erreur réseau.");
@@ -176,26 +209,18 @@ export function TotpSecurityCard() {
     }
   };
 
-  const copyText = async (value: string, kind: "codes" | "secret") => {
-    try {
-      await navigator.clipboard.writeText(value);
-      if (kind === "secret") {
-        setCopiedSecret(true);
-        setTimeout(() => setCopiedSecret(false), 2000);
-      } else {
-        setCopiedCodes(true);
-        setTimeout(() => setCopiedCodes(false), 2000);
-      }
-      toast.success("Copié dans le presse-papiers.");
-    } catch {
-      toast.error("Impossible de copier dans le presse-papiers.");
-    }
+  const toggleAction = (nextMode: TotpActionMode) => {
+    setActionMode(actionMode === nextMode ? null : nextMode);
+    setProofCode("");
+    setProofPassword("");
   };
+
+  const recoveryTotal = data?.recoveryCodesTotal ?? 10;
 
   return (
     <section
       aria-labelledby="totp-security-heading"
-      className="surface-card flex flex-col gap-4"
+      className="surface-card flex flex-col gap-4 scroll-mt-6"
       id="profile-totp"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -226,8 +251,10 @@ export function TotpSecurityCard() {
 
       <p className="text-xs text-muted-foreground leading-relaxed">
         Protégez votre compte avec une application d&apos;authentification
-        (Authenticator, 1Password, Bitwarden, Proton Pass). Un code à 6 chiffres
-        sera demandé à chaque connexion.
+        (Microsoft Authenticator, Google Authenticator, Mots de passe
+        d&apos;Apple, 1Password, Bitwarden, Proton Pass). Lorsqu&apos;elle est
+        activée, un code à 6 chiffres remplace le code par e-mail à chaque
+        connexion.
       </p>
 
       {isLoading ? (
@@ -255,131 +282,35 @@ export function TotpSecurityCard() {
         </div>
       ) : null}
 
-      {/* Affichage unique des codes de secours */}
       {oneTimeBackupCodes && oneTimeBackupCodes.length > 0 && (
-        <div className="surface-muted flex flex-col gap-3 border border-warning/30 bg-warning/10">
-          <div className="flex items-start justify-between gap-2">
-            <div className="flex items-start gap-2">
-              <AlertTriangleIcon className="size-4 shrink-0 text-warning mt-0.5" />
-              <div className="text-xs">
-                <p className="font-semibold text-foreground">
-                  Enregistrez vos codes de secours maintenant
-                </p>
-                <p className="text-muted-foreground mt-0.5">
-                  Ces codes ne seront plus affichés après fermeture. Chaque code
-                  est à usage unique si vous perdez votre téléphone.
-                </p>
-              </div>
-            </div>
-            <button
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted cursor-pointer shrink-0"
-              onClick={() => copyText(oneTimeBackupCodes.join("\n"), "codes")}
-              type="button"
-            >
-              {copiedCodes ? (
-                <CheckIcon className="size-3.5 text-success" />
-              ) : (
-                <CopyIcon className="size-3.5" />
-              )}
-              Copier
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {oneTimeBackupCodes.map((code) => (
-              <code
-                className="rounded-lg border border-border/60 bg-background px-2.5 py-1.5 text-center font-mono text-xs text-foreground"
-                key={code}
-              >
-                {code}
-              </code>
-            ))}
-          </div>
-        </div>
+        <RecoveryCodesPanel
+          accountLabel={accountLabel}
+          codes={oneTimeBackupCodes}
+          onClose={enrollment ? undefined : () => setOneTimeBackupCodes(null)}
+        />
       )}
 
-      {/* Parcours d'enrôlement en cours */}
       {enrollment && (
-        <div className="surface-muted flex flex-col gap-4">
-          <div className="flex flex-col sm:flex-row items-start gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              alt="QR code d'activation TOTP"
-              className="size-40 rounded-xl border border-border bg-background p-2 shrink-0"
-              height={160}
-              src={enrollment.qrDataUrl}
-              width={160}
-            />
-            <div className="flex flex-col gap-2 text-xs min-w-0 flex-1">
-              <p className="font-medium text-foreground">
-                1. Scannez ce QR code ou saisissez la clé manuellement
-              </p>
-              <div className="flex items-center gap-2">
-                <code className="flex-1 truncate rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground">
-                  {enrollment.secret}
-                </code>
-                <button
-                  className="inline-flex items-center gap-1 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs hover:bg-muted cursor-pointer"
-                  onClick={() => copyText(enrollment.secret, "secret")}
-                  type="button"
-                >
-                  {copiedSecret ? (
-                    <CheckIcon className="size-3.5 text-success" />
-                  ) : (
-                    <CopyIcon className="size-3.5" />
-                  )}
-                  Clé
-                </button>
-              </div>
-              <p className="text-muted-foreground">
-                2. Saisissez le code à 6 chiffres affiché dans votre application
-                pour finaliser l&apos;activation.
-              </p>
-            </div>
-          </div>
-
-          <form
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
-            onSubmit={handleConfirmEnroll}
-          >
-            <input
-              aria-label="Code de confirmation TOTP à 6 chiffres"
-              autoComplete="one-time-code"
-              className="field-input flex-1 font-mono tracking-[0.2em] text-center"
-              inputMode="numeric"
-              maxLength={6}
-              onChange={(e) =>
-                setConfirmCode(e.target.value.replace(/\D/g, "").slice(0, 6))
-              }
-              pattern="[0-9]*"
-              placeholder="123456"
-              required
-              type="text"
-              value={confirmCode}
-            />
-            <button
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-foreground text-background px-4 py-2 text-xs font-medium hover:opacity-90 disabled:opacity-50 cursor-pointer"
-              disabled={busy}
-              type="submit"
-            >
-              {busy ? (
-                <Loader2Icon className="size-3.5 animate-spin" />
-              ) : (
-                <ShieldCheckIcon className="size-3.5" />
-              )}
-              Confirmer l&apos;activation
-            </button>
-          </form>
-        </div>
+        <TotpEnrollPanel
+          busy={busy}
+          confirmCode={confirmCode}
+          onCancel={() => {
+            setEnrollment(null);
+            setConfirmCode("");
+          }}
+          onConfirm={handleConfirmEnroll}
+          onConfirmCodeChange={setConfirmCode}
+          qrDataUrl={enrollment.qrDataUrl}
+          secret={enrollment.secret}
+        />
       )}
 
-      {/* Actions selon l'état */}
       {data?.vaultConfigured && !data.verified && !enrollment && (
         <div>
           <button
             className="inline-flex items-center gap-2 rounded-xl bg-foreground text-background px-4 py-2 text-xs font-medium hover:opacity-90 disabled:opacity-50 cursor-pointer"
             disabled={busy}
-            onClick={handleStartEnroll}
+            onClick={() => startEnrollRequest()}
             type="button"
           >
             {busy ? (
@@ -395,9 +326,9 @@ export function TotpSecurityCard() {
       {data?.verified && (
         <div className="flex flex-col gap-3">
           <p className="text-xs text-muted-foreground">
-            Codes de secours restants :{" "}
+            Codes de récupération restants :{" "}
             <strong className="text-foreground">
-              {data.backupCodesRemaining}
+              {data.backupCodesRemaining} / {recoveryTotal}
             </strong>
           </p>
 
@@ -405,27 +336,27 @@ export function TotpSecurityCard() {
             <button
               className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted cursor-pointer"
               disabled={busy}
-              onClick={() => {
-                setActionMode(
-                  actionMode === "regenerate" ? null : "regenerate"
-                );
-                setProofCode("");
-                setProofPassword("");
-              }}
+              onClick={() => toggleAction("regenerate")}
               type="button"
             >
               <RefreshCwIcon className="size-3.5" />
-              Régénérer les codes de secours
+              Régénérer les codes de récupération
+            </button>
+
+            <button
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3.5 py-2 text-xs font-medium text-foreground hover:bg-muted cursor-pointer"
+              disabled={busy}
+              onClick={() => toggleAction("replace")}
+              type="button"
+            >
+              <KeyRoundIcon className="size-3.5" />
+              Remplacer l&apos;application
             </button>
 
             <button
               className="inline-flex items-center gap-1.5 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2 text-xs font-medium text-destructive hover:bg-destructive/15 cursor-pointer"
               disabled={busy}
-              onClick={() => {
-                setActionMode(actionMode === "disable" ? null : "disable");
-                setProofCode("");
-                setProofPassword("");
-              }}
+              onClick={() => toggleAction("disable")}
               type="button"
             >
               <Trash2Icon className="size-3.5" />
@@ -434,59 +365,16 @@ export function TotpSecurityCard() {
           </div>
 
           {actionMode && (
-            <form
-              className="surface-muted flex flex-col gap-3"
-              onSubmit={handleProofSubmit}
-            >
-              <p className="text-xs font-medium text-foreground">
-                {actionMode === "disable"
-                  ? "Confirmez la désactivation avec un code 2FA ou votre mot de passe actuel :"
-                  : "Confirmez la régénération des codes de secours avec un code TOTP ou votre mot de passe actuel :"}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input
-                  aria-label="Code TOTP ou code de secours"
-                  autoComplete="one-time-code"
-                  className="field-input font-mono text-xs"
-                  onChange={(e) => setProofCode(e.target.value)}
-                  placeholder="Code TOTP (ex. 123456)"
-                  type="text"
-                  value={proofCode}
-                />
-                <input
-                  aria-label="Mot de passe actuel"
-                  autoComplete="current-password"
-                  className="field-input text-xs"
-                  onChange={(e) => setProofPassword(e.target.value)}
-                  placeholder="Ou mot de passe actuel"
-                  type="password"
-                  value={proofPassword}
-                />
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-medium cursor-pointer disabled:opacity-50 ${
-                    actionMode === "disable"
-                      ? "bg-destructive text-destructive-foreground"
-                      : "bg-foreground text-background"
-                  }`}
-                  disabled={busy}
-                  type="submit"
-                >
-                  {busy && <Loader2Icon className="size-3.5 animate-spin" />}
-                  {actionMode === "disable"
-                    ? "Confirmer la désactivation"
-                    : "Générer de nouveaux codes"}
-                </button>
-                <button
-                  className="rounded-xl px-3 py-2 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
-                  onClick={() => setActionMode(null)}
-                  type="button"
-                >
-                  Annuler
-                </button>
-              </div>
-            </form>
+            <TotpActionForm
+              busy={busy}
+              mode={actionMode}
+              onCancel={resetAction}
+              onProofCodeChange={setProofCode}
+              onProofPasswordChange={setProofPassword}
+              onSubmit={handleActionSubmit}
+              proofCode={proofCode}
+              proofPassword={proofPassword}
+            />
           )}
         </div>
       )}

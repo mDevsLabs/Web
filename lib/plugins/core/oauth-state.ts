@@ -573,6 +573,47 @@ const TRUSTED_ORIGIN_ENV = [
   "NEXT_PUBLIC_APP_URL",
 ] as const;
 
+function trustedPreviewOrigins(): Set<string> {
+  const origins = new Set<string>();
+  if (readEnv("VERCEL_ENV") !== "preview") {
+    return origins;
+  }
+  // Variables fournies par l'environnement de déploiement preview (non falsifiables par Host).
+  for (const rawHost of [readEnv("VERCEL_URL"), readEnv("VERCEL_BRANCH_URL")]) {
+    const clean = rawHost
+      ?.trim()
+      .replace(/^https?:\/\//i, "")
+      .replace(/\/+$/, "");
+    if (!clean || clean.includes("/")) {
+      continue;
+    }
+    try {
+      const parsed = new URL(`https://${clean}`);
+      if (parsed.protocol === "https:") {
+        origins.add(parsed.origin);
+      }
+    } catch {
+      // Valeur illisible : ignorée (fail-closed).
+    }
+  }
+  const extraList = readEnv("MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS") ?? "";
+  for (const rawEntry of extraList.split(",")) {
+    const entry = rawEntry.trim();
+    if (!entry) {
+      continue;
+    }
+    try {
+      const parsed = new URL(entry);
+      if (parsed.protocol === "https:") {
+        origins.add(parsed.origin);
+      }
+    } catch {
+      // Valeur illisible : ignorée (fail-closed).
+    }
+  }
+  return origins;
+}
+
 function trustedOrigins(): Set<string> {
   const origins = new Set<string>();
   for (const key of TRUSTED_ORIGIN_ENV) {
@@ -649,6 +690,20 @@ export function callbackUriFor(params: {
     "/callback"
   );
   const isProduction = process.env.NODE_ENV === "production";
+  const scheme = forwardedScheme(params.protocol) ?? url.protocol;
+
+  // En Preview Vercel, autoriser dynamiquement l'origine de la preview si elle
+  // figure dans la liste blanche serveur (`VERCEL_URL`, `VERCEL_BRANCH_URL` ou
+  // `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`), afin que le cookie nonce et le
+  // callback partagent strictement la même origine sans faire confiance à Host.
+  if (trustedPreviewOrigins().has(url.origin)) {
+    if (scheme !== "https:") {
+      throw new OAuthRedirectConfigError(
+        "Protocole de retour OAuth preview refusé : https est requis."
+      );
+    }
+    return `${scheme}//${url.host}${pathname}`;
+  }
 
   const override = readEnv("MAI_OAUTH_REDIRECT_BASE_URL");
   if (override) {
@@ -675,7 +730,6 @@ export function callbackUriFor(params: {
     );
   }
 
-  const scheme = forwardedScheme(params.protocol) ?? url.protocol;
   const loopbackDev = !isProduction && isLoopbackHostname(url.hostname);
   if (scheme !== "https:" && !(scheme === "http:" && loopbackDev)) {
     throw new OAuthRedirectConfigError(

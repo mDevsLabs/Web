@@ -60,33 +60,35 @@ describe("mAI 1.0.0 — Navigation, Modes & Runtimes", () => {
     expect(MAI_TOOLS_NAV_ENTRY.path).toBe("/tools");
   });
 
-  it("ouvre Agent & Plan en Local sur Desktop pour Free, mais bloque Agent Cloud en Free", () => {
-    expect(
-      resolveChatExperience({
-        agentEnabled: true,
-        isDesktop: false,
-        mode: "agent",
-        tier: "free",
-      })
-    ).toEqual({ reason: "plan", status: "blocked" });
+  it("réserve Agent et Plan aux forfaits payants sur Web et Desktop (Free = Chat uniquement)", () => {
+    for (const isDesktop of [false, true]) {
+      expect(
+        resolveChatExperience({
+          agentEnabled: true,
+          isDesktop,
+          mode: "agent",
+          tier: "free",
+        })
+      ).toEqual({ reason: "plan", status: "blocked" });
 
-    expect(
-      resolveChatExperience({
-        agentEnabled: true,
-        isDesktop: true,
-        mode: "agent",
-        tier: "free",
-      })
-    ).toEqual({ status: "agent" });
+      expect(
+        resolveChatExperience({
+          agentEnabled: true,
+          isDesktop,
+          mode: "plan",
+          tier: "free",
+        })
+      ).toEqual({ reason: "plan", status: "blocked" });
 
-    expect(
-      resolveChatExperience({
-        agentEnabled: true,
-        isDesktop: false,
-        mode: "plan",
-        tier: "free",
-      })
-    ).toEqual({ status: "plan" });
+      expect(
+        resolveChatExperience({
+          agentEnabled: true,
+          isDesktop,
+          mode: "chat",
+          tier: "free",
+        })
+      ).toEqual({ status: "chat" });
+    }
   });
 });
 

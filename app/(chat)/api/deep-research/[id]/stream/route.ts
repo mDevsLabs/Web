@@ -1,4 +1,5 @@
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { buildDeepResearchStreamSignature } from "@/lib/research/live-activity";
 import { getDeepResearchJobDTO } from "@/lib/research/store";
 
 export const maxDuration = 60;
@@ -6,7 +7,7 @@ export const maxDuration = 60;
 /**
  * GET /api/deep-research/[id]/stream — Flux SSE léger de progression.
  * Se ferme automatiquement après l'état terminal ou 45 s (le client bascule
- * sur une reconnexion SWR sans bloquer de connexion longue).
+ * sur une reconnexion SSE / SWR sans bloquer de connexion longue).
  */
 export async function GET(
   request: Request,
@@ -37,7 +38,7 @@ export async function GET(
             );
             break;
           }
-          const signature = `${job.status}:${job.planVersion}:${job.sources.length}:${String(job.progress?.label ?? "")}`;
+          const signature = buildDeepResearchStreamSignature(job);
           if (signature !== lastSignature) {
             lastSignature = signature;
             controller.enqueue(
@@ -47,7 +48,7 @@ export async function GET(
           if (terminal.has(job.status)) {
             break;
           }
-          await new Promise((resolve) => setTimeout(resolve, 2000));
+          await new Promise((resolve) => setTimeout(resolve, 800));
         }
       } finally {
         controller.enqueue(encoder.encode("data: [DONE]\n\n"));

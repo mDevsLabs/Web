@@ -69,3 +69,18 @@ export function getMaiCodeApiBaseCandidates(
 export function getMaiCodeApiV1Base(env: Record<string, string | undefined> = process.env): string {
   return `${getMaiCodeApiBase(env)}/v1`
 }
+
+/**
+ * Construit les en-têtes d'authentification vers les routes Web mAI (`/api/may/*`).
+ * Transmet le même jeton de session valide en `Authorization: Bearer` (contrat CLI)
+ * et en cookie de session (compatibilité immédiate avec les routes Web déployées
+ * qui lisent uniquement le cookie HTTP-only).
+ */
+export function buildMaiWebAuthHeaders(token: string, extra: Record<string, string> = {}): Record<string, string> {
+  const encoded = encodeURIComponent(token)
+  return {
+    Authorization: `Bearer ${token}`,
+    Cookie: `__Host-mai_session_token=${encoded}; mai_session_token=${encoded}`,
+    ...extra,
+  }
+}

@@ -59,6 +59,7 @@ export type IntegrationStatus = {
   provider: IntegrationProviderId;
   rateLimitedUntil?: string | null;
   scopes: string[];
+  supportsOAuth?: boolean;
   syncItemCount?: number;
   syncStatus?: string;
   vaultConfigured: boolean;
@@ -119,6 +120,9 @@ function project(
   const expiresAt = row?.expiresAt ?? null;
   const expired = expiresAt ? expiresAt.getTime() < Date.now() : false;
   const def = getConnectorDefinition(descriptor.id);
+  const supportsOAuth = def
+    ? def.authModes.includes("oauth") || def.authModes.includes("github_app")
+    : false;
   const oauthConfigured = def ? isConnectorOAuthConfigured(def.id) : false;
   const fallbackTokenAvailable = def ? def.authModes.includes("token") : true;
   const needsReconnect = Boolean(
@@ -158,6 +162,7 @@ function project(
     provider: descriptor.id,
     rateLimitedUntil: syncRow?.rateLimitedUntil?.toISOString() ?? null,
     scopes: parseScopes(row?.scopes),
+    supportsOAuth,
     syncItemCount: syncRow?.itemCount ?? 0,
     syncStatus: syncRow?.status ?? "idle",
     vaultConfigured: isEncryptionConfigured(),

@@ -19,6 +19,49 @@ export type DeepResearchStatus =
   | "cancelled"
   | "failed";
 
+export type DeepResearchEventType =
+  | "auto_generated"
+  | "add_angle"
+  | "remove_angle"
+  | "retry_angle"
+  | "angle_started"
+  | "angle_completed"
+  | "angle_failed"
+  | "query_started"
+  | "thinking"
+  | "source_visiting"
+  | "source_read"
+  | "source_failed"
+  | "synthesizing";
+
+export type DeepResearchChatCardData = {
+  depth: DeepResearchDepth;
+  documentId?: string | null;
+  jobId: string;
+  query: string;
+  status?: DeepResearchStatus;
+};
+
+export type DeepResearchLiveSourceVisit = {
+  angleId: string | null;
+  error?: string;
+  isPersonal: boolean;
+  originKind: string;
+  reliabilityScore?: number;
+  status: "visiting" | "read" | "failed";
+  timestamp: string;
+  title: string;
+  url: string;
+};
+
+export type DeepResearchThoughtEntry = {
+  angleId: string | null;
+  id: string;
+  phase: string;
+  text: string;
+  timestamp: string;
+};
+
 export type DeepResearchAngleStatus =
   "pending" | "running" | "completed" | "removed" | "failed";
 

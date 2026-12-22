@@ -153,19 +153,20 @@ export async function PATCH(request: Request) {
         message: "La liste des catégories Agent est invalide.",
       });
     }
-    // « Agent » comme écran par défaut n'a de sens que pour un compte qui peut
-    // réellement l'utiliser. Refuser ici plutôt que dans l'interface : le
-    // client n'est pas une frontière, et resolveChatExperience retomberait de
-    // toute façon sur Chat — la préférence resterait muette et déroutante.
-    if (patch.defaultMode === "agent") {
+    // « Agent » ou « Plan » comme écran par défaut n'a de sens que pour un
+    // compte qui peut réellement les utiliser. Refuser ici plutôt que dans
+    // l'interface : le client n'est pas une frontière, et
+    // resolveChatExperience retomberait de toute façon sur Chat.
+    if (patch.defaultMode === "agent" || patch.defaultMode === "plan") {
       if (!getAgentFlags()["agent.enabled"]) {
         return errorResponse("access_denied", {
-          message: "Le mode Agent n'est pas disponible sur ce compte.",
+          message:
+            "Les modes Agent et Plan ne sont pas disponibles sur ce compte.",
         });
       }
       if (!isPaidTier(tier)) {
         return errorResponse("plan_required", {
-          message: `Le mode Agent nécessite un forfait payant. Votre forfait actuel (${tier}) autorise uniquement le mode Chat.`,
+          message: `Les modes Agent et Plan nécessitent un forfait payant. Votre forfait actuel (${tier}) autorise uniquement le mode Chat.`,
         });
       }
     }

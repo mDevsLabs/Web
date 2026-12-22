@@ -46,18 +46,19 @@ function HighlightedSnippet({
   query?: string;
 }) {
   const elements = useMemo(() => {
-    if (!query?.trim()) return snippet;
+    const safeSnippet = typeof snippet === "string" ? snippet : "";
+    if (!query?.trim()) return safeSnippet;
     const words = query
       .trim()
       .split(/\s+/)
       .filter((w) => w.length > 2);
-    if (words.length === 0) return snippet;
+    if (words.length === 0) return safeSnippet;
 
     const escaped = words
       .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
       .join("|");
     const regex = new RegExp(`(${escaped})`, "gi");
-    const parts = snippet.split(regex);
+    const parts = safeSnippet.split(regex);
 
     return parts.map((part, i) =>
       regex.test(part) ? (

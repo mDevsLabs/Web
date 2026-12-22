@@ -11,6 +11,7 @@ import {
   ConnectorObjectCard,
   extractConnectorCards,
 } from "@/components/connectors/connector-object-card";
+import { DeepResearchChatCard } from "@/components/research/deep-research-chat-card";
 import { unwrapAgentToolOutput } from "@/lib/agent/types";
 import {
   formatUserFacingAiError,
@@ -46,6 +47,7 @@ import {
   extractToolErrorMessage,
   HighlightedText,
   isToolErrorPayload,
+  stripPlanSourceTags,
 } from "./message-helpers";
 import {
   AgentAudioToolResult,
@@ -134,6 +136,9 @@ export function renderMessagePart({
 
   if (type === "text") {
     const hasSearch = !!searchQuery?.trim();
+    const rawText = typeof part.text === "string" ? part.text : "";
+    const displayText =
+      message.role === "user" ? stripPlanSourceTags(rawText) : rawText;
     return (
       <MessageContent
         className={cn("text-[14px] sm:text-[13px] leading-[1.65]", {
@@ -148,11 +153,11 @@ export function renderMessagePart({
             <HighlightedText
               isCurrent={isCurrentMatch}
               query={searchQuery}
-              text={part.text}
+              text={displayText}
             />
           </div>
         ) : (
-          <MessageResponse>{sanitizeText(part.text)}</MessageResponse>
+          <MessageResponse>{sanitizeText(displayText)}</MessageResponse>
         )}
       </MessageContent>
     );
@@ -1064,6 +1069,25 @@ export function renderMessagePart({
         key={toolPart.toolCallId ?? key}
         output={toolPart.output as never}
         state={toolPart.state}
+      />
+    );
+  }
+
+  if (type === "data-deep-research") {
+    const rawData = (part as { data?: unknown }).data as
+      | { jobId?: unknown; query?: unknown }
+      | undefined;
+    const jobId = typeof rawData?.jobId === "string" ? rawData.jobId : "";
+    if (!jobId) {
+      return null;
+    }
+    const initialQuery =
+      typeof rawData?.query === "string" ? rawData.query : undefined;
+    return (
+      <DeepResearchChatCard
+        initialQuery={initialQuery}
+        jobId={jobId}
+        key={`dr-${jobId}-${index}`}
       />
     );
   }

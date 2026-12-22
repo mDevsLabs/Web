@@ -219,7 +219,7 @@ test.each([
       return
     }
     setup.mockInput.pressKey("HOME")
-    await setup.waitForFrame((frame) => frame.includes("Loading session history…"))
+    await setup.waitForFrame((frame) => frame.includes("Chargement de l’historique de session…"))
     setup.mockInput.pressKey("HOME")
     await waitForPage(() => pages.some((page) => page.end === 380 && page.limit === 200))
     await setup.waitForVisualIdle()

@@ -140,7 +140,7 @@ export const NOTION_API_VERSION = "2026-03-11";
 export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
   {
     accessSummary:
-      "Vos dépôts, privés compris, leur code, branches, commits, issues et pull requests. Les actions d'écriture passent par l'Agent après votre approbation. Le jeton personnel se révoque depuis les paramètres GitHub.",
+      "Vos dépôts, privés compris, leur code, branches, commits, issues et pull requests via GitHub App (OAuth) ou jeton personnel. Les actions d'écriture passent par l'Agent après votre approbation.",
     account: {
       emailField: "email",
       headers: {
@@ -220,7 +220,7 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
   },
   {
     accessSummary:
-      "Les serveurs où votre bot Discord est invité : profil, salons, messages, et envoi d'un message dans l'Agent après votre accord. Le jeton se révoque depuis le portail développeur.",
+      "Les serveurs Discord accessibles via OAuth ou via un bot invité : profil, salons, messages, et envoi d'un message dans l'Agent après votre accord.",
     account: {
       auth: { kind: "prefix", prefix: "Bot" },
       headers: {
@@ -248,7 +248,7 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
   },
   {
     accessSummary:
-      "Les pages et bases partagées avec votre intégration Notion : recherche, lecture, création de pages et ajout de blocs. Le jeton se révoque depuis les réglages de l'intégration.",
+      "Les pages et bases partagées avec votre intégration Notion via OAuth ou jeton personnel : recherche, lecture, création de pages et ajout de blocs.",
     account: {
       headers: {
         Accept: "application/json",
@@ -276,7 +276,7 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
   },
   {
     accessSummary:
-      "Vos projets, déploiements et journaux Vercel, en lecture seule. Le jeton personnel reste chez Vercel et peut y être révoqué à tout moment.",
+      "Vos projets, déploiements et journaux Vercel, en lecture seule, via l'intégration Vercel (OAuth) ou un jeton personnel révocable à tout moment.",
     account: {
       emailField: "email",
       headers: { Accept: "application/json" },
@@ -401,7 +401,7 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
   }),
   tokenProvider({
     accessSummary:
-      "Zones, enregistrements DNS et Workers Cloudflare, en lecture seule. Le jeton d'API se révoque depuis le profil Cloudflare.",
+      "Zones, enregistrements DNS et Workers Cloudflare, en lecture seule, via OAuth ou un jeton d'API révocable depuis le profil Cloudflare.",
     account: {
       idFallback: "cloudflare",
       idField: "accountId",

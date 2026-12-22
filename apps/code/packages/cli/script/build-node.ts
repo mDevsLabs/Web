@@ -10,9 +10,8 @@ import { Script } from "@mdevs/mai-script"
 import { embed } from "@mdevs/mai-script/highlights"
 import pkg from "../package.json"
 import { collectNodeAssets, copyNodeAssets, hashNodeAssets, seaAssetMap } from "./node-assets"
-import { appArchiveAsset, mainConfig } from "../vite.node.config"
+import { mainConfig } from "../vite.node.config"
 import { nodeExecArgv, nodeTarget, type NodeTarget } from "../src/node/target"
-import { buildAppArchive } from "./app-assets"
 import { verifyArtifact } from "./verify-artifact"
 import { NativeArch } from "../../../script/native-arch"
 
@@ -29,11 +28,7 @@ if (outdir === path.join(dir, "dist-node")) {
 const bundleOnly = process.argv.includes("--bundle-only")
 const single = process.argv.includes("--single")
 const skipInstall = process.argv.includes("--skip-install")
-const skipWebUi = process.argv.includes("--skip-web-ui")
-const appArchiveOnly = process.argv.includes("--app-archive-only")
 const highlights = Script.preview ? undefined : embed(process.env.MAI_CODE_RELEASE_NOTES)
-const requestedArchive = process.env.MAI_CODE_APP_ARCHIVE
-const archivePath = requestedArchive ? path.resolve(dir, requestedArchive) : undefined
 const requested = process.env.MAI_CODE_TARGET
 const allTargets = [
   nodeTarget("linux", "arm64"),
@@ -50,12 +45,6 @@ const targets = requested
 
 process.chdir(dir)
 if (!skipInstall) run(process.execPath, ["install", "--os=*", "--cpu=*"])
-if (appArchiveOnly) {
-  if (!archivePath) throw new Error("--app-archive-only requires MAI_CODE_APP_ARCHIVE")
-  await mkdir(path.dirname(archivePath), { recursive: true })
-  await writeFile(archivePath, await buildAppArchive(Script.channel, Script.version, { skipBuild: skipWebUi }))
-  process.exit(0)
-}
 if (targets.length === 0) {
   if (requested === "darwin-x64") throw new Error("Node 26.4 SEA does not support macOS x64")
   throw new Error(`Unknown Node target: ${requested}`)
@@ -63,9 +52,6 @@ if (targets.length === 0) {
 if (!bundleOnly && targets.some((target) => target.platform === "darwin" && target.arch === "x64")) {
   throw new Error("Node 26.4 SEA does not support macOS x64")
 }
-const appArchive = archivePath
-  ? await Bun.file(archivePath).bytes()
-  : await buildAppArchive(Script.channel, Script.version, { skipBuild: skipWebUi })
 if (!bundleOnly) await rm(outdir, { recursive: true, force: true })
 const builder =
   !bundleOnly || targets.some((target) => target.platform === process.platform && target.arch === process.arch)
@@ -103,7 +89,6 @@ for (const target of targets) {
     target,
   }
   await copyNodeAssets(assets)
-  await writeFile(path.join("dist-node", "assets", appArchiveAsset), appArchive)
   await build(mainConfig(input))
   await assertTextImportsInlined("dist-node/mai.mjs")
   if (bundleOnly) await verifyArtifact("dist-node/mai.mjs")

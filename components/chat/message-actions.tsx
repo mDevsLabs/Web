@@ -424,7 +424,7 @@ export function PureMessageActions({
             <DropdownMenuContent align="end" className="w-48">
               <RetryDropdown
                 asSubmenu
-                label={`Réessayer (${regenerateMode})`}
+                label="Réessayer"
                 onSelect={(variant) => void handleRegenerate(variant)}
               />
               <DropdownMenuSeparator />
@@ -480,7 +480,7 @@ export function PureMessageActions({
 
         <RetryDropdown
           align="start"
-          label={`Réessayer (${regenerateMode})`}
+          label="Réessayer"
           onSelect={(variant) => void handleRegenerate(variant)}
           variant="icon"
         />

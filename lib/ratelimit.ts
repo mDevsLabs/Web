@@ -241,6 +241,7 @@ export const checkUserRateLimit = checkIpRateLimit;
 
 export type AuthRateLimitAction =
   | "login"
+  | "oauth_start"
   | "verify_login"
   | "verify_totp"
   | "register"
@@ -256,6 +257,10 @@ const AUTH_RATE_LIMITS: Record<
   login: {
     identifier: { limit: 5, windowSeconds: 600 },
     ip: { limit: 20, windowSeconds: 3600 },
+  },
+  oauth_start: {
+    identifier: { limit: 20, windowSeconds: 900 },
+    ip: { limit: 40, windowSeconds: 900 },
   },
   register: {
     identifier: { limit: 3, windowSeconds: 3600 },

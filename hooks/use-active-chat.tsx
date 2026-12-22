@@ -471,6 +471,8 @@ export function ActiveChatProvider({
     mutate: mutateChat,
   } = useSWR(isNewChat ? null : apiEndpoints.messagesForChat(chatId), fetcher, {
     revalidateOnFocus: false,
+    shouldRetryOnError: (error) =>
+      (error as { status?: number } | undefined)?.status !== 404,
   });
 
   // Régénération truncate : les messages retirés de l'écran sont gardés ici
@@ -897,7 +899,11 @@ export function ActiveChatProvider({
       ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/vote?chatId=${chatId}`
       : null,
     fetcher,
-    { revalidateOnFocus: false }
+    {
+      revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
+    }
   );
 
   const value = useMemo<ActiveChatContextValue>(

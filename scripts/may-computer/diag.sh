@@ -34,7 +34,7 @@ fi
 echo "--- Versions outils dans l'image de base ---"
 if command -v docker >/dev/null 2>&1 && docker image inspect mai-may-computer:1.0.0 >/dev/null 2>&1; then
   docker run --rm --read-only --network=none --user 1000:1000 mai-may-computer:1.0.0 \
-    sh -c 'echo "node=$(node -v 2>/dev/null || echo n/a) python=$(python3 --version 2>/dev/null || echo n/a) chromium=$(chromium --version 2>/dev/null || chromium-browser --version 2>/dev/null || echo n/a)"' || true
+    sh -c 'echo "node=$(node -v 2>/dev/null || echo n/a) python=$(python3 --version 2>/dev/null || echo n/a) chromium=$(chromium --version 2>/dev/null || chromium-browser --version 2>/dev/null || echo n/a) daemon=$(test -f /opt/may-browser/daemon.mjs && echo ok || echo absent) playwright=$(test -d /opt/may-browser/node_modules/playwright-core && echo ok || echo absent)"' || true
 else
   echo "Image mai-may-computer:1.0.0 absente."
 fi

@@ -3,12 +3,11 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { and, asc, eq, isNull, lte, or } from "drizzle-orm";
 import { planifierReveil } from "@/lib/cron/schedule";
-import { recordTokenUsage } from "@/lib/db/queries/chats";
+import { recordTokenUsage, updateMessage } from "@/lib/db/queries/chats";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
   deepResearchAngle,
   deepResearchJob,
-  deepResearchPlanEvent,
   deepResearchSource,
   document,
   notification,
@@ -16,6 +15,7 @@ import {
 import { getMayChat, insertIdempotentMayMessage } from "@/lib/may/thread";
 import { getDeepResearchDepthConfig } from "./config";
 import { dedupeCandidateSources } from "./dedupe";
+import { appendResearchEvent, createThinkingStreamRecorder } from "./events";
 import { generateInitialResearchPlan } from "./planner";
 import { scoreSourceReliability } from "./reliability";
 import { collectConnectorSources } from "./sources/connector-collector";
@@ -133,6 +133,7 @@ export async function runDeepResearchStep(params: {
 
   const db = await dbReady();
   const sliceStart = Date.now();
+  let syncChatCardOnFailure: (() => Promise<void>) | null = null;
   try {
     const [job] = await db
       .select()
@@ -150,15 +151,64 @@ export async function runDeepResearchStep(params: {
     ) {
       return { done: true, status: job.status };
     }
+    const baseProgress: Record<string, unknown> =
+      typeof job.progress?.assistantMessageId === "string"
+        ? { assistantMessageId: job.progress.assistantMessageId }
+        : {};
+    const assistantMessageId =
+      typeof job.progress?.assistantMessageId === "string"
+        ? job.progress.assistantMessageId
+        : null;
+    const syncChatCardMessage = async (params: {
+      documentId?: string | null;
+      reportMarkdown?: string;
+      status: "completed" | "partial" | "cancelled" | "failed";
+    }) => {
+      if (!(job.chatId && assistantMessageId && job.mode !== "may")) {
+        return;
+      }
+      const parts: Record<string, unknown>[] = [
+        {
+          data: {
+            depth: job.depth,
+            documentId: params.documentId ?? null,
+            jobId: job.id,
+            query: job.query,
+            status: params.status,
+          },
+          type: "data-deep-research",
+        },
+      ];
+      if (params.reportMarkdown?.trim()) {
+        parts.push({ text: params.reportMarkdown.trim(), type: "text" });
+      }
+      await updateMessage({
+        chatId: job.chatId,
+        id: assistantMessageId,
+        parts: parts as never,
+        userId: job.userId,
+      }).catch(() => {});
+    };
+
+    syncChatCardOnFailure = async () => {
+      await syncChatCardMessage({ status: "failed" });
+    };
+
     if (job.cancelRequested) {
       await db
         .update(deepResearchJob)
         .set({
           completedAt: new Date(),
+          progress: {
+            ...baseProgress,
+            label: "Recherche annulée.",
+            step: "cancelled",
+          },
           status: "cancelled",
           updatedAt: new Date(),
         })
         .where(eq(deepResearchJob.id, job.id));
+      await syncChatCardMessage({ status: "cancelled" });
       return { done: true, status: "cancelled" };
     }
 
@@ -178,6 +228,7 @@ export async function runDeepResearchStep(params: {
         .update(deepResearchJob)
         .set({
           progress: {
+            ...baseProgress,
             label: "Génération du plan de recherche…",
             step: "planning",
           },
@@ -187,12 +238,19 @@ export async function runDeepResearchStep(params: {
         })
         .where(eq(deepResearchJob.id, job.id));
 
+      const planThoughts = createThinkingStreamRecorder({
+        jobId: job.id,
+        phase: "Planification",
+        userId: job.userId,
+      });
       const plan = await generateInitialResearchPlan({
         config,
+        onReasoningDelta: (delta) => planThoughts.push(delta),
         query: job.query,
         sessionToken: params.sessionToken,
         userId: job.userId,
       });
+      await planThoughts.flush();
       consumed.tokens += plan.tokensUsed;
 
       for (let i = 0; i < plan.angles.length; i += 1) {
@@ -207,7 +265,7 @@ export async function runDeepResearchStep(params: {
           userId: job.userId,
         });
       }
-      await db.insert(deepResearchPlanEvent).values({
+      await appendResearchEvent({
         detail: { count: plan.angles.length },
         eventType: "auto_generated",
         jobId: job.id,
@@ -229,12 +287,27 @@ export async function runDeepResearchStep(params: {
         }).catch(() => []),
       ]);
 
+      const personalCandidates = [...workspaceSources, ...connectorSources];
       const personalInserted = await persistSources({
         angleId: null,
-        candidates: [...workspaceSources, ...connectorSources],
+        candidates: personalCandidates,
         jobId: job.id,
         userId: job.userId,
       });
+      for (const src of personalCandidates.slice(0, 12)) {
+        if (!src.url) continue;
+        await appendResearchEvent({
+          detail: {
+            isPersonal: true,
+            originKind: src.originKind,
+            title: src.title.slice(0, 180),
+            url: src.url,
+          },
+          eventType: src.fetchedOk ? "source_read" : "source_failed",
+          jobId: job.id,
+          userId: job.userId,
+        });
+      }
       consumed.sourcesRead += personalInserted;
 
       await db
@@ -242,6 +315,7 @@ export async function runDeepResearchStep(params: {
         .set({
           consumed,
           progress: {
+            ...baseProgress,
             label: "Plan prêt — collecte multi-sources en cours…",
             step: "researching",
           },
@@ -265,10 +339,16 @@ export async function runDeepResearchStep(params: {
           .update(deepResearchJob)
           .set({
             completedAt: new Date(),
+            progress: {
+              ...baseProgress,
+              label: "Recherche annulée.",
+              step: "cancelled",
+            },
             status: "cancelled",
             updatedAt: new Date(),
           })
           .where(eq(deepResearchJob.id, job.id));
+        await syncChatCardMessage({ status: "cancelled" });
         return { done: true, status: "cancelled" };
       }
 
@@ -313,6 +393,7 @@ export async function runDeepResearchStep(params: {
         .set({
           consumed,
           progress: {
+            ...baseProgress,
             activeAngleTitle: angle.title,
             label: `Exploration : ${angle.title}`,
             step: "researching",
@@ -320,6 +401,13 @@ export async function runDeepResearchStep(params: {
           updatedAt: new Date(),
         })
         .where(eq(deepResearchJob.id, job.id));
+      await appendResearchEvent({
+        angleId: angle.id,
+        detail: { title: angle.title },
+        eventType: "angle_started",
+        jobId: job.id,
+        userId: job.userId,
+      });
 
       try {
         const remainingSources = Math.max(
@@ -330,16 +418,62 @@ export async function runDeepResearchStep(params: {
           const webRes = await collectWebSourcesForQueries({
             maxParallel: config.maxParallelRequests,
             maxToRead: Math.min(remainingSources, 5),
+            onQueryStart: async (queryText) => {
+              await appendResearchEvent({
+                angleId: angle.id,
+                detail: { query: queryText.slice(0, 180) },
+                eventType: "query_started",
+                jobId: job.id,
+                userId: job.userId,
+              });
+            },
+            onSourceRead: async (candidate) => {
+              const inserted = await persistSources({
+                angleId: angle.id,
+                candidates: [candidate],
+                jobId: job.id,
+                userId: job.userId,
+              });
+              consumed.sourcesRead += inserted;
+              if (candidate.url) {
+                const scored = scoreSourceReliability({ source: candidate });
+                await appendResearchEvent({
+                  angleId: angle.id,
+                  detail: {
+                    ...(candidate.fetchedOk
+                      ? {}
+                      : { error: "Lecture impossible ou bloquée" }),
+                    isPersonal: false,
+                    originKind: candidate.originKind,
+                    reliabilityScore: scored.score,
+                    title: candidate.title.slice(0, 180),
+                    url: candidate.url,
+                  },
+                  eventType: candidate.fetchedOk
+                    ? "source_read"
+                    : "source_failed",
+                  jobId: job.id,
+                  userId: job.userId,
+                });
+              }
+            },
+            onSourceVisiting: async (hit) => {
+              await appendResearchEvent({
+                angleId: angle.id,
+                detail: {
+                  isPersonal: false,
+                  originKind: hit.originKind,
+                  title: hit.title.slice(0, 180),
+                  url: hit.url,
+                },
+                eventType: "source_visiting",
+                jobId: job.id,
+                userId: job.userId,
+              });
+            },
             queries: angle.queries,
           });
           consumed.queries += webRes.queriesExecuted;
-          const added = await persistSources({
-            angleId: angle.id,
-            candidates: webRes.sources,
-            jobId: job.id,
-            userId: job.userId,
-          });
-          consumed.sourcesRead += added;
         }
 
         if ((job.selectedSources.connectorIds ?? []).length > 0) {
@@ -355,6 +489,21 @@ export async function runDeepResearchStep(params: {
             jobId: job.id,
             userId: job.userId,
           });
+          for (const hit of connHits.slice(0, 6)) {
+            if (!hit.url) continue;
+            await appendResearchEvent({
+              angleId: angle.id,
+              detail: {
+                isPersonal: true,
+                originKind: hit.originKind,
+                title: hit.title.slice(0, 180),
+                url: hit.url,
+              },
+              eventType: hit.fetchedOk ? "source_read" : "source_failed",
+              jobId: job.id,
+              userId: job.userId,
+            });
+          }
           consumed.sourcesRead += added;
         }
 
@@ -366,6 +515,13 @@ export async function runDeepResearchStep(params: {
             updatedAt: new Date(),
           })
           .where(eq(deepResearchAngle.id, angle.id));
+        await appendResearchEvent({
+          angleId: angle.id,
+          detail: { sourcesRead: consumed.sourcesRead, title: angle.title },
+          eventType: "angle_completed",
+          jobId: job.id,
+          userId: job.userId,
+        });
       } catch (angleErr) {
         const errMsg =
           angleErr instanceof Error ? angleErr.message.slice(0, 200) : "Erreur";
@@ -376,6 +532,13 @@ export async function runDeepResearchStep(params: {
           .update(deepResearchAngle)
           .set({ error: errMsg, status: "failed", updatedAt: new Date() })
           .where(eq(deepResearchAngle.id, angle.id));
+        await appendResearchEvent({
+          angleId: angle.id,
+          detail: { error: errMsg, title: angle.title },
+          eventType: "angle_failed",
+          jobId: job.id,
+          userId: job.userId,
+        });
       }
     }
 
@@ -385,6 +548,7 @@ export async function runDeepResearchStep(params: {
       .set({
         consumed,
         progress: {
+          ...baseProgress,
           label:
             "Rédaction du rapport structuré et vérification des citations…",
           step: "synthesizing",
@@ -393,6 +557,12 @@ export async function runDeepResearchStep(params: {
         updatedAt: new Date(),
       })
       .where(eq(deepResearchJob.id, job.id));
+    await appendResearchEvent({
+      detail: { label: "Synthèse du rapport et vérification des citations" },
+      eventType: "synthesizing",
+      jobId: job.id,
+      userId: job.userId,
+    });
 
     const [finalAngles, allSources] = await Promise.all([
       db
@@ -409,17 +579,24 @@ export async function runDeepResearchStep(params: {
     const hasFailedAngles = finalAngles.some((a) => a.status === "failed");
     const isPartial = hitBudgetOrTime || hasFailedAngles;
 
+    const synthesisThoughts = createThinkingStreamRecorder({
+      jobId: job.id,
+      phase: "Synthèse",
+      userId: job.userId,
+    });
     const synthesis = await synthesizeResearchReport({
       angles: finalAngles,
       isPartial,
       maxOutputTokens:
         job.depth === "deep" ? 5000 : job.depth === "standard" ? 3500 : 2000,
+      onReasoningDelta: (delta) => synthesisThoughts.push(delta),
       query: job.query,
       sessionToken: params.sessionToken,
       sources: allSources,
       unverifiedNotes,
       userId: job.userId,
     });
+    await synthesisThoughts.flush();
     consumed.tokens += synthesis.tokensUsed;
 
     const [docRow] = await db
@@ -452,6 +629,7 @@ export async function runDeepResearchStep(params: {
         consumed,
         documentId: docRow?.id ?? null,
         progress: {
+          ...baseProgress,
           label: isPartial
             ? "Rapport partiel disponible (limites précisées)."
             : "Rapport complet prêt.",
@@ -461,6 +639,12 @@ export async function runDeepResearchStep(params: {
         updatedAt: new Date(),
       })
       .where(eq(deepResearchJob.id, job.id));
+
+    await syncChatCardMessage({
+      documentId: docRow?.id ?? null,
+      reportMarkdown: synthesis.markdown,
+      status: finalStatus,
+    });
 
     // Notification in-app
     await db
@@ -522,6 +706,9 @@ export async function runDeepResearchStep(params: {
       })
       .where(eq(deepResearchJob.id, params.jobId))
       .catch(() => {});
+    if (syncChatCardOnFailure) {
+      await syncChatCardOnFailure().catch(() => {});
+    }
     void error;
     return { done: true, status: "failed" };
   } finally {

@@ -24,12 +24,14 @@ import {
 } from "@/lib/chat/auth";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 
-// Garde d'accès Agent : intégralement côté serveur. Le curseur Chat | Agent est
-// visible pour tous, mais l'usage réel est refusé ici — c'est cette fonction,
-// et non l'interface, qui fait autorité.
+// Garde d'accès Agent / Plan : intégralement côté serveur. Le curseur
+// Chat | Agent | Plan | May est visible pour tous, mais l'usage réel est
+// refusé ici — c'est cette fonction, et non l'interface, qui fait autorité.
 
 export const AGENT_PLAN_REQUIRED_MESSAGE =
   "Agent est disponible avec mAI Plus, Pro et Max.";
+export const PLAN_PLAN_REQUIRED_MESSAGE =
+  "Plan est disponible avec mAI Plus, Pro et Max.";
 
 export function buildAgentUpgradeDetails(): {
   limit?: number;
@@ -80,12 +82,15 @@ export function checkAgentAccess(
     };
   }
 
-  if (options?.mode !== "plan" && !isPaidTier(auth.maiUser.tier)) {
+  if (!isPaidTier(auth.maiUser.tier)) {
     return {
       allowed: false,
       response: errorResponse("plan_required", {
         details: buildAgentUpgradeDetails(),
-        message: AGENT_PLAN_REQUIRED_MESSAGE,
+        message:
+          options?.mode === "plan"
+            ? PLAN_PLAN_REQUIRED_MESSAGE
+            : AGENT_PLAN_REQUIRED_MESSAGE,
       }),
     };
   }

@@ -1,3 +1,25 @@
+## [Version 3.2.0](https://github.com/mDevsLabs/mAI/releases/latest)
+
+<sup>Released on **2026-12-22**</sup>
+
+**Title:** CLI pont unique, May CLI & contrôle à distance
+**Type:** feature
+**Icon:** Terminal
+
+#### CLI mAI & May en ligne de commande
+- Session CLI interactive en mode ligne (`mai`) et prompt direct (`mai "…"`), avec commandes françaises (`mai appareils`, `mai dossiers`, `mai conversations`, `mai plugins`, `mai may`, `mai update` / `/update`).
+- **May dans le CLI** : même fil unique cloud que sur mAI Web, 20 derniers messages à l'ouverture, briefing quotidien unique tous supports confondus, approbations interactives `oui / non / détail` et zéro accès disque local (sauf pièce jointe explicite `--fichier`).
+- Connexion CLI double voie (navigateur mAI ou OTP/TOTP), session glissante de 30 jours révocable par appareil et plafond de 5 appareils par compte.
+
+#### Contrôle à distance, synchronisation et sécurité
+- Choix du lieu d'exécution (**Cloud** ou **appareil en ligne + dossier autorisé**) figé à la création des conversations Agent et Plan, filiation Plan → Agent sur le même lieu, livrable Plan `~/.mai/plan/` synchronisé sur le Web.
+- Vue Web intégrée quasi directe (forfaits Plus, Pro et Max) avec approbations, arrêt, explorateur de fichiers en lecture seule, annulation du dernier run par checkpoint avec détection de conflits et proposition de bascule Cloud liée quand l'appareil est hors ligne.
+- Durcissement workspace-trust (MCP/plugins projet non auto-exécutés, verrou Plan lecture seule, purge du JWT des sous-processus, denylist des dossiers sensibles, `.env` jamais lu, signatures anti-rejeu et relais serveur sans exposition de l'URL de tunnel).
+- Synchronisation Web ↔ CLI des messages, étapes et diffs (rétention 90 jours avec mention « Diff expiré », suppression par tombstone sans toucher aux fichiers locaux).
+
+#### Retrait des interfaces locales du CLI
+- Suppression des anciennes interfaces locales embarquées du CLI (TUI plein écran, mode `mini`, interface Web locale) au profit du CLI ligne et de mAI Web. mAI Desktop Web, mAI Pulse et le protocole ACP headless restent intacts.
+
 ## [Version 3.1.0](https://github.com/mDevsLabs/mAI/releases/latest)
 
 <sup>Released on **2026-12-21**</sup>

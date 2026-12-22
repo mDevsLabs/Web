@@ -1,0 +1,120 @@
+import { and, eq } from "drizzle-orm";
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { remoteDeviceExecutor } from "@/lib/agent/remote-device-executor";
+import {
+  errorResponse,
+  logError,
+  zodIssuesMessage,
+} from "@/lib/api/error-response";
+import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
+import { dbReady } from "@/lib/db/queries/connection";
+import { chat } from "@/lib/db/schema";
+
+const actionSchema = z.object({
+  action: z.discriminatedUnion("type", [
+    z.object({
+      text: z.string().trim().min(1).max(20_000),
+      type: z.literal("message"),
+    }),
+    z.object({
+      approvalId: z.string().trim().min(1).max(128),
+      scope: z.enum(["once", "session_tool_type"]).optional(),
+      type: z.literal("approve"),
+    }),
+    z.object({
+      approvalId: z.string().trim().min(1).max(128),
+      reason: z.string().trim().max(400).optional(),
+      type: z.literal("deny"),
+    }),
+    z.object({ type: z.literal("stop") }),
+    z.object({
+      forceOnConflict: z.boolean().optional(),
+      type: z.literal("revert_last_run"),
+    }),
+  ]),
+  chatId: z.string().uuid(),
+});
+
+/**
+ * POST /api/code/remote/runs/[id]/action
+ * Contrôle distant autorisé (CLI-D11 / CLI-D37) : envoyer un message,
+ * approuver/refuser une demande de permission, arrêter le run, ou annuler le
+ * dernier run entier depuis son checkpoint. Aucun terminal libre exposé.
+ */
+export async function POST(
+  request: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const auth = await requireUser();
+  if (!auth) {
+    return unauthorizedResponse();
+  }
+
+  const gate = await requireRemoteControlAccess({
+    user: auth.user,
+    userId: auth.userId,
+  });
+  if (!gate.allowed) {
+    return gate.response;
+  }
+
+  const { id: runId } = await context.params;
+
+  try {
+    const raw = await request.json().catch(() => null);
+    const parsed = actionSchema.safeParse(raw);
+    if (!parsed.success) {
+      return errorResponse("invalid_request", {
+        message: zodIssuesMessage(parsed.error),
+      });
+    }
+
+    const db = await dbReady();
+    const [conv] = await db
+      .select()
+      .from(chat)
+      .where(and(eq(chat.id, parsed.data.chatId), eq(chat.userId, auth.userId)))
+      .limit(1);
+
+    if (conv?.executionTarget !== "device" || !conv.executionDeviceId) {
+      return errorResponse("not_found", {
+        message: "Conversation distante introuvable.",
+        status: 404,
+      });
+    }
+
+    const result = await remoteDeviceExecutor.performAction({
+      action: parsed.data.action,
+      chatId: conv.id,
+      deviceId: conv.executionDeviceId,
+      runId,
+      userId: auth.userId,
+    });
+
+    if (!result.ok) {
+      return NextResponse.json(
+        {
+          code: result.errorCode,
+          conflictFiles: result.conflictFiles,
+          message: result.message,
+          ok: false,
+        },
+        {
+          headers: { "Cache-Control": "no-store" },
+          status: result.errorCode === "device_offline" ? 503 : 400,
+        }
+      );
+    }
+
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch (error) {
+    logError("POST /api/code/remote/runs/[id]/action", error);
+    return errorResponse("internal_error", {
+      message: "Impossible d'exécuter l'action distante demandée.",
+    });
+  }
+}

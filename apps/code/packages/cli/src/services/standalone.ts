@@ -15,13 +15,17 @@ type Options = {
 const startupDirectory = process.cwd()
 
 function command(password: string, options: Options) {
-  const [executable, ...args] = options.command ?? [...selfCommand(), "serve"]
+  const [executable, ...args] = options.command ?? selfCommand()
   if (!executable) throw new Error("Impossible de résoudre la commande du serveur autonome")
-  return ChildProcess.make(executable, [...args, "--stdio", "--port", "0"], {
+  return ChildProcess.make(executable, args, {
     cwd: startupDirectory,
     // Explicit entry wins over anything inherited, so a user-exported
     // MAI_CODE_PASSWORD cannot shadow the child's lease credential.
-    env: { MAI_CODE_PASSWORD: password },
+    env: {
+      MAI_CODE_INTERNAL_SERVER_MODE: "stdio",
+      MAI_CODE_INTERNAL_SERVER_PORT: "0",
+      MAI_CODE_PASSWORD: password,
+    },
     extendEnv: true,
     // The server treats EOF on this pipe as the end of its ownership lease.
     // The OS closes it even when the TUI is killed before Effect finalizers run.

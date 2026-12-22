@@ -44,6 +44,7 @@ import type { webCapture } from "./ai/tools/web-capture";
 import type { webSearch } from "./ai/tools/web-search";
 import type { DocumentPatchOp } from "./artifacts/patch";
 import type { Suggestion } from "./db/schema";
+import type { DeepResearchChatCardData } from "./research/types";
 
 /**
  * Payload diffusé dans le flux AI SDK quand l'IA propose un patch ciblé.
@@ -174,6 +175,7 @@ export type CustomUIDataTypes = {
   "agent-sources": AgentSource[];
   "agent-step": AgentStepEvent;
   "agent-tool": AgentToolActivity;
+  "deep-research": DeepResearchChatCardData;
   textDelta: string;
   imageDelta: string;
   audioDelta: string;

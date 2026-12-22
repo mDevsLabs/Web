@@ -202,7 +202,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // 3. Garde serveur : flag, forfait payant (sauf Plan ouvert dès Free), quota hebdomadaire (S-01 DB).
+    // 3. Garde serveur : flag, forfait payant (Agent et Plan réservés à Plus/Pro/Max), quota hebdomadaire (S-01 DB).
     const requestedMode = body.mode === "plan" ? "plan" : "agent";
     const access = checkAgentAccess(auth, { mode: requestedMode });
     if (!access.allowed) {

@@ -1,4 +1,7 @@
 export * from "./schema/agent-runtime-and-apps";
+export * from "./schema/auth-oauth";
+export * from "./schema/cli-devices";
+export * from "./schema/cli-sync";
 export * from "./schema/connectors";
 export * from "./schema/core";
 export * from "./schema/deep-research";

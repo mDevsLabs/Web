@@ -10,7 +10,6 @@ import { createSolidTransformPlugin } from "@opentui/solid/bun-plugin"
 import type { BunPlugin } from "bun"
 import pkg from "../package.json"
 import { discoverPluginRuntimeSpecifiers, pluginRuntimeLoaderCode } from "@mdevs/mai-plugin/runtime-modules"
-import { buildAppArchive } from "./app-assets"
 import { verifyArtifact, verifySimulationGraph } from "./verify-artifact"
 import { resolveMaiCodePty } from "./mai-pty"
 import { resolveRipgrep } from "./ripgrep"
@@ -31,7 +30,6 @@ const singleFlag = process.argv.includes("--single")
 const baselineFlag = process.argv.includes("--baseline")
 const requestedTarget = process.env.MAI_CODE_TARGET
 const skipInstall = process.argv.includes("--skip-install")
-const skipWebUi = process.argv.includes("--skip-web-ui")
 // For builds without network access that put their own rg on PATH, such as Nix.
 const skipRipgrep = process.argv.includes("--skip-ripgrep")
 const solidPlugin = createSolidTransformPlugin()
@@ -74,24 +72,6 @@ if (!targets.length) throw new Error(`Unknown build target: ${requestedTarget}`)
 // Bun 1.4.4 skips native packages for the other libc by default, but the musl targets need them.
 if (!skipInstall)
   await $`bun install --os="*" --cpu="*" --libc="*" @opentui/core@${pkg.dependencies["@opentui/core"]} @opencode/pty@${pkg.dependencies["@opencode/pty"]}`
-const appArchive = path.join(dir, ".cache", "bun-app-archive.bin")
-await Bun.write(appArchive, await buildAppArchive(Script.channel, Script.version, { skipBuild: skipWebUi }))
-const appAssetsPlugin: BunPlugin = {
-  name: "mai-app-assets",
-  setup(build) {
-    build.onResolve({ filter: /^virtual:mai-app-assets$/ }, () => ({
-      path: "mai-app-assets",
-      namespace: "mai",
-    }))
-    build.onLoad({ filter: /^mai-app-assets$/, namespace: "mai" }, () => ({
-      loader: "js",
-      // Embedded as a file, not a string: its bytes go into the executable once and unencoded.
-      contents: `import { readFileSync } from "node:fs"
-import archive from ${JSON.stringify(appArchive.replaceAll("\\", "/"))} with { type: "file" }
-export default () => readFileSync(archive)`,
-    }))
-  },
-}
 const pluginRuntimeEntries = discoverPluginRuntimeSpecifiers()
 const pluginRuntimeModulesSource = [
   "export const resolveHostPackageRoots = () => []",
@@ -203,7 +183,6 @@ export default { path: file, sha256: ${JSON.stringify(ripgrep.sha256)} }`
     entrypoints: ["./src/index.ts", "./src/photon-worker.ts"],
     tsconfig: "./tsconfig.json",
     plugins: [
-      appAssetsPlugin,
       solidPlugin,
       parcelWatcherPlugin,
       irohBindingPlugin,

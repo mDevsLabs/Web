@@ -15,7 +15,7 @@ const openSchema = z.object({
  * génération si elle n'a pas encore eu lieu aujourd'hui.
  */
 export async function POST(request: Request) {
-  const access = await requireMayAccess({ allowFrozenRead: false });
+  const access = await requireMayAccess({ allowFrozenRead: false, request });
   if (!access.allowed) {
     return access.response;
   }

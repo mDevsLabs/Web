@@ -88,6 +88,40 @@ export async function loginUser(params: {
     };
   }
 
+  // Lorsque la 2FA TOTP est activée, elle REMPLACE l'OTP e-mail : aucune
+  // session complète n'est émise et aucun code e-mail n'est envoyé avant la
+  // validation du challenge TOTP de courte durée. Un état illisible est un
+  // refus temporaire (503), jamais un contournement de la 2FA.
+  let totpEnabled = false;
+  try {
+    totpEnabled = await isUserTotpEnabled(user.id);
+  } catch {
+    return {
+      code: "service_unavailable",
+      error: "Vérification 2FA indisponible. Réessayez dans un instant.",
+      success: false,
+    };
+  }
+  if (totpEnabled) {
+    const totpChallengeToken = await createTotpChallengeToken({
+      email: user.email,
+      userId: user.id,
+    });
+    if (!totpChallengeToken) {
+      return {
+        code: "service_unavailable",
+        error: "Impossible d'initialiser la vérification 2FA.",
+        success: false,
+      };
+    }
+    return {
+      email: user.email,
+      status: "totp_required",
+      success: true,
+      totpChallengeToken,
+    };
+  }
+
   // Politique PARTAGÉE avec le backend Hono : un compte dont le réglage
   // administrateur désactive l'OTP ne doit pas recevoir un code ici mais un
   // jeton direct. Défaut sûr si la colonne est absente ou illisible.
@@ -105,39 +139,6 @@ export async function loginUser(params: {
   }
 
   if (!requiresOtp) {
-    // Si la 2FA TOTP est activée, aucune session complète n'est émise avant
-    // la validation du challenge TOTP de courte durée. Un état illisible est
-    // un refus temporaire (503), jamais un contournement de la 2FA.
-    let totpEnabledWithoutOtp = false;
-    try {
-      totpEnabledWithoutOtp = await isUserTotpEnabled(user.id);
-    } catch {
-      return {
-        code: "service_unavailable",
-        error: "Vérification 2FA indisponible. Réessayez dans un instant.",
-        success: false,
-      };
-    }
-    if (totpEnabledWithoutOtp) {
-      const totpChallengeToken = await createTotpChallengeToken({
-        email: user.email,
-        userId: user.id,
-      });
-      if (!totpChallengeToken) {
-        return {
-          code: "service_unavailable",
-          error: "Impossible d'initialiser la vérification 2FA.",
-          success: false,
-        };
-      }
-      return {
-        email: user.email,
-        status: "totp_required",
-        success: true,
-        totpChallengeToken,
-      };
-    }
-
     const tier = user.tier || "Free";
     const token = await signUserToken(
       {

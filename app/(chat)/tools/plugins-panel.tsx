@@ -370,23 +370,34 @@ export default function PluginsPanel({
                       <span className="truncate text-xs text-muted-foreground">
                         {plugin.description}
                       </span>
-                      {connector ? (
+                      {connectorDescriptor ? (
                         <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
                           <span
                             className={cn(
                               "size-1.5 rounded-full",
-                              connector.connected
-                                ? "bg-success"
+                              connector?.connected
+                                ? connector.needsReconnect
+                                  ? "bg-warning"
+                                  : "bg-success"
                                 : "bg-muted-foreground/40"
                             )}
                           />
-                          {connector.connected
-                            ? (connector.accounts?.length ?? 0) > 1
-                              ? `${connector.accounts.length} comptes connectés${connector.accountLabel ? ` · ${connector.accountLabel} par défaut` : ""}`
-                              : `Connecté${connector.accountLabel ? ` — ${connector.accountLabel}` : ""}`
-                            : connector.oauthConfigured
-                              ? "Connexion OAuth requise"
-                              : "Jeton personnel requis"}
+                          {isIntegrationLoading && !connector
+                            ? "Vérification…"
+                            : connector?.connected
+                              ? connector.needsReconnect
+                                ? "Reconnexion requise"
+                                : (connector.accounts?.length ?? 0) > 1
+                                  ? `${connector.accounts.length} comptes connectés${connector.accountLabel ? ` · ${connector.accountLabel} par défaut` : ""}`
+                                  : `Connecté${connector.accountLabel ? ` — ${connector.accountLabel}` : ""}`
+                              : connector?.supportsOAuth &&
+                                  connector.fallbackTokenAvailable
+                                ? connectorDescriptor.id === "github"
+                                  ? "GitHub App ou jeton"
+                                  : "OAuth ou jeton"
+                                : connector?.supportsOAuth
+                                  ? "Connexion OAuth requise"
+                                  : "Jeton personnel requis"}
                         </span>
                       ) : (
                         <span className="mt-1 inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
@@ -428,7 +439,7 @@ export default function PluginsPanel({
                       onClick={() => handleInstall(plugin)}
                       title={
                         connectorDescriptor && !connector?.connected
-                          ? `Configurer le jeton ${connectorDescriptor.label}`
+                          ? `Connecter ${connectorDescriptor.label}`
                           : "Installer"
                       }
                       variant="ghost"

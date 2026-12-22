@@ -52,7 +52,15 @@ function communityStatusLabel(app: CatalogAppEntry): string {
 function inferConnectorForPersonalPlugin(name: string, kindLabel: string) {
   if (kindLabel !== "OAuth") return;
   const lower = name.toLowerCase();
-  for (const id of ["google", "github", "notion", "vercel", "discord"]) {
+  for (const id of [
+    "google",
+    "github",
+    "canva",
+    "cloudflare",
+    "notion",
+    "vercel",
+    "discord",
+  ]) {
     if (lower.includes(id)) {
       return getIntegrationProvider(id);
     }

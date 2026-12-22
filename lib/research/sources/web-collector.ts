@@ -12,6 +12,13 @@ import type { CandidateSource } from "../types";
 export async function collectWebSourcesForQueries(params: {
   maxParallel?: number;
   maxToRead?: number;
+  onQueryStart?: (query: string) => void | Promise<void>;
+  onSourceRead?: (source: CandidateSource) => void | Promise<void>;
+  onSourceVisiting?: (hit: {
+    originKind: "web" | "wikipedia" | "arxiv";
+    title: string;
+    url: string;
+  }) => void | Promise<void>;
   queries: readonly string[];
 }): Promise<{ queriesExecuted: number; sources: CandidateSource[] }> {
   const uniqueQueries = [
@@ -26,6 +33,7 @@ export async function collectWebSourcesForQueries(params: {
   }> = [];
 
   for (const query of uniqueQueries) {
+    await params.onQueryStart?.(query);
     const res = await executeMaiSearch({
       count: 6,
       lang: "fr",
@@ -73,32 +81,38 @@ export async function collectWebSourcesForQueries(params: {
     const batch = toRead.slice(i, i + parallel);
     const read = await Promise.all(
       batch.map(async (hit) => {
+        await params.onSourceVisiting?.({
+          originKind: hit.originKind,
+          title: hit.title,
+          url: hit.url,
+        });
         const page = await fetchReadableWebPage(hit.url).catch(() => ({
           error: "Lecture impossible",
           ok: false as const,
         }));
-        if (page.ok) {
-          return {
-            contentExcerpt: page.content,
-            fetchedOk: true,
-            isPersonal: false,
-            originKind: hit.originKind,
-            publishedAt: hit.publishedAt,
-            snippet: hit.snippet,
-            title: hit.title,
-            url: page.finalUrl || hit.url,
-          } satisfies CandidateSource;
-        }
-        return {
-          contentExcerpt: null,
-          fetchedOk: false,
-          isPersonal: false,
-          originKind: hit.originKind,
-          publishedAt: hit.publishedAt,
-          snippet: hit.snippet,
-          title: hit.title,
-          url: hit.url,
-        } satisfies CandidateSource;
+        const candidate: CandidateSource = page.ok
+          ? {
+              contentExcerpt: page.content,
+              fetchedOk: true,
+              isPersonal: false,
+              originKind: hit.originKind,
+              publishedAt: hit.publishedAt,
+              snippet: hit.snippet,
+              title: hit.title,
+              url: page.finalUrl || hit.url,
+            }
+          : {
+              contentExcerpt: null,
+              fetchedOk: false,
+              isPersonal: false,
+              originKind: hit.originKind,
+              publishedAt: hit.publishedAt,
+              snippet: hit.snippet,
+              title: hit.title,
+              url: hit.url,
+            };
+        await params.onSourceRead?.(candidate);
+        return candidate;
       })
     );
     results.push(...read);

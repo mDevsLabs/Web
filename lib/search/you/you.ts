@@ -9,6 +9,7 @@ import {
   raceFirst,
   recordYouAttemptFailure,
   recordYouHttpError,
+  syncYouKeyCooldownsFromRedis,
 } from "./race";
 import type { SearchImageHit, SearchNewsHit, SearchWebHit } from "./types";
 import { dedupeByUrl, dedupeNews } from "./utils";
@@ -276,6 +277,7 @@ export async function fetchYouWeb(
   let workingEndpoint: string | null = null;
 
   for (const endpoint of YOU_SEARCH_ENDPOINTS) {
+    await syncYouKeyCooldownsFromRedis(keys, endpoint);
     const activeKeys = keys.filter(
       (key) => !isYouKeyCoolingDown(key, endpoint)
     );

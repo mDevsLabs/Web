@@ -20,8 +20,6 @@
   },
   "scripts": {
     "dev": "pnpm --filter @mdevs/cli run dev",
-    "dev:vite": "bun run --cwd packages/cli --conditions=browser dev/vite.ts",
-    "dev:web": "pnpm --filter @mdevs/mai-app run dev",
     "check": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "pnpm --filter './packages/*' --workspace-concurrency=3 --if-present run typecheck",
@@ -34,7 +32,7 @@
   },
   "devDependencies": {
     "@anomaly/tear": "catalog:",
-    "@ast-grep/cli": "0.51.3",
+    "@ast-grep/cli": "0.51.4",
     "@biomejs/biome": "2.6.11",
     "@hona/strobe": "catalog:",
     "@mdevs/mai-client": "workspace:*",
@@ -42,12 +40,12 @@
     "@types/bun": "catalog:",
     "@types/mime-types": "3.0.1",
     "@types/node": "catalog:",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@typescript/native": "catalog:",
     "glob": "13.0.5",
     "husky": "9.1.7",
     "semver": "7.8.6",
-    "turbo": "2.11.14"
+    "turbo": "2.11.17"
   },
   "dependencies": {
     "@mdevs/mai-plugin": "workspace:*",

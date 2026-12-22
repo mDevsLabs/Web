@@ -314,8 +314,7 @@ describe.concurrent("Worktree", () => {
       yield* projects.update({
         projectID: initial.id,
         commands: {
-          start:
-            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.MAI_CODE_WORKTREE_BASE, process.env.MAI_CODE_WORKTREE_PATH, process.cwd()]))\"",
+          start: `${JSON.stringify(process.execPath)} -e "await Bun.write('setup.json', JSON.stringify([process.env.MAI_CODE_WORKTREE_BASE, process.env.MAI_CODE_WORKTREE_PATH, process.cwd()]))"`,
         },
       })
 

@@ -164,11 +164,15 @@ export const registrationFile = Effect.fnUntraced(function* () {
 })
 
 export const options = Effect.fnUntraced(function* (input: { readonly checkVersion?: boolean } = {}) {
+  const env: Record<string, string> = {
+    ...processEnv((yield* read()).env),
+    MAI_CODE_INTERNAL_SERVER_MODE: "service",
+  }
   return {
     file: yield* registrationFile(),
     version: input.checkVersion ? MAI_CODE_VERSION : undefined,
-    env: processEnv((yield* read()).env),
-    command: [...selfCommand(), "serve", "--service"],
+    env,
+    command: [...selfCommand()],
   }
 })
 

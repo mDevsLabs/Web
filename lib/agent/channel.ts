@@ -31,9 +31,9 @@ export const PLAN_COMPOSER_ARIA_LABEL =
   "Décrire l'objectif à analyser en mode Plan (lecture seule)";
 
 export const AGENT_UPGRADE_TITLE =
-  "Agent est disponible avec mAI Plus, Pro et Max.";
+  "Agent et Plan sont disponibles avec mAI Plus, Pro et Max.";
 export const AGENT_UPGRADE_DESCRIPTION =
-  "Agent enchaîne plusieurs étapes, utilise vos outils et vos fichiers pour produire un résultat complet. Il fait partie des forfaits payants.";
+  "Le forfait Free inclut uniquement le mode Chat. Les modes Agent et Plan (analyse en lecture seule et exécution multi-étapes) font partie des forfaits payants.";
 export const AGENT_UPGRADE_CTA = "Améliorer mon forfait";
 
 export const MAY_UPGRADE_TITLE =

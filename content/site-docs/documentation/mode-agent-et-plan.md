@@ -17,7 +17,7 @@ Le mode **Chat** est conçu pour les échanges rapides, la rédaction, l'analyse
 
 Le mode **Plan** permet d'explorer un problème, de structurer une démarche et de produire un plan Markdown vérifiable **sans aucune action destructive ni écriture**.
 
-- Accessible dès le forfait **Free** (Cloud et Desktop).
+- Réservé aux forfaits **Plus**, **Pro** et **Max** (Cloud et Desktop).
 - Toutes les modifications sont bloquées par la politique de lecture seule.
 - Une fois le plan prêt, le bouton **Exécuter ce plan dans Agent** ouvre une nouvelle conversation enfant liée contenant votre plan structuré.
 
@@ -34,6 +34,6 @@ Le mode **Agent** exécute des tâches multi-étapes en combinant raisonnement, 
 | Besoin | Mode recommandé | Accès |
 | :--- | :--- | :--- |
 | Réponse rapide, synthèse, rédaction | **Chat** | Tous forfaits (Free+) |
-| Audit, spécification, plan d'action sans risque | **Plan** | Tous forfaits (Free+) |
+| Audit, spécification, plan d'action sans risque | **Plan** | Plus, Pro, Max |
 | Exécution multi-étapes avec outils et connecteurs | **Agent** | Plus, Pro, Max (Cloud) |
 | Compagnon continu avec briefing et ordinateur cloud | **May** | Plus, Pro, Max |

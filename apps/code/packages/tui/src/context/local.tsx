@@ -79,7 +79,7 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
         (data.location.agent.list(location.ref) ?? []).filter((agent) => !agent.hidden),
       )
       const [agentStore, setAgentStore] = createStore({
-        current: undefined as string | undefined,
+        current: args.agent as string | undefined,
         draftBySession: {} as Record<string, { agent?: string } | undefined>,
       })
       onCleanup(event.on("session.deleted", (evt) => setAgentStore("draftBySession", evt.data.sessionID, undefined)))

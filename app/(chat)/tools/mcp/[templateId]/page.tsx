@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { RouteSkeleton } from "@/components/common/route-skeleton";
 import { tierMeetsMinimum } from "@/lib/auth/plan";
 import { getMaiUser } from "@/lib/auth/session";
 import {
@@ -20,17 +23,14 @@ export const metadata: Metadata = {
   title: "Connexion MCP | mAI",
 };
 
-// Page dédiée d'un modèle MCP (URL stable, serveur) : le même modèle
-// d'expérience que la page de détail des Plugins. Accessible en lien direct,
-// avec bouton retour fonctionnel. Aucun secret n'est lu ici : seul l'ÉTAT de
-// configuration (quel champ est renseigné ou état OAuth) est calculé côté serveur.
-export default async function McpDetailPage({
+async function McpDetailContent({
   params,
   searchParams,
 }: {
   params: Promise<{ templateId: string }>;
   searchParams?: Promise<{ connected?: string; error?: string }>;
 }) {
+  await io();
   const [{ templateId }, resolvedSearch] = await Promise.all([
     params,
     searchParams ??
@@ -124,5 +124,23 @@ export default async function McpDetailPage({
       manifest={manifest}
       oauthStatus={oauthStatus}
     />
+  );
+}
+
+// Page dédiée d'un modèle MCP (URL stable, serveur) : le même modèle
+// d'expérience que la page de détail des Plugins. Accessible en lien direct,
+// avec bouton retour fonctionnel. Aucun secret n'est lu ici : seul l'ÉTAT de
+// configuration (quel champ est renseigné ou état OAuth) est calculé côté serveur.
+export default function McpDetailPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ templateId: string }>;
+  searchParams?: Promise<{ connected?: string; error?: string }>;
+}) {
+  return (
+    <Suspense fallback={<RouteSkeleton cards={2} />}>
+      <McpDetailContent params={params} searchParams={searchParams} />
+    </Suspense>
   );
 }

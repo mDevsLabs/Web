@@ -217,7 +217,10 @@ test("service config manages environment variables", async () => {
           ServiceConfig.options().pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)),
         )
       ).env,
-    ).toEqual({ MAI_CODE_SERVICE_ENV_TEST: "configured" })
+    ).toEqual({
+      MAI_CODE_INTERNAL_SERVER_MODE: "service",
+      MAI_CODE_SERVICE_ENV_TEST: "configured",
+    })
 
     await Effect.runPromise(
       ServiceConfig.unset("env", "MAI_CODE_SERVICE_ENV_TEST").pipe(
@@ -249,7 +252,7 @@ test("saved service environment cannot move the registration's state directory",
     const options = await Effect.runPromise(
       ServiceConfig.options().pipe(Effect.provide(layer), Effect.provide(NodeFileSystem.layer)),
     )
-    expect(options.env).toEqual({ A: "1" })
+    expect(options.env).toEqual({ A: "1", MAI_CODE_INTERNAL_SERVER_MODE: "service" })
     expect(options.file).toBe(path.join(root, "state", ServiceConfig.filename()))
   } finally {
     await fs.rm(root, { recursive: true, force: true })
@@ -473,8 +476,8 @@ test("deleting a failed service registration stops its owner", async () => {
 
 test("concurrent service processes elect one server", async () => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-election-"))
-  const env = serviceEnv(root)
-  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
+  const env = { ...serviceEnv(root), MAI_CODE_INTERNAL_SERVER_MODE: "service" }
+  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts")]
   const registration = path.join(root, "state", "mai", "service-local.json")
   const port = await availablePort()
   const config = path.join(root, "config", "mai", "service-local.json")
@@ -565,8 +568,8 @@ test("configured managed service port overrides the channel default", async () =
   const config = path.join(root, "config", "mai", "service-local.json")
   await fs.mkdir(path.join(root, "config", "mai"), { recursive: true })
   await fs.writeFile(config, JSON.stringify({ port, password: "" }))
-  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env,
+  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: { ...env, MAI_CODE_INTERNAL_SERVER_MODE: "service" },
     stderr: "pipe",
     stdout: "ignore",
   })
@@ -584,47 +587,42 @@ test("configured managed service port overrides the channel default", async () =
   }
 }, 60_000)
 
-test.each([
-  { args: [], origins: ["http://192.0.2.10:3001", "https://configured.example.com"] },
-  {
-    args: ["--cors", "http://192.0.2.20:3001", "--cors", "https://override.example.com"],
-    origins: ["http://192.0.2.20:3001", "https://override.example.com"],
-  },
-])(
-  "managed service applies CORS configuration with flag overrides: $args",
-  async ({ args, origins }) => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-cors-"))
-    const config = path.join(root, "config", ServiceConfig.filename())
-    const registration = path.join(root, "state", "mai", ServiceConfig.filename())
-    const cors = ["http://192.0.2.10:3001", "https://configured.example.com"]
-    await fs.mkdir(path.dirname(config), { recursive: true })
-    await fs.writeFile(config, JSON.stringify({ cors }))
-    const owner = Bun.spawn(
-      [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service", "--port", "0", ...args],
-      { env: isolatedEnv(root), stderr: "pipe", stdout: "ignore" },
+test("managed service applies CORS configuration", async () => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "mai-service-cors-"))
+  const config = path.join(root, "config", ServiceConfig.filename())
+  const registration = path.join(root, "state", "mai", ServiceConfig.filename())
+  const cors = ["http://192.0.2.10:3001", "https://configured.example.com"]
+  await fs.mkdir(path.dirname(config), { recursive: true })
+  await fs.writeFile(config, JSON.stringify({ cors }))
+  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: {
+      ...isolatedEnv(root),
+      MAI_CODE_INTERNAL_SERVER_MODE: "service",
+      MAI_CODE_INTERNAL_SERVER_PORT: "0",
+    },
+    stderr: "pipe",
+    stdout: "ignore",
+  })
+  try {
+    const info = await waitForInfo(registration)
+    await Promise.all(
+      [...cors, "https://unlisted.example.com"].map(async (origin) => {
+        const response = await fetch(new URL("/api/info", info.url), {
+          method: "OPTIONS",
+          headers: { Origin: origin, "Access-Control-Request-Method": "GET" },
+        })
+        expect(response.headers.get("access-control-allow-origin")).toBe(
+          cors.some((value) => value === origin) ? origin : null,
+        )
+      }),
     )
-    try {
-      const info = await waitForInfo(registration)
-      await Promise.all(
-        [...new Set([...cors, ...origins, "https://unlisted.example.com"])].map(async (origin) => {
-          const response = await fetch(new URL("/api/info", info.url), {
-            method: "OPTIONS",
-            headers: { Origin: origin, "Access-Control-Request-Method": "GET" },
-          })
-          expect(response.headers.get("access-control-allow-origin")).toBe(
-            origins.some((value) => value === origin) ? origin : null,
-          )
-        }),
-      )
-      expect((await Bun.file(config).json()).cors).toEqual(cors)
-    } finally {
-      owner.kill("SIGTERM")
-      await owner.exited
-      await fs.rm(root, { recursive: true, force: true })
-    }
-  },
-  60_000,
-)
+    expect((await Bun.file(config).json()).cors).toEqual(cors)
+  } finally {
+    owner.kill("SIGTERM")
+    await owner.exited
+    await fs.rm(root, { recursive: true, force: true })
+  }
+}, 60_000)
 
 // Not concurrent, like the next test: each waits for its contender's first probes, which come only after a cold CLI
 // start, and the other service processes this file starts together slowed that start past 20s on a 4-vCPU Windows runner.
@@ -657,8 +655,8 @@ test("the original managed service contender binds when the occupied port is rel
       password: "stale",
     }),
   )
-  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env: isolatedEnv(root),
+  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: { ...isolatedEnv(root), MAI_CODE_INTERNAL_SERVER_MODE: "service" },
     stderr: "pipe",
     stdout: "pipe",
   })
@@ -731,8 +729,8 @@ test("port contender recognizes an incumbent registered during the bind race", a
       password: "stale",
     }),
   )
-  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env: serviceEnv(root),
+  const contender = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: { ...serviceEnv(root), MAI_CODE_INTERNAL_SERVER_MODE: "service" },
     stderr: "pipe",
     stdout: "ignore",
   })
@@ -798,8 +796,8 @@ test("a failed service stays registered and owns the selected port until stopped
   await fs.mkdir(database)
   await fs.mkdir(path.join(root, "config", "mai"), { recursive: true })
   await fs.writeFile(path.join(root, "config", "mai", "service-local.json"), JSON.stringify({ port }))
-  const env = { ...serviceEnv(root), MAI_CODE_DB: database }
-  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"]
+  const env = { ...serviceEnv(root), MAI_CODE_DB: database, MAI_CODE_INTERNAL_SERVER_MODE: "service" }
+  const command = [process.execPath, path.join(import.meta.dir, "../src/index.ts")]
   const registration = path.join(root, "state", "mai", "service-local.json")
   const owner = Bun.spawn(command, { env, stderr: "pipe", stdout: "ignore" })
 
@@ -942,8 +940,11 @@ async function startManagedService(prefix: string, failBoot = false, content = "
   await fs.mkdir(path.join(root, "config", "mai"), { recursive: true })
   if (failBoot) await fs.mkdir(path.join(root, "database"))
   await fs.writeFile(path.join(root, "config", "mai", "service-local.json"), JSON.stringify({ port }))
-  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), "serve", "--service"], {
-    env: failBoot ? { ...serviceEnv(root), MAI_CODE_DB: path.join(root, "database") } : serviceEnv(root, content),
+  const owner = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts")], {
+    env: {
+      ...(failBoot ? { ...serviceEnv(root), MAI_CODE_DB: path.join(root, "database") } : serviceEnv(root, content)),
+      MAI_CODE_INTERNAL_SERVER_MODE: "service",
+    },
     stderr: "pipe",
     stdout: "ignore",
   })

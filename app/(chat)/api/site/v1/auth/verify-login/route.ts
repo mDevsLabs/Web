@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { applyLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
 import { OTP_CHALLENGE_COOKIE } from "@/lib/auth/otp-challenge";
 import { verifyLoginUser } from "@/lib/auth/server-auth";
 import { setMaiSessionToken } from "@/lib/auth/session";
@@ -72,6 +73,7 @@ export async function POST(request: NextRequest): Promise<Response> {
     setAuthChallengeCookies(response, result);
     if (result.token) {
       response.cookies.delete(OTP_CHALLENGE_COOKIE);
+      applyLastLoginMethodCookie(response, "email");
     }
     return response;
   } catch (error) {

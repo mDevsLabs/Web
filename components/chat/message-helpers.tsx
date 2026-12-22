@@ -25,6 +25,22 @@ export function escapeRegExp(str: string) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/**
+ * Retire uniquement les balises XML `<plan_source>` de l'affichage des messages
+ * utilisateur tout en préservant le texte du plan (et sans altérer le prompt
+ * envoyé au modèle côté serveur).
+ */
+export function stripPlanSourceTags(text: string): string {
+  if (!text.includes("plan_source>")) {
+    return text;
+  }
+  return text
+    .replace(/\n?<plan_source>\n?/g, "\n")
+    .replace(/\n?<\/plan_source>\n?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export function HighlightedText({
   text,
   query,

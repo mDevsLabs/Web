@@ -237,9 +237,13 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
       "Métadonnées des projets, déploiements récents et domaines. Jamais de variables d'environnement ni de secrets.",
     label: "Vercel",
     mayWriteCategory: "vercel",
-    oauthEnvKeys: ["VERCEL_OAUTH_CLIENT_ID", "VERCEL_OAUTH_CLIENT_SECRET"],
+    oauthEnvKeys: [
+      "VERCEL_OAUTH_CLIENT_ID",
+      "VERCEL_OAUTH_CLIENT_SECRET",
+      "VERCEL_OAUTH_SLUG",
+    ],
     oauthFallbackNoteFr:
-      "L'OAuth public Vercel peut rester restreint selon les permissions accordées à l'intégration ; le repli par jeton personnel reste disponible.",
+      "L'intégration Vercel utilise son slug Marketplace (VERCEL_OAUTH_SLUG) et son couple OAuth ; le repli par jeton personnel reste disponible.",
     pluginId: "vercel",
     readSummaryFr:
       "Projets, déploiements, statut, journaux de construction bornés et domaines en lecture seule.",

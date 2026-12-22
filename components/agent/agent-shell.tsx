@@ -325,7 +325,11 @@ function AgentShellInner({
   const { data: chatRecord } = useSWR<{ projectId: string | null }>(
     isNewChat ? null : apiEndpoints.chatById(chatId),
     fetcher,
-    { revalidateOnFocus: false }
+    {
+      revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
+    }
   );
   const hydratedProjectIdRef = useRef<string | null | undefined>(undefined);
   const { projects: allProjects } = useProjects();
@@ -386,6 +390,8 @@ function AgentShellInner({
     fetcher,
     {
       revalidateOnFocus: false,
+      shouldRetryOnError: (error) =>
+        (error as { status?: number } | undefined)?.status !== 404,
     }
   );
   const suggestedActions = useMemo(() => {
@@ -549,6 +555,10 @@ function AgentShellInner({
         // Repli par query param si sessionStorage est indisponible.
       }
       setMode("agent");
+      hydratedRunIdRef.current = null;
+      reset();
+      clearErrorMessage();
+      setResumeFromRunId(null);
       toast.success("Exécution du plan lancée dans Agent.");
       router.push(pagePath(`/chat/${data.agentChatId}?autoRun=1`));
     } catch (error) {
@@ -603,15 +613,21 @@ function AgentShellInner({
     setResumeFromRunId(null);
   }, [clearErrorMessage, isRunning, reset, resetEpoch, stopRun]);
 
-  // Si l'utilisateur revient sur `/` depuis une conversation existante (ex. via
-  // « Nouvelle discussion » ou navigation arrière), vider immédiatement l'état
-  // résiduel d'`AgentStreamProvider` — sans jamais effacer un run qui vient de
-  // se terminer sur `/` avant la mise à jour de `usePathname()`.
+  // Si l'utilisateur revient sur `/` ou bascule directement vers une autre
+  // conversation (ex. Plan -> Agent), vider immédiatement l'état résiduel
+  // d'`AgentStreamProvider` — sans jamais effacer un run qui vient de
+  // démarrer sur `/` avant la mise à jour de `usePathname()`.
   const prevIsNewChatRef = useRef(isNewChat);
+  const prevChatIdRef = useRef(chatId);
   useEffect(() => {
-    const enteredNewChat = isNewChat && !prevIsNewChatRef.current;
+    const prevWasNewChat = prevIsNewChatRef.current;
+    const prevChatId = prevChatIdRef.current;
     prevIsNewChatRef.current = isNewChat;
-    if (enteredNewChat) {
+    prevChatIdRef.current = chatId;
+    const enteredNewChat = isNewChat && !prevWasNewChat;
+    const switchedExistingChat =
+      !isNewChat && !prevWasNewChat && prevChatId !== chatId;
+    if (enteredNewChat || switchedExistingChat) {
       if (isRunning) {
         void stopRun();
       }
@@ -620,7 +636,7 @@ function AgentShellInner({
       clearErrorMessage();
       setResumeFromRunId(null);
     }
-  }, [clearErrorMessage, isNewChat, isRunning, reset, stopRun]);
+  }, [chatId, clearErrorMessage, isNewChat, isRunning, reset, stopRun]);
 
   // Hydratation de la conversation : le fetch /api/messages est-il encore en
   // cours ET l'agent est-il inerte ? Un run actif prime toujours — pendant une
@@ -678,6 +694,26 @@ function AgentShellInner({
       tasksEnabled: true,
       toolMode: "auto",
     }));
+    // Afficher immédiatement « EN COURS » sans attendre le premier événement
+    // `data-agent-run` du flux (évite d'afficher un ancien « TERMINÉ »).
+    hydratedRunIdRef.current = null;
+    reset({
+      artifacts: [],
+      plan: null,
+      run: {
+        model: currentModelId,
+        reasoningLevel: options.reasoningLevel ?? defaultReasoningLevel,
+        runId: `pending-autorun-${chatId}`,
+        status: "running",
+        stepCount: 0,
+        tasksEnabled: true,
+        toolCallCount: 0,
+      },
+      sources: [],
+      steps: [],
+      tasksEnabled: true,
+      tools: [],
+    });
     regenerate({
       body: {
         enabledCategories: null,
@@ -688,12 +724,16 @@ function AgentShellInner({
     });
   }, [
     chatId,
+    currentModelId,
+    defaultReasoningLevel,
     isHydrating,
     isNewChat,
     isPlanMode,
     isRunning,
     messages,
+    options.reasoningLevel,
     regenerate,
+    reset,
   ]);
 
   const canShowExecutePlanButton =

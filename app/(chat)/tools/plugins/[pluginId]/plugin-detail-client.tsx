@@ -13,7 +13,7 @@ import {
   ShieldCheckIcon,
   Trash2Icon,
 } from "@mdevs/icons";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { PageBackButton } from "@/components/chat/page-back-button";
@@ -142,6 +142,28 @@ export default function PluginDetailClient({
     (item) => item.pluginId === manifest.id
   );
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !connector) {
+      return;
+    }
+    const url = new URL(window.location.href);
+    const connectedParam = url.searchParams.get("connected");
+    const errorParam = url.searchParams.get("error");
+    if (!connectedParam && !errorParam) {
+      return;
+    }
+    if (connectedParam === "1") {
+      toast.success(`${manifest.name} connecté avec succès.`);
+      void mutateIntegrations();
+      void mutatePlugins("/api/plugins");
+    } else if (errorParam) {
+      toast.error(errorParam);
+    }
+    url.searchParams.delete("connected");
+    url.searchParams.delete("error");
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+  }, [connector, manifest.name, mutateIntegrations, mutatePlugins]);
 
   const runAction = async (
     action: () => Promise<Response>,

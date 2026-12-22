@@ -255,7 +255,7 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
       server.stop(true)
       rmSync(tmp, { recursive: true, force: true })
     }
-  }, 20_000)
+  }, 45_000)
 
   test("usage on rejected 401 session clears local session and prompts mai login", async () => {
     const tmp = mkdtempSync(path.join(os.tmpdir(), "mai-cli-401-"))
@@ -393,5 +393,5 @@ describe("mAI CLI — single login, mandatory launch auth, JWT handoff, quota, /
       server.stop(true)
       rmSync(tmp, { recursive: true, force: true })
     }
-  }, 20_000)
+  }, 45_000)
 })

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 import { ensurePluginRuntime } from "@mdevs/mai-plugin/runtime"
-import { readSessionTokenFromHandoff, sanitizeThirdPartyProviderEnv } from "@mdevs/mai-auth"
+import { readSessionTokenFromHandoff, sanitizeThirdPartyProviderEnv, setInMemoryMaiSessionToken } from "@mdevs/mai-auth"
 import { NodeRuntime, NodeServices } from "@effect/platform-node"
 import { spawnSync } from "node:child_process"
 import { Cause, Effect } from "effect"
@@ -45,11 +45,13 @@ delete process.env.OSC7577_TOKEN
 // Supprimer toute clé API fournisseur tierce héritée de l'environnement parent : seul le compte mAI est autorisé.
 sanitizeThirdPartyProviderEnv(process.env)
 
-// Absorber un éventuel handoff JWT depuis mAI Desktop avant le parsing CLI (jamais journalisé ni écrit en clair).
+// Absorber un éventuel handoff JWT depuis mAI Desktop en mémoire uniquement
+// (SEC-1 : jamais laissé dans process.env.MAI_SESSION_TOKEN pour les sous-processus).
 const handoffSession = readSessionTokenFromHandoff({ argv: process.argv.slice(2), env: process.env })
 if (handoffSession.valid && handoffSession.token) {
-  process.env.MAI_SESSION_TOKEN = handoffSession.token
+  setInMemoryMaiSessionToken(handoffSession.token)
 }
+delete process.env.MAI_SESSION_TOKEN
 
 const cleanArgv: string[] = [process.argv[0] ?? "bun", process.argv[1] ?? "mai"]
 const incomingArgs = process.argv.slice(2)
@@ -75,6 +77,54 @@ cleanupStaleUpgradeBackups()
 if (process.env.MAI_CODE_SSH_ASKPASS_PORT) {
   const { askpass } = await import("./ssh-askpass")
   process.exit(await Effect.runPromise(askpass.pipe(Effect.provide(NodeServices.layer))))
+}
+
+// Démarrage interne du pont headless (service d'arrière-plan ou mode stdio
+// privé) sans exposer de commande publique `mai serve` ni ses options.
+const internalServerMode = process.env.MAI_CODE_INTERNAL_SERVER_MODE
+if (internalServerMode === "service" || internalServerMode === "stdio") {
+  delete process.env.MAI_CODE_INTERNAL_SERVER_MODE
+  const rawPort = process.env.MAI_CODE_INTERNAL_SERVER_PORT
+  delete process.env.MAI_CODE_INTERNAL_SERVER_PORT
+  const parsedPort = rawPort !== undefined && rawPort !== "" ? Number(rawPort) : undefined
+  const { ServerProcess } = await import("./server-process")
+  const exit = await Effect.runPromiseExit(
+    Effect.gen(function* () {
+      yield* Heap.listen
+      yield* CpuProfile.listen
+      yield* ShutdownDeadline.install()
+      return yield* ServerProcess.run({
+        mode: internalServerMode,
+        port: Number.isInteger(parsedPort) ? parsedPort : undefined,
+      })
+    }).pipe(
+      Effect.provide(
+        LayerNode.compile(LayerNode.group([Global.node, AppProcess.node]), {
+          replacements: [
+            Global.node.replace(
+              Global.layerWith(process.env.MAI_CODE_CONFIG_DIR ? { config: process.env.MAI_CODE_CONFIG_DIR } : {}),
+            ),
+          ],
+        }),
+      ),
+      Effect.provide(
+        Observability.layer({
+          endpoint: process.env.OTEL_EXPORTER_OTLP_ENDPOINT,
+          headers: process.env.OTEL_EXPORTER_OTLP_HEADERS,
+          client: process.env.MAI_CODE_CLIENT ?? MAI_CODE_ARTIFACT,
+          version: MAI_CODE_VERSION,
+          channel: MAI_CODE_CHANNEL,
+        }),
+      ),
+      Effect.provide(NodeServices.layer),
+      Effect.scoped,
+    ),
+  )
+  if (exit._tag === "Failure") {
+    process.stderr.write(`${Cause.pretty(exit.cause)}\n`)
+    process.exit(1)
+  }
+  process.exit(0)
 }
 
 let terminated = false
@@ -153,7 +203,11 @@ const Handlers = Runtime.handlers(Commands, {
   },
   models: () => import("./commands/handlers/models"),
   stats: () => import("./commands/handlers/stats"),
-  mini: () => import("./commands/handlers/mini"),
+  may: () => import("./commands/handlers/may-cmd"),
+  appareils: () => import("./commands/handlers/appareils-cmd"),
+  dossiers: () => import("./commands/handlers/dossiers-cmd"),
+  conversations: () => import("./commands/handlers/conversations-cmd"),
+  plugins: () => import("./commands/handlers/plugins-cmd"),
   run: () => import("./commands/handlers/run"),
   machine: {
     add: () => import("./commands/handlers/machine/add"),
@@ -177,7 +231,6 @@ const Handlers = Runtime.handlers(Commands, {
     set: () => import("./commands/handlers/service/set"),
     unset: () => import("./commands/handlers/service/unset"),
   },
-  serve: () => import("./commands/handlers/serve"),
   dev: {
     status: () => import("./commands/handlers/dev/status"),
     sync: () => import("./commands/handlers/dev/sync"),

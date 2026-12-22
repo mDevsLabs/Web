@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test"
-import { ResourceContext, RGBA } from "@opentui/core"
+import { ResourceContext, type RGBA } from "@opentui/core"
+import { isRgba } from "../../../src/theme/color"
 import {
   generateSyntax,
   resolveTheme,
@@ -171,11 +172,11 @@ test("resolves independent definitions and hue aliases", () => {
   expect(lightTheme.surface("dialog").increase(lightHues.red[100])).toBe(lightHues.red[200])
   expect(lightTheme.decrease(lightHues.red[200])).toBe(lightHues.red[100])
   expect(darkTheme.decrease(darkHues.red[200])).toBe(darkHues.red[100])
-  expect(lightTheme.text.base).toBeInstanceOf(RGBA)
-  expect(darkTheme.background.base).toBeInstanceOf(RGBA)
+  expect(isRgba(lightTheme.text.base)).toBe(true)
+  expect(isRgba(darkTheme.background.base)).toBe(true)
   expect(lightTheme.background.raised.base).toBe(lightTheme.hue.neutral[700])
   expect(lightTheme.background.raised.high).toBe(lightTheme.hue.neutral[600])
-  expect(lightTheme.syntax.keyword).toBeInstanceOf(RGBA)
+  expect(isRgba(lightTheme.syntax.keyword)).toBe(true)
   expect(lightTheme.text.action.primary.base).toBe(lightTheme.text.base)
   // Surfaces re-resolve the palette after applying their theme-provided overrides.
   const dialog = lightTheme.surface("dialog")
@@ -275,16 +276,16 @@ test("expands structural state fallbacks within a complete theme", () => {
 test("resolves matched action variants and states", () => {
   const theme = resolveTheme(light)
 
-  expect(theme.text.action.primary.pressed).toBeInstanceOf(RGBA)
-  expect(theme.text.action.primary.hovered).toBeInstanceOf(RGBA)
-  expect(theme.text.action.primary.selected).toBeInstanceOf(RGBA)
+  expect(isRgba(theme.text.action.primary.pressed)).toBe(true)
+  expect(isRgba(theme.text.action.primary.hovered)).toBe(true)
+  expect(isRgba(theme.text.action.primary.selected)).toBe(true)
   expect(theme.text.action.secondary.base).toBe(theme.text.muted)
   expect(theme.text.action.secondary.hovered).toBe(theme.text.base)
-  expect(theme.background.action.primary.pressed).toBeInstanceOf(RGBA)
-  expect(theme.background.action.primary.hovered).toBeInstanceOf(RGBA)
-  expect(theme.background.action.primary.selected).toBeInstanceOf(RGBA)
-  expect(theme.background.action.destructive.disabled).toBeInstanceOf(RGBA)
-  expect(theme.background.formfield.hovered).toBeInstanceOf(RGBA)
+  expect(isRgba(theme.background.action.primary.pressed)).toBe(true)
+  expect(isRgba(theme.background.action.primary.hovered)).toBe(true)
+  expect(isRgba(theme.background.action.primary.selected)).toBe(true)
+  expect(isRgba(theme.background.action.destructive.disabled)).toBe(true)
+  expect(isRgba(theme.background.formfield.hovered)).toBe(true)
 })
 
 test("defaults faint text to muted unless a theme sets it", () => {

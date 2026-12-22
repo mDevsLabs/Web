@@ -20,6 +20,6 @@ const mapEndpointStatusError = (error: unknown) =>
     : Schema.is(EndpointStatusDeclaredError)(error)
       ? error
       : new ClientError({ cause: error })
-const EndpointStatus = (raw: RawGroup) => () => raw.status({}).pipe(Effect.mapError(mapEndpointStatusError))
+const EndpointStatus = (raw: RawGroup) => () => raw["status"]({}).pipe(Effect.mapError(mapEndpointStatusError))
 
 export const adaptGroupSystem = (raw: RawGroup) => ({ status: EndpointStatus(raw) })

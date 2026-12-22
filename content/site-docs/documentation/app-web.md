@@ -12,7 +12,7 @@ order: 3
 ## Espaces clés
 
 - **Chat** : discussions multi-modèles, pièces jointes cloud, export HTML imprimable, mode vocal (synthèse locale et appels vocaux) et transcription.
-- **Agent & Plan** : mode Plan en lecture seule (dès Free) et exécution autonome multi-étapes en mode Agent (Plus/Pro/Max) — voir [Modes Chat, Agent et Plan](/docs?doc=mode-agent-et-plan).
+- **Agent & Plan** : mode Plan en lecture seule et exécution autonome multi-étapes en mode Agent (Plus/Pro/Max) — voir [Modes Chat, Agent et Plan](/docs?doc=mode-agent-et-plan).
 - **May (`/may`)** : assistante personnelle continue avec briefing quotidien, ordinateur cloud contrôlable en direct, partages et tâches planifiées — voir [May Computer, partages et mode vocal](/docs?doc=may-computer-et-voix).
 - **Agents (`/agents`)** : création et configuration d'assistants spécialisés (`8 / 15 / 25 / illimité` selon le forfait) avec instructions dédiées et outils.
 - **Projets (`/projects`)** : regroupement de conversations, contextes documentaires et instructions partagées.

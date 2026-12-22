@@ -5,11 +5,7 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import {
-  planGuardResponse,
-  requireAuthenticatedTier,
-  requirePaidPlan,
-} from "@/lib/auth/plan-guard";
+import { planGuardResponse, requirePaidPlan } from "@/lib/auth/plan-guard";
 import { saveChat, saveMessages } from "@/lib/db/queries";
 import { getDb } from "@/lib/db/queries/connection";
 import { agentRun, chat, message } from "@/lib/db/schema";
@@ -48,11 +44,9 @@ export async function POST(
       });
     }
 
-    // Sur Cloud Web, Agent exige Plus+ ; sur Desktop Local, ouvert dès Free (Q7).
-    const guard =
-      parsed.data.runtime === "local"
-        ? await requireAuthenticatedTier()
-        : await requirePaidPlan("plus");
+    // Les modes Plan et Agent exigent un forfait payant (Plus, Pro ou Max),
+    // en Cloud comme en local.
+    const guard = await requirePaidPlan("plus");
     if (!guard.allowed) {
       return planGuardResponse(guard) as Response;
     }

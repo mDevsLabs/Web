@@ -79,9 +79,14 @@ export function PlanningClient({
   const [isTriggeringDue, setIsTriggeringDue] = useState(false);
   const [briefingBusy, setBriefingBusy] = useState(false);
   const [briefingHour, setBriefingHour] = useState(8);
+  const [nowMs, setNowMs] = useState<number | null>(null);
   const isVisible = usePageVisible();
   const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);
   const canPoll = isVisible && !isIdle;
+
+  useEffect(() => {
+    setNowMs(Date.now());
+  }, []);
 
   const {
     data: schedules,
@@ -122,8 +127,9 @@ export function PlanningClient({
 
   const dueItems = (schedules || []).filter(
     (item) =>
+      nowMs !== null &&
       item.status === "pending" &&
-      new Date(item.scheduledAt).getTime() <= Date.now()
+      new Date(item.scheduledAt).getTime() <= nowMs
   );
 
   const activeBriefing = (pendingSchedules || []).find((item) =>
@@ -557,7 +563,8 @@ export function PlanningClient({
         ) : (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {filteredList.map((item) => {
-              const isDue = new Date(item.scheduledAt).getTime() <= Date.now();
+              const isDue =
+                nowMs !== null && new Date(item.scheduledAt).getTime() <= nowMs;
               const isExec = executingId === item.id;
               const agentLabel = getAgentName(item.agentId);
 

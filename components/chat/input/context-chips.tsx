@@ -15,6 +15,7 @@ import type { PendingQuotedMessage } from "@/lib/chat/quoted-message";
 import type { Agent, McpServer, Skill } from "@/lib/db/schema";
 import { getPluginByToolId } from "@/lib/plugins/core/catalog";
 import { PluginIcon } from "@/lib/plugins/core/icon";
+import type { PluginManifest } from "@/lib/plugins/core/types";
 import { tokenForPendingTool } from "./mention-utils";
 
 export function ProjectChip({
@@ -158,12 +159,82 @@ export function SkillChip({
   );
 }
 
+type GroupedPendingToolChip = {
+  IconComponent: any;
+  key: string;
+  label: string;
+  plugin: PluginManifest | null;
+  removeLabel: string;
+  toolIds: string[];
+};
+
+export function groupPendingToolsForChips(
+  pendingTools: readonly unknown[],
+  userMcpServers: McpServer[]
+): GroupedPendingToolChip[] {
+  const chips: GroupedPendingToolChip[] = [];
+  const pluginChipIndex = new Map<string, number>();
+
+  for (const rawTid of pendingTools) {
+    const tidStr = String(rawTid);
+    if (tidStr.startsWith("mcp:") || tidStr === "mcp") {
+      const srvId = tidStr.replace(/^mcp:/, "");
+      const srv = userMcpServers.find(
+        (s) => s.id === srvId || s.name.toLowerCase() === srvId.toLowerCase()
+      );
+      const label = srv ? srv.name : srvId || "Outil MCP";
+      chips.push({
+        IconComponent: CpuIcon,
+        key: tidStr,
+        label,
+        plugin: null,
+        removeLabel: `Désactiver ${label}`,
+        toolIds: [tidStr],
+      });
+      continue;
+    }
+
+    const plugin = getPluginByToolId(tidStr);
+    if (plugin) {
+      const existingIndex = pluginChipIndex.get(plugin.id);
+      if (existingIndex !== undefined) {
+        chips[existingIndex].toolIds.push(tidStr);
+        continue;
+      }
+      // Regroupe tous les outils d'un même plugin en une seule pastille compacte.
+      pluginChipIndex.set(plugin.id, chips.length);
+      chips.push({
+        IconComponent: null,
+        key: `plugin:${plugin.id}`,
+        label: plugin.name,
+        plugin,
+        removeLabel: `Désactiver ${plugin.name}`,
+        toolIds: [tidStr],
+      });
+      continue;
+    }
+
+    const meta = TOOLS_META[rawTid as ToolId];
+    const label = meta?.label || tidStr;
+    chips.push({
+      IconComponent: meta?.icon ?? null,
+      key: tidStr,
+      label,
+      plugin: null,
+      removeLabel: `Désactiver ${label}`,
+      toolIds: [tidStr],
+    });
+  }
+
+  return chips;
+}
+
 // Pastilles des outils activés — deux variantes historiques conservées :
 // "plain" (bloc au-dessus de la zone de saisie) et "icons" (rangée dans le PromptInput).
 export function PendingToolsChips({
   pendingTools,
   userMcpServers,
-  input,
+  input: _input,
   setInput,
   togglePendingTool,
   clearPendingTools,
@@ -177,12 +248,21 @@ export function PendingToolsChips({
   clearPendingTools: () => void;
   variant: "plain" | "icons";
 }) {
-  const removeToken = (tidStr: string) => {
-    const token = tokenForPendingTool(tidStr, userMcpServers);
+  const groupedChips = groupPendingToolsForChips(pendingTools, userMcpServers);
+
+  const removeChip = (chip: GroupedPendingToolChip) => {
+    for (const tidStr of chip.toolIds) {
+      togglePendingTool(tidStr as ToolId);
+    }
+    const token =
+      chip.plugin?.name ??
+      (chip.toolIds[0]
+        ? tokenForPendingTool(chip.toolIds[0], userMcpServers)
+        : null);
     if (token) {
       const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      setInput(
-        input.replace(new RegExp(`@${escaped}( |\u00A0)?`, "g"), "").trim()
+      setInput((prev) =>
+        prev.replace(new RegExp(`@${escaped}( |\u00A0)?`, "g"), "").trim()
       );
     }
   };
@@ -193,44 +273,25 @@ export function PendingToolsChips({
         <span className="text-[11px] font-semibold text-muted-foreground">
           Outils actifs :
         </span>
-        {pendingTools.map((tid) => {
-          const tidStr = tid as string;
-          let label = tidStr;
-          if (tidStr.startsWith("mcp:") || tidStr === "mcp") {
-            const srvId = tidStr.replace(/^mcp:/, "");
-            const srv = userMcpServers.find(
-              (s) =>
-                s.id === srvId || s.name.toLowerCase() === srvId.toLowerCase()
-            );
-            label = srv ? srv.name : srvId || "Outil MCP";
-          } else {
-            const plugin = getPluginByToolId(tidStr);
-            if (plugin) {
-              label = `${plugin.name} · ${plugin.tools.find((tool) => tool.id === tidStr)?.label ?? tidStr}`;
-            } else {
-              const meta = TOOLS_META[tid as ToolId];
-              label = meta?.label || tidStr;
-            }
-          }
-          return (
-            <span
-              className="inline-flex items-center gap-1 rounded-full bg-primary/10 border border-primary/30 px-2 py-0.5 text-[11px] font-medium text-primary"
-              key={String(tid)}
+        {groupedChips.map((chip) => (
+          <span
+            className="inline-flex items-center gap-1 rounded-full bg-primary/10 border border-primary/30 px-2 py-0.5 text-[11px] font-medium text-primary"
+            key={chip.key}
+          >
+            {chip.plugin ? (
+              <PluginIcon className="size-3" icon={chip.plugin.icon} />
+            ) : null}
+            {chip.label}
+            <button
+              aria-label={chip.removeLabel}
+              className="ml-0.5 rounded-full p-0.5 hover:bg-primary/20"
+              onClick={() => removeChip(chip)}
+              type="button"
             >
-              {label}
-              <button
-                className="ml-0.5 rounded-full p-0.5 hover:bg-primary/20"
-                onClick={() => {
-                  togglePendingTool(tid as ToolId);
-                  removeToken(tidStr);
-                }}
-                type="button"
-              >
-                <XIcon className="size-3" />
-              </button>
-            </span>
-          );
-        })}
+              <XIcon className="size-3" />
+            </button>
+          </span>
+        ))}
         <button
           className="text-[11px] text-muted-foreground hover:text-foreground underline ml-1"
           onClick={clearPendingTools}
@@ -247,44 +308,23 @@ export function PendingToolsChips({
 
   return (
     <div className="flex w-full self-start flex-wrap items-center gap-1.5 px-4 pt-2.5">
-      {pendingTools.map((tid) => {
-        const tidStr = tid as string;
-        let label = tidStr;
-        let IconComponent: any = null;
-        const plugin = getPluginByToolId(tidStr);
-        if (tidStr.startsWith("mcp:") || tidStr === "mcp") {
-          const srvId = tidStr.replace(/^mcp:/, "");
-          const srv = userMcpServers.find(
-            (s) =>
-              s.id === srvId || s.name.toLowerCase() === srvId.toLowerCase()
-          );
-          label = srv ? srv.name : srvId || "Outil MCP";
-          IconComponent = CpuIcon;
-        } else {
-          const meta = TOOLS_META[tid as ToolId];
-          label = plugin
-            ? `${plugin.name} · ${plugin.tools.find((tool) => tool.id === tidStr)?.label ?? tidStr}`
-            : (meta?.label ?? tidStr);
-          IconComponent = plugin ? null : meta?.icon;
-        }
+      {groupedChips.map((chip) => {
+        const IconComponent = chip.IconComponent;
         return (
           <span
             className="inline-flex items-center gap-1.5 rounded-full bg-info/10 border border-info/30 px-2.5 py-0.5 text-[11px] font-medium text-info shadow-xs"
-            key={tidStr}
+            key={chip.key}
           >
-            {plugin ? (
-              <PluginIcon className="size-3" icon={plugin.icon} />
+            {chip.plugin ? (
+              <PluginIcon className="size-3" icon={chip.plugin.icon} />
             ) : IconComponent ? (
               <IconComponent className="size-3" />
             ) : null}
-            <span>{label}</span>
+            <span>{chip.label}</span>
             <button
-              aria-label="Désactiver l'outil"
+              aria-label={chip.removeLabel}
               className="ml-0.5 rounded-full p-0.5 hover:bg-info/20 cursor-pointer"
-              onClick={() => {
-                togglePendingTool(tid);
-                removeToken(tidStr);
-              }}
+              onClick={() => removeChip(chip)}
               type="button"
             >
               <XIcon className="size-3" />

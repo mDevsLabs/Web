@@ -55,18 +55,22 @@ export function getNotionOAuthSpec(): ConnectorOAuthProviderSpec | null {
 export function getVercelOAuthSpec(): ConnectorOAuthProviderSpec | null {
   const clientId = process.env.VERCEL_OAUTH_CLIENT_ID?.trim();
   const clientSecret = process.env.VERCEL_OAUTH_CLIENT_SECRET?.trim();
-  if (!(clientId && clientSecret)) {
+  const slug =
+    process.env.VERCEL_OAUTH_SLUG?.trim() ||
+    process.env.VERCEL_INTEGRATION_SLUG?.trim();
+  if (!(clientId && clientSecret && slug)) {
     return null;
   }
   return {
     allowedHosts: ["vercel.com", "api.vercel.com"],
-    authorizeUrl: "https://vercel.com/integrations/oauthdone",
+    authorizeUrl: `https://vercel.com/integrations/${encodeURIComponent(slug)}/new`,
     clientId,
     clientSecret,
     id: "vercel",
+    integrationInstallFlow: true,
     tokenAuthMethod: "body",
     tokenUrl: "https://api.vercel.com/v2/oauth/access_token",
-    usePkce: true,
+    usePkce: false,
   };
 }
 

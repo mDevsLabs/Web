@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
@@ -8,13 +7,8 @@ import {
   unauthorizedResponse,
 } from "@/lib/auth/require-user";
 import { verifyUserTotp } from "@/lib/auth/totp";
+import { totpVerifyCodeSchema } from "@/lib/auth/totp/validation";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
-
-const verifySchema = z
-  .object({
-    code: z.string().trim().min(6).max(16),
-  })
-  .strict();
 
 /**
  * Confirme l'enrôlement TOTP en attente à l'aide d'un premier code à 6 chiffres
@@ -60,7 +54,7 @@ export async function POST(request: Request) {
     });
   }
 
-  const parsed = verifySchema.safeParse(parsedJson);
+  const parsed = totpVerifyCodeSchema.safeParse(parsedJson);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),

@@ -105,9 +105,9 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
   await fs.mkdir(path.dirname(registration), { recursive: true })
   await fs.writeFile(file, raw)
 
-  const cli = async (...args: string[]) => {
+  const cli = async (args: string[], extraEnv: Record<string, string> = {}) => {
     const child = Bun.spawn([process.execPath, path.join(import.meta.dir, "../src/index.ts"), ...args], {
-      env: isolatedEnv(root.path),
+      env: { ...isolatedEnv(root.path), ...extraEnv },
       stdout: "pipe",
       stderr: "pipe",
     })
@@ -119,7 +119,7 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
     return { stdout: stdout.trim(), stderr: stderr.trim(), exitCode }
   }
 
-  const serve = await cli("serve", "--service")
+  const serve = await cli([], { MAI_CODE_INTERNAL_SERVER_MODE: "service" })
   expect(serve.exitCode).toBe(1)
   expect(serve.stderr).toContain(`Configuration de service invalide dans ${file}`)
   expect(serve.stderr).toContain('["port"]')
@@ -137,8 +137,8 @@ test("CLI refuses to overwrite an invalid service.json on serve --service while 
     JSON.stringify({ id: "running", version: MAI_CODE_VERSION, url, pid: 2_147_483_647 }),
   )
 
-  expect(await cli("service", "status")).toEqual({ stdout: url, stderr: "", exitCode: 0 })
-  expect(await cli("service", "stop")).toEqual({ stdout: "", stderr: "", exitCode: 0 })
+  expect(await cli(["service", "status"])).toEqual({ stdout: url, stderr: "", exitCode: 0 })
+  expect(await cli(["service", "stop"])).toEqual({ stdout: "", stderr: "", exitCode: 0 })
   expect(await Bun.file(registration).exists()).toBe(false)
   expect(await Bun.file(file).text()).toBe(raw)
 }, 15_000)

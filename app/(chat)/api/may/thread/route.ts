@@ -23,7 +23,7 @@ import { getWeeklyResetDate } from "@/lib/plans/usage-engine";
  * (avec réactions et épingles/favoris) et indicateur d'activité discret.
  */
 export async function GET(request: Request) {
-  const access = await requireMayAccess({ allowFrozenRead: true });
+  const access = await requireMayAccess({ allowFrozenRead: true, request });
   if (!access.allowed) {
     return access.response;
   }

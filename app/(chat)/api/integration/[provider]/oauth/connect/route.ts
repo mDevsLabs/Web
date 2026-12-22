@@ -10,6 +10,7 @@ import { getConnectorOAuthSpec } from "@/lib/connectors/provider-oauth-config";
 import { getConnectorDefinition } from "@/lib/connectors/registry";
 import { isProductionEnvironment } from "@/lib/constants";
 import { isConnectorEnabled } from "@/lib/features/connector-research-flags";
+import { internalUrl } from "@/lib/integrations/redirect";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
 import {
   issueOauthNonce,
@@ -168,6 +169,21 @@ export async function GET(
         message: "Impossible d'initialiser le flux OAuth pour le moment.",
       });
     }
+    try {
+      const redirectOrigin = new URL(built.redirectUri).origin;
+      if (redirectOrigin !== request.nextUrl.origin) {
+        console.warn(
+          `[oauth] connect ${provider} : origine requête (${request.nextUrl.origin}) différente de l'URL de retour (${redirectOrigin}).`
+        );
+        return NextResponse.redirect(
+          internalUrl(request.nextUrl, `/tools/plugins/${def.pluginId}`, {
+            error: `Cette origine n'est pas autorisée pour le retour OAuth ${def.label}. Lancez la connexion depuis ${redirectOrigin} ou déclarez cette preview dans MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS.`,
+          })
+        );
+      }
+    } catch {
+      // Ignoré : l'URL de retour a déjà été validée.
+    }
 
     const response = NextResponse.redirect(built.authorizeUrl);
     response.cookies.set({
@@ -176,7 +192,7 @@ export async function GET(
       name: stateCookieName(providerKey),
       path: `${base}/api/integration`,
       sameSite: "lax",
-      secure: isProductionEnvironment,
+      secure: isProductionEnvironment || request.nextUrl.protocol === "https:",
       value: sealNonceCookie({
         nonce: built.nonce,
         provider: providerKey,
@@ -185,6 +201,11 @@ export async function GET(
     });
     return response;
   } catch (error) {
+    if (error instanceof Error && error.name === "OAuthRedirectConfigError") {
+      return errorResponse("service_unavailable", {
+        message: error.message,
+      });
+    }
     logError(`GET /api/integration/${provider}/oauth/connect`, error);
     return errorResponse("internal_error", {
       message: "Impossible de démarrer la connexion OAuth.",

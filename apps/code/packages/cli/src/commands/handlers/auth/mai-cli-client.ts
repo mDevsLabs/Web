@@ -18,6 +18,7 @@ import {
   readSessionTokenFromHandoff,
   readStoredMaiSession,
   sanitizeThirdPartyProviderEnv,
+  setInMemoryMaiSessionToken,
   validateMaiSessionToken,
   type MaiAuthStepResult,
   type MaiModelEntry,
@@ -84,7 +85,7 @@ export function requiresCliMaiAuthentication(args: readonly string[]): boolean {
     return false
   }
 
-  // L'accès aux interfaces (TUI, mini, serve, attach, acp) reste ouvert hors connexion ;
+  // L'accès à l'interface CLI et aux ponts headless (acp) reste ouvert hors connexion ;
   // seule l'exécution headless non interactive (`mai run`) exige une session mAI préalable.
   return firstPositional === "run"
 }
@@ -244,7 +245,8 @@ export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(fu
     verifyCode: (email, code) => client.verifyLogin(email, code),
   })
 
-  process.env.MAI_SESSION_TOKEN = completed.step.token
+  setInMemoryMaiSessionToken(completed.step.token)
+  delete process.env.MAI_SESSION_TOKEN
   if (completed.usage) {
     log.success(formatUsageReport(completed.usage))
   } else {
@@ -259,7 +261,8 @@ export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(fu
 export const ensureCliMaiAuthenticated = Effect.fn("cli.auth.require-session")(function* () {
   const active = resolveActiveCliSession()
   if (active && validateMaiSessionToken(active.token).valid) {
-    process.env.MAI_SESSION_TOKEN = active.token
+    setInMemoryMaiSessionToken(active.token)
+    delete process.env.MAI_SESSION_TOKEN
     return active
   }
 

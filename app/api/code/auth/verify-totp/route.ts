@@ -9,11 +9,12 @@ import {
 import { verifyTotpChallengeToken } from "@/lib/auth/otp-challenge";
 import { completeTotpLoginSession } from "@/lib/auth/server-auth";
 import { verifyUserTotpOrBackupCode } from "@/lib/auth/totp";
+import { BACKUP_CODE_MAX_INPUT_LENGTH } from "@/lib/auth/totp/recovery-codes";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkAuthRateLimit } from "@/lib/ratelimit";
 
 const verifyTotpSchema = z.object({
-  code: z.string().trim().min(6).max(32),
+  code: z.string().trim().min(6).max(BACKUP_CODE_MAX_INPUT_LENGTH),
   totpChallengeToken: z.string().trim().min(10).max(4096),
 });
 
