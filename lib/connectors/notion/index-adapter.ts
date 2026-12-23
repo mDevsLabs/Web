@@ -85,6 +85,7 @@ async function syncNotionPages(params: {
     maxRedirects: 0,
     method: "POST",
     timeoutMs: 12_000,
+    tokenOriginAllowlist: ["https://api.notion.com"],
   });
   if (!res.ok) {
     return {
@@ -115,6 +116,7 @@ async function syncNotionPages(params: {
           maxRedirects: 0,
           method: "GET",
           timeoutMs: 8000,
+          tokenOriginAllowlist: ["https://api.notion.com"],
         }
       );
       if (blockRes.ok) {

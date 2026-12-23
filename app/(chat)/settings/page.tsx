@@ -148,6 +148,13 @@ function SettingsPageInner() {
   const handleTabChange = useCallback(
     (tab: SettingsTab) => {
       setActiveTab(tab);
+      const scrollRoot =
+        document.querySelector<HTMLElement>("[data-scroll-root]");
+      if (scrollRoot) {
+        scrollRoot.scrollTo({ top: 0 });
+      } else {
+        window.scrollTo({ top: 0 });
+      }
       const params = new URLSearchParams(searchParams.toString());
       params.set("tab", tab);
       router.replace(`/settings?${params.toString()}`, { scroll: false });
@@ -352,7 +359,10 @@ function SettingsPageInner() {
   }, [activeTab, assistantName]);
 
   return (
-    <div className="flex flex-1 flex-col bg-background lg:h-dvh lg:min-h-0 lg:overflow-hidden">
+    <div
+      className="flex flex-1 flex-col bg-background lg:h-full lg:min-h-0 lg:overflow-hidden"
+      data-settings-shell=""
+    >
       {/*
         `md:pb-0` est indispensable et doit rester explicite : le raccourci
         `md:p-10` est compilé APRÈS les utilitaires de base par Tailwind, donc un
@@ -360,13 +370,13 @@ function SettingsPageInner() {
         ci-dessous repartait avec 2,5 rem de haut en trop. On étale donc le
         raccourci en `md:px-*`/`md:pt-*` pour que le zéro du bas tienne.
       */}
-      <div className="shrink-0 max-w-7xl mx-auto w-full p-4 sm:p-6 md:px-10 md:pt-10 md:pb-0">
+      <div className="shrink-0 max-w-7xl mx-auto w-full p-4 pb-3 sm:px-6 sm:pt-5 sm:pb-3 md:px-8 md:pt-6 md:pb-0">
         {/* En-tête de la page */}
-        <div className="pb-4 border-b border-border/50">
+        <div className="pb-3 border-b border-border/50">
           <div className="flex items-start gap-3">
             <PageBackButton />
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-muted-foreground font-semibold text-xs tracking-wider uppercase mb-1">
+              <div className="flex items-center gap-2 text-muted-foreground font-semibold text-xs tracking-wider uppercase mb-0.5">
                 <SettingsIcon className="size-3.5 text-foreground" />
                 <span>{activeGroup.label}</span>
                 <span aria-hidden="true" className="text-border">
@@ -378,10 +388,10 @@ function SettingsPageInner() {
                     : activeTabMeta.label}
                 </span>
               </div>
-              <h1 className="text-2xl truncate md:text-3xl font-bold tracking-tight text-foreground">
+              <h1 className="text-xl truncate sm:text-2xl font-bold tracking-tight text-foreground">
                 Paramètres du compte
               </h1>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                 Gérez votre profil, vos préférences IA, vos applications et
                 votre consommation.
               </p>
@@ -390,9 +400,38 @@ function SettingsPageInner() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto w-full p-4 sm:p-6 md:p-10 md:pt-6 flex flex-col lg:min-h-0 lg:flex-1 lg:flex-row gap-6 lg:gap-8 items-start lg:items-stretch">
+      {/* Barre sticky mobile/tablette (< lg) : sélecteur de section + ancres toujours visibles */}
+      <div className="sticky top-0 z-20 border-b border-border/50 bg-background/95 px-4 py-2.5 backdrop-blur-md sm:px-6 lg:hidden">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="shrink-0 font-medium">Section</span>
+            <select
+              aria-label="Choisir une section des paramètres"
+              className="field-input h-9 flex-1 text-xs font-medium text-foreground"
+              onChange={(event) =>
+                handleTabChange(event.target.value as SettingsTab)
+              }
+              value={activeTab}
+            >
+              {SETTINGS_GROUPS.map((group) => (
+                <optgroup key={group.id} label={group.label}>
+                  {group.tabs.map((tab) => (
+                    <option key={tab.id} value={tab.id}>
+                      {tab.id === "may" ? assistantName : tab.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <SettingsAnchorNav items={anchorItems} variant="bar" />
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto w-full px-4 py-4 sm:px-6 md:px-8 lg:py-5 flex flex-col lg:min-h-0 lg:flex-1 lg:flex-row gap-6 items-start lg:items-stretch lg:overflow-hidden">
+        {/* Colonne gauche fixe sur desktop : catégories et onglets */}
         <aside
-          className="w-full shrink-0 lg:w-60 lg:min-h-0 lg:overflow-y-auto"
+          className="hidden shrink-0 lg:flex lg:w-56 xl:w-60 lg:min-h-0 lg:flex-col lg:overflow-y-auto lg:pr-1"
           data-onboarding="settings-tabs"
         >
           <div
@@ -411,7 +450,7 @@ function SettingsPageInner() {
                 <p className="px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">
                   {group.label}
                 </p>
-                <div className="flex flex-wrap gap-1 lg:flex-col lg:gap-0.5">
+                <div className="flex flex-col gap-0.5">
                   {group.tabs.map((tab) => {
                     const flatIndex = SETTINGS_TABS.findIndex(
                       (candidate) => candidate.id === tab.id
@@ -424,7 +463,7 @@ function SettingsPageInner() {
                         aria-controls={`settings-panel-${tab.id}`}
                         aria-selected={isSelected}
                         className={cn(
-                          "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer text-left lg:w-full",
+                          "flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer text-left",
                           isSelected
                             ? "bg-foreground text-background font-semibold shadow-xs"
                             : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
@@ -448,12 +487,12 @@ function SettingsPageInner() {
               </div>
             ))}
           </div>
-          <SettingsAnchorNav items={anchorItems} />
         </aside>
 
+        {/* Colonne centrale défilante : contenu de l'onglet actif */}
         <div
           aria-labelledby={`settings-tab-${activeTab}`}
-          className="flex-1 min-w-0 lg:min-h-0 lg:overflow-y-auto"
+          className="flex-1 w-full min-w-0 lg:min-h-0 lg:overflow-y-auto lg:pr-2"
           data-scroll-root=""
           id={`settings-panel-${activeTab}`}
           role="tabpanel"
@@ -519,6 +558,13 @@ function SettingsPageInner() {
             <UsageTab />
           )}
         </div>
+
+        {/* Colonne droite fixe sur desktop : ancres « Sur cette page » toujours visibles */}
+        {anchorItems.length > 0 ? (
+          <aside className="hidden shrink-0 lg:block lg:w-48 xl:w-56 lg:min-h-0 lg:overflow-y-auto">
+            <SettingsAnchorNav items={anchorItems} variant="sidebar" />
+          </aside>
+        ) : null}
       </div>
     </div>
   );

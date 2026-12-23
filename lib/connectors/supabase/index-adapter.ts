@@ -29,6 +29,7 @@ async function syncSupabaseProjects(params: {
     maxRedirects: 0,
     method: "GET",
     timeoutMs: 12_000,
+    tokenOriginAllowlist: ["https://api.supabase.com"],
   });
   if (!res.ok) {
     return {

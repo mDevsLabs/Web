@@ -12,11 +12,11 @@ Le centre d'assistance (/support) centralise la base de connaissances, le statut
 ## 1. Ouvrir et suivre un ticket
 
 1. Rendez-vous sur **Assistance → Nouveau ticket** (`/support/new`).
-2. Sélectionnez la catégorie adaptée (**Compte & accès**, **API & modèles**, **Applications**, **Stockage**, **Incident & dépannage**) et la priorité correspondant à l'impact réel.
+2. Sélectionnez la catégorie adaptée (**Compte & accès**, **Modèles & IA**, **Applications**, **Stockage**, **Incident & dépannage**) et la priorité correspondant à l'impact réel.
 3. Décrivez précisément :
    - Les étapes exactes de reproduction ;
    - Le comportement attendu vs le comportement observé ;
-   - L'application concernée (Web, Desktop, CLI, Vibe, API) et sa version.
+   - L'application concernée (Web, Desktop, CLI, Vibe, Quizzly, BlackWorld) et sa version.
 4. Suivez l'avancement des réponses depuis **Mes tickets** (`/support/tickets`).
 
 ### Pièces jointes acceptées
@@ -34,7 +34,7 @@ Le centre d'assistance (/support) centralise la base de connaissances, le statut
 | Symptôme | Cause probable | Action recommandée |
 |---|---|---|
 | **Session expirée** | Expiration de sécurité ou invalidation après inactivité | Reconnectez-vous ; l'historique de conversations et de tickets reste conservé sur votre compte. |
-| **Erreur HTTP 429** | Quota hebdomadaire/quotidien ou limite de débit API atteinte | Attendez la réinitialisation ou consultez votre usage dans `/account`. |
+| **Quota temporairement atteint (`HTTP 429`)** | Quota hebdomadaire ou quotidien atteint | Attendez la réinitialisation ou consultez votre consommation dans **Paramètres → Consommation & Forfait** (`/settings?tab=usage`). |
 | **« Connexion sécurisée momentanément indisponible »** | Indisponibilité temporaire du service | Réessayez plus tard ; si le problème persiste, signalez l'anomalie avec le nom du connecteur concerné (OAuth / MCP). |
 | **Service inaccessible (Desktop hors-ligne)** | Absence de connexion réseau ou adresse du service incorrecte | Vérifiez votre connexion, cliquez sur **Réessayer** dans la vue hors-ligne ou mettez à jour l'adresse du service dans mAI Desktop. |
 | **Extension/MCP Web non visible dans CLI ou Desktop** | Cache de synchronisation local périmé | Exécutez `mai reload` en CLI (ou `/reload` dans la TUI) ou cliquez sur **Synchroniser** dans les paramètres d'extensions. |

@@ -20,12 +20,38 @@ describe("Documentation du site, menu Plus et index de recherche", () => {
       "support-et-depannage",
       "mai-tools-et-integrations",
       "architecture-ecosysteme",
+      "cli-et-controle-distant",
+      "connecteurs-plugins",
+      "deep-research",
+      "image-generation",
+      "projets-bibliotheque-et-pages",
+      "agents-skills-et-commandes",
+      "vibe-et-stories",
+      "compte-securite-et-donnees",
     ];
 
     const docs = getAllDocs();
     const slugs = new Set(docs.map((doc) => doc.slug));
     for (const slug of expectedSlugs) {
-      expect(slugs.has(slug)).toBe(true);
+      expect(slugs.has(slug), slug).toBe(true);
+    }
+
+    // Aucun article API désactivé ne doit subsister
+    for (const removedSlug of [
+      "1-introduction",
+      "2-authentification",
+      "6-erreurs-et-limites",
+    ]) {
+      expect(slugs.has(removedSlug), removedSlug).toBe(false);
+    }
+    expect(docs.some((doc) => doc.category === "API")).toBe(false);
+
+    // Tous les documents ont un frontmatter complet (aucun titre brut égal au slug ni catégorie Général par défaut)
+    for (const doc of docs) {
+      expect(doc.category, doc.slug).not.toBe("Général");
+      expect(doc.order, doc.slug).not.toBe(999);
+      const basename = doc.slug.split("/").at(-1) ?? doc.slug;
+      expect(doc.title, doc.slug).not.toBe(basename);
     }
   });
 

@@ -48,19 +48,21 @@ afterEach(() => {
 });
 
 describe("Phase 0 & 1 — Feature flags et sécurité SEC-1 à SEC-4", () => {
-  it("désactive cli.remoteControl et cli.remoteLiveView par défaut (P0-3)", () => {
+  it("active cli.remoteControl et cli.remoteLiveView par défaut et autorise leur coupure par variable d'environnement", () => {
     const flags = resolveCliBridgeFlags({});
     expect(flags["cli.may"]).toBe(true);
     expect(flags["cli.plugins"]).toBe(true);
     expect(flags["cli.devices"]).toBe(true);
-    expect(flags["cli.remoteControl"]).toBe(false);
-    expect(flags["cli.remoteLiveView"]).toBe(false);
+    expect(flags["cli.remoteControl"]).toBe(true);
+    expect(flags["cli.remoteLiveView"]).toBe(true);
 
-    // Impossible d'activer remoteLiveView sans remoteControl
-    const partial = resolveCliBridgeFlags({
+    // Impossible d'activer remoteLiveView lorsque remoteControl est coupé
+    const disabled = resolveCliBridgeFlags({
+      FEATURE_CLI_REMOTE_CONTROL: "false",
       FEATURE_CLI_REMOTE_LIVE_VIEW: "true",
     });
-    expect(partial["cli.remoteLiveView"]).toBe(false);
+    expect(disabled["cli.remoteControl"]).toBe(false);
+    expect(disabled["cli.remoteLiveView"]).toBe(false);
 
     const enabled = resolveCliBridgeFlags({
       FEATURE_CLI_REMOTE_CONTROL: "true",

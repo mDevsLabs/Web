@@ -13,7 +13,13 @@ import {
   XIcon,
 } from "@mdevs/icons";
 import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { toast } from "sonner";
 import { DeepResearchDialogHost } from "@/components/research/deep-research-dialog-host";
 import { Button } from "@/components/ui/button";
@@ -111,7 +117,8 @@ export function MayComposer({
   }, []);
 
   // Ajustement automatique fluide de la hauteur du champ de saisie (max ~176 px)
-  useEffect(() => {
+  // avant peinture pour éviter tout saut visuel du curseur lors de la frappe.
+  useLayoutEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
     if (!text) {
@@ -419,11 +426,15 @@ export function MayComposer({
             <div className="flex items-end gap-2">
               <textarea
                 aria-label={`Écrire un message à ${assistantName}`}
-                className="max-h-40 min-h-[34px] w-full resize-none bg-transparent py-1.5 text-[15px] leading-snug text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-0"
+                className="max-h-40 min-h-[36px] w-full resize-none bg-transparent py-1.5 font-sans text-[15px] md:text-[15px] font-normal leading-[1.625] tracking-normal [font-variant-ligatures:none] text-foreground placeholder:text-muted-foreground focus:outline-none focus-visible:ring-0"
                 disabled={disabled}
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    !e.nativeEvent.isComposing
+                  ) {
                     e.preventDefault();
                     void handleSubmit();
                   }

@@ -1,3 +1,10 @@
+---
+title: "CLI mAI et contrôle à distance"
+description: "Installer le CLI mai, autoriser vos dossiers locaux et piloter votre machine à distance depuis mAI Web (Agent et Plan)."
+category: "Applications"
+order: 7
+---
+
 # CLI mAI et contrôle à distance
 
 Le CLI **`mai`** est le pont unique entre **mAI Web**, votre compte mAI et vos fichiers locaux. L'interface graphique unifiée est **mAI Web** (y compris via mAI Desktop et mAI Pulse) ; côté appareil subsistent uniquement le CLI en ligne de commande, le service d'arrière-plan optionnel et le protocole headless ACP pour les éditeurs.

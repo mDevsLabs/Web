@@ -20,6 +20,7 @@ async function vGet<T>(url: string, token: string): Promise<T | null> {
     maxRedirects: 0,
     method: "GET",
     timeoutMs: 12_000,
+    tokenOriginAllowlist: ["https://api.vercel.com"],
   });
   if (!res.ok) return null;
   try {

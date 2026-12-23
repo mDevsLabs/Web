@@ -680,6 +680,13 @@ export function lodConfig(
 export function streamAround(
     self: BlackowlWorldRenderer,playerPos: Vec3, maxBuildsPerFrame = 2, cameraDir?: { x: number; z: number }, lead?: { x: number; z: number }): void {
     const cfg = lodConfig(self, );
+    const stats = self.streamingStats;
+    stats.builtThisFrame = 0;
+    stats.rebuiltThisFrame = 0;
+    stats.evictedThisFrame = 0;
+    stats.buildMs = 0;
+    stats.budgetMs = self.quality === 'performance' ? 3 : 4.5;
+    stats.budgetExceeded = false;
     const { cx: pcx, cz: pcz } = chunkCoords(playerPos.x, playerPos.z);
     const leadDistance = lead ? Math.hypot(lead.x, lead.z) : 0;
     const radiusChunks = Math.ceil((cfg.lod1 + 55 + leadDistance) / 100) + 1;
@@ -711,9 +718,13 @@ export function streamAround(
     }
     const budgeted = maxBuildsPerFrame < 9;
     const budgetStart = typeof performance !== 'undefined' ? performance.now() : 0;
-    const buildBudgetMs = self.quality === 'performance' ? 3 : 4.5;
-    const budgetExhausted = () =>
-      budgeted && typeof performance !== 'undefined' && performance.now() - budgetStart > buildBudgetMs;
+    const buildBudgetMs = stats.budgetMs;
+    const budgetElapsed = () => (typeof performance !== 'undefined' ? performance.now() - budgetStart : 0);
+    const budgetExhausted = () => {
+      const exceeded = budgeted && budgetElapsed() > buildBudgetMs;
+      if (exceeded) stats.budgetExceeded = true;
+      return exceeded;
+    };
 
     if (self.pendingRebuildKeys.size > 0) {
       for (const rKey of [...self.pendingRebuildKeys]) {

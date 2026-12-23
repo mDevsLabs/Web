@@ -880,7 +880,11 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
           description: "Afficher ou sélectionner l’URL d’API mAI utilisée en mode dev (bun dev)",
           params: {
             target: Argument.String("target").pipe(
-              Argument.withDescription("prod | local | reset | status | <url>"),
+              Argument.withDescription("prod | local | preview | reset | status | <url>"),
+              Argument.optional,
+            ),
+            url: Argument.String("url").pipe(
+              Argument.withDescription("URL Preview Vercel optionnelle (utilisée avec « preview <url> »)"),
               Argument.optional,
             ),
             format: OutputFormatFlag,

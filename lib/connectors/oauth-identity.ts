@@ -16,6 +16,12 @@ async function fetchJsonBearer(
   accessToken: string,
   extraHeaders: Record<string, string> = {}
 ): Promise<Record<string, unknown> | null> {
+  let origin: string;
+  try {
+    origin = new URL(url).origin;
+  } catch {
+    return null;
+  }
   const res = await safeFetchText(url, {
     allowedProtocols: ["https:"],
     headers: {
@@ -27,6 +33,7 @@ async function fetchJsonBearer(
     maxRedirects: 0,
     method: "GET",
     timeoutMs: 10_000,
+    tokenOriginAllowlist: [origin],
   });
   if (!res.ok) {
     return null;
@@ -142,6 +149,7 @@ export async function resolveSpecialOAuthIdentity(params: {
         maxRedirects: 0,
         method: "GET",
         timeoutMs: 10_000,
+        tokenOriginAllowlist: ["https://api.supabase.com"],
       }
     );
     if (orgsRes.ok) {
@@ -159,6 +167,109 @@ export async function resolveSpecialOAuthIdentity(params: {
       } catch {
         // Ignoré : repli sur null
       }
+    }
+    return null;
+  }
+
+  if (params.provider === "todoist") {
+    const syncRes = await safeFetchText(
+      "https://api.todoist.com/sync/v9/sync",
+      {
+        allowedProtocols: ["https:"],
+        body: new URLSearchParams({
+          resource_types: '["user"]',
+          sync_token: "*",
+        }).toString(),
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${params.accessToken}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        maxBytes: 64_000,
+        maxRedirects: 0,
+        method: "POST",
+        timeoutMs: 10_000,
+        tokenOriginAllowlist: ["https://api.todoist.com"],
+      }
+    );
+    if (syncRes.ok) {
+      try {
+        const parsed = JSON.parse(syncRes.text) as {
+          user?: Record<string, unknown>;
+        };
+        const user = parsed.user;
+        const userId =
+          typeof user?.id === "string" || typeof user?.id === "number"
+            ? String(user.id)
+            : null;
+        if (userId) {
+          const email = str(user?.email);
+          return {
+            accountEmail: email,
+            accountLabel: str(user?.full_name) ?? email ?? "Compte Todoist",
+            providerAccountId: userId,
+          };
+        }
+      } catch {
+        // Repli ci-dessous
+      }
+    }
+    const projectsRes = await safeFetchText(
+      "https://api.todoist.com/rest/v2/projects",
+      {
+        allowedProtocols: ["https:"],
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${params.accessToken}`,
+        },
+        maxBytes: 64_000,
+        maxRedirects: 0,
+        method: "GET",
+        timeoutMs: 10_000,
+        tokenOriginAllowlist: ["https://api.todoist.com"],
+      }
+    );
+    if (projectsRes.ok) {
+      return {
+        accountEmail: null,
+        accountLabel: "Compte Todoist",
+        providerAccountId: "todoist",
+      };
+    }
+    return null;
+  }
+
+  if (params.provider === "huggingface") {
+    const whoami = await fetchJsonBearer(
+      "https://huggingface.co/api/whoami-v2",
+      params.accessToken
+    );
+    const id = str(whoami?.id) ?? str(whoami?.name);
+    if (id) {
+      const email = str(whoami?.email);
+      return {
+        accountEmail: email,
+        accountLabel:
+          str(whoami?.fullname) ?? str(whoami?.name) ?? email ?? "Hugging Face",
+        providerAccountId: id,
+      };
+    }
+    const userinfo = await fetchJsonBearer(
+      "https://huggingface.co/oauth/userinfo",
+      params.accessToken
+    );
+    const sub = str(userinfo?.sub);
+    if (sub) {
+      const email = str(userinfo?.email);
+      return {
+        accountEmail: email,
+        accountLabel:
+          str(userinfo?.name) ??
+          str(userinfo?.preferred_username) ??
+          email ??
+          "Hugging Face",
+        providerAccountId: sub,
+      };
     }
     return null;
   }

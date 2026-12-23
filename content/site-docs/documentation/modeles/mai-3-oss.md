@@ -1,6 +1,6 @@
 ---
 title: "mAI-3-OSS"
-description: "Fiche technique, déploiement local (Ollama / Hugging Face) et Cloud API de mAI-3-OSS (4B)."
+description: "Fiche technique, déploiement local (Ollama / Hugging Face) et accès Cloud de mAI-3-OSS (4B)."
 category: "Fiches modèles"
 order: 4
 ---
@@ -9,7 +9,7 @@ order: 4
 
 # mAI-3-OSS
 
-mAI-3-OSS est le modèle open source polyvalent de 4 milliards de paramètres de la génération mAI-3. Pensé pour la réflexion légère et les tâches moyennes, il allie sobriété matérielle, fenêtre de contexte de 256K tokens, vision multimodale et appels d'outils — aussi bien en local sur votre machine que dans le Cloud via l'API mAI.
+mAI-3-OSS est le modèle open source polyvalent de 4 milliards de paramètres de la génération mAI-3. Pensé pour la réflexion légère et les tâches moyennes, il allie sobriété matérielle, fenêtre de contexte de 256K tokens, vision multimodale et appels d'outils — aussi bien en local sur votre machine que dans le Cloud sur les applications mAI.
 
 | Caractéristique | Valeur |
 | --- | --- |
@@ -20,7 +20,7 @@ mAI-3-OSS est le modèle open source polyvalent de 4 milliards de paramètres de
 | Sortie maximale déclarée | 32 768 tokens |
 | Entrée image & vision | Oui (Multimodal natif) |
 | Appels d'outils (Tools) | Oui (Natifs) |
-| Accès Cloud mAI (API mAI) | Plus, Pro, Max |
+| Accès Cloud mAI | Plus, Pro, Max |
 | Licence indiquée | Apache-2.0 |
 | Date de sortie indiquée | Janvier 2027 (`01/2027`) |
 
@@ -45,7 +45,7 @@ Prend en charge les captures d'écran, documents visuels et schémas ainsi que l
 | **Contexte** | 256K | 256K | 256K | 256K |
 | **Vision (images)** | Oui | Oui | Oui | Oui |
 | **Appels d'outils (Tools)** | Oui | Oui | Oui | Oui |
-| **Exécution Cloud API mAI** | Plus, Pro, Max | Plus, Pro, Max | Gratuit (Free+) | Plus, Pro, Max |
+| **Exécution Cloud mAI** | Plus, Pro, Max | Plus, Pro, Max | Gratuit (Free+) | Plus, Pro, Max |
 
 > **Note benchmarks** : aucune campagne d'évaluation standardisée commune (type `Intelligence Index v5.0` / `Terminal-Bench 4.1`) n'est encore publiée pour la gamme ouverte `mAI-3-OSS`.
 

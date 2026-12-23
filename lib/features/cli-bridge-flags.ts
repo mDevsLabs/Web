@@ -5,9 +5,11 @@
  * l'environnement et expose le résultat sur `/api/features`. Aucun composant
  * client ne lit `process.env` directement.
  *
- * Défauts sûrs (P0-3) : le contrôle à distance (`cli.remoteControl`) et la vue
- * quasi directe (`cli.remoteLiveView`) sont désactivés par défaut tant que les
- * prérequis SEC-1 à SEC-4 ne sont pas activement ouverts par déploiement.
+ * Le contrôle à distance (`cli.remoteControl`) et la vue quasi directe
+ * (`cli.remoteLiveView`) sont actifs par défaut et restent désactivables par
+ * variable d'environnement (`FEATURE_CLI_REMOTE_CONTROL=false`) en coupe-circuit.
+ * Les gardes serveur (forfait payant, racines autorisées, signatures HMAC)
+ * restent systématiquement appliquées.
  */
 
 export const CLI_BRIDGE_FLAG_KEYS = [
@@ -36,8 +38,8 @@ export const DEFAULT_CLI_BRIDGE_FLAGS: CliBridgeFlags = {
   "cli.devices": true,
   "cli.may": true,
   "cli.plugins": true,
-  "cli.remoteControl": false,
-  "cli.remoteLiveView": false,
+  "cli.remoteControl": true,
+  "cli.remoteLiveView": true,
 };
 
 function parseFlagBool(value: unknown): boolean | null {

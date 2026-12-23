@@ -7,28 +7,20 @@ order: 10
 
 # mAI-2
 
-mAI-2 est présenté dans le catalogue comme un modèle cloud accessible avec l’API mAI. Les caractéristiques ci-dessous reprennent la fiche de l’application.
+mAI-2 est un modèle cloud équilibré disponible directement dans les applications officielles mAI. Les caractéristiques ci-dessous reprennent la fiche du catalogue.
 
 | Caractéristique | Valeur |
 | --- | --- |
-| Alias API | mai-2 |
+| Identifiant | `mai-2` |
 | Contexte déclaré | 1 000 000 tokens |
 | Sortie maximale déclarée | 384 000 tokens |
 | Entrée image | Oui |
 | Licence indiquée | Propriétaire |
 | Date de sortie indiquée | 25 octobre 2026 |
 
-## Appel API
+## Accès
 
-~~~sh
-curl https://mai-officiel.vercel.app/api/code/v1/chat/completions \
-  -H "Authorization: Bearer $MAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "mai-2",
-    "messages": [{ "role": "user", "content": "Bonjour mAI" }]
-  }'
-~~~
+Sélectionnez **mAI-2** directement dans le sélecteur de modèles de **mAI Web**, **mAI Desktop** ou **mAICLI** selon votre forfait.
 
 ## Benchmarks
 
@@ -75,4 +67,4 @@ mAI-2 obtient les résultats suivants sur la campagne d'évaluation mAI-2, face 
 
 ## Disponibilité
 
-La date affichée est celle du catalogue de l’application. La disponibilité effective de l’alias dépend du déploiement de l’API mAI.
+La date affichée est celle du catalogue de l’application. La disponibilité effective du modèle dépend de votre forfait mAI.

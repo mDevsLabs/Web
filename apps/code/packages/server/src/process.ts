@@ -22,6 +22,7 @@ import { createServer } from "node:http"
 import { ServerAuth } from "./auth"
 import { isAllowedCorsOrigin } from "./cors"
 import { machinesEnabled } from "./handlers/machine"
+import { startDevicePresenceHeartbeatLoop } from "./mai-auth-routes"
 import { authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
 import { etagMiddleware } from "./middleware/etag"
 import { REDACTED_URL_PARAMS, withoutParentSpan } from "./request-tracing"
@@ -216,6 +217,11 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
     }
     yield* Ref.set(machinesFlag, yield* machinesEnabled.pipe(Effect.provide(context)))
     yield* Ref.set(application, Option.some(Context.get(context, HttpRouter.HttpRouter).asHttpEffect()))
+    const stopDeviceHeartbeat = startDevicePresenceHeartbeatLoop({
+      cliVersion: options.app?.version,
+      isBackgroundService: Boolean(lifecycle),
+    })
+    yield* Scope.addFinalizer(applicationScope, Effect.sync(stopDeviceHeartbeat))
     yield* status.ready
     const bus = Context.get(context, Bus.Service)
     return {

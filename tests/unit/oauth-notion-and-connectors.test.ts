@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
@@ -6,6 +8,7 @@ import { getAuthOAuthProviderSpec } from "@/lib/auth/oauth/config";
 import {
   getConnectorOAuthSpec,
   getConnectorRefreshConfig,
+  isConnectorOAuthConfigured,
 } from "@/lib/connectors/provider-oauth-config";
 import {
   getConnectorDefinition,
@@ -56,5 +59,80 @@ describe("OAuth Notion JSON & connecteur Supabase", () => {
     expect(spec).not.toBeNull();
     expect(spec?.usePkce).toBe(true);
     expect(spec?.tokenAuthMethod).toBe("basic");
+  });
+
+  it("accepte les alias courts sans _OAUTH_ pour Canva, Cloudflare et autres connecteurs", () => {
+    delete process.env.CANVA_OAUTH_CLIENT_ID;
+    delete process.env.CANVA_OAUTH_CLIENT_SECRET;
+    delete process.env.CLOUDFLARE_OAUTH_CLIENT_ID;
+    delete process.env.CLOUDFLARE_OAUTH_CLIENT_SECRET;
+    process.env.CANVA_CLIENT_ID = "canva-short-id";
+    process.env.CANVA_CLIENT_SECRET = "canva-short-secret";
+    process.env.CLOUDFLARE_CLIENT_ID = "cf-short-id";
+    process.env.CLOUDFLARE_CLIENT_SECRET = "cf-short-secret";
+
+    expect(isConnectorOAuthConfigured("canva")).toBe(true);
+    expect(getConnectorOAuthSpec("canva")?.clientId).toBe("canva-short-id");
+    expect(isConnectorOAuthConfigured("cloudflare")).toBe(true);
+    expect(getConnectorOAuthSpec("cloudflare")?.clientId).toBe("cf-short-id");
+  });
+
+  it("transmet tokenOriginAllowlist sur tous les appels safeFetchText authentifiés OAuth et adaptateurs", () => {
+    const repoRoot = path.resolve(import.meta.dirname, "..", "..");
+    const files = [
+      "lib/connectors/oauth-engine.ts",
+      "lib/connectors/oauth-refresh.ts",
+      "lib/connectors/oauth-identity.ts",
+      "lib/auth/oauth/exchange.ts",
+      "lib/connectors/github/app-auth.ts",
+      "lib/connectors/canva/index-adapter.ts",
+      "lib/connectors/cloudflare/index-adapter.ts",
+      "lib/connectors/discord/index-adapter.ts",
+      "lib/connectors/github/index-adapter.ts",
+      "lib/connectors/google/index-adapter.ts",
+      "lib/connectors/notion/index-adapter.ts",
+      "lib/connectors/supabase/index-adapter.ts",
+      "lib/connectors/todoist/index-adapter.ts",
+      "lib/connectors/linear/index-adapter.ts",
+      "lib/connectors/huggingface/index-adapter.ts",
+      "lib/connectors/vercel/index-adapter.ts",
+      "lib/plugins/packs/dev/github/extended-read.ts",
+      "lib/plugins/packs/productivite/google/drive.ts",
+    ];
+    for (const rel of files) {
+      const content = fs.readFileSync(path.join(repoRoot, rel), "utf8");
+      expect(content, rel).toContain("tokenOriginAllowlist:");
+    }
+  });
+
+  it("configure les connecteurs OAuth Todoist, Linear et Hugging Face avec leurs séparateurs de scopes et PKCE", () => {
+    process.env.TODOIST_OAUTH_CLIENT_ID = "todoist-id";
+    process.env.TODOIST_OAUTH_CLIENT_SECRET = "todoist-secret";
+    process.env.LINEAR_OAUTH_CLIENT_ID = "linear-id";
+    process.env.LINEAR_OAUTH_CLIENT_SECRET = "linear-secret";
+    process.env.HUGGINGFACE_OAUTH_CLIENT_ID = "hf-id";
+    process.env.HUGGINGFACE_OAUTH_CLIENT_SECRET = "hf-secret";
+
+    const todoist = getConnectorOAuthSpec("todoist");
+    expect(todoist?.authorizeUrl).toBe("https://todoist.com/oauth/authorize");
+    expect(todoist?.tokenUrl).toBe("https://todoist.com/oauth/access_token");
+    expect(todoist?.scopeSeparator).toBe(",");
+    expect(isOfficialConnectorId("todoist")).toBe(true);
+    expect(getIntegrationProvider("todoist")).toBeDefined();
+
+    const linear = getConnectorOAuthSpec("linear");
+    expect(linear?.authorizeUrl).toBe("https://linear.app/oauth/authorize");
+    expect(linear?.tokenUrl).toBe("https://api.linear.app/oauth/token");
+    expect(linear?.scopeSeparator).toBe(",");
+    expect(linear?.usePkce).toBe(true);
+    expect(isOfficialConnectorId("linear")).toBe(true);
+
+    const hf = getConnectorOAuthSpec("huggingface");
+    expect(hf?.authorizeUrl).toBe("https://huggingface.co/oauth/authorize");
+    expect(hf?.tokenUrl).toBe("https://huggingface.co/oauth/token");
+    expect(hf?.tokenAuthMethod).toBe("basic");
+    expect(hf?.usePkce).toBe(true);
+    expect(isOfficialConnectorId("huggingface")).toBe(true);
+    expect(getIntegrationProvider("huggingface")).toBeDefined();
   });
 });

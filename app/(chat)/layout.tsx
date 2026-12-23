@@ -105,7 +105,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
         >
           <AgentModeProvider initialMode={initialAgentMode}>
             <AppSidebar hasDeadSession={hasDeadSession} user={user} />
-            <SidebarInset className="flex flex-col has-[[data-chat-app-shell]]:h-dvh has-[[data-chat-app-shell]]:max-h-dvh has-[[data-chat-app-shell]]:overflow-clip has-[.site-root]:bg-white dark:has-[.site-root]:bg-[#0d0d10] has-[.site-root]:[transform:none] has-[.vibe-root]:[transform:none]">
+            <SidebarInset className="flex flex-col has-[[data-chat-app-shell]]:h-dvh has-[[data-chat-app-shell]]:max-h-dvh has-[[data-chat-app-shell]]:overflow-clip has-[[data-settings-shell]]:lg:h-dvh has-[[data-settings-shell]]:lg:max-h-dvh has-[[data-settings-shell]]:lg:overflow-clip has-[.site-root]:bg-white dark:has-[.site-root]:bg-[#0d0d10] has-[.site-root]:[transform:none] has-[.vibe-root]:[transform:none]">
               <DesktopUpdateBanner />
               {/*
                 Le noyau de chat n'est chargé que sur les routes de
@@ -114,8 +114,8 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
                 Markdown, l'éditeur ni le compositeur.
               */}
               <ChatHost />
-              <div className="flex flex-1 flex-col">
-                <div className="flex flex-1 flex-col">{children}</div>
+              <div className="flex min-h-0 flex-1 flex-col">
+                <div className="flex min-h-0 flex-1 flex-col">{children}</div>
               </div>
               <OnboardingTutorial />
               <NotificationPermissionGate />

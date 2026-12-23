@@ -114,6 +114,7 @@ export async function getGitHubInstallationAccessToken(
       maxRedirects: 0,
       method: "POST",
       timeoutMs: 10_000,
+      tokenOriginAllowlist: ["https://api.github.com"],
     }
   );
   if (!response.ok) {
@@ -176,6 +177,7 @@ export async function fetchGitHubInstallationDetails(
       maxRedirects: 0,
       method: "GET",
       timeoutMs: 10_000,
+      tokenOriginAllowlist: ["https://api.github.com"],
     }
   );
   if (!response.ok) {

@@ -16,7 +16,6 @@ import {
   getMaiCodeApiBase,
   getMaiCodeApiV1Base,
   readSessionTokenFromHandoff,
-  readStoredLocalDeviceState,
   readStoredMaiSession,
   registerLocalDeviceWithServer,
   sanitizeThirdPartyProviderEnv,
@@ -291,15 +290,15 @@ export const ensureCliMaiAuthenticated = Effect.fn("cli.auth.require-session")(f
     setInMemoryMaiSessionToken(active.token)
     delete process.env.MAI_SESSION_TOKEN
     const apiBase = getMaiCodeApiBase()
-    const storedDevice = readStoredLocalDeviceState()
-    if (!storedDevice || storedDevice.apiBase !== apiBase) {
-      void sendLocalDeviceHeartbeat({
-        apiBase,
-        cliVersion: MAI_CODE_VERSION,
-        status: "cli_open_only",
-        token: active.token,
-      }).catch(() => undefined)
-    }
+    // Rafraîchit systématiquement la présence (et ré-enregistre l'appareil si
+    // l'URL apiBase a changé vers une Preview ou Local) afin que mAI Web et
+    // l'écran Appareils affichent immédiatement le CLI en ligne.
+    void sendLocalDeviceHeartbeat({
+      apiBase,
+      cliVersion: MAI_CODE_VERSION,
+      status: "cli_open_only",
+      token: active.token,
+    }).catch(() => undefined)
     return active
   }
 

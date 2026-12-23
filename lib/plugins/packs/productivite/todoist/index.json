@@ -1,0 +1,53 @@
+{
+  "author": "mAI",
+  "category": "productivite",
+  "description": "Reliez Todoist via OAuth 2.0 ou jeton personnel : l'IA liste vos projets et tâches actives, lit une tâche et peut en créer ou en terminer dans l'Agent après votre approbation.",
+  "icon": { "src": "/plugins/todoist.svg", "type": "image" },
+  "id": "todoist",
+  "name": "Todoist",
+  "permissions": {
+    "network": "read-write",
+    "readsUserData": true,
+    "requiresApproval": true,
+    "writesUserData": true
+  },
+  "tags": ["todoist", "tâches", "productivité", "projets", "oauth", "jeton"],
+  "tools": [
+    {
+      "description": "Liste les projets Todoist du compte.",
+      "effect": "read",
+      "id": "todoistListProjects",
+      "label": "Projets Todoist",
+      "systemHint": "Utilisez l'identifiant du projet (projectId) pour filtrer ou créer des tâches."
+    },
+    {
+      "description": "Liste les tâches actives Todoist, filtrables par projet ou requête Todoist (ex. today, overdue).",
+      "effect": "read",
+      "id": "todoistListTasks",
+      "label": "Tâches Todoist",
+      "systemHint": "Affiche l'échéance, la priorité et l'URL de chaque tâche."
+    },
+    {
+      "description": "Lit le détail complet d'une tâche Todoist par identifiant.",
+      "effect": "read",
+      "id": "todoistGetTask",
+      "label": "Détail d'une tâche Todoist",
+      "systemHint": "Récupère la description complète, les étiquettes et l'échéance."
+    },
+    {
+      "description": "Crée une tâche Todoist (Agent uniquement, approbation requise).",
+      "effect": "write",
+      "id": "todoistCreateTask",
+      "label": "Créer une tâche Todoist",
+      "systemHint": "Annoncez le titre, le projet éventuel, l'échéance et la priorité avant approbation."
+    },
+    {
+      "description": "Marque une tâche Todoist comme terminée (Agent uniquement, approbation requise).",
+      "effect": "write",
+      "id": "todoistCompleteTask",
+      "label": "Terminer une tâche Todoist",
+      "systemHint": "Vérifiez l'identifiant et le titre de la tâche avant approbation."
+    }
+  ],
+  "version": "1.0.0"
+}

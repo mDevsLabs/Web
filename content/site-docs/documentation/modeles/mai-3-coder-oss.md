@@ -1,6 +1,6 @@
 ---
 title: "mAI-3-Coder-OSS"
-description: "Fiche technique, déploiement local et Cloud API de mAI-3-Coder-OSS (4B code)."
+description: "Fiche technique, déploiement local et accès Cloud de mAI-3-Coder-OSS (4B code)."
 category: "Fiches modèles"
 order: 5
 ---
@@ -9,18 +9,18 @@ order: 5
 
 # mAI-3-Coder-OSS
 
-mAI-3-Coder-OSS est la déclinaison spécialisée développement logiciel (4B paramètres) de la famille ouverte mAI-3. Conçu pour coder dans de multiples langages, il prend en charge un contexte de 256K tokens, la vision multimodale et les appels d'outils natifs en exécution locale comme dans le Cloud via l'API mAI.
+mAI-3-Coder-OSS est la déclinaison spécialisée développement logiciel (4B paramètres) de la famille ouverte mAI-3. Conçu pour coder dans de multiples langages, il prend en charge un contexte de 256K tokens, la vision multimodale et les appels d'outils natifs en exécution locale comme dans le Cloud sur les applications mAI.
 
 | Caractéristique | Valeur |
 | --- | --- |
 | Identifiant | mAI-3-Coder-OSS |
 | Paramètres | 4B |
-| Positionnement | Codage multi-langages (Local & Cloud API mAI) |
+| Positionnement | Codage multi-langages (Local & Cloud mAI) |
 | Contexte déclaré | 256K (262 144 tokens) |
 | Sortie maximale déclarée | 32 768 tokens |
 | Entrée image & vision | Oui (Multimodal natif) |
 | Appels d'outils (Tools) | Oui (Natifs) |
-| Accès Cloud mAI (API mAI) | Plus, Pro, Max |
+| Accès Cloud mAI | Plus, Pro, Max |
 | Licence indiquée | Apache-2.0 |
 | Date de sortie indiquée | Janvier 2027 (`01/2027`) |
 
@@ -45,7 +45,7 @@ Supporte nativement les appels d'outils pour le **Mode Agent**, l'édition assis
 | **Contexte** | 256K | 256K | 256K | 256K |
 | **Vision (images)** | Oui | Oui | Oui | Oui |
 | **Appels d'outils (Tools)** | Oui | Oui | Oui | Oui |
-| **Exécution Cloud API mAI** | Plus, Pro, Max | Plus, Pro, Max | Gratuit (Free+) | Plus, Pro, Max |
+| **Exécution Cloud mAI** | Plus, Pro, Max | Plus, Pro, Max | Gratuit (Free+) | Plus, Pro, Max |
 
 > **Note benchmarks** : aucune campagne d'évaluation standardisée commune (type `Intelligence Index v5.0` / `Terminal-Bench 4.1`) n'est encore publiée pour la gamme ouverte `mAI-3-OSS`.
 

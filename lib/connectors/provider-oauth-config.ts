@@ -6,11 +6,30 @@ import type { RefreshConfig } from "./oauth-refresh";
 /**
  * Résolution serveur-only des configurations OAuth / GitHub App des
  * connecteurs officiels v1 depuis les variables d'environnement.
+ *
+ * Les noms canoniques `*_OAUTH_CLIENT_ID` / `*_OAUTH_CLIENT_SECRET` sont lus
+ * en priorité, avec repli sur les alias courts sans `_OAUTH_` (ex.
+ * `CANVA_CLIENT_ID`, `CLOUDFLARE_CLIENT_ID`) pour éviter un bouton désactivé
+ * lorsqu'une instance configure les noms courts. Les variables `AUTH_*`
+ * (authentification mAI) restent strictement isolées.
  */
 
+function firstEnv(...keys: readonly string[]): string | undefined {
+  for (const key of keys) {
+    const value = process.env[key]?.trim();
+    if (value) {
+      return value;
+    }
+  }
+  return undefined;
+}
+
 export function getGoogleOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.GOOGLE_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = process.env.GOOGLE_OAUTH_CLIENT_SECRET?.trim();
+  const clientId = firstEnv("GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "GOOGLE_OAUTH_CLIENT_SECRET",
+    "GOOGLE_CLIENT_SECRET"
+  );
   if (!(clientId && clientSecret)) {
     return null;
   }
@@ -32,8 +51,11 @@ export function getGoogleOAuthSpec(): ConnectorOAuthProviderSpec | null {
 }
 
 export function getNotionOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.NOTION_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = process.env.NOTION_OAUTH_CLIENT_SECRET?.trim();
+  const clientId = firstEnv("NOTION_OAUTH_CLIENT_ID", "NOTION_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "NOTION_OAUTH_CLIENT_SECRET",
+    "NOTION_CLIENT_SECRET"
+  );
   if (!(clientId && clientSecret)) {
     return null;
   }
@@ -54,11 +76,12 @@ export function getNotionOAuthSpec(): ConnectorOAuthProviderSpec | null {
 }
 
 export function getVercelOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.VERCEL_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = process.env.VERCEL_OAUTH_CLIENT_SECRET?.trim();
-  const slug =
-    process.env.VERCEL_OAUTH_SLUG?.trim() ||
-    process.env.VERCEL_INTEGRATION_SLUG?.trim();
+  const clientId = firstEnv("VERCEL_OAUTH_CLIENT_ID", "VERCEL_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "VERCEL_OAUTH_CLIENT_SECRET",
+    "VERCEL_CLIENT_SECRET"
+  );
+  const slug = firstEnv("VERCEL_OAUTH_SLUG", "VERCEL_INTEGRATION_SLUG");
   if (!(clientId && clientSecret && slug)) {
     return null;
   }
@@ -76,8 +99,16 @@ export function getVercelOAuthSpec(): ConnectorOAuthProviderSpec | null {
 }
 
 export function getGitHubOAuthUserSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.GITHUB_APP_CLIENT_ID?.trim();
-  const clientSecret = process.env.GITHUB_APP_CLIENT_SECRET?.trim();
+  const clientId = firstEnv(
+    "GITHUB_APP_CLIENT_ID",
+    "GITHUB_OAUTH_CLIENT_ID",
+    "GITHUB_CLIENT_ID"
+  );
+  const clientSecret = firstEnv(
+    "GITHUB_APP_CLIENT_SECRET",
+    "GITHUB_OAUTH_CLIENT_SECRET",
+    "GITHUB_CLIENT_SECRET"
+  );
   if (!(clientId && clientSecret)) {
     return null;
   }
@@ -94,8 +125,11 @@ export function getGitHubOAuthUserSpec(): ConnectorOAuthProviderSpec | null {
 }
 
 export function getDiscordOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.DISCORD_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = process.env.DISCORD_OAUTH_CLIENT_SECRET?.trim();
+  const clientId = firstEnv("DISCORD_OAUTH_CLIENT_ID", "DISCORD_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "DISCORD_OAUTH_CLIENT_SECRET",
+    "DISCORD_CLIENT_SECRET"
+  );
   if (!(clientId && clientSecret)) {
     return null;
   }
@@ -112,8 +146,14 @@ export function getDiscordOAuthSpec(): ConnectorOAuthProviderSpec | null {
 }
 
 export function getCloudflareOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.CLOUDFLARE_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = process.env.CLOUDFLARE_OAUTH_CLIENT_SECRET?.trim();
+  const clientId = firstEnv(
+    "CLOUDFLARE_OAUTH_CLIENT_ID",
+    "CLOUDFLARE_CLIENT_ID"
+  );
+  const clientSecret = firstEnv(
+    "CLOUDFLARE_OAUTH_CLIENT_SECRET",
+    "CLOUDFLARE_CLIENT_SECRET"
+  );
   if (!(clientId && clientSecret)) {
     return null;
   }
@@ -130,8 +170,11 @@ export function getCloudflareOAuthSpec(): ConnectorOAuthProviderSpec | null {
 }
 
 export function getCanvaOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.CANVA_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = process.env.CANVA_OAUTH_CLIENT_SECRET?.trim();
+  const clientId = firstEnv("CANVA_OAUTH_CLIENT_ID", "CANVA_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "CANVA_OAUTH_CLIENT_SECRET",
+    "CANVA_CLIENT_SECRET"
+  );
   if (!(clientId && clientSecret)) {
     return null;
   }
@@ -148,8 +191,11 @@ export function getCanvaOAuthSpec(): ConnectorOAuthProviderSpec | null {
 }
 
 export function getSupabaseOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = process.env.SUPABASE_OAUTH_CLIENT_ID?.trim();
-  const clientSecret = process.env.SUPABASE_OAUTH_CLIENT_SECRET?.trim();
+  const clientId = firstEnv("SUPABASE_OAUTH_CLIENT_ID", "SUPABASE_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "SUPABASE_OAUTH_CLIENT_SECRET",
+    "SUPABASE_CLIENT_SECRET"
+  );
   if (!(clientId && clientSecret)) {
     return null;
   }
@@ -161,6 +207,76 @@ export function getSupabaseOAuthSpec(): ConnectorOAuthProviderSpec | null {
     id: "supabase",
     tokenAuthMethod: "basic",
     tokenUrl: "https://api.supabase.com/v1/oauth/token",
+    usePkce: true,
+  };
+}
+
+export function getTodoistOAuthSpec(): ConnectorOAuthProviderSpec | null {
+  const clientId = firstEnv("TODOIST_OAUTH_CLIENT_ID", "TODOIST_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "TODOIST_OAUTH_CLIENT_SECRET",
+    "TODOIST_CLIENT_SECRET"
+  );
+  if (!(clientId && clientSecret)) {
+    return null;
+  }
+  return {
+    allowedHosts: ["todoist.com"],
+    authorizeUrl: "https://todoist.com/oauth/authorize",
+    clientId,
+    clientSecret,
+    id: "todoist",
+    scopeSeparator: ",",
+    tokenAuthMethod: "body",
+    tokenUrl: "https://todoist.com/oauth/access_token",
+    usePkce: false,
+  };
+}
+
+export function getLinearOAuthSpec(): ConnectorOAuthProviderSpec | null {
+  const clientId = firstEnv("LINEAR_OAUTH_CLIENT_ID", "LINEAR_CLIENT_ID");
+  const clientSecret = firstEnv(
+    "LINEAR_OAUTH_CLIENT_SECRET",
+    "LINEAR_CLIENT_SECRET"
+  );
+  if (!(clientId && clientSecret)) {
+    return null;
+  }
+  return {
+    allowedHosts: ["linear.app", "api.linear.app"],
+    authorizeUrl: "https://linear.app/oauth/authorize",
+    clientId,
+    clientSecret,
+    id: "linear",
+    scopeSeparator: ",",
+    tokenAuthMethod: "body",
+    tokenUrl: "https://api.linear.app/oauth/token",
+    usePkce: true,
+  };
+}
+
+export function getHuggingFaceOAuthSpec(): ConnectorOAuthProviderSpec | null {
+  const clientId = firstEnv(
+    "HUGGINGFACE_OAUTH_CLIENT_ID",
+    "HUGGINGFACE_CLIENT_ID",
+    "HF_OAUTH_CLIENT_ID"
+  );
+  const clientSecret = firstEnv(
+    "HUGGINGFACE_OAUTH_CLIENT_SECRET",
+    "HUGGINGFACE_CLIENT_SECRET",
+    "HF_OAUTH_CLIENT_SECRET"
+  );
+  if (!(clientId && clientSecret)) {
+    return null;
+  }
+  return {
+    allowedHosts: ["huggingface.co"],
+    authorizeUrl: "https://huggingface.co/oauth/authorize",
+    clientId,
+    clientSecret,
+    id: "huggingface",
+    tokenAuthMethod: "basic",
+    tokenUrl: "https://huggingface.co/oauth/token",
     usePkce: true,
   };
 }
@@ -177,10 +293,16 @@ export function getConnectorOAuthSpec(
       return getDiscordOAuthSpec();
     case "google":
       return getGoogleOAuthSpec();
+    case "huggingface":
+      return getHuggingFaceOAuthSpec();
+    case "linear":
+      return getLinearOAuthSpec();
     case "notion":
       return getNotionOAuthSpec();
     case "supabase":
       return getSupabaseOAuthSpec();
+    case "todoist":
+      return getTodoistOAuthSpec();
     case "vercel":
       return getVercelOAuthSpec();
     case "github":
@@ -213,8 +335,7 @@ export function isConnectorOAuthConfigured(provider: string): boolean {
       (process.env.GITHUB_APP_ID?.trim() &&
         process.env.GITHUB_APP_SLUG?.trim() &&
         process.env.GITHUB_APP_PRIVATE_KEY?.trim()) ||
-        (process.env.GITHUB_APP_CLIENT_ID?.trim() &&
-          process.env.GITHUB_APP_CLIENT_SECRET?.trim())
+        getGitHubOAuthUserSpec() !== null
     );
   }
   return getConnectorOAuthSpec(provider) !== null;

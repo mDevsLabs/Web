@@ -159,9 +159,12 @@ export async function GET(
       request.nextUrl.searchParams.get("mode") === "add" ||
       provider === "google";
 
+    const forwardedHost = request.headers.get("x-forwarded-host");
+    const forwardedProto = request.headers.get("x-forwarded-proto");
     const built = await buildConnectorAuthorizationUrl({
       forceAccountSelect,
-      protocol: request.headers.get("x-forwarded-proto"),
+      forwardedHost,
+      protocol: forwardedProto,
       requestedAlias: requestedAlias || null,
       requestedServices: selectedServices.map((s) => s.id),
       requestUrl: request.url,
@@ -177,7 +180,28 @@ export async function GET(
     }
     try {
       const redirectOrigin = new URL(built.redirectUri).origin;
-      if (redirectOrigin !== request.nextUrl.origin) {
+      const lastForwardedHost = forwardedHost
+        ?.split(",")
+        .map((h) => h.trim())
+        .filter(Boolean)
+        .at(-1);
+      const effectiveProto =
+        forwardedProto
+          ?.split(",")
+          .map((p) => p.trim().toLowerCase())
+          .filter(Boolean)
+          .at(-1) ?? request.nextUrl.protocol.replace(/:$/, "");
+      const requestOrigins = new Set([request.nextUrl.origin]);
+      if (lastForwardedHost && !lastForwardedHost.includes("/")) {
+        try {
+          requestOrigins.add(
+            new URL(`${effectiveProto}://${lastForwardedHost}`).origin
+          );
+        } catch {
+          // Ignoré : hôte transmis illisible.
+        }
+      }
+      if (!requestOrigins.has(redirectOrigin)) {
         console.warn(
           `[oauth] connect ${provider} : origine requête (${request.nextUrl.origin}) différente de l'URL de retour (${redirectOrigin}).`
         );

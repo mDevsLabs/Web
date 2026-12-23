@@ -187,6 +187,7 @@ export async function ensureFreshOAuthConnectionToken(params: {
       maxRedirects: 0,
       method: "POST",
       timeoutMs: 12_000,
+      tokenOriginAllowlist: [checked.host.url.origin],
     });
 
     if (!response.ok) {

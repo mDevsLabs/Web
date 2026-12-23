@@ -19,12 +19,11 @@ const docsDirectory = path.join(
 );
 
 const CATEGORY_ORDER_MAP: Record<string, number> = {
-  API: 1,
-  Applications: 2,
-  "Modèles d'IA": 3,
-  "Fiches modèles": 4,
-  Guides: 5,
-  Architecture: 6,
+  Applications: 1,
+  "Modèles d'IA": 2,
+  "Fiches modèles": 3,
+  Guides: 4,
+  Architecture: 5,
 };
 
 /**

@@ -19,6 +19,7 @@ import {
   installMaiSkillTemplate,
   invalidateMaiSyncCache,
   getLocalDevicePublicIdentity,
+  getMaiCodeApiBase,
   isMaiCodeLocalDevEnv,
   matchCurrentLocalDevice,
   mergeSkillsSnapshotWithLocal,
@@ -177,6 +178,68 @@ function activeTokenForClient(client: MaiAuthClient): string | undefined {
   const handoff = readSessionTokenFromHandoff()
   if (handoff.valid && handoff.token) return handoff.token
   return client.readSession()?.token
+}
+
+const DEVICE_PRESENCE_HEARTBEAT_INTERVAL_MS = 90_000
+
+/**
+ * Maintient la présence de l'appareil CLI auprès de `/api/code/devices/heartbeat`
+ * tant que le serveur local tourne (intervalle 90 s < expiration serveur 180 s).
+ * Suit dynamiquement tout changement d'URL `api/code` (Prod, Local ou Preview).
+ */
+export function startDevicePresenceHeartbeatLoop(
+  options: { readonly cliVersion?: string; readonly isBackgroundService?: boolean } = {},
+): () => void {
+  if (process.env.NODE_ENV === "test" || process.env.MAI_DISABLE_HEARTBEAT_LOOP === "1") {
+    return () => undefined
+  }
+  const status: "online" | "cli_open_only" = options.isBackgroundService ? "online" : "cli_open_only"
+  let stopped = false
+  let inFlight = false
+
+  const tick = async () => {
+    if (stopped || inFlight) return
+    const client = new MaiAuthClient()
+    const token = activeTokenForClient(client)
+    if (!token) return
+    inFlight = true
+    try {
+      await sendLocalDeviceHeartbeat({
+        apiBase: getMaiCodeApiBase(),
+        cliVersion: options.cliVersion,
+        serviceInstalled: Boolean(options.isBackgroundService),
+        status,
+        token,
+      })
+    } catch {
+      // Le réseau ou l'instance cible peut être temporairement indisponible : on retentera au prochain tick.
+    } finally {
+      inFlight = false
+    }
+  }
+
+  void tick()
+  const timer = setInterval(() => {
+    void tick()
+  }, DEVICE_PRESENCE_HEARTBEAT_INTERVAL_MS)
+  if (typeof timer === "object" && "unref" in timer && typeof timer.unref === "function") {
+    timer.unref()
+  }
+
+  return () => {
+    stopped = true
+    clearInterval(timer)
+    const client = new MaiAuthClient()
+    const token = activeTokenForClient(client)
+    if (!token) return
+    void sendLocalDeviceHeartbeat({
+      apiBase: getMaiCodeApiBase(),
+      cliVersion: options.cliVersion,
+      serviceInstalled: Boolean(options.isBackgroundService),
+      status: "offline",
+      token,
+    }).catch(() => undefined)
+  }
 }
 
 /**
@@ -931,12 +994,39 @@ export const layer = HttpRouter.use((router) =>
               current = matchCurrentLocalDevice(refreshedDevices, identity.fingerprint, reg.device.id)
             }
           } else if (res.ok && current) {
-            void sendLocalDeviceHeartbeat({
-              apiBase: client.baseUrl,
-              fetchImpl: client.fetcher,
-              status: "cli_open_only",
-              token,
-            }).catch(() => undefined)
+            const currentRecord = current as { status?: string; presence?: string }
+            const currentStatus = currentRecord.status ?? currentRecord.presence
+            if (currentStatus !== "online" && currentStatus !== "cli_open_only") {
+              const hb = await sendLocalDeviceHeartbeat({
+                apiBase: client.baseUrl,
+                fetchImpl: client.fetcher,
+                status: "cli_open_only",
+                token,
+              }).catch(() => ({ ok: false }))
+              if (hb.ok) {
+                const refreshed = await fetchList()
+                if (refreshed.res.ok) {
+                  res = refreshed.res
+                  payload = refreshed.payload
+                  const refreshedDevices = Array.isArray(payload.devices)
+                    ? (payload.devices as Array<{
+                        id: string
+                        name: string
+                        fingerprintShort?: string
+                        fingerprint?: string
+                      }>)
+                    : []
+                  current = matchCurrentLocalDevice(refreshedDevices, identity.fingerprint, current.id) ?? current
+                }
+              }
+            } else {
+              void sendLocalDeviceHeartbeat({
+                apiBase: client.baseUrl,
+                fetchImpl: client.fetcher,
+                status: "cli_open_only",
+                token,
+              }).catch(() => undefined)
+            }
           }
 
           return HttpServerResponse.jsonUnsafe(

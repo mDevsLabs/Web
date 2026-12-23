@@ -15,6 +15,7 @@ import type {
  */
 
 async function gGet<T>(url: string, token: string): Promise<T | null> {
+  const origin = new URL(url).origin;
   const res = await safeFetchText(url, {
     allowedProtocols: ["https:"],
     headers: { Authorization: `Bearer ${token}` },
@@ -22,6 +23,7 @@ async function gGet<T>(url: string, token: string): Promise<T | null> {
     maxRedirects: 0,
     method: "GET",
     timeoutMs: 12_000,
+    tokenOriginAllowlist: [origin],
   });
   if (!res.ok) return null;
   try {

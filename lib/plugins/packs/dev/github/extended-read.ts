@@ -125,6 +125,7 @@ function getGithubPullRequestDiff(deps: PluginToolDeps) {
         method: "GET",
         signal: deps.signal,
         timeoutMs: 12_000,
+        tokenOriginAllowlist: ["https://api.github.com"],
       });
       if (!response.ok) {
         return { error: "Impossible de récupérer le diff de cette PR." };
@@ -497,6 +498,7 @@ function getGithubWorkflowLogs(deps: PluginToolDeps) {
         method: "GET",
         signal: deps.signal,
         timeoutMs: 12_000,
+        tokenOriginAllowlist: ["https://api.github.com"],
       });
       if (!response.ok) {
         return {

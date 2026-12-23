@@ -38,6 +38,8 @@ export type ConnectorOAuthProviderSpec = {
   integrationInstallFlow?: boolean;
   /** Paramètres additionnels spécifiques au fournisseur (ex. `access_type=offline`). */
   extraAuthParams?: Record<string, string>;
+  /** Séparateur de scopes attendu par le fournisseur (espace par défaut, virgule pour Todoist/Linear). */
+  scopeSeparator?: " " | ",";
   tokenAuthMethod: "body" | "basic";
   /** Format du corps d'échange de jeton (Notion exige JSON). */
   tokenBodyFormat?: "form" | "json";
@@ -131,11 +133,13 @@ export async function consumeConnectorOAuthTransaction(params: {
 }
 
 export function connectorCallbackUrl(params: {
+  forwardedHost?: string | null;
   protocol: string | null;
   provider: string;
   requestUrl: string;
 }): string | null {
   const baseCallback = callbackUriFor({
+    forwardedHost: params.forwardedHost,
     protocol: params.protocol,
     requestUrl: params.requestUrl,
   });
@@ -152,6 +156,7 @@ export function connectorCallbackUrl(params: {
 
 export async function buildConnectorAuthorizationUrl(params: {
   forceAccountSelect?: boolean;
+  forwardedHost?: string | null;
   protocol: string | null;
   requestedAlias?: string | null;
   requestedServices: string[];
@@ -166,6 +171,7 @@ export async function buildConnectorAuthorizationUrl(params: {
   redirectUri: string;
 } | null> {
   const redirectUri = connectorCallbackUrl({
+    forwardedHost: params.forwardedHost,
     protocol: params.protocol,
     provider: params.spec.id,
     requestUrl: params.requestUrl,
@@ -213,7 +219,10 @@ export async function buildConnectorAuthorizationUrl(params: {
     url.searchParams.set("response_type", "code");
     url.searchParams.set("state", state);
     if (params.scopes.length > 0) {
-      url.searchParams.set("scope", params.scopes.join(" "));
+      url.searchParams.set(
+        "scope",
+        params.scopes.join(params.spec.scopeSeparator ?? " ")
+      );
     }
     if (params.spec.incrementalScopes) {
       url.searchParams.set("include_granted_scopes", "true");
@@ -323,6 +332,7 @@ export async function exchangeConnectorOAuthCode(params: {
     maxRedirects: 0,
     method: "POST",
     timeoutMs: 12_000,
+    tokenOriginAllowlist: [checked.host.url.origin],
   });
   if (!response.ok) {
     // Journalisation diagnostique sans aucun secret ni code d'autorisation.

@@ -5,7 +5,7 @@ import { getAllDocs } from "@/lib/site/docs";
 
 export const metadata: Metadata = {
   description:
-    "Documentation technique officielle mAI : forfaits, modes, May, mAI Voice, Tools, fiches modèles, support et API.",
+    "Documentation officielle mAI : forfaits, modes Chat/Agent/Plan/May, création multimédia, mAI Voice, Tools, CLI, Vibe, fiches modèles et support.",
   title: "Documentation | mAI",
 };
 

@@ -27,9 +27,9 @@ import {
   ComposerActionsRow,
   ComposerSendButton,
   ComposerShell,
-  composerTextareaClass,
 } from "@/components/chat/composer-primitives";
 import { ContextMeterPopover } from "@/components/chat/context-meter-popover";
+import { MentionHighlightedTextarea } from "@/components/chat/input/mention-highlighted-textarea";
 import { VoiceRecorderButton } from "@/components/chat/input/voice-recorder-button";
 import {
   MentionMenu,
@@ -829,18 +829,26 @@ export function AgentComposer({
           </div>
         ) : null}
 
-        <textarea
+        <MentionHighlightedTextarea
+          agents={agents}
           aria-label="Décrire la tâche à confier à Agent"
-          className={composerTextareaClass}
-          data-slot="composer-textarea"
           data-testid="agent-composer-input"
           disabled={isRunning}
+          mcpServers={userMcpServers}
           {...textareaProps}
           onInput={resize}
           onKeyDown={handleTextareaKeyDown}
           placeholder={placeholder}
-          ref={textareaRef}
-          rows={1}
+          plugins={userPlugins}
+          skills={skills}
+          textareaRef={textareaRef}
+          topPaddingClass={
+            attachments.length > 0 ||
+            uploadQueue.length > 0 ||
+            uploadFailures.length > 0
+              ? "pt-1.5"
+              : "pt-3.5"
+          }
           value={input}
         />
 

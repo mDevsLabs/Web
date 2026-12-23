@@ -672,7 +672,27 @@ function forwardedScheme(protocol: string | null | undefined): string | null {
  *     par l'instance (`APP_URL`, `NEXTAUTH_URL`, `NEXT_PUBLIC_APP_URL`) ; tout
  *     autre hôte lève `OAuthRedirectConfigError`.
  */
+function forwardedHostCandidate(
+  forwardedHost: string | null | undefined,
+  scheme: string
+): URL | null {
+  const hops = String(forwardedHost ?? "")
+    .split(",")
+    .map((hop) => hop.trim())
+    .filter(Boolean);
+  const last = hops.at(-1);
+  if (!last || last.includes("/") || last.includes("@")) {
+    return null;
+  }
+  try {
+    return new URL(`${scheme}//${last}`);
+  } catch {
+    return null;
+  }
+}
+
 export function callbackUriFor(params: {
+  forwardedHost?: string | null;
   protocol?: string | null;
   requestUrl: string;
 }): string | null {
@@ -691,12 +711,22 @@ export function callbackUriFor(params: {
   );
   const isProduction = process.env.NODE_ENV === "production";
   const scheme = forwardedScheme(params.protocol) ?? url.protocol;
+  const forwardedUrl = forwardedHostCandidate(params.forwardedHost, scheme);
 
   // En Preview Vercel, autoriser dynamiquement l'origine de la preview si elle
   // figure dans la liste blanche serveur (`VERCEL_URL`, `VERCEL_BRANCH_URL` ou
   // `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS`), afin que le cookie nonce et le
   // callback partagent strictement la même origine sans faire confiance à Host.
-  if (trustedPreviewOrigins().has(url.origin)) {
+  const previewOrigins = trustedPreviewOrigins();
+  if (forwardedUrl && previewOrigins.has(forwardedUrl.origin)) {
+    if (scheme !== "https:") {
+      throw new OAuthRedirectConfigError(
+        "Protocole de retour OAuth preview refusé : https est requis."
+      );
+    }
+    return `${scheme}//${forwardedUrl.host}${pathname}`;
+  }
+  if (previewOrigins.has(url.origin)) {
     if (scheme !== "https:") {
       throw new OAuthRedirectConfigError(
         "Protocole de retour OAuth preview refusé : https est requis."
@@ -723,19 +753,25 @@ export function callbackUriFor(params: {
     return `${base.origin}${pathname}`;
   }
 
-  if (!trustedOrigins().has(url.origin)) {
+  const allowedOrigins = trustedOrigins();
+  const effectiveHostUrl =
+    forwardedUrl && allowedOrigins.has(forwardedUrl.origin)
+      ? forwardedUrl
+      : url;
+  if (!allowedOrigins.has(effectiveHostUrl.origin)) {
     throw new OAuthRedirectConfigError(
       "Hôte de retour OAuth non autorisé : configurez MAI_OAUTH_REDIRECT_BASE_URL " +
         "(ou APP_URL / NEXTAUTH_URL) avec l'origine publique de l'application."
     );
   }
 
-  const loopbackDev = !isProduction && isLoopbackHostname(url.hostname);
+  const loopbackDev =
+    !isProduction && isLoopbackHostname(effectiveHostUrl.hostname);
   if (scheme !== "https:" && !(scheme === "http:" && loopbackDev)) {
     throw new OAuthRedirectConfigError(
       "Protocole de retour OAuth refusé : https est requis (http toléré uniquement sur la boucle locale en développement)."
     );
   }
 
-  return `${scheme}//${url.host}${pathname}`;
+  return `${scheme}//${effectiveHostUrl.host}${pathname}`;
 }

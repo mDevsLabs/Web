@@ -12,12 +12,13 @@ export const DEFAULT_MAI_CODE_API_BASE = "https://mai-officiel.vercel.app/api/co
 export const DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE = "http://127.0.0.1:3000/api/code"
 export const MAI_CODE_DEV_API_FILENAME = "dev-api.json"
 
-export type MaiCodeDevApiPreset = "prod" | "local" | "custom"
+export type MaiCodeDevApiPreset = "prod" | "local" | "preview" | "custom"
 
 export interface StoredMaiDevApiConfig {
   readonly apiBase: string
   readonly preset: MaiCodeDevApiPreset
   readonly updatedAt: string
+  readonly lastPreviewApiBase?: string
 }
 
 export type MaiCodeApiBaseSource = "env" | "dev-config" | "default"
@@ -32,6 +33,7 @@ export interface MaiCodeApiBaseStatus {
   readonly presets: {
     readonly prod: string
     readonly local: string
+    readonly preview: string | null
   }
 }
 
@@ -72,21 +74,59 @@ function getExplicitApiEnv(env: Record<string, string | undefined>): {
   return null
 }
 
+function isVercelPreviewApiBase(apiBase: string): boolean {
+  try {
+    const parsed = new URL(apiBase)
+    const host = parsed.hostname.toLowerCase()
+    return parsed.protocol === "https:" && host.endsWith(".vercel.app") && host !== "mai-officiel.vercel.app"
+  } catch {
+    return false
+  }
+}
+
 function presetForNormalizedUrl(apiBase: string): MaiCodeDevApiPreset {
   if (apiBase === DEFAULT_MAI_CODE_API_BASE) return "prod"
   if (apiBase === DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE) return "local"
+  if (isVercelPreviewApiBase(apiBase)) return "preview"
   return "custom"
+}
+
+export function resolveRememberedPreviewApiBase(env: Record<string, string | undefined> = process.env): string | null {
+  const fromEnv = env.MAI_CODE_PREVIEW_URL?.trim()
+  if (fromEnv) {
+    const parsed = parseMaiCodeApiBaseInput(fromEnv)
+    if (parsed.ok) return parsed.apiBase
+  }
+  const filePath = resolveMaiDevApiConfigPath(env)
+  try {
+    if (!fs.existsSync(filePath)) return null
+    const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as Record<string, unknown>
+    if (typeof raw?.lastPreviewApiBase === "string" && raw.lastPreviewApiBase.trim()) {
+      const parsed = parseMaiCodeApiBaseInput(raw.lastPreviewApiBase)
+      if (parsed.ok) return parsed.apiBase
+    }
+    if (typeof raw?.apiBase === "string" && raw.apiBase.trim()) {
+      const parsed = parseMaiCodeApiBaseInput(raw.apiBase)
+      if (parsed.ok && parsed.preset === "preview") return parsed.apiBase
+    }
+  } catch {
+    // Fichier absent ou illisible : aucun repli preview mémorisé.
+  }
+  return null
 }
 
 /**
  * Valide et normalise une sélection d'URL d'API mAI pour le mode dev.
- * Accepte les raccourcis `prod` / `local` ou une URL HTTP(S) sans identifiants,
- * paramètres de requête ni fragment.
+ * Accepte les raccourcis `prod` / `local` / `preview` ou une URL HTTP(S) sans
+ * identifiants, paramètres de requête ni fragment.
  */
-export function parseMaiCodeApiBaseInput(raw: string): ParsedMaiCodeApiBase {
+export function parseMaiCodeApiBaseInput(
+  raw: string,
+  env: Record<string, string | undefined> = process.env,
+): ParsedMaiCodeApiBase {
   const trimmed = raw.trim()
   if (!trimmed) {
-    return { ok: false, error: "URL d’API requise (prod, local ou URL HTTP(S))." }
+    return { ok: false, error: "URL d’API requise (prod, local, preview ou URL HTTP(S))." }
   }
 
   const lower = trimmed.toLowerCase()
@@ -96,6 +136,17 @@ export function parseMaiCodeApiBaseInput(raw: string): ParsedMaiCodeApiBase {
   if (lower === "local" || lower === "localhost") {
     return { ok: true, apiBase: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE, preset: "local" }
   }
+  if (lower === "preview" || lower === "vercel") {
+    const remembered = resolveRememberedPreviewApiBase(env)
+    if (remembered) {
+      return { ok: true, apiBase: remembered, preset: "preview" }
+    }
+    return {
+      ok: false,
+      error:
+        "Aucune URL Preview mémorisée. Passez-la une fois avec « mai dev api preview https://<preview>.vercel.app » (ou définissez MAI_CODE_PREVIEW_URL).",
+    }
+  }
 
   let parsed: URL
   try {
@@ -103,7 +154,7 @@ export function parseMaiCodeApiBaseInput(raw: string): ParsedMaiCodeApiBase {
   } catch {
     return {
       ok: false,
-      error: `URL invalide : « ${trimmed} ». Utilisez prod, local ou une URL HTTP(S) complète (ex. http://127.0.0.1:3000).`,
+      error: `URL invalide : « ${trimmed} ». Utilisez prod, local, preview ou une URL HTTP(S) complète (ex. https://<preview>.vercel.app).`,
     }
   }
 
@@ -156,11 +207,20 @@ export function readStoredMaiDevApiConfig(
     const parsed = parseMaiCodeApiBaseInput(raw.apiBase)
     if (!parsed.ok) return null
     const preset: MaiCodeDevApiPreset =
-      raw.preset === "prod" || raw.preset === "local" || raw.preset === "custom" ? raw.preset : parsed.preset
+      raw.preset === "prod" || raw.preset === "local" || raw.preset === "preview" || raw.preset === "custom"
+        ? raw.preset
+        : parsed.preset
+    const lastPreviewApiBase =
+      typeof raw.lastPreviewApiBase === "string" && raw.lastPreviewApiBase.trim()
+        ? raw.lastPreviewApiBase.trim()
+        : preset === "preview"
+          ? parsed.apiBase
+          : undefined
     return {
       apiBase: parsed.apiBase,
       preset,
       updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt.trim() ? raw.updatedAt : "",
+      ...(lastPreviewApiBase ? { lastPreviewApiBase } : {}),
     }
   } catch {
     return null
@@ -193,21 +253,30 @@ function writeDevApiJson(payload: Record<string, unknown>, env: Record<string, s
 export function writeStoredMaiDevApiConfig(
   input: string,
   env: Record<string, string | undefined> = process.env,
+  options: { readonly forcePreset?: MaiCodeDevApiPreset } = {},
 ): StoredMaiDevApiConfig {
-  const parsed = parseMaiCodeApiBaseInput(input)
+  const parsed = parseMaiCodeApiBaseInput(input, env)
   if (!parsed.ok) {
     throw new Error(parsed.error)
   }
+  const previousPreview = resolveRememberedPreviewApiBase(env)
+  const effectivePreset = options.forcePreset ?? parsed.preset
+  const lastPreviewApiBase =
+    effectivePreset === "preview" || isVercelPreviewApiBase(parsed.apiBase)
+      ? parsed.apiBase
+      : (previousPreview ?? undefined)
   const record: StoredMaiDevApiConfig = {
     apiBase: parsed.apiBase,
-    preset: parsed.preset,
+    preset: effectivePreset,
     updatedAt: new Date().toISOString(),
+    ...(lastPreviewApiBase ? { lastPreviewApiBase } : {}),
   }
   writeDevApiJson(
     {
       apiBase: record.apiBase,
       preset: record.preset,
       updatedAt: record.updatedAt,
+      ...(lastPreviewApiBase ? { lastPreviewApiBase } : {}),
     },
     env,
   )
@@ -285,6 +354,7 @@ export function describeMaiCodeApiBase(env: Record<string, string | undefined> =
   const presets = {
     prod: DEFAULT_MAI_CODE_API_BASE,
     local: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
+    preview: resolveRememberedPreviewApiBase(env),
   }
   if (explicit) {
     return {

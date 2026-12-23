@@ -25,6 +25,7 @@ export type IntegrationProviderId =
   | "github"
   | "google"
   | "google-maps"
+  | "huggingface"
   | "jira"
   | "linear"
   | "make"
@@ -38,6 +39,7 @@ export type IntegrationProviderId =
   | "sonarcloud"
   | "stripe"
   | "supabase"
+  | "todoist"
   | "twilio"
   | "upstash"
   | "vercel"
@@ -345,7 +347,7 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
   }),
   tokenProvider({
     accessSummary:
-      "Équipes et issues Linear, avec création d'issue dans l'Agent après approbation. La clé personnelle se révoque depuis les réglages de sécurité Linear.",
+      "Équipes et issues Linear via OAuth 2.0 (+ PKCE) ou clé API personnelle, avec création d'issue dans l'Agent après approbation. L'accès se révoque depuis les réglages de sécurité Linear.",
     account: {
       body: JSON.stringify({
         query: "{ viewer { id name email } }",

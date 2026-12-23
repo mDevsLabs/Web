@@ -561,6 +561,20 @@ describe("@mdevs/mai-auth", () => {
     writeStoredMaiDevApiConfig("prod", devEnv)
     expect(getMaiCodeApiBaseCandidates(devEnv, DEFAULT_MAI_CODE_API_BASE)).toEqual([DEFAULT_MAI_CODE_API_BASE])
 
+    // Preset preview Vercel : normalise /api/code, mémorise la dernière preview et la réutilise via « preview ».
+    const previewSaved = writeStoredMaiDevApiConfig("https://m-ai-officiel-git-canary-mdevslabs.vercel.app", devEnv)
+    expect(previewSaved.apiBase).toBe("https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code")
+    expect(previewSaved.preset).toBe("preview")
+    expect(getMaiCodeApiBase(devEnv)).toBe("https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code")
+    expect(describeMaiCodeApiBase(devEnv).presets.preview).toBe(
+      "https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code",
+    )
+    writeStoredMaiDevApiConfig("local", devEnv)
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE)
+    const restoredPreview = writeStoredMaiDevApiConfig("preview", devEnv)
+    expect(restoredPreview.apiBase).toBe("https://m-ai-officiel-git-canary-mdevslabs.vercel.app/api/code")
+    expect(restoredPreview.preset).toBe("preview")
+
     // Détection de redémarrage du serveur local si dev-api.json est plus récent.
     const registrationPath = path.join(dir, "service-local.json")
     fs.writeFileSync(registrationPath, "{}")

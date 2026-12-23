@@ -39,6 +39,7 @@ import sonarcloudPluginManifest from "./packs/dev/sonarcloud/index.json";
 import stackExchangePluginManifest from "./packs/dev/stack-exchange/index.json";
 import stripePluginManifest from "./packs/finance/stripe/index.json";
 import supabasePluginManifest from "./packs/infra/supabase/index.json";
+import todoistPluginManifest from "./packs/productivite/todoist/index.json";
 import tvmazePluginManifest from "./packs/culture/tvmaze/index.json";
 import twilioPluginManifest from "./packs/communication/twilio/index.json";
 import upstashPluginManifest from "./packs/infra/upstash/index.json";
@@ -95,6 +96,7 @@ export const PLUGIN_MANIFESTS = [
   stackExchangePluginManifest,
   stripePluginManifest,
   supabasePluginManifest,
+  todoistPluginManifest,
   tvmazePluginManifest,
   twilioPluginManifest,
   upstashPluginManifest,

@@ -40,6 +40,7 @@ import { sonarcloudPlugin } from "./packs/dev/sonarcloud";
 import { stackExchangePlugin } from "./packs/dev/stack-exchange";
 import { stripePlugin } from "./packs/finance/stripe";
 import { supabasePlugin } from "./packs/infra/supabase";
+import { todoistPlugin } from "./packs/productivite/todoist";
 import { tvmazePlugin } from "./packs/culture/tvmaze";
 import { twilioPlugin } from "./packs/communication/twilio";
 import { upstashPlugin } from "./packs/infra/upstash";
@@ -93,6 +94,7 @@ export const PLUGIN_DEFINITIONS: PluginDefinition[] = [
   stackExchangePlugin,
   stripePlugin,
   supabasePlugin,
+  todoistPlugin,
   tvmazePlugin,
   twilioPlugin,
   upstashPlugin,

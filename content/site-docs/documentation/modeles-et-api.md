@@ -1,17 +1,17 @@
 ---
-title: Modèles d'IA mAI (Cloud, Locaux & API)
-description: Vue d'ensemble des séries mAI-3, mAI-2.5, mAI-2 et des modèles locaux / hybrides (Ollama, Hugging Face, Instabox).
-category: Modèles d'IA
+title: "Modèles d'IA mAI (Cloud & Locaux)"
+description: "Vue d'ensemble des séries mAI-3, mAI-2.5, mAI-2 et des modèles locaux / hybrides (Ollama, Hugging Face, Instabox)."
+category: "Modèles d'IA"
 order: 1
 ---
 
 # Modèles d'IA mAI
 
-La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu'à **1M tokens**) et des modèles **Open Source / Locaux** optimisés pour **Ollama**, **Hugging Face** et **Instabox**. Consultez les fiches détaillées sur la page [Modèles](/models).
+La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu'à **1M tokens**) accessibles directement dans vos applications officielles et des modèles **Open Source / Locaux** optimisés pour **Ollama**, **Hugging Face** et **Instabox**. Consultez les fiches détaillées sur la page [Modèles](/models).
 
 ## Série mAI-3 (Cloud & Open Source)
 
-| Modèle | Alias API | Usage principal | Contexte / Sortie max | Disponibilité | Fiche |
+| Modèle | Identifiant | Usage principal | Contexte / Sortie max | Disponibilité | Fiche |
 |---|---|---|---|---|---|
 | **mAI-3-Opal** | `mai-3-opal` | Raisonnement complexe, architecture logicielle et missions critiques | `1M` / `256K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-opal) |
 | **mAI-3-Apex** | `mai-3-apex` | Hautes performances à coût maîtrisé, code & analyse | `1M` / `256K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-apex) |
@@ -22,7 +22,7 @@ La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu
 
 ## Série mAI-2.5 & mAI-2 (Cloud)
 
-| Modèle | Alias API | Points forts | Contexte / Sortie max | Fiche |
+| Modèle | Identifiant | Points forts | Contexte / Sortie max | Fiche |
 |---|---|---|---|---|
 | **mAI-2.5-Opal** | `mai-2.5-opal` | Intelligence cognitive avancée, code et computer use | `1M` / `384K` | [Fiche](/docs?doc=modeles/mai-2.5-opal) |
 | **mAI-2.5-Apex** | `mai-2.5-apex` | Rigueur analytique, audit de sécurité et ingénierie | `1M` / `256K` | [Fiche](/docs?doc=modeles/mai-2.5-apex) |

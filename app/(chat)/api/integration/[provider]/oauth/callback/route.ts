@@ -160,6 +160,7 @@ export async function GET(
       userId: auth.userId,
     });
     const redirectUri = connectorCallbackUrl({
+      forwardedHost: request.headers.get("x-forwarded-host"),
       protocol: request.headers.get("x-forwarded-proto"),
       provider,
       requestUrl: request.url,
@@ -215,7 +216,9 @@ export async function GET(
       provider === "discord" ||
       provider === "cloudflare" ||
       provider === "canva" ||
-      provider === "supabase"
+      provider === "supabase" ||
+      provider === "todoist" ||
+      provider === "huggingface"
     ) {
       const identity = await resolveSpecialOAuthIdentity({
         accessToken: exchanged.accessToken,

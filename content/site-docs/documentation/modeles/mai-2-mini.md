@@ -7,28 +7,20 @@ order: 11
 
 # mAI-2-Mini
 
-mAI-2-Mini est présenté dans le catalogue comme un modèle cloud accessible avec l’API mAI. Les caractéristiques ci-dessous reprennent la fiche de l’application.
+mAI-2-Mini est un modèle cloud rapide disponible directement dans les applications officielles mAI. Les caractéristiques ci-dessous reprennent la fiche du catalogue.
 
 | Caractéristique | Valeur |
 | --- | --- |
-| Alias API | mai-2-mini |
+| Identifiant | `mai-2-mini` |
 | Contexte déclaré | 1 000 000 tokens |
 | Sortie maximale déclarée | 128 000 tokens |
 | Entrée image | Oui |
 | Licence indiquée | Propriétaire |
 | Date de sortie indiquée | 25 octobre 2026 |
 
-## Appel API
+## Accès
 
-~~~sh
-curl https://mai-officiel.vercel.app/api/code/v1/chat/completions \
-  -H "Authorization: Bearer $MAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "mai-2-mini",
-    "messages": [{ "role": "user", "content": "Bonjour mAI" }]
-  }'
-~~~
+Sélectionnez **mAI-2-Mini** directement dans le sélecteur de modèles de **mAI Web**, **mAI Desktop** ou **mAICLI**.
 
 ## Benchmarks
 
@@ -65,4 +57,4 @@ mAI-2-Mini a été évalué sur une sélection de benchmarks orientés développ
 
 ## Disponibilité
 
-La date affichée est celle du catalogue de l’application. La disponibilité effective de l’alias dépend du déploiement de l’API mAI.
+La date affichée est celle du catalogue de l’application. La disponibilité effective du modèle dépend de votre forfait mAI.

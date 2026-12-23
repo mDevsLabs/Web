@@ -19,10 +19,7 @@ import { toast } from "sonner";
 import useSWR, { useSWRConfig } from "swr";
 import { unstable_serialize } from "swr/infinite";
 import { useWindowSize } from "usehooks-ts";
-import {
-  PromptInput,
-  PromptInputTextarea,
-} from "@/components/ai-elements/prompt-input";
+import { PromptInput } from "@/components/ai-elements/prompt-input";
 import { composerShellChildClass } from "@/components/chat/composer-primitives";
 import { AttachmentPreviewItem } from "@/components/chat/input/attachment-preview-item";
 import {
@@ -38,7 +35,7 @@ import {
   NoToolsWarning,
   QuotaBanner,
 } from "@/components/chat/input/input-banners";
-import { renderHighlightedMentions } from "@/components/chat/input/mention-utils";
+import { MentionHighlightedTextarea } from "@/components/chat/input/mention-highlighted-textarea";
 import { useDrafts } from "@/components/chat/input/use-drafts";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
 import { useQuotaMeter } from "@/components/chat/input/use-quota-meter";
@@ -125,7 +122,6 @@ function PureMultimodalInput({
   const isNewChatInput = !pathname?.includes("/chat/");
   const { setTheme, resolvedTheme } = useTheme();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
   const { width } = useWindowSize();
   const hasAutoFocused = useRef(false);
   const isMobileWidth = width ? width < 768 : false;
@@ -992,67 +988,33 @@ function PureMultimodalInput({
           />
         ) : null}
 
-        {/* Détection de mentions pour n'activer le calque transparent que si nécessaire */}
-        {(() => {
-          const hasMention = Boolean(input && /@[\p{L}\p{N}_-]/u.test(input));
-          const topPaddingClass =
+        <MentionHighlightedTextarea
+          agents={userAgents}
+          aria-label={
+            editingMessage ? "Modifier votre message" : "Message à mAI"
+          }
+          data-testid="multimodal-input"
+          mcpServers={userMcpServers}
+          name="message"
+          {...textareaProps}
+          onBlur={handleTextareaBlur}
+          onKeyDown={handleTextareaKeyDown}
+          placeholder={
+            editingMessage ? "Modifier votre message..." : "Poser une question"
+          }
+          plugins={installedPlugins}
+          skills={userSkills}
+          submitFormOnEnter
+          textareaRef={textareaRef}
+          topPaddingClass={
             pendingTools.length > 0 ||
             attachments.length > 0 ||
             uploadQueue.length > 0
               ? "pt-1.5"
-              : "pt-3.5";
-
-          return (
-            <div className="relative w-full">
-              {hasMention ? (
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    "pointer-events-none absolute inset-0 overflow-hidden min-h-[52px] max-h-36 px-4 pb-1.5 text-[15px] leading-relaxed tracking-normal whitespace-pre-wrap break-words text-foreground select-none font-sans box-border border-0 m-0",
-                    topPaddingClass
-                  )}
-                  ref={overlayRef}
-                >
-                  {renderHighlightedMentions(
-                    input.endsWith("\n") ? `${input}\u200b` : input,
-                    userMcpServers,
-                    userSkills,
-                    userAgents,
-                    installedPlugins
-                  )}
-                </div>
-              ) : null}
-              <PromptInputTextarea
-                aria-label={
-                  editingMessage ? "Modifier votre message" : "Message à mAI"
-                }
-                className={cn(
-                  "min-h-[52px] max-h-36 text-[15px] leading-relaxed tracking-normal px-4 pb-1.5 outline-none focus-visible:outline-none placeholder:text-muted-foreground/60 resize-none relative z-10 font-sans no-scrollbar box-border border-0 m-0",
-                  topPaddingClass,
-                  hasMention
-                    ? "bg-transparent text-transparent caret-foreground selection:bg-info/30 selection:text-transparent"
-                    : "text-foreground caret-foreground"
-                )}
-                data-testid="multimodal-input"
-                {...textareaProps}
-                onBlur={handleTextareaBlur}
-                onKeyDown={handleTextareaKeyDown}
-                onScroll={(e) => {
-                  if (overlayRef.current) {
-                    overlayRef.current.scrollTop = e.currentTarget.scrollTop;
-                  }
-                }}
-                placeholder={
-                  editingMessage
-                    ? "Modifier votre message..."
-                    : "Poser une question"
-                }
-                ref={textareaRef}
-                value={input}
-              />
-            </div>
-          );
-        })()}
+              : "pt-3.5"
+          }
+          value={input}
+        />
         <MultimodalFooterBar
           attachmentsCount={attachments.length}
           chatId={chatId}

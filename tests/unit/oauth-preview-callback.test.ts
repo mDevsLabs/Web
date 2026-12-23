@@ -85,6 +85,23 @@ describe("OAuth callbackUriFor — support sécurisé des Previews Vercel", () =
     ).toThrow(OAuthRedirectConfigError);
   });
 
+  it("autorise x-forwarded-host en mode preview lorsqu'il correspond à VERCEL_BRANCH_URL", () => {
+    process.env.VERCEL_ENV = "preview";
+    process.env.VERCEL_BRANCH_URL = "mai-git-canary-mdevslabs.vercel.app";
+    process.env.MAI_OAUTH_REDIRECT_BASE_URL = "https://mai-officiel.vercel.app";
+
+    expect(
+      callbackUriFor({
+        forwardedHost: "mai-git-canary-mdevslabs.vercel.app",
+        protocol: "https",
+        requestUrl:
+          "https://internal-deployment.vercel.app/api/integration/supabase/oauth/connect",
+      })
+    ).toBe(
+      "https://mai-git-canary-mdevslabs.vercel.app/api/integration/supabase/oauth/callback"
+    );
+  });
+
   it("retombe sur MAI_OAUTH_REDIRECT_BASE_URL pour un hôte preview inconnu (fail-closed contre Host falsifié)", () => {
     process.env.VERCEL_ENV = "preview";
     process.env.VERCEL_URL = "real-preview.vercel.app";

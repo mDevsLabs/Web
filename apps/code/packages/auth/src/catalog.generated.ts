@@ -1243,13 +1243,19 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "research",
     "categoryLabel": "Recherche & Savoir",
-    "description": "Explorez les modèles et jeux de données publics de Hugging Face (sans clé API) : téléchargements, likes, tâche, bibliothèques et fiche détaillée.",
+    "description": "Reliez Hugging Face via OAuth 2.0 (+ PKCE) ou jeton personnel (hf_…), ou explorez librement le Hub public : modèles, datasets, Spaces privés et publics, licences et fiches détaillées en lecture seule.",
     "id": "huggingface",
-    "integration": null,
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://huggingface.co/settings/tokens",
+      "label": "Hugging Face",
+      "placeholder": "Jeton d'accès Hugging Face (hf_…)",
+      "providerId": "huggingface"
+    },
     "name": "Hugging Face",
     "permissions": {
       "network": "read-only",
-      "readsUserData": false,
+      "readsUserData": true,
       "requiresApproval": false,
       "writesUserData": false
     },
@@ -1257,18 +1263,30 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "huggingface",
       "modèles",
       "datasets",
+      "spaces",
       "ia",
       "machine learning",
-      "public"
+      "oauth",
+      "jeton"
     ],
     "tools": [
       {
-        "description": "Recherche des modèles publics Hugging Face par nom, tâche ou bibliothèque.",
+        "description": "Lit le profil et les organisations du compte Hugging Face connecté.",
+        "id": "huggingfaceWhoAmI",
+        "name": "Profil Hugging Face"
+      },
+      {
+        "description": "Liste les modèles, datasets ou Spaces du compte Hugging Face connecté (y compris privés).",
+        "id": "huggingfaceListMyRepos",
+        "name": "Mes dépôts Hugging Face"
+      },
+      {
+        "description": "Recherche des modèles Hugging Face par nom, auteur, tâche ou bibliothèque.",
         "id": "searchHuggingFaceModels",
         "name": "Rechercher des modèles"
       },
       {
-        "description": "Recherche des jeux de données publics Hugging Face.",
+        "description": "Recherche des jeux de données Hugging Face.",
         "id": "searchHuggingFaceDatasets",
         "name": "Rechercher des datasets"
       },
@@ -1278,7 +1296,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "name": "Fiche d'un modèle"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -1393,7 +1411,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "dev",
     "categoryLabel": "Développement",
-    "description": "Reliez Linear par clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
+    "description": "Reliez Linear via OAuth 2.0 (+ PKCE) ou clé API personnelle : l'IA liste vos équipes, lit et recherche vos issues, et peut créer un ticket dans l'Agent après votre approbation.",
     "id": "linear",
     "integration": {
       "fields": [],
@@ -1414,6 +1432,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "issues",
       "roadmap",
       "projet",
+      "oauth",
       "jeton"
     ],
     "tools": [
@@ -1618,7 +1637,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez Neon par clé API : l'IA liste vos projets et leurs branches. Dans l'Agent, avec votre accord, elle peut créer une branche, ce qui peut consommer du calcul.",
+    "description": "Reliez Neon par clé API : l'IA liste vos projets, branches, bases de données, endpoints compute et opérations récentes. Dans l'Agent, avec votre accord, elle peut créer une branche, ce qui peut consommer du calcul.",
     "id": "neon",
     "integration": {
       "fields": [],
@@ -1653,12 +1672,27 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "name": "Branches Neon"
       },
       {
+        "description": "Liste les bases de données d'une branche Neon.",
+        "id": "neonListDatabases",
+        "name": "Bases de données Neon"
+      },
+      {
+        "description": "Liste les endpoints compute (actifs ou en veille) d'un projet Neon.",
+        "id": "neonListEndpoints",
+        "name": "Endpoints Neon"
+      },
+      {
+        "description": "Liste les dernières opérations exécutées sur un projet Neon.",
+        "id": "neonListOperations",
+        "name": "Opérations Neon"
+      },
+      {
         "description": "Crée une branche Neon. Cela peut consommer du calcul sur le projet.",
         "id": "neonCreateBranch",
         "name": "Créer une branche"
       }
     ],
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   {
     "author": "mAI",
@@ -2278,7 +2312,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
     "author": "mAI",
     "category": "infra",
     "categoryLabel": "Infrastructure & Cloud",
-    "description": "Reliez Supabase par jeton d'accès personnel : l'IA liste vos organisations et vos projets via l'API de gestion. La création d'un projet n'est pas exposée.",
+    "description": "Reliez Supabase via OAuth 2.0 ou jeton d'accès personnel : l'IA liste vos organisations, projets, branches, Edge Functions et vérifie l'état de santé via l'API de gestion. Aucun mot de passe ni clé service_role n'est jamais exposé.",
     "id": "supabase",
     "integration": {
       "fields": [],
@@ -2299,6 +2333,7 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
       "postgres",
       "projets",
       "gestion",
+      "oauth",
       "jeton"
     ],
     "tools": [
@@ -2316,6 +2351,78 @@ export const MAI_CODE_BUILTIN_PLUGINS: readonly BundledPluginCatalogEntry[] = [
         "description": "Détail d'un projet Supabase : nom, région et état.",
         "id": "supabaseGetProject",
         "name": "Détail d'un projet"
+      },
+      {
+        "description": "Liste les branches de prévisualisation d'un projet Supabase.",
+        "id": "supabaseListBranches",
+        "name": "Branches Supabase"
+      },
+      {
+        "description": "Liste les Edge Functions déployées sur un projet Supabase.",
+        "id": "supabaseListFunctions",
+        "name": "Edge Functions"
+      },
+      {
+        "description": "Vérifie l'état de santé des services d'un projet Supabase (base, auth, storage, realtime).",
+        "id": "supabaseGetProjectHealth",
+        "name": "Santé du projet"
+      }
+    ],
+    "version": "1.1.0"
+  },
+  {
+    "author": "mAI",
+    "category": "productivite",
+    "categoryLabel": "Productivité & Projets",
+    "description": "Reliez Todoist via OAuth 2.0 ou jeton personnel : l'IA liste vos projets et tâches actives, lit une tâche et peut en créer ou en terminer dans l'Agent après votre approbation.",
+    "id": "todoist",
+    "integration": {
+      "fields": [],
+      "helpUrl": "https://app.todoist.com/app/settings/integrations/developer",
+      "label": "Todoist",
+      "placeholder": "Jeton API personnel Todoist",
+      "providerId": "todoist"
+    },
+    "name": "Todoist",
+    "permissions": {
+      "network": "read-write",
+      "readsUserData": true,
+      "requiresApproval": true,
+      "writesUserData": true
+    },
+    "tags": [
+      "todoist",
+      "tâches",
+      "productivité",
+      "projets",
+      "oauth",
+      "jeton"
+    ],
+    "tools": [
+      {
+        "description": "Liste les projets Todoist du compte.",
+        "id": "todoistListProjects",
+        "name": "Projets Todoist"
+      },
+      {
+        "description": "Liste les tâches actives Todoist, filtrables par projet ou requête Todoist (ex. today, overdue).",
+        "id": "todoistListTasks",
+        "name": "Tâches Todoist"
+      },
+      {
+        "description": "Lit le détail complet d'une tâche Todoist par identifiant.",
+        "id": "todoistGetTask",
+        "name": "Détail d'une tâche Todoist"
+      },
+      {
+        "description": "Crée une tâche Todoist (Agent uniquement, approbation requise).",
+        "id": "todoistCreateTask",
+        "name": "Créer une tâche Todoist"
+      },
+      {
+        "description": "Marque une tâche Todoist comme terminée (Agent uniquement, approbation requise).",
+        "id": "todoistCompleteTask",
+        "name": "Terminer une tâche Todoist"
       }
     ],
     "version": "1.0.0"

@@ -182,6 +182,31 @@ export class BlackowlWorldRenderer {
   lastAnchorZ = Infinity;
   currentParticleKind = 'urban';
   readonly pendingRebuildKeys = new Set<string>();
+  /** Compteurs remis à zéro à chaque passage de `streamAround`, consommés par la télémétrie. */
+  readonly streamingStats = {
+    builtThisFrame: 0,
+    rebuiltThisFrame: 0,
+    evictedThisFrame: 0,
+    buildMs: 0,
+    budgetMs: 0,
+    budgetExceeded: false,
+  };
+
+  getStreamingStats() {
+    let pendingTextures = 0;
+    for (const textures of this.pendingTextureWarmup.values()) pendingTextures += textures.size;
+    return {
+      activeChunks: this.chunks.size,
+      builtThisFrame: this.streamingStats.builtThisFrame,
+      rebuiltThisFrame: this.streamingStats.rebuiltThisFrame,
+      evictedThisFrame: this.streamingStats.evictedThisFrame,
+      buildMs: Math.round(this.streamingStats.buildMs * 10) / 10,
+      budgetMs: this.streamingStats.budgetMs,
+      budgetExceeded: this.streamingStats.budgetExceeded,
+      pendingTextures,
+      pendingShaders: this.pendingShaderWarmup.size + (this.shaderCompileRunning ? 1 : 0),
+    };
+  }
 
   constructor(
     readonly scene: T.Scene,

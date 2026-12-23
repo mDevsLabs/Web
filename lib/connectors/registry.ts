@@ -26,7 +26,10 @@ export type ConnectorCardType =
   | "discord_guild"
   | "cloudflare_zone"
   | "canva_design"
-  | "supabase_project";
+  | "supabase_project"
+  | "todoist_task"
+  | "linear_issue"
+  | "huggingface_repo";
 
 export type ConnectorServiceDefinition = {
   description: string;
@@ -49,8 +52,11 @@ export type ConnectorDefinition = {
     | "discord"
     | "github"
     | "google"
+    | "huggingface"
+    | "linear"
     | "notion"
     | "supabase"
+    | "todoist"
     | "vercel";
   indexingSummaryFr: string;
   label: string;
@@ -139,6 +145,8 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
       "Uniquement des métadonnées et extraits pertinents bornés (sujet/expéditeur/extrait court des mails récents, événements sur une fenêtre glissante, métadonnées et courts extraits Drive). Jamais l'intégralité d'une boîte mail.",
     label: "Google",
     oauthEnvKeys: ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET"],
+    oauthFallbackNoteFr:
+      "La connexion OAuth Google n'est pas encore configurée sur cette instance.",
     pluginId: "google",
     readSummaryFr:
       "Selon les services que vous activez : fils et pièces jointes Gmail, agendas/événements/disponibilités Calendar, recherche et lecture bornée Drive.",
@@ -373,6 +381,8 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     label: "Canva",
     mayWriteCategory: "canva",
     oauthEnvKeys: ["CANVA_OAUTH_CLIENT_ID", "CANVA_OAUTH_CLIENT_SECRET"],
+    oauthFallbackNoteFr:
+      "La connexion OAuth Canva n'est pas encore configurée sur cette instance.",
     pluginId: "canva",
     readSummaryFr:
       "Profil Canva, recherche et lecture des métadonnées de designs, navigation dans les dossiers et consultation des exports (compatibles Canva Free).",
@@ -438,6 +448,129 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     supportsWebhooks: false,
     writeSummaryFr:
       "Aucune écriture : le connecteur Supabase est en lecture seule afin d'éviter toute création facturée ou exposition de mot de passe de base.",
+  },
+  {
+    authModes: ["oauth", "token"],
+    cardTypes: ["todoist_task"],
+    examplePrompts: [
+      "Liste mes tâches Todoist prévues pour aujourd'hui.",
+      "Affiche tous mes projets Todoist actifs.",
+      "Ajoute une tâche Todoist « Préparer la démo » pour demain (avec approbation).",
+      "Marque cette tâche Todoist comme terminée (avec approbation).",
+    ],
+    featureFlagKey: "connectors.todoist",
+    id: "todoist",
+    indexingSummaryFr:
+      "Métadonnées des projets et tâches actives Todoist (titre, échéance, priorité, lien). Aucune pièce jointe binaire n'est indexée.",
+    label: "Todoist",
+    mayWriteCategory: "todoist",
+    oauthEnvKeys: ["TODOIST_OAUTH_CLIENT_ID", "TODOIST_OAUTH_CLIENT_SECRET"],
+    oauthFallbackNoteFr:
+      "Si l'application OAuth Todoist n'est pas configurée sur cette instance, vous pouvez coller votre jeton API personnel Todoist.",
+    pluginId: "todoist",
+    readSummaryFr:
+      "Projets, tâches actives, filtres d'échéance/priorité et détail d'une tâche Todoist.",
+    retentionNoticeFr:
+      "L'index est isolé sur votre compte et purgé immédiatement à la déconnexion de Todoist ou à la suppression de votre compte mAI.",
+    scopeNoteFr:
+      "Scopes OAuth minimaux : data:read en lecture seule (et data:read_write uniquement sur opt-in écriture).",
+    services: [
+      {
+        description:
+          "Projets et tâches Todoist (création et clôture dans l'Agent après approbation).",
+        id: "todoist",
+        label: "Todoist",
+        mayWriteCategory: "todoist",
+        minimalReadScopes: ["data:read"],
+        minimalWriteScopes: ["data:read_write"],
+        writeRequiresOptIn: true,
+      },
+    ],
+    supportsWebhooks: false,
+    writeSummaryFr:
+      "Créer une tâche et marquer une tâche comme terminée (Agent et May opt-in uniquement, avec approbation). Aucune suppression définitive de projet en v1.",
+  },
+  {
+    authModes: ["oauth", "token"],
+    cardTypes: ["linear_issue"],
+    examplePrompts: [
+      "Liste mes équipes Linear et leurs clés.",
+      "Recherche les issues Linear en cours liées à l'authentification.",
+      "Résume le détail et les commentaires de l'issue ENG-42.",
+      "Crée une issue Linear dans mon équipe principale (avec approbation).",
+    ],
+    featureFlagKey: "connectors.linear",
+    id: "linear",
+    indexingSummaryFr:
+      "Métadonnées des équipes et issues récentes Linear (identifiant, titre, état, lien). Les pièces jointes binaires ne sont pas indexées.",
+    label: "Linear",
+    mayWriteCategory: "linear",
+    oauthEnvKeys: ["LINEAR_OAUTH_CLIENT_ID", "LINEAR_OAUTH_CLIENT_SECRET"],
+    oauthFallbackNoteFr:
+      "Si l'application OAuth Linear n'est pas configurée sur cette instance, vous pouvez coller votre clé API personnelle Linear.",
+    pluginId: "linear",
+    readSummaryFr:
+      "Équipes, recherche et liste d'issues, détail complet (description, priorité, assigné, état et commentaires récents).",
+    retentionNoticeFr:
+      "L'index est isolé sur votre compte et purgé immédiatement à la déconnexion de Linear.",
+    scopeNoteFr:
+      "Scopes OAuth minimaux : read en lecture seule (et issues:create uniquement sur opt-in écriture).",
+    services: [
+      {
+        description:
+          "Équipes et issues Linear (création d'issue dans l'Agent après approbation).",
+        id: "linear",
+        label: "Linear",
+        mayWriteCategory: "linear",
+        minimalReadScopes: ["read"],
+        minimalWriteScopes: ["issues:create"],
+        writeRequiresOptIn: true,
+      },
+    ],
+    supportsWebhooks: false,
+    writeSummaryFr:
+      "Création d'une issue Linear dans une équipe donnée (Agent et May opt-in uniquement, avec approbation). Aucune suppression d'issue ni modification d'équipe.",
+  },
+  {
+    authModes: ["oauth", "token"],
+    cardTypes: ["huggingface_repo"],
+    examplePrompts: [
+      "Liste mes modèles, datasets et Spaces privés ou publics sur Hugging Face.",
+      "Recherche les meilleurs modèles open-weights de génération de code sur Hugging Face.",
+      "Affiche la fiche, la licence et les fichiers du modèle mDevsLabs/mAI-3-OSS.",
+    ],
+    featureFlagKey: "connectors.huggingface",
+    id: "huggingface",
+    indexingSummaryFr:
+      "Métadonnées légères de vos dépôts Hugging Face (modèles, datasets, Spaces : identifiant, tâche, visibilité, date). Aucun fichier de poids n'est téléchargé ni indexé.",
+    label: "Hugging Face",
+    oauthEnvKeys: [
+      "HUGGINGFACE_OAUTH_CLIENT_ID",
+      "HUGGINGFACE_OAUTH_CLIENT_SECRET",
+    ],
+    oauthFallbackNoteFr:
+      "La recherche publique Hugging Face fonctionne sans connexion ; reliez votre compte via OAuth ou un jeton personnel (hf_…) pour accéder à vos dépôts privés et gated.",
+    pluginId: "huggingface",
+    readSummaryFr:
+      "Profil connecté, liste de vos modèles/datasets/Spaces (y compris privés) et recherche/fiches complètes du Hub Hugging Face en lecture seule.",
+    retentionNoticeFr:
+      "Aucun jeton d'inférence ni poids de modèle n'est stocké dans l'index. Les métadonnées indexées sont purgées immédiatement à la déconnexion.",
+    scopeNoteFr:
+      "Scopes OAuth minimaux : openid, profile, email, read-repos. Strictement en lecture seule.",
+    services: [
+      {
+        description:
+          "Profil, modèles, datasets et Spaces Hugging Face (lecture seule).",
+        id: "huggingface",
+        label: "Hugging Face",
+        minimalReadScopes: ["openid", "profile", "email", "read-repos"],
+        minimalWriteScopes: [],
+        writeRequiresOptIn: false,
+      },
+    ],
+    supportsWebhooks: false,
+    writeSummaryFr:
+      "Aucune écriture : le connecteur Hugging Face reste strictement en lecture seule afin d'éviter toute publication ou facturation involontaire.",
   },
 ];
 

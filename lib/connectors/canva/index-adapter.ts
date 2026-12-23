@@ -32,6 +32,7 @@ async function syncCanvaDesigns(params: {
       maxRedirects: 0,
       method: "GET",
       timeoutMs: 12_000,
+      tokenOriginAllowlist: ["https://api.canva.com"],
     }
   );
   if (!res.ok) {

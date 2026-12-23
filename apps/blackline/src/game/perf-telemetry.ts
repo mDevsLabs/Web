@@ -7,6 +7,18 @@ export interface PerformanceStats {
   frameP95Ms: number;
   cpuMedianMs: number;
   cpuP95Ms: number;
+  /** Statistiques du streaming BlackWorld, absentes en mode Classique. */
+  blackWorld?: {
+    activeChunks: number;
+    builtThisFrame: number;
+    rebuiltThisFrame: number;
+    evictedThisFrame: number;
+    buildMs: number;
+    budgetMs: number;
+    budgetExceeded: boolean;
+    pendingTextures: number;
+    pendingShaders: number;
+  };
 }
 
 export interface BootMetrics {

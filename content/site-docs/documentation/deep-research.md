@@ -1,3 +1,10 @@
+---
+title: "Recherche approfondie (Deep Research)"
+description: "Lancer des études multi-sources en arrière-plan avec plan modifiable, citations vérifiées et export Markdown ou PDF."
+category: "Applications"
+order: 9
+---
+
 # Recherche approfondie (Deep Research)
 
 La **Recherche approfondie** lance une investigation multi-sources en arrière-plan et produit un rapport document structuré avec citations cliquables, exportable en **Markdown** et en **PDF**.

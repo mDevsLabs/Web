@@ -192,7 +192,9 @@ export const MAY_CONNECTOR_WRITE_CATEGORIES = [
   "google_gmail",
   "google_calendar",
   "google_drive",
+  "linear",
   "notion",
+  "todoist",
   "vercel",
 ] as const;
 export type MayConnectorWriteCategory =
@@ -212,7 +214,9 @@ export const DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES: MayConnectorWriteCategories
     google_calendar: false,
     google_drive: false,
     google_gmail: false,
+    linear: false,
     notion: false,
+    todoist: false,
     vercel: false,
   };
 
@@ -250,9 +254,19 @@ export const MAY_CONNECTOR_WRITE_CATEGORY_LABELS: Record<
       "Créer et mettre à jour des brouillons Gmail (aucun envoi automatique en v1).",
     label: "Gmail (brouillons)",
   },
+  linear: {
+    description:
+      "Créer des issues dans une équipe Linear (toujours soumis à approbation).",
+    label: "Linear",
+  },
   notion: {
     description: "Créer et mettre à jour des pages Notion accessibles.",
     label: "Notion",
+  },
+  todoist: {
+    description:
+      "Créer ou terminer des tâches Todoist dans vos projets (soumis à approbation).",
+    label: "Todoist",
   },
   vercel: {
     description:

@@ -146,6 +146,7 @@ function driveReadFile(deps: PluginToolDeps) {
         method: "GET",
         signal: deps.signal,
         timeoutMs: 12_000,
+        tokenOriginAllowlist: ["https://www.googleapis.com"],
       });
       if (!res.ok) {
         return { error: "Ce fichier Drive ne peut pas être lu en texte." };
@@ -200,6 +201,7 @@ function driveCreateFile(deps: PluginToolDeps) {
           method: "POST",
           signal: deps.signal,
           timeoutMs: 12_000,
+          tokenOriginAllowlist: ["https://www.googleapis.com"],
         }
       );
       if (!res.ok) {
@@ -245,6 +247,7 @@ function driveUpdateFile(deps: PluginToolDeps) {
           method: "PATCH",
           signal: deps.signal,
           timeoutMs: 12_000,
+          tokenOriginAllowlist: ["https://www.googleapis.com"],
         }
       );
       if (!res.ok) {

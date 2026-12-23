@@ -28,6 +28,7 @@ function formatSourceLabel(status: ReturnType<typeof describeMaiCodeApiBase>): s
   if (status.source === "dev-config") {
     if (status.stored?.preset === "prod") return "sélection dev (Production)"
     if (status.stored?.preset === "local") return "sélection dev (Local)"
+    if (status.stored?.preset === "preview") return "sélection dev (Preview Vercel)"
     return "sélection dev (URL personnalisée)"
   }
   return "défaut (Production)"
@@ -60,7 +61,11 @@ function ensureLocalDevWritable() {
   return Effect.fail(new Error("Cette commande est réservée au mode développement (bun dev)."))
 }
 
-function writeAndReport(target: string, format: "default" | "json", options: { readonly interactive?: boolean } = {}) {
+function writeAndReport(
+  target: string,
+  format: "default" | "json",
+  options: { readonly interactive?: boolean; readonly forcePreviewPreset?: boolean } = {},
+) {
   return Effect.gen(function* () {
     yield* ensureLocalDevWritable()
     const before = describeMaiCodeApiBase(process.env).apiBase
@@ -85,12 +90,14 @@ function writeAndReport(target: string, format: "default" | "json", options: { r
       return
     }
 
-    const parsed = parseMaiCodeApiBaseInput(target)
+    const parsed = parseMaiCodeApiBaseInput(target, process.env)
     if (!parsed.ok) {
       return yield* Effect.fail(new Error(parsed.error))
     }
 
-    const saved = writeStoredMaiDevApiConfig(target, process.env)
+    const saved = writeStoredMaiDevApiConfig(target, process.env, {
+      forcePreset: options.forcePreviewPreset ? "preview" : undefined,
+    })
     yield* stopLocalServiceBestEffort()
     const status = describeMaiCodeApiBase(process.env)
 
@@ -131,6 +138,7 @@ export default Runtime.handler(
       return
     }
     const rawTarget = Option.getOrUndefined(input.target)?.trim()
+    const rawUrl = Option.getOrUndefined(input.url)?.trim()
     const lowerTarget = rawTarget?.toLowerCase()
 
     if (lowerTarget === "status" || lowerTarget === "show" || lowerTarget === "statut" || lowerTarget === "get") {
@@ -140,10 +148,14 @@ export default Runtime.handler(
     }
 
     if (rawTarget !== undefined) {
-      yield* writeAndReport(
-        lowerTarget && ["reset", "default", "clear"].includes(lowerTarget) ? lowerTarget : rawTarget,
-        input.format,
-      ).pipe(
+      const effectiveTarget =
+        (lowerTarget === "preview" || lowerTarget === "vercel") && rawUrl
+          ? rawUrl
+          : lowerTarget && ["reset", "default", "clear"].includes(lowerTarget)
+            ? lowerTarget
+            : rawTarget
+      const forcePreviewPreset = Boolean((lowerTarget === "preview" || lowerTarget === "vercel") && rawUrl)
+      yield* writeAndReport(effectiveTarget, input.format, { forcePreviewPreset }).pipe(
         Effect.catch((error) =>
           Effect.sync(() => {
             process.stderr.write(`${error instanceof Error ? error.message : String(error)}${EOL}`)
@@ -167,16 +179,37 @@ export default Runtime.handler(
       log.info(formatStatusText(current))
 
       const choice = yield* prompt(() =>
-        select<"prod" | "local" | "custom" | "reset">({
+        select<"prod" | "local" | "preview" | "custom" | "reset">({
           message: "Choisir l’API cible pour bun dev",
           options: [
             { value: "prod", label: "Production", hint: DEFAULT_MAI_CODE_API_BASE },
             { value: "local", label: "Local", hint: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE },
+            {
+              value: "preview",
+              label: "Preview Vercel",
+              hint: current.presets.preview ?? "saisir l’URL https://<preview>.vercel.app",
+            },
             { value: "custom", label: "URL personnalisée", hint: "ex. http://127.0.0.1:3001" },
             { value: "reset", label: "Réinitialiser (défaut)", hint: "supprime la surcharge dev" },
           ],
         }),
       )
+
+      if (choice === "preview") {
+        const entered = yield* prompt(() =>
+          text({
+            message: "URL de la Preview Vercel (ou laisser l’URL mémorisée)",
+            initialValue: current.presets.preview ?? "",
+            placeholder: "https://m-ai-officiel-git-canary-mdevslabs.vercel.app",
+            validate: (value) => {
+              const check = parseMaiCodeApiBaseInput(value ?? "", process.env)
+              return check.ok ? undefined : check.error
+            },
+          }),
+        )
+        yield* writeAndReport(entered.trim(), "default", { forcePreviewPreset: true, interactive: true })
+        return
+      }
 
       if (choice === "custom") {
         const entered = yield* prompt(() =>
@@ -184,7 +217,7 @@ export default Runtime.handler(
             message: "URL HTTP(S) de l’API mAI",
             placeholder: "http://127.0.0.1:3001",
             validate: (value) => {
-              const check = parseMaiCodeApiBaseInput(value ?? "")
+              const check = parseMaiCodeApiBaseInput(value ?? "", process.env)
               return check.ok ? undefined : check.error
             },
           }),

@@ -1,6 +1,6 @@
 ---
 title: "mAI-3-Omni-OSS"
-description: "Fiche technique, déploiement local et Cloud API gratuit de mAI-3-Omni-OSS (2B)."
+description: "Fiche technique, déploiement local et accès Cloud gratuit de mAI-3-Omni-OSS (2B)."
 category: "Fiches modèles"
 order: 6
 ---
@@ -9,7 +9,7 @@ order: 6
 
 # mAI-3-Omni-OSS
 
-mAI-3-Omni-OSS est le modèle open source compact (2B paramètres) de la famille mAI-3. Optimisé pour la vitesse, l'efficacité et les tâches du quotidien, il offre 256K de contexte, la vision multimodale et les appels d'outils en local ainsi que gratuitement dans le Cloud via l'API mAI.
+mAI-3-Omni-OSS est le modèle open source compact (2B paramètres) de la famille mAI-3. Optimisé pour la vitesse, l'efficacité et les tâches du quotidien, il offre 256K de contexte, la vision multimodale et les appels d'outils en local ainsi que gratuitement dans le Cloud sur les applications mAI.
 
 | Caractéristique | Valeur |
 | --- | --- |
@@ -20,7 +20,7 @@ mAI-3-Omni-OSS est le modèle open source compact (2B paramètres) de la famille
 | Sortie maximale déclarée | 32 768 tokens |
 | Entrée image & vision | Oui (Multimodal natif) |
 | Appels d'outils (Tools) | Oui (Natifs) |
-| Accès Cloud mAI (API mAI) | **Gratuit** (Free, Plus, Pro, Max) |
+| Accès Cloud mAI | **Gratuit** (Free, Plus, Pro, Max) |
 | Licence indiquée | Apache-2.0 |
 | Date de sortie indiquée | Janvier 2027 (`01/2027`) |
 
@@ -32,7 +32,7 @@ Avec **2B paramètres**, mAI-3-Omni-OSS délivre une latence minimale sur ordina
 ### 2. Multimodal et outillé même en format compact
 Contrairement aux petits modèles limités au texte brut, mAI-3-Omni-OSS gère directement les **images**, les **appels d'outils** et jusqu'à **256K tokens** de contexte.
 
-### 3. Gratuit dans le Cloud via l'API mAI
+### 3. Gratuit dans le Cloud mAI
 Accessible sans surcoût dès le forfait **Free** dans mAI Web et mAI Vibe pour une exécution Cloud immédiate sans installation.
 
 ---
@@ -45,7 +45,7 @@ Accessible sans surcoût dès le forfait **Free** dans mAI Web et mAI Vibe pour 
 | **Contexte** | 256K | 256K | 256K | 256K |
 | **Vision (images)** | Oui | Oui | Oui | Oui |
 | **Appels d'outils (Tools)** | Oui | Oui | Oui | Oui |
-| **Exécution Cloud API mAI** | **Gratuit (Free+)** | Plus, Pro, Max | Plus, Pro, Max | **Gratuit (Free+)** |
+| **Exécution Cloud mAI** | **Gratuit (Free+)** | Plus, Pro, Max | Plus, Pro, Max | **Gratuit (Free+)** |
 
 > **Note benchmarks** : aucune campagne d'évaluation standardisée commune (type `Intelligence Index v5.0` / `Terminal-Bench 4.1`) n'est encore publiée pour la gamme ouverte `mAI-3-OSS`.
 

@@ -37,7 +37,6 @@ interface DocsClientProps {
 }
 
 const DEFAULT_CATEGORIES = [
-  "API",
   "Applications",
   "Modèles d'IA",
   "Fiches modèles",
@@ -182,7 +181,7 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
           aria-label="Rechercher dans la documentation"
           className="w-full !pl-10 !pr-9 !py-3 !rounded-2xl border-white/60 bg-white/40 backdrop-blur-md text-sm text-slate-900 placeholder:text-slate-400 shadow-sm"
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Rechercher un document, guide, API..."
+          placeholder="Rechercher un document, guide, modèle..."
           type="text"
           value={searchQuery}
         />
@@ -268,8 +267,8 @@ export function DocsClient({ initialDocs, titleSpan }: DocsClientProps) {
             Documentation {titleSpan || "mAI"}
           </h1>
           <p className="text-slate-500 text-base md:text-lg font-light mt-2 md:mt-4 max-w-2xl">
-            Forfaits, modes Chat/Agent/Plan/May, mAI Voice, Tools, fiches
-            modèles, support et spécifications d&apos;API mDevsLabs.
+            Forfaits, modes Chat/Agent/Plan/May, création multimédia, mAI Voice,
+            Tools, CLI, fiches modèles et support mDevsLabs.
           </p>
         </div>
 

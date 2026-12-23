@@ -38,6 +38,7 @@ async function syncDiscordGuilds(params: {
       maxRedirects: 0,
       method: "GET",
       timeoutMs: 12_000,
+      tokenOriginAllowlist: ["https://discord.com"],
     }
   );
   if (!res.ok) {

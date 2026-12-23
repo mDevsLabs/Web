@@ -137,6 +137,7 @@ describe("Catalogue de plugins", () => {
       "stack-exchange",
       "stripe",
       "supabase",
+      "todoist",
       "tvmaze",
       "twilio",
       "upstash",
