@@ -140,7 +140,7 @@ export function evaluateApprovalRequirement(params: {
     effect?: "read" | "write" | "delete";
   };
   conversationId: string;
-  mode: "chat" | "plan" | "agent" | "may";
+  mode: "chat" | "plan" | "agent";
   deviceAutoApprove: "off" | "auto" | "yolo";
   sessionApprovals: readonly SessionApprovalScope[];
 }): {

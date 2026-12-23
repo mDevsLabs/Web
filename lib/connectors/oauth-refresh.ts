@@ -32,6 +32,7 @@ export type RefreshConfig = {
   clientId: string;
   clientSecret: string;
   tokenAuthMethod: "body" | "basic";
+  tokenBodyFormat?: "form" | "json";
   tokenUrl: string;
 };
 
@@ -137,27 +138,50 @@ export async function ensureFreshOAuthConnectionToken(params: {
       return { accessToken: currentAccess, needsReconnect: false };
     }
 
+    const isJsonBody = config.tokenBodyFormat === "json";
     const headers: Record<string, string> = {
       Accept: "application/json",
-      "Content-Type": "application/x-www-form-urlencoded",
+      "Content-Type": isJsonBody
+        ? "application/json"
+        : "application/x-www-form-urlencoded",
     };
-    const body = new URLSearchParams({
-      grant_type: "refresh_token",
-      refresh_token: refreshToken,
-    });
-    if (config.tokenAuthMethod === "basic") {
-      headers.Authorization = `Basic ${Buffer.from(
-        `${config.clientId}:${config.clientSecret}`,
-        "utf8"
-      ).toString("base64")}`;
+
+    let serializedBody: string;
+    if (isJsonBody) {
+      const jsonPayload: Record<string, string> = {
+        grant_type: "refresh_token",
+        refresh_token: refreshToken,
+      };
+      if (config.tokenAuthMethod === "basic") {
+        headers.Authorization = `Basic ${Buffer.from(
+          `${config.clientId}:${config.clientSecret}`,
+          "utf8"
+        ).toString("base64")}`;
+      } else {
+        jsonPayload.client_id = config.clientId;
+        jsonPayload.client_secret = config.clientSecret;
+      }
+      serializedBody = JSON.stringify(jsonPayload);
     } else {
-      body.set("client_id", config.clientId);
-      body.set("client_secret", config.clientSecret);
+      const body = new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: refreshToken,
+      });
+      if (config.tokenAuthMethod === "basic") {
+        headers.Authorization = `Basic ${Buffer.from(
+          `${config.clientId}:${config.clientSecret}`,
+          "utf8"
+        ).toString("base64")}`;
+      } else {
+        body.set("client_id", config.clientId);
+        body.set("client_secret", config.clientSecret);
+      }
+      serializedBody = body.toString();
     }
 
     const response = await safeFetchText(checked.host.url.toString(), {
       allowedProtocols: ["https:"],
-      body: body.toString(),
+      body: serializedBody,
       headers,
       maxBytes: 64_000,
       maxRedirects: 0,

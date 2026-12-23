@@ -44,7 +44,7 @@ export class World {
   private openWorldPromise: Promise<BlackowlWorldRenderer> | null = null;
   private disposed = false;
   private sharedGeometrySet = new Set<T.BufferGeometry>();
-  private prevFog: T.FogBase | null = null;
+  private prevFog: T.Fog | T.FogExp2 | null = null;
   private prevBackground: T.Color | T.Texture | T.CubeTexture | null = null;
 
   constructor(readonly scene: T.Scene, readonly map: MapData, readonly mobile = false, readonly software = false) {

@@ -42,7 +42,7 @@ describe("Phase 8 — Non-régression retrait des interfaces Web/GUI locales & c
   });
 
   it("conserve l'interface CLI adaptée (@mdevs/mai-tui) avec appareils/exécutions, retire web-ui et mai serve, et conserve ACP, Desktop Web et Pulse", () => {
-    // Interface CLI TUI conservée et adaptée (appareils, exécutions, May)
+    // Interface CLI TUI conservée et adaptée (appareils, exécutions) ; May retiré du TUI
     expect(
       fs.existsSync(
         path.join(
@@ -66,7 +66,7 @@ describe("Phase 8 — Non-régression retrait des interfaces Web/GUI locales & c
           "apps/code/packages/tui/src/component/dialog-may.tsx"
         )
       )
-    ).toBe(true);
+    ).toBe(false);
 
     // Interfaces Web/GUI locales et commande `mai serve` retirées
     expect(

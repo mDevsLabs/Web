@@ -3,15 +3,12 @@
 import {
   HandIcon,
   LockIcon,
-  MonitorIcon,
   PlayIcon,
   RefreshCwIcon,
   SquareIcon,
-  TerminalIcon,
 } from "@mdevs/icons";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ComputerScreenViewer } from "@/components/computer/computer-screen-viewer";
+import { useEffect } from "react";
 import { ComputerStatusBadge } from "@/components/computer/computer-status-badge";
 import { ComputerTerminalView } from "@/components/computer/computer-terminal-view";
 import { Button } from "@/components/ui/button";
@@ -19,8 +16,6 @@ import { useComputerLive } from "@/hooks/use-computer-live";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
 import type { MayComputerLiveStateDTO } from "@/lib/may/computer/constants";
 import { cn } from "@/lib/utils";
-
-type PanelTab = "screen" | "terminal";
 
 function formatBytesShort(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 Mo";
@@ -30,7 +25,7 @@ function formatBytesShort(bytes: number): string {
 }
 
 /**
- * Panneau unifié de visibilité et de prise de contrôle de la VM cloud.
+ * Panneau unifié du terminal de la VM cloud.
  * Réutilisé dans `MayHubDialog` (section Ordinateur) et dans le panneau latéral
  * droit d'`AgentShell` / `PlanShell`.
  */
@@ -49,8 +44,6 @@ export function ComputerWorkspacePanel({
   readOnly?: boolean;
   variant?: "dialog" | "sidebar";
 }) {
-  const [tab, setTab] = useState<PanelTab>("screen");
-
   const {
     cancelSession,
     error,
@@ -59,16 +52,14 @@ export function ComputerWorkspacePanel({
     loading,
     refresh,
     releaseControl,
-    screenUrl,
     sendInput,
     takeControl,
   } = useComputerLive({
     apiBase,
     chatId,
     enabled: !isFree,
-    includeTerminal: tab === "terminal",
+    includeTerminal: true,
     panelOpen: true,
-    screenActive: tab === "screen",
   });
 
   useEffect(() => {
@@ -84,11 +75,11 @@ export function ComputerWorkspacePanel({
           </span>
           <div className="space-y-1">
             <h3 className="text-sm font-semibold text-foreground">
-              Machine virtuelle cloud
+              Terminal de la machine virtuelle
             </h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Observez l&apos;écran en direct, suivez le terminal et reprenez la
-              main sur la VM isolée avec les forfaits{" "}
+              Suivez le terminal et prenez la main dans la VM isolée avec les
+              forfaits{" "}
               <strong className="text-foreground">Plus, Pro et Max</strong>.
             </p>
           </div>
@@ -122,7 +113,7 @@ export function ComputerWorkspacePanel({
         variant === "sidebar" && "h-full"
       )}
     >
-      {/* En-tête d'état + contrôles principaux */}
+      {/* En-tête d'état + contrôles terminal */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0 space-y-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -160,7 +151,7 @@ export function ComputerWorkspacePanel({
               type="button"
             >
               <HandIcon className="mr-1.5 size-3.5" />
-              Prendre le contrôle
+              Contrôler le terminal
             </Button>
           )}
           {canStop ? (
@@ -177,7 +168,7 @@ export function ComputerWorkspacePanel({
             </Button>
           ) : null}
           <Button
-            aria-label="Actualiser l'état de la VM"
+            aria-label="Actualiser l'état du terminal"
             disabled={loading}
             onClick={() => void refresh()}
             size="icon-sm"
@@ -202,52 +193,15 @@ export function ComputerWorkspacePanel({
         </div>
       ) : null}
 
-      {readOnly ? (
-        <p className="surface-muted px-3 py-2 text-[11px] text-muted-foreground">
-          En mode Plan, la machine virtuelle est consultable en lecture seule.
-        </p>
-      ) : null}
-
-      {/* Onglets */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        <button
-          className="chip cursor-pointer gap-1.5 text-xs"
-          data-active={tab === "screen" ? "true" : undefined}
-          onClick={() => setTab("screen")}
-          type="button"
-        >
-          <MonitorIcon className="size-3.5" />
-          Écran
-        </button>
-        <button
-          className="chip cursor-pointer gap-1.5 text-xs"
-          data-active={tab === "terminal" ? "true" : undefined}
-          onClick={() => setTab("terminal")}
-          type="button"
-        >
-          <TerminalIcon className="size-3.5" />
-          Terminal
-        </button>
-      </div>
-
-      {/* Contenu actif */}
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        {tab === "screen" ? (
-          <ComputerScreenViewer
-            canInteract={canInteract}
-            live={live}
-            onInput={sendInput}
-            onOpenTerminalTab={() => setTab("terminal")}
-            screenUrl={screenUrl}
-          />
-        ) : (
-          <ComputerTerminalView
-            canInteract={canInteract}
-            onInput={sendInput}
-            readOnly={readOnly}
-            terminalTail={live?.terminalTail ?? null}
-          />
-        )}
+      {/* Terminal interactif */}
+      <div className="min-h-0 flex-1">
+        <ComputerTerminalView
+          canInteract={canInteract}
+          onInput={sendInput}
+          readOnly={readOnly}
+          terminalTail={live?.terminalTail ?? null}
+          variant={variant}
+        />
       </div>
 
       {/* Pied : espace personnel 1 Go + lien réglages */}

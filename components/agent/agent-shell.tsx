@@ -5,9 +5,9 @@ import {
   ArrowRightIcon,
   EyeIcon,
   Loader2Icon,
-  MonitorIcon,
   PanelLeftIcon,
   RefreshCwIcon,
+  TerminalIcon,
   XIcon,
 } from "@mdevs/icons";
 import { usePathname, useRouter } from "next/navigation";
@@ -26,6 +26,8 @@ import {
 } from "@/components/agent/agent-stream-provider";
 import { AgentSuggestedActions } from "@/components/agent/agent-suggested-actions";
 import { AgentChannelBadge } from "@/components/agent/alpha-badge";
+import type { SelectedExecutionTarget } from "@/components/agent/execution-target-picker";
+import { RemoteRunPanel } from "@/components/agent/remote-run-panel";
 import { HomeModeSwitcher } from "@/components/chat/home-mode-switcher";
 import { useModelCapabilities } from "@/components/chat/input/use-model-capabilities";
 import { PreviewMessage, ThinkingMessage } from "@/components/chat/message";
@@ -139,6 +141,14 @@ function AgentShellInner({
   const vmPanelDismissedRef = useRef(false);
   const [vmLiveFromPanel, setVmLiveFromPanel] =
     useState<MayComputerLiveStateDTO | null>(null);
+  const [executionTarget, setExecutionTarget] =
+    useState<SelectedExecutionTarget>({ kind: "cloud" });
+  const [remoteRunState, setRemoteRunState] = useState<{
+    chatId: string;
+    parallelSameFolderWarning?: boolean;
+    runId: string | null;
+    submitting: boolean;
+  } | null>(null);
 
   const {
     activeAgent,
@@ -169,7 +179,6 @@ function AgentShellInner({
     chatId: isNewChat ? undefined : chatId,
     enabled: !isSettingsFree && isSettingsTierLoaded && !vmPanelOpen,
     panelOpen: false,
-    screenActive: false,
   });
   const vmLive = vmPanelOpen ? (vmLiveFromPanel ?? vmLiveHeader) : vmLiveHeader;
 
@@ -322,15 +331,51 @@ function AgentShellInner({
   // base (chat.projectId), jamais dans un état React initialisé à null. Le
   // premier envoi transmet projectId ; les suivants ne perdent jamais une
   // association déjà enregistrée ni un changement explicite de l'utilisateur.
-  const { data: chatRecord } = useSWR<{ projectId: string | null }>(
-    isNewChat ? null : apiEndpoints.chatById(chatId),
+  const { data: chatRecord } = useSWR<{
+    executionDeviceId?: string | null;
+    executionDirectory?: string | null;
+    executionTarget?: "cloud" | "device";
+    projectId: string | null;
+  }>(isNewChat ? null : apiEndpoints.chatById(chatId), fetcher, {
+    revalidateOnFocus: false,
+    shouldRetryOnError: (error) =>
+      (error as { status?: number } | undefined)?.status !== 404,
+  });
+  const { data: devicesListData } = useSWR<{
+    devices: Array<{ id: string; name: string; status: string }>;
+  }>(
+    executionTarget.kind === "device" ||
+      chatRecord?.executionTarget === "device"
+      ? "/api/code/devices"
+      : null,
     fetcher,
-    {
-      revalidateOnFocus: false,
-      shouldRetryOnError: (error) =>
-        (error as { status?: number } | undefined)?.status !== 404,
-    }
+    { dedupingInterval: 15_000, revalidateOnFocus: false }
   );
+  useEffect(() => {
+    if (isNewChat) {
+      return;
+    }
+    if (!chatRecord) {
+      return;
+    }
+    if (
+      chatRecord.executionTarget === "device" &&
+      chatRecord.executionDeviceId &&
+      chatRecord.executionDirectory
+    ) {
+      const matched = devicesListData?.devices.find(
+        (d) => d.id === chatRecord.executionDeviceId
+      );
+      setExecutionTarget({
+        deviceId: chatRecord.executionDeviceId,
+        deviceName: matched?.name ?? "Appareil",
+        directory: chatRecord.executionDirectory,
+        kind: "device",
+      });
+    } else {
+      setExecutionTarget({ kind: "cloud" });
+    }
+  }, [chatRecord, devicesListData?.devices, isNewChat]);
   const hydratedProjectIdRef = useRef<string | null | undefined>(undefined);
   const { projects: allProjects } = useProjects();
   useEffect(() => {
@@ -506,6 +551,87 @@ function AgentShellInner({
   };
 
   const handleSubmit = (payload: AgentComposerSubmit) => {
+    if (executionTarget.kind === "device") {
+      void (async () => {
+        setRemoteRunState((prev) => ({
+          chatId: isNewChat ? "" : chatId,
+          parallelSameFolderWarning: prev?.parallelSameFolderWarning,
+          runId: prev?.runId ?? null,
+          submitting: true,
+        }));
+        try {
+          let targetChatId = isNewChat ? "" : chatId;
+          if (!targetChatId) {
+            const createRes = await fetch("/api/code/conversations", {
+              body: JSON.stringify({
+                executionDeviceId: executionTarget.deviceId,
+                executionDirectory: executionTarget.directory,
+                executionRootId: executionTarget.rootId ?? null,
+                executionTarget: "device",
+                mode,
+                title: payload.text.trim().slice(0, 80) || "Session appareil",
+              }),
+              headers: { "Content-Type": "application/json" },
+              method: "POST",
+            });
+            const created = (await createRes.json().catch(() => ({}))) as {
+              conversation?: { id?: string };
+              message?: string;
+            };
+            if (!createRes.ok || !created.conversation?.id) {
+              toast.error(
+                created.message ??
+                  "Impossible de créer la conversation sur cet appareil."
+              );
+              setRemoteRunState(null);
+              return;
+            }
+            targetChatId = created.conversation.id;
+            router.push(pagePath(`/chat/${targetChatId}`));
+          }
+
+          const runRes = await fetch("/api/code/remote/runs", {
+            body: JSON.stringify({
+              chatId: targetChatId,
+              prompt: payload.text.trim(),
+            }),
+            headers: { "Content-Type": "application/json" },
+            method: "POST",
+          });
+          const runData = (await runRes.json().catch(() => ({}))) as {
+            message?: string;
+            parallelSameFolderWarning?: boolean;
+            runId?: string;
+          };
+          if (!runRes.ok) {
+            toast.error(
+              runData.message ??
+                "Impossible de démarrer l'exécution sur cet appareil."
+            );
+            setRemoteRunState({
+              chatId: targetChatId,
+              runId: null,
+              submitting: false,
+            });
+            return;
+          }
+          setRemoteRunState({
+            chatId: targetChatId,
+            parallelSameFolderWarning: Boolean(
+              runData.parallelSameFolderWarning
+            ),
+            runId: runData.runId ?? null,
+            submitting: false,
+          });
+          toast.success(`Exécution lancée sur ${executionTarget.deviceName}.`);
+        } catch {
+          toast.error("Erreur réseau lors de l'envoi vers l'appareil.");
+          setRemoteRunState(null);
+        }
+      })();
+      return;
+    }
+
     const nextOptions: AgentRequestOptions = isPlanMode
       ? {
           ...payload.options,
@@ -611,6 +737,8 @@ function AgentShellInner({
     reset();
     clearErrorMessage();
     setResumeFromRunId(null);
+    setExecutionTarget({ kind: "cloud" });
+    setRemoteRunState(null);
   }, [clearErrorMessage, isRunning, reset, resetEpoch, stopRun]);
 
   // Si l'utilisateur revient sur `/` ou bascule directement vers une autre
@@ -635,6 +763,10 @@ function AgentShellInner({
       reset();
       clearErrorMessage();
       setResumeFromRunId(null);
+      if (enteredNewChat) {
+        setExecutionTarget({ kind: "cloud" });
+      }
+      setRemoteRunState(null);
     }
   }, [chatId, clearErrorMessage, isNewChat, isRunning, reset, stopRun]);
 
@@ -808,12 +940,15 @@ function AgentShellInner({
         capabilities={capabilities}
         chatId={isNewChat ? null : chatId}
         defaultReasoningLevel={defaultReasoningLevel}
+        executionTarget={executionTarget}
+        executionTargetLocked={!isNewChat || messages.length > 0}
         flags={flags}
-        isRunning={isRunning}
+        isRunning={isRunning || Boolean(remoteRunState?.submitting)}
         mode={mode}
         modelId={currentModelId}
         modelIsCompatible={currentModelIsAgentCompatible || !currentEntry}
         models={models}
+        onExecutionTargetChange={setExecutionTarget}
         onModelChange={setCurrentModelId}
         onOptionsChange={handleOptionsChange}
         onProjectChange={(next) => {
@@ -990,6 +1125,29 @@ function AgentShellInner({
                       runId={state.run?.runId ?? ""}
                     />
                   ) : null}
+                  {executionTarget.kind === "device" && !isNewChat ? (
+                    <RemoteRunPanel
+                      canControlRemote={!isSettingsFree}
+                      chatId={chatId}
+                      deviceId={executionTarget.deviceId}
+                      deviceName={executionTarget.deviceName}
+                      deviceOnline={
+                        (devicesListData?.devices.find(
+                          (d) => d.id === executionTarget.deviceId
+                        )?.status ?? "online") !== "offline"
+                      }
+                      directory={executionTarget.directory}
+                      onForkedToCloud={(newChatId) => {
+                        setExecutionTarget({ kind: "cloud" });
+                        setRemoteRunState(null);
+                        router.push(pagePath(`/chat/${newChatId}`));
+                      }}
+                      parallelSameFolderWarning={
+                        remoteRunState?.parallelSameFolderWarning
+                      }
+                      runId={remoteRunState?.runId ?? null}
+                    />
+                  ) : null}
                   {executePlanButton}
                   {messages.map((message, index) => (
                     <PreviewMessage
@@ -1053,8 +1211,10 @@ function AgentShellInner({
               <div className="flex min-h-full flex-col">
                 <AgentHome
                   capabilities={capabilities}
+                  executionTarget={executionTarget}
+                  executionTargetLocked={false}
                   flags={flags}
-                  isRunning={isRunning}
+                  isRunning={isRunning || Boolean(remoteRunState?.submitting)}
                   mode={mode}
                   modelCompatibilityKnown={Boolean(currentEntry)}
                   modelId={currentModelId}
@@ -1098,6 +1258,7 @@ function AgentShellInner({
                       }}
                     />
                   }
+                  onExecutionTargetChange={setExecutionTarget}
                   onModelChange={setCurrentModelId}
                   onOptionsChange={handleOptionsChange}
                   onProjectChange={(next) => {
@@ -1129,8 +1290,8 @@ function AgentShellInner({
           >
             <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-2.5">
               <span className="inline-flex items-center gap-2 text-xs font-semibold text-foreground">
-                <MonitorIcon className="size-4 text-muted-foreground" />
-                Machine virtuelle
+                <TerminalIcon className="size-4 text-muted-foreground" />
+                Terminal VM
               </span>
               <Button
                 aria-label="Fermer le panneau Machine virtuelle"
@@ -1164,8 +1325,8 @@ function AgentShellInner({
             >
               <div className="flex shrink-0 items-center justify-between border-b border-border/50 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
-                  <MonitorIcon className="size-4 text-muted-foreground" />
-                  Machine virtuelle
+                  <TerminalIcon className="size-4 text-muted-foreground" />
+                  Terminal VM
                 </span>
                 <Button
                   aria-label="Fermer le panneau Machine virtuelle"

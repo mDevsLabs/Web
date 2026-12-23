@@ -21,7 +21,6 @@ import { DialogUsage } from "./component/usage"
 import { DialogStatus } from "./component/dialog-status"
 import { DialogDevices } from "./component/dialog-devices"
 import { DialogExecution } from "./component/dialog-execution"
-import { DialogMay } from "./component/dialog-may"
 import { DialogConfig } from "./component/dialog-config"
 import { DialogDebug } from "./component/dialog-debug"
 import { DialogDev } from "./component/dialog-dev"
@@ -441,15 +440,6 @@ export function createAppCommands(ctx: AppCommandsContext) {
           dialog.replace(() => <DialogExecution />, undefined, { size: "large" })
         },
         category: "Appareils & Exécutions",
-      },
-      {
-        name: "mai.may",
-        title: "May — fil unique Cloud",
-        slash: { name: "may", aliases: [...getSlashAliases("may")] },
-        run: () => {
-          dialog.replace(() => <DialogMay />, undefined, { size: "large" })
-        },
-        category: "Compte mAI",
       },
       ...(updater.open
         ? [

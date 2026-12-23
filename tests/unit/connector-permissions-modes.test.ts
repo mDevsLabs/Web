@@ -130,8 +130,8 @@ describe("Matrice de permissions connecteurs (chat / agent / plan / may)", () =>
     }
   });
 
-  it("bloque un connecteur via son feature flag côté serveur", () => {
-    const decision = checkConnectorToolPolicy({
+  it("garde les connecteurs officiels actifs et bloque customApps.runtime via son feature flag", () => {
+    const officialDecision = checkConnectorToolPolicy({
       appId: "github",
       connectorId: "github",
       effects: ["read"],
@@ -142,6 +142,7 @@ describe("Matrice de permissions connecteurs (chat / agent / plan / may)", () =>
         "connectors.github": false,
         "connectors.google": true,
         "connectors.notion": true,
+        "connectors.supabase": true,
         "connectors.syncCron": false,
         "connectors.v2": false,
         "connectors.vercel": true,
@@ -154,9 +155,34 @@ describe("Matrice de permissions connecteurs (chat / agent / plan / may)", () =>
       toolId: "getGithubRepositories",
       userId: "user-1",
     });
-    expect(decision.allowed).toBe(false);
-    if (!decision.allowed) {
-      expect(decision.reason).toBe("connector_disabled");
+    expect(officialDecision.allowed).toBe(true);
+
+    const communityDecision = checkConnectorToolPolicy({
+      appId: "custom-app",
+      effects: ["read"],
+      flags: {
+        "connectors.canva": true,
+        "connectors.cloudflare": true,
+        "connectors.discord": true,
+        "connectors.github": true,
+        "connectors.google": true,
+        "connectors.notion": true,
+        "connectors.supabase": true,
+        "connectors.syncCron": false,
+        "connectors.v2": true,
+        "connectors.vercel": true,
+        "customApps.runtime": false,
+        "deepResearch.enabled": true,
+      },
+      mode: "chat",
+      requiredPermissions: ["read"],
+      sourceKind: "community",
+      toolId: "readCustomItem",
+      userId: "user-1",
+    });
+    expect(communityDecision.allowed).toBe(false);
+    if (!communityDecision.allowed) {
+      expect(communityDecision.reason).toBe("connector_disabled");
     }
   });
 

@@ -10,10 +10,10 @@ modifie **les données du compte de l'utilisateur**, avec son jeton.
 
 Les connecteurs officiels sont déclarés dans `lib/connectors/registry.ts` et `lib/integrations/providers.ts` :
 
-- **OAuth 2.0 (+ PKCE)** : Google, Canva, Notion, Cloudflare, Discord.
+- **OAuth 2.0 (+ PKCE)** : Google, Canva, Notion, Cloudflare, Discord, Supabase.
 - **Intégration Marketplace Vercel** : `VERCEL_OAUTH_CLIENT_ID`, `VERCEL_OAUTH_CLIENT_SECRET`, `VERCEL_OAUTH_SLUG` (`https://vercel.com/integrations/<slug>/new` + échange `POST /v2/oauth/access_token`).
 - **GitHub App + repli jeton personnel (PAT)** : GitHub.
-- **Repli jeton personnel** : Notion, Vercel, Discord, Cloudflare et les autres connecteurs à jeton (`lib/integrations/token-catalog.ts`).
+- **Repli jeton personnel** : Notion, Vercel, Discord, Cloudflare, Supabase et les autres connecteurs à jeton (`lib/integrations/token-catalog.ts`).
 
 Les retours OAuth utilisent l'URL canonique définie par `MAI_OAUTH_REDIRECT_BASE_URL` en production. En environnement Preview (`VERCEL_ENV=preview`), les origines déclarées par `VERCEL_URL`, `VERCEL_BRANCH_URL` ou `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` (liste d'origines `https://` séparées par des virgules) sont acceptées dynamiquement afin que le cookie de double soumission et le callback partagent la même origine : il faut déclarer l'URI de callback correspondante (de préférence celle de branche, stable d'un déploiement à l'autre) dans Google Cloud Console. Si une variable OAuth est absente, le bouton OAuth reste visible (désactivé avec une note explicative) et le repli par jeton reste disponible lorsque le connecteur l'accepte.
 
@@ -201,13 +201,17 @@ dans la fiche. Discord refuse `Bearer` pour un bot : les appels portent
 `Authorization: Bot`. Un jeton utilisateur ne lit pas les messages d'un
 serveur. Aucune variable `DISCORD_*` n'est lue.
 
-### Notion — jeton d'intégration interne
+### Notion — OAuth 2.0 ou jeton d'intégration interne
 
-L'utilisateur crée une intégration interne sur `notion.so/profile/integrations`
-et colle son jeton secret. Les pages se partagent depuis Notion, une par une,
-avec cette intégration : une page non partagée répond 404, et le message de
-l'outil le dit. Tous les appels portent `Notion-Version` (constante
-`NOTION_API_VERSION`). Aucune variable `NOTION_CLIENT_*` n'est lue.
+- **OAuth 2.0** (`NOTION_OAUTH_CLIENT_ID`, `NOTION_OAUTH_CLIENT_SECRET`) : l'échange `POST https://api.notion.com/v1/oauth/token` utilise obligatoirement `Content-Type: application/json` (`tokenBodyFormat: "json"`) et HTTP Basic Auth. Pour le flux de connexion mAI Auth (`AUTH_NOTION_*`), le portail Notion impose au moins une capacité pour enregistrer l'intégration : cocher uniquement **« Lire les commentaires »** et **« Afficher les informations des utilisateur·rices, adresses e-mail comprises »** (mAI Auth n'appelle aucun endpoint de contenu et jette le jeton après lecture de l'identité).
+- **Repli jeton interne** : l'utilisateur crée une intégration interne sur `notion.so/profile/integrations` et colle son jeton secret. Les pages se partagent depuis Notion, une par une, avec cette intégration : une page non partagée répond 404. Tous les appels portent `Notion-Version` (`NOTION_API_VERSION`).
+
+### Supabase — OAuth 2.0 + PKCE (ou repli jeton personnel)
+
+- **Console OAuth** : `https://supabase.com/dashboard/org/_/apps` → **OAuth Apps** → **Add application**.
+- **Redirect URI** : `<MAI_OAUTH_REDIRECT_BASE_URL>/api/integration/supabase/oauth/callback`.
+- **Variables** : `SUPABASE_OAUTH_CLIENT_ID`, `SUPABASE_OAUTH_CLIENT_SECRET` *(aucun flag `FEATURE_CONNECTOR_*` requis : tous les connecteurs sont toujours actifs)*.
+- **Repli jeton** : jeton personnel créé sur `https://supabase.com/dashboard/account/tokens`.
 
 ### Vercel — jeton personnel, pas OAuth
 

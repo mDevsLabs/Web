@@ -1,6 +1,11 @@
 import "server-only";
 
 import { streamText } from "ai";
+import {
+  emptyNormalizedUsage,
+  type NormalizedUsage,
+  normalizeProviderUsage,
+} from "@/lib/agent/usage";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import type { DeepResearchAngle, DeepResearchSource } from "@/lib/db/schema";
@@ -87,7 +92,11 @@ export async function synthesizeResearchReport(params: {
   sources: readonly DeepResearchSource[];
   unverifiedNotes: readonly string[];
   userId: string;
-}): Promise<{ markdown: string; tokensUsed: number }> {
+}): Promise<{
+  markdown: string;
+  tokensUsed: number;
+  usage: NormalizedUsage;
+}> {
   const usableSources = params.sources.filter((s) => s.fetchedOk);
   const { markdown: bibliography } = buildBibliographyMarkdown(usableSources);
 
@@ -103,6 +112,7 @@ export async function synthesizeResearchReport(params: {
         bibliography,
       ].join("\n\n"),
       tokensUsed: 0,
+      usage: emptyNormalizedUsage(),
     };
   }
 
@@ -164,7 +174,8 @@ Structure imposée en Markdown français :
       fullText += part.text;
     }
   }
-  const usage = await Promise.resolve(stream.usage).catch(() => null);
+  const rawUsage = await Promise.resolve(stream.usage).catch(() => null);
+  const normalizedUsage = normalizeProviderUsage(rawUsage);
 
   const cleanBody = stripInvalidCitations(
     fullText.trim(),
@@ -173,6 +184,7 @@ Structure imposée en Markdown français :
   const fullMarkdown = `${cleanBody}\n\n${bibliography}\n`;
   return {
     markdown: fullMarkdown,
-    tokensUsed: usage?.totalTokens ?? 0,
+    tokensUsed: normalizedUsage.totalTokens,
+    usage: normalizedUsage,
   };
 }

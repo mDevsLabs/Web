@@ -177,6 +177,60 @@ export function supportsOutput(model: StoredModel, modality: string): boolean {
   return output.split("+").includes(modality);
 }
 
+/**
+ * Vérifie qu'un modèle (stocké ou brut amont) produit EXCLUSIVEMENT du texte.
+ * Exclut tout modèle à sortie mixte ou non textuelle (ex. `text+audio` comme
+ * Lyria 4, `text+image`, `audio`, `image`, `video`, `embeddings`).
+ */
+export function hasTextOnlyOutput(
+  modelOrRaw:
+    | Pick<StoredModel, "architecture" | "overrides">
+    | Record<string, any>
+): boolean {
+  const overridesArch =
+    isObject(modelOrRaw?.overrides) &&
+    isObject(modelOrRaw.overrides.architecture)
+      ? modelOrRaw.overrides.architecture
+      : null;
+  const rawArch = isObject(modelOrRaw?.architecture)
+    ? modelOrRaw.architecture
+    : isObject(modelOrRaw) &&
+        ("output_modalities" in modelOrRaw || "modality" in modelOrRaw)
+      ? modelOrRaw
+      : null;
+  const architecture = overridesArch ?? rawArch;
+  if (!architecture) return false;
+
+  const rawOutputs = Array.isArray(architecture.output_modalities)
+    ? architecture.output_modalities
+        .map((m: unknown) =>
+          String(m ?? "")
+            .trim()
+            .toLowerCase()
+        )
+        .filter(Boolean)
+    : [];
+
+  const modalityStr = String(architecture.modality ?? "").toLowerCase();
+  const rhs = modalityStr.includes("->")
+    ? (modalityStr.split("->")[1] ?? "")
+        .split("+")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+
+  if (rawOutputs.length === 0 && rhs.length === 0) {
+    return false;
+  }
+  if (rawOutputs.length > 0 && !rawOutputs.every((m) => m === "text")) {
+    return false;
+  }
+  if (rhs.length > 0 && !rhs.every((m) => m === "text")) {
+    return false;
+  }
+  return true;
+}
+
 // La colonne reste la valeur amont ; une surcharge admin peut la remplacer.
 // Toutes les lectures doivent passer par ces trois accesseurs, sinon une
 // synchronisation ferait réapparaître le type ou le fournisseur d'origine.
@@ -525,7 +579,7 @@ export function isPublicChatModel(model: StoredModel): boolean {
     (effectiveType(model) === "chat" || !model.type) &&
     !model.id.startsWith("openrouter/") &&
     !model.id.toLowerCase().includes(":batch") &&
-    supportsOutput(model, "text")
+    hasTextOnlyOutput(model)
   );
 }
 

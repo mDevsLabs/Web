@@ -33,6 +33,7 @@ import { PluginHooks } from "@mdevs/mai-core/plugin/hooks"
 import { OptimizePlugin } from "@mdevs/mai-core/plugin/optimize"
 import { IdentityPlugin } from "@mdevs/mai-core/plugin/identity"
 import { PlanPlugin } from "@mdevs/mai-core/plugin/plan"
+import { PersistentPlugin } from "@mdevs/mai-core/plugin/persistent"
 import { Agent } from "@mdevs/mai-core/agent"
 import { Config } from "@mdevs/mai-core/config"
 import { Tool } from "@mdevs/mai-core/tool"
@@ -572,6 +573,7 @@ export class App {
         const builtin = Effect.gen(function* () {
           yield* Effect.forEach(OptimizePlugin.Plugins, (plugin) => plugin.effect(pluginHost), { discard: true })
           yield* IdentityPlugin.Plugin.effect(pluginHost)
+          yield* PersistentPlugin.effect(pluginHost)
         })
         const plan = PlanPlugin.Plugin.effect(pluginHost).pipe(Effect.provideService(Global.Service, fixedGlobal))
         if (world.planFirst) {

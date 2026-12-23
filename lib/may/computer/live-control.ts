@@ -8,7 +8,6 @@ import {
   mayComputerWorkspace,
 } from "@/lib/db/schema";
 import { recordMayAuditEvent } from "@/lib/may/audit";
-import { validatePublicBrowserUrl } from "@/lib/may/computer/browser";
 import {
   MAY_COMPUTER_SCREEN_MAX_BYTES,
   MAY_COMPUTER_VIEWPORT_HEIGHT,
@@ -29,13 +28,11 @@ import {
   checkComputerVmHealth,
   getOpenComputerIncident,
 } from "@/lib/may/computer/health";
-import { sanitizeVisitedSite } from "@/lib/may/computer/journal";
 import {
   appendLiveTerminalOutput,
   readDaemonLiveMeta,
   readLiveScreenFileBase64,
   readLiveTerminalBuffer,
-  sendDaemonCommand,
   updateSessionLiveActivity,
 } from "@/lib/may/computer/live-daemon";
 import { acquireComputerSessionThroughQueue } from "@/lib/may/computer/queue";
@@ -272,11 +269,12 @@ export async function takeOverComputerControl(params: {
   await db
     .update(mayComputerSession)
     .set({
+      activeSurface: "terminal",
       controlChangedAt: now,
       controlOwner: "user",
       controlPauseReason:
         params.reason?.trim().slice(0, 200) || "user_takeover",
-      currentActionFr: "Contrôle pris par l'utilisateur (IA en pause)",
+      currentActionFr: "Terminal contrôlé par l'utilisateur (IA en pause)",
       lastActivityAt: now,
       updatedAt: now,
     })
@@ -286,15 +284,6 @@ export async function takeOverComputerControl(params: {
         eq(mayComputerSession.userId, params.userId)
       )
     );
-
-  // Capture fraîche non bloquante pour rafraîchir l'aperçu immédiatement après la prise de contrôle.
-  void sendDaemonCommand({
-    ownerScope,
-    payload: { action: "snapshot", force: true, mode: "user" },
-    startIfMissing: true,
-    timeoutMs: 12_000,
-    userId: params.userId,
-  }).catch(() => {});
 
   await recordMayAuditEvent({
     action: "computer_control_taken",
@@ -346,15 +335,6 @@ export async function releaseComputerControl(params: {
     .returning({ id: mayComputerSession.id });
 
   if (updated.length > 0) {
-    // Capture fraîche non bloquante pour montrer l'état exact laissé par l'utilisateur.
-    void sendDaemonCommand({
-      ownerScope,
-      payload: { action: "snapshot", force: true, mode: "user" },
-      startIfMissing: false,
-      timeoutMs: 12_000,
-      userId: params.userId,
-    }).catch(() => {});
-
     await recordMayAuditEvent({
       action: "computer_control_released",
       detail: { ownerScope, sessionId: updated[0]?.id ?? null },
@@ -472,168 +452,82 @@ export async function dispatchUserComputerInput(params: {
     };
   }
 
-  // Cas 1 : commande manuelle dans le terminal isolé.
-  if (params.payload.action === "terminal") {
-    const command = params.payload.command.trim();
-    const safety = inspectTerminalCommandSafety(command);
-    if (safety.kind !== "allow") {
-      await appendLiveTerminalOutput({
-        label: "$ [commande bloquée par sécurité]",
-        ownerScope,
-        userId: params.userId,
-        chunk:
-          safety.kind === "abuse"
-            ? "Action interrompue pour préserver la sécurité de la VM."
-            : "Cette opération n'est pas autorisée dans l'ordinateur cloud.",
-      });
-      return {
-        code: "failed",
-        message:
-          "Cette commande n'est pas autorisée dans l'environnement isolé.",
-        ok: false,
-      };
-    }
-
-    await updateSessionLiveActivity({
-      activeSurface: "terminal",
-      currentActionFr: "Commande manuelle dans le terminal…",
-      sessionId: session.id,
-      userId: params.userId,
-    });
-
-    await appendLiveTerminalOutput({
-      chunk: "",
-      label: "$ [commande manuelle]",
-      ownerScope,
-      userId: params.userId,
-    });
-
-    const out = await runComputerTerminalCommand({
-      allowUserControl: true,
-      command,
-      ownerScope,
-      sessionId: session.id,
-      userId: params.userId,
-    });
-
-    await recordMayAuditEvent({
-      action: "computer_user_terminal_exec",
-      detail: {
-        exitCode: out.exitCode,
-        timedOut: Boolean(out.timedOut),
-      },
-      status: out.ok ? "completed" : "failed",
-      userId: params.userId,
-    });
-
-    await updateSessionLiveActivity({
-      activeSurface: "terminal",
-      currentActionFr: "Contrôle pris par l'utilisateur (IA en pause)",
-      sessionId: session.id,
-      userId: params.userId,
-    });
-
-    return {
-      data: {
-        exitCode: out.exitCode,
-        ok: out.ok,
-        stderr: out.stderr,
-        stdout: out.stdout,
-        truncated: out.truncated,
-      },
-      ok: true,
-    };
-  }
-
-  // Cas 2 : interaction navigateur utilisateur.
-  if (params.payload.action === "open") {
-    const urlCheck = await validatePublicBrowserUrl(params.payload.url);
-    if (!urlCheck.ok) {
-      return {
-        code: "invalid_url",
-        message: urlCheck.error,
-        ok: false,
-      };
-    }
-  }
-
-  const rpcPayload: Record<string, unknown> = {
-    ...params.payload,
-    mode: "user",
-  };
-
-  const rpc = await sendDaemonCommand({
-    ownerScope,
-    payload: rpcPayload,
-    startIfMissing: true,
-    timeoutMs: 35_000,
-    userId: params.userId,
-  });
-
-  if (!rpc.available) {
-    return {
-      code: "daemon_unavailable",
-      message:
-        rpc.reason === "daemon_missing"
-          ? "L'image Docker actuelle de la VM ne contient pas encore le démon d'écran en direct. Utilisez l'onglet Terminal ou mettez à jour l'image."
-          : rpc.reason === "daemon_start_timeout"
-            ? `Le navigateur de la VM met trop de temps à démarrer${rpc.diagnostic ? ` (${rpc.diagnostic})` : ""}.`
-            : "Le navigateur de la VM ne répond pas momentanément.",
-      ok: false,
-    };
-  }
-
-  if (!rpc.data.ok) {
+  // Contrôle manuel limité exclusivement au terminal isolé.
+  if (params.payload.action !== "terminal") {
     return {
       code: "failed",
-      message:
-        typeof rpc.data.error === "string"
-          ? rpc.data.error
-          : "Action impossible sur le navigateur.",
+      message: "Seul le contrôle du terminal est disponible.",
       ok: false,
     };
   }
 
-  const meta =
-    rpc.data.meta && typeof rpc.data.meta === "object"
-      ? (rpc.data.meta as {
-          site?: string | null;
-          title?: string | null;
-          updatedAt?: string | null;
-          url?: string | null;
-        })
-      : null;
+  const command = params.payload.command.trim();
+  const safety = inspectTerminalCommandSafety(command);
+  if (safety.kind !== "allow") {
+    await appendLiveTerminalOutput({
+      label: "$ [commande bloquée par sécurité]",
+      ownerScope,
+      userId: params.userId,
+      chunk:
+        safety.kind === "abuse"
+          ? "Action interrompue pour préserver la sécurité de la VM."
+          : "Cette opération n'est pas autorisée dans l'ordinateur cloud.",
+    });
+    return {
+      code: "failed",
+      message: "Cette commande n'est pas autorisée dans l'environnement isolé.",
+      ok: false,
+    };
+  }
 
   await updateSessionLiveActivity({
-    activeSurface: "browser",
-    currentActionFr: "Contrôle pris par l'utilisateur (IA en pause)",
-    currentSite:
-      meta?.site ??
-      (params.payload.action === "open"
-        ? sanitizeVisitedSite(params.payload.url)
-        : undefined),
-    currentTitle: meta?.title ?? undefined,
-    currentUrl: meta?.url ?? undefined,
-    lastScreenAt: meta?.updatedAt ? new Date(meta.updatedAt) : new Date(),
+    activeSurface: "terminal",
+    currentActionFr: "Commande manuelle dans le terminal…",
     sessionId: session.id,
     userId: params.userId,
   });
 
-  // Audit strict : JAMAIS de texte saisi, ni touche, ni mot de passe.
+  await appendLiveTerminalOutput({
+    chunk: "",
+    label: "$ [commande manuelle]",
+    ownerScope,
+    userId: params.userId,
+  });
+
+  const out = await runComputerTerminalCommand({
+    allowUserControl: true,
+    command,
+    cwd: params.payload.cwd,
+    ownerScope,
+    sessionId: session.id,
+    userId: params.userId,
+  });
+
   await recordMayAuditEvent({
-    action: "computer_user_input",
+    action: "computer_user_terminal_exec",
     detail: {
-      inputAction: params.payload.action,
-      site: meta?.site ?? null,
+      exitCode: out.exitCode,
+      timedOut: Boolean(out.timedOut),
     },
+    status: out.ok ? "completed" : "failed",
+    userId: params.userId,
+  });
+
+  await updateSessionLiveActivity({
+    activeSurface: "terminal",
+    currentActionFr: "Terminal contrôlé par l'utilisateur (IA en pause)",
+    sessionId: session.id,
     userId: params.userId,
   });
 
   return {
     data: {
-      site: meta?.site ?? null,
-      title: meta?.title ?? null,
-      url: meta?.url ?? null,
+      cwd: out.cwd ?? "/workspace",
+      exitCode: out.exitCode,
+      ok: out.ok,
+      stderr: out.stderr,
+      stdout: out.stdout,
+      truncated: out.truncated,
     },
     ok: true,
   };

@@ -21,10 +21,15 @@ import { Heap } from "./heap"
 import { CpuProfile } from "./cpu-profile"
 import { ShutdownDeadline } from "./shutdown-deadline"
 
-// Propager le canal et le mode local au serveur autonome / processus enfants
-// afin que @mdevs/mai-auth active le repli local de développement si besoin.
-process.env.MAI_CODE_CHANNEL ??= MAI_CODE_CHANNEL
-process.env.MAI_CODE_LOCAL ??= MAI_CODE_LOCAL ? "1" : "0"
+// Sur un binaire compilé (non local), figer le canal et MAI_CODE_LOCAL afin qu'aucune
+// variable d'environnement utilisateur ne puisse activer le mode dev (`dev-api.json`).
+if (!MAI_CODE_LOCAL) {
+  process.env.MAI_CODE_CHANNEL = MAI_CODE_CHANNEL
+  process.env.MAI_CODE_LOCAL = "0"
+} else {
+  process.env.MAI_CODE_CHANNEL ??= MAI_CODE_CHANNEL
+  process.env.MAI_CODE_LOCAL ??= "1"
+}
 
 // Keep requests to the local service off any proxy. Bun reads lowercase `no_proxy` alone whenever it is set, so both
 // spellings get the same merged list.
@@ -203,7 +208,6 @@ const Handlers = Runtime.handlers(Commands, {
   },
   models: () => import("./commands/handlers/models"),
   stats: () => import("./commands/handlers/stats"),
-  may: () => import("./commands/handlers/may-cmd"),
   appareils: () => import("./commands/handlers/appareils-cmd"),
   dossiers: () => import("./commands/handlers/dossiers-cmd"),
   conversations: () => import("./commands/handlers/conversations-cmd"),
@@ -232,6 +236,7 @@ const Handlers = Runtime.handlers(Commands, {
     unset: () => import("./commands/handlers/service/unset"),
   },
   dev: {
+    api: () => import("./commands/handlers/dev/api"),
     status: () => import("./commands/handlers/dev/status"),
     sync: () => import("./commands/handlers/dev/sync"),
     commands: () => import("./commands/handlers/dev/commands"),

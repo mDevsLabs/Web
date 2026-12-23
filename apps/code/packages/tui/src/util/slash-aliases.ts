@@ -79,7 +79,6 @@ export const SLASH_COMMAND_ALIASES: Readonly<Record<string, readonly string[]>> 
   secret: ["secrets", "cle", "cles"],
   appareils: ["devices", "appareil", "dossiers", "racines"],
   execution: ["executions", "lieu", "sync"],
-  may: ["assistante", "briefing"],
 }
 
 export function getSlashAliases(name: string, extra: readonly string[] = []): readonly string[] {

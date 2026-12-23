@@ -1,4 +1,6 @@
-import { getMaiCodeApiBase } from "@mdevs/mai-auth"
+import fs from "node:fs"
+import path from "node:path"
+import { getMaiCodeApiBase, shouldRestartLocalServiceForDevApiChange } from "@mdevs/mai-auth"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Global } from "@mdevs/mai-util/global"
 import { Commands } from "../commands"
@@ -12,14 +14,47 @@ import { flushOfflineSyncQueue } from "../../services/sync-queue"
 import { Updater, buildCliRestartSpec, schedulePendingCliRestart } from "../../services/updater"
 import { UpdatePreflight } from "../../services/update-preflight"
 import { Npm } from "@mdevs/mai-util/npm"
-import { MAI_CODE_ARTIFACT, MAI_CODE_CHANNEL, MAI_CODE_HIGHLIGHTS, MAI_CODE_VERSION } from "../../version"
+import {
+  MAI_CODE_ARTIFACT,
+  MAI_CODE_CHANNEL,
+  MAI_CODE_HIGHLIGHTS,
+  MAI_CODE_LOCAL,
+  MAI_CODE_VERSION,
+} from "../../version"
 import { Env } from "../../env"
 import { Service } from "@mdevs/mai-client/effect/service"
 import { MaiCode } from "@mdevs/mai-client/promise"
 import { findSession } from "../../session-target"
 import { errorMessage } from "../../util/error"
 import { resolveActiveCliSession } from "./auth/mai-cli-client"
-import { triggerDailyMayBriefingIfDue } from "../../repl/interactive-repl"
+
+/**
+ * En mode développement local (`bun dev`), détecte si les fichiers sources du
+ * serveur local ont été modifiés après le démarrage du service d'arrière-plan
+ * afin de le redémarrer automatiquement au lieu de réutiliser une ancienne instance.
+ */
+function shouldRestartLocalServiceForSourceChange(registrationFilePath: string): boolean {
+  try {
+    if (!fs.existsSync(registrationFilePath)) return false
+    const serviceStartedMs = fs.statSync(registrationFilePath).mtimeMs
+    const repoPackagesDir = path.resolve(import.meta.dirname, "../../../..")
+    const watchedFiles = [
+      path.join(repoPackagesDir, "server/src/mai-auth-routes.ts"),
+      path.join(repoPackagesDir, "server/src/routes.ts"),
+      path.join(repoPackagesDir, "server/src/remote-runner.ts"),
+      path.join(repoPackagesDir, "auth/src/api-base.ts"),
+    ]
+    return watchedFiles.some((filePath) => {
+      try {
+        return fs.existsSync(filePath) && fs.statSync(filePath).mtimeMs > serviceStartedMs
+      } catch {
+        return false
+      }
+    })
+  } catch {
+    return false
+  }
+}
 
 export default Runtime.handler(Commands, (input) =>
   Effect.gen(function* () {
@@ -66,9 +101,8 @@ export default Runtime.handler(Commands, (input) =>
     const activeSession = resolveActiveCliSession(process.env)
     if (activeSession?.token) {
       const apiBase = getMaiCodeApiBase(process.env)
-      // Rattrapage silencieux de la file de synchronisation et briefing May du jour (non bloquants).
+      // Rattrapage silencieux de la file de synchronisation (non bloquant).
       void flushOfflineSyncQueue({ apiBase, token: activeSession.token }).catch(() => undefined)
-      void triggerDailyMayBriefingIfDue({ silent: true, token: activeSession.token }).catch(() => undefined)
     }
     const preflight = UpdatePreflight.make()
     yield* Effect.addFinalizer(() => Effect.promise(() => preflight.close()))
@@ -81,6 +115,17 @@ export default Runtime.handler(Commands, (input) =>
       Effect.forever,
       Effect.forkScoped,
     )
+    const registrationFile =
+      requestedServer === undefined && !input.standalone ? yield* ServiceConfig.registrationFile() : undefined
+    if (MAI_CODE_LOCAL && registrationFile) {
+      if (shouldRestartLocalServiceForDevApiChange(process.env, registrationFile)) {
+        process.stderr.write("Redémarrage du serveur d’arrière-plan (URL d’API dev modifiée)…\n")
+        yield* Service.stop({ file: registrationFile }).pipe(Effect.ignore)
+      } else if (shouldRestartLocalServiceForSourceChange(registrationFile)) {
+        process.stderr.write("Redémarrage du serveur d’arrière-plan (sources serveur locales modifiées)…\n")
+        yield* Service.stop({ file: registrationFile }).pipe(Effect.ignore)
+      }
+    }
     const server = yield* ServerConnection.resolve({
       server: requestedServer,
       standalone: input.standalone,

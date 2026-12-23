@@ -2,6 +2,11 @@ import "server-only";
 
 import { streamText } from "ai";
 import { and, asc, eq, sql } from "drizzle-orm";
+import {
+  emptyNormalizedUsage,
+  type NormalizedUsage,
+  normalizeProviderUsage,
+} from "@/lib/agent/usage";
 import { getInternalModelId } from "@/lib/ai/internal-models";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { dbReady } from "@/lib/db/queries/connection";
@@ -29,7 +34,11 @@ export async function generateInitialResearchPlan(params: {
   query: string;
   sessionToken?: string | null;
   userId: string;
-}): Promise<{ angles: GeneratedPlanAngle[]; tokensUsed: number }> {
+}): Promise<{
+  angles: GeneratedPlanAngle[];
+  tokensUsed: number;
+  usage: NormalizedUsage;
+}> {
   const modelId = await getInternalModelId("research_planner");
   try {
     const stream = streamText({
@@ -53,8 +62,9 @@ export async function generateInitialResearchPlan(params: {
       }
     }
 
-    const usage = await Promise.resolve(stream.usage).catch(() => null);
-    const tokensUsed = usage?.totalTokens ?? 0;
+    const rawUsage = await Promise.resolve(stream.usage).catch(() => null);
+    const normalizedUsage = normalizeProviderUsage(rawUsage);
+    const tokensUsed = normalizedUsage.totalTokens;
     const raw = fullText
       .trim()
       .replace(/^```json\s*/i, "")
@@ -92,17 +102,19 @@ export async function generateInitialResearchPlan(params: {
           ];
         });
       if (cleaned.length > 0) {
-        return { angles: cleaned, tokensUsed };
+        return { angles: cleaned, tokensUsed, usage: normalizedUsage };
       }
     }
     return {
       angles: fallbackPlan(params.query, params.config.maxAngles),
       tokensUsed,
+      usage: normalizedUsage,
     };
   } catch {
     return {
       angles: fallbackPlan(params.query, params.config.maxAngles),
       tokensUsed: 0,
+      usage: emptyNormalizedUsage(),
     };
   }
 }

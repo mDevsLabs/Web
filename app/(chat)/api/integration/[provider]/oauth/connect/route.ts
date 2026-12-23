@@ -124,9 +124,15 @@ export async function GET(
 
     const spec = getConnectorOAuthSpec(provider);
     if (!spec) {
-      return errorResponse("service_unavailable", {
-        message: `La connexion OAuth ${def.label} n'est pas encore configurée sur cette instance.`,
-      });
+      const message = `La connexion OAuth ${def.label} est temporairement indisponible : les identifiants OAuth ne sont pas configurés sur cette instance.`;
+      if (request.headers.get("accept")?.includes("application/json")) {
+        return errorResponse("service_unavailable", { message });
+      }
+      return NextResponse.redirect(
+        internalUrl(request.nextUrl, `/tools/plugins/${def.pluginId}`, {
+          error: message,
+        })
+      );
     }
 
     const scopes = new Set<string>();

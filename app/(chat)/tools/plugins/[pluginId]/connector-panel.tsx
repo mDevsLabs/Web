@@ -18,6 +18,7 @@ import { ConnectedAccountsList } from "@/components/plugins/connected-accounts-l
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { getConnectorDefinition } from "@/lib/connectors/registry";
 import { IntegrationLogo } from "@/lib/integrations/logo";
 import type { IntegrationDescriptor } from "@/lib/integrations/providers";
@@ -126,6 +127,7 @@ export function ConnectorPanel({
         (definition ? definition.authModes.includes("token") : true))
   );
   const oauthReady = Boolean(connection?.oauthConfigured);
+  const canAddViaOAuth = supportsOAuth && (oauthReady || !supportsToken);
 
   const handleOAuthConnect = (extraServices?: string[], alias?: string) => {
     const params = new URLSearchParams();
@@ -587,14 +589,14 @@ export function ConnectorPanel({
           <ConnectedAccountsList
             accounts={connection.accounts}
             addButtonLabel={
-              connection.oauthConfigured
+              canAddViaOAuth
                 ? `Ajouter un compte ${connector.label}`
                 : "Ajouter un jeton"
             }
             busyId={busyAccountId}
-            canAdd={Boolean(connection.oauthConfigured || connector.token)}
+            canAdd={Boolean(canAddViaOAuth || supportsToken)}
             onAdd={(alias) => {
-              if (connection.oauthConfigured) {
+              if (canAddViaOAuth) {
                 handleOAuthConnect(effectiveServices, alias);
               } else {
                 setAliasDraft(alias);
@@ -639,7 +641,7 @@ export function ConnectorPanel({
       {/* Actions */}
       {connection?.connected ? (
         <div className="flex flex-wrap items-center gap-2">
-          {connection.needsReconnect && connection.oauthConfigured ? (
+          {connection.needsReconnect && supportsOAuth ? (
             <Button
               onClick={() => handleOAuthConnect(effectiveServices)}
               size="sm"
@@ -689,9 +691,10 @@ export function ConnectorPanel({
                 title={
                   oauthReady
                     ? `Connecter ${connector.label} via OAuth`
-                    : `OAuth ${connector.label} en attente de configuration sur cette instance`
+                    : `Connexion OAuth ${connector.label} non configurée sur cette instance`
                 }
                 type="button"
+                variant={oauthReady || !supportsToken ? "default" : "outline"}
               >
                 <IntegrationLogo className="size-4" descriptor={connector} />
                 Connecter avec {connector.label}
@@ -702,22 +705,17 @@ export function ConnectorPanel({
                 onClick={() => setIsTokenFormOpen(true)}
                 size="sm"
                 type="button"
-                variant={supportsOAuth ? "outline" : "default"}
+                variant={supportsOAuth && oauthReady ? "outline" : "default"}
               >
                 <KeyRoundIcon className="size-4" />
-                {supportsOAuth
+                {supportsOAuth && oauthReady
                   ? "Utiliser un jeton personnel"
                   : "Enregistrer un jeton"}
               </Button>
             ) : null}
           </div>
 
-          {supportsOAuth && !oauthReady ? (
-            <p className="text-xs text-muted-foreground">
-              {definition?.oauthFallbackNoteFr ??
-                `La connexion OAuth ${connector.label} n'est pas encore activée sur cette instance.`}
-            </p>
-          ) : !oauthReady && definition?.oauthFallbackNoteFr ? (
+          {!oauthReady && definition?.oauthFallbackNoteFr ? (
             <p className="text-xs text-muted-foreground">
               {definition.oauthFallbackNoteFr}
             </p>
@@ -762,25 +760,42 @@ export function ConnectorPanel({
             {connector.token.fields?.map((field) => (
               <label className="flex flex-col gap-1 text-sm" key={field.id}>
                 <span>{field.label}</span>
-                <Input
-                  autoComplete="off"
-                  disabled={isSavingToken}
-                  maxLength={300}
-                  onChange={(event) =>
-                    setFieldDrafts((current) => ({
-                      ...current,
-                      [field.id]: event.target.value,
-                    }))
-                  }
-                  placeholder={field.placeholder}
-                  spellCheck={false}
-                  type={field.secret ? "password" : "text"}
-                  value={fieldDrafts[field.id] ?? ""}
-                />
+                {field.secret ? (
+                  <PasswordInput
+                    autoComplete="off"
+                    disabled={isSavingToken}
+                    maxLength={300}
+                    onChange={(event) =>
+                      setFieldDrafts((current) => ({
+                        ...current,
+                        [field.id]: event.target.value,
+                      }))
+                    }
+                    placeholder={field.placeholder}
+                    spellCheck={false}
+                    value={fieldDrafts[field.id] ?? ""}
+                  />
+                ) : (
+                  <Input
+                    autoComplete="off"
+                    disabled={isSavingToken}
+                    maxLength={300}
+                    onChange={(event) =>
+                      setFieldDrafts((current) => ({
+                        ...current,
+                        [field.id]: event.target.value,
+                      }))
+                    }
+                    placeholder={field.placeholder}
+                    spellCheck={false}
+                    type="text"
+                    value={fieldDrafts[field.id] ?? ""}
+                  />
+                )}
               </label>
             ))}
             <div className="flex flex-col gap-2 sm:flex-row">
-              <Input
+              <PasswordInput
                 autoComplete="off"
                 className="font-mono text-xs"
                 disabled={isSavingToken}
@@ -788,8 +803,8 @@ export function ConnectorPanel({
                 onChange={(event) => setTokenDraft(event.target.value)}
                 placeholder={connector.token.placeholder}
                 spellCheck={false}
-                type="password"
                 value={tokenDraft}
+                wrapperClassName="flex-1"
               />
               <div className="flex gap-2">
                 <Button

@@ -28,6 +28,9 @@ export async function getConnectorIndexAdapter(
     case "notion":
       return (await import("@/lib/connectors/notion/index-adapter"))
         .notionIndexAdapter;
+    case "supabase":
+      return (await import("@/lib/connectors/supabase/index-adapter"))
+        .supabaseIndexAdapter;
     case "vercel":
       return (await import("@/lib/connectors/vercel/index-adapter"))
         .vercelIndexAdapter;

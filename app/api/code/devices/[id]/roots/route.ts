@@ -12,6 +12,7 @@ import {
   listUserCliDevices,
   revokeDeviceRoot,
 } from "@/lib/code/device-registry";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const addRootSchema = z.object({
   label: z.string().trim().max(80).optional(),
@@ -60,6 +61,12 @@ export async function POST(
   const auth = await requireCodeOrWebUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+  if (auth.surface === "web") {
+    const crossOrigin = refuserMutationCrossOrigin(request);
+    if (crossOrigin) {
+      return crossOrigin;
+    }
   }
   const { id } = await context.params;
 
@@ -163,6 +170,12 @@ export async function DELETE(
   const auth = await requireCodeOrWebUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+  if (auth.surface === "web") {
+    const crossOrigin = refuserMutationCrossOrigin(request);
+    if (crossOrigin) {
+      return crossOrigin;
+    }
   }
   const { id } = await context.params;
   const { searchParams } = new URL(request.url);

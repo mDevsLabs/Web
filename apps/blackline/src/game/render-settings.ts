@@ -30,7 +30,7 @@ export function applySettings(this:Game,settings:Settings,keepShadowSize=false){
   if(this.software)this.scene.traverse(o=>{if((o as T.PointLight).isPointLight||(o as T.SpotLight).isSpotLight)o.visible=false;});
   this.effects.setQuality(quality);this.world.setQuality(quality);syncAmbientOcclusion(this,quality);
   // BL-36 : n'attache les DepthTexture du composeur que lorsque BlackWorld ou GTAO en ont besoin.
-  const needsDepth=!this.lowSpec&&((this.config.mode==='blackworld'&&!!this.world.openWorld)||!!this.aoPass?.enabled);
+  const needsDepth=!this.lowSpec&&((this.config?.mode==='blackworld'&&!!this.world.openWorld)||!!this.aoPass?.enabled);
   syncComposerDepthTextures(this,needsDepth);
   const current=Number.isFinite(this.adaptiveScale)?this.adaptiveScale:1;
   const minScale=this.software?.35:adaptiveFloor(this.mobile,settings.quality==='performance'?'performance':'auto');

@@ -14,6 +14,7 @@ import {
 } from "@/lib/code/conversation-sync";
 import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
 import { MAI_UPGRADE_URL } from "@/lib/constants";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const createSchema = z.object({
   cliSessionId: z.string().trim().max(128).optional(),
@@ -62,6 +63,12 @@ export async function POST(request: Request) {
   const auth = await requireCodeOrWebUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+  if (auth.surface === "web") {
+    const crossOrigin = refuserMutationCrossOrigin(request);
+    if (crossOrigin) {
+      return crossOrigin;
+    }
   }
 
   try {

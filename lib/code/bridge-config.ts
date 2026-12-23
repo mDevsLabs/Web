@@ -26,7 +26,6 @@ export const MAX_SYNC_COMMAND_OUTPUT_BYTES = 64 * 1024;
 export const MAX_EXPLORER_FILE_BYTES = 512 * 1024;
 export const MAX_EXPLORER_ENTRIES = 250;
 export const MAX_PLAN_DELIVERABLE_BYTES = 512 * 1024;
-export const MAY_CLI_INITIAL_HISTORY_LIMIT = 20;
 
 /** Sécurité des requêtes distantes (SEC-2) : fenêtre anti-rejeu. */
 export const REMOTE_REQUEST_TIMESTAMP_WINDOW_MS = 60_000;

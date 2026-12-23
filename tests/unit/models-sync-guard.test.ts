@@ -2,8 +2,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  hasTextOnlyOutput,
   isExcludedOpenRouterSyncModelId,
+  isPublicChatModel,
   type SqlClient,
+  type StoredModel,
 } from "@/lib/ai/openrouter-models";
 
 interface UpdateModelsModule {
@@ -11,6 +14,10 @@ interface UpdateModelsModule {
     apiKey?: string,
     fetcher?: typeof fetch
   ) => Promise<unknown[]>;
+  normalizeOpenRouterModels: (
+    data: unknown,
+    options?: { allowSpeech?: boolean }
+  ) => Array<{ id: string; type: string }>;
   updateModels: (
     sql?: SqlClient,
     options?: {
@@ -181,5 +188,85 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     expect(isExcludedOpenRouterSyncModelId("anthropic/claude-sonnet-4")).toBe(
       false
     );
+  });
+
+  it("exclut strictement les modèles OpenRouter chat à sortie autre que texte (ex. Lyria 4 text+audio, text+image)", async () => {
+    const { normalizeOpenRouterModels } = await loadUpdateModels();
+
+    const lyria4 = {
+      architecture: {
+        input_modalities: ["text", "audio"],
+        modality: "text+audio->text+audio",
+        output_modalities: ["text", "audio"],
+      },
+      context_length: 1_000_000,
+      created: 1_797_300_000,
+      description: "Google music generation model",
+      id: "google/lyria-4",
+      name: "Google: Lyria 4",
+      pricing: { completion: "0", prompt: "0" },
+      supported_parameters: ["temperature"],
+    };
+
+    const textImageOut = {
+      architecture: {
+        input_modalities: ["text", "image"],
+        modality: "text+image->text+image",
+        output_modalities: ["text", "image"],
+      },
+      context_length: 128_000,
+      created: 1_797_300_000,
+      description: "Multimodal output model",
+      id: "google/gemini-image-out",
+      name: "Google: Gemini Image Out",
+      pricing: {},
+      supported_parameters: ["temperature"],
+    };
+
+    const textOnlyChat = {
+      architecture: {
+        input_modalities: ["text", "image", "audio"],
+        modality: "text+image+audio->text",
+        output_modalities: ["text"],
+      },
+      context_length: 256_000,
+      created: 1_797_300_000,
+      description: "Multimodal input, text-only output",
+      id: "openai/gpt-5-text",
+      name: "OpenAI: GPT-5 Text",
+      pricing: {},
+      supported_parameters: ["temperature"],
+    };
+
+    expect(hasTextOnlyOutput(lyria4)).toBe(false);
+    expect(hasTextOnlyOutput(textImageOut)).toBe(false);
+    expect(hasTextOnlyOutput(textOnlyChat)).toBe(true);
+
+    const normalized = normalizeOpenRouterModels(
+      [lyria4, textImageOut, textOnlyChat],
+      { allowSpeech: false }
+    );
+    expect(normalized.map((m) => m.id)).toEqual(["openai/gpt-5-text"]);
+
+    const storedLyria: StoredModel = {
+      architecture: lyria4.architecture,
+      context_length: 1_000_000,
+      created: 1_797_300_000,
+      description: "",
+      fournisseur: "openrouter",
+      id: "google/lyria-4",
+      is_available: true,
+      isActive: true,
+      max_output_tokens: 4096,
+      model_number: 1,
+      name: "Lyria 4",
+      overrides: {},
+      pricing: {},
+      provider: "google",
+      supported_parameters: [],
+      type: "chat",
+      upstream: lyria4,
+    };
+    expect(isPublicChatModel(storedLyria)).toBe(false);
   });
 });

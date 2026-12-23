@@ -119,6 +119,7 @@ export function MayMessageItem({
   isLatestAssistant = false,
   isStreaming = false,
   message,
+  nextAssistantMessageId = null,
   onApprovalDecision,
   onDelete,
   onDeleteFeedback,
@@ -149,6 +150,7 @@ export function MayMessageItem({
   isLatestAssistant?: boolean;
   isStreaming?: boolean;
   message: MayThreadMessage;
+  nextAssistantMessageId?: string | null;
   onApprovalDecision: (
     approvalId: string,
     decision: "approved" | "denied"
@@ -730,6 +732,36 @@ export function MayMessageItem({
                 }}
               />
               <Button
+                aria-label={
+                  isSavedFavorite
+                    ? "Retirer des favoris"
+                    : "Ajouter aux favoris"
+                }
+                className={cn(
+                  "h-7 w-7 transition-transform active:scale-90",
+                  isSavedFavorite
+                    ? "text-warning"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+                disabled={disabled}
+                onClick={() => void onToggleFavorite(message)}
+                size="icon-sm"
+                title={
+                  isSavedFavorite
+                    ? "Retirer des favoris"
+                    : "Ajouter aux favoris"
+                }
+                type="button"
+                variant="ghost"
+              >
+                <StarIcon
+                  className={cn(
+                    "size-3.5",
+                    isSavedFavorite && "fill-current text-warning"
+                  )}
+                />
+              </Button>
+              <Button
                 aria-label="Copier le message"
                 className={cn(
                   "h-7 w-7 transition-transform active:scale-90",
@@ -750,6 +782,21 @@ export function MayMessageItem({
                 )}
               </Button>
 
+              {!isUser || nextAssistantMessageId ? (
+                <RetryDropdown
+                  align={isUser ? "end" : "start"}
+                  disabled={disabled}
+                  label="Régénérer"
+                  onSelect={(variant) =>
+                    void onRegenerate(
+                      isUser ? nextAssistantMessageId! : message.id,
+                      variant
+                    )
+                  }
+                  variant="icon"
+                />
+              ) : null}
+
               {isUser ? null : (
                 <MayFeedbackMenu
                   disabled={disabled}
@@ -766,6 +813,19 @@ export function MayMessageItem({
                 onForwardToChat={() => onForwardToChat(message)}
                 onReply={() => onReply(message)}
               />
+
+              <Button
+                aria-label="Supprimer le message"
+                className="h-7 w-7 text-muted-foreground transition-transform hover:text-destructive active:scale-90"
+                disabled={disabled}
+                onClick={() => void onDelete(message.id)}
+                size="icon-sm"
+                title="Supprimer"
+                type="button"
+                variant="ghost"
+              >
+                <TrashIcon className="size-3.5" />
+              </Button>
 
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -875,36 +935,38 @@ export function MayMessageItem({
                   <DropdownMenuSeparator />
 
                   {isUser ? (
-                    <>
-                      <DropdownMenuItem
-                        disabled={disabled}
-                        onClick={() => {
-                          setEditDraft(textContent);
-                          setIsEditing(true);
-                        }}
-                      >
-                        <PencilIcon className="size-4" />
-                        <span>Modifier</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        disabled={disabled}
-                        onClick={() => void onDelete(message.id)}
-                        variant="destructive"
-                      >
-                        <TrashIcon className="size-4" />
-                        <span>Supprimer</span>
-                      </DropdownMenuItem>
-                    </>
-                  ) : (
+                    <DropdownMenuItem
+                      disabled={disabled}
+                      onClick={() => {
+                        setEditDraft(textContent);
+                        setIsEditing(true);
+                      }}
+                    >
+                      <PencilIcon className="size-4" />
+                      <span>Modifier</span>
+                    </DropdownMenuItem>
+                  ) : null}
+                  {!isUser || nextAssistantMessageId ? (
                     <RetryDropdown
                       asSubmenu
                       disabled={disabled}
-                      label="Réessayer"
+                      label="Régénérer"
                       onSelect={(variant) =>
-                        void onRegenerate(message.id, variant)
+                        void onRegenerate(
+                          isUser ? nextAssistantMessageId! : message.id,
+                          variant
+                        )
                       }
                     />
-                  )}
+                  ) : null}
+                  <DropdownMenuItem
+                    disabled={disabled}
+                    onClick={() => void onDelete(message.id)}
+                    variant="destructive"
+                  >
+                    <TrashIcon className="size-4" />
+                    <span>Supprimer</span>
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>

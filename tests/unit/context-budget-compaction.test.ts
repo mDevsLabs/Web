@@ -4,7 +4,10 @@ import {
   computeAutoCompactThresholdTokens,
   computeContextBreakdown,
   DEFAULT_CONTEXT_WINDOW,
+  estimateDeepResearchSnapshotTokens,
+  extractContextTextFromParts,
   formatTokenCountFr,
+  hasNonEmptyTextPart,
   resolveModelContextWindow,
 } from "@/lib/chat/context-budget";
 
@@ -62,5 +65,67 @@ describe("context-budget — calcul et synchronisation modèle", () => {
       conversationTokens: 85_000,
     });
     expect(over.shouldAutoCompact).toBe(true);
+  });
+
+  it("prend en compte la recherche approfondie dans l'extraction et le calcul sans double comptage", () => {
+    const cardOnlyParts = [
+      {
+        data: {
+          depth: "standard",
+          jobId: "job-1",
+          query: "Impact de l'IA sur l'énergie en France",
+          status: "researching",
+        },
+        type: "data-deep-research",
+      },
+    ];
+    expect(hasNonEmptyTextPart(cardOnlyParts)).toBe(false);
+    expect(extractContextTextFromParts(cardOnlyParts)).toContain(
+      "Impact de l'IA sur l'énergie en France"
+    );
+
+    const runningTokens = estimateDeepResearchSnapshotTokens({
+      angles: [
+        {
+          queries: ["ia consommation electrique france"],
+          question: "Quelle est la consommation actuelle ?",
+          title: "Consommation énergétique",
+        },
+      ],
+      hasReportInMessage: false,
+      sources: [
+        {
+          contentExcerpt: "A".repeat(800),
+          snippet: "court",
+          title: "Rapport RTE",
+        },
+      ],
+    });
+    expect(runningTokens).toBeGreaterThan(200);
+
+    const docFallbackTokens = estimateDeepResearchSnapshotTokens({
+      documentContent: "B".repeat(1200),
+      hasReportInMessage: false,
+    });
+    expect(docFallbackTokens).toBe(300);
+
+    const syncedParts = [
+      ...cardOnlyParts,
+      { text: "# Rapport final complet", type: "text" },
+    ];
+    expect(hasNonEmptyTextPart(syncedParts)).toBe(true);
+    expect(
+      estimateDeepResearchSnapshotTokens({
+        documentContent: "B".repeat(1200),
+        hasReportInMessage: true,
+      })
+    ).toBe(0);
+    expect(
+      estimateDeepResearchSnapshotTokens({
+        hasReportInMessage: false,
+        includeQueryFallback: true,
+        query: "Sujet de recherche approfondie",
+      })
+    ).toBeGreaterThan(0);
   });
 });

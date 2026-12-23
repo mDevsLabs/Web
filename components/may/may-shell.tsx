@@ -276,6 +276,14 @@ export function MayShell() {
                 filteredMessages.map((msg, index) => {
                   const prevMsg =
                     index > 0 ? filteredMessages[index - 1] : null;
+                  const nextMsg =
+                    index < filteredMessages.length - 1
+                      ? filteredMessages[index + 1]
+                      : null;
+                  const nextAssistantMessageId =
+                    msg.role === "user" && nextMsg?.role === "assistant"
+                      ? nextMsg.id
+                      : null;
                   const showTimeSep = shouldShowCenteredTimestamp(
                     prevMsg?.createdAt,
                     msg.createdAt
@@ -318,6 +326,7 @@ export function MayShell() {
                         isLatestAssistant={msg.id === lastAssistantId}
                         isStreaming={stream.streamingMessageId === msg.id}
                         message={msg}
+                        nextAssistantMessageId={nextAssistantMessageId}
                         onApprovalDecision={actions.handleApprovalDecision}
                         onDelete={actions.handleDelete}
                         onDeleteFeedback={actions.handleDeleteFeedback}

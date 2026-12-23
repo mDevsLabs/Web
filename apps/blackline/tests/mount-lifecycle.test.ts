@@ -49,7 +49,7 @@ test('politique hybride maîtrisée (Option A) : caches GPU purgés au démontag
     assert.ok(gameSrc.includes(disposer), `Game.dispose() doit appeler ${disposer}`);
   }
   assert.ok(
-    gameSrc.indexOf('disposePrimitiveCaches()') < gameSrc.indexOf('forceContextLoss'),
+    gameSrc.indexOf('disposePrimitiveCaches()') < gameSrc.indexOf('this.renderer?.forceContextLoss?.()'),
     'les caches GPU doivent être purgés avant forceContextLoss()'
   );
   assert.ok(cityGenSrc.includes('let cachedCity'), 'la topologie pure CPU Blackowl reste réutilisée entre montages');

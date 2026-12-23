@@ -11,6 +11,7 @@ import { importModule } from "@mdevs/mai-util/runtime-import"
 import { Bus } from "./bus.js"
 import { Integration } from "./integration.js"
 import { State } from "./state.js"
+import { providerAccess } from "./integration/access.js"
 import { IntegrationConnection } from "./integration/connection.js"
 import { Credential } from "@mdevs/mai-schema/credential"
 import { Location } from "./location.js"
@@ -328,7 +329,7 @@ const layer = Layer.effect(
         const revision = integrations.revision()
         const records = state.get()
         // Connection presence decides availability; resolving OAuth tokens belongs to execution.
-        const connections = yield* integrations.list()
+        const connections = yield* providerAccess.get(integrations) ?? integrations.list()
         // Either fold can disable a plugin that also contributed to the other domain.
         if (revision !== integrations.revision() || records !== state.get()) continue
         const byID = new Map(connections.map((integration) => [integration.id, integration]))

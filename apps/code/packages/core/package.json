@@ -92,7 +92,8 @@
     "typecheck:tsc": "tsc -b tsconfig.json tsconfig.tests.json"
   },
   "exports": {
-    "./*": "./src/*.ts"
+    "./*": "./src/*.ts",
+    "./integration/access": null
   },
   "imports": {
     "#sqlite": {

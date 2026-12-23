@@ -384,6 +384,7 @@ export function step(
     }
 
     // BL-54 : throttle du scan des bâtiments + prompt contextuel à ~12 Hz (au lieu de chaque pas 120 Hz).
+    const now = self.game.time;
     const promptState = getPromptThrottleState(self);
     if (now - promptState.lastAt >= 0.08) {
       promptState.lastAt = now;

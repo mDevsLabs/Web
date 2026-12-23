@@ -583,30 +583,16 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
         ),
       },
     }),
-    Spec.make("may", {
-      hidden: true,
-      description: "Discuter avec May sur votre fil unique cloud (aucun accès aux fichiers locaux)",
-      params: {
-        message: Argument.String("message").pipe(
-          Argument.withDescription("Message optionnel à envoyer directement à May"),
-          Argument.optional,
-        ),
-        fichier: Flag.String("fichier").pipe(
-          Flag.withAlias("f"),
-          Flag.withDescription("Pièce jointe explicite à envoyer à May (répétable, .env interdit)"),
-          Flag.atMost(10),
-        ),
-      },
-    }),
     Spec.make("appareils", {
+      aliases: ["appareil"],
       description: "Gérer les appareils enregistrés sur votre compte mAI (5 maximum)",
       params: {
         action: Argument.String("action").pipe(
-          Argument.withDescription("liste | statut | renommer | disponibilité | révoquer"),
+          Argument.withDescription("liste | statut | enregistrer | renommer | disponibilité | révoquer"),
           Argument.withDefault("liste"),
         ),
         target: Argument.String("cible").pipe(
-          Argument.withDescription("Identifiant d’appareil ou mode de disponibilité"),
+          Argument.withDescription("Identifiant d’appareil, nouveau nom (pour cet appareil) ou mode"),
           Argument.optional,
         ),
         value: Argument.String("valeur").pipe(
@@ -617,15 +603,26 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
       },
     }),
     Spec.make("dossiers", {
+      aliases: ["dossier"],
       description: "Gérer les dossiers (racines autorisées) accessibles à distance sur cet appareil",
       params: {
         action: Argument.String("action").pipe(
-          Argument.withDescription("liste | ajouter | valider | retirer"),
+          Argument.withDescription("liste | ajouter | chercher | valider | retirer"),
           Argument.withDefault("liste"),
         ),
         target: Argument.String("chemin-ou-id").pipe(
           Argument.withDescription("Chemin local à autoriser ou identifiant de racine"),
           Argument.optional,
+        ),
+        chercher: Flag.Boolean("chercher").pipe(
+          Flag.withAlias("c"),
+          Flag.withDescription("Parcourir et rechercher les dossiers locaux de manière interactive"),
+          Flag.withDefault(false),
+        ),
+        oui: Flag.Boolean("oui").pipe(
+          Flag.withAlias("y"),
+          Flag.withDescription("Valider sans invite interactive"),
+          Flag.withDefault(false),
         ),
         format: OutputFormatFlag,
       },
@@ -878,6 +875,17 @@ const Root = Spec.make(typeof MAI_CODE_CLI_NAME === "string" ? MAI_CODE_CLI_NAME
     Spec.make("dev", {
       description: "Outils du Mode Dev : pull upstream, conflits et commandes sauvegardées",
       commands: [
+        Spec.make("api", {
+          hidden: true,
+          description: "Afficher ou sélectionner l’URL d’API mAI utilisée en mode dev (bun dev)",
+          params: {
+            target: Argument.String("target").pipe(
+              Argument.withDescription("prod | local | reset | status | <url>"),
+              Argument.optional,
+            ),
+            format: OutputFormatFlag,
+          },
+        }),
         Spec.make("status", {
           description: "Afficher l’état upstream et les conflits Git courants",
           params: {

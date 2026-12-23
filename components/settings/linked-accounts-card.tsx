@@ -16,8 +16,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
 import {
   AUTH_OAUTH_PROVIDERS,
@@ -405,10 +405,11 @@ export function LinkedAccountsCard() {
             >
               Mot de passe actuel
             </Label>
-            <Input
+            <PasswordInput
               autoComplete="current-password"
               autoFocus
               id="oauth-confirm-password"
+              key={`${pendingAction?.provider ?? "none"}-${pendingAction?.mode ?? "none"}`}
               onChange={(e) => setConfirmPassword(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -417,7 +418,6 @@ export function LinkedAccountsCard() {
                 }
               }}
               placeholder="••••••••••••"
-              type="password"
               value={confirmPassword}
             />
           </div>

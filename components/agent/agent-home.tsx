@@ -11,6 +11,7 @@ import type {
 import { AgentComposer } from "@/components/agent/agent-composer";
 import { AgentHomeSuggestions } from "@/components/agent/agent-home-suggestions";
 import { AgentChannelNotice } from "@/components/agent/alpha-badge";
+import type { SelectedExecutionTarget } from "@/components/agent/execution-target-picker";
 import type { SharedModel } from "@/components/chat/model-selector-compact";
 import type { AgentRequestOptions } from "@/hooks/use-agent-chat";
 import type { ProjectLite } from "@/hooks/use-projects";
@@ -27,6 +28,8 @@ import type { ModelCapabilities } from "@/lib/ai/registry/capabilities";
 // dans des menus du composer, jamais encombrés sur l'écran.
 export function AgentHome({
   capabilities,
+  executionTarget,
+  executionTargetLocked,
   flags,
   isRunning,
   mode = "agent",
@@ -35,6 +38,7 @@ export function AgentHome({
   modelIsCompatible,
   modelId,
   models,
+  onExecutionTargetChange,
   onModelChange,
   onOptionsChange,
   onProjectChange,
@@ -45,6 +49,8 @@ export function AgentHome({
   project,
 }: {
   capabilities: ModelCapabilities;
+  executionTarget?: SelectedExecutionTarget;
+  executionTargetLocked?: boolean;
   flags: AgentFlags;
   isRunning: boolean;
   mode?: "agent" | "plan";
@@ -57,6 +63,7 @@ export function AgentHome({
   modelIsCompatible: boolean;
   modelId: string;
   models: SharedModel[];
+  onExecutionTargetChange?: (next: SelectedExecutionTarget) => void;
   onModelChange: (id: string) => void;
   onOptionsChange: (patch: Partial<AgentRequestOptions>) => void;
   onProjectChange: (project: ProjectLite | null) => void;
@@ -104,12 +111,15 @@ export function AgentHome({
         <AgentHomeSuggestions mode={mode} />
         <AgentComposer
           capabilities={capabilities}
+          executionTarget={executionTarget}
+          executionTargetLocked={executionTargetLocked}
           flags={flags}
           isRunning={isRunning}
           mode={mode}
           modelId={modelId}
           modelIsCompatible={modelIsCompatible || !modelCompatibilityKnown}
           models={models}
+          onExecutionTargetChange={onExecutionTargetChange}
           onModelChange={onModelChange}
           onOptionsChange={onOptionsChange}
           onProjectChange={onProjectChange}

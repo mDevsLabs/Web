@@ -86,6 +86,15 @@ test('une cible morte ou protégée est abandonnée avant de tirer',()=>{
   const ctx=context(),a=createActor(1,'A',0,WEAPONS[0]),b=createActor(2,'B',1,WEAPONS[0]);b.z=-10;a.protectedTime=0;ctx.actors=[a,b];ctx.shoot=()=>assert.fail('Tir interdit');const brain=new BotBrain(a,'regular',ctx.map);
   brain.target=b;brain.nextThink=Infinity;brain.step(.02,ctx);assert.equal(brain.target,null);b.protectedTime=0;b.alive=false;brain.target=b;brain.step(.02,ctx);assert.equal(brain.target,null);
 });
+test('le tir de suppression d’un soutien émet toujours une direction unitaire',()=>{
+  const ctx=context(),a=createActor(2,'ANCHOR',0,WEAPONS[0]);ctx.actors=[a];
+  const dirs:{x:number;y:number;z:number}[]=[];ctx.shoot=(_actor,d)=>dirs.push(d);
+  const brain=new BotBrain(a,'regular',ctx.map);
+  brain.state='hold';brain.lastKnown={x:0,z:-20};brain.memoryUntil=ctx.time+10;brain.nextThink=Infinity;a.yaw=0;
+  for(let i=0;i<10;i++){a.fireTime=0;brain.burstPause=0;brain.step(.02,ctx);}
+  assert.ok(dirs.length>0);
+  for(const d of dirs)assert.ok(Math.abs(Math.hypot(d.x,d.y,d.z)-1)<1e-5);
+});
 test('la retraite tient compte seulement des ennemis vus et des soutiens proches',()=>{
   const ctx=context(),a=createActor(1,'A',0,WEAPONS[0]),b=createActor(2,'B',1,WEAPONS[0]);b.z=-10;b.protectedTime=0;a.hp=20;ctx.actors=[a,b];ctx.supplies=[{id:1,x:0,z:8,kind:'medical',readyAt:0}];const brain=new BotBrain(a,'veteran',ctx.map);
   brain.perceive(ctx);brain.chooseGoal(ctx);assert.equal(brain.visibleThreats,1);assert.equal(brain.state,'retreat');assert.deepEqual(brain.goal,{x:0,z:8});

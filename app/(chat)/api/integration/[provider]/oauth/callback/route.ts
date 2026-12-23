@@ -214,7 +214,8 @@ export async function GET(
     } else if (
       provider === "discord" ||
       provider === "cloudflare" ||
-      provider === "canva"
+      provider === "canva" ||
+      provider === "supabase"
     ) {
       const identity = await resolveSpecialOAuthIdentity({
         accessToken: exchanged.accessToken,

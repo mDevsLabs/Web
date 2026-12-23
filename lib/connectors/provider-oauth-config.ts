@@ -47,6 +47,7 @@ export function getNotionOAuthSpec(): ConnectorOAuthProviderSpec | null {
     },
     id: "notion",
     tokenAuthMethod: "basic",
+    tokenBodyFormat: "json",
     tokenUrl: "https://api.notion.com/v1/oauth/token",
     usePkce: false,
   };
@@ -146,6 +147,24 @@ export function getCanvaOAuthSpec(): ConnectorOAuthProviderSpec | null {
   };
 }
 
+export function getSupabaseOAuthSpec(): ConnectorOAuthProviderSpec | null {
+  const clientId = process.env.SUPABASE_OAUTH_CLIENT_ID?.trim();
+  const clientSecret = process.env.SUPABASE_OAUTH_CLIENT_SECRET?.trim();
+  if (!(clientId && clientSecret)) {
+    return null;
+  }
+  return {
+    allowedHosts: ["api.supabase.com"],
+    authorizeUrl: "https://api.supabase.com/v1/oauth/authorize",
+    clientId,
+    clientSecret,
+    id: "supabase",
+    tokenAuthMethod: "basic",
+    tokenUrl: "https://api.supabase.com/v1/oauth/token",
+    usePkce: true,
+  };
+}
+
 export function getConnectorOAuthSpec(
   provider: string
 ): ConnectorOAuthProviderSpec | null {
@@ -160,6 +179,8 @@ export function getConnectorOAuthSpec(
       return getGoogleOAuthSpec();
     case "notion":
       return getNotionOAuthSpec();
+    case "supabase":
+      return getSupabaseOAuthSpec();
     case "vercel":
       return getVercelOAuthSpec();
     case "github":
@@ -181,6 +202,7 @@ export function getConnectorRefreshConfig(
     clientId: spec.clientId,
     clientSecret: spec.clientSecret,
     tokenAuthMethod: spec.tokenAuthMethod,
+    tokenBodyFormat: spec.tokenBodyFormat,
     tokenUrl: spec.tokenUrl,
   };
 }

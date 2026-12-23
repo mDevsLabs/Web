@@ -393,7 +393,7 @@ function lookupTierDef(monthKey: string, tierNum: number, providedTiers?: unknow
     const found = (providedTiers as PassTierDef[]).find((t) => t && t.tier === tierNum);
     if (found) return found;
   }
-  const catalog = buildMonthlyPassTiers(monthKey);
+  const catalog = buildLocalMonthlyPassTiers(monthKey);
   return catalog.find((t) => t.tier === tierNum);
 }
 

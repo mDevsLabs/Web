@@ -1,5 +1,5 @@
 import { createMemo, createSignal } from "solid-js"
-import { useConfig, useNewDesigns } from "../config"
+import { copyMode, useConfig, useNewDesigns } from "../config"
 import { useRichMedia } from "../config/flag"
 import { useThemes } from "../context/theme"
 import { useDialog, type DialogContext } from "../ui/dialog"
@@ -391,10 +391,10 @@ export const settings: Setting[] = [
     category: "Terminal",
     path: ["terminal", "copy"],
     description: "Copier automatiquement le texte sélectionné",
-    default: process.platform === "win32" ? "manual" : "select",
-    values: ["manual", "select"],
-    labels: ["manuelle", "automatique"],
-    keywords: ["selection", "clipboard"],
+    default: copyMode({}),
+    values: ["manual", "select", "primary", "both"],
+    labels: ["manuelle", "automatique", "primaire", "les deux"],
+    keywords: ["selection", "clipboard", "primary selection", "middle click"],
   },
   {
     title: "Outils développeur",

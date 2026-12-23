@@ -191,7 +191,7 @@ export function nearBoxes<T extends Box>(boxes: T[], p: Vec2, r = 1, out?: T[]):
 /** Fusionne des boîtes statiques filtrées par le cache avec des boîtes mobiles sans invalider la WeakMap. */
 export function combineCollisionBoxes(
   staticBoxes: Box[],
-  dynamicBoxes: Box[],
+  dynamicBoxes: readonly Box[],
   center: Vec2,
   radius = 6,
   out?: Box[]

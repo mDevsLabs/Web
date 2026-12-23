@@ -4,7 +4,7 @@ import { NodeServices } from "@effect/platform-node"
 import { Service } from "@mdevs/mai-client/effect/service"
 import { LayerNode } from "@mdevs/mai-util/effect/layer-node"
 import { Global } from "@mdevs/mai-util/global"
-import { MAI_CODE_ARTIFACT, MAI_CODE_CHANNEL, MAI_CODE_VERSION } from "./version"
+import { MAI_CODE_ARTIFACT, MAI_CODE_CHANNEL, MAI_CODE_LOCAL, MAI_CODE_VERSION } from "./version"
 import { AppProcess } from "@mdevs/mai-util/process"
 import { randomBytes, randomUUID } from "node:crypto"
 import { Effect, Option, Redacted, Schema } from "effect"
@@ -77,6 +77,10 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
       // Older Desktop builds launch the service without its saved environment. This covers variables read at runtime;
       // startup-only ones such as NODE_EXTRA_CA_CERTS must already be in the spawn environment.
       Object.assign(process.env, ServiceConfig.processEnv(config.env))
+      if (!MAI_CODE_LOCAL) {
+        process.env.MAI_CODE_CHANNEL = MAI_CODE_CHANNEL
+        process.env.MAI_CODE_LOCAL = "0"
+      }
       // Keep a package-manager or curl install replaceable while the service runs; Desktop updates its own copy.
       if (options.mode === "service" && process.platform === "win32" && RetainedImage.installed(global.home))
         yield* RetainedImage.retain(global.cache, "service")

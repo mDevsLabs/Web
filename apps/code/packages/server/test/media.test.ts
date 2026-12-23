@@ -76,7 +76,7 @@ const serve = (database: string, mediaBlob: boolean) =>
 const client = (handler: (request: Request) => Promise<Response>, capabilities?: string) =>
   MaiCode.make({
     baseUrl: "http://mai.local",
-    ...(capabilities === undefined ? {} : { headers: { "X-MaiCode-Capabilities": capabilities } }),
+    ...(capabilities === undefined ? {} : { headers: { "x-mai-capabilities": capabilities } }),
     fetch: Object.assign((input: string | URL | Request, init?: RequestInit) => handler(new Request(input, init)), {
       preconnect: fetch.preconnect,
     }),

@@ -1,11 +1,13 @@
 # Budget de ressources — Vercel Fluid Active CPU & Neon
 
 > [!IMPORTANT]
-> **Mise à jour du 5 décembre 2026** : le planificateur `cron-master.yml`
-> (toutes les 15 min) et les workflows `cron-*.yml` ont été **supprimés** ;
-> aucun ordonnanceur automatique ne réveille Neon. Les sections ci-dessous qui
-> décrivent un CRON « toutes les 5/15/30 min » (§ 5 N5, § 10, etc.) sont
-> **périmées** et ne reflètent plus l'état du dépôt. Les leviers CU restent
+> **Mise à jour du 23 décembre 2026** : `cron-master.yml` (toutes les 15 min) a
+> été **supprimé**. Un seul planificateur périodique réveille Neon :
+> `.github/workflows/cron-hourly.yml`, **une fois par heure**, qui regroupe tous
+> les ticks dans `/api/cron/hourly` (≈ 15 CU-h/mois, valeur **estimée**). Les
+> échéances exactes passent par QStash (`CRON_EVENT_DRIVEN=on`). Les sections
+> ci-dessous qui décrivent un CRON « toutes les 5/15/30 min » (§ 3.2, § 4 N5,
+> § 10, etc.) sont un **historique** et ne reflètent plus l'état du dépôt. Les leviers CU restent
 > valables : ils portent désormais sur le **polling client** (cadence unifiée
 > à 15 min, `revalidateOnFocus` coupé globalement via `SWRProvider`), le cache
 > de session (15 min) et les optimisations SQL (index + N+1).
@@ -312,8 +314,10 @@ des pics qui faussent une mesure courte.
 - **Ne pas contourner `withPooler()` ni le middleware de maintenance Edge/Redis** :
   `proxy.ts` doit rester exempté sur `/api/cron/*`, `/api/app-version`, `/api/health`
   et BotID, et lire `getMaintenanceState()` (Edge Config → Redis → Postgres).
-- **Ne pas appeler `cron.ts` ni de CRON périodique** : utiliser l'ordonnancement
-  événementiel QStash (`CRON_EVENT_DRIVEN=on`, `lib/cron/schedule.ts`).
+- **Ne pas ajouter de second CRON périodique ni augmenter la cadence** de
+  `cron-hourly.yml` : un nouveau tick rejoint `CRON_TICKS` (`lib/cron/ticks.ts`),
+  et une échéance exacte passe par QStash (`CRON_EVENT_DRIVEN=on`,
+  `lib/cron/schedule.ts`).
 - **Utiliser `getHttpDb()` / `getHttpSql()`** pour les lectures serverless isolées
   sans transaction, et le cache Next `"use cache"` (`models`, `changelog`, `plugins`)
   plutôt que des lectures Postgres/disque répétées.

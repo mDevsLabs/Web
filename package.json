@@ -39,7 +39,8 @@
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:unit": "vitest run",
     "typecheck": "tsc --noEmit",
-    "typecheck:code": "pnpm --dir apps/code run typecheck"
+    "typecheck:code": "pnpm --dir apps/code run typecheck",
+    "verify": "node scripts/verify.mjs"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json,jsonc,css}": "node node_modules/@biomejs/biome/bin/biome check --write --files-ignore-unknown=true"

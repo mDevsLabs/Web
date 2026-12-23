@@ -11,6 +11,7 @@ import {
   revokeCliDevice,
   updateCliDeviceSettings,
 } from "@/lib/code/device-registry";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const patchSchema = z.object({
   availabilityMode: z.enum(["background_service", "cli_open_only"]).optional(),
@@ -47,6 +48,12 @@ export async function PATCH(
   const auth = await requireCodeOrWebUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+  if (auth.surface === "web") {
+    const crossOrigin = refuserMutationCrossOrigin(request);
+    if (crossOrigin) {
+      return crossOrigin;
+    }
   }
   const { id } = await context.params;
 
@@ -91,6 +98,12 @@ export async function DELETE(
   const auth = await requireCodeOrWebUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+  if (auth.surface === "web") {
+    const crossOrigin = refuserMutationCrossOrigin(request);
+    if (crossOrigin) {
+      return crossOrigin;
+    }
   }
   const { id } = await context.params;
 

@@ -159,11 +159,14 @@ async function resolveDiscordIdentity(
 function parseNotionUserRecord(
   userRecord: Record<string, unknown> | null
 ): ResolvedAuthOAuthIdentity | null {
-  const id = cleanString(userRecord?.id);
+  if (!userRecord || userRecord.type === "bot") {
+    return null;
+  }
+  const id = cleanString(userRecord.id);
   if (!id) {
     return null;
   }
-  const person = asRecord(userRecord?.person);
+  const person = asRecord(userRecord.person);
   const email = normalizeEmail(person?.email);
   // Fail-closed : sans booléen explicite `email_verified === true`, on ne
   // procède à aucune liaison automatique par e-mail.
@@ -171,7 +174,7 @@ function parseNotionUserRecord(
   return {
     email,
     emailVerified,
-    label: cleanString(userRecord?.name) ?? email ?? "Compte Notion",
+    label: cleanString(userRecord.name) ?? email ?? "Compte Notion",
     providerAccountId: id,
   };
 }
@@ -183,16 +186,22 @@ async function resolveNotionIdentity(
   const owner = asRecord(rawPayload.owner);
   const ownerUser = asRecord(owner?.user);
   const fromToken = parseNotionUserRecord(ownerUser);
-  if (fromToken?.email && fromToken.emailVerified) {
+  if (fromToken?.email) {
     return fromToken;
   }
 
+  // `/v1/users/me` retourne un objet `bot` dont le propriétaire personne vit
+  // sous `bot.owner.user` : ne jamais lier le `bot_id` comme identité compte.
   const me = asRecord(
     await fetchJsonBearer("https://api.notion.com/v1/users/me", accessToken, {
       "Notion-Version": NOTION_API_VERSION,
     })
   );
-  const fromMe = parseNotionUserRecord(me);
+  const botObj = asRecord(me?.bot);
+  const botOwner = asRecord(botObj?.owner);
+  const botOwnerUser = asRecord(botOwner?.user);
+  const fromMe =
+    parseNotionUserRecord(botOwnerUser) ?? parseNotionUserRecord(me);
   if (fromMe?.email) {
     return fromMe;
   }

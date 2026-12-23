@@ -8,7 +8,6 @@ import {
   buildFallbackMcpTemplatesSnapshot,
   buildFallbackPluginsSnapshot,
   buildFallbackSkillsSnapshot,
-  buildMaiWebAuthHeaders,
   deleteMaiPersonalSkill,
   fetchMaiMcpTemplates,
   fetchMaiPlugins,
@@ -21,11 +20,15 @@ import {
   invalidateMaiSyncCache,
   getLocalDevicePublicIdentity,
   isMaiCodeLocalDevEnv,
+  matchCurrentLocalDevice,
   mergeSkillsSnapshotWithLocal,
   readLocalInstalledSkillTemplates,
   readSessionTokenFromHandoff,
+  readStoredLocalDeviceState,
+  registerLocalDeviceWithServer,
   removeLocalSkillTemplate,
   sanitizeThirdPartyProviderEnv,
+  sendLocalDeviceHeartbeat,
   uninstallMaiMcpTemplate,
   uninstallMaiPlugin,
   uninstallMaiSkillTemplate,
@@ -34,7 +37,9 @@ import {
   updateMaiPersonalSkill,
   updateMaiPlugin,
   updateMaiSkillTemplate,
+  writeStoredLocalDeviceState,
 } from "@mdevs/mai-auth"
+import { canonicalizePath, isBlockedSensitiveLocalPath } from "@mdevs/mai-util/security/path-confinement"
 import { LocationServiceMap } from "@mdevs/mai-core/location-service-map"
 import { Context, Effect, Option } from "effect"
 import { spawnSync } from "node:child_process"
@@ -189,7 +194,7 @@ export const layer = HttpRouter.use((router) =>
       run: (
         client: MaiAuthClient,
         body: Record<string, unknown>,
-      ) => Effect.Effect<HttpServerResponse.HttpServerResponse>,
+      ) => Effect.Effect<HttpServerResponse.HttpServerResponse, never, HttpServerRequest.HttpServerRequest>,
     ) =>
       Effect.gen(function* () {
         const denied = yield* checkAuth(auth)
@@ -212,7 +217,11 @@ export const layer = HttpRouter.use((router) =>
         )
       })
 
-    const guardedGet = (run: (client: MaiAuthClient) => Effect.Effect<HttpServerResponse.HttpServerResponse>) =>
+    const guardedGet = (
+      run: (
+        client: MaiAuthClient,
+      ) => Effect.Effect<HttpServerResponse.HttpServerResponse, never, HttpServerRequest.HttpServerRequest>,
+    ) =>
       Effect.gen(function* () {
         const denied = yield* checkAuth(auth)
         if (denied) return denied
@@ -254,7 +263,16 @@ export const layer = HttpRouter.use((router) =>
       if (!result.ok || result.status !== "authenticated") return Effect.void
       const token = activeTokenForClient(client)
       if (!token) return reloadSyncedCatalog
-      return refreshAndReloadSyncedCatalog(token, { apiBase: client.baseUrl, fetchImpl: client.fetcher })
+      return Effect.gen(function* () {
+        yield* Effect.tryPromise(() =>
+          registerLocalDeviceWithServer({
+            apiBase: client.baseUrl,
+            fetchImpl: client.fetcher,
+            token,
+          }),
+        ).pipe(Effect.catchCause(() => Effect.void))
+        yield* refreshAndReloadSyncedCatalog(token, { apiBase: client.baseUrl, fetchImpl: client.fetcher })
+      })
     }
 
     const proxyMaiExtension = <T extends object>(options: {
@@ -865,6 +883,7 @@ export const layer = HttpRouter.use((router) =>
               {
                 ok: false,
                 code: "auth_required",
+                currentDeviceId: null,
                 currentFingerprint: identity.fingerprint,
                 hostname: os.hostname(),
                 devices: [],
@@ -874,15 +893,57 @@ export const layer = HttpRouter.use((router) =>
               { status: 401 },
             )
           }
-          const res = await client.fetcher(`${client.baseUrl}/devices`, {
-            headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
-            signal: AbortSignal.timeout(12_000),
-          })
-          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+          const fetchList = async () => {
+            const res = await client.fetcher(`${client.baseUrl}/devices`, {
+              headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+              signal: AbortSignal.timeout(12_000),
+            })
+            const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+            return { payload, res }
+          }
+
+          let { payload, res } = await fetchList()
+          const stored = readStoredLocalDeviceState()
+          const storedDeviceId = stored && stored.apiBase === client.baseUrl ? stored.deviceId : undefined
+          const rawDevices = Array.isArray(payload.devices)
+            ? (payload.devices as Array<{ id: string; name: string; fingerprintShort?: string; fingerprint?: string }>)
+            : []
+          let current = matchCurrentLocalDevice(rawDevices, identity.fingerprint, storedDeviceId)
+
+          if (res.ok && !current) {
+            const reg = await registerLocalDeviceWithServer({
+              apiBase: client.baseUrl,
+              fetchImpl: client.fetcher,
+              token,
+            })
+            if (reg.ok) {
+              const refreshed = await fetchList()
+              res = refreshed.res
+              payload = refreshed.payload
+              const refreshedDevices = Array.isArray(payload.devices)
+                ? (payload.devices as Array<{
+                    id: string
+                    name: string
+                    fingerprintShort?: string
+                    fingerprint?: string
+                  }>)
+                : []
+              current = matchCurrentLocalDevice(refreshedDevices, identity.fingerprint, reg.device.id)
+            }
+          } else if (res.ok && current) {
+            void sendLocalDeviceHeartbeat({
+              apiBase: client.baseUrl,
+              fetchImpl: client.fetcher,
+              status: "cli_open_only",
+              token,
+            }).catch(() => undefined)
+          }
+
           return HttpServerResponse.jsonUnsafe(
             {
               ok: res.ok,
               ...payload,
+              currentDeviceId: current?.id ?? null,
               currentFingerprint: identity.fingerprint,
               hostname: os.hostname(),
             },
@@ -899,6 +960,148 @@ export const layer = HttpRouter.use((router) =>
                 },
                 { status: 502 },
               ),
+            ),
+          ),
+        ),
+      ),
+    )
+
+    yield* router.add(
+      "POST",
+      "/mai-auth/devices/register",
+      guarded((client) =>
+        Effect.tryPromise(async () => {
+          const token = activeTokenForClient(client)
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Connexion mAI requise pour enregistrer cet appareil." },
+              { status: 401 },
+            )
+          }
+          const result = await registerLocalDeviceWithServer({
+            apiBase: client.baseUrl,
+            fetchImpl: client.fetcher,
+            token,
+          })
+          if (!result.ok) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, code: result.code, message: result.message },
+              { status: result.status },
+            )
+          }
+          return HttpServerResponse.jsonUnsafe(
+            { ok: true, device: result.device, reassociated: result.reassociated },
+            { status: 201 },
+          )
+        }).pipe(
+          Effect.catch((error) =>
+            Effect.succeed(
+              HttpServerResponse.jsonUnsafe(
+                {
+                  ok: false,
+                  message: error instanceof Error ? error.message : "Impossible d'enregistrer cet appareil.",
+                },
+                { status: 502 },
+              ),
+            ),
+          ),
+        ),
+      ),
+    )
+
+    const parseUpstreamDeviceResponse = async (
+      res: Response,
+      apiBase: string,
+      fallbackError: string,
+    ): Promise<Record<string, unknown>> => {
+      const contentType = res.headers.get("content-type") ?? ""
+      const rawText = await res.text().catch(() => "")
+      const trimmed = rawText.trim()
+      const isHtml = contentType.includes("text/html") || trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html")
+      if (trimmed) {
+        try {
+          const parsed = JSON.parse(trimmed) as unknown
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            return parsed as Record<string, unknown>
+          }
+        } catch {
+          if (isHtml) {
+            return {
+              message: `L'API mAI (${apiBase}) a renvoyé une page HTML au lieu de JSON (HTTP ${res.status}). Vérifiez l'URL active ou la protection preview Vercel.`,
+            }
+          }
+        }
+      }
+      if (!res.ok) {
+        return { message: `${fallbackError} (HTTP ${res.status}).` }
+      }
+      return {}
+    }
+
+    const handleApprovePendingRoot = guarded((client, body) =>
+      Effect.tryPromise(async () => {
+        const token = activeTokenForClient(client)
+        if (!token) {
+          return HttpServerResponse.jsonUnsafe(
+            { ok: false, message: "Connexion mAI requise pour valider ce dossier." },
+            { status: 401 },
+          )
+        }
+        const deviceId = readString(body, "deviceId").trim()
+        const rootId = readString(body, "rootId").trim()
+        const targetPath = readString(body, "path").trim()
+        if (!deviceId || (!rootId && !targetPath)) {
+          return HttpServerResponse.jsonUnsafe(
+            { ok: false, message: "Identifiant d'appareil et de racine requis." },
+            { status: 400 },
+          )
+        }
+        let canonicalTarget: string | undefined
+        if (targetPath) {
+          canonicalTarget = canonicalizePath(path.resolve(targetPath))
+          if (isBlockedSensitiveLocalPath(canonicalTarget)) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Ce dossier appartient à la liste d'interdiction de sécurité (CLI-D28)." },
+              { status: 403 },
+            )
+          }
+          if (!fs.existsSync(canonicalTarget) || !fs.statSync(canonicalTarget).isDirectory()) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: `Le dossier « ${canonicalTarget} » n'existe pas sur cet appareil.` },
+              { status: 400 },
+            )
+          }
+        }
+        const endpoint = `${client.baseUrl}/devices/${encodeURIComponent(deviceId)}/roots`
+        const res = rootId
+          ? await client.fetcher(endpoint, {
+              method: "PATCH",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({ rootId }),
+              signal: AbortSignal.timeout(15_000),
+            })
+          : await client.fetcher(endpoint, {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({ path: canonicalTarget ?? targetPath, validatedLocally: true }),
+              signal: AbortSignal.timeout(15_000),
+            })
+        const payload = await parseUpstreamDeviceResponse(res, client.baseUrl, "Impossible de valider ce dossier")
+        return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
+      }).pipe(
+        Effect.catch((error) =>
+          Effect.succeed(
+            HttpServerResponse.jsonUnsafe(
+              { ok: false, message: error instanceof Error ? error.message : "Impossible de valider cette racine." },
+              { status: 502 },
             ),
           ),
         ),
@@ -925,6 +1128,19 @@ export const layer = HttpRouter.use((router) =>
               { status: 400 },
             )
           }
+          const canonical = canonicalizePath(path.resolve(targetPath))
+          if (isBlockedSensitiveLocalPath(canonical)) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Ce dossier appartient à la liste d'interdiction de sécurité (CLI-D28)." },
+              { status: 403 },
+            )
+          }
+          if (!fs.existsSync(canonical) || !fs.statSync(canonical).isDirectory()) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: `Le dossier « ${canonical} » n'existe pas sur cet appareil.` },
+              { status: 400 },
+            )
+          }
           const res = await client.fetcher(`${client.baseUrl}/devices/${encodeURIComponent(deviceId)}/roots`, {
             method: "POST",
             headers: {
@@ -932,10 +1148,10 @@ export const layer = HttpRouter.use((router) =>
               "Content-Type": "application/json",
               Accept: "application/json",
             },
-            body: JSON.stringify({ path: targetPath, validatedLocally: true }),
-            signal: AbortSignal.timeout(12_000),
+            body: JSON.stringify({ path: canonical, validatedLocally: true }),
+            signal: AbortSignal.timeout(15_000),
           })
-          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
+          const payload = await parseUpstreamDeviceResponse(res, client.baseUrl, "Impossible d'autoriser ce dossier")
           return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
         }).pipe(
           Effect.catch((error) =>
@@ -947,6 +1163,140 @@ export const layer = HttpRouter.use((router) =>
             ),
           ),
         ),
+      ),
+    )
+
+    yield* router.add("PATCH", "/mai-auth/devices/roots", handleApprovePendingRoot)
+    yield* router.add("POST", "/mai-auth/devices/roots/approve", handleApprovePendingRoot)
+
+    yield* router.add(
+      "PATCH",
+      "/mai-auth/devices/:id",
+      guarded((client, body) =>
+        Effect.gen(function* () {
+          const request = yield* HttpServerRequest.HttpServerRequest
+          const token = activeTokenForClient(client)
+          if (!token) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Connexion mAI requise pour modifier cet appareil." },
+              { status: 401 },
+            )
+          }
+          const deviceId = decodePathParam(request.url, "/mai-auth/devices/")
+          const name = readString(body, "name").trim()
+          const availabilityMode = readString(body, "availabilityMode").trim()
+          const patchBody: Record<string, string> = {}
+          if (name) patchBody.name = name.slice(0, 80)
+          if (availabilityMode === "background_service" || availabilityMode === "cli_open_only") {
+            patchBody.availabilityMode = availabilityMode
+          }
+          if (Object.keys(patchBody).length === 0) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Nouveau nom ou mode de disponibilité requis." },
+              { status: 400 },
+            )
+          }
+          return yield* Effect.tryPromise(async () => {
+            const res = await client.fetcher(`${client.baseUrl}/devices/${encodeURIComponent(deviceId)}`, {
+              method: "PATCH",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(patchBody),
+              signal: AbortSignal.timeout(15_000),
+            })
+            const payload = await parseUpstreamDeviceResponse(
+              res,
+              client.baseUrl,
+              "Impossible de modifier cet appareil",
+            )
+            if (res.ok && patchBody.name) {
+              const stored = readStoredLocalDeviceState()
+              if (stored && stored.deviceId === deviceId) {
+                writeStoredLocalDeviceState({ ...stored, name: patchBody.name })
+              }
+            }
+            return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
+          }).pipe(
+            Effect.catch((error) =>
+              Effect.succeed(
+                HttpServerResponse.jsonUnsafe(
+                  {
+                    ok: false,
+                    message: error instanceof Error ? error.message : "Impossible de modifier cet appareil.",
+                  },
+                  { status: 502 },
+                ),
+              ),
+            ),
+          )
+        }),
+      ),
+    )
+
+    yield* router.add(
+      "GET",
+      "/mai-auth/fs/directories",
+      guardedGet(() =>
+        Effect.gen(function* () {
+          const request = yield* HttpServerRequest.HttpServerRequest
+          const url = new URL(request.url, "http://mai.local")
+          const requestedBase = url.searchParams.get("base")?.trim()
+          const query = (url.searchParams.get("q") ?? "").trim().toLowerCase()
+
+          const rawBase = requestedBase ? path.resolve(requestedBase) : os.homedir()
+          let baseDir: string
+          try {
+            baseDir = canonicalizePath(rawBase)
+          } catch {
+            return HttpServerResponse.jsonUnsafe({ ok: false, message: "Dossier de départ invalide." }, { status: 400 })
+          }
+          if (isBlockedSensitiveLocalPath(baseDir) || !fs.existsSync(baseDir) || !fs.statSync(baseDir).isDirectory()) {
+            return HttpServerResponse.jsonUnsafe(
+              { ok: false, message: "Ce dossier n'est pas accessible ou est protégé par sécurité." },
+              { status: 403 },
+            )
+          }
+
+          let rawEntries: fs.Dirent[] = []
+          try {
+            rawEntries = fs.readdirSync(baseDir, { withFileTypes: true })
+          } catch {
+            rawEntries = []
+          }
+
+          const directories: Array<{ name: string; path: string }> = []
+          for (const entry of rawEntries) {
+            if (!entry.isDirectory()) continue
+            if (entry.name.startsWith(".")) continue
+            if (query && !entry.name.toLowerCase().includes(query)) continue
+            const candidate = path.join(baseDir, entry.name)
+            let canonical: string
+            try {
+              canonical = canonicalizePath(candidate)
+            } catch {
+              continue
+            }
+            if (isBlockedSensitiveLocalPath(canonical)) continue
+            directories.push({ name: entry.name, path: canonical })
+          }
+          directories.sort((a, b) => a.name.localeCompare(b.name, "fr"))
+          const truncated = directories.length > 100
+          const parentDir = path.dirname(baseDir)
+          const parent =
+            parentDir !== baseDir && !isBlockedSensitiveLocalPath(parentDir) ? canonicalizePath(parentDir) : null
+
+          return HttpServerResponse.jsonUnsafe({
+            ok: true,
+            base: baseDir,
+            home: canonicalizePath(os.homedir()),
+            parent,
+            truncated,
+            directories: directories.slice(0, 100),
+          })
+        }),
       ),
     )
 
@@ -982,79 +1332,6 @@ export const layer = HttpRouter.use((router) =>
                   message:
                     error instanceof Error ? error.message : "Impossible de récupérer les conversations synchronisées.",
                 },
-                { status: 502 },
-              ),
-            ),
-          ),
-        ),
-      ),
-    )
-
-    yield* router.add(
-      "GET",
-      "/mai-auth/may/thread",
-      guardedGet((client) =>
-        Effect.tryPromise(async () => {
-          const token = activeTokenForClient(client)
-          if (!token) {
-            return HttpServerResponse.jsonUnsafe(
-              { ok: false, code: "auth_required", message: "Connectez-vous à votre compte mAI pour accéder à May." },
-              { status: 401 },
-            )
-          }
-          const webOrigin = client.baseUrl.replace(/\/api\/code\/?$/, "")
-          const res = await client.fetcher(`${webOrigin}/api/may/thread?limit=20`, {
-            headers: buildMaiWebAuthHeaders(token, { Accept: "application/json" }),
-            signal: AbortSignal.timeout(12_000),
-          })
-          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
-          return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
-        }).pipe(
-          Effect.catch((error) =>
-            Effect.succeed(
-              HttpServerResponse.jsonUnsafe(
-                { ok: false, message: error instanceof Error ? error.message : "Impossible de charger le fil May." },
-                { status: 502 },
-              ),
-            ),
-          ),
-        ),
-      ),
-    )
-
-    yield* router.add(
-      "POST",
-      "/mai-auth/may/messages",
-      guarded((client, body) =>
-        Effect.tryPromise(async () => {
-          const token = activeTokenForClient(client)
-          if (!token) {
-            return HttpServerResponse.jsonUnsafe(
-              { ok: false, code: "auth_required", message: "Connectez-vous à votre compte mAI pour écrire à May." },
-              { status: 401 },
-            )
-          }
-          const text = readString(body, "text").trim()
-          if (!text) {
-            return HttpServerResponse.jsonUnsafe({ ok: false, message: "Message vide." }, { status: 400 })
-          }
-          const webOrigin = client.baseUrl.replace(/\/api\/code\/?$/, "")
-          const res = await client.fetcher(`${webOrigin}/api/may/messages`, {
-            method: "POST",
-            headers: buildMaiWebAuthHeaders(token, {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            }),
-            body: JSON.stringify({ text }),
-            signal: AbortSignal.timeout(30_000),
-          })
-          const payload = (await res.json().catch(() => ({}))) as Record<string, unknown>
-          return HttpServerResponse.jsonUnsafe({ ok: res.ok, ...payload }, { status: res.ok ? 200 : res.status })
-        }).pipe(
-          Effect.catch((error) =>
-            Effect.succeed(
-              HttpServerResponse.jsonUnsafe(
-                { ok: false, message: error instanceof Error ? error.message : "Échec de l'envoi à May." },
                 { status: 502 },
               ),
             ),

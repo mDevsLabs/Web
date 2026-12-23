@@ -338,7 +338,7 @@ export async function approveBrowserLoginChallenge(params: {
     username: params.username,
   });
 
-  await db
+  const updated = await db
     .update(cliBrowserLoginChallenge)
     .set({
       approvedAt: now,
@@ -346,7 +346,21 @@ export async function approveBrowserLoginChallenge(params: {
       issuedTokenEncrypted: encryptTunnelSecret(payload),
       status: "approved",
     })
-    .where(eq(cliBrowserLoginChallenge.id, challenge.id));
+    .where(
+      and(
+        eq(cliBrowserLoginChallenge.id, challenge.id),
+        eq(cliBrowserLoginChallenge.status, "pending"),
+        gt(cliBrowserLoginChallenge.expiresAt, now)
+      )
+    )
+    .returning({ id: cliBrowserLoginChallenge.id });
+
+  if (updated.length === 0) {
+    return {
+      message: "Code de connexion CLI déjà utilisé ou expiré.",
+      ok: false,
+    };
+  }
 
   return { ok: true };
 }
@@ -387,16 +401,38 @@ export async function pollBrowserLoginChallenge(pollCode: string): Promise<
     return { status: "pending" };
   }
 
-  const decrypted = decryptTunnelSecret(challenge.issuedTokenEncrypted);
-  await db
+  // Consommation atomique (anti-TOCTOU) : un seul poll concurrent peut
+  // transitionner `approved` -> `consumed` et récupérer le jeton émis.
+  const consumed = await db
     .update(cliBrowserLoginChallenge)
     .set({
       consumedAt: now,
-      issuedTokenEncrypted: null,
       status: "consumed",
     })
-    .where(eq(cliBrowserLoginChallenge.id, challenge.id));
+    .where(
+      and(
+        eq(cliBrowserLoginChallenge.id, challenge.id),
+        eq(cliBrowserLoginChallenge.status, "approved"),
+        gt(cliBrowserLoginChallenge.expiresAt, now)
+      )
+    )
+    .returning({
+      issuedTokenEncrypted: cliBrowserLoginChallenge.issuedTokenEncrypted,
+    });
 
+  const won = consumed[0];
+  if (!won?.issuedTokenEncrypted) {
+    return { status: "expired" };
+  }
+
+  // Efface immédiatement le texte chiffré résiduel après lecture gagnante.
+  await db
+    .update(cliBrowserLoginChallenge)
+    .set({ issuedTokenEncrypted: null })
+    .where(eq(cliBrowserLoginChallenge.id, challenge.id))
+    .catch(() => undefined);
+
+  const decrypted = decryptTunnelSecret(won.issuedTokenEncrypted);
   if (!decrypted) {
     return { status: "expired" };
   }

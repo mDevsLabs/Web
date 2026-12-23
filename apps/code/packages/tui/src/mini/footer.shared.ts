@@ -116,8 +116,9 @@ export function eventPatch(next: FooterEvent): FooterPatch | undefined {
   return undefined
 }
 
+// Une commande `!` exécutée par l'utilisateur (`commit.shell`) n'est pas un appel d'outil du modèle : la masquer l'exclurait à tort.
 export function toolTranscript(commit: StreamCommit) {
-  return commit.kind === "tool" || commit.partID?.startsWith("skill:")
+  return (commit.kind === "tool" && !commit.shell) || commit.partID?.startsWith("skill:")
 }
 
 /** @internal Exported for queue identity regression tests. */

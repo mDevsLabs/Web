@@ -16,11 +16,11 @@ import { revokeCliDeviceSessions } from "@/lib/code/cli-session-service";
 import { computePublicKeyFingerprint } from "@/lib/code/device-signature";
 import { validateApprovedRootCandidateLexical } from "@/lib/code/path-policy-pure";
 import {
+  assertSafeTunnelOrigin,
   decryptTunnelSecret,
   encryptTunnelSecret,
   isTunnelVaultConfigured,
   redactTunnelArtifacts,
-  validateTunnelUrl,
 } from "@/lib/code/tunnel-vault";
 import { dbReady } from "@/lib/db/queries/connection";
 import {
@@ -177,7 +177,7 @@ export type RegisterDeviceResult =
     }
   | {
       ok: false;
-      code: "device_limit_reached";
+      code: "device_limit_reached" | "device_owned_by_other_account";
       limit: number;
       activeCount: number;
       message: string;
@@ -220,7 +220,7 @@ export async function registerOrUpdateCliDevice(params: {
     arch: params.arch ?? "x64",
     cpuCount: params.cpuCount,
     maxConcurrentRuns,
-    modes: ["agent", "plan", "chat", "may"],
+    modes: ["agent", "plan", "chat"],
     serviceSupported: true,
     totalRamMb: params.totalRamMb,
   };
@@ -261,6 +261,26 @@ export async function registerOrUpdateCliDevice(params: {
     };
   }
 
+  // Sécurité : ne jamais révoquer ni transférer un appareil actif appartenant
+  // à un autre compte sur la seule présentation d'une clé publique non signée.
+  if (existing && existing.userId !== params.userId && !existing.revokedAt) {
+    await recordCliRemoteAudit({
+      action: "device.register:cross_account_blocked",
+      deviceId: existing.id,
+      result: "denied",
+      surface: "cli",
+      userId: params.userId,
+    });
+    return {
+      activeCount: activeDevices.length,
+      code: "device_owned_by_other_account",
+      limit: MAX_DEVICES_PER_ACCOUNT,
+      message:
+        "Cet appareil est déjà actif sur un autre compte mAI. Révoquez-le d'abord depuis le compte précédent avant de le rattacher ici.",
+      ok: false,
+    };
+  }
+
   let relaySecretPlain: string | undefined;
   let relaySecretEncrypted: string | null | undefined;
   let tunnelUrlEncrypted: string | null | undefined;
@@ -276,7 +296,7 @@ export async function registerOrUpdateCliDevice(params: {
       relaySecretEncrypted = encryptTunnelSecret(relaySecretPlain);
     }
     if (params.tunnelUrl) {
-      const validOrigin = validateTunnelUrl(params.tunnelUrl);
+      const validOrigin = await assertSafeTunnelOrigin(params.tunnelUrl);
       tunnelUrlEncrypted = encryptTunnelSecret(validOrigin);
     }
   }
@@ -522,7 +542,7 @@ export async function recordDeviceHeartbeat(params: {
     isTunnelVaultConfigured()
   ) {
     tunnelUrlEncrypted = encryptTunnelSecret(
-      validateTunnelUrl(params.tunnelUrl)
+      await assertSafeTunnelOrigin(params.tunnelUrl)
     );
   }
 
@@ -764,7 +784,8 @@ export async function approvePendingRootOnDevice(params: {
       and(
         eq(cliDeviceRoot.id, params.rootId),
         eq(cliDeviceRoot.deviceId, params.deviceId),
-        eq(cliDeviceRoot.userId, params.userId)
+        eq(cliDeviceRoot.userId, params.userId),
+        eq(cliDeviceRoot.status, "pending_device_approval")
       )
     )
     .returning();

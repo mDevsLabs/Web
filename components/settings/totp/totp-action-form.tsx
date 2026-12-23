@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2Icon } from "@mdevs/icons";
+import { PasswordInput } from "@/components/ui/password-input";
 import { BACKUP_CODE_MAX_INPUT_LENGTH } from "@/lib/auth/totp/recovery-codes";
 
 export type TotpActionMode = "disable" | "regenerate" | "replace";
@@ -53,14 +54,14 @@ export function TotpActionForm({
       </p>
 
       {isRegenerate ? (
-        <input
+        <PasswordInput
           aria-label="Mot de passe actuel"
           autoComplete="current-password"
-          className="field-input text-xs"
+          className="field-input w-full text-xs"
+          native
           onChange={(e) => onProofPasswordChange(e.target.value)}
           placeholder="Mot de passe actuel (obligatoire)"
           required
-          type="password"
           value={proofPassword}
         />
       ) : (
@@ -75,13 +76,13 @@ export function TotpActionForm({
             type="text"
             value={proofCode}
           />
-          <input
+          <PasswordInput
             aria-label="Mot de passe actuel"
             autoComplete="current-password"
-            className="field-input text-xs"
+            className="field-input w-full text-xs"
+            native
             onChange={(e) => onProofPasswordChange(e.target.value)}
             placeholder="Ou mot de passe actuel"
-            type="password"
             value={proofPassword}
           />
         </div>

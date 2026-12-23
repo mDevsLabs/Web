@@ -11,6 +11,7 @@ import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
 import { dbReady } from "@/lib/db/queries/connection";
 import { chat } from "@/lib/db/schema";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const actionSchema = z.object({
   action: z.discriminatedUnion("type", [
@@ -47,6 +48,11 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
+
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();

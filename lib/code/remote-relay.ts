@@ -9,7 +9,10 @@ import {
 } from "@/lib/code/device-registry";
 import { signRelayRequest } from "@/lib/code/device-signature";
 import { isPathConfinedToRootsLexical } from "@/lib/code/path-policy-pure";
-import { redactTunnelArtifacts } from "@/lib/code/tunnel-vault";
+import {
+  assertSafeTunnelOrigin,
+  redactTunnelArtifacts,
+} from "@/lib/code/tunnel-vault";
 
 /**
  * Relais serveur authentifié mAI Web → OpenTunnel → Appareil local (SEC-2, SEC-4).
@@ -156,8 +159,30 @@ export async function relaySignedDeviceRequest<
     timestampMs,
   });
 
+  let safeTunnelOrigin: string;
   try {
-    const response = await fetch(`${owned.tunnelUrl}${params.path}`, {
+    safeTunnelOrigin = await assertSafeTunnelOrigin(owned.tunnelUrl);
+  } catch {
+    await recordCliRemoteAudit({
+      action: `${params.auditAction}:tunnel_ssrf_blocked`,
+      chatId: params.chatId,
+      deviceId: params.deviceId,
+      result: "denied",
+      runId: params.runId,
+      surface: "web",
+      userId: params.userId,
+    });
+    return {
+      code: "tunnel_unavailable",
+      message:
+        "L'adresse du tunnel de cet appareil a été refusée par sécurité.",
+      ok: false,
+      status: 503,
+    };
+  }
+
+  try {
+    const response = await fetch(`${safeTunnelOrigin}${params.path}`, {
       body: params.method === "POST" ? serializedBody : undefined,
       headers: {
         Accept: "application/json",
@@ -167,8 +192,28 @@ export async function relaySignedDeviceRequest<
         ...signed.headers,
       },
       method: params.method,
+      redirect: "manual",
       signal: AbortSignal.timeout(params.timeoutMs ?? 20_000),
     });
+
+    if (response.status >= 300 && response.status < 400) {
+      await recordCliRemoteAudit({
+        action: `${params.auditAction}:redirect_blocked`,
+        chatId: params.chatId,
+        deviceId: params.deviceId,
+        metadata: { status: response.status },
+        result: "denied",
+        runId: params.runId,
+        surface: "web",
+        userId: params.userId,
+      });
+      return {
+        code: "tunnel_unavailable",
+        message: "Redirection inattendue refusée sur le tunnel distant.",
+        ok: false,
+        status: 502,
+      };
+    }
 
     const data = (await response.json().catch(() => ({}))) as T;
     await recordCliRemoteAudit({
@@ -275,17 +320,34 @@ export async function openSignedDeviceEventStream(params: {
     timestampMs: Date.now(),
   });
 
+  let safeStreamOrigin: string;
   try {
-    const upstream = await fetch(`${owned.tunnelUrl}${streamPath}`, {
+    safeStreamOrigin = await assertSafeTunnelOrigin(owned.tunnelUrl);
+  } catch {
+    return {
+      code: "tunnel_unavailable",
+      message: "Adresse de tunnel distant refusée par sécurité.",
+      ok: false,
+      status: 503,
+    };
+  }
+
+  try {
+    const upstream = await fetch(`${safeStreamOrigin}${streamPath}`, {
       headers: {
         Accept: "text/event-stream",
         ...(params.lastEventId ? { "Last-Event-ID": params.lastEventId } : {}),
         ...signed.headers,
       },
       method: "GET",
+      redirect: "manual",
       signal: params.signal,
     });
-    if (!upstream.ok || !upstream.body) {
+    if (
+      (upstream.status >= 300 && upstream.status < 400) ||
+      !upstream.ok ||
+      !upstream.body
+    ) {
       return {
         code: "tunnel_unavailable",
         message: "Flux en direct indisponible sur l'appareil.",

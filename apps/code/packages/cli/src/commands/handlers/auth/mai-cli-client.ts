@@ -16,8 +16,11 @@ import {
   getMaiCodeApiBase,
   getMaiCodeApiV1Base,
   readSessionTokenFromHandoff,
+  readStoredLocalDeviceState,
   readStoredMaiSession,
+  registerLocalDeviceWithServer,
   sanitizeThirdPartyProviderEnv,
+  sendLocalDeviceHeartbeat,
   setInMemoryMaiSessionToken,
   validateMaiSessionToken,
   type MaiAuthStepResult,
@@ -26,6 +29,7 @@ import {
 } from "@mdevs/mai-auth"
 import { Effect } from "effect"
 import { prompt, requireInteractive } from "../../../ui/prompt"
+import { MAI_CODE_VERSION } from "../../../version"
 
 export interface ActiveCliSession {
   readonly token: string
@@ -233,8 +237,10 @@ export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(fu
   }
   progress.stop(
     initialStep.status === "verification_required"
-      ? `Code OTP envoyé à ${initialStep.email}.`
-      : "Identifiants vérifiés.",
+      ? `Identifiants vérifiés — Code OTP envoyé par e-mail à ${initialStep.email}.`
+      : initialStep.status === "totp_required"
+        ? "Identifiants vérifiés — Double authentification (2FA TOTP) requise."
+        : "Identifiants vérifiés.",
   )
 
   const completed = yield* completeOtpAndTotp({
@@ -247,6 +253,27 @@ export const runInteractiveCliLogin = Effect.fn("cli.auth.interactive-login")(fu
 
   setInMemoryMaiSessionToken(completed.step.token)
   delete process.env.MAI_SESSION_TOKEN
+
+  const deviceSpinner = spinner()
+  deviceSpinner.start("Enregistrement de cet appareil sur votre compte mAI…")
+  const deviceRegistration = yield* Effect.promise(() =>
+    registerLocalDeviceWithServer({
+      apiBase: client.baseUrl,
+      cliVersion: MAI_CODE_VERSION,
+      fetchImpl: client.fetcher,
+      token: completed.step.token,
+    }),
+  )
+  if (deviceRegistration.ok) {
+    deviceSpinner.stop(
+      deviceRegistration.reassociated
+        ? `Appareil synchronisé : ${deviceRegistration.device.name} (${deviceRegistration.device.id}).`
+        : `Appareil enregistré : ${deviceRegistration.device.name} (${deviceRegistration.device.id}).`,
+    )
+  } else {
+    deviceSpinner.stop(`Enregistrement d'appareil ignoré : ${deviceRegistration.message}`)
+  }
+
   if (completed.usage) {
     log.success(formatUsageReport(completed.usage))
   } else {
@@ -263,6 +290,16 @@ export const ensureCliMaiAuthenticated = Effect.fn("cli.auth.require-session")(f
   if (active && validateMaiSessionToken(active.token).valid) {
     setInMemoryMaiSessionToken(active.token)
     delete process.env.MAI_SESSION_TOKEN
+    const apiBase = getMaiCodeApiBase()
+    const storedDevice = readStoredLocalDeviceState()
+    if (!storedDevice || storedDevice.apiBase !== apiBase) {
+      void sendLocalDeviceHeartbeat({
+        apiBase,
+        cliVersion: MAI_CODE_VERSION,
+        status: "cli_open_only",
+        token: active.token,
+      }).catch(() => undefined)
+    }
     return active
   }
 
@@ -307,11 +344,15 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
     suppliedCode = undefined
 
     if (!code) {
-      yield* requireInteractive("Un code de vérification OTP est requis (--code <OTP> en mode non interactif).")
-      log.info(`Un code de vérification à 6 chiffres a été envoyé à ${email}.`)
+      yield* requireInteractive(
+        "Un code de vérification par e-mail (OTP) est requis (--code <OTP> en mode non interactif).",
+      )
+      log.info(
+        `Un code de vérification à 6 chiffres a été envoyé par e-mail à ${email}. Vérifiez votre boîte de réception (et vos spams) ou tapez « renvoyer ».`,
+      )
       const entered: string = yield* prompt(() =>
         text({
-          message: "Code OTP à 6 chiffres (espaces acceptés, ou « renvoyer »)",
+          message: "Code de vérification reçu par e-mail (6 chiffres, ou « renvoyer »)",
           placeholder: "123456",
           validate: (value) => {
             const cleaned = (value ?? "").replace(/[\s-]+/g, "").trim()
@@ -388,13 +429,18 @@ export const completeOtpAndTotp = Effect.fn("cli.auth.complete-otp")(function* (
 
     if (!totpCode) {
       yield* requireInteractive("Un code 2FA TOTP est requis (--code <TOTP>).")
+      log.info(
+        "Aucun e-mail n'est envoyé car la double authentification (2FA) est activée sur ce compte. Ouvrez votre application d'authentification (Google Authenticator, Authy, 1Password…) ou utilisez un code de secours.",
+      )
       const entered: string = yield* prompt(() =>
         text({
-          message: "Code d’authentification à deux facteurs (2FA / TOTP)",
+          message: "Code TOTP à 6 chiffres (application 2FA) ou code de secours",
           placeholder: "123456",
           validate: (value) => {
             const compact = (value ?? "").replace(/[\s-]+/g, "").trim()
-            return compact.length >= 6 ? undefined : "Saisissez le code à 6 chiffres."
+            return compact.length >= 6
+              ? undefined
+              : "Saisissez le code à 6 chiffres de votre application 2FA (ou un code de secours)."
           },
         }),
       )

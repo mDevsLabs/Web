@@ -100,9 +100,10 @@ export class BotBrain {
     }
     a.tacticalState=this.state;
     // BL-31 : ne relance A* que si le but a bougé (> 2 m), si le chemin est épuisé/bloqué ou après longue échéance.
-    const pathExhausted=this.path.length===0||this.waypoint>=this.path.length;
+    const pathExhausted=this.path.length>0&&this.waypoint>=this.path.length;
     const goalMoved=!this.lastPathGoal||!this.goal||distance(this.lastPathGoal,this.goal)>2;
-    if(this.goal&&(pathExhausted||goalMoved||this.stuckTime>.85||ctx.time>=this.nextPath)){
+    const stuckRepath=this.path.length>0&&this.stuckTime>.85&&ctx.time>=this.nextPath-3.5;
+    if(this.goal&&(pathExhausted||goalMoved||stuckRepath||ctx.time>=this.nextPath)){
       this.path=ctx.nav.path(a,this.goal);
       this.waypoint=0;
       this.lastPathGoal={x:this.goal.x,z:this.goal.z};
@@ -137,8 +138,8 @@ export class BotBrain {
         const desired=Math.atan2(-dx,-dz);
         a.yaw+=angleDiff(desired,a.yaw)*Math.min(1,dt*8);
         if(Math.abs(angleDiff(desired,a.yaw))<.18&&this.burstPause<=0&&visible(this.eye(a),{x:this.lastKnown.x,y:1.35,z:this.lastKnown.z},ctx.map.props,ctx.dynamicProps)){
-          const l=Math.max(.1,d);
-          ctx.shoot(a,{x:dx/l+(this.rand()-.5)*.06,y:(this.rand()-.5)*.03,z:dz/l+(this.rand()-.5)*.06});
+          const sx=dx/d+(this.rand()-.5)*.06,sy=(this.rand()-.5)*.03,sz=dz/d+(this.rand()-.5)*.06,l=Math.max(.01,Math.hypot(sx,sy,sz));
+          ctx.shoot(a,{x:sx/l,y:sy/l,z:sz/l});
           a.fireTime=a.weapon.fireInterval*1.9;
           if(--this.burstLeft<=0){this.burstLeft=2;this.burstPause=.65;}
         }

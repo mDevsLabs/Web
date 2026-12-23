@@ -1,3 +1,7 @@
+import fs from "node:fs"
+import path from "node:path"
+import { resolveMaiDataDir } from "./cache.js"
+
 /**
  * Résolution de la base d'API mAICLI.
  *
@@ -6,6 +10,41 @@
  */
 export const DEFAULT_MAI_CODE_API_BASE = "https://mai-officiel.vercel.app/api/code"
 export const DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE = "http://127.0.0.1:3000/api/code"
+export const MAI_CODE_DEV_API_FILENAME = "dev-api.json"
+
+export type MaiCodeDevApiPreset = "prod" | "local" | "custom"
+
+export interface StoredMaiDevApiConfig {
+  readonly apiBase: string
+  readonly preset: MaiCodeDevApiPreset
+  readonly updatedAt: string
+}
+
+export type MaiCodeApiBaseSource = "env" | "dev-config" | "default"
+
+export interface MaiCodeApiBaseStatus {
+  readonly apiBase: string
+  readonly source: MaiCodeApiBaseSource
+  readonly envVar?: "MAI_CODE_API_BASE" | "MAI_API_BASE" | "MAI_API_URL"
+  readonly stored: StoredMaiDevApiConfig | null
+  readonly configPath: string
+  readonly isLocalDev: boolean
+  readonly presets: {
+    readonly prod: string
+    readonly local: string
+  }
+}
+
+export type ParsedMaiCodeApiBase =
+  | {
+      readonly ok: true
+      readonly apiBase: string
+      readonly preset: MaiCodeDevApiPreset
+    }
+  | {
+      readonly ok: false
+      readonly error: string
+    }
 
 function normalizeBase(raw: string): string {
   const trimmed = raw.trim().replace(/\/+$/, "")
@@ -17,9 +56,215 @@ function normalizeBase(raw: string): string {
   return trimmed
 }
 
+function getExplicitApiEnv(env: Record<string, string | undefined>): {
+  readonly key: "MAI_CODE_API_BASE" | "MAI_API_BASE" | "MAI_API_URL"
+  readonly value: string
+} | null {
+  if (env.MAI_CODE_API_BASE?.trim()) {
+    return { key: "MAI_CODE_API_BASE", value: env.MAI_CODE_API_BASE }
+  }
+  if (env.MAI_API_BASE?.trim()) {
+    return { key: "MAI_API_BASE", value: env.MAI_API_BASE }
+  }
+  if (env.MAI_API_URL?.trim()) {
+    return { key: "MAI_API_URL", value: env.MAI_API_URL }
+  }
+  return null
+}
+
+function presetForNormalizedUrl(apiBase: string): MaiCodeDevApiPreset {
+  if (apiBase === DEFAULT_MAI_CODE_API_BASE) return "prod"
+  if (apiBase === DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE) return "local"
+  return "custom"
+}
+
+/**
+ * Valide et normalise une sélection d'URL d'API mAI pour le mode dev.
+ * Accepte les raccourcis `prod` / `local` ou une URL HTTP(S) sans identifiants,
+ * paramètres de requête ni fragment.
+ */
+export function parseMaiCodeApiBaseInput(raw: string): ParsedMaiCodeApiBase {
+  const trimmed = raw.trim()
+  if (!trimmed) {
+    return { ok: false, error: "URL d’API requise (prod, local ou URL HTTP(S))." }
+  }
+
+  const lower = trimmed.toLowerCase()
+  if (lower === "prod" || lower === "production" || lower === "officiel") {
+    return { ok: true, apiBase: DEFAULT_MAI_CODE_API_BASE, preset: "prod" }
+  }
+  if (lower === "local" || lower === "localhost") {
+    return { ok: true, apiBase: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE, preset: "local" }
+  }
+
+  let parsed: URL
+  try {
+    parsed = new URL(trimmed)
+  } catch {
+    return {
+      ok: false,
+      error: `URL invalide : « ${trimmed} ». Utilisez prod, local ou une URL HTTP(S) complète (ex. http://127.0.0.1:3000).`,
+    }
+  }
+
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    return { ok: false, error: "Seuls les schémas http:// et https:// sont autorisés." }
+  }
+  if (parsed.username || parsed.password) {
+    return { ok: false, error: "L’URL d’API ne doit pas contenir d’identifiants intégrés." }
+  }
+  if (parsed.search || parsed.hash) {
+    return { ok: false, error: "L’URL d’API ne doit pas contenir de paramètres de requête ni de fragment." }
+  }
+
+  const apiBase = normalizeBase(trimmed)
+  return { ok: true, apiBase, preset: presetForNormalizedUrl(apiBase) }
+}
+
+/** Indique si une URL d'API utilise HTTP non chiffré hors loopback. */
+export function isInsecureRemoteApiBase(apiBase: string): boolean {
+  try {
+    const url = new URL(apiBase)
+    if (url.protocol !== "http:") return false
+    const host = url.hostname.toLowerCase()
+    return host !== "127.0.0.1" && host !== "localhost" && host !== "::1" && host !== "[::1]"
+  } catch {
+    return false
+  }
+}
+
+export function resolveMaiDevApiConfigPath(env: Record<string, string | undefined> = process.env): string {
+  if (env.MAI_CODE_DEV_API_FILE?.trim()) {
+    return path.resolve(env.MAI_CODE_DEV_API_FILE.trim())
+  }
+  return path.join(resolveMaiDataDir(env), MAI_CODE_DEV_API_FILENAME)
+}
+
+/**
+ * Lit la sélection d'URL d'API dev stockée sur disque (`0600`).
+ * Retourne `null` si absente, illisible, invalide ou réinitialisée.
+ */
+export function readStoredMaiDevApiConfig(
+  env: Record<string, string | undefined> = process.env,
+): StoredMaiDevApiConfig | null {
+  const filePath = resolveMaiDevApiConfigPath(env)
+  try {
+    if (!fs.existsSync(filePath)) return null
+    const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as Record<string, unknown>
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null
+    if (typeof raw.apiBase !== "string" || !raw.apiBase.trim()) return null
+    const parsed = parseMaiCodeApiBaseInput(raw.apiBase)
+    if (!parsed.ok) return null
+    const preset: MaiCodeDevApiPreset =
+      raw.preset === "prod" || raw.preset === "local" || raw.preset === "custom" ? raw.preset : parsed.preset
+    return {
+      apiBase: parsed.apiBase,
+      preset,
+      updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt.trim() ? raw.updatedAt : "",
+    }
+  } catch {
+    return null
+  }
+}
+
+function writeDevApiJson(payload: Record<string, unknown>, env: Record<string, string | undefined>): string {
+  const filePath = resolveMaiDevApiConfigPath(env)
+  const dirPath = path.dirname(filePath)
+  fs.mkdirSync(dirPath, { recursive: true, mode: 0o700 })
+  try {
+    fs.chmodSync(dirPath, 0o700)
+  } catch {
+    // Plateformes sans chmod POSIX (Windows)
+  }
+  const tmpPath = `${filePath}.tmp-${process.pid}`
+  fs.writeFileSync(tmpPath, `${JSON.stringify(payload, null, 2)}\n`, {
+    encoding: "utf8",
+    mode: 0o600,
+  })
+  try {
+    fs.chmodSync(tmpPath, 0o600)
+  } catch {
+    // Windows NTFS
+  }
+  fs.renameSync(tmpPath, filePath)
+  return filePath
+}
+
+export function writeStoredMaiDevApiConfig(
+  input: string,
+  env: Record<string, string | undefined> = process.env,
+): StoredMaiDevApiConfig {
+  const parsed = parseMaiCodeApiBaseInput(input)
+  if (!parsed.ok) {
+    throw new Error(parsed.error)
+  }
+  const record: StoredMaiDevApiConfig = {
+    apiBase: parsed.apiBase,
+    preset: parsed.preset,
+    updatedAt: new Date().toISOString(),
+  }
+  writeDevApiJson(
+    {
+      apiBase: record.apiBase,
+      preset: record.preset,
+      updatedAt: record.updatedAt,
+    },
+    env,
+  )
+  return record
+}
+
+/**
+ * Réinitialise la sélection d'API dev. Si le fichier existait déjà, écrit un
+ * marqueur `apiBase: null` pour faire avancer son `mtimeMs` afin que `bun dev`
+ * redémarre automatiquement un serveur d'arrière-plan resté sur l'ancienne URL.
+ */
+export function clearStoredMaiDevApiConfig(env: Record<string, string | undefined> = process.env): boolean {
+  const filePath = resolveMaiDevApiConfigPath(env)
+  if (!fs.existsSync(filePath)) return false
+  writeDevApiJson(
+    {
+      apiBase: null,
+      preset: "default",
+      updatedAt: new Date().toISOString(),
+    },
+    env,
+  )
+  return true
+}
+
+/**
+ * Indique si le serveur d'arrière-plan local doit redémarrer parce que la
+ * sélection `dev-api.json` a changé depuis son démarrage.
+ */
+export function shouldRestartLocalServiceForDevApiChange(
+  env: Record<string, string | undefined>,
+  registrationFilePath: string,
+): boolean {
+  if (!isMaiCodeDevApiOverrideAllowed(env)) return false
+  if (getExplicitApiEnv(env)) return false
+  const configPath = resolveMaiDevApiConfigPath(env)
+  try {
+    if (!fs.existsSync(configPath) || !fs.existsSync(registrationFilePath)) return false
+    return fs.statSync(configPath).mtimeMs > fs.statSync(registrationFilePath).mtimeMs
+  } catch {
+    return false
+  }
+}
+
 export function isMaiCodeLocalDevEnv(env: Record<string, string | undefined> = process.env): boolean {
   const channel = env.MAI_CODE_CHANNEL?.trim().toLowerCase()
   return env.MAI_CODE_LOCAL === "1" || channel === "local" || env.NODE_ENV === "development"
+}
+
+/**
+ * Indique si la lecture/écriture de `dev-api.json` est autorisée.
+ * Ignore volontairement `NODE_ENV=development`, souvent défini dans le shell
+ * d'utilisateurs exécutant un binaire de production.
+ */
+export function isMaiCodeDevApiOverrideAllowed(env: Record<string, string | undefined> = process.env): boolean {
+  const channel = env.MAI_CODE_CHANNEL?.trim().toLowerCase()
+  return env.MAI_CODE_LOCAL === "1" || channel === "local"
 }
 
 export function resolveLocalDevMaiCodeApiBase(env: Record<string, string | undefined> = process.env): string {
@@ -32,31 +277,82 @@ export function resolveLocalDevMaiCodeApiBase(env: Record<string, string | undef
   return `http://127.0.0.1:${port}/api/code`
 }
 
+export function describeMaiCodeApiBase(env: Record<string, string | undefined> = process.env): MaiCodeApiBaseStatus {
+  const isLocalDev = isMaiCodeDevApiOverrideAllowed(env)
+  const configPath = resolveMaiDevApiConfigPath(env)
+  const stored = isLocalDev ? readStoredMaiDevApiConfig(env) : null
+  const explicit = getExplicitApiEnv(env)
+  const presets = {
+    prod: DEFAULT_MAI_CODE_API_BASE,
+    local: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
+  }
+  if (explicit) {
+    return {
+      apiBase: normalizeBase(explicit.value),
+      source: "env",
+      envVar: explicit.key,
+      stored,
+      configPath,
+      isLocalDev,
+      presets,
+    }
+  }
+  if (stored) {
+    return {
+      apiBase: stored.apiBase,
+      source: "dev-config",
+      stored,
+      configPath,
+      isLocalDev,
+      presets,
+    }
+  }
+  return {
+    apiBase: DEFAULT_MAI_CODE_API_BASE,
+    source: "default",
+    stored: null,
+    configPath,
+    isLocalDev,
+    presets,
+  }
+}
+
 export function getMaiCodeApiBase(env: Record<string, string | undefined> = process.env): string {
-  const explicit = env.MAI_CODE_API_BASE || env.MAI_API_BASE || env.MAI_API_URL
-  if (!explicit) return DEFAULT_MAI_CODE_API_BASE
-  return normalizeBase(explicit)
+  const explicit = getExplicitApiEnv(env)
+  if (explicit) return normalizeBase(explicit.value)
+  if (isMaiCodeDevApiOverrideAllowed(env)) {
+    const stored = readStoredMaiDevApiConfig(env)
+    if (stored) return stored.apiBase
+  }
+  return DEFAULT_MAI_CODE_API_BASE
 }
 
 /**
  * Retourne les bases API à essayer par ordre de priorité.
  * En mode développement local (`MAI_CODE_LOCAL=1` / `channel=local`),
- * inclut le serveur Next.js local en repli (ou en priorité si `MAI_CODE_PREFER_LOCAL=1`).
+ * respecte en priorité la sélection `dev-api.json` sans repli silencieux,
+ * sinon inclut le serveur Next.js local en repli (ou en priorité si `MAI_CODE_PREFER_LOCAL=1`).
  */
 export function getMaiCodeApiBaseCandidates(
   env: Record<string, string | undefined> = process.env,
   explicitApiBase?: string,
 ): string[] {
-  const explicitEnv = env.MAI_CODE_API_BASE || env.MAI_API_BASE || env.MAI_API_URL
+  const explicitEnv = getExplicitApiEnv(env)
   if (explicitEnv) {
-    return [normalizeBase(explicitEnv)]
+    return [normalizeBase(explicitEnv.value)]
   }
   const cleanedExplicit = explicitApiBase?.trim().replace(/\/+$/, "")
   if (cleanedExplicit && cleanedExplicit !== DEFAULT_MAI_CODE_API_BASE) {
     return [cleanedExplicit]
   }
+  if (isMaiCodeDevApiOverrideAllowed(env)) {
+    const stored = readStoredMaiDevApiConfig(env)
+    if (stored) {
+      return [stored.apiBase]
+    }
+  }
   const primary = cleanedExplicit || DEFAULT_MAI_CODE_API_BASE
-  if (!isMaiCodeLocalDevEnv(env)) {
+  if (!isMaiCodeDevApiOverrideAllowed(env)) {
     return [primary]
   }
   const localDev = resolveLocalDevMaiCodeApiBase(env)
@@ -68,19 +364,4 @@ export function getMaiCodeApiBaseCandidates(
 
 export function getMaiCodeApiV1Base(env: Record<string, string | undefined> = process.env): string {
   return `${getMaiCodeApiBase(env)}/v1`
-}
-
-/**
- * Construit les en-têtes d'authentification vers les routes Web mAI (`/api/may/*`).
- * Transmet le même jeton de session valide en `Authorization: Bearer` (contrat CLI)
- * et en cookie de session (compatibilité immédiate avec les routes Web déployées
- * qui lisent uniquement le cookie HTTP-only).
- */
-export function buildMaiWebAuthHeaders(token: string, extra: Record<string, string> = {}): Record<string, string> {
-  const encoded = encodeURIComponent(token)
-  return {
-    Authorization: `Bearer ${token}`,
-    Cookie: `__Host-mai_session_token=${encoded}; mai_session_token=${encoded}`,
-    ...extra,
-  }
 }

@@ -252,6 +252,23 @@ export async function runDeepResearchStep(params: {
       });
       await planThoughts.flush();
       consumed.tokens += plan.tokensUsed;
+      if (
+        plan.usage.totalTokens > 0 ||
+        plan.usage.inputTokens > 0 ||
+        plan.usage.outputTokens > 0
+      ) {
+        await recordTokenUsage({
+          chatId: job.chatId ?? undefined,
+          chatMode: job.mode,
+          idempotencyKey: `dr:${job.id}:plan`,
+          inputTokens: plan.usage.inputTokens,
+          model: "mai-3-omni",
+          outputTokens: plan.usage.outputTokens,
+          reasoningTokens: plan.usage.reasoningTokens,
+          totalTokens: plan.usage.totalTokens,
+          userId: job.userId,
+        }).catch(() => {});
+      }
 
       for (let i = 0; i < plan.angles.length; i += 1) {
         const angle = plan.angles[i];
@@ -598,6 +615,23 @@ export async function runDeepResearchStep(params: {
     });
     await synthesisThoughts.flush();
     consumed.tokens += synthesis.tokensUsed;
+    if (
+      synthesis.usage.totalTokens > 0 ||
+      synthesis.usage.inputTokens > 0 ||
+      synthesis.usage.outputTokens > 0
+    ) {
+      await recordTokenUsage({
+        chatId: job.chatId ?? undefined,
+        chatMode: job.mode,
+        idempotencyKey: `dr:${job.id}:synthesis`,
+        inputTokens: synthesis.usage.inputTokens,
+        model: "mai-3-omni",
+        outputTokens: synthesis.usage.outputTokens,
+        reasoningTokens: synthesis.usage.reasoningTokens,
+        totalTokens: synthesis.usage.totalTokens,
+        userId: job.userId,
+      }).catch(() => {});
+    }
 
     const [docRow] = await db
       .insert(document)
@@ -608,18 +642,6 @@ export async function runDeepResearchStep(params: {
         userId: job.userId,
       })
       .returning({ id: document.id });
-
-    if (consumed.tokens > 0) {
-      await recordTokenUsage({
-        chatId: job.chatId ?? undefined,
-        chatMode: job.mode,
-        inputTokens: Math.round(consumed.tokens * 0.7),
-        model: "mai-3-omni",
-        outputTokens: Math.round(consumed.tokens * 0.3),
-        totalTokens: consumed.tokens,
-        userId: job.userId,
-      }).catch(() => {});
-    }
 
     const finalStatus = isPartial ? "partial" : "completed";
     await db

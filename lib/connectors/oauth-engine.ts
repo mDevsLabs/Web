@@ -39,6 +39,8 @@ export type ConnectorOAuthProviderSpec = {
   /** Paramètres additionnels spécifiques au fournisseur (ex. `access_type=offline`). */
   extraAuthParams?: Record<string, string>;
   tokenAuthMethod: "body" | "basic";
+  /** Format du corps d'échange de jeton (Notion exige JSON). */
+  tokenBodyFormat?: "form" | "json";
   tokenUrl: string;
   usePkce: boolean;
 };
@@ -262,32 +264,60 @@ export async function exchangeConnectorOAuthCode(params: {
     return null;
   }
 
+  const isJsonBody = params.spec.tokenBodyFormat === "json";
   const headers: Record<string, string> = {
     Accept: "application/json",
-    "Content-Type": "application/x-www-form-urlencoded",
+    "Content-Type": isJsonBody
+      ? "application/json"
+      : "application/x-www-form-urlencoded",
   };
-  const body = new URLSearchParams({
-    code: params.code,
-    grant_type: "authorization_code",
-    redirect_uri: params.redirectUri,
-  });
-  if (params.codeVerifier) {
-    body.set("code_verifier", params.codeVerifier);
-  }
-  if (params.spec.tokenAuthMethod === "basic") {
-    const basic = Buffer.from(
-      `${params.spec.clientId}:${params.spec.clientSecret}`,
-      "utf8"
-    ).toString("base64");
-    headers.Authorization = `Basic ${basic}`;
+
+  let serializedBody: string;
+  if (isJsonBody) {
+    const jsonPayload: Record<string, string> = {
+      code: params.code,
+      grant_type: "authorization_code",
+      redirect_uri: params.redirectUri,
+    };
+    if (params.codeVerifier) {
+      jsonPayload.code_verifier = params.codeVerifier;
+    }
+    if (params.spec.tokenAuthMethod === "basic") {
+      const basic = Buffer.from(
+        `${params.spec.clientId}:${params.spec.clientSecret}`,
+        "utf8"
+      ).toString("base64");
+      headers.Authorization = `Basic ${basic}`;
+    } else {
+      jsonPayload.client_id = params.spec.clientId;
+      jsonPayload.client_secret = params.spec.clientSecret;
+    }
+    serializedBody = JSON.stringify(jsonPayload);
   } else {
-    body.set("client_id", params.spec.clientId);
-    body.set("client_secret", params.spec.clientSecret);
+    const body = new URLSearchParams({
+      code: params.code,
+      grant_type: "authorization_code",
+      redirect_uri: params.redirectUri,
+    });
+    if (params.codeVerifier) {
+      body.set("code_verifier", params.codeVerifier);
+    }
+    if (params.spec.tokenAuthMethod === "basic") {
+      const basic = Buffer.from(
+        `${params.spec.clientId}:${params.spec.clientSecret}`,
+        "utf8"
+      ).toString("base64");
+      headers.Authorization = `Basic ${basic}`;
+    } else {
+      body.set("client_id", params.spec.clientId);
+      body.set("client_secret", params.spec.clientSecret);
+    }
+    serializedBody = body.toString();
   }
 
   const response = await safeFetchText(checked.host.url.toString(), {
     allowedProtocols: ["https:"],
-    body: body.toString(),
+    body: serializedBody,
     headers,
     maxBytes: 64_000,
     maxRedirects: 0,

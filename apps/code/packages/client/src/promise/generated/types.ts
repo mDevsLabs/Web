@@ -2547,19 +2547,6 @@ export type SessionAssetRemoved = {
   data: { sessionID: SessionID; assetID: string }
 }
 
-export type EnvSecretName = string
-
-export type EnvSecretScope = "global" | "project"
-
-export type EnvSecretUpdated = {
-  id: EventID
-  created: number
-  metadata?: { [x: string]: JsonValue }
-  type: "env_secret.updated"
-  location?: LocationRef
-  data: { name: EnvSecretName; scope: EnvSecretScope; projectID?: ProjectID }
-}
-
 export type SessionStatus =
   | { type: "idle" }
   | {
@@ -2852,7 +2839,6 @@ export type V2Event =
   | SessionAssetAdded
   | SessionAssetUpdated
   | SessionAssetRemoved
-  | EnvSecretUpdated
   | SessionStatusUpdated
   | SessionIdle
   | TuiPromptAppend
@@ -2981,17 +2967,6 @@ export type ArtifactContent = {
   files: { [x: string]: string }
   omitted: { [x: string]: number }
   source: "live" | "snapshot"
-}
-
-export type EnvSecretID = string
-
-export type EnvSecretSummary = {
-  id: EnvSecretID
-  name: EnvSecretName
-  scope: EnvSecretScope
-  projectID?: ProjectID
-  timeCreated: number
-  timeUpdated: number
 }
 
 export type MachineTransport =
@@ -3438,7 +3413,6 @@ export type ConfigEntry =
           model_promotions?: boolean
           model_speeds?: boolean
           full_codemode?: boolean
-          codemode_wait?: boolean
           subagent_join?: boolean
           codemode_repl?: boolean
           codemode_shell_timeout?: boolean
@@ -3447,18 +3421,16 @@ export type ConfigEntry =
           home_memory?: boolean
           project_overlay?: boolean
           mai_api?: boolean
-          idle_compaction?: boolean
           compaction_jobs?: boolean
           sqlite_fts?: boolean
+          litellm_gateways?: boolean
           portkey?: boolean
           bifrost?: boolean
-          identity_status?: boolean
           browser_stream_tunnel?: boolean
           rich_media?: boolean
           mcp_apps?: boolean
           no_project?: boolean
           sidebar_multi_select?: boolean
-          env_secrets?: boolean
           video_generate?:
             | boolean
             | { model?: ConfigModelShort | { providerID: string; model: string; variant?: string }; duration?: number }
@@ -5138,7 +5110,6 @@ export type EventSubscribeInput = {
         | "session.asset.added"
         | "session.asset.updated"
         | "session.asset.removed"
-        | "env_secret.updated"
         | "session.status"
         | "session.idle"
         | "tui.prompt.append"
@@ -5452,30 +5423,6 @@ export type ExperimentalArtifactsViewInput = {
 
 export type ExperimentalArtifactsViewOutput = globalThis.Uint8Array
 
-export type ExperimentalSecretListInput = {
-  readonly projectID?: string | undefined
-  readonly scope?: ("global" | "project") | undefined
-}
-
-export type ExperimentalSecretListOutput = { data: Array<EnvSecretSummary> }["data"]
-
-export type ExperimentalSecretSetInput = {
-  readonly name: string
-  readonly value: string
-  readonly scope: "global" | "project"
-  readonly projectID?: string | undefined
-}
-
-export type ExperimentalSecretSetOutput = { data: EnvSecretSummary }["data"]
-
-export type ExperimentalSecretRemoveInput = {
-  readonly name: string
-  readonly scope: "global" | "project"
-  readonly projectID?: string | undefined
-}
-
-export type ExperimentalSecretRemoveOutput = void
-
 export type ExperimentalJobListInput = {
   readonly sessionID?: string | undefined
   readonly kind?: ("shell" | "subagent" | "image" | "video" | "codemode") | undefined
@@ -5763,7 +5710,7 @@ export type ConfigShellsOutput = Array<ConfigShellOption>
 export type ExperimentalConfigUpdateInput = {
   readonly shell?: string | null | undefined
   readonly agents?: { readonly [x: string]: { readonly model?: string | null } } | undefined
-  readonly experimental?: { readonly mcp_apps?: boolean | null; readonly env_secrets?: boolean | null } | undefined
+  readonly experimental?: { readonly mcp_apps?: boolean | null } | undefined
 }
 
 export type ExperimentalConfigUpdateOutput = void

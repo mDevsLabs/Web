@@ -306,10 +306,10 @@ export function DialogMaiAccount(props: {
     if (step.status === "verification_required") {
       const targetEmail = step.email ?? input.fallbackEmail
       const nextStep = await openStepPrompt<AuthStepPayload>({
-        title: "Vérification OTP par e-mail (3/3)",
-        subtitle: `Code envoyé à ${targetEmail}`,
+        title: "Code de vérification par e-mail (3/3)",
+        subtitle: `Code envoyé par e-mail à ${targetEmail}`,
         description: () =>
-          "Saisissez le code à 6 chiffres (espaces acceptés) ou tapez « renvoyer » pour recevoir un nouveau code.",
+          "Consultez votre boîte de réception (et vos spams), saisissez le code à 6 chiffres (espaces acceptés) ou tapez « renvoyer ».",
         placeholder: "123456",
         busyText: "Vérification du code OTP…",
         validate: (raw) => {
@@ -370,15 +370,18 @@ export function DialogMaiAccount(props: {
     if (step.status === "totp_required" && step.totpChallengeToken) {
       const challengeToken = step.totpChallengeToken
       const nextStep = await openStepPrompt<AuthStepPayload>({
-        title: "Double authentification (2FA)",
-        subtitle: "Saisissez le code TOTP à 6 chiffres généré par votre application d'authentification",
-        description: () => "Les espaces éventuels sont ignorés automatiquement.",
+        title: "Double authentification (2FA TOTP)",
+        subtitle: "Aucun e-mail n'est envoyé : utilisez votre application d'authentification",
+        description: () =>
+          "Saisissez le code TOTP à 6 chiffres (Google Authenticator, Authy, 1Password…) ou un code de secours.",
         placeholder: "123456",
         busyText: "Vérification du code 2FA…",
         validate: (raw) => {
           const compact = raw.replace(/[\s-]+/g, "").trim()
-          if (!compact) return "Veuillez saisir votre code 2FA."
-          if (!/^\d{6,8}$/.test(compact)) return "Le code 2FA doit contenir 6 à 8 chiffres."
+          if (!compact) return "Veuillez saisir votre code 2FA ou un code de secours."
+          if (!/^[a-zA-Z0-9]{6,16}$/.test(compact)) {
+            return "Saisissez les 6 chiffres de votre application 2FA ou un code de secours."
+          }
           return undefined
         },
         onSubmit: async (raw, { setError }) => {

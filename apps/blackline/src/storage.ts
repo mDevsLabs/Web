@@ -267,7 +267,7 @@ export function recordMatch(profile:Profile,result:MatchResult){
   profile.matches++;
   if(result.victory)profile.wins++;
   if(Number.isFinite(result.wave))profile.bestWave=Math.max(profile.bestWave,result.wave);
-  if(Number.isFinite(result.bestStreak))profile.bestStreak=Math.max(profile.bestStreak,result.bestStreak);
+  if(typeof result.bestStreak==='number'&&Number.isFinite(result.bestStreak))profile.bestStreak=Math.max(profile.bestStreak,result.bestStreak);
   for(const key of ['xp','kills','deaths','wins','matches','bestWave','bestStreak'] as const)profile[key]=integer(profile[key]);
   recordWeeklyMatch(profile);
   saveProfile(profile);

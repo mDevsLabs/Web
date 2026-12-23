@@ -12,7 +12,6 @@ import { Bus } from "@mdevs/mai-core/bus"
 import { EventLogger } from "@mdevs/mai-core/event-logger"
 import { FileSystemSearch } from "@mdevs/mai-core/filesystem/search"
 import { Credential } from "@mdevs/mai-core/credential"
-import { EnvSecret } from "@mdevs/mai-core/env-secret"
 import { Config } from "@mdevs/mai-core/config"
 import { PermissionSaved } from "@mdevs/mai-core/permission/saved"
 import { BrowserTunnelGateway } from "@mdevs/mai-core/experimental/browser-tunnel"
@@ -110,7 +109,6 @@ const applicationServiceNodes = [
   PtyTicket.node,
   BrowserTunnelGateway.node,
   Credential.node,
-  EnvSecret.node,
   WellKnown.node,
   ServerPairing.node,
   SpaceStore.node,

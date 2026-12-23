@@ -240,6 +240,9 @@ export const checkUserRateLimit = checkIpRateLimit;
 // ─────────────────────────────────────────────
 
 export type AuthRateLimitAction =
+  | "cli_browser_approve"
+  | "cli_browser_poll"
+  | "cli_browser_start"
   | "login"
   | "oauth_start"
   | "verify_login"
@@ -254,6 +257,18 @@ const AUTH_RATE_LIMITS: Record<
   AuthRateLimitAction,
   { identifier: BucketPolicy; ip: BucketPolicy }
 > = {
+  cli_browser_approve: {
+    identifier: { limit: 20, windowSeconds: 900 },
+    ip: { limit: 40, windowSeconds: 900 },
+  },
+  cli_browser_poll: {
+    identifier: { limit: 180, windowSeconds: 900 },
+    ip: { limit: 180, windowSeconds: 900 },
+  },
+  cli_browser_start: {
+    identifier: { limit: 20, windowSeconds: 900 },
+    ip: { limit: 20, windowSeconds: 900 },
+  },
   login: {
     identifier: { limit: 5, windowSeconds: 600 },
     ip: { limit: 20, windowSeconds: 3600 },

@@ -19,6 +19,8 @@ import {
   AgentToolsPicker,
 } from "@/components/agent/composer/agent-option-pickers";
 import { AgentPlusMenu } from "@/components/agent/composer/agent-plus-menu";
+import { ExecutionTargetDropdown } from "@/components/agent/execution-target-dropdown";
+import type { SelectedExecutionTarget } from "@/components/agent/execution-target-picker";
 import { AgentSelectorCompact } from "@/components/agents/agent-selector";
 import { CloudFilePickerDialog } from "@/components/chat/cloud-file-picker-dialog";
 import {
@@ -114,12 +116,15 @@ export function AgentComposer({
    * c'est la valeur que le serveur appliquera de toute façon.
    */
   defaultReasoningLevel = DEFAULT_REASONING_LEVEL,
+  executionTarget = { kind: "cloud" },
+  executionTargetLocked = false,
   flags,
   isRunning,
   mode = "agent",
   modelId,
   modelIsCompatible = true,
   models,
+  onExecutionTargetChange,
   onModelChange,
   onOptionsChange,
   onProjectChange,
@@ -134,12 +139,15 @@ export function AgentComposer({
   chatId?: string | null;
   className?: string;
   defaultReasoningLevel?: ReasoningLevel;
+  executionTarget?: SelectedExecutionTarget;
+  executionTargetLocked?: boolean;
   flags: AgentFlags;
   isRunning: boolean;
   mode?: "agent" | "plan";
   modelId: string;
   modelIsCompatible?: boolean;
   models: SharedModel[];
+  onExecutionTargetChange?: (next: SelectedExecutionTarget) => void;
   onModelChange: (modelId: string) => void;
   onOptionsChange: (patch: Partial<AgentRequestOptions>) => void;
   onProjectChange: (project: ProjectLite | null) => void;
@@ -944,6 +952,16 @@ export function AgentComposer({
       ) : null}
 
       <div className="flex flex-wrap items-center gap-1.5 px-1">
+        {onExecutionTargetChange ? (
+          <ExecutionTargetDropdown
+            canUseRemote={!isFree}
+            disabled={isRunning}
+            locked={executionTargetLocked}
+            mode={mode}
+            onChange={onExecutionTargetChange}
+            value={executionTarget}
+          />
+        ) : null}
         {flags["agent.projects"] ? (
           <AgentProjectPicker
             onChange={onProjectChange}

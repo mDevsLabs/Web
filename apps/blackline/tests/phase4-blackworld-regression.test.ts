@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { createBusState, stepBusPhysics } from '../src/blackworld/bus-physics.ts';
+import { createBusPhysicsState, stepBusPhysics } from '../src/blackworld/bus-physics.ts';
 
 test('BL-48 : bus et camion n’utilisent plus de spread complet des props de la ville', () => {
   const busStep = readFileSync(new URL('../src/blackworld/bus-controller-step.ts', import.meta.url), 'utf8');
@@ -29,7 +29,7 @@ test('BL-51 : GlassPanelSystem.dispose restaure la solidité des vitres', () => 
 });
 
 test('BL-62 : stepBusPhysics borne un dt anormalement grand', () => {
-  const st = createBusState({ x: 0, z: 0, yaw: 0 });
+  const st = createBusPhysicsState(0, 0, 0);
   st.speed = 10;
   st.parkingBrake = false;
   const res = stepBusPhysics(st, { throttle: 1, brake: 0, steer: 0 }, 5, { isPlayer: true });

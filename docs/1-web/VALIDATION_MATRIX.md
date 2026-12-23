@@ -11,7 +11,7 @@ workflow Vercel. Chaque ligne indique où le comportement est vérifié
 - **Intégration PostgreSQL** : `pnpm test:integration` (`vitest.integration.config.ts`) — instance PostgreSQL locale ou conteneur CI éphémère (`PG_IT_DATABASE_URL`, budget borné 120 s/test, job CI 10 min, zéro coût Neon prod).
 - **Typecheck** : `pnpm typecheck` (tsc --noEmit).
 - **Lint** : `pnpm check` (Ultracite/Biome) — hors diagnostics préexistants.
-- **Build** : `pnpm build` (Next).
+- **Build** : `pnpm build` (Next) — **exécuté par la CI uniquement**, jamais en local (`AGENTS.md` § 8.0).
 - **Revue** : vérifié par revue de code / contrainte d'architecture.
 
 ## Accès Agent — plan d'abonnement
@@ -92,6 +92,9 @@ workflow Vercel. Chaque ligne indique où le comportement est vérifié
 
 ## Commandes de validation réelles
 
+En local, les commandes lourdes (`check`, `typecheck`, tests) passent **une par
+une** par le lanceur `run2g`, plafonné à 2 Go de RAM : voir `AGENTS.md` § 8.0.
+
 ```bash
 pnpm check          # Ultracite/Biome : lint + format de tout le dépôt
 pnpm typecheck      # tsc --noEmit — Ne voit PAS les modules backend (hors tsconfig)
@@ -99,7 +102,7 @@ pnpm test:unit      # Vitest : logique pure et garde-fous, sans réseau ni base
 pnpm test:integration # Vitest : intégration PostgreSQL éphémère (PG_IT_DATABASE_URL requis, max 120 s/test)
 pnpm plugins:gen    # régénération des catalogues de plugins dérivés
 pnpm plugins:check  # validation des catalogues de plugins générés
-pnpm build          # Next build (équivalent reproductible du build Vercel)
+pnpm build          # RÉSERVÉ À LA CI (build.yml, pr-audit.yml) : ne pas lancer en local
 ```
 
 **Cette section ne consigne plus de résultat daté ni de nombre de fichiers.** Un
@@ -109,8 +112,8 @@ commit. Ce qu'il faut retenir à la place :
 
 - `pnpm test:unit` est la référence ; le nombre de suites évolue à chaque lot, il
   ne se documente pas.
-- `pnpm typecheck` (`tsc --noEmit`) et `pnpm build` vérifient l'ensemble de
-  l'application Next.js.
+- `pnpm typecheck` (`tsc --noEmit`) en local et `pnpm build` en CI vérifient
+  l'ensemble de l'application Next.js.
 - `pnpm check` ne doit **jamais** être remplacé par `pnpm fix` pendant un lot en
   cours : `fix` réécrit tout le dépôt, `*.sql` et `*.md` compris.
 

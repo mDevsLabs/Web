@@ -11,6 +11,7 @@ import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
 import { dbReady } from "@/lib/db/queries/connection";
 import { chat } from "@/lib/db/schema";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const startRunSchema = z.object({
   chatId: z.string().uuid(),
@@ -23,6 +24,11 @@ const startRunSchema = z.object({
  * Protégé côté serveur : forfait payant Plus/Pro/Max + feature flag + isolation compte.
  */
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
+
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();

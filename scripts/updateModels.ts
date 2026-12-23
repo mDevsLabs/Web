@@ -5,6 +5,7 @@ import {
   applyModelConflictWrites,
   detectOpenRouterModelType,
   findModelConflicts,
+  hasTextOnlyOutput,
   invalidateModelCatalog,
   isExcludedOpenRouterSyncModelId,
   type ModelConflictResolver,
@@ -34,16 +35,30 @@ function positiveInteger(value: unknown, fallback: number): number {
     : fallback;
 }
 
-export function normalizeOpenRouterModels(data: unknown): JsonObject[] {
+export function normalizeOpenRouterModels(
+  data: unknown,
+  options: { allowSpeech?: boolean } = {}
+): JsonObject[] {
   if (!Array.isArray(data) || !data.length) {
     throw new Error("OpenRouter a renvoyé un catalogue vide ou invalide.");
   }
+  const allowSpeech = options.allowSpeech ?? true;
   const ids = new Set<string>();
   const models = data
     .filter((value) => {
-      const id = object(value).id;
-      if (typeof id !== "string") return true;
-      return !isExcludedOpenRouterSyncModelId(id);
+      const m = object(value);
+      const id = m.id;
+      if (typeof id === "string" && isExcludedOpenRouterSyncModelId(id)) {
+        return false;
+      }
+      const detectedType = detectOpenRouterModelType(m);
+      if (detectedType === "audio") {
+        return allowSpeech;
+      }
+      // Exclure tout modèle OpenRouter non-TTS dont la sortie ne consiste pas
+      // exclusivement en du texte (ex. `google/lyria-4` en `text+audio`,
+      // modèles générant des images ou de la vidéo en plus du texte).
+      return detectedType === "chat" && hasTextOnlyOutput(m);
     })
     .map((value) => {
       const m = object(value);
@@ -879,24 +894,31 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   const chatList = Array.isArray(chatJson?.data) ? chatJson.data : [];
   const speechList = Array.isArray(speechJson?.data) ? speechJson.data : [];
 
-  const rawMap = new Map<string, any>();
-  for (const item of chatList) {
-    if (item && typeof item === "object" && item.id) {
-      rawMap.set(item.id, item);
-    }
-  }
-  for (const item of speechList) {
-    if (item && typeof item === "object" && item.id) {
-      // Les modèles de l'API speech priment pour garantir la modalité speech/audio
-      rawMap.set(item.id, item);
-    }
-  }
+  const chatModelsNormalized = chatList.length
+    ? normalizeOpenRouterModels(chatList, { allowSpeech: false })
+    : [];
+  const speechModelsNormalized = speechList.length
+    ? normalizeOpenRouterModels(speechList, { allowSpeech: true }).filter(
+        (m) => m.type === "audio"
+      )
+    : [];
 
-  const openrouterModels = normalizeOpenRouterModels(
-    Array.from(rawMap.values())
-  );
+  const openrouterById = new Map<string, JsonObject>();
+  for (const model of chatModelsNormalized) {
+    openrouterById.set(model.id, model);
+  }
+  for (const model of speechModelsNormalized) {
+    // Les modèles de l'API speech priment pour garantir la modalité speech/audio.
+    openrouterById.set(model.id, model);
+  }
+  const openrouterModels = Array.from(openrouterById.values());
+  if (!openrouterModels.length) {
+    throw new Error(
+      "OpenRouter n'a renvoyé aucun modèle texte ou speech valide."
+    );
+  }
   console.log(
-    `[updateModels] OpenRouter : ${chatList.length} chat brut(s), ${speechList.length} speech brut(s) -> ${openrouterModels.length} modèle(s) normalisé(s).`
+    `[updateModels] OpenRouter : ${chatList.length} chat brut(s), ${speechList.length} speech brut(s) -> ${openrouterModels.length} modèle(s) normalisé(s) (sorties non-texte exclues).`
   );
 
   // 2. Récupération & normalisation CometAPI (Images)
@@ -997,6 +1019,23 @@ export async function updateModels(sql?: SqlClient, options: SyncOptions = {}) {
   }
 
   await db`DELETE FROM openrouter_models WHERE POSITION(':batch' IN LOWER(id)) > 0`;
+  await db`
+    UPDATE openrouter_models
+    SET "isActive" = FALSE, is_available = FALSE, updated_at = now()
+    WHERE fournisseur = 'openrouter'
+      AND COALESCE(type, 'chat') = 'chat'
+      AND (
+        EXISTS (
+          SELECT 1
+          FROM jsonb_array_elements_text(COALESCE(architecture->'output_modalities', '[]'::jsonb)) AS mod(val)
+          WHERE LOWER(TRIM(mod.val)) <> 'text'
+        )
+        OR (
+          COALESCE(architecture->>'modality', '') LIKE '%->%'
+          AND LOWER(SPLIT_PART(architecture->>'modality', '->', 2)) <> 'text'
+        )
+      )
+  `;
   await db`
     UPDATE openrouter_models
     SET "isActive" = FALSE, is_available = FALSE, updated_at = now()

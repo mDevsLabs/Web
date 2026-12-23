@@ -13,9 +13,11 @@ export interface AdminCommandDef {
     | "Modèles"
     | "Boutiques"
     | "Quizzly"
-    | "Infrastructure";
+    | "Infrastructure"
+    | "Système";
   id: string;
   label: string;
+  optionalUsage?: boolean;
   usage?: string;
 }
 
@@ -234,6 +236,19 @@ export const ADMIN_COMMANDS: readonly AdminCommandDef[] = [
     description:
       "Configurer les ID OpenRouter stockés en base pour les IA sans sélecteur",
     usage: "[set <cle> <openrouter_id> | reset <cle>]",
+  },
+  {
+    id: "25",
+    group: "Infrastructure",
+    cmd: "code api",
+    flag: "--code-api",
+    flagAliases: ["--dev-api"],
+    aliases: ["code-api", "dev-api", "api-code", "api-url"],
+    label: "URL d’API de apps/code (bun dev)",
+    description:
+      "Sélectionner l’API utilisée par apps/code en bun dev (prod, local ou URL personnalisée)",
+    usage: "[prod | local | reset | status | <url>]",
+    optionalUsage: true,
   },
 ];
 

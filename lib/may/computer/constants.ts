@@ -236,37 +236,11 @@ export type MayComputerLiveStateDTO = {
   };
 };
 
-export type MayComputerUserInputPayload =
-  | {
-      action: "clickAt";
-      button?: "left" | "middle" | "right";
-      x: number;
-      y: number;
-    }
-  | {
-      action: "wheel";
-      deltaX: number;
-      deltaY: number;
-    }
-  | {
-      action: "key";
-      key: MayComputerAllowedKey;
-    }
-  | {
-      action: "typeText";
-      text: string;
-    }
-  | {
-      action: "open";
-      url: string;
-    }
-  | {
-      action: "back" | "forward" | "reload" | "snapshot";
-    }
-  | {
-      action: "terminal";
-      command: string;
-    };
+export type MayComputerUserInputPayload = {
+  action: "terminal";
+  command: string;
+  cwd?: string;
+};
 
 export type MayComputerPublicStatusDTO = {
   available: boolean;

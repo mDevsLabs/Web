@@ -21,6 +21,8 @@ export type AuthOAuthProviderSpec = {
   id: AuthOAuthProviderId;
   scopes: readonly string[];
   tokenAuthMethod: "basic" | "body";
+  /** Format du corps de la requête d'échange de jeton (Notion exige JSON). */
+  tokenBodyFormat?: "form" | "json";
   tokenUrl: string;
   usePkce: boolean;
 };
@@ -85,6 +87,7 @@ const PROVIDER_CONFIGS: Readonly<
     // dans le portail développeur Notion, pas via le paramètre `scope`.
     scopes: [],
     tokenAuthMethod: "basic",
+    tokenBodyFormat: "json",
     tokenUrl: "https://api.notion.com/v1/oauth/token",
     usePkce: false,
   },
@@ -119,6 +122,7 @@ export function getAuthOAuthProviderSpec(
     id: cfg.id,
     scopes: cfg.scopes,
     tokenAuthMethod: cfg.tokenAuthMethod,
+    tokenBodyFormat: cfg.tokenBodyFormat,
     tokenUrl: cfg.tokenUrl,
     usePkce: cfg.usePkce,
   };

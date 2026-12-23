@@ -2,16 +2,21 @@
 
 import {
   AlertTriangleIcon,
+  ArrowUpIcon,
   CheckIcon,
+  CopyIcon,
   FolderIcon,
+  FolderSearchIcon,
   LaptopIcon,
+  Loader2Icon,
   PlusIcon,
   RefreshCwIcon,
+  SearchIcon,
   ShieldAlertIcon,
   Trash2Icon,
 } from "@mdevs/icons";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import useSWR from "swr";
 import { Button } from "@/components/ui/button";
@@ -49,6 +54,24 @@ type DevicesResponse = {
   remoteControlEnabled: boolean;
 };
 
+type DirectoryCandidate = {
+  name: string;
+  path: string;
+};
+
+type DirectoryBrowseState = {
+  base: string;
+  directories: DirectoryCandidate[];
+  error: string | null;
+  home: string | null;
+  loading: boolean;
+  mode: "live" | "suggestions";
+  open: boolean;
+  parent: string | null;
+  query: string;
+  truncated: boolean;
+};
+
 /**
  * Écran « Appareils » dans les réglages mAI Web (WEB-3, WEB-4, CLI-D5, D6, D8, D22, D25, D27, D34).
  *
@@ -70,13 +93,116 @@ export function DevicesTab() {
   const [rootDraftByDevice, setRootDraftByDevice] = useState<
     Record<string, string>
   >({});
+  const [rootFilterByDevice, setRootFilterByDevice] = useState<
+    Record<string, string>
+  >({});
   const [renameDraftByDevice, setRenameDraftByDevice] = useState<
     Record<string, string>
+  >({});
+  const [browserByDevice, setBrowserByDevice] = useState<
+    Record<string, DirectoryBrowseState>
   >({});
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const devices = data?.devices ?? [];
   const limit = data?.limit ?? 5;
+
+  const fetchDirectories = useCallback(
+    async (deviceId: string, base = "", query = "") => {
+      setBrowserByDevice((prev) => ({
+        ...prev,
+        [deviceId]: {
+          base: prev[deviceId]?.base ?? base,
+          directories: prev[deviceId]?.directories ?? [],
+          error: null,
+          home: prev[deviceId]?.home ?? null,
+          loading: true,
+          mode: prev[deviceId]?.mode ?? "suggestions",
+          open: true,
+          parent: prev[deviceId]?.parent ?? null,
+          query,
+          truncated: false,
+        },
+      }));
+
+      try {
+        const qs = new URLSearchParams();
+        if (base) qs.set("base", base);
+        if (query.trim()) qs.set("q", query.trim());
+        const suffix = qs.toString() ? `?${qs.toString()}` : "";
+        const res = await fetch(
+          `/api/code/devices/${encodeURIComponent(deviceId)}/directories${suffix}`
+        );
+        const payload = (await res.json().catch(() => ({}))) as {
+          base?: string;
+          directories?: DirectoryCandidate[];
+          home?: string | null;
+          message?: string;
+          mode?: "live" | "suggestions";
+          parent?: string | null;
+          truncated?: boolean;
+        };
+        if (!res.ok) {
+          setBrowserByDevice((prev) => ({
+            ...prev,
+            [deviceId]: {
+              ...(prev[deviceId] ?? {
+                base,
+                directories: [],
+                home: null,
+                mode: "suggestions" as const,
+                parent: null,
+                query,
+                truncated: false,
+              }),
+              error:
+                payload.message ??
+                "Impossible de parcourir les dossiers de cet appareil.",
+              loading: false,
+              open: true,
+            },
+          }));
+          return;
+        }
+        setBrowserByDevice((prev) => ({
+          ...prev,
+          [deviceId]: {
+            base: payload.base ?? base,
+            directories: Array.isArray(payload.directories)
+              ? payload.directories
+              : [],
+            error: null,
+            home: payload.home ?? null,
+            loading: false,
+            mode: payload.mode === "live" ? "live" : "suggestions",
+            open: true,
+            parent: payload.parent ?? null,
+            query,
+            truncated: Boolean(payload.truncated),
+          },
+        }));
+      } catch {
+        setBrowserByDevice((prev) => ({
+          ...prev,
+          [deviceId]: {
+            ...(prev[deviceId] ?? {
+              base,
+              directories: [],
+              home: null,
+              mode: "suggestions" as const,
+              parent: null,
+              query,
+              truncated: false,
+            }),
+            error: "Erreur réseau lors de la recherche de dossiers.",
+            loading: false,
+            open: true,
+          },
+        }));
+      }
+    },
+    []
+  );
 
   async function handleApproveBrowserLogin() {
     const code = loginCode.trim().toUpperCase();
@@ -120,11 +246,14 @@ export function DevicesTab() {
           method: "PATCH",
         }
       );
+      const payload = (await res.json().catch(() => ({}))) as {
+        message?: string;
+      };
       if (!res.ok) {
-        toast.error("Impossible de renommer cet appareil.");
+        toast.error(payload.message ?? "Impossible de renommer cet appareil.");
         return;
       }
-      toast.success("Nom de l'appareil mis à jour.");
+      toast.success(`Appareil renommé en « ${nextName} ».`);
       setRenameDraftByDevice((prev) => ({ ...prev, [deviceId]: "" }));
       await mutate();
     } finally {
@@ -146,8 +275,13 @@ export function DevicesTab() {
           method: "PATCH",
         }
       );
+      const payload = (await res.json().catch(() => ({}))) as {
+        message?: string;
+      };
       if (!res.ok) {
-        toast.error("Impossible de modifier le mode de disponibilité.");
+        toast.error(
+          payload.message ?? "Impossible de modifier le mode de disponibilité."
+        );
         return;
       }
       toast.success("Disponibilité de l'appareil enregistrée.");
@@ -181,8 +315,8 @@ export function DevicesTab() {
     }
   }
 
-  async function handleRequestRoot(deviceId: string) {
-    const rawPath = (rootDraftByDevice[deviceId] ?? "").trim();
+  async function handleRequestRoot(deviceId: string, explicitPath?: string) {
+    const rawPath = (explicitPath ?? rootDraftByDevice[deviceId] ?? "").trim();
     if (!rawPath) return;
     setBusyId(deviceId);
     try {
@@ -226,6 +360,16 @@ export function DevicesTab() {
       await mutate();
     } finally {
       setBusyId(null);
+    }
+  }
+
+  async function handleCopyValidationCommand(rootId: string) {
+    const cmd = `mai dossiers valider ${rootId}`;
+    try {
+      await navigator.clipboard.writeText(cmd);
+      toast.success("Commande de validation copiée.");
+    } catch {
+      toast.info(`Exécutez sur l'appareil : ${cmd}`);
     }
   }
 
@@ -277,7 +421,13 @@ export function DevicesTab() {
           Saisissez le code affiché dans votre terminal après avoir choisi la
           connexion navigateur lors de <code>mai login</code>.
         </p>
-        <div className="flex flex-wrap items-center gap-2">
+        <form
+          className="flex flex-wrap items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void handleApproveBrowserLogin();
+          }}
+        >
           <input
             aria-label="Code de connexion CLI"
             className="field-input max-w-xs font-mono uppercase"
@@ -288,13 +438,13 @@ export function DevicesTab() {
           />
           <Button
             disabled={approvingLogin || !loginCode.trim()}
-            onClick={() => void handleApproveBrowserLogin()}
             size="sm"
+            type="submit"
           >
             <CheckIcon className="mr-1.5 size-3.5" />
             Approuver la connexion
           </Button>
-        </div>
+        </form>
       </div>
 
       {error && (
@@ -331,6 +481,16 @@ export function DevicesTab() {
             : isCliOnly
               ? "text-info"
               : "text-muted-foreground";
+
+          const rootFilter = (rootFilterByDevice[device.id] ?? "")
+            .trim()
+            .toLowerCase();
+          const visibleRoots = rootFilter
+            ? device.roots.filter((r) =>
+                r.canonicalPath.toLowerCase().includes(rootFilter)
+              )
+            : device.roots;
+          const dirBrowser = browserByDevice[device.id];
 
           return (
             <div className="surface-card space-y-4" key={device.id}>
@@ -379,17 +539,24 @@ export function DevicesTab() {
 
               {/* Renommage et mode de disponibilité (CLI-D5 / CLI-D6) */}
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="flex items-center gap-2">
+                <form
+                  className="flex items-center gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleRename(device.id);
+                  }}
+                >
                   <input
                     aria-label={`Renommer ${device.name}`}
                     className="field-input flex-1 text-xs"
+                    maxLength={80}
                     onChange={(e) =>
                       setRenameDraftByDevice((prev) => ({
                         ...prev,
                         [device.id]: e.target.value,
                       }))
                     }
-                    placeholder="Nouveau nom de l'appareil"
+                    placeholder={`Nouveau nom (actuel : ${device.name})`}
                     type="text"
                     value={renameDraftByDevice[device.id] ?? ""}
                   />
@@ -398,13 +565,13 @@ export function DevicesTab() {
                       busyId === device.id ||
                       !(renameDraftByDevice[device.id] ?? "").trim()
                     }
-                    onClick={() => void handleRename(device.id)}
                     size="sm"
+                    type="submit"
                     variant="outline"
                   >
                     Renommer
                   </Button>
-                </div>
+                </form>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -444,24 +611,49 @@ export function DevicesTab() {
 
               {/* Racines autorisées (CLI-D8) */}
               <div className="space-y-2 border-t border-border/60 pt-3">
-                <p className="text-xs font-medium text-foreground">
-                  Dossiers autorisés (racines)
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-medium text-foreground">
+                    Dossiers autorisés (racines)
+                  </p>
+                  {device.roots.length > 2 && (
+                    <div className="relative">
+                      <SearchIcon className="pointer-events-none absolute top-1/2 left-2 size-3 -translate-y-1/2 text-muted-foreground" />
+                      <input
+                        aria-label="Filtrer les dossiers autorisés"
+                        className="field-input h-7 w-48 pl-7 text-xs"
+                        onChange={(e) =>
+                          setRootFilterByDevice((prev) => ({
+                            ...prev,
+                            [device.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="Filtrer les racines…"
+                        type="search"
+                        value={rootFilterByDevice[device.id] ?? ""}
+                      />
+                    </div>
+                  )}
+                </div>
+
                 {device.roots.length === 0 ? (
                   <p className="text-xs text-muted-foreground">
                     Aucun dossier autorisé. Ajoutez-en un sur l&apos;appareil
-                    via <code>mai dossiers ajouter &lt;chemin&gt;</code> ou
-                    envoyez une demande ci-dessous (à valider sur
-                    l&apos;appareil).
+                    via <code>mai dossiers ajouter &lt;chemin&gt;</code> ou{" "}
+                    <code>mai dossiers chercher</code>, ou parcourez/demandez un
+                    dossier ci-dessous (à valider sur l&apos;appareil).
+                  </p>
+                ) : visibleRoots.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    Aucun dossier autorisé ne correspond à « {rootFilter} ».
                   </p>
                 ) : (
                   <ul className="space-y-1.5">
-                    {device.roots.map((root) => (
+                    {visibleRoots.map((root) => (
                       <li
-                        className="flex items-center justify-between gap-2 rounded-lg border border-border/50 px-2.5 py-1.5 text-xs"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/50 px-2.5 py-1.5 text-xs"
                         key={root.id}
                       >
-                        <div className="flex min-w-0 items-center gap-2">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
                           <FolderIcon className="size-3.5 shrink-0 text-muted-foreground" />
                           <code className="truncate">{root.canonicalPath}</code>
                           {root.status === "pending_device_approval" && (
@@ -470,26 +662,47 @@ export function DevicesTab() {
                             </span>
                           )}
                         </div>
-                        <button
-                          aria-label={`Retirer ${root.canonicalPath}`}
-                          className="text-muted-foreground hover:text-destructive"
-                          disabled={busyId === device.id}
-                          onClick={() =>
-                            void handleRemoveRoot(device.id, root.id)
-                          }
-                          type="button"
-                        >
-                          <Trash2Icon className="size-3.5" />
-                        </button>
+                        <div className="flex items-center gap-1.5">
+                          {root.status === "pending_device_approval" && (
+                            <button
+                              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border/60 px-2 py-0.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground"
+                              onClick={() =>
+                                void handleCopyValidationCommand(root.id)
+                              }
+                              title={`Copier « mai dossiers valider ${root.id} »`}
+                              type="button"
+                            >
+                              <CopyIcon className="size-3" />
+                              Copier la commande
+                            </button>
+                          )}
+                          <button
+                            aria-label={`Retirer ${root.canonicalPath}`}
+                            className="cursor-pointer text-muted-foreground hover:text-destructive"
+                            disabled={busyId === device.id}
+                            onClick={() =>
+                              void handleRemoveRoot(device.id, root.id)
+                            }
+                            type="button"
+                          >
+                            <Trash2Icon className="size-3.5" />
+                          </button>
+                        </div>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                <div className="flex items-center gap-2 pt-1">
+                <form
+                  className="flex flex-wrap items-center gap-2 pt-1"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleRequestRoot(device.id);
+                  }}
+                >
                   <input
                     aria-label="Chemin du dossier à demander"
-                    className="field-input flex-1 font-mono text-xs"
+                    className="field-input min-w-48 flex-1 font-mono text-xs"
                     onChange={(e) =>
                       setRootDraftByDevice((prev) => ({
                         ...prev,
@@ -501,18 +714,196 @@ export function DevicesTab() {
                     value={rootDraftByDevice[device.id] ?? ""}
                   />
                   <Button
+                    disabled={busyId === device.id}
+                    onClick={() => {
+                      if (dirBrowser?.open) {
+                        setBrowserByDevice((prev) => ({
+                          ...prev,
+                          [device.id]: { ...dirBrowser, open: false },
+                        }));
+                      } else {
+                        void fetchDirectories(
+                          device.id,
+                          (rootDraftByDevice[device.id] ?? "").trim(),
+                          ""
+                        );
+                      }
+                    }}
+                    size="sm"
+                    type="button"
+                    variant="outline"
+                  >
+                    <FolderSearchIcon className="mr-1.5 size-3.5" />
+                    {dirBrowser?.open ? "Fermer" : "Parcourir"}
+                  </Button>
+                  <Button
                     disabled={
                       busyId === device.id ||
                       !(rootDraftByDevice[device.id] ?? "").trim()
                     }
-                    onClick={() => void handleRequestRoot(device.id)}
                     size="sm"
+                    type="submit"
                     variant="outline"
                   >
                     <PlusIcon className="mr-1 size-3.5" />
                     Demander l&apos;ajout
                   </Button>
-                </div>
+                </form>
+
+                {/* Explorateur / recherche de dossiers de l'appareil */}
+                {dirBrowser?.open && (
+                  <div className="space-y-2.5 rounded-xl border border-border/60 bg-muted/20 p-3 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        <FolderSearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                        <span className="font-medium text-foreground">
+                          {dirBrowser.mode === "live"
+                            ? "Dossiers sur l'appareil"
+                            : "Suggestions de dossiers (appareil hors ligne)"}
+                        </span>
+                        {dirBrowser.base && (
+                          <code className="max-w-56 truncate text-muted-foreground">
+                            {dirBrowser.base}
+                          </code>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        {dirBrowser.parent && dirBrowser.mode === "live" && (
+                          <Button
+                            disabled={dirBrowser.loading}
+                            onClick={() =>
+                              void fetchDirectories(
+                                device.id,
+                                dirBrowser.parent ?? "",
+                                ""
+                              )
+                            }
+                            size="sm"
+                            type="button"
+                            variant="outline"
+                          >
+                            <ArrowUpIcon className="mr-1 size-3" />
+                            Parent
+                          </Button>
+                        )}
+                        {dirBrowser.base && dirBrowser.mode === "live" && (
+                          <Button
+                            disabled={busyId === device.id}
+                            onClick={() => {
+                              setRootDraftByDevice((prev) => ({
+                                ...prev,
+                                [device.id]: dirBrowser.base,
+                              }));
+                              void handleRequestRoot(
+                                device.id,
+                                dirBrowser.base
+                              );
+                            }}
+                            size="sm"
+                            type="button"
+                          >
+                            Demander ce dossier
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <div className="relative flex-1">
+                        <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+                        <input
+                          aria-label="Rechercher un dossier sur l'appareil"
+                          className="field-input w-full pl-8 text-xs"
+                          onChange={(e) => {
+                            const nextQ = e.target.value;
+                            void fetchDirectories(
+                              device.id,
+                              dirBrowser.base,
+                              nextQ
+                            );
+                          }}
+                          placeholder="Rechercher un dossier…"
+                          type="search"
+                          value={dirBrowser.query}
+                        />
+                      </div>
+                    </div>
+
+                    {dirBrowser.error && (
+                      <p className="text-destructive">{dirBrowser.error}</p>
+                    )}
+
+                    {dirBrowser.loading ? (
+                      <div className="flex items-center gap-2 py-2 text-muted-foreground">
+                        <Loader2Icon className="size-3.5 animate-spin" />
+                        Recherche des dossiers…
+                      </div>
+                    ) : dirBrowser.directories.length === 0 ? (
+                      <p className="py-1 text-muted-foreground">
+                        {dirBrowser.mode === "live"
+                          ? "Aucun sous-dossier visible dans ce répertoire."
+                          : "Appareil hors ligne : saisissez un chemin ci-dessus ou lancez « mai dossiers chercher » directement sur l'appareil."}
+                      </p>
+                    ) : (
+                      <ul className="max-h-52 space-y-1 overflow-y-auto">
+                        {dirBrowser.directories.map((entry) => (
+                          <li
+                            className="flex items-center justify-between gap-2 rounded-lg border border-border/40 bg-background/70 px-2.5 py-1.5"
+                            key={entry.path}
+                          >
+                            <button
+                              className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-left hover:text-foreground"
+                              onClick={() => {
+                                if (dirBrowser.mode === "live") {
+                                  void fetchDirectories(
+                                    device.id,
+                                    entry.path,
+                                    ""
+                                  );
+                                } else {
+                                  setRootDraftByDevice((prev) => ({
+                                    ...prev,
+                                    [device.id]: entry.path,
+                                  }));
+                                }
+                              }}
+                              type="button"
+                            >
+                              <FolderIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                              <span className="truncate font-mono">
+                                {dirBrowser.mode === "live"
+                                  ? `${entry.name}/`
+                                  : entry.path}
+                              </span>
+                            </button>
+                            <Button
+                              disabled={busyId === device.id}
+                              onClick={() => {
+                                setRootDraftByDevice((prev) => ({
+                                  ...prev,
+                                  [device.id]: entry.path,
+                                }));
+                                void handleRequestRoot(device.id, entry.path);
+                              }}
+                              size="sm"
+                              type="button"
+                              variant="outline"
+                            >
+                              Choisir
+                            </Button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {dirBrowser.truncated && (
+                      <p className="text-[11px] text-muted-foreground">
+                        Affichage limité aux 100 premiers dossiers. Affinez la
+                        recherche ci-dessus.
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           );

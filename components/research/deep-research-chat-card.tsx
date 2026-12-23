@@ -7,9 +7,9 @@ import {
   SquareIcon,
   Trash2Icon,
 } from "@mdevs/icons";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import useSWR from "swr";
+import useSWR, { useSWRConfig } from "swr";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { buildResearchLiveActivity } from "@/lib/research/live-activity";
@@ -41,6 +41,7 @@ export function DeepResearchChatCard({
   initialQuery?: string;
   jobId: string;
 }) {
+  const { mutate: globalMutate } = useSWRConfig();
   const { data, mutate } = useSWR<{ job: DeepResearchJobDTO }>(
     `/api/deep-research/${jobId}`,
     fetcher,
@@ -51,10 +52,28 @@ export function DeepResearchChatCard({
   );
   const [newAngleTitle, setNewAngleTitle] = useState("");
   const [busy, setBusy] = useState(false);
+  const lastContextRefreshKeyRef = useRef("");
 
   const job = data?.job;
   const jobStatus = job?.status;
   const isActive = jobStatus ? ACTIVE_STATUSES.has(jobStatus) : true;
+  const contextRefreshKey = job?.chatId
+    ? `${job.chatId}:${job.status}:${Number(job.consumed?.tokens ?? 0)}:${job.documentId ?? ""}:${Math.floor(job.sources.length / 5)}`
+    : "";
+
+  useEffect(() => {
+    if (!contextRefreshKey || !job?.chatId) {
+      return;
+    }
+    if (lastContextRefreshKeyRef.current === contextRefreshKey) {
+      return;
+    }
+    lastContextRefreshKeyRef.current = contextRefreshKey;
+    const prefix = `/api/chat/${job.chatId}/context`;
+    void globalMutate(
+      (key) => typeof key === "string" && key.startsWith(prefix)
+    );
+  }, [contextRefreshKey, globalMutate, job?.chatId]);
 
   useEffect(() => {
     if (jobStatus && !ACTIVE_STATUSES.has(jobStatus)) {

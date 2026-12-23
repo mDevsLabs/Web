@@ -15,7 +15,6 @@ import { BlobStore } from "@mdevs/mai-schema/blob-store"
 import { Command } from "@mdevs/mai-schema/command"
 import { Config } from "@mdevs/mai-schema/config"
 import { Credential } from "@mdevs/mai-schema/credential"
-import { EnvSecret } from "@mdevs/mai-schema/env-secret"
 import { Event } from "@mdevs/mai-schema/event"
 import { EventLog } from "@mdevs/mai-schema/event-log"
 import { FileDiff } from "@mdevs/mai-schema/file-diff"
@@ -79,7 +78,6 @@ const effectTypeReferences = [
   ...namespaceTypes("Command", "@mdevs/mai-schema/command", Command),
   ...namespaceTypes("Config", "@mdevs/mai-schema/config", Config),
   ...namespaceTypes("Credential", "@mdevs/mai-schema/credential", Credential),
-  ...namespaceTypes("EnvSecret", "@mdevs/mai-schema/env-secret", EnvSecret),
   ...namespaceTypes("Event", "@mdevs/mai-schema/event", Event),
   ...namespaceTypes("EventLog", "@mdevs/mai-schema/event-log", EventLog),
   ...namespaceTypes("FileDiff", "@mdevs/mai-schema/file-diff", FileDiff),

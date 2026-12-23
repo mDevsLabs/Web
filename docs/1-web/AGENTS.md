@@ -65,9 +65,11 @@ spécifique au domaine `1-web`:
 
 ## 6. Commandes usuelles
 
+Aucun build en local : `pnpm build` est réservé à la CI. Les commandes lourdes
+passent une par une par `run2g` (2 Go de RAM max) : voir `AGENTS.md` racine, § 8.0.
+
 ```bash
 pnpm dev # Démarre le serveur Next.js en développement
-pnpm build # Lance la compilation de production Next.js
 pnpm check # Vérification de lint et formatage (Biome / ultracite)
 pnpm typecheck # Vérification des types TypeScript (tsc --noEmit)
 pnpm test:unit # Exécution des tests unitaires Vitest

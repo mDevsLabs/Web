@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useSWRConfig } from "swr";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { useActiveChat } from "@/hooks/use-active-chat";
 import { PROFILE_STATUS } from "@/lib/ai/tools/account-status";
 import type {
@@ -354,7 +354,7 @@ export function AccountProfileCard({
               >
                 Mot de passe actuel (requis pour confirmer)
               </label>
-              <Input
+              <PasswordInput
                 autoComplete="current-password"
                 disabled={isSubmitting}
                 id={`profile-password-${toolCallId}`}
@@ -366,7 +366,6 @@ export function AccountProfileCard({
                   }
                 }}
                 placeholder="Votre mot de passe"
-                type="password"
                 value={password}
               />
               <p className="text-[10.5px] text-muted-foreground">

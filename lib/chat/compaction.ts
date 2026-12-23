@@ -1,7 +1,7 @@
 import "server-only";
 
 import { generateText } from "ai";
-import { and, asc, eq, gt, sql } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, sql } from "drizzle-orm";
 import { getLanguageModel } from "@/lib/ai/providers";
 import { estimateTokensFromText } from "@/lib/ai/usage-accounting";
 import {
@@ -9,11 +9,23 @@ import {
   clampAutoCompactThresholdPct,
   computeContextBreakdown,
   DEFAULT_AUTO_COMPACT_THRESHOLD_PCT,
+  estimateDeepResearchSnapshotTokens,
+  extractContextTextFromParts,
+  hasNonEmptyTextPart,
   resolveModelContextWindow,
 } from "@/lib/chat/context-budget";
 import { getUserPreferences, recordTokenUsage } from "@/lib/db/queries";
 import { dbReady } from "@/lib/db/queries/connection";
-import { chat, chatContextSummary, message, usageEvent } from "@/lib/db/schema";
+import {
+  chat,
+  chatContextSummary,
+  deepResearchAngle,
+  deepResearchJob,
+  deepResearchSource,
+  document,
+  message,
+  usageEvent,
+} from "@/lib/db/schema";
 
 /**
  * Compaction persistée du contexte des conversations Chat, Agent et Plan.
@@ -26,26 +38,12 @@ import { chat, chatContextSummary, message, usageEvent } from "@/lib/db/schema";
 
 export const CHAT_COMPACTION_KEEP_RECENT = 6;
 
-function extractTextFromParts(parts: unknown): string {
-  if (!Array.isArray(parts)) {
-    return "";
-  }
-  const chunks: string[] = [];
-  for (const part of parts) {
-    if (!part || typeof part !== "object") continue;
-    const rec = part as Record<string, unknown>;
-    if (rec.type === "text" && typeof rec.text === "string") {
-      chunks.push(rec.text);
-    } else if (
-      typeof rec.type === "string" &&
-      rec.type.startsWith("tool-") &&
-      rec.output !== undefined
-    ) {
-      chunks.push(JSON.stringify(rec.output).slice(0, 600));
-    }
-  }
-  return chunks.join("\n").trim();
-}
+const ACTIVE_DEEP_RESEARCH_STATUSES = new Set([
+  "queued",
+  "planning",
+  "researching",
+  "synthesizing",
+]);
 
 export async function getChatContextSummary(params: {
   chatId: string;
@@ -142,7 +140,7 @@ export async function compactChatContext(params: {
 
   const transcript = toCompact
     .map((row) => {
-      const text = extractTextFromParts(row.parts).slice(0, 1200);
+      const text = extractContextTextFromParts(row.parts).slice(0, 1200);
       const roleLabel = row.role === "user" ? "Utilisateur" : "Assistant";
       return `[${row.createdAt.toISOString().slice(0, 16)}] ${roleLabel}: ${text}`;
     })
@@ -262,7 +260,7 @@ export async function buildChatContextSnapshot(params: {
     .where(and(eq(chat.id, params.chatId), eq(chat.userId, params.userId)))
     .limit(1);
 
-  const [summary, prefs, usageAgg] = await Promise.all([
+  const [summary, prefs, usageAgg, researchJobs] = await Promise.all([
     chatRow
       ? getChatContextSummary({ chatId: params.chatId, userId: params.userId })
       : Promise.resolve(null),
@@ -279,11 +277,32 @@ export async function buildChatContextSnapshot(params: {
         )
       )
       .catch(() => [{ total: 0 }]),
+    chatRow
+      ? db
+          .select({
+            completedAt: deepResearchJob.completedAt,
+            consumed: deepResearchJob.consumed,
+            createdAt: deepResearchJob.createdAt,
+            documentId: deepResearchJob.documentId,
+            id: deepResearchJob.id,
+            progress: deepResearchJob.progress,
+            query: deepResearchJob.query,
+            status: deepResearchJob.status,
+          })
+          .from(deepResearchJob)
+          .where(
+            and(
+              eq(deepResearchJob.chatId, params.chatId),
+              eq(deepResearchJob.userId, params.userId)
+            )
+          )
+          .catch(() => [])
+      : Promise.resolve([]),
   ]);
 
   const activeMessages = chatRow
     ? await db
-        .select({ parts: message.parts })
+        .select({ id: message.id, parts: message.parts })
         .from(message)
         .where(
           summary?.lastMessageAt
@@ -297,10 +316,140 @@ export async function buildChatContextSnapshot(params: {
     : [];
 
   let conversationTokens = estimateTokensFromText(summary?.summary ?? "");
+  const activeMessageIds = new Set<string>();
+  const assistantMessagesWithText = new Set<string>();
   for (const row of activeMessages) {
+    activeMessageIds.add(row.id);
+    if (hasNonEmptyTextPart(row.parts)) {
+      assistantMessagesWithText.add(row.id);
+    }
     conversationTokens += estimateTokensFromText(
-      extractTextFromParts(row.parts)
+      extractContextTextFromParts(row.parts)
     );
+  }
+
+  let deepResearchConsumedTokens = 0;
+  const missingTextJobs = researchJobs.filter((job) => {
+    const tokens = Number(job.consumed?.tokens ?? 0);
+    if (Number.isFinite(tokens) && tokens > 0) {
+      deepResearchConsumedTokens += Math.round(tokens);
+    }
+    const isAfterCompaction =
+      !summary?.lastMessageAt ||
+      ACTIVE_DEEP_RESEARCH_STATUSES.has(job.status) ||
+      job.createdAt > summary.lastMessageAt ||
+      (job.completedAt !== null && job.completedAt > summary.lastMessageAt);
+    if (!isAfterCompaction) {
+      return false;
+    }
+    const assistantMessageId =
+      typeof job.progress?.assistantMessageId === "string"
+        ? job.progress.assistantMessageId
+        : null;
+    return !(
+      assistantMessageId && assistantMessagesWithText.has(assistantMessageId)
+    );
+  });
+
+  if (missingTextJobs.length > 0) {
+    const docIds = [
+      ...new Set(
+        missingTextJobs
+          .map((job) => job.documentId)
+          .filter((id): id is string => typeof id === "string" && id.length > 0)
+      ),
+    ];
+    const docs =
+      docIds.length > 0
+        ? await db
+            .select({ content: document.content, id: document.id })
+            .from(document)
+            .where(
+              and(
+                inArray(document.id, docIds),
+                eq(document.userId, params.userId)
+              )
+            )
+            .catch(() => [])
+        : [];
+    const docContentById = new Map<string, string>();
+    for (const doc of docs) {
+      if (doc.content?.trim() && !docContentById.has(doc.id)) {
+        docContentById.set(doc.id, doc.content);
+      }
+    }
+
+    const jobsNeedingWorkState = missingTextJobs
+      .filter((job) => !(job.documentId && docContentById.has(job.documentId)))
+      .map((job) => job.id);
+
+    const [anglesRows, sourcesRows] =
+      jobsNeedingWorkState.length > 0
+        ? await Promise.all([
+            db
+              .select({
+                jobId: deepResearchAngle.jobId,
+                queries: deepResearchAngle.queries,
+                question: deepResearchAngle.question,
+                title: deepResearchAngle.title,
+              })
+              .from(deepResearchAngle)
+              .where(
+                and(
+                  inArray(deepResearchAngle.jobId, jobsNeedingWorkState),
+                  eq(deepResearchAngle.userId, params.userId)
+                )
+              )
+              .catch(() => []),
+            db
+              .select({
+                contentExcerpt: deepResearchSource.contentExcerpt,
+                jobId: deepResearchSource.jobId,
+                snippet: deepResearchSource.snippet,
+                title: deepResearchSource.title,
+              })
+              .from(deepResearchSource)
+              .where(
+                and(
+                  inArray(deepResearchSource.jobId, jobsNeedingWorkState),
+                  eq(deepResearchSource.userId, params.userId)
+                )
+              )
+              .catch(() => []),
+          ])
+        : [[], []];
+
+    const anglesByJob = new Map<string, typeof anglesRows>();
+    for (const angle of anglesRows) {
+      const list = anglesByJob.get(angle.jobId) ?? [];
+      list.push(angle);
+      anglesByJob.set(angle.jobId, list);
+    }
+    const sourcesByJob = new Map<string, typeof sourcesRows>();
+    for (const source of sourcesRows) {
+      const list = sourcesByJob.get(source.jobId) ?? [];
+      list.push(source);
+      sourcesByJob.set(source.jobId, list);
+    }
+
+    for (const job of missingTextJobs) {
+      const assistantMessageId =
+        typeof job.progress?.assistantMessageId === "string"
+          ? job.progress.assistantMessageId
+          : null;
+      conversationTokens += estimateDeepResearchSnapshotTokens({
+        angles: anglesByJob.get(job.id),
+        documentContent: job.documentId
+          ? (docContentById.get(job.documentId) ?? null)
+          : null,
+        hasReportInMessage: false,
+        includeQueryFallback: !(
+          assistantMessageId && activeMessageIds.has(assistantMessageId)
+        ),
+        query: job.query,
+        sources: sourcesByJob.get(job.id),
+      });
+    }
   }
 
   const rulesText = [
@@ -325,7 +474,10 @@ export async function buildChatContextSnapshot(params: {
     contextWindow,
     contextWindowEstimated: estimated,
     conversationTokens,
-    cumulativeTokens: usageAgg[0]?.total ?? 0,
+    cumulativeTokens: Math.max(
+      usageAgg[0]?.total ?? 0,
+      deepResearchConsumedTokens
+    ),
     rulesTokens: rulesText ? estimateTokensFromText(rulesText) : 110,
     skillsTokens: chatRow?.skillId ? 626 : 0,
     systemTokens:

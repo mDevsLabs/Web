@@ -40,16 +40,8 @@ export function HeroSection() {
     <section className="relative z-10 flex w-full flex-col items-center justify-center overflow-x-clip px-1 pt-4 pb-6 text-center">
       <div aria-hidden="true" className="site-hero-halo" />
       <div className="flex w-full max-w-4xl flex-col items-center">
-        <p className="site-enter-1 mb-4 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1 text-xs font-semibold text-zinc-700">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 rounded-full bg-zinc-950 pulse-animation dark:bg-white"
-          />
-          mAI 1.0.0 — Disponible pour tous
-        </p>
-
         <h1
-          className="site-enter-2 mb-5 max-w-3xl text-balance font-bold tracking-tight text-zinc-950 leading-[1.08]"
+          className="site-enter-1 mb-5 max-w-3xl text-balance font-bold tracking-tight text-zinc-950 leading-[1.08]"
           style={{ fontSize: "clamp(2.1rem, 6vw, 4.25rem)" }}
         >
           L&apos;assistant IA simple et complet, pour le quotidien comme pour le

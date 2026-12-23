@@ -105,6 +105,9 @@ export async function GET(
   // tard au schéma, sans revue. Seuls les champs utiles au client sortent.
   return Response.json({
     createdAt: chat.createdAt,
+    executionDeviceId: chat.executionDeviceId ?? null,
+    executionDirectory: chat.executionDirectory ?? null,
+    executionTarget: chat.executionTarget ?? "cloud",
     id: chat.id,
     isArchived: chat.isArchived,
     isOwner: lockState.isOwner,

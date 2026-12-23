@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { pollBrowserLoginChallenge } from "@/lib/code/cli-session-service";
+import { getClientIp } from "@/lib/net/client-ip";
+import { checkAuthRateLimit } from "@/lib/ratelimit";
 
 const pollSchema = z.object({
   pollCode: z.string().trim().min(16).max(128),
@@ -13,6 +15,18 @@ const pollSchema = z.object({
  * session à usage unique une fois approuvée (CLI-D22).
  */
 export async function POST(request: Request) {
+  const rate = await checkAuthRateLimit({
+    action: "cli_browser_poll",
+    ip: getClientIp(request.headers),
+  });
+  if (!rate.allowed) {
+    return errorResponse("rate_limited", {
+      headers: { "Retry-After": String(rate.retryAfterSeconds ?? 30) },
+      message:
+        "Trop de vérifications de connexion CLI. Patientez quelques instants.",
+    });
+  }
+
   try {
     const raw = await request.json().catch(() => null);
     const parsed = pollSchema.safeParse(raw);

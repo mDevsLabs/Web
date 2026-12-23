@@ -5,6 +5,7 @@ import {
   deleteSyncedConversation,
   getSyncedConversationDetail,
 } from "@/lib/code/conversation-sync";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 export async function GET(
   request: Request,
@@ -50,6 +51,12 @@ export async function DELETE(
   const auth = await requireCodeOrWebUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+  if (auth.surface === "web") {
+    const crossOrigin = refuserMutationCrossOrigin(request);
+    if (crossOrigin) {
+      return crossOrigin;
+    }
   }
   const { id } = await context.params;
 

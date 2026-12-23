@@ -18,9 +18,47 @@ Interface et documentation **en français**.
 
 ## Règles impératives de travail
 
-- **Confidentialité de l'infrastructure** : ne jamais rédiger (dans le code, les commentaires, la documentation, les messages de commit ou les réponses) de détails sur les serveurs, bases de données, images Docker ou toute autre information sensible d'infrastructure.
+Ces règles priment sur le reste du document. Une demande explicite de
+l'utilisateur est la seule exception possible.
+
+### Interdits
+
+- **Aucun build en local** : ni `pnpm build`, ni `build:*`, ni `desktop:build`,
+  ni `next build`, `vite build` ou `electron-builder`. La CI construit
+  (détail : § 8.0).
+- **Aucune commande lourde sans plafond de 2 Go de RAM**, et **jamais deux
+  commandes lourdes en même temps** (§ 8.0).
+- **Aucune opération Git perturbante** : rester sur la branche ouverte ; pas de
+  nouvelle branche, `stash`, `reset`, `checkout -- <fichier>` ni push forcé.
+  L'arbre contient souvent du travail en cours : ne jamais annuler, reformater
+  ou « nettoyer » une modification dont on n'est pas l'auteur.
 - **Aucun sous-agent** : ne jamais employer ni déléguer à des sous-agents. Exécuter toutes les analyses, modifications et vérifications directement.
-- **Préférence pour les petits fichiers** : privilégier plusieurs petits fichiers clairs et ciblés plutôt qu'un seul gros fichier. Découper les modules longs par responsabilité métier ou technique.
+- **Confidentialité de l'infrastructure** : ne jamais rédiger (dans le code, les commentaires, la documentation, les messages de commit ou les réponses) de détails sur les serveurs, bases de données, images Docker ou toute autre information sensible d'infrastructure.
+- **Aucune affirmation non vérifiée** : ne jamais dire qu'un test, une migration
+  ou un déploiement a réussi sans l'avoir exécuté et en avoir lu le résultat.
+
+### Méthode
+
+1. **Comprendre** : lire les fichiers concernés, chercher leurs appelants, puis
+   lire l'`AGENTS.md` du domaine touché (§ 1).
+2. **Trouver la cause** : corriger l'origine du problème, pas son symptôme.
+3. **Réutiliser** : chercher un composant, une fonction ou une dépendance déjà
+   présente avant d'en créer ou d'en ajouter.
+4. **Modifier peu** : un changement ciblé, sans refonte opportuniste. Dans un
+   fichier généré, corriger la source puis relancer son générateur.
+5. **Vérifier** : appliquer le tableau du § 8.0, du plus ciblé au plus large.
+6. **Rendre compte** : ce qui a changé, ce qui a été vérifié, ce qui ne l'a pas
+   été et pourquoi.
+
+### Définition de « terminé »
+
+- [ ] Le besoin est couvert, y compris les états vide, chargement et erreur.
+- [ ] Les appelants et les autres applications concernées ont été contrôlés.
+- [ ] Un correctif de bug ou une règle métier est couvert par un test.
+- [ ] Les contrôles d'accès, de forfait et de quota sont faits côté serveur.
+- [ ] L'interface est en français, responsive, et correcte en clair et en sombre.
+- [ ] Les vérifications du § 8.0 passent, ou leur absence est signalée.
+- [ ] `git diff` ne contient que des changements voulus, sans secret ni débogage.
 
 ---
 
@@ -33,7 +71,7 @@ L'application Next.js 16 prend directement en charge la persistance, l'authentif
 | Application Full-Stack | Next.js 16 (App Router, React 19), Server Actions, Server-only | `app/`, `components/`, `lib/`, `hooks/` |
 | Base de données | PostgreSQL Neon & Drizzle ORM | `lib/db/schema.ts`, `lib/db/queries/` |
 | Authentification | Neon natif (codes OTP `verification_codes`, sessions, blacklist) | `lib/auth/verification.ts`, `lib/auth/server-auth.ts` |
-| Ordonnanceur CRON | **Aucun ordonnanceur automatique** (planificateur `cron-master.yml` supprimé) ; ticks déclenchés manuellement | `scripts/cron/`, `lib/cron/` |
+| Ordonnanceur CRON | **Un seul réveil par heure** (`cron-hourly.yml` → `/api/cron/hourly`), complété par des réveils événementiels QStash | `.github/workflows/cron-hourly.yml`, `lib/cron/`, `scripts/cron/` |
 | Modèles d'IA & LLMs | Fournisseurs directs (OpenRouter GPT, Comet API) | `lib/ai/models.ts`, `lib/ai/models.server.ts` |
 | Usage & Quotas | Quotas hebdomadaires en jetons (`weekly_usage.tokens_used`, `TIER_LIMITS.*.chatWeeklyTokens`, `resolveBillableTotal`) ; utilitaire d'affichage en % (`usage-engine.ts`) | `lib/plans/tier-limits.ts`, `lib/plans/usage-engine.ts` |
 
@@ -41,16 +79,24 @@ Conséquences pratiques:
 
 - **Persistance directe sur Neon** : Toutes les écritures et lectures critiques (utilisateurs, OTP, messages, fils de discussion, projets) s'exécutent directement sur PostgreSQL Neon via Drizzle avec transactions sécurisées.
 - **Modèles mAI-3 et mAI-2.5** : Le modèle par défaut (`DEFAULT_CHAT_MODEL` dans `lib/ai/models.ts`) est `mai-3-omni` (génération mAI-3 : `mai-3-opal`, `mai-3-apex`, `mai-3-omni`). Les alias souverains historiques `mai-2.5-opal`, `mai-2.5-apex` et `mai-2.5-omni` restent routés vers les backends OpenRouter GPT (`openai/gpt-6.1-sol`, `openai/gpt-6.1-terra`, `openai/gpt-6-luna`) avec le prompt d'identité souverain injecté via `lib/ai/mai-identity.ts`.
-- **Ordonnancement des 5 ticks cron** (`/api/cron/agent`, `/api/cron/planning`, `/api/cron/vibe`, `/api/cron/notifications`, `/api/cron/quizzly`) : **aucun ordonnanceur automatique périodique n'est actif**. Le planificateur GitHub Actions `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés. L'ordonnancement de production est **événementiel via Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules`, ou déclenché à la demande via `scripts/cron/run-tick.mjs`. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme.
+- **Ordonnancement des ticks cron** : `.github/workflows/cron-hourly.yml` appelle `/api/cron/hourly` une fois par heure, qui exécute en parallèle tous les ticks déclarés dans `CRON_TICKS` (`lib/cron/ticks.ts`). Un nouveau tick s'ajoute à cette liste, **jamais** dans un second planificateur. Entre deux passages, les échéances exactes sont réveillées par **Upstash QStash** (`lib/cron/schedule.ts`, activé par `CRON_EVENT_DRIVEN=on`) lors de la création ou du réordonnancement de tâches `/api/planning` et `/api/agent/schedules` ; `scripts/cron/run-tick.mjs` sert au déclenchement manuel. `cron-master.yml`, `vercel.json` `crons` et les ticks paresseux (`lib/cron/lazy.ts`, `/api/cron/daily`) ont été supprimés : ne pas les recréer. **Raison CU** : à 10–15 min, un ping périodique réveillait le compute 96–144×/j ; l'offre gratuite Neon (100 CU-hours/mois, 0,25 CU, auto-suspend 5 min) ne tient pas ce rythme.
 - **Comptabilisation et enforcement des quotas hebdomadaires** : L'enforcement serveur des quotas (Chat, Agent, Planning, Traduction, Titres) repose exclusivement sur les jetons hebdomadaires (`weekly_usage.tokens_used` comparé à `TIER_LIMITS[tier].chatWeeklyTokens`, incluant les jetons de reasoning via `resolveBillableTotal`). Le module `lib/plans/usage-engine.ts` fournit uniquement un utilitaire d'affichage en pourcentage pour l'interface et n'est pas utilisé comme barrière de quota. Le blocage de quota de requêtes publiques mAI est levé.
 - Le détail de l'Agent est dans **`docs/1-web/AGENT_ENGINE.md`**.
 - Les connexions OAuth aux applications externes (Google, GitHub), leurs
   portées, leurs jetons et l'ajout d'un connecteur sont dans
   **`docs/1-web/INTEGRATIONS.md`**.
 - L'API publique pour agents externes est dans **`docs/1-web/AI_AGENTS_API.md`**.
-- Les règles spécifiques par domaine sont réparties dans **`docs/1-web/AGENTS.md`**,
-  **`docs/2-vibe/AGENTS.md`**, **`docs/4-coder/AGENTS.md`**
-  et **`docs/5-site/AGENTS.md`**.
+
+**Avant de modifier un domaine, lire ses règles :**
+
+| Domaine | Règles à lire |
+|---|---|
+| Chat, Agent, API, base (`app/`, `lib/`, `components/`) | `docs/1-web/AGENTS.md` |
+| Vibe | `docs/2-vibe/AGENTS.md` |
+| mAI Coder (`apps/code`) | l'`AGENTS.md` du paquet touché : `apps/code/packages/*/AGENTS.md` |
+| Site officiel | `docs/5-site/AGENTS.md` |
+| Blackline | `docs/6-blackline/AGENTS.md` |
+| Quizzly | § 8.6 de ce document |
 
 
 ## 2. Stack
@@ -102,7 +148,7 @@ lib/
 └── constants.ts errors.ts ratelimit.ts types.ts utils.ts
 hooks/ dont use-tier, use-notifications
 tests/ unit/ e2e/ pages/ prompts/
-docs/ README.md, 1-web/, 2-vibe/, 4-coder/, 5-site/, 6-blackline/
+docs/ README.md, 1-web/, 2-vibe/, 5-site/, 6-blackline/
 apps/vibe/ source Vite d'origine (référence, hors build Next)
 
 ```
@@ -372,8 +418,25 @@ psql "$DATABASE_URL" -c "SELECT id, username FROM users WHERE username ~ '^[0-9]
   vide, clés utilisateur absentes.
 - Un tier illisible ⇒ `free`. Une préférence de notification illisible ⇒ on
   envoie quand même et on journalise.
-- `pnpm check` avant de dire « fini». `pnpm typecheck`, `pnpm test:unit`
-  également.
+- **TypeScript strict** : pas de nouveau `any`, `as any`, `@ts-ignore` ni `!`
+  pour faire taire une erreur. Partir de `unknown`, puis réduire le type.
+- **Entrées externes validées par Zod** à la frontière (corps de requête,
+  paramètres, réponses d'API tierces). L'identité, le forfait et la consommation
+  viennent toujours du serveur, jamais du corps de la requête.
+- **Erreurs explicites** : aucun `catch` vide. Soit l'erreur est traitée, soit
+  elle est journalisée sans secret ni donnée personnelle, soit elle remonte.
+- **Petits fichiers** : une responsabilité par module. Découper un module long
+  par responsabilité métier ou technique, sans fragmenter artificiellement.
+- **React** : Server Component par défaut, `"use client"` au plus près de
+  l'interaction. Pas d'effet pour calculer une valeur dérivable au rendu ;
+  toujours nettoyer minuteries, écouteurs et abonnements.
+- **Performance** : paralléliser les appels indépendants (`Promise.all`), éviter
+  les requêtes en boucle (N+1), ne sélectionner que les colonnes utiles.
+- **Tests** : tester le comportement, pas l'implémentation. Ne jamais supprimer,
+  ignorer ou affaiblir un test pour le faire passer.
+- **Pas de code mort** : ni code commenté, ni `console.log` de débogage, ni
+  abstraction « au cas où ».
+- Avant de dire « fini » : appliquer les vérifications du § 8.0.
 
 ### 7.1 Notifications: une table, deux applications
 
@@ -385,7 +448,7 @@ par `origin` (`mai` | `vibe`).
 |---|---|
 | `origin` déduit du `type` | `lib/notifications/types.ts` fait autorité; la base, le schéma Drizzle et la liste TypeScript doivent être **alignés** |
 | La réplication est **idempotente** | Index unique partiel `(origin, sourceId)`; un rejeu de tick ne duplique rien |
-| Le tick est le seul réplicateur | `app/api/cron/notifications`, planifié via le bail `cron_ticks` (GitHub Actions, Vercel, ticks paresseux) — **ne pas créer un second réplicateur ni un ordonnanceur hors de ce bail** |
+| Le tick est le seul réplicateur | `app/api/cron/notifications`, planifié via le bail `cron_ticks` (réveil horaire unifié, § 1) — **ne pas créer un second réplicateur ni un ordonnanceur hors de ce bail** |
 | Le tick ne lit que la source | Vibe est lu en lecture seule; l'écriture va dans la table de l'hôte |
 | Le « lu» se **propage** à la source | Marquer lu dans la cloche mAI prévient Vibe, sinon la page d'origine afficherait encore le point non lu |
 | Le gate `enabled` ne s'applique qu'à `origin = "mai"` | Une notification Vibe a déjà été décidée par sa source; la rejuger la ferait disparaître |
@@ -465,27 +528,99 @@ par compte côté serveur: la ligne d'un autre compte ne matche jamais.
 
 ## 8. Commandes
 
-```bash
-pnpm dev # next dev
-pnpm build # next build
-pnpm check # ultracite check (Biome)
-pnpm fix # ultracite fix (Biome, réécrit TOUT le dépôt)
-pnpm typecheck # tsc --noEmit
-pnpm test:unit # vitest run
-pnpm test # playwright (e2e)
-pnpm db:generate # drizzle-kit generate
-pnpm db:migrate # tsx lib/db/migrate.ts
-pnpm db:studio # drizzle-kit studio
+### 8.0 Vérifier sans saturer la machine
 
-node scripts/build-vibe-css.mjs # régénère components/vibe/vibe.css
-node scripts/build-vibe-routes.mjs # régénère les 15 pages app/(chat)/vibe/**
-node scripts/build-blackline.mjs # compile le jeu vers public/blackline/
-node scripts/build-blackline-css.mjs # régénère components/blackline/blackline.css
+Trois règles, sans exception implicite :
+
+1. **Zéro build local.** Le job qualité de `build.yml` (push sur `main` et
+   `canary`) et `pr-audit.yml` (pull requests) construisent l'application. Si un
+   doute ne peut être levé que par un build, le dire au lieu de le lancer.
+2. **2 Go maximum** par commande lourde, processus enfants compris.
+3. **Une seule commande lourde à la fois.** Pas de `&`, pas de terminaux ni
+   d'appels d'outils parallèles. Arrêter `pnpm dev` avant une vérification
+   lourde. Les lectures et recherches, elles, peuvent être parallèles.
+
+Sont **lourds** : `tsc`, Vitest, Biome, Playwright, `next dev`,
+`pnpm install` et `drizzle-kit`.
+
+#### Le lanceur `run2g` (Linux)
+
+`systemd-run` plafonne la mémoire par cgroup ; `flock` met en attente toute
+seconde commande lourde. Chaque appel de shell repart à zéro : redéfinir la
+fonction dans le **même** appel que la commande.
+
+```bash
+run2g() {
+  flock -w 600 /tmp/mai-heavy.lock \
+    systemd-run --user --scope --quiet -p MemoryMax=2G -p MemorySwapMax=0 "$@"
+}
+
+# Lint et format des fichiers modifiés (ajouter --write pour corriger)
+run2g node node_modules/@biomejs/biome/bin/biome check <fichiers>
+
+# Tests ciblés, un seul worker
+run2g node node_modules/vitest/vitest.mjs run --maxWorkers=1 <fichiers.test.ts>
+
+# Tests liés aux fichiers modifiés
+run2g node node_modules/vitest/vitest.mjs related --run --maxWorkers=1 <fichiers>
+
+# Types de tout le projet (incrémental)
+run2g node --max-old-space-size=1536 node_modules/typescript/bin/tsc --noEmit
 ```
 
-> `pnpm fix` formate **tout** le dépôt, y compris `*.sql` et `*.md`. En cas
-> de travail parallèle dans l'arbre, préférer:
-> `node node_modules/@biomejs/biome/bin/biome check --write <fichiers>`
+- Contrôler `free -m` avant `tsc` ou une suite complète. Le plafond ne réserve
+  pas la mémoire : sous 2 Go disponibles, s'en tenir aux contrôles ciblés.
+- **Code 137** : plafond dépassé, processus tué. Ce n'est ni un succès ni une
+  erreur du code. Réduire le périmètre, **ne pas relever le plafond**, et
+  signaler la vérification comme non faite ; la CI prendra le relais.
+- Enchaîner avec `&&`, jamais avec `&`. Ne pas relancer une commande identique
+  sans avoir changé quelque chose.
+- `scripts/run-with-memory-limit.mjs` ne fonctionne que sous **Windows**.
+- Node doit correspondre à `.nvmrc` ; vérifier `node --version` en cas d'erreur
+  inattendue. Si `pnpm` est introuvable, utiliser `corepack pnpm <script>` : la
+  version est épinglée par `packageManager` dans `package.json`.
+
+#### Que vérifier selon le changement
+
+| Changement | Vérifications locales |
+|---|---|
+| Documentation seule | relecture du diff |
+| Style ou composant | Biome ciblé, puis `tsc` |
+| Logique `lib/`, route API, Server Action | Biome ciblé, tests liés, puis `tsc` |
+| Forfait, quota, authentification, sécurité | idem, plus les tests du domaine dans `tests/unit/` |
+| Schéma ou migration | idem, plus `db:check` et relecture du SQL et du journal (§ 6.1) |
+| Fichier généré | générateur concerné, puis relecture du diff produit |
+| Parcours utilisateur complet | test Playwright ciblé, **uniquement à la demande** : il lance aussi `pnpm dev` et des navigateurs |
+
+La suite unitaire complète et `pnpm check` sur tout le dépôt sont exécutés par
+la CI : ne les lancer en local que pour un changement transversal, via `run2g`.
+
+### Référence des scripts
+
+```bash
+# Développement (lourd : à arrêter avant une vérification)
+pnpm dev
+
+# Base de données
+pnpm db:generate # drizzle-kit generate
+pnpm db:check    # cohérence des migrations (exige POSTGRES_URL, même factice)
+pnpm db:migrate  # ÉCRIT dans la base ciblée : demande explicite requise
+pnpm db:push     # INTERDIT : contourne les migrations versionnées
+
+# Générateurs autorisés en local (ce ne sont pas des builds)
+node scripts/build-vibe-css.mjs      # components/vibe/vibe.css
+node scripts/build-vibe-routes.mjs   # pages app/(chat)/vibe/**
+node scripts/build-site-css.mjs      # components/site/site.css
+node scripts/build-blackline-css.mjs # components/blackline/blackline.css
+
+# Réservés à la CI
+pnpm build         # build complet
+node scripts/build-blackline.mjs # compile le jeu vers public/blackline/
+```
+
+> **Ne pas lancer `pnpm fix`** : il réécrit **tout** le dépôt, y compris
+> `*.sql` et `*.md`. Utiliser Biome avec `--write` sur les seuls fichiers
+> modifiés.
 
 ## 8.1 Intégration Vibe (`/vibe`)
 
@@ -676,9 +811,10 @@ Chaque requête SQL isolée prolonge la fenêtre d'activité d'au moins 5 minute
    et la purge `DELETE` sont throttlés/déportés. Côté client, tout polling utilise
    `usePageVisible()` + `useIdle(600_000)` (aucun appel quand onglet masqué ou
    utilisateur inactif >= 10 min ; pause complète si `RealtimeService.isConnected`).
-4. **CRON événementiels** : aucun CRON périodique (ni workflows GitHub, ni lazy ticks).
-   Les tâches planifiées réveillent l'app uniquement à leur échéance exacte via
-   QStash (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`).
+4. **Un seul CRON périodique** : `cron-hourly.yml` regroupe tous les ticks en un
+   réveil par heure. Ne pas augmenter sa cadence ni ajouter d'autre planificateur
+   qui réveille la base. Les échéances exactes passent par QStash
+   (`lib/cron/schedule.ts`, `CRON_EVENT_DRIVEN=on`).
 5. **Sessions JWT + Redis & caches publics** : `getMaiUser()` / `resolveSessionIdentity()` valident les JWT HS256 localement et vérifient la révocation (`auth:revoked:*`) ainsi que l'état du compte (`auth:account-state:*`, `blocked` + `tokenVersion`) dans Redis avec un **cache mémoire local de 60 s (`ACCOUNT_STATE_TTL_MS = 60_000`)**, sans interroger Neon sur les lectures ordinaires tant que Redis répond (et en maintenant les lectures en ligne lors d'une micro-coupure Neon si l'état est en Redis). Les mutations de compte (`bumpAccountTokenVersion`, connexion, inscription, blocage) publient immédiatement le nouvel état dans Redis. `getMaiUserStrict()` / `requireSensitiveUser()` (et les misses/indisponibilités Redis via `getHttpSql()`) restent stricts et interrogent Neon. Les catalogues publics (`models`, `changelog`, `plugins`) utilisent `"use cache"` (`cacheLife("hours")`, `cacheTag`) avec invalidation via `POST /api/admin/cache/revalidate`.
 
 ## 11. Invariants d'infrastructure
@@ -760,8 +896,8 @@ déployé (`NODE_ENV=production`, `VERCEL*`, `CI`, `STAGING`) refuse. Le bypass 
 Les `pnpm.overrides` restants corrigent des versions **transitives** (sécurité
 ou déduplication) : `@auth/core`, `undici`, `ws`, `nodemailer`, `kysely`, les
 `prosemirror-*`. Les retirer sans vérifier réinstalle la version transitive
-fautive. Avant toute suppression : `pnpm why <paquet>`, puis `pnpm typecheck`
-et `pnpm test:unit`. Ne jamais monter une dépendance directe bêta « pour
+fautive. Avant toute suppression : `pnpm why <paquet>`, puis `tsc` et les tests
+unitaires via `run2g` (§ 8.0). Ne jamais monter une dépendance directe bêta « pour
 nettoyer » : le build casse sans que l'audit y voie un rapport.
 
 <!-- BEGIN:nextjs-agent-upgrade -->

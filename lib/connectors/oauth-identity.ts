@@ -115,5 +115,53 @@ export async function resolveSpecialOAuthIdentity(params: {
     };
   }
 
+  if (params.provider === "supabase") {
+    const profile = await fetchJsonBearer(
+      "https://api.supabase.com/v1/profile",
+      params.accessToken
+    );
+    const profileId = str(profile?.gotrue_id) ?? str(profile?.id);
+    if (profileId) {
+      const email = str(profile?.primary_email) ?? str(profile?.email);
+      return {
+        accountEmail: email,
+        accountLabel: str(profile?.username) ?? email ?? "Compte Supabase",
+        providerAccountId: profileId,
+      };
+    }
+    // Repli pour une OAuth App scopée à une organisation sans endpoint profil.
+    const orgsRes = await safeFetchText(
+      "https://api.supabase.com/v1/organizations",
+      {
+        allowedProtocols: ["https:"],
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${params.accessToken}`,
+        },
+        maxBytes: 64_000,
+        maxRedirects: 0,
+        method: "GET",
+        timeoutMs: 10_000,
+      }
+    );
+    if (orgsRes.ok) {
+      try {
+        const list = JSON.parse(orgsRes.text) as Record<string, unknown>[];
+        const first = Array.isArray(list) ? list[0] : undefined;
+        const orgId = str(first?.id) ?? str(first?.slug);
+        if (orgId) {
+          return {
+            accountEmail: null,
+            accountLabel: str(first?.name) ?? orgId,
+            providerAccountId: `org:${orgId}`,
+          };
+        }
+      } catch {
+        // Ignoré : repli sur null
+      }
+    }
+    return null;
+  }
+
   return null;
 }

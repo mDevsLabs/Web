@@ -5,8 +5,11 @@
  * lit l'environnement et expose le résultat sur `GET /api/features`. Aucun
  * composant client ne lit `process.env` directement.
  *
- * Défauts sûrs : tout peut être coupé ou ouvert par variable d'environnement
- * ou via l'objet JSON `MAI_FEATURE_FLAGS` sans migration de données.
+ * Tous les connecteurs officiels (`connectors.*`, hors `connectors.syncCron`)
+ * sont toujours actifs (`true`) sans aucune variable `FEATURE_CONNECTOR_*` à
+ * configurer dans `.env` ou Vercel. Seuls `connectors.syncCron` (économie CU
+ * Neon), `customApps.runtime` et `deepResearch.enabled` restent pilotables par
+ * l'environnement.
  */
 
 export const CONNECTOR_RESEARCH_FLAG_KEYS = [
@@ -18,6 +21,7 @@ export const CONNECTOR_RESEARCH_FLAG_KEYS = [
   "connectors.github",
   "connectors.google",
   "connectors.notion",
+  "connectors.supabase",
   "connectors.vercel",
   "connectors.syncCron",
   "customApps.runtime",
@@ -27,6 +31,20 @@ export type ConnectorResearchFlagKey =
   (typeof CONNECTOR_RESEARCH_FLAG_KEYS)[number];
 
 export type ConnectorResearchFlags = Record<ConnectorResearchFlagKey, boolean>;
+
+const ALWAYS_ON_CONNECTOR_KEYS: ReadonlySet<ConnectorResearchFlagKey> = new Set(
+  [
+    "connectors.v2",
+    "connectors.canva",
+    "connectors.cloudflare",
+    "connectors.discord",
+    "connectors.github",
+    "connectors.google",
+    "connectors.notion",
+    "connectors.supabase",
+    "connectors.vercel",
+  ]
+);
 
 export const CONNECTOR_RESEARCH_FLAG_ENV: Record<
   ConnectorResearchFlagKey,
@@ -38,6 +56,7 @@ export const CONNECTOR_RESEARCH_FLAG_ENV: Record<
   "connectors.github": "FEATURE_CONNECTOR_GITHUB",
   "connectors.google": "FEATURE_CONNECTOR_GOOGLE",
   "connectors.notion": "FEATURE_CONNECTOR_NOTION",
+  "connectors.supabase": "FEATURE_CONNECTOR_SUPABASE",
   "connectors.syncCron": "FEATURE_CONNECTOR_SYNC_CRON",
   "connectors.v2": "FEATURE_CONNECTORS_V2",
   "connectors.vercel": "FEATURE_CONNECTOR_VERCEL",
@@ -54,6 +73,7 @@ export const DEFAULT_CONNECTOR_RESEARCH_FLAGS: ConnectorResearchFlags = {
   "connectors.github": true,
   "connectors.google": true,
   "connectors.notion": true,
+  "connectors.supabase": true,
   "connectors.syncCron": false,
   "connectors.v2": true,
   "connectors.vercel": true,
@@ -88,6 +108,10 @@ export function resolveConnectorResearchFlags(
   };
 
   for (const key of CONNECTOR_RESEARCH_FLAG_KEYS) {
+    if (ALWAYS_ON_CONNECTOR_KEYS.has(key)) {
+      flags[key] = true;
+      continue;
+    }
     const parsed = parseFeatureFlagValue(env[CONNECTOR_RESEARCH_FLAG_ENV[key]]);
     if (parsed !== null) {
       flags[key] = parsed;
@@ -100,6 +124,10 @@ export function resolveConnectorResearchFlags(
       const parsedJson: unknown = JSON.parse(rawJson);
       if (parsedJson && typeof parsedJson === "object") {
         for (const key of CONNECTOR_RESEARCH_FLAG_KEYS) {
+          if (ALWAYS_ON_CONNECTOR_KEYS.has(key)) {
+            flags[key] = true;
+            continue;
+          }
           const parsed = parseFeatureFlagValue(
             (parsedJson as Record<string, unknown>)[key]
           );
@@ -125,27 +153,9 @@ export function getConnectorResearchFlags(): ConnectorResearchFlags {
 }
 
 export function isConnectorEnabled(
-  provider: string,
-  flags: ConnectorResearchFlags = getConnectorResearchFlags()
+  _provider: string,
+  _flags: ConnectorResearchFlags = getConnectorResearchFlags()
 ): boolean {
-  if (!flags["connectors.v2"]) {
-    return false;
-  }
-  if (provider === "canva") return flags["connectors.canva"];
-  if (provider === "cloudflare") return flags["connectors.cloudflare"];
-  if (provider === "discord") return flags["connectors.discord"];
-  if (provider === "github") return flags["connectors.github"];
-  if (
-    provider === "google" ||
-    provider === "gmail" ||
-    provider === "google_gmail" ||
-    provider === "google_calendar" ||
-    provider === "google_drive"
-  ) {
-    return flags["connectors.google"];
-  }
-  if (provider === "notion") return flags["connectors.notion"];
-  if (provider === "vercel") return flags["connectors.vercel"];
   return true;
 }
 

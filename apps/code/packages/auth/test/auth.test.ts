@@ -3,21 +3,32 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import {
+  DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
   DEFAULT_MAI_CODE_API_BASE,
   DEFAULT_MAI_MODELS,
   DEFAULT_MAI_MODEL_ID,
   MaiAuthClient,
+  clearStoredMaiDevApiConfig,
   clearStoredMaiSession,
+  describeMaiCodeApiBase,
   fetchMaiModels,
   fetchMaiSync,
   formatMaiHttpError,
   getMaiCodeApiBase,
+  getMaiCodeApiBaseCandidates,
   getMaiCodeApiV1Base,
+  isInsecureRemoteApiBase,
+  isMaiCodeDevApiOverrideAllowed,
+  parseMaiCodeApiBaseInput,
   readSessionTokenFromHandoff,
+  readStoredMaiDevApiConfig,
   resolveMaiCacheFilePath,
+  resolveMaiDevApiConfigPath,
   resolveMaiSyncEndpoint,
   sanitizeThirdPartyProviderEnv,
+  shouldRestartLocalServiceForDevApiChange,
   validateMaiSessionToken,
+  writeStoredMaiDevApiConfig,
 } from "../src/index.js"
 
 const tempDirs: string[] = []
@@ -448,5 +459,130 @@ describe("@mdevs/mai-auth", () => {
     expect(fs.existsSync(resolveMaiCacheFilePath("sync", { env }))).toBe(true)
     clearStoredMaiSession({ env })
     expect(fs.existsSync(resolveMaiCacheFilePath("sync", { env }))).toBe(false)
+  })
+
+  test("valide et persiste le lien d'API dev uniquement en mode local, avec priorité aux variables d'env", () => {
+    const dir = makeTempDir()
+    const devEnv: Record<string, string | undefined> = {
+      HOME: dir,
+      XDG_DATA_HOME: path.join(dir, "data"),
+      MAI_CODE_LOCAL: "1",
+      MAI_CODE_CHANNEL: "local",
+    }
+    const prodEnv: Record<string, string | undefined> = {
+      HOME: dir,
+      XDG_DATA_HOME: path.join(dir, "data"),
+      MAI_CODE_LOCAL: "0",
+      MAI_CODE_CHANNEL: "latest",
+    }
+
+    expect(parseMaiCodeApiBaseInput("prod")).toEqual({
+      ok: true,
+      apiBase: DEFAULT_MAI_CODE_API_BASE,
+      preset: "prod",
+    })
+    expect(parseMaiCodeApiBaseInput("local")).toEqual({
+      ok: true,
+      apiBase: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
+      preset: "local",
+    })
+    expect(parseMaiCodeApiBaseInput("https://preview.example.test/")).toEqual({
+      ok: true,
+      apiBase: "https://preview.example.test/api/code",
+      preset: "custom",
+    })
+    expect(parseMaiCodeApiBaseInput("ftp://example.test").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("https://user:pass@example.test").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("https://example.test?foo=bar").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("https://example.test#frag").ok).toBe(false)
+    expect(parseMaiCodeApiBaseInput("not-a-url").ok).toBe(false)
+
+    expect(isInsecureRemoteApiBase("http://127.0.0.1:3000/api/code")).toBe(false)
+    expect(isInsecureRemoteApiBase("http://localhost:3000/api/code")).toBe(false)
+    expect(isInsecureRemoteApiBase("http://192.168.1.10:3000/api/code")).toBe(true)
+    expect(isInsecureRemoteApiBase("https://preview.example.test/api/code")).toBe(false)
+
+    // Avant toute écriture, reset ne crée aucun fichier et la source reste default.
+    expect(clearStoredMaiDevApiConfig(devEnv)).toBe(false)
+    expect(describeMaiCodeApiBase(devEnv)).toMatchObject({
+      apiBase: DEFAULT_MAI_CODE_API_BASE,
+      source: "default",
+      stored: null,
+    })
+
+    // Sélection persistée : mode 0600, lue en local sans repli silencieux.
+    const saved = writeStoredMaiDevApiConfig("local", devEnv)
+    expect(saved.apiBase).toBe(DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE)
+    expect(saved.preset).toBe("local")
+
+    const configPath = resolveMaiDevApiConfigPath(devEnv)
+    expect(fs.existsSync(configPath)).toBe(true)
+    if (process.platform !== "win32") {
+      expect(fs.statSync(configPath).mode & 0o777).toBe(0o600)
+    }
+
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE)
+    expect(getMaiCodeApiV1Base(devEnv)).toBe(`${DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE}/v1`)
+    expect(getMaiCodeApiBaseCandidates(devEnv)).toEqual([DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE])
+    expect(describeMaiCodeApiBase(devEnv)).toMatchObject({
+      apiBase: DEFAULT_LOCAL_DEV_MAI_CODE_API_BASE,
+      source: "dev-config",
+    })
+
+    // En production (même avec NODE_ENV=development), la sélection dev est strictement ignorée.
+    const userNodeDevEnv: Record<string, string | undefined> = {
+      ...prodEnv,
+      NODE_ENV: "development",
+    }
+    expect(isMaiCodeDevApiOverrideAllowed(devEnv)).toBe(true)
+    expect(isMaiCodeDevApiOverrideAllowed(prodEnv)).toBe(false)
+    expect(isMaiCodeDevApiOverrideAllowed(userNodeDevEnv)).toBe(false)
+    expect(getMaiCodeApiBase(prodEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
+    expect(getMaiCodeApiBaseCandidates(prodEnv)).toEqual([DEFAULT_MAI_CODE_API_BASE])
+    expect(getMaiCodeApiBase(userNodeDevEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
+    expect(getMaiCodeApiBaseCandidates(userNodeDevEnv)).toEqual([DEFAULT_MAI_CODE_API_BASE])
+    expect(describeMaiCodeApiBase(userNodeDevEnv)).toMatchObject({
+      apiBase: DEFAULT_MAI_CODE_API_BASE,
+      source: "default",
+      stored: null,
+      isLocalDev: false,
+    })
+
+    // Une variable d'env explicite prime toujours sur dev-api.json.
+    const envOverride = { ...devEnv, MAI_CODE_API_BASE: "https://override.example.test" }
+    expect(getMaiCodeApiBase(envOverride)).toBe("https://override.example.test/api/code")
+    expect(describeMaiCodeApiBase(envOverride)).toMatchObject({
+      apiBase: "https://override.example.test/api/code",
+      source: "env",
+      envVar: "MAI_CODE_API_BASE",
+    })
+
+    // Explicit prod selection désactive aussi le repli automatique vers localhost.
+    writeStoredMaiDevApiConfig("prod", devEnv)
+    expect(getMaiCodeApiBaseCandidates(devEnv, DEFAULT_MAI_CODE_API_BASE)).toEqual([DEFAULT_MAI_CODE_API_BASE])
+
+    // Détection de redémarrage du serveur local si dev-api.json est plus récent.
+    const registrationPath = path.join(dir, "service-local.json")
+    fs.writeFileSync(registrationPath, "{}")
+    const nowSec = Date.now() / 1000
+    fs.utimesSync(registrationPath, nowSec - 10, nowSec - 10)
+    fs.utimesSync(configPath, nowSec, nowSec)
+    expect(shouldRestartLocalServiceForDevApiChange(devEnv, registrationPath)).toBe(true)
+    expect(shouldRestartLocalServiceForDevApiChange(prodEnv, registrationPath)).toBe(false)
+    expect(shouldRestartLocalServiceForDevApiChange(userNodeDevEnv, registrationPath)).toBe(false)
+    expect(shouldRestartLocalServiceForDevApiChange(envOverride, registrationPath)).toBe(false)
+    fs.utimesSync(registrationPath, nowSec + 10, nowSec + 10)
+    expect(shouldRestartLocalServiceForDevApiChange(devEnv, registrationPath)).toBe(false)
+
+    // Réinitialisation : conserve un marqueur apiBase=null pour redémarrer le service.
+    expect(clearStoredMaiDevApiConfig(devEnv)).toBe(true)
+    expect(readStoredMaiDevApiConfig(devEnv)).toBeNull()
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
+    expect(describeMaiCodeApiBase(devEnv).source).toBe("default")
+
+    // Fichier JSON corrompu : repli fail-safe sur null.
+    fs.writeFileSync(configPath, "{not-json")
+    expect(readStoredMaiDevApiConfig(devEnv)).toBeNull()
+    expect(getMaiCodeApiBase(devEnv)).toBe(DEFAULT_MAI_CODE_API_BASE)
   })
 })

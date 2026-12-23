@@ -124,6 +124,108 @@ export function estimateCharsToTokens(text: string): number {
   return estimateTokensFromText(text);
 }
 
+/**
+ * Extrait le texte utile des `parts` d'un message pour le calcul du contexte
+ * et la compaction, y compris les cartes `data-deep-research`.
+ */
+export function extractContextTextFromParts(parts: unknown): string {
+  if (!Array.isArray(parts)) {
+    return "";
+  }
+  const chunks: string[] = [];
+  for (const part of parts) {
+    if (!part || typeof part !== "object") {
+      continue;
+    }
+    const rec = part as Record<string, unknown>;
+    if (rec.type === "text" && typeof rec.text === "string") {
+      chunks.push(rec.text);
+    } else if (
+      typeof rec.type === "string" &&
+      rec.type.startsWith("tool-") &&
+      rec.output !== undefined
+    ) {
+      chunks.push(JSON.stringify(rec.output).slice(0, 600));
+    } else if (
+      rec.type === "data-deep-research" &&
+      rec.data &&
+      typeof rec.data === "object"
+    ) {
+      const data = rec.data as Record<string, unknown>;
+      const query = typeof data.query === "string" ? data.query.trim() : "";
+      if (query) {
+        const status =
+          typeof data.status === "string" && data.status.trim()
+            ? ` (${data.status.trim()})`
+            : "";
+        chunks.push(`Recherche approfondie : ${query}${status}`);
+      }
+    }
+  }
+  return chunks.join("\n").trim();
+}
+
+export function hasNonEmptyTextPart(parts: unknown): boolean {
+  if (!Array.isArray(parts)) {
+    return false;
+  }
+  return parts.some(
+    (part) =>
+      Boolean(part) &&
+      typeof part === "object" &&
+      (part as Record<string, unknown>).type === "text" &&
+      typeof (part as Record<string, unknown>).text === "string" &&
+      ((part as Record<string, unknown>).text as string).trim().length > 0
+  );
+}
+
+/**
+ * Estime la part de contexte portée par un job Deep Research sans double
+ * comptage lorsque le rapport final est déjà présent dans le message assistant.
+ */
+export function estimateDeepResearchSnapshotTokens(params: {
+  angles?: ReadonlyArray<{
+    queries?: readonly string[] | null;
+    question?: string | null;
+    title?: string | null;
+  }>;
+  documentContent?: string | null;
+  hasReportInMessage: boolean;
+  includeQueryFallback?: boolean;
+  query?: string | null;
+  sources?: ReadonlyArray<{
+    contentExcerpt?: string | null;
+    snippet?: string | null;
+    title?: string | null;
+  }>;
+}): number {
+  if (params.hasReportInMessage) {
+    return 0;
+  }
+  const docText = params.documentContent?.trim();
+  if (docText) {
+    return estimateTokensFromText(docText);
+  }
+  let total = 0;
+  for (const angle of params.angles ?? []) {
+    const text = [angle.title, angle.question, ...(angle.queries ?? [])]
+      .filter((item): item is string => Boolean(item?.trim()))
+      .join("\n");
+    total += estimateTokensFromText(text);
+  }
+  for (const source of params.sources ?? []) {
+    const body = source.contentExcerpt?.trim() || source.snippet?.trim() || "";
+    const text = [source.title, body]
+      .filter((item): item is string => Boolean(item?.trim()))
+      .join("\n");
+    total += estimateTokensFromText(text);
+  }
+  if (total === 0 && params.includeQueryFallback && params.query?.trim()) {
+    return estimateTokensFromText(params.query.trim());
+  }
+  return total;
+}
+
 export function computeContextBreakdown(params: {
   autoCompactEnabled?: boolean;
   autoCompactThresholdPct?: number;

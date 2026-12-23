@@ -407,3 +407,79 @@ export function readConfinedFile(input: {
     return { ok: false, reason: "Impossible de lire ce fichier." }
   }
 }
+
+/**
+ * Liste uniquement les noms de sous-dossiers non cachés et non sensibles à
+ * partir d'un dossier de base (par défaut `$HOME`), sans jamais exposer le
+ * contenu d'aucun fichier. Utilisé pour parcourir et demander l'ajout d'une
+ * racine autorisée (toujours soumise à validation locale CLI-D8).
+ */
+export function listSafeLocalDirectories(input: {
+  readonly base?: string
+  readonly query?: string
+  readonly maxEntries?: number
+}):
+  | {
+      readonly ok: true
+      readonly base: string
+      readonly home: string
+      readonly parent: string | null
+      readonly directories: Array<{ readonly name: string; readonly path: string }>
+      readonly truncated: boolean
+    }
+  | { readonly ok: false; readonly reason: string } {
+  const home = canonicalizePath(os.homedir())
+  const rawBase = input.base?.trim() ? path.resolve(input.base.trim()) : home
+  let canonicalBase: string
+  try {
+    canonicalBase = canonicalizePath(rawBase)
+  } catch {
+    return { ok: false, reason: "Chemin de dossier invalide." }
+  }
+  if (isBlockedSensitiveLocalPath(canonicalBase)) {
+    return { ok: false, reason: "Ce dossier est protégé par la liste d'interdiction locale (CLI-D28)." }
+  }
+  if (!fs.existsSync(canonicalBase) || !fs.statSync(canonicalBase).isDirectory()) {
+    return { ok: false, reason: "Dossier introuvable sur cet appareil." }
+  }
+
+  const normalizedQuery = (input.query ?? "").trim().toLowerCase()
+  const maxEntries = Math.min(100, Math.max(1, input.maxEntries ?? 100))
+
+  let rawEntries: fs.Dirent[]
+  try {
+    rawEntries = fs.readdirSync(canonicalBase, { withFileTypes: true })
+  } catch {
+    return { ok: false, reason: "Impossible de lire ce dossier sur cet appareil." }
+  }
+
+  const matches: Array<{ readonly name: string; readonly path: string }> = []
+  for (const dirent of rawEntries) {
+    if (!dirent.isDirectory()) continue
+    if (dirent.name.startsWith(".")) continue
+    if (normalizedQuery && !dirent.name.toLowerCase().includes(normalizedQuery)) continue
+    const candidate = path.join(canonicalBase, dirent.name)
+    let canonicalChild: string
+    try {
+      canonicalChild = canonicalizePath(candidate)
+    } catch {
+      continue
+    }
+    if (isBlockedSensitiveLocalPath(canonicalChild)) continue
+    matches.push({ name: dirent.name, path: canonicalChild })
+  }
+  matches.sort((a, b) => a.name.localeCompare(b.name, "fr"))
+
+  const parentDir = path.dirname(canonicalBase)
+  const parent =
+    parentDir !== canonicalBase && !isBlockedSensitiveLocalPath(parentDir) ? canonicalizePath(parentDir) : null
+
+  return {
+    base: canonicalBase,
+    directories: matches.slice(0, maxEntries),
+    home,
+    ok: true,
+    parent,
+    truncated: matches.length > maxEntries,
+  }
+}

@@ -3,6 +3,9 @@ import { z } from "zod";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { approveBrowserLoginChallenge } from "@/lib/code/cli-session-service";
+import { getClientIp } from "@/lib/net/client-ip";
+import { checkAuthRateLimit } from "@/lib/ratelimit";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const approveSchema = z.object({
   userCode: z.string().trim().min(4).max(16),
@@ -13,9 +16,26 @@ const approveSchema = z.object({
  * Valide un code de connexion CLI depuis la session mAI Web authentifiée (CLI-D22).
  */
 export async function POST(request: Request) {
+  const crossOrigin = refuserMutationCrossOrigin(request);
+  if (crossOrigin) {
+    return crossOrigin;
+  }
+
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();
+  }
+
+  const rate = await checkAuthRateLimit({
+    action: "cli_browser_approve",
+    identifier: auth.userId,
+    ip: getClientIp(request.headers),
+  });
+  if (!rate.allowed) {
+    return errorResponse("rate_limited", {
+      headers: { "Retry-After": String(rate.retryAfterSeconds ?? 60) },
+      message: "Trop de tentatives d'approbation CLI. Réessayez plus tard.",
+    });
   }
 
   try {

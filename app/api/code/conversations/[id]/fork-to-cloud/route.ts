@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireCodeOrWebUser } from "@/lib/code/auth-dual";
 import { forkOfflineDeviceConversationToCloud } from "@/lib/code/conversation-sync";
+import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 /**
  * POST /api/code/conversations/[id]/fork-to-cloud
@@ -15,6 +16,12 @@ export async function POST(
   const auth = await requireCodeOrWebUser(request);
   if (!auth.ok) {
     return auth.response;
+  }
+  if (auth.surface === "web") {
+    const crossOrigin = refuserMutationCrossOrigin(request);
+    if (crossOrigin) {
+      return crossOrigin;
+    }
   }
   const { id } = await context.params;
 

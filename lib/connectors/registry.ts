@@ -25,7 +25,8 @@ export type ConnectorCardType =
   | "vercel_deployment"
   | "discord_guild"
   | "cloudflare_zone"
-  | "canva_design";
+  | "canva_design"
+  | "supabase_project";
 
 export type ConnectorServiceDefinition = {
   description: string;
@@ -49,6 +50,7 @@ export type ConnectorDefinition = {
     | "github"
     | "google"
     | "notion"
+    | "supabase"
     | "vercel";
   indexingSummaryFr: string;
   label: string;
@@ -398,6 +400,44 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     supportsWebhooks: false,
     writeSummaryFr:
       "Création de designs simples et lancement d'exports aux formats gratuits (PDF, PNG, JPG) après approbation. Brand Templates, Autofill, export SVG et fonds transparents sont volontairement exclus.",
+  },
+  {
+    authModes: ["oauth", "token"],
+    cardTypes: ["supabase_project"],
+    examplePrompts: [
+      "Liste mes organisations et projets Supabase.",
+      "Quel est l'état de santé de mon projet Supabase principal ?",
+      "Liste les branches et Edge Functions déployées sur ce projet.",
+    ],
+    featureFlagKey: "connectors.supabase",
+    id: "supabase",
+    indexingSummaryFr:
+      "Métadonnées des organisations et projets Supabase (référence, nom, région, statut). Aucune clé API de projet, service_role ni mot de passe de base n'est jamais lu ni indexé.",
+    label: "Supabase",
+    oauthEnvKeys: ["SUPABASE_OAUTH_CLIENT_ID", "SUPABASE_OAUTH_CLIENT_SECRET"],
+    oauthFallbackNoteFr:
+      "Si l'application OAuth Supabase n'est pas configurée sur cette instance, vous pouvez coller un jeton d'accès personnel Supabase.",
+    pluginId: "supabase",
+    readSummaryFr:
+      "Organisations, projets, détails de projet, branches, Edge Functions (métadonnées) et état de santé via l'API de gestion Supabase.",
+    retentionNoticeFr:
+      "Aucune donnée métier de vos bases ni aucun secret n'est indexé. Les métadonnées indexées sont purgées immédiatement à la déconnexion.",
+    scopeNoteFr:
+      "Portée bornée aux organisations autorisées lors du consentement OAuth (ou au jeton personnel collé). Strictement en lecture seule.",
+    services: [
+      {
+        description:
+          "Organisations, projets, branches, Edge Functions et santé (lecture seule).",
+        id: "supabase",
+        label: "Supabase",
+        minimalReadScopes: [],
+        minimalWriteScopes: [],
+        writeRequiresOptIn: false,
+      },
+    ],
+    supportsWebhooks: false,
+    writeSummaryFr:
+      "Aucune écriture : le connecteur Supabase est en lecture seule afin d'éviter toute création facturée ou exposition de mot de passe de base.",
   },
 ];
 

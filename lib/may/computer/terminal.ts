@@ -141,6 +141,7 @@ export function truncateTerminalOutput(raw: string): {
 
 export type TerminalExecResult = {
   abuseStopped?: boolean;
+  cwd?: string;
   exitCode: number;
   message?: string;
   ok: boolean;
@@ -153,10 +154,34 @@ export type TerminalExecResult = {
   userControlActive?: boolean;
 };
 
+const TERMINAL_CWD_MARKER = "__MAI_TERM_CWD__:";
+
+/**
+ * Normalise le répertoire de travail demandé en le confinant strictement dans `/workspace`.
+ */
+export function normalizeTerminalCwd(raw?: string): string {
+  if (!raw || typeof raw !== "string") return "/workspace";
+  const cleaned = raw.trim().replace(/\\/g, "/");
+  if (!cleaned.startsWith("/workspace")) return "/workspace";
+  const segments = cleaned.split("/").filter(Boolean);
+  const stack: string[] = [];
+  for (const seg of segments) {
+    if (seg === ".") continue;
+    if (seg === "..") {
+      if (stack.length > 1) stack.pop();
+      continue;
+    }
+    stack.push(seg);
+  }
+  if (stack[0] !== "workspace") return "/workspace";
+  return `/${stack.join("/")}`;
+}
+
 export async function runComputerTerminalCommand(params: {
   allowUserControl?: boolean;
   client?: InstaboxVmClient;
   command: string;
+  cwd?: string;
   ownerScope?: MayComputerOwnerScope;
   runId?: string | null;
   sessionId: string;
@@ -249,15 +274,19 @@ export async function runComputerTerminalCommand(params: {
 
   const startedAt = Date.now();
   const timeoutSeconds = Math.floor(MAY_COMPUTER_COMMAND_TIMEOUT_MS / 1000);
+  const initialCwd = normalizeTerminalCwd(params.cwd);
+  const cwdFilePath = `${paths.liveDir}/cwd.txt`;
   // Streaming temps réel vers `terminal.log` via `tee` (isolation `may`/`agent`)
-  // tout en conservant stdout/stderr séparés et une rotation à 64 Ko.
+  // tout en conservant stdout/stderr séparés, le suivi du répertoire courant et une rotation à 64 Ko.
   const rotateSnippet = `SIZE=$(wc -c < "$3" 2>/dev/null || echo 0); if [ "$SIZE" -gt ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} ]; then tail -c ${MAY_COMPUTER_TERMINAL_BUFFER_MAX_BYTES} "$3" > "$3.tmp" && mv "$3.tmp" "$3" && chmod 600 "$3" 2>/dev/null || true; fi`;
+  const innerRunner =
+    'trap \'pwd > "$MAI_CWD_FILE" 2>/dev/null || true\' EXIT; cd -- "$MAI_CWD_IN" 2>/dev/null || cd /workspace; eval "$MAI_USER_CMD"';
   const boundedCmd = [
     `mkdir -p ${shellQuote(paths.liveDir)} && chmod 700 ${shellQuote(paths.liveDir)}`,
     `touch ${shellQuote(paths.terminalPath)} && chmod 600 ${shellQuote(paths.terminalPath)}`,
     `bash -c ${shellQuote(
-      `timeout --kill-after=5s "$1"s bash -lc "$2" > >(tee -a "$3") 2> >(tee -a "$3" >&2); RC=$?; sleep 0.05; ${rotateSnippet}; exit $RC`
-    )} _ ${timeoutSeconds} ${shellQuote(params.command)} ${shellQuote(paths.terminalPath)}`,
+      `MAI_CWD_IN="$4" MAI_CWD_FILE="$5" MAI_USER_CMD="$2" timeout --kill-after=5s "$1"s bash -lc ${shellQuote(innerRunner)} > >(tee -a "$3") 2> >(tee -a "$3" >&2); RC=$?; sleep 0.05; ${rotateSnippet}; NEXT_CWD=$(cat "$5" 2>/dev/null || printf '%s' "$4"); printf '\\n${TERMINAL_CWD_MARKER}%s\\n' "$NEXT_CWD"; exit $RC`
+    )} _ ${timeoutSeconds} ${shellQuote(params.command)} ${shellQuote(paths.terminalPath)} ${shellQuote(initialCwd)} ${shellQuote(cwdFilePath)}`,
   ].join(" && ");
 
   const res = await execInUserContainer({
@@ -299,7 +328,20 @@ export async function runComputerTerminalCommand(params: {
     }
   }
   const timedOut = res.exitCode === 124 || (res.exitCode === 137 && !oomKilled);
-  const out = truncateTerminalOutput(res.stdout);
+  let resolvedCwd = initialCwd;
+  let cleanedStdout = res.stdout;
+  const markerIdx = cleanedStdout.lastIndexOf(TERMINAL_CWD_MARKER);
+  if (markerIdx !== -1) {
+    const rawCwdLine = cleanedStdout
+      .slice(markerIdx + TERMINAL_CWD_MARKER.length)
+      .split(/\r?\n/, 1)[0]
+      ?.trim();
+    if (rawCwdLine) {
+      resolvedCwd = normalizeTerminalCwd(rawCwdLine);
+    }
+    cleanedStdout = cleanedStdout.slice(0, markerIdx).replace(/\n$/, "");
+  }
+  const out = truncateTerminalOutput(cleanedStdout);
   const err = truncateTerminalOutput(res.stderr);
 
   const exitFooter = `[exit ${res.exitCode}${timedOut ? " · timeout" : ""}${oomKilled ? " · OOM" : ""}]`;
@@ -346,6 +388,7 @@ export async function runComputerTerminalCommand(params: {
   });
 
   return {
+    cwd: resolvedCwd,
     exitCode: res.exitCode,
     ...(oomKilled
       ? {

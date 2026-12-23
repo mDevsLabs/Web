@@ -170,4 +170,15 @@ export class SignAtlas {
     }
     this.meshes = [];
   }
+
+  /** Libère la texture GPU, le matériau et l'état interne de l'atlas. */
+  dispose(): void {
+    this.texture.dispose();
+    this.material.dispose();
+    this.slots.clear();
+    this.slotKeys.fill(null);
+    this.meshes = [];
+    this.count = 0;
+    this.uploadDirty = false;
+  }
 }

@@ -5,6 +5,7 @@ import {
   runShopHubManager,
 } from "./admin-blackworld.ts";
 import { openAdminHtml } from "./admin-browser.ts";
+import { runCodeApiManager } from "./admin-code-api.ts";
 import {
   generateRandomCode,
   initSubscriptionTables,
@@ -204,6 +205,17 @@ async function executeDirectCommand(
     return;
   }
 
+  if (command.flag === "--code-api") {
+    if (params.length > 0) {
+      await runCodeApiManager(undefined, params);
+      return;
+    }
+    if (!isTtyInteractive()) {
+      await runCodeApiManager(undefined, ["status"]);
+      return;
+    }
+  }
+
   if (params.length > 0) {
     console.error(`Arguments inattendus pour ${command.cmd}.`);
     process.exitCode = 1;
@@ -302,6 +314,9 @@ async function dispatchWithRl(
       break;
     case "24":
       await runInternalModelsManager(rl);
+      break;
+    case "25":
+      await runCodeApiManager(rl);
       break;
     case "8":
       await runNewsletterStudio();
@@ -428,7 +443,7 @@ async function runClassicMenu(): Promise<void> {
         }
       }
 
-      if (command.usage) {
+      if (command.usage && !command.optionalUsage) {
         console.log(
           tui.dim(
             `Pour cette action à arguments, utilisez : bun admin ${command.cmd} ${command.usage}`
@@ -455,7 +470,7 @@ async function runClassicMenu(): Promise<void> {
 
 async function runInteractivePalette(): Promise<void> {
   const paletteChoices = [
-    ...ADMIN_COMMANDS.filter((c) => !c.usage),
+    ...ADMIN_COMMANDS.filter((c) => !c.usage || c.optionalUsage),
     {
       id: "menu",
       group: "Navigation",
