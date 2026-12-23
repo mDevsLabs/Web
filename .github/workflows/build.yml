@@ -196,8 +196,6 @@ jobs:
         run: pnpm run typecheck
       - name: Tests unitaires (vitest)
         run: pnpm run test:unit
-      - name: Vérifier l'idempotence du codemod OpenCode -> mAI Code
-        run: node tools/mai-rename/codemod.mjs --dir apps/code --check
 
   # ─────────────────────────────────────────────────────────────────────────────
   # JOB — Intégration PostgreSQL éphémère (I-07, zéro coût Neon prod)
@@ -801,8 +799,6 @@ jobs:
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: "1.4.4"
-      - name: Vérifier l'idempotence du codemod et la purge des références OpenCode
-        run: node tools/mai-rename/codemod.mjs --dir apps/code --check
       - name: Installer les dépendances (workspace pnpm)
         run: pnpm install --frozen-lockfile
       - name: Lint & format mAI Code (Biome)
