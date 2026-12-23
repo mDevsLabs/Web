@@ -217,11 +217,13 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
     }
     yield* Ref.set(machinesFlag, yield* machinesEnabled.pipe(Effect.provide(context)))
     yield* Ref.set(application, Option.some(Context.get(context, HttpRouter.HttpRouter).asHttpEffect()))
-    const stopDeviceHeartbeat = startDevicePresenceHeartbeatLoop({
+    let currentRemoteTunnelUrl: string | null = remoteURLs?.()[0] ?? null
+    const heartbeat = startDevicePresenceHeartbeatLoop({
       cliVersion: options.app?.version,
+      getTunnelUrl: () => currentRemoteTunnelUrl ?? remoteURLs?.()[0] ?? null,
       isBackgroundService: Boolean(lifecycle),
     })
-    yield* Scope.addFinalizer(applicationScope, Effect.sync(stopDeviceHeartbeat))
+    yield* Scope.addFinalizer(applicationScope, Effect.sync(heartbeat.stop))
     yield* status.ready
     const bus = Context.get(context, Bus.Service)
     return {
@@ -229,6 +231,11 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
       shutdown: shutdown.await,
       /** Why managed policy turns off remote access, if it does. */
       remoteAccessDenied: yield* RemoteAccess.make.pipe(Effect.provide(context)),
+      /** Publie immédiatement une nouvelle URL OpenTunnel vers mAI Web. */
+      setRemoteTunnelUrl: (url: string | null) => {
+        currentRemoteTunnelUrl = url
+        heartbeat.triggerNow()
+      },
       updateAvailable: (version: string) =>
         bus.publish(InstallationEvent.UpdateAvailable, { version }).pipe(Effect.asVoid),
       updated: (version: string) => bus.publish(InstallationEvent.Updated, { version }).pipe(Effect.asVoid),
@@ -314,10 +321,12 @@ function dispatch(
       ((request.method === "GET" &&
         (hasPtyConnectTicketURL(url) || hasPersistentPtyConnectTicketURL(url) || hasMcpClientTicketURL(url))) ||
         ((request.method === "GET" || request.method === "HEAD") && hasMachineFileTicketURL(url)))
+    const isRemoteRelayRoute = url !== undefined && url.pathname.startsWith("/api/remote/")
     if (
       !(url !== undefined && isPairingConnectURL(url)) &&
       (!ready ||
-        (!ticket &&
+        (!isRemoteRelayRoute &&
+          !ticket &&
           !hasBrowserTunnelUpgrade(request) &&
           // With machines off the link's path is an unknown route, and gets this 401 like one.
           !(isMachineLinkUpgrade(request) && (yield* machines)))) &&

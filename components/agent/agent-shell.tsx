@@ -149,6 +149,36 @@ function AgentShellInner({
     runId: string | null;
     submitting: boolean;
   } | null>(null);
+  const [remoteLiveStream, setRemoteLiveStream] = useState<{
+    error: string | null;
+    pendingApprovals: Array<{
+      effect: string;
+      id: string;
+      target: string;
+      toolName: string;
+    }>;
+    status:
+      | "idle"
+      | "connecting"
+      | "running"
+      | "completed"
+      | "stopped"
+      | "failed"
+      | "disconnected";
+    text: string;
+    tools: Array<{
+      error?: string;
+      status: string;
+      toolCallId: string;
+      toolName: string;
+    }>;
+  }>({
+    error: null,
+    pendingApprovals: [],
+    status: "idle",
+    text: "",
+    tools: [],
+  });
 
   const {
     activeAgent,
@@ -159,6 +189,191 @@ function AgentShellInner({
     setCurrentModelId,
     visibilityType,
   } = useActiveChat();
+
+  useEffect(() => {
+    const activeRunId = remoteRunState?.runId;
+    const activeChatId = remoteRunState?.chatId || chatId;
+    if (executionTarget.kind !== "device" || !activeRunId || !activeChatId) {
+      return;
+    }
+    setRemoteLiveStream({
+      error: null,
+      pendingApprovals: [],
+      status: "connecting",
+      text: "",
+      tools: [],
+    });
+
+    const source = new EventSource(
+      `/api/code/remote/runs/${encodeURIComponent(activeRunId)}/stream?chatId=${encodeURIComponent(activeChatId)}`
+    );
+
+    const parseData = (raw: string): Record<string, unknown> => {
+      try {
+        const parsed = JSON.parse(raw) as unknown;
+        return parsed && typeof parsed === "object"
+          ? (parsed as Record<string, unknown>)
+          : {};
+      } catch {
+        return {};
+      }
+    };
+
+    source.addEventListener("run_started", () => {
+      setRemoteLiveStream((prev) => ({
+        ...prev,
+        error: null,
+        status: "running",
+      }));
+    });
+    source.addEventListener("message_delta", (ev) => {
+      const payload = parseData((ev as MessageEvent).data);
+      const delta = typeof payload.delta === "string" ? payload.delta : "";
+      if (!delta) return;
+      setRemoteLiveStream((prev) => ({
+        ...prev,
+        status: "running",
+        text: prev.text + delta,
+      }));
+    });
+    source.addEventListener("tool_activity", (ev) => {
+      const payload = parseData((ev as MessageEvent).data);
+      const toolCallId =
+        typeof payload.toolCallId === "string" && payload.toolCallId
+          ? payload.toolCallId
+          : `${Date.now()}`;
+      const toolName =
+        typeof payload.toolName === "string" ? payload.toolName : "outil";
+      const toolStatus =
+        typeof payload.status === "string" ? payload.status : "running";
+      const toolError =
+        typeof payload.error === "string" ? payload.error : undefined;
+      setRemoteLiveStream((prev) => {
+        const existingIdx = prev.tools.findIndex(
+          (t) => t.toolCallId === toolCallId
+        );
+        const nextEntry = {
+          error: toolError,
+          status: toolStatus,
+          toolCallId,
+          toolName,
+        };
+        const tools =
+          existingIdx >= 0
+            ? prev.tools.map((t, idx) => (idx === existingIdx ? nextEntry : t))
+            : [...prev.tools, nextEntry];
+        return { ...prev, status: "running", tools };
+      });
+    });
+    source.addEventListener("approval_required", (ev) => {
+      const payload = parseData((ev as MessageEvent).data);
+      const id = typeof payload.id === "string" ? payload.id : "";
+      if (!id) return;
+      setRemoteLiveStream((prev) => {
+        if (prev.pendingApprovals.some((item) => item.id === id)) {
+          return prev;
+        }
+        return {
+          ...prev,
+          pendingApprovals: [
+            ...prev.pendingApprovals,
+            {
+              effect:
+                typeof payload.effect === "string"
+                  ? payload.effect
+                  : "Validation requise",
+              id,
+              target:
+                typeof payload.target === "string"
+                  ? payload.target
+                  : "appareil local",
+              toolName:
+                typeof payload.toolName === "string"
+                  ? payload.toolName
+                  : "outil",
+            },
+          ],
+        };
+      });
+    });
+    source.addEventListener("approval_resolved", (ev) => {
+      const payload = parseData((ev as MessageEvent).data);
+      const id = typeof payload.id === "string" ? payload.id : "";
+      if (!id) return;
+      setRemoteLiveStream((prev) => ({
+        ...prev,
+        pendingApprovals: prev.pendingApprovals.filter(
+          (item) => item.id !== id
+        ),
+      }));
+    });
+    source.addEventListener("run_completed", () => {
+      setRemoteLiveStream((prev) => ({
+        ...prev,
+        pendingApprovals: [],
+        status: "completed",
+      }));
+      source.close();
+    });
+    source.addEventListener("run_stopped", () => {
+      setRemoteLiveStream((prev) => ({
+        ...prev,
+        pendingApprovals: [],
+        status: "stopped",
+      }));
+      source.close();
+    });
+    source.addEventListener("run_failed", (ev) => {
+      const payload = parseData((ev as MessageEvent).data);
+      setRemoteLiveStream((prev) => ({
+        ...prev,
+        error:
+          typeof payload.message === "string"
+            ? payload.message
+            : "Exécution interrompue sur l'appareil.",
+        pendingApprovals: [],
+        status: "failed",
+      }));
+      source.close();
+    });
+    source.addEventListener("device_disconnected", (ev) => {
+      const payload = parseData((ev as MessageEvent).data);
+      setRemoteLiveStream((prev) => ({
+        ...prev,
+        error:
+          typeof payload.message === "string"
+            ? payload.message
+            : "Appareil déconnecté : état partiel conservé.",
+        status: "disconnected",
+      }));
+      source.close();
+    });
+    source.onerror = () => {
+      setRemoteLiveStream((prev) =>
+        prev.status === "completed" ||
+        prev.status === "stopped" ||
+        prev.status === "failed"
+          ? prev
+          : {
+              ...prev,
+              error:
+                prev.error ??
+                "Flux en direct interrompu avec l'appareil distant.",
+              status: "disconnected",
+            }
+      );
+      source.close();
+    };
+
+    return () => {
+      source.close();
+    };
+  }, [
+    chatId,
+    executionTarget.kind,
+    remoteRunState?.chatId,
+    remoteRunState?.runId,
+  ]);
   const { flags, channelInfo, tier: flagsTier } = useAgentFlags();
   // Le mode Agent remplace tout le contenu de ChatShell, en-tête compris : il
   // porte donc son propre accès à la navigation. Le bouton unique est assez
@@ -1137,6 +1352,10 @@ function AgentShellInner({
                         )?.status ?? "online") !== "offline"
                       }
                       directory={executionTarget.directory}
+                      liveError={remoteLiveStream.error}
+                      liveStatus={remoteLiveStream.status}
+                      liveText={remoteLiveStream.text}
+                      liveTools={remoteLiveStream.tools}
                       onForkedToCloud={(newChatId) => {
                         setExecutionTarget({ kind: "cloud" });
                         setRemoteRunState(null);
@@ -1145,6 +1364,7 @@ function AgentShellInner({
                       parallelSameFolderWarning={
                         remoteRunState?.parallelSameFolderWarning
                       }
+                      pendingApprovals={remoteLiveStream.pendingApprovals}
                       runId={remoteRunState?.runId ?? null}
                     />
                   ) : null}

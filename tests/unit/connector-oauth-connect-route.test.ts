@@ -56,7 +56,9 @@ describe("GET /api/integration/[provider]/oauth/connect", () => {
     const location = response.headers.get("location") ?? "";
     const parsed = new URL(location);
     expect(parsed.pathname).toBe("/tools/plugins/canva");
-    expect(parsed.searchParams.get("error")).toContain("Canva");
+    const errMsg = parsed.searchParams.get("error") ?? "";
+    expect(errMsg).toContain("Canva");
+    expect(errMsg).not.toMatch(/sur cette instance/i);
   });
 
   it("renvoie un 503 JSON quand le client demande explicitement du JSON", async () => {
@@ -77,5 +79,30 @@ describe("GET /api/integration/[provider]/oauth/connect", () => {
     expect(response.status).toBe(503);
     const body = (await response.json()) as { message?: string };
     expect(body.message).toContain("Canva");
+    expect(body.message ?? "").not.toMatch(/sur cette instance/i);
+  });
+
+  it("redirige proprement vers la fiche plugin (et non un JSON brut) si le coffre est absent sur navigation HTML", async () => {
+    delete process.env.MCP_ENCRYPTION_KEY;
+    const request = new NextRequest(
+      "https://example.com/api/integration/cloudflare/oauth/connect",
+      {
+        headers: {
+          accept: "text/html,application/xhtml+xml",
+          "sec-fetch-site": "same-origin",
+        },
+      }
+    );
+
+    const response = await GET(request, {
+      params: Promise.resolve({ provider: "cloudflare" }),
+    });
+
+    expect(response.status).toBe(307);
+    const parsed = new URL(response.headers.get("location") ?? "");
+    expect(parsed.pathname).toBe("/tools/plugins/cloudflare");
+    expect(parsed.searchParams.get("error") ?? "").not.toMatch(
+      /sur cette instance/i
+    );
   });
 });

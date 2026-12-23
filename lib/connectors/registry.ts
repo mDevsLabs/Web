@@ -100,7 +100,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
       "GITHUB_APP_PRIVATE_KEY",
     ],
     oauthFallbackNoteFr:
-      "Si la GitHub App n'est pas configurée sur cette instance, vous pouvez relier votre compte par jeton personnel (PAT).",
+      "Vous pouvez relier GitHub via la GitHub App (OAuth) ou par jeton personnel (PAT).",
     pluginId: "github",
     readSummaryFr:
       "Dépôts accessibles, arborescence, fichiers, recherche de code, issues, pull requests (détails, diffs bornés, checks, reviews), releases et GitHub Actions (workflows, runs, jobs, logs bornés).",
@@ -146,7 +146,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     label: "Google",
     oauthEnvKeys: ["GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET"],
     oauthFallbackNoteFr:
-      "La connexion OAuth Google n'est pas encore configurée sur cette instance.",
+      "Reliez votre compte Google via OAuth avec consentement incrémental par service.",
     pluginId: "google",
     readSummaryFr:
       "Selon les services que vous activez : fils et pièces jointes Gmail, agendas/événements/disponibilités Calendar, recherche et lecture bornée Drive.",
@@ -209,7 +209,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     mayWriteCategory: "notion",
     oauthEnvKeys: ["NOTION_OAUTH_CLIENT_ID", "NOTION_OAUTH_CLIENT_SECRET"],
     oauthFallbackNoteFr:
-      "Si OAuth Notion n'est pas configuré sur cette instance, vous pouvez coller le jeton de votre intégration interne.",
+      "Reliez votre espace Notion via OAuth ou en collant le jeton de votre intégration interne.",
     pluginId: "notion",
     readSummaryFr:
       "Recherche de pages et bases, lecture du contenu d'une page et parcours des lignes de base.",
@@ -336,7 +336,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
       "CLOUDFLARE_OAUTH_CLIENT_SECRET",
     ],
     oauthFallbackNoteFr:
-      "OAuth Cloudflare et les jetons d'API scopés sont tous deux disponibles sur le plan Cloudflare Free. Si OAuth n'est pas configuré sur l'instance, collez un jeton d'API en lecture seule.",
+      "OAuth Cloudflare et les jetons d'API scopés sont tous deux disponibles sur le plan Cloudflare Free.",
     pluginId: "cloudflare",
     readSummaryFr:
       "Zones, détails de zone (plan, serveurs DNS), enregistrements DNS et liste des scripts Workers en lecture seule stricte.",
@@ -381,8 +381,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     label: "Canva",
     mayWriteCategory: "canva",
     oauthEnvKeys: ["CANVA_OAUTH_CLIENT_ID", "CANVA_OAUTH_CLIENT_SECRET"],
-    oauthFallbackNoteFr:
-      "La connexion OAuth Canva n'est pas encore configurée sur cette instance.",
+    oauthFallbackNoteFr: "Reliez votre compte Canva via OAuth 2.0 (+ PKCE).",
     pluginId: "canva",
     readSummaryFr:
       "Profil Canva, recherche et lecture des métadonnées de designs, navigation dans les dossiers et consultation des exports (compatibles Canva Free).",
@@ -426,7 +425,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     label: "Supabase",
     oauthEnvKeys: ["SUPABASE_OAUTH_CLIENT_ID", "SUPABASE_OAUTH_CLIENT_SECRET"],
     oauthFallbackNoteFr:
-      "Si l'application OAuth Supabase n'est pas configurée sur cette instance, vous pouvez coller un jeton d'accès personnel Supabase.",
+      "Reliez votre compte Supabase via OAuth 2.0 (+ PKCE) ou avec un jeton d'accès personnel.",
     pluginId: "supabase",
     readSummaryFr:
       "Organisations, projets, détails de projet, branches, Edge Functions (métadonnées) et état de santé via l'API de gestion Supabase.",
@@ -466,7 +465,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     mayWriteCategory: "todoist",
     oauthEnvKeys: ["TODOIST_OAUTH_CLIENT_ID", "TODOIST_OAUTH_CLIENT_SECRET"],
     oauthFallbackNoteFr:
-      "Si l'application OAuth Todoist n'est pas configurée sur cette instance, vous pouvez coller votre jeton API personnel Todoist.",
+      "Reliez votre compte Todoist via OAuth ou avec votre jeton API personnel.",
     pluginId: "todoist",
     readSummaryFr:
       "Projets, tâches actives, filtres d'échéance/priorité et détail d'une tâche Todoist.",
@@ -507,7 +506,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     mayWriteCategory: "linear",
     oauthEnvKeys: ["LINEAR_OAUTH_CLIENT_ID", "LINEAR_OAUTH_CLIENT_SECRET"],
     oauthFallbackNoteFr:
-      "Si l'application OAuth Linear n'est pas configurée sur cette instance, vous pouvez coller votre clé API personnelle Linear.",
+      "Reliez votre espace Linear via OAuth 2.0 (+ PKCE) ou avec votre clé API personnelle.",
     pluginId: "linear",
     readSummaryFr:
       "Équipes, recherche et liste d'issues, détail complet (description, priorité, assigné, état et commentaires récents).",

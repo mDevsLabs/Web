@@ -2,6 +2,7 @@ import "server-only";
 
 import bcrypt from "bcryptjs";
 import { syncAccountState } from "@/lib/auth/account-state";
+import { isStrictSixDigitCode } from "@/lib/auth/code-input";
 import { shouldRequireLoginVerification } from "@/lib/auth/login-verification-policy";
 import {
   createOtpChallengeToken,
@@ -192,6 +193,14 @@ export async function verifyLoginUser(params: {
     return {
       code: "invalid_request",
       error: "E-mail et code requis.",
+      success: false,
+    };
+  }
+
+  if (!isStrictSixDigitCode(cleanCode)) {
+    return {
+      code: "invalid_code",
+      error: "Le code de vérification doit contenir exactement 6 chiffres.",
       success: false,
     };
   }

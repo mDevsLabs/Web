@@ -294,6 +294,21 @@ export async function registerOrUpdateCliDevice(params: {
     ) {
       relaySecretPlain = randomBytes(32).toString("base64url");
       relaySecretEncrypted = encryptTunnelSecret(relaySecretPlain);
+    } else {
+      // L'appelant vient de prouver sa propriété via Bearer JWT sur
+      // `POST /api/code/devices` : on resynchronise le secret existant
+      // (ou on en émet un neuf s'il est devenu indéchiffrable) afin que
+      // `device-state.json` ne reste jamais désynchronisé après changement
+      // d'environnement (dev / preview / prod).
+      const decryptedExisting = decryptTunnelSecret(
+        existing.relaySecretEncrypted
+      );
+      if (decryptedExisting) {
+        relaySecretPlain = decryptedExisting;
+      } else {
+        relaySecretPlain = randomBytes(32).toString("base64url");
+        relaySecretEncrypted = encryptTunnelSecret(relaySecretPlain);
+      }
     }
     if (params.tunnelUrl) {
       const validOrigin = await assertSafeTunnelOrigin(params.tunnelUrl);

@@ -110,4 +110,47 @@ describe("device-registration", () => {
     expect(hb.ok).toBe(true)
     expect(hb.deviceId).toBe("22222222-2222-4222-8222-222222222222")
   })
+
+  test("transmet tunnelUrl lors de l'enregistrement et du heartbeat", async () => {
+    const env = makeEnv()
+    const payloads: Array<{ url: string; body: Record<string, unknown> }> = []
+    const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+      const url = String(input)
+      const body = typeof init?.body === "string" ? (JSON.parse(init.body) as Record<string, unknown>) : {}
+      payloads.push({ url, body })
+      if (url.endsWith("/devices")) {
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            relaySecret: "secret-tunnel-1",
+            device: { id: "33333333-3333-4333-8333-333333333333", name: "poste-tunnel" },
+          }),
+          { status: 201, headers: { "Content-Type": "application/json" } },
+        )
+      }
+      return new Response(JSON.stringify({ ok: true }), { status: 200 })
+    }) as typeof fetch
+
+    const reg = await registerLocalDeviceWithServer({
+      apiBase: "https://mai.test/api/code",
+      env,
+      fetchImpl,
+      token: "jwt-test",
+      tunnelUrl: "https://route1.tunnel.example",
+    })
+    expect(reg.ok).toBe(true)
+    expect(payloads[0]!.body.tunnelUrl).toBe("https://route1.tunnel.example")
+
+    const hb = await sendLocalDeviceHeartbeat({
+      apiBase: "https://mai.test/api/code",
+      env,
+      fetchImpl,
+      token: "jwt-test",
+      tunnelUrl: "https://route2.tunnel.example",
+    })
+    expect(hb.ok).toBe(true)
+    expect(payloads[1]!.url).toBe("https://mai.test/api/code/devices/heartbeat")
+    expect(payloads[1]!.body.tunnelUrl).toBe("https://route2.tunnel.example")
+    expect(readStoredLocalDeviceState(env)?.tunnelUrl).toBe("https://route2.tunnel.example")
+  })
 })

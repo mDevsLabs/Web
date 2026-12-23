@@ -52,15 +52,34 @@ export async function GET(
       message: `Connecteur inconnu : « ${provider} ».`,
     });
   }
+  const wantsJson = Boolean(
+    request.headers.get("accept")?.includes("application/json")
+  );
+  const respondError = (
+    code: "invalid_request" | "service_unavailable" | "internal_error",
+    message: string
+  ) => {
+    if (wantsJson) {
+      return errorResponse(code, { message });
+    }
+    return NextResponse.redirect(
+      internalUrl(request.nextUrl, `/tools/plugins/${def.pluginId}`, {
+        error: message,
+      })
+    );
+  };
+
   if (!isConnectorEnabled(provider)) {
-    return errorResponse("service_unavailable", {
-      message: `Le connecteur ${def.label} est temporairement désactivé.`,
-    });
+    return respondError(
+      "service_unavailable",
+      `Le connecteur ${def.label} est temporairement désactivé.`
+    );
   }
   if (!isEncryptionConfigured()) {
-    return errorResponse("service_unavailable", {
-      message: "Le coffre de secrets n'est pas configuré sur cette instance.",
-    });
+    return respondError(
+      "service_unavailable",
+      "Impossible de sécuriser la connexion OAuth pour le moment."
+    );
   }
 
   // Services demandés (consentement incrémental Google ou service unique).
@@ -74,9 +93,7 @@ export async function GET(
     requestedIds.length > 0 ? requestedIds.includes(s.id) : true
   );
   if (selectedServices.length === 0) {
-    return errorResponse("invalid_request", {
-      message: "Aucun service valide sélectionné.",
-    });
+    return respondError("invalid_request", "Aucun service valide sélectionné.");
   }
 
   const providerKey = `connector_${provider}`;
@@ -87,9 +104,10 @@ export async function GET(
     if (provider === "github" && isGitHubAppConfigured()) {
       const nonce = newNonce();
       if (!(await issueOauthNonce(nonce))) {
-        return errorResponse("service_unavailable", {
-          message: "Le magasin d'états OAuth est momentanément indisponible.",
-        });
+        return respondError(
+          "service_unavailable",
+          "Le magasin d'états OAuth est momentanément indisponible."
+        );
       }
       const state = sealState({
         i: "github-app",
@@ -101,9 +119,10 @@ export async function GET(
       });
       const installUrl = getGitHubAppInstallUrl(state);
       if (!installUrl) {
-        return errorResponse("service_unavailable", {
-          message: "La GitHub App n'est pas configurée correctement.",
-        });
+        return respondError(
+          "service_unavailable",
+          "Impossible de démarrer l'installation GitHub App : identifiants incomplets."
+        );
       }
       const response = NextResponse.redirect(installUrl);
       response.cookies.set({
@@ -124,14 +143,9 @@ export async function GET(
 
     const spec = getConnectorOAuthSpec(provider);
     if (!spec) {
-      const message = `La connexion OAuth ${def.label} est temporairement indisponible : les identifiants OAuth ne sont pas configurés sur cette instance.`;
-      if (request.headers.get("accept")?.includes("application/json")) {
-        return errorResponse("service_unavailable", { message });
-      }
-      return NextResponse.redirect(
-        internalUrl(request.nextUrl, `/tools/plugins/${def.pluginId}`, {
-          error: message,
-        })
+      return respondError(
+        "service_unavailable",
+        `Impossible de démarrer la connexion OAuth ${def.label} : identifiants OAuth manquants côté serveur.`
       );
     }
 
@@ -174,9 +188,10 @@ export async function GET(
       userId: auth.userId,
     });
     if (!built) {
-      return errorResponse("service_unavailable", {
-        message: "Impossible d'initialiser le flux OAuth pour le moment.",
-      });
+      return respondError(
+        "service_unavailable",
+        "Impossible d'initialiser le flux OAuth pour le moment."
+      );
     }
     try {
       const redirectOrigin = new URL(built.redirectUri).origin;
@@ -205,10 +220,9 @@ export async function GET(
         console.warn(
           `[oauth] connect ${provider} : origine requête (${request.nextUrl.origin}) différente de l'URL de retour (${redirectOrigin}).`
         );
-        return NextResponse.redirect(
-          internalUrl(request.nextUrl, `/tools/plugins/${def.pluginId}`, {
-            error: `Cette origine n'est pas autorisée pour le retour OAuth ${def.label}. Lancez la connexion depuis ${redirectOrigin} ou déclarez cette preview dans MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS.`,
-          })
+        return respondError(
+          "service_unavailable",
+          `Cette origine n'est pas autorisée pour le retour OAuth ${def.label}. Lancez la connexion depuis ${redirectOrigin} ou déclarez cette preview dans MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS.`
         );
       }
     } catch {
@@ -232,13 +246,12 @@ export async function GET(
     return response;
   } catch (error) {
     if (error instanceof Error && error.name === "OAuthRedirectConfigError") {
-      return errorResponse("service_unavailable", {
-        message: error.message,
-      });
+      return respondError("service_unavailable", error.message);
     }
     logError(`GET /api/integration/${provider}/oauth/connect`, error);
-    return errorResponse("internal_error", {
-      message: "Impossible de démarrer la connexion OAuth.",
-    });
+    return respondError(
+      "internal_error",
+      "Impossible de démarrer la connexion OAuth."
+    );
   }
 }

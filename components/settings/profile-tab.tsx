@@ -37,6 +37,11 @@ import { Label } from "@/components/ui/label";
 import { requestOnboardingReplay } from "@/hooks/use-onboarding";
 import { useSettings } from "@/hooks/use-settings";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
+import {
+  preventNonDigitKeyDown,
+  SIX_DIGIT_CODE_LENGTH,
+  sanitizeSixDigitCode,
+} from "@/lib/auth/code-input";
 import { PASSWORD_MIN_LENGTH } from "@/lib/auth/password-policy";
 import { usePlatform } from "@/lib/platform";
 
@@ -597,11 +602,12 @@ export function ProfileTab() {
               autoFocus
               className="h-11 text-center text-lg font-mono tracking-widest font-bold"
               inputMode="numeric"
-              maxLength={6}
+              maxLength={SIX_DIGIT_CODE_LENGTH}
               onChange={(e) =>
-                setEmailOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                setEmailOtpCode(sanitizeSixDigitCode(e.target.value))
               }
-              pattern="[0-9]*"
+              onKeyDown={preventNonDigitKeyDown}
+              pattern="[0-9]{6}"
               placeholder="123456"
               type="text"
               value={emailOtpCode}

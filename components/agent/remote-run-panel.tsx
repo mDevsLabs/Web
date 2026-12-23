@@ -51,6 +51,10 @@ export function RemoteRunPanel({
   autoApproveMode = "off",
   parallelSameFolderWarning = false,
   canControlRemote,
+  liveError = null,
+  liveStatus = "idle",
+  liveText = "",
+  liveTools = [],
   pendingApprovals = [],
   artifacts = [],
   onForkedToCloud,
@@ -64,6 +68,22 @@ export function RemoteRunPanel({
   autoApproveMode?: "off" | "auto" | "yolo";
   parallelSameFolderWarning?: boolean;
   canControlRemote: boolean;
+  liveError?: string | null;
+  liveStatus?:
+    | "idle"
+    | "connecting"
+    | "running"
+    | "completed"
+    | "stopped"
+    | "failed"
+    | "disconnected";
+  liveText?: string;
+  liveTools?: Array<{
+    error?: string;
+    status: string;
+    toolCallId: string;
+    toolName: string;
+  }>;
   pendingApprovals?: RemotePendingApproval[];
   artifacts?: RemoteSyncedArtifactItem[];
   onForkedToCloud?: (newChatId: string) => void;
@@ -190,6 +210,57 @@ export function RemoteRunPanel({
           en lecture seule. Approuvez les actions directement dans votre
           terminal CLI, ou passez à mAI Plus, Pro ou Max pour le contrôle à
           distance depuis le Web.
+        </div>
+      )}
+
+      {/* Flux temps réel du run distant */}
+      {liveStatus !== "idle" && (
+        <div className="surface-card space-y-2 text-xs">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-foreground">
+              Exécution sur {deviceName}
+            </span>
+            <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+              {liveStatus === "connecting"
+                ? "Connexion au tunnel…"
+                : liveStatus === "running"
+                  ? "En cours"
+                  : liveStatus === "completed"
+                    ? "Terminé"
+                    : liveStatus === "stopped"
+                      ? "Arrêté"
+                      : liveStatus === "disconnected"
+                        ? "Déconnecté"
+                        : "Erreur"}
+            </span>
+          </div>
+          {liveTools.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {liveTools.map((tool) => (
+                <span
+                  className="rounded-lg border border-border/60 bg-muted/30 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                  key={tool.toolCallId}
+                >
+                  {tool.toolName} ·{" "}
+                  {tool.status === "completed"
+                    ? "ok"
+                    : tool.status === "failed"
+                      ? "échec"
+                      : "en cours"}
+                </span>
+              ))}
+            </div>
+          )}
+          {liveText && (
+            <div className="whitespace-pre-wrap rounded-xl bg-muted/30 p-3 text-xs leading-relaxed text-foreground">
+              {liveText}
+            </div>
+          )}
+          {liveError && (
+            <p className="text-destructive" role="alert">
+              {liveError}
+            </p>
+          )}
         </div>
       )}
 

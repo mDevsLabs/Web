@@ -316,14 +316,9 @@ export function DialogMaiAccount(props: {
           const lower = raw.trim().toLowerCase()
           if (!lower) return "Veuillez saisir le code reçu par e-mail."
           if (lower === "renvoyer" || lower === "resend" || lower === "r") return undefined
-          const compact = raw.replace(/[\s-]+/g, "").trim()
-          if (/^\d+$/.test(compact)) {
-            return compact.length === 6
-              ? undefined
-              : "Le code OTP doit contenir exactement 6 chiffres (ou « renvoyer »)."
-          }
-          if (!/^[a-zA-Z0-9]{4,12}$/.test(compact)) {
-            return "Format invalide : saisissez les 6 chiffres du code ou « renvoyer »."
+          const compact = raw.replace(/\s+/g, "").trim()
+          if (!/^\d{6}$/.test(compact)) {
+            return "Le code OTP doit contenir exactement 6 chiffres (ou « renvoyer »)."
           }
           return undefined
         },
@@ -377,12 +372,14 @@ export function DialogMaiAccount(props: {
         placeholder: "123456",
         busyText: "Vérification du code 2FA…",
         validate: (raw) => {
-          const compact = raw.replace(/[\s-]+/g, "").trim()
-          if (!compact) return "Veuillez saisir votre code 2FA ou un code de secours."
-          if (!/^[a-zA-Z0-9]{6,16}$/.test(compact)) {
-            return "Saisissez les 6 chiffres de votre application 2FA ou un code de secours."
+          const trimmed = raw.trim()
+          if (!trimmed) return "Veuillez saisir votre code 2FA ou un code de secours."
+          if (/^\d{6}$/.test(trimmed)) return undefined
+          const compact = trimmed.replace(/[\s-]+/g, "")
+          if (/^[a-zA-Z0-9]{8,64}$/.test(compact) && !/^\d+$/.test(compact)) {
+            return undefined
           }
-          return undefined
+          return "Saisissez exactement 6 chiffres (TOTP) ou un code de récupération valide."
         },
         onSubmit: async (raw, { setError }) => {
           const compact = raw.replace(/[\s-]+/g, "").trim()

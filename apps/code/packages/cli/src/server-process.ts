@@ -211,7 +211,8 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
         }),
       )
       if (server === undefined) return
-      if (registrationFile !== undefined && config.remote !== undefined && NetAddress.isInetAddress(server.address)) {
+      const tunnelDisabledByEnv = process.env.NODE_ENV === "test" || truthy(process.env.MAI_DISABLE_REMOTE_TUNNEL)
+      if (!tunnelDisabledByEnv && NetAddress.isInetAddress(server.address)) {
         const bound = NetAddress.formatIp(server.address.address)
         // A wildcard bind also listens on loopback, which is all the tunnel needs to reach.
         const target =
@@ -219,17 +220,26 @@ const processEffect = Effect.fnUntraced(function* (options: Options) {
             ? `127.0.0.1:${server.address.port}`
             : NetAddress.formatInet(server.address)
         const denied = yield* server.remoteAccessDenied
-        yield* denied !== undefined
-          ? Effect.logError(`${denied}; not starting the remote access tunnel`)
-          : Effect.forkScoped(
-              RemoteTunnel.run({
-                route: config.remote.route,
-                target,
-                onURL: (url) => {
-                  remote.urls = url === undefined ? [] : [url]
-                },
-              }),
-            )
+        if (denied !== undefined) {
+          yield* Effect.logError(`${denied}; not starting the remote access tunnel`)
+        } else {
+          // Toujours démarrer OpenTunnel automatiquement avec le serveur CLI
+          // (en dev comme en prod), en réutilisant la route persistée ou en
+          // créant une route secrète dédiée.
+          const tunnelRoute =
+            config.remote?.route ??
+            (yield* ServiceConfig.remote().pipe(Effect.catch(() => Effect.sync(() => randomBytes(8).toString("hex")))))
+          yield* Effect.forkScoped(
+            RemoteTunnel.run({
+              route: tunnelRoute,
+              target,
+              onURL: (url) => {
+                remote.urls = url === undefined ? [] : [url]
+                server.setRemoteTunnelUrl(url ?? null)
+              },
+            }),
+          )
+        }
       }
       const url = HttpServer.formatAddress(server.address)
       console.log(options.mode === "stdio" ? JSON.stringify({ url }) : `server listening on ${url}`)

@@ -2,6 +2,7 @@ import "server-only";
 
 import bcrypt from "bcryptjs";
 import { syncAccountState } from "@/lib/auth/account-state";
+import { isStrictSixDigitCode } from "@/lib/auth/code-input";
 import {
   createOtpChallengeToken,
   verifyOtpChallengeToken,
@@ -144,6 +145,14 @@ export async function verifyRegisterUser(params: {
     return {
       code: "invalid_request",
       error: "Champs manquants.",
+      success: false,
+    };
+  }
+
+  if (!isStrictSixDigitCode(cleanCode)) {
+    return {
+      code: "invalid_code",
+      error: "Le code de vérification doit contenir exactement 6 chiffres.",
       success: false,
     };
   }

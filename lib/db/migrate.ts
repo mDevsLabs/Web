@@ -849,6 +849,11 @@ const runMigrate = async () => {
   } catch (error) {
     noteIgnoredStep(error);
   }
+  try {
+    await connection`ALTER TABLE "IntegrationConnection" ALTER COLUMN "id" SET DEFAULT gen_random_uuid()`;
+  } catch (error) {
+    noteIgnoredStep(error);
+  }
 
   // Un relais (pooler) peut rendre la session entre deux requêtes : on
   // répingle le schéma juste avant la phase Drizzle, qui ouvre sa propre

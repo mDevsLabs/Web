@@ -73,6 +73,7 @@ import { formLocationLayer } from "./middleware/form-location"
 import { sessionLocationLayer } from "./middleware/session-location"
 import { ServerInfo } from "./server-info"
 import { MaiAuthRoutes } from "./mai-auth-routes"
+import { RemoteRoutes } from "./remote-routes"
 import { REDACTED_URL_PARAMS } from "./request-tracing"
 import type { EmbeddedRoutesOptions, ServerOptions } from "./options"
 
@@ -268,6 +269,7 @@ function makeRoutes(
         Layer.merge(defectResponseLayer),
         Layer.merge(RemoteAccess.layer.pipe(Layer.provide(auth))),
         Layer.merge(MaiAuthRoutes.layer.pipe(Layer.provide(auth))),
+        Layer.merge(RemoteRoutes.layer.pipe(Layer.provide(services))),
         Layer.provideMerge(services),
         // MCP server names are path parameters, and clients name servers longer than find-my-way's default 100 characters.
         Layer.provideMerge(

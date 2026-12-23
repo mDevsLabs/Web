@@ -6,7 +6,6 @@ import {
   ExternalLinkIcon,
   KeyRoundIcon,
   Loader2Icon,
-  LockIcon,
   RefreshCwIcon,
   ShieldCheckIcon,
   UnlinkIcon,
@@ -126,8 +125,7 @@ export function ConnectorPanel({
       (connection?.fallbackTokenAvailable ??
         (definition ? definition.authModes.includes("token") : true))
   );
-  const oauthReady = Boolean(connection?.oauthConfigured);
-  const canAddViaOAuth = supportsOAuth && (oauthReady || !supportsToken);
+  const canAddViaOAuth = supportsOAuth;
 
   const handleOAuthConnect = (extraServices?: string[], alias?: string) => {
     const params = new URLSearchParams();
@@ -622,22 +620,6 @@ export function ConnectorPanel({
         </div>
       ) : null}
 
-      {/* Alerte coffre non configuré */}
-      {connection && !connection.vaultConfigured ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-warning/25 bg-warning/10 p-3 text-sm">
-          <LockIcon className="mt-0.5 size-4 shrink-0 text-warning" />
-          <div className="min-w-0 space-y-1">
-            <p className="font-medium">
-              Connexion sécurisée temporairement indisponible
-            </p>
-            <p className="leading-6 text-muted-foreground">
-              Le coffre chiffré n&apos;est pas configuré sur cette instance.
-              Réessayez un peu plus tard.
-            </p>
-          </div>
-        </div>
-      ) : null}
-
       {/* Actions */}
       {connection?.connected ? (
         <div className="flex flex-wrap items-center gap-2">
@@ -680,21 +662,16 @@ export function ConnectorPanel({
             Déconnecter et purger l&apos;index
           </Button>
         </div>
-      ) : connection?.vaultConfigured ? (
+      ) : (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             {supportsOAuth ? (
               <Button
-                disabled={!oauthReady}
                 onClick={() => handleOAuthConnect(effectiveServices)}
                 size="sm"
-                title={
-                  oauthReady
-                    ? `Connecter ${connector.label} via OAuth`
-                    : `Connexion OAuth ${connector.label} non configurée sur cette instance`
-                }
+                title={`Connecter ${connector.label} via OAuth`}
                 type="button"
-                variant={oauthReady || !supportsToken ? "default" : "outline"}
+                variant="default"
               >
                 <IntegrationLogo className="size-4" descriptor={connector} />
                 Connecter avec {connector.label}
@@ -705,26 +682,20 @@ export function ConnectorPanel({
                 onClick={() => setIsTokenFormOpen(true)}
                 size="sm"
                 type="button"
-                variant={supportsOAuth && oauthReady ? "outline" : "default"}
+                variant={supportsOAuth ? "outline" : "default"}
               >
                 <KeyRoundIcon className="size-4" />
-                {supportsOAuth && oauthReady
+                {supportsOAuth
                   ? "Utiliser un jeton personnel"
                   : "Enregistrer un jeton"}
               </Button>
             ) : null}
           </div>
-
-          {!oauthReady && definition?.oauthFallbackNoteFr ? (
-            <p className="text-xs text-muted-foreground">
-              {definition.oauthFallbackNoteFr}
-            </p>
-          ) : null}
         </div>
-      ) : null}
+      )}
 
       {/* Formulaire de jeton supplémentaire (multi-comptes ou 1re connexion) */}
-      {connector.token && isTokenFormOpen && connection?.vaultConfigured ? (
+      {connector.token && isTokenFormOpen ? (
         <div className="flex flex-col gap-3 rounded-2xl border border-border/60 bg-muted/20 p-4">
           <Input
             autoComplete="off"

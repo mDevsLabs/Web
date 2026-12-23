@@ -25,6 +25,12 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  isStrictSixDigitCode,
+  preventNonDigitKeyDown,
+  SIX_DIGIT_CODE_LENGTH,
+  sanitizeSixDigitCode,
+} from "@/lib/auth/code-input";
 import type {
   AuthLoginMethod,
   AuthOAuthProviderId,
@@ -126,8 +132,8 @@ export function RegisterForm({
   // Étape 2 : Validation du code OTP
   const handleOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanedOtp = otpCode.replace(/\D/g, "").slice(0, 6);
-    if (cleanedOtp.length !== 6) {
+    const cleanedOtp = sanitizeSixDigitCode(otpCode);
+    if (!isStrictSixDigitCode(cleanedOtp)) {
       toast.error("Veuillez saisir les 6 chiffres du code de vérification.");
       return;
     }
@@ -376,11 +382,12 @@ export function RegisterForm({
                 className="h-12 rounded-lg border-border/60 bg-muted/40 text-center font-mono text-xl font-bold tracking-[0.3em] focus:bg-background"
                 id="otpCode"
                 inputMode="numeric"
-                maxLength={6}
+                maxLength={SIX_DIGIT_CODE_LENGTH}
                 onChange={(e) =>
-                  setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                  setOtpCode(sanitizeSixDigitCode(e.target.value))
                 }
-                pattern="[0-9]*"
+                onKeyDown={preventNonDigitKeyDown}
+                pattern="[0-9]{6}"
                 placeholder="123456"
                 required
                 type="text"

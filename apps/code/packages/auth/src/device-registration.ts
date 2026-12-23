@@ -21,6 +21,8 @@ export interface StoredLocalDeviceState {
   readonly relaySecret?: string
   readonly refreshToken?: string
   readonly sessionExpiresAt?: string
+  readonly approvedRoots?: readonly string[]
+  readonly tunnelUrl?: string | null
 }
 
 export interface RemoteCliDeviceSummary {
@@ -79,6 +81,9 @@ export function readStoredLocalDeviceState(
     ) {
       return {
         apiBase: raw.apiBase.trim(),
+        approvedRoots: Array.isArray(raw.approvedRoots)
+          ? raw.approvedRoots.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+          : undefined,
         deviceId: raw.deviceId.trim(),
         fingerprint: raw.fingerprint.trim(),
         name: typeof raw.name === "string" && raw.name.trim() ? raw.name.trim() : "Appareil mAI",
@@ -86,6 +91,7 @@ export function readStoredLocalDeviceState(
         registeredAt: typeof raw.registeredAt === "string" ? raw.registeredAt : new Date().toISOString(),
         relaySecret: typeof raw.relaySecret === "string" ? raw.relaySecret : undefined,
         sessionExpiresAt: typeof raw.sessionExpiresAt === "string" ? raw.sessionExpiresAt : undefined,
+        tunnelUrl: typeof raw.tunnelUrl === "string" || raw.tunnelUrl === null ? raw.tunnelUrl : undefined,
       }
     }
   } catch {
@@ -161,6 +167,7 @@ export async function registerLocalDeviceWithServer(options: {
   readonly cliVersion?: string
   readonly availabilityMode?: "background_service" | "cli_open_only"
   readonly serviceInstalled?: boolean
+  readonly tunnelUrl?: string | null
   readonly fetchImpl?: FetchLike
   readonly env?: Record<string, string | undefined>
   readonly timeoutMs?: number
@@ -195,6 +202,7 @@ export async function registerLocalDeviceWithServer(options: {
         publicKeyPem: identity.publicKeyPem,
         serviceInstalled,
         totalRamMb: identity.totalRamMb,
+        ...(options.tunnelUrl !== undefined ? { tunnelUrl: options.tunnelUrl } : {}),
       }),
       signal: controller.signal,
     })
@@ -222,8 +230,15 @@ export async function registerLocalDeviceWithServer(options: {
     }
 
     const previous = readStoredLocalDeviceState(env)
+    const approvedRoots = Array.isArray(data.device.roots)
+      ? data.device.roots
+          .filter((r) => r.status === "approved")
+          .map((r) => (r.canonicalPath ?? r.path ?? "").trim())
+          .filter(Boolean)
+      : previous?.approvedRoots
     const state: StoredLocalDeviceState = {
       apiBase,
+      approvedRoots,
       deviceId: data.device.id,
       fingerprint: identity.fingerprint,
       name: data.device.name || identity.hostname,
@@ -231,6 +246,7 @@ export async function registerLocalDeviceWithServer(options: {
       registeredAt: new Date().toISOString(),
       relaySecret: data.relaySecret ?? previous?.relaySecret,
       sessionExpiresAt: data.session?.expiresAt ?? previous?.sessionExpiresAt,
+      tunnelUrl: options.tunnelUrl !== undefined ? options.tunnelUrl : previous?.tunnelUrl,
     }
     writeStoredLocalDeviceState(state, env)
 
@@ -257,8 +273,8 @@ export async function registerLocalDeviceWithServer(options: {
 
 /**
  * Envoie un heartbeat léger de présence pour l'appareil courant.
- * Si l'appareil n'est pas encore enregistré ou a été révoqué côté serveur,
- * déclenche automatiquement un ré-enregistrement.
+ * Si l'appareil n'est pas encore enregistré, manque de `relaySecret` ou a été
+ * révoqué côté serveur, déclenche automatiquement un ré-enregistrement.
  */
 export async function sendLocalDeviceHeartbeat(options: {
   readonly token: string
@@ -266,6 +282,7 @@ export async function sendLocalDeviceHeartbeat(options: {
   readonly cliVersion?: string
   readonly status?: "online" | "cli_open_only" | "offline"
   readonly serviceInstalled?: boolean
+  readonly tunnelUrl?: string | null
   readonly fetchImpl?: FetchLike
   readonly env?: Record<string, string | undefined>
 }): Promise<{ readonly ok: boolean; readonly deviceId?: string; readonly registered?: boolean }> {
@@ -275,7 +292,7 @@ export async function sendLocalDeviceHeartbeat(options: {
   const identity = getLocalDevicePublicIdentity(env)
   const stored = readStoredLocalDeviceState(env)
 
-  if (!stored || stored.fingerprint !== identity.fingerprint || stored.apiBase !== apiBase) {
+  if (!stored || stored.fingerprint !== identity.fingerprint || stored.apiBase !== apiBase || !stored.relaySecret) {
     const reg = await registerLocalDeviceWithServer({
       apiBase,
       cliVersion: options.cliVersion,
@@ -283,6 +300,7 @@ export async function sendLocalDeviceHeartbeat(options: {
       fetchImpl: fetcher,
       serviceInstalled: options.serviceInstalled,
       token: options.token,
+      tunnelUrl: options.tunnelUrl,
     })
     return { ok: reg.ok, deviceId: reg.ok ? reg.device.id : undefined, registered: reg.ok }
   }
@@ -301,6 +319,7 @@ export async function sendLocalDeviceHeartbeat(options: {
         protocolVersion: DEFAULT_CLI_PROTOCOL_VERSION,
         serviceInstalled: Boolean(options.serviceInstalled),
         status: options.status ?? (options.serviceInstalled ? "online" : "cli_open_only"),
+        ...(options.tunnelUrl !== undefined ? { tunnelUrl: options.tunnelUrl } : {}),
       }),
       signal: AbortSignal.timeout(10_000),
     })
@@ -313,6 +332,7 @@ export async function sendLocalDeviceHeartbeat(options: {
         fetchImpl: fetcher,
         serviceInstalled: options.serviceInstalled,
         token: options.token,
+        tunnelUrl: options.tunnelUrl,
       })
       return { ok: reg.ok, deviceId: reg.ok ? reg.device.id : undefined, registered: reg.ok }
     }
@@ -322,8 +342,52 @@ export async function sendLocalDeviceHeartbeat(options: {
       clearStoredLocalDeviceState(env)
       return { ok: false }
     }
+    if (res.ok && payload.ok !== false && options.tunnelUrl !== undefined && options.tunnelUrl !== stored.tunnelUrl) {
+      writeStoredLocalDeviceState({ ...stored, tunnelUrl: options.tunnelUrl }, env)
+    }
     return { ok: res.ok && payload.ok !== false, deviceId: stored.deviceId }
   } catch {
     return { ok: false, deviceId: stored.deviceId }
   }
+}
+
+/**
+ * Récupère les racines autorisées de l'appareil courant auprès de mAI Web
+ * (avec mise en cache dans `device-state.json` en repli).
+ */
+export async function fetchLocalDeviceApprovedRoots(options: {
+  readonly token: string
+  readonly apiBase?: string
+  readonly fetchImpl?: FetchLike
+  readonly env?: Record<string, string | undefined>
+}): Promise<string[]> {
+  const env = options.env ?? process.env
+  const apiBase = (options.apiBase || getMaiCodeApiBase(env)).replace(/\/+$/, "")
+  const stored = readStoredLocalDeviceState(env)
+  if (!stored || stored.apiBase !== apiBase) {
+    return []
+  }
+  const fetcher = options.fetchImpl ?? fetch
+  try {
+    const res = await fetcher(`${apiBase}/devices/${encodeURIComponent(stored.deviceId)}/roots`, {
+      headers: { Accept: "application/json", Authorization: `Bearer ${options.token}` },
+      signal: AbortSignal.timeout(8_000),
+    })
+    if (res.ok) {
+      const data = (await res.json().catch(() => ({}))) as {
+        roots?: Array<{ canonicalPath?: string; path?: string; status?: string }>
+      }
+      if (Array.isArray(data.roots)) {
+        const approved = data.roots
+          .filter((r) => r.status === "approved")
+          .map((r) => (r.canonicalPath ?? r.path ?? "").trim())
+          .filter(Boolean)
+        writeStoredLocalDeviceState({ ...stored, approvedRoots: approved }, env)
+        return approved
+      }
+    }
+  } catch {
+    // Repli sur le cache local si le registre est momentanément injoignable.
+  }
+  return [...(stored.approvedRoots ?? [])]
 }

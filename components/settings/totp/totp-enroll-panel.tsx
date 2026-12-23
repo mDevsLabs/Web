@@ -8,6 +8,11 @@ import {
 } from "@mdevs/icons";
 import { useState } from "react";
 import { toast } from "sonner";
+import {
+  preventNonDigitKeyDown,
+  SIX_DIGIT_CODE_LENGTH,
+  sanitizeSixDigitCode,
+} from "@/lib/auth/code-input";
 
 type TotpEnrollPanelProps = {
   busy: boolean;
@@ -105,11 +110,12 @@ export function TotpEnrollPanel({
           autoComplete="one-time-code"
           className="field-input flex-1 font-mono tracking-[0.2em] text-center"
           inputMode="numeric"
-          maxLength={6}
+          maxLength={SIX_DIGIT_CODE_LENGTH}
           onChange={(e) =>
-            onConfirmCodeChange(e.target.value.replace(/\D/g, "").slice(0, 6))
+            onConfirmCodeChange(sanitizeSixDigitCode(e.target.value))
           }
-          pattern="[0-9]*"
+          onKeyDown={preventNonDigitKeyDown}
+          pattern="[0-9]{6}"
           placeholder="123456"
           required
           type="text"

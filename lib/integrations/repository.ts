@@ -1,5 +1,6 @@
 import "server-only";
 
+import { randomUUID } from "node:crypto";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/queries";
 import {
@@ -97,6 +98,7 @@ export async function storeConnection(
       createdAt: now,
       displayAlias: normalizedAlias,
       expiresAt: params.expiresAt,
+      id: randomUUID(),
       isPrimary: shouldBePrimary,
       lastRefreshedAt: null,
       provider: params.provider,

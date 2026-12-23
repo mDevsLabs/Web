@@ -182,39 +182,70 @@ function activeTokenForClient(client: MaiAuthClient): string | undefined {
 
 const DEVICE_PRESENCE_HEARTBEAT_INTERVAL_MS = 90_000
 
+let activeRemoteTunnelUrlGetter: (() => string | null) | undefined
+
+export function getActiveRemoteTunnelUrl(): string | null {
+  return activeRemoteTunnelUrlGetter?.() ?? null
+}
+
 /**
  * Maintient la présence de l'appareil CLI auprès de `/api/code/devices/heartbeat`
  * tant que le serveur local tourne (intervalle 90 s < expiration serveur 180 s).
- * Suit dynamiquement tout changement d'URL `api/code` (Prod, Local ou Preview).
+ * Publie également l'URL OpenTunnel active dès qu'elle est établie ou renouvelée.
  */
 export function startDevicePresenceHeartbeatLoop(
-  options: { readonly cliVersion?: string; readonly isBackgroundService?: boolean } = {},
-): () => void {
+  options: {
+    readonly cliVersion?: string
+    readonly getTunnelUrl?: () => string | null
+    readonly isBackgroundService?: boolean
+  } = {},
+): { readonly stop: () => void; readonly triggerNow: () => void } {
+  if (options.getTunnelUrl) {
+    activeRemoteTunnelUrlGetter = options.getTunnelUrl
+  }
   if (process.env.NODE_ENV === "test" || process.env.MAI_DISABLE_HEARTBEAT_LOOP === "1") {
-    return () => undefined
+    return {
+      stop: () => {
+        if (activeRemoteTunnelUrlGetter === options.getTunnelUrl) {
+          activeRemoteTunnelUrlGetter = undefined
+        }
+      },
+      triggerNow: () => undefined,
+    }
   }
   const status: "online" | "cli_open_only" = options.isBackgroundService ? "online" : "cli_open_only"
   let stopped = false
   let inFlight = false
+  let pendingRetry = false
 
   const tick = async () => {
-    if (stopped || inFlight) return
+    if (stopped) return
+    if (inFlight) {
+      pendingRetry = true
+      return
+    }
     const client = new MaiAuthClient()
     const token = activeTokenForClient(client)
     if (!token) return
     inFlight = true
     try {
+      const tunnelUrl = options.getTunnelUrl?.() ?? null
       await sendLocalDeviceHeartbeat({
         apiBase: getMaiCodeApiBase(),
         cliVersion: options.cliVersion,
         serviceInstalled: Boolean(options.isBackgroundService),
         status,
         token,
+        tunnelUrl,
       })
     } catch {
       // Le réseau ou l'instance cible peut être temporairement indisponible : on retentera au prochain tick.
     } finally {
       inFlight = false
+      if (pendingRetry && !stopped) {
+        pendingRetry = false
+        void tick()
+      }
     }
   }
 
@@ -226,19 +257,28 @@ export function startDevicePresenceHeartbeatLoop(
     timer.unref()
   }
 
-  return () => {
-    stopped = true
-    clearInterval(timer)
-    const client = new MaiAuthClient()
-    const token = activeTokenForClient(client)
-    if (!token) return
-    void sendLocalDeviceHeartbeat({
-      apiBase: getMaiCodeApiBase(),
-      cliVersion: options.cliVersion,
-      serviceInstalled: Boolean(options.isBackgroundService),
-      status: "offline",
-      token,
-    }).catch(() => undefined)
+  return {
+    stop: () => {
+      stopped = true
+      clearInterval(timer)
+      if (activeRemoteTunnelUrlGetter === options.getTunnelUrl) {
+        activeRemoteTunnelUrlGetter = undefined
+      }
+      const client = new MaiAuthClient()
+      const token = activeTokenForClient(client)
+      if (!token) return
+      void sendLocalDeviceHeartbeat({
+        apiBase: getMaiCodeApiBase(),
+        cliVersion: options.cliVersion,
+        serviceInstalled: Boolean(options.isBackgroundService),
+        status: "offline",
+        token,
+        tunnelUrl: null,
+      }).catch(() => undefined)
+    },
+    triggerNow: () => {
+      void tick()
+    },
   }
 }
 
@@ -332,6 +372,7 @@ export const layer = HttpRouter.use((router) =>
             apiBase: client.baseUrl,
             fetchImpl: client.fetcher,
             token,
+            tunnelUrl: getActiveRemoteTunnelUrl(),
           }),
         ).pipe(Effect.catchCause(() => Effect.void))
         yield* refreshAndReloadSyncedCatalog(token, { apiBase: client.baseUrl, fetchImpl: client.fetcher })
@@ -978,6 +1019,7 @@ export const layer = HttpRouter.use((router) =>
               apiBase: client.baseUrl,
               fetchImpl: client.fetcher,
               token,
+              tunnelUrl: getActiveRemoteTunnelUrl(),
             })
             if (reg.ok) {
               const refreshed = await fetchList()
@@ -1002,6 +1044,7 @@ export const layer = HttpRouter.use((router) =>
                 fetchImpl: client.fetcher,
                 status: "cli_open_only",
                 token,
+                tunnelUrl: getActiveRemoteTunnelUrl(),
               }).catch(() => ({ ok: false }))
               if (hb.ok) {
                 const refreshed = await fetchList()
@@ -1025,6 +1068,7 @@ export const layer = HttpRouter.use((router) =>
                 fetchImpl: client.fetcher,
                 status: "cli_open_only",
                 token,
+                tunnelUrl: getActiveRemoteTunnelUrl(),
               }).catch(() => undefined)
             }
           }
@@ -1072,6 +1116,7 @@ export const layer = HttpRouter.use((router) =>
             apiBase: client.baseUrl,
             fetchImpl: client.fetcher,
             token,
+            tunnelUrl: getActiveRemoteTunnelUrl(),
           })
           if (!result.ok) {
             return HttpServerResponse.jsonUnsafe(

@@ -27,12 +27,20 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { resolveFavoriteAppAfterLogin } from "@/hooks/use-favorite-app";
 import { favoriteAppToPath } from "@/lib/apps/catalog";
+import {
+  isStrictSixDigitCode,
+  preventInvalidRecoveryKeyDown,
+  preventNonDigitKeyDown,
+  RECOVERY_CODE_INPUT_MAX_LENGTH,
+  SIX_DIGIT_CODE_LENGTH,
+  sanitizeRecoveryCodeInput,
+  sanitizeSixDigitCode,
+} from "@/lib/auth/code-input";
 import type {
   AuthLoginMethod,
   AuthOAuthProviderId,
 } from "@/lib/auth/oauth/providers";
 import { getReturnToFromSearch } from "@/lib/auth/return-to";
-import { BACKUP_CODE_MAX_INPUT_LENGTH } from "@/lib/auth/totp/recovery-codes";
 import { TERMS_URL } from "@/lib/constants";
 
 export function LoginForm({
@@ -54,6 +62,9 @@ export function LoginForm({
   const [targetEmail, setTargetEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [totpCode, setTotpCode] = useState("");
+  const [totpInputMode, setTotpInputMode] = useState<"totp" | "recovery">(
+    "totp"
+  );
   const [acceptedTerms, setAcceptedTerms] = useState(true);
   const [returnTo, setReturnTo] = useState("/");
   // Une destination explicite (redirectUrl/next) prime sur le menu favori :
@@ -132,6 +143,7 @@ export function LoginForm({
     if (res.status === "totp_required") {
       setTargetEmail(res.email || identifier);
       setTotpCode("");
+      setTotpInputMode("totp");
       setStep("totp");
       return;
     }
@@ -151,8 +163,8 @@ export function LoginForm({
   // Étape 2 : Vérification du code OTP e-mail
   const handleOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanedOtp = otpCode.replace(/\D/g, "").slice(0, 6);
-    if (cleanedOtp.length !== 6) {
+    const cleanedOtp = sanitizeSixDigitCode(otpCode);
+    if (!isStrictSixDigitCode(cleanedOtp)) {
       toast.error("Veuillez saisir les 6 chiffres du code de vérification.");
       return;
     }
@@ -175,6 +187,7 @@ export function LoginForm({
 
     if (res.status === "totp_required") {
       setTotpCode("");
+      setTotpInputMode("totp");
       setStep("totp");
       return;
     }
@@ -182,12 +195,22 @@ export function LoginForm({
     await finishAuthenticatedRedirect();
   };
 
-  // Étape 3 : Validation du challenge 2FA TOTP (ou code de secours)
+  // Étape 3 : Validation du challenge 2FA TOTP (ou code de récupération)
   const handleTotpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleaned = totpCode.trim();
-    if (cleaned.length < 6) {
-      toast.error("Veuillez saisir un code TOTP ou un code de secours.");
+    const cleaned =
+      totpInputMode === "totp"
+        ? sanitizeSixDigitCode(totpCode)
+        : sanitizeRecoveryCodeInput(totpCode);
+    if (totpInputMode === "totp") {
+      if (!isStrictSixDigitCode(cleaned)) {
+        toast.error(
+          "Veuillez saisir les 6 chiffres de votre application d'authentification."
+        );
+        return;
+      }
+    } else if (cleaned.replace(/-/g, "").length < 8) {
+      toast.error("Veuillez saisir un code de récupération valide.");
       return;
     }
 
@@ -399,9 +422,9 @@ export function LoginForm({
               Vérification en deux étapes
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Saisissez le code à 6 chiffres de votre application
-              d&apos;authentification ou un code de récupération à usage unique
-              (tirets et casse ignorés).
+              {totpInputMode === "totp"
+                ? "Saisissez le code à 6 chiffres généré par votre application d'authentification."
+                : "Saisissez l'un de vos codes de récupération à usage unique (lettres, chiffres et tirets uniquement)."}
             </p>
           </div>
 
@@ -411,20 +434,48 @@ export function LoginForm({
                 className="text-xs font-medium text-muted-foreground"
                 htmlFor="totpCode"
               >
-                Code TOTP ou code de récupération
+                {totpInputMode === "totp"
+                  ? "Code d'authentification (6 chiffres)"
+                  : "Code de récupération à usage unique"}
               </Label>
-              <Input
-                autoComplete="one-time-code"
-                autoFocus
-                className="h-12 rounded-lg border-border/60 bg-muted/40 text-center font-mono text-sm font-bold tracking-wider focus:bg-background sm:text-base"
-                id="totpCode"
-                maxLength={BACKUP_CODE_MAX_INPUT_LENGTH}
-                onChange={(e) => setTotpCode(e.target.value)}
-                placeholder="123456 ou code de récupération"
-                required
-                type="text"
-                value={totpCode}
-              />
+              {totpInputMode === "totp" ? (
+                <Input
+                  autoComplete="one-time-code"
+                  autoFocus
+                  className="h-12 rounded-lg border-border/60 bg-muted/40 text-center font-mono text-xl font-bold tracking-[0.3em] focus:bg-background"
+                  id="totpCode"
+                  inputMode="numeric"
+                  key="totp-numeric-input"
+                  maxLength={SIX_DIGIT_CODE_LENGTH}
+                  onChange={(e) =>
+                    setTotpCode(sanitizeSixDigitCode(e.target.value))
+                  }
+                  onKeyDown={preventNonDigitKeyDown}
+                  pattern="[0-9]{6}"
+                  placeholder="123456"
+                  required
+                  type="text"
+                  value={totpCode}
+                />
+              ) : (
+                <Input
+                  autoComplete="off"
+                  autoFocus
+                  className="h-12 rounded-lg border-border/60 bg-muted/40 text-center font-mono text-sm font-bold uppercase tracking-wider focus:bg-background sm:text-base"
+                  id="totpCode"
+                  key="totp-recovery-input"
+                  maxLength={RECOVERY_CODE_INPUT_MAX_LENGTH}
+                  onChange={(e) =>
+                    setTotpCode(sanitizeRecoveryCodeInput(e.target.value))
+                  }
+                  onKeyDown={preventInvalidRecoveryKeyDown}
+                  placeholder="XXXXX-XXXXX-XXXXX-..."
+                  required
+                  spellCheck={false}
+                  type="text"
+                  value={totpCode}
+                />
+              )}
             </div>
 
             <Button
@@ -442,17 +493,32 @@ export function LoginForm({
               )}
             </Button>
 
-            <div className="flex items-center justify-between pt-2 text-[13px] text-muted-foreground">
+            <div className="flex items-center justify-between gap-2 pt-2 text-[13px] text-muted-foreground">
               <button
                 className="flex cursor-pointer items-center gap-1 hover:text-foreground"
                 onClick={() => {
                   setTotpCode("");
+                  setTotpInputMode("totp");
                   setStep("credentials");
                 }}
                 type="button"
               >
                 <ArrowLeftIcon className="size-3.5" />
                 Retour
+              </button>
+              <button
+                className="cursor-pointer underline-offset-4 hover:text-foreground hover:underline"
+                onClick={() => {
+                  setTotpCode("");
+                  setTotpInputMode((current) =>
+                    current === "totp" ? "recovery" : "totp"
+                  );
+                }}
+                type="button"
+              >
+                {totpInputMode === "totp"
+                  ? "Utiliser un code de récupération"
+                  : "Utiliser le code à 6 chiffres"}
               </button>
             </div>
           </form>
@@ -487,11 +553,12 @@ export function LoginForm({
                 className="h-12 rounded-lg border-border/60 bg-muted/40 text-center font-mono text-xl font-bold tracking-[0.3em] focus:bg-background"
                 id="otpCode"
                 inputMode="numeric"
-                maxLength={6}
+                maxLength={SIX_DIGIT_CODE_LENGTH}
                 onChange={(e) =>
-                  setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                  setOtpCode(sanitizeSixDigitCode(e.target.value))
                 }
-                pattern="[0-9]*"
+                onKeyDown={preventNonDigitKeyDown}
+                pattern="[0-9]{6}"
                 placeholder="123456"
                 required
                 type="text"

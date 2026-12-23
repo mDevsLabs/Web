@@ -30,6 +30,18 @@ import { imageCspSources, STORAGE_HOSTS } from "./image-hosts";
 
 const PYODIDE_ORIGIN_PATH = "https://cdn.jsdelivr.net/pyodide/";
 
+/**
+ * Empreinte SHA-256 du script de chronométrage streaming injecté par React 19 /
+ * Next.js 16 dans les coquilles pré-rendues (`cacheComponents: true`) :
+ * `requestAnimationFrame(function(){$RT=performance.now()});`
+ *
+ * Les coquilles statiques pré-rendues ne reçoivent pas le nonce par requête
+ * émis par `proxy.ts`. Autoriser uniquement cette empreinte exacte corrige le
+ * blocage sans jamais réintroduire `'unsafe-inline'`.
+ */
+export const REACT_STREAMING_SHELL_TIMER_HASH =
+  "'sha256-7mu4H06fwDCjmnxxr/xNHyuQC6pLTHr4M2E4jXw5WZs='";
+
 /** Nonce cryptographique d'une requête (16 octets → base64). */
 export function generateCspNonce(): string {
   return randomBytes(16).toString("base64");
@@ -48,6 +60,7 @@ export function buildContentSecurityPolicy({
   const scriptSrc = [
     "'self'",
     ...(nonce ? [`'nonce-${nonce}'`] : []),
+    REACT_STREAMING_SHELL_TIMER_HASH,
     // Blackline compile le WebAssembly de sa physique (Rapier), Pyodide son
     // binaire Wasm. N'autorise QUE la compilation Wasm, pas `eval` sur du
     // JavaScript.
