@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -62,7 +63,14 @@ export async function POST(request: Request) {
         message: rateError.message,
       });
     }
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = installTemplateSchema.parse(json);
 
     const result = await installSkillTemplate({

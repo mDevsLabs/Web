@@ -1,5 +1,7 @@
 import "server-only";
 
+import { errorResponse } from "@/lib/api/error-response";
+
 /**
  * LECTURE D'UN CORPS DE REQUÊTE BORNÉ EN OCTETS
  *
@@ -11,6 +13,24 @@ import "server-only";
  *    dépassés (`reader.cancel()`), sans jamais bufferiser plus que la borne ;
  *  • décode en UTF-8 strict. Rien n'est parsé ici.
  */
+
+/**
+ * Plafonds de taille de corps par famille de routes API (en octets).
+ * Toute dérogation à la hausse sur une route spécifique doit être justifiée
+ * par la taille maximale légitime de son schéma Zod.
+ */
+export const BODY_LIMITS = {
+  /** Actions simples : pin, vote, réactions, approvals, toggles, préférences, bypass. */
+  SIMPLE_ACTION: 64 * 1024,
+  /** CRUD standard : agents, skills, commands, projets, pages hors contenu, templates, plugins, appareils, cron. */
+  STANDARD_CRUD: 256 * 1024,
+  /** Assistant public `/site/assistant` (plafond strict sur route publique). */
+  SITE_ASSISTANT: 256 * 1024,
+  /** Contenu riche : chat, agent, may/messages, deep-research, planning, document, translate, mai-search. */
+  RICH_CONTENT: 1024 * 1024,
+  /** Webhooks et imports (memory/import, quizzly/rgpd/import, webhooks connecteurs). */
+  IMPORT_OR_WEBHOOK: 2 * 1024 * 1024,
+} as const;
 
 export type BoundedBodyResult =
   | { ok: true; text: string }
@@ -237,6 +257,85 @@ export async function readBoundedMultipart(
   } catch {
     return { ok: false, reason: "invalid_multipart" };
   }
+}
+
+export type BoundedJsonResult<T = unknown> =
+  | { ok: true; data: T }
+  | { ok: false; reason: "too_large" | "read_error" | "invalid_json" };
+
+export async function readBoundedJson<T = unknown>(
+  request: Request,
+  maxBytes: number,
+  options?: { allowEmpty?: boolean }
+): Promise<BoundedJsonResult<T>> {
+  const lecture = await readBoundedBody(request, maxBytes);
+  if (!lecture.ok) {
+    return lecture;
+  }
+  const trimmed = lecture.text.trim();
+  if (trimmed.length === 0) {
+    if (options?.allowEmpty) {
+      return { ok: true, data: {} as T };
+    }
+    return { ok: false, reason: "invalid_json" };
+  }
+  try {
+    return { ok: true, data: JSON.parse(lecture.text) as T };
+  } catch {
+    return { ok: false, reason: "invalid_json" };
+  }
+}
+
+export function payloadTooLargeResponse(message?: string): Response {
+  return errorResponse("payload_too_large", message ? { message } : {});
+}
+
+export type BoundedJsonBodyOutcome<T = unknown> =
+  { ok: true; data: T } | { ok: false; response: Response };
+
+/**
+ * Lit et parse un corps JSON borné en octets.
+ *
+ * - Si le corps dépasse `maxBytes` (Content-Length, flux chunked ou
+ *   décompression), renvoie TOUJOURS `413` (`payload_too_large`), même quand
+ *   `fallbackOnInvalidJson` est défini.
+ * - Si le JSON est invalide ou vide, applique `fallbackOnInvalidJson` si
+ *   fourni, sinon `invalidJsonResponse`, sinon une erreur `400 invalid_request`.
+ */
+export async function readBoundedJsonBody<T = unknown>(
+  request: Request,
+  maxBytes: number,
+  options?: {
+    allowEmpty?: boolean;
+    fallbackOnInvalidJson?: T;
+    invalidJsonResponse?: () => Response;
+    tooLargeMessage?: string;
+  }
+): Promise<BoundedJsonBodyOutcome<T>> {
+  const result = await readBoundedJson<T>(request, maxBytes, {
+    allowEmpty: options?.allowEmpty,
+  });
+  if (result.ok) {
+    return result;
+  }
+  if (result.reason === "too_large") {
+    return {
+      ok: false,
+      response: payloadTooLargeResponse(options?.tooLargeMessage),
+    };
+  }
+  if (options && "fallbackOnInvalidJson" in options) {
+    return { ok: true, data: options.fallbackOnInvalidJson as T };
+  }
+  if (options?.invalidJsonResponse) {
+    return { ok: false, response: options.invalidJsonResponse() };
+  }
+  return {
+    ok: false,
+    response: errorResponse("invalid_request", {
+      message: "Corps JSON invalide.",
+    }),
+  };
 }
 
 /** Le `Content-Type` correspond-il à `application/json` (avec paramètres) ? */

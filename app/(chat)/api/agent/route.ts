@@ -48,6 +48,7 @@ import {
 } from "@/lib/ai/registry";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { toAgentToolId } from "@/lib/ai/tools/ids";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { authenticateChatRequest, enforceChatRateLimit } from "@/lib/chat/auth";
 import {
@@ -117,7 +118,14 @@ export async function POST(request: Request) {
   let body: AgentRequestBody;
 
   try {
-    body = agentRequestBodySchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    body = agentRequestBodySchema.parse(bodyResult.data);
   } catch {
     return errorResponse("invalid_request", {
       message: "Requête Agent invalide.",

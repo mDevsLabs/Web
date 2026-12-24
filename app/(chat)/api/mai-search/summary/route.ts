@@ -11,6 +11,7 @@ import {
   resolveReasoningProviderOptions,
 } from "@/lib/ai/registry";
 import { webSearch } from "@/lib/ai/tools/web-search";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
@@ -122,7 +123,17 @@ export async function POST(request: Request) {
       return quotaCheck.response;
     }
 
-    const body = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody<Record<string, unknown>>(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data as Record<string, any>;
     const query = typeof body.query === "string" ? body.query.trim() : "";
     const searchId =
       typeof body.searchId === "string" ? body.searchId : undefined;

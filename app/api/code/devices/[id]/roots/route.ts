@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -71,7 +72,17 @@ export async function POST(
   const { id } = await context.params;
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = addRootSchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -127,7 +138,17 @@ export async function PATCH(
   const { id } = await context.params;
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult2 = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult2.ok) {
+      return bodyResult2.response;
+    }
+    const raw = bodyResult2.data;
     const parsed = approveRootSchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

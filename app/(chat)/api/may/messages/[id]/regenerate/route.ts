@@ -1,5 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { REGENERATE_VARIANT_SCHEMA } from "@/lib/ai/regenerate-variant";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { dbReady } from "@/lib/db/queries/connection";
 import { message } from "@/lib/db/schema";
@@ -28,9 +29,13 @@ export async function POST(
   const { id } = await context.params;
 
   try {
-    const body = (await request.json().catch(() => ({}))) as {
+    const bodyResult = await readBoundedJsonBody<{
       regenerateVariant?: unknown;
-    };
+    }>(request, BODY_LIMITS.RICH_CONTENT, { fallbackOnInvalidJson: {} });
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsedVariant = REGENERATE_VARIANT_SCHEMA.safeParse(
       body?.regenerateVariant
     );

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { getAgentFlags } from "@/lib/agent/flags";
 import { loadAgentSettings, saveAgentSettings } from "@/lib/agent/settings";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { isPaidTier, normalizeTier } from "@/lib/auth/plan";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
@@ -63,7 +64,14 @@ export async function PATCH(request: Request) {
 
   let patch: z.infer<typeof patchSchema>;
   try {
-    patch = patchSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    patch = patchSchema.parse(bodyResult.data);
   } catch (error) {
     if (error instanceof z.ZodError) {
       return errorResponse("invalid_request", {

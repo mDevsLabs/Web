@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
 import { getChatLockState, isChatUnlockedForUser } from "@/lib/chat/security";
 import {
@@ -152,7 +153,11 @@ export async function PATCH(
   }
 
   try {
-    const body = await request.json();
+    const bodyResult = await readBoundedJsonBody(request, 512 * 1024);
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = buildPatchSchema(user.tier).parse(body);
 
     // Retirer le PIN en repassant la conversation en privé est une mutation

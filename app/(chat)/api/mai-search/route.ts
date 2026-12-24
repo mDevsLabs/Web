@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
@@ -121,7 +122,17 @@ export async function POST(request: Request) {
     }
     const effectiveTier = tierResult.tier;
 
-    const body = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = bodySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(

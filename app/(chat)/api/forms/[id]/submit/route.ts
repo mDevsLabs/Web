@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiSessionToken, getMaiUser } from "@/lib/auth/session";
 import { ChatbotError } from "@/lib/errors";
@@ -38,7 +39,17 @@ export async function POST(
 
     const userId = user.id || user.email;
 
-    const body = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = submitSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

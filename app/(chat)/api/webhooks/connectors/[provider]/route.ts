@@ -1,4 +1,9 @@
 import { NextResponse } from "next/server";
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedBody,
+} from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import {
   verifyGitHubWebhookSignature,
@@ -14,13 +19,17 @@ export async function POST(
   { params }: { params: Promise<{ provider: string }> }
 ) {
   const { provider } = await params;
-  const rawBody = await request.text();
-  if (rawBody.length > 2_000_000) {
+  // Lecture bornée pendant le streaming (Content-Length + chunked), avant HMAC et parse.
+  const lecture = await readBoundedBody(request, BODY_LIMITS.IMPORT_OR_WEBHOOK);
+  if (!lecture.ok) {
+    if (lecture.reason === "too_large") {
+      return payloadTooLargeResponse("Charge utile trop volumineuse.");
+    }
     return errorResponse("invalid_request", {
-      message: "Charge utile trop volumineuse.",
-      status: 413,
+      message: "Corps de requête illisible.",
     });
   }
+  const rawBody = lecture.text;
 
   try {
     if (provider === "github") {

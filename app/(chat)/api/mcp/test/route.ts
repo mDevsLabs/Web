@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { getMaiUser } from "@/lib/auth/session";
 import { getMcpServerById, getUserMcpPrefs } from "@/lib/db/queries";
@@ -66,7 +67,14 @@ export async function POST(request: Request) {
   }
 
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = testMcpSchema.parse(json);
     const userId = user.id || user.email;
 

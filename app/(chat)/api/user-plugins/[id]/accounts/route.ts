@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -53,7 +54,17 @@ export async function PATCH(
   const user = await getMaiUser();
   if (!user) return errorResponse("auth_required");
   const { id } = await params;
-  const parsed = patchSchema.safeParse(await request.json().catch(() => null));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: null,
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const parsed = patchSchema.safeParse(bodyResult.data);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),
@@ -102,7 +113,17 @@ export async function DELETE(
   const user = await getMaiUser();
   if (!user) return errorResponse("auth_required");
   const { id } = await params;
-  const parsed = deleteSchema.safeParse(await request.json().catch(() => null));
+  const bodyResult2 = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: null,
+    }
+  );
+  if (!bodyResult2.ok) {
+    return bodyResult2.response;
+  }
+  const parsed = deleteSchema.safeParse(bodyResult2.data);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),

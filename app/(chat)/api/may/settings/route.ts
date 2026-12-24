@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { recordMayAuditEvent } from "@/lib/may/audit";
@@ -89,7 +90,17 @@ export async function PUT(request: Request) {
   }
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = putSettingsSchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

@@ -2,6 +2,11 @@ import { z } from "zod";
 import { scheduleMutationSchema } from "@/lib/agent/contracts";
 import { nextOccurrenceFromRule } from "@/lib/agent/scheduler/occurrence";
 import { resolveOnceDueAt } from "@/lib/agent/scheduler/once";
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { enforceChatRateLimit } from "@/lib/chat/auth";
@@ -66,7 +71,17 @@ export async function PATCH(
 
   let body: unknown;
   try {
-    body = await request.json();
+    const bodyResult = await readBoundedJson(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        return payloadTooLargeResponse();
+      }
+      throw new SyntaxError("Corps JSON invalide.");
+    }
+    body = bodyResult.data;
   } catch {
     return errorResponse("invalid_request", { message: "Requête invalide." });
   }

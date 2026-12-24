@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { addUserReaction, removeUserReaction } from "@/lib/may/reactions";
@@ -26,7 +27,14 @@ export async function POST(
   const { id } = await params;
 
   try {
-    const parsed = emojiBodySchema.safeParse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = emojiBodySchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message: "Indiquez un emoji valide.",
@@ -81,9 +89,20 @@ export async function DELETE(
   try {
     const { searchParams } = new URL(request.url);
     const queryEmoji = searchParams.get("emoji");
-    const body = queryEmoji
-      ? { emoji: queryEmoji }
-      : await request.json().catch(() => ({}));
+    let body: unknown;
+    if (queryEmoji) {
+      body = { emoji: queryEmoji };
+    } else {
+      const deleteBody = await readBoundedJsonBody(
+        request,
+        BODY_LIMITS.SIMPLE_ACTION,
+        { fallbackOnInvalidJson: {} }
+      );
+      if (!deleteBody.ok) {
+        return deleteBody.response;
+      }
+      body = deleteBody.data;
+    }
     const parsed = emojiBodySchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

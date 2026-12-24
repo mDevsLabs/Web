@@ -10,9 +10,9 @@ import {
 } from "@/lib/ai/registry";
 import { MAI_SERVER_DIFFICULTIES_MESSAGE } from "@/lib/ai/server-error-message";
 import { mergeToolHints } from "@/lib/ai/tools/hints";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
-import { getMaiUser } from "@/lib/auth/session";
 import {
   authenticateChatRequest,
   enforceChatRateLimit,
@@ -50,19 +50,44 @@ import { buildPostRequestBodySchema, type PostRequestBody } from "./schema";
 export const maxDuration = 300;
 
 export async function POST(request: Request) {
-  let requestBody: PostRequestBody;
-
-  // Le rejet doit être traçable : un 400 silencieux (aucun log) rend le bug
-  // indiscernable côté production — les logs backend ne voient jamais la
-  // requête car elle meurt avant tout appel au modèle.
+  let requestBody: PostRequestBody | undefined;
+  let quotaReservation: Awaited<
+    ReturnType<typeof reserveWeeklyTokenQuota>
+  > | null = null;
+  let quotaHandedOffToStream = false;
   try {
-    const json: unknown = await request.json();
-    // Le schéma dépend du forfait (limite de customInstructions) : la session
-    // est donc résolue AVANT le parse. Elle l'est de toute façon un peu plus
-    // bas pour l'envoi, et un échec d'authentification doit primer sur un
-    // 400 de schéma.
-    const schemaTier = (await getMaiUser())?.tier;
-    const parsed = buildPostRequestBodySchema(schemaTier).safeParse(json);
+    // Authentification autoritative AVANT toute lecture du corps : un appelant
+    // non authentifié ne fait pas allouer de mémoire, et le schéma Zod utilise
+    // le forfait autoritatif résolu (`auth.maiUser.tier`) et jamais le JWT.
+    const { auth, error } = await authenticateChatRequest();
+
+    if (error === "forbidden") {
+      return new ChatbotError("forbidden:api").toResponse();
+    }
+
+    if (error === "unauthorized" || !auth) {
+      return new ChatbotError("unauthorized:chat").toResponse();
+    }
+
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        invalidJsonResponse: () => {
+          console.error(
+            "[chat-api] rejected guard=json_parse message=corps JSON illisible"
+          );
+          return new ChatbotError("bad_request:api").toResponse();
+        },
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+
+    const parsed = buildPostRequestBodySchema(auth.maiUser.tier).safeParse(
+      bodyResult.data
+    );
     if (!parsed.success) {
       const issues = parsed.error.issues
         .slice(0, 5)
@@ -72,18 +97,7 @@ export async function POST(request: Request) {
       return new ChatbotError("bad_request:api").toResponse();
     }
     requestBody = parsed.data;
-  } catch {
-    console.error(
-      "[chat-api] rejected guard=json_parse message=corps JSON illisible"
-    );
-    return new ChatbotError("bad_request:api").toResponse();
-  }
 
-  let quotaReservation: Awaited<
-    ReturnType<typeof reserveWeeklyTokenQuota>
-  > | null = null;
-  let quotaHandedOffToStream = false;
-  try {
     const body = requestBody as PostRequestBody & {
       projectId?: string | null;
       skillId?: string | null;
@@ -95,16 +109,6 @@ export async function POST(request: Request) {
       enabledTools?: string[];
       isGhostMode?: boolean;
     };
-
-    const { auth, error } = await authenticateChatRequest();
-
-    if (error === "forbidden") {
-      return new ChatbotError("forbidden:api").toResponse();
-    }
-
-    if (error === "unauthorized" || !auth) {
-      return new ChatbotError("unauthorized:chat").toResponse();
-    }
 
     // 1. Réservation atomique du quota hebdomadaire sur weekly_usage (C-19)
     quotaReservation = await reserveWeeklyTokenQuota({

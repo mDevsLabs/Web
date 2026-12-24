@@ -1,5 +1,6 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { dbReady } from "@/lib/db/queries/connection";
 import { mayDeviceToken } from "@/lib/db/schema";
@@ -70,7 +71,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = registerDeviceSchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -202,9 +213,20 @@ export async function DELETE(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const idFromQuery = searchParams.get("id") ?? undefined;
-    const raw = idFromQuery
-      ? { id: idFromQuery }
-      : await request.json().catch(() => null);
+    let raw: unknown;
+    if (idFromQuery) {
+      raw = { id: idFromQuery };
+    } else {
+      const deleteBody = await readBoundedJsonBody(
+        request,
+        BODY_LIMITS.SIMPLE_ACTION,
+        { fallbackOnInvalidJson: null }
+      );
+      if (!deleteBody.ok) {
+        return deleteBody.response;
+      }
+      raw = deleteBody.data;
+    }
     const parsed = deleteDeviceSchema.safeParse(raw);
     if (!parsed.success || !(parsed.data.id || parsed.data.token)) {
       return errorResponse("invalid_request", {

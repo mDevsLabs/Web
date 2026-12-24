@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { readBoundedBody } from "@/lib/api/bounded-body";
+import {
+  BODY_LIMITS,
+  readBoundedBody,
+  readBoundedJsonBody,
+} from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import {
@@ -127,7 +131,14 @@ export async function DELETE(request: Request) {
 
   let endpoint: string | undefined;
   try {
-    const body = (await request.json()) as { endpoint?: unknown };
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data as { endpoint?: unknown };
     if (typeof body?.endpoint === "string" && body.endpoint.trim()) {
       endpoint = body.endpoint.trim();
     }

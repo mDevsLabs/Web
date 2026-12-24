@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { internalServerErrorResponse } from "@/lib/api/internal-error";
 import { MAI_MAINTENANCE_BYPASS_COOKIE } from "@/lib/constants";
 import {
@@ -23,18 +24,8 @@ import { timingSafeCompare } from "@/lib/security/timing";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json().catch(() => ({}));
-    const rawCode = typeof body?.code === "string" ? body.code.trim() : "";
-
-    if (!rawCode) {
-      return NextResponse.json(
-        { error: "Veuillez renseigner un code d'accès." },
-        { status: 400 }
-      );
-    }
-
-    // Le rate limit passe AVANT toute lecture de maintenance : une salve
-    // d'essais ne doit ni réveiller Neon ni consommer le quota.
+    // Le rate limit passe AVANT toute lecture du corps et de la maintenance :
+    // une salve d'essais ne doit ni allouer de mémoire, ni réveiller Neon.
     let attempt: Awaited<ReturnType<typeof checkMaintenanceBypassAttempt>>;
     try {
       attempt = await checkMaintenanceBypassAttempt(
@@ -66,6 +57,24 @@ export async function POST(request: Request) {
           },
           status: 429,
         }
+      );
+    }
+
+    const bodyResult = await readBoundedJsonBody<{ code?: unknown }>(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      { fallbackOnInvalidJson: {} }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
+    const rawCode = typeof body?.code === "string" ? body.code.trim() : "";
+
+    if (!rawCode) {
+      return NextResponse.json(
+        { error: "Veuillez renseigner un code d'accès." },
+        { status: 400 }
       );
     }
 

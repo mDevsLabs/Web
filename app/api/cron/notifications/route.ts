@@ -32,6 +32,7 @@
  * AUTHENTIFICATION : identique aux autres routes cron de l'hôte — `CRON_SECRET`
  * par en-tête uniquement, fail-closed en production.
  */
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { sendPendingEmailDigests } from "@/lib/notifications/digest";
 import { sendQuotaRefreshedNotifications } from "@/lib/notifications/quota-refresh";
@@ -74,9 +75,15 @@ export async function POST(request: Request) {
     return errorResponse("auth_required", { message: "Non autorisé." });
   }
 
-  const body = (await request.json().catch(() => null)) as {
-    action?: string;
-  } | null;
+  const bodyResult = await readBoundedJsonBody<{ action?: string } | null>(
+    request,
+    BODY_LIMITS.STANDARD_CRUD,
+    { fallbackOnInvalidJson: null }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
 
   if (body?.action === "quota_refreshed") {
     try {

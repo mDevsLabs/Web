@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { searchArxivDedicated } from "@/lib/search/arxiv";
@@ -33,7 +34,17 @@ const bodySchema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = bodySchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(

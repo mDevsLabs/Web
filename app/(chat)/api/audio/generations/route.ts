@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import { resolveSpeechModelForRequest } from "@/lib/ai/catalog/media-models";
 import { getInternalModelId } from "@/lib/ai/internal-models";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import {
@@ -27,7 +28,7 @@ import { getTierSpeechWeeklyLimit } from "@/lib/plans/tier-limits";
 
 // Un corps de synthèse vocale se mesure en kilo-octets, pas en méga-octets :
 // lire au-delà de ce plafond coûte de la mémoire pour un envoi qui sera refusé.
-const SPEECH_BODY_MAX_BYTES = 64 * 1024;
+const SPEECH_BODY_MAX_BYTES = BODY_LIMITS.SIMPLE_ACTION;
 
 // Plages des fournisseurs : le chemin HTTP ne bornait ni la taille du texte ni
 // la vitesse, qui partaient tels quels vers l'amont.
@@ -35,22 +36,6 @@ const SPEECH_INPUT_MAX_LENGTH = 5000;
 const SPEECH_SPEED_MIN = 0.25;
 const SPEECH_SPEED_MAX = 4;
 const SPEECH_FIELD_MAX_LENGTH = 120;
-
-async function readBoundedJson(request: Request): Promise<unknown> {
-  const declared = Number(request.headers.get("content-length") ?? "0");
-  if (Number.isFinite(declared) && declared > SPEECH_BODY_MAX_BYTES) {
-    return null;
-  }
-  const raw = await request.text();
-  if (raw.length > SPEECH_BODY_MAX_BYTES) {
-    return null;
-  }
-  try {
-    return JSON.parse(raw);
-  } catch {
-    return null;
-  }
-}
 
 function readShortString(value: unknown, fallback: string): string {
   if (typeof value !== "string") {
@@ -84,9 +69,15 @@ export async function POST(req: NextRequest) {
       return limited;
     }
 
-    // Corps borné avant toute lecture de quota : la taille du texte est la seule
-    // donnée que l'appelant contrôle, et elle était transmise telle quelle.
-    const parsed = await readBoundedJson(req);
+    // Corps borné en flux (chunked compris) avant toute lecture de quota :
+    // la taille du texte est la seule donnée que l'appelant contrôle.
+    const bodyResult = await readBoundedJsonBody(req, SPEECH_BODY_MAX_BYTES, {
+      fallbackOnInvalidJson: null,
+    });
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = bodyResult.data;
     if (!parsed || typeof parsed !== "object") {
       return errorResponse("invalid_request", {
         message: "Corps de requête invalide.",

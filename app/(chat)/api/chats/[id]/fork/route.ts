@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { isChatUnlockedForUser } from "@/lib/chat/security";
@@ -30,7 +31,17 @@ export async function POST(
   }
   const { userId } = session;
 
-  const body = await request.json().catch(() => ({}));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.RICH_CONTENT,
+    {
+      fallbackOnInvalidJson: {},
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
   const bodySchema = z.object({
     upToMessageId: z.string().uuid().nullish(),
   });

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { streamMayTurn } from "@/lib/may/runtime";
@@ -95,7 +96,17 @@ export async function POST(request: Request) {
   const { email, tier, userId } = access.context;
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = postMessageSchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

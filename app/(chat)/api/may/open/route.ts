@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { handleMayDailyOpen } from "@/lib/may/briefing";
@@ -21,7 +22,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const raw = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = openSchema.safeParse(raw);
     const timezone = parsed.success ? parsed.data.timezone : undefined;
 

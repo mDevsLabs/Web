@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 import { paramsHashOf } from "@/lib/agent/params-hash";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { dbReady } from "@/lib/db/queries/connection";
 import { document } from "@/lib/db/schema";
@@ -35,7 +36,17 @@ export async function POST(
   const { id } = await context.params;
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = decideSchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

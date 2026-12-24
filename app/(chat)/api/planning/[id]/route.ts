@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { planifierReveil } from "@/lib/cron/schedule";
@@ -96,7 +97,14 @@ export async function PATCH(
   const { user, userId } = session;
 
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = buildPatchSchema(user.tier).parse(json);
 
     const existing = await getScheduledMessageById({ id, userId });

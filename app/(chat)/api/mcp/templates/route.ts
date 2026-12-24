@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import { toMcpServerDto } from "@/lib/mcp/dto";
@@ -55,7 +56,17 @@ export async function POST(request: Request) {
   }
   const userId = user.id || user.email;
 
-  const json = await request.json().catch(() => ({}));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.STANDARD_CRUD,
+    {
+      fallbackOnInvalidJson: {},
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const json = bodyResult.data;
   const parsed = z.object({ templateId: z.string().min(1) }).safeParse(json);
   if (!parsed.success) {
     return errorResponse("invalid_request", {

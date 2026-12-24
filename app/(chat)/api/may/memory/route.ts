@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import { requireMayAccess } from "@/lib/may/access";
@@ -60,7 +61,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = createMemorySchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -100,7 +111,17 @@ export async function PATCH(request: Request) {
   }
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult2 = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult2.ok) {
+      return bodyResult2.response;
+    }
+    const raw = bodyResult2.data;
     const parsed = patchMemorySchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -133,9 +154,20 @@ export async function DELETE(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const idFromQuery = searchParams.get("id");
-    const raw = idFromQuery
-      ? { id: idFromQuery }
-      : await request.json().catch(() => null);
+    let raw: unknown;
+    if (idFromQuery) {
+      raw = { id: idFromQuery };
+    } else {
+      const deleteBody = await readBoundedJsonBody(
+        request,
+        BODY_LIMITS.STANDARD_CRUD,
+        { fallbackOnInvalidJson: null }
+      );
+      if (!deleteBody.ok) {
+        return deleteBody.response;
+      }
+      raw = deleteBody.data;
+    }
     const parsed = deleteMemorySchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { requireUser } from "@/lib/auth/require-user";
@@ -136,7 +137,17 @@ export async function POST(request: Request) {
     return new ChatbotError("unauthorized:chat").toResponse();
   }
   const { user } = session;
-  const body = await request.json().catch(() => ({}));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: {},
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
   const parsed = notificationSchema.safeParse(body);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
@@ -206,7 +217,17 @@ export async function PATCH(request: Request) {
   if (!session) {
     return new ChatbotError("unauthorized:chat").toResponse();
   }
-  const body = await request.json().catch(() => ({}));
+  const bodyResult2 = await readBoundedJsonBody<{ action?: unknown }>(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: {},
+    }
+  );
+  if (!bodyResult2.ok) {
+    return bodyResult2.response;
+  }
+  const body = bodyResult2.data;
   if (body.action === "markAllRead") {
     await markAllNotificationsRead(session.userId);
     // Ce marquage porte sur la table unifiée. Vibe a sa propre granularité :
@@ -246,7 +267,15 @@ export async function DELETE(request: Request) {
   const contentType = request.headers.get("content-type") || "";
   if (contentType.includes("application/json")) {
     try {
-      const body = await request.json();
+      const bodyResult = await readBoundedJsonBody<{ action?: unknown }>(
+        request,
+        BODY_LIMITS.SIMPLE_ACTION,
+        { fallbackOnInvalidJson: {} }
+      );
+      if (!bodyResult.ok) {
+        return bodyResult.response;
+      }
+      const body = bodyResult.data;
       if (body?.action === "deleteAll") {
         const { deleteAllNotifications } = await import("@/lib/db/queries");
         await deleteAllNotifications(userId);

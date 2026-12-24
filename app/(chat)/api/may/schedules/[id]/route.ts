@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -33,7 +34,17 @@ export async function PATCH(
   }
   const { id } = await params;
   try {
-    const json = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const parsed = patchSchema.safeParse(json);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

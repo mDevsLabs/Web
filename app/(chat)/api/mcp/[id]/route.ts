@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
 import {
@@ -152,7 +153,14 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    const json = await request.json();
+    const bodyResult = await readBoundedJsonBody<Record<string, any>>(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
 
     // 1. Bascule d'activation rapide
     if (json.toggleEnabled) {

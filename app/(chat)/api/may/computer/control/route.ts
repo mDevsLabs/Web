@@ -1,3 +1,8 @@
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { assertMayComputerOperational } from "@/lib/may/computer/broker";
@@ -34,7 +39,17 @@ export async function POST(request: Request) {
 
   let body: unknown;
   try {
-    body = await request.json();
+    const bodyResult = await readBoundedJson(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        return payloadTooLargeResponse();
+      }
+      throw new SyntaxError("Corps JSON invalide.");
+    }
+    body = bodyResult.data;
   } catch {
     return errorResponse("invalid_request", {
       message: "Corps JSON invalide.",

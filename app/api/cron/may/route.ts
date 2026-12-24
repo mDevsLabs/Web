@@ -1,5 +1,6 @@
 import { and, eq, lte, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { isPaidTier } from "@/lib/auth/plan";
 import { dbReady } from "@/lib/db/queries/connection";
@@ -36,9 +37,15 @@ async function handleMayCron(request: Request) {
   }
 
   try {
-    const body = (await request.json().catch(() => null)) as {
-      action?: string;
-    } | null;
+    const bodyResult = await readBoundedJsonBody<{ action?: string } | null>(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      { fallbackOnInvalidJson: null }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
 
     if (body?.action === "daily_briefing") {
       const briefings = await runScheduledMayBriefings();

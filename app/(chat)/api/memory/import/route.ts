@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { memoryLimitForTier } from "@/lib/auth/plan";
@@ -57,7 +58,14 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.IMPORT_OR_WEBHOOK
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = importSchema.parse(body);
     const limit = memoryLimitForTier(user.tier);
 

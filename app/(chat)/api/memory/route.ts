@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import { requireUser } from "@/lib/auth/require-user";
 import { MEMORY_CONTENT_MAX_LENGTH } from "@/lib/constants";
@@ -122,7 +123,14 @@ export async function POST(request: Request) {
   }
   const { user, userId } = session;
   try {
-    const body = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = createSchema.parse(body);
     const content = parsed.content
       .replace(new RegExp(String.fromCharCode(0), "g"), "")
@@ -221,7 +229,14 @@ export async function PATCH(request: Request) {
   }
   const { userId } = session;
   try {
-    const body = await request.json();
+    const bodyResult2 = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult2.ok) {
+      return bodyResult2.response;
+    }
+    const body = bodyResult2.data;
     const parsed = updateSchema.parse(body);
     const updated = await updateMemory({
       content: parsed.content,

@@ -1,5 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -52,7 +53,14 @@ export async function PATCH(
   const { id } = await params;
 
   try {
-    const parsed = patchSchema.safeParse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = patchSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(parsed.error),

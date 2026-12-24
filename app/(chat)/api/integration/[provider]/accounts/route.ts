@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -49,9 +50,17 @@ export async function PATCH(
     return errorResponse("not_found", { message: "Connecteur inconnu." });
   }
 
-  const parsed = patchAccountSchema.safeParse(
-    await request.json().catch(() => null)
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: null,
+    }
   );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const parsed = patchAccountSchema.safeParse(bodyResult.data);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),
@@ -110,9 +119,17 @@ export async function DELETE(
   }
 
   const { provider } = await params;
-  const parsed = deleteAccountSchema.safeParse(
-    await request.json().catch(() => null)
+  const bodyResult2 = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SIMPLE_ACTION,
+    {
+      fallbackOnInvalidJson: null,
+    }
   );
+  if (!bodyResult2.ok) {
+    return bodyResult2.response;
+  }
+  const parsed = deleteAccountSchema.safeParse(bodyResult2.data);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),

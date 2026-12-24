@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -105,7 +106,14 @@ export async function PUT(request: Request) {
   }
 
   try {
-    const parsed = upsertSchema.safeParse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = upsertSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(parsed.error),
@@ -145,7 +153,14 @@ export async function DELETE(request: Request) {
   }
 
   try {
-    const parsed = deleteSchema.safeParse(await request.json());
+    const bodyResult2 = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult2.ok) {
+      return bodyResult2.response;
+    }
+    const parsed = deleteSchema.safeParse(bodyResult2.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(parsed.error),

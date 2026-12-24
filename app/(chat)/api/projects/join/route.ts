@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { getMaiUser } from "@/lib/auth/session";
 import {
   createNotification,
@@ -28,7 +29,14 @@ export async function POST(request: Request) {
   const userEmail = user.email;
 
   try {
-    const body = await request.json();
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = joinSchema.parse(body);
 
     const invite = await getProjectInviteByCode({ code: parsed.code.trim() });

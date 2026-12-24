@@ -1,6 +1,7 @@
 import { generateText } from "ai";
 import { z } from "zod";
 import { getUtilityModel } from "@/lib/ai/providers";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -85,7 +86,14 @@ export async function POST(request: Request) {
   let targetLang: string;
   let text: string;
   try {
-    const parsed = translateSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = translateSchema.parse(bodyResult.data);
     targetLang =
       normalizeTranslationTarget(parsed.targetLang) ??
       DEFAULT_TRANSLATION_TARGET;

@@ -1,3 +1,4 @@
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { cloreLiguesEchues } from "@/lib/quizzly/league-store";
 import {
@@ -28,11 +29,17 @@ export async function POST(request: Request) {
     return errorResponse("auth_required", { message: "Non autorisé." });
   }
   try {
-    const body = (await request.json().catch(() => null)) as {
+    const bodyResult = await readBoundedJsonBody<{
       action?: string;
       targetDay?: string;
       userId?: string;
-    } | null;
+    } | null>(request, BODY_LIMITS.STANDARD_CRUD, {
+      fallbackOnInvalidJson: null,
+    });
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
 
     if (
       body?.action === "daily_reminder" &&

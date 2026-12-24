@@ -10,6 +10,7 @@ import { AGENT_TOOL_CATALOG } from "@/lib/agent/tools/catalog";
 import { fetchUserModels } from "@/lib/ai/models.server";
 import { getAgentModelsForTier } from "@/lib/ai/registry";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { isPaidTier, normalizeTier } from "@/lib/auth/plan";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
@@ -111,7 +112,14 @@ export async function PATCH(request: Request) {
   const { userId } = session;
 
   try {
-    const patch = patchSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const patch = patchSchema.parse(bodyResult.data);
     const models = await fetchUserModels();
     const persistedTier = await getPersistedTier({ userId });
     const tier = normalizeTier(

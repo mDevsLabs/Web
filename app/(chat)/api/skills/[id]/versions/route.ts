@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { getSkillVersions, restoreSkillVersion } from "@/lib/db/queries";
@@ -34,7 +35,14 @@ export async function POST(
   const { id } = await params;
 
   try {
-    const parsed = restoreSchema.parse(await request.json());
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = restoreSchema.parse(bodyResult.data);
     const restored = await restoreSkillVersion({
       userId,
       versionId: parsed.versionId,

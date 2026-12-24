@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import {
@@ -98,7 +99,17 @@ export async function POST(
       });
     }
 
-    const body = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = saveSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -211,7 +222,17 @@ export async function DELETE(
       return Response.json({ isSecure: false, secured: false });
     }
 
-    const body = await request.json().catch(() => null);
+    const bodyResult2 = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult2.ok) {
+      return bodyResult2.response;
+    }
+    const body = bodyResult2.data;
     const parsed = removeSchema.safeParse(body);
     if (!parsed.success) {
       return errorResponse("invalid_request", {

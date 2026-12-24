@@ -15,6 +15,7 @@ import { createReasoningChunkWriter } from "@/lib/ai/reasoning-stream";
 import { getModelCapabilitiesFor } from "@/lib/ai/registry";
 import { resolveReasoningEffort } from "@/lib/ai/registry/capabilities";
 import { resolveReasoningProviderOptions } from "@/lib/ai/registry/reasoning";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiSessionToken } from "@/lib/auth/session";
 import {
@@ -103,7 +104,17 @@ export async function POST(request: Request, { params }: Params) {
     if (!access || !canUsePageAssistant(access.role)) {
       return errorResponse("not_found", { message: "Page introuvable." });
     }
-    const body = bodySchema.parse(await request.json().catch(() => ({})));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodySchema.parse(bodyResult.data);
     const incoming = body.messages.slice(-PAGE_MESSAGE_KEEP);
     const last = incoming.at(-1);
     if (last?.role !== "user") {

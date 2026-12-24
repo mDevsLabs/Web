@@ -3,6 +3,7 @@ import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import { after } from "next/server";
 import { z } from "zod";
 import { AGENT_MODES } from "@/lib/agent/channel";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -75,7 +76,17 @@ export async function POST(request: Request) {
   });
   if (limited) return limited;
 
-  const parsed = createSchema.safeParse(await request.json().catch(() => null));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.RICH_CONTENT,
+    {
+      fallbackOnInvalidJson: null,
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const parsed = createSchema.safeParse(bodyResult.data);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),

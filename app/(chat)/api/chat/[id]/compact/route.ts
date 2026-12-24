@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -42,7 +43,17 @@ export async function POST(
   if (limited) return limited;
 
   const { id } = await params;
-  const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.RICH_CONTENT,
+    {
+      fallbackOnInvalidJson: {},
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const parsed = bodySchema.safeParse(bodyResult.data);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),

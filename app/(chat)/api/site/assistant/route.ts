@@ -2,6 +2,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { stepCountIs, streamText, tool } from "ai";
 import { z } from "zod";
 import { getInternalModelId } from "@/lib/ai/internal-models";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { getClientIp } from "@/lib/net/client-ip";
 import { checkKeyedRateLimit } from "@/lib/ratelimit";
 import {
@@ -173,9 +174,24 @@ export async function POST(request: Request) {
     );
   }
 
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.SITE_ASSISTANT,
+    {
+      invalidJsonResponse: () =>
+        Response.json(
+          { error: "Requête invalide pour mAI Assistant." },
+          { status: 400 }
+        ),
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+
   let parsed: z.infer<typeof requestSchema>;
   try {
-    parsed = requestSchema.parse(await request.json());
+    parsed = requestSchema.parse(bodyResult.data);
   } catch {
     return Response.json(
       { error: "Requête invalide pour mAI Assistant." },

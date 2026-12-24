@@ -1,5 +1,6 @@
 import { revalidateTag } from "next/cache";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { isResolvedAdminUser } from "@/lib/auth/admin-policy.server";
 import { getMaiUserStrict } from "@/lib/auth/session";
@@ -45,7 +46,17 @@ export async function POST(request: Request) {
 
   let parsedBody: z.infer<typeof revalidateBodySchema> = {};
   try {
-    const raw = (await request.json().catch(() => ({}))) as unknown;
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data as unknown;
     const result = revalidateBodySchema.safeParse(raw);
     if (!result.success) {
       return errorResponse("invalid_request", {

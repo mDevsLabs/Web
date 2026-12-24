@@ -2,6 +2,11 @@ import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { invalidateSettingsCache } from "@/lib/account/settings-cache";
 import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
+import {
   errorResponse,
   logError,
   zodIssuesMessage,
@@ -108,7 +113,17 @@ export async function POST(request: NextRequest): Promise<Response> {
 
   let rawBody: unknown;
   try {
-    rawBody = await request.json();
+    const bodyResult = await readBoundedJson(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION
+    );
+    if (!bodyResult.ok) {
+      if (bodyResult.reason === "too_large") {
+        return payloadTooLargeResponse();
+      }
+      throw new SyntaxError("Corps JSON invalide.");
+    }
+    rawBody = bodyResult.data;
   } catch {
     return errorResponse("invalid_request", {
       message: "Corps de requête JSON invalide.",

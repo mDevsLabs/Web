@@ -1,4 +1,8 @@
 import { type NextRequest, NextResponse } from "next/server";
+import {
+  payloadTooLargeResponse,
+  readBoundedBody,
+} from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
@@ -37,14 +41,17 @@ export async function POST(
   }
 
   let body: { displayAlias?: unknown; fields?: unknown; token?: unknown };
-  try {
-    const raw = await request.text();
-    if (raw.length > MAX_BODY_BYTES) {
-      return errorResponse("invalid_request", {
-        message: "Jeton trop long.",
-      });
+  const lecture = await readBoundedBody(request, MAX_BODY_BYTES);
+  if (!lecture.ok) {
+    if (lecture.reason === "too_large") {
+      return payloadTooLargeResponse("Jeton trop long.");
     }
-    body = JSON.parse(raw || "{}") as {
+    return errorResponse("invalid_request", {
+      message: "Corps de requête illisible.",
+    });
+  }
+  try {
+    body = JSON.parse(lecture.text || "{}") as {
       displayAlias?: unknown;
       fields?: unknown;
       token?: unknown;

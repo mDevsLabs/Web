@@ -1,5 +1,10 @@
 import { z } from "zod";
 import type { ArtifactKind } from "@/components/chat/artifact";
+import {
+  BODY_LIMITS,
+  payloadTooLargeResponse,
+  readBoundedJson,
+} from "@/lib/api/bounded-body";
 import { readIdentityCandidates } from "@/lib/auth/identity-scope";
 import { requireUser } from "@/lib/auth/require-user";
 import {
@@ -89,9 +94,20 @@ export async function POST(request: Request) {
   let kind: ArtifactKind;
   let isManualEdit: boolean | undefined;
 
+  const bodyResult = await readBoundedJson(request, BODY_LIMITS.RICH_CONTENT);
+  if (!bodyResult.ok) {
+    if (bodyResult.reason === "too_large") {
+      return payloadTooLargeResponse();
+    }
+    return new ChatbotError(
+      "bad_request:api",
+      "Corps de requête invalide."
+    ).toResponse();
+  }
+
   try {
     ({ content, isManualEdit, kind, title } = documentSchema.parse(
-      await request.json()
+      bodyResult.data
     ));
   } catch {
     return new ChatbotError(

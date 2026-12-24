@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getClientIp } from "@/lib/net/client-ip";
@@ -94,7 +95,17 @@ export async function POST(request: Request) {
   if (!session) {
     return errorResponse("auth_required");
   }
-  const body = await request.json().catch(() => null);
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.STANDARD_CRUD,
+    {
+      fallbackOnInvalidJson: null,
+    }
+  );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data;
   const parsed = postSchema.safeParse(body);
   if (!parsed.success) {
     return errorResponse("invalid_request", {

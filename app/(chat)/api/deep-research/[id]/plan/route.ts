@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { modifyResearchPlan } from "@/lib/research/planner";
@@ -27,9 +28,17 @@ export async function PATCH(
   if (!session) return unauthorizedResponse();
   const { id } = await params;
 
-  const parsed = planPatchSchema.safeParse(
-    await request.json().catch(() => null)
+  const bodyResult = await readBoundedJsonBody(
+    request,
+    BODY_LIMITS.RICH_CONTENT,
+    {
+      fallbackOnInvalidJson: null,
+    }
   );
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const parsed = planPatchSchema.safeParse(bodyResult.data);
   if (!parsed.success) {
     return errorResponse("invalid_request", {
       message: zodIssuesMessage(parsed.error),

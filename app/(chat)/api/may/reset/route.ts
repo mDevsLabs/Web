@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireMayAccess } from "@/lib/may/access";
 import { resetMayAccountData } from "@/lib/may/quota";
@@ -21,7 +22,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    const raw = await request.json().catch(() => null);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.SIMPLE_ACTION,
+      {
+        fallbackOnInvalidJson: null,
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const raw = bodyResult.data;
     const parsed = resetSchema.safeParse(raw);
     if (!parsed.success || parsed.data.confirmation.trim() !== RESET_PHRASE) {
       return errorResponse("invalid_request", {

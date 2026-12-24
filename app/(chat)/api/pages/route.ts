@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getUserPreferences } from "@/lib/db/queries";
 import {
@@ -104,7 +105,17 @@ export async function POST(request: Request) {
     if ("error" in auth) {
       return auth.error;
     }
-    const body = createSchema.parse(await request.json().catch(() => ({})));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.RICH_CONTENT,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = createSchema.parse(bodyResult.data);
     const used = await countPagesByOwner(auth.ownerIds);
     const limit = getTierPageLimit(auth.session.user.tier);
     if (isPageQuotaExceeded(auth.session.user.tier, used)) {

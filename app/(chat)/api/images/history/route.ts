@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { invalidateSettingsCache } from "@/lib/account/settings-cache";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
@@ -130,7 +131,13 @@ export async function PATCH(req: NextRequest) {
 
   const { searchParams } = req.nextUrl;
   const id = searchParams.get("id");
-  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const bodyResult = await readBoundedJsonBody(req, BODY_LIMITS.STANDARD_CRUD, {
+    fallbackOnInvalidJson: {},
+  });
+  if (!bodyResult.ok) {
+    return bodyResult.response;
+  }
+  const body = bodyResult.data as Record<string, unknown>;
   const targetId = (id || body.id) as string;
 
   if (!targetId) {

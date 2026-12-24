@@ -6,6 +6,7 @@ import {
   DEFAULT_IMAGE_MODEL,
 } from "@/lib/ai/catalog/media-defaults";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
+import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { APP_KEYS } from "@/lib/apps/catalog";
 import { requireUser } from "@/lib/auth/require-user";
@@ -163,7 +164,13 @@ export async function POST(request: Request) {
   }
   const { user, userId } = session;
   try {
-    const body = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(request, 512 * 1024, {
+      fallbackOnInvalidJson: {},
+    });
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const body = bodyResult.data;
     const parsed = buildSchema(user.tier).safeParse(body);
     if (!parsed.success) {
       // Un dépassement de longueur mérite un message de forfait, pas une

@@ -7,6 +7,7 @@ import {
   resolveTierCompatibleModelId,
 } from "@/lib/ai/providers";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
@@ -67,7 +68,17 @@ export async function POST(request: Request) {
 
   let quotaSettled = false;
   try {
-    const json = await request.json().catch(() => ({}));
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD,
+      {
+        fallbackOnInvalidJson: {},
+      }
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const json = bodyResult.data;
     const schema = z.object({
       agentId: z.string().uuid().nullish(),
       modelId: z
