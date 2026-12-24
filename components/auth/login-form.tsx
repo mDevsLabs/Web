@@ -45,9 +45,11 @@ import { TERMS_URL } from "@/lib/constants";
 
 export function LoginForm({
   configuredProviders,
+  hasPendingTotpChallenge = false,
   lastLoginMethod,
 }: {
   configuredProviders: readonly AuthOAuthProviderId[];
+  hasPendingTotpChallenge?: boolean;
   lastLoginMethod: AuthLoginMethod | null;
 }) {
   const router = useRouter();
@@ -75,7 +77,16 @@ export function LoginForm({
     const target = getReturnToFromSearch(window.location.search);
     setReturnTo(target);
     setHasExplicitReturnTo(target !== "/");
-  }, []);
+
+    // R-02a : ouverture directe de l'étape 2FA TOTP après un retour OAuth
+    // lorsque le serveur confirme un cookie `TOTP_CHALLENGE_COOKIE` valide.
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("totp") === "1" && hasPendingTotpChallenge) {
+      setTotpCode("");
+      setTotpInputMode("totp");
+      setStep("totp");
+    }
+  }, [hasPendingTotpChallenge]);
 
   const [isLoading, setIsLoading] = useState(false);
   const [countdown, setCountdown] = useState(60);
@@ -92,8 +103,13 @@ export function LoginForm({
     return () => clearTimeout(timer);
   }, [step, countdown]);
 
-  const finishAuthenticatedRedirect = async () => {
+  const finishAuthenticatedRedirect = async (overrideTarget?: string) => {
     toast.success("Connexion réussie ! Bienvenue sur mAI Web");
+    if (overrideTarget && overrideTarget !== "/") {
+      router.push(overrideTarget);
+      router.refresh();
+      return;
+    }
     if (hasExplicitReturnTo) {
       router.push(returnTo);
       router.refresh();
@@ -215,6 +231,7 @@ export function LoginForm({
     }
 
     setIsLoading(true);
+    let challengeReturnTo: string | undefined;
     try {
       const response = await fetch("/api/auth/totp/challenge", {
         body: JSON.stringify({ code: cleaned }),
@@ -224,12 +241,14 @@ export function LoginForm({
       });
       const json = (await response.json()) as {
         message?: string;
+        returnTo?: string;
         success?: boolean;
       };
       if (!(response.ok && json.success)) {
         toast.error(json.message || "Code de vérification invalide ou expiré.");
         return;
       }
+      challengeReturnTo = json.returnTo;
     } catch {
       toast.error("Le service est momentanément indisponible. Réessayez.");
       return;
@@ -237,7 +256,7 @@ export function LoginForm({
       setIsLoading(false);
     }
 
-    await finishAuthenticatedRedirect();
+    await finishAuthenticatedRedirect(challengeReturnTo);
   };
 
   // Renvoi du code OTP e-mail

@@ -49,6 +49,8 @@ export type ConnectorOAuthProviderSpec = {
 
 type StoredConnectorPkceTxn = {
   codeVerifier?: string;
+  /** Identifiant d'installation GitHub App attendu lors du retour OAuth utilisateur (R-01a). */
+  pendingGitHubInstallationId?: string | null;
   requestedAlias?: string | null;
   requestedServices: string[];
   userId: string;
@@ -64,6 +66,7 @@ function pkceTxnKey(provider: string, nonce: string): string {
 export async function saveConnectorOAuthTransaction(params: {
   codeVerifier?: string;
   nonce: string;
+  pendingGitHubInstallationId?: string | null;
   provider: string;
   requestedAlias?: string | null;
   requestedServices: string[];
@@ -78,6 +81,9 @@ export async function saveConnectorOAuthTransaction(params: {
   }
   const payload: StoredConnectorPkceTxn = {
     codeVerifier: params.codeVerifier,
+    ...(params.pendingGitHubInstallationId
+      ? { pendingGitHubInstallationId: params.pendingGitHubInstallationId }
+      : {}),
     requestedAlias: params.requestedAlias ?? null,
     requestedServices: params.requestedServices,
     userId: params.userId,
@@ -157,6 +163,7 @@ export function connectorCallbackUrl(params: {
 export async function buildConnectorAuthorizationUrl(params: {
   forceAccountSelect?: boolean;
   forwardedHost?: string | null;
+  pendingGitHubInstallationId?: string | null;
   protocol: string | null;
   requestedAlias?: string | null;
   requestedServices: string[];
@@ -189,6 +196,7 @@ export async function buildConnectorAuthorizationUrl(params: {
   const saved = await saveConnectorOAuthTransaction({
     codeVerifier: pkce?.codeVerifier,
     nonce,
+    pendingGitHubInstallationId: params.pendingGitHubInstallationId ?? null,
     provider: params.spec.id,
     requestedAlias: params.requestedAlias ?? null,
     requestedServices: params.requestedServices,

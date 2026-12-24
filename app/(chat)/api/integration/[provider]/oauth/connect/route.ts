@@ -6,7 +6,10 @@ import {
   isGitHubAppConfigured,
 } from "@/lib/connectors/github/app-auth";
 import { buildConnectorAuthorizationUrl } from "@/lib/connectors/oauth-engine";
-import { getConnectorOAuthSpec } from "@/lib/connectors/provider-oauth-config";
+import {
+  getConnectorOAuthSpec,
+  getGitHubOAuthUserSpec,
+} from "@/lib/connectors/provider-oauth-config";
 import { getConnectorDefinition } from "@/lib/connectors/registry";
 import { isProductionEnvironment } from "@/lib/constants";
 import { isConnectorEnabled } from "@/lib/features/connector-research-flags";
@@ -100,8 +103,16 @@ export async function GET(
   const base = request.nextUrl.basePath ?? "";
 
   try {
-    // Cas GitHub App (installation avec « all repositories » pré-sélectionnée)
+    // Cas GitHub App (installation avec « all repositories » pré-sélectionnée).
+    // R-01a : la preuve d'accès utilisateur via OAuth GitHub est obligatoire
+    // (GITHUB_APP_CLIENT_ID / GITHUB_APP_CLIENT_SECRET), sinon refus fail-closed.
     if (provider === "github" && isGitHubAppConfigured()) {
+      if (!getGitHubOAuthUserSpec()) {
+        return respondError(
+          "service_unavailable",
+          "Impossible de vérifier l'appartenance GitHub App : identifiants OAuth utilisateur manquants côté serveur."
+        );
+      }
       const nonce = newNonce();
       if (!(await issueOauthNonce(nonce))) {
         return respondError(

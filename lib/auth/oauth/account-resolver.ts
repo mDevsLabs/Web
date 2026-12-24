@@ -3,8 +3,13 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { syncAccountState } from "@/lib/auth/account-state";
+import {
+  createTotpChallengeToken,
+  storePendingOAuthTotpLink,
+} from "@/lib/auth/otp-challenge";
 import { signUserToken } from "@/lib/auth/server/session";
 import { PROFILE_USERNAME_PATTERN } from "@/lib/auth/server/validation";
+import { isUserTotpEnabled } from "@/lib/auth/totp";
 import { dbReady, getRawClient } from "@/lib/db/queries/connection";
 import { userOAuthAccount } from "@/lib/db/schema";
 import type { ResolvedAuthOAuthIdentity } from "./identity";
@@ -31,8 +36,16 @@ export type ResolveOAuthLoginResult =
   | {
       isNewUser: boolean;
       ok: true;
+      status?: "authenticated";
       tier: string;
       token: string;
+      userId: string;
+    }
+  | {
+      email: string;
+      ok: true;
+      status: "totp_required";
+      totpChallengeToken: string;
       userId: string;
     }
   | {
@@ -178,15 +191,18 @@ async function createUserWithOAuthLink(params: {
 
 /**
  * Résout une connexion OAuth mAI :
- *  1. identité déjà liée → connexion directe (sans OTP e-mail ni 2FA TOTP) ;
- *  2. e-mail correspondant existant + `emailVerified === true` → liaison auto
- *     vers ce même compte puis connexion directe ;
+ *  1. identité déjà liée → vérifie la 2FA TOTP (challenge exigé si active,
+ *     fail-closed si l'état 2FA est illisible) puis émission de session ;
+ *  2. e-mail correspondant existant + `emailVerified === true` → si la 2FA
+ *     TOTP est active, diffère `linkOAuthAccount` après validation du challenge
+ *     TOTP (aucune liaison silencieuse) ; sinon liaison auto + session ;
  *  3. e-mail correspondant existant + non vérifié → refus explicite ;
  *  4. aucun compte existant → création automatique (`Free`, `password_hash = NULL`).
  */
 export async function resolveOAuthLogin(params: {
   identity: ResolvedAuthOAuthIdentity;
   provider: AuthOAuthProviderId;
+  returnTo?: string;
 }): Promise<ResolveOAuthLoginResult> {
   await dbReady();
   const client = getRawClient();
@@ -204,9 +220,38 @@ export async function resolveOAuthLogin(params: {
     if (!user || user.is_blocked === true) {
       return { errorCode: "account_blocked", ok: false };
     }
+    let totpEnabled = false;
+    try {
+      totpEnabled = await isUserTotpEnabled(user.id);
+    } catch {
+      return { errorCode: "service_unavailable", ok: false };
+    }
+    if (totpEnabled) {
+      const totpChallengeToken = await createTotpChallengeToken({
+        email: user.email,
+        loginMethod: params.provider,
+        returnTo: params.returnTo,
+        userId: user.id,
+      });
+      if (!totpChallengeToken) {
+        return { errorCode: "service_unavailable", ok: false };
+      }
+      return {
+        email: user.email,
+        ok: true,
+        status: "totp_required",
+        totpChallengeToken,
+        userId: user.id,
+      };
+    }
     await touchOAuthAccountLastUsed(existingLink.id).catch(() => undefined);
     const session = await issueSessionForUser(user);
-    return { isNewUser: false, ok: true, ...session };
+    return {
+      isNewUser: false,
+      ok: true,
+      status: "authenticated",
+      ...session,
+    };
   }
 
   // 2. Sans liaison existante, l'e-mail est requis pour rapprocher ou créer un compte.
@@ -223,6 +268,50 @@ export async function resolveOAuthLogin(params: {
     if (!params.identity.emailVerified) {
       return { errorCode: "email_not_verified", ok: false };
     }
+    // R-02a / R-02b : sur un compte protégé par 2FA TOTP, on n'émet jamais de
+    // session et on ne lie AUCUN fournisseur avant validation du code TOTP.
+    let totpEnabled = false;
+    try {
+      totpEnabled = await isUserTotpEnabled(existingUser.id);
+    } catch {
+      return { errorCode: "service_unavailable", ok: false };
+    }
+    if (totpEnabled) {
+      const jti = randomBytes(16).toString("base64url");
+      const storedPending = await storePendingOAuthTotpLink({
+        jti,
+        link: {
+          emailVerified: true,
+          provider: params.provider,
+          providerAccountId: params.identity.providerAccountId,
+          providerEmail: email,
+          providerLabel: params.identity.label,
+        },
+        userId: existingUser.id,
+      });
+      if (!storedPending) {
+        return { errorCode: "service_unavailable", ok: false };
+      }
+      const totpChallengeToken = await createTotpChallengeToken({
+        email: existingUser.email,
+        hasPendingOAuthLink: true,
+        jti,
+        loginMethod: params.provider,
+        returnTo: params.returnTo,
+        userId: existingUser.id,
+      });
+      if (!totpChallengeToken) {
+        return { errorCode: "service_unavailable", ok: false };
+      }
+      return {
+        email: existingUser.email,
+        ok: true,
+        status: "totp_required",
+        totpChallengeToken,
+        userId: existingUser.id,
+      };
+    }
+
     const linked = await linkOAuthAccount({
       emailVerified: true,
       provider: params.provider,
@@ -235,7 +324,12 @@ export async function resolveOAuthLogin(params: {
       return { errorCode: "conflict", ok: false };
     }
     const session = await issueSessionForUser(existingUser);
-    return { isNewUser: false, ok: true, ...session };
+    return {
+      isNewUser: false,
+      ok: true,
+      status: "authenticated",
+      ...session,
+    };
   }
 
   // 3. Création automatique d'un compte Free sans mot de passe local.
@@ -248,5 +342,5 @@ export async function resolveOAuthLogin(params: {
     return { errorCode: "conflict", ok: false };
   }
   const session = await issueSessionForUser(created.user);
-  return { isNewUser: true, ok: true, ...session };
+  return { isNewUser: true, ok: true, status: "authenticated", ...session };
 }

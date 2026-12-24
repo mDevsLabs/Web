@@ -1,6 +1,9 @@
 import "server-only";
 
-import { getGitHubInstallationAccessToken } from "@/lib/connectors/github/app-auth";
+import {
+  findActiveUsersByGitHubInstallationId,
+  getGitHubInstallationAccessToken,
+} from "@/lib/connectors/github/app-auth";
 import { ensureFreshOAuthConnectionToken } from "@/lib/connectors/oauth-refresh";
 import { getConnectorRefreshConfig } from "@/lib/connectors/provider-oauth-config";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
@@ -60,9 +63,46 @@ export async function accessTokenForProvider(params: {
     return NOT_CONNECTED;
   }
   if (row.authKind === "github_app" && row.installationId) {
+    // R-01e (défense en profondeur) : n'émettre un jeton d'installation que si
+    // cette ligne est l'UNIQUE propriétaire actif de l'installation en base.
+    let activeOwners: Array<{ id: string; userId: string }>;
+    try {
+      activeOwners = await findActiveUsersByGitHubInstallationId(
+        row.installationId
+      );
+    } catch (error) {
+      console.warn(
+        `[integrations] Refus émission jeton GitHub App (vérification propriété indisponible) installation=${row.installationId}`,
+        error instanceof Error ? error.message : ""
+      );
+      return {
+        accessToken: null,
+        authKind: "github_app",
+        revoked: true,
+        scopes: row.scopes,
+      };
+    }
+    const distinctUsers = new Set(activeOwners.map((owner) => owner.userId));
+    if (distinctUsers.size !== 1 || !distinctUsers.has(params.userId)) {
+      console.warn(
+        `[integrations] Refus émission jeton GitHub App : propriété non unique pour installation=${row.installationId} (owners=${distinctUsers.size})`
+      );
+      return {
+        accessToken: null,
+        authKind: "github_app",
+        revoked: true,
+        scopes: row.scopes,
+      };
+    }
+
     const inst = await getGitHubInstallationAccessToken(row.installationId);
     if (!inst) {
-      return { accessToken: null, revoked: true, scopes: row.scopes };
+      return {
+        accessToken: null,
+        authKind: "github_app",
+        revoked: true,
+        scopes: row.scopes,
+      };
     }
     return {
       accessToken: inst.token,

@@ -14,20 +14,25 @@ import {
 } from "@/lib/auth/oauth/state";
 import { requireSensitiveUser } from "@/lib/auth/require-user";
 import { verifyUserPasswordById } from "@/lib/auth/server-auth";
+import { isUserTotpEnabled, verifyUserTotpOrBackupCode } from "@/lib/auth/totp";
 import { isProductionEnvironment } from "@/lib/constants";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
+import { getClientIp } from "@/lib/net/client-ip";
+import { checkAuthRateLimit } from "@/lib/ratelimit";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
 const prepareSchema = z
   .object({
     currentPassword: z.string().min(1).max(200).optional(),
+    totpCode: z.string().trim().min(1).max(64).optional(),
   })
   .strict();
 
 /**
  * POST /api/auth/oauth/[provider]/link/prepare
- * Vérifie le mot de passe actuel (si le compte en possède un) avant de délivrer
- * un cookie de ré-authentification court (2 min, usage unique) consommé par
+ * Vérifie le mot de passe actuel (si le compte en possède un) ET le code 2FA
+ * TOTP (si la 2FA est active — R-02c) avant de délivrer un cookie de
+ * ré-authentification court (2 min, usage unique) consommé par
  * `GET /api/auth/oauth/[provider]/connect?mode=link`.
  */
 export async function POST(
@@ -69,30 +74,54 @@ export async function POST(
 
   try {
     const passwordRequired = await hasLocalPassword(session.userId);
-    if (passwordRequired) {
+    // R-02c : état TOTP lu en fail-closed (503 si illisible).
+    let totpRequired = false;
+    try {
+      totpRequired = await isUserTotpEnabled(session.userId);
+    } catch {
+      return errorResponse("service_unavailable", {
+        message: "Vérification 2FA indisponible. Réessayez dans un instant.",
+      });
+    }
+
+    let parsedData: z.infer<typeof prepareSchema> = {};
+    if (passwordRequired || totpRequired) {
       const bodyResult = await readBoundedBody(request, 2048);
       if (!bodyResult.ok) {
         return errorResponse("invalid_request", {
-          message: "Requête invalide.",
+          message:
+            bodyResult.reason === "too_large"
+              ? "Requête trop volumineuse."
+              : "Requête invalide.",
+          status: bodyResult.reason === "too_large" ? 413 : 400,
         });
       }
       let json: unknown;
       try {
-        json = JSON.parse(bodyResult.text);
+        json = JSON.parse(bodyResult.text || "{}");
       } catch {
         return errorResponse("invalid_request", {
           message: "Corps JSON invalide.",
         });
       }
       const parsed = prepareSchema.safeParse(json);
-      if (!(parsed.success && parsed.data.currentPassword)) {
+      if (!parsed.success) {
+        return errorResponse("invalid_request", {
+          message: "Données de confirmation invalides.",
+        });
+      }
+      parsedData = parsed.data;
+    }
+
+    if (passwordRequired) {
+      if (!parsedData.currentPassword) {
         return errorResponse("invalid_request", {
           message: "Votre mot de passe actuel est requis pour lier ce compte.",
         });
       }
       const matched = await verifyUserPasswordById(
         session.userId,
-        parsed.data.currentPassword
+        parsedData.currentPassword
       );
       if (!matched) {
         return errorResponse("invalid_credentials", {
@@ -102,10 +131,45 @@ export async function POST(
       }
     }
 
+    if (totpRequired) {
+      const totpRateCheck = await checkAuthRateLimit({
+        action: "verify_totp",
+        identifier: session.userId,
+        ip: getClientIp(request.headers),
+      });
+      if (!totpRateCheck.allowed) {
+        return errorResponse("rate_limited", {
+          details: { retryAfterSeconds: totpRateCheck.retryAfterSeconds },
+          headers: {
+            "Retry-After": String(totpRateCheck.retryAfterSeconds),
+          },
+          message:
+            "Trop de tentatives de vérification 2FA. Réessayez dans quelques minutes.",
+        });
+      }
+      if (!parsedData.totpCode) {
+        return errorResponse("invalid_request", {
+          message:
+            "Votre code de double authentification (2FA) est requis pour lier ce compte.",
+        });
+      }
+      const verification = await verifyUserTotpOrBackupCode({
+        code: parsedData.totpCode,
+        requireVerified: true,
+        userId: session.userId,
+      });
+      if (!verification.valid) {
+        return errorResponse("invalid_credentials", {
+          message: "Code de double authentification invalide ou expiré.",
+          status: 401,
+        });
+      }
+    }
+
     const base = request.nextUrl.basePath ?? "";
     const connectUrl = `${base}/api/auth/oauth/${provider}/connect?mode=link`;
 
-    if (!passwordRequired) {
+    if (!(passwordRequired || totpRequired)) {
       return NextResponse.json(
         { connectUrl, ok: true },
         { headers: { "Cache-Control": "no-store" } }
@@ -114,6 +178,7 @@ export async function POST(
 
     const reauthCookie = await issueLinkReauthCookie({
       provider,
+      totpVerified: totpRequired,
       userId: session.userId,
     });
     if (!reauthCookie) {

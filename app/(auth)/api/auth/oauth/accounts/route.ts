@@ -6,6 +6,7 @@ import {
   listUserOAuthAccounts,
 } from "@/lib/auth/oauth/repository";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { isUserTotpEnabled } from "@/lib/auth/totp";
 
 /**
  * GET /api/auth/oauth/accounts
@@ -19,15 +20,17 @@ export async function GET() {
   }
 
   try {
-    const [linkedAccounts, hasPassword] = await Promise.all([
+    const [linkedAccounts, hasPassword, totpEnabled] = await Promise.all([
       listUserOAuthAccounts(session.userId),
       hasLocalPassword(session.userId),
+      isUserTotpEnabled(session.userId),
     ]);
     return NextResponse.json(
       {
         configuredProviders: listConfiguredAuthOAuthProviders(),
         hasPassword,
         linkedAccounts,
+        totpEnabled,
       },
       { headers: { "Cache-Control": "no-store" } }
     );

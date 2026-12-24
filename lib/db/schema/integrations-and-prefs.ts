@@ -767,6 +767,13 @@ export const integrationConnection = pgTable(
     accountUnique: uniqueIndex(
       "IntegrationConnection_userId_provider_accountId_key"
     ).on(table.userId, table.provider, table.providerAccountId),
+    githubInstallationActiveUnique: uniqueIndex(
+      "IntegrationConnection_github_installation_active_key"
+    )
+      .on(table.installationId)
+      .where(
+        sql`${table.installationId} IS NOT NULL AND ${table.revokedAt} IS NULL`
+      ),
     providerIdx: index("IntegrationConnection_userId_provider_idx").on(
       table.userId,
       table.provider

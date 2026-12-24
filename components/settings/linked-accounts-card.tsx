@@ -16,9 +16,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PasswordInput } from "@/components/ui/password-input";
 import { extractApiErrorMessage } from "@/lib/api/client-error";
+import {
+  RECOVERY_CODE_INPUT_MAX_LENGTH,
+  sanitizeRecoveryCodeInput,
+} from "@/lib/auth/code-input";
 import {
   AUTH_OAUTH_PROVIDERS,
   type AuthOAuthProviderId,
@@ -38,6 +43,7 @@ export type OAuthAccountsResponse = {
     providerEmail: string | null;
     providerLabel: string | null;
   }>;
+  totpEnabled?: boolean;
 };
 
 export const OAUTH_ACCOUNTS_SWR_KEY = "/api/auth/oauth/accounts";
@@ -83,6 +89,7 @@ export function LinkedAccountsCard() {
     provider: AuthOAuthProviderId;
   } | null>(null);
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [confirmTotpCode, setConfirmTotpCode] = useState("");
   const [busyProvider, setBusyProvider] = useState<AuthOAuthProviderId | null>(
     null
   );
@@ -124,12 +131,19 @@ export function LinkedAccountsCard() {
 
   const executeLink = async (
     provider: AuthOAuthProviderId,
-    currentPassword?: string
+    options?: { currentPassword?: string; totpCode?: string }
   ) => {
     setBusyProvider(provider);
     try {
+      const payload: Record<string, string> = {};
+      if (options?.currentPassword) {
+        payload.currentPassword = options.currentPassword;
+      }
+      if (options?.totpCode) {
+        payload.totpCode = options.totpCode;
+      }
       const res = await fetch(`/api/auth/oauth/${provider}/link/prepare`, {
-        body: JSON.stringify(currentPassword ? { currentPassword } : {}),
+        body: JSON.stringify(payload),
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -198,8 +212,11 @@ export function LinkedAccountsCard() {
     if (!data) {
       return;
     }
-    if (data.hasPassword) {
+    const needsPassword = data.hasPassword;
+    const needsTotp = mode === "link" && data.totpEnabled === true;
+    if (needsPassword || needsTotp) {
       setConfirmPassword("");
+      setConfirmTotpCode("");
       setPendingAction({ mode, provider });
       return;
     }
@@ -214,17 +231,30 @@ export function LinkedAccountsCard() {
     if (!pendingAction) {
       return;
     }
-    if (!confirmPassword) {
+    const needsPassword = data?.hasPassword ?? true;
+    const needsTotp =
+      pendingAction.mode === "link" && data?.totpEnabled === true;
+    if (needsPassword && !confirmPassword) {
       toast.error("Veuillez saisir votre mot de passe actuel.");
+      return;
+    }
+    if (needsTotp && !confirmTotpCode.trim()) {
+      toast.error(
+        "Veuillez saisir votre code de double authentification (2FA)."
+      );
       return;
     }
     const ok =
       pendingAction.mode === "link"
-        ? await executeLink(pendingAction.provider, confirmPassword)
+        ? await executeLink(pendingAction.provider, {
+            ...(needsPassword ? { currentPassword: confirmPassword } : {}),
+            ...(needsTotp ? { totpCode: confirmTotpCode.trim() } : {}),
+          })
         : await executeUnlink(pendingAction.provider, confirmPassword);
     if (ok) {
       setPendingAction(null);
       setConfirmPassword("");
+      setConfirmTotpCode("");
     }
   };
 
@@ -234,6 +264,12 @@ export function LinkedAccountsCard() {
   );
   const linkedCount = data?.linkedAccounts.length ?? 0;
   const hasPassword = data?.hasPassword ?? true;
+  const totpEnabled = data?.totpEnabled === true;
+  const dialogNeedsTotp = pendingAction?.mode === "link" && totpEnabled;
+  const dialogCanSubmit =
+    busyProvider === null &&
+    (!hasPassword || Boolean(confirmPassword)) &&
+    (!dialogNeedsTotp || Boolean(confirmTotpCode.trim()));
 
   return (
     <section
@@ -379,6 +415,7 @@ export function LinkedAccountsCard() {
           if (!open) {
             setPendingAction(null);
             setConfirmPassword("");
+            setConfirmTotpCode("");
           }
         }}
         open={pendingAction !== null}
@@ -393,33 +430,74 @@ export function LinkedAccountsCard() {
                   : "Confirmation requise"}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Saisissez votre mot de passe actuel pour confirmer cette action de
-              sécurité.
+              {hasPassword && dialogNeedsTotp
+                ? "Saisissez votre mot de passe actuel ainsi que votre code 2FA (6 chiffres ou code de secours) pour confirmer cette action de sécurité."
+                : dialogNeedsTotp
+                  ? "Saisissez votre code de double authentification (6 chiffres ou code de secours) pour confirmer cette action de sécurité."
+                  : "Saisissez votre mot de passe actuel pour confirmer cette action de sécurité."}
             </AlertDialogDescription>
           </AlertDialogHeader>
 
-          <div className="my-2 flex flex-col gap-2">
-            <Label
-              className="text-xs font-medium text-muted-foreground"
-              htmlFor="oauth-confirm-password"
-            >
-              Mot de passe actuel
-            </Label>
-            <PasswordInput
-              autoComplete="current-password"
-              autoFocus
-              id="oauth-confirm-password"
-              key={`${pendingAction?.provider ?? "none"}-${pendingAction?.mode ?? "none"}`}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  void handleConfirmDialog();
-                }
-              }}
-              placeholder="••••••••••••"
-              value={confirmPassword}
-            />
+          <div className="my-2 flex flex-col gap-3">
+            {hasPassword && (
+              <div className="flex flex-col gap-2">
+                <Label
+                  className="text-xs font-medium text-muted-foreground"
+                  htmlFor="oauth-confirm-password"
+                >
+                  Mot de passe actuel
+                </Label>
+                <PasswordInput
+                  autoComplete="current-password"
+                  autoFocus
+                  id="oauth-confirm-password"
+                  key={`${pendingAction?.provider ?? "none"}-${pendingAction?.mode ?? "none"}-pwd`}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && dialogCanSubmit) {
+                      e.preventDefault();
+                      void handleConfirmDialog();
+                    }
+                  }}
+                  placeholder="••••••••••••"
+                  value={confirmPassword}
+                />
+              </div>
+            )}
+
+            {dialogNeedsTotp && (
+              <div className="flex flex-col gap-2">
+                <Label
+                  className="text-xs font-medium text-muted-foreground"
+                  htmlFor="oauth-confirm-totp"
+                >
+                  Code 2FA (6 chiffres ou code de secours)
+                </Label>
+                <Input
+                  autoComplete="one-time-code"
+                  autoFocus={!hasPassword}
+                  className="font-mono"
+                  id="oauth-confirm-totp"
+                  key={`${pendingAction?.provider ?? "none"}-${pendingAction?.mode ?? "none"}-totp`}
+                  maxLength={RECOVERY_CODE_INPUT_MAX_LENGTH}
+                  onChange={(e) =>
+                    setConfirmTotpCode(
+                      sanitizeRecoveryCodeInput(e.target.value)
+                    )
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && dialogCanSubmit) {
+                      e.preventDefault();
+                      void handleConfirmDialog();
+                    }
+                  }}
+                  placeholder="123456"
+                  spellCheck={false}
+                  type="text"
+                  value={confirmTotpCode}
+                />
+              </div>
+            )}
           </div>
 
           <AlertDialogFooter>
@@ -427,7 +505,7 @@ export function LinkedAccountsCard() {
               Annuler
             </AlertDialogCancel>
             <AlertDialogAction
-              disabled={busyProvider !== null || !confirmPassword}
+              disabled={!dialogCanSubmit}
               onClick={(e) => {
                 e.preventDefault();
                 void handleConfirmDialog();

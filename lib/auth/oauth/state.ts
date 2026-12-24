@@ -44,6 +44,8 @@ type StoredAuthTxn = {
   codeVerifier?: string;
   mode: AuthOAuthFlowMode;
   returnTo: string;
+  /** Preuve que le step-up TOTP a été validé avant le démarrage du flux `link` (R-02c). */
+  stepUpTotpVerified?: boolean;
   userId?: string;
 };
 
@@ -166,6 +168,7 @@ export async function buildAuthOAuthRedirect(params: {
   requestUrl: string;
   returnTo: string;
   spec: AuthOAuthProviderSpec;
+  stepUpTotpVerified?: boolean;
   userId?: string;
 }): Promise<
   | {
@@ -204,6 +207,9 @@ export async function buildAuthOAuthRedirect(params: {
     ...(pkce ? { codeVerifier: pkce.codeVerifier } : {}),
     mode: params.mode,
     returnTo: safeReturnTo,
+    ...(params.mode === "link" && params.stepUpTotpVerified
+      ? { stepUpTotpVerified: true }
+      : {}),
     ...(params.mode === "link" && params.userId
       ? { userId: params.userId }
       : {}),
@@ -290,6 +296,7 @@ export async function consumeAuthOAuthCallbackState(params: {
       mode: AuthOAuthFlowMode;
       ok: true;
       returnTo: string;
+      stepUpTotpVerified?: boolean;
       userId?: string;
     }
   | { ok: false }
@@ -374,6 +381,7 @@ export async function consumeAuthOAuthCallbackState(params: {
       mode: txn.mode,
       ok: true,
       returnTo: getSafeReturnTo(txn.returnTo),
+      ...(txn.stepUpTotpVerified ? { stepUpTotpVerified: true } : {}),
       userId: txn.userId,
     };
   } catch {
@@ -383,10 +391,12 @@ export async function consumeAuthOAuthCallbackState(params: {
 
 /**
  * Émet une preuve courte (2 min, usage unique) attestant que l'utilisateur a
- * confirmé son mot de passe actuel avant de démarrer `GET /connect?mode=link`.
+ * confirmé son mot de passe actuel et/ou son code 2FA TOTP avant de démarrer
+ * `GET /connect?mode=link` (R-02c).
  */
 export async function issueLinkReauthCookie(params: {
   provider: AuthOAuthProviderId;
+  totpVerified?: boolean;
   userId: string;
 }): Promise<string | null> {
   if (!isEncryptionConfigured()) {
@@ -397,10 +407,12 @@ export async function issueLinkReauthCookie(params: {
     return null;
   }
   const nonce = newRandomNonce();
+  const totpVerified = params.totpVerified === true;
   const cookieValue = signCookiePayload(
     {
       n: nonce,
       p: params.provider,
+      t: totpVerified,
       u: params.userId,
       v: 1,
       x: Date.now() + AUTH_OAUTH_REAUTH_TTL_S * 1000,
@@ -412,7 +424,10 @@ export async function issueLinkReauthCookie(params: {
   }
   const key = `${REAUTH_REDIS_PREFIX}${params.provider}:${nonce}`;
   const stored = await redis
-    .set(key, params.userId, { EX: AUTH_OAUTH_REAUTH_TTL_S, NX: true })
+    .set(key, JSON.stringify({ totpVerified, userId: params.userId }), {
+      EX: AUTH_OAUTH_REAUTH_TTL_S,
+      NX: true,
+    })
     .catch(() => null);
   return stored === "OK" ? cookieValue : null;
 }
@@ -421,6 +436,7 @@ export async function issueLinkReauthCookie(params: {
 export async function consumeLinkReauthCookie(params: {
   provider: AuthOAuthProviderId;
   rawCookie: string | undefined;
+  requireTotpVerified?: boolean;
   userId: string;
 }): Promise<boolean> {
   const payload = verifyCookiePayload(
@@ -439,13 +455,38 @@ export async function consumeLinkReauthCookie(params: {
   ) {
     return false;
   }
+  if (params.requireTotpVerified && payload.t !== true) {
+    return false;
+  }
   const redis = await getRedisClient();
   if (!redis?.isReady) {
     return false;
   }
   const key = `${REAUTH_REDIS_PREFIX}${params.provider}:${payload.n}`;
-  const storedUserId = await redis.getDel(key).catch(() => null);
-  return Boolean(
-    storedUserId && timingSafeCompare(storedUserId, params.userId)
-  );
+  const storedRaw = await redis.getDel(key).catch(() => null);
+  if (!storedRaw) {
+    return false;
+  }
+  // Rétrocompatibilité si un ancien format stockait directement le `userId` brut.
+  let storedUserId = storedRaw;
+  let storedTotpVerified = false;
+  if (storedRaw.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(storedRaw) as {
+        totpVerified?: unknown;
+        userId?: unknown;
+      };
+      if (typeof parsed.userId !== "string") {
+        return false;
+      }
+      storedUserId = parsed.userId;
+      storedTotpVerified = parsed.totpVerified === true;
+    } catch {
+      return false;
+    }
+  }
+  if (params.requireTotpVerified && !storedTotpVerified) {
+    return false;
+  }
+  return timingSafeCompare(storedUserId, params.userId);
 }

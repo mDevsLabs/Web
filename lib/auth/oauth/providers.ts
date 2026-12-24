@@ -106,13 +106,15 @@ export const AUTH_OAUTH_ERROR_MESSAGES: Readonly<Record<string, string>> = {
   rate_limited:
     "Trop de tentatives de connexion. Veuillez patienter quelques instants.",
   reauth_required:
-    "Veuillez confirmer votre mot de passe actuel avant de lier ce compte.",
+    "Veuillez confirmer votre mot de passe actuel et/ou votre code 2FA avant de lier ce compte.",
   service_unavailable:
     "Le service d'authentification OAuth est momentanément indisponible.",
   session_mismatch:
     "Votre session active ne correspond plus à la demande de liaison. Recommencez.",
   terms_required:
     "Veuillez accepter les conditions d'utilisation pour continuer.",
+  totp_reauth_required:
+    "Veuillez saisir votre code de double authentification (2FA) avant de lier ce compte.",
   unknown_provider: "Fournisseur d'authentification inconnu.",
 };
 

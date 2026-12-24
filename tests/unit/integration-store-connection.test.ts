@@ -63,4 +63,63 @@ describe("storeConnection — identifiant UUID explicite (prévention 23502)", (
     expect(capturedValues?.id).toMatch(UUID_V4_RE);
     expect(capturedValues?.provider).toBe("huggingface");
   });
+
+  it("R-01b : refuse une installation GitHub App déjà liée activement à un autre compte", async () => {
+    vi.resetModules();
+    vi.doMock("@/lib/db/queries", () => ({
+      getDb: async () => ({
+        insert: () => {
+          throw new Error("insert ne doit pas être appelé en cas de conflit");
+        },
+        select: () => ({
+          from: () => ({
+            where: async () => [{ id: "conn-victim", userId: "user-victim" }],
+          }),
+        }),
+        transaction: async <T>(
+          fn: (tx: {
+            insert: () => never;
+            select: () => {
+              from: () => {
+                where: () => Promise<Array<{ id: string; userId: string }>>;
+              };
+            };
+          }) => Promise<T>
+        ) =>
+          fn({
+            insert: () => {
+              throw new Error(
+                "insert ne doit pas être appelé en cas de conflit"
+              );
+            },
+            select: () => ({
+              from: () => ({
+                where: async () => [
+                  { id: "conn-victim", userId: "user-victim" },
+                ],
+              }),
+            }),
+          }),
+      }),
+    }));
+
+    const { IntegrationInstallationConflictError, storeConnection } =
+      await import("@/lib/integrations/repository");
+
+    await expect(
+      storeConnection({
+        accessToken: "gh-app-installation:12345",
+        accountEmail: null,
+        accountLabel: "org-victime",
+        authKind: "github_app",
+        expiresAt: null,
+        installationId: "12345",
+        provider: "github",
+        providerAccountId: "inst:12345",
+        refreshToken: null,
+        scopes: "all",
+        userId: "user-attacker",
+      })
+    ).rejects.toBeInstanceOf(IntegrationInstallationConflictError);
+  });
 });

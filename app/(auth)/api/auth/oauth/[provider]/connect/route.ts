@@ -14,6 +14,7 @@ import {
 } from "@/lib/auth/oauth/state";
 import { requireSensitiveUser } from "@/lib/auth/require-user";
 import { getSafeReturnTo } from "@/lib/auth/return-to";
+import { isUserTotpEnabled } from "@/lib/auth/totp";
 import { isProductionEnvironment } from "@/lib/constants";
 import { internalUrl } from "@/lib/integrations/redirect";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
@@ -56,6 +57,7 @@ export async function GET(
   const ip = getClientIp(request.headers);
   let linkUserId: string | undefined;
   let clearReauthCookie = false;
+  let stepUpTotpVerified = false;
 
   if (mode === "link") {
     const auth = await requireSensitiveUser();
@@ -78,8 +80,11 @@ export async function GET(
     }
 
     try {
-      const passwordRequired = await hasLocalPassword(auth.userId);
-      if (passwordRequired) {
+      const [passwordRequired, totpRequired] = await Promise.all([
+        hasLocalPassword(auth.userId),
+        isUserTotpEnabled(auth.userId),
+      ]);
+      if (passwordRequired || totpRequired) {
         clearReauthCookie = true;
         const reauthCookie = request.cookies.get(
           authOAuthReauthCookieName(provider)
@@ -87,10 +92,15 @@ export async function GET(
         const validReauth = await consumeLinkReauthCookie({
           provider,
           rawCookie: reauthCookie,
+          requireTotpVerified: totpRequired,
           userId: auth.userId,
         });
         if (!validReauth) {
-          const res = errorRedirect("reauth_required");
+          const res = errorRedirect(
+            totpRequired && !passwordRequired
+              ? "totp_reauth_required"
+              : "reauth_required"
+          );
           res.cookies.set({
             maxAge: 0,
             name: authOAuthReauthCookieName(provider),
@@ -99,6 +109,7 @@ export async function GET(
           });
           return res;
         }
+        stepUpTotpVerified = totpRequired;
       }
     } catch (error) {
       logError(`GET /api/auth/oauth/${provider}/connect (reauth)`, error);
@@ -137,6 +148,7 @@ export async function GET(
       requestUrl: request.url,
       returnTo,
       spec,
+      stepUpTotpVerified,
       userId: linkUserId,
     });
     if (!built.ok) {

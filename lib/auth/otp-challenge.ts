@@ -1,8 +1,16 @@
 import "server-only";
 
-import { hkdfSync } from "node:crypto";
+import { hkdfSync, randomBytes } from "node:crypto";
 import { jwtVerify, SignJWT } from "jose";
 import { readMaiJwtSecret } from "@/lib/auth/jwt-secret";
+import type {
+  AuthLoginMethod,
+  AuthOAuthProviderId,
+} from "@/lib/auth/oauth/providers";
+import { isAuthOAuthProviderId } from "@/lib/auth/oauth/providers";
+import { getSafeReturnTo } from "@/lib/auth/return-to";
+import { getRedisClient } from "@/lib/cache/redis-client";
+import { decrypt, encrypt, isEncryptionConfigured } from "@/lib/mcp/encryption";
 
 /**
  * Jeton de challenge OTP signé à courte durée de vie.
@@ -127,8 +135,115 @@ function getTotpChallengeKey(): Uint8Array | null {
   );
 }
 
+export type PendingOAuthTotpLink = {
+  emailVerified: boolean;
+  provider: AuthOAuthProviderId;
+  providerAccountId: string;
+  providerEmail: string | null;
+  providerLabel: string;
+};
+
+export type VerifiedTotpChallenge = {
+  email: string;
+  hasPendingOAuthLink?: boolean;
+  jti?: string;
+  loginMethod?: AuthLoginMethod;
+  returnTo?: string;
+  userId: string;
+};
+
+const TOTP_OAUTH_LINK_REDIS_PREFIX = "mai:totp:oauth-link:";
+
+function pendingOAuthLinkContext(jti: string, userId: string): string {
+  return `totp:oauth-link:${jti}:${userId}`;
+}
+
+/**
+ * Stocke de manière éphémère (5 min) et chiffrée une liaison OAuth par e-mail
+ * vérifié en attente de validation 2FA TOTP (R-02b). Aucune ligne n'est écrite
+ * dans `user_oauth_accounts` avant validation effective du second facteur.
+ */
+export async function storePendingOAuthTotpLink(params: {
+  jti: string;
+  link: PendingOAuthTotpLink;
+  userId: string;
+}): Promise<boolean> {
+  if (!isEncryptionConfigured()) {
+    return false;
+  }
+  const redis = await getRedisClient().catch(() => null);
+  if (!redis?.isReady) {
+    return false;
+  }
+  const key = `${TOTP_OAUTH_LINK_REDIS_PREFIX}${params.jti}`;
+  const encrypted = encrypt(
+    JSON.stringify({ link: params.link, userId: params.userId }),
+    pendingOAuthLinkContext(params.jti, params.userId)
+  );
+  try {
+    const stored = await redis.set(key, encrypted, {
+      EX: TOTP_CHALLENGE_TTL_SECONDS,
+      NX: true,
+    });
+    return stored === "OK";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Consomme atomiquement une liaison OAuth différée après validation TOTP.
+ * Fail-closed : retourne `null` si expirée, absente ou incohérente.
+ */
+export async function consumePendingOAuthTotpLink(params: {
+  jti: string;
+  userId: string;
+}): Promise<PendingOAuthTotpLink | null> {
+  if (!(params.jti && params.userId && isEncryptionConfigured())) {
+    return null;
+  }
+  const redis = await getRedisClient().catch(() => null);
+  if (!redis?.isReady) {
+    return null;
+  }
+  const key = `${TOTP_OAUTH_LINK_REDIS_PREFIX}${params.jti}`;
+  const raw = await redis.getDel(key).catch(() => null);
+  if (!raw) {
+    return null;
+  }
+  const plain = decrypt(
+    raw,
+    pendingOAuthLinkContext(params.jti, params.userId)
+  );
+  if (!plain) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(plain) as {
+      link?: PendingOAuthTotpLink;
+      userId?: string;
+    };
+    if (
+      parsed.userId !== params.userId ||
+      !parsed.link ||
+      !isAuthOAuthProviderId(parsed.link.provider) ||
+      typeof parsed.link.providerAccountId !== "string" ||
+      !parsed.link.providerAccountId
+    ) {
+      return null;
+    }
+    return parsed.link;
+  } catch {
+    return null;
+  }
+}
+
 export async function createTotpChallengeToken(params: {
   email: string;
+  hasPendingOAuthLink?: boolean;
+  jti?: string;
+  loginMethod?: AuthLoginMethod;
+  returnTo?: string;
   userId: string;
 }): Promise<string | null> {
   const key = getTotpChallengeKey();
@@ -140,8 +255,15 @@ export async function createTotpChallengeToken(params: {
   if (!cleanEmail || !cleanUserId) {
     return null;
   }
+  const jti = params.jti?.trim() || randomBytes(16).toString("base64url");
+  const safeReturnTo = params.returnTo
+    ? getSafeReturnTo(params.returnTo, "/")
+    : undefined;
   return await new SignJWT({
     email: cleanEmail,
+    ...(params.hasPendingOAuthLink ? { hasPendingOAuthLink: true } : {}),
+    ...(params.loginMethod ? { loginMethod: params.loginMethod } : {}),
+    ...(safeReturnTo && safeReturnTo !== "/" ? { returnTo: safeReturnTo } : {}),
     typ: TOTP_CHALLENGE_TYPE,
     userId: cleanUserId,
   })
@@ -149,6 +271,7 @@ export async function createTotpChallengeToken(params: {
     .setIssuer(OTP_CHALLENGE_ISSUER)
     .setAudience(TOTP_CHALLENGE_AUDIENCE)
     .setSubject(cleanUserId)
+    .setJti(jti)
     .setIssuedAt()
     .setExpirationTime(`${TOTP_CHALLENGE_TTL_SECONDS}s`)
     .sign(key);
@@ -156,7 +279,7 @@ export async function createTotpChallengeToken(params: {
 
 export async function verifyTotpChallengeToken(
   token: string | null | undefined
-): Promise<{ email: string; userId: string } | null> {
+): Promise<VerifiedTotpChallenge | null> {
   if (!token) {
     return null;
   }
@@ -191,7 +314,25 @@ export async function verifyTotpChallengeToken(
     ) {
       return null;
     }
-    return { email: payload.email, userId: payload.userId };
+    const rawMethod = payload.loginMethod;
+    const loginMethod: AuthLoginMethod | undefined =
+      rawMethod === "email" || isAuthOAuthProviderId(String(rawMethod ?? ""))
+        ? (rawMethod as AuthLoginMethod)
+        : undefined;
+    const returnTo =
+      typeof payload.returnTo === "string"
+        ? getSafeReturnTo(payload.returnTo, "/")
+        : undefined;
+    const jti = typeof payload.jti === "string" ? payload.jti : undefined;
+    const hasPendingOAuthLink = payload.hasPendingOAuthLink === true;
+    return {
+      email: payload.email,
+      ...(hasPendingOAuthLink ? { hasPendingOAuthLink: true } : {}),
+      ...(jti ? { jti } : {}),
+      ...(loginMethod ? { loginMethod } : {}),
+      ...(returnTo && returnTo !== "/" ? { returnTo } : {}),
+      userId: payload.userId,
+    };
   } catch {
     return null;
   }

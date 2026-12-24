@@ -3,7 +3,9 @@ import { NextResponse } from "next/server";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { setLastLoginMethodCookie } from "@/lib/auth/oauth/last-method.server";
+import { linkOAuthAccount } from "@/lib/auth/oauth/repository";
 import {
+  consumePendingOAuthTotpLink,
   TOTP_CHALLENGE_COOKIE,
   verifyTotpChallengeToken,
 } from "@/lib/auth/otp-challenge";
@@ -97,6 +99,47 @@ export async function POST(request: Request) {
     });
   }
 
+  // R-02b : si le challenge porte une liaison OAuth différée par e-mail vérifié,
+  // consommer et lier UNIQUEMENT après validation réussie du code TOTP.
+  if (challenge.hasPendingOAuthLink) {
+    const pendingLink = challenge.jti
+      ? await consumePendingOAuthTotpLink({
+          jti: challenge.jti,
+          userId: challenge.userId,
+        })
+      : null;
+    if (!pendingLink) {
+      try {
+        cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+      } catch {
+        // Contexte de test sans écriture cookies.
+      }
+      return errorResponse("invalid_credentials", {
+        message: GENERIC_CHALLENGE_ERROR,
+        status: 401,
+      });
+    }
+    const linked = await linkOAuthAccount({
+      emailVerified: pendingLink.emailVerified,
+      provider: pendingLink.provider,
+      providerAccountId: pendingLink.providerAccountId,
+      providerEmail: pendingLink.providerEmail,
+      providerLabel: pendingLink.providerLabel,
+      userId: challenge.userId,
+    });
+    if (!linked.ok) {
+      try {
+        cookieStore.delete(TOTP_CHALLENGE_COOKIE);
+      } catch {
+        // Contexte de test sans écriture cookies.
+      }
+      return errorResponse("conflict", {
+        message: "Impossible de lier ce fournisseur OAuth à votre compte.",
+        status: 409,
+      });
+    }
+  }
+
   const sessionResult = await completeTotpLoginSession({
     ip,
     userAgent: request.headers.get("user-agent") || "",
@@ -111,7 +154,7 @@ export async function POST(request: Request) {
   }
 
   await setMaiSessionToken(sessionResult.token);
-  await setLastLoginMethodCookie("email");
+  await setLastLoginMethodCookie(challenge.loginMethod ?? "email");
   try {
     cookieStore.delete(TOTP_CHALLENGE_COOKIE);
   } catch {
@@ -125,6 +168,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     {
+      ...(challenge.returnTo ? { returnTo: challenge.returnTo } : {}),
       status: "authenticated",
       success: true,
       tier: sessionResult.tier,

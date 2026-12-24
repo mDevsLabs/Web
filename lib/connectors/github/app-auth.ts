@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createSign } from "node:crypto";
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { getRedisClient } from "@/lib/cache/redis-client";
 import { dbReady } from "@/lib/db/queries/connection";
 import { integrationConnection } from "@/lib/db/schema";
@@ -223,4 +223,119 @@ export async function findUsersByGitHubInstallationId(
         eq(integrationConnection.installationId, installationId)
       )
     );
+}
+
+/**
+ * Propriétaires ACTIFS d'une installation GitHub App (`revokedAt IS NULL`).
+ * Utilisé comme défense en profondeur avant d'émettre un jeton d'installation
+ * (R-01e) et pour détecter toute propriété croisée résiduelle.
+ */
+export async function findActiveUsersByGitHubInstallationId(
+  installationId: string
+): Promise<Array<{ id: string; userId: string }>> {
+  const db = await dbReady();
+  return db
+    .select({
+      id: integrationConnection.id,
+      userId: integrationConnection.userId,
+    })
+    .from(integrationConnection)
+    .where(
+      and(
+        eq(integrationConnection.provider, "github"),
+        eq(integrationConnection.installationId, installationId),
+        isNull(integrationConnection.revokedAt)
+      )
+    );
+}
+
+export type VerifyGitHubUserInstallationResult =
+  | {
+      accountLogin: string | null;
+      ok: true;
+      repositorySelection: "all" | "selected";
+    }
+  | {
+      ok: false;
+      reason: "invalid_id" | "not_accessible" | "upstream_error";
+    };
+
+const GITHUB_USER_INSTALLATIONS_MAX_PAGES = 10;
+
+/**
+ * Prouve que le compte GitHub titulaire de `userAccessToken` a réellement
+ * accès à l'installation `installationId` (`GET /user/installations`).
+ *
+ * Fail-closed : une erreur HTTP/réseau, une réponse illisible ou une absence
+ * dans les installations accessibles refusent la liaison.
+ */
+export async function verifyGitHubUserInstallationAccess(params: {
+  installationId: string;
+  userAccessToken: string;
+}): Promise<VerifyGitHubUserInstallationResult> {
+  const cleanId = params.installationId.trim();
+  const cleanToken = params.userAccessToken.trim();
+  if (!/^\d+$/.test(cleanId) || !cleanToken) {
+    return { ok: false, reason: "invalid_id" };
+  }
+
+  for (let page = 1; page <= GITHUB_USER_INSTALLATIONS_MAX_PAGES; page += 1) {
+    const response = await safeFetchText(
+      `https://api.github.com/user/installations?per_page=100&page=${page}`,
+      {
+        allowedProtocols: ["https:"],
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: `Bearer ${cleanToken}`,
+          "User-Agent": "mAI-Web/1.0",
+          "X-GitHub-Api-Version": "2022-11-28",
+        },
+        maxBytes: 256_000,
+        maxRedirects: 0,
+        method: "GET",
+        timeoutMs: 10_000,
+        tokenOriginAllowlist: ["https://api.github.com"],
+      }
+    );
+
+    if (!response.ok) {
+      return { ok: false, reason: "upstream_error" };
+    }
+
+    let parsed: {
+      installations?: Array<{
+        account?: { login?: string };
+        id?: number | string;
+        repository_selection?: string;
+      }>;
+    };
+    try {
+      parsed = JSON.parse(response.text) as typeof parsed;
+    } catch {
+      return { ok: false, reason: "upstream_error" };
+    }
+
+    const list = Array.isArray(parsed.installations)
+      ? parsed.installations
+      : null;
+    if (!list) {
+      return { ok: false, reason: "upstream_error" };
+    }
+
+    const matched = list.find((entry) => String(entry?.id ?? "") === cleanId);
+    if (matched) {
+      return {
+        accountLogin: matched.account?.login ?? null,
+        ok: true,
+        repositorySelection:
+          matched.repository_selection === "selected" ? "selected" : "all",
+      };
+    }
+
+    if (list.length < 100) {
+      break;
+    }
+  }
+
+  return { ok: false, reason: "not_accessible" };
 }
