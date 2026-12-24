@@ -11,6 +11,7 @@ import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   confirmImageGenerationReservation,
   releaseImageGenerationReservation,
@@ -235,10 +236,14 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
     // Réservation atomique et verrouillée du quota journalier AVANT l'appel
     // externe (BUG-001 & BUG-003) : protège contre la concurrence et empêche
     // tout contournement si l'écriture post-génération échoue.
-    const dailyLimit = getTierImageDailyLimit(user.tier || "Free");
+    const dailyLimit = getTierImageDailyLimit(tierResult.tier);
     const reservation = await reserveDailyImageQuota({
       dailyLimit,
       height,

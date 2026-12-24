@@ -182,13 +182,17 @@ export async function GET() {
     return errorResponse("auth_required");
   }
   try {
+    const tierResult = await resolveEffectiveUserTier(session.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
     const [{ charge, contexte }, catalogue, prefs] = await Promise.all([
       contexteDuCompte(session.userId),
       fetchUserModels().catch(() => []),
       getUserPreferences(session.userId).catch(() => null),
     ]);
     const effectiveModelId = resoudreModeleCoach({
-      autorise: (id) => isModelAllowedForTier(id, session.user.tier),
+      autorise: (id) => isModelAllowedForTier(id, tierResult.tier),
       catalogueIds: catalogue.map((modele) => modele.id),
       fallback: DEFAULT_CHAT_MODEL,
       preferred: prefs?.defaultChatModel,

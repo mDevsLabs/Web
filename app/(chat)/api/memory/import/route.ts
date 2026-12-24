@@ -4,6 +4,7 @@ import { errorResponse } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import { getMaiUser } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { MEMORY_CONTENT_MAX_LENGTH } from "@/lib/constants";
 import {
   createMemory,
@@ -67,7 +68,12 @@ export async function POST(request: Request) {
     }
     const body = bodyResult.data;
     const parsed = importSchema.parse(body);
-    const limit = memoryLimitForTier(user.tier);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const effectiveTier = tierResult.tier;
+    const limit = memoryLimitForTier(effectiveTier);
 
     // Une mémoire ne peut être rattachée qu'à UN scope, et ce scope doit être
     // réellement accessible : un UUID privé d'un autre compte est refusé avant
@@ -124,7 +130,7 @@ export async function POST(request: Request) {
     if (remainingSlots === 0) {
       return errorResponse("quota_exceeded", {
         details: { limit, remaining: 0 },
-        message: `Limite de forfait atteinte (${limit} mémoires max pour le forfait ${user.tier}). Passez à un forfait supérieur pour en ajouter davantage.`,
+        message: `Limite de forfait atteinte (${limit} mémoires max pour le forfait ${effectiveTier}). Passez à un forfait supérieur pour en ajouter davantage.`,
         status: 400,
       });
     }
@@ -132,7 +138,7 @@ export async function POST(request: Request) {
     if (parsed.memories.length > remainingSlots) {
       return errorResponse("quota_exceeded", {
         details: { limit, remaining: remainingSlots },
-        message: `Impossible d'importer ${parsed.memories.length} mémoires : votre forfait (${user.tier}) n'a que ${remainingSlots} place(s) disponible(s) (limite : ${limit}).`,
+        message: `Impossible d'importer ${parsed.memories.length} mémoires : votre forfait (${effectiveTier}) n'a que ${remainingSlots} place(s) disponible(s) (limite : ${limit}).`,
         status: 400,
       });
     }

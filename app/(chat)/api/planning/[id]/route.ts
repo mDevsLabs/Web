@@ -3,6 +3,7 @@ import { z } from "zod";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { planifierReveil } from "@/lib/cron/schedule";
 import {
   observeWakeScheduleResult,
@@ -105,7 +106,11 @@ export async function PATCH(
       return bodyResult.response;
     }
     const json = bodyResult.data;
-    const parsed = buildPatchSchema(user.tier).parse(json);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildPatchSchema(tierResult.tier).parse(json);
 
     const existing = await getScheduledMessageById({ id, userId });
     if (!existing) {

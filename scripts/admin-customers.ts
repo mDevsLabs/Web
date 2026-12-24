@@ -37,6 +37,21 @@ async function syncRedisAccountStateFromCli(
   }
 }
 
+async function invalidateTierCacheFromCli(userId: string | number) {
+  if (!process.env.REDIS_URL?.trim()) return;
+  try {
+    const redis = await getRedisClient();
+    if (!redis || redis.isReady === false) return;
+    const key = String(userId).trim().toLowerCase();
+    if (!key) return;
+    await redis.set(`tier:invalidated:${key}`, String(Date.now()), {
+      EX: 65,
+    });
+  } catch {
+    // Non bloquant en CLI si Redis local est absent.
+  }
+}
+
 export async function initCustomersTable() {
   try {
     await sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS is_blocked BOOLEAN DEFAULT FALSE;`;
@@ -281,11 +296,27 @@ async function handleEditCustomerTier(rl: readline.Interface) {
       return;
     }
 
-    await sql`
+    // R-08c : incrémente atomiquement `token_version`, synchronise les clés API
+    // et invalide les caches Redis (`auth:account-state` + `tier:invalidated`)
+    // pour qu'une rétrogradation prenne effet immédiatement sur toutes les instances.
+    const updatedRows = await sql`
       UPDATE users
-      SET tier = ${newTier}
-      WHERE id = ${u.id};
+      SET tier = ${newTier},
+          token_version = COALESCE(token_version, 0) + 1
+      WHERE id = ${u.id}
+      RETURNING COALESCE(token_version, 1) AS token_version, COALESCE(is_blocked, FALSE) AS is_blocked;
     `;
+    await sql`
+      UPDATE mprojects_api_keys SET plan = ${newTier} WHERE user_id = ${u.id}::text;
+    `.catch(() => {});
+    const updatedRow = updatedRows[0] as
+      | { is_blocked?: boolean; token_version?: number }
+      | undefined;
+    await syncRedisAccountStateFromCli(u.id, {
+      blocked: Boolean(updatedRow?.is_blocked),
+      tokenVersion: Number(updatedRow?.token_version ?? 1),
+    });
+    await invalidateTierCacheFromCli(u.id);
 
     console.log(
       `\n${c.brightGreen}✅ Le forfait de ${c.bold}${u.username}${c.reset} a été mis à jour avec succès vers : ${badgeTier(newTier)} ! 🎉\n`

@@ -1,7 +1,7 @@
 import type { ConversationExecutionTarget } from "@/lib/code/bridge-config";
 
 /**
- * Contrat d'exécuteur unique pour le moteur Agent/Plan (RUN-2).
+ * Contrat d'exécuteur unique pour le moteur Agent/Plan.
  *
  * Un seul moteur métier, deux exécuteurs (`cloud` et `device`) : les outils,
  * permissions, approbations et événements de timeline restent identiques ;
@@ -39,6 +39,11 @@ export const DEVICE_EXECUTOR_CAPABILITIES: ExecutorCapabilities = {
   supportsLiveFileExplorer: true,
 };
 
+export type ExecutorCommandInvocation = {
+  readonly name: string;
+  readonly text: string;
+};
+
 export type ExecutorStartRunInput = {
   readonly chatId: string;
   readonly userId: string;
@@ -46,10 +51,30 @@ export type ExecutorStartRunInput = {
   readonly prompt: string;
   readonly deviceId?: string;
   readonly directory?: string;
+  readonly modelId?: string;
+  readonly reasoningLevel?: string;
+  readonly command?: ExecutorCommandInvocation;
 };
 
 export type ExecutorRunAction =
-  | { readonly type: "message"; readonly text: string }
+  | {
+      readonly type: "message";
+      readonly text: string;
+      readonly modelId?: string;
+      readonly reasoningLevel?: string;
+    }
+  | {
+      readonly type: "command";
+      readonly name: string;
+      readonly text: string;
+      readonly modelId?: string;
+      readonly reasoningLevel?: string;
+    }
+  | {
+      readonly type: "switch_model";
+      readonly modelId: string;
+      readonly reasoningLevel?: string;
+    }
   | {
       readonly type: "approve";
       readonly approvalId: string;
@@ -59,6 +84,16 @@ export type ExecutorRunAction =
       readonly type: "deny";
       readonly approvalId: string;
       readonly reason?: string;
+    }
+  | {
+      readonly type: "form_reply";
+      readonly formId: string;
+      readonly answer: Record<string, string | number | boolean | string[]>;
+    }
+  | {
+      readonly type: "form_cancel";
+      readonly formId: string;
+      readonly message?: string;
     }
   | { readonly type: "stop" }
   | { readonly type: "revert_last_run"; readonly forceOnConflict?: boolean };
@@ -82,6 +117,8 @@ export interface AgentExecutor {
   startRun: (input: ExecutorStartRunInput) => Promise<{
     ok: boolean;
     runId?: string;
+    modelId?: string | null;
+    reasoningLevel?: string | null;
     queuedPosition?: number;
     parallelSameFolderWarning?: boolean;
     errorCode?: string;

@@ -1,24 +1,48 @@
+import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { remoteDeviceExecutor } from "@/lib/agent/remote-device-executor";
-import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
+import { fetchModelsForUser } from "@/lib/ai/models.server";
+import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import {
   errorResponse,
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { syncConversationEventsBatch } from "@/lib/code/conversation-sync";
 import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
 import { dbReady } from "@/lib/db/queries/connection";
 import { chat } from "@/lib/db/schema";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
+const formAnswerValueSchema = z.union([
+  z.string(),
+  z.number(),
+  z.boolean(),
+  z.array(z.string()),
+]);
+
 const actionSchema = z.object({
   action: z.discriminatedUnion("type", [
     z.object({
+      modelId: z.string().trim().min(1).max(160).optional(),
+      reasoningLevel: z.enum(["low", "medium", "high", "xhigh"]).optional(),
       text: z.string().trim().min(1).max(20_000),
       type: z.literal("message"),
+    }),
+    z.object({
+      modelId: z.string().trim().min(1).max(160).optional(),
+      name: z.string().trim().min(1).max(100),
+      reasoningLevel: z.enum(["low", "medium", "high", "xhigh"]).optional(),
+      text: z.string().trim().max(10_000).default(""),
+      type: z.literal("command"),
+    }),
+    z.object({
+      modelId: z.string().trim().min(1).max(160),
+      reasoningLevel: z.enum(["low", "medium", "high", "xhigh"]).optional(),
+      type: z.literal("switch_model"),
     }),
     z.object({
       approvalId: z.string().trim().min(1).max(128),
@@ -29,6 +53,16 @@ const actionSchema = z.object({
       approvalId: z.string().trim().min(1).max(128),
       reason: z.string().trim().max(400).optional(),
       type: z.literal("deny"),
+    }),
+    z.object({
+      answer: z.record(z.string(), formAnswerValueSchema),
+      formId: z.string().trim().min(1).max(128),
+      type: z.literal("form_reply"),
+    }),
+    z.object({
+      formId: z.string().trim().min(1).max(128),
+      message: z.string().trim().max(400).optional(),
+      type: z.literal("form_cancel"),
     }),
     z.object({ type: z.literal("stop") }),
     z.object({
@@ -41,9 +75,10 @@ const actionSchema = z.object({
 
 /**
  * POST /api/code/remote/runs/[id]/action
- * Contrôle distant autorisé (CLI-D11 / CLI-D37) : envoyer un message,
- * approuver/refuser une demande de permission, arrêter le run, ou annuler le
- * dernier run entier depuis son checkpoint. Aucun terminal libre exposé.
+ * Contrôle distant autorisé : envoyer un message de suivi, exécuter une
+ * commande slash CLI, changer le modèle/effort, approuver/refuser une
+ * permission, répondre à un formulaire interactif, arrêter le run ou annuler
+ * le dernier run entier depuis son checkpoint.
  */
 export async function POST(
   request: Request,
@@ -70,17 +105,7 @@ export async function POST(
   const { id: runId } = await context.params;
 
   try {
-    const bodyResult = await readBoundedJsonBody(
-      request,
-      BODY_LIMITS.STANDARD_CRUD,
-      {
-        fallbackOnInvalidJson: null,
-      }
-    );
-    if (!bodyResult.ok) {
-      return bodyResult.response;
-    }
-    const raw = bodyResult.data;
+    const raw = await request.json().catch(() => null);
     const parsed = actionSchema.safeParse(raw);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
@@ -102,8 +127,43 @@ export async function POST(
       });
     }
 
+    let action = parsed.data.action;
+
+    // Validation serveur du modèle sur toute action susceptible de le modifier.
+    if (
+      (action.type === "switch_model" ||
+        action.type === "message" ||
+        action.type === "command") &&
+      action.modelId
+    ) {
+      const userModels = await fetchModelsForUser({
+        apiKey: null,
+        userId: auth.userId,
+      });
+      const cleanRequested = action.modelId
+        .replace(/^mai\//i, "")
+        .toLowerCase();
+      const matched = userModels.find(
+        (m) => m.id.toLowerCase() === cleanRequested
+      );
+      if (
+        !matched ||
+        !isModelAllowedForTier(matched.id, gate.tier, {
+          fournisseur: matched.fournisseur,
+          isFree: matched.isFree,
+        })
+      ) {
+        return errorResponse("invalid_request", {
+          message:
+            "Ce modèle n'est pas autorisé ou indisponible pour votre forfait.",
+          status: 403,
+        });
+      }
+      action = { ...action, modelId: matched.id };
+    }
+
     const result = await remoteDeviceExecutor.performAction({
-      action: parsed.data.action,
+      action,
       chatId: conv.id,
       deviceId: conv.executionDeviceId,
       runId,
@@ -120,9 +180,34 @@ export async function POST(
         },
         {
           headers: { "Cache-Control": "no-store" },
-          status: result.errorCode === "device_offline" ? 503 : 400,
+          status:
+            result.errorCode === "device_offline" ||
+            result.errorCode === "tunnel_unavailable"
+              ? 503
+              : 400,
         }
       );
+    }
+
+    // Persiste les messages et commandes de suivi dans la conversation Web.
+    if (action.type === "message" || action.type === "command") {
+      const userText =
+        action.type === "message"
+          ? action.text
+          : `/${action.name}${action.text ? ` ${action.text}` : ""}`;
+      await syncConversationEventsBatch({
+        chatId: conv.id,
+        deviceId: conv.executionDeviceId,
+        messages: [
+          {
+            createdAt: new Date().toISOString(),
+            id: randomUUID(),
+            parts: [{ text: userText, type: "text" }],
+            role: "user",
+          },
+        ],
+        userId: auth.userId,
+      }).catch(() => undefined);
     }
 
     return NextResponse.json(result, {

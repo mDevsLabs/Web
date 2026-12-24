@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   countProjectMembers,
   createProject,
@@ -77,7 +78,11 @@ export async function POST(request: Request) {
       return bodyResult.response;
     }
     const body = bodyResult.data;
-    const parsed = buildCreateSchema(user.tier).parse(body);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildCreateSchema(tierResult.tier).parse(body);
 
     // Limit projects per user
     const existing = await getProjectsByUserId({

@@ -12,7 +12,10 @@ import {
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
-import { reserveWeeklyTokenQuota } from "@/lib/chat/auth";
+import {
+  reserveWeeklyTokenQuota,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { getChatById, saveChat, saveMessages } from "@/lib/db/queries/chats";
 import { dbReady } from "@/lib/db/queries/connection";
 import { deepResearchJob } from "@/lib/db/schema";
@@ -93,7 +96,11 @@ export async function POST(request: Request) {
     });
   }
 
-  const tier = session.user.tier ?? "free";
+  const tierResult = await resolveEffectiveUserTier(session.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const tier = tierResult.tier;
   const policy = getTierDeepResearchPolicy(tier);
   if (!policy.allowedDepths.includes(parsed.data.depth)) {
     return errorResponse("access_denied", {

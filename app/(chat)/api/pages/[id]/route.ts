@@ -116,9 +116,7 @@ export async function PATCH(request: Request, { params }: Params) {
     if (!bodyResult.ok) {
       return bodyResult.response;
     }
-    const body = buildPatchSchema(auth.session.user.tier).parse(
-      bodyResult.data
-    );
+    const body = buildPatchSchema(auth.tier).parse(bodyResult.data);
     const editsContent =
       body.content !== undefined || body.title !== undefined || body.snapshot;
     const editsMeta =
@@ -131,13 +129,10 @@ export async function PATCH(request: Request, { params }: Params) {
     }
     if (
       body.customPrompt &&
-      customInstructionsLimitPayload(
-        auth.session.user.tier,
-        body.customPrompt.length
-      )
+      customInstructionsLimitPayload(auth.tier, body.customPrompt.length)
     ) {
       const payload = customInstructionsLimitPayload(
-        auth.session.user.tier,
+        auth.tier,
         body.customPrompt.length
       );
       if (payload) {

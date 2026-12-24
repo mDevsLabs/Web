@@ -73,7 +73,7 @@ export async function GET(request: Request) {
     ]);
 
     return Response.json({
-      limit: getTierPageLimit(auth.session.user.tier),
+      limit: getTierPageLimit(auth.tier),
       pages: rows.map((row) =>
         presentSummary(
           row,
@@ -117,8 +117,8 @@ export async function POST(request: Request) {
     }
     const body = createSchema.parse(bodyResult.data);
     const used = await countPagesByOwner(auth.ownerIds);
-    const limit = getTierPageLimit(auth.session.user.tier);
-    if (isPageQuotaExceeded(auth.session.user.tier, used)) {
+    const limit = getTierPageLimit(auth.tier);
+    if (isPageQuotaExceeded(auth.tier, used)) {
       return errorResponse("quota_exceeded", {
         details: { limit, used },
         message: pageQuotaMessage(limit ?? used),

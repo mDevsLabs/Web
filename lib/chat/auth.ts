@@ -129,12 +129,14 @@ export async function authenticateChatRequest(): Promise<{
  * que `authenticateChatRequest`, sans BotID pour les routes `requireUser()`).
  * Fail-closed si le forfait en base est invalide ou si la base est injoignable.
  */
-export async function resolveEffectiveUserTier(
-  maiUser: MaiUser
-): Promise<
+export async function resolveEffectiveUserTier(maiUser: {
+  email?: string | null;
+  id?: string | null;
+  tier?: string | null;
+}): Promise<
   { ok: true; tier: CanonicalTier } | { ok: false; response: Response }
 > {
-  const userId = maiUser.id || maiUser.email;
+  const userId = maiUser.id || maiUser.email || "";
   if (isDevPreviewEnabled() && isDevPreviewUserId(userId)) {
     return { ok: true, tier: parseCanonicalTier(maiUser.tier) ?? "max" };
   }

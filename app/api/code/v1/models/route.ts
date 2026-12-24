@@ -11,6 +11,7 @@ import { isHiddenBackingModelId } from "@/lib/ai/openrouter-models";
 import { MAI_BACKING_MODELS } from "@/lib/ai/providers";
 import { filterModelsForTier } from "@/lib/ai/registry/tiers";
 import { errorResponse, logError } from "@/lib/api/error-response";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 
 function isRoutableCodeModel(model: ChatModel): boolean {
@@ -33,12 +34,17 @@ export async function GET(request: Request) {
     return auth.response;
   }
 
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   try {
     const fetched = await fetchModelsForUser({
       apiKey: null,
       userId: auth.userId,
     });
-    const tierFiltered = filterModelsForTier(fetched, auth.user.tier).filter(
+    const tierFiltered = filterModelsForTier(fetched, tierResult.tier).filter(
       (model) => !isHiddenBackingModelId(model.id) && isRoutableCodeModel(model)
     );
     const ordered = sortModelsForDisplay(tierFiltered as any[]) as ChatModel[];

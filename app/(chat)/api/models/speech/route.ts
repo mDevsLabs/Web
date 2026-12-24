@@ -4,11 +4,20 @@ import { listSpeechModelsFromDb } from "@/lib/ai/catalog/media-models";
 import { ModelAccessError } from "@/lib/ai/openrouter-models";
 import { logError } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 
 export async function GET(_req: NextRequest) {
   try {
     const user = await getMaiUser();
-    const models = await listSpeechModelsFromDb(user?.tier);
+    let effectiveTier: string | undefined;
+    if (user) {
+      const tierResult = await resolveEffectiveUserTier(user);
+      if (!tierResult.ok) {
+        return tierResult.response;
+      }
+      effectiveTier = tierResult.tier;
+    }
+    const models = await listSpeechModelsFromDb(effectiveTier);
 
     return NextResponse.json(
       {

@@ -101,7 +101,7 @@ export async function GET() {
         id: auth.user.id ?? null,
         ...prefs,
         phone: auth.user.phone ?? null,
-        tier: auth.user.tier,
+        tier: bundle.aiUsage.tier,
         username: auth.user.username,
       },
       weekStart,

@@ -3,8 +3,10 @@ import { z } from "zod";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { approveBrowserLoginChallenge } from "@/lib/code/cli-session-service";
 import { getClientIp } from "@/lib/net/client-ip";
+import { getTierLimits } from "@/lib/plans/tier-limits";
 import { checkAuthRateLimit } from "@/lib/ratelimit";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 
@@ -58,8 +60,13 @@ export async function POST(request: Request) {
       });
     }
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const result = await approveBrowserLoginChallenge({
-      tier: auth.user.tier,
+      tier: getTierLimits(tierResult.tier).label,
       tokenVersion: auth.user.tokenVersion,
       userCode: parsed.data.userCode,
       userEmail: auth.user.email,

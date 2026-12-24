@@ -4,6 +4,7 @@ import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { modeleCoachEnregistrable } from "@/lib/quizzly/coach";
 import {
   enregistrerNomAffiche,
@@ -97,9 +98,13 @@ export async function PUT(request: Request) {
       if (parsed.data.modelId === null) {
         modelId = null;
       } else {
+        const tierResult = await resolveEffectiveUserTier(session.user);
+        if (!tierResult.ok) {
+          return tierResult.response;
+        }
         const catalogue = await fetchUserModels();
         const accepte = modeleCoachEnregistrable({
-          autorise: (id) => isModelAllowedForTier(id, session.user.tier),
+          autorise: (id) => isModelAllowedForTier(id, tierResult.tier),
           catalogueIds: catalogue.map((modele) => modele.id),
           modelId: parsed.data.modelId,
         });

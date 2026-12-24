@@ -52,6 +52,14 @@ vi.mock("@/lib/code/auth-bearer", () => ({
 
 vi.mock("@/lib/chat/auth", () => ({
   enforceChatRateLimit: mockEnforceChatRateLimit,
+  resolveEffectiveUserTier: vi.fn(async (user: { tier?: string | null }) => ({
+    ok: true as const,
+    tier: (user?.tier?.toLowerCase() || "free") as
+      | "free"
+      | "plus"
+      | "pro"
+      | "max",
+  })),
 }));
 
 vi.mock("@/lib/api/rate-limit", () => ({

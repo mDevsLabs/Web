@@ -22,7 +22,9 @@ import {
   resolveMaiSessionStrict,
   setMaiSessionToken,
 } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { getClientIp } from "@/lib/net/client-ip";
+import { getTierLimits } from "@/lib/plans/tier-limits";
 import { checkApiRateLimit } from "@/lib/ratelimit";
 import { billingProfileSchema } from "@/lib/site/pricing-checkout";
 
@@ -74,10 +76,14 @@ export async function GET(): Promise<Response> {
 
   const user = session.user;
   const userId = user.id || user.email;
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
   const stored = await readBillingProfileForUser(userId);
   return NextResponse.json({
     billingProfile: stored,
-    tier: user.tier || "Free",
+    tier: getTierLimits(tierResult.tier).label,
   });
 }
 
@@ -139,7 +145,11 @@ export async function POST(request: NextRequest): Promise<Response> {
 
   const user = session.user;
   const userId = user.id || user.email;
-  const previousTier = user.tier || "Free";
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const previousTier = getTierLimits(tierResult.tier).label;
   const body = parsed.data;
 
   const rateLimit = await checkApiRateLimit({

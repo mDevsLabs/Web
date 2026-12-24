@@ -5,7 +5,10 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import { buildCodeSkillsSnapshot } from "@/lib/code/skills";
 import { deleteSkill, setSkillEnabled } from "@/lib/db/queries";
@@ -47,8 +50,13 @@ export async function PATCH(
       return errorResponse("not_found", { message: "Skill introuvable." });
     }
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(
@@ -88,8 +96,13 @@ export async function DELETE(
       return errorResponse("not_found", { message: "Skill introuvable." });
     }
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(snapshot, {

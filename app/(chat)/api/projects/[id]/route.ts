@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   deleteProject,
   getProjectChats,
@@ -107,7 +108,11 @@ export async function PATCH(
       return bodyResult.response;
     }
     const body = bodyResult.data;
-    const parsed = buildPatchSchema(user.tier).parse(body);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildPatchSchema(tierResult.tier).parse(body);
 
     const updated = await updateProject({
       color: parsed.color ?? undefined,

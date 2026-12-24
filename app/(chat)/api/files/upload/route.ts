@@ -7,6 +7,7 @@ import { auth } from "@/app/(auth)/auth";
 import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { reserveCloudUploadQuota } from "@/lib/db/queries/storage";
 import { decideCloudUpload } from "@/lib/storage/cloud-upload-policy";
 import { extensionForMimeType } from "@/lib/vibe/server/api/backend/upload-policy";
@@ -189,12 +190,21 @@ export async function POST(request: Request) {
       decision.contentType
     )}`;
 
+    const tierResult = await resolveEffectiveUserTier({
+      email: session.user.email,
+      id: session.user.id,
+      tier: session.user.tier,
+    });
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     // La réservation porte la condition de borne dans l'UPDATE : deux envois
     // concurrents ne peuvent pas tous deux franchir le quota. Elle est libérée
     // sur tout échec et persistée uniquement si l'objet est bien enregistré.
     const reservation = await reserveCloudUploadQuota({
       bytes: file.size,
-      userTier: session.user.tier,
+      userTier: tierResult.tier,
       userId: session.user.id,
     });
     if (!reservation.ok) {

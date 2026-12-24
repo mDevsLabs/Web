@@ -22,7 +22,11 @@ import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
 import { ensureUsageIncluded } from "@/lib/ai/usage-accounting";
 import { readBoundedBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
-import { enforceChatRateLimit, reserveWeeklyTokenQuota } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  reserveWeeklyTokenQuota,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import {
   estimateTextTokens,
@@ -177,9 +181,15 @@ export async function POST(request: Request) {
   const effectiveCatalogEntry = userMatch ?? fullMatch!;
   const effectiveModelId = effectiveCatalogEntry.id;
 
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const effectiveTier = tierResult.tier;
+
   const allowedByTier =
     Boolean(userMatch) &&
-    isModelAllowedForTier(effectiveModelId, auth.user.tier, {
+    isModelAllowedForTier(effectiveModelId, effectiveTier, {
       fournisseur: effectiveCatalogEntry.fournisseur,
       isFree: effectiveCatalogEntry.isFree,
     });
@@ -202,7 +212,7 @@ export async function POST(request: Request) {
   const quotaReservation = await reserveWeeklyTokenQuota({
     reserveTokens: estimatedReserve,
     resetAt: auth.user.resetAt,
-    tier: auth.user.tier,
+    tier: effectiveTier,
     tokensUsedHint: auth.user.tokensUsed,
     userId: auth.userId,
   });

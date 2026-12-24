@@ -2,6 +2,7 @@ import { extractDocument } from "@/lib/agent/tools/internal/extract";
 import { readBoundedMultipart } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   createProjectFile,
   deleteProjectFile,
@@ -157,6 +158,11 @@ export async function POST(
     // buffer local, déjà borné par `MAX_FILE_SIZE`.
     const bytes = new Uint8Array(await file.arrayBuffer());
 
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     // Upload direct vers le stockage cloud mAI (Z1/S3 + Neon, compte du membre).
     const upload = await uploadUserCloudFile({
       bytes,
@@ -164,7 +170,7 @@ export async function POST(
       filename: file.name,
       maxFileBytes: MAX_FILE_SIZE,
       userId,
-      userTier: user.tier,
+      userTier: tierResult.tier,
     });
     if (!upload.ok) {
       return Response.json(upload.payload, {

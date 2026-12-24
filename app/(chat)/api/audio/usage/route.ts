@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   getUtcWeekStart,
   getWeeklySpeechUsage,
@@ -13,7 +14,11 @@ export async function GET() {
     return errorResponse("auth_required", { message: "Non authentifié." });
   }
 
-  const tier = user.tier ?? "Free";
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const tier = tierResult.tier;
   const weeklyLimit = getTierSpeechWeeklyLimit(tier);
   const nextMonday = new Date(getUtcWeekStart().getTime() + 7 * 86_400_000);
 

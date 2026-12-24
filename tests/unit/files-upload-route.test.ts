@@ -35,6 +35,12 @@ const {
 vi.mock("@/app/(auth)/auth", () => ({
   auth: async () => ({ user: { id: "utilisateur-test", tier: "Free" } }),
 }));
+vi.mock("@/lib/db/users", () => ({
+  getPersistedTier: async () => ({
+    ok: true as const,
+    tier: "free" as const,
+  }),
+}));
 vi.mock("@/lib/api/rate-limit", () => ({
   enforceApiRateLimit: vi.fn(async () => null),
 }));

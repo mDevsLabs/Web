@@ -54,6 +54,13 @@ vi.mock("@/lib/auth/require-user", () => ({
   }),
 }));
 
+vi.mock("@/lib/db/users", () => ({
+  getPersistedTier: async () => ({
+    ok: true as const,
+    tier: "free" as const,
+  }),
+}));
+
 vi.mock("@/lib/api/rate-limit", () => ({
   enforceApiRateLimit: async () => null,
 }));

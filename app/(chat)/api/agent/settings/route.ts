@@ -12,9 +12,9 @@ import { getAgentModelsForTier } from "@/lib/ai/registry";
 import { REASONING_LEVELS } from "@/lib/ai/registry/reasoning";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
-import { isPaidTier, normalizeTier } from "@/lib/auth/plan";
+import { isPaidTier } from "@/lib/auth/plan";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
-import { getPersistedTier } from "@/lib/db/users";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { getProjectAccess } from "@/lib/projects/access";
 
 const patchSchema = z.object({
@@ -63,14 +63,13 @@ export async function GET() {
   ]);
 
   const flags = getAgentFlags();
-  // Le forfait qui décide des capacités affichées est celui PERSISTÉ dans
-  // `users.tier`. Le lire depuis la session (JWT ou cache mémoire de 2 minutes)
-  // affichait les capacités de l'ancien forfait : un utilisateur venant de
-  // passer en Plus continuait de voir l'interface Free (et réciproquement).
-  const persistedTier = await getPersistedTier({ userId }).catch(() => null);
-  const tier = normalizeTier(
-    persistedTier?.ok ? persistedTier.tier : user.tier
-  );
+  // Résolution autoritative fail-closed depuis `users.tier` : jamais de repli
+  // sur le JWT en cas d'indisponibilité de la base.
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const tier = tierResult.tier;
 
   return Response.json(
     {
@@ -121,10 +120,11 @@ export async function PATCH(request: Request) {
     }
     const patch = patchSchema.parse(bodyResult.data);
     const models = await fetchUserModels();
-    const persistedTier = await getPersistedTier({ userId });
-    const tier = normalizeTier(
-      persistedTier.ok ? persistedTier.tier : session.user.tier
-    );
+    const tierResult = await resolveEffectiveUserTier(session.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const tier = tierResult.tier;
     if (patch.defaultModel) {
       const model = models.find(
         (candidate) => candidate.id === patch.defaultModel

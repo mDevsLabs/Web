@@ -28,7 +28,7 @@ export async function GET(_request: Request, { params }: Params) {
     const prefs = await getUserPreferences(auth.userId);
     const memoryBlock = await memoryBlockForPage({
       projectId: access.page.projectId ?? null,
-      tier: auth.session.user.tier,
+      tier: auth.tier,
       userId: auth.userId,
     });
     return Response.json({

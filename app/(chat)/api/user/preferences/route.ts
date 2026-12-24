@@ -10,6 +10,7 @@ import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { APP_KEYS } from "@/lib/apps/catalog";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { CREATION_MODES } from "@/lib/creation/mode";
 import { getUserPreferences, upsertUserPreferences } from "@/lib/db/queries";
 import { ChatbotError } from "@/lib/errors";
@@ -171,13 +172,21 @@ export async function POST(request: Request) {
       return bodyResult.response;
     }
     const body = bodyResult.data;
-    const parsed = buildSchema(user.tier).safeParse(body);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const effectiveTier = tierResult.tier;
+    const parsed = buildSchema(effectiveTier).safeParse(body);
     if (!parsed.success) {
       // Un dépassement de longueur mérite un message de forfait, pas une
       // liste de champs invalides : on le distingue avant le repli Zod.
       const raw = (body as { customInstructions?: unknown }).customInstructions;
       if (typeof raw === "string") {
-        const payload = customInstructionsLimitPayload(user.tier, raw.length);
+        const payload = customInstructionsLimitPayload(
+          effectiveTier,
+          raw.length
+        );
         if (payload) {
           return errorResponse("invalid_request", payload);
         }

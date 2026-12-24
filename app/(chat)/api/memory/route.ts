@@ -2,6 +2,7 @@ import { z } from "zod";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { memoryLimitForTier } from "@/lib/auth/plan";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { MEMORY_CONTENT_MAX_LENGTH } from "@/lib/constants";
 import {
   createMemoryWithinLimit,
@@ -79,6 +80,11 @@ export async function GET(request: Request) {
     return new ChatbotError("unauthorized:chat").toResponse();
   }
   const { user, userId } = session;
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+  const effectiveTier = tierResult.tier;
   try {
     const { searchParams } = new URL(request.url);
     const agentId = searchParams.get("agentId");
@@ -86,7 +92,7 @@ export async function GET(request: Request) {
     if (searchParams.get("scope") === "all") {
       const memories = await getUserMemoriesWithScope({ userId });
       return Response.json({
-        limit: memoryLimitForTier(user.tier),
+        limit: memoryLimitForTier(effectiveTier),
         memories,
       });
     }
@@ -107,7 +113,7 @@ export async function GET(request: Request) {
           })
         : await getGlobalMemories({ userId });
     return Response.json({
-      limit: memoryLimitForTier(user.tier),
+      limit: memoryLimitForTier(effectiveTier),
       memories,
     });
   } catch (e) {
@@ -150,7 +156,11 @@ export async function POST(request: Request) {
     if (!scope) {
       return new ChatbotError("not_found:database").toResponse();
     }
-    const limit = memoryLimitForTier(user.tier);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const limit = memoryLimitForTier(tierResult.tier);
     // Comptage et insertion ATOMIQUES (verrou consultatif par portée) : deux
     // créations concurrentes avec une seule place ne peuvent plus la dépasser.
     const outcome = await createMemoryWithinLimit({

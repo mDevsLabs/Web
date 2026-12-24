@@ -50,7 +50,7 @@ export async function GET() {
   // sans avoir à refaire un appel de résolution de forfait.
   return Response.json({
     agents,
-    limit: getTierAgentLimit(user.tier),
+    limit: getTierAgentLimit(guard.tier),
   });
 }
 
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   // Quota d'agents : Free 8 / Plus 15 / Pro 25 / Max illimité (null = pas de contrôle).
   // Le comptage et l'insertion sont ATOMIQUES : deux créations concurrentes
   // avec une seule place restante ne peuvent pas la dépasser.
-  const agentLimit = getTierAgentLimit(user.tier);
+  const agentLimit = getTierAgentLimit(guard.tier);
 
   try {
     const bodyResult = await readBoundedJsonBody(

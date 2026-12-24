@@ -9,11 +9,10 @@ import {
 import { relaySignedDeviceRequest } from "@/lib/code/remote-relay";
 
 /**
- * Exécuteur distant sur appareil CLI (RUN-2, RUN-3, RUN-4).
+ * Exécuteur distant sur appareil CLI.
  *
- * Implémente le même contrat `AgentExecutor` que l'exécuteur Cloud : aucun
- * fork de logique métier ; les actions sont relayées vers le serveur headless
- * local de l'appareil via OpenTunnel signé (SEC-2 / SEC-4).
+ * Implémente le même contrat `AgentExecutor` que l'exécuteur Cloud : les
+ * actions sont relayées vers le serveur local de l'appareil via tunnel signé.
  */
 export const remoteDeviceExecutor: AgentExecutor = {
   capabilities: DEVICE_EXECUTOR_CAPABILITIES,
@@ -29,17 +28,24 @@ export const remoteDeviceExecutor: AgentExecutor = {
     }
 
     const res = await relaySignedDeviceRequest<{
-      runId?: string;
-      queuedPosition?: number;
+      modelId?: string | null;
       parallelSameFolderWarning?: boolean;
+      queuedPosition?: number;
+      reasoningLevel?: string | null;
+      runId?: string;
     }>({
       auditAction: `remote.run.start.${input.mode}`,
       body: {
         chatId: input.chatId,
+        ...(input.command ? { command: input.command } : {}),
         directory: input.directory,
         // Le mode est transmis explicitement et vérifié côté appareil (Plan lecture seule).
         mode: input.mode,
+        ...(input.modelId ? { modelId: input.modelId } : {}),
         prompt: input.prompt,
+        ...(input.reasoningLevel
+          ? { reasoningLevel: input.reasoningLevel }
+          : {}),
       },
       chatId: input.chatId,
       deviceId: input.deviceId,
@@ -58,9 +64,11 @@ export const remoteDeviceExecutor: AgentExecutor = {
     }
 
     return {
+      modelId: res.data.modelId ?? input.modelId ?? null,
       ok: true,
       parallelSameFolderWarning: Boolean(res.data.parallelSameFolderWarning),
       queuedPosition: res.data.queuedPosition ?? 0,
+      reasoningLevel: res.data.reasoningLevel ?? input.reasoningLevel ?? null,
       runId: res.data.runId,
     };
   },
@@ -84,6 +92,8 @@ export const remoteDeviceExecutor: AgentExecutor = {
       conflictFiles?: string[];
       ok?: boolean;
       message?: string;
+      modelId?: string | null;
+      reasoningLevel?: string | null;
     }>({
       auditAction: `remote.run.${params.action.type}`,
       body: {
@@ -114,3 +124,63 @@ export const remoteDeviceExecutor: AgentExecutor = {
     };
   },
 };
+
+export async function fetchRemoteRunSnapshot(params: {
+  userId: string;
+  deviceId: string;
+  chatId: string;
+  runId: string;
+}) {
+  return relaySignedDeviceRequest<{
+    ok: boolean;
+    run?: Record<string, unknown>;
+  }>({
+    auditAction: "remote.run.state",
+    chatId: params.chatId,
+    deviceId: params.deviceId,
+    method: "GET",
+    path: `/api/remote/runs/${encodeURIComponent(params.runId)}/state`,
+    runId: params.runId,
+    timeoutMs: 12_000,
+    userId: params.userId,
+  });
+}
+
+export async function fetchActiveRemoteRunForChat(params: {
+  userId: string;
+  deviceId: string;
+  chatId: string;
+}) {
+  return relaySignedDeviceRequest<{
+    ok: boolean;
+    run?: Record<string, unknown> | null;
+  }>({
+    auditAction: "remote.chat.active",
+    chatId: params.chatId,
+    deviceId: params.deviceId,
+    method: "GET",
+    path: `/api/remote/chats/${encodeURIComponent(params.chatId)}/active`,
+    timeoutMs: 12_000,
+    userId: params.userId,
+  });
+}
+
+export async function fetchRemoteDeviceCommands(params: {
+  userId: string;
+  deviceId: string;
+  directory: string;
+}) {
+  const path = `/api/remote/commands?directory=${encodeURIComponent(params.directory)}`;
+  return relaySignedDeviceRequest<{
+    ok: boolean;
+    commands?: Array<{ name: string; description: string }>;
+  }>({
+    auditAction: "remote.commands.list",
+    deviceId: params.deviceId,
+    method: "GET",
+    path,
+    targetDirectory: params.directory,
+    timeoutMs: 12_000,
+    userId: params.userId,
+  });
+}

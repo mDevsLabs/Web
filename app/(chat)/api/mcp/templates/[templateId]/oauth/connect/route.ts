@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { tierMeetsMinimum } from "@/lib/auth/plan";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { isProductionEnvironment } from "@/lib/constants";
 import { getUserMcpPrefs } from "@/lib/db/queries";
 import { isEncryptionConfigured } from "@/lib/mcp/encryption";
@@ -69,7 +70,12 @@ export async function GET(
     });
   }
 
-  if (!tierMeetsMinimum(auth.user.tier, template.minTier)) {
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
+  if (!tierMeetsMinimum(tierResult.tier, template.minTier)) {
     return errorResponse("plan_required", {
       message: `Ce modèle nécessite le forfait ${template.minTier}.`,
     });

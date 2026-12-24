@@ -7,6 +7,7 @@ import {
 } from "@/lib/api/error-response";
 import { enforceApiRateLimit } from "@/lib/api/rate-limit";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { getConnectorIndexAdapter } from "@/lib/connectors/index/adapters";
 import { runConnectorSyncForUser } from "@/lib/connectors/index/sync-runner";
 import { getConnectorDefinition } from "@/lib/connectors/registry";
@@ -68,6 +69,11 @@ export async function POST(request: Request) {
     });
   }
 
+  const tierResult = await resolveEffectiveUserTier(session.user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   try {
     const services = parsed.data.service
       ? [parsed.data.service]
@@ -79,7 +85,7 @@ export async function POST(request: Request) {
           adapter,
           force: parsed.data.force ?? true,
           service: svc,
-          tier: session.user.tier,
+          tier: tierResult.tier,
           userId: session.userId,
         })
       );

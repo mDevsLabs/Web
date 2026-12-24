@@ -7,12 +7,15 @@ import { dbReady } from "@/lib/db/queries/connection";
 import { chat } from "@/lib/db/schema";
 
 export const maxDuration = 60;
+// Rotation préventive avant le délai maximal HTTP afin de permettre une
+// reconnexion transparente côté navigateur avec `Last-Event-ID`.
+const STREAM_ROTATE_MS = 52_000;
 
 /**
- * GET /api/code/remote/runs/[id]/stream?chatId=...
- * Proxy SSE quasi direct (CLI-D10 / SEC-4) : relaie les événements de
- * l'appareil via OpenTunnel sans jamais exposer l'URL du tunnel au navigateur.
- * Supporte `Last-Event-ID` pour reprise après fermeture d'onglet.
+ * GET /api/code/remote/runs/[id]/stream?chatId=...&lastEventId=...
+ * Proxy SSE quasi direct : relaie les événements de l'appareil sans jamais
+ * exposer l'URL du tunnel au navigateur. Supporte `Last-Event-ID` (en-tête
+ * ou paramètre de requête) pour reprise sans perte.
  */
 export async function GET(
   request: Request,
@@ -35,6 +38,11 @@ export async function GET(
   const { id: runId } = await context.params;
   const { searchParams } = new URL(request.url);
   const chatId = searchParams.get("chatId")?.trim();
+  const lastEventId =
+    request.headers.get("last-event-id") ??
+    searchParams.get("lastEventId")?.trim() ??
+    null;
+
   if (!chatId) {
     return errorResponse("invalid_request", {
       message: "Paramètre `chatId` requis.",
@@ -56,15 +64,20 @@ export async function GET(
       });
     }
 
+    const upstreamController = new AbortController();
+    const onAbort = () => upstreamController.abort();
+    request.signal.addEventListener("abort", onAbort, { once: true });
+
     const opened = await openSignedDeviceEventStream({
       deviceId: conv.executionDeviceId,
-      lastEventId: request.headers.get("last-event-id"),
+      lastEventId,
       runId,
-      signal: request.signal,
+      signal: upstreamController.signal,
       userId: auth.userId,
     });
 
     if (!opened.ok) {
+      request.signal.removeEventListener("abort", onAbort);
       return errorResponse("service_unavailable", {
         details: { code: opened.code },
         message: opened.message,
@@ -74,6 +87,7 @@ export async function GET(
 
     const encoder = new TextEncoder();
     const upstreamReader = opened.upstream.body?.getReader();
+    let rotated = false;
 
     const stream = new ReadableStream({
       async start(controller) {
@@ -84,8 +98,23 @@ export async function GET(
             )
           );
           controller.close();
+          request.signal.removeEventListener("abort", onAbort);
           return;
         }
+        const rotateTimer = setTimeout(() => {
+          rotated = true;
+          try {
+            controller.enqueue(
+              encoder.encode(
+                `event: stream_rotate\ndata: ${JSON.stringify({ reason: "window_refresh" })}\n\n`
+              )
+            );
+          } catch {
+            // Flux déjà fermé.
+          }
+          upstreamController.abort();
+        }, STREAM_ROTATE_MS);
+
         try {
           while (true) {
             const { done, value } = await upstreamReader.read();
@@ -93,17 +122,25 @@ export async function GET(
             if (value) controller.enqueue(value);
           }
         } catch {
-          // RUN-3 : échec honnête si l'appareil disparaît en cours de run.
-          controller.enqueue(
-            encoder.encode(
-              `event: device_disconnected\ndata: ${JSON.stringify({ message: "L'appareil a perdu la connexion en cours de run. L'état partiel est conservé." })}\n\n`
-            )
-          );
+          if (!rotated && !request.signal.aborted) {
+            controller.enqueue(
+              encoder.encode(
+                `event: device_disconnected\ndata: ${JSON.stringify({ message: "Connexion interrompue avec l'appareil : reconnexion en cours." })}\n\n`
+              )
+            );
+          }
         } finally {
-          controller.close();
+          clearTimeout(rotateTimer);
+          request.signal.removeEventListener("abort", onAbort);
+          try {
+            controller.close();
+          } catch {
+            // Flux déjà fermé.
+          }
         }
       },
       cancel() {
+        upstreamController.abort();
         upstreamReader?.cancel().catch(() => undefined);
       },
     });

@@ -77,6 +77,13 @@ vi.mock("swr", () => ({
   mutate: mutateMock,
 }));
 
+vi.mock("@/lib/db/users", () => ({
+  getPersistedTier: async () => ({
+    ok: true as const,
+    tier: "plus" as const,
+  }),
+}));
+
 vi.mock("@/lib/auth/session", () => ({
   getMaiSessionToken: getMaiSessionTokenMock,
   getMaiUser: getMaiUserMock,

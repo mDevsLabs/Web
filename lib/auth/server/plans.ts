@@ -674,3 +674,46 @@ export async function downgradeUserToFree(params: {
     user: updatedUser,
   });
 }
+
+/**
+ * R-08c : Point de mutation unique pour tout changement de forfait initié par
+ * un administrateur. Garantit la synchronisation `mprojects_api_keys.plan`,
+ * l'invalidation du cache de forfait (local + Redis), le gel/dégel May et
+ * l'incrément atomique de `token_version`.
+ */
+export async function applyAdminTierChange(params: {
+  email?: string;
+  tier: PlanTierLabel;
+  userId: string;
+}): Promise<AuthActionResult> {
+  await dbReady();
+  const sql = getRawClient();
+  if (!sql) {
+    return {
+      code: "service_unavailable",
+      error: "Service momentanément indisponible.",
+      success: false,
+    };
+  }
+
+  const updatedUser = await updateUserTierRow(sql, {
+    email: params.email,
+    tier: params.tier,
+    userId: params.userId,
+  });
+
+  if (!updatedUser) {
+    return {
+      code: "user_not_found",
+      error: "Compte utilisateur introuvable.",
+      success: false,
+    };
+  }
+
+  return finalizeTierChange({
+    notifyUpgradeEmail: false,
+    sql,
+    tier: params.tier,
+    user: updatedUser,
+  });
+}

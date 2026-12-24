@@ -16,6 +16,7 @@ import {
 } from "@/lib/audio/openrouter-speech-fallback";
 import { requireUser } from "@/lib/auth/require-user";
 import { getMaiSessionToken } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   estimateSpeechTokens,
   recordSpeechGeneration,
@@ -141,7 +142,11 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const tier = user.tier || "Free";
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const tier = tierResult.tier;
     const resolved = await resolveSpeechModelForRequest({
       allowLegacyFallback: true,
       requestedFormat,

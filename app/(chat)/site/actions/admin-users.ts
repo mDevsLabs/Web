@@ -5,7 +5,7 @@ import bcrypt from "bcryptjs";
 import { bumpAccountTokenVersion } from "@/lib/auth/account-state";
 import { isAdminUser } from "@/lib/auth/admin-policy";
 import { BCRYPT_ROUNDS } from "@/lib/auth/password-hashing";
-import { invalidatePersistedTierAsync } from "@/lib/db/users";
+import { applyAdminTierChange } from "@/lib/auth/server/plans";
 import {
   renderAccountSecurityAlertEmailHtml,
   renderAccountUpdateEmailHtml,
@@ -295,11 +295,21 @@ export async function updateUserByAdmin(
 
   // Application en base de données
   if (targetTier) {
-    await sql`UPDATE users SET tier = ${targetTier} WHERE id = ${user.id};`;
-    // F-07 : invalider le cache de forfait local + Redis et incrémenter
-    // `token_version` afin qu'une rétrogradation prenne effet immédiatement.
-    await invalidatePersistedTierAsync(String(user.id));
-    await bumpAccountTokenVersion(String(user.id));
+    // R-08c : toute mutation de `users.tier` passe par `lib/auth/server/plans.ts`
+    // (mise à jour `mprojects_api_keys.plan`, invalidation cache local + Redis,
+    // gel/dégel May et incrément `token_version`).
+    const tierOutcome = await applyAdminTierChange({
+      email: user.email,
+      tier: targetTier,
+      userId: String(user.id),
+    });
+    if (!tierOutcome.success) {
+      return {
+        changes: [],
+        error: tierOutcome.error || "Impossible de mettre à jour le forfait.",
+        success: false,
+      };
+    }
   }
 
   if (targetUsername) {

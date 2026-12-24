@@ -5,7 +5,10 @@ import {
   logError,
   zodIssuesMessage,
 } from "@/lib/api/error-response";
-import { enforceChatRateLimit } from "@/lib/chat/auth";
+import {
+  enforceChatRateLimit,
+  resolveEffectiveUserTier,
+} from "@/lib/chat/auth";
 import { requireCodeBearerUser } from "@/lib/code/auth-bearer";
 import {
   buildCodeSkillsSnapshot,
@@ -50,10 +53,15 @@ export async function PATCH(
     const json = bodyResult.data;
     const parsed = patchSkillSchema.parse(json);
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const updated = await toggleCodeSkillTemplate({
       id,
       isEnabled: parsed.isEnabled,
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     if (!updated.ok) {
@@ -61,7 +69,7 @@ export async function PATCH(
     }
 
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(
@@ -115,8 +123,13 @@ export async function DELETE(
       return errorResponse(removed.code, { message: removed.message });
     }
 
+    const tierResult = await resolveEffectiveUserTier(auth.user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+
     const snapshot = await buildCodeSkillsSnapshot({
-      tier: auth.user.tier,
+      tier: tierResult.tier,
       userId: auth.userId,
     });
     return Response.json(snapshot, {

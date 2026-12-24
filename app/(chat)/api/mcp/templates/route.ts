@@ -2,6 +2,7 @@ import { z } from "zod";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse } from "@/lib/api/error-response";
 import { getMaiUser } from "@/lib/auth/session";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { toMcpServerDto } from "@/lib/mcp/dto";
 import { MCP_TEMPLATE_LIST } from "@/lib/mcp-templates/catalog";
 import { installMcpTemplate } from "@/lib/mcp-templates/install";
@@ -74,9 +75,14 @@ export async function POST(request: Request) {
     });
   }
 
+  const tierResult = await resolveEffectiveUserTier(user);
+  if (!tierResult.ok) {
+    return tierResult.response;
+  }
+
   const result = await installMcpTemplate({
     templateId: parsed.data.templateId,
-    tier: user.tier,
+    tier: tierResult.tier,
     userId,
   });
 

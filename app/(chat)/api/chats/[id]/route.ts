@@ -2,6 +2,7 @@ import { z } from "zod";
 import { chatOwnerMatches } from "@/lib/agent/channel";
 import { readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { getChatLockState, isChatUnlockedForUser } from "@/lib/chat/security";
 import {
   deleteChatById,
@@ -158,7 +159,11 @@ export async function PATCH(
       return bodyResult.response;
     }
     const body = bodyResult.data;
-    const parsed = buildPatchSchema(user.tier).parse(body);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildPatchSchema(tierResult.tier).parse(body);
 
     // Retirer le PIN en repassant la conversation en privé est une mutation
     // protégée : sans cookie de déverrouillage, un navigateur laissé ouvert

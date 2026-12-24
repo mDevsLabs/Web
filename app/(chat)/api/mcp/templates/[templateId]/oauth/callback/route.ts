@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { tierMeetsMinimum } from "@/lib/auth/plan";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   createMcpServer,
   getMcpServerByTemplateId,
@@ -124,7 +125,16 @@ export async function GET(
     });
   }
 
-  if (!tierMeetsMinimum(auth.user.tier, template.minTier)) {
+  const tierResult = await resolveEffectiveUserTier(auth.user);
+  if (!tierResult.ok) {
+    return failRedirect(
+      request,
+      `/tools/mcp/${template.id}`,
+      "Impossible de vérifier votre forfait pour le moment."
+    );
+  }
+
+  if (!tierMeetsMinimum(tierResult.tier, template.minTier)) {
     return failRedirect(
       request,
       `/tools/mcp/${template.id}`,

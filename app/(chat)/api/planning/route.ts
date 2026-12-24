@@ -4,6 +4,7 @@ import { DEFAULT_CHAT_MODEL } from "@/lib/ai/models";
 import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import { planifierReveil } from "@/lib/cron/schedule";
 import { observeWakeScheduleResult } from "@/lib/cron/wake-observer";
 import {
@@ -95,7 +96,11 @@ export async function POST(request: Request) {
       return bodyResult.response;
     }
     const json = bodyResult.data;
-    const parsed = buildCreateSchema(user.tier).parse(json);
+    const tierResult = await resolveEffectiveUserTier(user);
+    if (!tierResult.ok) {
+      return tierResult.response;
+    }
+    const parsed = buildCreateSchema(tierResult.tier).parse(json);
 
     if (parsed.chatId) {
       const access = await requireOwnedPlanningChat({

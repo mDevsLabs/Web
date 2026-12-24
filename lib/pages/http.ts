@@ -3,6 +3,7 @@ import "server-only";
 import { z } from "zod";
 import { errorResponse, zodIssuesMessage } from "@/lib/api/error-response";
 import { requireUser } from "@/lib/auth/require-user";
+import { resolveEffectiveUserTier } from "@/lib/chat/auth";
 import {
   PageContentTooLong,
   PageRevisionConflict,
@@ -15,10 +16,15 @@ export async function requirePageSession() {
   if (!session) {
     return { error: errorResponse("auth_required") } as const;
   }
+  const tierResult = await resolveEffectiveUserTier(session.user);
+  if (!tierResult.ok) {
+    return { error: tierResult.response } as const;
+  }
   return {
     email: session.user.email,
     ownerIds: pageOwnerIds(session.userId, session.user.email),
     session,
+    tier: tierResult.tier,
     userId: session.userId,
   } as const;
 }
