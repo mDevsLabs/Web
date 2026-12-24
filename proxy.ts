@@ -222,9 +222,7 @@ export async function proxy(request: NextRequest) {
   // Bypass limité aux assets réellement statiques, identifiés par leur
   // RÉPERTOIRE de publication — jamais par l'extension du chemin. L'ancienne
   // règle exemptait tout chemin hors `/api/` finissant par `.png` : une route
-  // dynamique comme `/chat/mon-id.png` traversait le proxy sans session. Les
-  // artefacts Blackline restent exemptés : ce sont des fichiers servis avec un
-  // cache long, qu'une expiration de cookie rendrait inutilisables.
+  // dynamique comme `/chat/mon-id.png` traversait le proxy sans session.
   const isStaticRoute =
     estCheminStatiquePublic(pathname) || pathname === "/api/app-version";
 
@@ -309,6 +307,6 @@ export const config = {
     // Aucune exemption par EXTENSION : une route applicative nommée
     // `/chat/mon-id.png` doit traverser le proxy comme n'importe quelle page
     // privée. Seuls les répertoires d'assets déclarés sont exclus.
-    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|may\\.png|download\\.png|manifest\\.webmanifest|sw\\.js|theme-init\\.js|preview\\.mp4|coder/logo\\.png|vibe/logo\\.png|site/(?:[^/]+\\.(?:ico|png|jpg|JPG|jpeg|webp|svg)|(?:blackworld|devices|mai-[^/]+|news|sounds)/)|quizzly/[^/]+\\.(?:gif|webp)$|sitemap\\.xml|robots\\.txt|models/|blackline/|images/|icons/|plugins/|voice/|workers/|demo-assets/|may/avatar-(?:32|64|192|512)\\.(?:png|webp)$|may/may-(?:contente|coucou|idee|pc|recherche)\\.gif$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon\\.png|logo\\.png|may\\.png|download\\.png|manifest\\.webmanifest|sw\\.js|theme-init\\.js|preview\\.mp4|coder/logo\\.png|vibe/logo\\.png|site/(?:[^/]+\\.(?:ico|png|jpg|JPG|jpeg|webp|svg)|(?:devices|mai-[^/]+|news|sounds)/)|quizzly/[^/]+\\.(?:gif|webp)$|sitemap\\.xml|robots\\.txt|models/|images/|icons/|plugins/|voice/|workers/|demo-assets/|may/avatar-(?:32|64|192|512)\\.(?:png|webp)$|may/may-(?:contente|coucou|idee|pc|recherche)\\.gif$).*)",
   ],
 };

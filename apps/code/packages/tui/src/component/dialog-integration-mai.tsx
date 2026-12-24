@@ -689,7 +689,7 @@ export function DialogMaiAccount(props: {
       footer={
         statusError() || usageError() ? (
           <text fg={dialogTheme.text.feedback.error.base} wrapMode="word">
-            ⚠ {statusError() ?? usageError()}
+            [!] {statusError() ?? usageError()}
           </text>
         ) : undefined
       }

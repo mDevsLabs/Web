@@ -19,12 +19,12 @@ des builds mobiles en CI.
   urgentes continuent de fonctionner via Web Push (`VAPID_*`) et la cloche
   in-app.
 
-## 2. Secrets serveur (Vercel / Production)
+## 2. Secrets serveur (Production)
 
 ### Apple APNs (HTTP/2 JWT ES256)
 1. Créer une clé APNs (`.p8`) dans Apple Developer Portal (`Certificates, Identifiers & Profiles -> Keys`).
 2. Activer la capacité **Push Notifications** sur l'App ID `app.mai.officiel.mobile`.
-3. Renseigner dans Vercel :
+3. Renseigner dans les variables d'environnement de production :
    - `APNS_KEY_ID` : identifiant à 10 caractères de la clé `.p8`
    - `APNS_TEAM_ID` : Team ID Apple Developer
    - `APNS_BUNDLE_ID` : `app.mai.officiel.mobile`
@@ -34,7 +34,7 @@ des builds mobiles en CI.
 ### Firebase Cloud Messaging (FCM HTTP v1)
 1. Créer une app Android `app.mai.officiel.mobile` dans Firebase Console et télécharger `google-services.json`.
 2. Générer une clé privée de compte de service (`Project Settings -> Service Accounts`).
-3. Renseigner dans Vercel :
+3. Renseigner dans les variables d'environnement de production :
    - `FCM_PROJECT_ID`
    - `FCM_CLIENT_EMAIL`
    - `FCM_PRIVATE_KEY` (retours à la ligne échappés `\n`)

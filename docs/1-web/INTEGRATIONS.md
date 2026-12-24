@@ -10,12 +10,13 @@ modifie **les données du compte de l'utilisateur**, avec son jeton.
 
 Les connecteurs officiels sont déclarés dans `lib/connectors/registry.ts` et `lib/integrations/providers.ts` :
 
-- **OAuth 2.0 (+ PKCE)** : Google, Canva, Notion, Cloudflare, Discord, Supabase.
+- **OAuth 2.0 (+ PKCE)** : Google, Notion, Discord, Supabase, Todoist, Linear, Hugging Face.
 - **Intégration Marketplace Vercel** : `VERCEL_OAUTH_CLIENT_ID`, `VERCEL_OAUTH_CLIENT_SECRET`, `VERCEL_OAUTH_SLUG` (`https://vercel.com/integrations/<slug>/new` + échange `POST /v2/oauth/access_token`).
 - **GitHub App + repli jeton personnel (PAT)** : GitHub.
-- **Repli jeton personnel** : Notion, Vercel, Discord, Cloudflare, Supabase et les autres connecteurs à jeton (`lib/integrations/token-catalog.ts`).
+- **Jeton personnel uniquement** : Cloudflare et les autres connecteurs à jeton (`lib/integrations/token-catalog.ts`).
+- **Repli jeton personnel** : Notion, Vercel, Discord, Supabase, Todoist, Linear et Hugging Face.
 
-Les retours OAuth utilisent l'URL canonique définie par `MAI_OAUTH_REDIRECT_BASE_URL` en production. En environnement Preview (`VERCEL_ENV=preview`), les origines déclarées par `VERCEL_URL`, `VERCEL_BRANCH_URL` ou `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` (liste d'origines `https://` séparées par des virgules) sont acceptées dynamiquement afin que le cookie de double soumission et le callback partagent la même origine : il faut déclarer l'URI de callback correspondante (de préférence celle de branche, stable d'un déploiement à l'autre) dans Google Cloud Console. Si une variable OAuth est absente, le bouton OAuth reste visible (désactivé avec une note explicative) et le repli par jeton reste disponible lorsque le connecteur l'accepte.
+Les retours OAuth utilisent l'URL canonique définie par `MAI_OAUTH_REDIRECT_BASE_URL` en production. En environnement de prévisualisation, les origines explicitement déclarées dans `MAI_OAUTH_PREVIEW_ALLOWED_ORIGINS` (liste d'origines `https://` séparées par des virgules) sont acceptées dynamiquement afin que le cookie de double soumission et le callback partagent la même origine : il faut déclarer l'URI de callback correspondante dans la console du fournisseur. Si une variable OAuth est absente, le bouton OAuth reste visible (désactivé avec une note explicative) et le repli par jeton reste disponible lorsque le connecteur l'accepte.
 
 ---
 
@@ -260,7 +261,7 @@ personnels ne peuvent être chiffrés, et la connexion est refusée avec la rais
 
 Deux conséquences à connaître avant un déploiement :
 
-- **Poser la variable dans le MÊME environnement Vercel que l'application
+- **Poser la variable dans le MÊME environnement d'exécution que l'application
   Next.** L'échec ne se produit qu'à la connexion, pas au démarrage.
 - **Changer la clé rend les jetons existants illisibles.** Les lignes
   `IntegrationConnection` survivent (l'interface affiche encore « Connecté »),

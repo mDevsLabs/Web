@@ -1,9 +1,5 @@
 import { stdin as input, stdout as output } from "node:process";
 import * as readline from "node:readline/promises";
-import {
-  runBlackworldShopManager,
-  runShopHubManager,
-} from "./admin-blackworld.ts";
 import { openAdminHtml } from "./admin-browser.ts";
 import { runCodeApiManager } from "./admin-code-api.ts";
 import {
@@ -338,7 +334,7 @@ async function dispatchWithRl(
       await waitEnter(rl);
       break;
     case "13":
-      await runShopHubManager(rl);
+      await runQuizzlyShopManager(rl);
       await waitEnter(rl);
       break;
     case "14":
@@ -351,10 +347,6 @@ async function dispatchWithRl(
       break;
     case "16":
       await openAdminHtml();
-      break;
-    case "17":
-      await runBlackworldShopManager(rl);
-      await waitEnter(rl);
       break;
     case "18":
       await runVersionManager(rl);
@@ -550,7 +542,7 @@ if (
 ) {
   runAdminCli().catch((err) => {
     console.error(
-      tui.err(`✖ ${err instanceof Error ? err.message : String(err)}`)
+      tui.err(`[ERREUR] ${err instanceof Error ? err.message : String(err)}`)
     );
     process.exit(1);
   });

@@ -16,7 +16,7 @@ Le centre d'assistance (/support) centralise la base de connaissances, le statut
 3. Décrivez précisément :
    - Les étapes exactes de reproduction ;
    - Le comportement attendu vs le comportement observé ;
-   - L'application concernée (Web, Desktop, CLI, Vibe, Quizzly, BlackWorld) et sa version.
+   - L'application concernée (Web, Desktop, CLI, Vibe, Quizzly) et sa version.
 4. Suivez l'avancement des réponses depuis **Mes tickets** (`/support/tickets`).
 
 ### Pièces jointes acceptées

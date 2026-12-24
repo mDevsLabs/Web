@@ -246,7 +246,7 @@ export async function POST(req: NextRequest) {
         await sql`DELETE FROM support_ticket_attachments WHERE id = ${reservedId}::uuid AND file_key = ${reservationKey}`;
       } catch (cleanupErr) {
         console.error(
-          "Failed to release support upload reservation",
+          "Échec de la libération de la réservation d'envoi support",
           cleanupErr
         );
       }

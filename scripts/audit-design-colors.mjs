@@ -23,7 +23,6 @@ export const AUDIT_ROOT_DIRS = ["app", "components", "lib", "hooks"];
 export const EXCLUDED_DIR_NAMES = new Set([
   "vibe",
   "site",
-  "blackline",
   "quizzly",
   "ui",
   "ai-elements",

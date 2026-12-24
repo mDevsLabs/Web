@@ -104,7 +104,7 @@ export async function GET(request: Request) {
   if (doc.kind !== "text") {
     return new ChatbotError(
       "bad_request:api",
-      "DOCX export is only available for text artifacts."
+      "L'export DOCX est uniquement disponible pour les documents textuels."
     ).toResponse();
   }
 

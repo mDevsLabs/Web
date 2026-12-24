@@ -245,7 +245,7 @@ export async function openAdminHtml(): Promise<void> {
   const url = `http://127.0.0.1:${port}/`;
 
   console.log(
-    `\n${tui.ok("✔")} Panneau Admin HTML ouvert sur ${tui.bold(url)}`
+    `\n${tui.ok("[OK] ")} Panneau Admin HTML ouvert sur ${tui.bold(url)}`
   );
   console.log(
     tui.dim(

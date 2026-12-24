@@ -6,33 +6,31 @@
  * POURQUOI CE MODULE EXISTE
  *
  * L'hôte mAI fait tourner plusieurs applications dans la même page : le
- * chat, le Site, Vibe, Blackline. Elles ne sont pas mountées ensemble —
+ * chat, le Site, Vibe et Quizzly. Elles ne sont pas montées ensemble —
  * mais leurs RESSOURCES restent, elles : animations, lecteurs audio, sockets
- * temps réel, rafraîchissements périodiques, boucle de rendu 3D.
+ * temps réel et rafraîchissements périodiques.
  *
- * Sur un poste modeste, un jeu 3D lancé depuis la barre latérale pendant
- * qu'une conversation streamed se met à saccader n'a rien d'unbug : c'est la
- * concurrence entre deux boucle de rendu et deux fils d'exécution.
+ * Sur un poste modeste, une activité lourde lancée pendant qu'une
+ * conversation est diffusée peut provoquer des saccades dues à la concurrence
+ * entre plusieurs boucles de rendu et fils d'exécution.
  *
  * CE QUE CE MODULE FAIT
  *
- * Il expose un seul signal — « l'économie est-elle active ? » — et trois
+ * Il expose un seul signal — « l'économie est-elle active ? » — et quatre
  * raisons de l'être :
  *
  * 1. l'utilisateur l'a demandé (réglage « Mode économie ») ;
  * 2. l'onglet est caché (personne ne regarde, rien ne tourne pour personne) ;
  * 3. l'appareil est sur batterie faible (API Battery Status, si présente) ;
- * 4. une activité lourde est en cours (Blackline, un traitement de fond).
+ * 4. une activité lourde est en cours (un traitement de fond exigeant).
  *
  * VEILLE ≠ ÉCONOMIE
  *
  * L'économie coupe les ANIMATIONS. La veille (`isVeille`), qui n'existe que
  * lorsqu'une activité lourde tourne, coupe en plus les RÉSEAUX périodiques :
  * rafraîchissement des notifications, flux temps réel de Vibe, filet de
- * sécurité des compteurs. Pendant une partie de Blackline, deux boucles
- * concurrentes ne font pas qu'économiser de l'énergie : elles font saccader
- * le rendu 3D. La veille est donc un signal plus fort, et les consommateurs
- * qui savent s'en passer la consultent.
+ * sécurité des compteurs. La veille est donc un signal plus fort, et les
+ * consommateurs qui savent s'en passer la consultent.
  *
  * L'attribut `data-veille` est posé sur `<html>` en même temps que
  * `data-economy` : les feuilles de style et les scripts peuvent le lire sans
@@ -80,9 +78,9 @@ export type EconomyContextValue = {
   /** L'onglet est-il caché ? */
   isTabHidden: boolean;
   /**
-   * VEILLE : une activité lourde (Blackline) tourne, les autres composants
+   * VEILLE : une activité lourde tourne, les autres composants
    * d'mAI doivent cesser de travailler — rafraîchissements, temps réel,
-   * notifications. C'est plus fort que « économie» : l'économie coupe les
+   * notifications. C'est plus fort que « économie » : l'économie coupe les
    * animations, la veille coupe les RÉSEAUX périodiques.
    */
   isVeille: boolean;

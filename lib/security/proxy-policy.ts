@@ -98,8 +98,6 @@ export const PREFIXES_STATIQUES_PUBLICS = [
   // Catalogue de modèles téléchargés par le client (exclu du matcher avant
   // cette refonte : le retirer casserait leur chargement hors session).
   "/models/",
-  "/blackline/assets/",
-  "/blackline/fonts/",
   "/api/auth/",
 ] as const;
 

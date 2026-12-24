@@ -19,4 +19,4 @@ order: 3
 - **Planification (`/planning`)** : exécution différée ou récurrente de prompts automatisés — voir [Tâches planifiées, notifications et Web Push](/docs?doc=taches-planifiees-et-notifications).
 - **mAI Search** : recherche web en temps réel bornée par source selon votre forfait (`50 / 100 / 150 / 200` résultats par source) avec préférences enregistrées automatiquement.
 - **Tools (`/tools`)** : connexion OAuth sécurisée (Google, GitHub, etc.), serveurs MCP distants, Community Apps et Skills — voir [Tools, MCP, Plugins, Skills et intégrations](/docs?doc=mai-tools-et-integrations).
-- **BlackWorld & Quizzly** : accessibles depuis le sélecteur d'applications — voir [BlackWorld et Quizzly](/docs?doc=blackworld-et-quizzly).
+- **Quizzly** : accessible depuis le sélecteur d'applications — voir [Quizzly](/docs?doc=quizzly).

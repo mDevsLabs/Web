@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   hasTextOnlyOutput,
   isExcludedOpenRouterSyncModelId,
+  isHiddenBackingModelId,
   isPublicChatModel,
   type SqlClient,
   type StoredModel,
@@ -187,6 +188,18 @@ describe("Garde-fous de synchronisation des modèles (updateModels)", () => {
     expect(isExcludedOpenRouterSyncModelId("openai/gpt-5")).toBe(false);
     expect(isExcludedOpenRouterSyncModelId("anthropic/claude-sonnet-4")).toBe(
       false
+    );
+    expect(isHiddenBackingModelId("anthropic/claude-opus-5.6")).toBe(true);
+    expect(isHiddenBackingModelId("anthropic/claude-sonnet-5.6")).toBe(true);
+    expect(isHiddenBackingModelId("anthropic/claude-haiku-5.5")).toBe(true);
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-opus-5.6")).toBe(
+      true
+    );
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-sonnet-5.6")).toBe(
+      true
+    );
+    expect(isExcludedOpenRouterSyncModelId("anthropic/claude-haiku-5.5")).toBe(
+      true
     );
   });
 

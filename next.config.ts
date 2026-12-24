@@ -202,48 +202,6 @@ const nextConfig: NextConfig = {
         ],
         source: "/sw.js",
       },
-      // Artefacts du jeu Blackline. Les chunks À NOM HACHÉ peuvent être mis en
-      // cache indéfiniment. L'entrée `blackline.js` porte un nom FIXE : son
-      // contenu change à chaque build et référence des chunks hachés. La mettre
-      // en cache un an servait l'ancien plan de chargement après un déploiement
-      // et pouvait demander des chunks supprimés. Règle spécifique APRÈS la
-      // règle générique : elle écrase le Cache-Control pour cette entrée.
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-        source: "/blackline/assets/:path*",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "no-cache, must-revalidate",
-          },
-        ],
-        source: "/blackline/assets/blackline.js",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "no-cache, must-revalidate",
-          },
-        ],
-        source: "/blackline/manifest.json",
-      },
-      {
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-        source: "/blackline/fonts/:path*",
-      },
       // Icônes de laboratoires des modèles. Leur nom ne change pas quand le
       // dessin change : un cache immuable serait trompeur. En revanche, ces
       // fichiers sont servis par notre propre CDN et ne changent que lors
@@ -291,7 +249,6 @@ const nextConfig: NextConfig = {
     "/*": [
       "./.freebuff/**",
       "./.github/**",
-      "./apps/blackline/**",
       "./apps/code/**",
       "./apps/desktop/**",
       "./apps/mobile/**",

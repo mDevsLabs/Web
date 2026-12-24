@@ -72,17 +72,17 @@ Comme l'upload accepte désormais 1 Go pour les payants, **passer par
 `/upload-file` ne garantit plus la borne de la story**. `POST /v1/stories` doit donc
 recontrôler, et le fait de deux manières:
 
-1. **Taille**: un `HEAD` signé (`buildS3Client` + `findStorageNodeForRecord`) lit
-   le `Content-Length` de l'objet. Le `file_size_bytes` fourni par le navigateur est
+1. **Taille**: un `HEAD` signé lit
+   le `Content-Length` de l'objet dans le stockage média. Le `file_size_bytes` fourni par le navigateur est
    falsifiable et n'est jamais l'autorité. Un objet injoignable est **refusé**, pas
    accepté « en confiance».
-2. **Origine**: seules les origines du pool configuré (`getStorageNodes()`) sont
+2. **Origine**: seules les origines du pool de stockage configuré (`getStorageNodes()`) sont
    acceptées, et seulement dans le namespace `uploads/`. Sans cela, un compte
    publierait une URL externe que le navigateur d'un autre chargerait comme
    `<img>`/`<video>` dans son fil — contenu illégitime servi depuis un profil, et
    fuite d'IP du spectateur vers l'hôte choisi. La comparaison porte sur
-   `URL.origin`, jamais sur un préfixe de chaîne (`s3.z1storage.com.evil.tld`
-   passe un `startsWith`).
+   `URL.origin`, jamais sur un préfixe de chaîne (`storage.example.com.evil.tld`
+   passerait un `startsWith`).
 
 ---
 
@@ -192,12 +192,11 @@ feed en changerait la forme pour `useInfiniteFeed`.
 
 ## 9. Ce qui reste ouvert
 
-- **Mémoire de l'isolate**: `handleUploadFile` lit le fichier entier en mémoire
-  (`await file.arrayBuffer()`) avant le `PUT`, et `uploadWithFallback` peut rejouer
-  le même corps sur 10 buckets. Un envoi de 1 Go est donc 1 Go de tampon, revu
-  jusqu'à dix fois. Le refus de taille précède toujours la lecture du corps, et la
-  valeur vit dans une seule table: baisser le plafond payant à 256 Mo est un
-  changement de deux lignes, à faire si l'isolate ne suit pas.
+- **Mémoire d'exécution**: `handleUploadFile` lit le fichier entier en mémoire
+  (`await file.arrayBuffer()`) avant l'envoi, et `uploadWithFallback` peut rejouer
+  le même corps en cas de bascule. Le refus de taille précède toujours la lecture
+  du corps, et la valeur vit dans une seule table : abaisser le plafond payant
+  reste un changement localisé.
 - **Comptabilité**: `/upload-file` n'inscrit rien dans `cloud_storage_usage`. Un
   envoi de 1 Go par un compte payant n'est donc **pas** décompté de son quota de
   stockage. Soit le décompter, soit l'assumer par écrit — pas par omission.

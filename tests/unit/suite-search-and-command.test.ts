@@ -10,17 +10,14 @@ import {
   SEARCH_SOURCE_LABELS,
 } from "@/lib/search/types";
 
-describe("Index de recherche - Quizzly et Blackline", () => {
-  it("contient quizzly et blackline dans SEARCH_SOURCE_KEYS", () => {
+describe("Index de recherche - Quizzly", () => {
+  it("contient quizzly dans SEARCH_SOURCE_KEYS", () => {
     expect(SEARCH_SOURCE_KEYS).toContain("quizzly");
-    expect(SEARCH_SOURCE_KEYS).toContain("blackline");
     expect(isSearchSourceKey("quizzly")).toBe(true);
-    expect(isSearchSourceKey("blackline")).toBe(true);
   });
 
-  it("définit les libellés officiels en français", () => {
+  it("définit le libellé officiel en français", () => {
     expect(SEARCH_SOURCE_LABELS.quizzly).toBe("Quizzly (Quiz & Matières)");
-    expect(SEARCH_SOURCE_LABELS.blackline).toBe("Blackline (Jeu 3D)");
   });
 });
 

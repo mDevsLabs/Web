@@ -42,8 +42,8 @@ function articleSlugs(): string[] {
 describe("Ancres des actualités", () => {
   const slugs = articleSlugs();
 
-  it("trouve au moins l'article BlackWorld 2.0", () => {
-    expect(slugs).toContain("blackworld-2");
+  it("trouve au moins l'article de lancement mAI-3", () => {
+    expect(slugs).toContain("introducing-mai-3");
   });
 
   it.each(slugs)("chaque lien #… de %s vise un titre existant", (slug) => {
@@ -71,12 +71,12 @@ describe("Ancres des actualités", () => {
     expect({ article: slug, missing }).toEqual({ article: slug, missing: [] });
   });
 
-  it("reproduit la convention du sommaire (« 1 000 × 1 000 »)", () => {
+  it("reproduit la convention de slugification des titres du sommaire", () => {
     expect(
-      slugifyHeading("Blackowl, une métropole étendue à 1 700 × 1 700 m")
-    ).toBe("blackowl-une-metropole-etendue-a-1-700--1-700-m");
-    expect(slugifyHeading("Véhicules, du garage au trafic aérien")).toBe(
-      "vehicules-du-garage-au-trafic-aerien"
+      slugifyHeading("Benchmarks comparatifs de la famille Cloud mAI-3")
+    ).toBe("benchmarks-comparatifs-de-la-famille-cloud-mai-3");
+    expect(slugifyHeading("Disponibilité immédiate")).toBe(
+      "disponibilite-immediate"
     );
   });
 });

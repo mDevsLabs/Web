@@ -9,7 +9,7 @@ import type { RefreshConfig } from "./oauth-refresh";
  *
  * Les noms canoniques `*_OAUTH_CLIENT_ID` / `*_OAUTH_CLIENT_SECRET` sont lus
  * en priorité, avec repli sur les alias courts sans `_OAUTH_` (ex.
- * `CANVA_CLIENT_ID`, `CLOUDFLARE_CLIENT_ID`) pour éviter un bouton désactivé
+ * `NOTION_CLIENT_ID`, `DISCORD_CLIENT_ID`) pour éviter un bouton désactivé
  * lorsqu'une instance configure les noms courts. Les variables `AUTH_*`
  * (authentification mAI) restent strictement isolées.
  */
@@ -145,51 +145,6 @@ export function getDiscordOAuthSpec(): ConnectorOAuthProviderSpec | null {
   };
 }
 
-export function getCloudflareOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = firstEnv(
-    "CLOUDFLARE_OAUTH_CLIENT_ID",
-    "CLOUDFLARE_CLIENT_ID"
-  );
-  const clientSecret = firstEnv(
-    "CLOUDFLARE_OAUTH_CLIENT_SECRET",
-    "CLOUDFLARE_CLIENT_SECRET"
-  );
-  if (!(clientId && clientSecret)) {
-    return null;
-  }
-  return {
-    allowedHosts: ["dash.cloudflare.com"],
-    authorizeUrl: "https://dash.cloudflare.com/oauth2/auth",
-    clientId,
-    clientSecret,
-    id: "cloudflare",
-    tokenAuthMethod: "basic",
-    tokenUrl: "https://dash.cloudflare.com/oauth2/token",
-    usePkce: true,
-  };
-}
-
-export function getCanvaOAuthSpec(): ConnectorOAuthProviderSpec | null {
-  const clientId = firstEnv("CANVA_OAUTH_CLIENT_ID", "CANVA_CLIENT_ID");
-  const clientSecret = firstEnv(
-    "CANVA_OAUTH_CLIENT_SECRET",
-    "CANVA_CLIENT_SECRET"
-  );
-  if (!(clientId && clientSecret)) {
-    return null;
-  }
-  return {
-    allowedHosts: ["www.canva.com", "api.canva.com"],
-    authorizeUrl: "https://www.canva.com/api/oauth/authorize",
-    clientId,
-    clientSecret,
-    id: "canva",
-    tokenAuthMethod: "basic",
-    tokenUrl: "https://api.canva.com/rest/v1/oauth/token",
-    usePkce: true,
-  };
-}
-
 export function getSupabaseOAuthSpec(): ConnectorOAuthProviderSpec | null {
   const clientId = firstEnv("SUPABASE_OAUTH_CLIENT_ID", "SUPABASE_CLIENT_ID");
   const clientSecret = firstEnv(
@@ -285,10 +240,6 @@ export function getConnectorOAuthSpec(
   provider: string
 ): ConnectorOAuthProviderSpec | null {
   switch (provider) {
-    case "canva":
-      return getCanvaOAuthSpec();
-    case "cloudflare":
-      return getCloudflareOAuthSpec();
     case "discord":
       return getDiscordOAuthSpec();
     case "google":

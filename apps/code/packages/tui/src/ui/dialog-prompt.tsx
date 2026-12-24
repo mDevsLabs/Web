@@ -264,12 +264,12 @@ export function DialogPrompt(props: DialogPromptProps) {
         <Show when={validationError()}>
           {(err) => (
             <text fg={theme.text.feedback.error.base} wrapMode="word">
-              ⚠ {err()}
+              [!] {err()}
             </text>
           )}
         </Show>
         <Show when={props.busy}>
-          <Spinner color={theme.text.muted}>{props.busyText ?? "Working…"}</Spinner>
+          <Spinner color={theme.text.muted}>{props.busyText ?? "En cours…"}</Spinner>
         </Show>
       </box>
     </DialogLayout>

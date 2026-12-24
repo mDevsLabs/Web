@@ -14,7 +14,6 @@ const SEGMENTS_AUTORISES = new Set([
   "",
   "agents",
   "audio",
-  "blackline",
   "chat",
   "images",
   "library",

@@ -79,9 +79,7 @@ function walkFiles(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (
-        ["node_modules", ".next", ".git", "vibe", "site", "blackline"].includes(
-          entry.name
-        )
+        ["node_modules", ".next", ".git", "vibe", "site"].includes(entry.name)
       ) {
         continue;
       }

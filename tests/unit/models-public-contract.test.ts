@@ -83,7 +83,7 @@ describe("cohérence proxy.ts / /api/models (I-02)", () => {
     expect(estRouteApiAutonome("/api/models/images", "")).toBe(false);
   });
 
-  it("route /api/models et page /blackline conservent leurs contrats durcis", async () => {
+  it("route /api/models conserve son contrat durci derrière proxy.ts", async () => {
     const fs = await import("node:fs");
     const path = await import("node:path");
     const routeSrc = fs.readFileSync(
@@ -92,13 +92,5 @@ describe("cohérence proxy.ts / /api/models (I-02)", () => {
     );
     expect(routeSrc).not.toContain("la route n'exige aucune authentification");
     expect(routeSrc).toContain("proxy.ts");
-
-    const blacklineSrc = fs.readFileSync(
-      path.join(process.cwd(), "app/(chat)/blackline/page.tsx"),
-      "utf8"
-    );
-    expect(blacklineSrc).toContain(
-      'redirect("/site?connexion=1&redirectUrl=%2Fblackline")'
-    );
   });
 });

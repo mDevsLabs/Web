@@ -151,7 +151,7 @@ export const ADMIN_COMMANDS: readonly AdminCommandDef[] = [
     flag: "--shops",
     flagAliases: ["--boutiques"],
     aliases: ["shop", "shops", "boutique", "boutiques"],
-    label: "Boutiques & récompenses (Quizzly / BlackWorld)",
+    label: "Boutique et récompenses Quizzly",
   },
   {
     id: "20",
@@ -160,15 +160,6 @@ export const ADMIN_COMMANDS: readonly AdminCommandDef[] = [
     flag: "--quizzly-shop",
     aliases: ["quizzly-shop"],
     label: "Boutique Quizzly (direct)",
-  },
-  {
-    id: "17",
-    group: "Boutiques",
-    cmd: "boutiques blackworld",
-    flag: "--blackworld-shop",
-    flagAliases: ["--bw-shop"],
-    aliases: ["blackworld", "bw", "pass", "blackline"],
-    label: "Boutique & Pass BlackWorld (direct)",
   },
   {
     id: "14",

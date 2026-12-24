@@ -4,7 +4,6 @@ export const PROJECT_OPTIONS = [
   "Vibe",
   "Web",
   "Pulse",
-  "BlackWorld",
   "Quizzly",
   "Modèles IA",
   "Autre",

@@ -33,9 +33,9 @@ const MODEL_MAP: Record<string, string> = {
   "mai-2.5-apex": "openai/gpt-6.1-terra",
   "mai-2.5-omni": "openai/gpt-6-luna",
   "mai-2.5-opal": "openai/gpt-6.1-sol",
-  "mai-3-apex": "google/gemini-4-neon",
-  "mai-3-omni": "google/gemini-4-hydrogen",
-  "mai-3-opal": "google/gemini-4-carbon",
+  "mai-3-apex": "anthropic/claude-sonnet-5.6",
+  "mai-3-omni": "anthropic/claude-haiku-5.5",
+  "mai-3-opal": "anthropic/claude-opus-5.6",
   "poolside/laguna-xs-2.1:free": "poolside/laguna-xs-2.1:free",
 };
 

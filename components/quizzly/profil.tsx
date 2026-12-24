@@ -58,7 +58,7 @@ export function ProfilQuizzly() {
               ? "Cadre enregistré."
               : "Insigne enregistré."
             : "Titre enregistré."
-          : "Profil enregistré. Le nom est aussi celui de Vibe et de Blackline."
+          : "Profil enregistré. Le nom est aussi celui de Vibe."
       );
       if (corps.displayName !== undefined) {
         setNom(null);
@@ -218,9 +218,9 @@ export function ProfilQuizzly() {
               value={valeurNom}
             />
             <p className="text-xs text-muted-foreground">
-              Ce nom est celui du profil Vibe. Blackline l'affiche comme
-              indicatif. Le @username ne change pas. La classe et les matières
-              se règlent dans les paramètres d'applications.
+              Ce nom est celui du profil Vibe. Le @username ne change pas. La
+              classe et les matières se règlent dans les paramètres
+              d'applications.
             </p>
             <Button
               className="min-h-11 w-fit touch-manipulation rounded-full px-4 sm:min-h-9"

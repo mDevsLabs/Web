@@ -104,7 +104,6 @@ describe("Catalogue de plugins", () => {
       "asana",
       "brave",
       "brevo",
-      "canva",
       "cloudflare",
       "crossref",
       "discord",

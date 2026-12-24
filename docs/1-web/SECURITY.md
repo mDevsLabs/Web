@@ -62,8 +62,8 @@ locaux jusqu'à autorisation explicite.
 
 ## 5. CI/CD
 
-- `.github/workflows/ci.yml` (nouveau) : installation gelée, format, lint, typecheck, tests unitaires, contrôle des plugins, build, migrations sur Postgres éphémère (2 passages), `pnpm audit --audit-level high`, gitleaks (arbre + historique), CodeQL, SBOM, E2E authentifiés.
-- `.github/workflows/deploy-vercel.yml` : `preview` **sans aucun accès base**, `production` réservé à `main`, rattaché à l'environnement GitHub `production` (approbation), CLI Vercel épinglée (`59.23.2`).
+- `.github/workflows/ci.yml` : installation gelée, format, lint, typecheck, tests unitaires, contrôle des plugins, build, migrations en environnement de test éphémère (2 passages), `pnpm audit --audit-level high`, gitleaks (arbre + historique), CodeQL, SBOM, E2E authentifiés.
+- Déploiement : environnement de prévisualisation **sans accès aux données de production**, production réservée à `main` avec approbation.
 
 ## 6. Nettoyage du dépôt
 
@@ -103,7 +103,7 @@ Retirés de l'index (copies locales conservées) : `.freebuff/project-id`, `dev-
 ## 9. Sauvegarde et rollback
 
 - **Sauvegarde** : snapshot avant migration ; vérifier `weekly_usage_drift_backup` après le passage.
-- **Rollback applicatif** : redéployer l'artefact précédent (Vercel) — les migrations ajoutées sont additives.
+- **Rollback applicatif** : redéployer l'artefact précédent — les migrations ajoutées sont additives.
 - **Rollback de données** : les suppressions de `weekly_usage` sont désormais bloquées sans sauvegarde vérifiée ; restaurer depuis le snapshot en cas de doute.
 - **Clé de chiffrement** : ne jamais supprimer une clé avant que `MCP_ENCRYPTION_PREVIOUS_KEYS` ne soit vidé *après* ré-encodage complet.
 

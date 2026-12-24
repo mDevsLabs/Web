@@ -74,7 +74,6 @@ jobs:
     # (tag, workflow_dispatch) retombe sur « true » pour ne jamais sauter un
     # déploiement par accident.
     outputs:
-      blackline: ${{ steps.filter.outputs.blackline || 'true' }}
       web: ${{ steps.web.outputs.web || 'true' }}
     steps:
       - name: Checkout du code
@@ -82,24 +81,6 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - name: Détecter les applications modifiées
-        id: filter
-        if: ${{ github.event_name == 'push' && !startsWith(github.ref, 'refs/tags/') }}
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4
-        with:
-          base: ${{ github.event.before }}
-          filters: |-
-            blackline:
-              - "apps/blackline/**"
-              - "components/blackline/**"
-              - "lib/blackline/**"
-              - "app/(chat)/blackline/**"
-              - "app/(chat)/api/blackline/**"
-              - "scripts/build-blackline.mjs"
-              - "scripts/build-blackline-css.mjs"
-              - ".github/workflows/build.yml"
-              - "package.json"
-              - "pnpm-lock.yaml"
       # Un push qui ne touche QUE la doc ou les apps natives (code hors patchs,
       # desktop, mobile) ne change rien au bundle web : inutile de redéployer
       # sur Vercel. La comparaison se fait depuis le dernier commit de la
@@ -264,8 +245,8 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
       # VERCEL_TOKEN n'est PLUS exposé à l'échelle du job : il n'est présent
       # que sur les étapes qui invoquent réellement la CLI Vercel. `pnpm
-      # install`, les scripts de build et Blackline n'ont aucun besoin de ce
-      # secret, et un script tiers compromis pouvait le lire.
+      # install` et les scripts de build n'ont aucun besoin de ce secret, et un
+      # script tiers compromis pouvait le lire.
       VERCEL_CLI_VERSION: 64.5.0
       DEPLOY_TARGET: ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && 'production' || 'preview' }}
     steps:

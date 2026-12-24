@@ -12,6 +12,7 @@ import type { ChatModel } from "@/lib/ai/models";
 import { fetchModelsForUser, fetchUserModels } from "@/lib/ai/models.server";
 import { isHiddenBackingModelId } from "@/lib/ai/openrouter-models";
 import {
+  extractAffordableMaxTokens,
   fetchWithModelCallTimeout,
   MAI_BACKING_MODELS,
   prepareOpenRouterRequestBody,
@@ -322,21 +323,24 @@ export async function POST(request: Request) {
       }
     );
 
+    let activeRequestBody = preparedBody;
+
     if (
       upstream.status === 400 &&
-      ("reasoning" in preparedBody ||
-        "temperature" in preparedBody ||
-        "top_p" in preparedBody)
+      ("reasoning" in activeRequestBody ||
+        "temperature" in activeRequestBody ||
+        "top_p" in activeRequestBody)
     ) {
       await upstream.body?.cancel().catch(() => {});
-      const stripped = { ...preparedBody };
+      const stripped = { ...activeRequestBody };
       delete stripped.reasoning;
       delete stripped.temperature;
       delete stripped.top_p;
+      activeRequestBody = stripped;
       upstream = await fetchWithModelCallTimeout(
         `${openRouterBaseUrl}/chat/completions`,
         {
-          body: JSON.stringify(stripped),
+          body: JSON.stringify(activeRequestBody),
           headers: requestHeaders,
           method: "POST",
           signal: request.signal,
@@ -344,10 +348,49 @@ export async function POST(request: Request) {
       );
     }
 
+    // Repli automatique transparent sur HTTP 402 dû à un `max_tokens` trop élevé :
+    // ajuste dynamiquement `max_tokens` à 90 % du budget disponible et réessaie une fois.
+    if (upstream.status === 402) {
+      const errPreview = await upstream
+        .clone()
+        .text()
+        .catch(() => "");
+      const currentLimit =
+        typeof activeRequestBody.max_tokens === "number"
+          ? activeRequestBody.max_tokens
+          : typeof activeRequestBody.max_completion_tokens === "number"
+            ? activeRequestBody.max_completion_tokens
+            : undefined;
+      const retryMaxTokens = extractAffordableMaxTokens(
+        errPreview,
+        currentLimit
+      );
+      if (retryMaxTokens !== null) {
+        await upstream.body?.cancel().catch(() => {});
+        const reduced: Record<string, unknown> = {
+          ...activeRequestBody,
+          max_tokens: retryMaxTokens,
+        };
+        if ("max_completion_tokens" in reduced) {
+          reduced.max_completion_tokens = retryMaxTokens;
+        }
+        activeRequestBody = reduced;
+        upstream = await fetchWithModelCallTimeout(
+          `${openRouterBaseUrl}/chat/completions`,
+          {
+            body: JSON.stringify(activeRequestBody),
+            headers: requestHeaders,
+            method: "POST",
+            signal: request.signal,
+          }
+        );
+      }
+    }
+
     return await forwardOpenAiCompatibleResponse({
       model: effectiveModelId,
       onReleaseReservation: quotaReservation.release,
-      requestBody: preparedBody,
+      requestBody: activeRequestBody,
       reservedTokens: quotaReservation.reservedTokens,
       upstream,
       userEmail: auth.user.email,

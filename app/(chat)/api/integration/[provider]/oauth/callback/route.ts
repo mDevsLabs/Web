@@ -356,8 +356,6 @@ export async function GET(
       }
     } else if (
       provider === "discord" ||
-      provider === "cloudflare" ||
-      provider === "canva" ||
       provider === "supabase" ||
       provider === "todoist" ||
       provider === "huggingface"

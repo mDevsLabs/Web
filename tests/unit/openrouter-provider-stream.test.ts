@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  extractAffordableMaxTokens,
   normalizeOpenRouterSsePayload,
   prepareOpenRouterRequestBody,
+  resolveAdaptiveMaxTokensCap,
   resolveOpenRouterApiKey,
   resolveOpenRouterModelId,
 } from "@/lib/ai/providers";
@@ -187,6 +189,76 @@ describe("Routage et normalisation OpenRouter (lib/ai/providers.ts)", () => {
     expect("annotations" in normalized.choices[0].delta).toBe(false);
     expect(normalized.choices[0].delta.content).toBe("Bonjour !");
     expect(normalized.choices[0].delta.tool_calls[0].index).toBe(0);
+  });
+
+  it("borne adaptativement max_tokens selon l'effort sans jamais l'augmenter", () => {
+    expect(resolveAdaptiveMaxTokensCap({ reasoning: { effort: "low" } })).toBe(
+      16_384
+    );
+    expect(resolveAdaptiveMaxTokensCap({ reasoning: { effort: "high" } })).toBe(
+      32_768
+    );
+    expect(
+      resolveAdaptiveMaxTokensCap({ reasoning: { effort: "xhigh" } })
+    ).toBe(48_000);
+
+    const capped = prepareOpenRouterRequestBody(
+      {
+        max_tokens: 256_000,
+        messages: [{ content: "Salut", role: "user" }],
+        model: "anthropic/claude-opus-5.6",
+        reasoning_effort: "high",
+      },
+      "mai-3-opal",
+      "anthropic/claude-opus-5.6"
+    );
+    expect(capped.max_tokens).toBe(32_768);
+
+    const preservedSmall = prepareOpenRouterRequestBody(
+      {
+        max_tokens: 4096,
+        messages: [{ content: "Salut", role: "user" }],
+        model: "anthropic/claude-opus-5.6",
+        reasoning_effort: "high",
+      },
+      "mai-3-opal",
+      "anthropic/claude-opus-5.6"
+    );
+    expect(preservedSmall.max_tokens).toBe(4096);
+  });
+
+  it("extrait un plafond max_tokens sûr en cas de HTTP 402 avec budget partiel", () => {
+    const errBody =
+      "This request requires more credits, or fewer max_tokens. You requested up to 256000 tokens, but can only afford 58275.";
+    expect(extractAffordableMaxTokens(errBody, 32_768)).toBeNull();
+    expect(extractAffordableMaxTokens(errBody, 256_000)).toBe(52_447);
+    expect(extractAffordableMaxTokens("can only afford 8000", 32_768)).toBe(
+      7200
+    );
+    expect(
+      extractAffordableMaxTokens("can only afford 400", 32_768)
+    ).toBeNull();
+  });
+
+  it("route la famille mAI-3 cloud vers Claude Opus 5.6, Sonnet 5.6 et Haiku 5.5", () => {
+    expect(resolveOpenRouterModelId("mai-3-opal")).toBe(
+      "anthropic/claude-opus-5.6"
+    );
+    expect(resolveOpenRouterModelId("mdevslabs/mai-3-opal")).toBe(
+      "anthropic/claude-opus-5.6"
+    );
+    expect(resolveOpenRouterModelId("mai-3-apex")).toBe(
+      "anthropic/claude-sonnet-5.6"
+    );
+    expect(resolveOpenRouterModelId("mdevslabs/mai-3-apex")).toBe(
+      "anthropic/claude-sonnet-5.6"
+    );
+    expect(resolveOpenRouterModelId("mai-3-omni")).toBe(
+      "anthropic/claude-haiku-5.5"
+    );
+    expect(resolveOpenRouterModelId("mdevslabs/mai-3-omni")).toBe(
+      "anthropic/claude-haiku-5.5"
+    );
   });
 });
 

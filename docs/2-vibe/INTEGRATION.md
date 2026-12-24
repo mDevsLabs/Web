@@ -217,13 +217,12 @@ L'authentification s'appuie directement sur le cookie httpOnly de session mAI (`
 
 - `apps/vibe/src/services/api.ts` (source Vite) relaie les appels relatifs.
 
-### 7bis. Pré-hydratation : les lectures de premier écran viennent de Postgres
+### 7bis. Pré-hydratation : les lectures de premier écran côté serveur
 
-Depuis la migration « lectures base », les GET de premier écran ne partent
+Depuis la migration « lectures directes », les GET de premier écran ne partent
 plus du navigateur : les pages générées (`scripts/build-vibe-routes.mjs`,
-template async) appellent `getVibeHydration()` — `lib/vibe/server/` lit le
-**même Neon Postgres** (`DATABASE_URL` partagé, pooler
-`-pooler`) et transmet une graine `{ as, hydratedAt, key, data }` aux
+template async) appellent `getVibeHydration()` — `lib/vibe/server/` lit les
+données côté serveur et transmet une graine `{ as, hydratedAt, key, data }` aux
 adaptateurs de `vibe-routes.tsx`. Concrètement : `/vibe` (session : /v1/me,
 réglages, badges), le profil, Explorer, une publication + ses réponses, les
 notifications, les conversations, les Livres et le Cercle s'affichent sans
@@ -241,16 +240,16 @@ Contrats à respecter en intervenant sur cette couche :
   cache d'`ApiService` passent par `seedEndpointFor`/`profileEndpoint`/
   `feedEndpoint` — clés identiques aux getters, sinon le cache ne sert pas.
 - **Pas de prefetch** : le `Link` de `components/vibe/router.tsx` pose
-  `prefetch={false}`, sinon chaque survol exécuterait des lectures Postgres.
+  `prefetch={false}`, sinon chaque survol déclencherait des lectures serveur inutiles.
 - La publication des contenus programmés, effet de bord caché des GET du
-  backend, est déportée dans `app/api/cron/vibe` (déclenché à la demande via
-  `scripts/cron/run-tick.mjs` — sans ordonnanceur périodique pour
-  préserver le quota CU Neon) ; le backend garde sa publication paresseuse pour mobile.
+  backend, est déportée dans `app/api/cron/vibe` (déclenché via le point
+  d'entrée horaire consolidé ou manuellement via `scripts/cron/run-tick.mjs`) ;
+  le backend garde sa publication paresseuse pour mobile.
 - **Flux temps réel (`lib/vibe/server/api/backend/realtime.ts`)** : backoff progressif
   de scrutation (1 s → 5 s → 15 s) avec fermeture propre au bout de 5 minutes
   (`stream_end`), pause/reprise automatique côté client sur `visibilitychange`,
   purge `DELETE` throttlée à 1×/min max par instance, et indicateurs `dm_typing`
-  diffusés uniquement par Redis pub/sub (jamais écrits dans Postgres).
+  diffusés uniquement en temps réel (jamais persistés en base).
 
 ## 8. Décisions de lint
 

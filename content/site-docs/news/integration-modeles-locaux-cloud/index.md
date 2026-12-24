@@ -1,6 +1,6 @@
 # Intégration des modèles locaux dans le cloud
 
-Jusqu'ici, nos modèles open-weight des familles **mAI-1**, **mAI-1.2** et **mAI-1.5** nécessitaient une exécution locale sur votre machine via Ollama ou Hugging Face. Aujourd'hui, nous franchissons une nouvelle étape en intégrant ces modèles directement dans **mAI Web** grâce à notre infrastructure cloud dédiée hébergée sur notre serveur **Instabox**.
+Jusqu'ici, nos modèles open-weight des familles **mAI-1**, **mAI-1.2** et **mAI-1.5** nécessitaient une exécution locale sur votre machine via Ollama ou Hugging Face. Aujourd'hui, nous franchissons une nouvelle étape en intégrant ces modèles directement dans **mAI Web** grâce à notre service **mAI Cloud**.
 
 Désormais, vous pouvez discuter immédiatement avec nos modèles historiques et récents depuis n'importe quel appareil, sans configuration locale ni carte graphique requise, tout en conservant le choix de continuer à les exécuter en local sur votre propre matériel.
 
@@ -28,11 +28,11 @@ Les variantes de pointe dédiées au raisonnement avancé, au développement log
 
 ---
 
-## Une synchronisation dynamique avec Instabox
+## Une synchronisation dynamique du catalogue cloud
 
-L'intégration repose sur une connexion sécurisée entre mAI Web et notre API compatible OpenAI exposée par **Instabox** (`Ollama`).
+L'intégration repose sur une connexion sécurisée entre mAI Web et le catalogue unifié **mAI Cloud**.
 
-Plutôt que de maintenir une liste figée, l'application interroge dynamiquement le catalogue exposé par le serveur (`GET /v1/models`). Dès qu'un nouveau modèle est déployé sur notre infrastructure Instabox, il apparaît automatiquement dans mAI Web avec ses paramètres et règles d'accès par forfait, sans nécessiter de mise à jour manuelle du code.
+Plutôt que de maintenir une liste figée, l'application synchronise dynamiquement le catalogue disponible. Dès qu'un nouveau modèle est déployé sur mAI Cloud, il apparaît automatiquement dans mAI Web avec ses paramètres et règles d'accès par forfait, sans nécessiter de mise à jour manuelle du code.
 
 ---
 

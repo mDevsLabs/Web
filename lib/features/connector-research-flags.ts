@@ -7,15 +7,14 @@
  *
  * Tous les connecteurs officiels (`connectors.*`, hors `connectors.syncCron`)
  * sont toujours actifs (`true`) sans aucune variable `FEATURE_CONNECTOR_*` à
- * configurer dans `.env` ou Vercel. Seuls `connectors.syncCron` (économie CU
- * Neon), `customApps.runtime` et `deepResearch.enabled` restent pilotables par
+ * configurer dans l'environnement. Seuls `connectors.syncCron`,
+ * `customApps.runtime` et `deepResearch.enabled` restent pilotables par
  * l'environnement.
  */
 
 export const CONNECTOR_RESEARCH_FLAG_KEYS = [
   "deepResearch.enabled",
   "connectors.v2",
-  "connectors.canva",
   "connectors.cloudflare",
   "connectors.discord",
   "connectors.github",
@@ -38,7 +37,6 @@ export type ConnectorResearchFlags = Record<ConnectorResearchFlagKey, boolean>;
 const ALWAYS_ON_CONNECTOR_KEYS: ReadonlySet<ConnectorResearchFlagKey> = new Set(
   [
     "connectors.v2",
-    "connectors.canva",
     "connectors.cloudflare",
     "connectors.discord",
     "connectors.github",
@@ -56,7 +54,6 @@ export const CONNECTOR_RESEARCH_FLAG_ENV: Record<
   ConnectorResearchFlagKey,
   string
 > = {
-  "connectors.canva": "FEATURE_CONNECTOR_CANVA",
   "connectors.cloudflare": "FEATURE_CONNECTOR_CLOUDFLARE",
   "connectors.discord": "FEATURE_CONNECTOR_DISCORD",
   "connectors.github": "FEATURE_CONNECTOR_GITHUB",
@@ -76,7 +73,6 @@ export const CONNECTOR_RESEARCH_FLAG_ENV: Record<
 export const CONNECTOR_RESEARCH_FLAG_JSON_ENV = "MAI_FEATURE_FLAGS";
 
 export const DEFAULT_CONNECTOR_RESEARCH_FLAGS: ConnectorResearchFlags = {
-  "connectors.canva": true,
   "connectors.cloudflare": true,
   "connectors.discord": true,
   "connectors.github": true,

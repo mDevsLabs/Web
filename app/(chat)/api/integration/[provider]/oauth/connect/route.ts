@@ -78,6 +78,15 @@ export async function GET(
       `Le connecteur ${def.label} est temporairement désactivé.`
     );
   }
+  if (
+    !def.authModes.includes("oauth") &&
+    !def.authModes.includes("github_app")
+  ) {
+    return respondError(
+      "invalid_request",
+      `La connexion OAuth n'est pas proposée pour ${def.label}. Utilisez un jeton d'API personnel.`
+    );
+  }
   if (!isEncryptionConfigured()) {
     return respondError(
       "service_unavailable",

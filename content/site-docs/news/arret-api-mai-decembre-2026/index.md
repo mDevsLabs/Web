@@ -8,7 +8,7 @@
 
 ## Pourquoi cet arrêt ?
 
-Ces derniers mois, l'écosystème mAI s'est recentré autour d'une architecture unifiée et de ses applications officielles (**mAI Web**, **mAI Desktop**, **mAI Coder**, **mAI Vibe**, **Quizzly** et **Blackline**).
+Ces derniers mois, l'écosystème mAI s'est recentré autour d'une architecture unifiée et de ses applications officielles (**mAI Web**, **mAI Desktop**, **mAI Coder**, **mAI Vibe** et **Quizzly**).
 
 Maintenir une API publique distincte pour des appels tiers implique une charge d'infrastructure et de sécurité qui ne correspond plus à la trajectoire produit de mDevsLabs. Nous concentrons désormais l'ensemble de nos ressources sur nos applications, sur les agents intégrés et sur la distribution de nos modèles locaux.
 
@@ -35,7 +35,7 @@ L'arrêt concerne **uniquement l'API publique externe**. L'ensemble de la platef
 
 - **mAI Web** ([accéder à l'application](/)) : discussions, Mode Agent, projets, skills, connecteurs MCP, mémoire et génération multimédia.
 - **mAI Desktop & mAI Coder** ([télécharger](/site/downloads)) : vos applications natives de bureau restent maintenues et synchronisées avec votre compte.
-- **mAI Vibe, Quizzly et Blackline** : aucun impact sur vos comptes, vos données ou vos quotas d'abonnement.
+- **mAI Vibe et Quizzly** : aucun impact sur vos comptes, vos données ou vos quotas d'abonnement.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Connecteurs Plugins et intégrations"
-description: "Relier GitHub, Google, Notion, Vercel, Discord, Cloudflare, Canva et Supabase à mAI avec contrôle des permissions et purge de l'index."
+description: "Relier GitHub, Google, Notion, Vercel, Discord, Cloudflare et Supabase à mAI avec contrôle des permissions et purge de l'index."
 category: "Applications"
 order: 8
 ---
@@ -18,14 +18,13 @@ Reliez vos services personnels à **mAI** depuis **Outils → Plugins**. Chaque 
 | **Notion** | Recherche et lecture de pages/bases accessibles | Création, ajout de blocs et mise à jour de page | Métadonnées et extraits bornés des pages accessibles |
 | **Vercel** | Projets, déploiements, logs bornés, domaines | Redéploiement explicite approuvé (**aucun accès aux variables d'environnement**) | Métadonnées projets, déploiements et domaines |
 | **Discord** | Profil, serveurs accessibles, salons textuels et messages récents (bot) | Envoi de message dans un salon via le bot connecté | Métadonnées légères des serveurs accessibles |
-| **Cloudflare** | Zones, détails DNS et liste des scripts Workers | Aucune écriture (lecture seule stricte) | Métadonnées des zones DNS et scripts Workers |
-| **Canva** | Profil, recherche de designs, dossiers et consultation des exports | Création de designs simples et export PDF/PNG/JPG | Métadonnées légères des designs (aucun média binaire) |
+| **Cloudflare** | Zones, détails DNS et liste des scripts Workers (jeton d'API personnel) | Aucune écriture (lecture seule stricte) | Métadonnées des zones DNS et scripts Workers |
 | **Supabase** | Organisations, projets, branches, Edge Functions et santé | Aucune écriture (lecture seule stricte) | Métadonnées des organisations et projets (aucun secret) |
 | **Todoist** | Projets, tâches actives, filtres et détail d'une tâche | Créer une tâche et marquer une tâche comme terminée | Métadonnées des projets et tâches actives |
 | **Linear** | Équipes, recherche/liste d'issues et détail complet avec commentaires | Créer une issue dans une équipe | Métadonnées des équipes et issues récentes |
 | **Hugging Face** | Profil, modèles, datasets et Spaces (publics et privés) | Aucune écriture (lecture seule stricte) | Métadonnées des dépôts du compte (aucun poids téléchargé) |
 
-Lorsque OAuth ou la GitHub App n'est pas configuré sur une instance, GitHub, Notion, Vercel, Discord, Cloudflare, Supabase, Todoist, Linear et Hugging Face proposent un repli sécurisé par **jeton personnel**.
+Cloudflare s'authentifie uniquement par **jeton d'API personnel** scopé en lecture seule. Lorsque OAuth ou la GitHub App n'est pas configuré, GitHub, Notion, Vercel, Discord, Supabase, Todoist, Linear et Hugging Face proposent un repli sécurisé par **jeton personnel**.
 
 ## Indexation, confidentialité et révocation
 

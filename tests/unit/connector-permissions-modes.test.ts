@@ -136,7 +136,6 @@ describe("Matrice de permissions connecteurs (chat / agent / plan / may)", () =>
       connectorId: "github",
       effects: ["read"],
       flags: {
-        "connectors.canva": true,
         "connectors.cloudflare": true,
         "connectors.discord": true,
         "connectors.github": false,
@@ -164,7 +163,6 @@ describe("Matrice de permissions connecteurs (chat / agent / plan / may)", () =>
       appId: "custom-app",
       effects: ["read"],
       flags: {
-        "connectors.canva": true,
         "connectors.cloudflare": true,
         "connectors.discord": true,
         "connectors.github": true,
@@ -220,14 +218,14 @@ describe("Matrice de permissions connecteurs (chat / agent / plan / may)", () =>
     );
   });
 
-  it("enregistre Discord, Cloudflare et Canva compatibles plan gratuit sans API payante Canva", () => {
+  it("enregistre Discord (OAuth + jeton) et Cloudflare (jeton seul) sans Canva", () => {
     const discord = getConnectorDefinition("discord");
     const cloudflare = getConnectorDefinition("cloudflare");
     const canva = getConnectorDefinition("canva");
 
     expect(discord?.authModes).toEqual(["oauth", "token"]);
-    expect(cloudflare?.authModes).toEqual(["oauth", "token"]);
-    expect(canva?.authModes).toEqual(["oauth"]);
+    expect(cloudflare?.authModes).toEqual(["token"]);
+    expect(canva).toBeUndefined();
 
     const cloudflareManifest = JSON.parse(
       readFileSync(
@@ -242,18 +240,5 @@ describe("Matrice de permissions connecteurs (chat / agent / plan / may)", () =>
     expect(cloudflareManifest.tools.every((t) => t.effect === "read")).toBe(
       true
     );
-
-    const canvaManifest = JSON.parse(
-      readFileSync(
-        join(process.cwd(), "lib/plugins/packs/productivite/canva/index.json"),
-        "utf8"
-      )
-    ) as {
-      tools: Array<{ id: string }>;
-    };
-    const canvaIds = canvaManifest.tools.map((t) => t.id.toLowerCase());
-    expect(canvaIds.some((id) => id.includes("autofill"))).toBe(false);
-    expect(canvaIds.some((id) => id.includes("brandtemplate"))).toBe(false);
-    expect(canvaIds.some((id) => id.includes("svg"))).toBe(false);
   });
 });

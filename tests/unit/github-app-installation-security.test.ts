@@ -337,8 +337,10 @@ describe("R-01 — Sécurité des liaisons GitHub App", () => {
         "utf8"
       )
     ) as { entries: Array<{ tag: string; when: number }> };
-    const last = journal.entries.at(-1);
-    expect(last?.tag).toBe("0153_github_installation_unique_active");
+    const entry = journal.entries.find(
+      (candidate) => candidate.tag === "0153_github_installation_unique_active"
+    );
+    expect(entry).toBeDefined();
 
     const sqlText = readFileSync(
       path.join(

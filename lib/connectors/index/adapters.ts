@@ -10,9 +10,6 @@ export async function getConnectorIndexAdapter(
   provider: string
 ): Promise<ConnectorIndexAdapter | null> {
   switch (provider) {
-    case "canva":
-      return (await import("@/lib/connectors/canva/index-adapter"))
-        .canvaIndexAdapter;
     case "cloudflare":
       return (await import("@/lib/connectors/cloudflare/index-adapter"))
         .cloudflareIndexAdapter;

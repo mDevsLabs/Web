@@ -5,7 +5,6 @@ import {
   CalendarClockIcon,
   ChevronDownIcon,
   CpuIcon,
-  CrosshairIcon,
   FileIcon,
   FolderKanbanIcon,
   GlobeIcon,
@@ -76,7 +75,6 @@ const SOURCES: Array<{
   { href: pagePath("/"), icon: MessageSquareIcon, key: "chat" },
   { href: pagePath("/"), icon: MessageSquareIcon, key: "message" },
   { href: pagePath("/quizzly"), icon: GraduationCapIcon, key: "quizzly" },
-  { href: pagePath("/blackline"), icon: CrosshairIcon, key: "blackline" },
   { href: pagePath("/projects"), icon: FolderKanbanIcon, key: "project" },
   { href: pagePath("/projects"), icon: FileIcon, key: "doc" },
   {
@@ -288,7 +286,6 @@ const QUICK_FILTERS: Array<{
     label: "Applications",
     sources: [
       "quizzly",
-      "blackline",
       "vibe",
       "site",
       "skill",

@@ -6,10 +6,10 @@
  * Exécute strictement en séquence (jamais deux commandes lourdes en parallèle)
  * avec un plafond mémoire de 2,5 Go :
  *  1. Biome / lint (racine, apps/code, apps/vibe)
- *  2. Typecheck (racine, packages/icons, packages/ui, apps/blackline, apps/vibe,
+ *  2. Typecheck (racine, packages/icons, packages/ui, apps/vibe,
  *     apps/desktop, apps/mobile, apps/code/packages/*)
- *  3. Tests (Vitest racine --maxWorkers=3, apps/blackline, apps/code/packages/*)
- *  4. Build (Blackline et Vibe uniquement — jamais `next build` en local)
+ *  3. Tests (Vitest racine --maxWorkers=3, apps/code/packages/*)
+ *  4. Build (Vibe uniquement — jamais `next build` en local)
  *
  * Plafond mémoire 2,5 Go (2560 Mo) :
  *  - Linux   : `flock` + `systemd-run --user --scope -p MemoryMax=2560M -p MemorySwapMax=0`
@@ -160,11 +160,6 @@ const STEPS = [
     label: "Typecheck (packages/ui)",
   },
   {
-    args: ["--dir", "apps/blackline", "run", "typecheck"],
-    cmd: PNPM_BIN,
-    label: "Typecheck (apps/blackline)",
-  },
-  {
     args: ["--dir", "apps/vibe", "run", "typecheck"],
     cmd: PNPM_BIN,
     label: "Typecheck (apps/vibe)",
@@ -205,11 +200,6 @@ const STEPS = [
     label: "Tests unitaires Vitest (racine)",
   },
   {
-    args: ["--dir", "apps/blackline", "run", "test"],
-    cmd: PNPM_BIN,
-    label: "Tests (apps/blackline)",
-  },
-  {
     args: [
       "--dir",
       "apps/code",
@@ -224,22 +214,7 @@ const STEPS = [
     label: "Tests (apps/code/packages/*)",
   },
 
-  // 4. Build (Blackline et Vibe uniquement — jamais de next build en local)
-  {
-    args: ["--dir", "apps/blackline", "run", "build"],
-    cmd: PNPM_BIN,
-    label: "Build Vite + check-bundle (apps/blackline)",
-  },
-  {
-    args: [path.join(ROOT_DIR, "scripts/build-blackline.mjs")],
-    cmd: NODE_BIN,
-    label: "Build intégration Blackline (public/blackline)",
-  },
-  {
-    args: [path.join(ROOT_DIR, "scripts/build-blackline-css.mjs")],
-    cmd: NODE_BIN,
-    label: "Génération CSS Blackline",
-  },
+  // 4. Build (Vibe uniquement — jamais de next build en local)
   {
     args: ["--dir", "apps/vibe", "run", "build"],
     cmd: PNPM_BIN,

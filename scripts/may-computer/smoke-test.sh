@@ -58,3 +58,8 @@ docker run --rm --read-only --cap-drop=ALL --security-opt no-new-privileges:true
   '
 
 echo "[smoke-test] Tous les contrôles d'isolation, démon live et versions ont réussi."
+
+# 5. Si le réseau dédié existe sur cette VM, lancer aussi le test d'isolation réseau (R-09a)
+if docker network inspect may-computer-public >/dev/null 2>&1 && [ -f "$(dirname "$0")/test-network-isolation.sh" ]; then
+  bash "$(dirname "$0")/test-network-isolation.sh" "${IMAGE}"
+fi

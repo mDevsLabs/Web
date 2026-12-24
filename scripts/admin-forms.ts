@@ -171,7 +171,7 @@ export async function listAdminForms(sql: SqlClient) {
 
   if (!forms.length) {
     console.log(
-      `\n ${c.dim}ℹ Aucun formulaire enregistré en base pour le moment.${c.reset}`
+      `\n ${c.dim}[INFO] Aucun formulaire enregistré en base pour le moment.${c.reset}`
     );
     return [];
   }
@@ -407,7 +407,7 @@ export async function createFormIntelligently(sql: SqlClient, rl: Interface) {
 
   const created = result[0];
   console.log(
-    `\n${c.brightGreen}✔ Formulaire enregistré avec succès!${c.reset} ID: ${created.id}`
+    `\n${c.brightGreen}[OK] Formulaire enregistré avec succès!${c.reset} ID: ${created.id}`
   );
   console.log(
     isActive
@@ -471,7 +471,7 @@ async function toggleFormActive(sql: SqlClient, rl: Interface) {
   if (updated.length > 0) {
     const f = updated[0];
     console.log(
-      `${c.brightGreen}✔ Statut mis à jour:${c.reset} « ${f.name}» est maintenant ${f.isActive ? " ACTIF" : " INACTIF"}.`
+      `${c.brightGreen}[OK] Statut mis à jour:${c.reset} « ${f.name}» est maintenant ${f.isActive ? " ACTIF" : " INACTIF"}.`
     );
   }
 }
@@ -514,7 +514,9 @@ async function deleteForm(sql: SqlClient, rl: Interface) {
   }
 
   await sql`DELETE FROM "UserForm" WHERE id = ${target.id}`;
-  console.log(`${c.brightGreen}✔ Formulaire supprimé avec succès.${c.reset}`);
+  console.log(
+    `${c.brightGreen}[OK] Formulaire supprimé avec succès.${c.reset}`
+  );
 }
 
 /**

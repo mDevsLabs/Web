@@ -23,9 +23,8 @@ import { imageCspSources, STORAGE_HOSTS } from "./image-hosts";
  *     Pyodide garde une entrée, réduite à son CHEMIN — les autres paquets du
  *     même CDN restent interdits.
  *
- *  3. `'wasm-unsafe-eval'` reste requis : Blackline compile le WebAssembly de
- *     sa physique (Rapier) et Pyodide charge son binaire Wasm. Ce mot-clé
- *     n'autorise pas `eval` sur du JavaScript.
+ *  3. `'wasm-unsafe-eval'` reste requis : Pyodide charge son binaire Wasm.
+ *     Ce mot-clé n'autorise pas `eval` sur du JavaScript.
  */
 
 const PYODIDE_ORIGIN_PATH = "https://cdn.jsdelivr.net/pyodide/";
@@ -61,9 +60,8 @@ export function buildContentSecurityPolicy({
     "'self'",
     ...(nonce ? [`'nonce-${nonce}'`] : []),
     REACT_STREAMING_SHELL_TIMER_HASH,
-    // Blackline compile le WebAssembly de sa physique (Rapier), Pyodide son
-    // binaire Wasm. N'autorise QUE la compilation Wasm, pas `eval` sur du
-    // JavaScript.
+    // Pyodide charge son binaire WebAssembly. N'autorise QUE la compilation
+    // Wasm, pas `eval` sur du JavaScript.
     "'wasm-unsafe-eval'",
     // Distribution Pyodide uniquement (worker Python). Le chemin restreint
     // évite d'ouvrir tout le CDN aux scripts de la page.

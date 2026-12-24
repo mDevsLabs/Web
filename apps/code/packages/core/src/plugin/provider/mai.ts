@@ -18,7 +18,7 @@ const MAI_INTEGRATION_ID = Integration.ID.make("mai")
 function toCoreModel(entry: MaiModelEntry): Model.Info {
   const base = Model.Info.default(Provider.ID.mai, Model.ID.make(entry.id))
   const reasoningVariants: Model.Variant[] = entry.reasoning
-    ? (["low", "medium", "high"] as const).map((effort) => ({
+    ? (["low", "medium", "high", "xhigh"] as const).map((effort) => ({
         id: Model.VariantID.make(effort),
         settings: { reasoningEffort: effort },
       }))

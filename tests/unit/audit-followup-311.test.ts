@@ -274,6 +274,7 @@ describe("Audit 3.1.1 — correctifs ciblés (C-09, C-10, C-12, C-15, C-19, C-23
           `#!/usr/bin/env bash
 echo "$*" >> "${logFile}"
 if [ "$1" = "buildx" ] && [ "$2" = "version" ]; then exit 1; fi
+if [ "$1" = "network" ] && [ "$2" = "inspect" ]; then exit 1; fi
 if [ "$1" = "image" ] && [ "$2" = "inspect" ]; then
   if [ "$3" = "--format={{.Id}}" ]; then
     echo "${goodDigest}"

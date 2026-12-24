@@ -60,8 +60,8 @@ const IMAGE_REMOVED =
   "[This image was removed to reduce the request size and is no longer visible. Do not make claims about its contents from memory. If needed, retrieve it again with an available tool or ask the user to attach it again.]"
 // Used when the catalog has no output limit for the model.
 const OUTPUT_TOKEN_FALLBACK = 32_000
-// No reply needs more, however much the model allows.
-const OUTPUT_TOKEN_MAX = 256_000
+// Plafond par défaut pour un tour : évite de pré-réserver 128K ou 256K jetons sur chaque échange.
+const OUTPUT_TOKEN_MAX = 32_768
 // Prompt text is estimated at about 4 characters per token, which can run low on dense text such as code.
 const ESTIMATE_ERROR = 0.15
 // Share of the window a turn leaves unused when its output limit is fitted to the room left. Providers count a few

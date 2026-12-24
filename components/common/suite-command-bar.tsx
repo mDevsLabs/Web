@@ -4,7 +4,6 @@ import {
   BookOpenIcon,
   Code2Icon,
   CompassIcon,
-  CrosshairIcon,
   FlameIcon,
   FolderKanbanIcon,
   GemIcon,
@@ -188,45 +187,6 @@ const QUIZZLY_SECTIONS = [
   },
 ];
 
-const BLACKLINE_ACTIONS = [
-  {
-    description: "Entrer dans le monde ouvert 3D ou l'arène tactique",
-    href: "/blackline",
-    id: "bl-play",
-    title: "Lancer une partie de BlackWorld (3D)",
-  },
-  {
-    description: "Arène industrielle avec conteneurs tactiques",
-    href: "/blackline",
-    id: "bl-cargo",
-    title: "Arène Cargo Yard",
-  },
-  {
-    description: "Combat rapproché et coursives verticales",
-    href: "/blackline",
-    id: "bl-hangar",
-    title: "Arène Hangar Bravo",
-  },
-  {
-    description: "Complexe néon technologique et couloirs étroits",
-    href: "/blackline",
-    id: "bl-cyber",
-    title: "Arène Station Cyber",
-  },
-  {
-    description: "Fortification souterraine pour tirs réflexes",
-    href: "/blackline",
-    id: "bl-bunker",
-    title: "Arène Néo-Bunker",
-  },
-  {
-    description: "Sensibilité, réticule, audio et qualité graphique WebGL",
-    href: "/blackline",
-    id: "bl-settings",
-    title: "Options & Commandes BlackWorld",
-  },
-];
-
 const MAI_SUITE_APPS = [
   {
     description: "Assistant conversationnel généraliste et outils compatibles",
@@ -281,13 +241,6 @@ const MAI_SUITE_APPS = [
     title: "Quizzly (Éducation)",
   },
   {
-    description: "Monde ouvert 3D & arène tactique dans l'hôte mAI",
-    href: "/blackline",
-    icon: CrosshairIcon,
-    id: "app-blackline",
-    title: "BlackWorld (Jeu 3D)",
-  },
-  {
     description: "Réseau social, créations et vidéos",
     href: "/vibe",
     icon: UsersIcon,
@@ -329,7 +282,6 @@ export function SuiteCommandBar({
   const [searchQuery, setSearchQuery] = useState("");
 
   const isQuizzly = pathname.startsWith("/quizzly");
-  const isBlackline = pathname.startsWith("/blackline");
 
   // Charge les données légères du compte Quizzly si l'utilisateur y est
   const { data: resume } = useSWR<ResumeQuizzlyLight>(
@@ -397,9 +349,7 @@ export function SuiteCommandBar({
           placeholder={
             isQuizzly
               ? "Rechercher une matière, une fiche, une action Quizzly... (⌘K)"
-              : isBlackline
-                ? "Rechercher une arène, une arme, une option Blackline... (⌘K)"
-                : "Rechercher dans toute la suite mAI... (⌘K)"
+              : "Rechercher dans toute la suite mAI... (⌘K)"
           }
           value={searchQuery}
         />
@@ -579,35 +529,10 @@ export function SuiteCommandBar({
           </>
         )}
 
-        {/* Section Blackline */}
-        {isBlackline && (
-          <>
-            <CommandGroup heading="Actions & Arènes Blackline">
-              {BLACKLINE_ACTIONS.map((action) => (
-                <CommandItem
-                  className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 cursor-pointer"
-                  key={action.id}
-                  onSelect={() => handleSelect(action.href)}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <CrosshairIcon className="size-4 shrink-0 text-primary" />
-                    <span className="font-medium truncate">{action.title}</span>
-                  </div>
-                  <span className="text-[11px] text-muted-foreground truncate max-w-[200px]">
-                    {action.description}
-                  </span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-
-            <CommandSeparator className="my-1" />
-          </>
-        )}
-
         {/* Applications de la suite mAI */}
         <CommandGroup
           heading={
-            isQuizzly || isBlackline
+            isQuizzly
               ? "Basculer vers une autre application"
               : "Applications de la suite mAI"
           }

@@ -7,7 +7,6 @@ import { arxivPlugin } from "./packs/research/arxiv";
 import { asanaPlugin } from "./packs/productivite/asana";
 import { bravePlugin } from "./packs/web/brave";
 import { brevoPlugin } from "./packs/communication/brevo";
-import { canvaPlugin } from "./packs/productivite/canva";
 import { cloudflarePlugin } from "./packs/infra/cloudflare";
 import { crossrefPlugin } from "./packs/research/crossref";
 import { discordPlugin } from "./packs/communication/discord";
@@ -61,7 +60,6 @@ export const PLUGIN_DEFINITIONS: PluginDefinition[] = [
   asanaPlugin,
   bravePlugin,
   brevoPlugin,
-  canvaPlugin,
   cloudflarePlugin,
   crossrefPlugin,
   discordPlugin,

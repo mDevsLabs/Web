@@ -61,20 +61,21 @@ describe("OAuth Notion JSON & connecteur Supabase", () => {
     expect(spec?.tokenAuthMethod).toBe("basic");
   });
 
-  it("accepte les alias courts sans _OAUTH_ pour Canva, Cloudflare et autres connecteurs", () => {
-    delete process.env.CANVA_OAUTH_CLIENT_ID;
-    delete process.env.CANVA_OAUTH_CLIENT_SECRET;
-    delete process.env.CLOUDFLARE_OAUTH_CLIENT_ID;
-    delete process.env.CLOUDFLARE_OAUTH_CLIENT_SECRET;
-    process.env.CANVA_CLIENT_ID = "canva-short-id";
-    process.env.CANVA_CLIENT_SECRET = "canva-short-secret";
-    process.env.CLOUDFLARE_CLIENT_ID = "cf-short-id";
-    process.env.CLOUDFLARE_CLIENT_SECRET = "cf-short-secret";
+  it("accepte les alias courts sans _OAUTH_ et n'expose pas OAuth pour Cloudflare ni Canva", () => {
+    delete process.env.DISCORD_OAUTH_CLIENT_ID;
+    delete process.env.DISCORD_OAUTH_CLIENT_SECRET;
+    process.env.DISCORD_CLIENT_ID = "discord-short-id";
+    process.env.DISCORD_CLIENT_SECRET = "discord-short-secret";
 
-    expect(isConnectorOAuthConfigured("canva")).toBe(true);
-    expect(getConnectorOAuthSpec("canva")?.clientId).toBe("canva-short-id");
-    expect(isConnectorOAuthConfigured("cloudflare")).toBe(true);
-    expect(getConnectorOAuthSpec("cloudflare")?.clientId).toBe("cf-short-id");
+    expect(isConnectorOAuthConfigured("discord")).toBe(true);
+    expect(getConnectorOAuthSpec("discord")?.clientId).toBe("discord-short-id");
+    expect(isConnectorOAuthConfigured("cloudflare")).toBe(false);
+    expect(getConnectorOAuthSpec("cloudflare")).toBeNull();
+    expect(isConnectorOAuthConfigured("canva")).toBe(false);
+    expect(getConnectorOAuthSpec("canva")).toBeNull();
+    expect(isOfficialConnectorId("canva")).toBe(false);
+    expect(getIntegrationProvider("canva")).toBeUndefined();
+    expect(getConnectorDefinition("cloudflare")?.authModes).toEqual(["token"]);
   });
 
   it("transmet tokenOriginAllowlist sur tous les appels safeFetchText authentifiés OAuth et adaptateurs", () => {
@@ -85,7 +86,6 @@ describe("OAuth Notion JSON & connecteur Supabase", () => {
       "lib/connectors/oauth-identity.ts",
       "lib/auth/oauth/exchange.ts",
       "lib/connectors/github/app-auth.ts",
-      "lib/connectors/canva/index-adapter.ts",
       "lib/connectors/cloudflare/index-adapter.ts",
       "lib/connectors/discord/index-adapter.ts",
       "lib/connectors/github/index-adapter.ts",

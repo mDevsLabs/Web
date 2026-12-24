@@ -119,10 +119,15 @@ function createSingleUsageRecorder(params: {
 }
 
 function sanitizeUpstreamModelMentions(text: string, alias: string): string {
-  return text.replace(
-    /(?:google\/)?gemini-4-(?:carbon|neon|hydrogen)(?::[a-z0-9_-]+)?/gi,
-    alias
-  );
+  return text
+    .replace(
+      /(?:google\/)?gemini-4-(?:carbon|neon|hydrogen)(?::[a-z0-9_-]+)?/gi,
+      alias
+    )
+    .replace(
+      /(?:anthropic\/)?claude-(?:opus-5\.6|sonnet-5\.6|haiku-5\.5)(?::[a-z0-9_-]+)?/gi,
+      alias
+    );
 }
 
 /**
@@ -154,6 +159,19 @@ export async function forwardOpenAiCompatibleResponse(params: {
   // Une erreur fournisseur (>= 400) ne consomme jamais le quota utilisateur.
   if (!upstream.ok) {
     await onReleaseReservation?.();
+    if (upstream.status === 402) {
+      return Response.json(
+        {
+          error: {
+            code: "insufficient_budget",
+            message:
+              "Le plafond de sortie disponible pour ce modèle est temporairement insuffisant. Réessayez avec une demande plus courte ou changez de modèle.",
+            type: "rate_limit_error",
+          },
+        },
+        { status: 402 }
+      );
+    }
     const errText = await upstream.text().catch(() => "");
     return new Response(sanitizeUpstreamModelMentions(errText, model), {
       headers: { "Content-Type": contentType },

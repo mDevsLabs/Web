@@ -255,10 +255,8 @@ function VibeShell({
   // Le filet ne tourne que sur un onglet VISIBLE : un onglet en arrière-plan
   // ne rend personne, et interroger le serveur toutes les minutes pour
   // personne coûte du temps et de la batterie.
-  // `isVeille` : une activité lourde (Blackline) a la main — le filet et le
-  // flux temps réel s'arrêtent aussi, comme pour un onglet caché. Personne ne
-  // lit les badges d'une page de jeu, et deux boucles concurrentes font
-  // saccader le rendu 3D.
+  // `isVeille` : une activité lourde a la main — le filet et le flux temps
+  // réel s'arrêtent aussi, comme pour un onglet caché.
   const { isTabHidden, isVeille } = useEconomy();
   const isVisible = usePageVisible();
   const isIdle = useIdle(DEFAULT_IDLE_DELAY_MS);

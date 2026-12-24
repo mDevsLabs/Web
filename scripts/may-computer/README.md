@@ -1,20 +1,23 @@
-# Exploitation de l'ordinateur cloud de May (`scripts/may-computer/`)
+# Maintenance de l'ordinateur cloud de May (`scripts/may-computer/`)
 
-Ce dossier contient les scripts d'exploitation, de mise à jour et de diagnostic
-de l'unique VM Instabox (20 Go partagés) utilisée par l'ordinateur de May.
+Ce dossier contient les scripts de diagnostic, de nettoyage et de mise à jour
+de l'environnement d'exécution isolé de l'ordinateur cloud de May.
 
-## Règles non négociables
+## Règles de sécurité
 
-- **1 VM Instabox unique, 20 Go partagés** (système + outils + image de base + espaces actifs + marge de sécurité ≥ 2 Go libres).
-- **Aucun secret dans ce dossier** : la clé API Instabox (`INSTABOX_API_KEY`, scopes `machines:read` et `machines:write`) reste uniquement côté serveur mAI.
-- **Aucune recréation automatique silencieuse** en cas de panne ou suppression : toute intervention suit la procédure manuelle décrite dans `RUNBOOK.md`.
-- Les scripts ne touchent jamais aux données des espaces utilisateurs (`/data/may-computer/workspaces/*`), hormis le nettoyage explicite des caches et des fichiers expirés.
+- **Aucun secret dans ce dossier** : les clés d'accès restent exclusivement
+  configurées côté serveur mAI.
+- **Aucune recréation automatique silencieuse** en cas d'incident : toute
+  intervention suit la procédure manuelle décrite dans `RUNBOOK.md`.
+- Les scripts de maintenance ne suppriment jamais les espaces de travail
+  utilisateurs actifs, hormis la purge explicite des caches et des fichiers
+  expirés.
 
 ## Fichiers
 
-- `diag.sh` : diagnostic en lecture seule (disque, RAM, CPU, conteneurs actifs, image de base).
-- `Dockerfile.base` : image minimale unique partagée (`mai-may-computer:1.0.0`, Chromium + Python + Node.js + outils POSIX). *(Phase 2)*
-- `cleanup-disk.sh` : nettoyage d'urgence du disque (caches, couches Docker orphelines). *(Phase 9)*
-- `update-runtime.sh` : mise à jour en SSH de Chromium, Python et Node.js + tests de fumée. *(Phase 9)*
-- `smoke-test.sh` : tests d'isolation et de fonctionnement après mise à jour. *(Phase 9)*
-- `RUNBOOK.md` : procédure pas à pas en cas de panne, suppression VM ou retour arrière. *(Phase 9)*
+- `diag.sh` : diagnostic en lecture seule de l'état de l'environnement.
+- `Dockerfile.base` : recette de l'image d'exécution isolée (Chromium, Python, Node.js, outils POSIX).
+- `cleanup-disk.sh` : nettoyage d'urgence des caches et fichiers temporaires.
+- `update-runtime.sh` : mise à jour de Chromium, Python et Node.js suivie des tests de fumée.
+- `smoke-test.sh` : vérifications d'isolation et de fonctionnement après mise à jour.
+- `RUNBOOK.md` : procédure pas à pas en cas d'incident ou de retour arrière.

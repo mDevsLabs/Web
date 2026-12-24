@@ -56,13 +56,11 @@ export function DeepResearchDialogHost({
               ? "Notion"
               : item.provider === "vercel"
                 ? "Vercel"
-                : item.provider === "canva"
-                  ? "Canva"
-                  : item.provider === "cloudflare"
-                    ? "Cloudflare"
-                    : item.provider === "discord"
-                      ? "Discord"
-                      : item.provider,
+                : item.provider === "cloudflare"
+                  ? "Cloudflare"
+                  : item.provider === "discord"
+                    ? "Discord"
+                    : item.provider,
     }));
 
   return (

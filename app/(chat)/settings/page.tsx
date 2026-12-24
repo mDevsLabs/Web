@@ -304,9 +304,6 @@ function SettingsPageInner() {
           { id: "vibe-privacy", label: "↳ Confidentialité" },
           { id: "vibe-circle", label: "↳ Cercle Privé" },
           { id: "search", label: "Recherche — Search" },
-          { id: "blackline", label: "Blackline — Jeu 3D" },
-          { id: "blackline-graphics", label: "↳ Image & Énergie" },
-          { id: "blackline-gameplay", label: "↳ Caméra, Visée & Jeu" },
           { id: "pages", label: "Pages — Documents" },
         ];
       case "quizzly":

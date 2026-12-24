@@ -52,11 +52,10 @@ describe("mAI 1.0.0 — Navigation, Modes & Runtimes", () => {
     expect(isAgentMode("unknown")).toBe(false);
   });
 
-  it("retire mAI Code et mAI CLI du sélecteur principal et affiche BlackWorld", () => {
+  it("expose les espaces principaux du sélecteur (mAI, Vibe, Quizzly) et Tools", () => {
     const keys = APP_MENU_ORDER.map((item) => item.entry.key);
-    expect(keys).toEqual(["mai", "vibe", "blackline", "quizzly"]);
-    expect(APP_CATALOG.blackline.label).toBe("BlackWorld");
-    expect(APP_CATALOG.blackline.path).toBe("/blackline");
+    expect(keys).toEqual(["mai", "vibe", "quizzly"]);
+    expect(APP_CATALOG.quizzly.path).toBe("/quizzly");
     expect(MAI_TOOLS_NAV_ENTRY.path).toBe("/tools");
   });
 

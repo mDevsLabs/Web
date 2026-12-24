@@ -4,9 +4,8 @@
   "private": true,
   "scripts": {
     "admin": "bun scripts/admin.ts",
-    "build": "node scripts/validate-site-news.mjs && node scripts/build-vibe-css.mjs && node scripts/build-site-css.mjs && node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs && pnpm run quizzly:manifest && node scripts/build-next.mjs",
+    "build": "node scripts/validate-site-news.mjs && node scripts/build-vibe-css.mjs && node scripts/build-site-css.mjs && pnpm run quizzly:manifest && node scripts/build-next.mjs",
     "build:all": "pnpm run build && pnpm --dir apps/code/packages/cli run build && pnpm --dir apps/desktop run build",
-    "build:blackline": "node scripts/build-blackline.mjs && node scripts/build-blackline-css.mjs",
     "build:cli": "pnpm --dir apps/code/packages/cli run build",
     "build:code": "pnpm --dir apps/code/packages/cli exec bun run script/build.ts --skip-install --skip-web-ui --skip-ripgrep",
     "build:limited": "node scripts/run-with-memory-limit.mjs 3072 node scripts/build-next.mjs",

@@ -13,7 +13,6 @@ import { buildPrivateFileDownloadUrl } from "@/lib/storage/private-urls";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { EMPTY, type SourceResolver } from "./helpers";
 import {
-  BLACKLINE_STATIC_ENTRIES,
   CLI_STATIC_ENTRIES,
   CODER_STATIC_ENTRIES,
   QUIZZLY_STATIC_ENTRIES,
@@ -355,39 +354,6 @@ const quizzlySource: SourceResolver = {
 };
 
 /**
- * Entrées statiques de Blackline (jeu 3D, arènes, options).
- */
-
-const blacklineSource: SourceResolver = {
-  key: "blackline",
-  search: async (ctx, terms) => {
-    const lower = terms.map((t) => t.raw.toLowerCase());
-    const matches = BLACKLINE_STATIC_ENTRIES.filter((entry) => {
-      const haystack =
-        `${entry.title} ${entry.description} ${entry.meta}`.toLowerCase();
-      return lower.every((token) => haystack.includes(token));
-    });
-
-    const page = matches.slice(ctx.offset, ctx.offset + ctx.limit);
-    const hits: SearchHit[] = page.map((entry) => ({
-      external: false,
-      href: entry.href,
-      id: entry.id,
-      meta: entry.meta,
-      snippet: entry.description,
-      source: "blackline" as const,
-      title: entry.title,
-    }));
-
-    return {
-      capped: matches.length > ctx.offset + ctx.limit,
-      hits,
-      total: matches.length,
-    };
-  },
-};
-
-/**
  * Sources lues chez l'amont ou dans le catalogue : le total est la longueur du
  * tableau, donc il n'y a rien à paginer et `capped` reste `false`.
  */
@@ -400,5 +366,4 @@ export const UPSTREAM_SOURCES: SourceResolver[] = [
   cliSource,
   vibeSource,
   quizzlySource,
-  blacklineSource,
 ];

@@ -6,7 +6,6 @@ import arxivPluginManifest from "./packs/research/arxiv/index.json";
 import asanaPluginManifest from "./packs/productivite/asana/index.json";
 import bravePluginManifest from "./packs/web/brave/index.json";
 import brevoPluginManifest from "./packs/communication/brevo/index.json";
-import canvaPluginManifest from "./packs/productivite/canva/index.json";
 import cloudflarePluginManifest from "./packs/infra/cloudflare/index.json";
 import crossrefPluginManifest from "./packs/research/crossref/index.json";
 import discordPluginManifest from "./packs/communication/discord/index.json";
@@ -63,7 +62,6 @@ export const PLUGIN_MANIFESTS = [
   asanaPluginManifest,
   bravePluginManifest,
   brevoPluginManifest,
-  canvaPluginManifest,
   cloudflarePluginManifest,
   crossrefPluginManifest,
   discordPluginManifest,

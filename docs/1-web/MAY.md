@@ -16,11 +16,11 @@ Ce guide résume l'architecture, les garde-fous et l'exploitation de May sur la 
 - `tasks.ts` : tâches de fond parallèles invisibles (plafond 3), annulation conversationnelle sans UUID.
 - `quota.ts` : jauge hebdomadaire, arrêt complet à épuisement, gel 30 jours sur downgrade (`finalizeTierChange`), reprise sur réabonnement, export complet JSON, réinitialisation forte.
 - `notifications.ts` : classificateur d'urgence strict, Web Push + APNs/FCM sans contenu de fil.
-- `realtime.ts` : SSE `/api/may/events` adossé à Redis Pub/Sub + repli polling SWR.
+- `realtime.ts` : SSE `/api/may/events` adossé à la diffusion temps réel partagée + repli polling SWR.
 - `activity.ts` : suivi d'activité en direct et journalisation structurée pour le panneau May.
 - `extra-tools.ts` : intégration des outils additionnels de productivité (calculatrice, conversions, date/heure, RSS, recherche espace de travail, suggestions de suivi, statistiques de texte).
 - `share.ts` & `export-markdown.ts` : partages publics de messages (`/may/s/[token]`, migration `0139_may_message_shares.sql`), retours qualité (`/api/may/messages/[id]/feedback`, migration `0140_may_message_feedback.sql`) et export Markdown.
-- `computer/*` : ordinateur cloud de May sur VM Instabox unique de 20 Go avec contrôle live navigateur/écran/terminal (voir `docs/1-web/MAY_COMPUTER.md`).
+- `computer/*` : ordinateur cloud isolé de May avec contrôle live navigateur/écran/terminal (voir `docs/1-web/MAY_COMPUTER.md`).
 
 ## Routes et modules complémentaires (1.0.0)
 

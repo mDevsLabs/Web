@@ -154,7 +154,7 @@ export function AppSwitcherMenu({
 
         {/*
           Les entrées sont rendues par le module partagé : l'ordre du menu
-          (mAI, Vibe, BlackWorld, Quizzly + lien Site) n'existe qu'à un seul
+          (mAI, Vibe, Quizzly + lien Site) n'existe qu'à un seul
           endroit, et les différents rendus du menu ne peuvent plus diverger.
         */}
         <AppMenuItems

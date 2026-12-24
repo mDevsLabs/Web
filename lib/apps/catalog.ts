@@ -11,13 +11,7 @@
 // unitaires. Aucun import server-only ici — la logique est pure, les chemins
 // sont des constantes statiques.
 
-export const APP_KEYS = [
-  "mai",
-  "site",
-  "vibe",
-  "blackline",
-  "quizzly",
-] as const;
+export const APP_KEYS = ["mai", "site", "vibe", "quizzly"] as const;
 export type AppKey = (typeof APP_KEYS)[number];
 
 export type AppCatalogEntry = {
@@ -41,14 +35,6 @@ export type AppCatalogEntry = {
 };
 
 export const APP_CATALOG: Record<AppKey, AppCatalogEntry> = {
-  blackline: {
-    description: "Détendez-vous en attendant votre agent !",
-    key: "blackline",
-    label: "BlackWorld",
-    // Jeu 3D embarqué : la page hôte monte le bundle statique du jeu.
-    path: "/blackline",
-    pathPrefix: "/blackline",
-  },
   mai: {
     description: "L'application de conversations et travail",
     key: "mai",
@@ -80,12 +66,7 @@ export const APP_CATALOG: Record<AppKey, AppCatalogEntry> = {
 };
 
 /** Espaces principaux du sélecteur d'espaces mAI 1.0.0. */
-export const PRIMARY_SPACE_KEYS = [
-  "mai",
-  "vibe",
-  "blackline",
-  "quizzly",
-] as const;
+export const PRIMARY_SPACE_KEYS = ["mai", "vibe", "quizzly"] as const;
 
 export type PrimarySpaceKey = (typeof PRIMARY_SPACE_KEYS)[number];
 
@@ -101,7 +82,6 @@ export const MAI_TOOLS_NAV_ENTRY = {
 export const APP_ORDER: AppCatalogEntry[] = [
   APP_CATALOG.mai,
   APP_CATALOG.vibe,
-  APP_CATALOG.blackline,
   APP_CATALOG.quizzly,
   APP_CATALOG.site,
 ];
@@ -112,13 +92,12 @@ export const APP_ORDER: AppCatalogEntry[] = [
 export type AppMenuEntry = { entry: AppCatalogEntry; kind: "app" };
 
 /**
- * Ordre d'affichage du sélecteur d'espaces principal : mAI, Vibe, BlackWorld, Quizzly.
+ * Ordre d'affichage du sélecteur d'espaces principal : mAI, Vibe, Quizzly.
  * mAI Code et mAI CLI ne sont plus présentés comme espaces indépendants.
  */
 export const APP_MENU_ORDER: AppMenuEntry[] = [
   { entry: APP_CATALOG.mai, kind: "app" },
   { entry: APP_CATALOG.vibe, kind: "app" },
-  { entry: APP_CATALOG.blackline, kind: "app" },
   { entry: APP_CATALOG.quizzly, kind: "app" },
 ];
 

@@ -168,7 +168,7 @@ describe("Modèle résolu — garde d'accès et capacités cohérentes", () => {
 
   it("lit le forfait persisté (users.tier) pour les capacités affichées", () => {
     const settingsRoute = codeOnly("app/(chat)/api/agent/settings/route.ts");
-    expect(settingsRoute).toContain("getPersistedTier({ userId })");
+    expect(settingsRoute).toContain("resolveEffectiveUserTier(user)");
     expect(settingsRoute).not.toContain("normalizeTier(user.tier)");
   });
 });

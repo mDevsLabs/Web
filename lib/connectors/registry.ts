@@ -25,7 +25,6 @@ export type ConnectorCardType =
   | "vercel_deployment"
   | "discord_guild"
   | "cloudflare_zone"
-  | "canva_design"
   | "supabase_project"
   | "todoist_task"
   | "linear_issue"
@@ -47,7 +46,6 @@ export type ConnectorDefinition = {
   examplePrompts: readonly string[];
   featureFlagKey: ConnectorResearchFlagKey;
   id:
-    | "canva"
     | "cloudflare"
     | "discord"
     | "github"
@@ -319,7 +317,7 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
       "Envoi d'un message dans un salon via le bot connecté uniquement, avec approbation explicite obligatoire (envoi externe).",
   },
   {
-    authModes: ["oauth", "token"],
+    authModes: ["token"],
     cardTypes: ["cloudflare_zone"],
     examplePrompts: [
       "Liste toutes mes zones Cloudflare et leur état.",
@@ -331,32 +329,23 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     indexingSummaryFr:
       "Métadonnées des zones DNS (identifiant, nom, statut) et des scripts Workers. Aucune clé ni donnée de trafic n'est indexée.",
     label: "Cloudflare",
-    oauthEnvKeys: [
-      "CLOUDFLARE_OAUTH_CLIENT_ID",
-      "CLOUDFLARE_OAUTH_CLIENT_SECRET",
-    ],
+    oauthEnvKeys: [],
     oauthFallbackNoteFr:
-      "OAuth Cloudflare et les jetons d'API scopés sont tous deux disponibles sur le plan Cloudflare Free.",
+      "Connectez Cloudflare à l'aide d'un jeton d'API personnel scopé en lecture seule (compatible Cloudflare Free).",
     pluginId: "cloudflare",
     readSummaryFr:
       "Zones, détails de zone (plan, serveurs DNS), enregistrements DNS et liste des scripts Workers en lecture seule stricte.",
     retentionNoticeFr:
       "Aucune écriture DNS, purge de cache ou modification de Worker n'est exposée. L'index est purgé immédiatement à la déconnexion.",
     scopeNoteFr:
-      "Scopes OAuth minimaux en lecture seule : openid, account-settings.read, zone.read, dns.read, workers-scripts.content_read.",
+      "Créez un jeton d'API en lecture seule (Zone:Read, DNS:Read, Workers Scripts:Read) depuis votre profil Cloudflare.",
     services: [
       {
         description:
           "Zones, enregistrements DNS et Workers Cloudflare (lecture seule).",
         id: "cloudflare",
         label: "Cloudflare",
-        minimalReadScopes: [
-          "openid",
-          "account-settings.read",
-          "zone.read",
-          "dns.read",
-          "workers-scripts.content_read",
-        ],
+        minimalReadScopes: [],
         minimalWriteScopes: [],
         writeRequiresOptIn: false,
       },
@@ -364,51 +353,6 @@ export const CONNECTOR_DEFINITIONS: readonly ConnectorDefinition[] = [
     supportsWebhooks: false,
     writeSummaryFr:
       "Aucune écriture : le connecteur Cloudflare est strictement en lecture seule.",
-  },
-  {
-    authModes: ["oauth"],
-    cardTypes: ["canva_design"],
-    examplePrompts: [
-      "Liste mes derniers designs Canva.",
-      "Trouve mon dossier projets dans Canva.",
-      "Crée une présentation vierge dans Canva (avec approbation).",
-      "Exporte ce design en PDF ou PNG standard (avec approbation).",
-    ],
-    featureFlagKey: "connectors.canva",
-    id: "canva",
-    indexingSummaryFr:
-      "Métadonnées légères de vos designs Canva (identifiant, titre, date de modification, lien d'édition). Aucun fichier binaire ni contenu média n'est indexé.",
-    label: "Canva",
-    mayWriteCategory: "canva",
-    oauthEnvKeys: ["CANVA_OAUTH_CLIENT_ID", "CANVA_OAUTH_CLIENT_SECRET"],
-    oauthFallbackNoteFr: "Reliez votre compte Canva via OAuth 2.0 (+ PKCE).",
-    pluginId: "canva",
-    readSummaryFr:
-      "Profil Canva, recherche et lecture des métadonnées de designs, navigation dans les dossiers et consultation des exports (compatibles Canva Free).",
-    retentionNoticeFr:
-      "Les métadonnées indexées sont strictement isolées sur votre compte et purgées immédiatement à la déconnexion de Canva.",
-    scopeNoteFr:
-      "Scopes OAuth minimaux : profile:read, design:meta:read, design:content:read, folder:read (et design:content:write uniquement sur opt-in écriture). Brand Templates et Autofill sont exclus car réservés à Canva Pro/Enterprise.",
-    services: [
-      {
-        description:
-          "Designs, dossiers, création simple et export standard (PDF, PNG, JPG) compatibles Canva Free.",
-        id: "canva",
-        label: "Canva",
-        mayWriteCategory: "canva",
-        minimalReadScopes: [
-          "profile:read",
-          "design:meta:read",
-          "design:content:read",
-          "folder:read",
-        ],
-        minimalWriteScopes: ["design:content:write"],
-        writeRequiresOptIn: true,
-      },
-    ],
-    supportsWebhooks: false,
-    writeSummaryFr:
-      "Création de designs simples et lancement d'exports aux formats gratuits (PDF, PNG, JPG) après approbation. Brand Templates, Autofill, export SVG et fonds transparents sont volontairement exclus.",
   },
   {
     authModes: ["oauth", "token"],

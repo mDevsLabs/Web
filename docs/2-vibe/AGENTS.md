@@ -39,17 +39,16 @@ Ce document contient les règles fondamentales et les consignes de développemen
 ## 3. Application Mobile (Capacitor)
 
 - La configuration mobile se trouve dans `apps/vibe/capacitor.config.ts`.
-- L'URL distante chargée par la WebView est paramétrée par `VIBE_WEB_URL` (défaut: `https://mai-officiel.vercel.app/vibe`, le portage dans l'hôte mAI).
+- L'URL distante chargée par la WebView est paramétrée par `VIBE_WEB_URL` (pointant vers le portage `/vibe` de l'hôte mAI).
 - Les builds Android/iOS et leurs releases sont intégrés dans `.github/workflows/build.yml`.
 
 ---
 
 ## 4. Données: lectures pré-hydratées, écritures API
 
-Les lectures de premier écran sont servies par `lib/vibe/server/` (Postgres
-direct, `DATABASE_URL` partagé) ; les **écritures, l'IA et le SSE passent par
-`/api/vibe/**`** (`lib/vibe/server/api/backend/`). Details et contrats:
-`docs/2-vibe/INTEGRATION.md` § 7bis. Points d'attention pour un agent:
+Les lectures de premier écran sont servies en lecture seule par `lib/vibe/server/` ; les **écritures, l'IA et le SSE passent par
+`/api/vibe/**`** (`lib/vibe/server/api/backend/`). Détails et contrats :
+`docs/2-vibe/INTEGRATION.md` § 7bis. Points d'attention pour un agent :
 
 - Une page `app/(chat)/vibe/**` est **générée**: le gabarit async vit dans
   `scripts/build-vibe-routes.mjs` (clé `cle` de la table `ROUTES`); la graine

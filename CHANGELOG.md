@@ -4,7 +4,7 @@
 
 ### Retraits
 
-- **Navigation simplifiée** : mAI Code et mAI CLI ne sont plus présentés comme des applications indépendantes dans le sélecteur d'espaces, la recherche globale ni le centre d'assistance. Les quatre espaces principaux sont désormais mAI, Vibe, BlackWorld et Quizzly, accompagnés de Tools et du Site officiel.
+- **Navigation simplifiée** : mAI Code et mAI CLI ne sont plus présentés comme des applications indépendantes dans le sélecteur d'espaces, la recherche globale ni le centre d'assistance. Les espaces principaux sont désormais mAI, Vibe et Quizzly, accompagnés de Tools et du Site officiel.
 
 ### Nouveautés
 
@@ -19,7 +19,6 @@
 
 ### Améliorations
 
-- **BlackLine et BlackWorld** : optimisation globale des performances, de la fluidité d'affichage, de la sauvegarde, du son et de l'accessibilité des fenêtres et contrôles du jeu.
 - **Sécurité et confidentialité** : renforcement de la connexion, de la double authentification, de la gestion des sessions et de la protection générale de la plateforme.
 - **Modèles et benchmarks** : harmonisation du catalogue autour de mAI-3 et mise à jour des fiches modèles et tableaux comparatifs.
 - **Notifications et automatisations** : fiabilisation des tâches planifiées, de la remise à zéro des quotas hebdomadaires et des notifications push sur mobile, y compris sur iOS.
@@ -27,7 +26,7 @@
 
 ### Corrections
 
-- **Maintenances du site** : les maintenances programmées et en cours sont désormais synchronisées automatiquement avec la page de statut officielle Instatus (avec prise en charge de la base de données en secours), s'actualisent correctement et ne provoquent plus de boucles de redirection.
+- **Maintenances du site** : les maintenances programmées et en cours sont désormais synchronisées automatiquement avec la page de statut officielle, s'actualisent correctement et ne provoquent plus de boucles de redirection.
 - **Vibe et Stories** : fiabilisation du fil, de la messagerie, des médias des Stories et de l'accès à l'IA intégrée.
 - **Site officiel** : correction du chargement de la documentation, de la recherche interne et de plusieurs redirections de navigation.
 
@@ -60,11 +59,7 @@
 
 ### Nouveautés
 
-- **Introducing mAI-3-OSS in Preview** : découvrez la famille mAI-3-OSS (3-OSS, 3-Omni-OSS et 3-Coder-OSS) en aperçu dans Ollama.
-
-### Améliorations
-
-- **BlackLine / BlackWorld** : améliorations de BlackLine et corrections de bugs dans BlackWorld.
+- **Découverte de mAI-3-OSS en aperçu** : découvrez la famille mAI-3-OSS (3-OSS, 3-Omni-OSS et 3-Coder-OSS) en aperçu dans Ollama.
 
 ### Corrections
 
@@ -78,10 +73,9 @@
 
 ### Nouveautés
 
-- **Introducing mAI-2.5** : nous introduisons notre nouvelle génération de modèles : mAI-2.5 Opal, Apex et Omni ! Opal est notre fleuron (raisonnement approfondi, ingénierie logicielle et utilisation autonome de l’ordinateur), Apex l’élite analytique (audit de code et mathématiques) et Omni le modèle agile du quotidien. Omni reste accessible à tous les forfaits ; Opal et Apex sont réservés aux forfaits payants.
+- **Lancement de mAI-2.5** : nous introduisons notre nouvelle génération de modèles : mAI-2.5 Opal, Apex et Omni ! Opal est notre fleuron (raisonnement approfondi, ingénierie logicielle et utilisation autonome de l’ordinateur), Apex l’élite analytique (audit de code et mathématiques) et Omni le modèle agile du quotidien. Omni reste accessible à tous les forfaits ; Opal et Apex sont réservés aux forfaits payants.
 - **Suivi de l’utilisation** : dans les conversations, une jauge exprime la consommation en pourcentage du forfait plutôt qu’en nombre de jetons par message. Elle se remet à zéro chaque lundi à 00:00 UTC. L’API publique mAI n’impose plus de quota de requêtes distinct.
 - **Changement de forfait** : depuis la page des tarifs, vous pouvez activer un forfait (Plus, Pro ou Max) avec un code, ou revenir au forfait Free sans code après confirmation.
-- **BlackWorld** : nous ajoutons BlackWorld, un nouveau monde ouvert au sein même de BlackLine. Ville générée, quartiers, PNJ animés, missions, véhicules, intérieurs visitables et activités : pour le moment, BlackWorld reste en version bêta, mais il est déjà très complet ! Un BlackWorld Pass mensuel (50 paliers, récompenses et boosts) et une boutique l’accompagnent. Conduisez des véhicules, un bus, un tramway et plus encore !
 - **Nouveaux modèles d’images** : de nouveaux fournisseurs rejoignent le catalogue d’images, dont la gamme FLUX, pour varier les rendus.
 - **Nouveaux plugins** : Slack, Stripe, Cloudflare, PostHog, Linear, Airtable, arXiv, Wikipédia et une Boîte à outils Web rejoignent les plugins de l’Agent.
 
@@ -136,8 +130,7 @@
 
 ### Nouveautés
 
-- **BlackLine** : intégration de BlackLine, un jeu vidéo divertissant pour patienter pendant le travail de vos agents ! Disponible pour tous les forfaits et sur toutes les plateformes.
-- **Conversations sécurisées** : introduction de la fonctionnalité Locked Chats dans mAI pour vous permettre de verrouiller les conversations publiques avec un code PIN à quatre chiffres. Disponible pour tous les forfaits et sur toutes les plateformes, mais uniquement dans mAI Web.
+- **Conversations sécurisées** : introduction des conversations verrouillées dans mAI pour vous permettre de verrouiller les conversations publiques avec un code PIN à quatre chiffres. Disponible pour tous les forfaits et sur toutes les plateformes, mais uniquement dans mAI Web.
 
 ### Améliorations
 

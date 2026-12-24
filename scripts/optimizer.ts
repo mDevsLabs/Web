@@ -10,9 +10,7 @@ function main() {
   const isCi = args.includes("--ci");
   const saveReport = args.includes("--report");
 
-  console.log(
-    "🔍 [mAI Optimizer] Démarrage de l'analyse globale du monorepo..."
-  );
+  console.log("[mAI Optimizer] Démarrage de l'analyse globale du monorepo...");
   const report = generateOptimizerReport(process.cwd());
   const markdown = formatReportAsMarkdown(report);
 
@@ -28,19 +26,19 @@ function main() {
     }
     const reportPath = path.join(artifactDir, "perf-report.md");
     fs.writeFileSync(reportPath, markdown, "utf-8");
-    console.log(`📄 Rapport sauvegardé : ${reportPath}`);
+    console.log(`Rapport sauvegardé : ${reportPath}`);
   } else {
     console.log(markdown);
   }
 
   if (isCi && report.summary.p0Count > 0) {
     console.error(
-      "❌ [mAI Optimizer] Échec CI : Des problèmes critiques (P0) ont été détectés."
+      "[mAI Optimizer] Échec CI : des problèmes critiques (P0) ont été détectés."
     );
     process.exit(1);
   }
 
-  console.log("✅ [mAI Optimizer] Analyse terminée avec succès.");
+  console.log("[OK] [mAI Optimizer] Analyse terminée avec succès.");
 }
 
 main();

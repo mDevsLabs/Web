@@ -93,27 +93,27 @@ export async function waitEnter(
   rl: readline.Interface,
   message = "Appuyez sur Entrée pour continuer..."
 ): Promise<void> {
-  await rl.question(`\n${c.dim}⌨️  ${message}${c.reset}`);
+  await rl.question(`\n${c.dim}${message}${c.reset}`);
 }
 
 export function badgeTier(tier?: string | null): string {
   const t = (tier || "Free").trim().toLowerCase();
-  if (t === "max") return `${c.brightMagenta}👑 Max${c.reset}`;
-  if (t === "pro") return `${c.brightCyan}💎 Pro${c.reset}`;
-  if (t === "plus") return `${c.brightYellow}⭐ Plus${c.reset}`;
-  return `${c.dim}🌱 Free${c.reset}`;
+  if (t === "max") return `${c.brightMagenta}Max${c.reset}`;
+  if (t === "pro") return `${c.brightCyan}Pro${c.reset}`;
+  if (t === "plus") return `${c.brightYellow}Plus${c.reset}`;
+  return `${c.dim}Free${c.reset}`;
 }
 
 export function badgeStatus(active: boolean): string {
   return active
-    ? `${c.brightGreen}🟢 Actif${c.reset}`
-    : `${c.brightRed}🔴 Inactif${c.reset}`;
+    ? `${c.brightGreen}Actif${c.reset}`
+    : `${c.brightRed}Inactif${c.reset}`;
 }
 
 export function badgeBlocked(blocked: boolean): string {
   return blocked
-    ? `${c.brightRed}⛔ Bloqué${c.reset}`
-    : `${c.brightGreen}🟢 Actif${c.reset}`;
+    ? `${c.brightRed}[BLOQUÉ] Bloqué${c.reset}`
+    : `${c.brightGreen}Actif${c.reset}`;
 }
 
 // ─────────────────────────────────────────────

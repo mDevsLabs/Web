@@ -7,8 +7,8 @@ import { errorResponse } from "@/lib/api/error-response";
  *
  * Le cookie de session suffit à identifier le compte, pas à prouver que
  * l'appel vient de l'interface : une page tierce pourrait sinon écrire sans
- * que l'utilisateur l'ait demandé (CSRF). Même règle que Blackline / Quizzly
- * et l'hôte mAI. Aucune CORS permissive.
+ * que l'utilisateur l'ait demandé (CSRF). Même règle que Quizzly et l'hôte
+ * mAI. Aucune CORS permissive.
  *
  * Règle stricte pour une MUTATION (PUT/POST/PATCH/DELETE) :
  *  • `sec-fetch-site` `cross-site` ou `same-site` -> refus ;

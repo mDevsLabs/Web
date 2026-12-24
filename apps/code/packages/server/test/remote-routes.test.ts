@@ -119,5 +119,124 @@ it.live("routes /api/remote/* vérifient HMAC-SHA256, anti-rejeu et confinement 
     }
     expect(dirsBody.ok).toBe(true)
     expect(dirsBody.directories.some((d) => d.name === "workspace")).toBe(true)
+
+    // 6. Liste des commandes slash pour le dossier autorisé
+    const cmdPath = `/api/remote/commands?directory=${encodeURIComponent(projectDir)}`
+    const cmdRes = yield* Effect.promise(() =>
+      handle(
+        new Request(`http://127.0.0.1:4096${cmdPath}`, {
+          headers: signHeaders({ method: "GET", nonce: "nonce-remote-cmds-0004", requestPath: cmdPath }),
+        }),
+      ),
+    )
+    expect(cmdRes.status).toBe(200)
+    const cmdBody = (yield* Effect.promise(() => cmdRes.json())) as {
+      ok: boolean
+      commands: Array<{ name: string; description: string }>
+    }
+    expect(cmdBody.ok).toBe(true)
+    expect(Array.isArray(cmdBody.commands)).toBe(true)
+
+    // 7. Aucun run actif au départ pour une conversation vierge
+    const chatId = "00000000-0000-4000-8000-000000000042"
+    const activePath = `/api/remote/chats/${chatId}/active`
+    const activeEmptyRes = yield* Effect.promise(() =>
+      handle(
+        new Request(`http://127.0.0.1:4096${activePath}`, {
+          headers: signHeaders({ method: "GET", nonce: "nonce-remote-active-0005", requestPath: activePath }),
+        }),
+      ),
+    )
+    expect(activeEmptyRes.status).toBe(200)
+    const activeEmptyBody = (yield* Effect.promise(() => activeEmptyRes.json())) as { ok: boolean; run: unknown }
+    expect(activeEmptyBody.ok).toBe(true)
+    expect(activeEmptyBody.run).toBeNull()
+
+    // 8. Démarrage d'un run avec modèle et effort explicites + instantané + switch_model
+    const startBody = JSON.stringify({
+      chatId,
+      directory: projectDir,
+      mode: "plan",
+      modelId: "mai-3-opal",
+      prompt: "Analyser le dépôt",
+      reasoningLevel: "high",
+    })
+    const startRes = yield* Effect.promise(() =>
+      handle(
+        new Request("http://127.0.0.1:4096/api/remote/runs", {
+          body: startBody,
+          headers: {
+            "content-type": "application/json",
+            ...signHeaders({
+              body: startBody,
+              method: "POST",
+              nonce: "nonce-remote-start-0006",
+              requestPath: "/api/remote/runs",
+            }),
+          },
+          method: "POST",
+        }),
+      ),
+    )
+    expect(startRes.status).toBe(201)
+    const startJson = (yield* Effect.promise(() => startRes.json())) as {
+      ok: boolean
+      runId: string
+      modelId: string | null
+      reasoningLevel: string | null
+    }
+    expect(startJson.ok).toBe(true)
+    expect(startJson.runId.startsWith("rem_")).toBe(true)
+    expect(startJson.modelId).toBe("mai-3-opal")
+    expect(startJson.reasoningLevel).toBe("high")
+
+    const statePath = `/api/remote/runs/${encodeURIComponent(startJson.runId)}/state`
+    const stateRes = yield* Effect.promise(() =>
+      handle(
+        new Request(`http://127.0.0.1:4096${statePath}`, {
+          headers: signHeaders({ method: "GET", nonce: "nonce-remote-state-0007", requestPath: statePath }),
+        }),
+      ),
+    )
+    expect(stateRes.status).toBe(200)
+    const stateJson = (yield* Effect.promise(() => stateRes.json())) as {
+      ok: boolean
+      run: { runId: string; modelId: string | null; reasoningLevel: string | null }
+    }
+    expect(stateJson.ok).toBe(true)
+    expect(stateJson.run.runId).toBe(startJson.runId)
+    expect(stateJson.run.modelId).toBe("mai-3-opal")
+
+    const switchPath = `/api/remote/runs/${encodeURIComponent(startJson.runId)}/action`
+    const switchBody = JSON.stringify({
+      action: { modelId: "mai-3-apex", reasoningLevel: "xhigh", type: "switch_model" },
+      chatId,
+    })
+    const switchRes = yield* Effect.promise(() =>
+      handle(
+        new Request(`http://127.0.0.1:4096${switchPath}`, {
+          body: switchBody,
+          headers: {
+            "content-type": "application/json",
+            ...signHeaders({
+              body: switchBody,
+              method: "POST",
+              nonce: "nonce-remote-switch-0008",
+              requestPath: switchPath,
+            }),
+          },
+          method: "POST",
+        }),
+      ),
+    )
+    expect(switchRes.status).toBe(200)
+    const switchJson = (yield* Effect.promise(() => switchRes.json())) as {
+      ok: boolean
+      modelId: string | null
+      reasoningLevel: string | null
+    }
+    expect(switchJson.ok).toBe(true)
+    expect(switchJson.modelId).toBe("mai-3-apex")
+    expect(switchJson.reasoningLevel).toBe("xhigh")
   }),
 )

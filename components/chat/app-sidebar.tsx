@@ -386,16 +386,9 @@ export function AppSidebar({
 
   // La navigation du site remplace cette barre, mais tous les hooks doivent
   // rester appelés lors des allers-retours entre le chat et /site.
-  // Blackline occupe tout l'écran : le jeu possède sa propre barre et son
-  // logo ouvre le sélecteur d'applications, donc aucune largeur n'est
-  // réservée ici.
   // Sur /may, aucune barre latérale de conversations : interface messages
   // uniquement, avec accès recherche, épingles et paramètres dans l'en-tête.
-  if (
-    pathname?.startsWith("/site") ||
-    pathname?.startsWith("/blackline") ||
-    pathname?.startsWith("/may")
-  ) {
+  if (pathname?.startsWith("/site") || pathname?.startsWith("/may")) {
     return null;
   }
 

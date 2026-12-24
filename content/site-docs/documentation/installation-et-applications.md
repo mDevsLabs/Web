@@ -1,13 +1,13 @@
 ---
 title: Installation et applications officielles
-description: Installer et configurer mAI Web, mAI Desktop, mAI Vibe, BlackWorld, Quizzly, mAI Pulse ainsi que les modèles locaux Ollama.
+description: Installer et configurer mAI Web, mAI Desktop, mAI Vibe, Quizzly, mAI Pulse ainsi que les modèles locaux Ollama.
 category: Applications
 order: 1
 ---
 
 # Installation et applications officielles
 
-L'écosystème **mDevsLabs** regroupe plusieurs applications synchronisées autour de votre compte mAI : **mAI Web**, **mAI Desktop**, **Vibe**, **BlackWorld**, **Quizzly** et **mAI Pulse**. Retrouvez l'ensemble des liens binaires à jour sur la page [Téléchargements](/downloads).
+L'écosystème **mDevsLabs** regroupe plusieurs applications synchronisées autour de votre compte mAI : **mAI Web**, **mAI Desktop**, **Vibe**, **Quizzly** et **mAI Pulse**. Retrouvez l'ensemble des liens binaires à jour sur la page [Téléchargements](/downloads).
 
 ## 1. mAI Web
 
@@ -30,11 +30,9 @@ Au premier lancement, connectez votre compte mAI ou vérifiez l'URL du serveur c
 
 **mAI Vibe** est disponible directement depuis mAI Web (`/vibe`), en application Web progressive (PWA) installable sur votre écran d'accueil, ainsi qu'en paquets Android et iOS.
 
-## 4. BlackWorld & Quizzly
+## 4. Quizzly
 
-Les deux espaces intégrés sont accessibles sans installation supplémentaire depuis le sélecteur d'applications :
-- **BlackWorld** (`/blackline`) : monde ouvert 3D.
-- **Quizzly** (`/quizzly`) : révisions et entraînement guidé.
+L'espace d'apprentissage et de révision **Quizzly** (`/quizzly`) est accessible sans installation supplémentaire depuis le sélecteur d'applications.
 
 ## 5. mAI Pulse
 

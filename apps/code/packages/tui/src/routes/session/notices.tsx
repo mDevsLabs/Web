@@ -260,8 +260,8 @@ export function AssistantRetry(props: { retry: SessionMessageAssistant["retry"] 
       {(retry) => (
         <box paddingLeft={3}>
           <text fg={theme.text.feedback.warning.base}>
-            ⚠ {seconds() > 0 ? `Retrying in ${seconds()}s` : "Retry due"} · attempt {retry().attempt} ·{" "}
-            {retry().error.message}
+            [Attention] {seconds() > 0 ? `Nouvel essai dans ${seconds()} s` : "Nouvel essai imminent"} · tentative{" "}
+            {retry().attempt} · {retry().error.message}
           </text>
         </box>
       )}

@@ -24,7 +24,6 @@ export const SOURCE_ORDER: SearchSourceKey[] = [
   "chat",
   "message",
   "quizzly",
-  "blackline",
   "project",
   "page",
   "doc",

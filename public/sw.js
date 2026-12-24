@@ -3,16 +3,15 @@
  *
  * Architecture & non-conflit de scope :
  * - Un seul SW est enregistré à la racine (`/`) pour l'ensemble de mAI Web,
- *   Vibe (`/vibe`) et Blackline (`/blackline`). Aucun SW concurrent n'est
- *   enregistré sur `/vibe` ou `/blackline`.
+ *   Vibe (`/vibe`) et Quizzly (`/quizzly`). Aucun SW concurrent n'est
+ *   enregistré sur `/vibe` ou `/quizzly`.
  * - Stratégie ULTRA-CONSERVATRICE :
  *   1. Aucune requête `/api/*`, SSE (`text/event-stream`), `/api/chat`, ni
  *      méthode autre que GET n'est jamais mise en cache (network-only strict).
  *   2. Aucune page HTML authentifiée n'est mise en cache (évite toute fuite
  *      de données privées ou rejeu d'un nonce CSP périmé).
  *   3. Seuls les assets statiques immuables (`/_next/static/`, `/icons/`,
- *      `/models/`, `/blackline/fonts/`, chunks hachés `/blackline/assets/`
- *      hors `blackline.js`) et la page publique `/offline` sont mis en cache.
+ *      `/models/`) et la page publique `/offline` sont mis en cache.
  *   4. Sur échec réseau d'une navigation, la page `/offline` est renvoyée.
  */
 
@@ -21,15 +20,10 @@ const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = [OFFLINE_URL, "/icons/icon-192.png"];
 
 function isImmutableStaticAsset(pathname) {
-  if (pathname === "/blackline/assets/blackline.js") {
-    return false;
-  }
   return (
     pathname.startsWith("/_next/static/") ||
     pathname.startsWith("/icons/") ||
-    pathname.startsWith("/models/") ||
-    pathname.startsWith("/blackline/assets/") ||
-    pathname.startsWith("/blackline/fonts/")
+    pathname.startsWith("/models/")
   );
 }
 

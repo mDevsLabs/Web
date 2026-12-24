@@ -807,43 +807,6 @@ const runMigrate = async () => {
     noteIgnoredStep(error);
   }
 
-  // Migration 0064 : réglages du jeu Blackline, par compte. Répété ici pour
-  // les environnements au journal incomplet : sans cette table, la lecture
-  // des réglages échoue en 42P01 et /blackline retombe sur les réglages
-  // locaux — silencieusement, et sans que l'utilisateur sache pourquoi.
-  try {
-    await connection`
-      CREATE TABLE IF NOT EXISTS "BlacklineSettings" (
-        "userId" text PRIMARY KEY NOT NULL,
-        "settings" jsonb DEFAULT '{}'::jsonb NOT NULL,
-        "updatedAt" timestamptz DEFAULT now() NOT NULL
-      )
-    `;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`
-      DO $$
-      BEGIN
-        IF NOT EXISTS (
-          SELECT 1 FROM pg_constraint
-          WHERE conname = 'BlacklineSettings_settings_object_check'
-        ) THEN
-          ALTER TABLE "BlacklineSettings"
-            ADD CONSTRAINT "BlacklineSettings_settings_object_check"
-            CHECK (jsonb_typeof("settings") = 'object');
-        END IF;
-      END $$;
-    `;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
-  try {
-    await connection`CREATE INDEX IF NOT EXISTS "BlacklineSettings_userId_idx" ON "BlacklineSettings" ("userId")`;
-  } catch (error) {
-    noteIgnoredStep(error);
-  }
   try {
     await connection`ALTER TABLE "MaintenanceWindow" ADD COLUMN IF NOT EXISTS "accessCode" varchar(100) DEFAULT '' NOT NULL`;
   } catch (error) {

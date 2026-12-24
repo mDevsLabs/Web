@@ -1,6 +1,6 @@
 ---
 title: Architecture de l'écosystème mAI
-description: Vue d'ensemble technique des composants Web, Desktop, Vibe, BlackWorld, Quizzly, stockage Cloud et sécurité des identités.
+description: Vue d'ensemble technique des composants Web, Desktop, Vibe, Quizzly, stockage Cloud et sécurité des identités.
 category: Architecture
 order: 1
 ---
@@ -14,7 +14,7 @@ La suite **mAI** repose sur une architecture unifiée articulant interfaces clie
 - **mAI Web & Site** : application unifiée gérant les sessions, les quatre modes (Chat, Agent, Plan, May), la voix locale, les projets, les agents, mAI Search, Tools (`/tools`) et les quotas hebdomadaires.
 - **mAI Desktop & CLI** : application de bureau multiplateforme et CLI `mai` synchronisés avec votre compte mAI pour l'exécution locale et le contrôle à distance.
 - **mAI Vibe** : plateforme sociale intégrée (`/vibe`) dotée de publications enrichies, stories, cercles, messagerie et assistant mAI embarqué.
-- **BlackWorld & Quizzly** : monde ouvert 3D (`/blackline`) et espace d'apprentissage interactif (`/quizzly`).
+- **Quizzly** : espace d'apprentissage interactif et de révisions pour le collège et le lycée (`/quizzly`).
 - **Stockage Cloud & pièces jointes** : stockage dédié soumis aux quotas par forfait (`10 Go` à `60 Go`) avec validation systématique des types et volumes transférés.
 
 ## Modèle de sécurité

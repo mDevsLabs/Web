@@ -34,8 +34,7 @@ export type ConnectorObjectCardData = {
     | "notion_page"
     | "vercel_deployment"
     | "discord_guild"
-    | "cloudflare_zone"
-    | "canva_design";
+    | "cloudflare_zone";
   meta?: string;
   provider: string;
   subtitle?: string;
@@ -46,7 +45,6 @@ export type ConnectorObjectCardData = {
 
 const KIND_LABELS: Record<ConnectorObjectCardData["kind"], string> = {
   calendar_event: "Événement",
-  canva_design: "Design Canva",
   cloudflare_zone: "Zone Cloudflare",
   discord_guild: "Serveur Discord",
   drive_file: "Fichier Drive",
@@ -76,7 +74,6 @@ function KindIcon({ kind }: { kind: ConnectorObjectCardData["kind"] }) {
       return <CalendarIcon className="size-4 shrink-0" />;
     case "drive_file":
     case "notion_page":
-    case "canva_design":
       return <FileTextIcon className="size-4 shrink-0" />;
     case "vercel_deployment":
       return <RocketIcon className="size-4 shrink-0" />;

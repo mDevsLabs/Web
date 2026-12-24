@@ -722,7 +722,6 @@ export const integrationConnection = pgTable(
         "asana",
         "brave",
         "brevo",
-        "canva",
         "cloudflare",
         "discord",
         "dockerhub",

@@ -4,11 +4,11 @@ import { buildQuotaEmailHtml, c, isYes, sql } from "./admin-shared.ts";
 
 export async function resetApiUsage(notifyUsers = true) {
   console.log(
-    `\n${c.cyan}🔑 Réinitialisation des usages des clés d'API (mprojects_api_keys)...${c.reset}`
+    `\n${c.cyan}Réinitialisation des usages des clés d'API (mprojects_api_keys)...${c.reset}`
   );
   await sql`UPDATE mprojects_api_keys SET request_count = 0`;
   console.log(
-    `${c.brightGreen}✅ Succès : Tous les compteurs de requêtes d'API ont été remis à 0 !${c.reset}`
+    `${c.brightGreen}[OK] Succès : Tous les compteurs de requêtes d'API ont été remis à 0 !${c.reset}`
   );
 
   if (!notifyUsers) {
@@ -22,13 +22,13 @@ export async function resetApiUsage(notifyUsers = true) {
     }[];
   if (users.length === 0) {
     console.log(
-      ` ${c.dim}ℹ️  Aucun utilisateur inscrit aux notifications de limites.${c.reset}`
+      ` ${c.dim}[INFO] Aucun utilisateur inscrit aux notifications de limites.${c.reset}`
     );
     return;
   }
 
   console.log(
-    ` ${c.brightYellow}📧 Envoi des e-mails de notification à ${users.length} utilisateur(s)...${c.reset}`
+    ` ${c.brightYellow}Envoi des e-mails de notification à ${users.length} utilisateur(s)...${c.reset}`
   );
   let success = 0;
   for (const user of users) {
@@ -51,13 +51,13 @@ export async function resetApiUsage(notifyUsers = true) {
       await new Promise((r) => setTimeout(r, 100));
     } catch (err: any) {
       console.error(
-        ` ${c.red}✖️  Erreur d'envoi pour ${user.email}: ${err?.message || err}${c.reset}`
+        ` ${c.red}[ERREUR] Erreur d'envoi pour ${user.email}: ${err?.message || err}${c.reset}`
       );
     }
   }
 
   console.log(
-    ` ${c.brightGreen}✉️  ${success} notification(s) e-mail envoyée(s) avec succès !${c.reset}`
+    ` ${c.brightGreen}${success} notification(s) e-mail envoyée(s) avec succès !${c.reset}`
   );
 }
 
@@ -66,11 +66,11 @@ export async function resetApiUsage(notifyUsers = true) {
 // ─────────────────────────────────────────────
 export async function resetMaiUsage(notifyUsers = true) {
   console.log(
-    `\n${c.cyan}🧠 Réinitialisation des tokens hebdomadaires mAI (weekly_usage)...${c.reset}`
+    `\n${c.cyan}Réinitialisation des tokens hebdomadaires mAI (weekly_usage)...${c.reset}`
   );
   await sql`UPDATE weekly_usage SET tokens_used = 0`;
   console.log(
-    `${c.brightGreen}✅ Succès : Tous les compteurs de tokens mAI ont été remis à 0 !${c.reset}`
+    `${c.brightGreen}[OK] Succès : Tous les compteurs de tokens mAI ont été remis à 0 !${c.reset}`
   );
 
   if (!notifyUsers) {
@@ -84,13 +84,13 @@ export async function resetMaiUsage(notifyUsers = true) {
     }[];
   if (users.length === 0) {
     console.log(
-      ` ${c.dim}ℹ️  Aucun utilisateur inscrit aux notifications de limites.${c.reset}`
+      ` ${c.dim}[INFO] Aucun utilisateur inscrit aux notifications de limites.${c.reset}`
     );
     return;
   }
 
   console.log(
-    ` ${c.brightYellow}📧 Envoi des e-mails de notification à ${users.length} utilisateur(s)...${c.reset}`
+    ` ${c.brightYellow}Envoi des e-mails de notification à ${users.length} utilisateur(s)...${c.reset}`
   );
   let success = 0;
   for (const user of users) {
@@ -113,13 +113,13 @@ export async function resetMaiUsage(notifyUsers = true) {
       await new Promise((r) => setTimeout(r, 100));
     } catch (err: any) {
       console.error(
-        ` ${c.red}✖️  Erreur d'envoi pour ${user.email}: ${err?.message || err}${c.reset}`
+        ` ${c.red}[ERREUR] Erreur d'envoi pour ${user.email}: ${err?.message || err}${c.reset}`
       );
     }
   }
 
   console.log(
-    ` ${c.brightGreen}✉️  ${success} notification(s) e-mail envoyée(s) avec succès !${c.reset}`
+    ` ${c.brightGreen}${success} notification(s) e-mail envoyée(s) avec succès !${c.reset}`
   );
 }
 
@@ -128,11 +128,11 @@ export async function resetMaiUsage(notifyUsers = true) {
 // ─────────────────────────────────────────────
 export async function resetImageUsage() {
   console.log(
-    `\n${c.cyan}🖼️  Réinitialisation des quotas journaliers de génération d'images...${c.reset}`
+    `\n${c.cyan}Réinitialisation des quotas journaliers de génération d'images...${c.reset}`
   );
   await sql`UPDATE mprojects_daily_image_usage SET images_generated = 0, updated_at = NOW() WHERE usage_date = CURRENT_DATE`;
   console.log(
-    `${c.brightGreen}✅ Succès : Les quotas journaliers d'images ont été réinitialisés pour aujourd'hui !${c.reset}`
+    `${c.brightGreen}[OK] Succès : Les quotas journaliers d'images ont été réinitialisés pour aujourd'hui !${c.reset}`
   );
 }
 
@@ -141,11 +141,11 @@ export async function resetImageUsage() {
 // ─────────────────────────────────────────────
 export async function resetAudioUsage(notifyUsers = true) {
   console.log(
-    `\n${c.cyan}🎙️  Réinitialisation des quotas audio (weekly_speech_usage)...${c.reset}`
+    `\n${c.cyan}Réinitialisation des quotas audio (weekly_speech_usage)...${c.reset}`
   );
   await sql`UPDATE weekly_speech_usage SET tokens_used = 0, requests_count = 0`;
   console.log(
-    `${c.brightGreen}✅ Succès : Tous les compteurs de quotas audio ont été remis à 0 !${c.reset}`
+    `${c.brightGreen}[OK] Succès : Tous les compteurs de quotas audio ont été remis à 0 !${c.reset}`
   );
 
   if (!notifyUsers) {
@@ -159,13 +159,13 @@ export async function resetAudioUsage(notifyUsers = true) {
     }[];
   if (users.length === 0) {
     console.log(
-      ` ${c.dim}ℹ️  Aucun utilisateur inscrit aux notifications de limites.${c.reset}`
+      ` ${c.dim}[INFO] Aucun utilisateur inscrit aux notifications de limites.${c.reset}`
     );
     return;
   }
 
   console.log(
-    ` ${c.brightYellow}📧 Envoi des e-mails de notification à ${users.length} utilisateur(s)...${c.reset}`
+    ` ${c.brightYellow}Envoi des e-mails de notification à ${users.length} utilisateur(s)...${c.reset}`
   );
   let success = 0;
   for (const user of users) {
@@ -188,13 +188,13 @@ export async function resetAudioUsage(notifyUsers = true) {
       await new Promise((r) => setTimeout(r, 100));
     } catch (err: any) {
       console.error(
-        ` ${c.red}✖️  Erreur d'envoi pour ${user.email}: ${err?.message || err}${c.reset}`
+        ` ${c.red}[ERREUR] Erreur d'envoi pour ${user.email}: ${err?.message || err}${c.reset}`
       );
     }
   }
 
   console.log(
-    ` ${c.brightGreen}✉️  ${success} notification(s) e-mail envoyée(s) avec succès !${c.reset}`
+    ` ${c.brightGreen}${success} notification(s) e-mail envoyée(s) avec succès !${c.reset}`
   );
 }
 
@@ -207,25 +207,25 @@ export async function resetAllUsage(
 ) {
   if (rl) {
     console.log(
-      `\n${c.brightYellow}⚠️  ATTENTION : RÉINITIALISATION GLOBALE DE TOUS LES QUOTAS ⚡${c.reset}`
+      `\n${c.brightYellow}[ATTENTION] ATTENTION : RÉINITIALISATION GLOBALE DE TOUS LES QUOTAS ${c.reset}`
     );
     console.log(
       `${c.dim}Cette action va remettre à 0 l'ensemble des compteurs (API, mAI, Images, Audio) pour tous les utilisateurs.${c.reset}`
     );
     const confirm = (
       await rl.question(
-        ` ${c.bold}❓ Êtes-vous certain de vouloir exécuter cette réinitialisation ? (o/N) : ${c.reset}`
+        ` ${c.bold}Êtes-vous certain de vouloir exécuter cette réinitialisation ? (o/N) : ${c.reset}`
       )
     ).trim();
 
     if (!isYes(confirm)) {
-      console.log(`\n${c.dim}↩️  Réinitialisation globale annulée.${c.reset}\n`);
+      console.log(`\n${c.dim}Réinitialisation globale annulée.${c.reset}\n`);
       return;
     }
   }
 
   console.log(
-    `\n${c.bgPurple}${c.bold}${c.brightWhite} ⚡ RÉINITIALISATION GLOBALE DE TOUS LES QUOTAS (API + mAI + IMAGES + AUDIO) ⚡ ${c.reset}`
+    `\n${c.bgPurple}${c.bold}${c.brightWhite} RÉINITIALISATION GLOBALE DE TOUS LES QUOTAS (API + mAI + IMAGES + AUDIO) ${c.reset}`
   );
   await resetApiUsage(false);
   await resetMaiUsage(false);
@@ -240,7 +240,7 @@ export async function resetAllUsage(
       }[];
     if (users.length > 0) {
       console.log(
-        `\n ${c.brightYellow}📧 Envoi d'une notification globale unifiée à ${users.length} utilisateur(s)...${c.reset}`
+        `\n ${c.brightYellow}Envoi d'une notification globale unifiée à ${users.length} utilisateur(s)...${c.reset}`
       );
       let success = 0;
       for (const user of users) {
@@ -263,18 +263,18 @@ export async function resetAllUsage(
           await new Promise((r) => setTimeout(r, 100));
         } catch (err: any) {
           console.error(
-            ` ${c.red}✖️  Erreur pour ${user.email}: ${err?.message || err}${c.reset}`
+            ` ${c.red}[ERREUR] Erreur pour ${user.email}: ${err?.message || err}${c.reset}`
           );
         }
       }
       console.log(
-        ` ${c.brightGreen}✉️  ${success} e-mail(s) de réinitialisation globale envoyé(s) !${c.reset}`
+        ` ${c.brightGreen}${success} e-mail(s) de réinitialisation globale envoyé(s) !${c.reset}`
       );
     }
   }
 
   console.log(
-    `\n${c.brightGreen}${c.bold}✨ Tous les quotas ont été remis à zéro avec succès ! 🎉${c.reset}\n`
+    `\n${c.brightGreen}${c.bold}Tous les quotas ont été remis à zéro avec succès ! ${c.reset}\n`
   );
 }
 

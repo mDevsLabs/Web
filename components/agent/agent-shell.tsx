@@ -45,6 +45,7 @@ import { useAgentSettings } from "@/hooks/use-agent-settings";
 import { useComputerLive } from "@/hooks/use-computer-live";
 import { useIsDesktopApp } from "@/hooks/use-is-desktop-app";
 import { type ProjectLite, useProjects } from "@/hooks/use-projects";
+import { useRemoteRunStream } from "@/hooks/use-remote-run-stream";
 import { useSharedDraft } from "@/hooks/use-shared-draft";
 import { useTier } from "@/hooks/use-tier";
 import {
@@ -149,36 +150,7 @@ function AgentShellInner({
     runId: string | null;
     submitting: boolean;
   } | null>(null);
-  const [remoteLiveStream, setRemoteLiveStream] = useState<{
-    error: string | null;
-    pendingApprovals: Array<{
-      effect: string;
-      id: string;
-      target: string;
-      toolName: string;
-    }>;
-    status:
-      | "idle"
-      | "connecting"
-      | "running"
-      | "completed"
-      | "stopped"
-      | "failed"
-      | "disconnected";
-    text: string;
-    tools: Array<{
-      error?: string;
-      status: string;
-      toolCallId: string;
-      toolName: string;
-    }>;
-  }>({
-    error: null,
-    pendingApprovals: [],
-    status: "idle",
-    text: "",
-    tools: [],
-  });
+  const pendingCreatedRemoteChatIdRef = useRef<string | null>(null);
 
   const {
     activeAgent,
@@ -190,190 +162,36 @@ function AgentShellInner({
     visibilityType,
   } = useActiveChat();
 
-  useEffect(() => {
-    const activeRunId = remoteRunState?.runId;
-    const activeChatId = remoteRunState?.chatId || chatId;
-    if (executionTarget.kind !== "device" || !activeRunId || !activeChatId) {
-      return;
-    }
-    setRemoteLiveStream({
-      error: null,
-      pendingApprovals: [],
-      status: "connecting",
-      text: "",
-      tools: [],
-    });
-
-    const source = new EventSource(
-      `/api/code/remote/runs/${encodeURIComponent(activeRunId)}/stream?chatId=${encodeURIComponent(activeChatId)}`
-    );
-
-    const parseData = (raw: string): Record<string, unknown> => {
-      try {
-        const parsed = JSON.parse(raw) as unknown;
-        return parsed && typeof parsed === "object"
-          ? (parsed as Record<string, unknown>)
-          : {};
-      } catch {
-        return {};
-      }
-    };
-
-    source.addEventListener("run_started", () => {
-      setRemoteLiveStream((prev) => ({
-        ...prev,
-        error: null,
-        status: "running",
-      }));
-    });
-    source.addEventListener("message_delta", (ev) => {
-      const payload = parseData((ev as MessageEvent).data);
-      const delta = typeof payload.delta === "string" ? payload.delta : "";
-      if (!delta) return;
-      setRemoteLiveStream((prev) => ({
-        ...prev,
-        status: "running",
-        text: prev.text + delta,
-      }));
-    });
-    source.addEventListener("tool_activity", (ev) => {
-      const payload = parseData((ev as MessageEvent).data);
-      const toolCallId =
-        typeof payload.toolCallId === "string" && payload.toolCallId
-          ? payload.toolCallId
-          : `${Date.now()}`;
-      const toolName =
-        typeof payload.toolName === "string" ? payload.toolName : "outil";
-      const toolStatus =
-        typeof payload.status === "string" ? payload.status : "running";
-      const toolError =
-        typeof payload.error === "string" ? payload.error : undefined;
-      setRemoteLiveStream((prev) => {
-        const existingIdx = prev.tools.findIndex(
-          (t) => t.toolCallId === toolCallId
-        );
-        const nextEntry = {
-          error: toolError,
-          status: toolStatus,
-          toolCallId,
-          toolName,
-        };
-        const tools =
-          existingIdx >= 0
-            ? prev.tools.map((t, idx) => (idx === existingIdx ? nextEntry : t))
-            : [...prev.tools, nextEntry];
-        return { ...prev, status: "running", tools };
-      });
-    });
-    source.addEventListener("approval_required", (ev) => {
-      const payload = parseData((ev as MessageEvent).data);
-      const id = typeof payload.id === "string" ? payload.id : "";
-      if (!id) return;
-      setRemoteLiveStream((prev) => {
-        if (prev.pendingApprovals.some((item) => item.id === id)) {
-          return prev;
-        }
-        return {
-          ...prev,
-          pendingApprovals: [
-            ...prev.pendingApprovals,
-            {
-              effect:
-                typeof payload.effect === "string"
-                  ? payload.effect
-                  : "Validation requise",
-              id,
-              target:
-                typeof payload.target === "string"
-                  ? payload.target
-                  : "appareil local",
-              toolName:
-                typeof payload.toolName === "string"
-                  ? payload.toolName
-                  : "outil",
-            },
-          ],
-        };
-      });
-    });
-    source.addEventListener("approval_resolved", (ev) => {
-      const payload = parseData((ev as MessageEvent).data);
-      const id = typeof payload.id === "string" ? payload.id : "";
-      if (!id) return;
-      setRemoteLiveStream((prev) => ({
-        ...prev,
-        pendingApprovals: prev.pendingApprovals.filter(
-          (item) => item.id !== id
-        ),
-      }));
-    });
-    source.addEventListener("run_completed", () => {
-      setRemoteLiveStream((prev) => ({
-        ...prev,
-        pendingApprovals: [],
-        status: "completed",
-      }));
-      source.close();
-    });
-    source.addEventListener("run_stopped", () => {
-      setRemoteLiveStream((prev) => ({
-        ...prev,
-        pendingApprovals: [],
-        status: "stopped",
-      }));
-      source.close();
-    });
-    source.addEventListener("run_failed", (ev) => {
-      const payload = parseData((ev as MessageEvent).data);
-      setRemoteLiveStream((prev) => ({
-        ...prev,
-        error:
-          typeof payload.message === "string"
-            ? payload.message
-            : "Exécution interrompue sur l'appareil.",
-        pendingApprovals: [],
-        status: "failed",
-      }));
-      source.close();
-    });
-    source.addEventListener("device_disconnected", (ev) => {
-      const payload = parseData((ev as MessageEvent).data);
-      setRemoteLiveStream((prev) => ({
-        ...prev,
-        error:
-          typeof payload.message === "string"
-            ? payload.message
-            : "Appareil déconnecté : état partiel conservé.",
-        status: "disconnected",
-      }));
-      source.close();
-    });
-    source.onerror = () => {
-      setRemoteLiveStream((prev) =>
-        prev.status === "completed" ||
-        prev.status === "stopped" ||
-        prev.status === "failed"
+  const effectiveRemoteChatId =
+    remoteRunState?.chatId || (isNewChat ? null : chatId);
+  const {
+    prepareNewTurn: prepareRemoteNewTurn,
+    reconnect: reconnectRemoteStream,
+    resetStream: resetRemoteStream,
+    streamState: remoteLiveStream,
+  } = useRemoteRunStream({
+    chatId: effectiveRemoteChatId,
+    enabled:
+      executionTarget.kind === "device" && Boolean(effectiveRemoteChatId),
+    onDiscoveredRunId: (discoveredRunId) => {
+      setRemoteRunState((prev) =>
+        prev?.runId === discoveredRunId
           ? prev
           : {
-              ...prev,
-              error:
-                prev.error ??
-                "Flux en direct interrompu avec l'appareil distant.",
-              status: "disconnected",
+              chatId: effectiveRemoteChatId ?? chatId,
+              parallelSameFolderWarning: prev?.parallelSameFolderWarning,
+              runId: discoveredRunId,
+              submitting: false,
             }
       );
-      source.close();
-    };
-
-    return () => {
-      source.close();
-    };
-  }, [
-    chatId,
-    executionTarget.kind,
-    remoteRunState?.chatId,
-    remoteRunState?.runId,
-  ]);
+    },
+    onModelSynced: (syncedModelId) => {
+      if (syncedModelId && syncedModelId !== currentModelId) {
+        setCurrentModelId(syncedModelId);
+      }
+    },
+    runId: remoteRunState?.runId ?? null,
+  });
   const { flags, channelInfo, tier: flagsTier } = useAgentFlags();
   // Le mode Agent remplace tout le contenu de ChatShell, en-tête compris : il
   // porte donc son propre accès à la navigation. Le bouton unique est assez
@@ -765,85 +583,161 @@ function AgentShellInner({
     }));
   };
 
-  const handleSubmit = (payload: AgentComposerSubmit) => {
-    if (executionTarget.kind === "device") {
-      void (async () => {
-        setRemoteRunState((prev) => ({
-          chatId: isNewChat ? "" : chatId,
-          parallelSameFolderWarning: prev?.parallelSameFolderWarning,
-          runId: prev?.runId ?? null,
-          submitting: true,
-        }));
-        try {
-          let targetChatId = isNewChat ? "" : chatId;
-          if (!targetChatId) {
-            const createRes = await fetch("/api/code/conversations", {
-              body: JSON.stringify({
-                executionDeviceId: executionTarget.deviceId,
-                executionDirectory: executionTarget.directory,
-                executionRootId: executionTarget.rootId ?? null,
-                executionTarget: "device",
-                mode,
-                title: payload.text.trim().slice(0, 80) || "Session appareil",
-              }),
-              headers: { "Content-Type": "application/json" },
-              method: "POST",
-            });
-            const created = (await createRes.json().catch(() => ({}))) as {
-              conversation?: { id?: string };
-              message?: string;
-            };
-            if (!createRes.ok || !created.conversation?.id) {
-              toast.error(
-                created.message ??
-                  "Impossible de créer la conversation sur cet appareil."
-              );
-              setRemoteRunState(null);
-              return;
-            }
-            targetChatId = created.conversation.id;
-            router.push(pagePath(`/chat/${targetChatId}`));
-          }
+  const sendRemoteCommandOrPrompt = async (params: {
+    command?: { name: string; text: string };
+    prompt: string;
+    reasoningLevel?: string | null;
+  }) => {
+    if (executionTarget.kind !== "device") return;
+    const effectiveEffort =
+      params.reasoningLevel ?? options.reasoningLevel ?? defaultReasoningLevel;
+    const allowedEffort =
+      effectiveEffort === "low" ||
+      effectiveEffort === "medium" ||
+      effectiveEffort === "high" ||
+      effectiveEffort === "xhigh"
+        ? effectiveEffort
+        : undefined;
 
-          const runRes = await fetch("/api/code/remote/runs", {
+    setRemoteRunState((prev) => ({
+      chatId: prev?.chatId || (isNewChat ? "" : chatId),
+      parallelSameFolderWarning: prev?.parallelSameFolderWarning,
+      runId: prev?.runId ?? null,
+      submitting: true,
+    }));
+
+    try {
+      let targetChatId = remoteRunState?.chatId || (isNewChat ? "" : chatId);
+      if (!targetChatId) {
+        const createRes = await fetch("/api/code/conversations", {
+          body: JSON.stringify({
+            executionDeviceId: executionTarget.deviceId,
+            executionDirectory: executionTarget.directory,
+            executionRootId: executionTarget.rootId ?? null,
+            executionTarget: "device",
+            mode,
+            title: params.prompt.trim().slice(0, 80) || "Session appareil",
+          }),
+          headers: { "Content-Type": "application/json" },
+          method: "POST",
+        });
+        const created = (await createRes.json().catch(() => ({}))) as {
+          conversation?: { id?: string };
+          message?: string;
+        };
+        if (!createRes.ok || !created.conversation?.id) {
+          toast.error(
+            created.message ??
+              "Impossible de créer la conversation sur cet appareil."
+          );
+          setRemoteRunState(null);
+          return;
+        }
+        targetChatId = created.conversation.id;
+        pendingCreatedRemoteChatIdRef.current = targetChatId;
+        router.push(pagePath(`/chat/${targetChatId}`));
+      }
+
+      const existingRunId = remoteRunState?.runId;
+      if (existingRunId) {
+        prepareRemoteNewTurn();
+        const followUpRes = await fetch(
+          `/api/code/remote/runs/${encodeURIComponent(existingRunId)}/action`,
+          {
             body: JSON.stringify({
+              action: params.command
+                ? {
+                    modelId: currentModelId,
+                    name: params.command.name,
+                    ...(allowedEffort ? { reasoningLevel: allowedEffort } : {}),
+                    text: params.command.text,
+                    type: "command",
+                  }
+                : {
+                    modelId: currentModelId,
+                    ...(allowedEffort ? { reasoningLevel: allowedEffort } : {}),
+                    text: params.prompt.trim(),
+                    type: "message",
+                  },
               chatId: targetChatId,
-              prompt: payload.text.trim(),
             }),
             headers: { "Content-Type": "application/json" },
             method: "POST",
-          });
-          const runData = (await runRes.json().catch(() => ({}))) as {
-            message?: string;
-            parallelSameFolderWarning?: boolean;
-            runId?: string;
-          };
-          if (!runRes.ok) {
-            toast.error(
-              runData.message ??
-                "Impossible de démarrer l'exécution sur cet appareil."
-            );
-            setRemoteRunState({
-              chatId: targetChatId,
-              runId: null,
-              submitting: false,
-            });
-            return;
           }
-          setRemoteRunState({
-            chatId: targetChatId,
-            parallelSameFolderWarning: Boolean(
-              runData.parallelSameFolderWarning
-            ),
-            runId: runData.runId ?? null,
-            submitting: false,
-          });
-          toast.success(`Exécution lancée sur ${executionTarget.deviceName}.`);
-        } catch {
-          toast.error("Erreur réseau lors de l'envoi vers l'appareil.");
-          setRemoteRunState(null);
+        );
+        if (followUpRes.ok) {
+          setRemoteRunState((prev) =>
+            prev ? { ...prev, submitting: false } : null
+          );
+          toast.success(
+            params.command
+              ? `Commande /${params.command.name} envoyée à ${executionTarget.deviceName}.`
+              : `Message transmis à ${executionTarget.deviceName}.`
+          );
+          return;
         }
-      })();
+        // Si le run précédent a expiré côté appareil, on relance un run propre sur la même session.
+      }
+
+      const runRes = await fetch("/api/code/remote/runs", {
+        body: JSON.stringify({
+          chatId: targetChatId,
+          ...(params.command ? { command: params.command } : {}),
+          modelId: currentModelId,
+          prompt: params.prompt.trim(),
+          ...(allowedEffort ? { reasoningLevel: allowedEffort } : {}),
+        }),
+        headers: { "Content-Type": "application/json" },
+        method: "POST",
+      });
+      const runData = (await runRes.json().catch(() => ({}))) as {
+        message?: string;
+        parallelSameFolderWarning?: boolean;
+        runId?: string;
+      };
+      if (!runRes.ok) {
+        toast.error(
+          runData.message ??
+            "Impossible de démarrer l'exécution sur cet appareil."
+        );
+        setRemoteRunState({
+          chatId: targetChatId,
+          runId: null,
+          submitting: false,
+        });
+        return;
+      }
+      setRemoteRunState({
+        chatId: targetChatId,
+        parallelSameFolderWarning: Boolean(runData.parallelSameFolderWarning),
+        runId: runData.runId ?? null,
+        submitting: false,
+      });
+      toast.success(`Exécution lancée sur ${executionTarget.deviceName}.`);
+    } catch {
+      toast.error("Erreur réseau lors de l'envoi vers l'appareil.");
+      setRemoteRunState((prev) =>
+        prev ? { ...prev, submitting: false } : null
+      );
+    }
+  };
+
+  const handleSubmit = (payload: AgentComposerSubmit) => {
+    if (executionTarget.kind === "device") {
+      const trimmed = payload.text.trim();
+      const slashMatch = /^\/([a-zA-Z0-9._-]+)(?:\s+([\s\S]*))?$/.exec(trimmed);
+      void sendRemoteCommandOrPrompt({
+        ...(slashMatch
+          ? {
+              command: {
+                name: slashMatch[1],
+                text: (slashMatch[2] ?? "").trim(),
+              },
+            }
+          : {}),
+        prompt: trimmed,
+        reasoningLevel: payload.options.reasoningLevel,
+      });
       return;
     }
 
@@ -954,7 +848,15 @@ function AgentShellInner({
     setResumeFromRunId(null);
     setExecutionTarget({ kind: "cloud" });
     setRemoteRunState(null);
-  }, [clearErrorMessage, isRunning, reset, resetEpoch, stopRun]);
+    resetRemoteStream();
+  }, [
+    clearErrorMessage,
+    isRunning,
+    reset,
+    resetEpoch,
+    resetRemoteStream,
+    stopRun,
+  ]);
 
   // Si l'utilisateur revient sur `/` ou bascule directement vers une autre
   // conversation (ex. Plan -> Agent), vider immédiatement l'état résiduel
@@ -971,6 +873,14 @@ function AgentShellInner({
     const switchedExistingChat =
       !isNewChat && !prevWasNewChat && prevChatId !== chatId;
     if (enteredNewChat || switchedExistingChat) {
+      const isJustCreatedRemoteChat =
+        !enteredNewChat &&
+        pendingCreatedRemoteChatIdRef.current !== null &&
+        pendingCreatedRemoteChatIdRef.current === chatId;
+      if (isJustCreatedRemoteChat) {
+        pendingCreatedRemoteChatIdRef.current = null;
+        return;
+      }
       if (isRunning) {
         void stopRun();
       }
@@ -982,15 +892,26 @@ function AgentShellInner({
         setExecutionTarget({ kind: "cloud" });
       }
       setRemoteRunState(null);
+      resetRemoteStream();
     }
-  }, [chatId, clearErrorMessage, isNewChat, isRunning, reset, stopRun]);
+  }, [
+    chatId,
+    clearErrorMessage,
+    isNewChat,
+    isRunning,
+    reset,
+    resetRemoteStream,
+    stopRun,
+  ]);
 
   // Hydratation de la conversation : le fetch /api/messages est-il encore en
-  // cours ET l'agent est-il inerte ? Un run actif prime toujours — pendant une
-  // génération, la conversation est déjà là, et « Chargement » s'affichait
-  // par-dessus, à chaque révalidation, alors que l'agent travaillait.
+  // cours ET l'agent est-il inerte ? Un run actif prime toujours.
   const isHydrating = isLoading && !isRunning;
+  const hasRemoteSession =
+    executionTarget.kind === "device" &&
+    (!isNewChat || Boolean(remoteRunState));
   const showHome = shouldShowAgentHome({
+    hasRemoteSession,
     isHydrating,
     messageCount: messages.length,
     stepCount: state.steps.length,
@@ -1164,7 +1085,29 @@ function AgentShellInner({
         modelIsCompatible={currentModelIsAgentCompatible || !currentEntry}
         models={models}
         onExecutionTargetChange={setExecutionTarget}
-        onModelChange={setCurrentModelId}
+        onModelChange={(nextModelId) => {
+          setCurrentModelId(nextModelId);
+          if (
+            executionTarget.kind === "device" &&
+            remoteRunState?.runId &&
+            effectiveRemoteChatId
+          ) {
+            void fetch(
+              `/api/code/remote/runs/${encodeURIComponent(remoteRunState.runId)}/action`,
+              {
+                body: JSON.stringify({
+                  action: {
+                    modelId: nextModelId,
+                    type: "switch_model",
+                  },
+                  chatId: effectiveRemoteChatId,
+                }),
+                headers: { "Content-Type": "application/json" },
+                method: "POST",
+              }
+            ).catch(() => undefined);
+          }
+        }}
         onOptionsChange={handleOptionsChange}
         onProjectChange={(next) => {
           setProject(next);
@@ -1340,10 +1283,20 @@ function AgentShellInner({
                       runId={state.run?.runId ?? ""}
                     />
                   ) : null}
-                  {executionTarget.kind === "device" && !isNewChat ? (
+                  {executionTarget.kind === "device" &&
+                  effectiveRemoteChatId ? (
                     <RemoteRunPanel
+                      activeModelId={
+                        remoteLiveStream.activeModelId ?? currentModelId
+                      }
+                      activeReasoningLevel={
+                        remoteLiveStream.activeReasoningLevel ??
+                        options.reasoningLevel ??
+                        defaultReasoningLevel
+                      }
+                      artifacts={remoteLiveStream.artifacts}
                       canControlRemote={!isSettingsFree}
-                      chatId={chatId}
+                      chatId={effectiveRemoteChatId}
                       deviceId={executionTarget.deviceId}
                       deviceName={executionTarget.deviceName}
                       deviceOnline={
@@ -1353,18 +1306,35 @@ function AgentShellInner({
                       }
                       directory={executionTarget.directory}
                       liveError={remoteLiveStream.error}
+                      liveReasoning={remoteLiveStream.reasoning}
+                      liveShells={remoteLiveStream.shells}
                       liveStatus={remoteLiveStream.status}
                       liveText={remoteLiveStream.text}
                       liveTools={remoteLiveStream.tools}
+                      models={models}
                       onForkedToCloud={(newChatId) => {
                         setExecutionTarget({ kind: "cloud" });
                         setRemoteRunState(null);
+                        resetRemoteStream();
                         router.push(pagePath(`/chat/${newChatId}`));
                       }}
+                      onModelChange={setCurrentModelId}
+                      onReasoningLevelChange={(level) =>
+                        handleOptionsChange({ reasoningLevel: level })
+                      }
+                      onReconnect={reconnectRemoteStream}
+                      onRunCommand={(name, args) =>
+                        sendRemoteCommandOrPrompt({
+                          command: { name, text: args },
+                          prompt: `/${name}${args ? ` ${args}` : ""}`,
+                        })
+                      }
                       parallelSameFolderWarning={
                         remoteRunState?.parallelSameFolderWarning
                       }
                       pendingApprovals={remoteLiveStream.pendingApprovals}
+                      pendingForms={remoteLiveStream.pendingForms}
+                      reconnectAttempt={remoteLiveStream.reconnectAttempt}
                       runId={remoteRunState?.runId ?? null}
                     />
                   ) : null}
@@ -1479,7 +1449,29 @@ function AgentShellInner({
                     />
                   }
                   onExecutionTargetChange={setExecutionTarget}
-                  onModelChange={setCurrentModelId}
+                  onModelChange={(nextModelId) => {
+                    setCurrentModelId(nextModelId);
+                    if (
+                      executionTarget.kind === "device" &&
+                      remoteRunState?.runId &&
+                      effectiveRemoteChatId
+                    ) {
+                      void fetch(
+                        `/api/code/remote/runs/${encodeURIComponent(remoteRunState.runId)}/action`,
+                        {
+                          body: JSON.stringify({
+                            action: {
+                              modelId: nextModelId,
+                              type: "switch_model",
+                            },
+                            chatId: effectiveRemoteChatId,
+                          }),
+                          headers: { "Content-Type": "application/json" },
+                          method: "POST",
+                        }
+                      ).catch(() => undefined);
+                    }
+                  }}
                   onOptionsChange={handleOptionsChange}
                   onProjectChange={(next) => {
                     setProject(next);

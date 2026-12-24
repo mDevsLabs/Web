@@ -10,7 +10,7 @@ Ce parcours d'ingénierie s'est structuré autour de phases itératives rigoureu
 
 Les premières expérimentations ont débuté par l'évaluation d'outils no-code, notamment Base 44, afin de tester rapidement les flux conversationnels.
 
-Face aux limites d'extensibilité rencontrées, les recherches se sont orientées vers Google AI Studio, puis vers l'écosystème Next.js et Vercel à la mi-2025. Cette étape a mis en évidence la nécessité d'une maîtrise complète de la couche logicielle pour garantir flexibilité et performance.
+Face aux limites d'extensibilité rencontrées, les recherches se sont orientées vers des architectures web modernes à la mi-2025. Cette étape a mis en évidence la nécessité d'une maîtrise complète de la couche logicielle pour garantir flexibilité et performance.
 
 ## III. Phase de recherche et consolidation architecturale
 

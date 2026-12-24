@@ -17,7 +17,6 @@ export type IntegrationProviderId =
   | "asana"
   | "brave"
   | "brevo"
-  | "canva"
   | "cloudflare"
   | "discord"
   | "dockerhub"
@@ -193,31 +192,6 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
       maxLength: 2000,
       minLength: 20,
       placeholder: "Connexion OAuth Google",
-    },
-  },
-  {
-    accessSummary:
-      "Votre profil Canva, vos designs et dossiers accessibles, la création de designs simples et l'export en PDF/PNG/JPG via l'API Connect officielle (fonctions compatibles Canva Free). Les Brand Templates et l'Autofill (réservés aux forfaits Canva Pro/Enterprise) ne sont pas exposés.",
-    account: {
-      idField: "user_id",
-      labelFallback: "Compte Canva",
-      labelFields: ["display_name"],
-      method: "GET",
-      responsePath: "team_user",
-      url: "https://api.canva.com/rest/v1/users/me",
-    },
-    authMode: "oauth",
-    hosts: ["api.canva.com", "www.canva.com"],
-    id: "canva",
-    label: "Canva",
-    mentionToken: "Canva",
-    monochrome: false,
-    pluginId: "canva",
-    token: {
-      helpUrl: "https://www.canva.com/developers/",
-      maxLength: 2000,
-      minLength: 20,
-      placeholder: "Connexion OAuth Canva",
     },
   },
   {
@@ -403,7 +377,7 @@ export const INTEGRATION_PROVIDERS: readonly IntegrationDescriptor[] = [
   }),
   tokenProvider({
     accessSummary:
-      "Zones, enregistrements DNS et Workers Cloudflare, en lecture seule, via OAuth ou un jeton d'API révocable depuis le profil Cloudflare.",
+      "Zones, enregistrements DNS et Workers Cloudflare, en lecture seule, via un jeton d'API révocable depuis le profil Cloudflare.",
     account: {
       idFallback: "cloudflare",
       idField: "accountId",

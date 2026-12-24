@@ -3,7 +3,7 @@
 /**
  * Enregistrement automatique d'une section de réglages.
  *
- * Une section (Vibe, Recherche, Blackline) expose une dizaine de contrôles.
+ * Une section (Vibe, Recherche, Pages) expose une dizaine de contrôles.
  * Les câbler un par un à l'enregistrement produit autant de code que de
  * réglages, et l'oubli d'un seul est silencieux : le contrôle semble
  * marcher, la valeur ne part jamais.

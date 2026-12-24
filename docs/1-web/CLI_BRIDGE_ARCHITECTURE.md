@@ -1,6 +1,6 @@
 # Architecture du pont unique CLI ↔ mAI Web
 
-Cette note répond à l'exigence **P0-1 / P0-2 / P0-3** : cartographie des flux réels entre mAI Web, le serveur mAI, OpenTunnel et l'appareil local, inventaire de suppression des interfaces locales du fork `apps/code` et gouvernance des feature flags.
+Cette note répond à l'exigence **P0-1 / P0-2 / P0-3** : cartographie des flux réels entre mAI Web, le relais distant chiffré et l'appareil local, inventaire de suppression des interfaces locales du fork `apps/code` et gouvernance des feature flags.
 
 > Cette architecture remplace officiellement la décision antérieure du 14 décembre (« Desktop Option 2 : UI SolidJS embarquée dans le shell »). **mAI Web** est l'unique interface graphique ; le **CLI `mai`** (session ligne, commandes françaises, service headless et protocole ACP) est l'unique pont côté appareil.
 
@@ -12,20 +12,20 @@ Cette note répond à l'exigence **P0-1 / P0-2 / P0-3** : cartographie des flux 
 mAI Web / Desktop Web
    │  Cookie session (≤ 7 j) / SSE proxy / REST
    ▼
-Serveur mAI (Next.js App Router)
-   ├── Base PostgreSQL : Chat, Message_v2, AgentRun, CliDevice, CliDeviceRoot,
-   │                     CliDeviceSession (30 j), SyncedRunArtifact (90 j),
-   │                     CliSyncTombstone, CliRemoteAudit
+Serveur applicatif mAI (Next.js App Router)
+   ├── Stockage persistant : Chat, Message_v2, AgentRun, CliDevice, CliDeviceRoot,
+   │                         CliDeviceSession (30 j), SyncedRunArtifact (90 j),
+   │                         CliSyncTombstone, CliRemoteAudit
    ├── Gateway Cloud MCP (/api/code/mcp/*) : exécution des outils Plugins/Apps OAuth
    │   (jetons OAuth chiffrés côté serveur, jamais transmis à l'appareil)
    └── Relais distant signé (/api/code/remote/*)
-         │  URL tunnel chiffrée côté serveur (jamais envoyée au navigateur)
+         │  URL de relais chiffrée côté serveur (jamais envoyée au navigateur)
          │  Signature HMAC/Ed25519 + nonce + fenêtre ±60 s
          ▼
-      OpenTunnel (route aléatoire par appareil)
-         │  Loopback authentifié
+      Tunnel distant chiffré (route aléatoire par appareil)
+         │  Boucle locale authentifiée
          ▼
-      Serveur headless local (`mai serve --service` ou session CLI active)
+      Service local (`mai serve --service` ou session CLI active)
          ├── Moteur Agent/Plan (mode Plan lecture seule verrouillé)
          ├── Confinement fichiers : racines autorisées canonicalisées,
          │   denylist sensible (.ssh, .gnupg, profils…), .gitignore, .env masqué
@@ -36,14 +36,14 @@ Serveur mAI (Next.js App Router)
 
 | Donnée | Source de vérité | Rétention & bornes |
 |---|---|---|
-| Historique des messages (Chat, Agent, Plan, May) | PostgreSQL (`Chat`, `Message_v2`), répliqué de manière idempotente depuis/vers le CLI | Permanent jusqu'à suppression (tombstone propagée, fichiers locaux intacts) |
+| Historique des messages (Chat, Agent, Plan, May) | Stockage persistant (`Chat`, `Message_v2`), répliqué de manière idempotente depuis/vers le CLI | Permanent jusqu'à suppression (tombstone propagée, fichiers locaux intacts) |
 | Fil May | Singleton `Chat(mode='may')` cloud uniquement | Aucune copie locale, aucun accès disque hors pièce jointe explicite |
-| Étapes, diffs et sorties de commandes synchronisés | PostgreSQL (`SyncedRunArtifact`) | 90 jours puis purge (UI affiche « Diff expiré ») ; caps 256 Ko diff / 64 Ko sortie |
+| Étapes, diffs et sorties de commandes synchronisés | Stockage persistant (`SyncedRunArtifact`) | 90 jours puis purge (UI affiche « Diff expiré ») ; caps 256 Ko diff / 64 Ko sortie |
 | Fichiers du projet | Disque de l'appareil uniquement | **Jamais** copiés dans le Cloud (sauf livrable Plan `~/.mai/plan/*.md` et pièces jointes explicites) |
 | Checkpoints pré-run Agent | Appareil local uniquement | Annulation du dernier run entier avec détection de conflit avant restauration |
 | Tokens OAuth Plugins / Applications | Coffre serveur (`MCP_ENCRYPTION_KEY`) | Ne descendent jamais sur l'appareil |
 | Clé privée d'appareil (Ed25519) | Appareil local (`0600`) | Jamais exportée ; seule la clé publique et son empreinte sont enregistrées |
-| URL OpenTunnel & secret de relais | Base serveur chiffrée (`MCP_ENCRYPTION_KEY`) | Jamais exposés au navigateur, aux logs publics ni à l'audit utilisateur |
+| URL du tunnel & secret de relais | Stockage serveur chiffré (`MCP_ENCRYPTION_KEY`) | Jamais exposés au navigateur, aux logs publics ni à l'audit utilisateur |
 
 ---
 

@@ -151,7 +151,7 @@ async function pickDirectoryInteractively(startDir: string): Promise<string | nu
       },
       {
         hint: filter ? `filtre actif : « ${filter} »` : "filtrer les sous-dossiers",
-        label: "🔍 Filtrer / rechercher dans ce dossier",
+        label: "Filtrer / rechercher dans ce dossier",
         value: "__FILTER__",
       },
     ]
@@ -167,7 +167,7 @@ async function pickDirectoryInteractively(startDir: string): Promise<string | nu
     for (const dir of subdirs) {
       options.push({
         hint: dir.fullPath,
-        label: `📁 ${dir.name}/`,
+        label: `${dir.name}/`,
         value: `dir:${dir.fullPath}`,
       })
     }

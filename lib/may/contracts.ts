@@ -186,7 +186,6 @@ export const MAY_TASK_KINDS = [
 export type MayTaskKind = (typeof MAY_TASK_KINDS)[number];
 
 export const MAY_CONNECTOR_WRITE_CATEGORIES = [
-  "canva",
   "discord",
   "github",
   "google_gmail",
@@ -208,7 +207,6 @@ export type MayConnectorWriteCategoriesConfig = Record<
 /** Opt-in strict : aucune écriture connecteur n'est automatique par défaut dans May. */
 export const DEFAULT_MAY_CONNECTOR_WRITE_CATEGORIES: MayConnectorWriteCategoriesConfig =
   {
-    canva: false,
     discord: false,
     github: false,
     google_calendar: false,
@@ -224,11 +222,6 @@ export const MAY_CONNECTOR_WRITE_CATEGORY_LABELS: Record<
   MayConnectorWriteCategory,
   { description: string; label: string }
 > = {
-  canva: {
-    description:
-      "Créer des designs simples et lancer des exports PDF/PNG/JPG (sans Brand Templates ni Autofill).",
-    label: "Canva",
-  },
   discord: {
     description:
       "Envoyer des messages dans un salon Discord via votre bot (l'envoi externe reste soumis à approbation explicite).",

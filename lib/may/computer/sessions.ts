@@ -92,6 +92,12 @@ export function buildIsolatedContainerRunArgs(params: {
     "--cpus=1.0",
     "--network",
     MAY_PUBLIC_DOCKER_NETWORK,
+    // Résolveurs DNS publics explicites (R-09a) : empêche les conteneurs de
+    // dépendre du résolveur local de la VM hôte et bloque toute résolution interne.
+    "--dns",
+    "1.1.1.1",
+    "--dns",
+    "9.9.9.9",
     "--tmpfs",
     "/tmp:rw,noexec,nosuid,nodev,size=128m",
     "--tmpfs",

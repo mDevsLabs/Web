@@ -1,8 +1,8 @@
 /**
  * Nom affiché lu dans Vibe, replié sur `QuizzlyProfile.displayName` puis sur le compte mAI.
  *
- * L'écriture met à jour `profiles.display_name` (si Vibe est présent),
- * `QuizzlyProfile.displayName` en repli et l'indicatif Blackline.
+ * L'écriture met à jour `profiles.display_name` (si Vibe est présent) et
+ * `QuizzlyProfile.displayName` en repli.
  * Le username de connexion (`users.username`) n'est JAMAIS modifié : les mentions,
  * la règle aucun pseudonyme numérique (§6.3) et l'unicité du compte restent intactes.
  */
@@ -12,14 +12,10 @@ import "server-only";
 import { eq } from "drizzle-orm";
 import type { MaiUser } from "@/lib/auth/session";
 import { getMaiSessionToken, invalidateMaiUserCache } from "@/lib/auth/session";
-import {
-  getBlacklineSettings,
-  saveBlacklineSettings,
-} from "@/lib/blackline/queries";
 import { dbReady, getDb } from "@/lib/db/queries";
 import { quizzlyProfile } from "@/lib/db/schema";
 import { rethrowIfPrerenderError } from "@/lib/next/prerender";
-import { normaliserNomAffiche, superposerIndicatif } from "@/lib/quizzly/name";
+import { normaliserNomAffiche } from "@/lib/quizzly/name";
 import { vibeSql } from "@/lib/vibe/server/db";
 import { resolveVibeIdentity } from "@/lib/vibe/server/identity";
 import {
@@ -271,13 +267,6 @@ export async function enregistrerNomAffiche(
       message: "Le profil Vibe n'est pas disponible pour le moment.",
       ok: false,
     };
-  }
-
-  try {
-    const reglages = await getBlacklineSettings(userIdHote);
-    await saveBlacklineSettings(userIdHote, superposerIndicatif(reglages, nom));
-  } catch (erreur) {
-    console.error("Quizzly : indicatif Blackline non recopié", erreur);
   }
 
   try {

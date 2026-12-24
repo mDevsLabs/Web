@@ -110,7 +110,7 @@ async function SidebarShell({ children }: { children: React.ReactNode }) {
               {/*
                 Le noyau de chat n'est chargé que sur les routes de
                 conversation. Les autres applications du groupe — Site, Vibe,
-                Blackline, les réglages — n'en téléchargent pas le rendu
+                Quizzly, les réglages — n'en téléchargent pas le rendu
                 Markdown, l'éditeur ni le compositeur.
               */}
               <ChatHost />

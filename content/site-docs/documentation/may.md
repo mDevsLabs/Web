@@ -55,8 +55,8 @@ May inspecte l'état de vos plugins cloud installés et du catalogue :
 
 ## 7. L'ordinateur de May
 
-May dispose d'un ordinateur cloud inclus dans les forfaits **Plus**, **Pro** et **Max** (sans quota produit séparé). Techniquement, chaque compte exécute ses tâches dans un conteneur isolé au sein d'une machine virtuelle partagée de **20 Go** chez notre sous-traitant **Instabox** :
+May dispose d'un ordinateur cloud inclus dans les forfaits **Plus**, **Pro** et **Max** (sans quota produit séparé). Chaque compte exécute ses tâches dans un environnement cloud isolé dédié :
 
 - **Navigation publique & terminal isolé** : May peut consulter des sites publics (avec un profil Chromium vierge à chaque tâche, sans cookies persistants, sans connexion à vos comptes et sans contournement de CAPTCHA) et exécuter du code (Python, Node.js, outils Linux de base) avec une limite de **5 minutes** par commande.
-- **Espace et conservation** : jusqu'à **1 Go** de fichiers temporaires (non réservé sur les 20 Go partagés), expirant **7 jours** après création (avec avertissement préalable pour vous permettre de les sauvegarder dans votre Bibliothèque mAI). Les exécutables sont interdits et tous les fichiers entrants ou sortants sont analysés.
-- **Transparence et contrôle** : vous voyez les étapes résumées et les sites consultés dans le fil, pouvez arrêter une tâche à tout moment, consulter vos fichiers et votre journal 7 jours en lecture seule dans **Paramètres → May**, et effacer l'espace après confirmation. Un retour au forfait Free supprime immédiatement l'espace VM.
+- **Espace et conservation** : jusqu'à **1 Go** de fichiers temporaires par compte, expirant **7 jours** après création (avec avertissement préalable pour vous permettre de les sauvegarder dans votre Bibliothèque mAI). Les exécutables sont interdits et tous les fichiers entrants ou sortants sont analysés.
+- **Transparence et contrôle** : vous voyez les étapes résumées et les sites consultés dans le fil, pouvez arrêter une tâche à tout moment, consulter vos fichiers et votre journal 7 jours en lecture seule dans **Paramètres → May**, et effacer l'espace après confirmation. Un retour au forfait Free supprime immédiatement cet espace temporaire.

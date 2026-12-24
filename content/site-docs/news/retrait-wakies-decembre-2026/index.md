@@ -13,10 +13,8 @@ intégrations de l'application sont supprimés.
 
 ## Ce qui ne change pas
 
-- **Les données déjà enregistrées restent dans PostgreSQL.** Les tables
-  `Wakies*` et les migrations appliquées sont conservées : aucune migration de
-  suppression n'est exécutée.
-- Vibe, Quizzly, Blackline, le Site et mAI Web restent disponibles.
+- **Les données déjà enregistrées restent conservées.** Aucune suppression destructive n'est exécutée.
+- Vibe, Quizzly, le Site et mAI Web restent disponibles.
 - Le mode Agent, les plugins, MCP et les autres applications ne sont pas
   concernés.
 

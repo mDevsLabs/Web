@@ -5,6 +5,7 @@ import { z } from "zod";
 import { remoteDeviceExecutor } from "@/lib/agent/remote-device-executor";
 import { fetchModelsForUser } from "@/lib/ai/models.server";
 import { isModelAllowedForTier } from "@/lib/ai/registry/tiers";
+import { BODY_LIMITS, readBoundedJsonBody } from "@/lib/api/bounded-body";
 import {
   errorResponse,
   logError,
@@ -105,8 +106,14 @@ export async function POST(
   const { id: runId } = await context.params;
 
   try {
-    const raw = await request.json().catch(() => null);
-    const parsed = actionSchema.safeParse(raw);
+    const bodyResult = await readBoundedJsonBody(
+      request,
+      BODY_LIMITS.STANDARD_CRUD
+    );
+    if (!bodyResult.ok) {
+      return bodyResult.response;
+    }
+    const parsed = actionSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return errorResponse("invalid_request", {
         message: zodIssuesMessage(parsed.error),

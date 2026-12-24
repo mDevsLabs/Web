@@ -1,20 +1,20 @@
 ---
 title: "Modèles d'IA mAI (Cloud & Locaux)"
-description: "Vue d'ensemble des séries mAI-3, mAI-2.5, mAI-2 et des modèles locaux / hybrides (Ollama, Hugging Face, Instabox)."
+description: "Vue d'ensemble des séries mAI-3, mAI-2.5, mAI-2 et des modèles locaux / hybrides (Ollama, Hugging Face, Cloud mAI)."
 category: "Modèles d'IA"
 order: 1
 ---
 
 # Modèles d'IA mAI
 
-La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu'à **1M tokens**) accessibles directement dans vos applications officielles et des modèles **Open Source / Locaux** optimisés pour **Ollama**, **Hugging Face** et **Instabox**. Consultez les fiches détaillées sur la page [Modèles](/models).
+La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu'à **1M tokens**) accessibles directement dans vos applications officielles et des modèles **Open Source / Locaux** optimisés pour **Ollama**, **Hugging Face** et le **Cloud mAI**. Consultez les fiches détaillées sur la page [Modèles](/models).
 
 ## Série mAI-3 (Cloud & Open Source)
 
 | Modèle | Identifiant | Usage principal | Contexte / Sortie max | Disponibilité | Fiche |
 |---|---|---|---|---|---|
-| **mAI-3-Opal** | `mai-3-opal` | Raisonnement complexe, architecture logicielle et missions critiques | `1M` / `256K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-opal) |
-| **mAI-3-Apex** | `mai-3-apex` | Hautes performances à coût maîtrisé, code & analyse | `1M` / `256K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-apex) |
+| **mAI-3-Opal** | `mai-3-opal` | Raisonnement complexe, architecture logicielle et missions critiques | `1M` / `128K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-opal) |
+| **mAI-3-Apex** | `mai-3-apex` | Hautes performances à coût maîtrisé, code & analyse | `1M` / `128K` | Cloud (Plus / Pro / Max) | [Fiche](/docs?doc=modeles/mai-3-apex) |
 | **mAI-3-Omni** | `mai-3-omni` | Modèle Cloud agile, vision, outils et tâches quotidiennes | `1M` / `128K` | Cloud gratuit & payants | [Fiche](/docs?doc=modeles/mai-3-omni) |
 | **mAI-3-OSS** *(4B)* | `mAI-3-OSS` | Modèle ouvert polyvalent, réflexion légère, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants | [Fiche](/docs?doc=modeles/mai-3-oss) |
 | **mAI-3-Coder-OSS** *(4B)* | `mAI-3-Coder-OSS` | Spécialisé code multi-langages, vision & outils | `256K` / `32K` | Local (Ollama / HF) + Cloud payants | [Fiche](/docs?doc=modeles/mai-3-coder-oss) |
@@ -33,7 +33,7 @@ La suite mAI combine des modèles **Cloud** à large fenêtre de contexte (jusqu
 ## Modèles locaux & hybrides (mAI-1.5, mAI-1.2, mAI-1)
 
 - **Gamme mAI-1.5** : `mAI-1.5-Light` (4B), `mAI-1.5-Apex` (9B), `mAI-1.5-Opal` (27B), contexte `256K`, vision multimodale, raisonnement et appel d'outils.
-- **Gammes mAI-1.2 & mAI-1** : déclinaisons `Light`, `Apex`, `Opal` et `mAI-1` exécutables **100 % localement** via Ollama (`ollama run mDevsLabs/…`) ou en cloud hybride via **Instabox** (les versions `Light` restent gratuites pour tous les forfaits).
+- **Gammes mAI-1.2 & mAI-1** : déclinaisons `Light`, `Apex`, `Opal` et `mAI-1` exécutables **100 % localement** via Ollama (`ollama run mDevsLabs/…`) ou en cloud hybride sur **mAI Cloud** (les versions `Light` restent gratuites pour tous les forfaits).
 
 ## Choisir le bon modèle
 

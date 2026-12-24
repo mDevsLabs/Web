@@ -18,7 +18,7 @@ export const SUPPORT_CONTENT_CATEGORIES = [
     label: "Modèles & quotas",
   },
   {
-    description: "mAI Web, Vibe, BlackWorld, Quizzly et Pulse",
+    description: "mAI Web, Vibe, Quizzly et Pulse",
     id: "apps",
     label: "Applications",
   },

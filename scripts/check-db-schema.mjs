@@ -58,10 +58,6 @@ const REQUIRED_TABLES = [
   // Migration 0060 : mAI Search
   "MaiSearchQuery",
   "mai_search_alerts",
-  // Migration 0064 : réglages du jeu Blackline. Sans cette table, la lecture
-  // des réglages échoue et /blackline retombe silencieusement sur les
-  // réglages locaux de l'appareil.
-  "BlacklineSettings",
   // Migration 0069 : sans cette table, l'ouverture d'une conversation
   // sécurisée échoue en 42P01 et le PIN ne peut être ni lu ni écrit.
   "ChatSecurity",
@@ -121,14 +117,8 @@ const REQUIRED_TABLES = [
   // Migration 0079 : sans ces tables, le Coach n'a pas d'historique.
   "QuizzlyCoachConversation",
   "QuizzlyCoachMessage",
-  // Migration 0082 & 0095 : catalogues boutiques Quizzly / BlackWorld et Pass mensuel.
+  // Migration 0082 & 0095 : catalogue boutique Quizzly.
   "QuizzlyShopItem",
-  "BlackworldShopItem",
-  "BlackworldPassTier",
-  "BlackworldPassProgress",
-  // Migration 0110 : sans ce portefeuille, aucun palier du Pass ne peut être
-  // débloqué (le débit est refusé faute de solde lisible).
-  "BlackworldWallet",
   // Migration 0085 : fenêtres de maintenance et verrouillage du site.
   "MaintenanceWindow",
   // Migration 0087 : codes de vérification OTP (migration Val Town SQLite vers Neon).
@@ -288,16 +278,6 @@ const REQUIRED_COLUMNS = [
   { column: "price", table: "QuizzlyShopItem" },
   { column: "source", table: "QuizzlyShopItem" },
   { column: "isActive", table: "QuizzlyShopItem" },
-  // Migration 0095 : boutique BlackWorld et BlackWorld Pass mensuel.
-  { column: "kind", table: "BlackworldShopItem" },
-  { column: "target", table: "BlackworldShopItem" },
-  { column: "name", table: "BlackworldShopItem" },
-  { column: "price", table: "BlackworldShopItem" },
-  { column: "monthKey", table: "BlackworldPassTier" },
-  { column: "tier", table: "BlackworldPassTier" },
-  { column: "costBw", table: "BlackworldPassTier" },
-  { column: "monthKey", table: "BlackworldPassProgress" },
-  { column: "claimedTiers", table: "BlackworldPassProgress" },
   { column: "periodKey", table: "QuizzlyQuestDraw" },
   // Migration 0079 : l'historique du Coach relit le titre, le texte et le compte.
   { column: "title", table: "QuizzlyCoachConversation" },

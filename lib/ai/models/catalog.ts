@@ -21,18 +21,18 @@ export const FALLBACK_MODELS: ChatModel[] = [
       output_modalities: ["text"],
     },
     description:
-      "Fleuron de la génération mAI-3 : tâches complexes, raisonnement puissant, code avancé, vision et outils",
+      "Fleuron de la génération mAI-3 : raisonnement de pointe, génie logiciel agentique, vision documentaire et spatiale, et outils",
     id: "mai-3-opal",
     isFree: false,
     maxContext: 1_000_000,
-    maxOutput: 256_000,
+    maxOutput: 128_000,
     name: "mAI-3-Opal",
     provider: "mdevslabs",
     reasoning: {
       default_effort: "high",
       default_enabled: true,
       mandatory: false,
-      supported_efforts: ["low", "medium", "high"],
+      supported_efforts: ["low", "medium", "high", "xhigh"],
     },
     supported_parameters: [
       "temperature",
@@ -55,11 +55,11 @@ export const FALLBACK_MODELS: ChatModel[] = [
       output_modalities: ["text"],
     },
     description:
-      "Modèle cloud haute performance mAI-3 : intelligence à bas coût au meilleur rapport qualité/prix, vision et outils",
+      "Modèle cloud haute performance mAI-3 : code agentique, raisonnement précis au meilleur rapport qualité/prix, vision et outils",
     id: "mai-3-apex",
     isFree: false,
     maxContext: 1_000_000,
-    maxOutput: 256_000,
+    maxOutput: 128_000,
     name: "mAI-3-Apex",
     provider: "mdevslabs",
     reasoning: {
@@ -84,12 +84,12 @@ export const FALLBACK_MODELS: ChatModel[] = [
   },
   {
     architecture: {
-      input_modalities: ["text", "image"],
-      modality: "text+image->text",
+      input_modalities: ["text", "image", "file"],
+      modality: "text+image+file->text",
       output_modalities: ["text"],
     },
     description:
-      "Modèle cloud agile de la famille mAI-3 pour le quotidien et la réflexion légère, avec images et outils",
+      "Modèle cloud agile et gratuit de la famille mAI-3 pour le quotidien, la réflexion légère, la vision documentaire et les outils",
     id: DEFAULT_CHAT_MODEL,
     isFree: true,
     maxContext: 1_000_000,

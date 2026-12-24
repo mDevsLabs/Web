@@ -49,7 +49,7 @@ describe("CSP — script-src durci", () => {
     expect(scriptSources).toContain("https://cdn.jsdelivr.net/pyodide/");
   });
 
-  it("conserve la compilation Wasm exigée par Blackline et Pyodide", () => {
+  it("conserve la compilation Wasm exigée par Pyodide", () => {
     const scriptSources = sources(
       buildContentSecurityPolicy({ nonce: "n" }),
       "script-src"

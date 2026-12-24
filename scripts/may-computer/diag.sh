@@ -39,4 +39,13 @@ else
   echo "Image mai-may-computer:1.0.0 absente."
 fi
 
+echo "--- Réseau & Politique pare-feu May ---"
+if command -v docker >/dev/null 2>&1; then
+  docker network inspect may-computer-public --format 'network={{.Name}} subnet={{(index .IPAM.Config 0).Subnet}} icc={{index .Options "com.docker.network.bridge.enable_icc"}} bridge={{index .Options "com.docker.network.bridge.name"}}' 2>/dev/null || echo "Réseau may-computer-public absent."
+fi
+if command -v iptables >/dev/null 2>&1; then
+  iptables -L MAY_COMPUTER_EGRESS -n --line-numbers 2>/dev/null | head -n 25 || echo "Chaîne MAY_COMPUTER_EGRESS absente (exécuter setup-network.sh)."
+  iptables -L MAY_COMPUTER_HOST_INPUT -n --line-numbers 2>/dev/null || echo "Chaîne MAY_COMPUTER_HOST_INPUT absente."
+fi
+
 echo "=== Fin du diagnostic ==="

@@ -30,7 +30,7 @@ MCP et skills.
 Le moteur s'appuie sur les primitives déjà installées (`ai@7`) :
 `streamText` multi-étapes (`stopWhen`), `prepareStep`, `onStepEnd`, `onChunk`,
 `needsApproval` par outil (décisions persistées et liées à l'empreinte des paramètres),
-`toUIMessageStream` et les streams resumables Redis (reprise après refresh).
+`toUIMessageStream` et les flux reprenables (reprise après actualisation).
 
 ## 2. Chat vs Agent
 
@@ -199,7 +199,7 @@ chaîne de raisonnement.
 Ils sont émis en `transient` : **la vérité est en base**, le flux n'est qu'un
 confort d'affichage. Après un refresh, `GET /api/agent/runs?chatId=…` restitue
 runs, steps et exécutions ; `useAgentChat` reprend automatiquement le flux
-resumable Redis (`/api/chat/[id]/stream`).
+reprenable (`/api/chat/[id]/stream`).
 
 **Stop** : annule le flux (abort) puis `DELETE /api/agent/runs/[id]` marque le
 run `cancelled` en conservant les étapes déjà réalisées.
@@ -285,7 +285,7 @@ Elles sont désactivées par défaut et peuvent être ouvertes par `AGENT_FLAGS`
 Ce contrat régit l'effort de réflexion exposé par les modèles mAI :
 
 **Ce qui est transmis.** Le provider AI SDK valide `reasoningEffort` contre un
-enum contenant exactement les sept niveaux de l'API unifiée d'OpenRouter
+enum contenant exactement les sept niveaux standards
 (`max`, `xhigh`, `high`, `medium`, `low`, `minimal`, `none`) et le sérialise
 sous la clé historique `reasoning_effort` (traduite vers `reasoning: { effort }`
 dans `lib/ai/providers.ts`).
@@ -293,12 +293,11 @@ Aucune table de correspondance n'existe, et aucun kill switch : le contrat est
 dans le schéma du provider.
 
 **Ce qui est proposé à l'utilisateur.** Rien n'est écrit à la main. Les niveaux
-viennent de `GET /v1/models` → `reasoning.supported_efforts`, exposé par
-`lib/ai/registry/capabilities.ts` sous `capabilities.reasoningLevels`. Si
-OpenRouter ajoute, retire ou change un niveau, l'interface suit au
-rechargement du catalogue. Un modèle qui raisonne sans exposer de niveaux
-(`minimax/minimax-m3`, alias mAI-2-Mini) a une liste vide : le sélecteur est
-masqué, il n'est jamais alimenté par une liste de repli.
+viennent des capacités du catalogue (`reasoning.supported_efforts`), exposées par
+`lib/ai/registry/capabilities.ts` sous `capabilities.reasoningLevels`. Si un
+modèle ajoute, retire ou change un niveau, l'interface suit au rechargement du
+catalogue. Un modèle qui raisonne sans exposer de niveaux a une liste vide : le
+sélecteur est masqué, il n'est jamais alimenté par une liste de repli.
 
 **Une préférence, recalée par modèle.** `AgentSettings.reasoningLevel` est une
 valeur unique parmi les sept ; elle n'a pas de sens hors du modèle. Avant

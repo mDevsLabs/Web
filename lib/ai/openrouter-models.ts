@@ -39,6 +39,9 @@ export class ModelAccessError extends Error {
 }
 
 const HIDDEN_BACKING_MODEL_BASES = new Set([
+  "anthropic/claude-opus-5.6",
+  "anthropic/claude-sonnet-5.6",
+  "anthropic/claude-haiku-5.5",
   "google/gemini-4-carbon",
   "google/gemini-4-neon",
   "google/gemini-4-hydrogen",

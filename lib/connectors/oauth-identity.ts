@@ -5,10 +5,9 @@ import { safeFetchText } from "@/lib/web/safe-fetch";
 
 /**
  * Résolution d'identité OAuth (en-tête `Bearer`) pour les connecteurs dont
- * l'authentification par jeton statique diffère ou n'existe pas :
+ * l'authentification par jeton statique diffère ou nécessite un endpoint dédié :
  *  - Discord : le jeton statique utilise `Bot`, alors qu'OAuth utilise `Bearer`.
- *  - Cloudflare : `userinfo` OAuth dédié, avec repli sur `tokens/verify`.
- *  - Canva : OAuth uniquement (`users/me` + `users/me/profile`).
+ *  - Supabase, Todoist, Hugging Face : endpoints de profil OAuth spécifiques.
  */
 
 async function fetchJsonBearer(
@@ -68,57 +67,6 @@ export async function resolveSpecialOAuthIdentity(params: {
       accountEmail: str(data?.email),
       accountLabel: str(data?.global_name) ?? str(data?.username) ?? "Discord",
       providerAccountId: id,
-    };
-  }
-
-  if (params.provider === "cloudflare") {
-    const userinfo = await fetchJsonBearer(
-      "https://dash.cloudflare.com/oauth2/userinfo",
-      params.accessToken
-    );
-    const sub = str(userinfo?.sub);
-    if (sub) {
-      const email = str(userinfo?.email);
-      return {
-        accountEmail: email,
-        accountLabel: str(userinfo?.name) ?? email ?? "Compte Cloudflare",
-        providerAccountId: sub,
-      };
-    }
-    const verify = await fetchJsonBearer(
-      "https://api.cloudflare.com/client/v4/user/tokens/verify",
-      params.accessToken
-    );
-    const result = verify?.result as Record<string, unknown> | undefined;
-    const tokenId = str(result?.id);
-    if (!tokenId) return null;
-    return {
-      accountEmail: null,
-      accountLabel: "Compte Cloudflare",
-      providerAccountId: tokenId,
-    };
-  }
-
-  if (params.provider === "canva") {
-    const [me, profile] = await Promise.all([
-      fetchJsonBearer(
-        "https://api.canva.com/rest/v1/users/me",
-        params.accessToken
-      ),
-      fetchJsonBearer(
-        "https://api.canva.com/rest/v1/users/me/profile",
-        params.accessToken
-      ),
-    ]);
-    const teamUser = me?.team_user as Record<string, unknown> | undefined;
-    const userId = str(teamUser?.user_id);
-    const profileObj = profile?.profile as Record<string, unknown> | undefined;
-    const displayName = str(profileObj?.display_name);
-    if (!(userId || displayName)) return null;
-    return {
-      accountEmail: null,
-      accountLabel: displayName ?? "Compte Canva",
-      providerAccountId: userId ?? `canva:${displayName}`,
     };
   }
 

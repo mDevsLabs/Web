@@ -442,7 +442,7 @@ export function PostComposerToolbar(props: any) {
 
             <div className="flex items-center gap-3">
               <span className="text-[11px] font-mono text-zinc-500 max-w-24 truncate">
-                {scheduledAt && validateSchedule() === null ? `⏱ ${formatScheduleLabel(scheduledAt)}` : ''}
+                {scheduledAt && validateSchedule() === null ? formatScheduleLabel(scheduledAt) : ''}
               </span>
 
               <button

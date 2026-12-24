@@ -45,12 +45,12 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     cloudAccess: "paid",
     context: "1M",
     id: "mai-3-opal",
-    maxOutput: "256K",
+    maxOutput: "128K",
     name: "mAI-3-Opal",
-    releaseDate: "01/2027",
+    releaseDate: "12/2026",
     squareImage: "/site/mai-3-opal/icon.png",
     tagline:
-      "Modèle principal de la génération mAI-3 pour les tâches complexes et le raisonnement approfondi.",
+      "Fleuron de la génération mAI-3 pour le raisonnement approfondi, l'ingénierie logicielle agentique et l'analyse spatiale.",
     vision: true,
   },
   {
@@ -61,12 +61,12 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     cloudAccess: "paid",
     context: "1M",
     id: "mai-3-apex",
-    maxOutput: "256K",
+    maxOutput: "128K",
     name: "mAI-3-Apex",
-    releaseDate: "01/2027",
+    releaseDate: "12/2026",
     squareImage: "/site/mai-3-apex/icon.png",
     tagline:
-      "L'intelligence de pointe à bas coût, au meilleur rapport qualité/prix.",
+      "Haute performance en code agentique et raisonnement au meilleur rapport qualité/prix.",
     vision: true,
   },
   {
@@ -79,10 +79,10 @@ export const modelsData: Omit<ModelInfo, "readmeContent">[] = [
     id: "mai-3-omni",
     maxOutput: "128K",
     name: "mAI-3-Omni",
-    releaseDate: "01/2027",
+    releaseDate: "12/2026",
     squareImage: "/site/mai-3-omni/icon.png",
     tagline:
-      "Modèle cloud agile pour le quotidien et une réflexion légère, avec vision et outils.",
+      "Modèle cloud rapide et gratuit pour le quotidien, la réflexion légère, les documents et les outils.",
     vision: true,
   },
   {

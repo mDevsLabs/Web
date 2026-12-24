@@ -37,7 +37,7 @@ describe("Lot B1 — Manifeste PWA hôte, exemptions proxy et garde-fous Service
     expect(swSource).toContain('url.pathname.startsWith("/api/")');
     expect(swSource).toContain('accept.includes("text/event-stream")');
     expect(swSource).toContain('request.method !== "GET"');
-    expect(swSource).toContain('pathname === "/blackline/assets/blackline.js"');
+    expect(swSource).toContain('pathname.startsWith("/_next/static/")');
     expect(swSource).toContain("caches.match(OFFLINE_URL)");
     expect(swSource).toContain("SKIP_WAITING");
   });

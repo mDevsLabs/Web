@@ -101,7 +101,7 @@ export function PreferencesTab() {
   // pas : quand elle tourne sans que l'utilisateur l'ait demandée, la carte
   // doit dire pourquoi, sinon elle paraît « toujours activée ».
   const economyReason = economyVeille
-    ? "une activité lourde (Blackline) tourne"
+    ? "une activité lourde est en cours"
     : economyTabHidden
       ? "l'onglet est en arrière-plan"
       : economyBatterySaver
@@ -725,8 +725,7 @@ export function PreferencesTab() {
             </h3>
             <p className="text-xs text-muted-foreground">
               Coupe les animations et suspend les rafraîchissements quand une
-              application lourde tourne (Blackline) ou que l'onglet est en
-              arrière-plan.
+              activité lourde est en cours ou que l'onglet est en arrière-plan.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">

@@ -57,7 +57,7 @@ export const editDocument = ({ session, dataStream }: EditDocumentProps) =>
         session.user?.id ||
         (session.user as unknown as { email?: string })?.email;
       if (!sessionUserId) {
-        return { error: "Forbidden" };
+        return { error: "Accès refusé" };
       }
 
       const document = await getDocumentById({
@@ -73,7 +73,7 @@ export const editDocument = ({ session, dataStream }: EditDocumentProps) =>
         document.userId !== sessionUserId &&
         document.userId !== session.user?.id
       ) {
-        return { error: "Forbidden" };
+        return { error: "Accès refusé" };
       }
 
       const currentContent = document.content ?? "";

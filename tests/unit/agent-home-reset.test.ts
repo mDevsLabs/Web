@@ -36,7 +36,7 @@ describe("L'accueil Agent exige une conversation ET une timeline vides", () => {
   });
 
   it("ne s'affiche pas tant que des étapes de run subsistent", () => {
-    // C'est exactement l'état reached par le bug : messages vidés par
+    // C'est exactement l'état atteint par le bug : messages vidés par
     // resetChat(), étapes restées en mémoire.
     expect(
       shouldShowAgentHome({
@@ -68,9 +68,20 @@ describe("L'accueil Agent exige une conversation ET une timeline vides", () => {
       })
     ).toBe(false);
   });
+
+  it("ne s'affiche jamais pour une session distante sur appareil", () => {
+    expect(
+      shouldShowAgentHome({
+        hasRemoteSession: true,
+        isHydrating: false,
+        messageCount: 0,
+        stepCount: 0,
+      })
+    ).toBe(false);
+  });
 });
 
-describe("Le reset triggered par le sidebar atteint bien l'état Agent", () => {
+describe("Le reset déclenché par la barre latérale atteint bien l'état Agent", () => {
   it("resetChat incrémente resetEpoch (le signal que l'Agent écoute)", () => {
     const src = source(ACTIVE_CHAT);
     const typesSrc = source("hooks/use-active-chat-types.ts");

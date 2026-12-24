@@ -92,7 +92,7 @@ export const MAI_MODEL_TRAITS: Record<string, MaiModelTraits> = {
   "mai-3-apex": {
     defaultReasoningEffort: "high",
     inputModalities: ["text", "image", "file"],
-    maxOutputTokens: 256_000,
+    maxOutputTokens: 128_000,
     reasoningEfforts: ["xhigh", "high", "medium", "low"],
   },
   "mai-3-coder-oss": {
@@ -103,7 +103,7 @@ export const MAI_MODEL_TRAITS: Record<string, MaiModelTraits> = {
   },
   "mai-3-omni": {
     defaultReasoningEffort: "low",
-    inputModalities: ["text", "image"],
+    inputModalities: ["text", "image", "file"],
     maxOutputTokens: 128_000,
     reasoningEfforts: ["xhigh", "high", "medium", "low"],
   },
@@ -116,8 +116,8 @@ export const MAI_MODEL_TRAITS: Record<string, MaiModelTraits> = {
   "mai-3-opal": {
     defaultReasoningEffort: "high",
     inputModalities: ["text", "image", "file"],
-    maxOutputTokens: 256_000,
-    reasoningEfforts: ["high", "medium", "low"],
+    maxOutputTokens: 128_000,
+    reasoningEfforts: ["xhigh", "high", "medium", "low"],
   },
   "mai-3-oss": {
     defaultReasoningEffort: "medium",

@@ -7,7 +7,7 @@ order: 1
 
 # Forfaits, quotas et limites
 
-La plateforme mAI propose quatre forfaits (**Free**, **Plus**, **Pro** et **Max**) dont les limites sont appliquées automatiquement afin de garantir une qualité de service constante sur l'ensemble des applications (**mAI Web**, **mAI Desktop**, **CLI**, **Vibe**, **Quizzly** et **BlackWorld**).
+La plateforme mAI propose quatre forfaits (**Free**, **Plus**, **Pro** et **Max**) dont les limites sont appliquées automatiquement afin de garantir une qualité de service constante sur l'ensemble des applications (**mAI Web**, **mAI Desktop**, **CLI**, **Vibe** et **Quizzly**).
 
 ## Tableau comparatif des forfaits
 

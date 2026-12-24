@@ -25,17 +25,17 @@ export const MAI_BACKING_MODELS: Record<string, string> = {
   "mai-2.5-apex": "openai/gpt-6.1-terra",
   "mai-2.5-omni": "openai/gpt-6-luna",
   "mai-2.5-opal": "openai/gpt-6.1-sol",
-  "mai-3-apex": "google/gemini-4-neon",
-  "mai-3-omni": "google/gemini-4-hydrogen",
-  "mai-3-opal": "google/gemini-4-carbon",
+  "mai-3-apex": "anthropic/claude-sonnet-5.6",
+  "mai-3-omni": "anthropic/claude-haiku-5.5",
+  "mai-3-opal": "anthropic/claude-opus-5.6",
   "mdevslabs/mai-2": "deepseek/deepseek-v4.1-flash",
   "mdevslabs/mai-2-mini": "minimax/minimax-m3",
   "mdevslabs/mai-2.5-apex": "openai/gpt-6.1-terra",
   "mdevslabs/mai-2.5-omni": "openai/gpt-6-luna",
   "mdevslabs/mai-2.5-opal": "openai/gpt-6.1-sol",
-  "mdevslabs/mai-3-apex": "google/gemini-4-neon",
-  "mdevslabs/mai-3-omni": "google/gemini-4-hydrogen",
-  "mdevslabs/mai-3-opal": "google/gemini-4-carbon",
+  "mdevslabs/mai-3-apex": "anthropic/claude-sonnet-5.6",
+  "mdevslabs/mai-3-omni": "anthropic/claude-haiku-5.5",
+  "mdevslabs/mai-3-opal": "anthropic/claude-opus-5.6",
 };
 
 // Modèles OpenRouter qui n'acceptent pas temperature / top_p (rejet HTTP 400).
@@ -63,13 +63,85 @@ export function resolveOpenRouterModelId(modelId: string): string {
   return MAI_BACKING_MODELS[normalized] || modelId.trim();
 }
 
+const ADAPTIVE_MAX_TOKENS_BY_EFFORT = {
+  default: 32_768,
+  high: 32_768,
+  low: 16_384,
+  max: 48_000,
+  medium: 32_768,
+  minimal: 16_384,
+  xhigh: 48_000,
+} as const;
+
+const MIN_RETRY_MAX_TOKENS = 1024;
+const MIN_AFFORDABLE_TOKENS_FOR_RETRY = 1200;
+
 /**
- * Normalise un corps de requête `/chat/completions` avant envoi direct à
- * OpenRouter :
+ * Calcule un plafond `max_tokens` adaptatif selon le niveau de réflexion
+ * demandé afin d'éviter la pré-réservation inutile de 128K ou 256K jetons
+ * sur des échanges courants.
+ */
+export function resolveAdaptiveMaxTokensCap(
+  body: Record<string, unknown>
+): number {
+  let effort = "";
+  if (typeof body.reasoning_effort === "string") {
+    effort = body.reasoning_effort.trim().toLowerCase();
+  } else if (
+    body.reasoning &&
+    typeof body.reasoning === "object" &&
+    !Array.isArray(body.reasoning) &&
+    typeof (body.reasoning as { effort?: unknown }).effort === "string"
+  ) {
+    effort = (body.reasoning as { effort: string }).effort.trim().toLowerCase();
+  }
+  if (effort in ADAPTIVE_MAX_TOKENS_BY_EFFORT) {
+    return ADAPTIVE_MAX_TOKENS_BY_EFFORT[
+      effort as keyof typeof ADAPTIVE_MAX_TOKENS_BY_EFFORT
+    ];
+  }
+  return ADAPTIVE_MAX_TOKENS_BY_EFFORT.default;
+}
+
+/**
+ * Extrait un plafond `max_tokens` réessayable lorsqu'un fournisseur amont
+ * répond HTTP 402 faute de budget pour la borne initialement demandée
+ * (ex. « can only afford 58275 »). Retourne `null` si aucun repli sûr n'est
+ * possible.
+ */
+export function extractAffordableMaxTokens(
+  errorBody: string,
+  currentMaxTokens?: number
+): number | null {
+  if (!errorBody) return null;
+  const match =
+    /can only afford\s+([\d,\s]+)\b/i.exec(errorBody) ??
+    /afford\s+up\s+to\s+([\d,\s]+)\s*tokens/i.exec(errorBody) ??
+    /fewer\s+max_tokens[^0-9]{0,60}([\d,]+)\b/i.exec(errorBody);
+  if (!match?.[1]) return null;
+  const affordable = Number.parseInt(match[1].replace(/[\s,]/g, ""), 10);
+  if (
+    !Number.isFinite(affordable) ||
+    affordable < MIN_AFFORDABLE_TOKENS_FOR_RETRY
+  ) {
+    return null;
+  }
+  const safeNext = Math.max(MIN_RETRY_MAX_TOKENS, Math.floor(affordable * 0.9));
+  if (
+    typeof currentMaxTokens === "number" &&
+    Number.isFinite(currentMaxTokens) &&
+    safeNext >= currentMaxTokens
+  ) {
+    return null;
+  }
+  return safeNext;
+}
+
+/**
+ * Normalise un corps de requête `/chat/completions` avant envoi :
  * - injecte le prompt d'identité mAI pour les alias souverains ;
- * - traduit `reasoning_effort` (émis par @ai-sdk/openai) vers le format unifié
- *   OpenRouter `reasoning: { effort }` afin d'éviter les rejets HTTP 400 sur
- *   les modèles qui n'acceptent pas `reasoning_effort` (ex. MiniMax M3, Gemini) ;
+ * - traduit `reasoning_effort` vers `reasoning: { effort }` ;
+ * - borne prudemment `max_tokens` / `max_completion_tokens` selon l'effort ;
  * - retire `temperature` et `top_p` sur les modèles qui refusent ces paramètres.
  */
 export function prepareOpenRouterRequestBody(
@@ -79,7 +151,7 @@ export function prepareOpenRouterRequestBody(
 ): Record<string, unknown> {
   const body: Record<string, unknown> = { ...rawBody };
 
-  // Traduction `reasoning_effort` -> `reasoning: { effort }` (contrat OpenRouter).
+  // Traduction `reasoning_effort` -> `reasoning: { effort }`.
   if ("reasoning_effort" in body) {
     const effort = body.reasoning_effort;
     delete body.reasoning_effort;
@@ -93,13 +165,31 @@ export function prepareOpenRouterRequestBody(
     }
   }
 
-  // Certains modèles OpenRouter (GPT-6 / o-series) refusent temperature/top_p.
+  // Borne adaptative de `max_tokens` / `max_completion_tokens` pour éviter
+  // la pré-réservation systématique de 128K-256K jetons par tour.
+  const adaptiveCap = resolveAdaptiveMaxTokensCap(body);
+  if (
+    typeof body.max_tokens === "number" &&
+    Number.isFinite(body.max_tokens) &&
+    body.max_tokens > adaptiveCap
+  ) {
+    body.max_tokens = adaptiveCap;
+  }
+  if (
+    typeof body.max_completion_tokens === "number" &&
+    Number.isFinite(body.max_completion_tokens) &&
+    body.max_completion_tokens > adaptiveCap
+  ) {
+    body.max_completion_tokens = adaptiveCap;
+  }
+
+  // Certains modèles refusent temperature/top_p.
   if (isNoSamplingModel(targetModelId)) {
     delete body.temperature;
     delete body.top_p;
   }
 
-  // Prompt système d'identité souverain pour les alias mAI-2 / mAI-2.5.
+  // Prompt système d'identité souverain pour les alias mAI.
   return injectMaiIdentityPrompt(body, requestedModelId, "openai");
 }
 
@@ -741,6 +831,37 @@ function createOpenRouterLanguageModel(
           ...init,
           body: JSON.stringify(strippedBody),
         });
+      }
+
+      if (response.status === 402 && normalizedBody) {
+        const errText = await response
+          .clone()
+          .text()
+          .catch(() => "");
+        const currentLimit =
+          typeof normalizedBody.max_tokens === "number"
+            ? normalizedBody.max_tokens
+            : typeof normalizedBody.max_completion_tokens === "number"
+              ? normalizedBody.max_completion_tokens
+              : undefined;
+        const retryMaxTokens = extractAffordableMaxTokens(
+          errText,
+          currentLimit
+        );
+        if (retryMaxTokens !== null) {
+          await response.body?.cancel().catch(() => {});
+          const reducedBody: Record<string, unknown> = {
+            ...normalizedBody,
+            max_tokens: retryMaxTokens,
+          };
+          if ("max_completion_tokens" in reducedBody) {
+            reducedBody.max_completion_tokens = retryMaxTokens;
+          }
+          response = await fetchWithModelCallTimeout(urlStr, {
+            ...init,
+            body: JSON.stringify(reducedBody),
+          });
+        }
       }
 
       if (!response.ok) {

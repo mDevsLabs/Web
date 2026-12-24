@@ -1,4 +1,4 @@
-# Introducing mAI for everyone
+# Présentation de mAI pour tous
 
 ![mAI](/logo.png)
 
@@ -43,9 +43,8 @@ La sécurité a également progressé : validation centralisée de l'identité u
 
 ---
 
-## 0.9.2 — Blackline et les conversations verrouillées
+## 0.9.2 — Conversations verrouillées
 
-- **Blackline** : un jeu vidéo intégré pour attendre vos agents en jouant, disponible pour tous les forfaits et sur toutes les plateformes.
 - **Conversations sécurisées** : verrouillage des conversations publiques avec un code PIN à quatre chiffres, disponible pour tous les forfaits dans mAI Web.
 
 ---
@@ -63,12 +62,11 @@ Quizzly a bénéficié d'une refonte de son interface et de nouvelles fonctionna
 
 ---
 
-## 0.9.5 — mAI-2.5, BlackWorld et de nouveaux plugins
+## 0.9.5 — mAI-2.5 et de nouveaux plugins
 
 - **mAI-2.5** : nouvelle génération de modèles avec **Opal**, **Apex** et **Omni**. Opal vise le raisonnement approfondi, l'ingénierie logicielle et l'utilisation autonome de l'ordinateur ; Apex l'analyse et les mathématiques ; Omni le quotidien, accessible à tous les forfaits.
 - **Suivi de l'utilisation** : une jauge exprime la consommation en pourcentage du forfait, remise à zéro chaque lundi à 00:00 UTC.
 - **Changement de forfait** : activation d'un forfait Plus, Pro ou Max avec un code, ou retour au forfait Free sans code, depuis la page des tarifs.
-- **BlackWorld** : un monde ouvert au sein de Blackline, avec ville générée, quartiers, PNJ animés, missions, véhicules, intérieurs visitables et activités.
 - **Nouveaux modèles d'images** : de nouveaux fournisseurs rejoignent le catalogue, dont la gamme FLUX.
 - **Nouveaux plugins** : Slack, Stripe, Cloudflare, PostHog, Linear, Airtable, arXiv, Wikipédia et une boîte à outils Web.
 
@@ -76,9 +74,9 @@ Cette version a aussi amélioré l'historique des conversations, les tâches pla
 
 ---
 
-## 0.9.6 — mAI-3-OSS en preview
+## 0.9.6 — mAI-3-OSS en aperçu
 
-La famille **mAI-3-OSS** est apparue en preview dans Ollama : **mAI-3-OSS**, **mAI-3-Omni-OSS** et **mAI-3-Coder-OSS**. BlackLine et BlackWorld ont également reçu des améliorations et des corrections.
+La famille **mAI-3-OSS** est apparue en aperçu dans Ollama : **mAI-3-OSS**, **mAI-3-Omni-OSS** et **mAI-3-Coder-OSS**.
 
 ---
 
@@ -104,8 +102,8 @@ La version 1.0.0 réunit l'ensemble de l'écosystème mAI autour d'une expérien
 - **Quatre modes (Chat, Agent, Plan et May)** : Plan fonctionne en lecture seule dès le forfait Free et permet d'exécuter un plan directement dans Agent ; May devient votre assistante personnelle continue sur les forfaits Plus, Pro et Max.
 - **May en direct & mAI Voice** : contrôle interactif de l'ordinateur cloud de May, partages publics de messages, tâches planifiées et mode vocal intégré (appels vocaux, synthèse locale et détection d'activité vocale).
 - **Tools & Community Apps** : nouveau centre d'applications réunissant applications natives, Connected Apps (OAuth), Community Apps sécurisées, Bots, Skills et serveurs MCP avec permissions granulaires.
-- **Navigation simplifiée** : les quatre espaces principaux sont désormais **mAI**, **Vibe**, **BlackWorld** et **Quizzly**, complétés par **Tools** et le **Site officiel**.
-- **BlackWorld & Quizzly** : nombreuses optimisations de performance, d'accessibilité et de stabilité sur l'ensemble des modules.
+- **Navigation simplifiée** : les espaces principaux sont désormais **mAI**, **Vibe** et **Quizzly**, complétés par **Tools** et le **Site officiel**.
+- **Quizzly** : nombreuses optimisations de performance, d'accessibilité et de stabilité sur l'ensemble des modules.
 - **Site officiel, documentation & support** : nouvelles pages de documentation, fiches modèles détaillées, suivi statistique des tickets d'assistance et sécurité renforcée (TOTP, CSP et maintenances fiabilisées).
 
 ---
@@ -121,4 +119,4 @@ Avec la version **1.0.0**, mAI n'est plus une promesse en construction : c'est u
 
 Merci à toutes les personnes qui ont testé, signalé des bugs et accompagné mAI jusqu'ici. La suite s'écrit maintenant avec vous.
 
-**mAI 1.0.0 est disponible. Bienvenue dans mAI for everyone.**
+**mAI 1.0.0 est disponible. Bienvenue dans mAI pour tous.**

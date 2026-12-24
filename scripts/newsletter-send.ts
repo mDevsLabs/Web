@@ -135,15 +135,15 @@ function printStep(step: number, title: string) {
 }
 
 function printSuccess(msg: string) {
-  console.log(` ${c.brightGreen}✔${c.reset} ${msg}`);
+  console.log(` ${c.brightGreen}[OK] ${c.reset} ${msg}`);
 }
 
 function printError(msg: string) {
-  console.log(` ${c.brightRed}✖${c.reset} ${c.bold}${msg}${c.reset}`);
+  console.log(` ${c.brightRed}[ERREUR] ${c.reset} ${c.bold}${msg}${c.reset}`);
 }
 
 function printInfo(msg: string) {
-  console.log(` ${c.brightYellow}ℹ${c.reset} ${c.dim}${msg}${c.reset}`);
+  console.log(` ${c.brightYellow}[INFO] ${c.reset} ${c.dim}${msg}${c.reset}`);
 }
 
 function printDivider() {
@@ -385,7 +385,7 @@ export async function runVisualEditorServer() {
 
   server.listen(port, "127.0.0.1", () => {
     console.log(
-      `\n${c.brightGreen}✔ Éditeur visuel démarré sur http://127.0.0.1:${port}/${c.reset}`
+      `\n${c.brightGreen}[OK] Éditeur visuel démarré sur http://127.0.0.1:${port}/${c.reset}`
     );
 
     // Ouvrir le navigateur
@@ -815,12 +815,12 @@ export async function runNewsletterStudio() {
     console.log(` ${c.bold}${c.brightWhite} RÉSULTAT DU DÉPLOIEMENT${c.reset}`);
     printDivider();
     console.log(
-      ` ${c.brightGreen}✔ ${successCount} mail(s) envoyé(s) avec succès${c.reset}`
+      ` ${c.brightGreen}[OK] ${successCount} mail(s) envoyé(s) avec succès${c.reset}`
     );
     if (errorCount > 0) {
-      console.log(` ${c.brightRed}✖ ${errorCount} échec(s)${c.reset}`);
+      console.log(` ${c.brightRed}[ERREUR] ${errorCount} échec(s)${c.reset}`);
     }
-    console.log(` ${c.dim}⏱ Temps total: ${duration}s${c.reset}`);
+    console.log(` ${c.dim}Temps total: ${duration}s${c.reset}`);
     printDivider();
     console.log("");
   } finally {

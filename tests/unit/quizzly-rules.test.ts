@@ -345,12 +345,12 @@ describe("boutique", () => {
 });
 
 describe("nom affiché", () => {
-  it("borne le nom et coupe l'indicatif Blackline à 18 caractères", () => {
+  it("borne le nom affiché et coupe l'indicatif court à 18 caractères", () => {
     expect(normaliserNomAffiche("  Ada   Lovelace ")).toBe("Ada Lovelace");
     expect(normaliserNomAffiche("A")).toBeNull();
-    expect(versIndicatif("Un nom vraiment trop long pour le jeu")).toHaveLength(
-      18
-    );
+    expect(
+      versIndicatif("Un nom vraiment trop long pour le badge")
+    ).toHaveLength(18);
   });
 });
 

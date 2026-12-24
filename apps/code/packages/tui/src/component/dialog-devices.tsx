@@ -450,7 +450,7 @@ export function DialogDevices() {
       items.push({
         category: "Sous-dossiers",
         description: dir.path,
-        title: `📁 ${dir.name}/`,
+        title: `${dir.name}/`,
         value: `open:${dir.path}`,
       })
     }
@@ -603,7 +603,7 @@ export function DialogDevices() {
                                 {(root) => (
                                   <box flexDirection="row" gap={1}>
                                     <text fg={theme.text.feedback.warning.base} wrapMode="word">
-                                      {"  "}⏳ {rootDisplayPath(root)} (en attente)
+                                      {"  "}↳ {rootDisplayPath(root)} (en attente)
                                     </text>
                                     <Show when={isHere}>
                                       <box

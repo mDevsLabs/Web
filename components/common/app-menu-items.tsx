@@ -15,7 +15,6 @@
 
 import {
   CheckIcon,
-  CrosshairIcon,
   GlobeIcon,
   GraduationCapIcon,
   LockIcon,
@@ -49,7 +48,6 @@ export const APP_MENU_ICONS: Record<
   AppKey,
   React.ComponentType<{ className?: string }>
 > = {
-  blackline: CrosshairIcon,
   mai: MessageCircleIcon,
   quizzly: GraduationCapIcon,
   site: GlobeIcon,
