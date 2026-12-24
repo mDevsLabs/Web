@@ -7,7 +7,7 @@
  * avec un plafond mémoire de 2,5 Go :
  *  1. Biome / lint (racine, apps/code, apps/vibe)
  *  2. Typecheck (racine, packages/icons, packages/ui, apps/vibe,
- *     apps/desktop, apps/mobile, apps/code/packages/*)
+ *     apps/desktop, apps/mobile, apps/code/packages/* bun check + tsc)
  *  3. Tests (Vitest racine --maxWorkers=3, apps/code/packages/*)
  *  4. Build (Vibe uniquement — jamais `next build` en local)
  *
@@ -176,17 +176,27 @@ const STEPS = [
   },
   {
     args: [
-      "--dir",
-      "apps/code",
       "--filter",
-      "./packages/*",
+      "./apps/code/packages/*",
       "--workspace-concurrency=1",
       "--if-present",
       "run",
       "typecheck",
     ],
     cmd: PNPM_BIN,
-    label: "Typecheck (apps/code/packages/*)",
+    label: "Typecheck bun (apps/code/packages/*)",
+  },
+  {
+    args: [
+      "--filter",
+      "./apps/code/packages/*",
+      "--workspace-concurrency=1",
+      "--if-present",
+      "run",
+      "typecheck:tsc",
+    ],
+    cmd: PNPM_BIN,
+    label: "Typecheck tsc (apps/code/packages/*)",
   },
 
   // 3. Tests unitaires

@@ -955,16 +955,20 @@ export const layer = HttpRouter.use((router) =>
 
         // Lancement asynchrone du prompt ou de la commande sur la session locale
         const activeSessionId = sessionID
-        const runEffect = commandName
-          ? sessionService.command({
+        const runEffect = Effect.gen(function* () {
+          if (commandName) {
+            yield* sessionService.command({
               command: commandName,
               sessionID: activeSessionId,
               text: commandText,
             })
-          : sessionService.prompt({
+          } else {
+            yield* sessionService.prompt({
               sessionID: activeSessionId,
               text: prompt,
             })
+          }
+        })
 
         yield* Effect.forkDetach(
           runEffect.pipe(
