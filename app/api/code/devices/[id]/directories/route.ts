@@ -4,6 +4,7 @@ import { errorResponse, logError } from "@/lib/api/error-response";
 import { requireUser, unauthorizedResponse } from "@/lib/auth/require-user";
 import { listUserCliDevices } from "@/lib/code/device-registry";
 import { isSensitiveBlockedPath } from "@/lib/code/path-policy-pure";
+import { requireRemoteControlAccess } from "@/lib/code/remote-gate";
 import { relaySignedDeviceRequest } from "@/lib/code/remote-relay";
 
 type DirectoryCandidate = {
@@ -77,6 +78,16 @@ export async function GET(
   const auth = await requireUser();
   if (!auth) {
     return unauthorizedResponse();
+  }
+
+  // R-05 : même garde serveur que `files` et les routes `remote/*` (flag
+  // `cli.remoteControl` + forfait payant autoritatif en base).
+  const gate = await requireRemoteControlAccess({
+    user: auth.user,
+    userId: auth.userId,
+  });
+  if (!gate.allowed) {
+    return gate.response;
   }
 
   const { id: deviceId } = await context.params;

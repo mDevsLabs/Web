@@ -80,29 +80,103 @@ export async function POST(request: Request) {
 
     const db = await dbReady();
     const now = new Date();
-    const [saved] = await db
-      .insert(mayDeviceToken)
-      .values({
-        deviceLabel: parsed.data.deviceLabel ?? null,
-        lastUsedAt: now,
-        platform: parsed.data.platform,
-        revokedAt: null,
-        token: parsed.data.token,
-        updatedAt: now,
-        userId: access.context.userId,
+
+    // R-06 : Politique stricte d'appartenance des jetons push May.
+    // Un jeton déjà enregistré pour un autre `userId` (qu'il soit actif ou
+    // révoqué) n'est JAMAIS réaffecté silencieusement : refus 409, ligne
+    // existante intacte. Seul le titulaire d'origine peut mettre à jour ou
+    // réactiver son propre jeton.
+    const [existing] = await db
+      .select({
+        id: mayDeviceToken.id,
+        userId: mayDeviceToken.userId,
       })
-      .onConflictDoUpdate({
-        set: {
+      .from(mayDeviceToken)
+      .where(eq(mayDeviceToken.token, parsed.data.token))
+      .limit(1);
+
+    if (existing && existing.userId !== access.context.userId) {
+      return errorResponse("conflict", {
+        message: "Ce jeton d'appareil est déjà associé à un autre compte.",
+      });
+    }
+
+    let savedId: string | undefined;
+    if (existing) {
+      const [updated] = await db
+        .update(mayDeviceToken)
+        .set({
           deviceLabel: parsed.data.deviceLabel ?? null,
           lastUsedAt: now,
           platform: parsed.data.platform,
           revokedAt: null,
           updatedAt: now,
+        })
+        .where(
+          and(
+            eq(mayDeviceToken.id, existing.id),
+            eq(mayDeviceToken.userId, access.context.userId)
+          )
+        )
+        .returning({ id: mayDeviceToken.id });
+      savedId = updated?.id;
+    } else {
+      const [inserted] = await db
+        .insert(mayDeviceToken)
+        .values({
+          deviceLabel: parsed.data.deviceLabel ?? null,
+          lastUsedAt: now,
+          platform: parsed.data.platform,
+          revokedAt: null,
+          token: parsed.data.token,
+          updatedAt: now,
           userId: access.context.userId,
-        },
-        target: mayDeviceToken.token,
-      })
-      .returning({ id: mayDeviceToken.id });
+        })
+        .onConflictDoNothing({ target: mayDeviceToken.token })
+        .returning({ id: mayDeviceToken.id });
+
+      if (inserted) {
+        savedId = inserted.id;
+      } else {
+        // Course concurrente sur le même jeton : relire le propriétaire réel.
+        const [raced] = await db
+          .select({
+            id: mayDeviceToken.id,
+            userId: mayDeviceToken.userId,
+          })
+          .from(mayDeviceToken)
+          .where(eq(mayDeviceToken.token, parsed.data.token))
+          .limit(1);
+        if (!raced || raced.userId !== access.context.userId) {
+          return errorResponse("conflict", {
+            message: "Ce jeton d'appareil est déjà associé à un autre compte.",
+          });
+        }
+        const [updated] = await db
+          .update(mayDeviceToken)
+          .set({
+            deviceLabel: parsed.data.deviceLabel ?? null,
+            lastUsedAt: now,
+            platform: parsed.data.platform,
+            revokedAt: null,
+            updatedAt: now,
+          })
+          .where(
+            and(
+              eq(mayDeviceToken.id, raced.id),
+              eq(mayDeviceToken.userId, access.context.userId)
+            )
+          )
+          .returning({ id: mayDeviceToken.id });
+        savedId = updated?.id;
+      }
+    }
+
+    if (!savedId) {
+      return errorResponse("conflict", {
+        message: "Impossible d'enregistrer ce jeton d'appareil.",
+      });
+    }
 
     await recordMayAuditEvent({
       action: "device_registered",
@@ -110,7 +184,7 @@ export async function POST(request: Request) {
       userId: access.context.userId,
     });
 
-    return Response.json({ id: saved.id, ok: true }, { status: 201 });
+    return Response.json({ id: savedId, ok: true }, { status: 201 });
   } catch (error) {
     logError("POST /api/may/devices", error);
     return errorResponse("internal_error", {

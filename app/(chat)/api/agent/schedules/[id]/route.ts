@@ -15,6 +15,7 @@ import {
   listOccurrencesByScheduleId,
   mutateAgentSchedule,
 } from "@/lib/db/agent-foundation-queries";
+import { getProjectAccess } from "@/lib/projects/access";
 
 // Mutation d'une tâche planifiée : pause, reprise, modification, suppression
 // logique — toutes protégées par la révision optimiste. Une modification de
@@ -85,9 +86,21 @@ export async function PATCH(
 
   const { expectedRevision, mutation } = parsed.data;
 
-  // Modification : recalcul de la prochaine échéance si la règle change.
+  // Modification : validation d'accès au projet (R-04a, fail-closed, même
+  // réponse que la création pour éviter tout oracle d'existence) puis recalcul
+  // de la prochaine échéance si la règle change.
   let patch: Record<string, unknown> = {};
   if (mutation.action === "update") {
+    if (mutation.patch.projectId) {
+      const projectAccess = await getProjectAccess({
+        projectId: mutation.patch.projectId,
+        userEmail: user.email,
+        userId,
+      });
+      if (!projectAccess) {
+        return errorResponse("not_found", { message: "Projet introuvable." });
+      }
+    }
     patch = { ...mutation.patch };
     if (mutation.patch.rule || mutation.patch.timezone) {
       const rule = mutation.patch.rule ?? existing.rule;

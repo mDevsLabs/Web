@@ -10,6 +10,7 @@ import {
   saveChat,
   saveMessages,
 } from "@/lib/db/queries";
+import { getProjectAccess } from "@/lib/projects/access";
 import { generateUUID } from "@/lib/utils";
 
 export async function POST(
@@ -66,13 +67,33 @@ export async function POST(
     }
   }
 
+  // R-04c : revalider l'accès au projet avant de rattacher la nouvelle branche
+  // (évite d'injecter un chat dans un projet partagé après retrait d'accès).
+  const sourceProjectId =
+    (chat as { projectId?: string | null }).projectId ?? null;
+  let effectiveProjectId: string | null = null;
+  if (sourceProjectId) {
+    const projectAccess = await getProjectAccess({
+      projectId: sourceProjectId,
+      userEmail: session.user.email,
+      userId,
+    });
+    if (projectAccess) {
+      effectiveProjectId = sourceProjectId;
+    } else {
+      console.warn(
+        `[chats/fork] Accès au projet ${sourceProjectId} révoqué : détachement sur la branche.`
+      );
+    }
+  }
+
   const newId = generateUUID();
   await saveChat({
     agentId: (chat as any).agentId ?? null,
     customInstructions: (chat as any).customInstructions ?? null,
     id: newId,
     mode: (chat as any).mode ?? "chat",
-    projectId: (chat as any).projectId ?? null,
+    projectId: effectiveProjectId,
     skillId: (chat as any).skillId ?? null,
     tags: (chat as any).tags ?? [],
     temperatureOverride: (chat as any).temperatureOverride ?? null,

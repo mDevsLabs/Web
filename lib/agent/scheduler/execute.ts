@@ -64,6 +64,7 @@ import {
 import { getUserPreferences } from "@/lib/db/queries/users";
 import { getPersistedTier } from "@/lib/db/users";
 import { getTierChatWeeklyLimit } from "@/lib/plans/tier-limits";
+import { getProjectAccess } from "@/lib/projects/access";
 import { describeTools } from "@/lib/prompts/capabilities";
 import type { ChatMessage } from "@/lib/types";
 import { generateUUID, getTextFromMessage } from "@/lib/utils";
@@ -128,6 +129,18 @@ async function ensureScheduleChat(params: {
     }
     return chatId;
   }
+  if (params.schedule.projectId) {
+    // R-04b (défense en profondeur) : ne jamais créer de conversation dans un
+    // projet si le propriétaire du schedule n'y a plus accès.
+    const projectAccess = await getProjectAccess({
+      projectId: params.schedule.projectId,
+      userEmail: "",
+      userId: params.schedule.userId,
+    });
+    if (!projectAccess) {
+      throw new Error("Accès au projet associé refusé ou révoqué.");
+    }
+  }
   await saveChat({
     id: chatId,
     mode: "agent",
@@ -148,6 +161,7 @@ export type ScheduledRunExecution =
       status: "waiting_for_approval" | "waiting_for_user";
     }
   | { finalStatus: string; outcome: "already_done"; runId: string }
+  | { outcome: "failed"; reason: string; runId: string | null }
   | { outcome: "no_tools"; reason?: string; runId: string | null };
 
 export async function executeScheduledRun(params: {
@@ -208,6 +222,42 @@ export async function executeScheduledRun(params: {
       reason: "Quota hebdomadaire de tokens atteint.",
       runId: null,
     };
+  }
+
+  // 1b. R-04b : revalidation fail-closed de l'accès au projet associé avant
+  // toute création ou réutilisation de conversation. Si l'accès a été révoqué
+  // depuis la création du schedule, l'exécution échoue explicitement (jamais
+  // d'exécution silencieuse « sans projet » ni d'injection dans un projet tiers).
+  if (schedule.projectId) {
+    const projectAccess = await getProjectAccess({
+      projectId: schedule.projectId,
+      userEmail: "",
+      userId,
+    });
+    if (!projectAccess) {
+      const denyReason =
+        "Accès au projet associé refusé ou révoqué : exécution annulée.";
+      console.warn(
+        JSON.stringify({
+          event: "agent_scheduler_project_access_denied",
+          projectId: schedule.projectId,
+          scheduleId: schedule.id,
+          userId,
+        })
+      );
+      await createNotification({
+        body: `La tâche planifiée « ${schedule.title} » n'a pas pu s'exécuter : ${denyReason}`,
+        link: "/agent",
+        title: "Tâche Agent planifiée en échec",
+        type: "agent_run_failed",
+        userId,
+      }).catch(() => {});
+      return {
+        outcome: "failed",
+        reason: denyReason,
+        runId: null,
+      };
+    }
   }
 
   // 2. Conversation réelle : source de vérité du chatId, avant tout run.

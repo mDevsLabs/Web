@@ -9,6 +9,7 @@ import { planGuardResponse, requirePaidPlan } from "@/lib/auth/plan-guard";
 import { saveChat, saveMessages } from "@/lib/db/queries";
 import { getDb } from "@/lib/db/queries/connection";
 import { agentRun, chat, message } from "@/lib/db/schema";
+import { getProjectAccess } from "@/lib/projects/access";
 import { refuserMutationCrossOrigin } from "@/lib/security/origine-confiance";
 import { generateUUID } from "@/lib/utils";
 
@@ -108,13 +109,31 @@ export async function POST(
       }
     }
 
+    // R-04c : revalider l'accès au projet avant de créer la conversation enfant
+    // (évite d'injecter un chat dans un projet partagé après révocation d'accès).
+    let effectiveProjectId: string | null = null;
+    if (sourceChat.projectId) {
+      const projectAccess = await getProjectAccess({
+        projectId: sourceChat.projectId,
+        userEmail: guard.user.email,
+        userId,
+      });
+      if (projectAccess) {
+        effectiveProjectId = sourceChat.projectId;
+      } else {
+        console.warn(
+          `[chats/execute-plan] Accès au projet ${sourceChat.projectId} révoqué : détachement sur le chat Agent.`
+        );
+      }
+    }
+
     const agentChatId = generateUUID();
     const title = `Exécution : ${sourceChat.title}`.slice(0, 120);
 
     await saveChat({
       id: agentChatId,
       mode: "agent",
-      projectId: sourceChat.projectId ?? null,
+      projectId: effectiveProjectId,
       title,
       userId,
       visibility: "private",
